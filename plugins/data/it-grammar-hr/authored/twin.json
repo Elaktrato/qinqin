@@ -1,0 +1,11 @@
+{
+	"of": "it",
+	"heading": "# Italian grammar explained in Croatian — coverage",
+	"source": "Italian grammar explained in Croatian, for Croatian speakers: the lessons of it-grammar under the same ids, with the same examples. The Italian taught is standard Italian (italiano standard, the pronunciation of the neo-standard with open and\nclosed e and o); regional forms are named as regional, never taught as the norm. The CEFR describes what a learner\ncan do, not which grammar to teach, and no CILS, CELI or PLIDA text is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, IPA,\ntranslations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\nnative-speaker teachers, not yet by a person (REVIEW.md).",
+	"levels": {
+		"sounds": "Glasovi i pravopis",
+		"a1": "Razina A1 · Prve rečenice",
+		"a2": "Razina A2 · Talijanski u svakodnevici",
+		"b1": "Razina B1 · Povezani govor"
+	}
+}

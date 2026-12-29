@@ -1,0 +1,2725 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Osobne zamjenice u službi subjekta: je, tu, il, elle, on, nous, vous, ils, elles; tu ili vous",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Osobne zamjenice u službi subjekta: je, tu, il, elle, on, nous, vous, ils, elles; tu ili vous",
+				"summary": "Francuski uvijek izriče subjekt: je parle, nikad samo parle. Jednoj osobi kažeš tu (neformalno) ili vous (formalno); više osoba uvijek oslovljavaš s vous. On znači ljudi općenito, a u govoru i mi. Ils vrijedi za muškarce i mješovite skupine, elles samo za skupine u kojima su sve osobe ženskog roda.",
+				"pattern": [
+					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
+					"jedna osoba: tu (neformalno) ili vous (formalno); više osoba: vous",
+					"Je suis anglais. (zamjenica se nikad ne izostavlja)"
+				],
+				"body": [
+					"Osobne zamjenice u službi subjekta su je (ja), tu (ti), il (on), elle (ona), on (čovjek, ljudi, mi), nous (mi), vous (vi) te ils, elles (oni, one). Je ispred samoglasnika ili nijemog h postaje j': j'aime, j'habite. Ovdje je velika razlika prema hrvatskom: mi kažemo samo „govorim“ jer nastavak glagola pokazuje osobu, a francuski zamjenicu nikad ne izostavlja, jer mnogi glagolski oblici zvuče isto: je parle, tu parles, il parle i ils parlent izgovaraju se svi /paʁl/, i tek zamjenica kaže tko govori. Il i elle zamjenjuju i stvari, prema rodu imenice, kao i u hrvatskom: le livre → il est sur la table; la voiture → elle est rouge. Srednjeg roda nema: knjiga je u francuskom muškog roda pa je il, auto ženskog pa je elle.",
+					"Ils se koristi za muškarce, za mješovite skupine (dovoljan je jedan muškarac među deset žena) i za stvari muškog roda; elles samo za skupine u kojima su sve osobe ili stvari ženskog roda: Marie et Sophie? Elles sont au travail. To je kao hrvatski „oni“ i „one“, ali francuski nema oblik za srednji rod („ona djeca“). U brzom govoru il i ils ispred suglasnika često zvuče kao /i/ (il vient /i vjɛ̃/); u pisanju ih uvijek piši u cijelosti.",
+					"Jednoj osobi biraš između tu i vous, gotovo kao u hrvatskom između „ti“ i „Vi“. Tu je za obitelj, prijatelje, djecu, životinje, mlade među sobom i mnoge kolege. Vous je za odrasle koje ne poznaješ, prodavače, službenike, liječnika, starijeg susjeda, sveučilišnog profesora. Više osoba uvijek oslovljavaš s vous, formalno ili ne: Vous venez, les enfants? Vous i prema jednoj osobi traži glagol u množini (vous êtes), ali pridjev se slaže sa stvarnom osobom: Vous êtes prêt, monsieur? Vous êtes prête, madame? I u hrvatskom kažemo „Jeste li spremni?“, ali francuski ovdje pridjev ne stavlja u množinu. Francuzi za to imaju glagole tutoyer i vouvoyer, a prelazak na tu obično predlaže starija osoba ili šef: On se tutoie? U tome se hrvatski i francuski običaji uglavnom poklapaju.",
+					"On ima glagolski oblik kao il. U općim tvrdnjama znači „čovjek“ ili „ljudi“, kao hrvatski bezlični izrazi: En France, on dîne tard (u Francuskoj se kasno večera). U svakodnevnom govoru gotovo posvuda zamjenjuje nous: On va au cinéma ce soir? (Idemo li večeras u kino?) Glagol ostaje u jednini: on est, nikad on sommes. U pisanju i njegovanom govoru normu i dalje predstavlja nous. Za zamjenicu koja stoji sama ili je naglašena francuski koristi moi, toi, lui: Qui parle allemand? Moi! „To sam ja“ je C'est moi, nikad C'est je (vidi lekciju o naglašenim zamjenicama)."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Je suis anglais, mais j'habite à Lyon.",
+						"translation": "Englez sam, ali živim u Lyonu.",
+						"focus": "Je",
+						"distractors": [
+							"Moi",
+							"Me",
+							"J'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Vous êtes française, madame ?",
+						"translation": "Jeste li Francuskinja, gospođo?",
+						"focus": "Vous",
+						"distractors": [
+							"Tu",
+							"On",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Salut, Léa ! Tu viens avec nous ?",
+						"translation": "Bok, Léa! Ideš li s nama?",
+						"focus": "Tu",
+						"distractors": [
+							"Vous",
+							"Te",
+							"Toi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "Paul est mon frère. Il habite à Paris.",
+						"translation": "Paul je moj brat. Živi u Parizu.",
+						"focus": "Il",
+						"distractors": [
+							"Elle",
+							"Le",
+							"Ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Où est la voiture ? Elle est devant la maison.",
+						"translation": "Gdje je auto? Ispred kuće je.",
+						"focus": "Elle",
+						"distractors": [
+							"Il",
+							"La",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ce soir, on va au cinéma.",
+						"translation": "Večeras idemo u kino.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"vous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "Marie et Sophie ? Elles sont au travail.",
+						"translation": "Marie i Sophie? Na poslu su.",
+						"focus": "Elles",
+						"distractors": [
+							"Ils",
+							"Elle",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Pierre et Julie sont mariés. Ils habitent à Nantes.",
+						"translation": "Pierre i Julie su vjenčani. Žive u Nantesu.",
+						"focus": "Ils",
+						"distractors": [
+							"Elles",
+							"Il",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"tu",
+					"il",
+					"elle",
+					"on",
+					"nous",
+					"vous",
+					"ils",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Être: tko si i gdje si",
+			"lesson": {
+				"id": "a1-etre",
+				"level": "a1",
+				"title": "Être: tko si, gdje si i kakav si",
+				"summary": "Être (biti) je nepravilan glagol: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Njime izričeš narodnost, zanimanje, mjesto i opis. Zanimanje iza être stoji bez člana: je suis professeur. Kad nekoga ili nešto pokazuješ, koristiš c'est: c'est mon frère.",
+				"pattern": [
+					"je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont",
+					"Je suis médecin. Elle est italienne. Nous sommes à Paris.",
+					"c'est + ime ili imenica sa članom: C'est Marc. C'est un ami."
+				],
+				"body": [
+					"Être je najnepravilniji glagol u francuskom, a treba ti cijeli odjednom: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Tu es i il est zvuče isto, /ɛ/. Vous êtes izgovara se s povezivanjem (liaison), /vuz‿ɛt/. Pazi na razliku između ils sont /il sɔ̃/ (oni su) i ils ont /ilz‿ɔ̃/ (oni imaju, od avoir): razlikuje ih samo glas s ili z. C'est je ce + est, /sɛ/.",
+					"Être izriče narodnost i podrijetlo (Je suis anglaise. Il est de Lyon.), zanimanje (Elle est avocate.), gdje se netko ili nešto nalazi (Nous sommes à la gare. Où est la poste?) i kakav je netko ili nešto (Le café est chaud. Ils sont fatigués.). Pridjev se slaže sa subjektom, kao i u hrvatskom: il est content, elle est contente. Iza être zanimanje, narodnost ili vjera stoje bez člana: Mon frère est médecin, a ne est un médecin. Hrvatskom govorniku to je prirodno, jer ni mi ne kažemo „brat je jedan liječnik“.",
+					"Kad nekoga predstavljaš ili nešto pokazuješ, koristi c'est s imenom ili s imenicom koja ima član: C'est Paul. C'est un bon médecin. C'est ma voiture. Il est i elle est idu s golim pridjevom ili golim zanimanjem: Il est médecin, il est sympa. Dakle „on je liječnik“ je il est médecin, ali „on je dobar liječnik“ je c'est un bon médecin. Ovdje hrvatski ne pomaže: čim uz imenicu dođe pridjev ili član, prelaziš na c'est. C'est + pridjev u muškom rodu služi i kao komentar situacije, kao naše „to je“: C'est beau! C'est cher. U množini njegovani francuski kaže ce sont (ce sont mes parents); u govoru se često zadržava c'est.",
+					"Neke stvari koje bismo očekivali s glagolom biti francuski kaže drugim glagolom. Dob, glad, žeđ, vrućina i hladnoća idu s avoir (imati): j'ai vingt ans, j'ai faim, j'ai froid. To je slično hrvatskom „imam dvadeset godina“, ali „gladan sam“ i „hladno mi je“ francuski kaže doslovno „imam glad“, „imam hladnoću“. Vrijeme (vremenske prilike) ide s faire: il fait beau, il fait froid."
+				],
+				"examples": [
+					{
+						"id": "a1-etre-1",
+						"text": "Nous sommes à la gare.",
+						"translation": "Na kolodvoru smo.",
+						"focus": "sommes",
+						"distractors": [
+							"sont",
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-2",
+						"text": "Vous êtes français ?",
+						"translation": "Jeste li Francuz?",
+						"focus": "êtes",
+						"distractors": [
+							"est",
+							"sommes",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-3",
+						"text": "Mes parents sont à Marseille.",
+						"translation": "Moji roditelji su u Marseilleu.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"est",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-4",
+						"text": "Tu es de Bordeaux ?",
+						"translation": "Jesi li iz Bordeauxa?",
+						"focus": "es",
+						"distractors": [
+							"est",
+							"suis",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-5",
+						"text": "Mon frère est médecin.",
+						"translation": "Moj brat je liječnik.",
+						"focus": "est",
+						"distractors": [
+							"es",
+							"a",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-6",
+						"text": "C'est mon ami Paul.",
+						"translation": "Ovo je moj prijatelj Paul.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce sont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-7",
+						"text": "La soupe est trop chaude.",
+						"translation": "Juha je prevruća.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"es",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-8",
+						"text": "On est en retard !",
+						"translation": "Kasnimo!",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"sont",
+							"es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Rod imenica: muški i ženski, završeci kao putokaz",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Rod imenica: muški ili ženski i završeci koji pomažu",
+				"summary": "Svaka francuska imenica je muškog ili ženskog roda, pa i one koje označavaju stvari: le livre, la table. Srednjeg roda nema. Svaku imenicu uči s un ili une. Neki su završeci dobri putokazi: -age, -ment, -eau obično su muškog roda; -tion, -sion, -té, -ure, -ette obično ženskog.",
+				"pattern": [
+					"muški rod: le / un livre; ženski rod: la / une table (imenicu uči s un ili une)",
+					"često muški rod: -age, -ment, -eau, -isme; često ženski rod: -tion, -sion, -té, -ure, -ette, -ie",
+					"osobe: un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
+				],
+				"body": [
+					"Francuski ima dva roda, muški i ženski, i nema srednjeg: svaka imenica pripada jednom od njih, označavala osobu, životinju, stvar ili pojam. Rod pripada riječi, a ne stvari: la table (stol, ženski rod), le bureau; la personne (osoba), čak i za muškarca. Rod u francuskom često nije isti kao u hrvatskom, pa ga ne prenosi iz materinskog jezika: le soleil (sunce) je muškog, la lune (mjesec) ženskog roda, a hrvatske imenice srednjeg roda u francuskom postaju muške ili ženske. Rod određuje član (le, la, un, une), oblik pridjeva i zamjenicu koja zamjenjuje imenicu (il, elle). Svaku imenicu uči s un ili une, a ne s le ili la, jer l' skriva rod: l'école je ženskog roda, l'hôtel muškog. Ne pogađaj rod po značenju: la table, la voiture, le soleil i la lune moraš naučiti zajedno s članom.",
+					"Završeci pomažu. Obično muški rod: -age (le fromage, le voyage), -ment (le moment, l'appartement), -eau (le bureau, le gâteau), -isme (le tourisme), -ier (le cahier). Obično ženski rod: -tion i -sion (la question, la télévision), -té (la santé, la liberté), -ure (la voiture, la culture), -ette (la baguette), -ance i -ence (la chance, la France), -ie (la boulangerie). Svako pravilo ima nekoliko čestih iznimaka koje vrijedi naučiti: la plage, la page, l'image (ženski rod); l'eau, la peau (ženski rod); l'été, le côté (muški rod); le silence. Sam završni -e ne govori ništa: le livre, le musée, le lycée muškog su roda. Ne zaključuj o rodu po završnom samoglasniku kao u hrvatskom (-a često ženski, -o i -e često srednji rod).",
+					"Neke skupine imaju stalni rod. Dani, mjeseci, godišnja doba i jezici muškog su roda: le lundi, le printemps, le français. Većina zemalja koje završavaju na -e ženskog je roda (la France, la Chine), a ostale muškog (le Japon, le Canada), uz iznimke poput le Mexique.",
+					"Za osobe i mnoge životinje ženski oblik često nastaje dodavanjem -e muškom obliku: un ami, une amie (isti izgovor); un étudiant, une étudiante (t se čuje). Drugi uzorci: -eur → -euse (un vendeur, une vendeuse), -teur → -trice (un acteur, une actrice), -ien → -ienne (un musicien, une musicienne), -er → -ère (un boulanger, une boulangère). To podsjeća na hrvatske parove poput prodavač – prodavačica. Neke imenice mijenjaju samo član: un ou une élève, un ou une journaliste, un ou une enfant. A neki su parovi posve različite riječi: un homme, une femme; un garçon, une fille; le père, la mère."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "J'ai une question.",
+						"translation": "Imam pitanje.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "Le fromage est sur la table.",
+						"translation": "Sir je na stolu.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "La voiture de Marc est rouge.",
+						"translation": "Marcov auto je crven.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Le musée est fermé le lundi.",
+						"translation": "Muzej je ponedjeljkom zatvoren.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Une"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "C'est une belle plage.",
+						"translation": "To je lijepa plaža.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "Ma sœur est vendeuse dans une boulangerie.",
+						"translation": "Moja sestra radi kao prodavačica u pekarnici.",
+						"focus": "vendeuse",
+						"distractors": [
+							"vendeur",
+							"vendrice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Julie est actrice.",
+						"translation": "Julie je glumica.",
+						"focus": "actrice",
+						"distractors": [
+							"acteur",
+							"acteuse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "La télévision est dans le salon.",
+						"translation": "Televizor je u dnevnoj sobi.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"question",
+					"fromage",
+					"voiture",
+					"musée",
+					"plage",
+					"vendeur",
+					"acteur",
+					"télévision"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Određeni član: le, la, l', les",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Određeni član: le, la, l', les",
+				"summary": "Određeni član je le (muški rod), la (ženski rod), l' ispred samoglasnika ili nijemog h te les za svaku množinu. Hrvatski nema članova, a francuski ih koristi gotovo uz svaku imenicu: za stvari općenito, za ono što voliš i ne voliš, za jezike i zemlje: j'aime le café, le français, la France.",
+				"pattern": [
+					"le livre, la table, l'ami, l'école, l'hôtel; les livres, les tables",
+					"les amis /lez‿ami/: povezivanje (liaison) ispred samoglasnika",
+					"općenito značenje: J'aime le chocolat. Les chats sont curieux."
+				],
+				"body": [
+					"Određeni član ima tri oblika u jednini i jedan u množini. Le ide s imenicama muškog roda (le livre), la s imenicama ženskog roda (la table), a oba postaju l' ispred samoglasnika ili nijemog h: l'ami, l'amie, l'école, l'hôtel, l'heure. Les je množina svih njih: les livres, les tables, les écoles. Nekoliko riječi koje počinju s h sprječava izostavljanje samoglasnika (eliziju) i povezivanje; to je takozvani aspirirani h: le héros, le haricot, la honte, les héros /le eʁo/. Rječnici ih označavaju; na ovoj razini nema ih mnogo.",
+					"Budući da je množinski -s imenice nijem, član je često jedino što čuješ: le livre /lə livʁ/, les livres /le livʁ/. Le izgovaraj s kratkim, laganim /ə/, a les s jasnim /e/. Ispred samoglasnika les se povezuje: les‿enfants /lez‿ɑ̃fɑ̃/. S à i de, le i les se stapaju: au, aux, du, des (vidi lekciju o stapanju).",
+					"Za hrvatskog govornika najveća je zamka to što članove lako zaboravi, jer ih u hrvatskom nema. Francuski koristi le, la, les i tamo gdje bi se moglo očekivati da član nije potreban. Za stvari općenito: Le sucre est mauvais pour la santé. Les Français aiment le pain. Iza glagola koji izriču sviđanje i nesviđanje: J'aime le café, je déteste les épinards, nikad j'aime café. Za jezike i zemlje: Le français est beau. La Suisse est petite. Za dijelove tijela: Il a les yeux bleus (ima plave oči). Uz titulu: le docteur Martin. Uz dan u tjednu znači svaki: le lundi, ponedjeljkom. Imenica bez člana u francuskom je iznimka, a ne pravilo.",
+					"Uz parler i jezik član se obično izostavlja: je parle français. Ne brkaj opći le s partitivnim du (nešto, malo): j'aime le pain (kruh općenito), ali j'achète du pain (kupujem kruha). Hrvatski tu razliku često izriče padežom (kruh – kruha), a francuski članom."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "L'école est à côté de la gare.",
+						"translation": "Škola je pokraj kolodvora.",
+						"focus": "L'école",
+						"distractors": [
+							"La école",
+							"Le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Les enfants sont dans le jardin.",
+						"translation": "Djeca su u vrtu.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "J'aime beaucoup le chocolat.",
+						"translation": "Jako volim čokoladu.",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Le français n'est pas difficile.",
+						"translation": "Francuski nije težak.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "L'hôtel est près de la mer.",
+						"translation": "Hotel je blizu mora.",
+						"focus": "L'hôtel",
+						"distractors": [
+							"Le hôtel",
+							"La hôtel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Les Français mangent beaucoup de pain.",
+						"translation": "Francuzi jedu mnogo kruha.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "Mon frère a les yeux bleus.",
+						"translation": "Moj brat ima plave oči.",
+						"focus": "les",
+						"distractors": [
+							"le",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "La Suisse est un beau pays.",
+						"translation": "Švicarska je lijepa zemlja.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Neodređeni član: un, une, des",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Neodređeni član: un, une, des",
+				"summary": "Un (muški rod) i une (ženski rod) znače „neki, jedan“; des je njihova množina, za koju hrvatski nema riječ: j'ai des amis à Lyon (imam prijatelje u Lyonu). Des se ne smije izostaviti. Iza niječnice un, une i des postaju de: je n'ai pas de voiture.",
+				"pattern": [
+					"un livre, une table; des livres, des tables",
+					"un ami /œ̃n‿ami/, des amis /dez‿ami/",
+					"Il y a des pommes. Je n'ai pas de pommes."
+				],
+				"body": [
+					"Un ide s imenicama muškog roda, a une s imenicama ženskog roda: un livre, une table, un hôtel, une école. Un je ujedno i broj jedan: un café et deux croissants. Un se u rječniku bilježi kao /œ̃/, iako danas većina govornika u Francuskoj kaže /ɛ̃/; une je /yn/. Ispred samoglasnika dolazi povezivanje: un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/.",
+					"Des je množina od un i une i ne može se izostaviti. Hrvatski kaže samo „imam djecu“, a francuski J'ai des enfants. Il y a des pommes sur la table: na stolu ima jabuka. Des znači „neke, nekoliko“, ne određene; les znači „te“ ili „sve općenito“: J'achète des pommes (kupujem jabuke, neke), ali J'aime les pommes (volim jabuke općenito). Kad bi u hrvatskom stajala imenica u množini bez ičega, u francuskom gotovo uvijek treba des ili les.",
+					"Iza être zanimanje ili narodnost stoje bez člana (Elle est avocate), ali un ili une se vraćaju uz pridjev ili iza c'est: C'est une avocate. C'est un très bon médecin. U njegovanom pisanom francuskom des postaje de ispred pridjeva koji stoji ispred imenice: de bons amis; u govoru je des čest.",
+					"Iza niječnice un, une i des postaju de, odnosno d' ispred samoglasnika: J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. To donekle odgovara hrvatskom genitivu iza niječnice („nemam auta“, „nema djece“). Uz être član ostaje: C'est un problème → Ce n'est pas un problème (vidi lekciju o niječnici)."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Je voudrais un café, s'il vous plaît.",
+						"translation": "Htio bih kavu, molim.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Il y a une pharmacie dans la rue.",
+						"translation": "U ulici je ljekarna.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "J'ai des amis à Lyon.",
+						"translation": "Imam prijatelje u Lyonu.",
+						"focus": "des",
+						"distractors": [
+							"de",
+							"un"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Elle a un frère et une sœur.",
+						"translation": "Ona ima brata i sestru.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Nous achetons des pommes au marché.",
+						"translation": "Kupujemo jabuke na tržnici.",
+						"focus": "des",
+						"distractors": [
+							"une",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Je n'ai pas de voiture.",
+						"translation": "Nemam auto.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "C'est un hôtel très calme.",
+						"translation": "To je vrlo miran hotel.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Tu as un stylo ?",
+						"translation": "Imaš li kemijsku olovku?",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"un",
+					"une",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Množina imenica: -s, -x, -aux; množina koju čuješ",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Množina imenica: -s, -x, -aux i množina koju čuješ u članu",
+				"summary": "Većina imenica dobiva -s: un livre, des livres. Imenice na -eau i -eu dobivaju -x; većina imenica na -al prelazi u -aux. Imenice na -s, -x, -z ne mijenjaju se. Završetak je obično nijem, pa množinu čuješ u članu: le livre /lə livʁ/, les livres /le livʁ/.",
+				"pattern": [
+					"un livre, des livres; un gâteau, des gâteaux; un journal, des journaux",
+					"bez promjene: un bus, des bus; un prix, des prix; un nez, des nez",
+					"čuješ je u članu: le chat /lə ʃa/, les chats /le ʃa/"
+				],
+				"body": [
+					"Većina francuskih imenica tvori množinu dodavanjem -s: un livre, des livres; une table, des tables; un enfant, des enfants. Taj -s je nijem, pa livre i livres zvuče isto. U hrvatskom množinu čuješ u nastavku imenice (knjiga – knjige), a u francuskom je u govoru čuješ u članu (le ili la /lə, la/ prema les /le/, un ili une prema des), u povezivanju (les‿enfants /lez‿ɑ̃fɑ̃/) i ponekad u glagolu. Slušaj malu riječ ispred imenice.",
+					"Imenice na -eau i -eu dobivaju -x: un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux (ali un pneu, des pneus). Većina imenica na -ou dobiva -s (des trous), ali sedam čestih dobiva -x: bijou, caillou, chou, genou, hibou, joujou, pou. Većina imenica na -al prelazi u -aux, i to se ovaj put čuje: un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux. Nekoliko ih zadržava -als: des festivals, des bals, des carnavals. Neke imenice na -ail također dobivaju -aux: le travail, les travaux.",
+					"Imenice koje već završavaju na -s, -x ili -z ne mijenjaju se: un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez. Nekoliko je množina nepravilno: un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames. Prezimena ne dobivaju -s: les Martin.",
+					"Neke su imenice u francuskom u množini, a u hrvatskom u jednini: les cheveux (kosa). Les gens (ljudi) množina je kao i u hrvatskom, a les vacances (praznici, godišnji odmor) je, kao i hrvatski „praznici“, u množini. Gens traži glagol u množini: les gens sont sympas. Pazi na kosu: Mes cheveux sont longs, doslovno „moje su kose duge“."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "J'ai deux enfants.",
+						"translation": "Imam dvoje djece.",
+						"focus": "enfants",
+						"distractors": [
+							"enfant",
+							"enfantes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Les gâteaux sont délicieux.",
+						"translation": "Kolači su ukusni.",
+						"focus": "gâteaux",
+						"distractors": [
+							"gâteaus",
+							"gâteau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Il lit deux journaux par jour.",
+						"translation": "Čita dvoje novina dnevno.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Il y a beaucoup d'animaux à la ferme.",
+						"translation": "Na farmi ima mnogo životinja.",
+						"focus": "animaux",
+						"distractors": [
+							"animals",
+							"animal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Elle a les yeux verts.",
+						"translation": "Ona ima zelene oči.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"œil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Il y a trois bus par heure.",
+						"translation": "Ima tri autobusa na sat.",
+						"focus": "bus",
+						"distractors": [
+							"buss",
+							"buses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Les festivals d'été commencent en juin.",
+						"translation": "Ljetni festivali počinju u lipnju.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festival"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Mes cheveux sont longs.",
+						"translation": "Kosa mi je duga.",
+						"focus": "cheveux",
+						"distractors": [
+							"cheveus",
+							"cheveu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"gâteau",
+					"journal",
+					"animal",
+					"œil",
+					"bus",
+					"festival",
+					"cheveu"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Pridjevi: slaganje u rodu i broju",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Pridjevi: slaganje u rodu i broju (petit, petite, petits, petites)",
+				"summary": "Francuski pridjev slaže se sa svojom imenicom, kao i hrvatski: -e za ženski rod, -s za množinu: un livre vert, une robe verte, des livres verts, des robes vertes. Pridjevi koji već završavaju na -e ne dobivaju još jedan. Neki se mijenjaju više: heureux, heureuse; gentil, gentille; blanc, blanche.",
+				"pattern": [
+					"vert, verte, verts, vertes; jeune, jeune, jeunes, jeunes",
+					"-eux → -euse, -if → -ive, -el → -elle, -en → -enne, -on → -onne, -er → -ère",
+					"mješovita skupina dobiva muški rod množine: Paul et Marie sont contents."
+				],
+				"body": [
+					"Pridjev preuzima rod i broj svoje imenice, stajao uz nju ili iza être: un petit garçon, une petite fille; la maison est grande; elles sont fatiguées. Osnovno je pravilo -e za ženski rod i -s za množinu, -es za ženski rod množine. Hrvatskom govorniku slaganje je poznato, ali francuski ga uglavnom pokazuje u pismu, a manje u izgovoru. Nastavak -s je nijem, ali -e često mijenja ono što čuješ, jer se zbog njega izgovara suglasnik ispred njega: petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/. Iza samoglasnika ili izgovorenog suglasnika u izgovoru se ništa ne mijenja: vrai, vraie; noir, noire.",
+					"Pridjevi koji već završavaju na -e ne dobivaju još jedan: un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme. Pridjevi na -s ili -x ne dobivaju -s u muškom rodu množine: un homme heureux, des hommes heureux; des vins français. Druge pravilne promjene u ženskom rodu: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). Većina pridjeva na -al u muškom rodu množine prelazi u -aux: un problème national, des problèmes nationaux (ali nationales).",
+					"Neki su ženski oblici nepravilni i treba ih jednostavno naučiti: blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille (vidi lekciju o mjestu pridjeva). Nekoliko naziva boja koji potječu od imenica nikad se ne mijenja: des chaussures orange, des yeux marron.",
+					"Kad pridjev opisuje mješovitu skupinu, dobiva muški rod množine, čak i ako je samo jedan član muškog roda: Paul et Marie sont contents. To je isto kao u hrvatskom („Paul i Marie su zadovoljni“). Uz vous upućen jednoj osobi pridjev je u jednini i slaže se s tom osobom: Vous êtes prête, madame? Ovdje pazi, jer u hrvatskom uz „Vi“ obično dolazi množina („Jeste li spremni?“). Budući da se ženski nastavak često ne čuje, lako ga je zaboraviti u pisanju, osobito iza être."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Ma sœur est petite et blonde.",
+						"translation": "Moja sestra je niska i plava.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"petits"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Les chaussures sont vertes.",
+						"translation": "Cipele su zelene.",
+						"focus": "vertes",
+						"distractors": [
+							"verts",
+							"verte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "Elle est très heureuse aujourd'hui.",
+						"translation": "Danas je vrlo sretna.",
+						"focus": "heureuse",
+						"distractors": [
+							"heureux",
+							"heureuxe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "C'est une ville italienne.",
+						"translation": "To je talijanski grad.",
+						"focus": "italienne",
+						"distractors": [
+							"italien",
+							"italiene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Mes parents sont très gentils.",
+						"translation": "Moji roditelji su vrlo dragi.",
+						"focus": "gentils",
+						"distractors": [
+							"gentil",
+							"gentilles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Paul et Marie sont fatigués.",
+						"translation": "Paul i Marie su umorni.",
+						"focus": "fatigués",
+						"distractors": [
+							"fatiguées",
+							"fatigué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "J'aime les chemises blanches.",
+						"translation": "Volim bijele košulje.",
+						"focus": "blanches",
+						"distractors": [
+							"blancs",
+							"blanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Ma fille est encore jeune.",
+						"translation": "Moja kći je još mlada.",
+						"focus": "jeune",
+						"distractors": [
+							"jeunes",
+							"jeunee"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"vert",
+					"heureux",
+					"italien",
+					"gentil",
+					"fatigué",
+					"blanc",
+					"jeune"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Mjesto pridjeva: iza imenice, a kratki ispred (beau, petit, grand, bon...)",
+			"lesson": {
+				"id": "a1-adjective-position",
+				"level": "a1",
+				"title": "Mjesto pridjeva: iza imenice, a kratki ispred (beau, petit, grand, bon)",
+				"summary": "Većina francuskih pridjeva stoji iza imenice: une voiture rouge, un film intéressant. Mala skupina kratkih, čestih pridjeva stoji ispred: beau, joli, bon, mauvais, grand, petit, gros, jeune, vieux, nouveau. Ispred samoglasnika beau, nouveau i vieux postaju bel, nouvel, vieil: un bel appartement.",
+				"pattern": [
+					"iza: un livre intéressant, une robe noire, un restaurant italien",
+					"ispred: un petit chat, une belle maison, un bon repas, une jeune femme",
+					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
+				],
+				"body": [
+					"U francuskom pridjev obično stoji iza imenice: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Boje, oblici, narodnosti i participi prošli uvijek stoje iza, kao i većina dugih pridjeva. Hrvatski pridjev stavlja ispred imenice („crveni auto“), pa su učenici skloni reći une rouge voiture: to je pogrešno.",
+					"Mala skupina vrlo čestih pridjeva stoji ispred imenice. Lako ih je zapamtiti po skupinama ljepota, dob, dobrota i veličina: beau i joli; jeune, vieux i nouveau; bon i mauvais; grand, petit i gros. Dakle: une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement. Ispred samoglasnika povezuju se s imenicom: un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/. Imenica može imati po jedan pridjev sa svake strane: une belle voiture rouge, une jolie petite maison.",
+					"Beau, nouveau i vieux imaju drugi oblik muškog roda jednine, koji se koristi ispred samoglasnika ili nijemog h, kako bi se riječi glatko povezale: un bel appartement, un nouvel ami, un vieil homme. Bel, nouvel i vieil zvuče kao ženski oblici belle, nouvelle i vieille. Množina je pravilna: de beaux appartements, de nouveaux amis, de vieux amis. U njegovanom pisanom francuskom des postaje de ispred pridjeva koji stoji ispred imenice: de beaux jardins; u govoru ćeš čuti i des beaux jardins.",
+					"Nekoliko pridjeva mijenja značenje ovisno o mjestu. Un grand homme je velik čovjek (važan), un homme grand visok čovjek; mon ancien professeur je moj bivši profesor, une maison ancienne stara kuća; un pauvre homme je jadan čovjek kojeg žališ, un homme pauvre siromašan čovjek. Na ovoj razini drži se pravila, a ove parove nauči napamet."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-position-1",
+						"text": "J'habite dans un petit appartement.",
+						"translation": "Živim u malom stanu.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-2",
+						"text": "Elle porte une robe noire.",
+						"translation": "Nosi crnu haljinu.",
+						"focus": "noire",
+						"distractors": [
+							"noir",
+							"noires"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-3",
+						"text": "Paris est une belle ville.",
+						"translation": "Pariz je lijep grad.",
+						"focus": "belle",
+						"distractors": [
+							"beau",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-4",
+						"text": "Il a un bel appartement.",
+						"translation": "Ima lijep stan.",
+						"focus": "bel",
+						"distractors": [
+							"beau",
+							"belle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-5",
+						"text": "C'est un vieil ami.",
+						"translation": "On je stari prijatelj.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-6",
+						"text": "J'ai un nouveau vélo.",
+						"translation": "Imam novi bicikl.",
+						"focus": "nouveau",
+						"distractors": [
+							"nouvel",
+							"nouvelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-7",
+						"text": "On regarde un film intéressant.",
+						"translation": "Gledamo zanimljiv film.",
+						"focus": "intéressant",
+						"distractors": [
+							"intéressante",
+							"intéressants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-8",
+						"text": "Ils ont une jolie maison blanche.",
+						"translation": "Imaju lijepu bijelu kuću.",
+						"focus": "jolie",
+						"distractors": [
+							"joli",
+							"jolis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beau",
+					"joli",
+					"bon",
+					"mauvais",
+					"grand",
+					"petit",
+					"jeune",
+					"vieux",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Avoir: imati, dob, glad, hladnoća (avoir faim, avoir 20 ans)",
+			"lesson": {
+				"id": "a1-avoir",
+				"level": "a1",
+				"title": "Avoir: imati, dob, glad, žeđ, vrućina i hladnoća",
+				"summary": "Avoir (imati) je nepravilan glagol: j'ai, tu as, il a, nous avons, vous avez, ils ont. Osim posjedovanja izriče dob (j'ai vingt ans) i mnoga stanja koja hrvatski izriče s biti ili bezličnim izrazom: avoir faim, soif, chaud, froid, peur, raison, sommeil.",
+				"pattern": [
+					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
+					"J'ai vingt ans. (imam dvadeset godina)",
+					"avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, mal à"
+				],
+				"body": [
+					"Avoir je nepravilan: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as i il a oba zvuče /a/. Nous avons i vous avez imaju povezivanje: /nuz‿avɔ̃/, /vuz‿ave/. Najvažniji par koji treba čuti je ils ont /ilz‿ɔ̃/ (oni imaju) prema ils sont /il sɔ̃/ (oni su, od être): cijela je razlika u glasu z iz povezivanja. Ne brkaj il a (on ima) s il y a (ima, postoji).",
+					"Avoir znači imati: J'ai deux frères. Tu as un stylo? Elle a une grande maison. U niječnici un, une i des postaju de: Je n'ai pas de voiture. Avoir izriče dob, uvijek s ans: Quel âge as-tu? J'ai trente ans. Ovdje hrvatski pomaže, jer i mi kažemo „imam trideset godina“; samo ans ne smiješ izostaviti, kao što se u hrvatskom ponekad kaže samo „imam trideset“.",
+					"Mnoga tjelesna i duševna stanja izriču se s avoir + imenica bez člana: avoir faim (biti gladan), avoir soif (biti žedan), avoir chaud (vruće mi je), avoir froid (hladno mi je), avoir peur (bojati se), avoir sommeil (biti pospan), avoir raison (biti u pravu), avoir tort (ne biti u pravu), avoir besoin de (trebati), avoir mal à (boljeti): J'ai mal à la tête (boli me glava). Hrvatski to kaže pridjevom („gladan sam“) ili bezličnim izrazom („hladno mi je“), pa pazi da ne kažeš je suis faim. Iako su faim i soif imenice, „vrlo“ je très: j'ai très faim, a ne beaucoup.",
+					"Avoir chaud i avoir froid govore o tome kako se osoba osjeća. Za vrijeme (vremenske prilike) koristi faire (il fait froid); za stvar koristi être (la soupe est froide). Avoir je i pomoćni glagol većine glagola u passé composé: j'ai mangé (vidi tu lekciju)."
+				],
+				"examples": [
+					{
+						"id": "a1-avoir-1",
+						"text": "Nous avons une maison à la campagne.",
+						"translation": "Imamo kuću na selu.",
+						"focus": "avons",
+						"distractors": [
+							"avez",
+							"sommes",
+							"ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-2",
+						"text": "J'ai trente ans.",
+						"translation": "Imam trideset godina.",
+						"focus": "J'ai",
+						"distractors": [
+							"Je suis",
+							"Je as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-3",
+						"text": "Tu as faim ?",
+						"translation": "Jesi li gladan?",
+						"focus": "as",
+						"distractors": [
+							"es",
+							"a",
+							"ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-4",
+						"text": "Les enfants ont froid.",
+						"translation": "Djeci je hladno.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-5",
+						"text": "Vous avez raison.",
+						"translation": "U pravu ste.",
+						"focus": "avez",
+						"distractors": [
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-6",
+						"text": "Elle a très soif.",
+						"translation": "Jako je žedna.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-7",
+						"text": "On a sommeil.",
+						"translation": "Pospani smo.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"ont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-8",
+						"text": "Tu as mal à la tête ?",
+						"translation": "Boli li te glava?",
+						"focus": "mal",
+						"distractors": [
+							"faim",
+							"soif"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"faim",
+					"soif",
+					"froid",
+					"chaud",
+					"peur",
+					"raison",
+					"sommeil",
+					"besoin",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Prezent glagola na -er (parler); pravopisne promjene (manger, commencer)",
+			"lesson": {
+				"id": "a1-present-er",
+				"level": "a1",
+				"title": "Prezent glagola na -er (parler) i pravopisne promjene (manger, commencer, acheter)",
+				"summary": "Većina francuskih glagola završava na -er i mijenja se kao parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Četiri oblika zvuče isto. Prezent izriče i uobičajenu i trenutnu radnju, kao hrvatski. Neki glagoli mijenjaju pravopis: nous mangeons, nous commençons, j'achète.",
+				"pattern": [
+					"je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+					"parle, parles, parlent: sve /paʁl/",
+					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
+				],
+				"body": [
+					"Devet od deset francuskih glagola završava na -er, i gotovo su svi pravilni; aller je jedina prava iznimka. Makni -er i dodaj -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Nastavak -ent u ils parlent je nijem, pa parle, parles i parlent svi zvuče /paʁl/: samo oblici za nous i vous imaju nastavak koji se čuje. Zato je zamjenica obvezna, dok je u hrvatskom nastavak dovoljan. Je postaje j' ispred samoglasnika ili nijemog h: j'aime, j'habite. Ispred samoglasnika dolazi povezivanje: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
+					"Francuski, kao i hrvatski, ima jedan prezent za trajnu i za uobičajenu radnju: je travaille znači i „radim (općenito)“ i „radim (upravo sada)“; tu regardes la télé? je „gledaš li televiziju (obično)?“ ili „gledaš li sada televiziju?“. Ovdje se možeš osloniti na hrvatski. Ako znaš engleski, nemoj oponašati njegov trajni oblik s être: je suis travaille je pogrešno.",
+					"Neki glagoli mijenjaju pravopis kako bi zadržali izgovor osnove. Glagoli na -ger zadržavaju e ispred -ons, da g ostane mekan: nous mangeons, nous voyageons. Glagoli na -cer pišu ç ispred -ons: nous commençons. Glagoli s e ili é u zadnjem slogu osnove mijenjaju ga u è kad je nastavak nijem: acheter → j'achète, ils achètent, ali nous achetons; préférer → je préfère, ali vous préférez. Appeler i jeter umjesto toga udvostručuju suglasnik: j'appelle, je jette, ali nous appelons.",
+					"Glagoli na -yer mijenjaju y u i ispred nijemog nastavka: payer → je paie, envoyer → j'envoie, nettoyer → je nettoie, ali nous payons. Za payer je ispravno i je paye."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-1",
+						"text": "Je parle anglais et un peu français.",
+						"translation": "Govorim engleski i malo francuski.",
+						"focus": "parle",
+						"distractors": [
+							"parles",
+							"parlons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-2",
+						"text": "Vous habitez à Lille ?",
+						"translation": "Živite li u Lilleu?",
+						"focus": "habitez",
+						"distractors": [
+							"habitons",
+							"habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-3",
+						"text": "Nous mangeons à midi.",
+						"translation": "Jedemo u podne.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-4",
+						"text": "Mes amis travaillent dans un hôpital.",
+						"translation": "Moji prijatelji rade u bolnici.",
+						"focus": "travaillent",
+						"distractors": [
+							"travaille",
+							"travaillons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-5",
+						"text": "Tu regardes la télé ?",
+						"translation": "Gledaš li televiziju?",
+						"focus": "regardes",
+						"distractors": [
+							"regarde",
+							"regardez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-6",
+						"text": "Nous commençons à neuf heures.",
+						"translation": "Počinjemo u devet sati.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commencez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-7",
+						"text": "J'achète du pain tous les matins.",
+						"translation": "Svako jutro kupujem kruh.",
+						"focus": "achète",
+						"distractors": [
+							"achete",
+							"achètons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-8",
+						"text": "Elle aime beaucoup danser.",
+						"translation": "Jako voli plesati.",
+						"focus": "aime",
+						"distractors": [
+							"aimes",
+							"aiment"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"habiter",
+					"manger",
+					"travailler",
+					"regarder",
+					"commencer",
+					"acheter",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Niječnica: ne... pas; pas de iza niječnice",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Niječnica: ne... pas i pas de umjesto un, une, des",
+				"summary": "Francuska niječnica ima dva dijela oko glagola: ne ispred njega, pas iza njega: je ne parle pas. Ne postaje n' ispred samoglasnika. Iza niječnice un, une, des te du, de la postaju de (d'): je n'ai pas de voiture. U svakodnevnom govoru ne se često izostavlja: je sais pas.",
+				"pattern": [
+					"Je ne travaille pas. Il n'aime pas le café.",
+					"J'ai une voiture. → Je n'ai pas de voiture.",
+					"ali uz être: C'est un problème. → Ce n'est pas un problème."
+				],
+				"body": [
+					"Niječna rečenica stavlja ne ispred konjugiranog glagola, a pas iza njega: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Ne postaje n' ispred samoglasnika ili nijemog h: Il n'habite pas ici. Elle n'aime pas le froid. Kad iza glagola dolazi infinitiv, ne i pas obuhvaćaju konjugirani glagol: Je ne vais pas sortir. U c'est, ne... pas obuhvaća est: ce n'est pas. Hrvatski ima samo jedan „ne“ ispred glagola, a francuski traži obje riječi; pas ne smiješ zaboraviti.",
+					"Iza niječnice un, une, des i partitivni du, de la, de l' postaju de, odnosno d' ispred samoglasnika, kad je značenje „nikakav, nimalo“: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. To podsjeća na hrvatski genitiv iza niječnice: „nema mlijeka“, „nemamo djece“. Određeni član se ne mijenja: Je n'aime pas le poisson (riba općenito). Iza être un i une također ostaju, jer se ne niječe postojanje: Ce n'est pas un problème.",
+					"U svakodnevnom govoru ljudi svih dobi i slojeva izostavljaju ne: Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. Čut ćeš to stalno i možeš to koristiti u opuštenom razgovoru, ali u pisanju i njegovanom govoru piši i izgovaraj ne. Pas može stajati i sam: pas moi (ne ja), pas encore (još ne), pas du tout (nimalo), pas de problème (nema problema).",
+					"Kad potvrđuješ niječno pitanje, francuski koristi si, a ne oui: Tu ne viens pas? Si, je viens. To odgovara hrvatskom „Ne dolaziš? – Dolazim!“ ili „Ma da, dolazim“. Ostale niječnice, poput ne... jamais, ne... rien i ne... plus, slijede isti obrazac (vidi lekciju za A2). Pazi: hrvatski kaže „nikad ne radim“, „ništa ne vidim“ s dvostrukom niječnicom, a francuski tada ne dodaje pas: je ne travaille jamais."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Je ne parle pas allemand.",
+						"translation": "Ne govorim njemački.",
+						"focus": "pas",
+						"distractors": [
+							"non",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Il n'habite pas à Paris.",
+						"translation": "Ne živi u Parizu.",
+						"focus": "n'habite",
+						"distractors": [
+							"ne habite",
+							"n'habites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Nous n'avons pas d'enfants.",
+						"translation": "Nemamo djece.",
+						"focus": "d'enfants",
+						"distractors": [
+							"des enfants",
+							"un enfants"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Il n'y a pas de lait dans le frigo.",
+						"translation": "U hladnjaku nema mlijeka.",
+						"focus": "de",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Ce n'est pas un problème.",
+						"translation": "To nije problem.",
+						"focus": "un",
+						"distractors": [
+							"de",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Je n'aime pas le poisson.",
+						"translation": "Ne volim ribu.",
+						"focus": "le",
+						"distractors": [
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Tu ne travailles pas demain ?",
+						"translation": "Zar sutra ne radiš?",
+						"focus": "ne",
+						"distractors": [
+							"n'",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Elle ne mange pas d'œufs.",
+						"translation": "Ona ne jede jaja.",
+						"focus": "d'œufs",
+						"distractors": [
+							"des œufs",
+							"de œufs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Pitanja: intonacija, est-ce que, inverzija",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Pitanja s odgovorom da ili ne: intonacija, est-ce que, inverzija",
+				"summary": "Francuski postavlja pitanje na tri načina: rastućom intonacijom (Tu viens ?), s est-ce que na početku (Est-ce que tu viens ?) ili zamjenom mjesta zamjenice i glagola (Viens-tu ?). Prvi je način svakodnevni govor, drugi neutralan, treći formalan. Potvrdan odgovor na niječno pitanje je si.",
+				"pattern": [
+					"Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?",
+					"est-ce qu' ispred samoglasnika; inverzija s -t-: a-t-il, parle-t-elle",
+					"Tu ne viens pas ? — Si ! (da, na niječno pitanje)"
+				],
+				"body": [
+					"Najjednostavnije pitanje zadržava red riječi izjavne rečenice, a glas se na kraju diže: Tu parles anglais? Vous avez une chambre? I u hrvatskom možemo pitati samo intonacijom („Govoriš engleski?“). To je uobičajeno pitanje u razgovoru, u porukama i u neformalnim e-porukama. U pisanju francuski stavlja razmak ispred upitnika.",
+					"Est-ce que (doslovno „je li to da“, izgovara se /ɛskə/) stavlja se ispred izjavne rečenice, a sve ostalo ostaje isto: Est-ce que tu parles anglais? Ispred samoglasnika postaje est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? Ima sličnu ulogu kao hrvatska upitna čestica „li“: samo pokazuje da je rečenica pitanje. Odgovara svakoj situaciji, od tržnice do ureda, i najsigurniji je izbor za učenika.",
+					"Inverzija stavlja zamjenicu u službi subjekta iza glagola i spaja ih spojnicom: Parlez-vous français? Avez-vous une chambre? Podsjeća na hrvatski red riječi s „li“ („Govorite li francuski?“). Kad glagol završava samoglasnikom, a zamjenica je il, elle ili on, zbog izgovora se umeće -t-: Parle-t-il anglais? A-t-elle des enfants? Kad je subjekt imenica, imenica ostaje sprijeda, a iza glagola dodaje se zamjenica: Marie est-elle à la maison? Je se rijetko invertira. Inverzija je formalna i pisana, ali živi u ustaljenim svakodnevnim izrazima: Comment allez-vous? Quelle heure est-il?",
+					"Odgovori su oui i non, ali kad se želiš složiti sa suprotnim od niječnog pitanja, kažeš si: Tu n'as pas faim? Si, un peu (Jesam, malo). Hrvatski u tom slučaju kaže „jesam“ ili „ma da“, a francuski si. Za provjeru na kraj dodaj n'est-ce pas? (Tu aimes le jazz, n'est-ce pas?), kao hrvatsko „zar ne?“; u govoru ljudi češće kažu non? ili hein?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Est-ce que tu parles anglais ?",
+						"translation": "Govoriš li engleski?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Qu'est-ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Est-ce qu'il pleut ?",
+						"translation": "Pada li kiša?",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Parlez-vous français ?",
+						"translation": "Govorite li francuski?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez-tu",
+							"Vous-parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Parle-t-elle italien ?",
+						"translation": "Govori li ona talijanski?",
+						"focus": "Parle-t-elle",
+						"distractors": [
+							"Parle-elle",
+							"Parlet-elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "— Tu n'as pas faim ? — Si, un peu.",
+						"translation": "– Nisi gladan? – Jesam, malo.",
+						"focus": "Si",
+						"distractors": [
+							"Oui",
+							"Ouais"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Marie est-elle à la maison ?",
+						"translation": "Je li Marie kod kuće?",
+						"focus": "est-elle",
+						"distractors": [
+							"est-il",
+							"est-Marie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Avez-vous une chambre pour ce soir ?",
+						"translation": "Imate li sobu za večeras?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Avons-vous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Tu aimes le jazz, n'est-ce pas ?",
+						"translation": "Voliš jazz, zar ne?",
+						"focus": "n'est-ce pas",
+						"distractors": [
+							"est-ce pas",
+							"n'est pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"est-ce que",
+					"si",
+					"oui",
+					"non"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Upitne riječi: qui, que/quoi, où, quand, comment, combien, pourquoi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Upitne riječi: qui, que / quoi, où, quand, comment, combien, pourquoi",
+				"summary": "Upitna riječ otvara pitanje s est-ce que ili inverzijom (Où est-ce que tu habites ? Où habites-tu ?), a u govoru ga često zatvara (Tu habites où ?). „Što“ je na početku qu'est-ce que, a na kraju quoi: Tu fais quoi ? Na pourquoi se odgovara s parce que.",
+				"pattern": [
+					"qui (tko), que / quoi (što), où (gdje, kamo), quand (kada), comment (kako), combien (koliko), pourquoi (zašto)",
+					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
+					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
+				],
+				"body": [
+					"Upitne riječi su qui (tko), que i quoi (što), où (gdje, kamo), quand (kada), comment (kako), combien (koliko) i pourquoi (zašto). Combien ispred imenice dobiva de: Combien de frères avez-vous? Combien ça coûte? Na pourquoi se odgovara s parce que (zato što): Pourquoi tu ris? Parce que c'est drôle. Où ima znak gravis; bez njega ou znači „ili“. Où znači i „gdje“ i „kamo“, jer francuski tu razliku ne pravi. Comment? samo za sebe traži od nekoga da ponovi; Pardon? je pristojnije.",
+					"Upitna riječ može se upotrijebiti na tri načina, kao i kod pitanja s odgovorom da ili ne. Neutralno: upitna riječ + est-ce que + uobičajeni red riječi: Où est-ce que tu habites? Quand est-ce que le train arrive? Formalno: upitna riječ + inverzija: Où habites-tu? Quand arrive le train? Svakodnevni govor: uobičajeni red riječi s upitnom riječi na kraju, Tu habites où? Tu pars quand?, ili na početku bez est-ce que, Où tu habites? Kad iza slijedi samo imenica u službi subjekta, jednostavna je inverzija uobičajena u svakom stilu: Où est la gare? Comment va ta mère?",
+					"„Što“ ima više oblika. Na početku je qu'est-ce que (Qu'est-ce que tu fais?) ili, uz inverziju, que (Que fais-tu?). Na kraju pitanja i iza prijedloga postaje quoi: Tu fais quoi? De quoi tu parles? Quoi? samo za sebe zvuči grubo, kao naše „Što?“ bez ičega. „Tko“ je posvuda qui: Qui est-ce? Qui parle? Tu cherches qui? Za „koji“ ili „kakav“ + imenica francuski koristi quel: Quelle heure est-il? (vidi lekciju za A2 o quel).",
+					"Za razliku od hrvatskog, francuski upitne riječi ne sklanja: qui je „tko“, ali i „koga“, a ispred njega po potrebi dolazi prijedlog (à qui, avec qui). Tu cherches qui? znači „Koga tražiš?“."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Où est-ce que tu habites ?",
+						"translation": "Gdje živiš?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Qu'est-ce que tu fais ce week-end ?",
+						"translation": "Što radiš ovaj vikend?",
+						"focus": "Qu'est-ce que",
+						"distractors": [
+							"Quoi est-ce que",
+							"Que est-ce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Tu fais quoi ce soir ?",
+						"translation": "Što radiš večeras?",
+						"focus": "quoi",
+						"distractors": [
+							"que",
+							"qu'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Quand est-ce que le train arrive ?",
+						"translation": "Kada stiže vlak?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Comment allez-vous ?",
+						"translation": "Kako ste?",
+						"focus": "Comment",
+						"distractors": [
+							"Que",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Combien de frères avez-vous ?",
+						"translation": "Koliko braće imate?",
+						"focus": "Combien de",
+						"distractors": [
+							"Combien",
+							"Combien des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Pourquoi est-ce que vous étudiez le français ?",
+						"translation": "Zašto učite francuski?",
+						"focus": "Pourquoi",
+						"distractors": [
+							"Parce que",
+							"Quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Tko je to? To je moj susjed.",
+						"focus": "Qui",
+						"distractors": [
+							"Que",
+							"Quoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que",
+					"quoi",
+					"où",
+					"quand",
+					"comment",
+					"combien",
+					"pourquoi",
+					"parce que"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Brojevi 0–100 (soixante-dix, quatre-vingts) i dalje",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Brojevi 0–100 (soixante-dix, quatre-vingts) i dalje",
+				"summary": "Francuski broji u deseticama do 69, a onda u dvadeseticama: 70 je soixante-dix (šezdeset i deset), 80 quatre-vingts (četiri dvadesetice), 90 quatre-vingt-dix. 21, 31... 71 dobivaju et: vingt et un. Belgijski i švicarski francuski kažu septante i nonante; u Francuskoj se ti oblici ne koriste.",
+				"pattern": [
+					"17 dix-sept, 21 vingt et un, 22 vingt-deux, 31 trente et un",
+					"70 soixante-dix, 71 soixante et onze, 80 quatre-vingts, 81 quatre-vingt-un, 90 quatre-vingt-dix",
+					"100 cent, 200 deux cents, 250 deux cent cinquante, 1000 mille, 3000 trois mille"
+				],
+				"body": [
+					"Od 0 do 16 svaki broj ima svoje ime: zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize. Zatim dix-sept, dix-huit, dix-neuf, vingt. Pazi na završne suglasnike: six i dix su sami /sis/ i /dis/, ispred suglasnika /si/ i /di/ (six livres), a ispred samoglasnika /siz/, /diz/ (six‿amis); huit je /ɥit/, ali ispred suglasnika /ɥi/ (huit jours); vingt je sam /vɛ̃/, a u vingt-deux /vɛ̃t/; neuf ans je /nœv‿ɑ̃/.",
+					"Desetice su vingt, trente, quarante, cinquante, soixante. U svakoj desetici 1 se dodaje s et, a ostali brojevi sa spojnicom: vingt et un, vingt-deux, trente et un, trente-cinq. Od 70 francuski broji u dvadeseticama, što je hrvatskom govorniku sasvim strano: soixante-dix (70, „šezdeset i deset“), soixante et onze (71), soixante-douze (72) do soixante-dix-neuf; quatre-vingts (80, „četiri dvadesetice“, sa s), quatre-vingt-un (81, bez s i bez et), quatre-vingt-dix (90), quatre-vingt-onze (91) do quatre-vingt-dix-neuf. Belgija i Švicarska kažu septante (70) i nonante (90), a dijelovi Švicarske huitante (80); u Francuskoj su to regionalni oblici i trebaš reći soixante-dix. Od pravopisne reforme 1990. svi se složeni brojevi smiju pisati i sa spojnicama (vingt-et-un).",
+					"Cent je 100 i dobiva s samo kad je pomnožen i kad je na kraju broja: deux cents, ali deux cent trois. Mille (1000) nikad ne dobiva s: deux mille, trois mille. Un million i un milliard su imenice i ispred imenice dobivaju de: un million d'habitants. Godine se čitaju kao obični brojevi: deux mille vingt-cinq. Un se slaže s imenicom ženskog roda: vingt et une personnes. Za razliku od hrvatskog, imenica iza broja ne mijenja padež, samo stoji u množini: deux livres, cinq livres (dvije knjige, pet knjiga).",
+					"U pisanju francuski, kao i hrvatski, koristi zarez za decimale, a razmak između tisuća: 2,5 (deux virgule cinq), 10 000. Telefonski brojevi čitaju se u parovima: 06 12 34 56 78 je zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mon grand-père a quatre-vingts ans.",
+						"translation": "Moj djed ima osamdeset godina.",
+						"focus": "quatre-vingts",
+						"distractors": [
+							"quatre-vingt",
+							"quatre-vingtes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "J'ai vingt et un ans.",
+						"translation": "Imam dvadeset i jednu godinu.",
+						"focus": "vingt et un",
+						"distractors": [
+							"vingt-un",
+							"vingt et une"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
+						"translation": "To je sedamdeset eura, molim.",
+						"focus": "soixante-dix",
+						"distractors": [
+							"sept-dix",
+							"soixante-et-dix"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Il y a trente et une personnes dans la salle.",
+						"translation": "U dvorani je trideset i jedna osoba.",
+						"focus": "trente et une",
+						"distractors": [
+							"trente et un",
+							"trente-une"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Elle habite au numéro soixante-quinze.",
+						"translation": "Ona stanuje na broju sedamdeset pet.",
+						"focus": "soixante-quinze",
+						"distractors": [
+							"sept-cinq",
+							"soixante-et-quinze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "La maison a deux cents ans.",
+						"translation": "Kuća je stara dvjesto godina.",
+						"focus": "deux cents",
+						"distractors": [
+							"deux cent",
+							"deux centes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Paris est à quatre cent cinquante kilomètres.",
+						"translation": "Pariz je udaljen četiristo pedeset kilometara.",
+						"focus": "cent",
+						"distractors": [
+							"cents",
+							"centes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Il y a trois mille habitants dans le village.",
+						"translation": "U selu živi tri tisuće stanovnika.",
+						"focus": "mille",
+						"distractors": [
+							"milles",
+							"millier"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vingt",
+					"trente",
+					"soixante",
+					"soixante-dix",
+					"quatre-vingts",
+					"cent",
+					"mille"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Il y a",
+			"lesson": {
+				"id": "a1-il-y-a",
+				"level": "a1",
+				"title": "Il y a: ima, postoji",
+				"summary": "Il y a odgovara hrvatskom bezličnom „ima“ (postoji) i nikad se ne mijenja za množinu: il y a un problème, il y a deux problèmes. Niječni oblik je il n'y a pas de, pitanje est-ce qu'il y a ili y a-t-il. S vremenskim razdobljem il y a znači „prije“: il y a deux ans.",
+				"pattern": [
+					"Il y a une banque. Il y a des banques.",
+					"Il n'y a pas de banque. Est-ce qu'il y a une banque ? Y a-t-il une banque ?",
+					"il y a deux ans (prije dvije godine)"
+				],
+				"body": [
+					"Il y a je ustaljeni izraz: il je prazan subjekt, y znači „ondje, tamo“, a a dolazi od avoir. Nikad se ne mijenja po broju: Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. Hrvatskom govorniku to je blisko, jer i mi kažemo „ima jedan problem“, „ima dva problema“ bez promjene glagola. Imenica iza il y a ne mijenja padež, ali dobiva član (un, une, des). U brzom govoru il y a se često skraćuje na /ja/ (y a pas de problème); piši il y a.",
+					"U niječnici ne... pas obuhvaća y a, a un, une, des ili du postaju de: Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. Kao u hrvatskom „nema autobusa“, „nema vode“. Pitanje može biti Il y a un parking? (govor), Est-ce qu'il y a un parking? (neutralno) ili Y a-t-il un parking? (formalno, s -t-). Qu'est-ce qu'il y a? znači „što se ondje nalazi?“, ali i „što je bilo?“, „što nije u redu?“. Combien de... est-ce qu'il y a? pita koliko čega ima.",
+					"Il y a uvodi nešto novo u razgovor. Kad je stvar već poznata, koristi être s njom kao subjektom: Il y a un chat dans le jardin, ali Le chat est dans le jardin. To odgovara hrvatskom „U vrtu je (jedna) mačka“ prema „Mačka je u vrtu“; budući da hrvatski nema članova, ovdje pomaže red riječi. Il y a nije voilà, koji pokazuje na nešto što vidiš: Voilà le bus! (Evo autobusa!)",
+					"Uz vremensko razdoblje il y a znači „prije“: il y a dix minutes, il y a deux ans. Obično dolazi s prošlim vremenom: Le film a commencé il y a dix minutes. Il y a stoji ispred razdoblja, kao hrvatsko „prije“. Ne brkaj ga s depuis (od, već), koji se uči na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-il-y-a-1",
+						"text": "Il y a une boulangerie au coin de la rue.",
+						"translation": "Na uglu ulice je pekarnica.",
+						"focus": "y",
+						"distractors": [
+							"là",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-2",
+						"text": "Il y a trois chambres dans l'appartement.",
+						"translation": "U stanu su tri spavaće sobe.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Il y sont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-3",
+						"text": "Il n'y a pas de bus le dimanche.",
+						"translation": "Nedjeljom nema autobusa.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-4",
+						"text": "Est-ce qu'il y a une pharmacie près d'ici ?",
+						"translation": "Ima li ovdje blizu ljekarna?",
+						"focus": "il y a",
+						"distractors": [
+							"il y est",
+							"il y ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-5",
+						"text": "Y a-t-il un restaurant dans l'hôtel ?",
+						"translation": "Ima li u hotelu restoran?",
+						"focus": "Y a-t-il",
+						"distractors": [
+							"Y a-il",
+							"Il y a-t"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-6",
+						"text": "Le chat est dans le jardin.",
+						"translation": "Mačka je u vrtu.",
+						"focus": "est",
+						"distractors": [
+							"il y a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-7",
+						"text": "Le film a commencé il y a dix minutes.",
+						"translation": "Film je počeo prije deset minuta.",
+						"focus": "il y a",
+						"distractors": [
+							"pendant",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-8",
+						"text": "Il y a beaucoup de monde aujourd'hui.",
+						"translation": "Danas ima puno ljudi.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Y est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"il y a",
+					"y"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Aller: kretanje i aller + infinitiv za blisku budućnost",
+			"lesson": {
+				"id": "a1-aller-futur-proche",
+				"level": "a1",
+				"title": "Aller: kretanje i aller + infinitiv za blisku budućnost",
+				"summary": "Aller (ići) je nepravilan glagol: je vais, tu vas, il va, nous allons, vous allez, ils vont. Na neko mjesto ideš s à (je vais à Paris, au cinéma), a nekome s chez. Aller + infinitiv je svakodnevni oblik budućnosti: je vais travailler, radit ću, idem raditi. Koristi se i u Ça va?",
+				"pattern": [
+					"je vais, tu vas, il / elle / on va, nous allons, vous allez, ils / elles vont",
+					"Je vais à Rome / au marché / à la plage / chez Paul.",
+					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
+				],
+				"body": [
+					"Aller je jedini zaista nepravilan glagol na -er, i to vrlo čest: je vais, tu vas, il va, nous allons, vous allez, ils vont. Nous allons i vous allez imaju povezivanje: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont nikad nije ils allent. To je i glagol pozdrava: Comment allez-vous? Ça va? Ça va bien, merci.",
+					"Aller traži odredište: francuski ne kaže samo je vais, iako hrvatski kaže „idem“. Uz mjesto ide à (je vais à Paris, à la plage, à l'école), a à + le postaje au (au cinéma, au marché); uz osobu, njezin dom, trgovinu ili ordinaciju ide chez (je vais chez Julie, chez le médecin), kao hrvatsko „kod“ ili „k“. Zemlje ženskog roda dobivaju en: je vais en France (vidi lekcije o stapanju i o mjestima). Kad je mjesto upravo spomenuto, zamjenjuje ga y: On y va? (Idemo?) Allons-y! Prijevozna sredstva: à pied, à vélo, en voiture, en train.",
+					"Aller u prezentu + infinitiv izriče blisku budućnost; to je svakodnevni način da kažeš što će se dogoditi: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! U govoru se koristi mnogo češće od futur simple, otprilike kao što ti u hrvatskom kažeš „sad ću gledati film“. U niječnici ne... pas obuhvaća aller, a ne infinitiv: Je ne vais pas sortir. Je vais aller (ići ću) potpuno je ispravan francuski.",
+					"Infinitiv iza aller završava na -er, -ir, -oir ili -re (pleuvoir, faire); ne piši konjugirani oblik: je vais regarder, a ne je vais regarde. Pazi i pri pisanju: regarder i regardez zvuče isto, ali iza aller dolazi samo infinitiv."
+				],
+				"examples": [
+					{
+						"id": "a1-aller-futur-proche-1",
+						"text": "Je vais à la piscine le samedi.",
+						"translation": "Subotom idem na bazen.",
+						"focus": "vais",
+						"distractors": [
+							"vas",
+							"va",
+							"allons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-2",
+						"text": "Nous allons au cinéma ce soir.",
+						"translation": "Večeras idemo u kino.",
+						"focus": "allons",
+						"distractors": [
+							"allez",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-3",
+						"text": "Mes parents vont en Espagne cet été.",
+						"translation": "Moji roditelji ovog ljeta idu u Španjolsku.",
+						"focus": "vont",
+						"distractors": [
+							"vas",
+							"allent"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-4",
+						"text": "Tu vas chez Julie ?",
+						"translation": "Ideš li k Julie?",
+						"focus": "chez",
+						"distractors": [
+							"à",
+							"au"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-5",
+						"text": "Ce soir, je vais regarder un film.",
+						"translation": "Večeras ću gledati film.",
+						"focus": "regarder",
+						"distractors": [
+							"regarde",
+							"regardé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-6",
+						"text": "Attention, tu vas tomber !",
+						"translation": "Pazi, past ćeš!",
+						"focus": "vas",
+						"distractors": [
+							"va",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-7",
+						"text": "Il ne va pas pleuvoir demain.",
+						"translation": "Sutra neće padati kiša.",
+						"focus": "va",
+						"distractors": [
+							"vais",
+							"est"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-8",
+						"text": "— Comment allez-vous ? — Très bien, merci.",
+						"translation": "– Kako ste? – Vrlo dobro, hvala.",
+						"focus": "allez-vous",
+						"distractors": [
+							"allons-vous",
+							"vas-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"chez"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Faire: raditi, vrijeme, aktivnosti (faire du sport, il fait beau)",
+			"lesson": {
+				"id": "a1-faire",
+				"level": "a1",
+				"title": "Faire: raditi, praviti, vrijeme i aktivnosti (faire du sport, il fait beau)",
+				"summary": "Faire (raditi, činiti, praviti) je nepravilan glagol: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Nalazi se u mnogim svakodnevnim izrazima: faire les courses, faire la cuisine, faire du sport, faire du vélo. Za vremenske prilike koristi se il fait: il fait beau, il fait froid.",
+				"pattern": [
+					"je fais, tu fais, il / elle / on fait, nous faisons, vous faites, ils / elles font",
+					"faire du sport, du vélo, de la natation, du piano; faire les courses, la cuisine",
+					"Il fait beau / chaud / froid / vingt degrés. Quel temps fait-il ?"
+				],
+				"body": [
+					"Faire je nepravilan: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Prva tri oblika zvuče isto, /fɛ/. U nous faisons ai se izgovara kao nijemo e, /fəzɔ̃/. Vous faites, kao i vous êtes i vous dites, ne završava na -ez: vous faisez je česta pogreška. Faire pokriva i „raditi“ i „praviti“: Je fais mes devoirs (pišem zadaću). Elle fait un gâteau (radi kolač). Qu'est-ce que tu fais? pita što upravo radiš, a Qu'est-ce que tu fais dans la vie? čime se baviš.",
+					"Sportovi i aktivnosti idu s faire + du, de la, de l' ili des: faire du sport, du foot, du vélo, de la natation, de la danse, du piano. Za igre i instrumente francuski kaže i jouer au foot, jouer du piano. U niječnici član postaje de: Je ne fais pas de sport. Hrvatski ovdje ima različite glagole („bavim se sportom“, „vozim bicikl“, „plivam“, „sviram klavir“), a francuski često samo faire.",
+					"Mnogi kućanski i svakodnevni poslovi izriču se s faire + imenica: faire les courses (ići u kupovinu), faire la cuisine (kuhati), faire le ménage (čistiti, pospremati), faire la vaisselle (prati suđe), faire une promenade (prošetati), faire la queue (čekati u redu), faire attention (paziti). Faire služi i za zbrajanje: Ça fait dix euros (to je ukupno deset eura).",
+					"Vrijeme se izriče s il fait + pridjev: il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux i il fait vingt degrés. Quel temps fait-il? pita kakvo je vrijeme. Hrvatski kaže „hladno je“, ali u francuskom bi c'est froid ili il est froid opisivali stvar, na primjer kavu. Kiša i snijeg imaju svoje glagole: il pleut, il neige, kao hrvatski „kiši“, „sniježi“; vjetar i sunce idu s il y a: il y a du vent, il y a du soleil."
+				],
+				"examples": [
+					{
+						"id": "a1-faire-1",
+						"text": "Qu'est-ce que tu fais dans la vie ?",
+						"translation": "Čime se baviš?",
+						"focus": "fais",
+						"distractors": [
+							"fait",
+							"faites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-2",
+						"text": "Nous faisons les courses le samedi.",
+						"translation": "Subotom idemo u kupovinu.",
+						"focus": "faisons",
+						"distractors": [
+							"faites",
+							"fesons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-3",
+						"text": "Vous faites du sport ?",
+						"translation": "Bavite li se sportom?",
+						"focus": "faites",
+						"distractors": [
+							"faisez",
+							"faisons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-4",
+						"text": "Aujourd'hui, il fait très beau.",
+						"translation": "Danas je vrlo lijepo vrijeme.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"font"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-5",
+						"text": "Mes enfants font du judo.",
+						"translation": "Moja djeca treniraju judo.",
+						"focus": "font",
+						"distractors": [
+							"faisent",
+							"fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-6",
+						"text": "Je fais de la natation le mardi.",
+						"translation": "Utorkom idem na plivanje.",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-7",
+						"text": "Il fait vingt-cinq degrés à Nice.",
+						"translation": "U Nici je dvadeset pet stupnjeva.",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"fais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-8",
+						"text": "Elle fait un gâteau pour ton anniversaire.",
+						"translation": "Ona peče kolač za tvoj rođendan.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"faite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"sport",
+					"cuisine",
+					"temps",
+					"beau"
+				]
+			}
+		}
+	]
+}

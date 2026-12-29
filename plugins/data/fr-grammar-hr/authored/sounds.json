@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Usni samoglasnici",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Usni samoglasnici: u i ou, zatvoreni é i otvoreni è, o i eu te nijemi e",
+				"summary": "Francuski ima više samoglasnika nego što pokazuje pet slova za samoglasnike: u /y/ nije ou /u/, é /e/ nije è /ɛ/, a o i eu imaju po jedan zatvoreni i jedan otvoreni glas. Svaki je samoglasnik čist, bez klizanja, a obični e na kraju sloga ili je kratki /ə/ ili se uopće ne izgovara.",
+				"pattern": [
+					"i /i/ lit, u /y/ tu, ou /u/ tout; é /e/ été; è, ê, ai /ɛ/ mère, tête, lait",
+					"o: zatvoreni /o/ (mot, eau, au, ô) ili otvoreni /ɔ/ (porte); eu, œu: /ø/ (deux) ili /œ/ (peur, sœur)",
+					"obični e: /ə/ (le, petit) ili nijem (table, porte); bez klizanja: beau /bo/, nikad „bou“"
+				],
+				"body": [
+					"Francuski pravopis često bilježi jedan samoglasnik skupinom slova, a čitanja u ovoj aplikaciji daju standardni izgovor u IPA-i između kosih crta. /i/ je otprilike hrvatski i, kratak i napet: lit (krevet) /li/. /u/, koji se piše ou, otprilike je hrvatski u: tout (sve) /tu/. /y/, koji se piše u, ne postoji u hrvatskom: izgovori /i/ i zaobli usne kao za /u/, a da ne pomičeš jezik. Upravo po tom glasu razlikuju se tu (ti) /ty/ i tout /tu/, rue (ulica) /ʁy/ i roue (kotač) /ʁu/, dessus (gore, odozgo) i dessous (dolje, ispod), pa se isplati potruditi. Pazi: francusko slovo u gotovo nikad nije hrvatski u.",
+					"Kod glasova e pravopis najviše pomaže. Hrvatski ima samo jedan e, negdje između dvaju francuskih, a francuski ih razlikuje. é je uvijek zatvoreni /e/, napetiji i bliži glasu i od hrvatskog e: été (ljeto) /ete/, café /kafe/. è i ê su otvoreni /ɛ/, otvoreniji od hrvatskog e, s malo spuštenijom čeljusti: mère (majka) /mɛʁ/, tête (glava) /tɛt/; tako se izgovaraju i ai i ei (lait /lɛ/, neige /nɛʒ/) te e ispred izgovorenog suglasnika u istom slogu (mer /mɛʁ/, sept /sɛt/). Infinitivni nastavak -er i nastavak -ez izgovaraju se /e/ (parler, nez). Na jugu Francuske i kod mnogih mlađih govornika dva se e na kraju riječi miješaju (j'ai i j'aimais); čitanja se drže standarda.",
+					"o je zatvoreni /o/, zatvoreniji od hrvatskog o i sa zaobljenijim usnama, kad je na kraju riječi ili kad se piše au, eau ili ô: mot (riječ) /mo/, beau (lijep) /bo/, chaud (vruć) /ʃo/, côte /kot/. Ispred izgovorenog suglasnika obično je otvoreni /ɔ/, otvoreniji od hrvatskog o: porte (vrata) /pɔʁt/, robe /ʁɔb/; ispred glasa /z/ ostaje zatvoren: rose /ʁoz/. eu i œu ponašaju se isto: zatvoreni /ø/, izgovoren kao /e/ sa zaobljenim usnama, na kraju sloga (deux /dø/, bleu /blø/), a otvoreni /œ/, kao /ɛ/ sa zaobljenim usnama, ispred izgovorenog suglasnika (peur /pœʁ/, sœur /sœʁ/), osim ispred /z/: heureuse /œʁøz/. Ni /ø/ ni /œ/ ne postoje u hrvatskom. Glas a u patte /pat/ prednji je a, blizak hrvatskom a; rječnici u nekoliko riječi još bilježe stražnji /ɑ/, npr. pâte /pɑt/, ali većina govornika u Francuskoj i ondje danas izgovara /a/.",
+					"Obični e bez naglasnog znaka jest nijemi e (e muet ili e caduc). Na kraju riječi ne izgovara se: table /tabl/, porte /pɔʁt/. Unutar riječi i u kratkim riječima kao le, je, de, ce to je kratak, blago zaobljen /ə/, blizak glasu /œ/ iz peur: petit (malen) /pəti/, le /lə/; u govoru često otpada (lekcija o ritmu pokazuje kada). Takvog glasa u hrvatskom nema, pa ga nemoj izgovarati kao puni hrvatski e. Dobra vijest: kao i u hrvatskom, francuski samoglasnici su čisti, bez klizanja (beau je /bo/, café završava čistim /e/, bez j na kraju), i ne reduciraju se u nenaglašenim slogovima: svaki samoglasnik osim nijemog e ostaje jasan. Za razliku od hrvatskog, duljina samoglasnika u francuskom ne razlikuje značenja."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "Ulica je mirna.",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "Idem ravno.",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "Vidio sam majku.",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "Ljeti je lijepo vrijeme.",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "Kava je vruća.",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "Zatvori vrata.",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "Imam dvije sestre.",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "Boji se mraka.",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Nosni samoglasnici",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Četiri nosna samoglasnika: an/en, in/ain/un, on",
+				"summary": "Samoglasnik iza kojeg u istom slogu stoji n ili m postaje nosni: zrak izlazi kroz nos, a n se ne izgovara. an i en su /ɑ̃/, on je /ɔ̃/, in, ain i ein su /ɛ̃/, a un je /œ̃/ (danas kod većine /ɛ̃/). Ispred samoglasnika ili drugog n ili m nema nosnog glasa: bon /bɔ̃/, ali bonne /bɔn/.",
+				"pattern": [
+					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein /ɛ̃/ (vin, pain, plein); un /œ̃/ (brun)",
+					"nosni samo ispred suglasnika ili na kraju: bon /bɔ̃/, ali bonne /bɔn/, une /yn/, fine /fin/",
+					"m, a ne n, ispred p i b: chambre, impossible, nombre; un /œ̃/ je kod većine /ɛ̃/"
+				],
+				"body": [
+					"Francuski ima nosne samoglasnike, kojih u hrvatskom nema: samoglasnik se izgovara sa spuštenim mekim nepcem, pa zrak izlazi istodobno kroz nos i usta, a iza njega se ne čuje nikakav n ili m. n ili m u pismu samo označava nosnost. /ɑ̃/, koji se piše an, am, en ili em, stražnji je a izgovoren kroz nos: enfant (dijete) /ɑ̃fɑ̃/, chambre (soba) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, koji se piše on ili om, zaobljeni je o kroz nos: bon (dobar) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, koji se piše in, im, ain, aim, ein ili yn, otvoreni je e kroz nos: vin (vino) /vɛ̃/, pain (kruh) /pɛ̃/, plein /plɛ̃/. Završetak -ien izgovara se /jɛ̃/ (bien, chien), a -éen /eɛ̃/ (européen); en je /ɛ̃/ i u još nekoliko riječi (examen /ɛɡzamɛ̃/).",
+					"Četvrti nosni glas, /œ̃/, koji se piše un ili um, zaobljeni je /ɛ̃/: un /œ̃/, brun, parfum. Rječnici ga čuvaju i čitanja ovdje ga bilježe, ali većina govornika u Francuskoj danas umjesto njega izgovara /ɛ̃/, pa brin i brun zvuče jednako; na jugu i u Belgiji razlika se još čuje. Za učenika je važno razlikovati ostala tri: vent /vɑ̃/ (vjetar), vont /vɔ̃/ (idu) i vin /vɛ̃/ (vino) tri su različite riječi. Hrvatski govornici skloni su izgovoriti puni n iza samoglasnika (kao u „ban“, „bonton“) ili n kao u „banka“; zaustavi glas prije nego što jezik dodirne nepce.",
+					"Samoglasnik je nosni samo kad je n ili m u istom slogu, dakle ispred drugog suglasnika ili na kraju riječi. Kad iza n ili m dolazi samoglasnik ili kad je n ili m udvojen, samoglasnik je usni, a n se izgovara: bon /bɔ̃/, ali bonne /bɔn/, an /ɑ̃/, ali âne /ɑn/, fin /fɛ̃/, ali fine /fin/, un /œ̃/, ali une /yn/. Iznimka je nekoliko riječi koje počinju s emm- ili enn- i zadržavaju nosni glas: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Zato mnogi oblici ženskog roda gube nosni glas: italien /italjɛ̃/, italienne /italjɛn/. Ispred p i b piše se m umjesto n: chambre, impossible, nombre, ensemble. U vezivanju (liaison) n se čuje, a samoglasnik obično ostaje nosni: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; nekoliko pridjeva ga gubi, kao u ženskom rodu: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "Imam dijete.",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "Vino je dobro.",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "To je dobra ideja.",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "Kolač je dobar.",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "Uzet ću kruha.",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "Moja je soba velika.",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "To je nemoguće.",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "Ima brata.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Nijema slova",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nijema slova: završni suglasnici, završni e i CaReFuL",
+				"summary": "Većina završnih suglasnika u francuskom se ne izgovara: petit /pəti/, trois /tʁwa/, chez /ʃe/, a nijemi su i množinski -s i glagolski nastavak -ent. Završni c, r, f i l (CaReFuL) obično se izgovaraju. Završni e je nijem, ali omogućuje da se čuje suglasnik ispred njega: petit /pəti/, petite /pətit/.",
+				"pattern": [
+					"završni suglasnici uglavnom su nijemi: petit /pəti/, grand, trois, chez; i množinski -s i glagolski -ent",
+					"CaReFuL: završni c, r, f, l obično se izgovaraju: sac, mer, neuf, sel (ne kod glagola na -er, clef, gentil)",
+					"završni -e je nijem i omogućuje da se čuje suglasnik ispred njega: petit /pəti/, petite /pətit/"
+				],
+				"body": [
+					"Hrvatski se čita kako se piše; francuski piše mnoga slova koja ne izgovara, pa je najveća napast za hrvatskog govornika izgovoriti sve što vidi. Suglasnik na kraju riječi obično je nijem: petit (malen) /pəti/, grand /ɡʁɑ̃/, trois (tri) /tʁwa/, chez /ʃe/, nez /ne/, Paris /paʁi/, beaucoup /boku/. Množinski -s i -x nijemi su, pa se u govoru le livre i les livres razlikuju samo po članu: /lə livʁ/, /le livʁ/. Nijem je i nastavak -ent u 3. licu množine glagola: ils parlent (oni govore) zvuči potpuno jednako kao il parle, /il paʁl/. Tko izgovara -ent, bit će shvaćen, ali odmah zvuči strano; -ent u imenicama i prilozima (le vent, souvent) nosni je /ɑ̃/ i na njega se to ne odnosi.",
+					"Glavne su iznimke četiri slova iz engleske riječi careful (pažljiv): c, r, f i l obično se izgovaraju na kraju riječi. Sac (torba) /sak/, avec /avɛk/, mer (more) /mɛʁ/, pour /puʁ/, neuf (devet; nov) /nœf/, chef /ʃɛf/, sel (sol) /sɛl/, il /il/. Pravilo za r ima jednu veliku iznimku: infinitivni nastavak -er i većina imenica i pridjeva na -ier i -er izgovaraju se /e/: parler (govoriti) /paʁle/, premier /pʁəmje/, boulanger; nekoliko kratkih riječi zadržava /ɛʁ/: mer, fer, hiver, cher, fier. Neke riječi imaju nijemo slovo CaReFuL (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), a neke izgovaraju suglasnik koji bi trebao biti nijem (bus /bys/, ouest, sept /sɛt/, os). Njih uči zajedno s riječju.",
+					"Završni e bez naglasnog znaka također se ne izgovara, ali mijenja ono ispred sebe: suglasnik ispred njega sada se čuje. Petit /pəti/ postaje petite /pətit/, grand /ɡʁɑ̃/ postaje grande /ɡʁɑ̃d/, vert /vɛʁ/ postaje verte /vɛʁt/. Tako većina pridjeva u govoru pokazuje ženski rod, i tako se čuje razlika između il sort /il sɔʁ/ i ils sortent /il sɔʁt/. Ne dodaj završni samoglasnik: petite završava na /t/, a ne na „-te“. Ostala nijema slova koja treba zapamtiti: h na početku riječi nikad se ne izgovara (l'homme /lɔm/), a p u sept i g u vingt su nijemi (/sɛt/, /vɛ̃/). Nijemi završni suglasnik može se vratiti u vezivanju ispred samoglasnika; o tome govori druga lekcija."
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "Mačka je mala.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "Kuća je mala.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "Oni govore francuski.",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "Izgubio sam torbu.",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "Volim more.",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "Autobus je nov.",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "Govorit ću.",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "Živi u Parizu.",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Francuski r i drugi suglasnici",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Francuski r i drugi suglasnici: r, j i meki g, ch, gn, ill",
+				"summary": "Francuski r /ʁ/ tvori se u stražnjem dijelu usta, kod resice. j i g ispred e ili i izgovaraju se /ʒ/ (blizu hrvatskog ž), ch je /ʃ/ (blizu š), gn je /ɲ/ (blizu nj), a ill iza samoglasnika ili i obično je /j/. h se nikad ne izgovara; qu je /k/, ph /f/, th /t/.",
+				"pattern": [
+					"r /ʁ/ u stražnjem dijelu usta: rue, Paris, merci; j te ge, gi /ʒ/: je, rouge, gilet",
+					"ch /ʃ/ (chat, nikad č); gn /ɲ/ (montagne); ill /j/ (fille, travailler), ali ville, mille /il/",
+					"h se nikad ne izgovara: l'homme, l'hôtel; qu /k/ (qui), ph /f/ (photo), th /t/ (thé)"
+				],
+				"body": [
+					"Francuski r, u čitanjima /ʁ/, tvori se u stražnjem dijelu usta: stražnji dio jezika približi se resici i zrak struji kroz tijesnac, pomalo kao lagano grgljanje. Hrvatskom govorniku najlakše je krenuti od hrvatskog h (kao u „hrana“) pomaknutog malo dublje u grlo i dodati mu glas: rue (ulica) /ʁy/, Paris /paʁi/, merci /mɛʁsi/. Kao i u hrvatskom, r se potpuno izgovara iza samoglasnika i na kraju riječi: mer /mɛʁ/, pour /puʁ/, porte /pɔʁt/. R koji titra vrškom jezika, poput hrvatskog, čuje se u nekim krajevima Francuske i u starim pjesmama; razumljiv je, ali nije norma, pa se nemoj osloniti na svoj hrvatski r.",
+					"Pazi na slovo j: u francuskom ono nikad nije hrvatski j, nego /ʒ/, glas vrlo blizak hrvatskom ž (žena), a isto vrijedi za g ispred e, i i y: je /ʒə/, jus (sok) /ʒy/, rouge /ʁuʒ/, gilet /ʒilɛ/. Ispred njega nema d, dakle nije dž ni đ. ch je /ʃ/, blizak hrvatskom š: chat (mačka) /ʃa/, chercher /ʃɛʁʃe/; nije č (taj se glas piše tch, kao u Tchèque). U nekoliko riječi grčkog podrijetla ch je /k/: chœur, orchestre.",
+					"gn je /ɲ/, gotovo isto kao hrvatsko nj (konj, njiva), jedan glas, a ne n plus j: montagne (planina) /mɔ̃taɲ/, champagne, Espagne. Skupina ill obično označava glas /j/, kao hrvatski j u „jaje“: iza samoglasnika (travailler /tʁavaje/, feuille; tako i završni il iza samoglasnika: travail, soleil) te u i plus ll (fille /fij/, famille, juillet). Česte iznimke zadržavaju /il/: ville (grad) /vil/, mille, tranquille i njihove izvedenice (village, million). Zamjena fille i ville klasična je pogreška.",
+					"Slovo h nikad se ne izgovara, iako ga je hrvatski govornik navikao uvijek čuti: homme /ɔm/, hôtel /otɛl/, thé /te/; u ph i th samo označava riječ grčkog podrijetla: photo /foto/, théâtre /teatʁ/. Neke riječi s h priječe elidiranje i vezivanje (le héros, les haricots); o njima govori lekcija o vezivanju. qu je /k/, bez glasa v ili u u običnim riječima: qui /ki/, quatre /katʁ/. Suglasnici p, t i k izgovaraju se bez dodatnog daška zraka (bez aspiracije), kao u hrvatskom, pa se u tome možeš osloniti na svoj izgovor: držiš li dlan ispred usta dok izgovaraš toi i pas, ne bi smio osjetiti gotovo nikakav dašak."
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "Hvala lijepa.",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "Pijem sok od naranče.",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "Mačka spava.",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "Planina je lijepa.",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "Moja kći ima deset godina.",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "Grad je velik.",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "Rezervirao sam hotel.",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "On radi ovdje.",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c i g: tvrdi i meki",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c i g: tvrdi i meki, cedilja ç te ge i gu",
+				"summary": "c je tvrdi /k/ ispred a, o, u i suglasnika, a meki /s/ ispred e, i, y; g je po istom pravilu tvrdi /ɡ/ ili meki /ʒ/. Da bi zadržao meki glas ispred a, o, u, francuski piše ç i ge (ça, garçon, mangeons); da bi zadržao tvrdi g ispred e i i, piše gu (guerre, guide).",
+				"pattern": [
+					"c ispred a, o, u ili suglasnika = /k/ (café, cours, classe); ispred e, i, y = /s/ (ce, merci, cycle)",
+					"ç zadržava /s/ ispred a, o, u: ça, garçon, reçu; g ispred e, i, y = /ʒ/ (gilet), inače /ɡ/ (gare)",
+					"ge zadržava /ʒ/ ispred a, o: mangeons; gu zadržava /ɡ/ ispred e, i: guerre, guide; qu = /k/"
+				],
+				"body": [
+					"Slova c i g imaju po dva glasa, a o tome odlučuje sljedeće slovo. Ispred a, o, u ili suglasnika tvrdi su: c je /k/ (café /kafe/, cours /kuʁ/, classe /klas/), a g je /ɡ/ (gare /ɡaʁ/, goût /ɡu/, grand /ɡʁɑ̃/). Ispred e, i i y meki su: c je /s/ (ce /sə/, merci /mɛʁsi/, cinéma /sinema/), a g je /ʒ/ (gilet /ʒilɛ/, âge /ɑʒ/, gymnase). Ovdje hrvatski govornici najčešće griješe: francuski c nikad nije hrvatski c. Ispred e ili i uvijek je /s/ (merci je „mersi“, a ne „merci“ s hrvatskim c), a meki g je /ʒ/, blizak hrvatskom ž, a ne dž ili đ.",
+					"Pravopis ima sredstva da zadrži glas kad bi ga sljedeće slovo promijenilo. Cedilja pretvara c u /s/ ispred a, o i u: ça /sa/, garçon (dječak) /ɡaʁsɔ̃/, leçon, reçu. Bez nje bi se riječ garcon čitala /ɡaʁkɔ̃/. Nijemi e iza g čuva meki glas ispred a i o: nous mangeons /mɑ̃ʒɔ̃/, je mangeais, Georges /ʒɔʁʒ/. Nijemi u iza g čuva tvrdi glas ispred e i i: guerre /ɡɛʁ/, guide /ɡid/, langue /lɑ̃ɡ/. Bez u bi se riječ gide čitala /ʒid/.",
+					"To je najvažnije kod glagola, gdje nastavak mijenja sljedeći samoglasnik. Glagoli na -cer pišu ç ispred a i o: commencer, nous commençons, je commençais. Glagoli na -ger zadržavaju e ispred a i o: manger, nous mangeons, il mangeait. Glagoli na -guer posvuda zadržavaju u: nous fatiguons. Pravilo vrijedi i obrnuto: u riječi kao cœur c je tvrd jer je sljedeće slovo o. Slova qu uvijek su /k/ (qui, quand), a k se javlja samo u stranim riječima (kilo); zato se tvrdi glas /k/ ispred e ili i piše qu: Afrique, musique."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "Dječak je ondje.",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "Je li sve dobro?",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "Jedemo u podne.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "Počinjemo sutra.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "Kupio sam vodič.",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "Vesta je crvena.",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "Kino je zatvoreno.",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "Sat počinje.",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Naglasni znakovi i cedilja",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Naglasni znakovi i cedilja: é è ê à ù ë ï ô ç i što pokazuju",
+				"summary": "Francuski naglasni znakovi dio su pravopisa. Na e pokazuju glas: é /e/, è i ê /ɛ/. Na drugim slovima uglavnom razlikuju riječi (a i à, ou i où, sur i sûr) ili podsjećaju na izgubljeni s (fête, hôpital). Trema ë, ï razdvaja dva samoglasnika; cedilja daje c izgovor /s/.",
+				"pattern": [
+					"é /e/ (été); è /ɛ/ (mère); ê /ɛ/ (fête); na a, i, o, u znak rijetko mijenja glas",
+					"a (ima) ≠ à (u, na, k); ou (ili) ≠ où (gdje); la ≠ là (tamo); sur (na) ≠ sûr (siguran)",
+					"ë, ï: odvojeni samoglasnici (Noël, maïs); ç: c se izgovara /s/ (français); velika slova čuvaju znakove: À, É"
+				],
+				"body": [
+					"Francuski ima pet znakova i nijedan ne označava naglasak riječi, kao što ni hrvatski u običnom pisanju ne bilježi naglasak. Akut stoji samo na e, a é je uvijek zatvoreni /e/: été (ljeto) /ete/, café, répéter. Gravis na e daje otvoreni /ɛ/: mère /mɛʁ/, père /pɛʁ/, très /tʁɛ/; to je znak za e ispred suglasnika i nijemog e (mère, achète). Cirkumfleks na e također daje /ɛ/: fête /fɛt/, tête, forêt. e bez znaka izgovara se kako je opisano u lekciji o samoglasnicima: nijemi /ə/ ili nijem na kraju sloga, /ɛ/ ili /e/ ispred suglasnika u istom slogu.",
+					"Na a, i, o i u znakovi malo ili nimalo ne mijenjaju glas, ali nisu ukras: kao što je u hrvatskom riječ bez kvačice na č ili š pogrešno napisana, tako je i francuska riječ bez svog znaka pogrešno napisana, a neki se parovi razlikuju samo po njemu. a (ima) i à (u, na, k), ou (ili) i où (gdje), la (član ženskog roda) i là (tamo), du (član: malo, nešto) i dû (dugovan), sur (na) i sûr (siguran) izgovaraju se jednako i razlikuju se samo u pismu. Gravis na a i u javlja se samo u takvim riječima (à, là, déjà, où). Cirkumfleks često označava s koji je nestao, a koji se još vidi u srodnim riječima: fête (blagdan) – festival, hôpital (bolnica) – hospitalizacija, forêt (šuma), île (otok). Od ô čini zatvoreni /o/ (côte /kot/, hôtel), a od â, prema rječniku, stražnji /ɑ/ (pâte /pɑt/), razliku koju većina govornika više ne pravi.",
+					"Trema nad drugim od dvaju samoglasnika kaže da se izgovaraju odvojeno: Noël /nɔɛl/, maïs (kukuruz) /mais/ prema mais (ali) /mɛ/, naïf. Cedilja na c (ç) čuva izgovor /s/ ispred a, o i u: ça, français, leçon. U njegovanom pisanju znakovi se zadržavaju i na velikim slovima: À bientôt, État, Égypte; izostavljanje je često zbog starih tipkovnica, ali nije standard. ë i ï nikad ne mijenjaju sam samoglasnik, samo ga odvajaju od prethodnoga.",
+					"Kad učiš riječ, uči i njezine znakove, kao što to čine francuska djeca. Najkorisnije pravilo: e na kraju riječi koji čuješ kao /e/ piše se é (ili -er, -ez), a e koji čuješ kao /ɛ/ ispred završnog nijemog e piše se è (mère, problème), osim ako je suglasnik udvojen (belle, terre). Riječi s ê najbolje je učiti jednu po jednu."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "Ima auto.",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "Idem u Lyon.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "Gdje je kolodvor?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "To je zabava.",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "Moj je otac ovdje.",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "Sretan Božić!",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "Jesi li siguran?",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "Govorim francuski.",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Vezivanje (liaison)",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Vezivanje (liaison): obvezno, zabranjeno i neobvezno",
+				"summary": "U vezivanju se završni suglasnik koji je inače nijem izgovara ispred riječi koja počinje samoglasnikom ili nijemim h i spaja se s njom: les amis /lez‿ami/. s i x zvuče /z/, d zvuči /t/. Neka su vezivanja obvezna, neka zabranjena, a mnoga neobvezna.",
+				"pattern": [
+					"les‿amis /lez‿ami/: nijemi završni suglasnik izgovara se ispred samoglasnika; s, x kao /z/, d kao /t/, n kao /n/",
+					"obvezno: odrednica + imenica, zamjenica + glagol, kratki pridjev + imenica: un‿ami, ils‿ont, petit‿enfant",
+					"zabranjeno iza et, ispred aspiriranog h (les héros), iza imenice u jednini; drugdje često neobvezno"
+				],
+				"body": [
+					"Nijemi završni suglasnik može oživjeti ispred samoglasnika. U vezivanju (liaison) on se izgovara i spaja sa sljedećom riječju kao da ona njime počinje: les amis (prijatelji) izgovara se /lez‿ami/, dakle „le-za-mi“. Čitanja ga bilježe znakom ‿. Hrvatski ništa slično nema, pa to treba svjesno vježbati. Slova s, x i z izgovaraju se /z/ (deux‿enfants /døz‿ɑ̃fɑ̃/), t i d izgovaraju se /t/ (petit‿hôtel /pətit‿otɛl/, grand‿homme /ɡʁɑ̃t‿ɔm/), n se izgovara /n/, a samoglasnik ostaje nosni (un‿ami /œ̃n‿ami/, mon‿enfant), a f je /v/ u neuf‿ans /nœv‿ɑ̃/ i neuf‿heures. Vezivanje ima i gramatičku ulogu: ils‿ont (oni imaju) /ilz‿ɔ̃/ razlikuje se od ils sont (oni jesu) /il sɔ̃/ samo po /z/.",
+					"Vezivanje je obvezno unutar čvrstih skupina: iza odrednice (les, des, un, mon, ces, deux, trois: les‿enfants, mes‿amis), između zamjenice i glagola i obrnuto (nous‿avons, vous‿êtes, ils‿arrivent, ont-ils, allez-y), iza pridjeva ispred imenice (petit‿enfant, grand‿arbre), iza kratkih priloga i prijedloga (très‿utile, chez‿elle, dans‿un, en‿été) te u ustaljenim izrazima (tout‿à fait, de temps‿en temps, les États-Unis). Ako ih izostaviš, francuskom uhu to zvuči pogrešno.",
+					"Vezivanje je zabranjeno iza et (grand et intelligent, nikad s t), iza imenice u jednini (u un enfant intelligent nema vezivanja između enfant i intelligent), iza vlastitog imena te ispred takozvanog aspiriranog h u riječima kao héros, haricot, huit i hors: les haricots /le aʁiko/, les héros /le eʁo/. Ni taj se h ne izgovara, ali priječi vezivanje i elidiranje, a rječnici ga označavaju. Ispred oui, onze i nekoliko riječi koje počinju s y nema vezivanja: les onze joueurs, les yaourts; ali les‿yeux /lez‿jø/.",
+					"Sve ostalo je neobvezno, a odlučuje stil. Iza est, sont i oblika glagola avoir i être, iza pas, imenica u množini i dužih riječi njegovani govor i čitanje naglas imaju više vezivanja (ils sont‿arrivés, pas‿encore), a svakodnevni govor manje. Učenik koji radi sva obvezna vezivanja i malo neobveznih zvuči prirodno. Ne započinji samoglasnik malim prekidom u grlu, kao što se ponekad čini u hrvatskom između dviju riječi: pusti da suglasnik teče ravno u samoglasnik."
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "Djeca se igraju.",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "Gladni su.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "Ovdje su.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "To je mali hotel.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "Imamo dvoje djece.",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "Visok je i pametan.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "Grah je zelen.",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "Jeste li Francuz?",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Elidiranje",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Elidiranje: l', j', d', qu', n', s'il",
+				"summary": "Ispred samoglasnika ili nijemog h kratke riječi kao le, la, je, de, ne i que gube samoglasnik i dobivaju apostrof: l'ami, j'aime, d'eau, qu'il, n'est. Si postaje s' samo ispred il i ils. Elidiranje je u pismu obvezno, a ne stvar izbora, i priječi ga aspirirani h.",
+				"pattern": [
+					"le, la, je, me, te, se, de, ne, que gube samoglasnik ispred samoglasnika ili nijemog h: l'ami, j'aime, d'eau",
+					"si postaje s' samo ispred il, ils: s'il te plaît, ali si elle; ispred suglasnika nema elidiranja",
+					"nema elidiranja ispred aspiriranog h, oui, onze: le héros, le onze; zamjenica tu se u pismu ne skraćuje (tu as)"
+				],
+				"body": [
+					"Francuski izbjegava da se samoglasnik na kraju kratke riječi sudari sa samoglasnikom na početku sljedeće. Riječi le, la, je, me, te, se, de, ne i que, te ce ispred glagola être, gube samoglasnik ispred riječi koja počinje samoglasnikom ili nijemim h, a to pokazuje apostrof: l'ami /lami/, l'école /lekɔl/, l'homme, j'aime /ʒɛm/, j'habite, il m'appelle, d'eau, je n'ai pas, qu'il, c'est. U hrvatskom je ispuštanje glasova obilježje opuštenog govora („'ajde“), ali u francuskom ovo nije ni neobvezno ni razgovorno: la école ili je aime jednostavno su pogrešni, i u govoru i u pismu. Dvije se riječi izgovaraju kao jedna, bez prekida: l'ami ima dva sloga, „la-mi“.",
+					"Isto vrijedi za lorsque, puisque (lorsqu'il, puisqu'on) i jusque (jusqu'à). Si (ako) je poseban: elidira se samo ispred il i ils, dakle s'il vous plaît, s'ils viennent, ali si elle vient, si on part. Presque i quelque elidiraju se samo u nekoliko ustaljenih riječi (presqu'île, quelqu'un). Zamjenica tu piše se u cijelosti (tu as, tu es), iako se u opuštenom govoru često izgovara t'as, t'es; takav zapis pripada samo neformalnim tekstovima.",
+					"Dvije vrste riječi priječe elidiranje. Riječi s aspiriranim h, koji je nijem, ali se ponaša kao suglasnik, zadržavaju puni član: le héros /lə eʁo/, la Hollande, le haricot, le huit. Rječnici ih označavaju, često zvjezdicom ili apostrofom ispred h; česte je vrijedno učiti kako na njih nailaziš. Elidiranja nema ni ispred nekoliko riječi koje počinju s y te ispred oui i onze: le yaourt, le oui, le onze. Zamjenice le i la iza glagola u imperativu također se ne elidiraju (fais-le entrer).",
+					"U francuskom je elidiranje gramatika, a ne opušten govor, pa je provjera jednostavna: kad god le, la, je, de, ne ili que stoji ispred samoglasnika, mora biti l', j', d', n', qu'. Apostrof u francuskom nikad ne označava pripadnost; ono što hrvatski izriče posvojnim pridjevom ili genitivom, francuski izriče s de: prijateljeva kuća je la maison de l'ami."
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "Volim školu.",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "Živim u Lilleu.",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "Nisam gladan.",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "Čašu vode, molim.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "Ako ona dođe, ostajem.",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "Kaže da je umoran.",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "On je junak filma.",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "Zove se Marc.",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Enchaînement, ispušteni e i ritam",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Enchaînement, nijemi e koji otpada u govoru i ritam",
+				"summary": "Francuski se govori u skupinama, a ne u pojedinačnim riječima: završni suglasnik spaja se sa sljedećim samoglasnikom (elle arrive izgovara se „e-la-riv“), nijemi e često otpada (samedi /samdi/), a naglaska riječi nema. Slogovi su ujednačeni, a samo je zadnji slog svake skupine malo duži.",
+				"pattern": [
+					"enchaînement: završni izgovoreni suglasnik započinje sljedeći slog: elle arrive /ɛ.la.ʁiv/",
+					"nijemi e često otpada: samedi /samdi/, je ne sais pas /ʒən sɛ pa/; nikad dva zaredom",
+					"nema naglaska riječi: ujednačeni slogovi, zadnji slog svake skupine malo duži: un.pro.blème"
+				],
+				"body": [
+					"Francuski spaja riječi mnogo više nego hrvatski. U enchaînementu suglasnik koji se na kraju riječi uvijek izgovara prelazi na početak sljedećeg sloga kad iza njega dolazi samoglasnik: elle arrive (ona stiže) izgovara se /ɛ.la.ʁiv/, „e-la-riv“, a une amie je /y.na.mi/. U ovoj lekciji neka čitanja točkom označavaju slogove da se to vidi. Za razliku od vezivanja (liaison), ništa se nijemo ne vraća; glas samo mijenja mjesto. Zato francuski slogovi uglavnom završavaju samoglasnikom, a slušatelj čuje neprekinut tok umjesto zasebnih riječi, pa se govoreni francuski isprva čini brzim.",
+					"Nijemi e (/ə/) često se ne izgovara. Unutar riječi iza jednog suglasnika obično otpada: samedi /samdi/, appartement /apaʁtmɑ̃/, maintenant, tellement. U nizu malih riječi otpada svaki drugi: u normalnom govoru je ne sais pas glasi /ʒən sɛ pa/, a je te le dis /ʒət lə di/. Okvirno pravilo: ostaje kad bi se njegovim ispuštanjem spojila tri suglasnika (vendredi /vɑ̃dʁədi/, une petite table) i nikad ne otpadaju dva zaredom. U brzom opuštenom govoru otpada i više (/ʃɛ pa/ za je sais pas, gdje je otpao i ne). Čitanja u ovoj lekciji pokazuju uobičajena svakodnevna ispuštanja; pisani francuski zadržava svaki e.",
+					"Francuski nema naglaska riječi kakav ima hrvatski. Svi slogovi imaju otprilike istu duljinu i jačinu, a samo je zadnji puni slog ritmičke skupine, nekoliko riječi koje idu zajedno, malo duži i nosi uspon ili pad melodije: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Naglasak se dakle pomiče sa skupinom: u petit je drugi slog dug, u petit-déjeuner nije. To je upravo suprotno hrvatskom, u kojem je naglasak često na prvom slogu, a u standardu nikad na zadnjem slogu višesložne riječi. Nemoj naglašavati prvi slog (ne „SAmedi“, ne „KAfé“) i ne prenosi hrvatske duljine i tonove: svakom slogu daj puni samoglasnik, drži ravnomjeran takt, kao pisaći stroj, a produži tek zadnji."
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "Ona stiže sutra.",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "Vidimo se u subotu.",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "Ne znam.",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "Stiže jedna prijateljica.",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "Imaš li vremena?",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "Moj je stan malen.",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "Kažem ti.",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "To je problem.",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Intonacija",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Intonacija: izjave, pitanja i nabrajanja",
+				"summary": "Francuska melodija označava skupine i vrstu rečenice. Izjavna rečenica raste na kraju svake skupine i pada na kraju. Da/ne pitanje može zadržati riječi izjave i porasti na kraju: Tu viens ? Pitanje s upitnom riječi počinje visoko i pada. U nabrajanju svaki član raste do zadnjega.",
+				"pattern": [
+					"izjava: uspon na kraju svake skupine, pad na kraju: Demain, je pars à Paris.",
+					"da/ne pitanje: iste riječi, uzlazni kraj (Tu viens ?); est-ce que i inverzija također rastu",
+					"upitna riječ: počinje visoko, pada (Où habites-tu ?); nabrajanje: uspon, uspon, uspon, pad"
+				],
+				"body": [
+					"U francuskom melodija obavlja velik dio posla. Izjavna rečenica sastoji se od ritmičkih skupina; glas se malo podiže na zadnjem slogu svake skupine osim posljednje, kao znak da slijedi još nešto, i pada na zadnjem slogu rečenice: Demain soir, je vais au cinéma (uspon na soir, pad na -ma). Budući da kraj skupine nosi melodiju i duljinu, francuski unutar skupine zvuči ravno, a melodija se mijenja samo na njezinim rubovima.",
+					"Pitanje na koje se odgovara s da ili ne može se postaviti istim riječima kao izjava, s uzlaznim krajem: Tu viens demain ? prema Tu viens demain. To je najčešće pitanje u govoru i nosi ga samo glas, kao u razgovornom hrvatskom („Dolaziš sutra?“); ne treba ni upitna riječica ni promjena reda riječi. Isto pitanje može početi s est-ce que (Est-ce que tu viens ?), što je neutralno i često, otprilike kao hrvatsko „je li“ ili „li“ koje samo označava pitanje, ili glagol i zamjenica mogu zamijeniti mjesta i povezati se spojnicom (Viens-tu ?, Parlez-vous anglais ?), što je formalnije i češće u pismu; oba oblika obično također rastu na kraju. Dodatak kao non ? ili n'est-ce pas ? raste, poput hrvatskog „zar ne?“: Il fait beau, non ?",
+					"Pitanje s upitnom riječi (où, quand, comment, pourquoi, qui) obično počinje visoko na toj riječi i pada prema kraju: Où habites-tu ?, Quand est-ce que tu pars ? U govoru upitna riječ često dolazi na kraj (Tu habites où ?) i tada nosi visok ili uzlazan ton. Nabrajanje raste na svakom članu i pada na posljednjem, što slušatelju kaže da je nabrajanje gotovo: du pain, du lait et des œufs. Pazi da glas ne podigneš na kraju izjavne rečenice: u francuskom uzlazni kraj zvuči kao pitanje."
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Dolaziš li sutra?",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Dolaziš sutra.",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "Jesi li gladan?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "Govorite li engleski?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "Gdje živiš?",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "Kupujem kruh, mlijeko i jaja.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "Lijepo je vrijeme, zar ne?",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "Kada odlaziš?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

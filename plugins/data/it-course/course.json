@@ -2111,7 +2111,8 @@
   ],
   "grammarLanguages": {
     "it-grammar": {
-      "de": "it-grammar-de"
+      "de": "it-grammar-de",
+      "hr": "it-grammar-hr"
     }
   },
   "skip": [

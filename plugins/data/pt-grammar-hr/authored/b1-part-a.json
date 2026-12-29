@@ -1,0 +1,2226 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Presente do conjuntivo: oblici",
+			"lesson": {
+				"id": "b1-conjuntivo-forms",
+				"level": "b1",
+				"title": "Presente do conjuntivo: oblici (fale, coma, parta)",
+				"summary": "Presente do conjuntivo (prezent konjunktiva) drugi je niz oblika prezenta koji dolazi iza izraza kao što su espero que i quero que. Tvori se od oblika za eu u prezentu zamjenom samoglasnika: falo → fale, como → coma, faço → faça.",
+				"pattern": [
+					"eu falo → fale, eu como → coma, eu parto → parta (makni -o, dodaj „drugi“ samoglasnik)",
+					"fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês); coma, comas, coma, comamos, comam",
+					"sedam nepravilnih glagola: seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+				],
+				"body": [
+					"Presente do conjuntivo (prezent konjunktiva) glagolski je oblik koji portugalski upotrebljava iza izraza kao što su espero que (nadam se da), quero que (želim da) i é preciso que (potrebno je da). Hrvatski u takvim rečenicama jednostavno stavlja da + običan indikativ (želim da dođeš, nadam se da ćeš doći), a portugalski ima poseban oblik glagola. Sljedeće lekcije pokazuju kada se upotrebljava; ova pokazuje kako se tvori. Uzmi oblik za eu u prezentu, makni završno -o i dodaj „drugi“ samoglasnik: glagoli na -ar dobivaju e, a glagoli na -er i -ir dobivaju a. Tako falo postaje fale, como postaje coma, a parto postaje parta. Zatim dodaj osobne nastavke koje već poznaješ: fale, fales, fale, falemos, falem; coma, comas, coma, comamos, comam. Oblik za eu i oblik za ele (koji vrijedi i za você i o senhor) uvijek su isti: É preciso que eu fale com ela, É preciso que ele fale com ela.",
+					"Budući da se polazi od oblika za eu, glagoli s nepravilnim oblikom za eu zadržavaju ga: faço → faça, digo → diga, tenho → tenha, venho → venha, ponho → ponha, vejo → veja, posso → possa, durmo → durma, peço → peça, ouço → ouça, perco → perca, saio → saia. Nova osnova ostaje u svim licima, i u obliku za nós: façamos, tenhamos, durmamos, peçamos (nikad „fazamos“, „dormamos“). Pravilo krši samo sedam glagola i njih jednostavno naučiš napamet: ser (seja), estar (esteja), ir (vá), haver (haja), saber (saiba), querer (queira), dar (dê). Kod ir i dar pazi na oblike za nós i eles: vá, vás, vá, vamos, vão; dê, dês, dê, demos, deem (deem nema naglasni znak od pravopisnog sporazuma iz 1990.). Haver u značenju „ima, postoji“ ima samo jedan oblik: haja lugares, nikad „hajam“. Dobra je vijest da te oblike već znaš: uljudni imperativ (Fale mais devagar, Venha cá) i niječni imperativ za tu (Não fales, Não venhas) zapravo su conjuntivo. Pazi na pravopis, koji se mijenja da bi suglasnik zadržao isti izgovor: chegar → chegue, cheguemos; ficar → fique, fiquemos; começar → comece, comecemos.",
+					"Dvije zamke. Prvo, nastavci se zamijene: u konjunktivu glagoli na -er i -ir završavaju na -a i -am, pa izgledaju kao prezent glagola na -ar, dok glagoli na -ar završavaju na -e i -em i izgledaju kao glagoli na -er. U Espero que comam bem stoji comam (konjunktiv od comer), a ne comem (prezent). Razlika se i čuje: comam /ˈkomɐ̃w̃/ zadržava zatvoreno o iz como /ˈkomu/ i završava na /ɐ̃w̃/, a comem /ˈkɔmɐ̃j̃/ ima otvoreno o i završava na /ɐ̃j̃/. Zato najprije provjeri kojoj skupini glagol pripada (-ar → e; -er/-ir → a), a tek onda zamijeni samoglasnik. Drugo, oblik gradi od oblika za eu, a ne od infinitiva: ter daje tenho, pa Espero que o Pedro tenha tempo; dizer daje digo, pa diga, nikad „diza“; fazer daje faço, pa faças, nikad „fazas“."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-forms-1",
+						"text": "Espero que a Ana goste da prenda.",
+						"translation": "Nadam se da će se Ani svidjeti poklon.",
+						"focus": "goste",
+						"distractors": [
+							"gosta",
+							"gostas",
+							"gostes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-2",
+						"text": "Quero que faças o jantar hoje.",
+						"translation": "Želim da ti danas skuhaš večeru.",
+						"focus": "faças",
+						"distractors": [
+							"fazes",
+							"fazas",
+							"fazer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-3",
+						"text": "Espero que comam bem no Porto.",
+						"translation": "Nadam se da ćete dobro jesti u Portu.",
+						"focus": "comam",
+						"distractors": [
+							"comem",
+							"come",
+							"comer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/"
+					},
+					{
+						"id": "b1-conjuntivo-forms-4",
+						"text": "Espero que haja lugares no comboio das oito.",
+						"translation": "Nadam se da će biti mjesta u vlaku u osam.",
+						"focus": "haja",
+						"distractors": [
+							"há",
+							"haje",
+							"hajam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-5",
+						"text": "É preciso que sejas paciente com os alunos.",
+						"translation": "Moraš biti strpljiv s učenicima.",
+						"focus": "sejas",
+						"distractors": [
+							"és",
+							"sejes",
+							"seres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-6",
+						"text": "Espero que chegues a horas ao trabalho.",
+						"translation": "Nadam se da ćeš na posao stići na vrijeme.",
+						"focus": "chegues",
+						"distractors": [
+							"chegas",
+							"cheges",
+							"chegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-7",
+						"text": "Espero que o Pedro tenha tempo amanhã.",
+						"translation": "Nadam se da će Pedro sutra imati vremena.",
+						"focus": "tenha",
+						"distractors": [
+							"tem",
+							"tena",
+							"tenhe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Conjuntivo iza želja i molbi",
+			"lesson": {
+				"id": "b1-conjuntivo-wishes",
+				"level": "b1",
+				"title": "Conjuntivo iza želja i molbi: quero que, espero que",
+				"summary": "Kad želiš, nadaš se, moliš ili više voliš da netko drugi nešto učini, drugi glagol iza que stoji u konjunktivu: Quero que venhas. Kad je ista osoba ona koja želi i ona koja radnju vrši, upotrebljava se infinitiv: Quero ir.",
+				"pattern": [
+					"querer / esperar / pedir / preferir que + conjuntivo: Quero que venhas. Oxalá + conjuntivo: Oxalá faça sol!",
+					"ista osoba → infinitiv: Quero ir. (ne Quero que eu vá)",
+					"deixar + osoba + infinitiv (uobičajeno) ili deixar que + conjuntivo: Não me deixam sair."
+				],
+				"body": [
+					"Kad želiš, nadaš se, moliš ili više voliš da druga osoba nešto učini, portugalski povezuje dvije misli s que, a drugi glagol stavlja u conjuntivo (konjunktiv). U ovim je rečenicama prvi glagol u prezentu, pa drugi dolazi u presente do conjuntivo (prezent konjunktiva): Quero que venhas (želim da dođeš), Espero que estejas bem (nadam se da si dobro), Prefiro que fiques em casa (više bih volio da ostaneš kod kuće). Tako se ponašaju querer que (željeti), esperar que (nadati se), pedir que (moliti), preferir que (više voljeti) i deixar que (pustiti, dopustiti). Kod pedir osoba koju moliš obično dolazi prva, s a: O professor pede aos alunos que desliguem os telemóveis.",
+					"Ovdje se portugalski lijepo slaže s hrvatskim: i mi kažemo želim da dođeš, s novom rečenicom i novim subjektom, a ne „želim tebe doći“. Zato ni na portugalskom uz querer, esperar i preferir ne možeš reći „Quero-te vir“. Osoba postaje subjekt nove rečenice, a nastavak konjunktiva pokazuje tko je to: Quero que venhas (tu), Quero que venha (ele, ela, você, o senhor), Quero que venham (eles, elas, vocês). Razlika je samo u tome što hrvatski iza da ima običan indikativ, a portugalski iza que traži konjunktiv. Kod pedir osoba ostaje objekt s a (ili me, te, lhe), ali je glagol iza que i dalje u konjunktivu: Peço-te que venhas. U svakodnevnom govoru čut ćeš i pedir para + infinitiv: Pedi-lhe para vir. Deixar je drukčiji: uz deixar que + conjuntivo može imati i osobu kao objekt i infinitiv, a u svakodnevnom govoru to je uobičajeni izbor: Os meus pais não me deixam sair à noite (roditelji me ne puštaju van navečer). Susrest ćeš i Oxalá (dabogda, kamo sreće), staru riječ arapskog podrijetla iza koje uvijek dolazi konjunktiv: Oxalá faça sol no fim de semana! U Portugalu se često čuje; Espero que ima istu ulogu i neutralnije je.",
+					"Za konjunktiv trebaju dvije različite osobe: jedna koja želi i druga koja radi. Kad je riječ o istoj osobi, infinitiv dolazi odmah iza glagola, kao i u hrvatskom: Quero ir ao cinema (želim ići u kino), Espero chegar a horas (nadam se da ću stići na vrijeme), Prefiro ficar em casa. Hrvatski govornici ovdje lako pogriješe jer kažu i želim da idem, pa im se nameće „Quero que eu vá“. To je pogrešno: uz querer i preferir čim je subjekt isti, nestaju i que i konjunktiv. I uz esperar je za istu osobu normalan izbor infinitiv, iako hrvatski ovdje ima da + futur: usporedi Espero chegar a horas (nadam se da ću stići na vrijeme) i Espero que chegues a horas (nadam se da ćeš stići na vrijeme)."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-wishes-1",
+						"text": "Quero que venhas jantar connosco no sábado.",
+						"translation": "Želim da u subotu dođeš k nama na večeru.",
+						"focus": "venhas",
+						"distractors": [
+							"vens",
+							"vir",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-2",
+						"text": "Espero que estejas melhor da constipação.",
+						"translation": "Nadam se da ti je bolje od prehlade.",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estares"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-3",
+						"text": "O professor pede aos alunos que desliguem os telemóveis.",
+						"translation": "Profesor moli učenike da isključe mobitele.",
+						"focus": "desliguem",
+						"distractors": [
+							"desligam",
+							"desligar",
+							"desligem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-4",
+						"text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+						"translation": "Više bih volio da danas ostaneš kod kuće, jer je jako hladno.",
+						"focus": "fiques",
+						"distractors": [
+							"ficas",
+							"ficar",
+							"ficavas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-5",
+						"text": "Quero ir ao cinema contigo amanhã.",
+						"translation": "Želim sutra ići s tobom u kino.",
+						"focus": "ir",
+						"distractors": [
+							"que eu vá",
+							"vá",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-6",
+						"text": "Os meus pais não querem que eu saia à noite.",
+						"translation": "Moji roditelji ne žele da izlazim navečer.",
+						"focus": "saia",
+						"distractors": [
+							"saio",
+							"sair",
+							"sais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-7",
+						"text": "Oxalá faça sol no fim de semana!",
+						"translation": "Kamo sreće da vikend bude sunčan!",
+						"focus": "faça",
+						"distractors": [
+							"faz",
+							"fazer",
+							"faças"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-8",
+						"text": "Os meus pais não me deixam sair à noite.",
+						"translation": "Roditelji me ne puštaju van navečer.",
+						"focus": "sair",
+						"distractors": [
+							"saia",
+							"saio",
+							"saiam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Conjuntivo iza osjećaja i sumnje",
+			"lesson": {
+				"id": "b1-conjuntivo-doubt",
+				"level": "b1",
+				"title": "Conjuntivo iza osjećaja i sumnje: tenho pena que, duvido que, talvez",
+				"summary": "Iza izraza osjećaja (Tenho pena que, Estou contente que, Lamento que) i sumnje (Duvido que, Não acho que, Talvez) dolazi konjunktiv. Acho que i Penso que, kojima iznosiš što misliš, traže indikativ.",
+				"pattern": [
+					"Tenho pena que / Estou contente que / Lamento que / Duvido que + conjuntivo",
+					"Acho que / Penso que + indikativ; Não acho que / Não creio que + conjuntivo",
+					"Talvez + conjuntivo: Talvez chova amanhã."
+				],
+				"body": [
+					"Kad na nešto reagiraš osjećajem, glagol iza que dolazi u presente do conjuntivo (prezent konjunktiva). Nije važna sama činjenica, nego tvoj osjećaj prema njoj. Tenho pena que não possas vir (žao mi je što ne možeš doći), Estou contente que estejas aqui (drago mi je što si ovdje), Lamento que a loja esteja fechada (žao mi je što je trgovina zatvorena). Lamento je malo službenije od Tenho pena. Pazi: hrvatski ovdje ima što + indikativ, a portugalski que + konjunktiv. Kao i kod želja, trebaju dvije različite osobe. Kad je osoba ista, upotrebljava se infinitiv: iza ter pena i estar contente dodaj de ili por (Tenho pena de não poder ir, Estou contente por estar aqui); lamentar uzima infinitiv izravno (Lamento não poder ir).",
+					"Sa sumnjom je isto. Iza Duvido que (sumnjam da) uvijek dolazi konjunktiv: Duvido que o Rui saiba a resposta. I talvez (možda) traži konjunktiv kad stoji ispred glagola, a ondje obično i stoji: Talvez chova amanhã (možda će sutra kišiti), Talvez o Tiago tenha razão. Ovdje ne upotrebljavaj indikativ (chove, vai chover): „Talvez chove“ portugalskom uhu zvuči pogrešno. Iza talvez ne treba ni ir + infinitiv, jer presente do conjuntivo već pokriva budućnost: Talvez venham amanhã (možda dođu sutra). U svakodnevnom govoru čut ćeš i se calhar (možda), iza kojega dolazi indikativ: Se calhar chove amanhã.",
+					"Glagoli mišljenja traže pažnju. Acho que, Penso que i Creio que (mislim, vjerujem) iznose tvoje mišljenje kao istinito, pa traže indikativ: Acho que a Sofia tem razão. Nikad nemoj reći „Acho que tenha razão“. Kad ispred staviš não, mišljenje postaje sumnja i glagol prelazi u konjunktiv: Não acho que seja boa ideia sair agora, Não creio que ele venha. U hrvatskom mislim da i ne mislim da imaju isti glagolski oblik, a u portugalskom achar traži drukčiji način ovisno o tome je li sam achar zanijekan. Oprez: u svakodnevnom govoru não obično dolazi iza acho que. Tada niječe samo drugi glagol, koji ostaje u indikativu: Acho que não é boa ideia sair agora. To je češće od Não acho que seja boa ideia."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-doubt-1",
+						"text": "Tenho pena que não possas vir à festa.",
+						"translation": "Žao mi je što ne možeš doći na zabavu.",
+						"focus": "possas",
+						"distractors": [
+							"podes",
+							"pode",
+							"poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-2",
+						"text": "Estou contente que estejas aqui connosco.",
+						"translation": "Drago mi je što si ovdje s nama.",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-3",
+						"text": "Lamento que a loja esteja fechada hoje.",
+						"translation": "Žao mi je što je trgovina danas zatvorena.",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estejam",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-4",
+						"text": "Duvido que o Rui saiba a resposta.",
+						"translation": "Sumnjam da Rui zna odgovor.",
+						"focus": "saiba",
+						"distractors": [
+							"sabe",
+							"saibe",
+							"saber"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-5",
+						"text": "Acho que a Sofia tem razão.",
+						"translation": "Mislim da Sofia ima pravo.",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"tens",
+							"ter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-6",
+						"text": "Não acho que seja boa ideia sair agora.",
+						"translation": "Ne mislim da je dobra ideja sada izaći.",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"seje",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-7",
+						"text": "Talvez chova amanhã à tarde.",
+						"translation": "Možda će sutra poslijepodne kišiti.",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"chovam",
+							"chover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"talvez",
+					"duvidar"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conjuntivo iza é importante que, é preciso que",
+			"lesson": {
+				"id": "b1-conjuntivo-impersonal",
+				"level": "b1",
+				"title": "Conjuntivo iza é importante que, é preciso que",
+				"summary": "Bezlični izrazi potrebe, savjeta, mogućnosti ili prosudbe, kao É importante que, É preciso que i É possível que, traže konjunktiv; kad nije navedena nijedna osoba, dolazi infinitiv. É verdade que i É claro que iznose činjenice i traže indikativ.",
+				"pattern": [
+					"É importante / melhor / preciso / possível que + conjuntivo; Convém que + conjuntivo",
+					"É verdade que / É claro que + indikativ",
+					"nije navedena osoba → infinitiv: É importante dormir bem."
+				],
+				"body": [
+					"Mnoge portugalske rečenice počinju bezličnim izrazom: é + pridjev + que. Kad izraz iskazuje potrebu, savjet ili mogućnost, glagol iza que dolazi u presente do conjuntivo (prezent konjunktiva). É importante que bebas muita água (važno je da piješ puno vode), É melhor que leves um guarda-chuva (bolje ti je da poneseš kišobran), É preciso que façamos as reservas (moramo napraviti rezervacije), É possível que o voo chegue atrasado (moguće je da let kasni). Convém que (preporučljivo je da, od convir) malo je službenije i ponaša se jednako: Convém que vás ao médico. Isto vrijedi za izraze kojima nešto prosuđuješ ili na nešto reagiraš: É pena que não possas vir, É normal que estejas cansado.",
+					"Ove rečenice slažu se s hrvatskim važno je da, bolje je da, potrebno je da, samo što iza que dolazi konjunktiv umjesto običnog prezenta. Osoba se vidi u nastavku konjunktiva, pa provjeri tko vrši radnju i odaberi odgovarajući oblik: É preciso que vás (ti), É preciso que vamos (mi; isti oblik kao u prezentu), É preciso que vão (oni, vocês; također isto kao u prezentu). I niječni oblik funkcionira: Não é preciso que venhas (ne moraš doći). Po značenju je É possível que blizak izrazu talvez, i oba traže konjunktiv.",
+					"Dva slučaja ne traže konjunktiv. Prvo, É verdade que, É claro que i É certo que predstavljaju nešto kao činjenicu, pa traže indikativ, kao i Acho que: É verdade que o Miguel vive em Braga. S não ispred postaju sumnja i traže konjunktiv: Não é verdade que ele viva em Braga. Drugo, kad govoriš općenito i ne navodiš nikoga, izostavi que i upotrijebi infinitiv, kao u hrvatskom važno je dobro spavati: É importante dormir bem antes de um exame, É preciso ter paciência. Que i konjunktiv dodaj samo kad misliš na određenu osobu: É importante que durmas bem. S istim ćeš značenjem čuti i pročitati i osobni infinitiv, koji je u Portugalu vrlo čest: É importante dormires bem, É melhor levares um guarda-chuva. Oboje je ispravno; ova lekcija vježba konjunktiv."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-impersonal-1",
+						"text": "É importante que bebas muita água no verão.",
+						"translation": "Važno je da ljeti piješ puno vode.",
+						"focus": "bebas",
+						"distractors": [
+							"bebes",
+							"beber",
+							"bebias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-2",
+						"text": "É melhor que leves um guarda-chuva.",
+						"translation": "Bolje ti je da poneseš kišobran.",
+						"focus": "leves",
+						"distractors": [
+							"levas",
+							"levar",
+							"levaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-3",
+						"text": "É preciso que façamos as reservas hoje.",
+						"translation": "Moramo danas napraviti rezervacije.",
+						"focus": "façamos",
+						"distractors": [
+							"fazemos",
+							"fazamos",
+							"fizemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-4",
+						"text": "É possível que o voo chegue atrasado.",
+						"translation": "Moguće je da će let kasniti.",
+						"focus": "chegue",
+						"distractors": [
+							"chega",
+							"chegar",
+							"chegou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-5",
+						"text": "Convém que vás ao médico esta semana.",
+						"translation": "Trebao bi ovaj tjedan otići liječniku.",
+						"focus": "vás",
+						"distractors": [
+							"vais",
+							"ir",
+							"fores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-6",
+						"text": "É verdade que o Miguel vive em Braga.",
+						"translation": "Istina je da Miguel živi u Bragi.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivas",
+							"viver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-7",
+						"text": "É importante dormir bem antes de um exame.",
+						"translation": "Važno je dobro se naspavati prije ispita.",
+						"focus": "dormir",
+						"distractors": [
+							"durmas",
+							"dormes",
+							"dorme"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Conjuntivo iza para que, embora, antes que, até que",
+			"lesson": {
+				"id": "b1-conjuntivo-conjunctions",
+				"level": "b1",
+				"title": "Para que, embora, antes que: veznici s konjunktivom",
+				"summary": "Para que, embora, antes que, até que, sem que i caso traže konjunktiv (ovdje prezent). Kad je subjekt u oba dijela isti, upotrijebi para, antes de, sem ili até + infinitiv (Estudo para aprender); ispred glagola depois de uvijek traži infinitiv (Depois de jantar).",
+				"pattern": [
+					"para que, embora, antes que, até que, sem que, caso + conjuntivo: Explico outra vez para que percebas.",
+					"isti subjekt: para, antes de, sem, até + infinitiv: Estudo para aprender.",
+					"depois de + infinitiv: Depois de jantar, vamos sair."
+				],
+				"body": [
+					"Iza nekih veznika dolazi konjunktiv. Kad je glavni glagol u prezentu, futuru ili imperativu, kao u ovoj lekciji, to je presente do conjuntivo (prezent konjunktiva); iza glavnoga glagola u prošlom vremenu ili kondicionalu treba imperfeito do conjuntivo, koji ćeš upoznati u jednoj od sljedećih lekcija. Najkorisniji su para que (da, kako bi), embora (iako), antes que (prije nego što), até que (dok ne), sem que (a da ne) i caso (ako, u slučaju da). Vou falar devagar para que todos percebam (govorit ću polako da svi razumiju). Caso precises de ajuda, liga-me (ako ti treba pomoć, nazovi me). Pazi: caso traži presente do conjuntivo, caso precises. Futuro do conjuntivo, se precisares, ide uz se, kao što ćeš vidjeti u jednoj od sljedećih lekcija, pa je caso precisares pogrešno. Embora iznenađuje: čak i kad govoriš o običnoj činjenici, glagol je u konjunktivu, iako hrvatski iza iako ima indikativ. Embora esteja a chover, vamos sair (iako pada kiša, idemo van). Embora está a chover je pogrešno. Jedna iznimka koju ćeš sresti u pričama: kad até que govori o onome što se stvarno dogodilo u prošlosti, dolazi indikativ: Andou, andou, até que encontrou uma casa (hodao je i hodao dok nije našao kuću).",
+					"Para que, antes que, sem que i até que obično povezuju dva dijela s različitim subjektima: ja govorim, svi razumiju. Kad je subjekt u oba dijela isti, portugalski umjesto toga obično upotrebljava prijedlog s infinitivom: para (da bi, kako bi), antes de (prije; pazi na de, ne que), sem (bez), até (do, dok ne). Estudo para aprender (učim da bih naučio), a ne para que eu aprenda. Saí sem dizer nada (otišao sam ne rekavši ništa). Lava as mãos antes de comer (operi ruke prije jela). Fico aqui até acabar o trabalho (ostajem ovdje dok ne završim posao). I iza depois de (nakon, poslije) dolazi infinitiv: Depois de jantar, vamos ver um filme. Za razliku od antes de, on nema inačicu s que + presente do conjuntivo; s različitim subjektom europski portugalski upotrebljava depois de s infinitivo pessoal (vidi niže). Embora i caso se ne mijenjaju: zadržavaju konjunktiv i kad je subjekt isti. Embora esteja cansado, vou ao ginásio (iako sam umoran, idem u teretanu). Caso precises de ajuda, liga-me: tebi treba, ti zoveš. Možeš reći i apesar de (unatoč) + infinitiv: Apesar de estar cansado, vou ao ginásio; Apesar de estar a chover, vamos sair. S različitim subjektom europski portugalski vrlo često umjesto toga upotrebljava para, antes de, sem i até s infinitivo pessoal: para todos perceberem (= para que todos percebam), até eu voltar (= até que eu volte). Uz depois de to je uobičajen način: depois de eles chegarem. Infinitivo pessoal upoznat ćeš u jednoj od sljedećih lekcija.",
+					"Primjeri s para passar i Antes de sair pokazuju zamku. Kad jednom naučiš para que i antes que, primamljivo ih je upotrijebiti svaki put kad misliš „da bi“ ili „prije nego što“, pogotovo zato što i hrvatski kaže prije nego što izađem, s punim glagolom. No u A Rita estuda muito para passar no exame Rita uči i Rita polaže: jedan subjekt, dakle para + infinitiv. U Antes de sair, fecho sempre as janelas ja izlazim i ja zatvaram prozore: opet jedan subjekt. Para que i antes que čuvaj za dva različita subjekta: Explico outra vez para que percebas; Fecha a janela antes que chova. (Ponekad ćeš uz antes que čuti i jedan subjekt, kao u Vou-me embora antes que me arrependa ili antes que me esqueça. Javlja se i para que s jednim subjektom, uglavnom u službenom pisanom jeziku, ali u svakodnevnom govoru upotrijebi para + infinitiv: Estudo para que eu aprenda portugalskom uhu zvuči čudno.) Zapamti i malu riječ: antes que traži que i konjunktiv, antes de traži de i infinitiv. Pogrešni su i antes sair i antes que sair."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-conjunctions-1",
+						"text": "Vou falar devagar para que todos percebam.",
+						"translation": "Govorit ću polako da svi razumiju.",
+						"focus": "percebam",
+						"distractors": [
+							"percebem",
+							"perceberam",
+							"percebe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-2",
+						"text": "Embora esteja a chover, vamos dar um passeio.",
+						"translation": "Iako pada kiša, idemo u šetnju.",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estar",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-3",
+						"text": "Caso precises de ajuda, liga-me.",
+						"translation": "Ako ti zatreba pomoć, nazovi me.",
+						"focus": "precises",
+						"distractors": [
+							"precisas",
+							"precisares",
+							"precisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-4",
+						"text": "Espera aqui até que eu volte.",
+						"translation": "Čekaj ovdje dok se ne vratim.",
+						"focus": "volte",
+						"distractors": [
+							"volto",
+							"voltava",
+							"voltei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-5",
+						"text": "O Pedro sai à noite sem que os pais saibam.",
+						"translation": "Pedro navečer izlazi, a da roditelji ne znaju.",
+						"focus": "saibam",
+						"distractors": [
+							"sabem",
+							"saber",
+							"souberam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-6",
+						"text": "A Rita estuda muito para passar no exame.",
+						"translation": "Rita puno uči da bi položila ispit.",
+						"focus": "passar",
+						"distractors": [
+							"passe",
+							"passa",
+							"passou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-7",
+						"text": "Antes de sair, fecho sempre as janelas.",
+						"translation": "Prije nego što izađem, uvijek zatvorim prozore.",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes que",
+							"Antes",
+							"Antes da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-8",
+						"text": "Depois de jantar, vamos ver um filme.",
+						"translation": "Nakon večere gledat ćemo film.",
+						"focus": "Depois de",
+						"distractors": [
+							"Depois a",
+							"Depois",
+							"Depois da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"para que",
+					"embora",
+					"antes que",
+					"até que",
+					"sem que",
+					"caso"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Conjuntivo u odnosnim rečenicama: alguém que saiba",
+			"lesson": {
+				"id": "b1-conjuntivo-relative",
+				"level": "b1",
+				"title": "Alguém que saiba: conjuntivo u odnosnim rečenicama",
+				"summary": "Kad opisuješ nekoga ili nešto što nisi odredio (bilo koga tko odgovara opisu, ili nešto što možda ne postoji), glagol iza que stoji u konjunktivu: Procuro uma casa que tenha jardim. Kad znaš da postoji, dolazi indikativ: Tenho uma casa que tem jardim.",
+				"pattern": [
+					"procuro / quero / preciso de + um, uma, alguém + que + conjuntivo: uma casa que tenha jardim",
+					"Há alguém que...? / não há nada que... / não conheço ninguém que + conjuntivo",
+					"stvarna, poznata osoba ili stvar + que + indikativ: Tenho uma casa que tem jardim."
+				],
+				"body": [
+					"Odnosne rečenice s que već poznaješ: O homem que vive aqui é médico. Glagol iza que stoji u indikativu kad osoba ili stvar stvarno postoji i ti je poznaješ. Kad opisuješ nekoga ili nešto što još tražiš, želiš ili trebaš, a ne znaš postoji li, glagol dolazi u presente do conjuntivo (prezent konjunktiva). Procuro um apartamento que tenha varanda (tražim stan s balkonom: bilo koji stan, samo da ima balkon). To se često događa iza procurar, querer, precisar de i preferir kad za njima slijedi um, uma, algum ili alguém, ako ne misliš na nešto određeno što poznaješ: Procuro um livro que deixei aqui ontem govori o stvarnoj knjizi, pa deixei ostaje u indikativu. Isto se događa u pitanjima kao Há alguém que fale alemão? ili Conheces algum restaurante que abra ao domingo? U takvim ćeš pitanjima čuti i indikativ (Há alguém que fala alemão?); konjunktiv je uvijek ispravan, pa njega upotrebljavaj. S glavnim glagolom u prošlom vremenu dolazi imperfeito do conjuntivo: Procurava um apartamento que tivesse varanda. Upoznat ćeš ga u jednoj od sljedećih lekcija.",
+					"Niječne rečenice ponašaju se jednako. Kad kažeš da nešto ne postoji, glagol iza que dolazi u konjunktivu: Não conheço ninguém que viva no Algarve; Não há nada que eu possa fazer. Isto pravilo vrijedi i za onde: Quero viver numa cidade onde haja praia. Gledaj i riječ koja uvodi osobu ili stvar. Hrvatski nema članove, pa na njih ovdje moraš posebno paziti. Um, uma, algum i alguém (neki, neka, netko) često upućuju na nešto što još ne možeš odrediti, pa često povlače konjunktiv. O i a (određeni član) obično upućuju na nešto određeno: Procuro a rapariga que trabalha aqui govori o stvarnoj djevojci koja ovdje radi; samo je ne možeš pronaći, pa glagol ostaje u indikativu.",
+					"Usporedi Tenho uma casa que tem jardim i Procuro uma casa que tenha jardim. Kuća koju imaš stvarna je, pa tem; kuća koju tražiš možda ne postoji, pa tenha. Jednako tako Conheço uma rapariga que fala alemão ima fala, jer djevojku poznaješ i ona stvarno govori njemački. Hrvatski u oba slučaja ima isti oblik glagola (koja ima vrt), pa si postavi jedno pitanje: znam li da ta osoba ili stvar postoji? Ako da, indikativ. Ako ne, ili ako kažeš da ne postoji, konjunktiv."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-relative-1",
+						"text": "Procuro um apartamento que tenha varanda.",
+						"translation": "Tražim stan koji ima balkon.",
+						"focus": "tenha",
+						"distractors": [
+							"tenhas",
+							"tenham",
+							"ter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-2",
+						"text": "Há aqui alguém que fale alemão?",
+						"translation": "Govori li ovdje netko njemački?",
+						"focus": "fale",
+						"distractors": [
+							"falem",
+							"falar",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-3",
+						"text": "Não conheço ninguém que viva no Algarve.",
+						"translation": "Ne poznajem nikoga tko živi u Algarveu.",
+						"focus": "viva",
+						"distractors": [
+							"vive",
+							"vivam",
+							"viver"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-4",
+						"text": "Não há nada que eu possa fazer.",
+						"translation": "Ne mogu ništa učiniti.",
+						"focus": "possa",
+						"distractors": [
+							"posso",
+							"possas",
+							"poder"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-5",
+						"text": "A Inês precisa de alguém que a ajude nas mudanças.",
+						"translation": "Inês treba nekoga tko će joj pomoći oko selidbe.",
+						"focus": "ajude",
+						"distractors": [
+							"ajudem",
+							"ajudar",
+							"ajuda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-6",
+						"text": "Quero viver numa cidade onde haja praia.",
+						"translation": "Želim živjeti u gradu u kojem ima plaža.",
+						"focus": "haja",
+						"distractors": [
+							"hajam",
+							"haver",
+							"houvesse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-7",
+						"text": "Tenho uma casa que tem jardim.",
+						"translation": "Imam kuću s vrtom.",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"têm",
+							"tenho"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-8",
+						"text": "Conheço uma rapariga que fala alemão.",
+						"translation": "Poznajem djevojku koja govori njemački.",
+						"focus": "fala",
+						"distractors": [
+							"fale",
+							"falam",
+							"falar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Futuro do conjuntivo: quando puderes, se quiseres",
+			"lesson": {
+				"id": "b1-futuro-conjuntivo",
+				"level": "b1",
+				"title": "Futuro do conjuntivo: quando puderes, se quiseres",
+				"summary": "Futuro do conjuntivo govori o nečemu što se može dogoditi kasnije, iza quando, se, assim que, enquanto, como, quem i onde: Quando puderes, liga-me. U Portugalu je vrlo čest, a kod pravilnih glagola oblici za eu i ele izgledaju kao infinitiv.",
+				"pattern": [
+					"eles falaram → falar, falares, falar, falarmos, falarem",
+					"fizer, tiver, puder, quiser, for (ser/ir), vier (vir), vir (ver), disser, houver, estiver, souber, der, puser",
+					"quando / se / assim que / enquanto / como / quem / onde + futuro do conjuntivo: Se quiseres, vamos."
+				],
+				"body": [
+					"Futuro do conjuntivo (futur konjunktiva) lako se tvori. Uzmi oblik za eles u pretérito perfeito, makni -ram i dodaj nastavke -r, -res, -r, -rmos, -rem: falaram daje falar, falares, falar, falarmos, falarem; comeram daje comer; abriram daje abrir. Kod pravilnih glagola oblici za eu i ele izgledaju potpuno kao infinitiv, pa si ih možda već upotrebljavao, a da to nisi primijetio, a svih pet oblika jednako je osobnom infinitivu (infinitivo pessoal) koji si vidio u para todos perceberem i depois de eles chegarem. Razlikuje ih riječ ispred: iza prijedloga kao para ili depois de to je infinitivo pessoal; iza quando, se i ostalih riječi iz ove lekcije to je futuro do conjuntivo. Nepravilni glagoli jasno pokazuju vrijeme: fizeram, fizer; tiveram, tiver; puderam, puder; quiseram, quiser; vieram, vier; disseram, disser; estiveram, estiver; souberam, souber; deram, der; puseram, puser. Haver daje houver; u značenju „ima, postoji“ upotrebljava se samo u jednini: houve problemas (ne houveram problemas), se houver problemas (ne se houverem problemas). Ser i ir dijele jedan oblik, od foram: se eu for znači „ako budem“ ili „ako odem“. Pazi na ver i vir: viram daje vir (ako vidiš), vieram daje vier (ako dođeš). Kod nepravilnih glagola nemoj polaziti od infinitiva: quando puderes, ne quando poderes; se fores, ne se ires; quando estiveres, ne quando estares. Ver i vir zbunjuju čak i izvorne govornike: se eu vier (ako dođem), ne se eu vir, što znači „ako vidim“; i se eu vir (ako vidim), ne se eu ver.",
+					"Upotrebljava se kad rečenica govori o nečemu što se može dogoditi u budućnosti: iza quando (kad), se (ako), assim que i logo que (čim), enquanto (dok, dokle god) te iza como, quem, o que i onde kad znače „kako god“, „tko god“, „što god“ i „gdje god“. Quando puderes, liga-me. Se quiseres, vamos ao cinema. Quem tiver bilhete pode entrar. Faz como quiseres. Drugi je glagol obično u prezentu, futuru, ir + infinitiv ili imperativu. Hrvatski ovdje ima futur II (kad budeš mogao, ako budeš htio) ili prezent svršenog glagola (čim stignemo), a futur I ne upotrebljava (ne „kad ćeš moći“). No u govoru vrlo često stavlja i običan prezent nesvršenog glagola (kad možeš, ako želiš), i upravo odatle dolazi tipična pogreška quando podes. Portugalski ovdje ne stavlja običan prezent: reci quando puderes, a ne quando podes. U Portugalu se quando puderes čuje stalno, u svakodnevnom govoru i u pisanom jeziku, pa neka ti to postane navika. Dvije zamke: u pitanjima, izravnim ili neizravnim, quando traži indikativ (Quando vens? Não sei quando ele vem), a tako i se u značenju „je li“ (Não sei se ele vem). A kad veznik se uvodi nešto što već znaš ili uzimaš kao istinito (vidiš to ili ti je netko upravo rekao), normalan je prezent: Se estás cansado, vai deitar-te („kad već kažeš da si umoran“). Ako samo pretpostavljaš, ispravan je i futuro do conjuntivo: Se estiveres cansado, vai deitar-te.",
+					"Quando chove, costumo ir de autocarro para o trabalho ima prezent, a ne futuro do conjuntivo. To je navika, nešto što se događa svaki put kad pada kiša, a za navike i opće istine quando, se i sempre que traže prezent, baš kao i u hrvatskom (kad pada kiša, idem autobusom): Se chove, fico em casa. Isto vrijedi za enquanto kad misliš „upravo sada“ ili „obično“: Enquanto o jantar está no forno, ponho a mesa. Quando chover, levo o guarda-chuva drukčije je: govori o jednom kišnom danu koji još nije došao. I pravila i upute gledaju unaprijed, na svaki slučaj koji može nastupiti, pa traže futuro do conjuntivo: Quem chegar atrasado não pode entrar; Quando a água ferver, junta o arroz. Zato se pitaj: govorim li o onome što se obično događa ili o nečemu što tek dolazi? Navika: prezent (Quando chove..., Se chove...). Budućnost, pravila i upute: futuro do conjuntivo (Quando chover..., Se chover...)."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-conjuntivo-1",
+						"text": "Quando puderes, liga-me.",
+						"translation": "Nazovi me kad budeš mogao.",
+						"focus": "puderes",
+						"distractors": [
+							"poderes",
+							"pudesses",
+							"podias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-2",
+						"text": "Se quiseres, vamos ao cinema no sábado.",
+						"translation": "Ako želiš, možemo u subotu u kino.",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-3",
+						"text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+						"translation": "Čim stignemo u Lisabon, poslat ćemo ti poruku.",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegaríamos",
+							"chegássemos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-4",
+						"text": "Faz como quiseres.",
+						"translation": "Učini kako god želiš.",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-5",
+						"text": "Quem tiver bilhete pode entrar já.",
+						"translation": "Tko ima kartu, može odmah ući.",
+						"focus": "tiver",
+						"distractors": [
+							"tiveres",
+							"terá",
+							"tivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-6",
+						"text": "Enquanto estiveres em Faro, fica na nossa casa.",
+						"translation": "Dok budeš u Farou, odsjedni kod nas.",
+						"focus": "estiveres",
+						"distractors": [
+							"estivesses",
+							"estiveste",
+							"estares"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-7",
+						"text": "Se fores ao Porto, visita a Ribeira.",
+						"translation": "Ako odeš u Porto, posjeti Ribeiru.",
+						"focus": "fores",
+						"distractors": [
+							"ires",
+							"fosses",
+							"vás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-8",
+						"text": "Quando chove, costumo ir de autocarro para o trabalho.",
+						"translation": "Kad pada kiša, obično idem na posao autobusom.",
+						"focus": "chove",
+						"distractors": [
+							"chovesse",
+							"chova",
+							"choveu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Pretérito imperfeito do conjuntivo",
+			"lesson": {
+				"id": "b1-imperfeito-conjuntivo",
+				"level": "b1",
+				"title": "Pretérito imperfeito do conjuntivo: queria que viesses",
+				"summary": "Pretérito imperfeito do conjuntivo konjunktiv je koji dolazi iza glavnoga glagola u prošlom vremenu ili kondicionalu: Queria que viesses, Pedi-lhe que esperasse. Treba ti i iza como se te u nestvarnim pogodbama sa se.",
+				"pattern": [
+					"eles falaram → falasse, falasses, falasse, falássemos, falassem",
+					"fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+					"prošlo vrijeme ili kondicional + que + imperfeito do conjuntivo: Pedi-lhe que esperasse."
+				],
+				"body": [
+					"Pretérito imperfeito do conjuntivo (imperfekt konjunktiva) također se tvori od oblika za eles u pretérito perfeito: makni -ram i dodaj -sse, -sses, -sse, -ssemos, -ssem. Falaram daje falasse, falasses, falasse, falássemos, falassem; comeram daje comesse; partiram daje partisse; saíram daje saísse. Oblik za nós ima naglasni znak na samoglasniku ispred -ssemos, a znak preslikava izgovor tog samoglasnika u obliku za eles: falaram → falássemos, partiram → partíssemos, comeram (zatvoreno e) → comêssemos (također lêssemos), fizeram (otvoreno e) → fizéssemos (također tivéssemos, estivéssemos, viéssemos, déssemos), viram → víssemos, foram (zatvoreno o) → fôssemos. Nepravilni glagoli slijede isto pravilo, pa ako znaš pretérito perfeito, znaš i ovo vrijeme: fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse. Foram daje fosse, i za ser i za ir.",
+					"Treba ti u istim situacijama kao presente do conjuntivo (želje, molbe, osjećaji, sumnja, é importante que, para que, embora), ali kad je glavni glagol u prošlom vremenu ili u kondicionalu. Quero que venhas postaje Queria que viesses (htio sam da dođeš, ili uljudno: htio bih da dođeš). Peço ao Rui que espere postaje Pedi ao Rui que esperasse. Era importante que todos estivessem a horas. Gostava que me dissesses a verdade. U Portugalu imperfeito (queria, gostava, ia) u govoru obično zamjenjuje kondicional (quereria, gostaria, iria), osobito u uljudnim željama; u oba slučaja glagol iza que dolazi u imperfeito do conjuntivo: Gostava que viesses, Gostaria que viesses. To je i normalno vrijeme iza como se (kao da), čak i kad se govori o sadašnjosti: O Tiago fala como se fosse o chefe. Pojavljuje se i iza se u nestvarnim pogodbama, Se tivesse tempo, ia contigo (ia = iria), koje ćeš vježbati u sljedećoj lekciji.",
+					"Primjer A Sofia quer que eu vá com ela pokazuje drugu stranu. Quer je u prezentu, pa i konjunktiv ostaje u prezentu: vá, a ne fosse. U pravilu odlučuje vrijeme glavnoga glagola. Presente, futuro ili imperativ u glavnoj rečenici: presente do conjuntivo. Pretérito perfeito, imperfeito ili kondicional u glavnoj rečenici: obično imperfeito do conjuntivo. Hrvatski govornici to lako pomiješaju (queria que venhas, quer que eu fosse), jer hrvatski iza da ne mijenja oblik prema glavnom glagolu: želim da dođeš, htio sam da dođeš. Provjeri prvi glagol prije nego što odabereš drugi. (Dvije iznimke koje ćeš sresti kasnije: iza pretérito perfeito možeš zadržati presente do conjuntivo kad je svrha još pred nama, Trouxe-te este livro para que o leias; a glavni glagol u prezentu može imati imperfeito kad se konjunktiv odnosi na stanje u prošlosti, Duvido que ele soubesse a resposta.)"
+				],
+				"examples": [
+					{
+						"id": "b1-imperfeito-conjuntivo-1",
+						"text": "Queria que viesses jantar connosco.",
+						"translation": "Htio bih da dođeš k nama na večeru.",
+						"focus": "viesses",
+						"distractors": [
+							"venhas",
+							"vieste",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-2",
+						"text": "Pedi ao Rui que esperasse uns minutos.",
+						"translation": "Zamolio sam Ruija da pričeka nekoliko minuta.",
+						"focus": "esperasse",
+						"distractors": [
+							"esperou",
+							"esperava",
+							"esperar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-3",
+						"text": "O Tiago fala como se fosse o chefe.",
+						"translation": "Tiago govori kao da je on šef.",
+						"focus": "fosse",
+						"distractors": [
+							"é",
+							"seja",
+							"foi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-4",
+						"text": "Era importante que todos estivessem a horas.",
+						"translation": "Bilo je važno da svi stignu na vrijeme.",
+						"focus": "estivessem",
+						"distractors": [
+							"estejam",
+							"estavam",
+							"estivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-5",
+						"text": "Gostava que me dissesses a verdade.",
+						"translation": "Volio bih da mi kažeš istinu.",
+						"focus": "dissesses",
+						"distractors": [
+							"digas",
+							"disseste",
+							"dizias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-6",
+						"text": "Os meus pais não queriam que eu saísse sozinho.",
+						"translation": "Moji roditelji nisu htjeli da izlazim sam.",
+						"focus": "saísse",
+						"distractors": [
+							"saia",
+							"saí",
+							"saíssem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-7",
+						"text": "A professora explicou tudo outra vez para que percebêssemos.",
+						"translation": "Profesorica je sve ponovno objasnila da bismo razumjeli.",
+						"focus": "percebêssemos",
+						"distractors": [
+							"percebíamos",
+							"percebemos",
+							"perceberíamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-8",
+						"text": "A Sofia quer que eu vá com ela.",
+						"translation": "Sofia želi da idem s njom.",
+						"focus": "vá",
+						"distractors": [
+							"fosse",
+							"vou",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Se: stvarne i nestvarne pogodbe",
+			"lesson": {
+				"id": "b1-conditions",
+				"level": "b1",
+				"title": "Se: stvarne i nestvarne pogodbe (se chover, se tivesse)",
+				"summary": "Stvarna ili vjerojatna pogodba u budućnosti traži se + futuro do conjuntivo (Se chover, fico em casa); pogodba o sadašnjosti traži se + prezent (Se estás cansada, vai deitar-te). Nestvarna ili malo vjerojatna traži se + imperfeito do conjuntivo (Se tivesse tempo, ia contigo).",
+				"pattern": [
+					"se + futuro do conjuntivo, zatim prezent, futur ili imperativ: Se chover, fico em casa.",
+					"se + imperfeito do conjuntivo, zatim kondicional (u govoru: imperfeito): Se tivesse tempo, ia contigo.",
+					"se = je li, + indikativ: Não sei se ele vem."
+				],
+				"body": [
+					"Se (ako) uvodi pogodbu. Kad je pogodba stvarna ili vjerojatna i odnosi se na budućnost, glagol iza se dolazi u futuro do conjuntivo (futur konjunktiva), koji si upoznao u jednoj od prethodnih lekcija: se chover (ako bude kišilo), se puderes (ako budeš mogao), se tivermos tempo (ako budemo imali vremena). Hrvatski ovdje ima futur II ili prezent (ako pada kiša), pa učenici često napišu se chove kad misle na sutra. U njegovanom europskom portugalskom to zvuči pogrešno. Drugi dio rečenice ima prezent, futur ili imperativ: Se chover, fico em casa. Se puderes, liga-me. Kad se pogodba odnosi na sadašnjost (nešto što bi upravo sada moglo biti istina ili što ti je upravo rečeno), se traži prezent: Se estás cansada, vai deitar-te. Za opće pravilo upotrebljava se oboje: Se misturas azul e amarelo, dá verde ili Se misturares azul e amarelo, dá verde (ako pomiješaš plavu i žutu, dobiješ zelenu). Pogodba o prošlosti koja bi mogla biti istinita ima prošlo vrijeme indikativa: Se ele disse isso, enganou-se (ako je to rekao, prevario se). Nestvarne pogodbe o prošlosti (se tivesse sabido, da sam znao) imaju složena vremena i ovdje se ne obrađuju.",
+					"Kad je pogodba nestvarna ili malo vjerojatna (nešto što zamišljaš: nije istina sada ili se ne očekuje da će se dogoditi), upotrijebi se + pretérito imperfeito do conjuntivo (imperfekt konjunktiva): se tivesse, se fosse, se pudesse, se soubesse. Usporedi Se ganharmos a lotaria (moglo bi se dogoditi) i Se ganhássemos a lotaria (ne očekujemo to). Hrvatski takve pogodbe gradi s kad bi ili da + prezent (kad bih imao vremena, išao bih; da imam vremena, išao bih), a portugalski u dijelu sa se ima imperfeito do conjuntivo. U pisanom jeziku drugi dio rečenice ima condicional (kondicional), kao u hrvatskom: Se tivesse tempo, iria contigo. U svakodnevnom govoru u Portugalu ondje se vrlo često upotrebljava pretérito imperfeito (imperfekt): Se tivesse tempo, ia contigo. Oboje je ispravno, a imperfeito jednostavno zvuči opuštenije. Nauči ustaljeni izraz Se eu fosse a ti (da sam na tvom mjestu). Tri oblika nikad ne dolaze izravno iza se u pogodbi: futur (nikad se choverá), kondicional (nikad se teria, iako hrvatski kaže kad bih imao) i presente do conjuntivo (nikad se tenha). Ne miješaj ni dva obrasca: se tiver ide uz fico ili ficarei, a se tivesse uz ficava ili ficaria.",
+					"Ne znači svaki se „ako“. Iza saber, perguntar, ver ili não ter a certeza se znači „je li“ i uvodi neizravno pitanje, a ne pogodbu. Glagol je tada u indikativu, kao i u izravnom pitanju. Ele vem? postaje Não sei se ele vem (ne znam dolazi li). Pergunta-lhe se ela já chegou (pitaj ga je li ona već stigla). Za razliku od se u pogodbi, iza se u značenju „je li“ može doći i futur ili kondicional: Não sei se ele virá, Perguntei se ele viria. Evo brzog testa. Ako na hrvatskom možeš reći „je li“ ili glagol + li, to je neizravno pitanje i dolazi indikativ. Ako ima smisla samo „ako“, to je pogodba i vrijede gornja pravila: futuro do conjuntivo za vjerojatnu budućnost (se chover), prezent za nešto što je sada istina (se estás cansada), prošlo vrijeme indikativa za stvarnu prošlost (se ele disse) i imperfeito do conjuntivo za nešto zamišljeno (se chovesse)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditions-1",
+						"text": "Se chover amanhã, fico em casa a ler.",
+						"translation": "Ako sutra bude kišilo, ostat ću kod kuće čitati.",
+						"focus": "chover",
+						"distractors": [
+							"chovesse",
+							"choverá",
+							"chova"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-2",
+						"text": "Se puderes, liga-me logo à noite.",
+						"translation": "Ako budeš mogao, nazovi me večeras.",
+						"focus": "puderes",
+						"distractors": [
+							"pudesses",
+							"poderes",
+							"possas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-3",
+						"text": "Se tivesse mais tempo, ia contigo ao Porto.",
+						"translation": "Da imam više vremena, išao bih s tobom u Porto.",
+						"focus": "tivesse",
+						"distractors": [
+							"tiver",
+							"tenho",
+							"teria"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-4",
+						"text": "Se eu fosse a ti, falava com a diretora.",
+						"translation": "Da sam na tvom mjestu, razgovarao bih s ravnateljicom.",
+						"focus": "fosse",
+						"distractors": [
+							"for",
+							"seria",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-5",
+						"text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+						"translation": "Kad bismo dobili na lotu, kupili bismo kuću u Algarveu.",
+						"focus": "compraríamos",
+						"distractors": [
+							"compramos",
+							"compraremos",
+							"comprássemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-6",
+						"text": "Se estás cansada, vai deitar-te mais cedo.",
+						"translation": "Ako si umorna, idi ranije u krevet.",
+						"focus": "estás",
+						"distractors": [
+							"estivesses",
+							"estejas",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-7",
+						"text": "Não sei se o Pedro vem ao jantar.",
+						"translation": "Ne znam dolazi li Pedro na večeru.",
+						"focus": "vem",
+						"distractors": [
+							"vier",
+							"viesse",
+							"venha"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Infinitivo pessoal: para fazermos",
+			"lesson": {
+				"id": "b1-personal-infinitive",
+				"level": "b1",
+				"title": "Infinitivo pessoal: para fazermos, antes de chegarem",
+				"summary": "Portugalski infinitiv može imati nastavke za lice: falares, falarmos, falarem. Taj infinitivo pessoal upotrebljavaš kad infinitiv ima vlastiti subjekt, uglavnom iza prijedloga i iza é melhor: para tu perceberes, antes de eles chegarem, é melhor irmos.",
+				"pattern": [
+					"falar, falares, falar, falarmos, falarem (eu i ele/ela: bez nastavka)",
+					"prijedlog + (subjekt) + infinitivo pessoal: para tu perceberes, antes de eles chegarem, ao chegarmos",
+					"para que percebas = para perceberes; É melhor irmos."
+				],
+				"body": [
+					"Portugalski ima nešto što većina jezika, pa ni hrvatski, nema: infinitiv s nastavcima za lice, infinitivo pessoal (osobni infinitiv). Tvori se tako da infinitivu dodaš -es za tu, -mos za nós i -em za eles, elas i vocês: falar, falares, falar, falarmos, falarem. Za eu, ele, ela, você i o senhor ništa se ne dodaje, pa izgleda isto kao obični infinitiv. Nepravilnih oblika nema: sermos, termos, fazermos, irem, porem. Samo goli oblik pôr ima naglasni znak, pa pores, pormos, porem piši bez njega. Pazi da ga ne zamijeniš s futuro do conjuntivo (futurom konjunktiva). Ta dva izgledaju jednako kod pravilnih glagola (se falarmos) i kod glagola koji su nepravilni samo u prezentu (se pedirmos, se ouvirmos), ali ne i kod glagola s nepravilnim pretérito perfeito (fiz, tive, fui): para fazermos, ali se fizermos; para termos, ali se tivermos; é melhor irmos, ali se formos. Posebno pazi na ver i vir: para vermos, ali se virmos; para virmos, ali se viermos.",
+					"Upotrebljava se kad infinitiv ima vlastiti subjekt, osobito kad se taj subjekt razlikuje od subjekta glavnoga glagola ili kad želiš jasno reći tko vrši radnju. Najčešći je iza prijedloga kao para (da, kako bi), antes de, depois de, sem, até i ao (pri, kad): para tu perceberes, antes de eles chegarem, ao chegarmos (kad smo stigli). Dolazi i iza é melhor, é importante i é preciso: É melhor irmos. Često zamjenjuje rečenicu s que i konjunktivom, a govornici ga vole jer je kraći: para que percebas = para perceberes, antes que eles cheguem = antes de eles chegarem. Hrvatski ovdje obično ima rečenicu s da ili prije nego što, pa osobni infinitiv nema hrvatskog pandana i treba ga posebno uvježbati. U njegovanom pisanom jeziku de se ne spaja s članom subjekta: antes de os alunos chegarem. U govoru se čuje i antes dos alunos chegarem.",
+					"Nemoj dodavati nastavke posvuda. Kad infinitiv dopunjuje glagol i ima isti subjekt, upotrijebi obični infinitiv. To vrijedi za glagole iza kojih infinitiv dolazi izravno (querer, poder, saber, ir) i za glagole sa stalnim prijedlogom (gostar de, ter de, começar a, acabar de): Queremos sair cedo, nikad queremos sairmos; Temos de sair, nikad temos de sairmos. Vocês podem entrar. Nastavci pripadaju ondje gdje infinitiv ima vlastiti subjekt, uglavnom iza prijedloga kao para, antes de, depois de, sem i ao te iza é melhor. Iza tih prijedloga, kad je subjekt isti kao subjekt glavnoga glagola, moguća su oba oblika: Lavámos as mãos antes de comer ili antes de comermos."
+				],
+				"examples": [
+					{
+						"id": "b1-personal-infinitive-1",
+						"text": "Vou explicar outra vez para tu perceberes melhor.",
+						"translation": "Objasnit ću ponovno da bolje razumiješ.",
+						"focus": "perceberes",
+						"distractors": [
+							"perceber",
+							"percebes",
+							"perceberem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-2",
+						"text": "Temos de sair antes de eles chegarem.",
+						"translation": "Moramo otići prije nego što oni stignu.",
+						"focus": "chegarem",
+						"distractors": [
+							"chegar",
+							"chegam",
+							"chegamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-3",
+						"text": "É melhor irmos de comboio para o Porto.",
+						"translation": "Bolje da idemo vlakom u Porto.",
+						"focus": "irmos",
+						"distractors": [
+							"vamos",
+							"iremos",
+							"formos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-4",
+						"text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+						"translation": "Kad smo stigli u Coimbru, nazvali smo Ritu.",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegamos",
+							"chegámos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-5",
+						"text": "Obrigado por me ajudares com as malas.",
+						"translation": "Hvala ti što si mi pomogao s koferima.",
+						"focus": "ajudares",
+						"distractors": [
+							"ajudas",
+							"ajudaste",
+							"ajudasses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-6",
+						"text": "Fechei a janela para as crianças não terem frio.",
+						"translation": "Zatvorio sam prozor da djeci ne bude hladno.",
+						"focus": "terem",
+						"distractors": [
+							"ter",
+							"tenham",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-7",
+						"text": "Nós queremos sair cedo amanhã.",
+						"translation": "Želimo sutra rano otići.",
+						"focus": "sair",
+						"distractors": [
+							"sairmos",
+							"saímos",
+							"sairemos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Dvije zamjenice zajedno: mo, lho",
+			"lesson": {
+				"id": "b1-clitic-contractions",
+				"level": "b1",
+				"title": "Dvije zamjenice zajedno: mo, to, lho",
+				"summary": "Kad se neizravna zamjenica nađe uz izravnu, europski portugalski spaja ih u jednu riječ: me + o = mo, te + a = ta, lhe + os = lhos. U Portugalu su normalne u pisanom jeziku i česte u svakodnevnom govoru: Dá-mo. Ela deu-ma. Já lho disse.",
+				"pattern": [
+					"me + o, a, os, as = mo, ma, mos, mas; te + o, a, os, as = to, ta, tos, tas",
+					"lhe ili lhes + o, a, os, as = lho, lha, lhos, lhas",
+					"Dá-mo. Ela deu-ma. Já lho disse."
+				],
+				"body": [
+					"Ponekad glagol ima dvije nenaglašene zamjenice: neizravnu (me, te, lhe, lhes, kao hrvatski dativ mi, ti, mu) i izravnu (o, a, os, as, kao akuzativ ga, je, ih). Tada ih europski portugalski spaja u jednu riječ. Neizravna dolazi prva i gubi svoje e, a izravna se dodaje: me + o = mo, te + a = ta, lhe + os = lhos. Redoslijed je isti kao u hrvatskom (dao sam mu ga: najprije dativ, pa akuzativ), samo što hrvatski zamjenice ne spaja. Tako nastaju mo, ma, mos, mas; to, ta, tos, tas; i lho, lha, lhos, lhas. I lhes postaje lho, pa Dei-lho može značiti „dao sam mu ga“, „dao sam joj ga“, „dao sam vam ga“ ili „dao sam im ga“. Drugi dio slaže se sa stvari, a ne s osobom: knjiga (o livro) daje mo, ključ (a chave, ženskog roda) daje ma, karte (os bilhetes) daju mos. Pazi da se rod ravna prema portugalskoj imenici, a ne prema hrvatskoj. Uz nos i vos otpada završno -s, a izravna zamjenica postaje lo: no-lo, vo-las. Ti su oblici službeni, pa ih trebaš samo prepoznati.",
+					"Par stoji ondje gdje bi stajala jedna zamjenica. U običnoj izjavnoj rečenici ili zapovijedi dolazi iza glagola sa spojnicom: Dá-mo (daj mi ga), Ela deu-ma (dala mi ju je), Podes dar-lhos? Budući da mo, to, lho i ostali počinju suglasnikom, glagol ispred njih zadržava završno r ili s, za razliku od položaja ispred samih o, a, os, as (dá-los, damo-lo): dar-lhos, ne dá-lhos; damos-lho, ne damo-lho. Iza não, já, nunca, também, que, quem i drugih riječi koje privlače zamjenicu par prelazi ispred glagola, bez spojnice: Já lho disse (već sam mu to rekao), Não ta dou (ne dam ti je). Nikad ne razdvajaj dvije zamjenice: dá-me-o i lhe-o u europskom su portugalskom pogrešni. U Brazilu se ti stopljeni oblici gotovo nikad ne upotrebljavaju, ali u Portugalu su normalni u pisanom jeziku i česti u svakodnevnom govoru, osobito mo i lho.",
+					"Spajaj samo kad stvarno postoji izravna zamjenica. Iza dizer, perguntar ili pedir ono što je rečeno često je cijela rečenica s que, i tada upotrebljavaš samo lhe: Disse-lhe que não podia ir (rekao sam mu da ne mogu ići), nikad disse-lho que. U opuštenom svakodnevnom govoru ljudi često izostave i izravnu zamjenicu kad je jasno o čemu je riječ: Já lhe disse, Dás-me? (daš mi?), Empresto-te. To je normalno, ali u njegovanom pisanom jeziku stopljeni oblici europska su norma."
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-contractions-1",
+						"text": "Esse livro é meu. Dá-mo, por favor.",
+						"translation": "Ta knjiga je moja. Daj mi je, molim te.",
+						"focus": "Dá-mo",
+						"distractors": [
+							"Dá-me-o",
+							"Dá-ma",
+							"Mo dá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-2",
+						"text": "A Rita pediu-me a chave e eu dei-lha logo.",
+						"translation": "Rita je od mene tražila ključ i odmah sam joj ga dao.",
+						"focus": "dei-lha",
+						"distractors": [
+							"dei-lho",
+							"dei-ma",
+							"dei-lhe-a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-3",
+						"text": "Deste o recado à Sofia? Sim, já lho dei.",
+						"translation": "Jesi li Sofiji prenio poruku? Jesam, već sam joj je prenio.",
+						"focus": "lho",
+						"distractors": [
+							"lha",
+							"mo",
+							"lhe-o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-4",
+						"text": "Pedi a receita à avó e ela deu-ma.",
+						"translation": "Tražio sam od bake recept i dala mi ga je.",
+						"focus": "deu-ma",
+						"distractors": [
+							"deu-mo",
+							"deu-me-a",
+							"ma deu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-5",
+						"text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+						"translation": "Tiagu trebaju karte. Možeš li mu ih dati?",
+						"focus": "dar-lhos",
+						"distractors": [
+							"dar-lhe-os",
+							"dar-lho",
+							"dar-lha",
+							"dá-lhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-6",
+						"text": "Se precisares do meu carro, eu empresto-to.",
+						"translation": "Ako ti zatreba moj auto, posudit ću ti ga.",
+						"focus": "empresto-to",
+						"distractors": [
+							"empresto-ta",
+							"empresto-te-o",
+							"to empresto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-7",
+						"text": "Disse-lhe que não podia ir à festa.",
+						"translation": "Rekao sam mu da ne mogu doći na zabavu.",
+						"focus": "Disse-lhe",
+						"distractors": [
+							"Disse-lho",
+							"Disse-o",
+							"Lhe disse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Zamjenice unutar glagola: dar-lhe-ei",
+			"lesson": {
+				"id": "b1-mesoclisis",
+				"level": "b1",
+				"title": "Zamjenice unutar glagola: dar-lhe-ei, dir-te-ia",
+				"summary": "U futuru i kondicionalu zamjenica koja dolazi iza glagola ulazi u sam glagol: dar-lhe-ei, dir-te-ia, fá-lo-ei. To je službeni pisani europski portugalski, pa ga nauči prepoznati; u govoru se kaže Vou dizer-te ili se zamjenica iza não stavlja ispred glagola.",
+				"pattern": [
+					"osnova + zamjenica + nastavak: dar-lhe-ei, dir-te-ia, far-se-á",
+					"uz o, a, os, as otpada r: fá-lo-ei, comprá-la-ia, vê-los-emos",
+					"govor: Vou dizer-te. Iza riječi koja privlači zamjenicu: Não te direi."
+				],
+				"body": [
+					"Futuro (futur) i condicional (kondicional) grade se na infinitivu: dar + ei = darei, dar + ia = daria. Dizer, fazer i trazer imaju dir-, far- i trar-: direi, faria, trarei. Kad bi zamjenica trebala doći iza jednoga od tih glagola, europski portugalski stavlja je u sam glagol, između osnove i nastavka, s dvije spojnice: dar-lhe-ei (dat ću mu, joj ili vam), dir-te-ia (rekao bih ti), far-se-á (učinit će se), ver-nos-emos (vidjet ćemo se). Uz o, a, os i as otpada r osnove, a zamjenica postaje lo, la, los, las. Završno a tada dobiva akut, a završno e cirkumfleks: fá-lo-ei (učinit ću to), comprá-la-ia (kupio bih je), vê-los-emos (vidjet ćemo ih). Završno o dobiva cirkumfleks: pô-lo-ei (stavit ću ga). Završno i obično nema naglasnog znaka: di-lo-ei (reći ću to), parti-lo-ei (razbit ću ga). Iznimka su glagoli na -uir i -air, jer je samoglasnik i naglašen odmah iza drugog samoglasnika: construí-lo-emos (izgradit ćemo ga), incluí-la-ia (uključio bih je). Ta se pojava zove mezokliza (mesóclise).",
+					"Mezokliza pripada službenom pisanom europskom portugalskom: službenim dopisima, zakonima, novinama, knjigama i nekim govorima. Trebaš je prepoznati kad čitaš, ali je ne moraš upotrebljavati. U svakodnevnom govoru nitko ne kaže dar-lhe-ei. Umjesto toga upotrebljavaš ir + infinitiv (Vou dizer-te, ili u govoru vrlo često Vou-te dizer), prezent za budućnost (Amanhã dou-lhe a resposta) ili imperfeito umjesto kondicionala (Se pudesse, dizia-te). Nikad ne stavljaj zamjenicu iza cijeloga glagola (darei-lhe, diria-te): u europskom je portugalskom to jednostavno pogrešno. Ni rečenicu ne počinji zamjenicom (Lhe darei): to je brazilski i u Portugalu također pogrešno.",
+					"Mezokliza se događa samo ondje gdje bi zamjenica došla iza glagola. Ako ispred glagola stoji riječ koja privlači zamjenicu (não, nunca, já, também, que, quem ili se), zamjenica ide ispred cijeloga glagola, a futur ili kondicional ostaje u jednom komadu: Não lhe direi nada (neću mu ništa reći), Disse que te telefonaria (rekao je da će te nazvati). Subjekt ispred glagola ne privlači zamjenicu: Eu dar-lhe-ei a resposta, A reunião realizar-se-á amanhã (ne eu lhe darei, što je brazilski). Iznimka je subjekt kao ninguém, alguém ili tudo, koji je privlači: Ninguém lhe dirá nada. Veznik se privlači je samo unutar svoje rečenice: Não sei se lhe direi (ne znam hoću li mu reći). Glavna rečenica koja slijedi iza rečenice sa se zadržava normalan red: Se pudesse, dir-te-ia a verdade (u govoru: dizia-te). Kad postoji riječ koja privlači zamjenicu, nema se što razdvajati, pa je položaj zamjenice isti u govoru i u pisanom jeziku. Ipak, u svakodnevnom govoru češće ćeš reći Não lhe vou dizer nada ili Não lhe digo nada."
+				],
+				"examples": [
+					{
+						"id": "b1-mesoclisis-1",
+						"text": "Dar-lhe-ei uma resposta até sexta-feira.",
+						"translation": "Dat ću vam odgovor do petka.",
+						"focus": "Dar-lhe-ei",
+						"distractors": [
+							"Darei-lhe",
+							"Lhe darei",
+							"Dar-ei-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-2",
+						"text": "A reunião realizar-se-á no gabinete do diretor.",
+						"translation": "Sastanak će se održati u ravnateljevu uredu.",
+						"focus": "realizar-se-á",
+						"distractors": [
+							"realizará-se",
+							"realizar-se-ão",
+							"realizar-se-ei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-3",
+						"text": "Se pudesse, dir-te-ia a verdade.",
+						"translation": "Kad bih mogao, rekao bih ti istinu.",
+						"focus": "dir-te-ia",
+						"distractors": [
+							"diria-te",
+							"dir-te-ei",
+							"dizer-te-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-4",
+						"text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+						"translation": "Što se tiče dokumenata, poslat ćemo ih sutra poštom.",
+						"focus": "enviá-los-emos",
+						"distractors": [
+							"enviaremo-los",
+							"enviar-os-emos",
+							"enviá-las-emos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-5",
+						"text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+						"translation": "Ova mi se kuća jako sviđa. Kupio bih je kad cijena ne bi bila tako visoka.",
+						"focus": "Comprá-la-ia",
+						"distractors": [
+							"Compraria-a",
+							"Comprar-a-ia",
+							"Comprá-lo-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-6",
+						"text": "Logo à noite vou dizer-te o que aconteceu.",
+						"translation": "Večeras ću ti reći što se dogodilo.",
+						"focus": "dizer-te",
+						"distractors": [
+							"dir-te",
+							"dir-te-ei",
+							"direi-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-7",
+						"text": "Não lhe direi nada sem falar com o advogado.",
+						"translation": "Neću mu ništa reći bez razgovora s odvjetnikom.",
+						"focus": "lhe direi",
+						"distractors": [
+							"dir-lhe-ei",
+							"direi-lhe",
+							"lhe-direi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Još o položaju zamjenica",
+			"lesson": {
+				"id": "b1-clitic-placement-2",
+				"level": "b1",
+				"title": "Još o položaju zamjenica: alguém me ligou, estou a vê-lo",
+				"summary": "Alguém, ninguém, toda a gente, também, só, até i želje kao Deus te ajude privlače nenaglašenu zamjenicu ispred glagola. Uz estar a ona stoji na estar ili na infinitivu, iza para, de ili sem ispred ili iza infinitiva, ali nikad na početku rečenice.",
+				"pattern": [
+					"alguém, ninguém, toda a gente, todos + zamjenica + glagol: Alguém me ligou. Ninguém o viu.",
+					"também, só, até, já + zamjenica + glagol: Também te vi. Želje: Deus te ajude!",
+					"Estou a vê-lo = Estou-o a ver; para te ver = para ver-te"
+				],
+				"body": [
+					"Već znaš da u običnoj izjavnoj rečenici nenaglašena zamjenica dolazi iza glagola sa spojnicom (Vejo-te amanhã) te da je não, nunca, upitne riječi i que privlače ispred glagola. To čine i druge riječi. Kad je subjekt alguém (netko), ninguém (nitko), toda a gente ili todos (svi), tudo (sve) ili nada (ništa), zamjenica ide ispred glagola: Alguém me ligou (netko me nazvao), Ninguém o viu (nitko ga nije vidio), Toda a gente a conhece (svi je poznaju). Toda a gente uobičajen je izraz za „svi“ i ima glagol u jednini (brazilski portugalski kaže todo mundo); todos zvuči službenije i ponaša se jednako: Todos a conhecem. Uz toda a gente i todos čut ćeš zamjenicu i iza glagola, ali je položaj ispred glagola siguran izbor. Neki kratki prilozi ispred glagola također je privlače: também (također, i), só (samo), até (čak), já (već), ainda (još) i sempre (uvijek). Zato kažeš Eu também te vi (i ja sam tebe vidio), Só nos falta o pão (treba nam još samo kruh), Já lhe disse (već sam mu ili joj rekao), Sempre te disse que ele era assim (uvijek sam ti govorio da je takav). To vrijedi i kad só ili até stoji ispred imeničkog subjekta: Até o meu pai se riu (čak se i moj otac nasmijao), Só a Rita me ligou (samo me Rita nazvala). Ovdje zamjenicu privlači até ili só, a ne o meu pai ili a Rita. Drugi prilozi, kao ontem, hoje, amanhã ili depois, ne privlače je: Ontem vi-te na rua, Depois disse-lhe a verdade.",
+					"I želje i usklici stavljaju zamjenicu ispred glagola kad nešto stoji prije njega. Želje imaju presente do conjuntivo (prezent konjunktiva): Deus te ajude! (Bog ti pomogao!), Que tudo lhe corra bem! (neka mu ili joj sve dobro prođe!). Ako je glagol prvi, kao u Valha-me Deus! (Bože pomozi!), zamjenica dolazi iza njega. Usklici s que ili como ponašaju se jednako: Que bem te fica esse casaco! (kako ti lijepo stoji taj kaput!). Uz estar a + infinitiv imaš dvije mogućnosti: zamjenicu vežeš uz infinitiv, Estou a vê-lo, ili uz estar, Estou-o a ver. Uz não ona dolazi ispred estar ili ostaje na infinitivu: Não o estou a ver, Não estou a vê-lo. U Portugalu zamjenica nikad ne stoji između a i infinitiva, ni u estar a ni iza bilo kojeg drugog glagola + a (começar a, voltar a, aprender a): Comecei a conhecer-te, Voltei a ver-te, a ne Comecei a te conhecer ili Voltei a te ver (brazilski). Kao i uz estar a, zamjenica može stajati i na prvom glagolu: Voltei-o a ver, Nunca mais o voltei a ver. Iza drugih prijedloga s infinitivom (para, de, sem) oba su reda ispravna: para te ver ili para ver-te, Gosto de te ouvir ili Gosto de ouvir-te. Prvi je u govoru češći.",
+					"Jedno pravilo nema iznimaka: u europskom portugalskom rečenica nikad ne počinje nenaglašenom zamjenicom. Me chamo Rita je brazilski; u Portugalu se kaže Chamo-me Rita. Ovdje ti pomaže hrvatski osjećaj, jer ni hrvatske enklitike (me, te, ga, mu, se) ne mogu stajati na početku rečenice: kažeš zovem se Rita, a ne „se zovem Rita“. Ali pazi, portugalska zamjenica ne traži drugo mjesto u rečenici kao hrvatska, nego se veže uz glagol. Zato dobro pogledaj subjekt: zamjenicu privlače samo riječi kao alguém, ninguém i toda a gente. Običan subjekt, ime ili imenica, sam je po sebi ne privlači. Kažeš Alguém me ligou ontem à noite, ali A Rita ligou-me ontem à noite. Hrvatskim se govornicima pogotovo nameće A Rita me ligou, jer i hrvatski kaže Rita me nazvala: ime ništa ne mijenja, a zamjenica ostaje iza glagola. Isto vrijedi za osobne zamjenice u službi subjekta: Ele ligou-me, Eu amo-te, a ne Ele me ligou, Eu te amo (brazilski)."
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-placement-2-1",
+						"text": "Alguém me ligou enquanto eu tomava banho.",
+						"translation": "Netko me nazvao dok sam se tuširao.",
+						"focus": "me ligou",
+						"distractors": [
+							"ligou-me",
+							"me liguei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-2",
+						"text": "Ninguém nos disse que a reunião era hoje.",
+						"translation": "Nitko nam nije rekao da je sastanak danas.",
+						"focus": "nos disse",
+						"distractors": [
+							"disse-nos",
+							"nos disseram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-3",
+						"text": "Aqui no bairro, toda a gente a conhece.",
+						"translation": "Ovdje u kvartu svi je poznaju.",
+						"focus": "a conhece",
+						"distractors": [
+							"lhe conhece",
+							"a conhecem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-4",
+						"text": "Eu também te vi na festa da Sofia.",
+						"translation": "I ja sam tebe vidio na Sofijinoj zabavi.",
+						"focus": "te vi",
+						"distractors": [
+							"vi-te",
+							"te viu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-5",
+						"text": "Deus te ajude no exame de amanhã!",
+						"translation": "Bog ti pomogao na sutrašnjem ispitu!",
+						"focus": "te ajude",
+						"distractors": [
+							"ajude-te",
+							"te ajudes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-10",
+						"text": "Estou à procura da Rita, mas não a estou a ver.",
+						"translation": "Tražim Ritu, ali je ne vidim.",
+						"focus": "a estou",
+						"distractors": [
+							"estou-a",
+							"lhe estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-9",
+						"text": "Voltei a ver-te ontem no café.",
+						"translation": "Jučer sam te opet vidio u kafiću.",
+						"focus": "ver-te",
+						"distractors": [
+							"te ver",
+							"vê-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-8",
+						"text": "A Rita ligou-me ontem à noite.",
+						"translation": "Rita me nazvala sinoć.",
+						"focus": "ligou-me",
+						"distractors": [
+							"me ligou",
+							"liguei-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Mais-que-perfeito: tinha feito",
+			"lesson": {
+				"id": "b1-mais-que-perfeito",
+				"level": "b1",
+				"title": "Mais-que-perfeito: tinha feito, prošlost prije prošlosti",
+				"summary": "Tinha + particip prošli kaže da se nešto već bilo dogodilo prije nekog drugog trenutka u prošlosti: Quando cheguei, ele já tinha saído. Jednorječni oblik (fizera, dissera) pripada knjigama; trebaš ga samo prepoznati.",
+				"pattern": [
+					"ter u imperfeito + particip prošli: eu tinha falado, tu tinhas comido, ele tinha saído",
+					"nós tínhamos feito, eles tinham visto",
+					"u knjigama: falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+				],
+				"body": [
+					"Pretérito mais-que-perfeito odgovara hrvatskom pluskvamperfektu (bio sam napravio). Tvori se od pretérito imperfeito (imperfekta) glagola ter i participa prošlog: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. Particip se iza ter nikad ne mijenja, za razliku od hrvatskoga glagolskog pridjeva (bila je izašla, bile su stigle): A Ana tinha saído, As raparigas tinham chegado. Nepravilni participi oni su koje već znaš: feito, dito, visto, escrito, aberto, posto, vindo. Nenaglašena zamjenica u običnoj izjavnoj rečenici dolazi iza tinha (Tinha-lhe dito), a iza riječi kao já, não i nunca ispred njega (Ela já o tinha comprado), ali nikad na participu: ne Tinha dito-lhe. U službenom pisanom jeziku vidjet ćeš i haver umjesto ter: havia feito = tinha feito.",
+					"Upotrebljava se za nešto što se dogodilo prije nekog drugog trenutka u prošlosti: Quando cheguei à estação, o comboio já tinha partido (vlak je otišao prvi, a onda sam ja stigao). Hrvatski pluskvamperfekt u govoru je rijedak i obično se zamjenjuje perfektom s već (vlak je već otišao), ali portugalski ovdje mais-que-perfeito stvarno upotrebljava, i u svakodnevnom govoru. Vrlo dobro ide uz já (već), ainda não (još ne) i nunca (nikad prije): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Usporedi: Quando cheguei, ele saiu znači da je otišao kad sam stigao; Quando cheguei, ele já tinha saído znači da ga više nije bilo kad sam došao. To je i vrijeme neupravnoga govora kad su govornikove riječi bile u pretérito perfeito: „Já li o livro“ postaje O Miguel disse-me que já tinha lido o livro. U romanima, novinama i službenim tekstovima naći ćeš i jednorječni oblik: fizera, dissera, chegara, falara. Nastaje od oblika za eles u pretérito perfeito, s -ram zamijenjenim s -ra: fizeram, fizera; disseram, dissera. Znači isto što i tinha feito, tinha dito. Pazi na naglasni znak: falara (bio je govorio) nije falará (govorit će). Trebaš ga samo prepoznati; kad govoriš, upotrebljavaj tinha + particip. Iznimka je nekoliko ustaljenih izraza čestih u svakodnevnom govoru, u kojima je oblik izgubio to značenje: Quem me dera! (kamo sreće!, da bar!) i Pudera! (nije ni čudo!).",
+					"I uz već treba paziti na vrijeme. Ako je nešto završeno i važno je sada, upotrijebi pretérito perfeito s já, a ne tinha. U osam i pet kažeš O comboio das oito já partiu, por isso temos de apanhar o próximo (vlak u osam već je otišao). Tinha partido treba drugi trenutak u prošlosti, kao Quando cheguei. I nemoj upotrebljavati tenho + particip za „već je učinio“: tenho feito, pretérito perfeito composto, služi za nešto što se ponavlja ili traje sve do sada, kao u Tenho trabalhado muito (u zadnje vrijeme puno radim) ili Tenho estado doente (u zadnje sam vrijeme bolestan). Hrvatski to izriče nesvršenim glagolom i izrazom kao u zadnje vrijeme, a ne posebnim vremenom."
+				],
+				"examples": [
+					{
+						"id": "b1-mais-que-perfeito-1",
+						"text": "Quando chegámos ao cinema, o filme já tinha começado.",
+						"translation": "Kad smo stigli u kino, film je već bio počeo.",
+						"focus": "tinha começado",
+						"distractors": [
+							"tinha começada",
+							"tem começado",
+							"tinham começado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-2",
+						"text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+						"translation": "Sofia prije tog putovanja nikad nije bila vidjela more.",
+						"focus": "tinha visto",
+						"distractors": [
+							"tinha vido",
+							"tinha vista",
+							"tenho visto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-3",
+						"text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+						"translation": "Još nismo bili večerali kad je João nazvao.",
+						"focus": "tínhamos jantado",
+						"distractors": [
+							"tinham jantado",
+							"tínhamos jantar",
+							"temos jantado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-4",
+						"text": "O Miguel disse-me que já tinha lido o livro.",
+						"translation": "Miguel mi je rekao da je već pročitao knjigu.",
+						"focus": "tinha lido",
+						"distractors": [
+							"tinha lida",
+							"tem lido",
+							"tinha ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-5",
+						"text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+						"translation": "Poklonio sam joj knjigu, ali ona ju je već bila kupila.",
+						"focus": "tinha comprado",
+						"distractors": [
+							"tinha comprada",
+							"tinha comprar",
+							"tem comprado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-6",
+						"text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+						"translation": "Nikad nikome nije ispričao što je te noći bio učinio.",
+						"focus": "fizera",
+						"distractors": [
+							"fazera",
+							"fezera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-7",
+						"text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+						"translation": "Osam je i pet: vlak u osam već je otišao, pa moramo uhvatiti sljedeći.",
+						"focus": "partiu",
+						"distractors": [
+							"tinha partido",
+							"tem partido"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Pasiv: ser + particip",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Pasiv: foi escrito, foram vendidas",
+				"summary": "Ser + particip prošli upotrebljavaš kad je u središtu stvar, a ne vršitelj radnje: O livro foi escrito em 1990. Particip se slaže, vršitelj dolazi s por (pelo, pela), a estar + particip opisuje stanje koje je nastalo.",
+				"pattern": [
+					"ser + particip (slaže se); vršitelj: por + član: As casas foram vendidas pela Câmara.",
+					"stanje: estar + particip: A porta está fechada.",
+					"svakodnevno: se + glagol: A casa já se vendeu. Vendem-se casas."
+				],
+				"body": [
+					"U pasivu ono na što je radnja usmjerena postaje subjekt. Tvori se sa ser i participom prošlim, a particip se slaže sa subjektom kao pridjev, kao i u hrvatskom (knjiga je napisana, kuće su prodane): O livro foi escrito em 1990, A ponte foi construída nos anos sessenta, As casas foram vendidas, Os resultados serão publicados amanhã. Ser može biti u bilo kojem vremenu: é feito, foi feito, era feito, será feito. Da kažeš tko je radnju izvršio, upotrijebi por s članom: pelo arquiteto, pela Câmara (gradsko vijeće), pelos alunos, pelas autoridades. Hrvatski vršitelja u pasivu obično izostavlja ili rečenicu stavlja u aktiv (izraz od strane zvuči birokratski), a portugalski por + član posve je prirodan. Osobna imena ljudi koje poznaješ u Portugalu dobivaju član: pelo Pedro, pela Rita. Uz puna imena poznatih osoba, kao u vijestima i knjigama, član se obično izostavlja: escrito por José Saramago. Vrlo često vršitelja uopće nema, jer se ne zna ili nije važan. Subjekt može postati samo izravni objekt. Ni hrvatski ne kaže „ja sam bio dan knjigu“: reci Deram-me um livro (ili, u službenom pisanom jeziku, Foi-me dado um livro), nikad Eu fui dado um livro.",
+					"Pasiv sa ser tipičan je za vijesti, povijest, obavijesti i službeni pisani jezik. U razgovoru se u Portugalu češće upotrebljava se s glagolom u trećem licu, baš kao hrvatski pasiv sa se (kuća se prodala, iznajmljuju se sobe): A casa vendeu-se (kuća je prodana), Alugam-se quartos (iznajmljuju se sobe). Uz se glagol se slaže sa stvari: Vende-se casa, Vendem-se casas. Često ćeš vidjeti natpise kao Vende-se apartamentos, ali je standardni oblik Vendem-se apartamentos. Drugi svakodnevni način jest oblik za eles bez subjekta, kao hrvatsko ukrali su mi novčanik: Roubaram-me a carteira. Vrijede uobičajena pravila o zamjenicama: A casa vendeu-se, ali A casa já se vendeu. Uz se ne možeš reći tko je radnju izvršio: ako ti treba vršitelj, upotrijebi ser: A casa foi vendida pela Câmara, a ne A casa vendeu-se pela Câmara.",
+					"Hrvatsko je zatvoreno ili bilo je zatvoreno može značiti radnju ili stanje, ali portugalski to razdvaja. Ser + particip je radnja: A farmácia foi fechada pela Câmara (netko ju je zatvorio, možda zauvijek). Estar + particip je stanje koje je nastalo: Desculpe, a farmácia já está fechada (sada ne radi), Quando lá cheguei, a farmácia estava fechada (nije radila). Zato za vrata, trgovinu ili prozor koje zatekneš otvorene ili zatvorene upotrebljavaš estar: A janela está aberta, As lojas estão fechadas. A farmácia é fechada značilo bi da je netko zatvara (kao radnja koja se ponavlja), a ne kakva je sada. Da kažeš kad se trgovina zatvara, upotrijebi fechar: A farmácia fecha às oito."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Este livro foi escrito por uma professora de Coimbra.",
+						"translation": "Ovu je knjigu napisala jedna profesorica iz Coimbre.",
+						"focus": "foi escrito",
+						"distractors": [
+							"foi escrita",
+							"foi escrevido",
+							"foram escritos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "As casas da aldeia foram vendidas no ano passado.",
+						"translation": "Kuće u selu prodane su prošle godine.",
+						"focus": "foram vendidas",
+						"distractors": [
+							"foram vendidos",
+							"foi vendidas",
+							"foram vendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "O jardim foi renovado pela Câmara.",
+						"translation": "Park je obnovilo gradsko vijeće.",
+						"focus": "pela Câmara",
+						"distractors": [
+							"pelo Câmara",
+							"por a Câmara",
+							"pelas Câmara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Os resultados serão publicados na próxima semana.",
+						"translation": "Rezultati će biti objavljeni sljedeći tjedan.",
+						"focus": "serão publicados",
+						"distractors": [
+							"serão publicadas",
+							"serão publicado",
+							"estarão publicado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "A casa vendeu-se em menos de um mês.",
+						"translation": "Kuća se prodala za manje od mjesec dana.",
+						"focus": "vendeu-se",
+						"distractors": [
+							"se vendeu",
+							"venderam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "A carta foi enviada ontem, mas ainda não chegou.",
+						"translation": "Pismo je poslano jučer, ali još nije stiglo.",
+						"focus": "foi enviada",
+						"distractors": [
+							"foi enviado",
+							"está enviada",
+							"foi enviar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Desculpe, a farmácia já está fechada.",
+						"translation": "Oprostite, ljekarna je već zatvorena.",
+						"focus": "está fechada",
+						"distractors": [
+							"é fechada",
+							"está fechado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

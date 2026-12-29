@@ -1,0 +1,2560 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Osobne zamjenice: tú, vosotros, usted, ustedes",
+			"lesson": {
+				"id": "a1-subject-pronouns-address",
+				"level": "a1",
+				"title": "Osobne zamjenice: yo, tú, vosotros, usted i četiri načina da kažeš ti i vi",
+				"summary": "Španjolski ima zamjenicu za svako lice i četiri načina obraćanja: tú i vosotros (neformalno, jednoj osobi ili više njih), usted i ustedes (formalno). U Španjolskoj su neformalni oblici svakodnevna norma, a zamjenice se, kao i u hrvatskom, obično izostavljaju.",
+				"pattern": [
+					"yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+					"jedna osoba: tú (neformalno), usted (formalno); više osoba: vosotros (neformalno), ustedes (formalno)",
+					"usted ide s glagolom kao él: ¿Cómo estás? (tú) / ¿Cómo está usted? (usted)"
+				],
+				"body": [
+					"Osobne zamjenice u službi subjekta su yo (ja), tú (ti), él (on), ella (ona), nosotros (mi), vosotros (vi), ellos i ellas (oni, one) te uljudni usted i ustedes (Vi). Tú i él pišu se s naglasnim znakom, po kojem se razlikuju od tu (tvoj) i el (određeni član). Nosotros, vosotros i ellos imaju ženski oblik, nosotras, vosotras i ellas, koji se rabi samo kad je cijela skupina ženska. Za mješovitu skupinu uzima se muški rod, kao i u hrvatskom oni: Ana i Pedro su ellos, a skupina od devet žena i jednog muškarca i dalje je ellos. U pisanju se usted i ustedes često skraćuju u Ud. i Uds. ili Vd. i Vds.",
+					"U Španjolskoj postoje četiri načina obraćanja. Tú je za jednu osobu koju poznaješ ili s kojom si ravnopravan: prijatelje, obitelj, kolege, druge polaznike tečaja, konobara u kafiću i u praksi većinu ljudi mlađih od pedesetak godina. Vosotros (vosotras za skupinu žena) množina je od tú: rabiš ga za skupinu prijatelja, roditelje, kolege. Usted (jednoj osobi) i ustedes (više osoba) formalni su oblici: za starijeg nepoznatog čovjeka, vrlo službenu situaciju ili službeno pismo. Usted se u Španjolskoj rabi mnogo rjeđe nego Vi u Hrvatskoj, pa i rjeđe nego u Latinskoj Americi. Zato usted prema mladoj osobi ili kolegi zvuči hladno, čak i pomalo ironično. Gdje bi u Hrvatskoj nekome rekao Vi, u Španjolskoj ćeš često reći tú. Kad nisi siguran, starijoj osobi počni s usted i povedi se za njom: ako ti ona kaže tú, učini isto. U Latinskoj Americi se vosotros ne rabi: ustedes je množina za sve, i za prijatelje, a u nekim zemljama vos zamjenjuje tú. U Španjolskoj ti vosotros treba i čut ćeš ga stalno.",
+					"Usted i ustedes potječu od staroga naslova vuestra merced (Vaša milost), pa uz njih ide glagolski oblik za él i ellos, a ne za tú i vosotros. Ovdje je velika razlika u odnosu na hrvatski: hrvatsko Vi ide s glagolom u 2. licu množine (Kako ste?), a španjolski usted s glagolom u 3. licu jednine. Prijatelju kažeš ¿Cómo estás? (Kako si?), starijem nepoznatom čovjeku ¿Cómo está usted?; skupini prijatelja ¿Cómo estáis?, skupini nepoznatih ljudi ¿Cómo están ustedes? Isto tako ¿Cómo te llamas? (tú), ali ¿Cómo se llama usted? (Kako se zovete?). Glagolske oblike ćeš učiti redom u sljedećim lekcijama; zasad zapamti da usted ide s istim oblikom kao él i ella.",
+					"Španjolski glagol mijenja nastavak za svako lice, pa nastavak već kaže tko nešto radi, a zamjenica se obično izostavlja. To ti je poznato iz hrvatskog: kao što kažeš govorim, a ne ja govorim, tako i Španjolac kaže hablo. Ako stalno stavljaš yo, zvuči naglašeno, kao da svaki put ističeš ja. Zamjenicu rabiš za suprotstavljanje ili isticanje, samu kao kratak odgovor (¿Quién? Yo. Tko? Ja.), iza y u kratkom pitanju (Bien, ¿y tú? Dobro, a ti?) i uz usted, koji se često zadržava radi uljudnosti i da se ne pomiješa s él i ella."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-address-1",
+						"text": "Bien, gracias. ¿Y tú?",
+						"translation": "Dobro, hvala. A ti?",
+						"focus": "tú",
+						"distractors": [
+							"tu",
+							"ti",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-2",
+						"text": "Buenos días, señora Martín. ¿Cómo está usted?",
+						"translation": "Dobar dan, gospođo Martín. Kako ste?",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-3",
+						"text": "Muy bien. ¿Y vosotros, chicos?",
+						"translation": "Vrlo dobro. A vi, dečki?",
+						"focus": "vosotros",
+						"distractors": [
+							"vosotras",
+							"os",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-4",
+						"text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+						"translation": "– Tko? Marta i Juan? – Da, oni.",
+						"focus": "ellos",
+						"distractors": [
+							"ellas",
+							"él",
+							"nosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-5",
+						"text": "Y tú, ¿cómo te llamas?",
+						"translation": "A ti, kako se zoveš?",
+						"focus": "tú",
+						"distractors": [
+							"usted",
+							"ti",
+							"yo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-6",
+						"text": "Y usted, ¿cómo se llama?",
+						"translation": "A Vi, kako se zovete?",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-7",
+						"text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+						"translation": "Dobar dan, gospodo. Kako ste?",
+						"focus": "ustedes",
+						"distractors": [
+							"vosotros",
+							"usted",
+							"tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ser: tko si i odakle si",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser: tko si i odakle si (soy, eres, es, somos, sois, son)",
+				"summary": "Ser (biti) kaže tko si: ime, podrijetlo, narodnost i zanimanje, koje dolazi bez člana (soy profesora). Opisuje i kakvi su ljudi i stvari. Zamjenica se obično izostavlja: soy de Valencia.",
+				"pattern": [
+					"yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+					"Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+					"bez člana ispred zanimanja: Laura es médica (ne es una médica)"
+				],
+				"body": [
+					"Ser je nepravilan glagol: soy (jesam), eres (jesi), es (on, ona, ono jest, a i usted es, Vi ste), somos (jesmo), sois (jeste, skupini prijatelja), son (jesu, a i ustedes son). Sois ide uz vosotros i u Španjolskoj se stalno rabi: ¿Sois de aquí? (Jeste li odavde?, skupini prijatelja). U Latinskoj Americi bi umjesto toga čuo ustedes son. Sjeti se iz prošle lekcije da usted ide s trećim licem: Usted es el señor García, ¿verdad? (Vi ste gospodin García, zar ne?).",
+					"Ser rabiš kad predstavljaš sebe i druge. Za ime: Soy Ana (Ja sam Ana); jednako ćeš često čuti i Me llamo Ana (Zovem se Ana). Za podrijetlo ser + de: Soy de Valencia (Ja sam iz Valencije), Somos de Londres (Mi smo iz Londona). Za narodnost se pridjev slaže s tobom, kao i u hrvatskom: muškarac kaže Soy inglés, soy alemán, soy español; žena kaže Soy inglesa, soy alemana, soy española. Pazi samo: gdje hrvatski kaže imenicom Španjolac, Španjolka, španjolski rabi pridjev (español, española), koji se piše malim slovom. Za zanimanje ser + zanimanje bez člana: Soy profesora (Ja sam profesorica), Luis es camarero (Luis je konobar). To ti neće biti teško jer ni hrvatski ovdje nema člana (Ja sam profesorica), pa kažeš jednostavno soy profesora; soy una profesora zvuči pogrešno kad samo navodiš zanimanje. Zanimanja se i ovdje mijenjaju za ženu: profesor, profesora; médico, médica; camarero, camarera. Ser opisuje i kakav je netko ili nešto: Las chicas son simpáticas (Djevojke su drage), La casa es grande (Kuća je velika).",
+					"Budući da nastavak pokazuje lice, zamjenicu obično izostavljaš, kao u hrvatskom: Soy de Bilbao je uobičajeno; Yo soy de Bilbao nije pogrešno, ali ističe ja. Zamjenicu stavljaj samo za suprotstavljanje: Ella es de Sevilla, pero yo soy de Bilbao (Ona je iz Seville, a ja sam iz Bilbaa). Kako es može značiti on je, ona je, ono je ili Vi ste (usted), dodaj ime ili zamjenicu kad iz konteksta nije jasno. Kad govoriš o dvjema osobama uključujući sebe, glagol je u obliku za nosotros: Mark y yo somos de Londres (Mark i ja smo iz Londona)."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "Me llamo Carmen y soy de Valencia.",
+						"translation": "Zovem se Carmen i iz Valencije sam.",
+						"focus": "soy",
+						"distractors": [
+							"eres",
+							"es",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "¿Vosotros sois de Madrid?",
+						"translation": "Jeste li vi iz Madrida?",
+						"focus": "sois",
+						"distractors": [
+							"son",
+							"somos",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Laura es profesora.",
+						"translation": "Laura je profesorica.",
+						"focus": "es profesora",
+						"distractors": [
+							"es profesor",
+							"son profesora",
+							"somos profesora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "¿Eres inglesa, Sarah?",
+						"translation": "Jesi li Engleskinja, Sarah?",
+						"focus": "Eres",
+						"distractors": [
+							"Sois",
+							"Somos",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "Mark y yo somos de Londres.",
+						"translation": "Mark i ja smo iz Londona.",
+						"focus": "somos",
+						"distractors": [
+							"son",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+						"translation": "Ona je iz Seville, a ja sam iz Bilbaa.",
+						"focus": "yo soy",
+						"distractors": [
+							"yo es",
+							"yo eres",
+							"me soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-7",
+						"text": "Usted es el señor García, ¿verdad?",
+						"translation": "Vi ste gospodin García, zar ne?",
+						"focus": "es",
+						"distractors": [
+							"eres",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-8",
+						"text": "Las chicas son simpáticas.",
+						"translation": "Djevojke su drage.",
+						"focus": "son",
+						"distractors": [
+							"es",
+							"eres",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Rod i članovi",
+			"lesson": {
+				"id": "a1-gender-articles",
+				"level": "a1",
+				"title": "Rod i članovi: el, la, un, una",
+				"summary": "Svaka španjolska imenica je muškog ili ženskog roda, i imenice za stvari. Nastavak često pomaže (-o muški; -a, -ción, -dad ženski), ali ima iznimaka, pa svaku imenicu uči s članom: el coche, la casa, un día, una mano.",
+				"pattern": [
+					"el + imenica muškog roda: el coche, el libro, el día; un coche, un día",
+					"la + imenica ženskog roda: la casa, la canción, la ciudad; una casa, una mano",
+					"el ispred naglašenog a-: el agua, el aula (ali ostaju ženskog roda)"
+				],
+				"body": [
+					"Svaka španjolska imenica je muškog ili ženskog roda, uključujući stvari i pojmove, a član pokazuje koji. Hrvatski nema članove, pa je to za tebe nešto posve novo: u španjolskom gotovo svaka imenica ima ispred sebe neku riječ. Određeni član (onaj poznati, taj) je el za imenicu muškog roda i la za imenicu ženskog roda: el libro (knjiga), la mesa (stol). Neodređeni član (neki, jedan) je un za muški rod i una za ženski: un libro, una mesa. Grubo rečeno, el i la rabiš za nešto poznato ili određeno, a un i una za nešto što se spominje prvi put. Hrvatski govornici najčešće član jednostavno ispuste (es coche umjesto es un coche) ili ga ne slože s imenicom. Srednjeg roda za imenice u španjolskom nema, pa nema ni trećeg člana: sve što je u hrvatskom srednjeg roda (selo, more, sunce) u španjolskom je muško ili žensko.",
+					"Nastavak je dobar putokaz. Većina imenica na -o muškog je roda (el libro, el piso, el vaso), a većina na -a ženskog (la casa, la mesa, la playa). Ženski rod na -a poznat ti je iz hrvatskog (kuća, knjiga), ali pazi na -o: u hrvatskom je to često srednji rod (selo, pivo), a u španjolskom muški. Imenice na -ción, -sión i -dad ženskog su roda: la canción (pjesma), la estación (kolodvor, postaja), la televisión, la ciudad (grad), la universidad. Imenice na -e ili na suglasnik ne daju putokaz i jednostavno ih naučiš: el coche (automobil), el café, el hotel, la calle (ulica), la noche (noć), la luz (svjetlo). Neke vrlo česte riječi krše pravilo. El día (dan), el mapa (zemljovid), el problema, el programa, el idioma (jezik) i el sistema završavaju na -a, ali su muškog roda, kao hrvatsko tata ili sluga, koji ne slijede nastavak. La mano (ruka, šaka) završava na -o, ali je ženskog roda, kao i la foto i la moto, skraćeno od la fotografía i la motocicleta. Zato kažeš el problema es el precio i la foto es de Toledo.",
+					"Imenica ženskog roda koja počinje naglašenim a- uzima el umjesto la, samo da se izbjegne sudar dvaju glasova a: el agua (voda), el aula (učionica); obično uzima i un umjesto una (un águila, orao; una águila također je ispravno). Imenica je i dalje ženskog roda, pa je pridjev iza nje u ženskom rodu: el agua fría (hladna voda). Ni hrvatski rod ovdje nije pouzdan: ponekad se poklapa (el coche i automobil oba su muškog roda), ali često ne: la ciudad je ženskog roda, a grad muškog; el mar je muškog roda, a more srednjeg; la leche je ženskog roda, a mlijeko srednjeg. Zato se navikni svaku imenicu učiti s članom: ne coche nego el coche, ne mano nego la mano. Množina dolazi u sljedećoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-articles-1",
+						"text": "El coche es nuevo.",
+						"translation": "Automobil je nov.",
+						"focus": "El coche",
+						"distractors": [
+							"La coche",
+							"Lo coche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-2",
+						"text": "La canción es preciosa.",
+						"translation": "Pjesma je predivna.",
+						"focus": "La canción",
+						"distractors": [
+							"El canción",
+							"Lo canción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-3",
+						"text": "El problema es el precio.",
+						"translation": "Problem je cijena.",
+						"focus": "El problema",
+						"distractors": [
+							"La problema",
+							"Lo problema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-4",
+						"text": "La foto es de Toledo.",
+						"translation": "Fotografija je iz Toleda.",
+						"focus": "La foto",
+						"distractors": [
+							"El foto",
+							"Lo foto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-5",
+						"text": "La ciudad es bonita.",
+						"translation": "Grad je lijep.",
+						"focus": "La ciudad",
+						"distractors": [
+							"El ciudad",
+							"Lo ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-6",
+						"text": "Es un mapa de Madrid.",
+						"translation": "To je zemljovid Madrida.",
+						"focus": "un mapa",
+						"distractors": [
+							"una mapa",
+							"uno mapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-7",
+						"text": "El agua de Madrid es buena.",
+						"reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+						"translation": "Voda u Madridu je dobra.",
+						"focus": "El agua",
+						"distractors": [
+							"La agua",
+							"Lo agua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-8",
+						"text": "Es una universidad.",
+						"translation": "To je sveučilište.",
+						"focus": "una universidad",
+						"distractors": [
+							"un universidad",
+							"uno universidad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Množina imenica i članova",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Množina imenica i članova: los, las, unos, unas",
+				"summary": "Imenice koje završavaju na samoglasnik dobivaju -s (casas, cafés), a one na suglasnik -es (ciudades, canciones). I članovi dobivaju množinu: los, las, unos, unas. Za mješovitu skupinu rabi se muški rod: los padres.",
+				"pattern": [
+					"samoglasnik + s: la casa, las casas; el café, los cafés",
+					"suglasnik + es: la ciudad, las ciudades; la canción, las canciones; la luz, las luces",
+					"el, la, un, una → los, las, unos, unas"
+				],
+				"body": [
+					"Imenica koja završava na samoglasnik dobiva -s: la casa, las casas (kuće); el libro, los libros; el café, los cafés; la calle, las calles. Imenica koja završava na suglasnik dobiva -es: la ciudad, las ciudades (gradovi); el mes, los meses (mjeseci); el hotel, los hoteles; el color, los colores. Dobra je vijest da španjolski nema padeža, pa imenica u množini ima samo taj jedan oblik, bez obzira na to je li subjekt ili objekt. Z na kraju prelazi u c ispred -es: la luz, las luces (svjetla); el lápiz, los lápices. Imenice na -ción i -sión u množini gube naglasni znak jer naglasak ostaje na istom slogu, a taj slog više nije posljednji: la canción, las canciones; la estación, las estaciones.",
+					"Mijenjaju se i članovi: el postaje los, la postaje las, un postaje unos, una postaje unas: los coches, las casas, unos amigos, unas amigas. Kako hrvatski nema članova, lako je staviti imenicu u množinu, a član ostaviti u jednini, pa nastane la casas: član se uvijek slaže s imenicom u rodu i broju. Unos i unas znače neki, nekoliko: Son unos amigos de Ana (To su neki Anini prijatelji). Ispred broja znače otprilike: Son unos veinte euros (To je otprilike dvadeset eura).",
+					"Kad su u skupini i muškarci i žene, španjolski rabi muški rod množine. Los padres znači roditelji (otac i majka), los hermanos znači braća ili braća i sestre, a mis tíos (moji stričevi, ujaci) znači i teta i stric. Zato pitanje ¿Tienes hermanos? pita i za braću i za sestre. Las madres su samo majke, a las hermanas samo sestre."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Las casas son grandes.",
+						"translation": "Kuće su velike.",
+						"focus": "Las casas",
+						"distractors": [
+							"La casas",
+							"Los casas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Los cafés son baratos.",
+						"translation": "Kave su jeftine.",
+						"focus": "cafés",
+						"distractors": [
+							"cafées",
+							"café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Madrid y Barcelona son ciudades grandes.",
+						"translation": "Madrid i Barcelona veliki su gradovi.",
+						"focus": "ciudades",
+						"distractors": [
+							"ciudads",
+							"ciudadas",
+							"ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Las canciones son preciosas.",
+						"translation": "Pjesme su predivne.",
+						"focus": "canciones",
+						"distractors": [
+							"canciónes",
+							"cancións",
+							"canción"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Las luces son nuevas.",
+						"translation": "Svjetla su nova.",
+						"focus": "luces",
+						"distractors": [
+							"luzes",
+							"luzs",
+							"luz"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Los padres de Ana son de Cádiz.",
+						"translation": "Anini roditelji su iz Cádiza.",
+						"focus": "Los padres",
+						"distractors": [
+							"Las padres",
+							"Los padre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Son unos veinte euros.",
+						"translation": "To je otprilike dvadeset eura.",
+						"focus": "unos",
+						"distractors": [
+							"unas",
+							"uno",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Pridjevi: slaganje i mjesto",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Pridjevi: slaganje i mjesto (un piso pequeño, una casa pequeña)",
+				"summary": "Pridjev se slaže s imenicom u rodu i broju i obično dolazi iza nje: un piso pequeño, unas casas pequeñas. Pridjevi na -e ili na suglasnik imaju jedan oblik za oba roda: grande, azul, joven.",
+				"pattern": [
+					"pridjevi na -o: pequeño, pequeña, pequeños, pequeñas",
+					"na -e ili suglasnik: grande, grandes; azul, azules; joven, jóvenes",
+					"narodnost: español, española; alemán, alemana; inglés, inglesa"
+				],
+				"body": [
+					"Španjolski pridjevi slažu se s imenicom u rodu i broju, kao i hrvatski, samo bez padeža. Pridjevi na -o imaju četiri oblika: un piso pequeño (mali stan), una casa pequeña, unos pisos pequeños, unas casas pequeñas. Pridjevi na -e ili na suglasnik imaju jedan oblik za muški i ženski rod i u množini samo dodaju -s ili -es: un coche grande, una casa grande, unas casas grandes; un coche azul, unas camisetas azules; un chico joven, unas chicas jóvenes (jóvenes treba naglasni znak da bi naglasak ostao na jo-). Najveća razlika prema hrvatskom je mjesto: pridjev u pravilu dolazi iza imenice: un coche rojo (crveni automobil), una ciudad bonita (lijep grad), unos amigos simpáticos (neki dragi prijatelji). Hrvatski stavlja pridjev ispred imenice, pa učenici kažu un rojo coche, što je pogrešno. Neki se pridjevi mogu staviti i ispred imenice uz malu promjenu tona, ali zasad ih stavljaj iza.",
+					"Slaganje vrijedi i iza ser, daleko od imenice, baš kao u hrvatskom (kuća je mala, stanovi su skupi): La casa es pequeña, a ne la casa es pequeño; Los pisos son caros. Boje se ponašaju kao i drugi pridjevi: rojo, roja, rojos, rojas (crven); blanco (bijel); negro (crn); amarillo (žut); ali azul (plav), verde (zelen) i gris (siv) imaju jedan oblik za oba roda. Drugi česti pridjevi za ljude i mjesta su alto i bajo (visok, nizak), simpático (drag, simpatičan), antiguo (star, za zgrade), moderno, bonito (lijep), feo (ružan), caro i barato (skup, jeftin), grande, pequeño, nuevo i viejo (star).",
+					"Pridjevi narodnosti koji završavaju na suglasnik drukčiji su: u ženskom rodu dobivaju -a. Español, española (španjolski); alemán, alemana (njemački); inglés, inglesa (engleski); francés, francesa (francuski). Naglasni znak riječi alemán, inglés i francés nestaje u ženskom rodu i u množini jer naglasak više ne pada na posljednji slog: Emma es inglesa, los chicos son ingleses. Narodnosti i jezici pišu se u španjolskom malim slovom, kao i u hrvatskom pridjevi engleski ili španjolski; pazi samo da i za osobe pišeš es inglesa, malim slovom, gdje hrvatski piše Engleskinja velikim."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Es un piso pequeño.",
+						"translation": "To je mali stan.",
+						"focus": "pequeño",
+						"distractors": [
+							"pequeña",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Son unas casas pequeñas.",
+						"translation": "To su male kuće.",
+						"focus": "pequeñas",
+						"distractors": [
+							"pequeños",
+							"pequeña",
+							"pequeñes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "La casa es pequeña.",
+						"translation": "Kuća je mala.",
+						"focus": "pequeña",
+						"distractors": [
+							"pequeño",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "Es un coche azul.",
+						"translation": "To je plavi automobil.",
+						"focus": "azul",
+						"distractors": [
+							"azula",
+							"azulo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Las chicas son jóvenes.",
+						"translation": "Djevojke su mlade.",
+						"focus": "jóvenes",
+						"distractors": [
+							"jóvenas",
+							"joven",
+							"jovenes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Anna es alemana.",
+						"translation": "Anna je Njemica.",
+						"focus": "alemana",
+						"distractors": [
+							"alemán",
+							"alemána",
+							"alemanes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "Emma es inglesa y Tom es inglés.",
+						"translation": "Emma je Engleskinja, a i Tom je Englez.",
+						"focus": "inglesa",
+						"distractors": [
+							"inglés",
+							"inglésa",
+							"ingleses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Es una mesa grande.",
+						"translation": "To je veliki stol.",
+						"focus": "grande",
+						"distractors": [
+							"granda",
+							"grando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Pitanja i upitne riječi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Pitanja i upitne riječi: qué, quién, dónde, cómo, cuál, cuánto",
+				"summary": "Pitanje na koje se odgovara s da ili ne ima iste riječi kao izjavna rečenica, samo s uzlaznom intonacijom. Upitne riječi uvijek imaju naglasni znak, a glagol dolazi odmah iza njih: ¿De dónde eres? Uz ser rabi cuál, ne qué: ¿Cuál es tu número?",
+				"pattern": [
+					"da/ne: ¿Eres de Madrid? (glas ide gore)",
+					"upitna riječ + glagol: ¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+					"¿Cuál es tu número? ali ¿Qué día es hoy? / ¿Por qué? Porque..."
+				],
+				"body": [
+					"U pisanju španjolsko pitanje počinje znakom ¿ i završava znakom ?. Pitanje na koje se odgovara s da ili ne obično ima iste riječi kao izjavna rečenica, a glas na kraju ide gore: Eres de Madrid (Ti si iz Madrida) postaje ¿Eres de Madrid? (Jesi li iz Madrida?). Hrvatska čestica li ovdje nema zamjenu: ne dodaješ nikakvu riječ, samo dižeš glas. Upitne riječi su qué (što), quién i quiénes (tko), dónde (gdje), de dónde (odakle), cómo (kako), cuál i cuáles (koji, što), cuánto, cuánta, cuántos, cuántas (koliko), cuándo (kada) i por qué (zašto). U pitanju uvijek imaju naglasni znak. Glagol dolazi odmah iza upitne riječi, a subjekt, ako ga ima, iza glagola: ¿De dónde es Lucía? (Odakle je Lucía?). Prijedlog stoji ispred upitne riječi, kao i u hrvatskom (s kim, od koga): ¿De dónde eres?, nikad ¿Dónde eres de? ¿Cómo te llamas? (Kako se zoveš?) ustaljen je izraz: nauči ga kao cjelinu.",
+					"Cuánto se slaže s imenicom za koju pita u rodu i broju, za razliku od hrvatskog koliko, koje se ne mijenja i traži genitiv: ¿Cuántas personas sois? (Koliko vas je?), ¿Cuántos años...? (Koliko godina...?). Quién postaje quiénes za više osoba: ¿Quiénes son Pedro y Lola? I qué i cuál se mogu prevesti sa što ili koji. Ispred imenice rabi qué: ¿Qué día es hoy? (Koji je danas dan?), ¿Qué número? U Latinskoj Americi možeš čuti cuál ispred imenice, ali u Španjolskoj je to qué. Uz ser, kad pitaš za jedan podatak, rabi cuál: ¿Cuál es tu número de móvil? (Koji je tvoj broj mobitela?), ¿Cuál es la capital de Australia? (Koji je glavni grad Australije?). Qué es tu número zvuči pogrešno; ¿Qué es? traži definiciju, kao u ¿Qué es un pincho? (Što je pincho?). Hrvatski ti ovdje nije pouzdan vodič jer se kaže i Koji je glavni grad i Što je glavni grad. Zapamti: kad iza upitne riječi odmah dolazi es i pitaš za podatak, rabi cuál; qué es samo kad tražiš definiciju.",
+					"Por qué (zašto) i porque (zato što) zvuče slično, ali se pišu drukčije. Pitanje je por qué, dvije riječi s naglasnim znakom: ¿Por qué es tan caro? (Zašto je tako skup?). Odgovor je porque, jedna riječ bez naglasnog znaka: Porque es nuevo (Zato što je nov). U govoru se razlikuju po naglasku: u por qué naglašen je qué, u porque naglašen je por."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "¿De dónde eres?",
+						"translation": "Odakle si?",
+						"focus": "De dónde",
+						"distractors": [
+							"Dónde",
+							"De donde",
+							"Dónde de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "¿Cómo te llamas?",
+						"translation": "Kako se zoveš?",
+						"focus": "Cómo",
+						"distractors": [
+							"Qué",
+							"Cuál",
+							"Como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "¿Cuál es tu número de móvil?",
+						"translation": "Koji je tvoj broj mobitela?",
+						"focus": "Cuál",
+						"distractors": [
+							"Qué",
+							"Cuáles",
+							"Quién"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "¿Qué día es hoy?",
+						"translation": "Koji je danas dan?",
+						"focus": "Qué",
+						"distractors": [
+							"Cuál",
+							"Quién",
+							"Cómo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "¿Quiénes son Pedro y Lola?",
+						"translation": "Tko su Pedro i Lola?",
+						"focus": "Quiénes",
+						"distractors": [
+							"Quién",
+							"Cuál",
+							"Dónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "¿Cuántas personas sois?",
+						"translation": "Koliko vas je?",
+						"focus": "Cuántas",
+						"distractors": [
+							"Cuántos",
+							"Cuánta",
+							"Cuánto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
+						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"translation": "– Zašto je tako skup? – Zato što je nov.",
+						"focus": "Por qué",
+						"distractors": [
+							"Porque",
+							"Por que",
+							"Porqué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "¿Cuándo es tu cumpleaños?",
+						"translation": "Kada ti je rođendan?",
+						"focus": "Cuándo",
+						"distractors": [
+							"Cuando",
+							"Quién",
+							"Quiénes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Prezent: glagoli na -ar",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "Prezent: pravilni glagoli na -ar (hablo, hablas, habla, hablamos, habláis, hablan)",
+				"summary": "Pravilni glagoli na -ar gube -ar i dobivaju -o, -as, -a, -amos, -áis, -an. Niječnu rečenicu tvoriš s no ispred glagola, kao hrvatski ne: no hablo alemán. Prezent izriče i navike i planove: mañana trabajo.",
+				"pattern": [
+					"hablar: hablo, hablas, habla, hablamos, habláis, hablan",
+					"no + glagol: No hablo alemán. (kao ne govorim, bez dodatne riječi)",
+					"navike i planovi: Trabajo en un banco. Mañana Lucía trabaja en casa."
+				],
+				"body": [
+					"Većina španjolskih glagola u infinitivu završava na -ar: hablar (govoriti), trabajar (raditi), estudiar (učiti, studirati), comprar (kupovati), tomar (uzeti, popiti nešto), llegar (stići). Odbiješ -ar i dodaš nastavke: hablo (govorim), hablas (govoriš), habla (govori; usted habla), hablamos (govorimo), habláis (govorite, skupini prijatelja), hablan (govore; ustedes hablan). Oblik za vosotros habláis ima naglasni znak na á, koji se lako zaboravi: naglasak pada na -áis, /aˈβlajs/. Kao kod ser, nastavak pokazuje lice, pa se zamjenica obično izostavlja, baš kao u hrvatskom: Me llamo Tom y trabajo en un banco (Zovem se Tom i radim u banci). Me llamo zasad uči kao ustaljen izraz. Yo rabi samo za suprotstavljanje: Yo tomo un café con leche, ¿y tú? (Ja ću kavu s mlijekom, a ti?).",
+					"Za nijekanje stavi no neposredno ispred glagola, točno kao hrvatski ne: No hablo alemán (Ne govorim njemački), Lucía no trabaja hoy (Lucía danas ne radi). Ni pitanje ne treba nikakvu dodatnu riječ poput hrvatskog li: ¿Hablas inglés? (Govoriš li engleski?) razlikuje se od izjavne rečenice samo uzlaznom intonacijom.",
+					"Španjolski prezent, kao i hrvatski, pokriva više vremenskih značenja. Rabi se za činjenice i navike, Estudiamos inglés los lunes (Ponedjeljkom učimo engleski), za ono što se upravo događa, ¿Qué compras? (Što kupuješ?), i za dogovorene planove u bliskoj budućnosti, često uz priložnu oznaku vremena: Mañana trabajo en casa (Sutra radim od kuće). I hrvatski ovdje kaže sutra radim, pa se možeš osloniti na svoj osjećaj. Neki vrlo česti glagoli na -ar mijenjaju osnovu, a mnogi su povratni; i jedno i drugo dolazi u kasnijim lekcijama."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Me llamo Tom y trabajo en un banco.",
+						"translation": "Zovem se Tom i radim u banci.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajas",
+							"trabajáis",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "¿Vosotros habláis inglés?",
+						"reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+						"translation": "Govorite li vi engleski?",
+						"focus": "habláis",
+						"distractors": [
+							"hablais",
+							"hablan",
+							"hablamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "No hablo alemán.",
+						"translation": "Ne govorim njemački.",
+						"focus": "No hablo",
+						"distractors": [
+							"Hablo no",
+							"No hago hablar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "Mañana Lucía trabaja en casa.",
+						"translation": "Sutra Lucía radi od kuće.",
+						"focus": "trabaja",
+						"distractors": [
+							"trabajas",
+							"trabajo",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Pablo y yo estudiamos inglés.",
+						"translation": "Pablo i ja učimo engleski.",
+						"focus": "estudiamos",
+						"distractors": [
+							"estudian",
+							"estudiáis",
+							"estudio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "Ana y Marta compran fruta en el mercado.",
+						"translation": "Ana i Marta kupuju voće na tržnici.",
+						"focus": "compran",
+						"distractors": [
+							"compra",
+							"compráis",
+							"compramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Yo tomo un café con leche, ¿y tú?",
+						"translation": "Ja ću kavu s mlijekom, a ti?",
+						"focus": "tomo",
+						"distractors": [
+							"toma",
+							"tomas",
+							"tomamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Prezent: glagoli na -er i -ir",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "Prezent: pravilni glagoli na -er i -ir (como, comes; vivo, vives)",
+				"summary": "Pravilni glagoli na -er imaju nastavke -o, -es, -e, -emos, -éis, -en; glagoli na -ir imaju iste nastavke osim za nosotros i vosotros: vivimos, vivís. Dakle: coméis, ali vivís.",
+				"pattern": [
+					"comer: como, comes, come, comemos, coméis, comen",
+					"vivir: vivo, vives, vive, vivimos, vivís, viven",
+					"razlikuju se samo nosotros i vosotros: comemos, coméis / vivimos, vivís"
+				],
+				"body": [
+					"Druga skupina glagola završava na -er: comer (jesti), beber (piti), leer (čitati), aprender (učiti, naučiti), comprender (razumjeti). Odbiješ -er i dodaš -o, -es, -e, -emos, -éis, -en: como (jedem), comes, come, comemos, coméis, comen. Treća skupina završava na -ir: vivir (živjeti), escribir (pisati), abrir (otvoriti). Njezini su nastavci u četiri lica isti kao kod glagola na -er: vivo, vives, vive, viven. Razlikuju se samo nosotros i vosotros, koji zadržavaju samoglasnik i iz infinitiva: vivimos (živimo), vivís (živite, skupini prijatelja).",
+					"Na oblicima za vosotros učenici najčešće griješe. Za glagole na -er nastavak je -éis: coméis, bebéis, leéis, aprendéis. Za glagole na -ir nastavak je -ís: vivís, escribís, abrís. Vivéis i escribéis ne postoje; ¿Dónde vivís? (Gdje živite?) pitanje je skupini prijatelja. Oba nastavka imaju naglasni znak jer je naglasak na posljednjem slogu: /koˈmejs/, /biˈβis/. U Latinskoj Americi umjesto vosotros vivís kaže se ustedes viven, ali u Španjolskoj će ti ti oblici trebati svaki dan.",
+					"Treće lice jednine glagola na -er i -ir završava na -e, bez -s. Ne miješaj ga s oblikom za tú, koji ima -s: Lucía lee el periódico (Lucía čita novine), nikad lees, što je oblik za tú (čitaš). Nijekanje i pitanja tvore se kao kod glagola na -ar: Marta no bebe café (Marta ne pije kavu), ¿Vosotros coméis en casa? (Jedete li kod kuće?). Mnogi česti glagoli na -er i -ir nepravilni su; oni dolaze kasnije."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "¿Vosotros vivís en Madrid?",
+						"reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+						"translation": "Živite li vi u Madridu?",
+						"focus": "vivís",
+						"distractors": [
+							"vivéis",
+							"viven",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "¿Vosotros coméis en casa?",
+						"translation": "Jedete li vi kod kuće?",
+						"focus": "coméis",
+						"distractors": [
+							"comís",
+							"comen",
+							"comeis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+						"translation": "Ja živim u Madridu, a moji roditelji žive u Toledu.",
+						"focus": "viven",
+						"distractors": [
+							"vive",
+							"vivís",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Lucía lee el periódico.",
+						"translation": "Lucía čita novine.",
+						"focus": "lee",
+						"distractors": [
+							"lees",
+							"leen",
+							"leo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Nosotros comemos a las dos.",
+						"translation": "Ručamo u dva.",
+						"focus": "comemos",
+						"distractors": [
+							"comen",
+							"coméis",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Mis amigos y yo escribimos en español.",
+						"translation": "Moji prijatelji i ja pišemo na španjolskom.",
+						"focus": "escribimos",
+						"distractors": [
+							"escribemos",
+							"escriben",
+							"escribís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Marta no bebe café.",
+						"translation": "Marta ne pije kavu.",
+						"focus": "bebe",
+						"distractors": [
+							"bebes",
+							"beben",
+							"bebo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "Las tiendas abren a las diez.",
+						"translation": "Trgovine se otvaraju u deset.",
+						"focus": "abren",
+						"distractors": [
+							"abre",
+							"abrís",
+							"abrimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Brojevi 0–100",
+			"lesson": {
+				"id": "a1-numbers-0-100",
+				"level": "a1",
+				"title": "Brojevi od 0 do 100",
+				"summary": "Brojevi do trideset pišu se kao jedna riječ (dieciséis, veintidós); od trideset jedan desetice i jedinice povezuje y: treinta y uno, cuarenta y cinco. Uno postaje un ispred imenice muškog roda i una ispred imenice ženskog roda.",
+				"pattern": [
+					"0–15: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+					"16–29 jednom riječju: dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+					"30–100: treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+				],
+				"body": [
+					"Od cero do quince svaki broj ima svoju riječ: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince. Od 16 do 29 brojevi se pišu jednom riječju: dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve. Dieciséis, veintidós, veintitrés i veintiséis imaju naglasni znak na posljednjem slogu, /djeθiˈsejs/, /bejntiˈðos/. Veinte y dos, napisano kao tri riječi, zastarjelo je: piši veintidós.",
+					"Desetice su treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, a 100 je cien. Od 31 jedinice dolaze iza desetica, povezane s y (i): treinta y uno, cuarenta y cinco, noventa y nueve. Redoslijed je isti kao u hrvatskom (trideset i jedan), ali veznik i u hrvatskom možeš izostaviti (trideset jedan), a u španjolskom je y obvezan: cuarenta cinco je pogrešno. Ni redoslijed ne obrći: cinco y veinte nije broj, Španjolac u tome čuje vrijeme, pet i dvadeset. Cien je samo cien, bez un ispred: Son cien euros (To je sto eura). Brojeve iznad sto naučit ćeš uz datume.",
+					"Uno, i svaki broj koji završava na uno, mijenja se ispred imenice, slično kao hrvatski jedan, jedna: ispred imenice muškog roda postaje un, a ispred imenice ženskog roda una. Veintiún euros (dvadeset i jedan euro), treinta y un años (trideset i jedna godina), ali veintiuna personas (dvadeset i jedna osoba). Bez imenice ostaje uno: ¿Cuántos? Veintiuno. Za razliku od hrvatskog, imenica iza broja ne mijenja oblik ovisno o broju (dva eura, pet eura): iza svakog broja većeg od jedan stoji obična množina, dos euros, cinco euros. Brojeve rabiš za cijene, Son treinta y cinco euros (To je trideset i pet eura), i dob, Mi abuela tiene noventa y un años (Moja baka ima devedeset i jednu godinu). U Španjolskoj se telefonski brojevi obično čitaju u parovima: 645 28 19 07 je seis, cuarenta y cinco, veintiocho, diecinueve, cero siete (neki prvu skupinu čitaju kao seiscientos cuarenta y cinco)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-0-100-1",
+						"text": "Son veintidós euros.",
+						"translation": "To je dvadeset i dva eura.",
+						"focus": "veintidós",
+						"distractors": [
+							"veinte dos",
+							"veintedós",
+							"veintidos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-2",
+						"text": "Somos dieciséis en clase.",
+						"reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+						"translation": "U razredu nas je šesnaest.",
+						"focus": "dieciséis",
+						"distractors": [
+							"diesiséis",
+							"dieciseis",
+							"dieceséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-3",
+						"text": "Son treinta y cinco euros.",
+						"translation": "To je trideset i pet eura.",
+						"focus": "treinta y cinco",
+						"distractors": [
+							"treinta cinco",
+							"cinco y treinta",
+							"treintecinco"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-4",
+						"text": "Son veintiún euros.",
+						"reading": "/son bejnˈtjun ˈewɾos/",
+						"translation": "To je dvadeset i jedan euro.",
+						"focus": "veintiún",
+						"distractors": [
+							"veintiuno",
+							"veintiuna",
+							"veintiunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-5",
+						"text": "Somos veintiuna personas.",
+						"translation": "Ima nas dvadeset i jedan.",
+						"focus": "veintiuna",
+						"distractors": [
+							"veintiuno",
+							"veintiunas",
+							"veinte una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-6",
+						"text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+						"translation": "Broj je 645 28 19 07.",
+						"focus": "cuarenta y cinco",
+						"distractors": [
+							"cinco y cuarenta",
+							"cuarenta cinco",
+							"cuarentaycinco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-7",
+						"text": "Mi abuela tiene noventa y un años.",
+						"translation": "Moja baka ima devedeset i jednu godinu.",
+						"focus": "noventa y un",
+						"distractors": [
+							"noventa y uno",
+							"noventa y una",
+							"uno y noventa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-8",
+						"text": "Son cien euros.",
+						"translation": "To je sto eura.",
+						"focus": "cien",
+						"distractors": [
+							"ciento",
+							"un cien",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Tener: imati, dob i stanja",
+			"lesson": {
+				"id": "a1-tener",
+				"level": "a1",
+				"title": "Tener: imati, dob i kako se osjećaš (tengo, tienes, tiene)",
+				"summary": "Tener (imati) je nepravilan: tengo, tienes, tiene, tenemos, tenéis, tienen. Rabi se za dob, kao u hrvatskom (tengo treinta años, imam trideset godina), i za glad, žeđ, hladnoću, vrućinu i drugo: tengo hambre, tengo frío.",
+				"pattern": [
+					"tengo, tienes, tiene, tenemos, tenéis, tienen",
+					"dob: Tengo treinta años. ¿Cuántos años tienes? (nikad soy treinta)",
+					"tener hambre, sed, frío, calor, sueño, prisa, miedo; tengo mucha hambre"
+				],
+				"body": [
+					"Tener (imati) je nepravilan glagol. Oblik za yo je tengo, a u oblicima u kojima je naglasak na osnovi e prelazi u ie: tienes, tiene, tienen. Tenemos i tenéis zadržavaju e iz infinitiva: tengo (imam), tienes (imaš), tiene (ima; usted tiene), tenemos (imamo), tenéis (imate, skupini prijatelja), tienen (imaju; ustedes tienen). Rabiš ga za ono što posjeduješ i za obitelj: Mis padres tienen una casa en el pueblo (Moji roditelji imaju kuću na selu), ¿Vosotros tenéis coche? (Imate li auto?), Tengo dos hermanos (Imam dva brata, ili brata i sestru).",
+					"Dob se u španjolskom ima, isto kao u hrvatskom: Tengo treinta años (Imam trideset godina), ¿Cuántos años tienes? (Koliko imaš godina?). Ovdje se možeš potpuno osloniti na hrvatski. Soy treinta ili estoy treinta pogrešni su. Uvijek dodaj años, osim ako je broj već jasan iz pitanja.",
+					"Mnogi tjelesni osjećaji također idu s tener i imenicom, a ovdje se hrvatski razlikuje: hrvatski kaže gladan sam, hladno mi je ili žurim, a španjolski doslovno imam glad, imam hladnoću. Tener hambre (biti gladan), tener sed (biti žedan), tener frío (biti nekome hladno), tener calor (biti nekome vruće), tener sueño (biti pospan), tener prisa (žuriti se), tener miedo (bojati se). Dakle Tengo frío, a ne estoy frío; Lo siento, tengo prisa (Oprosti, žurim se); Los niños tienen sueño (Djeca su pospana). Estoy hambriento postoji, ali zvuči dramatično, kao umirem od gladi: svakodnevni izraz je tengo hambre. Budući da su to imenice, „jako“ se kaže s mucho, koji se slaže s imenicom, a ne s muy: tengo mucho frío, tengo mucho calor, a sa ženskim imenicama hambre i sed tengo mucha hambre, tengo mucha sed. Tener que (morati) ima kasnije svoju lekciju."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-1",
+						"text": "Tengo treinta años.",
+						"translation": "Imam trideset godina.",
+						"focus": "Tengo",
+						"distractors": [
+							"Soy",
+							"Estoy",
+							"Hay"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-2",
+						"text": "¿Cuántos años tienes?",
+						"translation": "Koliko imaš godina?",
+						"focus": "tienes",
+						"distractors": [
+							"eres",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-3",
+						"text": "¿Vosotros tenéis coche?",
+						"translation": "Imate li vi auto?",
+						"focus": "tenéis",
+						"distractors": [
+							"tienéis",
+							"tienes",
+							"tenemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-4",
+						"text": "Tengo mucha hambre.",
+						"translation": "Jako sam gladan.",
+						"focus": "mucha hambre",
+						"distractors": [
+							"mucho hambre",
+							"muy hambre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-5",
+						"text": "Mis padres tienen una casa en el pueblo.",
+						"translation": "Moji roditelji imaju kuću na selu.",
+						"focus": "tienen",
+						"distractors": [
+							"tiene",
+							"tenen",
+							"tienéis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-6",
+						"text": "—¿Tienes frío? —No, tengo calor.",
+						"translation": "– Je li ti hladno? – Ne, vruće mi je.",
+						"focus": "tengo calor",
+						"distractors": [
+							"estoy calor",
+							"soy calor",
+							"tengo caliente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-7",
+						"text": "Lo siento, tengo prisa.",
+						"translation": "Oprosti, žurim se.",
+						"focus": "tengo prisa",
+						"distractors": [
+							"estoy prisa",
+							"soy prisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-8",
+						"text": "Los niños tienen sueño.",
+						"translation": "Djeca su pospana.",
+						"focus": "tienen sueño",
+						"distractors": [
+							"están sueño",
+							"son sueño"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Estar: gdje je nešto i kako si",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar: gdje se nešto nalazi i kako si (estoy, estás, está)",
+				"summary": "Estar je drugi glagol za biti. Rabi ga za mjesto gdje se netko ili nešto nalazi, Madrid está en el centro, i za to kako se netko osjeća ili kakav je u ovom trenutku: estoy cansado, ¿cómo estás?",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están",
+					"mjesto: Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+					"stanja: Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+				],
+				"body": [
+					"Estar (biti) nepravilan je u obliku za yo i po naglasku: estoy (jesam), estás (jesi), está (on, ona, ono jest; usted está), estamos (jesmo), estáis (jeste, skupini prijatelja), están (jesu; ustedes están). Está, están i estás imaju naglasni znak na posljednjem slogu. Bez njega esta i estas druge su riječi (ova, ove), pa je naglasni znak važan.",
+					"Prva je uporaba glagola estar mjesto: gdje se nalazi osoba, stvar ili mjesto. Madrid está en el centro de España (Madrid je u središtu Španjolske), Mis padres están en Sevilla (Moji roditelji su u Sevilli), ¿Dónde estás? Estoy en el trabajo (Gdje si? Na poslu sam). Hrvatski za sve to ima samo jedan glagol biti, pa učenici ovdje lako uzmu ser i kažu es en la calle: za mjesto gdje se nešto nalazi glagol je estar.",
+					"Druga je uporaba za stanja i osjećaje, kako je netko u ovom trenutku: Estoy cansado (Umoran sam), Elena está enfadada (Elena je ljuta), Estamos contentos (Zadovoljni smo). Pozdrav ¿Cómo estás? (Kako si?) pita upravo za to, a odgovor je Estoy bien, gracias ili samo Bien. Pridjev se slaže s osobom, kao u hrvatskom: muškarac kaže estoy cansado, žena estoy cansada, a skupina estamos cansados. Bien i mal ne mijenjaju se jer su prilozi: estamos bien. Kada se za opis ljudi rabi ser, a kada estar, naučit ćeš uskoro u posebnoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "Madrid está en el centro de España.",
+						"translation": "Madrid je u središtu Španjolske.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "—¿Cómo estás? —Muy bien, gracias.",
+						"translation": "– Kako si? – Vrlo dobro, hvala.",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "Hoy Elena está cansada.",
+						"translation": "Elena je danas umorna.",
+						"focus": "está cansada",
+						"distractors": [
+							"es cansada",
+							"está cansado",
+							"está cansados"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Mis padres están en Sevilla.",
+						"translation": "Moji roditelji su u Sevilli.",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "¿Vosotros estáis bien?",
+						"translation": "Jeste li vi dobro?",
+						"focus": "estáis",
+						"distractors": [
+							"estás",
+							"estan",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "Marta y Luis están enfadados.",
+						"translation": "Marta i Luis su ljuti.",
+						"focus": "enfadados",
+						"distractors": [
+							"enfadado",
+							"enfadadas",
+							"enfadada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-7",
+						"text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+						"translation": "– Ana, gdje si? – Na poslu sam.",
+						"focus": "Estoy",
+						"distractors": [
+							"Soy",
+							"Estás",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Hay ili estar",
+			"lesson": {
+				"id": "a1-hay",
+				"level": "a1",
+				"title": "Hay ili estar: ima, nema i gdje se nešto nalazi",
+				"summary": "Hay znači ima (postoji), s jednim oblikom za jedninu i množinu, kao hrvatsko ima. Rabi ga za nešto što se još nije spominjalo (hay un bar, no hay leche); estar rabi za mjesto poznate, određene stvari (el bar está en la plaza).",
+				"pattern": [
+					"hay + un / una / unos / broj / bez člana: Hay un bar. Hay dos farmacias. No hay leche.",
+					"el / la / ime + estar: El bar está en la plaza. El Museo del Prado está en Madrid.",
+					"¿Hay un cajero por aquí? / ¿Dónde está el cajero?"
+				],
+				"body": [
+					"Hay znači ima ili postoji i nikad se ne mijenja, baš kao hrvatsko ima: Hay un bar en la plaza (Na trgu ima jedan bar), Hay dos farmacias en la calle Mayor (U ulici Calle Mayor ima dvije ljekarne). Niječni oblik je no hay, kao hrvatsko nema: No hay leche (Nema mlijeka). Za razliku od hrvatskog, imenica ostaje u običnom obliku, bez genitiva. Pitanje je jednostavno ¿Hay...?: ¿Hay un cajero por aquí? (Ima li ovdje negdje bankomat?). Hay dolazi od glagola haber, ali zasad ti treba samo taj jedan oblik. Česta je pogreška tražiti množinu i reći están dos bancos: hay je i jednina i množina i ispred njega nema subjekta.",
+					"Hay uvodi nešto novo: nešto za što pitaš ili što spominješ prvi put. Estar kaže gdje se nalazi nešto određeno, već poznato, s el, la, los, las, imenom ili s posvojnim zamjenicama mi i tu. Usporedi Hay un bar en la plaza (Na trgu ima jedan bar: kažem ti da postoji) i El bar está en la plaza (Bar je na trgu: znaš koji bar, kažem ti gdje je). Okvirno pravilo vrijedi gotovo uvijek: iza hay dolaze un, una, unos, unas, broj, mucho ili imenica bez člana; ispred estar stoje el, la, los, las ili ime. Zato kažeš Hay un museo, ali El Museo del Prado está en el paseo del Prado. Hay el museo i están dos bancos tipične su pogreške.",
+					"Zato se mijenja i pitanje. ¿Hay una farmacia por aquí? pita postoji li ljekarna u blizini; ¿Dónde está la farmacia? pita gdje je određena ljekarna. Ostala vremena glagola haber dolaze mnogo kasnije."
+				],
+				"examples": [
+					{
+						"id": "a1-hay-1",
+						"text": "Hay un bar en la plaza.",
+						"translation": "Na trgu ima jedan bar.",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Ha",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-2",
+						"text": "El bar está en la plaza.",
+						"translation": "Bar je na trgu.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-3",
+						"text": "Hay dos farmacias en la calle Mayor.",
+						"translation": "U ulici Calle Mayor ima dvije ljekarne.",
+						"focus": "Hay",
+						"distractors": [
+							"Están",
+							"Hayan",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-4",
+						"text": "No hay leche.",
+						"translation": "Nema mlijeka.",
+						"focus": "hay",
+						"distractors": [
+							"está",
+							"están",
+							"hayan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-5",
+						"text": "¿Hay un cajero por aquí?",
+						"translation": "Ima li ovdje negdje bankomat?",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Es",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-6",
+						"text": "El Museo del Prado está en el paseo del Prado.",
+						"translation": "Muzej Prado nalazi se na Paseu del Prado.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-7",
+						"text": "Hay muchos turistas en Madrid.",
+						"translation": "U Madridu ima mnogo turista.",
+						"focus": "Hay",
+						"distractors": [
+							"Es",
+							"Ha",
+							"Hayan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Ser ili estar: osnovna razlika",
+			"lesson": {
+				"id": "a1-ser-estar-basics",
+				"level": "a1",
+				"title": "Ser ili estar: osnovna razlika",
+				"summary": "Ser kaže što netko ili nešto jest: identitet, podrijetlo, zanimanje, osobine, od čega je nešto napravljeno, koliko je sati. Estar kaže gdje se nešto nalazi i kakvo je u ovom trenutku: Carlos es guapo, ali hoy Carlos está muy guapo.",
+				"pattern": [
+					"ser: identitet, podrijetlo, zanimanje, osobine, materijal, vrijeme: Es de Granada. Son las tres.",
+					"estar: mjesto i stanja: Estamos en Toledo. Estoy enfadada.",
+					"es guapo (uvijek) / está guapo hoy (danas, dobro izgleda)"
+				],
+				"body": [
+					"Španjolski ima dva glagola za biti i ne možeš birati među njima prevođenjem, jer hrvatski biti pokriva oba. Ser opisuje što netko ili nešto jest. Izriče identitet, Soy Ana; podrijetlo, Lucía es de Granada; zanimanje, Marta y yo somos profesoras; osobine koje nekoga ili nešto određuju, Carlos es alto, La casa es grande; od čega je nešto napravljeno, La mesa es de madera (Stol je od drva); i koliko je sati, Son las tres (Tri su sata).",
+					"Estar opisuje gdje se nešto nalazi i u kakvom je stanju u ovom trenutku. Izriče mjesto, Marta y yo estamos en Toledo (Marta i ja smo u Toledu), te stanja i osjećaje koji se mogu promijeniti, Hoy estoy enfadada con Luis (Danas sam ljuta na Luisa), El café está frío (Kava je hladna, ohladila se). Hrvatski govornici često kažu soy cansado ili es en Madrid: umor je stanje, a Madrid je mjesto, pa oboje ide s estar.",
+					"Uz neke pridjeve moguća su oba glagola, a glagol mijenja značenje. Carlos es guapo znači Carlos je zgodan: to ga opisuje. ¡Hoy estás muy guapa! znači Danas si jako lijepa: riječ je o tome kako sada izgledaš. Isto tako La película es aburrida (Film je dosadan) opisuje film, ali Estoy aburrido (Dosadno mi je) opisuje kako se osjećaš. Dobro je pitanje: govorim li kakvo je nešto inače ili kakvo je sada? Neki pridjevi sa ser i estar potpuno mijenjaju značenje; oni dolaze na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-basics-1",
+						"text": "¡Hoy estás muy guapa!",
+						"translation": "Danas si jako lijepa!",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-2",
+						"text": "Lucía es de Granada.",
+						"translation": "Lucía je iz Granade.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-3",
+						"text": "Hoy estoy enfadada con Luis.",
+						"translation": "Danas sam ljuta na Luisa.",
+						"focus": "estoy",
+						"distractors": [
+							"soy",
+							"es"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-4",
+						"text": "¡Uf! El café está frío.",
+						"translation": "Uf! Kava je hladna.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-5",
+						"text": "La mesa es de madera.",
+						"translation": "Stol je od drva.",
+						"focus": "es de madera",
+						"distractors": [
+							"está de madera",
+							"hay de madera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-6",
+						"text": "Son las tres.",
+						"translation": "Tri su sata.",
+						"focus": "Son",
+						"distractors": [
+							"Están",
+							"Hay",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-7",
+						"text": "Marta y yo somos profesoras.",
+						"translation": "Marta i ja smo profesorice.",
+						"focus": "somos",
+						"distractors": [
+							"estamos",
+							"son",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-8",
+						"text": "Marta y yo estamos en Toledo.",
+						"translation": "Marta i ja smo u Toledu.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"son",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Pokazne zamjenice: este, ese, aquel",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Pokazne zamjenice: este, ese, aquel i esto, eso, aquello",
+				"summary": "Španjolski ima tri pokazne zamjenice, kao hrvatski: este (ovaj, blizu mene), ese (taj, blizu tebe ili nedaleko) i aquel (onaj, tamo daleko). Svaka se slaže s imenicom. Za nepoznatu stvar rabi esto, eso, aquello: ¿Qué es esto?",
+				"pattern": [
+					"este, esta, estos, estas (aquí: blizu mene)",
+					"ese, esa, esos, esas (ahí: blizu tebe) / aquel, aquella, aquellos, aquellas (allí: daleko)",
+					"esto, eso, aquello za nepoznatu stvar ili misao: ¿Qué es esto?"
+				],
+				"body": [
+					"Španjolski ima tri pokazne zamjenice, kao i hrvatski ovaj, taj i onaj, pa se ovdje možeš osloniti na svoj osjećaj. Este (ovaj) je za ono što je blizu govornika, povezano s aquí (ovdje): Este libro es muy bueno (Ova knjiga je jako dobra). Ese (taj) je za ono što je blizu sugovornika ili nije daleko, povezano s ahí (kod tebe, nedaleko): Esas gafas son de Ana (Te naočale su Anine). Aquel (onaj) je za ono što je daleko od vas oboje, povezano s allí (ondje, tamo): Aquella casa de allí es de mis abuelos (Ona kuća tamo pripada mojim djedu i baki). Svaka se slaže s imenicom: este, esta, estos, estas; ese, esa, esos, esas; aquel, aquella, aquellos, aquellas. Pazi da oblici muškog roda este i ese završavaju na -e, a muški rod množine glasi estos i esos.",
+					"U svakodnevnom govoru u Španjolskoj ese je vrlo čest i mnogi ga rabe i ondje gdje bi bio moguć aquel, slično kao što u hrvatskom taj često zamjenjuje onaj. Rabi se i za vrijeme, za već spomenuti trenutak: Ese día no trabajo (Taj dan ne radim). Aquel ti ne treba često, ali ga rabi za ono što je jasno daleko: aquellas montañas (one planine tamo).",
+					"Kad ne znaš što je nešto ili misliš na situaciju ili misao, nema imenice s kojom bi se slagala zamjenica, pa španjolski rabi oblike srednjeg roda esto, eso i aquello, koji se nikad ne mijenjaju, točno kao hrvatski ovo, to i ono: ¿Qué es esto? (Što je ovo?), ¿Qué es aquello de allí? (Što je ono tamo?), Eso es (Tako je). Učenici ponekad kažu ¿Qué es este? za nešto što ne znaju imenovati; este pretpostavlja da imaš na umu imenicu muškog roda, pa za nepoznatu stvar rabi esto. Pokazne zamjenice nekad su imale naglasni znak kad su stajale same (éste); današnji pravopis, prema RAE, piše ih bez njega: Este es mi hermano (Ovo je moj brat)."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "¿Qué es esto?",
+						"translation": "Što je ovo?",
+						"focus": "esto",
+						"distractors": [
+							"estos",
+							"estas",
+							"ésto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Este libro es muy bueno.",
+						"translation": "Ova knjiga je jako dobra.",
+						"focus": "Este",
+						"distractors": [
+							"Esto",
+							"Esta",
+							"Estos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Esas gafas son de Ana.",
+						"translation": "Te naočale su Anine.",
+						"focus": "Esas",
+						"distractors": [
+							"Esos",
+							"Esa",
+							"Eso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Aquella casa de allí es de mis abuelos.",
+						"translation": "Ona kuća tamo pripada mojim djedu i baki.",
+						"focus": "Aquella",
+						"distractors": [
+							"Aquel",
+							"Aquello",
+							"Aquellas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Ese día no trabajo.",
+						"translation": "Taj dan ne radim.",
+						"focus": "Ese",
+						"distractors": [
+							"Esa",
+							"Eso",
+							"Esos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "¿Qué es aquello de allí?",
+						"translation": "Što je ono tamo?",
+						"focus": "aquello",
+						"distractors": [
+							"aquellos",
+							"aquellas",
+							"aquéllo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Estos zapatos son nuevos.",
+						"translation": "Ove cipele su nove.",
+						"focus": "Estos",
+						"distractors": [
+							"Estas",
+							"Este",
+							"Estes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Posvojne zamjenice: mi, tu, su, vuestro",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Posvojne zamjenice: mi, tu, su, nuestro, vuestro",
+				"summary": "Posvojna zamjenica slaže se s posjedovanom stvari, a ne s posjednikom: mis amigos, nuestras casas, vuestro piso. Su može značiti njegov, njezin, njihov ili Vaš (usted, ustedes); dodaj de + osoba kad nije jasno.",
+				"pattern": [
+					"mi / mis, tu / tus, su / sus (slažu se samo u broju)",
+					"nuestro, nuestra, nuestros, nuestras; vuestro, vuestra, vuestros, vuestras",
+					"su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+				],
+				"body": [
+					"Posvojne zamjenice stoje ispred imenice: mi (moj), tu (tvoj), su (njegov, njezin; Vaš za usted), nuestro (naš), vuestro (vaš, skupini prijatelja) i opet su (njihov; Vaš za ustedes). Mi, tu i su dobivaju samo -s uz imenicu u množini: mi amigo, mis amigos; tu llave, tus llaves (tvoji ključevi). Nuestro i vuestro imaju četiri oblika: nuestro piso, nuestra casa, nuestros amigos, nuestras casas. Posvojni tu nema naglasnog znaka; tú s naglasnim znakom je zamjenica ti.",
+					"Posvojna zamjenica slaže se s posjedovanom stvari, a ne s posjednikom, isto kao u hrvatskom (moja kuća, moji prijatelji), pa ti to neće biti teško. Ana vive con sus padres (Ana živi sa svojim roditeljima): sus je u množini jer je padres u množini, a ne zbog Ane. Nuestra casa (naša kuća) ženskog je roda jer je casa ženskog roda, čak i ako smo svi muškarci. Razlika je drugdje: španjolski nema povratno-posvojne zamjenice kao hrvatski svoj. Gdje hrvatski kaže svoj, španjolski rabi običan oblik za lice: Ana vive con sus padres, Vivo con mis padres (Živim sa svojim roditeljima). I jedan jedini su pokriva njegov, njezin, njihov i uljudni Vaš.",
+					"Budući da su može značiti toliko toga, španjolski dodaje de + osoba kad kontekst nije dovoljan: Es su coche može biti njegov, njezin, njihov ili Vaš automobil, pa možeš reći el coche de él, el coche de ella, el coche de usted. Uz usted, su je uobičajena riječ za Vaš: ¿Este es su coche, señor Martín? (Je li ovo Vaš automobil, gospodine Martín?). Skupini prijatelja posvojna zamjenica je vuestro, koja ide uz vosotros: Chicos, ¿dónde están vuestras mochilas? (Dečki, gdje su vam ruksaci?), ¿Vuestro piso es grande? U Latinskoj Americi se ovdje rabe su i sus jer se vosotros ne rabi, ali u Španjolskoj je vuestro uobičajen oblik. Oblici mío i el mío dolaze na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Nuestra casa es pequeña.",
+						"translation": "Naša kuća je mala.",
+						"focus": "Nuestra",
+						"distractors": [
+							"Nuestro",
+							"Nuestras",
+							"Nuestros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "¿Vuestro piso es grande?",
+						"translation": "Je li vaš stan velik?",
+						"focus": "Vuestro",
+						"distractors": [
+							"Vuestra",
+							"Vuestros",
+							"Vosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Mis amigos son de Bilbao.",
+						"translation": "Moji prijatelji su iz Bilbaa.",
+						"focus": "Mis",
+						"distractors": [
+							"Mi",
+							"Míos",
+							"Mías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Ana vive con sus padres.",
+						"translation": "Ana živi sa svojim roditeljima.",
+						"focus": "sus",
+						"distractors": [
+							"su",
+							"suyos",
+							"ses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "¿Este es su coche, señor Martín?",
+						"translation": "Je li ovo Vaš automobil, gospodine Martín?",
+						"focus": "su",
+						"distractors": [
+							"sus",
+							"suyo",
+							"vuestro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Tus llaves están en la mesa.",
+						"translation": "Tvoji ključevi su na stolu.",
+						"focus": "Tus",
+						"distractors": [
+							"Tu",
+							"Tús",
+							"Tuyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Chicos, ¿dónde están vuestras mochilas?",
+						"translation": "Dečki, gdje su vam ruksaci?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Muy ili mucho",
+			"lesson": {
+				"id": "a1-muy-mucho",
+				"level": "a1",
+				"title": "Muy ili mucho: vrlo, jako, mnogo i puno",
+				"summary": "Muy (vrlo) stoji ispred pridjeva ili priloga: muy grande, muy bien. Mucho stoji iza glagola (trabaja mucho) i slaže se s imenicom ispred koje stoji (mucha gente, muchos amigos). Nikad ne reci muy mucho.",
+				"pattern": [
+					"muy + pridjev ili prilog: muy grande, muy bien, muy cerca",
+					"glagol + mucho: Trabaja mucho. / mucho, mucha, muchos, muchas + imenica: mucha gente",
+					"isto vrijedi za poco i bastante: poca leche, pocos amigos, bastante grande"
+				],
+				"body": [
+					"Muy znači vrlo i stoji samo ispred pridjeva ili priloga: Madrid es muy grande (Madrid je vrlo velik), Estoy muy bien (Vrlo sam dobro), Vivimos muy cerca del centro (Živimo vrlo blizu centra). Oblik mu se nikad ne mijenja.",
+					"Mucho ima dvije službe. Iza glagola znači mnogo, puno i ne mijenja se: Mi padre trabaja mucho (Moj otac mnogo radi), Lees mucho (Puno čitaš). Ispred imenice znači mnogo, puno i slaže se s imenicom: mucho dinero (mnogo novca), mucha gente (mnogo ljudi; gente je ženskog roda i u jednini), muchos amigos (mnogo prijatelja), muchas casas. Za razliku od hrvatskog, imenica iza mucho nije u genitivu nego u običnom obliku, a mucho se s njom slaže. Mucho može stajati i samostalno kao odgovor: —¿Estás cansado? —Sí, mucho (– Jesi li umoran? – Da, jako.). Muy nikad ne može stajati sam: sí, muy je pogrešno.",
+					"Hrvatski jako znači i vrlo (jako velik) i mnogo (jako radi), pa ga učenici prevode uvijek s muy i kažu trabaja muy ili muy hambre. Pitaj se što slijedi: ispred pridjeva ili priloga muy, iza glagola i ispred imenice mucho. U tengo hambre riječ hambre je imenica, pa treba mucha: Tengo mucha hambre (Jako sam gladan), Tengo mucho trabajo (Imam puno posla). Hrvatsko jako puno nije muy mucho; na španjolskom je to jednostavno mucho: Trabaja mucho. Poco (malo, nedovoljno, malo njih) ponaša se točno kao mucho: Como poco (Malo jedem), poca leche, pocos amigos. Bastante (prilično, dosta, dovoljno) stoji ispred pridjeva kao muy, La casa es bastante grande (Kuća je prilično velika), a ispred imenice slaže se samo u broju: bastantes bares. Nastavak -ísimo (grandísimo) dolazi kasnije."
+				],
+				"examples": [
+					{
+						"id": "a1-muy-mucho-1",
+						"text": "Madrid es muy grande.",
+						"translation": "Madrid je vrlo velik.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-2",
+						"text": "Mi padre trabaja mucho.",
+						"translation": "Moj otac mnogo radi.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-3",
+						"text": "Hay mucha gente en la plaza.",
+						"translation": "Na trgu ima mnogo ljudi.",
+						"focus": "mucha",
+						"distractors": [
+							"mucho",
+							"muy",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-4",
+						"text": "Tengo muchos amigos en Sevilla.",
+						"translation": "Imam mnogo prijatelja u Sevilli.",
+						"focus": "muchos",
+						"distractors": [
+							"muy",
+							"mucho",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-5",
+						"text": "Tengo mucho trabajo.",
+						"translation": "Imam puno posla.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-6",
+						"text": "—¿Estás cansado? —Sí, mucho.",
+						"translation": "– Jesi li umoran? – Da, jako.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-7",
+						"text": "La casa es bastante grande.",
+						"translation": "Kuća je prilično velika.",
+						"focus": "bastante",
+						"distractors": [
+							"bastantes",
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-8",
+						"text": "Vivimos muy cerca del centro.",
+						"translation": "Živimo vrlo blizu centra.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Koliko je sati",
+			"lesson": {
+				"id": "a1-telling-time",
+				"level": "a1",
+				"title": "Koliko je sati: ¿Qué hora es? Son las dos y media",
+				"summary": "¿Qué hora es? Es la una; son las dos, las tres... Dodaj y cuarto, y media, menos cuarto ili minute. ¿A qué hora...? A las ocho. Pazi: y media se broji od protekloga sata (las dos y media je pola tri). U Španjolskoj la tarde traje otprilike od dva do devet navečer.",
+				"pattern": [
+					"¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+					"¿A qué hora...? A la una, a las ocho, a las 17:30",
+					"de la mañana, de la tarde (do otprilike 21 h), de la noche"
+				],
+				"body": [
+					"Za vrijeme pitaš ¿Qué hora es? (Koliko je sati?). Odgovor se tvori sa ser i članom la ili las, jer se podrazumijeva hora (sat), koja je ženskog roda: Es la una (Jedan je sat), s es i la jer je jedan u jednini, a za sve ostale sate son las: Son las dos, son las diez. Član je obvezan: son dos česta je pogreška jer hrvatski ovdje nema ništa slično (dva su sata). Minute nakon punog sata dodaju se s y (i): Son las dos y cinco, y cuarto (dva i petnaest), y veinte, y media (dva i trideset). Minute do punog sata oduzimaju se s menos (manje): Son las ocho menos cuarto (Petnaest do osam), Son las ocho menos diez (Deset do osam).",
+					"Pazi na pola. Son las dos y media je dva i trideset, 2:30, dakle hrvatsko pola tri. Hrvatski govornici misle „pola tri“ i lako kažu son las tres y media, što je 3:30, sat kasnije. U španjolskom uvijek brojiš od sata koji je prošao. Kad pitaš kada se nešto događa, rabi ¿A qué hora...? (U koliko sati...?) i odgovori s a la ili a las: El autobús llega a las ocho (Autobus stiže u osam), a la una. Vozni redovi, trgovine i radio rabe 24-satni prikaz: El autobús llega a las 17:30, izgovoreno a las diecisiete treinta.",
+					"U govoru se dodaje de la mañana (ujutro), de la tarde (poslijepodne ili navečer) ili de la noche (noću). Španjolska dijeli dan na svoj način: la mañana traje do ručka, oko dva; mediodía je vrijeme ručka, oko dva; la tarde traje do otprilike devet, pa je las ocho de la tarde 20 sati, iako bi hrvatski rekao osam navečer; la noche počinje nakon toga. Iza točnog vremena reci de la tarde. Bez točnog vremena reci por: Trabajo por la mañana (Radim ujutro), Por la tarde estudio (Poslijepodne učim); u Latinskoj Americi ćeš ovdje čuti i en la tarde. Španjolci jedu kasno: En España comemos a las dos (U Španjolskoj ručamo u dva), a večera je često u devet ili deset. ¿A qué hora cenáis? (U koliko sati večerate?) uobičajeno je pitanje prijateljima."
+				],
+				"examples": [
+					{
+						"id": "a1-telling-time-1",
+						"text": "—¿Qué hora es? —Es la una.",
+						"translation": "– Koliko je sati? – Jedan je sat.",
+						"focus": "Es la una",
+						"distractors": [
+							"Son la una",
+							"Es una",
+							"Son las una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-2",
+						"text": "Son las dos y cuarto.",
+						"translation": "Dva i petnaest je.",
+						"focus": "Son las",
+						"distractors": [
+							"Es las",
+							"Son",
+							"Están las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-3",
+						"text": "Son las dos y media.",
+						"translation": "Pola tri je.",
+						"focus": "las dos y media",
+						"distractors": [
+							"las media tres",
+							"las dos media",
+							"la media dos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-4",
+						"text": "Son las ocho menos cuarto.",
+						"translation": "Petnaest je do osam.",
+						"focus": "menos cuarto",
+						"distractors": [
+							"menos de cuarto",
+							"cuarto menos",
+							"antes cuarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-5",
+						"text": "El autobús llega a las 17:30.",
+						"translation": "Autobus stiže u 17:30.",
+						"focus": "a las",
+						"distractors": [
+							"en las",
+							"a la",
+							"las"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-6",
+						"text": "En España comemos a las dos.",
+						"translation": "U Španjolskoj ručamo u dva.",
+						"focus": "a las dos",
+						"distractors": [
+							"en las dos",
+							"a dos",
+							"las dos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-7",
+						"text": "Lucía trabaja hasta las ocho de la tarde.",
+						"translation": "Lucía radi do osam navečer.",
+						"focus": "de la tarde",
+						"distractors": [
+							"de las tarde",
+							"en la tarde",
+							"a la tarde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-8",
+						"text": "¿A qué hora cenáis?",
+						"translation": "U koliko sati večerate?",
+						"focus": "A qué hora",
+						"distractors": [
+							"Qué hora",
+							"En qué hora",
+							"A cuál hora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

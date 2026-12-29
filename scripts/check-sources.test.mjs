@@ -870,7 +870,8 @@ const ptManifest = (id, extra = {}) => ({
 test('rule m: the planned Portuguese packs declare a kind, one meaning language and a licence', () => {
 	for (const [id, p] of Object.entries(PORTUGUESE_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
-		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		// A project pack can explain its lessons in another interface language (the Croatian grammar twins).
+		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && p.gloss === 'hr'), `${id}: gloss ${p.gloss}`);
 		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
 	}
 	assert.equal(PORTUGUESE_PACKS['enwiktionary-pt-en'].gloss, 'en');
@@ -1017,7 +1018,8 @@ const esManifest = (id, extra = {}) => ({
 test('rule p: the planned Spanish packs declare a kind, one meaning language and a licence', () => {
 	for (const [id, p] of Object.entries(SPANISH_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
-		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		// A project pack can explain its lessons in another interface language (the Croatian grammar twins).
+		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && p.gloss === 'hr'), `${id}: gloss ${p.gloss}`);
 	}
 	assert.equal(SPANISH_PACKS['dewiktionary-es-de'].gloss, 'de');
 	assert.equal(SPANISH_PACKS['es-words'].kind, 'language');

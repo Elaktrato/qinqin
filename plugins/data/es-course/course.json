@@ -2072,7 +2072,8 @@
  ],
  "grammarLanguages": {
   "es-grammar": {
-   "de": "es-grammar-de"
+   "de": "es-grammar-de",
+   "hr": "es-grammar-hr"
   }
  },
  "skip": [
