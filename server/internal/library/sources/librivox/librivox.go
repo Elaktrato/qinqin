@@ -1,5 +1,5 @@
 // Package librivox holds the audiobooks shelf: LibriVox recordings of public-domain books with the text they were
-// read from (Project Gutenberg, Aozora Bunko, Wikisource or Lib.ru), every word of the text timed on the recording (docs/contracts/audiobooks/README.md). The
+// read from (Project Gutenberg, Aozora Bunko or Wikisource), every word of the text timed on the recording (docs/contracts/audiobooks/README.md). The
 // books are embedded project data (books/*.json, written by scripts/audiobooks/build.py); the recordings stay on
 // archive.org and are fetched once per chapter into the server's cache when a learner first plays them. A book is
 // added to a workspace's library like any library source's ("librivox"): one chapter per recorded section.
@@ -67,7 +67,6 @@ var textURLs = map[string]*regexp.Regexp{
 	"Project Gutenberg": regexp.MustCompile(`^https://www\.gutenberg\.org/ebooks/[1-9][0-9]{0,6}$`),
 	"Aozora Bunko":      regexp.MustCompile(`^https://www\.aozora\.gr\.jp/cards/[0-9]{6}/files/[0-9]+_[0-9]+\.html$`),
 	"Wikisource":        regexp.MustCompile(`^https://[a-z]{2}\.wikisource\.org/wiki/[^\s?#]+$`),
-	"Lib.ru":            regexp.MustCompile(`^https://az\.lib\.ru/[a-z]/[a-z0-9_]+/text_[0-9a-z_-]+\.shtml$`),
 }
 
 func (t Text) valid() bool {

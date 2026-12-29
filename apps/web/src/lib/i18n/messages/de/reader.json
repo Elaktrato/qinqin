@@ -89,7 +89,7 @@
 	"reader.aloud.turning": "Weiter mit dem nächsten Kapitel…",
 	"reader.aloud.yourTurn": "Du bist dran: Sprich den Satz nach.",
 	"reader.audiobooks.contents": "Kapitel",
-	"reader.audiobooks.credits": "Aufnahmen: LibriVox, gemeinfrei. Texte: Project Gutenberg, Aozora Bunko, Lib.ru. Ein Sprachmodell hat den Text der Aufnahme zugeordnet, deshalb kann die Markierung eines Satzes etwas zu früh oder zu spät kommen.",
+	"reader.audiobooks.credits": "Aufnahmen: LibriVox, gemeinfrei. Texte: Project Gutenberg, Aozora Bunko, Wikisource. Ein Sprachmodell hat den Text der Aufnahme zugeordnet, deshalb kann die Markierung eines Satzes etwas zu früh oder zu spät kommen.",
 	"reader.audiobooks.intro": "Bücher, gelesen von Freiwilligen bei LibriVox, mit dem Text, aus dem sie gelesen haben. Vorlesen spielt die Aufnahme ab und markiert jeden Satz, während er gelesen wird; tippe wie gewohnt auf ein Wort, um es nachzuschlagen.",
 	"reader.audiobooks.listen": "Anhören",
 	"reader.audiobooks.loading": "Hörbücher werden geladen…",

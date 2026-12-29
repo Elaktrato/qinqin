@@ -3315,8 +3315,8 @@ credits (`apps/web/src/lib/sources/coreCredits.ts`).
   its recordings to the public domain; they are not bundled, the server fetches a chapter's MP3 from archive.org when a
   user first plays it. Each shelf book ships its text, cut from the library page named in the book: a Project
   Gutenberg ebook (licence header and footer removed), an Aozora Bunko file (<https://www.aozora.gr.jp/>, works out of
-  copyright only, free to use as its guidelines say; ruby readings and editorial notes removed) or a page of Lib.ru's
-  classics (<https://az.lib.ru/>, nineteenth-century texts in today's spelling), and the timings of its words on the
+  copyright only, free to use as its guidelines say; ruby readings and editorial notes removed) or a Wikisource page
+  (<https://wikisource.org/>, public-domain works only; site menus and notes removed), and the timings of its words on the
   recording, which `scripts/audiobooks/` makes in CI (`.github/workflows/audiobooks.yml`) with the speech models
   `jonatasgrosman/wav2vec2-large-xlsr-53-{german,english,french,spanish,italian,portuguese,russian,japanese,
   chinese-zh-cn}` (Apache-2.0) and, for Chinese and Japanese, pypinyin (MIT) and pykakasi (GPL-3.0); all of these are

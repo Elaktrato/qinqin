@@ -15,7 +15,7 @@ sentence as it is read. Go: `server/internal/library/sources/librivox`; web:
   text) died more than 70 years before the current year, so it is public domain in the EU as well as in the US
   (`authorDied`, checked by `TestShippedBooks`). The text comes from a public-domain library: Project Gutenberg (its
   licence header and footer cut off), Aozora Bunko (青空文庫, works out of copyright only; its ruby readings and
-  editorial notes left out) or Lib.ru's classics (az.lib.ru); the book names the library page it is from.
+  editorial notes left out) or Wikisource (its menus and notes left out); the book names the library page it is from.
 
 ## Book file (`books/<id>.json`)
 
@@ -28,7 +28,7 @@ One JSON object per book, written by `scripts/audiobooks/build.py` from `shelf.j
 | `level` | A CEFR level, `A1` to `C2`, a teacher's estimate of the text |
 | `title`, `author`, `authorDied`, `edition` | The book, its author's year of death and the printed edition the text is from |
 | `librivox` | `{id, url, archive}`: the LibriVox project, its page and its archive.org item |
-| `text` | `{library, url}`: where the text is from, `Project Gutenberg` (`https://www.gutenberg.org/ebooks/<id>`), `Aozora Bunko` (`https://www.aozora.gr.jp/cards/<person>/files/<work>.html`), `Wikisource` (`https://<lang>.wikisource.org/wiki/<page>`) or `Lib.ru` (`https://az.lib.ru/...shtml`) |
+| `text` | `{library, url}`: where the text is from, `Project Gutenberg` (`https://www.gutenberg.org/ebooks/<id>`), `Aozora Bunko` (`https://www.aozora.gr.jp/cards/<person>/files/<work>.html`), `Wikisource` (`https://<lang>.wikisource.org/wiki/<page>`) |
 | `chapters` | 1 to 40 recorded sections, below |
 
 A chapter is `{title, textUrl, readers, file, durationMs, matched, paragraphs, words}`: its title, the page of the

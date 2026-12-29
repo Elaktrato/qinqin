@@ -589,7 +589,12 @@
 					"end": "text:*** END"
 				}
 			],
-			"fix": [["HERE was once a velveteen rabbit", "THERE was once a velveteen rabbit"]],
+			"fix": [
+				[
+					"HERE was once a velveteen rabbit",
+					"THERE was once a velveteen rabbit"
+				]
+			],
 			"drop": [
 				"Christmas Morning",
 				"The Skin Horse Tells His Story",
@@ -620,26 +625,6 @@
 					"title": "The Gift of the Magi",
 					"start": "by O. Henry",
 					"end": "text:*** END"
-				}
-			]
-		},
-		{
-			"id": "en-grahame-reluctant-dragon",
-			"language": "en",
-			"level": "B2",
-			"title": "The Reluctant Dragon",
-			"author": "Kenneth Grahame",
-			"authorDied": 1932,
-			"librivox": 242,
-			"archive": "reluctant_dragon_librivox",
-			"gutenberg": 270,
-			"edition": "Dream Days (1898)",
-			"sections": [
-				{
-					"n": 1,
-					"title": "The Reluctant Dragon",
-					"start": "THE RELUCTANT DRAGON",
-					"end": "A DEPARTURE"
 				}
 			]
 		},
@@ -884,50 +869,6 @@
 			]
 		},
 		{
-			"id": "ru-tolstoy-detstvo",
-			"language": "ru",
-			"level": "B2",
-			"title": "Детство",
-			"author": "Лев Толстой",
-			"authorDied": 1910,
-			"librivox": 210,
-			"archive": "childhood_russian_librivox",
-			"edition": "Викитека",
-			"sections": [
-				{
-					"n": 1,
-					"title": "Учитель Карл Иваныч",
-					"start": "I",
-					"end": "II"
-				},
-				{
-					"n": 2,
-					"title": "Maman",
-					"start": "II",
-					"end": "III"
-				},
-				{
-					"n": 3,
-					"title": "Папа",
-					"start": "III",
-					"end": "IV"
-				},
-				{
-					"n": 4,
-					"title": "Классы",
-					"start": "IV",
-					"end": "V"
-				},
-				{
-					"n": 5,
-					"title": "Юродивый",
-					"start": "V",
-					"end": "VI"
-				}
-			],
-			"wikisource": "https://ru.wikisource.org/wiki/Детство_(Толстой)"
-		},
-		{
 			"id": "ru-dostoevsky-belye-nochi",
 			"language": "ru",
 			"level": "C1",
@@ -941,25 +882,31 @@
 				{
 					"n": 1,
 					"title": "Ночь первая",
-					"start": "НОЧЬ ПЕРВАЯ",
-					"end": "НОЧЬ ВТОРАЯ"
+					"start": "Ночь первая",
+					"end": "Ночь вторая"
+				},
+				{
+					"n": 4,
+					"title": "История Настеньки",
+					"start": "История Настеньки",
+					"end": "Ночь третья"
 				},
 				{
 					"n": 5,
 					"title": "Ночь третья",
-					"start": "НОЧЬ ТРЕТЬЯ",
-					"end": "НОЧЬ ЧЕТВЕРТАЯ"
+					"start": "Ночь третья",
+					"end": "Ночь четвёртая"
 				},
 				{
 					"n": 6,
 					"title": "Ночь четвёртая",
-					"start": "НОЧЬ ЧЕТВЕРТАЯ",
-					"end": "УТРО"
+					"start": "Ночь четвёртая",
+					"end": "Утро"
 				},
 				{
 					"n": 7,
 					"title": "Утро",
-					"start": "УТРО",
+					"start": "Утро",
 					"end": "text:*** END"
 				}
 			],
@@ -1000,77 +947,6 @@
 					"title": "第四章　戀愛的悲劇",
 					"start": "第四章　戀愛的悲劇",
 					"end": "第五章　生　計　問　題"
-				}
-			]
-		},
-		{
-			"id": "zh-luxun-kuangren-riji",
-			"language": "zh",
-			"level": "C2",
-			"title": "狂人日記",
-			"author": "魯迅",
-			"authorDied": 1936,
-			"librivox": 6123,
-			"archive": "call_to_arms_jl_librivox",
-			"gutenberg": 25297,
-			"edition": "新青年 (1918)",
-			"sections": [
-				{
-					"n": 2,
-					"title": "狂人日記",
-					"start": "text:某君昆仲",
-					"end": "注釋"
-				}
-			],
-			"wrap": "lines"
-		},
-		{
-			"id": "ja-niimi-gongitsune",
-			"language": "ja",
-			"level": "B1",
-			"title": "ごん狐",
-			"author": "新美南吉",
-			"authorDied": 1943,
-			"librivox": 6553,
-			"archive": "gongitsune_um_librivox",
-			"aozora": "https://www.aozora.gr.jp/cards/000121/files/628_14895.html",
-			"edition": "新美南吉童話集 (岩波文庫, 1996)",
-			"sections": [
-				{
-					"n": 1,
-					"title": "一",
-					"start": "一",
-					"end": "二"
-				},
-				{
-					"n": 2,
-					"title": "二",
-					"start": "二",
-					"end": "三"
-				},
-				{
-					"n": 3,
-					"title": "三",
-					"start": "三",
-					"end": "四"
-				},
-				{
-					"n": 4,
-					"title": "四",
-					"start": "四",
-					"end": "五"
-				},
-				{
-					"n": 5,
-					"title": "五",
-					"start": "五",
-					"end": "六"
-				},
-				{
-					"n": 6,
-					"title": "六",
-					"start": "六",
-					"end": "text:*** END"
 				}
 			]
 		},
