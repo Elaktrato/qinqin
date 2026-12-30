@@ -25,7 +25,7 @@ format: `docs/contracts/courses/README.md`).
 - The kanji a unit introduces are kanji of the `jlpt-kanji` list, ≈ N5 to ≈ N3 (qinqin's estimate). Which unit
   introduces which kanji is the project's choice: a kanji comes with the first unit whose words are written with it.
 - The grammar points are lesson ids of the bundled `ja-grammar` pack (CC BY-SA 4.0, the project's own).
-  `grammarLanguages` names `ja-grammar-de`, `ja-grammar-hr`, `ja-grammar-zh`, `ja-grammar-ko` and `ja-grammar-es`, the same lessons explained in German, in Croatian, in Chinese, in Korean and in Spanish, which a German, Croatian, Chinese, Korean or Spanish interface shows
+  `grammarLanguages` names `ja-grammar-de`, `ja-grammar-hr`, `ja-grammar-zh`, `ja-grammar-ko`, `ja-grammar-es` and `ja-grammar-ru`, the same lessons explained in German, in Croatian, in Chinese, in Korean, in Spanish and in Russian, which a German, Croatian, Chinese, Korean, Spanish or Russian interface shows
   when it is installed. This entry was added to the JSON by hand; add it to the course generator too.
 - The levels are estimates ("≈ N5"), not official JLPT levels. The JLPT publishes no word or grammar list.
 

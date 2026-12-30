@@ -87,14 +87,14 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   then ≈ HSK 1 (15 units),
   ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server. A German
   interface opens the German grammar lessons (`zh-grammar-de`), a Croatian one the Croatian lessons (`zh-grammar-hr`),
-  a Japanese one the Japanese lessons (`zh-grammar-ja`), a Korean one the Korean lessons (`zh-grammar-ko`), a Spanish one the Spanish lessons (`zh-grammar-es`), when they are installed; so do the travel, culture and business courses.
+  a Japanese one the Japanese lessons (`zh-grammar-ja`), a Korean one the Korean lessons (`zh-grammar-ko`), a Spanish one the Spanish lessons (`zh-grammar-es`), a Russian one the Russian lessons (`zh-grammar-ru`), when they are installed; so do the travel, culture and business courses.
 - **Japanese (≈ JLPT N5–N3):** a start section that begins before the kanji: how Japanese is written (three scripts,
   no spaces), its sounds and rhythm, hiragana with the first phrases, numbers and counting, katakana (then it asks
   whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
   counters and first sentences (42 kanji); then ≈ N5 (14 units),
   ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list. A German interface opens the German
   grammar lessons (`ja-grammar-de`), a Croatian one the Croatian lessons (`ja-grammar-hr`), a Chinese one the
-  Chinese lessons (`ja-grammar-zh`), a Korean one the Korean lessons (`ja-grammar-ko`), a Spanish one the Spanish lessons (`ja-grammar-es`), when they are installed; so
+  Chinese lessons (`ja-grammar-zh`), a Korean one the Korean lessons (`ja-grammar-ko`), a Spanish one the Spanish lessons (`ja-grammar-es`), a Russian one the Russian lessons (`ja-grammar-ru`), when they are installed; so
   do the specialised Japanese courses.
 - **Russian (≈ A1–B1):** a start section "Before the words": the Cyrillic letters in five groups (familiar letters,
   false friends, new shapes, new sounds, я ё ю and the signs ь ъ), each with practice in the Cyrillic trainer
@@ -186,7 +186,7 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
   about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
   the German grammar lessons (`ko-grammar-de`), a Croatian one the Croatian lessons (`ko-grammar-hr`), a Japanese one the
-  Japanese lessons (`ko-grammar-ja`), a Chinese one the Chinese lessons (`ko-grammar-zh`), a Spanish one the Spanish lessons (`ko-grammar-es`), when they are installed. Every unit of both levels has a reading text.
+  Japanese lessons (`ko-grammar-ja`), a Chinese one the Chinese lessons (`ko-grammar-zh`), a Spanish one the Spanish lessons (`ko-grammar-es`), a Russian one the Russian lessons (`ko-grammar-ru`), when they are installed. Every unit of both levels has a reading text.
   The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
   a similar age; a note in the start section explains it. Written by an AI model and reviewed by agents acting as
   native-speaker teachers (a Seoul teacher and a German teacher of Korean), not yet by a person.

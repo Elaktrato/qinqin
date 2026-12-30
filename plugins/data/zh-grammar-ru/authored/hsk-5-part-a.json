@@ -1,0 +1,3661 @@
+{
+ "level": {
+  "id": "hsk-5"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "后缀 (-头)",
+   "lesson": {
+    "id": "hsk5-suffix-tou",
+    "level": "hsk-5",
+    "title": "Суффикс -头: существительные вроде 木头, 石头, 看头 и 甜头",
+    "summary": "Суффикс 头, который читается нейтральным тоном, образует обиходные существительные, например 木头 и 石头, а после некоторых глаголов и прилагательных — отвлечённые существительные: 看头, 念头, 甜头, 苦头.",
+    "pattern": [
+     "корень существительного + 头 (木头, 石头, 舌头)",
+     "глагол / прилагательное + 头 = то, чего это стоит или что это приносит (看头, 念头, 甜头, 苦头)"
+    ],
+    "body": [
+     "В роли суффикса 头 читается нейтральным тоном (tou) и уже не значит «голова». Он образует обиходные существительные: 木头 «дерево (как материал)», 石头 «камень», 舌头 «язык (орган)». После глагола или прилагательного он даёт отвлечённое существительное: 看头 «то, на что стоит посмотреть», 念头 или 想头 «мысль, пришедшая в голову», 甜头 «выгода, которую вы уже распробовали», 苦头 «перенесённые лишения». Такие существительные обычно сочетаются с определёнными глаголами: 没什么看头, 有一个念头, 尝到甜头, 吃苦头.",
+     "В контрастном примере стоит 子 — другой суффикс существительных с нейтральным тоном (盘子, 桌子, 孩子). Они не взаимозаменяемы: у каждого слова свой суффикс, поэтому 盘子, но 石头, а 木子 в значении «дерево» или 盘头 в значении «тарелка» — ошибка. Частая ошибка — читать суффикс полным тоном (mù tóu); в этих словах он лёгкий: mùtou, shítou, kàntou."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-suffix-tou-1",
+      "text": "这张桌子是木头做的。",
+      "reading": "zhè zhāng zhuōzi shì mùtou zuò de.",
+      "translation": "Этот стол сделан из дерева.",
+      "focus": "头",
+      "distractors": [
+       "子",
+       "者",
+       "们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-suffix-tou-2",
+      "text": "路边有一块大石头。",
+      "reading": "lù biān yǒu yí kuài dà shítou.",
+      "translation": "У дороги лежит большой камень.",
+      "focus": "头",
+      "distractors": [
+       "儿",
+       "者",
+       "们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-suffix-tou-3",
+      "text": "这部电影没什么看头。",
+      "reading": "zhè bù diànyǐng méi shénme kàntou.",
+      "translation": "Смотреть в этом фильме, в общем-то, нечего.",
+      "focus": "头",
+      "distractors": [
+       "子",
+       "者",
+       "们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-suffix-tou-4",
+      "text": "他放弃了出国的念头。",
+      "reading": "tā fàngqì le chūguó de niàntou.",
+      "translation": "Он отказался от мысли уехать за границу.",
+      "focus": "头",
+      "distractors": [
+       "子",
+       "者",
+       "们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-suffix-tou-5",
+      "text": "他吃了很多苦头才成功。",
+      "reading": "tā chī le hěn duō kǔtou cái chénggōng.",
+      "translation": "Он хлебнул немало горя, прежде чем добился успеха.",
+      "focus": "头",
+      "distractors": [
+       "子",
+       "者",
+       "们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-suffix-tou-6",
+      "text": "他尝到了早起的甜头。",
+      "reading": "tā cháng dào le zǎoqǐ de tiántou.",
+      "translation": "Он оценил преимущества раннего подъёма.",
+      "focus": "头",
+      "distractors": [
+       "子",
+       "者",
+       "们"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-suffix-tou-7",
+      "text": "厨房里有很多干净的盘子。",
+      "reading": "chúfáng li yǒu hěn duō gānjìng de pánzi.",
+      "translation": "На кухне много чистых тарелок.",
+      "focus": "子",
+      "distractors": [
+       "头",
+       "者",
+       "们"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "指示代词 (彼此, 如此, 本)",
+   "lesson": {
+    "id": "hsk5-bici-ruci-ben",
+    "level": "hsk-5",
+    "title": "彼此, 如此, 本: «друг друга», «так» и «этот, наш» в официальной речи",
+    "summary": "彼此 значит «друг друга», 如此 — книжный вариант 这样 («так, таким образом»), а 本 перед существительным в официальной речи значит «этот» или «наш собственный», как в 本店, 本次, 本人.",
+    "pattern": [
+     "A 和 B + 彼此 + глагол / глагол + 彼此",
+     "如此 + прилагательное / глагол; 原来如此",
+     "本 + существительное (本店, 本次, 本人)"
+    ],
+    "body": [
+     "彼此 (bǐcǐ) — местоимение, обозначающее обе стороны отношений. Оно может стоять перед глаголом (彼此都很信任) или быть его дополнением (了解彼此). 如此 (rúcǐ) — книжный 这样 или 这么: 如此努力, а 原来如此 значит «вот оно что». 本 (běn) перед существительным значит «этот» или «наш собственный», в основном в объявлениях и официальной речи: 本店 «наш магазин», 本次比赛 «данные соревнования», 本人 «я сам» или «сам человек, о котором идёт речь».",
+     "В контрастном примере стоит 互相 («взаимно») — наречие, которое может стоять только перед глаголом: 互相帮助. 彼此 может быть и дополнением, как в 更了解彼此, где 互相 невозможно. Частая ошибка — употреблять 本 в значении «этот» в непринуждённой речи: другу скажите 这家店, а 本店 оставьте для вывесок и объявлений."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-bici-ruci-ben-1",
+      "text": "我们是老朋友了，彼此都很信任。",
+      "reading": "wǒmen shì lǎo péngyou le, bǐcǐ dōu hěn xìnrèn.",
+      "translation": "Мы старые друзья и полностью доверяем друг другу.",
+      "focus": "彼此",
+      "distractors": [
+       "如此",
+       "本",
+       "每"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bici-ruci-ben-2",
+      "text": "他学习如此努力，难怪成绩这么好。",
+      "reading": "tā xuéxí rúcǐ nǔlì, nánguài chéngjì zhème hǎo.",
+      "translation": "Он так усердно учится — неудивительно, что у него такие хорошие оценки.",
+      "focus": "如此",
+      "distractors": [
+       "彼此",
+       "本",
+       "哪"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bici-ruci-ben-3",
+      "text": "本店不接受信用卡。",
+      "reading": "běn diàn bù jiēshòu xìnyòngkǎ.",
+      "translation": "Наш магазин не принимает кредитные карты.",
+      "focus": "本",
+      "distractors": [
+       "彼此",
+       "如此",
+       "个"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bici-ruci-ben-4",
+      "text": "本次比赛一共有八个国家参加。",
+      "reading": "běn cì bǐsài yígòng yǒu bā ge guójiā cānjiā.",
+      "translation": "В данных соревнованиях участвуют в общей сложности восемь стран.",
+      "focus": "本",
+      "distractors": [
+       "彼此",
+       "如此",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bici-ruci-ben-5",
+      "text": "原来如此！",
+      "reading": "yuánlái rúcǐ!",
+      "translation": "Вот оно что!",
+      "focus": "如此",
+      "distractors": [
+       "彼此",
+       "本",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bici-ruci-ben-6",
+      "text": "这次合作让我们更了解彼此了。",
+      "reading": "zhè cì hézuò ràng wǒmen gèng liǎojiě bǐcǐ le.",
+      "translation": "Благодаря этому сотрудничеству мы стали лучше понимать друг друга.",
+      "focus": "彼此",
+      "distractors": [
+       "互相",
+       "如此",
+       "本"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bici-ruci-ben-7",
+      "text": "同学之间应该互相帮助。",
+      "reading": "tóngxué zhī jiān yīnggāi hùxiāng bāngzhù.",
+      "translation": "Одноклассники должны помогать друг другу.",
+      "focus": "互相",
+      "distractors": [
+       "本",
+       "很",
+       "每"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "彼此",
+     "如此",
+     "本"
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "名量词: 朵, 颗, 根, 支, 副, 匹, 册",
+   "lesson": {
+    "id": "hsk5-measure-objects",
+    "level": "hsk-5",
+    "title": "Счётные слова по форме предмета: 朵, 颗, 根, 支, 副, 匹, 册",
+    "summary": "Эти счётные слова подбираются по форме или виду предмета: 朵 — для цветов и облаков, 颗 — для мелких круглых предметов, 根 — для длинных тонких, 支 — для ручек, 副 — для пар и комплектов, 匹 — для лошадей, 册 — для томов.",
+    "pattern": [
+     "числительное + 朵 / 颗 / 根 / 支 / 副 / 匹 / 册 + существительное"
+    ],
+    "body": [
+     "朵 (duǒ) считает цветы и облака: 一朵花, 几朵白云. 颗 (kē) — мелкие круглые предметы: 一颗星星, 一颗糖, 一颗心. 根 (gēn) — длинные тонкие предметы: 一根头发, 一根筷子. 支 (zhī) — ручки и предметы в форме палочки: 一支笔. 副 (fù) — комплекты и пары: 一副眼镜, 一副手套. 匹 (pǐ) — лошадей: 一匹马. 册 (cè) — тома многотомного издания: 这套书一共有十册. Отчасти это похоже на русские сочетания «лист бумаги» или «стакан воды», только в китайском счётное слово нужно почти всегда, когда предметы считают.",
+     "В контрастном примере стоит 张 (zhāng) — счётное слово для плоских предметов: карт, билетов, столов. Выбирайте счётное слово по форме: ручка — 一支笔, лист или карта — 一张. Частая ошибка — ставить 个 ко всему подряд: 一个花 или 一个马 звучит неправильно, говорите 一朵花 и 一匹马."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-measure-objects-1",
+      "text": "花园里开了几朵红花。",
+      "reading": "huāyuán li kāi le jǐ duǒ hóng huā.",
+      "translation": "В саду распустилось несколько красных цветов.",
+      "focus": "朵",
+      "distractors": [
+       "颗",
+       "根",
+       "匹"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-2",
+      "text": "夜空中有一颗很亮的星星。",
+      "reading": "yèkōng zhōng yǒu yì kē hěn liàng de xīngxing.",
+      "translation": "На ночном небе сияет очень яркая звезда.",
+      "focus": "颗",
+      "distractors": [
+       "朵",
+       "匹",
+       "册"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-3",
+      "text": "草地上有一匹白马。",
+      "reading": "cǎodì shang yǒu yì pǐ bái mǎ.",
+      "translation": "На траве стоит белая лошадь.",
+      "focus": "匹",
+      "distractors": [
+       "朵",
+       "颗",
+       "根"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-4",
+      "text": "妈妈头上多了几根白头发。",
+      "reading": "māma tóu shang duō le jǐ gēn bái tóufa.",
+      "translation": "У мамы прибавилось несколько седых волос.",
+      "focus": "根",
+      "distractors": [
+       "朵",
+       "匹",
+       "副"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-5",
+      "text": "我借了同学一支笔。",
+      "reading": "wǒ jiè le tóngxué yì zhī bǐ.",
+      "translation": "Я одолжил ручку у одноклассника.",
+      "focus": "支",
+      "distractors": [
+       "朵",
+       "匹",
+       "副"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-6",
+      "text": "爷爷戴着一副眼镜。",
+      "reading": "yéye dài zhe yí fù yǎnjìng.",
+      "translation": "Дедушка носит очки.",
+      "focus": "副",
+      "distractors": [
+       "支",
+       "朵",
+       "匹"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-7",
+      "text": "这套书一共有十册。",
+      "reading": "zhè tào shū yígòng yǒu shí cè.",
+      "translation": "В этом издании всего десять томов.",
+      "focus": "册",
+      "distractors": [
+       "朵",
+       "匹",
+       "颗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-objects-8",
+      "text": "我买了两张电影票。",
+      "reading": "wǒ mǎi le liǎng zhāng diànyǐngpiào.",
+      "translation": "Я купил два билета в кино.",
+      "focus": "张",
+      "distractors": [
+       "根",
+       "支",
+       "朵"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "名量词: 群, 批, 束, 届, 集, 行, 架, 周",
+   "lesson": {
+    "id": "hsk5-measure-groups",
+    "level": "hsk-5",
+    "title": "Счётные слова для групп, выпусков и частей: 群, 批, 束, 届, 集, 行, 架, 周",
+    "summary": "群, 批 и 束 считают толпы, партии и букеты; 届 — выпуски, созывы и регулярные мероприятия, 集 — серии, 行 — строки текста, 架 — самолёты и некоторые механизмы, а 周 считает недели.",
+    "pattern": [
+     "一 + 群 / 批 / 束 + существительное",
+     "第 + числительное + 届 / 集 / 行",
+     "числительное + 架 + 飞机; числительное + 周"
+    ],
+    "body": [
+     "群 (qún) — толпа, стая или стадо: 一群孩子, 一群羊. 批 (pī) — партия, то, что обрабатывают или привозят вместе: 一批新机器, 第一批学生. 束 (shù) — пучок, что-то связанное вместе: 一束花. 届 (jiè) считает выпуски учащихся, сроки полномочий и мероприятия, которые проводятся регулярно: 第一届毕业生, 下一届运动会. 集 (jí) считает серии: 四十集的电视剧. 行 (háng) — строки текста: 第三行. 架 (jià) — самолёты и некоторые механизмы: 一架飞机, 一架钢琴. 周 (zhōu) считает недели и другого счётного слова не требует: 两周, 三周以后.",
+     "В контрастном примере стоит 个, которое считает отдельных людей и предметы: 五十个学生 считает студентов по одному, а 一群学生 представляет их как одну группу. Частая ошибка — говорить 一个花 о букете: один цветок — 一朵花, а букет — 一束花."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-measure-groups-1",
+      "text": "他是我们学校第一届毕业生。",
+      "reading": "tā shì wǒmen xuéxiào dì yī jiè bìyèshēng.",
+      "translation": "Он из первого выпуска нашей школы.",
+      "focus": "届",
+      "distractors": [
+       "架",
+       "束",
+       "行"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-2",
+      "text": "请把第三行再读一遍。",
+      "reading": "qǐng bǎ dì sān háng zài dú yí biàn.",
+      "translation": "Пожалуйста, прочитайте третью строку ещё раз.",
+      "focus": "行",
+      "distractors": [
+       "届",
+       "架",
+       "群"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-3",
+      "text": "机场上停着好几架飞机。",
+      "reading": "jīchǎng shang tíng zhe hǎo jǐ jià fēijī.",
+      "translation": "В аэропорту стоят несколько самолётов.",
+      "focus": "架",
+      "distractors": [
+       "束",
+       "届",
+       "匹"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-4",
+      "text": "一群孩子在公园里踢球。",
+      "reading": "yì qún háizi zài gōngyuán li tī qiú.",
+      "translation": "Группа детей играет в парке в футбол.",
+      "focus": "群",
+      "distractors": [
+       "架",
+       "束",
+       "届"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-5",
+      "text": "工厂刚运来一批新机器。",
+      "reading": "gōngchǎng gāng yùn lái yì pī xīn jīqì.",
+      "translation": "На завод только что привезли партию новых станков.",
+      "focus": "批",
+      "distractors": [
+       "群",
+       "束",
+       "届"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-6",
+      "text": "我花了两周才看完这部四十集的电视剧。",
+      "reading": "wǒ huā le liǎng zhōu cái kàn wán zhè bù sìshí jí de diànshìjù.",
+      "translation": "У меня ушло две недели, чтобы досмотреть этот сериал из сорока серий.",
+      "focus": "集",
+      "distractors": [
+       "届",
+       "架",
+       "群"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-7",
+      "text": "他手里拿着一束鲜花。",
+      "reading": "tā shǒu li ná zhe yí shù xiānhuā.",
+      "translation": "Он держит в руке букет свежих цветов.",
+      "focus": "束",
+      "distractors": [
+       "架",
+       "届",
+       "集"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-groups-8",
+      "text": "这次考试有五十个学生参加。",
+      "reading": "zhè cì kǎoshì yǒu wǔshí ge xuésheng cānjiā.",
+      "translation": "Этот экзамен сдают пятьдесят студентов.",
+      "focus": "个",
+      "distractors": [
+       "群",
+       "架",
+       "束"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "动量词 (眼)",
+   "lesson": {
+    "id": "hsk5-measure-yan",
+    "level": "hsk-5",
+    "title": "眼: глагольное счётное слово для взгляда",
+    "summary": "眼 после глагола зрения считает взгляды, почти всегда с 一: 看了他一眼 значит «взглянул на него», а 一眼就 — «с первого взгляда».",
+    "pattern": [
+     "看 / 望 + 了 + (лицо) + 一眼",
+     "一眼 + 就 + глагол",
+     "连看都没看 + (лицо) + 一眼"
+    ],
+    "body": [
+     "眼 (yǎn) считает, сколько раз человек посмотрел. Оно стоит после 看, 望 или 瞧 с числительным, почти всегда 一: 看了一眼, 回头看了我一眼. Дополнение-местоимение обычно стоит перед числительным со счётным словом: 看了我一眼. Перед 就 оно значит «с одного взгляда»: 一眼就认出了他. С 都没 — «даже не взглянул»: 他连看都没看我一眼. По смыслу 看了一眼 близко к русскому «взглянуть»: однократность, которую в русском передаёт глагол, в китайском выражает счётное слово.",
+     "В контрастных примерах стоят два других глагольных счётных слова, связанных с телом и голосом: 口 считает укусы или глотки (咬了一口), а 声 — оклики и крики (叫了一声). Каждое сочетается со своим типом глаголов, поэтому 看了一口 и 咬了一眼 — ошибки. Частая ошибка — говорить 一次 о быстром взгляде: 看了他一次 значит «один раз навестил его», а 看了他一眼 — «один раз взглянул на него»."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-measure-yan-1",
+      "text": "她回头看了我一眼。",
+      "reading": "tā huítóu kàn le wǒ yì yǎn.",
+      "translation": "Она обернулась и взглянула на меня.",
+      "focus": "眼",
+      "distractors": [
+       "口",
+       "声",
+       "本"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-yan-2",
+      "text": "我一眼就认出了他。",
+      "reading": "wǒ yì yǎn jiù rèn chū le tā.",
+      "translation": "Я узнал его с первого взгляда.",
+      "focus": "眼",
+      "distractors": [
+       "口",
+       "本",
+       "张"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-yan-3",
+      "text": "他连看都没看我一眼。",
+      "reading": "tā lián kàn dōu méi kàn wǒ yì yǎn.",
+      "translation": "Он даже не взглянул на меня.",
+      "focus": "眼",
+      "distractors": [
+       "口",
+       "声",
+       "个"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-yan-4",
+      "text": "医生只看了一眼，就知道是什么病。",
+      "reading": "yīshēng zhǐ kàn le yì yǎn, jiù zhīdào shì shénme bìng.",
+      "translation": "Врачу хватило одного взгляда, чтобы понять, что это за болезнь.",
+      "focus": "眼",
+      "distractors": [
+       "口",
+       "声",
+       "本"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-yan-5",
+      "text": "他咬了一口苹果。",
+      "reading": "tā yǎo le yì kǒu píngguǒ.",
+      "translation": "Он откусил кусочек яблока.",
+      "focus": "口",
+      "distractors": [
+       "眼",
+       "声",
+       "张"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-measure-yan-6",
+      "text": "门外有人叫了一声。",
+      "reading": "mén wài yǒu rén jiào le yì shēng.",
+      "translation": "За дверью кто-то крикнул.",
+      "focus": "声",
+      "distractors": [
+       "眼",
+       "口",
+       "本"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "程度副词 (过于, 相当, 较, 可, 格外, 极其)",
+   "lesson": {
+    "id": "hsk5-degree-adverbs",
+    "level": "hsk-5",
+    "title": "Наречия степени: 相当, 格外, 极其, 过于, 较 и разговорное 可……了",
+    "summary": "Эти наречия задают степень признака: 相当 «довольно», 格外 «особенно» (сильнее обычного), 极其 «чрезвычайно» (книжное), 过于 «слишком», 较 «сравнительно» и разговорное 可……了 «ну очень».",
+    "pattern": [
+     "相当 / 格外 / 极其 / 过于 / 较 + прилагательное",
+     "可 + прилагательное + 了！"
+    ],
+    "body": [
+     "相当 (xiāngdāng) — «довольно, весьма»: 相当流利, 相当不错. 格外 (géwài) — «особенно», сильнее обычного в данной ситуации: 下过雨以后，空气格外新鲜. 极其 (jíqí) — «чрезвычайно», книжное слово, обычно перед двусложным словом: 极其重要. 过于 (guòyú) — «чрезмерно», книжный способ сказать «слишком»: 不要过于紧张. 较 (jiào) — «сравнительно», в основном в письменной речи: 较简单, 较低. 可 (kě) в устной речи делает фразу восклицательной и требует в конце 了 или 呢: 这儿的冬天可冷了！",
+     "В контрастном примере стоит 极了: он похож на 极其, но это комплемент степени, который стоит после прилагательного: 美极了. 极其 стоит перед прилагательным, а 极了 — после него; то же относится к 得很. Частая ошибка — опускать конечное 了 после 可: говорите 这儿可冷了, а не 这儿可冷."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-degree-adverbs-1",
+      "text": "你不要过于紧张。",
+      "reading": "nǐ bú yào guòyú jǐnzhāng.",
+      "translation": "Не надо слишком волноваться.",
+      "focus": "过于",
+      "distractors": [
+       "可",
+       "极了",
+       "得很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-degree-adverbs-2",
+      "text": "他的汉语说得相当流利。",
+      "reading": "tā de Hànyǔ shuō de xiāngdāng liúlì.",
+      "translation": "Он довольно бегло говорит по-китайски.",
+      "focus": "相当",
+      "distractors": [
+       "极了",
+       "可",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-degree-adverbs-3",
+      "text": "下过雨以后，空气格外新鲜。",
+      "reading": "xià guo yǔ yǐhòu, kōngqì géwài xīnxiān.",
+      "translation": "После дождя воздух особенно свежий.",
+      "focus": "格外",
+      "distractors": [
+       "极了",
+       "得很",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-degree-adverbs-4",
+      "text": "这个问题极其重要。",
+      "reading": "zhège wèntí jíqí zhòngyào.",
+      "translation": "Этот вопрос чрезвычайно важен.",
+      "focus": "极其",
+      "distractors": [
+       "极了",
+       "得很",
+       "可"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-degree-adverbs-5",
+      "text": "这种方法较简单，大家都可以试试。",
+      "reading": "zhè zhǒng fāngfǎ jiào jiǎndān, dàjiā dōu kěyǐ shìshi.",
+      "translation": "Этот способ сравнительно прост, попробовать его может каждый.",
+      "focus": "较",
+      "distractors": [
+       "可",
+       "的",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-degree-adverbs-6",
+      "text": "这儿的冬天可冷了！",
+      "reading": "zhèr de dōngtiān kě lěng le!",
+      "translation": "Зима здесь ну очень холодная!",
+      "focus": "可",
+      "distractors": [
+       "较",
+       "极其",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-degree-adverbs-7",
+      "text": "山上的风景美极了。",
+      "reading": "shān shang de fēngjǐng měi jí le.",
+      "translation": "Пейзаж в горах просто великолепен.",
+      "focus": "极了",
+      "distractors": [
+       "极其",
+       "过于",
+       "相当"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "相当",
+     "格外",
+     "极其",
+     "过于",
+     "较",
+     "可"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "时间副词: 立刻, 连忙, 急忙, 尽快, 即将",
+   "lesson": {
+    "id": "hsk5-time-adverbs-quick",
+    "level": "hsk-5",
+    "title": "立刻, 连忙, 急忙, 尽快, 即将: быстрые действия и то, что вот-вот произойдёт",
+    "summary": "立刻 — «немедленно», 连忙 и 急忙 описывают поспешную реакцию, которая уже произошла, 尽快 — «как можно скорее», а 即将 — книжное «вот-вот, скоро».",
+    "pattern": [
+     "(请) + 立刻 / 尽快 + глагол",
+     "(увидев X，) подлежащее + 连忙 / 急忙 + глагол + 了",
+     "подлежащее + 即将 + глагол"
+    ],
+    "body": [
+     "立刻 (lìkè) значит «немедленно» и употребляется и в повествовании, и в приказах: 请你立刻离开这里. 连忙 (liánmáng) и 急忙 (jímáng) описывают, как кто-то спешно реагирует на что-то, поэтому они встречаются в рассказе о случившемся и никогда — в приказах: 他连忙站了起来; 急忙 добавляет оттенок спешки и волнения. 尽快 (jǐnkuài) — «как можно скорее», оно обращено в будущее: 请尽快把表交上来. 即将 (jíjiāng) — книжное «вот-вот, скоро»: 新的学期即将开始.",
+     "В контрастном примере стоит 马上 — обиходное слово «сейчас же, вот-вот», которое часто сочетается с 就要……了: 飞机马上就要起飞了. 即将 уже само значит «вот-вот», поэтому 就要 к нему не добавляют. Частая ошибка — употреблять 连忙 в просьбе: говорите 请立刻过来, а не 请连忙过来."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-time-adverbs-quick-1",
+      "text": "请你立刻离开这里。",
+      "reading": "qǐng nǐ lìkè líkāi zhèlǐ.",
+      "translation": "Прошу вас немедленно уйти отсюда.",
+      "focus": "立刻",
+      "distractors": [
+       "连忙",
+       "曾经",
+       "早已"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-quick-2",
+      "text": "看到老人上车，小王连忙站了起来。",
+      "reading": "kàn dào lǎorén shàng chē, Xiǎo Wáng liánmáng zhàn le qǐlai.",
+      "translation": "Увидев, что в автобус вошёл пожилой человек, Сяо Ван тут же встал.",
+      "focus": "连忙",
+      "distractors": [
+       "即将",
+       "早晚",
+       "时刻"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-quick-3",
+      "text": "时间不早了，她急忙跑出了门。",
+      "reading": "shíjiān bù zǎo le, tā jímáng pǎo chū le mén.",
+      "translation": "Было уже поздно, и она поспешно выбежала за дверь.",
+      "focus": "急忙",
+      "distractors": [
+       "即将",
+       "早晚",
+       "始终"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-quick-4",
+      "text": "请大家尽快把表交上来。",
+      "reading": "qǐng dàjiā jǐnkuài bǎ biǎo jiāo shànglai.",
+      "translation": "Прошу всех как можно скорее сдать анкеты.",
+      "focus": "尽快",
+      "distractors": [
+       "连忙",
+       "曾经",
+       "早已"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-quick-5",
+      "text": "新的学期即将开始。",
+      "reading": "xīn de xuéqī jíjiāng kāishǐ.",
+      "translation": "Новый семестр вот-вот начнётся.",
+      "focus": "即将",
+      "distractors": [
+       "连忙",
+       "急忙",
+       "曾经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-quick-6",
+      "text": "飞机马上就要起飞了。",
+      "reading": "fēijī mǎshàng jiù yào qǐfēi le.",
+      "translation": "Самолёт вот-вот взлетит.",
+      "focus": "马上",
+      "distractors": [
+       "曾经",
+       "连忙",
+       "早已"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "立刻",
+     "连忙",
+     "急忙",
+     "尽快",
+     "即将"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "时间副词: 曾经, 早已, 始终, 时刻, 渐渐, 早晚",
+   "lesson": {
+    "id": "hsk5-time-adverbs-span",
+    "level": "hsk-5",
+    "title": "曾经, 早已, 始终, 时刻, 渐渐, 早晚: наречия, связанные с течением времени",
+    "summary": "曾经 говорит, что что-то когда-то было в прошлом, 早已 — что это случилось давно, 始终 — что всё оставалось неизменным от начала до конца, 时刻 значит «каждую минуту», 渐渐 — «постепенно», а 早晚 — «рано или поздно».",
+    "pattern": [
+     "подлежащее + 曾经 + глагол + 过",
+     "подлежащее + 早已 + глагол + 了",
+     "подлежащее + 始终 / 时刻 / 渐渐 / 早晚 + глагольная группа"
+    ],
+    "body": [
+     "曾经 (céngjīng) обозначает прошлый опыт и часто сочетается с 过: 我曾经在上海住过两年. 早已 (zǎoyǐ) — «уже давно»: 火车早已开走了. 始终 (shǐzhōng) — «с начала до конца, неизменно», часто с отрицанием: 他始终没告诉我原因. 时刻 (shíkè) в роли наречия значит «каждую минуту, постоянно»: 要时刻注意安全. 渐渐 (jiànjiàn) — «постепенно», часто с 起来 или 了: 天气渐渐暖和起来了. 早晚 (zǎowǎn) — «рано или поздно», оно обращено в будущее и обычно сочетается с 会: 早晚会生病的.",
+     "В контрастном примере стоит 一直: оно тоже значит «всё время», но, в отличие от 始终, после него может стоять длительность: 他一直等了两个小时. 始终等了两个小时 — ошибка. Частая ошибка — употреблять 曾经 о том, что верно и сейчас: 我曾经住在北京 значит, что вы там больше не живёте."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-time-adverbs-span-1",
+      "text": "我曾经在上海住过两年。",
+      "reading": "wǒ céngjīng zài Shànghǎi zhù guo liǎng nián.",
+      "translation": "Я когда-то два года жил в Шанхае.",
+      "focus": "曾经",
+      "distractors": [
+       "即将",
+       "时刻",
+       "始终"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-span-2",
+      "text": "天气渐渐暖和起来了。",
+      "reading": "tiānqì jiànjiàn nuǎnhuo qǐlai le.",
+      "translation": "Постепенно становится теплее.",
+      "focus": "渐渐",
+      "distractors": [
+       "时刻",
+       "曾经",
+       "早晚"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-span-3",
+      "text": "他始终没告诉我原因。",
+      "reading": "tā shǐzhōng méi gàosu wǒ yuányīn.",
+      "translation": "Он так и не сказал мне причину.",
+      "focus": "始终",
+      "distractors": [
+       "即将",
+       "时刻",
+       "渐渐"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-span-4",
+      "text": "开车的时候，要时刻注意安全。",
+      "reading": "kāichē de shíhou, yào shíkè zhùyì ānquán.",
+      "translation": "За рулём нужно каждую минуту помнить о безопасности.",
+      "focus": "时刻",
+      "distractors": [
+       "曾经",
+       "早已",
+       "即将"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-span-5",
+      "text": "等我赶到车站，火车早已开走了。",
+      "reading": "děng wǒ gǎn dào chēzhàn, huǒchē zǎoyǐ kāi zǒu le.",
+      "translation": "Когда я добрался до вокзала, поезд давно ушёл.",
+      "focus": "早已",
+      "distractors": [
+       "时刻",
+       "早晚",
+       "曾经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-span-6",
+      "text": "你这样下去，早晚会生病的。",
+      "reading": "nǐ zhèyàng xiàqu, zǎowǎn huì shēngbìng de.",
+      "translation": "Если ты будешь и дальше так себя вести, рано или поздно заболеешь.",
+      "focus": "早晚",
+      "distractors": [
+       "曾经",
+       "早已",
+       "刚才"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-time-adverbs-span-7",
+      "text": "他一直等了两个小时。",
+      "reading": "tā yìzhí děng le liǎng ge xiǎoshí.",
+      "translation": "Он прождал целых два часа.",
+      "focus": "一直",
+      "distractors": [
+       "始终",
+       "时刻",
+       "立刻"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "曾经",
+     "早已",
+     "始终",
+     "时刻",
+     "渐渐",
+     "早晚"
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "频率副词 (老是, 通常, 时常)",
+   "lesson": {
+    "id": "hsk5-freq-adverbs",
+    "level": "hsk-5",
+    "title": "老是, 通常, 时常: «вечно» (с упрёком), «обычно», «часто»",
+    "summary": "老是 — разговорное «вечно, постоянно», часто с оттенком недовольства; 通常 значит «обычно», может открывать предложение или с 的 определять существительное; 时常 значит «часто», это слегка книжное слово, которое стоит после подлежащего.",
+    "pattern": [
+     "подлежащее + 老是 + глагольная группа (недовольство)",
+     "通常 + подлежащее + глагольная группа; 通常的 + существительное",
+     "подлежащее + 时常 + глагольная группа"
+    ],
+    "body": [
+     "老是 (lǎoshì) значит «всё время, вечно» и обычно выражает раздражение: 你别老是跟我开玩笑, 他怎么老是迟到？ 通常 (tōngcháng) сообщает о привычке или правиле. Кроме обычного места наречия, оно может стоять перед подлежащим (通常我十一点睡觉) и с 的 — перед существительным (通常的做法). 时常 (shícháng) значит «часто»; оно близко к 常常, но чуть более книжное и стоит после подлежащего: 奶奶时常给我们讲故事.",
+     "В контрастном примере стоит 平时 — существительное со значением времени «в обычные дни»: 平时我很少看电视. Как и 通常, оно может открывать предложение, а 老是 и 时常 — нет. Частая ошибка — ставить 时常 или 老是 перед подлежащим: говорите 他时常来, а не 时常他来. Здесь порядок слов строже, чем в русском, где возможно и «он часто приходит», и «часто он приходит»."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-freq-adverbs-1",
+      "text": "通常我晚上十一点睡觉。",
+      "reading": "tōngcháng wǒ wǎnshang shíyī diǎn shuìjiào.",
+      "translation": "Обычно я ложусь спать в одиннадцать вечера.",
+      "focus": "通常",
+      "distractors": [
+       "老是",
+       "时常",
+       "常见"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-freq-adverbs-2",
+      "text": "你别老是跟我开玩笑。",
+      "reading": "nǐ bié lǎoshì gēn wǒ kāi wánxiào.",
+      "translation": "Хватит вечно надо мной подшучивать.",
+      "focus": "老是",
+      "distractors": [
+       "通常",
+       "曾经",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-freq-adverbs-3",
+      "text": "这是公司通常的做法。",
+      "reading": "zhè shì gōngsī tōngcháng de zuòfǎ.",
+      "translation": "Это обычная практика компании.",
+      "focus": "通常",
+      "distractors": [
+       "老是",
+       "时常",
+       "常常"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-freq-adverbs-4",
+      "text": "奶奶时常给我们讲过去的故事。",
+      "reading": "nǎinai shícháng gěi wǒmen jiǎng guòqù de gùshi.",
+      "translation": "Бабушка часто рассказывает нам истории о былых временах.",
+      "focus": "时常",
+      "distractors": [
+       "通常的",
+       "时候",
+       "常见"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-freq-adverbs-5",
+      "text": "他怎么老是迟到？",
+      "reading": "tā zěnme lǎoshì chídào?",
+      "translation": "Почему он вечно опаздывает?",
+      "focus": "老是",
+      "distractors": [
+       "通常的",
+       "曾经",
+       "时候"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-freq-adverbs-6",
+      "text": "平时我很少看电视。",
+      "reading": "píngshí wǒ hěn shǎo kàn diànshì.",
+      "translation": "В обычные дни я редко смотрю телевизор.",
+      "focus": "平时",
+      "distractors": [
+       "老是",
+       "时常"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "老是",
+     "通常",
+     "时常"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "方式副词 (尽量, 亲自)",
+   "lesson": {
+    "id": "hsk5-jinliang-qinzi",
+    "level": "hsk-5",
+    "title": "尽量 и 亲自: «по возможности» и «лично»",
+    "summary": "尽量 значит делать всё, что в ваших силах, стараться изо всех сил, а 亲自 говорит, что человек, часто важный, делает что-то сам, а не поручает другому.",
+    "pattern": [
+     "подлежащее + 尽量 + глагольная группа / 尽量 + 不要 + глагол",
+     "подлежащее + 亲自 + глагол"
+    ],
+    "body": [
+     "尽量 (jǐnliàng) значит «насколько возможно, по мере сил». Оно стоит перед глагольной группой, перед 不要 или перед прилагательным с 一点儿: 我会尽量早点儿回来, 尽量不要看手机, 说话尽量慢一点儿. 亲自 (qīnzì) значит «лично» и подчёркивает, что человек, часто высокого положения, делает что-то сам, а не через других: 校长亲自给我们上了一堂课.",
+     "В контрастном примере стоит 自己 («сам, себя») — местоимение, которое может быть дополнением глагола: 他很了解自己. 亲自 — только наречие перед глаголом, поэтому 了解亲自 невозможно. Частая ошибка — ставить 尽量 после глагола (说尽量慢); оно стоит перед ним: 尽量说慢一点儿."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-jinliang-qinzi-1",
+      "text": "我会尽量早点儿回来。",
+      "reading": "wǒ huì jǐnliàng zǎo diǎnr huílai.",
+      "translation": "Я постараюсь вернуться как можно раньше.",
+      "focus": "尽量",
+      "distractors": [
+       "亲自",
+       "曾经",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-jinliang-qinzi-2",
+      "text": "校长亲自给我们上了一堂课。",
+      "reading": "xiàozhǎng qīnzì gěi wǒmen shàng le yì táng kè.",
+      "translation": "Директор школы сам провёл у нас урок.",
+      "focus": "亲自",
+      "distractors": [
+       "尽量",
+       "互相",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-jinliang-qinzi-3",
+      "text": "写作业的时候，尽量不要看手机。",
+      "reading": "xiě zuòyè de shíhou, jǐnliàng bú yào kàn shǒujī.",
+      "translation": "Когда делаешь домашнее задание, старайся не смотреть в телефон.",
+      "focus": "尽量",
+      "distractors": [
+       "亲自",
+       "立刻",
+       "已经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-jinliang-qinzi-4",
+      "text": "总经理亲自到机场去接客人。",
+      "reading": "zǒngjīnglǐ qīnzì dào jīchǎng qù jiē kèrén.",
+      "translation": "Генеральный директор лично поехал в аэропорт встречать гостей.",
+      "focus": "亲自",
+      "distractors": [
+       "互相",
+       "彼此",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-jinliang-qinzi-5",
+      "text": "你说话尽量慢一点儿。",
+      "reading": "nǐ shuōhuà jǐnliàng màn yìdiǎnr.",
+      "translation": "Постарайся говорить помедленнее.",
+      "focus": "尽量",
+      "distractors": [
+       "亲自",
+       "曾经",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-jinliang-qinzi-6",
+      "text": "他很了解自己。",
+      "reading": "tā hěn liǎojiě zìjǐ.",
+      "translation": "Он хорошо себя знает.",
+      "focus": "自己",
+      "distractors": [
+       "亲自",
+       "尽量",
+       "彼此"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "尽量",
+     "亲自"
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "关联副词 (便, 一旦)",
+   "lesson": {
+    "id": "hsk5-bian-yidan",
+    "level": "hsk-5",
+    "title": "便 и 一旦: книжное «сразу, тогда» и «стоит только…»",
+    "summary": "便 — письменный эквивалент 就, связывающий действие с тем, что за ним следует, а 一旦 вводит момент, с наступлением которого возникает результат; во второй части обычно стоит 就 или 便.",
+    "pattern": [
+     "(условие / первое действие)，подлежащее + 便 + глагол",
+     "一旦 + условие，(подлежащее) + 就 / 便 + результат"
+    ],
+    "body": [
+     "便 (biàn) работает как 就, но звучит книжно или официально: 他吃完饭便出门了, 休息了一会儿，便又开始工作了. Как и 就, оно стоит после подлежащего, непосредственно перед глаголом. 一旦 (yídàn) значит «как только, если вдруг»: оно обозначает перемену, которая ещё не наступила или наступает внезапно, а следующая часть говорит, что за ней последует: 一旦下雨，比赛就要取消, 习惯一旦养成，就很难改了.",
+     "В контрастном примере стоит 就 в обиходной конструкции 一……就……: 她一下课就去食堂吃饭了. 一 здесь значит «как только» и описывает два быстрых события подряд; это не условие, поэтому 一旦 его заменить не может. Частая ошибка — понимать 一旦 как «однажды»: оно значит «как только, если когда-нибудь», и за ним следует условие, а не дата."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-bian-yidan-1",
+      "text": "他吃完饭便出门了。",
+      "reading": "tā chī wán fàn biàn chūmén le.",
+      "translation": "Поев, он сразу вышел из дома.",
+      "focus": "便",
+      "distractors": [
+       "才",
+       "一旦",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-yidan-2",
+      "text": "一旦下雨，比赛就要取消。",
+      "reading": "yídàn xià yǔ, bǐsài jiù yào qǔxiāo.",
+      "translation": "Если пойдёт дождь, матч отменят.",
+      "focus": "一旦",
+      "distractors": [
+       "便",
+       "虽然",
+       "曾经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-yidan-3",
+      "text": "这种习惯一旦养成，就很难改了。",
+      "reading": "zhè zhǒng xíguàn yídàn yǎngchéng, jiù hěn nán gǎi le.",
+      "translation": "Стоит такой привычке сложиться, изменить её очень трудно.",
+      "focus": "一旦",
+      "distractors": [
+       "便",
+       "虽然",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-yidan-4",
+      "text": "天一亮，我们便出发了。",
+      "reading": "tiān yí liàng, wǒmen biàn chūfā le.",
+      "translation": "Едва рассвело, мы отправились в путь.",
+      "focus": "便",
+      "distractors": [
+       "才",
+       "一旦",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-yidan-5",
+      "text": "大家休息了一会儿，便又开始工作了。",
+      "reading": "dàjiā xiūxi le yíhuìr, biàn yòu kāishǐ gōngzuò le.",
+      "translation": "Все немного отдохнули и снова принялись за работу.",
+      "focus": "便",
+      "distractors": [
+       "一旦",
+       "被",
+       "再"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-bian-yidan-6",
+      "text": "她一下课就去食堂吃饭了。",
+      "reading": "tā yí xià kè jiù qù shítáng chī fàn le.",
+      "translation": "Как только закончились занятия, она пошла в столовую поесть.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "一旦",
+       "再"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "便",
+     "一旦"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "情态副词 (似乎, 仿佛)",
+   "lesson": {
+    "id": "hsk5-sihu-fangfu",
+    "level": "hsk-5",
+    "title": "似乎 и 仿佛: «кажется» и «словно»",
+    "summary": "似乎 выражает осторожное суждение («кажется»), а 仿佛 сравнивает с чем-то воображаемым («словно, будто») и часто замыкается словами 一样 или 似的.",
+    "pattern": [
+     "подлежащее + 似乎 + глагольная группа / прилагательное",
+     "подлежащее + 仿佛 + предложение / существительное + (一样 / 似的)"
+    ],
+    "body": [
+     "似乎 (sìhū) смягчает суждение: 他似乎不太高兴, 这件事似乎跟他没有关系. Это более книжный вариант 好像, и после него нужен глагол или прилагательное. 仿佛 (fǎngfú) значит «словно, будто» и служит для ярких сравнений и впечатлений; после него может стоять существительное или целое предложение, а замыкается оно часто словами 一样 или 似的: 仿佛一个孩子一样, 仿佛就发生在昨天.",
+     "В контрастном примере стоит 似的 — частица в конце сравнения (像……似的), а не наречие перед глаголом. У 似乎 и 似的 общий иероглиф, но стоят они в разных местах. Частая ошибка — ставить после 似乎 голое существительное: 似乎一个孩子 — ошибка; говорите 仿佛一个孩子 или 像个孩子似的."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-sihu-fangfu-1",
+      "text": "他似乎不太高兴。",
+      "reading": "tā sìhū bú tài gāoxìng.",
+      "translation": "Он, кажется, не очень доволен.",
+      "focus": "似乎",
+      "distractors": [
+       "似的",
+       "的",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-sihu-fangfu-2",
+      "text": "这件事似乎跟他没有关系。",
+      "reading": "zhè jiàn shì sìhū gēn tā méiyǒu guānxi.",
+      "translation": "К нему это дело, похоже, никакого отношения не имеет.",
+      "focus": "似乎",
+      "distractors": [
+       "似的",
+       "的",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-sihu-fangfu-3",
+      "text": "听了这话，他似乎明白了什么。",
+      "reading": "tīng le zhè huà, tā sìhū míngbai le shénme.",
+      "translation": "Услышав это, он, кажется, что-то понял.",
+      "focus": "似乎",
+      "distractors": [
+       "似的",
+       "一样",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-sihu-fangfu-4",
+      "text": "那天的事仿佛就发生在昨天。",
+      "reading": "nà tiān de shì fǎngfú jiù fāshēng zài zuótiān.",
+      "translation": "То, что случилось в тот день, будто произошло только вчера.",
+      "focus": "仿佛",
+      "distractors": [
+       "似的",
+       "一样",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-sihu-fangfu-5",
+      "text": "她笑得那么开心，仿佛一个孩子一样。",
+      "reading": "tā xiào de nàme kāixīn, fǎngfú yí ge háizi yíyàng.",
+      "translation": "Она смеялась так радостно, совсем как ребёнок.",
+      "focus": "仿佛",
+      "distractors": [
+       "似乎",
+       "似的",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-sihu-fangfu-6",
+      "text": "他饿得像好几天没吃饭似的。",
+      "reading": "tā è de xiàng hǎo jǐ tiān méi chī fàn shìde.",
+      "translation": "Он был так голоден, будто несколько дней ничего не ел.",
+      "focus": "似的",
+      "distractors": [
+       "似乎",
+       "仿佛"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "似乎",
+     "仿佛"
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "语气副词: 居然, 果然, 反而, 简直, 白, 刚好",
+   "lesson": {
+    "id": "hsk5-mood-adverbs-expect",
+    "level": "hsk-5",
+    "title": "居然, 果然, 反而, 简直, 白, 刚好: вопреки ожиданиям или в согласии с ними",
+    "summary": "居然 выражает удивление, 果然 говорит, что всё вышло, как и предсказывали, 反而 даёт результат, противоположный ожидаемому, 简直 преувеличивает, 白 значит «напрасно», а 刚好 — «как раз» или «случайно, кстати».",
+    "pattern": [
+     "подлежащее + 居然 / 果然 / 反而 / 简直 + глагольная группа",
+     "подлежащее + 白 + глагол (напрасно)",
+     "глагол + 得 + 刚好 / подлежащее + 刚好 + глагольная группа"
+    ],
+    "body": [
+     "居然 (jūrán) — «надо же, как ни странно», вопреки тому, что вы думали: 他居然十分钟就做完了. 果然 (guǒrán) — «как и ожидалось, и правда», в соответствии с предсказанием: 天气预报说有雨，果然下起来了. 反而 (fǎn'ér) — «наоборот»: результат противоположен тому, чего можно ждать из первой части: 我想帮忙，反而给他添了麻烦. 简直 (jiǎnzhí) — «просто, прямо-таки», для преувеличения: 简直比饭馆的还好吃. 白 (bái) перед глаголом значит «напрасно, впустую»: 白跑了一趟. 刚好 (gānghǎo) — «как раз, в самый раз» или «случайно, кстати»: 你来得刚好.",
+     "В контрастном примере стоит 当然 («конечно»): оно говорит, что результат следует из здравого смысла, а 果然 — что он совпал с чьим-то предсказанием. Частая ошибка — употреблять 居然 об ожидаемом результате: 居然 всегда несёт удивление."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-mood-adverbs-expect-1",
+      "text": "这么难的题，他居然十分钟就做完了。",
+      "reading": "zhème nán de tí, tā jūrán shí fēnzhōng jiù zuò wán le.",
+      "translation": "Такая трудная задача, а он решил её за десять минут!",
+      "focus": "居然",
+      "distractors": [
+       "简直",
+       "白",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-expect-2",
+      "text": "天气预报说今天有雨，果然下起来了。",
+      "reading": "tiānqì yùbào shuō jīntiān yǒu yǔ, guǒrán xià qǐlai le.",
+      "translation": "По прогнозу сегодня обещали дождь, и он действительно пошёл.",
+      "focus": "果然",
+      "distractors": [
+       "反而",
+       "白",
+       "简直"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-expect-3",
+      "text": "我想帮忙，反而给他添了麻烦。",
+      "reading": "wǒ xiǎng bāngmáng, fǎn'ér gěi tā tiān le máfan.",
+      "translation": "Я хотел помочь, а вместо этого только доставил ему лишних хлопот.",
+      "focus": "反而",
+      "distractors": [
+       "果然",
+       "白",
+       "根本"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-expect-4",
+      "text": "他做的菜简直比饭馆的还好吃！",
+      "reading": "tā zuò de cài jiǎnzhí bǐ fànguǎn de hái hǎochī!",
+      "translation": "Его блюда просто вкуснее ресторанных!",
+      "focus": "简直",
+      "distractors": [
+       "反而",
+       "白",
+       "刚好"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-expect-5",
+      "text": "商店关门了，我们白跑了一趟。",
+      "reading": "shāngdiàn guānmén le, wǒmen bái pǎo le yí tàng.",
+      "translation": "Магазин был закрыт, так что мы съездили зря.",
+      "focus": "白",
+      "distractors": [
+       "简直",
+       "反而",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-expect-6",
+      "text": "你来得刚好，我们正要吃饭。",
+      "reading": "nǐ lái de gānghǎo, wǒmen zhèng yào chī fàn.",
+      "translation": "Ты очень кстати: мы как раз собираемся есть.",
+      "focus": "刚好",
+      "distractors": [
+       "白",
+       "简直",
+       "反而"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-expect-7",
+      "text": "他是北京人，当然会说普通话。",
+      "reading": "tā shì Běijīngrén, dāngrán huì shuō pǔtōnghuà.",
+      "translation": "Он из Пекина, так что, конечно, говорит на путунхуа.",
+      "focus": "当然",
+      "distractors": [
+       "反而",
+       "白",
+       "简直"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "居然",
+     "果然",
+     "反而",
+     "简直",
+     "白",
+     "刚好"
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "语气副词: 毕竟, 反正, 根本, 绝对, 的确, 可",
+   "lesson": {
+    "id": "hsk5-mood-adverbs-stance",
+    "level": "hsk-5",
+    "title": "毕竟, 反正, 根本, 绝对, 的确, 可: твёрдая позиция",
+    "summary": "毕竟 называет решающий факт («всё-таки, в конце концов»), 反正 говорит, что исход всё равно тот же, 根本 усиливает отрицание, 绝对 значит «абсолютно», 的确 подтверждает сказанное («действительно»), а разговорное 可 придаёт вес предостережению или отрицанию.",
+    "pattern": [
+     "подлежащее + 毕竟 / 的确 / 绝对 + глагольная группа",
+     "反正 + предложение (всё равно)",
+     "根本 + 不 / 没 + глагол; 可 + 别 / 没 + глагол"
+    ],
+    "body": [
+     "毕竟 (bìjìng) указывает на факт, который решает дело: 他毕竟还是个孩子. 反正 (fǎnzhèng) значит «всё равно, что бы ни случилось»: 反正我已经知道了. 根本 (gēnběn) значит «совсем, вовсе» и почти всегда сочетается с 不 или 没: 他根本就没来过这儿; главное исключение — 根本就是 («просто-напросто»): 他根本就是个孩子. 绝对 (juéduì) — «абсолютно»: 我绝对不会告诉别人. 的确 (díquè) — «действительно», подтверждает сказанное: 菜的确不错. 可 (kě) в устной речи усиливает предостережение или отрицание: 你可别忘了, 我可没说过.",
+     "В контрастном примере стоит 究竟 («же, в конце концов»), которое употребляется в вопросах: 你究竟想要什么？ 毕竟 выглядит похоже, но образует утверждения, поэтому в вопросе заменить 究竟 не может. Частая ошибка — сочетать 根本 с простым утвердительным глаголом: 我根本知道 — ошибка; говорите 我根本不知道."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-mood-adverbs-stance-1",
+      "text": "别怪他了，他毕竟还是个孩子。",
+      "reading": "bié guài tā le, tā bìjìng hái shì ge háizi.",
+      "translation": "Не вини его, он ведь всё-таки ещё ребёнок.",
+      "focus": "毕竟",
+      "distractors": [
+       "根本",
+       "白",
+       "刚好"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-2",
+      "text": "你不说也没关系，反正我已经知道了。",
+      "reading": "nǐ bù shuō yě méi guānxi, fǎnzhèng wǒ yǐjīng zhīdào le.",
+      "translation": "Можешь не говорить, ничего страшного: я всё равно уже знаю.",
+      "focus": "反正",
+      "distractors": [
+       "根本",
+       "白",
+       "绝对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-3",
+      "text": "他根本就没来过这儿。",
+      "reading": "tā gēnběn jiù méi lái guo zhèr.",
+      "translation": "Он здесь вообще никогда не бывал.",
+      "focus": "根本",
+      "distractors": [
+       "白",
+       "刚好",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-4",
+      "text": "你放心，我绝对不会告诉别人。",
+      "reading": "nǐ fàngxīn, wǒ juéduì bú huì gàosu biérén.",
+      "translation": "Не волнуйся, я ни за что никому не скажу.",
+      "focus": "绝对",
+      "distractors": [
+       "白",
+       "刚好",
+       "反而"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-5",
+      "text": "这家饭馆的菜的确不错。",
+      "reading": "zhè jiā fànguǎn de cài díquè búcuò.",
+      "translation": "В этом ресторане действительно хорошо готовят.",
+      "focus": "的确",
+      "distractors": [
+       "根本",
+       "白",
+       "反而"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-6",
+      "text": "你可别忘了带护照！",
+      "reading": "nǐ kě bié wàng le dài hùzhào!",
+      "translation": "Смотри не забудь паспорт!",
+      "focus": "可",
+      "distractors": [
+       "才",
+       "刚",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-7",
+      "text": "我可没说过这样的话。",
+      "reading": "wǒ kě méi shuō guo zhèyàng de huà.",
+      "translation": "Ничего подобного я не говорил.",
+      "focus": "可",
+      "distractors": [
+       "很",
+       "白",
+       "刚"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-mood-adverbs-stance-8",
+      "text": "你究竟想要什么？",
+      "reading": "nǐ jiūjìng xiǎng yào shénme?",
+      "translation": "Чего же ты в конце концов хочешь?",
+      "focus": "究竟",
+      "distractors": [
+       "毕竟",
+       "根本",
+       "反正"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "毕竟",
+     "反正",
+     "根本",
+     "绝对",
+     "的确",
+     "可"
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "介词: 引出时间、处所 (自从)",
+   "lesson": {
+    "id": "hsk5-zicong",
+    "level": "hsk-5",
+    "title": "自从: «с тех пор как», начиная с момента в прошлом",
+    "summary": "自从 вводит отправную точку в прошлом, а главная часть говорит о том, что верно с тех пор.",
+    "pattern": [
+     "自从 + прошлое событие / время (+ 以后)，подлежащее + ……",
+     "подлежащее + 自从 + событие + 以后，……"
+    ],
+    "body": [
+     "自从 (zìcóng) значит «с, с тех пор как» и всегда обращено к моменту в прошлом: 自从搬到这里，我每天都去公园跑步. Оборот часто заканчивается на 以后 или 以来, а в главной части часто стоит 就, 都 или 再. Он может стоять перед подлежащим или сразу после него: 他自从生病以后，就不再喝酒了.",
+     "В контрастном примере стоит 从, которое подходит для любой отправной точки, в том числе в будущем: 从明天起放假. 自从 — только для прошлого, поэтому 自从明天 — ошибка, хотя по-русски «с завтрашнего дня» вполне возможно. Частая ошибка — путать 自从 с 从来 («всегда», с отрицанием «никогда»): 我从来没去过 говорит о том, что вы никогда там не были, а не об отправной точке."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-zicong-1",
+      "text": "自从搬到这里，我每天都去公园跑步。",
+      "reading": "zìcóng bān dào zhèlǐ, wǒ měitiān dōu qù gōngyuán pǎobù.",
+      "translation": "С тех пор как я переехал сюда, я каждый день бегаю в парке.",
+      "focus": "自从",
+      "distractors": [
+       "从来",
+       "曾经",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-zicong-2",
+      "text": "自从他去了国外，我们就很少联系了。",
+      "reading": "zìcóng tā qù le guówài, wǒmen jiù hěn shǎo liánxì le.",
+      "translation": "С тех пор как он уехал за границу, мы почти не общаемся.",
+      "focus": "自从",
+      "distractors": [
+       "从来",
+       "自己",
+       "已经"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-zicong-3",
+      "text": "他自从生病以后，就不再喝酒了。",
+      "reading": "tā zìcóng shēngbìng yǐhòu, jiù bú zài hē jiǔ le.",
+      "translation": "С тех пор как он заболел, он больше не пьёт.",
+      "focus": "自从",
+      "distractors": [
+       "从来",
+       "一直",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-zicong-4",
+      "text": "自从有了孩子，她的生活完全变了。",
+      "reading": "zìcóng yǒu le háizi, tā de shēnghuó wánquán biàn le.",
+      "translation": "С тех пор как у неё появился ребёнок, её жизнь полностью изменилась.",
+      "focus": "自从",
+      "distractors": [
+       "从来",
+       "曾经",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-zicong-5",
+      "text": "从明天起放假。",
+      "reading": "cóng míngtiān qǐ fàngjià.",
+      "translation": "С завтрашнего дня начинаются каникулы.",
+      "focus": "从",
+      "distractors": [
+       "自从",
+       "离",
+       "往"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "自从"
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "介词: 引出方向、路径 (朝, 沿（着）)",
+   "lesson": {
+    "id": "hsk5-chao-yanzhe",
+    "level": "hsk-5",
+    "title": "朝 и 沿（着）: «в сторону» и «вдоль»",
+    "summary": "朝 указывает направление, в котором человек смотрит или движется, а 沿 или 沿着 говорит, что движение или ряд предметов следует вдоль какой-то линии — дороги, реки.",
+    "pattern": [
+     "подлежащее + 朝 + направление / лицо + глагол",
+     "подлежащее + 沿（着）+ дорога / река + глагол",
+     "существительное + 朝 + 南 / 北 (выходить на юг / север)"
+    ],
+    "body": [
+     "朝 (cháo) — «к, в сторону»: направление, куда человек обращён или поворачивается: 他笑着朝我走了过来. В роли глагола оно значит «быть обращённым, выходить на»: 这个房间朝南. 沿 (yán) или 沿着 (yánzhe) — «вдоль, по», следуя протяжённости чего-либо: 沿着这条路一直走, 沿河种着很多树. Одно 沿 звучит более книжно и ставится перед односложным существительным; в устной речи обычно говорят 沿着.",
+     "В контрастном примере стоит 往 после глагола: 开往上海 («следует до Шанхая»). 往 может стоять после глаголов 开, 飞, 寄 и им подобных, указывая пункт назначения; 朝 и 沿 так не употребляются. Частая ошибка — употреблять 朝 для маршрута: идти по дороге — это 沿着, а не 朝着."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-chao-yanzhe-1",
+      "text": "他笑着朝我走了过来。",
+      "reading": "tā xiào zhe cháo wǒ zǒu le guòlai.",
+      "translation": "Он с улыбкой подошёл ко мне.",
+      "focus": "朝",
+      "distractors": [
+       "沿着",
+       "在",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-chao-yanzhe-2",
+      "text": "我们沿着河边散步。",
+      "reading": "wǒmen yánzhe hé biān sànbù.",
+      "translation": "Мы гуляли вдоль реки.",
+      "focus": "沿着",
+      "distractors": [
+       "对",
+       "给",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-chao-yanzhe-3",
+      "text": "这个房间朝南，阳光很好。",
+      "reading": "zhège fángjiān cháo nán, yángguāng hěn hǎo.",
+      "translation": "Эта комната выходит окнами на юг, в ней много солнца.",
+      "focus": "朝",
+      "distractors": [
+       "沿",
+       "往",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-chao-yanzhe-4",
+      "text": "沿着这条路一直走，就能看到银行。",
+      "reading": "yánzhe zhè tiáo lù yìzhí zǒu, jiù néng kàn dào yínháng.",
+      "translation": "Идите прямо по этой дороге, и вы увидите банк.",
+      "focus": "沿着",
+      "distractors": [
+       "对",
+       "离",
+       "给"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-chao-yanzhe-5",
+      "text": "沿河种着很多树。",
+      "reading": "yán hé zhòng zhe hěn duō shù.",
+      "translation": "Вдоль реки посажено много деревьев.",
+      "focus": "沿",
+      "distractors": [
+       "对",
+       "给",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-chao-yanzhe-6",
+      "text": "这趟火车开往上海。",
+      "reading": "zhè tàng huǒchē kāi wǎng Shànghǎi.",
+      "translation": "Этот поезд следует до Шанхая.",
+      "focus": "往",
+      "distractors": [
+       "朝",
+       "沿",
+       "对"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "朝",
+     "沿"
+    ]
+   }
+  },
+  {
+   "row": 14,
+   "label": "介词: 引出对象 (替, 同, 较)",
+   "lesson": {
+    "id": "hsk5-ti-tong-jiao",
+    "level": "hsk-5",
+    "title": "替, 同, 较: «вместо», «с», «по сравнению с»",
+    "summary": "替 значит делать что-то вместо кого-то или от его имени, 同 — более официальный 跟 («с»), а 较 — книжное «по сравнению с».",
+    "pattern": [
+     "A + 替 + B + глагол",
+     "A + 同 + B + глагол / 不一样",
+     "A + 较 + B + прилагательное / глагол"
+    ],
+    "body": [
+     "替 (tì) — «вместо, за, от имени»: 我替你去开会, 请替我向你父母问好. 同 (tóng) в роли предлога — официальный 跟: 我已经同他商量过了, 我的看法同你的不一样. 较 (jiào) в роли предлога — книжный 比, обычный в новостях и отчётах: 今年的游客较去年增加了一倍.",
+     "В контрастном примере стоит 对, которое указывает на человека, к которому обращено отношение: 她对每个学生都很耐心. 替 говорит, за кого вы действуете, 同 — с кем вы действуете, а 对 — на кого направлены ваши чувства или поведение. Частая ошибка — употреблять 较 в непринуждённой речи: с друзьями говорите 比: 他比我高."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-ti-tong-jiao-1",
+      "text": "请替我向你父母问好。",
+      "reading": "qǐng tì wǒ xiàng nǐ fùmǔ wènhǎo.",
+      "translation": "Передай от меня привет родителям.",
+      "focus": "替",
+      "distractors": [
+       "同",
+       "较",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ti-tong-jiao-2",
+      "text": "你别担心，我替你去开会。",
+      "reading": "nǐ bié dānxīn, wǒ tì nǐ qù kāihuì.",
+      "translation": "Не волнуйся, я схожу на собрание вместо тебя.",
+      "focus": "替",
+      "distractors": [
+       "较",
+       "被",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ti-tong-jiao-3",
+      "text": "这件事我已经同他商量过了。",
+      "reading": "zhè jiàn shì wǒ yǐjīng tóng tā shāngliang guo le.",
+      "translation": "Я уже обсудил это с ним.",
+      "focus": "同",
+      "distractors": [
+       "较",
+       "把",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ti-tong-jiao-4",
+      "text": "我的看法同你的不一样。",
+      "reading": "wǒ de kànfǎ tóng nǐ de bù yíyàng.",
+      "translation": "Моя точка зрения отличается от вашей.",
+      "focus": "同",
+      "distractors": [
+       "替",
+       "较",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ti-tong-jiao-5",
+      "text": "今年的游客较去年增加了一倍。",
+      "reading": "jīnnián de yóukè jiào qùnián zēngjiā le yí bèi.",
+      "translation": "В этом году число туристов по сравнению с прошлым годом выросло вдвое.",
+      "focus": "较",
+      "distractors": [
+       "同",
+       "替",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ti-tong-jiao-6",
+      "text": "她对每个学生都很耐心。",
+      "reading": "tā duì měi ge xuésheng dōu hěn nàixīn.",
+      "translation": "Она терпеливо относится к каждому ученику.",
+      "focus": "对",
+      "distractors": [
+       "替",
+       "较",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "替",
+     "同",
+     "较"
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "介词: 引出凭借、依据 (凭, 据, 依据)",
+   "lesson": {
+    "id": "hsk5-ping-ju-yiju",
+    "level": "hsk-5",
+    "title": "凭, 据, 依据: «по, опираясь на», «согласно», «на основании»",
+    "summary": "凭 называет то, на что вы опираетесь (билет, способности, собственные усилия), 据 вводит источник сведений, а 依据 называет правило или факт, на котором основано решение, и как существительное значит «основание».",
+    "pattern": [
+     "凭 + билет / способности + глагол",
+     "据 + источник (+ 说 / 了解)，……",
+     "依据 + правило / факт + глагол; 有 + 依据"
+    ],
+    "body": [
+     "凭 (píng) — «по, опираясь на» то, что даёт вам право или результат: 请凭身份证领取机票, 他凭自己的努力考上了大学. 据 (jù) — «согласно, по» и вводит источник сведений, часто в виде 据说, 据了解 или 据……说: 据他说，这家饭馆已经关门了. 依据 (yījù) — «на основании» правила, нормы или факта: 学校依据考试成绩给学生分班; это ещё и существительное «основание»: 有什么依据？",
+     "В контрастном примере стоит 用, которое просто называет орудие или средство: 学会用筷子. 凭 говорит о том, на что вы опираетесь, чтобы получить право или результат, а не об инструменте в руке. Частая ошибка — употреблять 据 не для сведений: 据了解 и 据他说 правильны, а усилия или способности требуют 凭: 凭自己的努力."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-ping-ju-yiju-1",
+      "text": "请凭身份证领取机票。",
+      "reading": "qǐng píng shēnfènzhèng lǐngqǔ jīpiào.",
+      "translation": "Билеты на самолёт выдаются по предъявлении удостоверения личности.",
+      "focus": "凭",
+      "distractors": [
+       "据",
+       "被",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ping-ju-yiju-2",
+      "text": "他凭自己的努力考上了大学。",
+      "reading": "tā píng zìjǐ de nǔlì kǎo shàng le dàxué.",
+      "translation": "Он поступил в университет благодаря собственным усилиям.",
+      "focus": "凭",
+      "distractors": [
+       "据",
+       "依据",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ping-ju-yiju-3",
+      "text": "据他说，这家饭馆已经关门了。",
+      "reading": "jù tā shuō, zhè jiā fànguǎn yǐjīng guānmén le.",
+      "translation": "По его словам, этот ресторан уже закрылся.",
+      "focus": "据",
+      "distractors": [
+       "凭",
+       "往",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ping-ju-yiju-4",
+      "text": "据了解，这家公司已经有五十年的历史了。",
+      "reading": "jù liǎojiě, zhè jiā gōngsī yǐjīng yǒu wǔshí nián de lìshǐ le.",
+      "translation": "По имеющимся сведениям, этой компании уже пятьдесят лет.",
+      "focus": "据",
+      "distractors": [
+       "凭",
+       "依据",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ping-ju-yiju-5",
+      "text": "你这样说有什么依据？",
+      "reading": "nǐ zhèyàng shuō yǒu shénme yījù?",
+      "translation": "На каком основании ты так говоришь?",
+      "focus": "依据",
+      "distractors": [
+       "凭",
+       "据",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ping-ju-yiju-6",
+      "text": "学校依据考试成绩给学生分班。",
+      "reading": "xuéxiào yījù kǎoshì chéngjì gěi xuésheng fēn bān.",
+      "translation": "Школа распределяет учеников по классам на основании результатов экзаменов.",
+      "focus": "依据",
+      "distractors": [
+       "往",
+       "朝",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-ping-ju-yiju-7",
+      "text": "这位外国朋友已经学会用筷子了。",
+      "reading": "zhè wèi wàiguó péngyou yǐjīng xuéhuì yòng kuàizi le.",
+      "translation": "Наш иностранный друг уже научился есть палочками.",
+      "focus": "用",
+      "distractors": [
+       "凭",
+       "据",
+       "依据"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "凭",
+     "据",
+     "依据"
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "连词: 连接词或词组 (以及, 同)",
+   "lesson": {
+    "id": "hsk5-yiji-tong",
+    "level": "hsk-5",
+    "title": "以及 и 同: соединение существительных и групп в официальном стиле",
+    "summary": "以及 в официальном стиле добавляет к перечню последний элемент или группу, а 同 в роли союза — книжный 和, соединяющий два существительных.",
+    "pattern": [
+     "A、B + 以及 + C",
+     "A + 同 + B"
+    ],
+    "body": [
+     "以及 (yǐjí) значит «а также». Он соединяет существительные или словосочетания и часто добавляет последний элемент перечня или ещё одну группу: 老师、学生以及家长, 工作计划以及其他问题. 同 (tóng) в роли союза — официальный 和 между двумя существительными или местоимениями: 我同他, 北京同上海. Ни один из них не соединяет два полных предложения.",
+     "В контрастном примере стоит 而且: он соединяет два предложения и добавляет ещё один довод: 东西便宜，而且质量也好. 以及 и 同 не могут так вводить предложение с собственным 也. Частая ошибка — ставить 以及 между двумя предложениями со своими подлежащими: используйте 而且 или просто начните новое предложение. Русский союз «и» соединяет и слова, и целые предложения, а 以及 и 同 — только слова и словосочетания."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-yiji-tong-1",
+      "text": "会上讨论了工作计划以及其他问题。",
+      "reading": "huì shang tǎolùn le gōngzuò jìhuà yǐjí qítā wèntí.",
+      "translation": "На совещании обсудили план работы, а также другие вопросы.",
+      "focus": "以及",
+      "distractors": [
+       "而且",
+       "但是",
+       "所以"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-yiji-tong-2",
+      "text": "老师、学生以及家长都参加了这次活动。",
+      "reading": "lǎoshī, xuésheng yǐjí jiāzhǎng dōu cānjiā le zhè cì huódòng.",
+      "translation": "В этом мероприятии приняли участие учителя, ученики, а также родители.",
+      "focus": "以及",
+      "distractors": [
+       "而且",
+       "但是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yiji-tong-3",
+      "text": "我想了解这个城市的历史以及文化。",
+      "reading": "wǒ xiǎng liǎojiě zhège chéngshì de lìshǐ yǐjí wénhuà.",
+      "translation": "Я хотел бы узнать об истории и культуре этого города.",
+      "focus": "以及",
+      "distractors": [
+       "而且",
+       "但是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yiji-tong-4",
+      "text": "我同他认识很多年了。",
+      "reading": "wǒ tóng tā rènshi hěn duō nián le.",
+      "translation": "Мы с ним знакомы много лет.",
+      "focus": "同",
+      "distractors": [
+       "以及",
+       "而且",
+       "但是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yiji-tong-5",
+      "text": "北京同上海都是大城市。",
+      "reading": "Běijīng tóng Shànghǎi dōu shì dà chéngshì.",
+      "translation": "И Пекин, и Шанхай — большие города.",
+      "focus": "同",
+      "distractors": [
+       "而且",
+       "但是",
+       "所以"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-yiji-tong-6",
+      "text": "这家店的东西便宜，而且质量也好。",
+      "reading": "zhè jiā diàn de dōngxi piányi, érqiě zhìliàng yě hǎo.",
+      "translation": "Товары в этом магазине дешёвые, и к тому же качество хорошее.",
+      "focus": "而且",
+      "distractors": [
+       "以及",
+       "同",
+       "或者"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "以及",
+     "同"
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "连词: 连接分句或句子 (从而, 可见, 假如, 总之)",
+   "lesson": {
+    "id": "hsk5-conger-kejian-jiaru-zongzhi",
+    "level": "hsk-5",
+    "title": "从而, 可见, 假如, 总之: «тем самым», «отсюда видно», «если», «словом»",
+    "summary": "从而 вводит результат, достигнутый благодаря действию, 可见 делает вывод из фактов, 假如 вводит предположение, а 总之 подводит итог сказанному.",
+    "pattern": [
+     "действие，从而 + результат",
+     "факт，可见 + вывод",
+     "假如 + предположение，(подлежащее) + 就 ……; 总之，……"
+    ],
+    "body": [
+     "从而 (cóng'ér) значит «тем самым, благодаря этому»: первая часть — способ или действие, вторая — результат, к которому оно приводит, обычно при одном и том же подлежащем: 他坚持锻炼身体，从而保持了健康. 可见 (kějiàn) значит «отсюда видно, что»: это вывод, который делает говорящий: 他的房间一点儿也不乱，可见他平时很爱干净. 假如 (jiǎrú) — книжное «если»: 假如我是你，我一定会接受. 总之 (zǒngzhī) — «словом, в общем», подводит итог: 总之，这次旅行让我很开心.",
+     "В контрастном примере стоит 所以 — обиходное «поэтому» для причины и следствия: 我生病了，所以没去上课. 从而 требует сознательного действия, ведущего к результату, поэтому 生病了，从而没去上课 — ошибка. Частая ошибка — употреблять 可见 для того, что просто происходит следом: 可见 всегда вводит вывод из только что сказанного."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-1",
+      "text": "他坚持锻炼身体，从而保持了健康。",
+      "reading": "tā jiānchí duànliàn shēntǐ, cóng'ér bǎochí le jiànkāng.",
+      "translation": "Он регулярно занимался спортом и благодаря этому сохранил здоровье.",
+      "focus": "从而",
+      "distractors": [
+       "假如",
+       "总之",
+       "但是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-2",
+      "text": "他提前做好了准备，从而避免了很多麻烦。",
+      "reading": "tā tíqián zuò hǎo le zhǔnbèi, cóng'ér bìmiǎn le hěn duō máfan.",
+      "translation": "Он заранее подготовился и тем самым избежал многих проблем.",
+      "focus": "从而",
+      "distractors": [
+       "假如",
+       "虽然",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-3",
+      "text": "他连这么重要的会都忘了，可见他最近有多忙。",
+      "reading": "tā lián zhème zhòngyào de huì dōu wàng le, kějiàn tā zuìjìn yǒu duō máng.",
+      "translation": "Он даже о таком важном совещании забыл — отсюда видно, как он занят в последнее время.",
+      "focus": "可见",
+      "distractors": [
+       "从而",
+       "假如",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-4",
+      "text": "他的房间一点儿也不乱，可见他平时很爱干净。",
+      "reading": "tā de fángjiān yìdiǎnr yě bú luàn, kějiàn tā píngshí hěn ài gānjìng.",
+      "translation": "В его комнате ни малейшего беспорядка — видно, что он вообще очень аккуратный.",
+      "focus": "可见",
+      "distractors": [
+       "从而",
+       "假如",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-5",
+      "text": "假如我是你，我一定会接受这份工作。",
+      "reading": "jiǎrú wǒ shì nǐ, wǒ yídìng huì jiēshòu zhè fèn gōngzuò.",
+      "translation": "Если бы я был на вашем месте, я бы обязательно согласился на эту работу.",
+      "focus": "假如",
+      "distractors": [
+       "从而",
+       "总之",
+       "可见"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-6",
+      "text": "总之，这次旅行让我很开心。",
+      "reading": "zǒngzhī, zhè cì lǚxíng ràng wǒ hěn kāixīn.",
+      "translation": "В общем, эта поездка доставила мне огромное удовольствие.",
+      "focus": "总之",
+      "distractors": [
+       "从而",
+       "假如",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-conger-kejian-jiaru-zongzhi-7",
+      "text": "我生病了，所以没去上课。",
+      "reading": "wǒ shēngbìng le, suǒyǐ méi qù shàngkè.",
+      "translation": "Я заболел, поэтому не пошёл на занятия.",
+      "focus": "所以",
+      "distractors": [
+       "从而",
+       "假如",
+       "总之"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "从而",
+     "可见",
+     "假如",
+     "总之"
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "其他助词 (似的)",
+   "lesson": {
+    "id": "hsk5-shide",
+    "level": "hsk-5",
+    "title": "似的: «как, словно» в конце сравнения",
+    "summary": "似的 замыкает сравнение или впечатление, обычно после 像, 跟 или 好像: 像苹果似的 значит «как яблоко».",
+    "pattern": [
+     "像 / 跟 / 好像 + существительное / предложение + 似的",
+     "прилагательное / глагол + 得 + 像 / 跟 + …… + 似的"
+    ],
+    "body": [
+     "似的 (shìde) — частица, завершающая сравнение, которое обычно открывают 像, 跟 или 好像: 红得像苹果似的, 雨大得跟倒水似的, 他好像什么都知道似的. После целого предложения она передаёт впечатление о том, как кто-то себя ведёт: 她像没听见似的，继续看书. Весь оборот может характеризовать прилагательное, глагол или человека. В русском сравнение вводится одним словом в начале («как», «словно»), а в китайском оно часто оформлено рамкой: 像 в начале и 似的 в конце.",
+     "В контрастном примере стоит 一样: оно может выполнять ту же роль (像……一样), но может и перед прилагательным выражать настоящее равенство: 跟姐姐一样漂亮 значит «такая же красивая, как сестра». 似的 передаёт только сходство или впечатление, но никогда не равенство. Частая ошибка — ставить 似的 перед глаголом, как наречие; перед глаголом стоит 似乎."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-shide-1",
+      "text": "她的脸红得像苹果似的。",
+      "reading": "tā de liǎn hóng de xiàng píngguǒ shìde.",
+      "translation": "Её лицо стало красным, как яблоко.",
+      "focus": "似的",
+      "distractors": [
+       "似乎",
+       "仿佛",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-shide-2",
+      "text": "他好像什么都知道似的。",
+      "reading": "tā hǎoxiàng shénme dōu zhīdào shìde.",
+      "translation": "Он ведёт себя так, будто всё знает.",
+      "focus": "似的",
+      "distractors": [
+       "似乎",
+       "得",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-shide-3",
+      "text": "外面的雨大得跟倒水似的。",
+      "reading": "wàimiàn de yǔ dà de gēn dào shuǐ shìde.",
+      "translation": "На улице льёт как из ведра.",
+      "focus": "似的",
+      "distractors": [
+       "似乎",
+       "仿佛",
+       "的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-shide-4",
+      "text": "她像没听见似的，继续看书。",
+      "reading": "tā xiàng méi tīngjiàn shìde, jìxù kàn shū.",
+      "translation": "Она продолжала читать, будто ничего не слышала.",
+      "focus": "似的",
+      "distractors": [
+       "似乎",
+       "的",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-shide-5",
+      "text": "这孩子跑得飞快，像一阵风似的。",
+      "reading": "zhè háizi pǎo de fēikuài, xiàng yí zhèn fēng shìde.",
+      "translation": "Ребёнок мчался со всех ног, словно ветер.",
+      "focus": "似的",
+      "distractors": [
+       "似乎",
+       "仿佛",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-shide-6",
+      "text": "妹妹长得跟姐姐一样漂亮。",
+      "reading": "mèimei zhǎng de gēn jiějie yíyàng piàoliang.",
+      "translation": "Младшая сестра такая же красивая, как старшая.",
+      "focus": "一样",
+      "distractors": [
+       "似乎",
+       "得",
+       "的"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "似的"
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "四字格 (A来A去, A着A着, 没A没B, 说A就A)",
+   "lesson": {
+    "id": "hsk5-four-char-frames",
+    "level": "hsk-5",
+    "title": "Четырёхсложные рамки: A来A去, A着A着, 没A没B, 说A就A",
+    "summary": "A来A去 — действие туда-сюда или снова и снова, A着A着 — пока длится одно действие, происходит что-то другое, 没A没B говорит, что нет ни A, ни B, а 说A就A — действие сразу, как только о нём сказано.",
+    "pattern": [
+     "V来V去 (V — глагол: туда-сюда, снова и снова)",
+     "V着V着，(就 / 突然) ……",
+     "没A没B; 说V就V"
+    ],
+    "body": [
+     "A来A去 повторяет глагол, показывая действие туда-сюда или раз за разом: 走来走去, 想来想去 («подумав и так и эдак»). A着A着 говорит, что, пока длится одно действие, неожиданно происходит другое, поэтому нужно второе событие: 听着听着就睡着了. 没A没B ставит после 没 два связанных или противоположных слова и говорит, что чего-то нет: 没日没夜 («днём и ночью, без отдыха»), 没大没小 («без уважения к старшим»). 说A就A говорит, что действие следует сразу, как только о нём сказано: 说走就走.",
+     "В контрастном примере стоит 越来越: в нём тоже есть 来, но значит оно «всё больше и больше»: 车越来越多了. Оно описывает нарастающее изменение, а не повторяющееся действие. Частая ошибка — оборвать фразу после A着A着 без второго события: рамке нужна следующая часть, как в 说着说着，突然哭了起来."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-four-char-frames-1",
+      "text": "他在房间里走来走去。",
+      "reading": "tā zài fángjiān li zǒu lái zǒu qù.",
+      "translation": "Он ходил по комнате взад и вперёд.",
+      "focus": "来",
+      "distractors": [
+       "着",
+       "过",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-2",
+      "text": "我想来想去，还是决定不去了。",
+      "reading": "wǒ xiǎng lái xiǎng qù, háishi juédìng bú qù le.",
+      "translation": "Я думал и так и эдак и всё-таки решил не ехать.",
+      "focus": "来",
+      "distractors": [
+       "着",
+       "过",
+       "得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-3",
+      "text": "孩子听着听着就睡着了。",
+      "reading": "háizi tīng zhe tīng zhe jiù shuìzháo le.",
+      "translation": "Ребёнок слушал-слушал и уснул.",
+      "focus": "听着听着",
+      "distractors": [
+       "听来听去",
+       "听了听了",
+       "听过听过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-4",
+      "text": "他说着说着，突然哭了起来。",
+      "reading": "tā shuō zhe shuō zhe, tūrán kū le qǐlai.",
+      "translation": "Он говорил-говорил и вдруг расплакался.",
+      "focus": "说着说着",
+      "distractors": [
+       "说来说去",
+       "说了说了",
+       "说过说过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-5",
+      "text": "他没日没夜地工作了一个月。",
+      "reading": "tā méi rì méi yè de gōngzuò le yí ge yuè.",
+      "translation": "Он месяц работал день и ночь.",
+      "focus": "没日没夜",
+      "distractors": [
+       "有日有夜",
+       "没日有夜"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-6",
+      "text": "这孩子说话没大没小的。",
+      "reading": "zhè háizi shuōhuà méi dà méi xiǎo de.",
+      "translation": "Этот ребёнок разговаривает со взрослыми без всякого уважения.",
+      "focus": "没大没小",
+      "distractors": [
+       "有大有小",
+       "没大不小"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-7",
+      "text": "他这个人说走就走，谁也拦不住。",
+      "reading": "tā zhège rén shuō zǒu jiù zǒu, shéi yě lán bu zhù.",
+      "translation": "Он такой: сказал, что уходит, — и ушёл, никто его не удержит.",
+      "focus": "就",
+      "distractors": [
+       "才",
+       "都"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-four-char-frames-8",
+      "text": "城市里的车越来越多了。",
+      "reading": "chéngshì li de chē yuè lái yuè duō le.",
+      "translation": "В городе становится всё больше машин.",
+      "focus": "越来越",
+      "distractors": [
+       "越去越",
+       "来来去去"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "固定短语: 不得了, 用不着, 从……来看, （自）……以来",
+   "lesson": {
+    "id": "hsk5-phrases-budeliao-yilai",
+    "level": "hsk-5",
+    "title": "不得了, 用不着, 从……来看, (自)……以来: тревога, ненужность, точка зрения, отрезок времени",
+    "summary": "不得了 значит «беда, ужас» или «что-то серьёзное», 用不着 — «нет нужды», 从……来看 указывает, исходя из чего делается суждение, а (自)……以来 охватывает время от момента в прошлом до настоящего.",
+    "pattern": [
+     "不得了了！; 没什么不得了的",
+     "用不着 + глагол",
+     "从 + существительное + 来看，……; (自) + время / событие + 以来，……"
+    ],
+    "body": [
+     "不得了 (bùdéliǎo) само по себе значит «ужасно, беда» и часто выкрикивается со вторым 了: 不得了了！ 没什么不得了的 значит «ничего страшного». (После 得 это ещё и комплемент степени, 高兴得不得了; ему посвящён отдельный урок.) 用不着 (yòng bu zháo) значит «незачем, нет нужды» или «мне это не нужно»: 你用不着这么客气. 从……来看 значит «судя по»: 从这次考试来看. (自)……以来 значит «с какого-то момента до сих пор», с 自 или без него: 自去年以来, 工作以来.",
+     "В контрастном примере стоит 了不起 («потрясающий, выдающийся»): оно хвалит достижение, а 不得了 предупреждает о чём-то серьёзном. Частая ошибка — употреблять 以来 о будущем или об отдельном моменте: 以来 требует отрезка, доходящего до настоящего, как в 工作以来，他从没请过假."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-phrases-budeliao-yilai-1",
+      "text": "不得了了，厨房着火了！",
+      "reading": "bùdéliǎo le, chúfáng zháohuǒ le!",
+      "translation": "Беда, на кухне пожар!",
+      "focus": "不得了",
+      "distractors": [
+       "了不起",
+       "不得不"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-2",
+      "text": "这点儿小病，没什么不得了的。",
+      "reading": "zhè diǎnr xiǎo bìng, méi shénme bùdéliǎo de.",
+      "translation": "Такая мелкая болячка — ничего страшного.",
+      "focus": "不得了",
+      "distractors": [
+       "不得不",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-3",
+      "text": "你用不着这么客气。",
+      "reading": "nǐ yòng bu zháo zhème kèqi.",
+      "translation": "Не нужно так церемониться.",
+      "focus": "用不着",
+      "distractors": [
+       "用得着",
+       "不得了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-4",
+      "text": "从这次考试来看，他的进步很大。",
+      "reading": "cóng zhè cì kǎoshì lái kàn, tā de jìnbù hěn dà.",
+      "translation": "Судя по этому экзамену, он сильно продвинулся.",
+      "focus": "来看",
+      "distractors": [
+       "起来",
+       "下去",
+       "过来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-5",
+      "text": "从目前的情况来看，问题不大。",
+      "reading": "cóng mùqián de qíngkuàng lái kàn, wèntí bú dà.",
+      "translation": "Судя по нынешнему положению дел, ничего серьёзного.",
+      "focus": "从",
+      "distractors": [
+       "往",
+       "被",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-6",
+      "text": "自去年以来，这里的变化很大。",
+      "reading": "zì qùnián yǐlái, zhèlǐ de biànhuà hěn dà.",
+      "translation": "С прошлого года здесь многое изменилось.",
+      "focus": "以来",
+      "distractors": [
+       "来看",
+       "以前",
+       "起来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-7",
+      "text": "工作以来，他从没请过假。",
+      "reading": "gōngzuò yǐlái, tā cóng méi qǐng guo jià.",
+      "translation": "С тех пор как он начал работать, он ни разу не брал отгул.",
+      "focus": "以来",
+      "distractors": [
+       "来看",
+       "起来",
+       "下去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-phrases-budeliao-yilai-8",
+      "text": "你第一次参加比赛就拿了第一名，真了不起！",
+      "reading": "nǐ dì yī cì cānjiā bǐsài jiù ná le dì yī míng, zhēn liǎobuqǐ!",
+      "translation": "Ты впервые участвовал в соревнованиях и сразу занял первое место. Потрясающе!",
+      "focus": "了不起",
+      "distractors": [
+       "用不着",
+       "不得不",
+       "来不及"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不得了",
+     "用不着",
+     "从",
+     "以来"
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "固定短语: A的A，B的B, 由……组成, X也不是，Y也不是, X也X不得，Y也Y不得",
+   "lesson": {
+    "id": "hsk5-phrases-group-stuck",
+    "level": "hsk-5",
+    "title": "A的A，B的B; 由……组成; X也不是，Y也不是; X也X不得，Y也Y不得",
+    "summary": "A的A，B的B делит группу на людей, занятых разным, 由……组成 называет части, из которых состоит целое, а две рамки с 也 описывают безвыходное положение, когда любой выбор плох.",
+    "pattern": [
+     "(группа) + V1的V1，V2的V2",
+     "A + 由 + части + 组成",
+     "X也不是，Y也不是; V1也V1不得，V2也V2不得"
+    ],
+    "body": [
+     "A的A，B的B делит группу: 大家唱的唱，跳的跳 значит «кто пел, кто танцевал». 由……组成 (yóu……zǔchéng) — «состоять из»: 我们班由二十个学生组成. X也不是，Y也不是 говорит, что ни один вариант не кажется правильным, и вам неловко или вы растерялись: 站也不是，坐也不是. X也X不得，Y也Y不得 сильнее: вам нельзя или вы не решаетесь сделать ни то, ни другое: 打也打不得，骂也骂不得.",
+     "В контрастном примере стоит 被 — показатель пассива: 这本书被他借走了. 由 вводит составные части целого или ответственного (由他负责); оно не обозначает то, что произошло с подлежащим. Частая ошибка — опустить 组成 и сказать 我们班由二十个学生: глагол должен замыкать рамку."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-phrases-group-stuck-1",
+      "text": "晚会上，大家唱的唱，跳的跳，玩儿得很开心。",
+      "reading": "wǎnhuì shang, dàjiā chàng de chàng, tiào de tiào, wánr de hěn kāixīn.",
+      "translation": "На вечере кто пел, кто танцевал — все отлично повеселились.",
+      "focus": "跳的跳",
+      "distractors": [
+       "跳得跳",
+       "跳地跳",
+       "跳着跳"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-phrases-group-stuck-2",
+      "text": "教室里的学生看书的看书，写字的写字。",
+      "reading": "jiàoshì li de xuésheng kàn shū de kàn shū, xiě zì de xiě zì.",
+      "translation": "Ученики в классе кто читал, кто писал.",
+      "focus": "写字的写字",
+      "distractors": [
+       "写字得写字",
+       "写字着写字",
+       "写字了写字"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-phrases-group-stuck-3",
+      "text": "我们班由二十个学生组成。",
+      "reading": "wǒmen bān yóu èrshí ge xuésheng zǔchéng.",
+      "translation": "Наш класс состоит из двадцати учеников.",
+      "focus": "由",
+      "distractors": [
+       "被",
+       "从",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-group-stuck-4",
+      "text": "这支足球队由十一名队员组成。",
+      "reading": "zhè zhī zúqiúduì yóu shíyī míng duìyuán zǔchéng.",
+      "translation": "Эта футбольная команда состоит из одиннадцати игроков.",
+      "focus": "组成",
+      "distractors": [
+       "成为",
+       "完成",
+       "变成"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-phrases-group-stuck-5",
+      "text": "他站也不是，坐也不是，紧张极了。",
+      "reading": "tā zhàn yě bú shì, zuò yě bú shì, jǐnzhāng jí le.",
+      "translation": "Он не знал, стоять ему или сидеть, — так он нервничал.",
+      "focus": "坐也不是",
+      "distractors": [
+       "坐也没是",
+       "坐还不是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-phrases-group-stuck-6",
+      "text": "这孩子打也打不得，骂也骂不得，真让人没办法。",
+      "reading": "zhè háizi dǎ yě dǎ bu de, mà yě mà bu de, zhēn ràng rén méi bànfǎ.",
+      "translation": "Этого ребёнка ни отшлёпать, ни отругать — ну что тут поделаешь.",
+      "focus": "骂也骂不得",
+      "distractors": [
+       "骂也骂得",
+       "骂也不骂得",
+       "骂也骂没得"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-phrases-group-stuck-7",
+      "text": "这本书被他借走了。",
+      "reading": "zhè běn shū bèi tā jiè zǒu le.",
+      "translation": "Эту книгу взял почитать он.",
+      "focus": "被",
+      "distractors": [
+       "把",
+       "从",
+       "对"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "的",
+     "由",
+     "组成",
+     "也",
+     "不得"
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "固定格式: X是它，Y也是它; X着也是X着; 不管怎样说; 真有你/他/她的",
+   "lesson": {
+    "id": "hsk5-formats-attitude",
+    "level": "hsk-5",
+    "title": "Устойчивые конструкции: X是它，Y也是它; X着也是X着; 不管怎样说; 真有你的",
+    "summary": "Эти разговорные конструкции говорят, что за двумя исходами стоит одно и то же; что время, которое всё равно уходит впустую, лучше чем-то занять; что мысль верна, что бы ни говорили; а 真有你的 выражает восхищение или удивление чьим-то поступком.",
+    "pattern": [
+     "X是它，Y也是它",
+     "V着也是V着，(不如) ……",
+     "不管怎样说，……; 真有你 / 他 / 她的！"
+    ],
+    "body": [
+     "X是它，Y也是它 называет одну причину двух противоположных результатов: 这个手机，方便是它，麻烦也是它. X着也是X着 говорит, что вы всё равно бездельничаете или ждёте, так что можно заняться чем-то полезным: 闲着也是闲着，不如帮我做点儿事. 不管怎样说 значит «что ни говори»: следующая мысль остаётся в силе: 不管怎样说，他也是你哥哥. 真有你的, 真有他的 или 真有她的 хвалят человека или подшучивают над ним, когда он сделал что-то умное, смелое или неожиданное.",
+     "В контрастном примере стоит 反正 («всё равно»): оно тоже говорит, что исход не изменится, но выражает собственное решение говорящего, часто с ноткой нетерпения: 反正我不去. 不管怎样说 вводит мысль, которая остаётся верной вопреки любым доводам. Частая ошибка — понимать 真有你的 как указание на то, что у вас что-то есть: речь не о владении, а о том, что человек только что сделал."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-formats-attitude-1",
+      "text": "这个手机，方便是它，麻烦也是它。",
+      "reading": "zhège shǒujī, fāngbiàn shì tā, máfan yě shì tā.",
+      "translation": "От этого телефона и удобство, и морока.",
+      "focus": "也",
+      "distractors": [
+       "很",
+       "得",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk5-formats-attitude-2",
+      "text": "闲着也是闲着，不如帮我做点儿事。",
+      "reading": "xián zhe yě shì xián zhe, bùrú bāng wǒ zuò diǎnr shì.",
+      "translation": "Всё равно сидишь без дела — помог бы мне лучше.",
+      "focus": "也是",
+      "distractors": [
+       "也有",
+       "也在",
+       "都有"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-attitude-3",
+      "text": "等着也是等着，我们先聊会儿天吧。",
+      "reading": "děng zhe yě shì děng zhe, wǒmen xiān liáo huìr tiān ba.",
+      "translation": "Всё равно ждём, давай пока поболтаем.",
+      "focus": "等着也是等着",
+      "distractors": [
+       "等着也是等了",
+       "等了也是等着",
+       "等过也是等过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-attitude-4",
+      "text": "不管怎样说，他也是你哥哥。",
+      "reading": "bùguǎn zěnyàng shuō, tā yě shì nǐ gēge.",
+      "translation": "Что ни говори, он всё-таки твой брат.",
+      "focus": "怎样",
+      "distractors": [
+       "什么",
+       "哪儿",
+       "几"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-attitude-5",
+      "text": "不管怎样说，我们总算完成任务了。",
+      "reading": "bùguǎn zěnyàng shuō, wǒmen zǒngsuàn wánchéng rènwu le.",
+      "translation": "Как бы то ни было, мы всё-таки выполнили задание.",
+      "focus": "不管",
+      "distractors": [
+       "尽管",
+       "虽然",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-attitude-6",
+      "text": "这么难的问题你都解决了，真有你的！",
+      "reading": "zhème nán de wèntí nǐ dōu jiějué le, zhēn yǒu nǐ de!",
+      "translation": "Ты даже такую сложную задачу решил — ну ты даёшь!",
+      "focus": "有",
+      "distractors": [
+       "是",
+       "在",
+       "给"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-attitude-7",
+      "text": "他一个人把家具都搬上楼了，真有他的！",
+      "reading": "tā yí ge rén bǎ jiājù dōu bān shàng lóu le, zhēn yǒu tā de!",
+      "translation": "Он один затащил всю мебель наверх. Ну он даёт!",
+      "focus": "有",
+      "distractors": [
+       "是",
+       "让",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-attitude-8",
+      "text": "反正我不去，你们去吧。",
+      "reading": "fǎnzhèng wǒ bú qù, nǐmen qù ba.",
+      "translation": "Я всё равно не пойду, идите без меня.",
+      "focus": "反正",
+      "distractors": [
+       "不管",
+       "怎样",
+       "被"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "着"
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "固定格式: X什么X; 什么X不X（的）; 不X白不X; X来X去，都是/就是……; 动词+什么（就）是什么",
+   "lesson": {
+    "id": "hsk5-formats-shenme",
+    "level": "hsk-5",
+    "title": "Устойчивые конструкции: 哭什么哭, 什么钱不钱的, 不拿白不拿, 说来说去都是, 说什么就是什么",
+    "summary": "X什么X велит перестать делать X, 什么X不X的 отмахивается от темы, 不X白不X говорит, что не сделать этого — значит упустить возможность, X来X去都是 подводит итог после долгого X, а V什么（就）是什么 значит: как скажут (решат и т. п.), так и будет.",
+    "pattern": [
+     "V + 什么 + V！; 什么 + X + 不 + X + 的",
+     "不V白不V",
+     "V来V去，都是 / 就是……; V什么（就）是什么"
+    ],
+    "body": [
+     "X什么X ставит 什么 между двумя одинаковыми глаголами или прилагательными, чтобы одёрнуть собеседника: 哭什么哭 («хватит реветь»), 看什么看. 什么X不X的 отметает слово, которое употребил собеседник: 什么钱不钱的 («да при чём тут деньги»). 不X白不X говорит, что жаль упустить даровую возможность: 不拿白不拿. X来X去，都是 или 就是 следует за многократным действием и называет итог: 说来说去，都是钱的问题, 找来找去，就是找不到. V什么（就）是什么 значит, что как человек скажет (сделает), так и будет: 你说什么就是什么 («как скажешь, так и будет»).",
+     "В контрастном примере 什么 — обычное вопросительное слово: 你周末打算做什么？ В X什么X настоящего вопроса нет: говорящий раздражён и ответа не ждёт. Частая ошибка — употреблять X什么X с людьми, с которыми нужно быть вежливым: это грубо, так что оставьте эту конструкцию для семьи и близких друзей."
+    ],
+    "examples": [
+     {
+      "id": "hsk5-formats-shenme-1",
+      "text": "哭什么哭，有话好好说。",
+      "reading": "kū shénme kū, yǒu huà hǎohǎo shuō.",
+      "translation": "Хватит реветь, скажи толком, в чём дело.",
+      "focus": "什么",
+      "distractors": [
+       "怎么",
+       "哪儿",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-2",
+      "text": "看什么看，快去写作业！",
+      "reading": "kàn shénme kàn, kuài qù xiě zuòyè!",
+      "translation": "Чего уставился? Марш делать уроки!",
+      "focus": "看什么看",
+      "distractors": [
+       "看怎么看",
+       "看哪儿看"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-3",
+      "text": "什么钱不钱的，朋友之间别说这个。",
+      "reading": "shénme qián bù qián de, péngyou zhī jiān bié shuō zhège.",
+      "translation": "Да брось ты про деньги, между друзьями о таком не говорят.",
+      "focus": "什么",
+      "distractors": [
+       "怎么",
+       "哪",
+       "多少"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-4",
+      "text": "免费的东西，不拿白不拿。",
+      "reading": "miǎnfèi de dōngxi, bù ná bái bù ná.",
+      "translation": "Это бесплатно — грех не взять.",
+      "focus": "白",
+      "distractors": [
+       "才",
+       "很",
+       "都"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-5",
+      "text": "说来说去，都是钱的问题。",
+      "reading": "shuō lái shuō qù, dōu shì qián de wèntí.",
+      "translation": "Как ни крути, всё упирается в деньги.",
+      "focus": "来",
+      "distractors": [
+       "着",
+       "过",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-6",
+      "text": "找来找去，就是找不到我的钥匙。",
+      "reading": "zhǎo lái zhǎo qù, jiù shì zhǎo bu dào wǒ de yàoshi.",
+      "translation": "Я всё обыскал, но ключи так и не нашёл.",
+      "focus": "去",
+      "distractors": [
+       "着",
+       "过",
+       "走"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-7",
+      "text": "你说什么就是什么。",
+      "reading": "nǐ shuō shénme jiù shì shénme.",
+      "translation": "Как скажешь, так и будет.",
+      "focus": "就是",
+      "distractors": [
+       "都是",
+       "才是",
+       "还是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk5-formats-shenme-8",
+      "text": "你周末打算做什么？",
+      "reading": "nǐ zhōumò dǎsuàn zuò shénme?",
+      "translation": "Что ты собираешься делать на выходных?",
+      "focus": "什么",
+      "distractors": [
+       "怎么",
+       "哪",
+       "几"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
