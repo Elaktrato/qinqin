@@ -1,0 +1,2725 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "主语代词：je, tu, il, elle, on, nous, vous, ils, elles；用 tu 还是 vous",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "主语代词：je, tu, il, elle, on, nous, vous, ils, elles；用 tu 还是 vous",
+				"summary": "法语句子总要说出主语：je parle，不能只说 parle。对一个人说话时用 tu（非正式）或 vous（正式）；对几个人一律用 vous。on 表示泛指的“人们”，口语中也表示“我们”。ils 指男性和男女混合的群体，elles 只指全是女性的群体。",
+				"pattern": [
+					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
+					"对一个人：tu（非正式）或 vous（正式）；对几个人：vous",
+					"Je suis anglais.（代词绝不能省略）"
+				],
+				"body": [
+					"主语代词有：je（我）、tu（你）、il（他）、elle（她）、on（人们，泛指；口语中也指“我们”）、nous（我们）、vous（你们，您）以及 ils、elles（他们，她们）。je 在元音或哑音 h 前变成 j'：j'aime, j'habite。中文常常省略主语（“去吗？”“在家呢。”），法语却绝不能省略主语代词，因为很多动词形式读音相同：je parle、tu parles、il parle 和 ils parlent 都读 /paʁl/，只有代词告诉你是谁在说话。il 和 elle 也可以指物，按名词的阴阳性选择：le livre → il est sur la table；la voiture → elle est rouge。法语没有专门相当于中文“它”的代词。另外，中文口语里“他、她、它”读音相同，法语的 il 和 elle 却读音不同，一听就知道是阳性还是阴性。",
+					"ils 用于男性、男女混合的群体（十个女人中只要有一个男人就够了）以及阳性的物；elles 只用于全是女性的群体：Marie et Sophie? Elles sont au travail. 在快速口语中，il 和 ils 在辅音前常常听起来像 /i/（il vient /i vjɛ̃/），书写时要写完整。",
+					"对一个人说话时，要在 tu 和 vous 之间选择，这和中文“你”和“您”的区别很像。tu 用于家人、朋友、孩子、动物，年轻人之间以及许多同事之间也用 tu。vous 用于不认识的成年人、店员、公务人员、医生、年长的邻居、大学老师。不过法语的 vous 比中文的“您”用得广：对不认识的成年人，即使年龄相仿，一般也用 vous。对几个人说话时，不管正式与否，vous 都是对的：Vous venez, les enfants? vous 即使只指一个人，动词也用复数形式（vous êtes），但形容词要和实际的那个人一致：Vous êtes prêt, monsieur? Vous êtes prête, madame? 法国人把用 tu 相称叫作 tutoyer，用 vous 相称叫作 vouvoyer；通常由年长的一方或上司提出改用 tu：On se tutoie?",
+					"on 后面的动词用 il 的形式。在泛指的陈述中，它表示“人们”：En France, on dîne tard.（在法国，人们晚饭吃得晚。）在日常口语中，它几乎处处代替 nous：On va au cinéma ce soir?（我们今晚去看电影？）动词仍用单数：on est，绝不能说 on sommes。在书面语和正式的口语中，nous 仍是规范用法。单独使用或需要强调的代词，法语用 moi、toi、lui：Qui parle allemand? Moi! “是我”说 C'est moi，绝不说 C'est je（见重读人称代词一课）。"
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Je suis anglais, mais j'habite à Lyon.",
+						"translation": "我是英国人，但我住在里昂。",
+						"focus": "Je",
+						"distractors": [
+							"Moi",
+							"Me",
+							"J'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Vous êtes française, madame ?",
+						"translation": "女士，您是法国人吗？",
+						"focus": "Vous",
+						"distractors": [
+							"Tu",
+							"On",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Salut, Léa ! Tu viens avec nous ?",
+						"translation": "嗨，Léa！你跟我们一起来吗？",
+						"focus": "Tu",
+						"distractors": [
+							"Vous",
+							"Te",
+							"Toi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "Paul est mon frère. Il habite à Paris.",
+						"translation": "Paul 是我哥哥。他住在巴黎。",
+						"focus": "Il",
+						"distractors": [
+							"Elle",
+							"Le",
+							"Ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Où est la voiture ? Elle est devant la maison.",
+						"translation": "车在哪儿？它在房子前面。",
+						"focus": "Elle",
+						"distractors": [
+							"Il",
+							"La",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ce soir, on va au cinéma.",
+						"translation": "今晚我们去看电影。",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"vous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "Marie et Sophie ? Elles sont au travail.",
+						"translation": "Marie 和 Sophie？她们在上班。",
+						"focus": "Elles",
+						"distractors": [
+							"Ils",
+							"Elle",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Pierre et Julie sont mariés. Ils habitent à Nantes.",
+						"translation": "Pierre 和 Julie 结婚了。他们住在南特。",
+						"focus": "Ils",
+						"distractors": [
+							"Elles",
+							"Il",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"tu",
+					"il",
+					"elle",
+					"on",
+					"nous",
+					"vous",
+					"ils",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Être：是谁、在哪里",
+			"lesson": {
+				"id": "a1-etre",
+				"level": "a1",
+				"title": "Être：你是谁、你在哪里、你是什么样的",
+				"summary": "Être（是；在）是不规则动词：je suis, tu es, il est, nous sommes, vous êtes, ils sont。它用来表示国籍、职业、地点和特征。être 后面的职业不加冠词：je suis professeur。要指出某人或某物，用 c'est：c'est mon frère。",
+				"pattern": [
+					"je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont",
+					"Je suis médecin. Elle est italienne. Nous sommes à Paris.",
+					"c'est + 人名或带冠词的名词：C'est Marc. C'est un ami."
+				],
+				"body": [
+					"être 是法语中最不规则的动词，而你一开始就需要它的全部形式：je suis, tu es, il est, nous sommes, vous êtes, ils sont。tu es 和 il est 读音相同，都是 /ɛ/。vous êtes 要连诵，读 /vuz‿ɛt/。注意区分 ils sont /il sɔ̃/（他们是）和 ils ont /ilz‿ɔ̃/（他们有，来自 avoir）：两者只靠 s 音和 z 音来区分。c'est 是 ce + est，读 /sɛ/。",
+					"être 表示国籍和来历（Je suis anglaise. Il est de Lyon.）、职业（Elle est avocate.）、某人或某物所在的地方（Nous sommes à la gare. Où est la poste?）以及某人或某物的特征（Le café est chaud. Ils sont fatigués.）。所以 être 既相当于中文的“是”，也相当于“在”。中文说“咖啡很烫”时不用“是”，法语却不能省掉 être：le café est chaud。形容词要和主语一致：il est content, elle est contente。être 后面的职业、国籍或宗教不加冠词：Mon frère est médecin，不说 est un médecin。中文最自然的说法“我哥哥是医生”也不加“一个”，可以照这个说；但不要把“他是一名医生”里的“一名”译成 un。",
+					"介绍某人或指出某物时，用 c'est 加人名或带冠词的名词：C'est Paul. C'est un bon médecin. C'est ma voiture. il est 和 elle est 后面接不带冠词的形容词或职业：Il est médecin, il est sympa. 所以“他是医生”是 il est médecin，而“他是一位好医生”是 c'est un bon médecin。c'est 加阳性形容词还可以评论一种情况：C'est beau! C'est cher. 复数时，规范的法语说 ce sont（ce sont mes parents），口语中常常仍用 c'est。",
+					"有些意思中文直接用形容词或数量词作谓语（“我饿了”“我二十岁”），法语却要用别的动词。年龄、饥饿、口渴、冷热用 avoir：j'ai vingt ans（我二十岁）、j'ai faim（我饿了）、j'ai froid（我冷）。天气用 faire：il fait beau, il fait froid。"
+				],
+				"examples": [
+					{
+						"id": "a1-etre-1",
+						"text": "Nous sommes à la gare.",
+						"translation": "我们在火车站。",
+						"focus": "sommes",
+						"distractors": [
+							"sont",
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-2",
+						"text": "Vous êtes français ?",
+						"translation": "您是法国人吗？",
+						"focus": "êtes",
+						"distractors": [
+							"est",
+							"sommes",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-3",
+						"text": "Mes parents sont à Marseille.",
+						"translation": "我父母在马赛。",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"est",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-4",
+						"text": "Tu es de Bordeaux ?",
+						"translation": "你是波尔多人吗？",
+						"focus": "es",
+						"distractors": [
+							"est",
+							"suis",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-5",
+						"text": "Mon frère est médecin.",
+						"translation": "我哥哥是医生。",
+						"focus": "est",
+						"distractors": [
+							"es",
+							"a",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-6",
+						"text": "C'est mon ami Paul.",
+						"translation": "这是我的朋友 Paul。",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce sont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-7",
+						"text": "La soupe est trop chaude.",
+						"translation": "汤太烫了。",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"es",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-8",
+						"text": "On est en retard !",
+						"translation": "我们迟到了！",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"sont",
+							"es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "名词的性：阳性和阴性，词尾提示",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "名词的性：阳性还是阴性，以及能帮你判断的词尾",
+				"summary": "法语的每个名词都是阳性或阴性，表示物的名词也不例外：le livre, la table。法语没有中性。每个名词都要连同 un 或 une 一起记。有些词尾是很好的线索：-age, -ment, -eau 通常是阳性；-tion, -sion, -té, -ure, -ette 通常是阴性。",
+				"pattern": [
+					"阳性：le / un livre；阴性：la / une table（名词连同 un 或 une 一起记）",
+					"常为阳性：-age, -ment, -eau, -isme；常为阴性：-tion, -sion, -té, -ure, -ette, -ie",
+					"人：un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
+				],
+				"body": [
+					"法语有两个性：阳性和阴性，没有中性。每个名词非此即彼，不管它指人、动物、物品还是抽象概念。中文名词没有语法上的性，所以这对你来说是全新的东西，要从第一天起就养成习惯。性属于词本身，而不属于事物：la table, le bureau；la personne 即使指男人也是阴性。名词的性决定冠词（le, la, un, une）、形容词的形式以及代替名词的代词（il, elle）。每个名词都要连同 un 或 une 一起记，而不是连同 le 或 la，因为 l' 会掩盖性：l'école 是阴性，l'hôtel 是阳性。不要根据意思猜性：la table, la voiture, le soleil 和 la lune 都必须连同冠词一起记。",
+					"词尾有帮助。通常为阳性的：-age（le fromage, le voyage）、-ment（le moment, l'appartement）、-eau（le bureau, le gâteau）、-isme（le tourisme）、-ier（le cahier）。通常为阴性的：-tion 和 -sion（la question, la télévision）、-té（la santé, la liberté）、-ure（la voiture, la culture）、-ette（la baguette）、-ance 和 -ence（la chance, la France）、-ie（la boulangerie）。每条规则都有几个值得记住的常见例外：la plage, la page, l'image（阴性）；l'eau, la peau（阴性）；l'été, le côté（阳性）；le silence。单凭词尾 -e 什么也判断不了：le livre, le musée, le lycée 都是阳性。",
+					"有些类别的性是固定的。星期、月份、季节和语言名称都是阳性：le lundi, le printemps, le français。以 -e 结尾的国名大多是阴性（la France, la Chine），其他的是阳性（le Japon, le Canada），也有例外，如 le Mexique。",
+					"表示人和许多动物的名词，阴性形式常常是阳性加 -e：un ami, une amie（读音相同）；un étudiant, une étudiante（t 要读出来）。其他模式：-eur → -euse（un vendeur, une vendeuse）、-teur → -trice（un acteur, une actrice）、-ien → -ienne（un musicien, une musicienne）、-er → -ère（un boulanger, une boulangère）。有些名词只换冠词：un ou une élève, un ou une journaliste, un ou une enfant。还有些是成对的不同词：un homme, une femme; un garçon, une fille; le père, la mère。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "J'ai une question.",
+						"translation": "我有一个问题。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "Le fromage est sur la table.",
+						"translation": "奶酪在桌子上。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "La voiture de Marc est rouge.",
+						"translation": "Marc 的车是红色的。",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Le musée est fermé le lundi.",
+						"translation": "博物馆每周一闭馆。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Une"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "C'est une belle plage.",
+						"translation": "这是一片美丽的海滩。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "Ma sœur est vendeuse dans une boulangerie.",
+						"translation": "我姐姐在一家面包店当售货员。",
+						"focus": "vendeuse",
+						"distractors": [
+							"vendeur",
+							"vendrice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Julie est actrice.",
+						"translation": "Julie 是一名演员。",
+						"focus": "actrice",
+						"distractors": [
+							"acteur",
+							"acteuse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "La télévision est dans le salon.",
+						"translation": "电视在客厅里。",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"question",
+					"fromage",
+					"voiture",
+					"musée",
+					"plage",
+					"vendeur",
+					"acteur",
+					"télévision"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "定冠词：le, la, l', les",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "定冠词：le, la, l', les",
+				"summary": "定冠词有 le（阳性）、la（阴性）、元音或哑音 h 前的 l'，以及所有复数都用的 les。中文没有冠词，而法语用冠词的地方很多：泛指事物、表达喜好、语言和国名前都要用：j'aime le café, le français, la France。",
+				"pattern": [
+					"le livre, la table, l'ami, l'école, l'hôtel; les livres, les tables",
+					"les amis /lez‿ami/：元音前连诵",
+					"泛指：J'aime le chocolat. Les chats sont curieux."
+				],
+				"body": [
+					"定冠词单数有三种形式，复数只有一种。le 用于阳性名词（le livre），la 用于阴性名词（la table），两者在元音或哑音 h 前都变成 l'：l'ami, l'amie, l'école, l'hôtel, l'heure。les 是它们共同的复数：les livres, les tables, les écoles。有少数以 h 开头的词不允许省音和连诵，这就是所谓的嘘音 h：le héros, le haricot, la honte, les héros /le eʁo/。词典会标出这些词；这个阶段遇到的不多。",
+					"名词复数的 -s 不发音，所以往往只有冠词让你听出单复数：le livre /lə livʁ/, les livres /le livʁ/。le 中的 /ə/ 要读得短而轻，les 则是清楚的 /e/。les 在元音前要连诵：les‿enfants /lez‿ɑ̃fɑ̃/。le 和 les 与 à、de 连用时要缩合：au, aux, du, des（见缩合冠词一课）。",
+					"中文没有冠词，所以中国学习者最常见的错误就是漏掉冠词。法语在以下情况都要用 le, la, les。泛指事物：Le sucre est mauvais pour la santé. Les Français aiment le pain. 表示喜欢和不喜欢的动词之后：J'aime le café, je déteste les épinards，绝不能说 j'aime café。语言和国名前：Le français est beau. La Suisse est petite. 身体部位前：Il a les yeux bleus（他的眼睛是蓝色的）。头衔前：le docteur Martin。用在星期名称前表示“每逢”：le lundi（每逢星期一）。中文在这些地方什么都不加，法语却必须加冠词。",
+					"parler 后面接语言时，通常不加冠词：je parle français。不要把泛指的 le 和部分冠词 du（一些）混淆：j'aime le pain（泛指面包），但 j'achète du pain（买一些面包）。"
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "L'école est à côté de la gare.",
+						"translation": "学校在火车站旁边。",
+						"focus": "L'école",
+						"distractors": [
+							"La école",
+							"Le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Les enfants sont dans le jardin.",
+						"translation": "孩子们在花园里。",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "J'aime beaucoup le chocolat.",
+						"translation": "我很喜欢巧克力。",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Le français n'est pas difficile.",
+						"translation": "法语不难。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "L'hôtel est près de la mer.",
+						"translation": "酒店离海很近。",
+						"focus": "L'hôtel",
+						"distractors": [
+							"Le hôtel",
+							"La hôtel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Les Français mangent beaucoup de pain.",
+						"translation": "法国人吃很多面包。",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "Mon frère a les yeux bleus.",
+						"translation": "我哥哥的眼睛是蓝色的。",
+						"focus": "les",
+						"distractors": [
+							"le",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "La Suisse est un beau pays.",
+						"translation": "瑞士是个美丽的国家。",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "不定冠词：un, une, des",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "不定冠词：un, une, des",
+				"summary": "un（阳性）和 une（阴性）相当于中文的“一个”；des 是它们的复数，表示“一些”，中文里常常什么也不说：j'ai des amis à Lyon。法语不能省略 des。在否定句中，un, une 和 des 变成 de：je n'ai pas de voiture。",
+				"pattern": [
+					"un livre, une table; des livres, des tables",
+					"un ami /œ̃n‿ami/, des amis /dez‿ami/",
+					"Il y a des pommes. Je n'ai pas de pommes."
+				],
+				"body": [
+					"un 用于阳性名词，une 用于阴性名词：un livre, une table, un hôtel, une école。un 也是数字“一”：un café et deux croissants。词典里 un 标为 /œ̃/，不过现在法国大多数人读 /ɛ̃/；une 读 /yn/。元音前要连诵：un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/。",
+					"des 是 un 和 une 的复数，不能省略。中文说“我有孩子”“我在里昂有朋友”，名词前不加任何词，法语却要说 J'ai des enfants。Il y a des pommes sur la table：桌子上有苹果。des 表示“一些”，不特指；les 则表示特指的、双方都知道的那些东西，或泛指全部：J'achète des pommes（我买些苹果），但 J'aime les pommes（我喜欢苹果，泛指）。同样，单数的 un、une 也不能像中文的“一个”那样随便省掉：中文说“你有笔吗？”就行，法语要说 Tu as un stylo?",
+					"être 后面的职业或国籍不加冠词（Elle est avocate），但有形容词时或在 c'est 之后，un 或 une 就要出现：C'est une avocate. C'est un très bon médecin. 在规范的书面法语中，形容词放在名词前时，des 变成 de：de bons amis；口语中也常用 des。",
+					"否定之后，un, une 和 des 变成 de，在元音前变成 d'：J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. 和 être 连用时冠词不变：C'est un problème → Ce n'est pas un problème（见否定一课）。"
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Je voudrais un café, s'il vous plaît.",
+						"translation": "我想要一杯咖啡，谢谢。",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Il y a une pharmacie dans la rue.",
+						"translation": "这条街上有一家药店。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "J'ai des amis à Lyon.",
+						"translation": "我在里昂有朋友。",
+						"focus": "des",
+						"distractors": [
+							"de",
+							"un"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Elle a un frère et une sœur.",
+						"translation": "她有一个哥哥和一个姐姐。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Nous achetons des pommes au marché.",
+						"translation": "我们在市场上买苹果。",
+						"focus": "des",
+						"distractors": [
+							"une",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Je n'ai pas de voiture.",
+						"translation": "我没有车。",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "C'est un hôtel très calme.",
+						"translation": "这是一家很安静的酒店。",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Tu as un stylo ?",
+						"translation": "你有笔吗？",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"un",
+					"une",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "名词的复数：-s, -x, -aux；听得出的复数",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "名词的复数：-s, -x, -aux，以及从冠词听出的复数",
+				"summary": "大多数名词加 -s：un livre, des livres。以 -eau 和 -eu 结尾的名词加 -x；大多数以 -al 结尾的名词变成 -aux。以 -s, -x, -z 结尾的名词不变。词尾通常不发音，所以复数要从冠词听出来：le livre /lə livʁ/, les livres /le livʁ/。",
+				"pattern": [
+					"un livre, des livres; un gâteau, des gâteaux; un journal, des journaux",
+					"不变：un bus, des bus; un prix, des prix; un nez, des nez",
+					"从冠词听出来：le chat /lə ʃa/, les chats /le ʃa/"
+				],
+				"body": [
+					"大多数法语名词加 -s 构成复数：un livre, des livres; une table, des tables; un enfant, des enfants。这个 -s 不发音，所以 livre 和 livres 读音相同。中文名词本身没有复数词尾（“们”只用于指人，而且常常不用），在口语里这一点倒和法语相近；但法语书写时必须加 -s，冠词和形容词也要跟着变。口语中，复数要从冠词听出来（le 或 la /lə, la/ 对 les /le/，un 或 une 对 des），也可以从连诵听出来（les‿enfants /lez‿ɑ̃fɑ̃/），有时还能从动词听出来。注意听名词前面的那个小词。",
+					"以 -eau 和 -eu 结尾的名词加 -x：un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux（但 un pneu, des pneus）。以 -ou 结尾的名词大多加 -s（des trous），但有七个常用词加 -x：bijou, caillou, chou, genou, hibou, joujou, pou。以 -al 结尾的名词大多变成 -aux，而且这次能听出来：un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux。少数仍加 -s，变成 -als：des festivals, des bals, des carnavals。有些以 -ail 结尾的名词也变成 -aux：le travail, les travaux。",
+					"本身以 -s, -x 或 -z 结尾的名词不变：un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez。少数复数不规则：un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames。姓氏不加 -s：les Martin（Martin 一家）。",
+					"有些名词在法语中通常用复数，而对应的中文名词并没有单复数之分：les cheveux（头发）、les vacances（假期）、les gens（人们，本身就是复数）。gens 后面的动词用复数：les gens sont sympas。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "J'ai deux enfants.",
+						"translation": "我有两个孩子。",
+						"focus": "enfants",
+						"distractors": [
+							"enfant",
+							"enfantes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Les gâteaux sont délicieux.",
+						"translation": "这些蛋糕很好吃。",
+						"focus": "gâteaux",
+						"distractors": [
+							"gâteaus",
+							"gâteau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Il lit deux journaux par jour.",
+						"translation": "他每天看两份报纸。",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Il y a beaucoup d'animaux à la ferme.",
+						"translation": "农场里有很多动物。",
+						"focus": "animaux",
+						"distractors": [
+							"animals",
+							"animal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Elle a les yeux verts.",
+						"translation": "她的眼睛是绿色的。",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"œil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Il y a trois bus par heure.",
+						"translation": "每小时有三班公交车。",
+						"focus": "bus",
+						"distractors": [
+							"buss",
+							"buses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Les festivals d'été commencent en juin.",
+						"translation": "夏季节庆活动在六月开始。",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festival"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Mes cheveux sont longs.",
+						"translation": "我的头发很长。",
+						"focus": "cheveux",
+						"distractors": [
+							"cheveus",
+							"cheveu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"gâteau",
+					"journal",
+					"animal",
+					"œil",
+					"bus",
+					"festival",
+					"cheveu"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "形容词：性数一致",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "形容词：性数一致（petit, petite, petits, petites）",
+				"summary": "法语形容词要和它修饰的名词性数一致：阴性加 -e，复数加 -s：un livre vert, une robe verte, des livres verts, des robes vertes。本身以 -e 结尾的形容词不再加 -e。有些变化更大：heureux, heureuse; gentil, gentille; blanc, blanche。",
+				"pattern": [
+					"vert, verte, verts, vertes; jeune, jeune, jeunes, jeunes",
+					"-eux → -euse, -if → -ive, -el → -elle, -en → -enne, -on → -onne, -er → -ère",
+					"男女混合的群体用阳性复数：Paul et Marie sont contents."
+				],
+				"body": [
+					"形容词要取它所修饰名词的性和数，不管是紧挨着名词还是在 être 后面：un petit garçon, une petite fille; la maison est grande; elles sont fatiguées。基本规则是阴性加 -e，复数加 -s，阴性复数加 -es。-s 不发音，但 -e 常常改变读音，因为它让前面的辅音读出来：petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/。如果前面是元音或本来就发音的辅音，读音不变：vrai, vraie; noir, noire。",
+					"本身以 -e 结尾的形容词不再加 -e：un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme。以 -s 或 -x 结尾的形容词在阳性复数中不再加 -s：un homme heureux, des hommes heureux; des vins français。阴性的其他规则变化：-eux → -euse（heureux, heureuse）、-if → -ive（sportif, sportive）、-el → -elle（naturel, naturelle）、-il → -ille（gentil, gentille /ʒɑ̃tij/）、-en → -enne（italien, italienne）、-on → -onne（bon, bonne）、-er → -ère（cher, chère）。以 -al 结尾的形容词大多在阳性复数中变成 -aux：un problème national, des problèmes nationaux（但阴性复数是 nationales）。",
+					"有些阴性形式不规则，只能死记：blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille（见形容词位置一课）。少数来自名词的颜色词永远不变：des chaussures orange, des yeux marron。",
+					"形容词描述男女混合的群体时，用阳性复数，哪怕只有一个成员是阳性：Paul et Marie sont contents。vous 指一个人时，形容词用单数，并与这个人的性别一致：Vous êtes prête, madame? 中文形容词从不变化，“累”对谁都一样，所以中国学习者常常忘记性数一致，尤其是在 être 后面。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Ma sœur est petite et blonde.",
+						"translation": "我姐姐个子不高，一头金发。",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"petits"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Les chaussures sont vertes.",
+						"translation": "这双鞋是绿色的。",
+						"focus": "vertes",
+						"distractors": [
+							"verts",
+							"verte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "Elle est très heureuse aujourd'hui.",
+						"translation": "她今天很开心。",
+						"focus": "heureuse",
+						"distractors": [
+							"heureux",
+							"heureuxe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "C'est une ville italienne.",
+						"translation": "这是一座意大利城市。",
+						"focus": "italienne",
+						"distractors": [
+							"italien",
+							"italiene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Mes parents sont très gentils.",
+						"translation": "我父母人很好。",
+						"focus": "gentils",
+						"distractors": [
+							"gentil",
+							"gentilles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Paul et Marie sont fatigués.",
+						"translation": "Paul 和 Marie 累了。",
+						"focus": "fatigués",
+						"distractors": [
+							"fatiguées",
+							"fatigué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "J'aime les chemises blanches.",
+						"translation": "我喜欢白衬衫。",
+						"focus": "blanches",
+						"distractors": [
+							"blancs",
+							"blanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Ma fille est encore jeune.",
+						"translation": "我女儿还小。",
+						"focus": "jeune",
+						"distractors": [
+							"jeunes",
+							"jeunee"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"vert",
+					"heureux",
+					"italien",
+					"gentil",
+					"fatigué",
+					"blanc",
+					"jeune"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "形容词的位置：放在名词后，少数短形容词放在前面（beau, petit, grand, bon...）",
+			"lesson": {
+				"id": "a1-adjective-position",
+				"level": "a1",
+				"title": "形容词的位置：放在名词后，少数短形容词放在前面（beau, petit, grand, bon）",
+				"summary": "大多数法语形容词放在名词后面：une voiture rouge, un film intéressant。一小批简短常用的形容词放在前面：beau, joli, bon, mauvais, grand, petit, gros, jeune, vieux, nouveau。在元音前，beau, nouveau 和 vieux 变成 bel, nouvel, vieil：un bel appartement。",
+				"pattern": [
+					"后置：un livre intéressant, une robe noire, un restaurant italien",
+					"前置：un petit chat, une belle maison, un bon repas, une jeune femme",
+					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
+				],
+				"body": [
+					"法语中形容词通常跟在名词后面：une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant。颜色、形状、国籍和过去分词总是放在后面，大多数长形容词也是。中文把形容词放在名词前（红色的车），所以中国学习者容易说成 une rouge voiture：这是错的。",
+					"有一小批非常常用的形容词放在名词前面。可以按“美丑、年龄、好坏、大小”四类来记：beau 和 joli；jeune, vieux 和 nouveau；bon 和 mauvais；grand, petit 和 gros。所以说：une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement。在元音前，它们与名词连诵：un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/。一个名词可以前后各带一个形容词：une belle voiture rouge, une jolie petite maison。",
+					"beau, nouveau 和 vieux 还有第二个阳性单数形式，用在元音或哑音 h 前，使词与词连读：un bel appartement, un nouvel ami, un vieil homme。bel, nouvel 和 vieil 的读音与阴性的 belle, nouvelle 和 vieille 相同。复数是规则的：de beaux appartements, de nouveaux amis, de vieux amis。在规范的书面法语中，形容词放在名词前时，des 变成 de：de beaux jardins；口语里你也会听到 des beaux jardins。",
+					"少数形容词的意思随位置而变。un grand homme 是伟人，un homme grand 是高个子男人；mon ancien professeur 是我以前的老师，une maison ancienne 是一座古老的房子；un pauvre homme 是一个可怜的人，un homme pauvre 是一个没钱的人。在这个阶段，先遵守基本规则，把这几个当作成对的说法来记。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-position-1",
+						"text": "J'habite dans un petit appartement.",
+						"translation": "我住在一套小公寓里。",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-2",
+						"text": "Elle porte une robe noire.",
+						"translation": "她穿着一条黑色连衣裙。",
+						"focus": "noire",
+						"distractors": [
+							"noir",
+							"noires"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-3",
+						"text": "Paris est une belle ville.",
+						"translation": "巴黎是一座美丽的城市。",
+						"focus": "belle",
+						"distractors": [
+							"beau",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-4",
+						"text": "Il a un bel appartement.",
+						"translation": "他有一套漂亮的公寓。",
+						"focus": "bel",
+						"distractors": [
+							"beau",
+							"belle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-5",
+						"text": "C'est un vieil ami.",
+						"translation": "他是我的老朋友。",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-6",
+						"text": "J'ai un nouveau vélo.",
+						"translation": "我有一辆新自行车。",
+						"focus": "nouveau",
+						"distractors": [
+							"nouvel",
+							"nouvelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-7",
+						"text": "On regarde un film intéressant.",
+						"translation": "我们在看一部有意思的电影。",
+						"focus": "intéressant",
+						"distractors": [
+							"intéressante",
+							"intéressants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-8",
+						"text": "Ils ont une jolie maison blanche.",
+						"translation": "他们有一座漂亮的白房子。",
+						"focus": "jolie",
+						"distractors": [
+							"joli",
+							"jolis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beau",
+					"joli",
+					"bon",
+					"mauvais",
+					"grand",
+					"petit",
+					"jeune",
+					"vieux",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Avoir：拥有、年龄、饥饿、寒冷（avoir faim, avoir 20 ans）",
+			"lesson": {
+				"id": "a1-avoir",
+				"level": "a1",
+				"title": "Avoir：拥有、年龄、饥渴与冷热",
+				"summary": "Avoir（有）是不规则动词：j'ai, tu as, il a, nous avons, vous avez, ils ont。除了表示拥有，它还用来说年龄（j'ai vingt ans），以及许多中文用形容词表达的状态：avoir faim, soif, chaud, froid, peur, raison, sommeil。",
+				"pattern": [
+					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
+					"J'ai vingt ans.（不说 je suis vingt）",
+					"avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, mal à"
+				],
+				"body": [
+					"avoir 是不规则动词：j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont。tu as 和 il a 都读 /a/。nous avons 和 vous avez 要连诵：/nuz‿avɔ̃/, /vuz‿ave/。最需要听清的一对是 ils ont /ilz‿ɔ̃/（他们有）和 ils sont /il sɔ̃/（他们是，来自 être）：区别全在连诵的 z 音上。不要把 il a（他有）和 il y a（某处有某物）混淆：中文两者都说“有”，法语却是两个不同的说法。",
+					"avoir 表示“有”：J'ai deux frères. Tu as un stylo? Elle a une grande maison. 否定时，un, une 和 des 变成 de：Je n'ai pas de voiture。avoir 用来表达年龄，而且一定要带 ans：Quel âge as-tu? J'ai trente ans。中文说“我三十岁”，不用动词；法语既不能省掉 avoir，也不能省掉 ans。说英语时年龄用 be，所以学过英语的人容易说出 je suis trente 这样的错句，要当心。",
+					"许多生理和心理状态用 avoir + 不带冠词的名词表达：avoir faim（饿）、avoir soif（渴）、avoir chaud（热）、avoir froid（冷）、avoir peur（害怕）、avoir sommeil（困）、avoir raison（对）、avoir tort（错）、avoir besoin de（需要）、avoir mal à（……疼）：J'ai mal à la tête（我头疼）。中文用“饿、冷、困”这样的词直接作谓语，法语却要说成“有饥饿”“有寒冷”。虽然 faim 和 soif 是名词，“很”仍然用 très：j'ai très faim，不说 beaucoup。",
+					"avoir chaud 和 avoir froid 说的是人的感觉。说天气用 faire（il fait froid）；说物品用 être（la soupe est froide）。中文这三种情况都可以说“冷”，法语要分清。avoir 还是复合过去时 passé composé 中大多数动词的助动词：j'ai mangé（见该课）。"
+				],
+				"examples": [
+					{
+						"id": "a1-avoir-1",
+						"text": "Nous avons une maison à la campagne.",
+						"translation": "我们在乡下有一座房子。",
+						"focus": "avons",
+						"distractors": [
+							"avez",
+							"sommes",
+							"ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-2",
+						"text": "J'ai trente ans.",
+						"translation": "我三十岁。",
+						"focus": "J'ai",
+						"distractors": [
+							"Je suis",
+							"Je as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-3",
+						"text": "Tu as faim ?",
+						"translation": "你饿了吗？",
+						"focus": "as",
+						"distractors": [
+							"es",
+							"a",
+							"ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-4",
+						"text": "Les enfants ont froid.",
+						"translation": "孩子们觉得冷。",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-5",
+						"text": "Vous avez raison.",
+						"translation": "您说得对。",
+						"focus": "avez",
+						"distractors": [
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-6",
+						"text": "Elle a très soif.",
+						"translation": "她很渴。",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-7",
+						"text": "On a sommeil.",
+						"translation": "我们困了。",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"ont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-8",
+						"text": "Tu as mal à la tête ?",
+						"translation": "你头疼吗？",
+						"focus": "mal",
+						"distractors": [
+							"faim",
+							"soif"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"faim",
+					"soif",
+					"froid",
+					"chaud",
+					"peur",
+					"raison",
+					"sommeil",
+					"besoin",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "-er 动词的直陈式现在时（parler）；拼写变化（manger, commencer）",
+			"lesson": {
+				"id": "a1-present-er",
+				"level": "a1",
+				"title": "-er 动词的直陈式现在时（parler），以及拼写变化（manger, commencer, acheter）",
+				"summary": "大多数法语动词以 -er 结尾，变位和 parler 一样：je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent。其中四个形式读音相同。现在时既表示经常做的事，也表示正在做的事。有些动词为了保持读音而改变拼写：nous mangeons, nous commençons, j'achète。",
+				"pattern": [
+					"je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+					"parle, parles, parlent：都读 /paʁl/",
+					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
+				],
+				"body": [
+					"法语动词十个里有九个以 -er 结尾，而且几乎全是规则的；aller 是唯一真正的例外。去掉 -er，加上 -e, -es, -e, -ons, -ez, -ent：je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent。中文动词不随人称变化，法语动词却每个人称都有自己的词尾，书写时一定要写对。ils parlent 的 -ent 不发音，所以 parle, parles 和 parlent 都读 /paʁl/：只有 nous 和 vous 的词尾听得出来。je 在元音或哑音 h 前变成 j'：j'aime, j'habite。元音前要连诵：nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/。",
+					"法语只有一个现在时，既表示习惯，也表示正在进行的动作：je travaille 既是“我工作”，也是“我正在工作”；tu regardes la télé? 既可以问“你平时看电视吗？”，也可以问“你在看电视吗？”。中文用“在、正在”表示进行，法语的现在时本身就包含这个意思，不需要另加词。不要用 être 去对应“在”或英语的 -ing 形式：je suis travaille 是错的。",
+					"有些动词为了保持词干的读音而改变拼写。以 -ger 结尾的动词在 -ons 前保留 e，使 g 仍读 /ʒ/：nous mangeons, nous voyageons。以 -cer 结尾的动词在 -ons 前写 ç（读 /s/）：nous commençons。词干最后一个音节含 e 或 é 的动词，在词尾不发音时把它变成 è：acheter → j'achète, ils achètent，但 nous achetons；préférer → je préfère，但 vous préférez。appeler 和 jeter 则双写辅音：j'appelle, je jette，但 nous appelons。",
+					"以 -yer 结尾的动词在不发音的词尾前把 y 变成 i：payer → je paie, envoyer → j'envoie, nettoyer → je nettoie，但 nous payons。payer 也可以写成 je paye。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-1",
+						"text": "Je parle anglais et un peu français.",
+						"translation": "我说英语，也会说一点法语。",
+						"focus": "parle",
+						"distractors": [
+							"parles",
+							"parlons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-2",
+						"text": "Vous habitez à Lille ?",
+						"translation": "您住在里尔吗？",
+						"focus": "habitez",
+						"distractors": [
+							"habitons",
+							"habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-3",
+						"text": "Nous mangeons à midi.",
+						"translation": "我们中午吃饭。",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-4",
+						"text": "Mes amis travaillent dans un hôpital.",
+						"translation": "我的朋友们在一家医院工作。",
+						"focus": "travaillent",
+						"distractors": [
+							"travaille",
+							"travaillons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-5",
+						"text": "Tu regardes la télé ?",
+						"translation": "你在看电视吗？",
+						"focus": "regardes",
+						"distractors": [
+							"regarde",
+							"regardez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-6",
+						"text": "Nous commençons à neuf heures.",
+						"translation": "我们九点开始。",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commencez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-7",
+						"text": "J'achète du pain tous les matins.",
+						"translation": "我每天早上买面包。",
+						"focus": "achète",
+						"distractors": [
+							"achete",
+							"achètons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-8",
+						"text": "Elle aime beaucoup danser.",
+						"translation": "她很喜欢跳舞。",
+						"focus": "aime",
+						"distractors": [
+							"aimes",
+							"aiment"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"habiter",
+					"manger",
+					"travailler",
+					"regarder",
+					"commencer",
+					"acheter",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "否定：ne... pas；否定后用 pas de",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "否定：ne... pas，以及用 pas de 代替 un, une, des",
+				"summary": "法语的否定由两部分组成，夹住动词：ne 在动词前，pas 在动词后：je ne parle pas。ne 在元音前变成 n'。否定之后，un, une, des 和 du, de la 变成 de（d'）：je n'ai pas de voiture。日常口语中常常省掉 ne：je sais pas。",
+				"pattern": [
+					"Je ne travaille pas. Il n'aime pas le café.",
+					"J'ai une voiture. → Je n'ai pas de voiture.",
+					"但和 être 连用时：C'est un problème. → Ce n'est pas un problème."
+				],
+				"body": [
+					"否定句把 ne 放在变位动词前，pas 放在它后面：Je ne parle pas allemand. Nous ne travaillons pas le dimanche. ne 在元音或哑音 h 前变成 n'：Il n'habite pas ici. Elle n'aime pas le froid. 动词后面接不定式时，ne 和 pas 夹住的是变位动词：Je ne vais pas sortir. 在 c'est 中，ne... pas 夹住 est：ce n'est pas。中文只在动词前用一个“不”或“没”，法语却需要两个词。法语也不分“不”和“没”：Je ne parle pas allemand（我不会说德语）和 Je n'ai pas de voiture（我没有车）都用 ne... pas。",
+					"否定之后，表示“没有、一个也没有”时，un, une, des 和部分冠词 du, de la, de l' 都变成 de，在元音前变成 d'：J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. 定冠词不变：Je n'aime pas le poisson（泛指鱼）。在 être 之后，un 和 une 也保持不变，因为这里并不否认事物的存在：Ce n'est pas un problème。",
+					"在日常口语中，各个年龄、各个阶层的人都会省掉 ne：Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. 你会经常听到这种说法，在轻松的谈话中也可以这样说，但书写时要写 ne，在正式场合说话时也要保留。pas 也可以单独使用：pas moi（我不，不是我）、pas encore（还没有）、pas du tout（一点也不）、pas de problème（没问题）。",
+					"对否定疑问句作肯定回答时，法语用 si，不用 oui：Tu ne viens pas? Si, je viens（来啊，我来）。其他否定形式，如 ne... jamais, ne... rien 和 ne... plus，也是同样的结构（见 A2 的课）。"
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Je ne parle pas allemand.",
+						"translation": "我不会说德语。",
+						"focus": "pas",
+						"distractors": [
+							"non",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Il n'habite pas à Paris.",
+						"translation": "他不住在巴黎。",
+						"focus": "n'habite",
+						"distractors": [
+							"ne habite",
+							"n'habites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Nous n'avons pas d'enfants.",
+						"translation": "我们没有孩子。",
+						"focus": "d'enfants",
+						"distractors": [
+							"des enfants",
+							"un enfants"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Il n'y a pas de lait dans le frigo.",
+						"translation": "冰箱里没有牛奶。",
+						"focus": "de",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Ce n'est pas un problème.",
+						"translation": "这不是问题。",
+						"focus": "un",
+						"distractors": [
+							"de",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Je n'aime pas le poisson.",
+						"translation": "我不喜欢吃鱼。",
+						"focus": "le",
+						"distractors": [
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Tu ne travailles pas demain ?",
+						"translation": "你明天不上班吗？",
+						"focus": "ne",
+						"distractors": [
+							"n'",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Elle ne mange pas d'œufs.",
+						"translation": "她不吃鸡蛋。",
+						"focus": "d'œufs",
+						"distractors": [
+							"des œufs",
+							"de œufs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "疑问句：语调、est-ce que、倒装",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "一般疑问句：语调、est-ce que、倒装",
+				"summary": "法语有三种提问方式：用升调（Tu viens ?），在句首加 est-ce que（Est-ce que tu viens ?），或者把代词和动词倒装（Viens-tu ?）。第一种是日常口语，第二种是中性的说法，第三种比较正式。对否定疑问句作肯定回答时，用 si。",
+				"pattern": [
+					"Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?",
+					"元音前用 est-ce qu'；倒装时加 -t-：a-t-il, parle-t-elle",
+					"Tu ne viens pas ? — Si !（对否定疑问句的肯定回答）"
+				],
+				"body": [
+					"最简单的疑问句保持陈述句的语序，只让句末的语调上升：Tu parles anglais? Vous avez une chambre? 这是日常对话、短信和非正式邮件中最常用的问法。中文常在句末加“吗”，法语没有这样的疑问助词，全靠语调。法语书写时，问号前要留一个空格。",
+					"est-ce que（字面意思大致是“是不是”，读 /ɛskə/）放在陈述句前，其余部分不变：Est-ce que tu parles anglais? 在元音前变成 est-ce qu'：Est-ce qu'il pleut? Est-ce qu'elle travaille? 它适用于任何场合，从市场到办公室都可以用，对学习者来说是最稳妥的选择。",
+					"倒装是把主语代词放到动词后面，并用连字符连接：Parlez-vous français? Avez-vous une chambre? 动词以元音结尾、代词是 il, elle 或 on 时，为了读音要加 -t-：Parle-t-il anglais? A-t-elle des enfants? 主语是名词时，名词留在前面，动词后再加一个代词：Marie est-elle à la maison? je 很少倒装。倒装是正式的书面用法，但也保留在一些日常固定说法中：Comment allez-vous? Quelle heure est-il?",
+					"回答用 oui 和 non，但对否定疑问句作肯定回答时要说 si：Tu n'as pas faim? Si, un peu（饿，有一点）。这里中国学习者特别容易出错：中文回答“你不饿吗？”时，说“对”表示“我不饿”，说“不”表示“我饿”；法语却以事实为准：不饿要说 non，饿了要说 si。所以不能把“对”直接说成 oui。要确认某事，可以在句末加 n'est-ce pas?（Tu aimes le jazz, n'est-ce pas?）；口语中更常说 non? 或 hein?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Est-ce que tu parles anglais ?",
+						"translation": "你会说英语吗？",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Qu'est-ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Est-ce qu'il pleut ?",
+						"translation": "在下雨吗？",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Parlez-vous français ?",
+						"translation": "您会说法语吗？",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez-tu",
+							"Vous-parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Parle-t-elle italien ?",
+						"translation": "她会说意大利语吗？",
+						"focus": "Parle-t-elle",
+						"distractors": [
+							"Parle-elle",
+							"Parlet-elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "— Tu n'as pas faim ? — Si, un peu.",
+						"translation": "——你不饿吗？——饿，有一点。",
+						"focus": "Si",
+						"distractors": [
+							"Oui",
+							"Ouais"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Marie est-elle à la maison ?",
+						"translation": "Marie 在家吗？",
+						"focus": "est-elle",
+						"distractors": [
+							"est-il",
+							"est-Marie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Avez-vous une chambre pour ce soir ?",
+						"translation": "您今晚有空房间吗？",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Avons-vous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Tu aimes le jazz, n'est-ce pas ?",
+						"translation": "你喜欢爵士乐，对吧？",
+						"focus": "n'est-ce pas",
+						"distractors": [
+							"est-ce pas",
+							"n'est pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"est-ce que",
+					"si",
+					"oui",
+					"non"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "疑问词：qui, que/quoi, où, quand, comment, combien, pourquoi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "疑问词：qui, que / quoi, où, quand, comment, combien, pourquoi",
+				"summary": "疑问词可以放在句首，后接 est-ce que 或倒装（Où est-ce que tu habites ? Où habites-tu ?），口语中也常放在句末（Tu habites où ?）。“什么”在句首说 qu'est-ce que，在句末说 quoi：Tu fais quoi ? 回答 pourquoi 用 parce que。",
+				"pattern": [
+					"qui（谁）、que / quoi（什么）、où（哪里）、quand（什么时候）、comment（怎么）、combien（多少）、pourquoi（为什么）",
+					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
+					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
+				],
+				"body": [
+					"疑问词有 qui（谁）、que 和 quoi（什么）、où（哪里）、quand（什么时候）、comment（怎么、怎么样）、combien（多少）和 pourquoi（为什么）。combien 在名词前要加 de：Combien de frères avez-vous? Combien ça coûte? 回答 pourquoi 用 parce que（因为）：Pourquoi tu ris? Parce que c'est drôle. où 带开音符；没有开音符的 ou 意思是“或者”。单独说 Comment? 是请对方再说一遍；Pardon? 更礼貌。",
+					"疑问词和一般疑问句一样，有三种用法。中性：疑问词 + est-ce que + 正常语序：Où est-ce que tu habites? Quand est-ce que le train arrive? 正式：疑问词 + 倒装：Où habites-tu? Quand arrive le train? 日常口语：正常语序，疑问词放在句末，如 Tu habites où? Tu pars quand?，或者放在句首但不加 est-ce que，如 Où tu habites? 句末的说法和中文“你住哪儿？”“你什么时候走？”一样，疑问词留在原位，中国学习者用起来最顺手。如果疑问词后面只有一个名词主语，简单的倒装在任何语体中都很自然：Où est la gare? Comment va ta mère?",
+					"“什么”有几种形式。在句首是 qu'est-ce que（Qu'est-ce que tu fais?），倒装时是 que（Que fais-tu?）。在句末和介词后面变成 quoi：Tu fais quoi? De quoi tu parles? 单独说 Quoi? 听起来很生硬。“谁”在任何位置都是 qui：Qui est-ce? Qui parle? Tu cherches qui? 表示“哪个、什么 + 名词”时，法语用 quel：Quelle heure est-il?（见 A2 关于 quel 的一课）。",
+					"疑问词留在句末只是口语的说法。写作或正式场合要把疑问词放到句首，再用 est-ce que 或倒装：Où est-ce que tu travailles? Où travailles-tu?（你在哪儿工作？）"
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Où est-ce que tu habites ?",
+						"translation": "你住在哪儿？",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Qu'est-ce que tu fais ce week-end ?",
+						"translation": "你这个周末做什么？",
+						"focus": "Qu'est-ce que",
+						"distractors": [
+							"Quoi est-ce que",
+							"Que est-ce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Tu fais quoi ce soir ?",
+						"translation": "你今晚干什么？",
+						"focus": "quoi",
+						"distractors": [
+							"que",
+							"qu'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Quand est-ce que le train arrive ?",
+						"translation": "火车什么时候到？",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Comment allez-vous ?",
+						"translation": "您好吗？",
+						"focus": "Comment",
+						"distractors": [
+							"Que",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Combien de frères avez-vous ?",
+						"translation": "您有几个兄弟？",
+						"focus": "Combien de",
+						"distractors": [
+							"Combien",
+							"Combien des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Pourquoi est-ce que vous étudiez le français ?",
+						"translation": "您为什么学法语？",
+						"focus": "Pourquoi",
+						"distractors": [
+							"Parce que",
+							"Quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "那是谁？是我的邻居。",
+						"focus": "Qui",
+						"distractors": [
+							"Que",
+							"Quoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que",
+					"quoi",
+					"où",
+					"quand",
+					"comment",
+					"combien",
+					"pourquoi",
+					"parce que"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "数字 0–100（soixante-dix, quatre-vingts）及以上",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "数字 0–100（soixante-dix, quatre-vingts）及以上",
+				"summary": "法语到 69 为止按十计数，之后按二十计数：70 是 soixante-dix（六十加十），80 是 quatre-vingts（四个二十），90 是 quatre-vingt-dix。21、31……71 要加 et：vingt et un。比利时和瑞士法语说 septante 和 nonante，在法国不用。",
+				"pattern": [
+					"17 dix-sept, 21 vingt et un, 22 vingt-deux, 31 trente et un",
+					"70 soixante-dix, 71 soixante et onze, 80 quatre-vingts, 81 quatre-vingt-un, 90 quatre-vingt-dix",
+					"100 cent, 200 deux cents, 250 deux cent cinquante, 1000 mille, 3000 trois mille"
+				],
+				"body": [
+					"0 到 16 每个数都有自己的名称：zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize。然后是 dix-sept, dix-huit, dix-neuf, vingt。中文的“十一、十二”是“十”加个位数，法语直到 16 都是独立的词，要一个个记住。注意词尾辅音：six 和 dix 单独说时读 /sis/ 和 /dis/，在辅音前读 /si/ 和 /di/（six livres），在元音前读 /siz/、/diz/（six‿amis）；huit 读 /ɥit/，但在辅音前读 /ɥi/（huit jours）；vingt 单独说时读 /vɛ̃/，在 vingt-deux 中读 /vɛ̃t/；neuf ans 读 /nœv‿ɑ̃/。",
+					"整十是 vingt, trente, quarante, cinquante, soixante。每个十位中，1 用 et 连接，其他用连字符连接：vingt et un, vingt-deux, trente et un, trente-cinq。从 70 开始，法语按二十计数：soixante-dix（70，六十加十）、soixante et onze（71）、soixante-douze（72），一直到 soixante-dix-neuf；quatre-vingts（80，带 s）、quatre-vingt-un（81，不带 s，也不加 et）、quatre-vingt-dix（90）、quatre-vingt-onze（91），一直到 quatre-vingt-dix-neuf。中文的“七十、八十、九十”完全规则，法语这里要多下功夫，尤其是听电话号码和价格的时候。比利时和瑞士说 septante（70）和 nonante（90），瑞士部分地区说 huitante（80）；在法国这些是地方说法，你应该说 soixante-dix。自 1990 年拼写改革以来，所有复合数词也可以全部用连字符书写（vingt-et-un）。",
+					"cent 是 100，只有在被乘且位于数末时才加 s：deux cents，但 deux cent trois。mille（1000）永远不加 s：deux mille, trois mille。法语没有“万”这个单位：一万是 dix mille，十万是 cent mille。un million 和 un milliard 是名词，在名词前要加 de：un million d'habitants。中文读年份时逐个数字读（二〇二五），法语则按普通数字读：deux mille vingt-cinq。un 在阴性名词前要变成 une：vingt et une personnes。",
+					"书写时，法语用逗号表示小数点，用空格分隔千位：2,5（deux virgule cinq）、10 000。中文一般写作 2.5 和 10,000，看价格和数据时要注意别弄错。电话号码两位两位地读，不像中文那样逐个数字读：06 12 34 56 78 读作 zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit。"
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mon grand-père a quatre-vingts ans.",
+						"translation": "我爷爷八十岁了。",
+						"focus": "quatre-vingts",
+						"distractors": [
+							"quatre-vingt",
+							"quatre-vingtes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "J'ai vingt et un ans.",
+						"translation": "我二十一岁。",
+						"focus": "vingt et un",
+						"distractors": [
+							"vingt-un",
+							"vingt et une"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
+						"translation": "一共七十欧元，谢谢。",
+						"focus": "soixante-dix",
+						"distractors": [
+							"sept-dix",
+							"soixante-et-dix"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Il y a trente et une personnes dans la salle.",
+						"translation": "大厅里有三十一个人。",
+						"focus": "trente et une",
+						"distractors": [
+							"trente et un",
+							"trente-une"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Elle habite au numéro soixante-quinze.",
+						"translation": "她住在七十五号。",
+						"focus": "soixante-quinze",
+						"distractors": [
+							"sept-cinq",
+							"soixante-et-quinze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "La maison a deux cents ans.",
+						"translation": "这座房子有两百年历史了。",
+						"focus": "deux cents",
+						"distractors": [
+							"deux cent",
+							"deux centes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Paris est à quatre cent cinquante kilomètres.",
+						"translation": "巴黎离这里四百五十公里。",
+						"focus": "cent",
+						"distractors": [
+							"cents",
+							"centes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Il y a trois mille habitants dans le village.",
+						"translation": "村子里住着三千人。",
+						"focus": "mille",
+						"distractors": [
+							"milles",
+							"millier"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vingt",
+					"trente",
+					"soixante",
+					"soixante-dix",
+					"quatre-vingts",
+					"cent",
+					"mille"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Il y a",
+			"lesson": {
+				"id": "a1-il-y-a",
+				"level": "a1",
+				"title": "Il y a：有（某处存在某物）",
+				"summary": "Il y a 表示某处“有”某人或某物，单复数都一样：il y a un problème, il y a deux problèmes。否定是 il n'y a pas de；疑问是 est-ce qu'il y a 或 y a-t-il。后接一段时间时，il y a 表示“……以前”：il y a deux ans。",
+				"pattern": [
+					"Il y a une banque. Il y a des banques.",
+					"Il n'y a pas de banque. Est-ce qu'il y a une banque ? Y a-t-il une banque ?",
+					"il y a deux ans（两年前）"
+				],
+				"body": [
+					"Il y a 是固定说法：il 是形式主语，y 表示“那里”，a 来自 avoir。它和中文表示存在的“有”很像：“花园里有一只猫”就是 Il y a un chat dans le jardin。不过中文的“有”也表示拥有，法语则分开：拥有用 avoir（j'ai un chat），存在用 il y a。il y a 不随单复数变化：Il y a trois chambres dans l'appartement。不要去找复数形式。快速口语中，il y a 常常缩成 /ja/（y a pas de problème）；书写时要写 il y a。",
+					"否定时，ne... pas 夹住 y a，un, une, des 或 du 变成 de：Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. 疑问句可以说 Il y a un parking?（口语）、Est-ce qu'il y a un parking?（中性）或 Y a-t-il un parking?（正式，加 -t-）。Qu'est-ce qu'il y a? 意思是“有什么？”，也可以是“怎么了？”。Combien de... est-ce qu'il y a? 问“有多少……”。",
+					"Il y a 用来把新的事物引入谈话。如果说的是已知的东西，就用 être，以该事物作主语：Il y a un chat dans le jardin，但 Le chat est dans le jardin。这和中文“花园里有一只猫”与“猫在花园里”的区别一样。il y a 也不同于 voilà，voilà 指的是眼前看得见的东西：Voilà le bus!（公交车来了！）",
+					"后接一段时间时，il y a 表示“……以前”：il y a dix minutes（十分钟前）、il y a deux ans（两年前）。它通常和过去时连用：Le film a commencé il y a dix minutes。注意语序：中文把“十分钟前”放在动词前，法语则通常放在句末。不要把它和 depuis（自从、已经……）混淆，depuis 在 A2 阶段学。"
+				],
+				"examples": [
+					{
+						"id": "a1-il-y-a-1",
+						"text": "Il y a une boulangerie au coin de la rue.",
+						"translation": "街角有一家面包店。",
+						"focus": "y",
+						"distractors": [
+							"là",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-2",
+						"text": "Il y a trois chambres dans l'appartement.",
+						"translation": "这套公寓有三间卧室。",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Il y sont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-3",
+						"text": "Il n'y a pas de bus le dimanche.",
+						"translation": "星期天没有公交车。",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-4",
+						"text": "Est-ce qu'il y a une pharmacie près d'ici ?",
+						"translation": "这附近有药店吗？",
+						"focus": "il y a",
+						"distractors": [
+							"il y est",
+							"il y ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-5",
+						"text": "Y a-t-il un restaurant dans l'hôtel ?",
+						"translation": "酒店里有餐厅吗？",
+						"focus": "Y a-t-il",
+						"distractors": [
+							"Y a-il",
+							"Il y a-t"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-6",
+						"text": "Le chat est dans le jardin.",
+						"translation": "猫在花园里。",
+						"focus": "est",
+						"distractors": [
+							"il y a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-7",
+						"text": "Le film a commencé il y a dix minutes.",
+						"translation": "电影十分钟前就开始了。",
+						"focus": "il y a",
+						"distractors": [
+							"pendant",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-8",
+						"text": "Il y a beaucoup de monde aujourd'hui.",
+						"translation": "今天人很多。",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Y est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"il y a",
+					"y"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Aller：去某地，以及 aller + 不定式表示最近将来时",
+			"lesson": {
+				"id": "a1-aller-futur-proche",
+				"level": "a1",
+				"title": "Aller：去某地，以及 aller + 不定式表示最近将来时",
+				"summary": "Aller（去）是不规则动词：je vais, tu vas, il va, nous allons, vous allez, ils vont。去某个地方用 à（je vais à Paris, au cinéma），去某人那里用 chez。aller + 不定式是日常表达将来的方式：je vais travailler（我要去工作了）。Ça va? 也用这个动词。",
+				"pattern": [
+					"je vais, tu vas, il / elle / on va, nous allons, vous allez, ils / elles vont",
+					"Je vais à Rome / au marché / à la plage / chez Paul.",
+					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
+				],
+				"body": [
+					"aller 是唯一真正不规则的 -er 动词，而且非常常用：je vais, tu vas, il va, nous allons, vous allez, ils vont。nous allons 和 vous allez 要连诵：/nuz‿alɔ̃/, /vuz‿ale/。ils vont 绝不能说成 ils allent。它也是问候用的动词：Comment allez-vous? Ça va? Ça va bien, merci。",
+					"aller 需要一个目的地：法语不单说 je vais。中文说“去巴黎”“去学校”，动词后面直接接地点；法语却一定要用介词。接地点时用 à（je vais à Paris, à la plage, à l'école），à + le 要变成 au（au cinéma, au marché）；去某人家里、店里或诊所时用 chez（je vais chez Julie, chez le médecin）。阴性国名前用 en：je vais en France（见缩合冠词和地点介词两课）。地点刚提过时，用 y 代替它：On y va?（我们走吧？）Allons-y! 交通方式：à pied, à vélo, en voiture, en train。",
+					"aller 的现在时 + 不定式构成最近将来时，这是谈论即将发生的事的日常说法，相当于中文的“要、快要、打算”：Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! 在口语中，它比简单将来时 futur simple 用得多得多。否定时，ne... pas 夹住 aller，而不是不定式：Je ne vais pas sortir。Je vais aller（我要去）是完全正确的法语。",
+					"aller 后面的不定式以 -er, -ir, -oir 或 -re 结尾（pleuvoir, faire）；不要写成变位形式：要写 je vais regarder，不写 je vais regarde。中文“要看”中的“看”没有变化，法语的第二个动词则必须用不定式。"
+				],
+				"examples": [
+					{
+						"id": "a1-aller-futur-proche-1",
+						"text": "Je vais à la piscine le samedi.",
+						"translation": "我每周六去游泳池。",
+						"focus": "vais",
+						"distractors": [
+							"vas",
+							"va",
+							"allons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-2",
+						"text": "Nous allons au cinéma ce soir.",
+						"translation": "我们今晚去看电影。",
+						"focus": "allons",
+						"distractors": [
+							"allez",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-3",
+						"text": "Mes parents vont en Espagne cet été.",
+						"translation": "我父母今年夏天去西班牙。",
+						"focus": "vont",
+						"distractors": [
+							"vas",
+							"allent"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-4",
+						"text": "Tu vas chez Julie ?",
+						"translation": "你去 Julie 家吗？",
+						"focus": "chez",
+						"distractors": [
+							"à",
+							"au"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-5",
+						"text": "Ce soir, je vais regarder un film.",
+						"translation": "今晚我要看一部电影。",
+						"focus": "regarder",
+						"distractors": [
+							"regarde",
+							"regardé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-6",
+						"text": "Attention, tu vas tomber !",
+						"translation": "小心，你要摔倒了！",
+						"focus": "vas",
+						"distractors": [
+							"va",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-7",
+						"text": "Il ne va pas pleuvoir demain.",
+						"translation": "明天不会下雨。",
+						"focus": "va",
+						"distractors": [
+							"vais",
+							"est"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-8",
+						"text": "— Comment allez-vous ? — Très bien, merci.",
+						"translation": "——您好吗？——很好，谢谢。",
+						"focus": "allez-vous",
+						"distractors": [
+							"allons-vous",
+							"vas-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"chez"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Faire：做、天气、活动（faire du sport, il fait beau）",
+			"lesson": {
+				"id": "a1-faire",
+				"level": "a1",
+				"title": "Faire：做、制作、天气和活动（faire du sport, il fait beau）",
+				"summary": "Faire（做，制作）是不规则动词：je fais, tu fais, il fait, nous faisons, vous faites, ils font。它出现在许多日常说法中：faire les courses, faire la cuisine, faire du sport, faire du vélo。天气用 il fait：il fait beau, il fait froid。",
+				"pattern": [
+					"je fais, tu fais, il / elle / on fait, nous faisons, vous faites, ils / elles font",
+					"faire du sport, du vélo, de la natation, du piano; faire les courses, la cuisine",
+					"Il fait beau / chaud / froid / vingt degrés. Quel temps fait-il ?"
+				],
+				"body": [
+					"faire 是不规则动词：je fais, tu fais, il fait, nous faisons, vous faites, ils font。前三个读音相同，都是 /fɛ/。nous faisons 中的 ai 读作哑音 e，即 /fəzɔ̃/。vous faites 和 vous êtes、vous dites 一样，不以 -ez 结尾：vous faisez 是常见的错误。faire 既表示“做”，也表示“制作”，这一点和中文的“做”很像：Je fais mes devoirs（我在做作业）。Elle fait un gâteau（她在做蛋糕）。Qu'est-ce que tu fais? 问的是你现在在做什么，Qu'est-ce que tu fais dans la vie? 问的是你做什么工作。",
+					"体育和活动用 faire + du, de la, de l' 或 des：faire du sport, du foot, du vélo, de la natation, de la danse, du piano。表示球类和乐器时，法语也说 jouer au foot, jouer du piano。否定时冠词变成 de：Je ne fais pas de sport。中文要用各不相同的动词（踢足球、骑自行车、游泳、弹钢琴），法语大多一个 faire 就够了。",
+					"许多家务和日常事务用 faire + 名词：faire les courses（买东西）、faire la cuisine（做饭）、faire le ménage（打扫卫生）、faire la vaisselle（洗碗）、faire une promenade（散步）、faire la queue（排队）、faire attention（小心）。faire 也用来算账：Ça fait dix euros（一共十欧元）。",
+					"天气用 il fait + 形容词：il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux，还有 il fait vingt degrés。Quel temps fait-il? 问天气怎么样。中文直接说“今天很冷”，不用动词，法语却必须用 il fait；c'est froid 或 il est froid 说的是某样东西冷，比如咖啡。下雨和下雪有专门的动词：il pleut, il neige；刮风和出太阳用 il y a：il y a du vent, il y a du soleil。"
+				],
+				"examples": [
+					{
+						"id": "a1-faire-1",
+						"text": "Qu'est-ce que tu fais dans la vie ?",
+						"translation": "你是做什么工作的？",
+						"focus": "fais",
+						"distractors": [
+							"fait",
+							"faites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-2",
+						"text": "Nous faisons les courses le samedi.",
+						"translation": "我们每周六去买东西。",
+						"focus": "faisons",
+						"distractors": [
+							"faites",
+							"fesons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-3",
+						"text": "Vous faites du sport ?",
+						"translation": "您做运动吗？",
+						"focus": "faites",
+						"distractors": [
+							"faisez",
+							"faisons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-4",
+						"text": "Aujourd'hui, il fait très beau.",
+						"translation": "今天天气很好。",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"font"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-5",
+						"text": "Mes enfants font du judo.",
+						"translation": "我的孩子们练柔道。",
+						"focus": "font",
+						"distractors": [
+							"faisent",
+							"fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-6",
+						"text": "Je fais de la natation le mardi.",
+						"translation": "我每周二去游泳。",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-7",
+						"text": "Il fait vingt-cinq degrés à Nice.",
+						"translation": "尼斯现在二十五度。",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"fais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-8",
+						"text": "Elle fait un gâteau pour ton anniversaire.",
+						"translation": "她在为你的生日做蛋糕。",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"faite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"sport",
+					"cuisine",
+					"temps",
+					"beau"
+				]
+			}
+		}
+	]
+}

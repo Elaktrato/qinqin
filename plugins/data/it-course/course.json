@@ -2115,8 +2115,10 @@
       "es": "it-grammar-es",
       "fr": "it-grammar-fr",
       "hr": "it-grammar-hr",
+      "ja": "it-grammar-ja",
       "pt": "it-grammar-pt",
-      "ru": "it-grammar-ru"
+      "ru": "it-grammar-ru",
+      "zh": "it-grammar-zh"
     }
   },
   "skip": [

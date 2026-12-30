@@ -1,0 +1,2139 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "義務と必要：ter de、precisar de、dever",
+			"lesson": {
+				"id": "a2-obligation",
+				"level": "a2",
+				"title": "義務と必要：ter de、precisar de、dever",
+				"summary": "しなければならないことは ter de + 不定詞で表します。precisar de（名詞の前でも不定詞の前でも de が必要）は必要なもの・ことを、dever はすべきこと（助言）やおそらくそうであること（推量）を、é preciso は一般に何かが必要であることを表します。",
+				"pattern": [
+					"tenho de, tens de, tem de, temos de, têm de + 不定詞",
+					"precisar de + 名詞または不定詞：preciso de ajuda, preciso de sair",
+					"dever + 不定詞（〜すべき、〜のはず）；é preciso + 不定詞（〜する必要がある）"
+				],
+				"body": [
+					"ter de + 不定詞は「〜しなければならない」を表すいちばん日常的な言い方です。tenho de sair（出かけなければなりません）、tens de ver isto（これは見なきゃだめだよ）、temos de pagar（私たちは払わなければなりません）、eles têm de esperar（彼らは待たなければなりません）。têm（彼らが持つ。vocês têm「あなたたちが持つ」も同じ形）は曲アクセント記号を付けて書き、tem（彼・彼女・você が持つ）とは発音も違います。têm は /ˈtɐ̃j̃ɐ̃j̃/ で鼻音の響きが2回続き、tem は /ˈtɐ̃j̃/ です。ポルトガルでは ter de が標準の形で、特に書き言葉ではこちらを使います。話し言葉では ter que もよく聞かれ、それ自体は問題ありませんが、書くときは ter de にしてください。é preciso + 不定詞は、誰がするのかを言わずに、一般に何かが必要だと述べる言い方です。é preciso comprar pão（直訳は「パンを買うことが必要だ」。日本語なら「パンを買わなきゃ」くらいの感じです）。é preciso には de が付かないことに注意してください。é preciso comprar pão が正しく、é preciso de comprar pão とは言いません。de を取るのは動詞 precisar だけです。",
+					"precisar de は「〜を必要とする」という意味で、名詞の前でも不定詞の前でも de が必要です。preciso de ajuda（助けが必要です）、preciso de falar contigo（君と話さなきゃいけないんだ）。de が落ちるのは que + 節（主語と動詞のある文）の前だけで（preciso que me ajudes）、これは後の課で学びます。de は定冠詞と縮約します。preciso do carro、precisas da chave。um、uma の前ではふつう分けて書きます。o Rui precisa de um carro novo（話し言葉では dum、duma もよく聞きます）。de を落とさないように注意してください。ポルトガルでは preciso ajuda は誤りです。不定詞の前では de のない preciso falar も見聞きしますが、これは主にブラジルのポルトガル語で、ポルトガルでは preciso de falar と言い、そう書きます。",
+					"dever + 不定詞は ter de よりやわらかく、「〜したほうがいい、〜すべきだ」という助言になります。deves descansar（休んだほうがいいよ）。ポルトガルでは、親しい相手への助言として devias（dever の過去形の一つである不完全過去で、ここでは「〜したらいいのに」の意味）もとてもよく聞きます。devias descansar（休んだらいいのに）。掲示や規則では、dever ははっきりした義務も表します。os passageiros devem validar o bilhete（乗客は切符を刻印しなければなりません）。dever はまた「きっと〜だろう、〜に違いない」という推量も表します。a Ana deve estar em casa（アナはきっと家にいます）。dever は規則的な -er 動詞です：devo, deves, deve, devemos, devem。母音に注意してください。devo は狭い e で /ˈdevu/ ですが、deves、deve、devem は広い e です：/ˈdɛvɨʃ/、/ˈdɛvɨ/、/ˈdɛvɐ̃j̃/。",
+					"否定形に注意しましょう。「〜しなくてもいい」と「〜してはいけない」は意味がまったく違います。日本語でもこの二つははっきり区別するので、その感覚をそのまま使えます。não é preciso、não precisas de、não tens de はどれも「〜する必要はない」です。não é preciso trazer nada（何も持ってこなくていいですよ。持ってきたければ持ってきてもかまいません）。「〜してはいけない」（許されていない）は não podes で表します。não podes fumar aqui（ここでたばこを吸っちゃだめだよ）。「〜しないほうがいい」（よくない考えだ）は não deves です。tu não deves beber café à noite（夜はコーヒーを飲まないほうがいいよ）。掲示や規則では、devem が「〜しなければならない」を表すのと同じように、não deve、não devem が「〜してはならない」を表すこともあります。os passageiros não devem atravessar a linha（乗客は線路を横断してはなりません）。não tens de を「〜してはいけない」や「〜しないほうがいい」の意味で使ってはいけません。これは「〜しなくてもいい」という意味にしかなりません。"
+				],
+				"examples": [
+					{
+						"id": "a2-obligation-1",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "今日は遅くまで働かなければなりません。",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho em",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-2",
+						"text": "Vocês têm de pagar na receção.",
+						"reading": "/vɔˈseʃ ˈtɐ̃j̃ɐ̃j̃ dɨ pɐˈɡaɾ nɐ ʁɨsɛˈsɐ̃w̃/",
+						"translation": "あなたたちは受付で支払わなければなりません。",
+						"focus": "têm de",
+						"distractors": [
+							"tem de",
+							"têm a",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-3",
+						"text": "Preciso de falar contigo.",
+						"translation": "君と話さなきゃいけないんだ。",
+						"focus": "Preciso de",
+						"distractors": [
+							"Preciso que",
+							"Preciso a",
+							"Preciso em"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-4",
+						"text": "O Rui precisa de um carro novo.",
+						"translation": "ルイには新しい車が必要です。",
+						"focus": "precisa de",
+						"distractors": [
+							"precisa",
+							"precisa a",
+							"tem de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-5",
+						"text": "A Ana não atende, deve estar no comboio.",
+						"translation": "アナは電話に出ません。きっと電車の中です。",
+						"focus": "deve",
+						"distractors": [
+							"deves",
+							"dever",
+							"devem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-6",
+						"text": "Não é preciso trazer nada.",
+						"translation": "何も持ってくる必要はありません。",
+						"focus": "é preciso",
+						"distractors": [
+							"é precisa",
+							"é precisar",
+							"é preciso de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-7",
+						"text": "Tu não deves beber café à noite.",
+						"translation": "夜はコーヒーを飲まないほうがいいよ。",
+						"focus": "deves",
+						"distractors": [
+							"deve",
+							"tens",
+							"devem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter",
+					"precisar",
+					"dever"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "比較：mais ... do que、tão ... como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "比較：mais ... do que、tão ... como",
+				"summary": "二つのものを比べるときは、mais または menos + 形容詞 + do que（〜より…だ／〜ほど…ではない）を、同じ程度なら tão + 形容詞 + como（〜と同じくらい…）を使います。bom、mau、grande には melhor、pior、maior という特別な形があります。",
+				"pattern": [
+					"mais / menos + 形容詞 + do que：mais rápido do que o autocarro",
+					"tão + 形容詞 + como；tanto / tanta / tantos / tantas + 名詞 + como",
+					"melhor（よりよい）、pior（より悪い）、maior（より大きい）、mais pequeno（より小さい）"
+				],
+				"body": [
+					"あるものが別のものより程度が上か下かを言うには、形容詞の前に mais（より多く）または menos（より少なく）を置き、後ろに do que（〜より）を置きます。o comboio é mais rápido do que o autocarro（電車はバスより速い）、este hotel é menos caro do que aquele（このホテルはあのホテルほど高くない）。que だけでも正しく、mais rápido que o autocarro とも言えます。日本語では「バスより速い」のように比べる相手が先に来ますが、ポルトガル語では mais + 形容詞のあとに do que + 比べる相手が続きます。比較のための特別な語尾はなく、mais という語がその役目をすべて担います。形容詞はいつもどおり、説明する名詞の性・数に一致します。a casa é mais cara、os sapatos são mais caros。do que のあとでは mim、ti ではなく eu、tu を使います。ele trabalha menos do que eu（彼は私ほど働かない）。数の前では do que ではなく de を使います。custa mais de cem euros（100ユーロより高い）、menos de dez pessoas（10人より少ない人数）。",
+					"二つが同じ程度であることは tão + 形容詞 + como（〜と同じくらい…）で表します。a Inês é tão alta como o irmão（イネスは兄（弟）と同じくらい背が高い）。como のあとでも、do que のあとと同じく eu、tu を使います。ela é tão alta como tu が正しく、como ti とは言いません。tão ... quanto という形も見聞きしますが、これはブラジルのポルトガル語でふつうの形で、ポルトガルでは改まった感じや書き言葉らしい感じがするので、tão ... como を使いましょう。名詞の場合は tanto を使い、名詞の性・数に一致させます。tanto trabalho、tanta gente、tantos livros、tantas pessoas。gente（人々）はポルトガル語では女性単数なので、tanta gente、muita gente と言い、tantas gente とは言いません。動詞のあとでは tanto como だけを使います。durmo tanto como tu（私は君と同じくらい眠る）。",
+					"いくつかの形容詞には特別な比較級があります。bom は melhor（よりよい）、mau は pior（より悪い）、grande は maior（より大きい）になります。mais bom、mais grande は誤りなので、este bolo é melhor do que o outro と言い、mais bom とは言いません。これらの形は男性・女性で同じですが、複数では -es が付きます。estes bolos são melhores、as casas são maiores。pequeno は事情が違います。ポルトガルでは mais pequeno（より小さい）がふつうの日常的な形で、a minha casa é mais pequena do que a tua のように言い、menor は改まった感じや書き言葉らしい感じがします。ブラジルでは menor がふつうなので、ブラジルの文章ではよく目にします。melhor、pior、maior、menor はすでに「より〜」の意味を含んでいるので、前に mais を付けてはいけません。mais melhor、mais maior、mais menor は誤りです。「ずっとよい」は muito melhor と言います。副詞の bem と mal も melhor と pior になります。hoje sinto-me melhor（今日は前より気分がいい）。"
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "O comboio é mais rápido do que o autocarro.",
+						"translation": "電車はバスより速いです。",
+						"focus": "do que",
+						"distractors": [
+							"como",
+							"de",
+							"que do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "A Inês é tão alta como o irmão.",
+						"translation": "イネスは兄（弟）と同じくらい背が高いです。",
+						"focus": "tão",
+						"distractors": [
+							"tanto",
+							"tanta",
+							"mais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "Hoje há tanta gente como ontem.",
+						"translation": "今日は昨日と同じくらい人が多いです。",
+						"focus": "tanta",
+						"distractors": [
+							"tão",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "O Tiago trabalha menos do que eu.",
+						"translation": "チアゴは私ほど働きません。",
+						"focus": "eu",
+						"distractors": [
+							"mim",
+							"me",
+							"a mim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Lisboa é maior do que Coimbra.",
+						"translation": "リスボンはコインブラより大きいです。",
+						"focus": "maior",
+						"distractors": [
+							"mais grande",
+							"mais maior",
+							"grande"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Este bolo é melhor do que o outro.",
+						"translation": "このケーキはもう一つのケーキよりおいしいです。",
+						"focus": "melhor",
+						"distractors": [
+							"mais bom",
+							"mais melhor",
+							"bom"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "A minha casa é mais pequena do que a tua.",
+						"translation": "私の家は君の家より小さいよ。",
+						"focus": "mais pequena",
+						"distractors": [
+							"mais pequeno",
+							"mais pequenas",
+							"mais menor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mais",
+					"menos",
+					"tão",
+					"tanto",
+					"melhor",
+					"pior",
+					"maior"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "最上級と -íssimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "最上級と -íssimo：o mais bonito、lindíssimo",
+				"summary": "グループの中で「いちばん〜」「いちばん〜でない」と言うには、o、a、os、as（+ 名詞）+ mais（または menos）+ 形容詞 + de を使います：a cidade mais bonita de Portugal。「とても〜」は muito + 形容詞で、さらに強くは語尾 -íssimo で表します：caríssimo、lindíssimo。",
+				"pattern": [
+					"o / a / os / as + 名詞 + mais + 形容詞 + de：a vila mais bonita de Portugal",
+					"o melhor、o pior、o maior：o melhor café da rua",
+					"muito caro、caríssimo；muito bom、ótimo；muito mau、péssimo"
+				],
+				"body": [
+					"あるものがグループの中で「いちばん〜」（または「いちばん〜でない」）だと言うには、定冠詞と名詞のあとに mais または menos と形容詞を置きます。a cidade mais bonita（いちばん美しい町）、o hotel menos caro（いちばん安いホテル。直訳は「いちばん高くないホテル」）。最上級のための特別な語尾はなく、比較級と同じ mais に定冠詞を組み合わせるだけです。比べるグループは de のあとに置き、de は定冠詞と縮約します。o mais alto da turma（クラスでいちばん背が高い人）、o rio mais longo de Portugal（ポルトガルでいちばん長い川）。名詞は省略できます。o Rui é o mais alto。前の課の特別な形も定冠詞と一緒に使います。o melhor（いちばんよい）、o pior（いちばん悪い）、o maior（いちばん大きい）。これらはふつう名詞の前に置きます。o melhor café da rua（この通りでいちばんのカフェ）。",
+					"「とても〜」と言うには muito + 形容詞を使えます。muito caro、muito bonita。もっと強めたいときは、形容詞の最後の母音を取って -íssimo を付けます。caro は caríssimo、lindo は lindíssimo になり、muito さえ muitíssimo になります。-r や -al で終わる形容詞は、ふつうそのまま -íssimo を付けます。normal は normalíssimo、popular は popularíssimo。強勢は必ず新しい語尾に移るので、アクセント記号の付いた形容詞は記号がなくなります。rápido は rapidíssimo、simpático は simpaticíssimo。語尾はふつうの形容詞と同じように一致します。caríssima、lindíssimos。-íssimo の形はすでに「とても」の意味を含むので、前に muito や mais を付けてはいけません。muito lindíssimo、mais caríssimo は誤りです。決まった形で変わる語尾もあります。-vel は -bilíssimo（agradável → agradabilíssimo、confortável → confortabilíssimo）、-z は -císsimo（feliz → felicíssimo）になります。-co で終わる形容詞は、/k/ の音を保つために c を qu に変えます。rico → riquíssimo、pouco → pouquíssimo、fresco → fresquíssimo。ただし、simpático や prático のようにアクセント記号の付いた -ico の形容詞（強勢が語末から3番目の音節にある語）は c のままで、その c は /s/ と発音されます。simpaticíssimo、praticíssimo。今は見て分かれば十分な形もあります。fácil は facílimo、difícil は dificílimo になります。日常の話し言葉では facilíssimo、dificilíssimo も聞きます。ótimo（すばらしい、最高の）と péssimo（ひどい、最悪の）はすでに最上級なので、これらの前にも muito を付けてはいけません。o jantar estava ótimo が正しく、muito ótimo とは言いません。1990年の正書法協定以降、ポルトガルでは古いつづり óptimo の p を落として ótimo と書きます。",
+					"最上級はたいてい mais で作るので、学習者は o mais bom と言ってしまいがちです。o melhor（いちばんよい）がこれに完全に取って代わります。é o melhor restaurante da cidade（町でいちばんのレストランです）が正しく、o mais bom とは言いません。同じように、o mais grande ではなく o maior、o mais mau ではなく o pior と言います。ただし o mais pequeno（いちばん小さい）はポルトガルではふつうの形です。最上級のあとの小さな語にも注意しましょう。日本語では「クラスで」「町で」と「で」を使うので em を使いたくなりますが、ポルトガル語ではふつう de を使います：da turma、da cidade、de Portugal。"
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Sintra é a vila mais bonita de Portugal.",
+						"translation": "シントラはポルトガルでいちばん美しい町です。",
+						"focus": "mais bonita",
+						"distractors": [
+							"mais bonito",
+							"muito bonita",
+							"bonitíssima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "O Rui é o mais alto da turma.",
+						"translation": "ルイはクラスでいちばん背が高いです。",
+						"focus": "da turma",
+						"distractors": [
+							"do turma",
+							"das turma",
+							"de a turma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este casaco é caríssimo!",
+						"translation": "このコート、ものすごく高い！",
+						"focus": "caríssimo",
+						"distractors": [
+							"caríssima",
+							"caríssimos",
+							"mais caríssimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "As praias do Algarve são lindíssimas.",
+						"translation": "アルガルヴェのビーチはこの上なく美しいです。",
+						"focus": "lindíssimas",
+						"distractors": [
+							"lindíssimos",
+							"lindíssima",
+							"muito lindíssimas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "O jantar estava ótimo.",
+						"translation": "夕食は最高でした。",
+						"focus": "ótimo",
+						"distractors": [
+							"ótima",
+							"ótimos",
+							"muito ótimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "É o melhor restaurante da cidade.",
+						"translation": "町でいちばんのレストランです。",
+						"focus": "melhor",
+						"distractors": [
+							"mais bom",
+							"mais melhor",
+							"muito bom"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "por か para か",
+			"lesson": {
+				"id": "a2-por-para",
+				"level": "a2",
+				"title": "por か para か：目的・経路・原因・交換",
+				"summary": "para は目標を指します：行き先、目的、誰のためか、期限。por は経路や原因（場所を通って、〜のせいで、〜と引き換えに、〜につき、〜時ごろ）を表し、定冠詞と縮約します：pelo、pela、pelos、pelas。",
+				"pattern": [
+					"para + 行き先・目的・相手・期限：vou para casa, para aprender, para ti, para amanhã",
+					"por + 経路・原因・値段・単位・時刻：pelo parque, por causa de, por dez euros, por semana, pelas cinco",
+					"por + o, a, os, as：pelo, pela, pelos, pelas"
+				],
+				"body": [
+					"para は前方の目標を指します。まず行き先です。vou para casa（家に帰ります）、o comboio para Faro（ファーロ行きの電車）。ir と一緒に使う前置詞 a は、ふつう戻ってくる短い訪問を表します。vou ao ginásio、vou a Faro amanhã。para は行き先そのものに焦点を当て、長めの滞在を感じさせることがよくあります。vou para Lisboa（しばらく過ごす、あるいは住むためにリスボンへ行く）。家に帰るのはふつう vou para casa で、vou a casa はちょっと家に寄るという意味です。日常の話し言葉では、毎日の通勤・通学のようなふだんの移動にも para がよく使われます。vou para o trabalho、vou para a escola。目的にも para を使い、よく不定詞が続きます。estudo português para trabalhar em Lisboa（リスボンで働くためにポルトガル語を勉強しています）、preciso de óculos para ler（読むのにめがねが必要です）。何かを向ける相手にも使います。este presente é para ti（このプレゼントは君にだよ）。期限にも使います。o relatório é para sexta-feira（報告書は金曜日が締め切りです）。para mim、para ti で意見も表します。para mim, o Porto é mais bonito do que Lisboa（私にとっては、ポルトのほうがリスボンより美しい）。para と por のあとでは eu、tu ではなく mim、ti を使います：para mim、para ti、por ti。（do que と como のあとでは逆です：mais alto do que eu、tão alto como tu。）例外が一つあります。その代名詞が次の動詞の動作をする人である場合は eu を使います。este livro é para eu ler（この本は私が読むためのものです）、explica outra vez para eu perceber（私が分かるようにもう一度説明して）が正しく、para mim ler とは言いません。tu の場合は動詞に語尾が付いて para tu leres となりますが、この形（人称不定詞）は後で学びます。",
+					"por は経路・理由・交換を表します。場所を通り抜けたり、場所の中を動き回ったりする場合：o gato entrou pela janela（猫が窓から入ってきた）、passeamos pelo parque（私たちは公園を散歩します）。原因：por causa da chuva（雨のせいで）、por isso（だから）。交換や値段：comprei o bilhete por dez euros（切符を10ユーロで買いました）。「〜につき」：duas vezes por semana（週に2回）、cem quilómetros por hora（時速100キロ）。これを para a semana、para o ano と混同しないでください。ポルトガルではこれらは「来週」「来年」の意味です。vou ao Porto para a semana（来週ポルトに行きます）。時刻と一緒に使うと「〜ごろ」の意味になります。chegamos pelas cinco（5時ごろ着きます）。日常の話し言葉では por volta das cinco のほうがさらによく聞かれます。「〜を代表して、〜に代わって」の意味もあります。falo por todos（みんなを代表して話します）。por はいつも定冠詞と縮約します：pelo、pela、pelos、pelas。",
+					"日本語の「〜のために」は目的（働くために）にも原因（雨のために）にも使えますが、ポルトガル語では目的は para、原因は por と分かれます。「ために」という訳語に頼らず、毎回意味を考えてください。お礼を言うときは、いつも obrigado（男性が言う場合）または obrigada（女性が言う場合）+ por です。何かと引き換えに感謝するからです。obrigada pela ajuda が正しく、para a ajuda とは言いません。comprei um livro para ti（君のために本を買った。君がもらう本）と paguei dez euros pelo livro（その本に10ユーロ払った。本と引き換えに）を比べてください。「〜するために」「〜向けの」「〜行きの」「〜までに」と言いかえられるなら para、「〜を通って」「〜のせいで」「〜と引き換えに」「〜につき」「（時刻の）〜ごろ」「〜を代表して」と言いかえられるなら por です。期間（「2週間」など）はふつう por でも para でもありません。estive lá duas semanas または estive lá durante duas semanas（そこに2週間いました）と言います。日本語の「2週間いました」に助詞が要らないのと同じく、期間をそのまま置けばよいのです。今も続いているなら há を使います。estou cá há duas semanas（ここに来て2週間になります）。これからの予定の滞在には、ポルトガルでも por がふつうに使われます。vou a Londres por uma semana（1週間ロンドンへ行きます）。終わった滞在に estive lá por duas semanas と言うのはブラジルのポルトガル語に多い言い方で、ポルトガルでは estive lá duas semanas と言います。次の三つを区別しましょう：duas vezes por semana（週に2回）、vou ao Porto para a semana（来週ポルトに行きます）、vou a Londres por uma semana（1週間ロンドンへ行きます）。"
+				],
+				"examples": [
+					{
+						"id": "a2-por-para-1",
+						"text": "Vou para casa às seis.",
+						"translation": "6時に家に帰ります。",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pelo",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-2",
+						"text": "Preciso de óculos para ler.",
+						"translation": "読むのにめがねが必要です。",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pelo",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-3",
+						"text": "Este presente é para ti.",
+						"translation": "このプレゼントは君にだよ。",
+						"focus": "para ti",
+						"distractors": [
+							"para tu",
+							"para te",
+							"por tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-4",
+						"text": "O relatório é para sexta-feira.",
+						"translation": "報告書は金曜日が締め切りです。",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pela",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-5",
+						"text": "O gato entrou pela janela.",
+						"translation": "猫が窓から入ってきました。",
+						"focus": "pela",
+						"distractors": [
+							"pelo",
+							"para a",
+							"por a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-6",
+						"text": "Ficámos em casa por causa da chuva.",
+						"translation": "雨のせいで私たちは家にいました。",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"pela",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-7",
+						"text": "Vou ao ginásio duas vezes por semana.",
+						"translation": "週に2回ジムに行きます。",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"pela",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-8",
+						"text": "Obrigada pela ajuda.",
+						"translation": "手伝ってくれてありがとう。",
+						"focus": "pela",
+						"distractors": [
+							"para a",
+							"pelo",
+							"por a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"por",
+					"para"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "há、desde、durante、daqui a",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "há、desde、durante、daqui a：〜前、〜から、〜の間、〜後",
+				"summary": "期間の前の há は、過去形と使うと「〜前」、直説法現在と使うと「〜前からずっと」の意味です。desde は「〜から、〜以来」、durante は「〜の間」（区切られた期間）、daqui a は「今から〜後」、dentro de は「〜以内に」です。",
+				"pattern": [
+					"完全過去 + há + 期間 =「〜前」：Cheguei há dois dias.",
+					"現在形 + há + 期間 =「〜前からずっと」：Moro aqui há dois anos. = Há dois anos que moro aqui.",
+					"desde + 起点；durante + 期間；daqui a + 期間（今から〜後）；dentro de + 期間（〜以内）"
+				],
+				"body": [
+					"há は há um café aqui perto（この近くにカフェがあります）で知っている語ですが、期間の前に置くと過去を振り返る意味になります。完全過去（pretérito perfeito）と使うと「〜前」です。Cheguei há dois dias（2日前に着きました）。há は期間の前に置かれ、日本語の「前」とは語順が逆になることに注意してください。直説法現在（presente）と使うと、同じ句が「〜前からずっと」の意味になり、過去に始まって今も続いていることを表します。Moro em Lisboa há três anos（3年前からリスボンに住んでいます）。há を文頭に出して que を加えることもできます。Há três anos que moro em Lisboa。どちらも同じ意味です。日本語では「住んでいる」のように「〜ている」の形を使いますが、ポルトガル語ではふつうの現在形で表します。「〜の間ずっと…していない」もこの形で言います。Não vejo a Rita há muito tempo（もう長いことリタに会っていません）。尋ねるときは Há quanto tempo moras em Lisboa?（リスボンに住んでどのくらいになるの？）と言います。",
+					"desde は「〜から、〜以来」で、期間の長さではなく起点が必要です。desde janeiro、desde segunda-feira、desde as oito、desde 2020。状況が今も続いているなら、ここでも直説法現在を使います。Trabalho nesta loja desde março（3月からこの店で働いています）。durante は「〜の間」で、ひとまとまりとして見た期間にも使います。durante o jantar、durante a viagem、durante uma semana。過去形と一緒だと、もう終わった期間を表すことがよくあります。Morei em Faro durante dois anos（2年間ファーロに住んでいました。今は別の場所に住んでいる）。daqui a は今から先を見ます。daqui a uma hora（1時間後に）、daqui a dois dias。dentro de は「〜以内に」、遅くともその時までに、という意味です。dentro de trinta dias。話し言葉では daqui a と同じ意味でもよく使います。Volto dentro de uma hora（1時間後に戻ります）。",
+					"間違いが多いのは「〜前から（ずっと）」と「〜後」です。Moro no Porto há cinco anos は今も住んでいるという意味なので、há と直説法現在を使います。durante（終わった期間）は使えず、desde だけも使えません。desde には日付や時点が必要なので、desde cinco anos は誤りです。（desde há cinco anos という形も聞かれ、同じ意味ですが、このレベルでは há だけを使えば十分です。）完全過去も使えません。Morei no Porto há cinco anos は「5年前にポルトに住んでいた」という意味になります。また、tenho morado no Porto（複合完全過去）は「最近ずっとポルトに住んでいる」という意味で、期間の長さは表しません。「5年前から」には há と直説法現在を使ってください。未来については O comboio parte daqui a dez minutos と言います。今から「10分後」は daqui a で、過去を振り返る há ではありません。há /a/ と前置詞 a /ɐ/ は違う母音ですが、daqui のあとでは速い話し言葉で溶け合って聞き分けにくいので、つづりに気をつけましょう。daqui a dez minutos が正しく、daqui há とは書きません。em dez minutos はたいてい、何かにかかる時間を表します。Faço o jantar em vinte minutos（20分で夕食を作ります）。日本語の「20分で」と同じ使い方です。Chego aí em dez minutos（10分でそっちに着くよ）も聞きますが、「今から〜後」には daqui a がいつでも正しい言い方です。"
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "Cheguei a Lisboa há dois dias.",
+						"translation": "2日前にリスボンに着きました。",
+						"focus": "há",
+						"distractors": [
+							"desde",
+							"durante",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Há dois anos que a Ana estuda português.",
+						"translation": "アナは2年前からポルトガル語を勉強しています。",
+						"focus": "Há",
+						"distractors": [
+							"Desde",
+							"Durante",
+							"Daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Trabalho nesta loja desde o ano passado.",
+						"translation": "去年からこの店で働いています。",
+						"focus": "desde",
+						"distractors": [
+							"há",
+							"durante",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "A Rita dormiu durante a viagem.",
+						"translation": "リタは移動中ずっと眠っていました。",
+						"focus": "durante",
+						"distractors": [
+							"há",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "O comboio parte daqui a dez minutos.",
+						"translation": "電車は10分後に出発します。",
+						"focus": "daqui a",
+						"distractors": [
+							"há",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "O senhor tem de pagar a fatura dentro de trinta dias.",
+						"translation": "30日以内に請求書をお支払いいただかなければなりません。",
+						"focus": "dentro de",
+						"distractors": [
+							"desde",
+							"há"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Moro no Porto há cinco anos.",
+						"translation": "5年前からポルトに住んでいます。",
+						"focus": "há",
+						"distractors": [
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver",
+					"desde",
+					"durante",
+					"daqui a",
+					"dentro de"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "acabar de、começar a、voltar a、deixar de",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "acabar de、começar a、voltar a、deixar de：動詞 + 不定詞",
+				"summary": "いくつかの動詞は不定詞と組み合わさって、動作が時間的にどの段階にあるかを表します：acabar de（〜したところだ）、começar a（〜し始める）、continuar a（〜し続ける）、voltar a（また〜する）、deixar de（〜するのをやめる）、costumar（いつも〜する）、estar para（今にも〜しそうだ）。",
+				"pattern": [
+					"acabar de + 不定詞 =「〜したところだ」：Acabei de chegar.",
+					"começar a, continuar a, voltar a（また）, deixar de（やめる）+ 不定詞",
+					"costumar + 不定詞（いつも〜する）；estar para + 不定詞（今にも〜しそう）"
+				],
+				"body": [
+					"ポルトガル語では、二つ目の動詞を不定詞で加えて、動作が時間的にどういう状態にあるか、つまり終わったばかりか、始まるところか、続いているか、繰り返されるか、止まったかをよく表します。日本語の「〜し始める」「〜し続ける」「〜したところだ」に近い働きです。人称と時制で変化するのは一つ目の動詞で、二つ目は不定詞のままです。間に入る小さな語（a、de、para。costumar には何も入りません）は一つ目の動詞に属するので、セットで覚えましょう。acabar de は「〜したところだ」です。Acabei de chegar（今着いたところです）、O Pedro acabou de sair（ペドロはたった今出かけたところです）。「〜し終える」の意味にもなります。Já acabaste de comer?（もう食べ終わった？）、Ainda não acabei de ler o livro（まだその本を読み終わっていません）。どちらの意味かは文脈で決まります。Acabei de jantar は「夕食を食べたところだ」とも「夕食を食べ終えた」とも取れます。名詞と使うと、acabar は de なしで「〜を終える」です。Acabei o trabalho（仕事を終えました）。",
+					"começar a は「〜し始める」です。A Inês começou a trabalhar aqui em maio。continuar a は「〜し続ける、今も〜している」です。Continuo a viver em Coimbra（私は今もコインブラに住んでいます）。ブラジルでは現在分詞を使って continuo vivendo と言いますが、ポルトガルでは estar a と同じく a + 不定詞を使って continuo a viver と言います。voltar a は動詞と一緒に「また〜する」と言うとてもよく使われる言い方です。Voltei a ligar à Rita（またリタに電話しました）。outra vez や de novo を使うこともできます。Liguei outra vez à Rita。deixar de は「〜するのをやめる」です。Deixei de fumar（たばこをやめました）。costumar は「いつも〜する、〜するのが習慣だ」で、小さな語を挟まずに直接不定詞が続きます。Costumo almoçar em casa。estar para は「今にも〜しそうだ、〜するところだ」です。Está para chover（今にも雨が降りそうです）。過去形でとてもよく使われます。Estava para te ligar（ちょうど君に電話しようとしていたところだよ）。（para のあとでは、代名詞はふつう不定詞の前に置きます：para te ligar。estava para ligar-te も正しい形です。）今にも起こりそうなことには estar quase a や estar prestes a も使います。O autocarro está quase a partir（バスはもうすぐ出発します）。",
+					"よくある間違いは小さな語に関するものです。deixar は「やめる」の意味ではいつも de を取り、a は取りません。Deixei de fumar há dois anos（2年前にたばこをやめました）。de がないと deixar は「〜させる」や「残す、置いていく」の意味になるので、de はとても大切です。特に今まさに起きていることには parar de もよく聞きます。Parou de chover（雨がやみました）。costumar は逆に何も取りません。Costumo almoçar em casa と言い、costumo de almoçar や costumo a almoçar とは言いません。日本語では「いつも」「たいてい」のような副詞で表しますが、ポルトガル語では costumar という動詞を使うのが日常的な言い方です。過去では、costumar の不完全過去（pretérito imperfeito）が「以前はよく〜していた」を表します。Costumava jantar tarde（以前はよく遅くに夕食をとっていました）。"
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "O Pedro acabou de sair.",
+						"translation": "ペドロはたった今出かけたところです。",
+						"focus": "acabou de",
+						"distractors": [
+							"acabou",
+							"começou de",
+							"deixou a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "A Inês começou a trabalhar aqui em maio.",
+						"translation": "イネスは5月にここで働き始めました。",
+						"focus": "começou a",
+						"distractors": [
+							"começou de",
+							"começou",
+							"começou em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Continuo a viver em Coimbra.",
+						"translation": "私は今もコインブラに住んでいます。",
+						"focus": "Continuo a",
+						"distractors": [
+							"Continuo de",
+							"Continuo",
+							"Continuo em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Voltei a ligar à Rita.",
+						"translation": "またリタに電話しました。",
+						"focus": "Voltei a",
+						"distractors": [
+							"Voltei de",
+							"Voltei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Deixei de fumar há dois anos.",
+						"translation": "2年前にたばこをやめました。",
+						"focus": "Deixei de",
+						"distractors": [
+							"Deixei a",
+							"Deixei em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Costumo almoçar em casa.",
+						"translation": "たいてい家で昼食をとります。",
+						"focus": "Costumo almoçar",
+						"distractors": [
+							"Costumo de almoçar",
+							"Costumo a almoçar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Que coincidência! Estava mesmo para te ligar.",
+						"translation": "すごい偶然！ちょうど君に電話しようとしていたところなんだ。",
+						"focus": "para",
+						"distractors": [
+							"de",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"acabar",
+					"começar",
+					"continuar",
+					"voltar",
+					"deixar",
+					"costumar"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "a gente：くだけた「私たち」",
+			"lesson": {
+				"id": "a2-a-gente",
+				"level": "a2",
+				"title": "a gente：くだけた「私たち」",
+				"summary": "くつろいだ会話では、a gente がくだけた「私たち」として使われ、動詞は ele、ela のあとと同じ三人称単数になります（a gente vai = nós vamos）。nós はいつでも正しく、書き言葉や改まった話し言葉ではこちらを使います。",
+				"pattern": [
+					"a gente + ele/ela と同じ動詞の形：a gente vai, a gente fala, a gente levanta-se",
+					"a gente vai = nós vamos（意味は同じで、よりくだけた言い方）",
+					"「私たちの」は o nosso, a nossa のまま：A gente gosta da nossa rua."
+				],
+				"body": [
+					"gente は「人々」という意味ですが（muita gente「大勢の人」、gente simpática「感じのいい人たち」）、くだけた会話では a gente だけで「私たち」の意味でよく使われます。文法上は単数なので、動詞は ele や ela のあとと同じ形になります。A gente vai à praia amanhã（私たち、明日ビーチに行くんだ）、A gente fala português em casa（私たちは家でポルトガル語を話します）。A gente vai は nós vamos とまったく同じ意味です。日本語の動詞は人称で形が変わらないので意識しにくいのですが、ポルトガル語では主語に合わせて語尾を選ぶ必要があります。動詞に付くものもすべて三人称単数のままで、再帰代名詞 se も同じです。a gente levanta-se。a gente のあとの形容詞は、実際に指している人々に合わせますが、使い方はあまり定まっていません。a gente está cansado も a gente está cansados（私たちは疲れている）も聞きますし、女性なら cansada や cansadas と言います。迷ったら nós を使いましょう。Nós estamos cansados（全員女性なら cansadas）。",
+					"ポルトガルでは a gente は口語的な言い方で、会話でも nós（または vamos、temos のような動詞の語尾だけ）が今でもふつうです。ブラジルでは a gente がずっと広く使われています。a gente は友人や家族、よく知っている人と話すときに使えます。気軽な別れのあいさつでもよく聞きます：A gente vê-se!（またね！）。nós が間違いになることはなく、書き言葉や改まった話し言葉ではこちらが正しい選択です。メールでも、職場でも、改まった場でのスピーチでも、Nós temos uma reunião com o diretor と言いましょう。日本語で場面によって「僕ら」と「私たち」を使い分けるのと少し似ています。a gente には専用の所有詞がありません。「私たちの」は nós のときと同じく o nosso、a nossa、os nossos、as nossas です。A gente gosta muito da nossa rua（私たちは自分たちの通りがとても気に入っています）。目的語の「私たちを」は、ポルトガルでは nos のままです。Ele conhece-nos（彼は私たちを知っている）。ele conhece a gente はブラジル的に聞こえます。「私たちと一緒に」の標準的な言い方は connosco、「私たちのために」は para nós です。ポルトガルのくだけた話し言葉では com a gente（私たちと）や para a gente（私たちに）も聞きます。",
+					"a gente は「私たち」の意味なので、nós の語尾を使いたくなります：a gente falamos、a gente vamos。とてもくだけた話し言葉では聞かれますが、標準的ではなく誤りとみなされます。動詞は単数にしてください。A gente fala português em casa。再帰代名詞も同じです。Ao sábado, a gente levanta-se tarde（土曜日は私たち、遅く起きるんだ）が正しく、a gente levantamo-nos とは言いません。levantamo-nos は nós の形です：Ao sábado, nós levantamo-nos tarde。"
+				],
+				"examples": [
+					{
+						"id": "a2-a-gente-1",
+						"text": "A gente vai à praia amanhã.",
+						"translation": "私たち、明日ビーチに行くんだ。",
+						"focus": "A gente",
+						"distractors": [
+							"Nós",
+							"Eu",
+							"Vocês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-2",
+						"text": "A gente fala português em casa.",
+						"translation": "私たち、家ではポルトガル語を話すんだ。",
+						"focus": "fala",
+						"distractors": [
+							"falamos",
+							"falam",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-3",
+						"text": "Nós temos uma reunião com o diretor.",
+						"translation": "私たちは部長と会議があります。",
+						"focus": "Nós",
+						"distractors": [
+							"A gente",
+							"Eles",
+							"Vocês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-4",
+						"text": "A gente gosta muito da nossa rua.",
+						"translation": "私たち、自分たちの通りがすごく気に入ってるんだ。",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"seu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-5",
+						"text": "Ao sábado, a gente levanta-se tarde.",
+						"translation": "土曜日は、私たち遅く起きるんだ。",
+						"focus": "levanta-se",
+						"distractors": [
+							"levantamo-nos",
+							"levanta-nos",
+							"levantam-se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-6",
+						"text": "A gente ainda não sabe a resposta.",
+						"translation": "私たち、まだ答えが分からないんだ。",
+						"focus": "sabe",
+						"distractors": [
+							"sabemos",
+							"sabem",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gente"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "指小辞：-inho と -zinho",
+			"lesson": {
+				"id": "a2-diminutives",
+				"level": "a2",
+				"title": "指小辞：-inho と -zinho（casinha、cafezinho）",
+				"summary": "語に -inho、-inha（または -zinho、-zinha）を付けると、小さい、親しみのある、ていねいな感じになります：casa は casinha、café は cafezinho。ポルトガル語では指小辞がいつも使われ、ただ温かい感じを出すためだけのこともよくあります。",
+				"pattern": [
+					"最後の強勢のない母音を取って -inho/-inha：casa → casinha, livro → livrinho, pouco → pouquinho",
+					"強勢母音・鼻音・二重母音のあとは -zinho/-zinha：café → cafezinho, pão → pãozinho, mãe → mãezinha",
+					"見て分かればよい：増大辞 -ão（大きい）：carro → carrão"
+				],
+				"body": [
+					"指小辞を作るには、名詞（または形容詞・副詞）を取ります。強勢のない -o または -a で終わる語は、その母音を取り、-o のあとなら -inho、-a のあとなら -inha を付けます：livro → livrinho、casa → casinha。-a で終わる男性名詞も -inha を取ります：o problema → o probleminha。強勢のない -e で終わる語は、-e を取って性によって選びます：o leite → o leitinho、a noite → a noitinha。-e で終わる語の中には -zinho を取るものもあります：o nome → o nomezinho、a ponte → a pontezinha。性は決して変わりません：o livrinho、a casinha、o probleminha。音を保つためにつづりが変わることもあります。pouco は pouquinho、amigo は amiguinho、braço は bracinho になります。強勢のある母音、鼻音、二重母音で終わる語には、語全体に（性によって）-zinho または -zinha を付けます：café → cafezinho、avó → avozinha、pão → pãozinho、mãe → mãezinha。-r や -l で終わる語の多くも同じです：flor → florzinha、papel → papelzinho。-s や -z で終わる語はそのまま -inho、-inha を付けます：rapaz → rapazinho。語末の -m は -zinho の前で -n になります：bom → bonzinho、jardim → jardinzinho。主な強勢が -zi- に移るので鋭アクセント記号は消えますが（cafezinho、avozinha）、母音は開いた音のままです：cafezinho /kɐfɛˈziɲu/、avozinha /ɐvɔˈziɲɐ/。ティル記号は強勢ではなく鼻音を示すので残ります（pãozinho、mãezinha）。-zinho の語の複数は、もとの語の複数形を作り、最後の -s（と鋭アクセント記号）を取って -zinhos または -zinhas を付けます：pão → pães → pãezinhos、café → cafés → cafezinhos、flor → flores → florezinhas。",
+					"指小辞は「小さい」の意味にもなりますが（uma casinha「小さな家」）、愛情や親しみを表すことがとても多いです：o meu filhinho、a avozinha。日本語の「〜ちゃん」に少し似た温かさがあります。頼みごとやお礼をやわらげることもできます：Espere só um minutinho（少々お待ちください。ていねいな言い方）、obrigadinho、女性なら obrigadinha（温かい感じの「ありがとね」）。ポルトガルでは um bocadinho（ちょっと）をしょっちゅう耳にします：Espera um bocadinho（ちょっと待って。tu で話す相手に）、Pode falar um bocadinho mais devagar?（もう少しゆっくり話していただけますか？）。日本語の「ちょっと」と同じように、頼みごとを控えめにする働きがあります。ポルトガルでは -ito、-ita（-zinho を使うところでは -zito、-zita）という語尾も聞かれ、意味は同じです：um bocadito（ちょっと）、um cafezito（さっと一杯のコーヒー）、um rapazito（小さな男の子）。見て分かれば十分で、-inho を使えばいつでも大丈夫です。形容詞や副詞では意味を強めることがよくあります：pertinho（すぐ近く）、cedinho（ずいぶん早く）。言い方によっては皮肉や見下した感じに聞こえることもあります：um ordenadinho（雀の涙ほどの給料）。反対の語尾である増大辞 -ão は、ものを大きく、立派に見せます：um carrão（大きくて派手な車）、um calorão（うだるような暑さ。Está um calorão!）。主に見て分かればよいのですが、carrão と calorão はよく使われるので自分で使ってもかまいません。女性名詞はこの語尾で男性名詞になることが多い点に注意してください：uma casa → um casarão。",
+					"注意点が二つあります。一つ目は語尾の選び方です。-inho は最後の母音と入れ替わり、-zinho は語全体に付きます。ですから pão は pãozinho になり、pãoinho とはならず、男性名詞のままです（Queres um pãozinho com manteiga?）。pão の鼻二重母音が /pɐ̃w̃ˈziɲu/ にそのまま残っているのが聞き取れます。二つ目は、指小辞はしばしば大きさとはまったく関係がないということです。Espere só um minutinho, por favor では、1分が短いわけではなく、-inho が頼みごとをやわらかく親しみやすくしているだけです。名詞の性と数はそのままにします：um minutinho が正しく、minutinha や minutinhos とは言いません。"
+				],
+				"examples": [
+					{
+						"id": "a2-diminutives-1",
+						"text": "Moramos numa casinha perto do mar.",
+						"translation": "私たちは海の近くの小さな家に住んでいます。",
+						"focus": "casinha",
+						"distractors": [
+							"casinho",
+							"casinhas",
+							"casarão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-2",
+						"text": "O meu filho tem um livrinho de animais.",
+						"translation": "息子は動物の小さな本を持っています。",
+						"focus": "livrinho",
+						"distractors": [
+							"livrinha",
+							"livrinhos",
+							"livroinho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-3",
+						"text": "Bebo só um pouquinho de vinho.",
+						"translation": "ワインはほんの少しだけいただきます。",
+						"focus": "pouquinho",
+						"distractors": [
+							"poucinho",
+							"pouquinha",
+							"pouquinhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-4",
+						"text": "Vamos tomar um cafezinho?",
+						"translation": "コーヒーでも飲みに行かない？",
+						"focus": "cafezinho",
+						"distractors": [
+							"cafeinho",
+							"cafézinho",
+							"cafezinha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-5",
+						"text": "Queres um pãozinho com manteiga?",
+						"reading": "/ˈkɛɾɨz‿ũ pɐ̃w̃ˈziɲu kõ mɐ̃ˈtɐjɡɐ/",
+						"translation": "バターを塗ったパン、食べる？",
+						"focus": "pãozinho",
+						"distractors": [
+							"pãoinho",
+							"pãozinha",
+							"pãezinhos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-6",
+						"text": "Espere só um minutinho, por favor.",
+						"translation": "少々お待ちください。",
+						"focus": "minutinho",
+						"distractors": [
+							"minutinha",
+							"minutinhos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-7",
+						"text": "O Rui comprou um carrão novo.",
+						"translation": "ルイは新しい派手な車を買いました。",
+						"focus": "carrão",
+						"distractors": [
+							"carrões",
+							"carroão",
+							"carrona"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "algum、nenhum、alguém、ninguém、tudo、nada",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "algum、nenhum、alguém、ninguém、tudo、nada：いくつか、何も、すべて",
+				"summary": "名前を挙げない人やものを表す語です：algum（いくつかの）、nenhum（一つも〜ない）、alguém（誰か）、ninguém（誰も〜ない）、alguma coisa（何か）、nada（何も〜ない）、tudo（すべて）。ninguém、nada、nenhum が動詞のあとに来るときは、動詞の前に não を置きます。",
+				"pattern": [
+					"algum, alguma, alguns, algumas · nenhum, nenhuma + 名詞 · alguém / ninguém（人）· alguma coisa / nada（もの）",
+					"não + 動詞 + ninguém / nada / nenhum：Não vi ninguém.",
+					"tudo（すべて）· todo o dia（一日中）· todos os dias（毎日）"
+				],
+				"body": [
+					"algum は形容詞のように働き、名詞に一致します：algum livro、alguma pergunta、alguns amigos、algumas lojas。単数では「何か、何らかの」の意味です（Tens alguma pergunta?「何か質問ある？」）。複数では「いくつかの、何人かの」です。否定の相方は nenhum、nenhuma（一つも〜ない）で、ほとんど単数でしか使いません：Não há nenhuma farmácia aqui perto。人には alguém（誰か）と ninguém（誰も〜ない）、ものには alguma coisa（何か）と nada（何も〜ない）を使います。algo も「何か」の意味ですが、書き言葉的に聞こえるので、日常の話し言葉では alguma coisa と言います。alguém、ninguém、algo、nada、tudo は語尾が変化しません。",
+					"não の課で学んだ二重否定を思い出してください。ninguém、nada、nenhum が動詞のあとに来るときは、動詞の前に não を置きます：Não vi ninguém（誰も見かけなかった）、Não comprei nada（何も買わなかった）、Não tenho nenhum irmão（兄弟は一人もいません）。日本語でも「誰も来なかった」「何も買わなかった」のように動詞を否定形にするので、この感覚はそのまま使えます。O Rui sabe nada は誤りで、O Rui não sabe nada と言います。ただし、否定の語が文の最初に来るときは não を付けません：Ninguém sabe（誰も知らない）、Nada mudou（何も変わらなかった）。日本語の「誰も知らない」につられて Ninguém não sabe と言わないように注意してください。疑問文や não のない平叙文では alguém や alguma coisa を使います（Alguém quer café? Queres comer alguma coisa?）。tudo は「すべて」で、単独で使います（Está tudo bem? O Rui sabe tudo sobre o Porto.）。",
+					"tudo と todo はよく混同されます。tudo は単独で使いますが、todo、toda、todos、todas は名詞と一緒に使い、名詞に一致します。単数で定冠詞が続くと、todo は「〜全体、〜じゅう」の意味です：todo o dia（一日中）、toda a semana（一週間ずっと）。複数では「毎〜、どの〜も」の意味です：todos os dias（毎日）、todas as semanas（毎週）。ですから Ontem choveu todo o dia は「昨日は一日中雨が降った」ですが、Vou ao ginásio todos os dias は「毎日ジムに行く」です。ポルトガルでは定冠詞を残して todo o dia と言います。話し言葉では、名詞のあとに todo を置く o dia todo、a semana toda も同じくらいよく使われます。同じ形から toda a gente（みんな）ができ、これがポルトガルで「みんな」と言うふつうの言い方で、動詞は単数です：Toda a gente sabe（みんな知っている）。ブラジルでは todo dia（定冠詞なし）が「毎日」、todo mundo が「みんな」ですが、ポルトガルでは todos os dias、toda a gente と言います（ポルトガルで todo o mundo は「全世界」の意味です）。"
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tenho alguns amigos em Coimbra.",
+						"translation": "コインブラに何人か友達がいます。",
+						"focus": "alguns",
+						"distractors": [
+							"algumas",
+							"algum",
+							"nenhuns"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "Queres comer alguma coisa?",
+						"translation": "何か食べたい？",
+						"focus": "alguma coisa",
+						"distractors": [
+							"algum coisa",
+							"alguém",
+							"nenhuma coisa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Não falei com ninguém.",
+						"translation": "誰とも話しませんでした。",
+						"focus": "ninguém",
+						"distractors": [
+							"nada",
+							"tudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Não há nenhuma farmácia aqui perto.",
+						"translation": "この近くには薬局が一軒もありません。",
+						"focus": "nenhuma",
+						"distractors": [
+							"nenhum",
+							"nenhumas",
+							"ninguém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "O Rui sabe tudo sobre o Porto.",
+						"translation": "ルイはポルトのことなら何でも知っています。",
+						"focus": "tudo",
+						"distractors": [
+							"todo",
+							"todos",
+							"nada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Vou ao ginásio todos os dias.",
+						"translation": "毎日ジムに行きます。",
+						"focus": "todos",
+						"distractors": [
+							"todo",
+							"tudo",
+							"todas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Ontem choveu todo o dia.",
+						"translation": "昨日は一日中雨が降りました。",
+						"focus": "todo",
+						"distractors": [
+							"todos",
+							"tudo",
+							"toda"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"algum",
+					"nenhum",
+					"alguém",
+					"ninguém",
+					"algo",
+					"nada",
+					"tudo",
+					"todo"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "関係詞：que、quem、onde、o que",
+			"lesson": {
+				"id": "a2-relatives",
+				"level": "a2",
+				"title": "関係詞：que、quem、onde、o que",
+				"summary": "que、quem、onde は、同じ人・もの・場所についての二つの内容をつなぎます：o homem que mora aqui、a pessoa com quem falei、a cidade onde nasci。o que は「〜こと、〜もの」の意味になったり、前の文全体を受けたりします。",
+				"pattern": [
+					"名詞 + que + 動詞：o livro que li, a senhora que trabalha aqui",
+					"前置詞 + quem（人）：a pessoa com quem falei · 場所 + onde：a cidade onde nasci",
+					"o que =「〜こと、〜もの」／前の文全体を受ける：Não sei o que queres. · Chegou tarde, o que é normal."
+				],
+				"body": [
+					"関係詞は、同じ人やものについての二つの内容をつなぎます。いちばんよく使うのは que で、人にもものにも、性や数に関係なく使えます：o homem que mora aqui（ここに住んでいる男性）、a casa que comprámos（私たちが買った家）、os livros que li（私が読んだ本）。日本語では「ここに住んでいる」のような説明が名詞の前に来ますが、ポルトガル語では名詞が先に来て、そのあとに que と説明が続きます。que は主語にも（o homem que mora aqui）目的語にも（o livro que li）なれます。人であっても、名詞のすぐあとには quem ではなく que を使います：o homem que mora aqui が正しく、o homem quem mora aqui とは言いません。名詞のあとの quem は前置詞のあとにだけ来ます（次の段落を参照）。ポルトガル語では que を省略することはありません。「君がくれた本」はいつも o livro que me deste です。また、代名詞の位置の課で見たように、que があると目的格代名詞が動詞の前に移ることにも注意しましょう：que me deste、que te disse。",
+					"前置詞（com、de、para、a）のあとでは、人には quem を使います：a pessoa com quem falei（私が話した人）、o amigo de quem te falei（君に話した友達）、a senhora para quem trabalho（私の雇い主である女性）。前置詞はいつも関係詞の前に置き、文の終わりに残すことはありません。ものの場合は、短い前置詞（a、com、de、em）のあとでは que を使い、前置詞を残します：a caneta com que escrevo（私が書くのに使うペン）、o filme de que te falei（君に話した映画）。o filme que te falei とは言いません。日本語の「君に話した映画」には「について」に当たる語が表に出ませんが、ポルトガル語では falar de の de を落とさずに関係詞の前に置く必要があります。o qual、a qual、os quais、as quais も聞かれます（o filme do qual te falei）。sobre や entre のような長めの前置詞のあとではこちらがふつうです。場所には onde または em que を使います：a cidade onde nasci（私が生まれた町）、a cidade em que nasci、o café onde trabalho。onde は変化しません。",
+					"学習者は o que が必要なところで que と書いてしまいがちです。関係詞の前に名詞がなく、「〜こと、〜もの」の意味のときは o que を使います：Não percebi o que disseste（君の言ったことが分からなかった）、Não sei o que queres、O que disseste não é verdade（君が言ったことは本当じゃない）。o que は前の文全体を受けることもできます：O comboio chegou atrasado, o que é normal（電車は遅れて着いたが、それはいつものことだ）。ここで que だけを使うのは誤りです。que は直前の名詞を受けますが、ここでは考え全体を受けているので、前に o（「そのこと」）を付けて o que にする必要があります。（直接の疑問文では O que queres? と言いますが、que だけの Que queres? も聞きますし、日常の話し言葉では O que é que queres? がいちばんよく使われます。三つとも「何がほしいの？」という意味です。この課で扱っているのは関係詞としての que と o que です。）"
+				],
+				"examples": [
+					{
+						"id": "a2-relatives-1",
+						"text": "O homem que mora aqui é médico.",
+						"translation": "ここに住んでいる男性は医者です。",
+						"focus": "que",
+						"distractors": [
+							"quem",
+							"onde",
+							"o que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-2",
+						"text": "Gostei muito do livro que me deste.",
+						"translation": "君がくれた本、とても気に入ったよ。",
+						"focus": "que",
+						"distractors": [
+							"quem",
+							"onde",
+							"o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-3",
+						"text": "O João é o amigo de quem te falei.",
+						"translation": "ジョアンは前に君に話した友達だよ。",
+						"focus": "quem",
+						"distractors": [
+							"onde",
+							"o que",
+							"qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-4",
+						"text": "Vivo numa rua onde há muitas lojas.",
+						"translation": "私はお店がたくさんある通りに住んでいます。",
+						"focus": "onde",
+						"distractors": [
+							"quem",
+							"o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-5",
+						"text": "O que disseste não é verdade.",
+						"translation": "君が言ったことは本当じゃない。",
+						"focus": "O que",
+						"distractors": [
+							"Que",
+							"Quem",
+							"Onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-6",
+						"text": "O comboio chegou atrasado, o que é normal.",
+						"translation": "電車は遅れて着きましたが、それはいつものことです。",
+						"focus": "o que",
+						"distractors": [
+							"que",
+							"quem",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "saber、conhecer、poder、conseguir",
+			"lesson": {
+				"id": "a2-saber-conhecer",
+				"level": "a2",
+				"title": "saber、conhecer、poder、conseguir：知っている、できる",
+				"summary": "saber は事実を知っていること、またはやり方を知っていること（〜できる）、conhecer は人や場所を知っていることです。poder は「〜してもよい、〜できる状況にある」、conseguir は「（努力して）〜できる、うまく〜する」の意味です。",
+				"pattern": [
+					"saber + 事実 / + 不定詞：Sei onde ela mora. Sei nadar.",
+					"conhecer + 人・場所：Conheço o Porto. Conheci-a ontem（昨日彼女と知り合った）",
+					"poder + 不定詞（許可・可能性）：Posso entrar? · conseguir + 不定詞（うまくできる）：Não consigo abrir a porta."
+				],
+				"body": [
+					"日本語の「知っている」に当たる動詞は、ポルトガル語では二つあります。saber（sei, sabes, sabe, sabemos, sabem）は事実や情報を知っていることです：Sei onde ela mora、Sabes a que horas abre?（何時に開くか知ってる？）。不定詞が続くと saber は「〜のやり方を知っている」の意味になり、ポルトガル語では技能をこう言います：Sei nadar（泳げます）、A Inês sabe tocar piano（イネスはピアノが弾けます）。conhecer（conheço, conheces, conhece, conhecemos, conhecem）は人や場所を知っている、なじみがあることです：Conheces a minha irmã?（私の姉（妹）を知ってる？）、Não conheço o Porto（ポルトには行ったことがありません）。完全過去（pretérito perfeito）の conhecer は「初めて会う、知り合う」の意味です：Conheci-a ontem（昨日彼女と知り合いました）。完全過去の saber は「知る、（知らせを）聞く」です：Soube a notícia ontem（昨日その知らせを聞きました）。ですから（初めて）「チアゴに会った」は Conheci o Tiago で、Soube o Tiago とは言いません。すでに知っている人に会う場合は encontrar や estar com を使います：Encontrei o Tiago no café（カフェでチアゴにばったり会った）、Ontem estive com o Tiago（昨日チアゴと会った）。日本語ではどれも「会う」なので、特に注意しましょう。",
+					"日本語の「できる」も、ポルトガル語では分かれます。poder（posso, podes, pode, podemos, podem）は「〜してもよい」または「〜できる状況にある」の意味です。許可を求めたり与えたりし（Posso entrar?「入ってもいいですか？」）、何かが可能かどうかを言います（Hoje não posso, tenho de trabalhar「今日は無理なんだ、仕事しなきゃいけない」）。conseguir（consigo, consegues, consegue, conseguimos, conseguem）は「うまく〜できる、やり遂げる」の意味で、努力にかかわり、よく não と一緒に使います：Não consigo abrir a porta（ドアがどうしても開けられない）。母音に注意しましょう。直説法現在（presente do indicativo）で i があるのは consigo だけで、consegues、consegue、conseguimos、conseguem は e です（seguir も同じで、sigo、segues となります）。",
+					"ですから「泳げる」には、ポルトガル語で意味の違う三つの言い方があり、学習者はどの「できる」にも poder を選びがちです。Sei nadar は「泳ぎ方を知っている」（身につけた技能）です。Posso nadar は「泳いでもいい」または「今は泳げる状況にある」です。Consigo nadar は「（体の状態として）泳ぐことができる」で、たとえばけがのあとに使います。Sei nadar, mas hoje não posso では、一つ目の動詞は技能があることを、二つ目は今日はそれが可能でないことを言っています。同じように、人や場所の前では saber ではなく必ず conhecer を使います：Conheces a minha irmã?"
+				],
+				"examples": [
+					{
+						"id": "a2-saber-conhecer-1",
+						"text": "Sabes onde é a estação?",
+						"translation": "駅がどこにあるか知ってる？",
+						"focus": "Sabes",
+						"distractors": [
+							"Conheces",
+							"Podes",
+							"Consegues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-2",
+						"text": "Conheces a minha irmã?",
+						"translation": "私の姉（妹）を知ってる？",
+						"focus": "Conheces",
+						"distractors": [
+							"Sabes",
+							"Podes",
+							"Consegues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-3",
+						"text": "Conheci o Tiago numa festa em Faro.",
+						"translation": "ファーロのパーティーでチアゴと知り合いました。",
+						"focus": "Conheci",
+						"distractors": [
+							"Soube",
+							"Sabia",
+							"Conhecia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-4",
+						"text": "Posso entrar?",
+						"translation": "入ってもいいですか？",
+						"focus": "Posso",
+						"distractors": [
+							"Conheço",
+							"Sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-5",
+						"text": "Eu não consigo abrir a porta.",
+						"translation": "ドアがどうしても開けられません。",
+						"focus": "consigo",
+						"distractors": [
+							"consegue",
+							"consegues",
+							"consego",
+							"conheço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-6",
+						"text": "Sei nadar, mas hoje não posso, tenho de trabalhar.",
+						"translation": "泳げますが、今日は無理です。仕事をしなければなりません。",
+						"focus": "posso",
+						"distractors": [
+							"sei",
+							"conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saber",
+					"conhecer",
+					"poder",
+					"conseguir"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "ficar：ある、とどまる、〜になる",
+			"lesson": {
+				"id": "a2-ficar",
+				"level": "a2",
+				"title": "ficar：ある、とどまる、〜になる、取っておく、似合う",
+				"summary": "ficar はポルトガルで欠かせない動詞です。場所がどこにあるか（Onde fica o museu?）、とどまること（Fico em casa）、ある状態になること（Fiquei contente）、何かを取っておくこと（Fique com o troco）、服が似合うことを表します。",
+				"pattern": [
+					"fico, ficas, fica, ficamos, ficam · fiquei, ficaste, ficou, ficámos, ficaram",
+					"ficar（ある）：Onde fica o museu? · ficar（とどまる）：Fico em casa. · ficar + 形容詞（〜になる）：Fiquei contente.",
+					"ficar com（取っておく）：Fique com o troco. · ficar bem a（似合う）：Esse casaco fica-te bem."
+				],
+				"body": [
+					"ficar は規則的な -ar 動詞です：fico, ficas, fica, ficamos, ficam。完全過去（pretérito perfeito）は fiquei, ficaste, ficou, ficámos, ficaram です。アクセント記号に注意してください。ficamos /fiˈkɐmuʃ/ は「私たちはとどまる」（現在）、ficámos /fiˈkamuʃ/ は「私たちはとどまった」（過去）で、ポルトガルでは過去形の a は開いた音です。e の前では c が qu になります：fiquei、fique。一つ目の意味は、動かない建物や場所が「ある、位置する」です：Onde fica o museu?（博物館はどこにありますか？）、A farmácia fica ao lado do banco（薬局は銀行の隣にあります）。ポルトガルで道を尋ねると、いつも耳にする言い方です。場所については ser も使います：Onde é a estação? は Onde fica a estação? と同じ意味です。二つ目の意味は「とどまる、残る、泊まる」です：Hoje fico em casa（今日は家にいます）、Ficámos num hotel em Faro（ファーロのホテルに泊まりました）、Fica mais um bocado!（もう少しいてよ！）。",
+					"ficar + 形容詞は「〜になる」という状態の変化で、何かへの反応であることがよくあります：Fiquei contente（うれしかった）、O Pedro ficou doente（ペドロは病気になった）、A Rita ficou cansada depois da viagem（リタは旅行のあと疲れてしまった）。日本語の「〜になる」に近い働きです。ficar com は「取っておく、もらう」です：Pode ficar com o troco（おつりは取っておいてかまいません）、また、o senhor や a senhora で話す相手へのていねいな命令として Fique com o troco（おつりは取っておいてください）。お店で Fico com este と言えば「これにします」の意味です。ficar com + 名詞は、ある感情や状態に「なる」ことも表します：Fiquei com fome（おなかがすいてきた）、O Pedro ficou com medo（ペドロは怖くなった）。最後に、ficar bem / mal a alguém は、服などが人に似合う・似合わないことを表します：Esse casaco fica-te bem（そのコート、似合ってるよ）、O vermelho não me fica bem（赤は私には似合いません）。人は間接目的格代名詞で表し、ふつうの平叙文では動詞のあとにハイフンで付け、não のあとでは動詞の前に置きます。",
+					"過去のある時点での気持ちを言うのに、学習者は ser や estar を使いがちです。Estou contente は今どう感じているかを表します。しかし、何かがきっかけで過去のある時点にある気持ちになったときは、ポルトガル語では ficar の完全過去を使います：Quando ouvi a notícia, fiquei muito contente（その知らせを聞いて、とてもうれしかった）。日本語では「うれしかった」と形容詞の過去形で言うので、ついそのまま訳したくなりますが、Fui contente はここでは誤りで、sou や estou も過去の時点には合いません。Estava contente は正しいポルトガル語ですが、その知らせへの反応ではなく、その時すでにそういう気持ちだったことを表します。ここでの ficar は「〜になった」と考えてください。知らせによって気持ちが変わったのです。"
+				],
+				"examples": [
+					{
+						"id": "a2-ficar-1",
+						"text": "Onde fica o museu?",
+						"translation": "博物館はどこにありますか？",
+						"focus": "fica",
+						"distractors": [
+							"ficam",
+							"fico",
+							"ficas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-2",
+						"text": "Eu fico em casa e tu vais à praia.",
+						"translation": "私は家にいて、君はビーチに行く。",
+						"focus": "fico",
+						"distractors": [
+							"fica",
+							"ficas",
+							"fique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-3",
+						"text": "Ontem o Pedro ficou doente.",
+						"translation": "昨日ペドロは病気になりました。",
+						"focus": "ficou",
+						"distractors": [
+							"fiquei",
+							"ficaste",
+							"fica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-4",
+						"text": "Obrigado, pode ficar com o troco.",
+						"translation": "ありがとうございます。おつりは取っておいていただいてかまいません。",
+						"focus": "com",
+						"distractors": [
+							"para",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-5",
+						"text": "Esse casaco fica-te muito bem.",
+						"translation": "そのコート、すごく似合ってるよ。",
+						"focus": "fica-te",
+						"distractors": [
+							"fica-o",
+							"fico-te",
+							"te fica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-6",
+						"text": "Quando ouvi a notícia, fiquei muito contente.",
+						"translation": "その知らせを聞いたとき、とてもうれしかったです。",
+						"focus": "fiquei",
+						"distractors": [
+							"fui",
+							"sou",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "非人称の se：一般の人と「売ります」",
+			"lesson": {
+				"id": "a2-se-impersonal",
+				"level": "a2",
+				"title": "非人称の se：fala-se、vende-se、como se diz?",
+				"summary": "一般の人がすること（Aqui fala-se português）や掲示（Vende-se casa、Vendem-se casas）では、se と三人称の動詞を使います。se はふつう動詞のあとにハイフンで付けますが、não や疑問詞のあとでは動詞の前に来ます（Não se pode fumar、Como se diz?）。",
+				"pattern": [
+					"動詞 + -se：fala-se, janta-se, aluga-se",
+					"一つのもの：Vende-se casa. / 二つ以上：Vendem-se casas.",
+					"疑問詞 / que / não / também + se + 動詞：Como se diz...? Aqui não se pode..."
+				],
+				"body": [
+					"ポルトガル語では、誰が動作をするのかを言わず、一般の人、つまり「人は」「だれでも」の意味で話すことがよくあります。そのときは se と三人称の動詞を使います：Aqui fala-se português（ここではポルトガル語が話されています）、Em Portugal janta-se tarde（ポルトガルでは夕食が遅い）。日本語では主語を言わないのがふつうですが、ポルトガル語で se を付けずに Aqui fala português と言うと「ここで彼（彼女、あなた）がポルトガル語を話す」という意味になってしまいます。平叙文では、se は Chamo-me と同じく動詞のあとにハイフンで付けます。ほかの目的格代名詞と同じ場合に動詞の前に移ります。疑問詞のあと（Como se diz \"fork\" em português? Onde se compra o bilhete?）、que のあと（Acho que se janta tarde）、não のあと（Aqui não se pode fumar）、também、já、só などのあと（Aqui também se fala inglês）です。文頭の aqui、hoje、em Portugal のような語では se は動きません：Aqui fala-se português、Hoje janta-se tarde、Em Portugal janta-se tarde。疑問詞のない「はい・いいえ」の疑問文でも、se は動詞のあとのままです（Pode-se pagar com cartão?）。se を文の最初に置いてはいけません。Se fala português はブラジルの口語的な用法で、ポルトガルでは誤りに聞こえます。文頭の se は、ポルトガルの人には「もし」に聞こえます。Se fala português... は「もしあなたがポルトガル語を話すなら…」や「もし彼（彼女）がポルトガル語を話すなら…」のように聞こえるのです。",
+					"掲示や広告でも同じ se が使われます：Vende-se（売ります）、Aluga-se quarto（貸部屋あり）。アパートや家には Arrenda-se（賃貸）もよく見かけます：Arrenda-se apartamento。この場合、名詞は売られたり貸されたりするもので、動詞はその名詞に一致します。一つなら単数の動詞：Vende-se casa、Aluga-se apartamento。二つ以上なら複数の動詞：Vendem-se casas、Alugam-se quartos。壁の張り紙で Vende-se casas を見かけることもありますが、正しく、覚えるべき形は複数です。名詞が動詞の前に来ても、動詞はやはりそれに一致します：Estas casas vendem-se depressa（これらの家はすぐ売れる）。そうした名詞がまったくない場合（Janta-se tarde、Não se pode fumar）、動詞はいつも単数です。名詞が de のあとに来る場合も、複数名詞の前でも動詞は単数のままです：Precisa-se de empregados（従業員募集）。",
+					"これを levantar-se や chamar-se のような再帰動詞の se と混同しないでください。O Pedro levanta-se às sete（ペドロは7時に起きる）では、ペドロという本当の主語があり、se はペドロ自身を指します。この se は人称によって変わります：levanto-me、levantas-te、levanta-se。非人称の se では、動作をする人は示されません。誰が家を売るのか、誰が遅く夕食をとるのかは言わず、いつも se で、me や te にはなりません。簡単な見分け方があります。文を eu の形にしてみてください。それが成り立てば（levanta-se → levanto-me）再帰動詞で、主語が省略されていても同じです。Levanta-se às sete は単に「彼（彼女）は7時に起きる」という意味にもなります。成り立たなければ（Fala-se português → Falo-me português は意味をなしません）非人称の se で、「人は」「一般に」と訳せます。"
+				],
+				"examples": [
+					{
+						"id": "a2-se-impersonal-1",
+						"text": "Aqui fala-se português.",
+						"translation": "ここではポルトガル語が話されています。",
+						"focus": "fala-se",
+						"distractors": [
+							"falam-se",
+							"falas-te",
+							"falo-me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-2",
+						"text": "Como se diz \"fork\" em português?",
+						"translation": "「fork」はポルトガル語で何と言いますか？",
+						"focus": "se diz",
+						"distractors": [
+							"diz-se",
+							"se dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-3",
+						"text": "Vende-se casa com jardim.",
+						"translation": "庭付きの家、売ります。",
+						"focus": "Vende-se",
+						"distractors": [
+							"Vendem-se",
+							"Se vende",
+							"Vendes-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-4",
+						"text": "Alugam-se quartos perto da praia.",
+						"translation": "ビーチ近くの貸部屋あり。",
+						"focus": "Alugam-se",
+						"distractors": [
+							"Aluga-se",
+							"Se alugam",
+							"Alugo-me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-5",
+						"text": "Em Portugal janta-se tarde.",
+						"translation": "ポルトガルでは人々は遅い時間に夕食をとります。",
+						"focus": "janta-se",
+						"distractors": [
+							"jantam-se",
+							"janta-me",
+							"se janta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-6",
+						"text": "Aqui não se pode fumar.",
+						"translation": "ここではたばこを吸ってはいけません。",
+						"focus": "se pode",
+						"distractors": [
+							"pode-se",
+							"se podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-7",
+						"text": "O Pedro levanta-se às sete.",
+						"translation": "ペドロは7時に起きます。",
+						"focus": "levanta-se",
+						"distractors": [
+							"levantam-se",
+							"se levanta",
+							"levanto-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "副詞：-mente、bem と mal",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "副詞：rapidamente、bem と mal",
+				"summary": "副詞は動作がどのように行われるかを表し、その多くは形容詞の女性形 + -mente です（rápida → rapidamente）。bem と mal は動作のしかたを表し、bom と mau は名詞を説明して、名詞の隣や ser・estar のあとに置きます（um bom livro、O livro é bom）。",
+				"pattern": [
+					"形容詞の女性形 + -mente：lenta → lentamente, fácil → facilmente",
+					"二つ並ぶとき：lenta e claramente（ふつう最後の一つだけに -mente）",
+					"falar bem / mal（動詞）、um bom / mau livro, o livro é bom（名詞）"
+				],
+				"body": [
+					"副詞は動作がどのように行われるかを表します。ポルトガル語の副詞の多くは -mente で終わります。日本語で「速い」が「速く」に、「静か」が「静かに」になって動詞にかかるのと少し似ています。作り方は、形容詞の女性形に -mente を付けます：lento, lenta → lentamente（ゆっくりと）、calmo, calma → calmamente（落ち着いて）、rápido, rápida → rapidamente（速く）。男女同形の形容詞はそのまま -mente を付けます：fácil → facilmente、feliz → felizmente（ふつうは「幸いにも」。Felizmente, não choveu「幸い雨は降らなかった」）、normal → normalmente、simples → simplesmente。強勢が -men- に移るので、アクセント記号は消えます：rápida と rapidamente、fácil と facilmente。それでも、もとの強勢のある母音は元の音色を保ちます。rapidamente の最初の a は rápida の a と同じ音です。副詞はふつう動詞のあとに置きます（A Sofia fala calmamente）。normalmente や felizmente のような語は文頭に来ることもよくあります。日常の話し言葉では、lentamente や rapidamente より devagar（ゆっくり）と depressa（速く）のほうがずっとよく使われます：Fale mais devagar, por favor（もっとゆっくり話してください）。",
+					"-mente の副詞が e で二つ並ぶときは、ふつう最後の一つだけが -mente を保ち、一つ目は女性形のままです：O Rui fala lenta e claramente（ルイはゆっくり、はっきり話す）。Lentamente e claramente も正しいのですが、重たく聞こえます。muito には二つの使い方があります。副詞として動詞・形容詞・ほかの副詞にかかるときは決して変化しません：Ela trabalha muito、As ruas são muito bonitas、Falas muito bem。名詞の前では「たくさんの、多くの」の意味になり、形容詞のように一致します：muito tempo、muita gente、muitos amigos、muitas casas。",
+					"いちばん混同されやすいのが bem と bom（そして mal と mau）の組です。bem（よく、上手に）と mal（悪く、下手に）は副詞で、動詞にかかり、決して変化しません：Falas português muito bem、Dormi mal esta noite（昨夜はよく眠れなかった。過去形と一緒だと、esta noite は明けたばかりの夜のことです）。bom（よい）と mau（悪い）は形容詞で、名詞にかかり、名詞に一致します：um bom restaurante、uma boa ideia、um mau dia、uma má notícia。日本語で形容詞の「よい」と副詞の「よく」を使い分けるのと同じ区別です。ser のあとでも同じで、形容詞が主語を説明します：O livro é bom が正しく、O livro é bem とは言いません。ポルトガルでは mal と mau は同じ発音ではありません。mal は暗い l（舌の奥を持ち上げて出す /ɫ/）で終わり、これは日本語にない音です。mau は半母音 /w/ で終わり、「マウ」に近い音です（カタカナはあくまで目安です）。ブラジルでは二つは同じ発音で、それが学習者が混同する理由の一つです。Falas bom はまったくの誤りです。bem と bom は比較級 melhor を共有します：Falas melhor do que eu、Este restaurante é melhor。同じように mal と mau は pior を共有します：Dormi pior、um dia pior。mais bom とは言いません。",
+					"estar と使う便利な組み合わせがあります：Está bem（オーケー、いいよ）、でも A sopa está boa（このスープはおいしい）。人の調子を尋ねるときは、ポルトガルでは Estás bem? も Estás bom?（女性には Estás boa?）もよく使われます。ここでは bom、boa は人に一致します：Estou boa, obrigada。ただし注意が必要です。女性の外見について言うと、boa は「セクシーな、いい女」という意味になることがあります（Ela é boa、Ela está mesmo boa!）。違いは場面と口調で決まるので、あいさつとしての Estás boa? は問題ありません。名詞と一緒なら問題はありません：Ela é boa pessoa、Ela é uma boa professora。迷ったら bem を使いましょう。tu で話す相手には Estás bem?、あまり親しくない相手（o senhor、a senhora）には Está bem? や Como está? です。"
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "A Sofia fala calmamente.",
+						"translation": "ソフィアは落ち着いて話します。",
+						"focus": "calmamente",
+						"distractors": [
+							"calmomente",
+							"calmo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "Resolvi o problema facilmente.",
+						"translation": "私はその問題を簡単に解決しました。",
+						"focus": "facilmente",
+						"distractors": [
+							"fácilmente",
+							"facilamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "O Rui fala lenta e claramente.",
+						"translation": "ルイはゆっくり、はっきり話します。",
+						"focus": "lenta e claramente",
+						"distractors": [
+							"lenta e clara",
+							"lento e claramente",
+							"lentamente e clara"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "Falas português muito bem.",
+						"translation": "ポルトガル語がとても上手だね。",
+						"focus": "bem",
+						"distractors": [
+							"bom",
+							"boa",
+							"boas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Este é um bom restaurante.",
+						"translation": "これはいいレストランです。",
+						"focus": "bom",
+						"distractors": [
+							"bem",
+							"boa",
+							"bons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "Dormi mal esta noite.",
+						"translation": "昨夜はよく眠れませんでした。",
+						"focus": "mal",
+						"distractors": [
+							"mau",
+							"má",
+							"maus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "A Inês tem muitos amigos.",
+						"translation": "イネスには友達がたくさんいます。",
+						"focus": "muitos",
+						"distractors": [
+							"muito",
+							"muitas",
+							"muita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "As ruas de Lisboa são muito bonitas.",
+						"translation": "リスボンの通りはとてもきれいです。",
+						"focus": "muito",
+						"distractors": [
+							"muitas",
+							"muitos",
+							"muita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bem",
+					"mal",
+					"bom",
+					"mau",
+					"muito"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "ポルトガル語らしい「はい」「いいえ」の答え方",
+			"lesson": {
+				"id": "a2-answers",
+				"level": "a2",
+				"title": "短い答え：Gosto. Posso. Pois é.",
+				"summary": "ポルトガル語では、はい・いいえで答える疑問文に、sim だけでなく動詞を繰り返して答えるのがふつうです（Gostas? Gosto.）。同意は Pois é や É verdade で、否定は Não, não posso のように言い、確認には付加疑問 não é? や pois não? を使います。",
+				"pattern": [
+					"Gostas? Gosto. / Podes vir? Posso. / Não, não posso.",
+					"Já jantaste? Já. / Ainda não.",
+					"付加疑問：..., não é?（どんな文のあとでも）/ ..., pois não?（否定文のあとだけ）"
+				],
+				"body": [
+					"はい・いいえで答える疑問文には、疑問文の動詞を自分の人称にして繰り返して答えます：Gostas de peixe? Gosto. Tens tempo? Tenho. Podes vir? Posso. Estás cansado? Estou. 日本語でも「魚、好き？」「好き。」のように動詞や形容詞を繰り返して答えることが多いので、この感覚はそのまま使えます。違うのは、ポルトガル語では動詞の形を自分の人称に変える必要があることです。疑問文が o senhor や a senhora を使っていれば動詞は三人称ですが、答えは自分のことなので一人称になります：O senhor é de Lisboa? Sou, sim. 疑問文に já があれば、Já（はい、もう）か Ainda não（まだです）だけで答えられます。sim だけでも通じますが、短くてやや冷たく聞こえることがよくあります。Sim, gosto や Gosto, sim のほうが感じがよいです。",
+					"「いいえ」と言うときは、ふつう não を二回言います。一つ目は答えで、二つ目は動詞を否定します：Não, não posso（いいえ、できません）、Não, não gosto（いいえ、好きじゃありません）。相手の言ったことに同意するには Pois é（そうですね）を使います：Hoje está frio. Pois é. Pois だけでも同意を表せますが、気のない「うん」のように聞こえることがあります。É verdade（本当ですね、そのとおり）も Pois é と同じ働きをします。相手に確認を求めるには、文末に短い付加疑問を付けます。日本語の「〜よね？」「〜でしょう？」に当たるもので、肯定文のあとには não é?（O comboio sai às dez, não é?）、否定文のあとには pois não?（Não tens carro, pois não?）を使います。否定文のあとでも não é をよく聞きます：Não tens carro, não é? 付加疑問が動詞を繰り返すこともよくあります：O comboio sai às dez, não sai? 付加疑問にも動詞で答えます：Sai. / Não tenho. 否定文の内容をそのとおりだと認めるなら、Pois não とだけ答えることもできます：Não tens carro, pois não? Pois não. 否定文に反論するには、動詞と sim で答えます：Não tens carro, pois não? Tenho, sim.（いや、持ってるよ。）",
+					"日本語では「車、持ってないよね？」に「うん」と答えれば「持っていない」という意味になります。その「うん」のつもりで sim と言うと、「持っている」と受け取られかねないので、動詞を繰り返して答えましょう：持っていないなら Não tenho（または Pois não）、持っているなら Tenho, sim。また、日本語の「そうです」のつもりで、どんな疑問文にも É と答えることはできません。同じく fazer（する）でほかの動詞の代わりをすることもできません。Gostas de peixe? に É や Faço とは答えず、疑問文の動詞を正しい人称で繰り返します：Gostas? Gosto. Comes carne? Como. 人称にも注意しましょう。Gostas? と聞かれて Gostas と答えると質問を繰り返しているだけで、Gosta は「彼・彼女が好きだ」の意味です（o senhor、a senhora に対する形でもあります）。自分の形で Gosto と答えましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-answers-1",
+						"text": "— Gostas de peixe? — Gosto muito.",
+						"translation": "「魚、好き？」「大好き。」",
+						"focus": "Gosto",
+						"distractors": [
+							"Faço",
+							"Gostas",
+							"Gosta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-2",
+						"text": "— Podes vir amanhã? — Não, não posso.",
+						"translation": "「明日来られる？」「ううん、行けない。」",
+						"focus": "não posso",
+						"distractors": [
+							"não podes",
+							"não pode",
+							"não poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-3",
+						"text": "— O senhor é de Lisboa? — Sou, sim.",
+						"translation": "「リスボンのご出身ですか？」「はい、そうです。」",
+						"focus": "Sou",
+						"distractors": [
+							"É",
+							"És",
+							"Estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-4",
+						"text": "— Já jantaste? — Ainda não.",
+						"translation": "「もう夕飯食べた？」「まだ。」",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-5",
+						"text": "— Hoje está frio. — Pois é.",
+						"translation": "「今日は寒いね。」「そうだね。」",
+						"focus": "Pois é",
+						"distractors": [
+							"Pois não",
+							"Pois és",
+							"Pois sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-6",
+						"text": "— O Porto é muito bonito. — É verdade.",
+						"translation": "「ポルトはとてもきれいだね。」「本当にそうだね。」",
+						"focus": "É verdade",
+						"distractors": [
+							"Está verdade",
+							"És verdade",
+							"Tem verdade"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-7",
+						"text": "O comboio sai às dez, não é?",
+						"translation": "電車は10時に出るんだよね？",
+						"focus": "não é",
+						"distractors": [
+							"pois não",
+							"não está",
+							"não és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-8",
+						"text": "Não tens carro, pois não?",
+						"translation": "車は持ってないよね？",
+						"focus": "pois não",
+						"distractors": [
+							"pois é",
+							"pois sim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pois"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1845 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "两个过去分词：aceitado 与 aceite",
+			"lesson": {
+				"id": "b1-double-participles",
+				"level": "b1",
+				"title": "两个过去分词：tinha aceitado, foi aceite",
+				"summary": "有些动词有两个过去分词：规则形式与 ter 连用（tinha aceitado, tinha acendido），短形式与 ser、estar、ficar 连用（foi aceite, está entregue）。在葡萄牙，ganho、gasto、pago 与 ter 连用也很常见。",
+				"pattern": [
+					"ter + 规则形式：tinha aceitado, tinha acendido, tinha prendido, tinha morrido",
+					"ser、estar、ficar + 短形式：foi aceite, está entregue, ficou acesa, está morto",
+					"ganho, gasto, pago 也与 ter 连用：Já tinha pago. A conta está paga."
+				],
+				"body": [
+					"大多数动词只有一个过去分词，但有些动词有两个：一个是以 -ado 或 -ido 结尾的规则形式，另一个是短形式。葡萄牙的规则是：与 ter 连用时用规则形式，与 ser、estar、ficar 连用时用短形式（Ficou preso no trânsito，他被堵在路上了）。Aceitar：tinha aceitado, foi aceite。Entregar（交、递送）：tinha entregado, está entregue。Acender（开灯、点燃）：tinha acendido, está aceso。Eleger：tinha elegido, foi eleito。Prender（逮捕、系住）：tinha prendido, foi preso。Limpar：tinha limpado, está limpo。Morrer：tinha morrido, está morto。Morto 也是 matar（杀）的被动形式：foi morto 意为“被杀了”。短形式的用法和形容词一样，要与主语保持性数一致：as luzes estão acesas，os trabalhos estão entregues，a proposta foi aceite（aceite 和 entregue 阴阳性同形）。汉语动词没有这类形态变化，所以最好把每个动词的两个分词当作一组来记。",
+					"有三个动词例外：ganhar、gastar 和 pagar。在葡萄牙，它们的短形式 ganho、gasto、pago 与 ter 连用也很正常：Já tinha pago a conta，Tenho gasto muito dinheiro，Ele tinha ganho o prémio。它们的规则形式在葡萄牙很少用：pagado 几乎从不使用，ganhado 和 gastado 虽然正确，却远不如短形式常见。还要注意欧洲葡语的 aceite：在巴西，短分词是 aceito（aceita, aceitos），在葡萄牙不要这样用。在葡萄牙，aceito 只是动词变位 eu aceito（我接受）。",
+					"容易出错的地方在于：只看动词来选形式，却忘了看助动词。与 ter 连用时，分词用规则形式，而且永远不变：O diretor tinha aceitado a proposta antes da reunião。与 ser、estar 或 ficar 连用时，用短形式，并与主语保持一致：A proposta foi aceite。所以不要写 foi aceitado、está entregado、ficou prendido 或 foi elegido。在葡萄牙，你也会听到和读到 tinha entregue、tinha aceite、tinha limpo 和 tinha eleito；entregar 的短形式实际上更常见，书面语中也是如此。这些说法都可以接受，而对这些动词来说，ter 后面用规则形式永远不会错。但 ganhar、gastar 和 pagar 要用短形式：说 tinha pago，不说 tinha pagado。不要把短形式类推到其他动词上：你可能会听到 tinha chegue 和 tinha trago，但这些不是标准形式，应该说 tinha chegado 和 tinha trazido。"
+				],
+				"examples": [
+					{
+						"id": "b1-double-participles-1",
+						"text": "A tua proposta foi aceite pela direção.",
+						"translation": "你的提案被管理层接受了。",
+						"focus": "foi aceite",
+						"distractors": [
+							"foi aceitado",
+							"foi aceito",
+							"foi aceita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-2",
+						"text": "Os trabalhos já estão todos entregues.",
+						"translation": "作业已经全部交上来了。",
+						"focus": "entregues",
+						"distractors": [
+							"entregados",
+							"entregue",
+							"entregas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-3",
+						"text": "O Tiago tinha acendido a lareira antes de chegarmos.",
+						"translation": "我们到之前，Tiago 已经把壁炉的火生起来了。",
+						"focus": "tinha acendido",
+						"distractors": [
+							"tinha acendida",
+							"estava acendido",
+							"tinha acender"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-4",
+						"text": "Quando chegámos, as luzes da sala estavam acesas.",
+						"translation": "我们到的时候，客厅的灯亮着。",
+						"focus": "acesas",
+						"distractors": [
+							"acendidas",
+							"aceso",
+							"acesos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-5",
+						"text": "Eu já tinha pago a conta quando a Inês chegou.",
+						"translation": "Inês 到的时候，我已经付过账了。",
+						"focus": "pago",
+						"distractors": [
+							"paga",
+							"pagos",
+							"pagar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-6",
+						"text": "Ultimamente tenho gasto demasiado dinheiro em restaurantes.",
+						"translation": "最近我在餐馆花的钱太多了。",
+						"focus": "gasto",
+						"distractors": [
+							"gasta",
+							"gastos",
+							"gastar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-7",
+						"text": "O presidente da Câmara foi eleito em outubro.",
+						"translation": "市长是十月当选的。",
+						"focus": "foi eleito",
+						"distractors": [
+							"foi elegido",
+							"foi eleita",
+							"foram eleito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-8",
+						"text": "O diretor tinha aceitado a proposta antes da reunião.",
+						"translation": "开会之前，主任就已经接受了这个提案。",
+						"focus": "tinha aceitado",
+						"distractors": [
+							"tinha aceitada",
+							"foi aceite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "间接引语",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "间接引语：disse que estava, perguntou se",
+				"summary": "用 disse、perguntou 等过去时动词转述别人说过或问过的话时，时态要往后退一步，aqui、amanhã 等词也要相应改变。转述问句时用 se 或原来的疑问词。",
+				"pattern": [
+					"disse que：estou → estava, fiz → tinha feito, farei → faria",
+					"命令式 → 虚拟式过去未完成时：“Espere aqui.” → Disse-me que esperasse ali.",
+					"perguntou se + 是非问句；perguntou onde, quando, quem, o que + 特殊疑问句"
+				],
+				"body": [
+					"用过去时动词（disse, contou, explicou, prometeu）转述别人的话时，被转述部分的动词通常要往后退一步。这一点和汉语很不一样：汉语动词没有时态变化，“他说他很累”无论何时转述都一样；葡语则必须改变动词形式。presente（现在时）变成 pretérito imperfeito（未完成过去时）：“Estou cansado.” → O Pedro disse que estava cansado。pretérito perfeito（简单过去时）变成 mais-que-perfeito composto（复合过去完成时），即 tinha + 过去分词：“Perdi as chaves.” → Contou-me que tinha perdido as chaves。口语中常常保留 perfeito（Contou-me que perdeu as chaves），而简单形式 perdera 属于文学书面语。futuro（将来时）变成 condicional（条件式）：“Ligarei amanhã.” → Disse que ligaria no dia seguinte。口语中常用 imperfeito 代替 condicional：Disse que ligava no dia seguinte，两种都可以。用 ir + 不定式表示的打算变成 ir 的 imperfeito：“Vou sair.” → Disse que ia sair。如果转述动词是 presente（diz que），时态不变：A Rita diz que está cansada。如果所说的事现在仍然成立，disse 后面也可以保留 presente：O Pedro disse que mora no Porto。imperfeito、mais-que-perfeito 和 condicional 不变：“Estava a chover.” → Disse que estava a chover。presente do conjuntivo（虚拟式现在时）变成 imperfeito do conjuntivo（虚拟式过去未完成时）：“Espero que gostes.” → Disse que esperava que eu gostasse。",
+					"imperativo（命令式）的命令在 que 后面变成 pretérito imperfeito do conjuntivo（虚拟式过去未完成时）：“Espere aqui, por favor.” → A rececionista disse-me que esperasse ali。日常口语中也经常用 para + 不定式：A rececionista disse-me para esperar ali。与 pedir 连用时两种都很常见：Pediu-me que esperasse / Pediu-me para esperar。要分清 pedir 和 perguntar，汉语也分得很清楚：pedir 是请求、要求某人做某事（“请”“要求”），perguntar 是提问（“问”）：Pediu-me que esperasse，Perguntou-me se eu vinha。Pediu-me se eu vinha 是错的。与说话时间、地点相关的词也要变，因为你现在已经在别的地方、别的时间：aqui（这里）→ ali 或 lá（那里），hoje（今天）→ naquele dia（那天），amanhã → no dia seguinte（第二天），ontem → no dia anterior 或 na véspera（前一天），este → aquele。汉语讲往事时也会把“明天”换成“第二天”，葡语同理：讲上个月的事，不要保留 amanhã。人称按常理变化：eu → ele 或 ela，meu → dele 或 dela。",
+					"转述的问句不用问号，动词也和陈述句一样往后退。疑问词保留：“Onde mora?” → O polícia perguntou-me onde eu morava。主语是名词时，动词常常放在前面，和直接问句一样：“Onde mora o Pedro?” → Perguntou-me onde morava o Pedro（也可以说 onde o Pedro morava）。是非问句用 se（是否）引导：“Vens ao jantar?” → A Sofia perguntou-me se eu vinha ao jantar。这正是学习者容易出错的地方（见对比例句）：dizer 后面用 que，但转述的是非问句必须用 se，用 que 或 o que 都是错的。汉语说“她问我来不来”，不需要连接词，所以更要记住这个 se。如果直接问句问的是“什么”，就用 o que（O que queres? 或 Que queres? → Perguntou-me o que eu queria）；名词前面仍用 que：“Que horas são?” → Perguntou-me que horas eram。记住这几种开头：disse que，perguntou se，perguntou onde（或 quando、quem、como、o que）。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "O Pedro disse que estava cansado.",
+						"translation": "Pedro 说他很累。",
+						"focus": "estava",
+						"distractors": [
+							"estivesse",
+							"estavam",
+							"estávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "A Ana contou-me que tinha perdido as chaves no comboio.",
+						"translation": "Ana 告诉我，她把钥匙丢在火车上了。",
+						"focus": "tinha perdido",
+						"distractors": [
+							"tenha perdido",
+							"tinha perdida",
+							"tinha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "O Rui disse que ligaria no dia seguinte.",
+						"translation": "Rui 说他第二天会打电话。",
+						"focus": "ligaria",
+						"distractors": [
+							"ligar",
+							"ligares",
+							"ligado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Quando cheguei, a rececionista disse-me que esperasse ali.",
+						"translation": "我到的时候，前台接待员让我在那儿等着。",
+						"focus": "esperasse",
+						"distractors": [
+							"esperares",
+							"esperar",
+							"esperado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "A Sofia perguntou-me se eu vinha ao jantar.",
+						"translation": "Sofia 问我来不来吃晚饭。",
+						"focus": "se",
+						"distractors": [
+							"que",
+							"o que",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "O polícia perguntou-me onde eu morava.",
+						"translation": "警察问我住在哪里。",
+						"focus": "onde",
+						"distractors": [
+							"qual",
+							"que",
+							"o que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "关系词：o qual, cujo",
+			"lesson": {
+				"id": "b1-relatives-2",
+				"level": "b1",
+				"title": "关系词：o qual, a qual, cujo",
+				"summary": "在 a、de、em、com 以外的介词（para、por、sem、sobre）后面，指物通常用 o qual、a qual、os quais 或 as quais；指人时介词后通常用 quem。Cujo（……的）与被拥有的事物一致；表示地点用 em que 或 onde。",
+				"pattern": [
+					"介词 + o qual, a qual, os quais, as quais：a empresa para a qual trabalho",
+					"cujo, cuja, cujos, cujas + 被拥有的名词：o senhor cuja filha conheço",
+					"地点：a rua em que / onde cresci；人：o colega com quem almocei"
+				],
+				"body": [
+					"汉语的定语放在名词前面，用“的”连接（我工作的公司），不需要关系代词，介词也常常省掉；葡语则把从句放在名词后面，用关系词引导，介词必须保留。Que 是最常用的关系词，在 a、de、em、com 这几个介词后面可以指物：o livro de que te falei，a casa em que vivo。在其他介词（para、por、sobre、sem、entre、contra、durante）以及 perto de、por causa de 这类短语后面，通常用 o qual。它与所指名词的性和数一致，冠词照常与介词缩合（por + a qual → pela qual，por causa de + o qual → por causa do qual）；para、sem、sobre、entre、contra 和 durante 不缩合：a empresa para a qual trabalho（我工作的公司），a razão pela qual saí（我离开的原因），os óculos sem os quais não vejo nada，o problema por causa do qual cheguei tarde。与 razão 和 motivo 连用时，也会见到 por que：a razão por que saí 同样正确。O qual 在 a、de、em、com 后面也正确（o livro do qual te falei），但听起来更正式。介词绝不能挪到句末，必须紧挨在关系词前面。",
+					"表示地点可以用 em que 或 onde，两者都正确、都常用：a rua em que cresci，a cidade onde nasci。与 de 和 para 连用时，介词放在 onde 前面：a cidade de onde venho，o sítio para onde vamos。与要求 a 的移动动词（ir、chegar）连用时，a + onde 合写成一个词 aonde：o sítio aonde vamos todos os verões；它在疑问句中也很常见：Aonde vais? 你还会听到和读到缩合形式 donde：a cidade donde venho。指人时，介词后面最自然的词是 quem：o colega com quem almocei，a amiga a quem dei o livro。这里也可以用 o qual（o colega com o qual almocei），但听起来更正式。在 entre 和 segundo 后面，以及 dois dos quais（其中两个）这样的短语中，指人也通常用 o qual：os amigos entre os quais estava o Rui。没有介词时，指人也用 que：o homem que conheci，绝不能说 o homem quem conheci。Quem 单独使用的情况是：前面没有它可以回指的名词（Quem espera sempre alcança，Não sei quem fez isto），以及用 ser 强调某人的句子：Foi o Pedro quem fez isto（也可以说 Foi o Pedro que fez isto）。",
+					"Cujo 表示所属，相当于“……的”。它放在拥有者和被拥有的事物之间，后面不加冠词，并且与被拥有的事物（而不是拥有者）保持性数一致：o senhor cuja filha conheço（我认识他女儿的那位先生），uma aldeia cujas casas são brancas，a senhora cujo filho trabalha comigo。这就是对比例句的要点：很多人看着拥有者 o senhor 就写成 cujo，但起决定作用的是 filha，所以要用 cuja。后面也不要加冠词（cuja a filha 是错的）。介词放在 cujo 前面，绝不放在后面：a casa em cujo jardim brincávamos（我们小时候常在它的花园里玩的那座房子），o escritor de cujo livro te falei。Cujo 只是关系词，不能用作疑问词：“这件大衣是谁的？”要说 De quem é este casaco? Cujo 属于正式的口语和书面语，日常对话中人们常常避开它：o senhor de quem conheço a filha。你也会听到 o senhor que eu conheço a filha，但这不是标准说法。cujo 要能看懂，并能在书面语中使用。"
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-2-1",
+						"text": "A empresa para a qual trabalho fica no Porto.",
+						"translation": "我工作的公司在波尔图。",
+						"focus": "a qual",
+						"distractors": [
+							"o qual",
+							"os quais",
+							"as quais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-2",
+						"text": "Não sei a razão pela qual a Inês saiu mais cedo.",
+						"translation": "我不知道 Inês 为什么提前走了。",
+						"focus": "pela qual",
+						"distractors": [
+							"pelo qual",
+							"pela que",
+							"por a qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-3",
+						"text": "Esta é a rua em que cresci.",
+						"translation": "这就是我长大的那条街。",
+						"focus": "em que",
+						"distractors": [
+							"onde que",
+							"que",
+							"em qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-4",
+						"text": "O colega com quem almocei é de Braga.",
+						"translation": "和我一起吃午饭的那位同事是布拉加人。",
+						"focus": "quem",
+						"distractors": [
+							"qual",
+							"cujo",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-5",
+						"text": "Visitámos uma aldeia cujas casas são brancas.",
+						"translation": "我们参观了一个村庄，那里的房子都是白色的。",
+						"focus": "cujas",
+						"distractors": [
+							"cujos",
+							"cuja",
+							"cujas as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-6",
+						"text": "O senhor cuja filha conheço vive em Sintra.",
+						"translation": "我认识他女儿的那位先生住在辛特拉。",
+						"focus": "cuja",
+						"distractors": [
+							"cujo",
+							"cujas",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qual",
+					"cujo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Haver de + 不定式",
+			"lesson": {
+				"id": "b1-haver-de",
+				"level": "b1",
+				"title": "Haver de + 不定式：hei de ir, hás de gostar",
+				"summary": "Hei de、hás de、há de + 不定式表示坚定的决心、承诺或有把握的预言：Hei de ir ao Japão。用在疑问句中表示疑惑或不耐烦：O que hei de fazer? Quem há de ser a esta hora?",
+				"pattern": [
+					"eu hei de, tu hás de, ele há de, nós havemos de, eles hão de + 不定式",
+					"Ainda hei de ir ao Japão.（总有一天，我一定要去）Hás de gostar.（你会喜欢的）",
+					"Quem há de ser?（到底会是谁？）O que hei de fazer?（我该怎么办？）"
+				],
+				"body": [
+					"Haver de + 不定式的构成是：haver，加 de，再加不定式。它主要用于 presente（现在时）：eu hei de，tu hás de，ele、ela、você 或 o senhor há de，nós havemos de，eles、elas 或 vocês hão de。根据1990年的拼写协定，它不加连字符：写 hei de，而不是旧式的 hei-de，后者在旧书和旧招牌上仍能见到。不定式不随人称变化：Hei de ir，Havemos de ir。de 绝不能省略：hei ir 是错的。",
+					"在葡萄牙，haver de 在日常口语中非常活跃。它带着意愿和感情看待将来：表示坚定的决心（Ainda hei de ir ao Japão，总有一天我一定要去日本），承诺（Havemos de resolver isto，我们一定会解决这件事），或对别人有把握的预言（Vais ver que hás de gostar，你看着吧，你会喜欢的）。它常和 ainda 或 um dia 连用，有点像汉语的“总有一天……一定……”。没有确定时间时，它也可以表示一种随口、友好的打算：Havemos de combinar um café（改天一起喝杯咖啡吧），说的人往往并没有真正的计划，就像汉语的“改天请你吃饭”。在疑问句中，haver de 表示疑惑或惊讶，常带一点不耐烦：Quem há de ser a esta hora?（这个时候到底会是谁？），O que hei de fazer?（我该怎么办？）。如果只是单纯的猜测，就用 futuro（将来时）：Quem será?（会是谁呢？）。作为回答，Quem há de ser? 也可以表示“还能是谁？”：— Quem é? — Quem há de ser? Sou eu! 你还会听到 imperfeito（未完成过去时）havia de，尤其在感叹句中：Havias de ver a cara dele!（你真该看看他那副表情！）",
+					"比较一下其他表示将来的方式。ir + 不定式是中性的日常将来表达，用于计划和安排：Vou jantar com a Rita。futuro simples（简单将来时，如 faremos、irei）更正式，或者表示猜测（Serão umas dez horas，大概十点左右吧）。Haver de 是带着意愿或感情看将来，而不是中性的计划，所以不适合普通的时间安排。强调决心时它可以和日期连用（Amanhã hei de falar com ele，明天我一定要和他谈谈），但用于普通安排就显得过于强烈。对比例句说明了这一点：明天八点坐火车，要说 Amanhã às oito vou apanhar o comboio，或者干脆说 Amanhã às oito apanho o comboio（时刻安排常用 presente）。单独的 hei 永远是错的；hei de apanhar 语法上没错，但听起来好像你要排除万难赶上这趟火车。普通安排请用 ir + 不定式或 presente。也不要把 haver de 理解为“必须”：表示义务要用 ter de。Tenho de ir 是“我必须去”；Hei de ir 是“我一定会去”。"
+				],
+				"examples": [
+					{
+						"id": "b1-haver-de-1",
+						"text": "Eu ainda hei de ir ao Japão.",
+						"translation": "总有一天我一定要去日本。",
+						"focus": "hei de",
+						"distractors": [
+							"há de",
+							"hás de",
+							"hei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-2",
+						"text": "Vais ver que hás de gostar deste restaurante.",
+						"translation": "你看着吧，你会喜欢这家餐厅的。",
+						"focus": "hás de",
+						"distractors": [
+							"hás",
+							"hás a",
+							"havemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-3",
+						"text": "Nós havemos de resolver este problema, prometo.",
+						"translation": "我们一定会解决这个问题的，我保证。",
+						"focus": "havemos de",
+						"distractors": [
+							"havermos de",
+							"havemos",
+							"hão de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-4",
+						"text": "Quem há de ser a esta hora da noite?",
+						"translation": "这么晚了，到底会是谁啊？",
+						"focus": "há de",
+						"distractors": [
+							"há",
+							"há a",
+							"haver de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-5",
+						"text": "Não sei o que hei de dizer à minha mãe.",
+						"translation": "我不知道该跟我妈妈说什么。",
+						"focus": "hei de",
+						"distractors": [
+							"hei",
+							"hei a",
+							"havia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-6",
+						"text": "Amanhã às oito vou apanhar o comboio para Faro.",
+						"translation": "明天八点我要坐火车去法鲁。",
+						"focus": "vou",
+						"distractors": [
+							"hei",
+							"ir",
+							"vou de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "欧洲葡语的副动词",
+			"lesson": {
+				"id": "b1-gerund",
+				"level": "b1",
+				"title": "欧洲葡语的副动词：chegando 与 ao chegar",
+				"summary": "在葡萄牙，副动词（falando, saindo）主要用于书面语；口语中只保留在 ir + 副动词、指路（passando a ponte）和固定说法（pensando bem）中。对话里表示“……的时候”用 ao + 不定式，表示正在进行用 estar a + 不定式。",
+				"pattern": [
+					"ao + 不定式 = ……的时候、一……就：Ao sair, fecha a porta.",
+					"-ando, -endo, -indo（pôr → pondo），主要用于书面语：Chegando a Lisboa, telefonou à mãe.",
+					"ir + 副动词 = 逐渐变化：A situação vai melhorando."
+				],
+				"body": [
+					"副动词（gerúndio）以 -ando、-endo 或 -indo 结尾（pôr 及其派生词以 -ondo 结尾：pondo，compondo）：falando，fazendo，saindo。即使是不规则动词，副动词也是规则的（tendo，vindo，pondo；注意 vindo 也是 vir 的过去分词：tenho vindo）。在巴西副动词随处可用，但在葡萄牙要少得多，关键是知道什么时候不该用它。表示正在进行的动作（汉语的“正在……”），欧洲葡语说 estar a + 不定式：O bebé está a dormir。在巴西以及阿连特茹和阿尔加维的部分地区，你会听到 está dormindo，但这不是你要学的规范。同样的 a + 不定式也可以表示做事的方式，尤其是在移动动词后面：O Rui saiu de casa a correr（Rui 跑着出了家门）；巴西说 saiu correndo。",
+					"葡萄牙使用副动词主要是在书面语和比较正式的口语中，用来表示主要动作的时间或原因，通常用逗号隔开，自成一个部分：Chegando a Lisboa, o Tiago telefonou à mãe（一到里斯本）。Sabendo que ia chover, a Rita levou o guarda-chuva（知道要下雨）。在书面语中它也可以表示方式：Respondeu sorrindo（微笑着回答）；口语中说 respondeu a sorrir。它还可以表示条件：Havendo tempo, passamos lá（如果有时间，我们就去那儿一趟）。口语中也保留了一些固定说法，比如 pensando bem（仔细想想），指路时也常用副动词：Passando a ponte, é a primeira à direita。用 ir + 副动词表示缓慢、逐渐的变化，在葡萄牙的日常口语中也很常见：A situação vai melhorando aos poucos（情况正慢慢好转），Os dias vão ficando maiores。",
+					"在对话中，表示“……的时候”“一……就”最常用的简短说法是 ao + 不定式：Ao sair, não te esqueças de fechar a porta（出门的时候，别忘了关门）。Caí ao descer as escadas（我下楼梯时摔倒了）。用 tu 称呼对方时，你常会听到人称不定式：Ao saíres, não te esqueças de fechar a porta。两种都正确。quando + 变位动词在口语中同样常用，不必回避：Quando saíres, não te esqueças de fechar a porta。Ao + 不定式就是书面语 Chegando a Lisboa 或 Saindo de casa 在日常口语中的对应说法。对比例句展示了一个陷阱：学过英语或巴西葡语的人容易把“宝宝正在睡觉”说成副动词，但在葡萄牙要说 O bebé está a dormir，用 a 加不定式。表示原因或条件时，口语用 como 和 se：Como sabia que ia chover, a Rita levou o guarda-chuva；se houver tempo, passamos lá。副动词留给以下情况：书面语中表示时间、方式、原因和条件（口语中表示方式用 a + 不定式：saiu a correr），指路（passando a ponte），ir + 副动词，以及少数固定说法。"
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-1",
+						"text": "Ao sair, não te esqueças de fechar a porta.",
+						"translation": "出门的时候，别忘了关门。",
+						"focus": "Ao sair",
+						"distractors": [
+							"Ao saindo",
+							"Ao saído",
+							"Ao saio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-2",
+						"text": "Chegando a Lisboa, o Tiago telefonou à mãe.",
+						"translation": "一到里斯本，Tiago 就给妈妈打了电话。",
+						"focus": "Chegando",
+						"distractors": [
+							"Chegar",
+							"Chega",
+							"Chegam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-3",
+						"text": "Sabendo que ia chover, a Rita levou o guarda-chuva.",
+						"translation": "Rita 知道要下雨，就带上了雨伞。",
+						"focus": "Sabendo",
+						"distractors": [
+							"Saber",
+							"Sabe",
+							"Sabem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-4",
+						"text": "A situação económica vai melhorando aos poucos.",
+						"translation": "经济形势正在慢慢好转。",
+						"focus": "melhorando",
+						"distractors": [
+							"melhorado",
+							"melhorou",
+							"melhora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-5",
+						"text": "Caí ao descer as escadas do metro.",
+						"translation": "我下地铁站的楼梯时摔倒了。",
+						"focus": "ao descer",
+						"distractors": [
+							"ao descendo",
+							"ao desci",
+							"ao descido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-6",
+						"text": "O Rui saiu de casa a correr.",
+						"translation": "Rui 跑着出了家门。",
+						"focus": "a correr",
+						"distractors": [
+							"a correndo",
+							"de correr",
+							"ao correr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-7",
+						"text": "Não faças barulho, o bebé está a dormir.",
+						"translation": "别出声，宝宝在睡觉。",
+						"focus": "a dormir",
+						"distractors": [
+							"a dormindo",
+							"de dormir",
+							"ao dormir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Andar a, ficar a, pôr-se a",
+			"lesson": {
+				"id": "b1-andar-ficar",
+				"level": "b1",
+				"title": "Andar a, ficar a, pôr-se a, vir a, chegar a：最近一直、留下来继续、开始、后来、甚至",
+				"summary": "Andar a + 不定式表示最近一段时间一直在做或时断时续地做某事；ficar a 表示留下来继续做某事；pôr-se a 表示开始做某事，常常是突然的。Vir a 表示后来终于做了某事，chegar a 表示甚至做到了某一步。",
+				"pattern": [
+					"andar a + 不定式（最近一直、时断时续）：Ando a estudar alemão.",
+					"ficar a + 不定式（留下来继续）：Ficámos a conversar. / pôr-se a + 不定式（开始，常为突然）：Pôs-se a rir.",
+					"vir a + 不定式（后来）：Veio a ser médica. / chegar a + 不定式（甚至做到）：Cheguei a pensar nisso."
+				],
+				"body": [
+					"这些结构和 estar a 的构成完全一样：变位第一个动词，再加 a 和不定式。Andar a 描述最近一段时间（几天或几周）一直在进行、常常时断时续的事情，有点像汉语的“最近一直在……”：Ando a estudar alemão（我最近在学德语），A Rita anda a dormir mal（Rita 最近睡得不好）。这里的 andar 和走路毫无关系。ultimamente、nos últimos tempos 这类词和它很搭配。用在疑问句中可能带一点责备的口气：Andas a fumar outra vez?（你又抽起烟来了？）Ficar a + 不定式表示留下来继续做某事，常常是在别人离开或某件事结束之后：Ficámos a conversar até tarde（我们留下来一直聊到很晚）。它也可以表示留下来做某事：Ficas a jantar?（你留下来吃晚饭吗？）注意一个非常常用的固定说法 ficar a saber，意思是“得知”：Fiquei a saber que ela vai casar（我得知她要结婚了）。",
+					"Pôr-se a 表示开始做某事，常常是突然的或作为一种反应：O bebé pôs-se a chorar（宝宝突然哭了起来）。在普通陈述句中，代词用连字符接在动词后面：pus-me，pôs-se，pusemo-nos（-mos 的 -s 在 nos 前脱落）。和欧洲葡语一贯的规则一样，在 não、nunca、já、também、só、ainda 等词后面，在 todos、ninguém、alguém 这类主语后面，以及在 quando、que、se、porque 等词引导的从句里，代词放在动词前面：Não se pôs a chorar. Nunca me pus a pensar nisso. Todos se puseram a rir. Quando se pôs a rir, todos olharam para ela. 但在 a Sofia 或 ela 这类普通主语后面、在 e 或 mas 后面，以及在 quando 从句之后的主句中，代词留在动词后面：A Sofia pôs-se a rir（A Sofia se pôs a rir 是巴西的语序）。Olhou para mim e pôs-se a rir. Quando chegou a casa, pôs-se a cozinhar.",
+					"Vir a + 不定式表示后来做了某事，稍微正式一些，常用于叙述：Ela veio a ser médica（她后来成了医生）。它也很常用来说以后可能发生的事：Isso ainda pode vir a acontecer（这件事将来还是可能发生的）。日常口语中表示“最后还是……”，用 acabar por：Acabei por ficar em casa（我最后还是待在家里了）。Chegar a 表示真的做到了某一步，相当于汉语的“甚至……过”：Cheguei a pensar em mudar de casa（我甚至想过搬家）。和 não 或 nunca 连用时，表示最终没有走到那一步：Não cheguei a ver o jogo（我最后没能看成那场比赛）；Nunca cheguei a ver esse filme（我一直没机会看那部电影）。",
+					"有两点容易出错。第一，andar a 不等于 estar a。Estar a 描述此刻或这段时间正在发生的事；andar a 强调反复发生或分散在一段时间里的事，而不是你此刻正在进行的某个动作。Estou a estudar alemão 和 Ando a estudar alemão 都可以（后者强调“最近”），但解释你此刻为什么不能做某事时，要说 Estou a conduzir，不能说 Ando a conduzir。第二，在标准欧洲葡语中，andar a 和 ficar a（和 estar a 一样）后接 a + 不定式。在巴西以及葡萄牙南部部分地区和亚速尔群岛的方言中，你会听到用副动词的说法（ando estudando，ficamos conversando），但这不是你要学的规范。Vir a、chegar a 和 pôr-se a 在任何地方都用 a + 不定式。"
+				],
+				"examples": [
+					{
+						"id": "b1-andar-ficar-1",
+						"text": "A Rita anda a estudar alemão à noite.",
+						"translation": "Rita 最近晚上在学德语。",
+						"focus": "a estudar",
+						"distractors": [
+							"em estudar",
+							"estudar",
+							"de estudar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-2",
+						"text": "Ontem a Inês e eu ficámos a conversar até à meia-noite.",
+						"translation": "昨天我和 Inês 留下来一直聊到半夜。",
+						"focus": "a conversar",
+						"distractors": [
+							"conversar",
+							"conversámos",
+							"em conversar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-3",
+						"text": "Quando ouviu a notícia, a Sofia pôs-se a chorar.",
+						"translation": "听到这个消息，Sofia 一下子哭了起来。",
+						"focus": "pôs-se",
+						"distractors": [
+							"se pôs",
+							"põe-se",
+							"pôr-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-4",
+						"text": "A Beatriz veio a ser diretora da escola onde estudou.",
+						"translation": "Beatriz 后来成了她母校的校长。",
+						"focus": "veio",
+						"distractors": [
+							"pôs-se",
+							"põe-se",
+							"vieram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-5",
+						"text": "Nunca cheguei a ver esse filme; não tive tempo.",
+						"translation": "我一直没机会看那部电影，没有时间。",
+						"focus": "cheguei",
+						"distractors": [
+							"chego",
+							"pus-me",
+							"chegar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-6",
+						"text": "Agora não posso atender: estou a conduzir.",
+						"translation": "我现在不能接电话：我在开车。",
+						"focus": "estou",
+						"distractors": [
+							"ando",
+							"cheguei"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andar",
+					"ficar",
+					"pôr",
+					"vir",
+					"chegar"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "原因与让步：como, já que, apesar de, embora",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "原因与让步：porque, como, já que, apesar de, embora",
+				"summary": "表示原因用 porque（放在主要内容之后）、como（放在之前），或 já que、visto que（前后都可以）。表示让步用 apesar de 加名词或不定式（“尽管”），用 embora、ainda que（“虽然”）或 mesmo que（“即使”）加虚拟式。",
+				"pattern": [
+					"主要内容 + porque + 原因 / Como + 原因, 主要内容：Como estava a chover, ficámos em casa.",
+					"apesar de + 名词或不定式：apesar da chuva, apesar de estar cansada",
+					"embora / mesmo que / ainda que + 虚拟式：Embora seja tarde, ..."
+				],
+				"body": [
+					"表示原因最常用的词是 porque（因为），通常放在主要内容之后：Fiquei em casa porque estava com febre。如果想把原因放在前面，就用 como（由于）；como 从句必须放在主句之前，通常在句首：Como estava a chover, ficámos em casa。Já que 和 visto que（既然、鉴于）可以放在前面也可以放在后面，引出听话人已经知道或接受的理由：Já que estás aqui, ajuda-me。Visto que 听起来稍正式一些。这些词后面都用普通的直陈式。名词前面要用 por causa de（因为、由于），绝不能用 porque：Ficámos em casa por causa da chuva。另外，汉语习惯说“因为……所以……”，前后成对；葡语通常只用一个连接词，用了 porque 或 como，就不要再加 por isso。",
+					"要表示某事在不利条件下仍然发生，有两类表达。Apesar de（尽管、不顾）是介词，所以后面接名词或不定式，绝不接变位动词。de 与冠词缩合：apesar da chuva，apesar do frio。接不定式：Apesar de estar cansada, a Inês foi ao ginásio。不定式要带与其主语相应的人称词尾（即 infinitivo pessoal，人称不定式），无论这个主语是否与主句主语相同：Apesar de estarmos atrasados, parámos para tomar café；apesar de estares doente。eu、ele、ela 和 você 的形式与普通不定式相同。如果主语是名词，就放在不定式前面：Apesar de os bilhetes serem caros, fomos ao concerto。在规范的书面语中，de 不与这个主语的冠词缩合（apesar de os bilhetes），不过口语中常说 apesar dos bilhetes serem。Embora（虽然）是连词，后面接完整的从句，从句动词总是用虚拟式（conjuntivo）：Embora o hotel seja caro, vale a pena。表示过去用 pretérito imperfeito do conjuntivo（虚拟式过去未完成时）：embora estivesse cansada。表示在过去某事之前已完成的动作，用 pretérito mais-que-perfeito composto do conjuntivo（虚拟式复合过去完成时）：Embora tivesse estudado muito, chumbou（虽然他学得很努力，还是没考过；chumbar = 考试不及格）。你也会见到 pretérito perfeito composto do conjuntivo（虚拟式复合过去时）：Embora tenha estudado muito, chumbou。Mesmo que（即使）也接虚拟式：Mesmo que chova, vamos à praia。Ainda que 的意思与 embora 或 mesmo que 差不多，听起来更正式。",
+					"注意几组对比。表示原因的 como 只能放在主要内容之前：可以说 Como estava com febre, fiquei em casa，但放在主要内容之后就要用 porque，不能用 como。“虽然”和“尽管”在汉语里意思接近，在葡语里结构却不同：apesar de + 不定式（apesar de estar），而 embora + 虚拟式（embora esteja）。apesar de 后面绝不能直接接变位动词，embora 后面绝不能用直陈式。还有，汉语说“虽然……但是……”，葡语用了 embora 就不再加 mas：说 Embora o hotel seja caro, vale a pena，不说 Embora o hotel seja caro, mas vale a pena。不要被 vou-me embora（我走了）弄糊涂：那里的 embora 意思是“离开”，不是“虽然”。"
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Como estava a chover, ficámos em casa a ver filmes.",
+						"translation": "由于在下雨，我们待在家里看电影。",
+						"focus": "Como",
+						"distractors": [
+							"Embora",
+							"Apesar de",
+							"Mesmo que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Fiquei em casa porque estava com febre.",
+						"translation": "我待在家里，因为我发烧了。",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"apesar de",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Já que estás em Lisboa, vem jantar connosco amanhã.",
+						"translation": "既然你在里斯本，明天来和我们一起吃晚饭吧。",
+						"focus": "Já que",
+						"distractors": [
+							"Embora",
+							"Apesar de",
+							"Mesmo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Apesar da chuva, fomos a Sintra no domingo.",
+						"translation": "尽管下雨，我们星期天还是去了辛特拉。",
+						"focus": "Apesar da",
+						"distractors": [
+							"Apesar a",
+							"Embora",
+							"Mesmo que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Apesar de estar cansada, a Inês foi ao ginásio.",
+						"translation": "尽管很累，Inês 还是去了健身房。",
+						"focus": "estar",
+						"distractors": [
+							"esteja",
+							"está",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Embora o hotel seja caro, vale a pena.",
+						"translation": "虽然这家酒店很贵，但很值得。",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"ser",
+							"era"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Mesmo que chova, vamos à praia amanhã.",
+						"translation": "即使下雨，我们明天也要去海滩。",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"choveu",
+							"chover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já que",
+					"visto que",
+					"apesar de",
+					"embora",
+					"mesmo que",
+					"ainda que"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "连接词：no entanto, portanto, aliás, ou seja",
+			"lesson": {
+				"id": "b1-connectors",
+				"level": "b1",
+				"title": "连接观点：no entanto, portanto, aliás, ou seja",
+				"summary": "连接词表明观点之间的关系：no entanto、contudo 和 porém（然而），portanto 和 por isso（所以），aliás（其实；或者说），ou seja 和 isto é（也就是说），além disso（此外），以及书面语中的 pois（因为）。",
+				"pattern": [
+					"转折：no entanto, contudo, porém / 结果：por isso, portanto",
+					"补充：além disso / 其实、或者说：aliás / 解释：ou seja, isto é / 原因（书面）：pois",
+					"句子。No entanto, ... / ..., por isso ... / ..., ou seja, ..."
+				],
+				"body": [
+					"连接词表明一句话与下一句话之间的关系。在同一个句子里，日常口语用 mas 表示转折。另起一句或写得更正式时，用 no entanto、contudo 或 porém（然而、不过）。它们通常放在句首，后面加逗号，但也可以放在句中，前后用逗号隔开：O plano é bom. É, no entanto, muito caro. Contudo 和 porém 比 no entanto 更有书面语色彩。小心 entretanto：在葡萄牙它通常表示“与此同时、在这期间”（Entretanto, a Rita chegou）；“然而”的意思在巴西常见得多。引出结果用 por isso（所以、因此）或 portanto（因此）。口语中 então（于是、那么）也很常用：Estava a chover, então fiquei em casa。在葡萄牙，portanto 在口语中还常被当作填充词，有点像汉语的“就是说”“那个”。",
+					"Aliás 在葡萄牙非常常用。它可以引出一个更有力的论点（其实、事实上）：Gosto do Porto; aliás, é a minha cidade preferida。也可以纠正刚说过的话（或者说、不对）：Vemo-nos na terça, aliás, na quarta。Ou seja 和 isto é（也就是说、换句话说）用来解释或换个说法：daqui a dois dias, ou seja, na sexta。Além disso（此外、而且）再补充一点。书面语中的 pois 意思是“因为、由于”：Não saí, pois estava a chover。这个意思的 pois 总是放在主要内容之后，绝不放在句首：不能说 Pois estava a chover, não saí。口语中单独的 pois 通常表示“对”“就是嘛”（Pois é!），所以表示“因为”的 pois 留给书面语。",
+					"学习者最容易混淆的一对是 por isso 和 porque。Por isso 引出结果（所以），porque 引出原因（因为）：Estava doente, por isso não fui trabalhar（我病了，所以没去上班），而 Não fui trabalhar porque estava doente。如果把 por isso 换成 porque（Estava doente porque não fui trabalhar），意思就变成了“我病了，是因为没去上班”。另外，no entanto 和 portanto 看起来很像，意思却几乎相反：no entanto 是“然而”，portanto 是“因此”。"
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-1",
+						"text": "O hotel é bonito. No entanto, os quartos são pequenos.",
+						"translation": "这家酒店很漂亮。不过，房间很小。",
+						"focus": "No entanto",
+						"distractors": [
+							"Portanto",
+							"Por isso",
+							"Ou seja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-2",
+						"text": "O museu fecha às seis, portanto temos de sair já.",
+						"translation": "博物馆六点关门，所以我们得马上走了。",
+						"focus": "portanto",
+						"distractors": [
+							"porque",
+							"pois",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-3",
+						"text": "Estava doente, por isso não fui trabalhar.",
+						"translation": "我病了，所以没去上班。",
+						"focus": "por isso",
+						"distractors": [
+							"porque",
+							"no entanto",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-4",
+						"text": "Gosto muito do Porto; aliás, é a minha cidade preferida.",
+						"translation": "我很喜欢波尔图；其实，它是我最喜欢的城市。",
+						"focus": "aliás",
+						"distractors": [
+							"porém",
+							"contudo",
+							"no entanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-5",
+						"text": "A reunião é na terça, ou seja, daqui a dois dias.",
+						"translation": "会议在星期二，也就是两天以后。",
+						"focus": "ou seja",
+						"distractors": [
+							"porém",
+							"contudo",
+							"no entanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-6",
+						"text": "O passeio é barato. Além disso, inclui o almoço.",
+						"translation": "这次游览很便宜。而且还包午餐。",
+						"focus": "Além disso",
+						"distractors": [
+							"Portanto",
+							"Por isso",
+							"Ou seja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-7",
+						"text": "Não fui à festa, pois tinha um exame no dia seguinte.",
+						"translation": "我没去聚会，因为第二天有考试。",
+						"focus": "pois",
+						"distractors": [
+							"portanto",
+							"no entanto",
+							"por isso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"no entanto",
+					"contudo",
+					"porém",
+					"portanto",
+					"por isso",
+					"aliás",
+					"ou seja",
+					"isto é",
+					"além disso",
+					"pois"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Qualquer, cada, ambos",
+			"lesson": {
+				"id": "b1-qualquer-cada",
+				"level": "b1",
+				"title": "Qualquer, cada, todo, ambos：任何、每个、整个、两个都",
+				"summary": "Qualquer 表示“任何一个、随便哪个”（复数 quaisquer），cada 表示“每个”，永远不变；todo o 表示“整个”，todos os 表示“每个、所有”；ambos 表示“两个都”。“我什么都不要”要说 Não quero nada。",
+				"pattern": [
+					"qualquer + 单数名词（复数 quaisquer + 复数名词）：qualquer pessoa, a qualquer hora",
+					"cada + 单数名词，永不变化：cada dia, cada aluno, cada um, cada uma / 每两天：de dois em dois dias",
+					"todo o dia（一整天）/ todos os dias（每天）/ ambos os, ambas as + 复数名词"
+				],
+				"body": [
+					"Qualquer 表示“任何、随便哪一个、哪个都行”。它放在单数名词前面，阴阳性同形：qualquer livro，qualquer pessoa，a qualquer hora。它的复数是 quaisquer（-quer 留在词尾），但你很少需要用到。Qualquer coisa 是“随便什么东西、任何东西”，qualquer um 或 qualquer uma 是“任何人、随便哪一个”。如果放在名词后面并与 um 或 uma 连用，意思是“随便某个、没什么特别的”：Dá-me um livro qualquer（随便给我一本书）。",
+					"Cada（每个）永远不变，后面的名词用单数：cada dia，cada aluno，cada pessoa。与数字连用时，cada 表示“每隔”，名词用复数：cada dois dias 或 a cada dois dias（每两天）。不过在日常欧洲葡语中，最常见的说法是 de dois em dois dias：Tomo o comprimido de oito em oito horas（我每八小时吃一次药）。单独使用时说 cada um 或 cada uma（每一个）。Todo 的用法要特别注意。Todo o 或 toda a + 单数名词表示“整个”：todo o dia（一整天），toda a cidade（整个城市）。口语中常把名词放在前面：o dia todo，a cidade toda。注意 toda a gente，意思是“大家、所有人”（巴西说 todo mundo；在葡萄牙，todo o mundo 通常指“全世界”）。在固定说法和正式表述中，todo o + 单数也可以表示“每一、任何”：todo o tipo de（各种各样的），em todo o caso（无论如何）。Todos os 或 todas as + 复数名词表示“每个、所有”：todos os dias（每天），todas as semanas。在葡萄牙，todo 后面的冠词不能省略（但在 este、esse、aquele 前面不用冠词：todo este tempo，toda essa gente）；在巴西你会看到 todo dia 表示“每天”，但这不是欧洲葡语的形式。不要把 todo 和 tudo（一切、所有东西）混淆，tudo 单独使用，永远不变：Comi tudo，但 Comi o bolo todo。Ambos 和 ambas（两个都）与名词一致，后面要加冠词：ambos os pais，ambas as mãos。口语中 os dois 和 as duas 更常用。",
+					"几组对比。Todo o dia 不是“每天”：Choveu todo o dia 的意思是下了一整天雨；“每天”要说 todos os dias。这和汉语“整天”与“每天”的区别正好对应。“我什么都不要”，葡语用 não 加 nada：Não quero nada。不要照着汉语“我不要任何东西”直译成 qualquer coisa：日常口语中 Não quero qualquer coisa 的意思是“我不要随随便便的东西”；要清楚地表达这个意思，可以说 Não quero uma coisa qualquer。疑问句中的“什么、有没有”也不用 qualquer：Tens alguma pergunta? 或干脆说 Tens perguntas?（你有什么问题吗？）。表示“一个……也没有”时，用 nenhum 或 nenhuma，可以放在名词前面或后面，放在后面语气更强：Não há nenhum problema / Não há problema nenhum。在葡萄牙较正式的语言中，你也会在 não 后面见到放在名词前的 qualquer，意思相同：Não há qualquer problema（完全没有问题）。它用于 problema、dúvida 或 razão 这类名词；日常口语中更常用 nenhum。但对于 qualquer coisa，人们会理解成“随随便便的东西”，所以这种正式用法在这里行不通。"
+				],
+				"examples": [
+					{
+						"id": "b1-qualquer-cada-1",
+						"text": "Podes ligar-me a qualquer hora.",
+						"translation": "你可以随时给我打电话。",
+						"focus": "qualquer",
+						"distractors": [
+							"quaisquer",
+							"ambas",
+							"todos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-2",
+						"text": "Cada aluno tem de trazer um dicionário.",
+						"translation": "每个学生都得带一本词典。",
+						"focus": "Cada",
+						"distractors": [
+							"Cadas",
+							"Todos",
+							"Ambos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-3",
+						"text": "Comprei duas camisolas e cada uma custou vinte euros.",
+						"translation": "我买了两件毛衣，每件二十欧元。",
+						"focus": "cada uma",
+						"distractors": [
+							"cada um",
+							"cada umas",
+							"cadas uma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-4",
+						"text": "Ontem choveu todo o dia, por isso ficámos em casa.",
+						"translation": "昨天下了一整天雨，所以我们待在家里。",
+						"focus": "todo o dia",
+						"distractors": [
+							"todos os dias",
+							"cada dia",
+							"qualquer dia"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-5",
+						"text": "Vou ao ginásio todos os dias de manhã.",
+						"translation": "我每天早上都去健身房。",
+						"focus": "todos os dias",
+						"distractors": [
+							"todo o dia",
+							"todas as dias",
+							"quaisquer dias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-6",
+						"text": "Ambas as irmãs da Rita vivem em Braga.",
+						"translation": "Rita 的两个姐妹都住在布拉加。",
+						"focus": "Ambas as",
+						"distractors": [
+							"Ambos os",
+							"Ambas",
+							"Ambos as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-7",
+						"text": "Não quero nada, obrigado.",
+						"translation": "我什么都不要，谢谢。",
+						"focus": "nada",
+						"distractors": [
+							"qualquer",
+							"cada coisa",
+							"alguma coisa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qualquer",
+					"cada",
+					"todo",
+					"ambos"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "带介词的动词",
+			"lesson": {
+				"id": "b1-verb-prepositions",
+				"level": "b1",
+				"title": "带介词的动词：pensar em, gostar de, sonhar com, chegar a",
+				"summary": "许多葡语动词需要固定的介词：pensar em、sonhar com、precisar de、chegar a。em、de、a 与冠词缩合（no、ao），em 和 de 还与 isso、ele 缩合（nisso、dele），但 com 不缩合（com o mar）；疑问句中介词总是跟着疑问词。",
+				"pattern": [
+					"em：pensar em, acreditar em | de：gostar de, precisar de, depender de, lembrar-se de, esquecer-se de",
+					"com：sonhar com, casar com, concordar com | 移动：chegar a, ir a, ir para",
+					"em + isso = nisso；de + ele = dele；em + o = no；de + a = da；但 com + o = com o"
+				],
+				"body": [
+					"许多葡语动词在所涉及的人或事物前面需要一个固定的介词，不能随意省略。汉语的“想”“喜欢”“需要”“记得”后面直接跟宾语，所以中国学习者特别容易漏掉介词：要说 Gosto de café，不能说 Gosto café。em：pensar em（想、考虑）和 acreditar em（相信）：Acredito em ti（我相信你）。表示看法时，用 pensar de，更常用的是 achar：O que pensas disso? 或 O que achas disso?（你觉得这怎么样？）Pensar em 指心里想着的事：Penso muito nisso（我经常想这件事）。de：gostar de（喜欢）、precisar de（需要）、depender de（取决于）、lembrar-se de（记得）和 esquecer-se de（忘记）。Esquecer 也可以不带 -se 和 de：Esqueci a chave 与 Esqueci-me da chave 意思相同。但把两者混在一起的 Esqueci da chave 是巴西口语，在葡萄牙是错的。同样，不带 -se 的 Lembro de ti 是巴西说法；在葡萄牙要说 Lembro-me de ti。不带 -se 时，lembrar 通常表示“提醒”：Lembra-me de ligar à Ana（提醒我给 Ana 打电话）。这里的 me 是被提醒的人：Lembra-me（提醒我）和 Lembro-me（我记得）不是一回事。com：sonhar com（梦见）、casar com（和……结婚）和 concordar com（同意）。所以说 Casou com a Rita（他和 Rita 结婚了）；casar-se com 也同样常用：Casou-se com a Rita。casar com 和汉语的“跟……结婚”正好相似。每个动词要和它的介词一起，作为一个整体来记。",
+					"em、de、a 与后面的冠词缩合（no、do、ao、à），por 也是如此（pelo、pela）。em 和 de 还与指示词缩合（neste、desse、nisso、daquela），但 a 只与 aquele、aquela 和 aquilo 缩合（àquele、àquilo）；a este 和 a isso 分开写。em 和 de 也与 ele、ela 缩合（dele、nela）。例如：Penso no exame（em + o），Preciso da chave（de + a），Gosto daquela praia（de + aquela），Lembro-me dele（de + ele），Vou pensar nisso（em + isso）。com 不与冠词或 ele、ela 缩合（com o、com a、com ele），但 com + mim、ti、si、nós 变成 comigo、contigo、consigo 和 connosco。在葡萄牙，consigo 也是正式的“和您”（Posso falar consigo?）；对 vocês，com vocês 和 convosco 都能听到。在不带冠词的名词或不定式前面，介词单独存在：Gosto de café，Esqueci-me de fechar a porta，Preciso de sair cedo。在 que + 从句前面，有些动词通常省去介词：Preciso que me ajudes，Gosto que me telefonem，Concordo que é caro。规范的书面语可能保留介词：Preciso de que me ajudes。lembrar-se 和 esquecer-se 的标准形式保留 de：Lembro-me de que ele disse isso，Esqueci-me de que hoje é feriado；不带 de 的 lembro-me que 是口语说法。当 ele、ela 或带冠词的名词是不定式的主语时，规范的书面语让 de 分开写：antes de ele chegar，antes de o comboio chegar。de 永远不与宾语代词 o、a 缩合：Esqueci-me de o trazer（我忘了把它带来）。在疑问句中，介词总是跟着疑问词，通常放在句首：Em que estás a pensar?（你在想什么？），De quem gostas mais?（你最喜欢谁？）。口语中整个短语也可以放在句末，这时 que 变成 quê：Estás a pensar em quê? 这有点像汉语“你在想什么？”把疑问词留在原位，但介词仍然要跟着疑问词，绝不能单独留在句末：Que estás a pensar em? 是错的。",
+					"移动动词是学习者最常出错的地方。在葡萄牙，到达某地用 a：Chegámos ao Porto às dez，Cheguei a casa tarde。casa 表示“家”时不带冠词：chegar a casa，ir a casa，ir para casa，estar em casa（不说 à casa、na casa）。表示某人的家时，欧洲葡语也省略冠词：Estou em casa da Ana，Fomos a casa dos meus pais，Jantámos em casa da Ana。当 casa 指作为建筑物的房子、通常带有描述时，冠词又会出现：Passámos o verão na casa de férias da Ana，Fomos à casa nova dos meus pais。在巴西常听到 chegar em（chegou no Porto），但欧洲葡语用 a，所以 Chegámos no Porto 是错的。ir 后面，a 和 para 都表示“去”。ir a 典型用于拜访或办事：Vou ao médico，Vamos a Sintra no domingo，Vou a casa buscar o casaco。ir para 用于要停留或定居的地方，日常口语中也用于平常去的地方：Vou para casa，Vou para o trabalho，O Tiago foi para Londres trabalhar。"
+				],
+				"examples": [
+					{
+						"id": "b1-verb-prepositions-1",
+						"text": "O Pedro pensa sempre no trabalho.",
+						"translation": "Pedro 总是想着工作。",
+						"focus": "no",
+						"distractors": [
+							"do",
+							"com o",
+							"ao"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-2",
+						"text": "Esta noite sonhei com o mar.",
+						"translation": "昨晚我梦见了大海。（esta noite 与过去时连用 = 刚过去的那个夜晚）",
+						"focus": "com o",
+						"distractors": [
+							"do",
+							"ao",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-3",
+						"text": "Lembras-te dele? Estudou connosco em Coimbra.",
+						"translation": "你还记得他吗？他以前和我们一起在科英布拉上学。",
+						"focus": "dele",
+						"distractors": [
+							"de ele",
+							"nele",
+							"com ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-4",
+						"text": "Esqueci-me de comprar pão.",
+						"translation": "我忘了买面包。",
+						"focus": "de",
+						"distractors": [
+							"em",
+							"a",
+							"com"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-5",
+						"text": "Vou pensar nisso e depois digo-te.",
+						"translation": "我考虑一下，然后告诉你。",
+						"focus": "nisso",
+						"distractors": [
+							"em isso",
+							"com isso",
+							"a isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-6",
+						"text": "Não concordo nada com isso.",
+						"translation": "我完全不同意这一点。",
+						"focus": "com isso",
+						"distractors": [
+							"disso",
+							"a isso",
+							"para isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-7",
+						"text": "Chegámos ao Porto às dez da noite.",
+						"translation": "我们晚上十点到了波尔图。",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"à",
+							"na"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-8",
+						"text": "Amanhã vou ao médico às nove.",
+						"translation": "明天九点我要去看医生。",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"do",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Ser、estar 和 ficar：更多用法",
+			"lesson": {
+				"id": "b1-ser-estar-3",
+				"level": "b1",
+				"title": "Ser para, estar para, estar com, ficar de, ficar por",
+				"summary": "Ser、estar 和 ficar 与 para、com、de、por 构成固定搭配，用来表示某物的用途、即将发生的事、此刻的感受（estar com fome）、某人答应要做的事，以及还没做完的事。",
+				"pattern": [
+					"ser para + 名词或不定式：Isto é para comer? | estar para + 不定式：O comboio está para chegar.",
+					"estar com + 名词：estar com fome, com sede, com sono, com frio, com pressa, com medo",
+					"ficar de + 不定式（答应）：Ficou de me ligar. | ficar por + 不定式（尚待完成）：Ficou por fazer."
+				],
+				"body": [
+					"与 para 连用时，ser 和 estar 意思完全不同。Ser para 表示某物的用途或对象：Este bolo é para a festa（这个蛋糕是为聚会准备的），Isto é para comer?（这是吃的吗？），É para levar?（是带走的吗？）。É para + 不定式也可以表示要求：É para entregar amanhã（明天要交）。Estar para + 不定式表示某事即将发生：O comboio está para chegar（火车快到了）。主语是人时，常常表示“正打算”：Estava para te ligar（我正要给你打电话）。口语中更常听到 estar quase a：O comboio está quase a chegar。Estar prestes a 意思相同，稍正式一些。否定形式 não estar para + 名词或不定式表示“没心情”：Hoje não estou para festas（我今天没心情参加聚会）。",
+					"Estar com + 名词表示此刻的感受。汉语用“饿”“渴”“困”“冷”这样的词直接表达，葡语却用 estar com 加名词：estar com fome（饿），com sede（渴），com sono（困），com frio（冷），com calor（热），com pressa（赶时间），com medo（害怕）。不加冠词：Estou com fome，不说 com a fome。表示“很”，用与名词一致的 muito 或 muita：muita fome，muita sede，muito frio，muito sono。比较 Estou com frio（我觉得冷）和 Está frio（天气冷）。ter 加同样的名词意思相同，在葡萄牙表示此刻的感受也同样常用：Tenho fome，Tenho frio，Tenho sono。表示一般或长期的感受，通常用 ter：Tenho medo de cães。Estar com 也很常用来说暂时的疾病或疼痛：Estou com febre，Ela está com gripe，Estou com dores de cabeça；用 ter 也同样正常：Tenho febre，Tenho dores de cabeça。注意：estar constipado 的意思是“感冒了”（懂英语的人别把它当成“便秘”，便秘是 ter prisão de ventre）。estar 后面的 com 绝不能省略：Estou fome 是错的。",
+					"Ficar 有两种容易混淆的结构。Ficar de + 不定式表示某人答应或约好以后做某事：O Miguel ficou de me ligar（Miguel 说好会给我打电话），Ficámos de jantar juntos na sexta。主语是作出承诺的人。Ficar por + 不定式表示某事没做完，还有待完成：A louça ficou por lavar（碗没洗，留在那儿了），Ficaram muitas perguntas por responder。这里的主语是等待处理的事物。东西不可能作出承诺，所以 A louça ficou de lavar 是错的。Estar por 的用法相同，表示目前的状态：A louça ainda está por lavar（碗还没洗呢）。"
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-3-1",
+						"text": "Este bolo é para a festa da Sofia.",
+						"translation": "这个蛋糕是为 Sofia 的聚会准备的。",
+						"focus": "é para",
+						"distractors": [
+							"está para",
+							"está com",
+							"fica de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-2",
+						"text": "O comboio está para chegar.",
+						"translation": "火车快到了。",
+						"focus": "está para",
+						"distractors": [
+							"está de",
+							"fica de",
+							"está com"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-3",
+						"text": "Estamos com muita fome, vamos jantar?",
+						"translation": "我们饿坏了，去吃晚饭吧？",
+						"focus": "Estamos com",
+						"distractors": [
+							"Somos com",
+							"Temos com",
+							"Estamos de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-4",
+						"text": "A Beatriz está com medo de conduzir com esta chuva.",
+						"translation": "下这么大的雨，Beatriz 不敢开车。",
+						"focus": "está com",
+						"distractors": [
+							"é com",
+							"tem com",
+							"está de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-5",
+						"text": "O Miguel ficou de me ligar ao fim do dia.",
+						"translation": "Miguel 说好傍晚给我打电话。",
+						"focus": "ficou de",
+						"distractors": [
+							"ficou por",
+							"ficou com",
+							"está com"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-6",
+						"text": "A louça ficou por lavar.",
+						"translation": "碗留着没洗。",
+						"focus": "por",
+						"distractors": [
+							"de",
+							"em",
+							"com"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser",
+					"estar",
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "比较（二）：cada vez mais, quanto mais",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "比较（二）：cada vez mais, quanto mais ..., mais ..., tão ... que",
+				"summary": "表示随时间变化用 cada vez mais 或 menos，表示两者同步增长用 quanto mais ..., mais ...。O mais ... possível 表示“尽可能……”，tão ... que 表示“如此……以至于”；与数字连用时说 mais de，而不是 mais do que。",
+				"pattern": [
+					"cada vez mais / menos + 形容词、副词或名词：Está cada vez mais frio.",
+					"quanto mais ..., mais ...：Quanto mais estudas, mais aprendes. | o mais cedo possível",
+					"tão + 形容词或副词 + que | 动词 + tanto que | tanto(s), tanta(s) + 名词 + que | mais de cem，但 mais do que eu"
+				],
+				"body": [
+					"要表示某事随时间不断增加或减少，在形容词、副词或名词前加 cada vez mais 或 cada vez menos，相当于汉语的“越来越……”：Os preços estão cada vez mais altos，Há cada vez menos gente nas aldeias。这是葡语中自然的说法；mais e mais 听起来像翻译腔。与 bom 和 bem、mau 和 mal 连用时，要用 melhor 和 pior：Falas cada vez melhor，O tempo está cada vez pior（不说 cada vez mais bom，也不说 Falas cada vez mais bem；mais bem 只用在过去分词前面：Está cada vez mais bem pago）。Grande 变成 maior（cada vez maior，绝不说 mais grande）。在葡萄牙，pequeno 的日常比较形式是 mais pequeno（cada vez mais pequeno）；menor 更正式或更抽象。与动词连用时，cada vez 也可以放在前面，mais 放在动词后面：Cada vez gosto mais de Lisboa。要表示两件事同步增长，用 quanto mais ..., mais ...，相当于汉语的“越……越……”：Quanto mais leio, mais quero ler。mais 和 menos 可以组合：Quanto mais trabalho, menos durmo。谈论将来时，quanto mais 后面的动词用虚拟式将来时（futuro do conjuntivo）：Quanto mais cedo chegares, melhor（你越早到越好）。还有一个简短的固定说法：Quanto mais cedo, melhor（越早越好）。",
+					"O mais ... possível 表示“尽可能……”：Liga-me o mais depressa possível，Chega o mais cedo possível。o 永远不变，possível 也不变，即使说的是女性：Ela chegou o mais cedo possível。中间的形容词则要一致：Quero uma casa o mais barata possível，Tenta ficar o mais calma possível（对女性说）。当冠词属于名词时，冠词照常一致，这时 possível 也要变成复数：a casa mais barata possível，os preços mais baixos possíveis。表示“如此……以至于”，在形容词或副词前用 tão：Estava tão cansada que adormeci no sofá。在动词后用 tanto：Choveu tanto que a rua ficou cheia de água。在名词前，tanto 要与名词一致：tanta gente，tantos livros。例如：Havia tanta gente que não consegui entrar。",
+					"葡语用两种不同的形式表达“多于”。与数字或数量连用时，说 mais de 或 menos de：mais de cem pessoas（一百多人），menos de dez euros，há mais de três anos。比较两个人或事物时，说 mais do que（或 mais que）：O meu irmão ganha mais do que eu，Gosto mais de praia do que de campo。汉语也是两种结构：“超过一百人”和“比我挣得多”，可以借此记住。所以 Na festa havia mais do que cem pessoas 听起来不对：数字前用 mais de，只有比较时才用 mais do que。"
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Os preços estão cada vez mais altos.",
+						"translation": "物价越来越高了。",
+						"focus": "cada vez mais",
+						"distractors": [
+							"cada vez muito",
+							"cada vezes mais",
+							"toda a vez mais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "Quanto mais leio, mais quero ler.",
+						"translation": "我书读得越多，就越想读。",
+						"focus": "Quanto mais",
+						"distractors": [
+							"O mais",
+							"Tão mais",
+							"Cada mais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Liga-me o mais depressa possível, por favor.",
+						"translation": "请尽快给我打电话。",
+						"focus": "o mais",
+						"distractors": [
+							"a mais",
+							"o tão",
+							"o muito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "Estava tão cansada que adormeci no sofá.",
+						"translation": "我累得在沙发上睡着了。（说话人是女性：cansada）",
+						"focus": "tão",
+						"distractors": [
+							"tanto",
+							"tanta",
+							"muito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Choveu tanto que a rua ficou cheia de água.",
+						"translation": "雨下得太大了，街上全是水。",
+						"focus": "tanto",
+						"distractors": [
+							"tão",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Na festa havia mais de cem pessoas.",
+						"translation": "聚会上有一百多人。",
+						"focus": "mais de",
+						"distractors": [
+							"mais do que",
+							"mais como",
+							"tantas de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-7",
+						"text": "O meu irmão ganha mais do que eu.",
+						"translation": "我哥哥挣得比我多。",
+						"focus": "do que",
+						"distractors": [
+							"de",
+							"como",
+							"que de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"cada",
+					"quanto"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "正式的书面语和口语",
+			"lesson": {
+				"id": "b1-formal-address",
+				"level": "b1",
+				"title": "正式的书面语和口语：o senhor doutor, Exmo. Senhor, tratar por tu",
+				"summary": "在正式的葡语中，要用带冠词的头衔加第三人称动词（O senhor doutor já almoçou?），书信和电子邮件有固定的开头和结尾。在葡萄牙，人们通常等对方提出后才改用 tu 相称。",
+				"pattern": [
+					"o senhor / a senhora（+ 头衔）+ 第三人称动词：A senhora engenheira precisa de mais alguma coisa?",
+					"Exmo. Senhor / Exma. Senhora / Exmos. Senhores | Caro João, Cara Rita | Com os melhores cumprimentos",
+					"vocês / os senhores + 第三人称复数动词：Os senhores querem a conta? | tratar alguém por tu"
+				],
+				"body": [
+					"在葡萄牙，正式场合跟人说话时常用头衔。有大学学位的人称为 o senhor doutor 或 a senhora doutora，工程师称为 o senhor engenheiro 或 a senhora engenheira，老师称为 o professor 或 a professora。这和汉语用头衔当面称呼对方（“王医生”“李工”“张老师”）有些相似，但有两点不同：头衔前要加冠词，动词用第三人称，就像和 o senhor 连用一样：O senhor doutor pode assinar aqui? A doutora Marta quer um café? 注意 doutor 并不等于“博士”，凡是有大学学位的人都可以这样称呼。直接称呼或打招呼时不加冠词：Bom dia, senhor doutor! Senhora engenheira, tem um minuto? 与 o senhor、a senhora 和头衔连用时，“您的”是 o seu 或 a sua（Aguardo a sua resposta），介词后的“您”是 si（Isto é para si），com + si 是 consigo，宾语代词是 o、a 和 lhe：Posso ajudá-lo? Já lhe telefono。书面上头衔要缩写：o Dr. Rui Lopes，a Dr.ª Marta Silva（也写作 Dra.），a Eng.ª Sofia Reis。不要直接对陌生人说 você，因为听起来可能很生硬。要用 o senhor、a senhora 或头衔，或者干脆省略主语：Deseja mais alguma coisa? 对还没有用 tu 相称的同事或熟人，人们常用带冠词的名字加第三人称：A Ana quer um café? O Rui já viu o e-mail?",
+					"正式的书信和电子邮件，开头写 Exmo. Senhor（给男士）或 Exma. Senhora（给女士）。Exmo. 是 Excelentíssimo 的缩写，Exma. 是 Excelentíssima 的缩写，后面常接头衔和姓名：Exma. Senhora Dr.ª Marta Silva。写给公司或机构时用 Exmos. Senhores。比较亲切但仍然礼貌的开头是 Caro João 或 Cara Rita。正式邮件的结尾用 Com os melhores cumprimentos、Cumprimentos，书信中也可以用 Atentamente。写给朋友用 Um abraço 或 Beijinhos。在非常正式的书信和邮件中（银行、律师或政府机构发出的，以及写给高级官员的），你会见到 Vossa Excelência（写作 V. Ex.ª）加第三人称动词。这个只需要认得。",
+					"复数中，vocês 是对一群朋友或同事的普通称呼；与单数 você 不同，复数 vocês 并不生硬。在商店或餐馆里，礼貌的说法是 os senhores 或 as senhoras：Os senhores já escolheram? 两者都用第三人称复数动词。不过代词和物主词用的是第二人称复数形式：在葡萄牙，vocês 搭配 vos、vosso/vossa 和 convosco（Vejo-vos amanhã，a vossa casa，Vou convosco）。与 os senhores 搭配的规范形式是 dos senhores 或 o seu（Este carro é dos senhores?），宾语代词是 os、as 和 lhes：Posso ajudá-los? Já lhes trago a conta。日常口语中，vos 和 vosso 也常与 os senhores 连用：Os senhores podem deixar aqui os vossos casacos。什么时候改用 tu 呢？年轻人之间和同事之间很快就会改。对年长的人或上司，要等对方提出。常用的说法是 tratar por tu：Podemos tratar-nos por tu? 或 Trata-me por tu! 注意这里说 por tu，不说 por ti，尽管 por 后面通常用 ti（Fiz isto por ti）。Por tu 是固定说法，所以 Trata-me por ti 是错的。"
+				],
+				"examples": [
+					{
+						"id": "b1-formal-address-1",
+						"text": "O senhor doutor pode assinar aqui, por favor?",
+						"translation": "请问您能在这儿签个字吗？（对有大学学位的男士说：o senhor doutor）",
+						"focus": "pode",
+						"distractors": [
+							"podes",
+							"posso",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-2",
+						"text": "A senhora engenheira já tem os documentos?",
+						"translation": "您拿到文件了吗？（对女工程师说：a senhora engenheira）",
+						"focus": "tem",
+						"distractors": [
+							"tens",
+							"tenho",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-3",
+						"text": "Exmos. Senhores, venho por este meio pedir informações sobre o curso.",
+						"translation": "尊敬的先生/女士：特此来函，询问有关该课程的信息。",
+						"focus": "Exmos",
+						"distractors": [
+							"Exmo",
+							"Exma",
+							"Exmas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-4",
+						"text": "Caro João, obrigado pela mensagem.",
+						"translation": "亲爱的 João，谢谢你的消息。（写信人是男性：obrigado）",
+						"focus": "Caro",
+						"distractors": [
+							"Cara",
+							"Caros",
+							"Exma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-5",
+						"text": "Aguardo a sua resposta. Com os melhores cumprimentos.",
+						"translation": "期待您的回复。致以诚挚的问候。",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"si",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-6",
+						"text": "Os senhores já escolheram ou precisam de mais tempo?",
+						"translation": "各位选好了吗，还是需要再看一下？",
+						"focus": "escolheram",
+						"distractors": [
+							"escolheste",
+							"escolhemos",
+							"escolheu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-7",
+						"text": "Conhecemo-nos há anos, trata-me por tu!",
+						"translation": "我们认识好多年了，就用 tu 称呼我吧！",
+						"focus": "por tu",
+						"distractors": [
+							"por ti",
+							"de tu",
+							"com tu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"senhor",
+					"doutor",
+					"engenheiro",
+					"excelentíssimo",
+					"caro",
+					"cumprimento",
+					"tratar"
+				]
+			}
+		}
+	]
+}

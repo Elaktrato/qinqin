@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "口母音",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "口母音：u と ou、狭い é と広い è、o と eu、無音の e",
+				"summary": "フランス語の母音は、5つの母音字から想像されるよりも多くあります。u /y/ と ou /u/ は別の音、é /e/ と è /ɛ/ も別の音で、o と eu にはそれぞれ狭い音と広い音があります。どの母音も二重母音にならない純粋な母音で、音節末のアクサン記号のない e は短い /ə/ になるか、まったく発音されません。",
+				"pattern": [
+					"i /i/ lit、u /y/ tu、ou /u/ tout；é /e/ été；è, ê, ai /ɛ/ mère, tête, lait",
+					"o：狭い /o/（mot, eau, au, ô）、広い /ɔ/（porte）；eu, œu：/ø/（deux）、/œ/（peur, sœur）",
+					"記号のない e：/ə/（le, petit）または無音（table, porte）；二重母音にしない：beau /bo/"
+				],
+				"body": [
+					"フランス語の綴りでは、いくつかの文字の組み合わせで一つの母音を表します。このアプリの読みは、標準的な発音をスラッシュではさんだ IPA（国際音声記号）で示しています。/i/ は日本語の「イ」に近い音で、短く、唇を左右にしっかり引いて発音します：lit（ベッド）/li/。ou と書く /u/ は日本語の「ウ」とは違い、唇を強く丸めて前に突き出し、舌を奥に引いて出す音です：tout（すべて）/tu/。日本語の「ウ」は唇の丸めが弱いので、そのまま使うと ou と u の中間のように聞こえてしまいます。u と書く /y/ は日本語にない音です。「イ」と言いながら、舌を動かさずに唇だけを /u/ のように丸めてください。tu（君）/ty/ と tout /tu/、rue（通り）/ʁy/ と roue（車輪）/ʁu/、dessus（上に）と dessous（下に）は、この違いだけで区別されるので、練習する価値があります。",
+					"e の仲間は、綴りがいちばん頼りになるところです。é はいつも狭い /e/ で、日本語の「エ」より口の開きを小さくし、少し「イ」に近づけた音です：été（夏）/ete/、café /kafe/。è と ê は広い /ɛ/ で、「エ」より口を大きく開き、少し「ア」に近づけます：mère（母）/mɛʁ/、tête（頭）/tɛt/。ai と ei（lait /lɛ/、neige /nɛʒ/）、同じ音節の中で発音される子音の前の e（mer /mɛʁ/、sept /sɛt/）も /ɛ/ です。不定詞の語尾 -er と語尾 -ez は /e/ です（parler、nez）。日本語の「エ」は二つの中間ぐらいの音なので、どちらに寄せるかを意識してください。南フランスや若い世代の多くの話し手は、語末で二つの e を混同します（j'ai と j'aimais）が、このアプリの読みは標準の発音に従っています。",
+					"o は、語末にあるときや au、eau、ô と書かれるときは狭い /o/ です。日本語の「オ」より唇を丸めてすぼめ、口の開きを小さくします：mot（単語）/mo/、beau（美しい）/bo/、chaud（熱い）/ʃo/、côte /kot/。発音される子音の前では、たいてい広い /ɔ/ になり、「オ」より口を大きく開きます：porte（ドア）/pɔʁt/、robe /ʁɔb/。ただし /z/ の音の前では狭いままです：rose /ʁoz/。eu と œu も同じ仕組みです。音節末では狭い /ø/ で、/e/ の舌の形のまま唇を丸めます（deux /dø/、bleu /blø/）。発音される子音の前では広い /œ/ で、/ɛ/ の舌の形のまま唇を丸めます（peur /pœʁ/、sœur /sœʁ/）。ただし /z/ の前は /ø/ です：heureuse /œʁøz/。/ø/ も /œ/ も日本語にない音です。patte /pat/ の a は前寄りの a で、日本語の「ア」に近い音です。辞書では pâte /pɑt/ など少数の語にまだ奥寄りの /ɑ/ が書かれていますが、フランスではいまではほとんどの人がここも /a/ で発音します。",
+					"アクサン記号のない e は「無音の e」（e muet、e caduc とも呼ばれます）です。語末では発音しません：table /tabl/、porte /pɔʁt/。語の中や、le、je、de、ce のような短い語では、短く唇を軽く丸めた /ə/ になり、peur の /œ/ に近い音です：petit（小さい）/pəti/、le /lə/。日常の会話ではよく脱落します（いつ落ちるかはリズムの課で扱います）。この /ə/ は日本語の「ウ」ではないので、カタカナの「ル」「プ」のような読み方は避けてください。一方、日本語の母音は二重母音にならない純粋な母音なので、その点はそのまま生かせます：beau は /bo/ で、café は純粋な /e/ で終わり、後に「イ」が付きません。注意したいのは日本語の母音の無声化です。日本語では「です」の「す」のように、無声子音にはさまれた「イ」「ウ」がほとんど聞こえなくなることがありますが、フランス語では無音の e 以外のどの母音もはっきり発音します。"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "通りは静かです。",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "まっすぐ行きます。",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "母に会いました。",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "夏は天気がいいです。",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "コーヒーは熱いです。",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "ドアを閉めて。",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "私には姉妹が二人います。",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "彼は暗闇が怖いです。",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "鼻母音",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "4つの鼻母音：an/en、in/ain/un、on",
+				"summary": "同じ音節の中で母音の後に n か m が来ると、その母音は鼻母音になります。息が鼻にも抜け、n は発音しません。an と en は /ɑ̃/、on は /ɔ̃/、in、ain、ein は /ɛ̃/、un は /œ̃/（いまは多くの人が /ɛ̃/）です。母音や二つ目の n、m の前では鼻母音になりません：bon /bɔ̃/、bonne /bɔn/。",
+				"pattern": [
+					"an, am, en, em /ɑ̃/（enfant）；on, om /ɔ̃/（bon）；in, im, ain, ein /ɛ̃/（vin, pain, plein）；un /œ̃/（brun）",
+					"鼻母音は子音の前か語末だけ：bon /bɔ̃/、しかし bonne /bɔn/、une /yn/、fine /fin/",
+					"p、b の前は n でなく m：chambre, impossible, nombre；un /œ̃/ は多くの人が /ɛ̃/"
+				],
+				"body": [
+					"フランス語には鼻母音があります。軟口蓋（口の天井の奥のやわらかい部分）を下げて母音を発音するので、息が口と鼻から同時に出て、その後に n や m の音は続きません。綴りの n や m は鼻母音のしるしにすぎません。an、am、en、em と書く /ɑ̃/ は、奥寄りの「ア」を鼻に響かせた音です：enfant（子ども）/ɑ̃fɑ̃/、chambre（寝室）/ʃɑ̃bʁ/、temps /tɑ̃/。on、om と書く /ɔ̃/ は、丸めた「オ」を鼻に響かせた音です：bon（よい）/bɔ̃/、nom /nɔ̃/。in、im、ain、aim、ein、yn と書く /ɛ̃/ は、広い「エ」を鼻に響かせた音です：vin（ワイン）/vɛ̃/、pain（パン）/pɛ̃/、plein /plɛ̃/。語尾 -ien は /jɛ̃/（bien、chien）、-éen は /eɛ̃/（européen）で、ほかにも少数の語で en が /ɛ̃/ になります（examen /ɛɡzamɛ̃/）。",
+					"4つ目の鼻母音 /œ̃/ は un、um と書き、/ɛ̃/ を唇を丸めて言う音です：un /œ̃/、brun、parfum。辞書はこの音を残しており、このアプリの読みも /œ̃/ と書きますが、フランスでは現在ほとんどの人が代わりに /ɛ̃/ と言うので、brin と brun は同じに聞こえます。南フランスやベルギーではまだ区別されます。学習者にとって大切なのは、残りの3つを区別することです：vent /vɑ̃/（風）、vont /vɔ̃/（彼らは行く）、vin /vɛ̃/（ワイン）は3つの別の語です。カタカナでは vin も vent も「ヴァン」と書かれがちなので注意してください。日本語の「ン」は、「本屋」「原因」のように母音や半母音の前では舌がどこにも付かず、鼻に抜ける音になります。この感覚は鼻母音をつかむ手がかりになります。ただし「パン」「ワイン」のように言い終わりで「ン」と言うと、舌の奥が上あごに付いて閉じた音になりがちです。フランス語の鼻母音は、舌をどこにも付けないまま母音だけで終えてください。",
+					"鼻母音になるのは、n か m が同じ音節にあるとき、つまり別の子音の前か語末にあるときだけです。n や m の後に母音が来るとき、または n や m が二つ重なるときは、母音は鼻母音にならず、n を発音します：bon /bɔ̃/ と bonne /bɔn/、an /ɑ̃/ と âne /ɑn/、fin /fɛ̃/ と fine /fin/、un /œ̃/ と une /yn/。例外は emm- や enn- で始まる少数の語で、鼻母音を保ちます：emmener /ɑ̃mne/、ennui /ɑ̃nɥi/。多くの女性形で鼻母音が消えるのはこのためです：italien /italjɛ̃/、italienne /italjɛn/。p と b の前では、綴りは n の代わりに m を書きます：chambre、impossible、nombre、ensemble。リエゾンでは n が聞こえ、母音はたいてい鼻母音のままです：un‿ami /œ̃n‿ami/、mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/。少数の形容詞は、女性形と同じように鼻母音を失います：bon‿ami /bɔn‿ami/、prochain‿arrêt /pʁɔʃɛn‿aʁɛ/。"
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "子どもが一人います。",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "ワインはおいしいです。",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "それはいい考えですね。",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "ケーキはおいしいです。",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "パンにします。",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "私の寝室は広いです。",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "それは不可能です。",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "彼には兄弟が一人います。",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "発音しない文字",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "発音しない文字：語末の子音、語末の e、CaReFuL",
+				"summary": "フランス語の語末の子音はほとんど発音しません：petit /pəti/、trois /tʁwa/、chez /ʃe/。複数の -s や動詞の語尾 -ent も無音です。語末の c、r、f、l（CaReFuL）はふつう発音します。語末の e は発音しませんが、その前の子音を聞こえさせます：petit /pəti/、petite /pətit/。",
+				"pattern": [
+					"語末の子音はたいてい無音：petit /pəti/、grand、trois、chez；複数の -s と動詞の -ent も無音",
+					"CaReFuL：語末の c、r、f、l はふつう発音：sac, mer, neuf, sel（-er 動詞、clef、gentil は例外）",
+					"語末の -e は無音で、前の子音を聞こえさせる：petit /pəti/、petite /pətit/"
+				],
+				"body": [
+					"フランス語には、書いても発音しない文字がたくさんあります。語末の子音はふつう発音しません：petit（小さい）/pəti/、grand /ɡʁɑ̃/、trois（3）/tʁwa/、chez /ʃe/、nez /ne/、Paris /paʁi/、beaucoup /boku/。複数を表す -s と -x も発音しないので、話し言葉では le livre と les livres は冠詞だけで区別されます：/lə livʁ/、/le livʁ/。3人称複数の動詞の語尾 -ent も発音しません：ils parlent（彼らは話す）は il parle とまったく同じ /il paʁl/ に聞こえます。-ent を発音してしまうと、通じはしますが、すぐに外国人の発音だとわかります。名詞や副詞の -ent（le vent、souvent）は鼻母音 /ɑ̃/ で、この規則とは関係ありません。",
+					"おもな例外は、英語の careful という語に含まれる4つの文字です。c、r、f、l は語末でもふつう発音します：sac（バッグ）/sak/、avec /avɛk/、mer（海）/mɛʁ/、pour /puʁ/、neuf（9、新しい）/nœf/、chef /ʃɛf/、sel（塩）/sɛl/、il /il/。r の規則には大きな例外が一つあります。不定詞の語尾 -er と、-ier、-er で終わる大部分の名詞・形容詞は /e/ と発音します：parler（話す）/paʁle/、premier /pʁəmje/、boulanger。mer、fer、hiver、cher、fier など少数の短い語は /ɛʁ/ を保ちます。CaReFuL の文字なのに発音しない語（blanc /blɑ̃/、clef /kle/、gentil /ʒɑ̃ti/）や、無音のはずの子音を発音する語（bus /bys/、ouest、sept /sɛt/、os）も少しあるので、語ごとに覚えてください。",
+					"アクサン記号のない語末の e も発音しませんが、その前に来るものを変えます。e の直前の子音が聞こえるようになるのです。petit /pəti/ は petite /pətit/ に、grand /ɡʁɑ̃/ は grande /ɡʁɑ̃d/ に、vert /vɛʁ/ は verte /vɛʁt/ になります。話し言葉では、ほとんどの形容詞がこうして女性形を表します。il sort /il sɔʁ/ と ils sortent /il sɔʁt/ の違いが聞こえるのもこのためです。最後に母音を足さないでください。日本語の語は「ン」以外の子音で終わらないため、「プティット」のように最後に「ト」を足しがちですが、petite は /t/ で終わります。ほかに注意すべき無音の文字として、語頭の h は決して発音しません（l'homme /lɔm/）。sept の p と vingt の g も無音です（/sɛt/、/vɛ̃/）。無音の語末子音は、母音の前ではリエゾンで復活することがあります。これは別の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "猫は小さいです。",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "その家は小さいです。",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "彼らはフランス語を話します。",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "バッグをなくしました。",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "私は海が大好きです。",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "そのバスは新しいです。",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "これから話します。",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "彼はパリに住んでいます。",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "フランス語の r とその他の子音",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "フランス語の r とその他の子音：r、j と柔らかい g、ch、gn、ill",
+				"summary": "フランス語の r /ʁ/ は口の奥、のどひこ（口蓋垂）の近くで作る音です。j と、e、i の前の g は /ʒ/、ch は /ʃ/、gn は /ɲ/ で、母音や i の後の ill はたいてい /j/ です。h は決して発音しません。qu は /k/、ph は /f/、th は /t/ です。",
+				"pattern": [
+					"r /ʁ/ は口の奥で：rue, Paris, merci；j と ge, gi は /ʒ/：je, rouge, gilet",
+					"ch /ʃ/（chat、「チ」ではない）；gn /ɲ/（montagne）；ill /j/（fille, travailler）、ただし ville, mille は /il/",
+					"h は発音しない：l'homme, l'hôtel；qu /k/（qui）、ph /f/（photo）、th /t/（thé）"
+				],
+				"body": [
+					"読みで /ʁ/ と書くフランス語の r は、口の奥で作ります。舌の奥をのどひこ（口蓋垂）に近づけ、そのすき間で息をこすらせる音で、軽いうがいの音に少し似ています。日本語のラ行は舌先で歯ぐきを弾く音で、これとはまったく別の音なので、カタカナの「ル」「リ」で代用しないでください。ガ行の /ɡ/ を言うつもりで舌の奥を完全には閉じず、ゆるめて息をこすらせると出しやすくなります：rue（通り）/ʁy/、Paris /paʁi/、merci /mɛʁsi/。r は母音の後や語末でもはっきり発音します：mer /mɛʁ/、pour /puʁ/、porte /pɔʁt/。カタカナ語の「メール」「プール」のように母音を伸ばすだけにしないでください。一部の地方や古い歌では舌先を震わせる r も聞かれ、通じはしますが標準ではありません。なお l は、舌先を上の歯ぐきにしっかり付けたまま舌の両脇から息を出す音で、r ともラ行とも区別します。",
+					"j は /ʒ/ で、e、i、y の前の g も同じ音です：je /ʒə/、jus（ジュース）/ʒy/、rouge /ʁuʒ/、gilet /ʒilɛ/。日本語の「ジ」「ジュ」は、とくに語頭で舌先がいったん上に付く「ヂ」のような音になりやすいのですが、フランス語の /ʒ/ は舌をどこにも付けず、唇を少し丸めて摩擦だけで出す音で、前に /d/ が入ることはありません。ch は /ʃ/ です：chat（猫）/ʃa/、chercher /ʃɛʁʃe/。日本語の「シ」に近いですが同じではなく、唇を丸めて少し突き出し、舌の位置をやや後ろにします。「チ」の音ではありません（その音は Tchèque のように tch と書きます）。ギリシャ語由来の少数の語では ch は /k/ です：chœur、orchestre。",
+					"gn は /ɲ/ で、日本語の「ニャ」「ニョ」の子音に近い一つの音です：montagne（山）/mɔ̃taɲ/、champagne、Espagne。montagne は /ɲ/ で終わり、後に母音を足しません。ill の組み合わせはふつう半母音 /j/ を表し、日本語のヤ行の子音に近い音です。母音の後（travailler /tʁavaje/、feuille。母音の後の語末の il も同じで、travail、soleil）と、i に ll が続くとき（fille /fij/、famille、juillet）がそうです。よくある例外は /il/ と読みます：ville（町）/vil/、mille、tranquille と、その派生語（village、million）。fille と ville の混同は典型的な間違いです。",
+					"h は決して発音しません：homme /ɔm/、hôtel /otɛl/、thé /te/。ph と th の h は、ギリシャ語由来の語であることを示すだけです：photo /foto/、théâtre /teatʁ/。カタカナ語の「ホテル」につられて hôtel の h を発音しないよう注意してください。h で始まる語の中には、エリジオンとリエゾンを妨げるものがあります（le héros、les haricots）。これはリエゾンの課で扱います。qu は /k/ で、ふつうの語では w の音は入りません：qui /ki/、quatre /katʁ/。p、t、k は語頭でも息をほとんど伴わずに発音します。日本語の語頭の「パ」「タ」「カ」には軽く息が混じるので、それよりさらに息を抑えてください。toi や pas と言うとき、口の前に手をかざしてもほとんど息を感じないのが目安です。"
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "どうもありがとうございます。",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "オレンジジュースを飲んでいます。",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "猫が眠っています。",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "その山は美しいです。",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "娘は十歳です。",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "その町は大きいです。",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "ホテルを予約しました。",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "彼はここで働いています。",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c と g：硬い音と柔らかい音",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c と g：硬い音と柔らかい音、セディーユ ç、ge と gu",
+				"summary": "c は a、o、u と子音の前では硬い /k/、e、i、y の前では柔らかい /s/ です。g も同じ規則で硬い /ɡ/ か柔らかい /ʒ/ になります。a、o、u の前で柔らかい音を保つには ç や ge と書き（ça、garçon、mangeons）、e、i の前で硬い g を保つには gu と書きます（guerre、guide）。",
+				"pattern": [
+					"a, o, u、子音の前の c = /k/（café, cours, classe）；e, i, y の前 = /s/（ce, merci, cycle）",
+					"ç は a, o, u の前で /s/：ça, garçon, reçu；e, i, y の前の g = /ʒ/（gilet）、それ以外は /ɡ/（gare）",
+					"ge は a, o の前で /ʒ/：mangeons；gu は e, i の前で /ɡ/：guerre, guide；qu = /k/"
+				],
+				"body": [
+					"c と g にはそれぞれ二つの音があり、次の文字によってどちらになるかが決まります。a、o、u または子音の前では硬い音です。c は /k/（café /kafe/、cours /kuʁ/、classe /klas/）、g は /ɡ/（gare /ɡaʁ/、goût /ɡu/、grand /ɡʁɑ̃/）。e、i、y の前では柔らかい音です。c は /s/（ce /sə/、merci /mɛʁsi/、cinéma /sinema/）、g は /ʒ/（gilet /ʒilɛ/、âge /ɑʒ/、gymnase）。e や i の前の c はいつも /s/ です。ci は日本語の「シ」ではなく /si/ なので、cinéma や merci の ci は、あえてカタカナで書けば「スィ」に近い音です（あくまで目安です）。柔らかい g は /ʒ/ で、/dʒ/ ではありません。",
+					"綴りには、次の文字で音が変わってしまう場合に、もとの音を保つ工夫があります。セディーユ（ç）は、a、o、u の前で c を /s/ にします：ça /sa/、garçon（男の子）/ɡaʁsɔ̃/、leçon、reçu。セディーユがなければ、garcon は /ɡaʁkɔ̃/ と読まれてしまいます。g の後の発音しない e は、a と o の前で g を柔らかいままにします：nous mangeons /mɑ̃ʒɔ̃/、je mangeais、Georges /ʒɔʁʒ/。g の後の発音しない u は、e と i の前で g を硬いままにします：guerre /ɡɛʁ/、guide /ɡid/、langue /lɑ̃ɡ/。u がなければ、gide は /ʒid/ と読まれます。",
+					"これがいちばん効いてくるのは動詞です。語尾によって次の母音が変わるからです。-cer で終わる動詞は、a と o の前で ç と書きます：commencer、nous commençons、je commençais。-ger で終わる動詞は、a と o の前で e を残します：manger、nous mangeons、il mangeait。-guer で終わる動詞は、どの形でも u を残します：nous fatiguons。規則は逆向きにも働きます。cœur のような語では、次の文字が o なので c は硬い音です。qu はいつも /k/ で（qui、quand）、k は外来語にしか使いません（kilo）。そのため、e や i の前の硬い c の音は qu と書きます：Afrique、musique。"
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "男の子はあそこにいます。",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "元気にしてる？",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "私たちは正午に食事をします。",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "私たちは明日始めます。",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "ガイドブックを買いました。",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "そのカーディガンは赤いです。",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "映画館は閉まっています。",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "授業が始まります。",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "アクサン記号とセディーユ",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "アクサン記号とセディーユ：é è ê à ù ë ï ô ç が示すもの",
+				"summary": "フランス語のアクサン記号は綴りの一部です。e の上では音を示し、é は /e/、è と ê は /ɛ/ です。ほかの文字の上ではおもに語を区別するか（a と à、ou と où、sur と sûr）、消えた s の名残です（fête、hôpital）。トレマ ë、ï は二つの母音を分け、セディーユは c を /s/ にします。",
+				"pattern": [
+					"é /e/（été）；è /ɛ/（mère）；ê /ɛ/（fête）；a, i, o, u の上の記号は音をほとんど変えない",
+					"a（持つ）≠ à（〜へ、〜で）；ou（または）≠ où（どこ）；la ≠ là（そこ）；sur（〜の上に）≠ sûr（確かな）",
+					"ë, ï：母音を分けて読む（Noël, maïs）；ç：c を /s/ と読む（français）；大文字にも付ける：À, É"
+				],
+				"body": [
+					"フランス語には5種類の記号がありますが、どれも強勢を示すものではありません。「アクサン」という名前でも、日本語の高低アクセントとも関係ありません。アクサン・テギュは e にだけ付き、é はいつも狭い /e/ です：été（夏）/ete/、café、répéter。アクサン・グラーヴの付いた è は広い /ɛ/ です：mère /mɛʁ/、père /pɛʁ/、très /tʁɛ/。子音字と無音の e が後に続く e には、この記号が付きます（mère、achète）。アクサン・シルコンフレックスの付いた ê も /ɛ/ です：fête /fɛt/、tête、forêt。記号のない e は母音の課で見たとおりで、音節末では /ə/ になるかまったく発音されず、同じ音節の中の子音の前では /ɛ/ か /e/ です。",
+					"a、i、o、u の上では、記号は音をほとんど、あるいはまったく変えません。それでも省略はできません。記号のない語は綴りの誤りになり、記号だけで区別される語の組もあります。a（持つ）と à（〜へ、〜で）、ou（または）と où（どこ）、la（定冠詞）と là（そこ）、du（部分冠詞）と dû（devoir の過去分詞）、sur（〜の上に）と sûr（確かな）は同じ発音で、書いたときにしか区別できません。a と u にアクサン・グラーヴが付くのは、こうした語だけです（à、là、déjà、où）。アクサン・シルコンフレックスは消えた s のしるしであることが多く、英語を知っていれば、英語の feast、forest、hospital、isle にその s が残っているのがわかります：fête、forêt、hôpital、île。ô は狭い /o/ になり（côte /kot/、hôtel）、辞書では â は奥寄りの /ɑ/ ですが（pâte /pɑt/）、この区別をする人はいまではほとんどいません。",
+					"トレマは二つ並んだ母音の二つ目に付き、二つを別々に発音することを示します：Noël /nɔɛl/、maïs（トウモロコシ）/mais/ と mais（しかし）/mɛ/、naïf。セディーユ（ç）は、a、o、u の前で c を /s/ のままにします：ça、français、leçon。きちんとした書き言葉では、大文字にも記号を付けます：À bientôt、État、Égypte。古いキーボードの事情で省かれることも多いのですが、標準ではありません。ë と ï は母音そのものの音を変えず、前の母音から切り離すだけです。",
+					"単語を覚えるときは、フランスの子どもたちと同じように、記号もいっしょに覚えてください。いちばん役立つ目安はこうです。語末で /e/ と聞こえる e は é と書き（または -er、-ez）、発音しない語末の e の前で /ɛ/ と聞こえる e は è と書きます（mère、problème）。ただし子音字が二つ重なる場合は記号を付けません（belle、terre）。ê の付く語は一つずつ覚えるのがいちばんです。"
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "彼は車を持っています。",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "リヨンに行きます。",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "駅はどこですか？",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "パーティーです。",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "父はここにいます。",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "メリークリスマス！",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "本当に？確かなの？",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "私はフランス語を話します。",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "リエゾン",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "リエゾン：必ずする場合、してはいけない場合、どちらでもよい場合",
+				"summary": "リエゾンでは、ふだんは発音しない語末の子音が、母音か無音の h で始まる次の語の前で発音され、その語とつながります：les amis /lez‿ami/。s と x は /z/、d は /t/ の音になります。必ずするリエゾン、してはいけないリエゾン、どちらでもよいリエゾンがあります。",
+				"pattern": [
+					"les‿amis /lez‿ami/：無音の語末子音が母音の前で発音される；s, x は /z/、d は /t/、n は /n/",
+					"必須：限定詞＋名詞、代名詞＋動詞、短い形容詞＋名詞：un‿ami, ils‿ont, petit‿enfant",
+					"禁止：et の後、有音の h の前（les héros）、単数名詞の後；それ以外は多くが任意"
+				],
+				"body": [
+					"無音の語末子音は、母音の前で生き返ることがあります。リエゾンでは、その子音が発音され、次の語の最初の音であるかのようにつながります：les amis（友人たち）は /lez‿ami/ で、カタカナで書けば「レザミ」に近くなります（あくまで目安です）。読みではこれを ‿ で示します。s、x、z は /z/ になり（deux‿enfants /døz‿ɑ̃fɑ̃/）、t と d は /t/ になり（petit‿hôtel /pətit‿otɛl/、grand‿homme /ɡʁɑ̃t‿ɔm/）、n は母音を鼻母音のままにして /n/ になり（un‿ami /œ̃n‿ami/、mon‿enfant）、f は neuf‿ans /nœv‿ɑ̃/ と neuf‿heures で /v/ になります。リエゾンは文法の働きもします：ils‿ont（彼らは持っている）/ilz‿ɔ̃/ と ils sont（彼らは〜である）/il sɔ̃/ は、/z/ の音だけで区別されます。",
+					"結びつきの強いまとまりの中では、リエゾンは必須です。限定詞（les、des、un、mon、ces、deux、trois など）の後：les‿enfants、mes‿amis。代名詞と動詞の間（語順が逆の場合も）：nous‿avons、vous‿êtes、ils‿arrivent、ont-ils、allez-y。名詞の前に置かれた形容詞の後：petit‿enfant、grand‿arbre。短い副詞や前置詞の後：très‿utile、chez‿elle、dans‿un、en‿été。そして決まった言い回し：tout‿à fait、de temps‿en temps、les États-Unis。これらを落とすと、フランス語話者の耳には間違いに聞こえます。",
+					"リエゾンをしてはいけないのは、et の後（grand et intelligent の et の t は決して発音しません）、単数名詞の後（un enfant intelligent では enfant と intelligent の間でリエゾンしません）、固有名詞の後、そして héros、haricot、huit、hors などの、いわゆる有音の h の前です：les haricots /le aʁiko/、les héros /le eʁo/。この h も発音はしませんが、リエゾンとエリジオンを妨げ、辞書には印が付いています。oui、onze と、y で始まる一部の語の前でもリエゾンしません：les onze joueurs、les yaourts。ただし les‿yeux /lez‿jø/ はリエゾンします。",
+					"それ以外はどちらでもよく、文体によって決まります。est、sont など avoir と être の活用形の後、pas の後、複数名詞や長めの語の後では、改まった話し方や朗読ではリエゾンが多くなり（ils sont‿arrivés、pas‿encore）、日常会話では少なくなります。必須のリエゾンをすべて行い、任意のリエゾンは控えめにすると、自然に聞こえます。母音を始めるときに、のどを詰めて小さな区切りを入れないでください。子音をそのまま次の母音へ流し込むように続けます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "子どもたちが遊んでいます。",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "彼らはお腹がすいています。",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "彼らはここにいます。",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "小さなホテルです。",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "私たちには子どもが二人います。",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "彼は背が高くて頭がいいです。",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "そのインゲン豆は緑色です。",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "フランスの方ですか？",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "エリジオン",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "エリジオン：l'、j'、d'、qu'、n'、s'il",
+				"summary": "母音か無音の h の前で、le、la、je、de、ne、que などの短い語は母音を落としてアポストロフを付けます：l'ami、j'aime、d'eau、qu'il、n'est。si が s' になるのは il と ils の前だけです。エリジオンは書き言葉でも必須で、選べるものではありません。有音の h の前では起こりません。",
+				"pattern": [
+					"le, la, je, me, te, se, de, ne, que は母音・無音の h の前で母音を落とす：l'ami, j'aime, d'eau",
+					"si が s' になるのは il, ils の前だけ：s'il te plaît、しかし si elle；子音の前ではエリジオンしない",
+					"有音の h、oui、onze の前ではしない：le héros, le onze；tu は書くときは tu のまま（tu as）"
+				],
+				"body": [
+					"フランス語は、短い語をはさんで母音どうしがぶつかるのを避けます。le、la、je、me、te、se、de、ne、que と、動詞 être の前の ce は、母音か無音の h で始まる語の前で母音を落とし、アポストロフでそれを示します：l'ami /lami/、l'école /lekɔl/、l'homme、j'aime /ʒɛm/、j'habite、il m'appelle、d'eau、je n'ai pas、qu'il、c'est。これは任意でもくだけた言い方でもありません。la école や je aime は、話すときも書くときも単なる間違いです。二つの語は区切らずに一語のように発音します：l'ami は la-mi の2音節です。",
+					"lorsque、puisque（lorsqu'il、puisqu'on）、jusque（jusqu'à）も同じです。si（もし）は特別で、il と ils の前でだけエリジオンします。s'il vous plaît、s'ils viennent となりますが、si elle vient、si on part です。presque と quelque がエリジオンするのは、一部の決まった語だけです（presqu'île、quelqu'un）。代名詞 tu は省略せずに書きます（tu as、tu es）。くだけた会話ではよく t'as、t'es と発音されますが、そう書くのはくだけた文章に限られます。",
+					"エリジオンを妨げる語には2種類あります。有音の h で始まる語は、h を発音しないのに子音のようにふるまうので、冠詞は完全な形のままです：le héros /lə eʁo/、la Hollande、le haricot、le huit。辞書では、h の前にアステリスクやアポストロフを付けて示すことが多いので、よく使う語は出会ったときに覚えておくとよいでしょう。y で始まる一部の語と oui、onze の前でも完全な形を保ちます：le yaourt、le oui、le onze。なお、命令法の動詞の後に置かれた代名詞 le、la はエリジオンしません（fais-le entrer）。",
+					"フランス語のエリジオンは、くだけた話し方ではなく文法なので、確認は簡単です。le、la、je、de、ne、que が母音の前にあれば、必ず l'、j'、d'、n'、qu' になります。英語を学んだことのある人への注意を一つ：フランス語のアポストロフが所有を表すことはありません。「友人の家」は la maison de l'ami です。"
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "学校が好きです。",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "リールに住んでいます。",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "お腹はすいていません。",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "お水を一杯ください。",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "彼女が来るなら、私は残ります。",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "彼は疲れていると言っています。",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "彼はその映画の主人公です。",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "彼の名前はマルクです。",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "アンシェヌマン、e の脱落、リズム",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "アンシェヌマン、話し言葉での無音の e の脱落、リズム",
+				"summary": "フランス語は単語ごとではなく、まとまりで話します。語末の子音は次の母音とつながり（elle arrive は e-la-rive のように発音）、無音の e はよく脱落し（samedi /samdi/）、単語ごとの強勢はありません。音節の長さはそろっていて、まとまりの最後の音節だけが少し長くなります。",
+				"pattern": [
+					"アンシェヌマン：発音される語末子音が次の音節の頭になる：elle arrive /ɛ.la.ʁiv/",
+					"無音の e はよく落ちる：samedi /samdi/、je ne sais pas /ʒən sɛ pa/；二つ続けては落ちない",
+					"語の強勢はない：音節は均等で、まとまりの最後の音節が少し長い：un.pro.blème"
+				],
+				"body": [
+					"フランス語では、語と語がとても強くつながります。アンシェヌマンでは、語末でいつも発音される子音が、後に母音が続くと次の音節の頭に移ります：elle arrive（彼女は着く）は /ɛ.la.ʁiv/、つまり e-la-rive と発音し、une amie は /y.na.mi/ です。この課の読みの一部では、音節の区切りを点で示しています。リエゾンとは違い、無音の文字が復活するのではなく、ある音の位置が変わるだけです。その結果、フランス語の音節はほとんどが母音で終わり、聞き手には語の切れ目のない流れとして聞こえます。初めはフランス語が速く聞こえるのはこのためです。日本語でもほとんどの拍が母音で終わるので、子音を次の母音と一つにまとめて言う感覚はつかみやすいでしょう。",
+					"無音の e（/ə/）は発音されないことがよくあります。語の中で子音一つの後にあるときは、ふつう脱落します：samedi /samdi/、appartement /apaʁtmɑ̃/、maintenant、tellement。小さな語が続くときは、一つおきに落ちます：je ne sais pas はふつうの会話では /ʒən sɛ pa/、je te le dis は /ʒət lə di/ です。目安として、落とすと子音が三つ並んでしまう場合は残り（vendredi /vɑ̃dʁədi/、une petite table）、二つ続けて落ちることはありません。速いくだけた会話ではもっと落ち、ne も省いた je sais pas を /ʃɛ pa/ と言うこともあります。この課の読みは、日常でふつうに起こる脱落を示しています。書き言葉ではすべての e を書きます。ここでも、子音の後に「ウ」や「オ」を足さないことが大切です。samedi を「サムディ」と言うと、/m/ の後に余計な母音が入ってしまいます。",
+					"フランス語には、単語ごとの強勢がありません。日本語のような、単語ごとに決まった高低アクセントもありません。すべての音節がほぼ同じ長さと強さで発音され、リズムグループ（意味のうえでまとまった数語）の最後の音節だけが少し長くなり、メロディーの上がり下がりを担います：un pro-blème、mon ap-par-te-ment、mon ap-par-te-ment est pe-tit。そのため、単語の中で長くなる音節はまとまりによって変わります。petit だけなら2つ目の音節が長くなりますが、petit-déjeuner ではそうなりません。カタカナ語のアクセントを持ち込まず（「カフェ」の「カ」を高くするなど）、どの音節にも母音をしっかり与え、タイプライターのように一定の拍で進めて、最後の音節だけを伸ばしてください。日本語の拍（モーラ）も一つ一つの長さがそろっているので、この均等なリズムは日本語話者には比較的なじみやすいものです。ただし、日本語では長音や「ン」「ッ」がそれだけで一拍に数えられますが、フランス語ではそれに当たる音が独立した拍にはならず、音節の一部にすぎません。"
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "彼女は明日到着します。",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "土曜日に会おうね。",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "わかりません。",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "友だちが到着します。",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "時間ある？",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "私のアパートは狭いです。",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "君に言ってるんだよ。",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "それは問題です。",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "イントネーション",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "イントネーション：平叙文、疑問文、列挙",
+				"summary": "フランス語のメロディーは、意味のまとまりと文の種類を示します。平叙文では、まとまりの終わりごとに上がり、文末で下がります。はい・いいえで答える疑問文は、平叙文と同じ語のまま文末を上げるだけで作れます：Tu viens ? 疑問詞のある疑問文は高く始まって下がります。列挙では各項目で上がり、最後の項目で下がります。",
+				"pattern": [
+					"平叙文：まとまりの終わりで上げ、文末で下げる：Demain, je pars à Paris.",
+					"はい・いいえの疑問文：同じ語で文末を上げる（Tu viens ?）；est-ce que や倒置も上がる",
+					"疑問詞のある疑問文：高く始まって下がる（Où habites-tu ?）；列挙：上げ、上げ、上げ、下げ"
+				],
+				"body": [
+					"フランス語では、メロディーが文の区切りと文の種類を伝える大きな役割を果たします。平叙文はいくつかのリズムグループからできています。最後でないグループの終わりの音節では声が少し上がって「まだ続く」ことを伝え、文の最後の音節で下がります：Demain soir, je vais au cinéma（soir で上がり、-ma で下がる）。まとまりの終わりにメロディーと長さが集まるので、フランス語はまとまりの中では平らに聞こえ、その境目でだけ動きます。日本語の高低アクセントのように単語ごとに上げ下げせず、動きをまとまりの終わりに集めてください。",
+					"はい・いいえで答える疑問文は、平叙文とまったく同じ語で、文末を上げるだけで作れます：Tu viens demain ? と Tu viens demain. の違いです。これは話し言葉でいちばんよく使われる疑問文で、声だけで疑問を表します。日本語でも「明日来る？」と語尾を上げるだけで質問になるので、この点は日本語と同じ感覚で大丈夫です。同じ疑問文は est-ce que で始めることもでき（Est-ce que tu viens ?）、これは中立的でよく使われます。また、動詞と代名詞をハイフンでつないで倒置する言い方（Viens-tu ?、Parlez-vous anglais ?）は、より改まっていて、おもに書き言葉で使います。どちらもふつうは文末が上がります。non ? や n'est-ce pas ? のような付加疑問も上がります：Il fait beau, non ? これは日本語の「〜だよね？」に近い働きです。",
+					"疑問詞（où、quand、comment、pourquoi、qui）のある疑問文は、ふつう疑問詞で高く始まり、文末に向かって下がります：Où habites-tu ?、Quand est-ce que tu pars ? 日本語では「どこに住んでるの？」のように疑問詞があっても語尾を上げることが多いので、ここは日本語と違うところです。話し言葉では疑問詞が最後に来ることもよくあり（Tu habites où ?）、その場合は疑問詞が高い調子か上がる調子になります。列挙では各項目で上がり、最後の項目で下がって、列挙が終わったことを伝えます：du pain, du lait et des œufs。平叙文の文末を上げると疑問のように聞こえるので、言い切る文ははっきり下げて終えてください。"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "明日来る？",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "明日来るんだね。",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "お腹すいてる？",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "英語を話されますか？",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "どこに住んでるの？",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "パンと牛乳と卵を買います。",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "いい天気だよね？",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "いつ出発するの？",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

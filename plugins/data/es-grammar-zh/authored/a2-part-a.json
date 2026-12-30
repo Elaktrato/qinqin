@@ -1,0 +1,2237 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "现在完成时：不规则分词与经历",
+			"lesson": {
+				"id": "a2-perfecto-experiences",
+				"level": "a2",
+				"title": "现在完成时（pretérito perfecto）：不规则过去分词和人生经历",
+				"summary": "十几个常用动词的过去分词不规则：abierto, escrito, puesto, vuelto, roto, muerto, cubierto, descubierto, resuelto, hecho, visto, dicho。现在完成时还用来谈没有具体时间的经历：¿Has estado alguna vez en Galicia?",
+				"pattern": [
+					"abrir → abierto, escribir → escrito, poner → puesto, volver → vuelto, romper → roto",
+					"morir → muerto, (des)cubrir → (des)cubierto, resolver → resuelto；hecho, visto, dicho",
+					"¿Has + 过去分词 + alguna vez...? — Sí, dos veces. / No, nunca he..."
+				],
+				"body": [
+					"你已经学过现在完成时（pretérito perfecto）：he, has, ha, hemos, habéis, han 加上以 -ado 或 -ido 结尾的过去分词，另外还有三个不规则分词 hecho（hacer）、visto（ver）和 dicho（decir）。还有一小组非常常用的动词，过去分词也不规则，只能直接记住：abrir → abierto（打开）、escribir → escrito（写）、poner → puesto（放）、volver → vuelto（回来）、romper → roto（打破）、morir → muerto（死）、cubrir → cubierto（覆盖）、descubrir → descubierto（发现）和 resolver → resuelto（解决）。由它们派生的动词形式相同：devolver → devuelto、describir → descrito、deshacer → deshecho。在 haber 之后，过去分词的词尾永远不变：Marta ha abierto la ventana，绝不能说 ha abierta。",
+					"现在完成时也用来表达到目前为止的人生经历，只要不说出事情发生的时间：¿Has estado alguna vez en Galicia?（你去过加利西亚吗？）— Sí, he estado dos veces（去过，去过两次）。Nunca he comido percebes（我从来没吃过鹅颈藤壶）。这和汉语的“过”很像：汉语说“去过”“没吃过”的地方，西班牙语常用现在完成时。常用词有 alguna vez（曾经）、nunca（从来没有）、una vez、dos veces、muchas veces。Nunca 可以放在整个动词组之前（nunca he comido），也可以放在后面，但前面要加 no（no he comido nunca）。不过要注意：汉语说“2019年我去过”时，有时间也能用“过”；西班牙语一旦说出具体时间，比如 en 2019 或 el verano pasado，就要用另一个过去时，即简单过去时（indefinido），本级后面会学到。",
+					"在西班牙，现在完成时还是谈论今天发生的事的日常时态，哪怕事情发生在几个小时之前：Esta mañana he desayunado churros（今天早上我早餐吃了吉事果），¿Qué has hecho hoy?（你今天做了什么？）。在拉丁美洲以及加利西亚、阿斯图里亚斯和加那利群岛，人们在这种情况下用简单过去时；但在马德里和西班牙大部分地区，现在完成时才是常态，本课程也采用这种用法。",
+					"有两种典型错误。第一，haber 和过去分词是一个整体，中间不能插入任何成分。一些学习者（尤其是受英语 I have already eaten 影响的人）会说 He ya comido 或 He nunca estado。西班牙语中，代词放在 haber 前面（me he levantado，不能说 he me levantado），nunca 这类词放在整个动词组之前（nunca he comido），或者放在后面并在前面加 no（no he comido nunca）。汉语“已经吃了”“从来没吃过”把副词放在动词前面，按这个习惯说 ya he comido、nunca he comido 正好是对的。第二，学习者会把分词规则化：escribido、rompido、abrido、ponido 和 volvido 都不存在，要说 escrito、roto、abierto、puesto、vuelto。"
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-experiences-1",
+						"text": "Chicos, ¿habéis estado alguna vez en Galicia?",
+						"translation": "伙计们，你们去过加利西亚吗？",
+						"focus": "habéis",
+						"distractors": [
+							"habés",
+							"sois",
+							"estáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-2",
+						"text": "Yo nunca he comido percebes.",
+						"translation": "我从来没吃过鹅颈藤壶。",
+						"focus": "nunca he comido",
+						"distractors": [
+							"he nunca comido",
+							"nunca comido he",
+							"nunca he comiendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-3",
+						"text": "¿Quién ha abierto la ventana?",
+						"translation": "谁把窗户打开了？",
+						"focus": "abierto",
+						"distractors": [
+							"abrido",
+							"abierta",
+							"abriendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-4",
+						"text": "Esta mañana he desayunado churros con chocolate.",
+						"translation": "今天早上我早餐吃了吉事果配热巧克力。",
+						"focus": "he desayunado",
+						"distractors": [
+							"hay desayunado",
+							"he desayunando",
+							"soy desayunado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-5",
+						"text": "¿Dónde has puesto las llaves del coche?",
+						"translation": "你把车钥匙放哪儿了？",
+						"focus": "puesto",
+						"distractors": [
+							"ponido",
+							"puesta",
+							"pongado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-6",
+						"text": "El niño ha roto un vaso.",
+						"translation": "小男孩打碎了一个杯子。",
+						"focus": "roto",
+						"distractors": [
+							"rompido",
+							"rota",
+							"rompiendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-7",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "今天我七点起的床。",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"he levantado me",
+							"me he levantada"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ya, todavía 和 todavía no",
+			"lesson": {
+				"id": "a2-ya-todavia",
+				"level": "a2",
+				"title": "Ya, todavía 和 todavía no：已经、还、还没",
+				"summary": "Ya 表示“已经”，todavía no 和 aún no 表示“还没”，单独的 todavía 和 aún 表示“还、仍然”，ya no 表示“不再”。和现在完成时一起，可以问答某事是否已经发生：¿Ya has terminado? — Todavía no.",
+				"pattern": [
+					"ya + 动词 = 已经：Ya he comido. ¿Ya has terminado? / ¿Has terminado ya?",
+					"todavía no / aún no + 动词 = 还没；也可以说 no + 动词 + todavía",
+					"todavía / aún + 动词 = 还、仍然；ya no + 动词 = 不再、已经不"
+				],
+				"body": [
+					"Ya 表示“已经”。它通常放在动词前面，用于现在完成时则放在整个动词组之前：Ya he comido（我已经吃过了），¿Ya has terminado?（你已经做完了吗？）。这和汉语“已经”放在动词前面一样。在疑问句中它也常放在句末：¿Has terminado ya? 绝不要把它放在 haber 和分词之间：He ya comido 是错的。简短回答是 Sí, ya（是的，已经……了）或 Todavía no（还没有）。在口语中 ya 也可以表示“马上”：¡Ya voy!（来了！）。",
+					"Todavía no 和 aún no 表示“还没”：Todavía no he comido（我还没吃饭），Aún no han llegado（他们还没到）。也可以把 no 放在动词前、todavía 放在句末：No he comido todavía。没有 no 时，todavía 和 aún 表示“还、仍然”：Todavía vivo con mis padres（我还跟父母住在一起），¿Aún estás en la oficina?（你还在办公室吗？）。带重音符号的 aún 和 todavía 意思相同；不带重音符号的 aun 表示“甚至”，你现在还用不到。",
+					"Ya no 表示“不再、已经不”：Ya no vivo en Madrid（我已经不住在马德里了），Ya no fumo（我已经戒烟了，字面意思是“我不再抽烟”）。它和 todavía 意思相反：Todavía vivo aquí（我还住在这里），Ya no vivo aquí（我已经不住在这里了）。",
+					"汉语本来就把“还”“还没”“已经不”分得很清楚，这对你是个优势；要记住的是，在西班牙语里起决定作用的是 no。todavía 加上 no 是“还没”，ya 加上 no 是“不再”。Todavía he comido 毫无意义，“我还没吃”是 Todavía no he comido。也不要把“还没”和“不再”弄混：“我已经不住在柏林了”是 Ya no vivo en Berlín；Todavía no vivo en Berlín 的意思是“我还没住到柏林”，也就是说你打算搬去那里，但还没搬。另外，汉语的“还”用途很多（还要、还有、还可以），只有“仍然”这个意思才对应 todavía。"
+				],
+				"examples": [
+					{
+						"id": "a2-ya-todavia-1",
+						"text": "Tengo mucha hambre: son las tres y todavía no he comido.",
+						"translation": "我饿坏了：都三点了，我还没吃饭。",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"no todavía",
+							"aún sí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-2",
+						"text": "Tengo treinta años y todavía vivo con mis padres.",
+						"translation": "我都三十岁了，还跟父母住在一起。",
+						"focus": "todavía",
+						"distractors": [
+							"no todavía",
+							"ya todavía",
+							"todavía ya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-3",
+						"text": "Ya no vivo en Berlín: ahora vivo en Sevilla.",
+						"translation": "我已经不住在柏林了：现在我住在塞维利亚。",
+						"focus": "Ya no",
+						"distractors": [
+							"No ya",
+							"Más no",
+							"No todavía"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-4",
+						"text": "¿Habéis comprado ya los billetes?",
+						"translation": "你们已经买好票了吗？",
+						"focus": "ya",
+						"distractors": [
+							"todavía",
+							"no ya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-5",
+						"text": "No he terminado todavía.",
+						"translation": "我还没做完。",
+						"focus": "todavía",
+						"distractors": [
+							"todavía no",
+							"aún no",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-6",
+						"text": "—¿Ha llegado Pablo? —No, todavía no.",
+						"translation": "——巴勃罗到了吗？——没有，还没到。",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"ya",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ya",
+					"todavía",
+					"aún"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "直接宾语代词：lo, la, los, las",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "直接宾语代词：me, te, lo, la, nos, os, los, las",
+				"summary": "直接宾语代词代替动词所作用的人或物。它们放在变位动词之前（lo compro，no la veo），也可以连写在不定式或副动词后面（voy a comprarlo = lo voy a comprar）。人作直接宾语时前面要加 a：veo a María → la veo。",
+				"pattern": [
+					"me, te, lo / la, nos, os, los / las",
+					"(no) + 代词 + 变位动词：Lo compro. No la veo. Lo he comprado.",
+					"Voy a comprarlo. = Lo voy a comprar. Estoy leyéndolo. = Lo estoy leyendo."
+				],
+				"body": [
+					"直接宾语是动词所作用的人或物：在 Compro el pan 中，el pan 是直接宾语。为了避免重复，可以用代词：¿El pan? Lo compro yo（面包？我来买）。形式如下：me（我）、te（你，对应 tú）、lo（他、它，或指男性的“您”usted）、la（她、它，或指女性的“您”usted）、nos（我们）、os（你们，西班牙用于 vosotros 的复数：Os veo mañana，明天见）、los（他们、它们，阳性或混合，也可指 ustedes“诸位”）和 las（她们、它们，阴性）。指物时，代词随名词的性和数变化：el libro → lo，la casa → la，los zapatos → los，las llaves → las。汉语指物只用“它”或“它们”，不分阴阳性，西班牙语却必须选对性和数。",
+					"代词直接放在变位动词前面，如果有 no，就放在 no 后面：Lo compro. No la veo. ¿Me oyes? 用于现在完成时，代词放在 haber 前面：Lo he comprado。和不定式或副动词连用时，你可以选择：连写在其末尾（Voy a comprarlo，Estoy leyéndolo，加上重音符号以保持原来的重读位置），或者放在整个动词组前面（Lo voy a comprar，Lo estoy leyendo）。两种都完全正确。代词绝不能放在中间（voy lo a comprar），也不能放在变位动词后面（compro lo）。",
+					"当直接宾语是特定的人时，西班牙语在它前面加 a，叫作人称 a（a personal）：Veo a María. Conozco a tu hermano. Busco a mi hijo. 物前面不加 a（Veo la tele），tener 后面通常也不加（Tengo dos hermanos）。代词替换的是整个词组，连同 a 一起：Veo a María → La veo。Lo 也可以指代一整件事：¿Sabes dónde está Pablo? — No, no lo sé（不，我不知道）。汉语说“不知道”不需要宾语，西班牙语在这里通常要加 lo。",
+					"汉语的宾语通常放在动词后面（“我买它”“我看见她”），所以中国学习者很容易说成 compro lo、veo la；学过英语的人还会受 I buy it 的影响。西班牙语中代词放在前面：lo compro，la veo。另一个常见错误是漏掉人称 a（veo María），因为汉语里没有类似的成分。在西班牙中部，你会经常听到用 le 代替 lo 来指男性（le veo），这是下一课的内容。"
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "¿El pan? Lo compro yo.",
+						"translation": "面包？我来买。",
+						"focus": "Lo compro",
+						"distractors": [
+							"Compro lo",
+							"La compro",
+							"Compro la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "¿Las llaves? No las encuentro.",
+						"translation": "钥匙？我找不到了。",
+						"focus": "No las encuentro",
+						"distractors": [
+							"No encuentro las",
+							"Las no encuentro",
+							"No los encuentro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Este libro es muy bueno. Voy a comprarlo.",
+						"translation": "这本书很好。我要把它买下来。",
+						"focus": "comprarlo",
+						"distractors": [
+							"comprar lo",
+							"comprarla",
+							"comprarlos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "¿La tortilla? La estoy haciendo ahora.",
+						"translation": "土豆饼？我正在做。",
+						"focus": "La estoy haciendo",
+						"distractors": [
+							"Estoy la haciendo",
+							"Estoy haciendo la",
+							"La estoy haciéndola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Mañana veo a María en el centro.",
+						"translation": "明天我在市中心见玛丽亚。",
+						"focus": "a María",
+						"distractors": [
+							"María",
+							"de María",
+							"en María"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Chicos, ¿os veo mañana en la fiesta?",
+						"translation": "伙计们，明天在派对上能见到你们吗？",
+						"focus": "os veo",
+						"distractors": [
+							"vos veo",
+							"vosotros veo",
+							"veo os"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "—¿Sabes a qué hora abre el museo? —No, no lo sé.",
+						"translation": "——你知道博物馆几点开门吗？——不，我不知道。",
+						"focus": "lo sé",
+						"distractors": [
+							"sé lo",
+							"la sé",
+							"le sé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "西班牙的 leísmo：用 le 指男性",
+			"lesson": {
+				"id": "a2-leismo-de-persona",
+				"level": "a2",
+				"title": "Leísmo：在西班牙用 le 指男性",
+				"summary": "在西班牙中部和北部，很多人用 le 代替 lo 作指男性的直接宾语：¿A Juan? No le conozco。西班牙皇家学院（RAE）接受用它指一个男性，lo 也同样正确，所以指男性时两者都可以用。指女性和物时永远用 la 和 lo。",
+				"pattern": [
+					"男性：Le veo. = Lo veo.（在西班牙两者都正确）",
+					"女性：La veo.（绝不用 le）/ 物：¿El libro? Lo tengo yo.（绝不用 le）",
+					"usted：Le acompaño, señor. / La acompaño, señora."
+				],
+				"body": [
+					"在上一课学到的标准体系中，lo 和 la 是直接宾语，le 是间接宾语（给他、给她）。但在马德里以及西班牙中部和北部的大部分地区，人们也用 le 作指男性的直接宾语：A Juan le veo mañana（我明天见胡安），¿A tu hermano? No le conozco（你哥哥？我不认识他）。这叫作 leísmo。西班牙皇家学院（Real Academia Española）接受用它指一个男性，而 lo 在任何地方都是正确的：No lo conozco。在西班牙的书籍、报纸和电视里，你会经常碰到用 le 指男性，所以要学会辨认；自己说的时候两种都可以。在拉丁美洲、安达卢西亚和加那利群岛，人们说 lo。宾语放在句首时，如 A Juan le veo，西班牙语会再用代词重复一次。",
+					"Leísmo 仅限于此。指女性时直接宾语永远是 la：¿A Ana? La veo mañana，绝不能说 le veo。指物时永远是 lo 或 la，即使在马德里也一样：¿El coche? Lo tengo en el garaje，绝不能说 le tengo。指几个男性时你会听到 les（a mis primos les veo），但这在规范西班牙语中不被接受，书面要写 los（a mis primos los veo）。马德里口语中还有相反的习惯，叫 laísmo：用 la 作指女性的间接宾语，例如 La digo la verdad。这同样不被接受；和 decir、dar 以及其他表示给予、言说的动词连用时，女性要用 le：A mi madre le digo la verdad。",
+					"用 usted（您）称呼对方时，leísmo 非常常见，尤其是在商店、餐馆和办公室里：Le acompaño, señor（先生，我带您过去），¿Le ayudo?（需要我帮您吗？）。Lo acompaño, señor 也是正确的。指女性时用 la：La acompaño, señora。在一些固定的礼貌套语中，称呼女性 usted 时你也会看到 le（Le saludo atentamente）；自己说的时候，la acompaño, señora 是稳妥的选择。",
+					"学习者在西班牙语文本中注意到 le 可以指人以后，往往会过度类推：a María le veo 和 el coche le tengo 都是错的。给自己定一条简单的规则：只有在也可以说 lo、并且宾语是一个男性时，才用 le 作直接宾语。拿不准时，lo 和 la 永远正确。汉语的“他”“她”“它”读音相同，西班牙语这里却要根据性别以及是人还是物仔细区分。"
+				],
+				"examples": [
+					{
+						"id": "a2-leismo-de-persona-1",
+						"text": "¿A tu hermano? No le conozco.",
+						"translation": "你哥哥？我不认识他。",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-2",
+						"text": "¿A tu hermana? No la conozco.",
+						"translation": "你姐姐？我不认识她。",
+						"focus": "la",
+						"distractors": [
+							"le",
+							"lo",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-3",
+						"text": "¿El coche? Lo tengo en el garaje.",
+						"translation": "车？我停在车库里了。",
+						"focus": "Lo",
+						"distractors": [
+							"Le",
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-4",
+						"text": "A Juan le veo mañana en la oficina.",
+						"translation": "我明天在办公室见胡安。",
+						"focus": "le veo",
+						"distractors": [
+							"veo le",
+							"la veo",
+							"les veo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-5",
+						"text": "Buenos días, señor. ¿Le acompaño a su mesa?",
+						"translation": "早上好，先生。我带您到您的座位上去好吗？",
+						"focus": "Le acompaño",
+						"distractors": [
+							"La acompaño",
+							"Acompaño le",
+							"Les acompaño"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-6",
+						"text": "A mis primos los veo en Navidad.",
+						"translation": "我在圣诞节会见到我的表兄弟们。",
+						"focus": "los veo",
+						"distractors": [
+							"las veo",
+							"lo veo",
+							"veo los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-7",
+						"text": "A mi madre le digo siempre la verdad.",
+						"translation": "我总是跟我妈妈说实话。",
+						"focus": "le digo",
+						"distractors": [
+							"la digo",
+							"lo digo",
+							"digo le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "间接宾语代词：le, les",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "间接宾语代词：me, te, le, nos, os, les",
+				"summary": "间接宾语代词表示“给谁”“为谁”做某事：me, te, le, nos, os, les。即使已经说出了这个人，西班牙语通常也保留 le 或 les：Le doy el libro a mi madre。它们的位置和直接宾语代词相同。",
+				"pattern": [
+					"me, te, le, nos, os, les",
+					"Le doy el libro a mi madre. A mis amigos les mando un mensaje.",
+					"dar, decir, regalar, mandar, preguntar, explicar, enseñar + a alguien"
+				],
+				"body": [
+					"间接宾语是接受某物的人，或者被告知、被询问、被展示某事的人：在 Doy el libro a mi madre 中，a mi madre 是间接宾语。代词有 me（给我）、te（给你，对应 tú）、le（给他、给她，或给“您”usted）、nos（给我们）、os（给你们，西班牙用于 vosotros 的复数：Os explico el plan）和 les（给他们，或给 ustedes“诸位”）。Le 和 les 没有性的区别：le doy 可以是“我给他”“我给她”或“我给您”。它们的位置规则和 lo、la 相同：放在变位动词前面（Le doy el libro），连写在不定式或副动词后面，或者放在整个动词组前面（Voy a decirle la verdad = Le voy a decir la verdad）。",
+					"即使已经说出了这个人，西班牙语也保留代词：Le doy el libro a mi madre. Les mando un mensaje a mis amigos. 对中国学习者来说，这就像把“给她”说了两遍，但这种重复正是 dar、decir、regalar（送礼物）、mandar（寄、发）、preguntar（问）、explicar（解释）和 enseñar（给……看、教）的正常说法；当这个人放在句首时，重复是必须的：A mi madre le doy el libro。接受者前面用 a，不用 para：para mi madre 表示某物是为她准备的（Este regalo es para mi madre），而不是你把东西交给谁。",
+					"有些动词的用法可能和你预想的不同。Preguntar 把人当作间接宾语，所以用 le：Le pregunto a la profesora（我问老师），不是 la pregunto。而 ayudar 带直接宾语，所以指女性时用 la：¿Tu madre? La ayudo en la tienda。指男性时用 lo ayudo，或者在西班牙用 le ayudo（即上一课讲的 leísmo）。Llamar（打电话）也带直接宾语：La llamo esta noche。汉语的“问她”“帮她”“给她打电话”看不出宾语属于哪一类，所以这几个动词要逐个记住。",
+					"常见错误有：省略重复的 le，这在日常西班牙语中听起来不自然；把汉语的“给”一律译成 para（doy el libro para mi madre）。汉语的“给”既可以表示“交给”，也可以表示“为”：“把书给妈妈”用 a，“给妈妈买书”才是 para。还有人会说 la pregunto；ayudar 指女性时说 la ayudo 最稳妥，不过在西班牙你也会听到 le ayudo。两个代词连用，如 se lo doy，是下一课的内容。"
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Le doy el libro a mi madre.",
+						"translation": "我把书给我妈妈。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lo",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "¿Qué le regalas a tu novio?",
+						"translation": "你送你男朋友什么？",
+						"focus": "le",
+						"distractors": [
+							"lo",
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Chicos, ahora os explico el plan.",
+						"translation": "好了，伙计们，现在我给你们讲讲计划。",
+						"focus": "os explico",
+						"distractors": [
+							"vos explico",
+							"explico os",
+							"vosotros explico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Voy a preguntarle a la profesora.",
+						"translation": "我要去问问老师。",
+						"focus": "preguntarle",
+						"distractors": [
+							"preguntarla",
+							"preguntar la",
+							"preguntarles"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "¿Tu madre? La ayudo los sábados en la tienda.",
+						"translation": "你妈妈？我每周六在店里帮她。",
+						"focus": "La ayudo",
+						"distractors": [
+							"Ayudo la",
+							"Ayudo a ella",
+							"Las ayudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Pablo me ha dicho la verdad.",
+						"translation": "巴勃罗跟我说了实话。",
+						"focus": "me",
+						"distractors": [
+							"mí",
+							"yo",
+							"a mí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "A mis abuelos les mando una postal cada verano.",
+						"translation": "我每年夏天都给我的祖父母寄一张明信片。",
+						"focus": "les mando",
+						"distractors": [
+							"los mando",
+							"se mando",
+							"mando les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "两个代词：me lo, se lo",
+			"lesson": {
+				"id": "a2-double-pronouns",
+				"level": "a2",
+				"title": "两个代词连用：me lo, te la, se lo",
+				"summary": "一个动词同时带间接和直接宾语代词时，间接的在前：me lo das，te la compro，nos los traen。Le 和 les 在 lo, la, los, las 前面变成 se：se lo doy，绝不能说 le lo。",
+				"pattern": [
+					"间接 + 直接 + 动词：¿Me lo das? Te la compro. Nos los traen.",
+					"le / les + lo, la, los, las → se lo, se la, se los, se las",
+					"Voy a dártelo. = Te lo voy a dar. Ya se lo he dado."
+				],
+				"body": [
+					"两个代词同时出现时，间接宾语（人）在直接宾语（物）之前：¿Me das el libro? → ¿Me lo das?（你能把它给我吗？）。Te compro la camiseta → Te la compro. Nos traen los platos → Nos los traen. Os doy las llaves → Os las doy. 一个好记的方法：人在前，所以 me、te、nos、os 永远在 lo、la、los、las 前面。这和汉语双宾语“给我一本书”的顺序一样，都是人在前、物在后。",
+					"Le 和 les 不能出现在 lo、la、los、las 前面，这时它们要变成 se。Le doy el libro → Se lo doy（我把它给他、给她或给您）。Les mando las fotos → Se las mando。Le lo 和 les las 都不存在。这个 se 不是自复动词的 se，它只是替代 le 和 les。由于 se 可以指“给他”“给她”“给您”或“给他们”，你可以加上 a él、a ella、a usted 或 a ellos 来说清楚：Se lo doy a ella。",
+					"这对代词作为一个整体移动，遵循通常的位置规则。它们放在变位动词前面，包括现在完成时：Se lo he dado。和不定式或副动词连用时，两个代词可以按同样的顺序连写在后面，动词要加重音符号以保持原来的重读位置：dar + te + lo → dártelo，explicar + se + lo → explicárselo，contando + te + lo → contándotelo。也可以两个都放在整个动词组前面：Te lo voy a dar。它们绝不能分开：te voy a darlo 是错的。回答问题时，人和物都变成代词：¿Le has dado el regalo a tu hermana? — Sí, ya se lo he dado。这里用阳性的 lo，因为 el regalo 是阳性。",
+					"汉语常用“把”字句，把物放在前面：“把它给我”。按这个顺序直译，就会说成 lo me das 或 la te compro（学过英语的人也会受 give it to me 的影响）；西班牙语要说 me lo das，te la compro。另一个典型错误是用 le lo 代替 se lo。Dámelo 这样的命令式，等学命令式时再讲。"
+				],
+				"examples": [
+					{
+						"id": "a2-double-pronouns-1",
+						"text": "¿El libro? Mañana te lo doy.",
+						"translation": "那本书？我明天给你。",
+						"focus": "te lo",
+						"distractors": [
+							"lo te",
+							"te le",
+							"lo a ti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-2",
+						"text": "—¿Le has dado el regalo a tu hermana? —Sí, ya se lo he dado.",
+						"translation": "——你把礼物给你妹妹了吗？——给了，我已经给她了。",
+						"focus": "se lo he dado",
+						"distractors": [
+							"le lo he dado",
+							"lo le he dado",
+							"se la he dado"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-3",
+						"text": "¿La bici nueva? Me la han regalado mis padres.",
+						"translation": "新自行车？是我爸妈送给我的。",
+						"focus": "Me la",
+						"distractors": [
+							"La me",
+							"Me lo",
+							"Me le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-4",
+						"text": "¿Las fotos? Se las mando ahora a tus padres.",
+						"translation": "照片？我现在就发给你父母。",
+						"focus": "Se las",
+						"distractors": [
+							"Les las",
+							"Las les",
+							"Se los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-5",
+						"text": "Es una historia muy bonita. Voy a contártela.",
+						"translation": "这是个很美的故事。我讲给你听。",
+						"focus": "contártela",
+						"distractors": [
+							"contarte la",
+							"contárlate",
+							"contarlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-6",
+						"text": "No te lo voy a explicar otra vez.",
+						"translation": "我不会再给你解释一遍了。",
+						"focus": "te lo voy a explicar",
+						"distractors": [
+							"te voy a explicarlo",
+							"lo te voy a explicar",
+							"voy te lo a explicar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-7",
+						"text": "¿Las llaves? Ya os las he dejado en la mesa.",
+						"translation": "钥匙？我已经给你们放在桌子上了。",
+						"focus": "os las",
+						"distractors": [
+							"las os",
+							"os les",
+							"vos las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "更多像 gustar 的动词",
+			"lesson": {
+				"id": "a2-gustar-type-verbs",
+				"level": "a2",
+				"title": "更多像 gustar 的动词：doler, apetecer, parecer, quedar",
+				"summary": "很多动词和 gustar 的用法一样：物是主语，人用间接宾语代词表示。动词与物保持一致：me duele la cabeza，me duelen los pies，¿te apetece un café?",
+				"pattern": [
+					"(a mí) me / te / le / nos / os / les + 与物一致的动词",
+					"Me duele la cabeza. Me duelen los pies. Nos interesa el arte. ¿Qué te parece?",
+					"interesar, molestar, preocupar, importar, doler, parecer, quedar, faltar, apetecer"
+				],
+				"body": [
+					"你已经学过 gustar：me gusta el café，me gustan las tapas。很多其他动词也是这样构成的。物是语法上的主语，所以主语是一个物或一个不定式时，动词用单数，是几个物时用复数；人则用间接宾语代词表示：Me interesa la historia（我对历史感兴趣，字面意思是“历史使我感兴趣”），Me interesan los idiomas，Me apetece salir。要强调或说明是谁，可以加上 a + 代词或名字：A Luis le molesta el ruido（噪音让路易斯心烦）。最常用的动词有：interesar（使感兴趣）、molestar（打扰、使心烦）、preocupar（使担心）、importar（要紧、介意：¿Te importa cerrar la ventana?）、faltar（缺少、差：Me faltan dos euros）、doler（疼，词根 o 变 ue：duele, duelen）、parecer（看起来、觉得：¿Qué te parece el piso? Me parece caro）和 quedar（合身、相配：Esa camisa te queda bien；Los zapatos me quedan pequeños）。",
+					"Apetecer 是最有西班牙特色的词之一，意思是“想要、有兴致”，一天到晚都能听到：¿Te apetece un café?（想来杯咖啡吗？），Hoy no me apetece salir（我今天不想出门），¿Os apetece ir al cine? 在拉丁美洲，人们在这里更常说 tener ganas de 或 querer。",
+					"Doler 和身体部位连用时，西班牙语用冠词而不用物主形容词，因为 me 已经说明了是谁的头：Me duele la cabeza（我头疼），Me duelen las piernas。这一点其实和汉语很接近：汉语说“我头疼”，不必说“我的头疼”。但如果按“我的头疼”逐字翻译，就会说成 mi cabeza duele 或 me duele mi cabeza；把“我”当作主语，甚至会说成 yo duelo。要说 me duele la cabeza。",
+					"这些动词最常见的错误是一致关系：动词和物一致，而不是和人一致。要说 Me duelen los pies，不是 me duele los pies；nos preocupa el precio，不是 nos preocupamos el precio。汉语动词没有变位，所以要特别留意后面的名词是单数还是复数。Me molesta que 加另一个动词这样的句子，到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-gustar-type-verbs-1",
+						"text": "Me duelen mucho los pies.",
+						"translation": "我的脚疼得厉害。",
+						"focus": "duelen",
+						"distractors": [
+							"duele",
+							"dolen",
+							"duelo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-2",
+						"text": "Me duele la cabeza: no voy a salir.",
+						"translation": "我头疼，不出去了。",
+						"focus": "la",
+						"distractors": [
+							"mi",
+							"mía",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-3",
+						"text": "¿Te apetece un café?",
+						"translation": "想来杯咖啡吗？",
+						"focus": "apetece",
+						"distractors": [
+							"apeteces",
+							"apetezco",
+							"apetecen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-4",
+						"text": "¿Qué os parece el piso nuevo?",
+						"translation": "你们觉得新公寓怎么样？",
+						"focus": "os parece",
+						"distractors": [
+							"parecéis",
+							"os parecen",
+							"vos parece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-5",
+						"text": "Esa camisa te queda muy bien.",
+						"translation": "那件衬衫你穿着很好看。",
+						"focus": "te queda",
+						"distractors": [
+							"quedas",
+							"te quedas",
+							"tú quedas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-6",
+						"text": "A mis padres les preocupa el precio de los pisos.",
+						"translation": "我父母很担心房价。",
+						"focus": "les preocupa",
+						"distractors": [
+							"preocupan",
+							"les preocupan",
+							"se preocupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-7",
+						"text": "Solo me faltan dos euros.",
+						"translation": "我只差两欧元了。",
+						"focus": "me faltan",
+						"distractors": [
+							"me falta",
+							"falto",
+							"me faltas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"interesar",
+					"molestar",
+					"preocupar",
+					"importar",
+					"doler",
+					"parecer",
+					"quedar",
+					"faltar",
+					"apetecer"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "比较级：más que, tan como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "比较级：más que, menos que, tan como, tanto como",
+				"summary": "比较时用 más 或 menos + 形容词、名词或副词 + que；tan + 形容词或副词 + como；tanto, tanta, tantos, tantas + 名词 + como；动词 + tanto como。Mejor、peor、mayor 和 menor 是不规则形式，和数字连用时用 más de。",
+				"pattern": [
+					"más / menos + 形容词、名词或副词 + que：El AVE es más rápido que el coche.",
+					"tan + 形容词 / 副词 + como；tanto/a/os/as + 名词 + como；动词 + tanto como",
+					"bueno → mejor, malo → peor, mayor / menor（年龄）；más de / menos de + 数字"
+				],
+				"body": [
+					"表示“更……”和“没那么……”时，把 más 或 menos 放在形容词、名词或副词前面，把 que 放在比较对象前面：El AVE es más rápido que el coche（AVE 高铁比汽车快），Tengo menos tiempo que tú（我的时间比你少），Vivo más lejos que Ana。在动词后面，más que 和 menos que 连在一起：Mi hermano trabaja más que yo。Que 后面用主语代词 yo 和 tú：más alto que yo，绝不能说 que mí。注意语序和汉语的“比”字句不同：汉语把比较对象放在形容词前面（“比汽车快”），西班牙语则先说形容词，再说比较对象：más rápido que el coche。",
+					"表示“和……一样”有三种形式。形容词或副词用 tan... como：Toledo es tan bonito como Segovia，Hablo tan rápido como tú。名词用 tanto... como，并且 tanto 要和名词保持一致：tanto dinero, tanta gente, tantos amigos, tantas horas como。动词则在动词后面用 tanto como：Mi padre trabaja tanto como mi madre。汉语一律用“和……一样”，西班牙语却要区分这三种。有两个典型错误：tan gente como（要说 tanta gente como），以及 tan... que，它的意思是“如此……以至于”（es tan caro que no lo compro）。",
+					"有四个不规则的比较级：bueno 和 bien → mejor（更好），malo 和 mal → peor（更差），表示年龄用 mayor（年纪更大）和 menor（年纪更小）：Este restaurante es mejor que el otro，Mi hermana es mayor que yo。表示大小则说 más grande 和 más pequeño：Mi piso es más grande que el de Ana。Mejor 本身已经是比较级，所以 más mejor 永远是错的。表示质量时说 mejor（este coche es mejor），不说 más bueno；más bueno 只用于人更善良或食物更好吃（este pan está más bueno），而 mejor 永远稳妥。",
+					"和数字连用时，“多于”和“少于”要用 más de 和 menos de：Hay más de veinte personas，Cuesta menos de diez euros。汉语的“二十多个人”“超过二十个人”“不到十欧元”，西班牙语都用 de，不要说 más que veinte；也不要把“和……一样”说成 tan... que，要说 tan... como。最高级（el más caro）是下一课的内容。"
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Mi hermano es mayor que yo.",
+						"translation": "我哥哥比我大。",
+						"focus": "que yo",
+						"distractors": [
+							"que mí",
+							"como yo",
+							"de yo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "El AVE es más rápido que el coche.",
+						"translation": "AVE（高速列车）比汽车快。",
+						"focus": "más rápido que",
+						"distractors": [
+							"más rápido de",
+							"tan rápido que",
+							"más rápido como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "En mi clase hay más de veinte personas.",
+						"translation": "我们班有二十多个人。",
+						"focus": "más de",
+						"distractors": [
+							"más que",
+							"más como",
+							"mucho que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Toledo es tan bonito como Segovia.",
+						"translation": "托莱多和塞哥维亚一样美。",
+						"focus": "tan bonito como",
+						"distractors": [
+							"tan bonito que",
+							"tanto bonito como",
+							"más bonito como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "No tengo tanto tiempo como tú.",
+						"translation": "我没有你那么多时间。",
+						"focus": "tanto",
+						"distractors": [
+							"tan",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "En verano hay tanta gente como en Navidad.",
+						"translation": "夏天的人和圣诞节一样多。",
+						"focus": "tanta",
+						"distractors": [
+							"tan",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Este restaurante es mejor que el de mi barrio.",
+						"translation": "这家餐厅比我家附近那家好。",
+						"focus": "mejor",
+						"distractors": [
+							"más mejor",
+							"más bien",
+							"bueno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "Mi padre trabaja tanto como mi madre.",
+						"translation": "我爸爸和我妈妈工作得一样多。",
+						"focus": "tanto como",
+						"distractors": [
+							"tan como",
+							"tanto que",
+							"tan mucho como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"más",
+					"menos",
+					"tan",
+					"tanto",
+					"mejor",
+					"peor",
+					"mayor",
+					"menor"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "最高级：el más, -ísimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "最高级：el más caro, la mejor, buenísimo",
+				"summary": "最高级的结构是 el, la, los 或 las + 名词 + más 或 menos + 形容词 + de：el piso más caro del barrio。Mejor 和 peor 放在名词前面：la mejor paella de Valencia。表示“极其”时加 -ísimo：carísimo, buenísimo, riquísimo。",
+				"pattern": [
+					"el / la / los / las + 名词 + más / menos + 形容词 + de：el piso más caro del barrio",
+					"el mejor, la peor + 名词 + de：la mejor paella de Valencia",
+					"形容词 + -ísimo：caro → carísimo, rico → riquísimo, largo → larguísimo"
+				],
+				"body": [
+					"表示“最……”或“最不……”时，西班牙语用冠词加比较级：el piso más caro（最贵的公寓），la calle más bonita，los meses menos fríos。名词放在冠词和 más 之间，并且不重复冠词：el piso más caro，不是 el piso el más caro。没有名词时说 el más caro、la más alta：Lucía es la más alta de la clase。比较的范围用 de 引出（与冠词合成 del，或者 de la）：el piso más caro del barrio，el mejor día del año。汉语用“最”，并把范围放在前面（“这个街区最贵的公寓”），西班牙语则把范围放在最后，用 de 引出。",
+					"Mejor 和 peor 通常放在名词前面：la mejor paella de Valencia，el peor día de mi vida。Mayor 和 menor 用于年龄：mi hermano mayor，la menor de la familia。Mejor 本身已经是“更好”的意思，所以 más mejor 永远是错的。",
+					"表示“极其、特别”时，西班牙语在形容词后加 -ísimo，它像普通形容词一样变化：caro → carísimo，guapa → guapísima，bueno → buenísimo，fácil → facilísimo，-ble 变成 -bilísimo：amable → amabilísimo。有些拼写会变化以保持读音：c → qu（rico → riquísimo，poco → poquísimo），g → gu（largo → larguísimo），z → c（feliz → felicísimo）。-ísimo 的第一个 i 上永远带重音符号。它比 muy 更强（caro, muy caro, carísimo），在西班牙非常常用，尤其是说到食物时：¡Está buenísimo! 两者绝不能同时用：muy carísimo 是错的。",
+					"比较范围不要用 en：el más alto en la clase 是错的，西班牙语用 de：el más alto de la clase。汉语“班上最高的”“班里最高的”中的“上”“里”容易让人想用 en（学过英语的人还会受 in 的影响）。也不要在 mejor 前面再加 más：不说 la más mejor，要说 la mejor。"
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Es el piso más caro del barrio.",
+						"translation": "这是这个街区最贵的公寓。",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"que el",
+							"como el"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Esta es la mejor paella de Valencia.",
+						"translation": "这是瓦伦西亚最好的海鲜饭。",
+						"focus": "la mejor",
+						"distractors": [
+							"la más mejor",
+							"la mejora",
+							"lo mejor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este jamón está riquísimo.",
+						"translation": "这火腿太好吃了。",
+						"focus": "riquísimo",
+						"distractors": [
+							"ricísimo",
+							"riquísima",
+							"más riquísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Lucía es la más alta de la clase.",
+						"translation": "露西娅是班上个子最高的。",
+						"focus": "la más alta",
+						"distractors": [
+							"la alta más",
+							"más alta",
+							"la mayor alta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "El viaje en autobús es larguísimo.",
+						"reading": "/el ˈβjaxe en awtoˈβus es laɾˈɣisimo/",
+						"translation": "坐大巴的路程特别长。",
+						"focus": "larguísimo",
+						"distractors": [
+							"largísimo",
+							"larguisimo",
+							"muy larguísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Diciembre y enero son los meses más fríos del año.",
+						"translation": "十二月和一月是一年中最冷的月份。",
+						"focus": "los meses más fríos",
+						"distractors": [
+							"los más fríos meses",
+							"los meses los más fríos",
+							"los meses mayor fríos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "La camarera ha sido amabilísima.",
+						"translation": "那位女服务员一直特别热情。",
+						"focus": "amabilísima",
+						"distractors": [
+							"amablísima",
+							"amabilísimo",
+							"muy amabilísima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "重读物主词：mío, el tuyo",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "重读物主词：mío, tuyo, el nuestro",
+				"summary": "重读物主词 mío, tuyo, suyo, nuestro, vuestro 和 suyo 与所属物保持一致。它们放在 ser 后面（es mío），放在名词后面（un amigo mío），或者加上冠词代替名词（mi casa y la tuya）。",
+				"pattern": [
+					"mío, tuyo, suyo, nuestro, vuestro, suyo + -o / -a / -os / -as",
+					"ser + 物主词：Es mío. ¿Es vuestra? / 名词 + 物主词：un amigo mío",
+					"冠词 + 物主词：mi coche y el tuyo；¿Este es el vuestro?"
+				],
+				"body": [
+					"除了短形式的物主形容词 mi、tu、su 以外，西班牙语还有重读形式：mío（我的）、tuyo（你的，对应 tú）、suyo（他的、她的、它的、他们的，以及对应 usted 和 ustedes 的“您的”“诸位的”）、nuestro（我们的）和 vuestro（你们的，对应 vosotros）。它们像形容词一样，与所属物而不是与所有者保持性数一致：mío, mía, míos, mías（带重音符号），tuyo, tuya, tuyos, tuyas，依此类推。在 ser 后面通常不加冠词：¿De quién es esta chaqueta? — Es mía（这件夹克是谁的？——是我的）。Chicos, ¿estas maletas son vuestras? 汉语一个“我的”就够用了，西班牙语却有 mi 和 mío 两套形式。",
+					"放在名词后面时，它们表示“我的……之一”：un amigo mío（我的一个朋友），una prima suya（他或她的一个表姐妹），unos compañeros nuestros。西班牙语从不说 un amigo de mí。你也知道固定的感叹语 ¡Dios mío!（我的天哪！）。",
+					"加上冠词后，它们代替前面提到过的名词：Mi casa es pequeña y la tuya es grande（我的房子小，你的大），Tu móvil es mejor que el mío，Nuestro piso tiene dos habitaciones y el vuestro tres。这和汉语用“你的”代替“你的房子”很像，只是西班牙语必须加冠词：mi coche es más pequeño que el tuyo，绝不能说 que tuyo。在 ser 后面两种都可以，但有细微差别：¿Este coche es vuestro? 问的是车归谁所有，¿Este coche es el vuestro? 问的是哪一辆是你们的。由于 suyo 可以表示很多意思，人们常改说 el de él、el de ella 或 el de usted。",
+					"不要把“我的一个朋友”里的“的”套成 de，说成 un amigo de mí（学过英语的人还会受 a friend of mine 的影响）；在比较句中还容易漏掉冠词（mi coche es más grande que tuyo）。记住：要说 un amigo mío；物主词代替名词时，要说 el tuyo、la mía、los nuestros。"
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "¿De quién es esta chaqueta? ¿Es tuya?",
+						"translation": "这件夹克是谁的？是你的吗？",
+						"focus": "tuya",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"la tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Esta noche viene a cenar un amigo mío.",
+						"translation": "今晚我的一个朋友要来吃晚饭。",
+						"focus": "un amigo mío",
+						"distractors": [
+							"un amigo de mí",
+							"un mío amigo",
+							"un amigo mi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Mi coche es más pequeño que el tuyo.",
+						"translation": "我的车比你的小。",
+						"focus": "el tuyo",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"el tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Chicos, ¿estas maletas son vuestras?",
+						"translation": "伙计们，这些行李箱是你们的吗？",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nuestro piso tiene dos habitaciones y el vuestro tres.",
+						"translation": "我们的公寓有两个卧室，你们的有三个。",
+						"focus": "el vuestro",
+						"distractors": [
+							"vuestro",
+							"la vuestra",
+							"el vosotros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Estas gafas no son mías.",
+						"translation": "这副眼镜不是我的。",
+						"focus": "mías",
+						"distractors": [
+							"mis",
+							"míos",
+							"mía"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "Carlos y yo somos vecinos, pero mis padres viven en Bilbao y los suyos en Sevilla.",
+						"translation": "卡洛斯和我是邻居，不过我父母住在毕尔巴鄂，他的父母住在塞维利亚。",
+						"focus": "los suyos",
+						"distractors": [
+							"sus",
+							"los sus",
+							"las suyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "简单过去时：规则动词",
+			"lesson": {
+				"id": "a2-indefinido-regular",
+				"level": "a2",
+				"title": "简单过去时（pretérito indefinido）：规则动词",
+				"summary": "简单过去时用于在已经结束的时间里完成的动作：ayer, anoche, el lunes pasado, en 2019, hace dos años。-ar 规则动词：hablé, hablaste, habló, hablamos, hablasteis, hablaron；-er 和 -ir 动词：comí, comiste, comió, comimos, comisteis, comieron。",
+				"pattern": [
+					"-ar：hablé, hablaste, habló, hablamos, hablasteis, hablaron",
+					"-er / -ir：comí, comiste, comió, comimos, comisteis, comieron；viví, viviste, vivió...",
+					"时间词：ayer, anoche, el lunes pasado, la semana pasada, en 2019, hace dos años"
+				],
+				"body": [
+					"简单过去时（pretérito indefinido，也叫 pretérito perfecto simple）讲述在一段已经结束的时间里发生的事：Ayer hablé con mi madre（昨天我跟我妈妈说了话），Anoche cenamos en un bar，En 2019 viví en Londres，Mis padres compraron un piso hace dos años。典型的时间词有 ayer（昨天）、anoche（昨晚）、anteayer（前天）、el lunes pasado、la semana pasada、el año pasado、en agosto、en 2019 和 hace dos años（两年前）。在西班牙，你已经学过的现在完成时用于今天的事和没有具体时间的经历；两种时态怎样分工，另有一课专门讲。",
+					"-ar 动词的词尾是 -é, -aste, -ó, -amos, -asteis, -aron：hablé, hablaste, habló, hablamos, hablasteis, hablaron。-er 和 -ir 动词的词尾相同：-í, -iste, -ió, -imos, -isteis, -ieron：comí, comiste, comió, comimos, comisteis, comieron；viví, viviste, vivió, vivimos, vivisteis, vivieron。-ar 和 -ir 动词的 nosotros 形式和现在时一样（hablamos, vivimos），所以要靠时间词判断是哪个时态：Ayer hablamos con Ana。-er 动词则不同：comemos（我们吃），comimos（我们吃了）。",
+					"Yo 和 él 的形式重读在词尾，并且总是带重音符号：hablé, habló, comí, comió。没有重音符号就成了另一个词：hablo /ˈaβlo/ 是“我说”，habló /aˈβlo/ 是“他或她说了”。这有点像拼音的声调符号能区分意思，只不过西班牙语的这个符号标的是重读音节，不是声调。Vosotros 形式以 -steis 结尾：hablasteis, comisteis, vivisteis。你会听到 tú 用 hablastes、comistes，但这些是错误的：tú 的形式是 hablaste、comiste，词尾没有 -s；vosotros 的形式是 hablasteis、comisteis。",
+					"汉语动词没有时态变化，过去的事靠“了”和时间词来表达，所以中国学习者容易用现在时加时间词来讲过去（Ayer hablo con mi madre），或者忘记重音符号，而重音符号会改变意思（hablo, habló）。在西班牙，和 ayer、el año pasado、en 2019 连用时必须用简单过去时。有拼写变化的动词（如 busqué）和不规则动词，在接下来的两课中讲。"
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-regular-1",
+						"text": "Ayer hablé con mi madre por teléfono.",
+						"reading": "/aˈʝeɾ aˈβle kom mi ˈmaðɾe poɾ teˈlefono/",
+						"translation": "昨天我跟我妈妈通了电话。",
+						"focus": "hablé",
+						"distractors": [
+							"hablo",
+							"hablí",
+							"hablié"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-2",
+						"text": "Juan llamó a su hermana anoche.",
+						"reading": "/xwan ʝaˈmo a su eɾˈmana aˈnot͡ʃe/",
+						"translation": "胡安昨晚给他姐姐打了电话。",
+						"focus": "llamó",
+						"distractors": [
+							"llamo",
+							"llamé",
+							"llamaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-3",
+						"text": "¿Vosotros cenasteis en casa el sábado pasado?",
+						"translation": "你们上周六是在家吃的晚饭吗？",
+						"focus": "cenasteis",
+						"distractors": [
+							"cenastes",
+							"cenáis",
+							"cenaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-4",
+						"text": "En 2019 viví seis meses en Londres.",
+						"translation": "2019年我在伦敦住了六个月。",
+						"focus": "viví",
+						"distractors": [
+							"vivé",
+							"vivo",
+							"vivi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-5",
+						"text": "Mis padres compraron un piso hace dos años.",
+						"translation": "我父母两年前买了一套公寓。",
+						"focus": "compraron",
+						"distractors": [
+							"comprieron",
+							"compran",
+							"compró"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-6",
+						"text": "Ayer comimos en un bar de tapas.",
+						"translation": "昨天我们在一家塔帕斯酒吧吃了午饭。",
+						"focus": "comimos",
+						"distractors": [
+							"comemos",
+							"comiemos",
+							"comímos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-7",
+						"text": "¿A qué hora saliste ayer del trabajo?",
+						"translation": "你昨天几点下的班？",
+						"focus": "saliste",
+						"distractors": [
+							"salistes",
+							"saliestes",
+							"salaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "简单过去时：不规则动词",
+			"lesson": {
+				"id": "a2-indefinido-irregular",
+				"level": "a2",
+				"title": "简单过去时：不规则动词（tuve, hice, dije, fui）",
+				"summary": "很多常用动词在简单过去时中有不规则词根，词尾不带重音符号：tuve, estuve, pude, puse, supe, quise, vine, hice, dije, traje, conduje。Ser 和 ir 共用一套形式（fui, fuiste, fue...），dar 则是 di, dio。",
+				"pattern": [
+					"tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, querer → quis-, venir → vin-",
+					"词尾：-e, -iste, -o, -imos, -isteis, -ieron：hice, hiciste, hizo；decir, traer：dijeron, trajeron",
+					"ser / ir：fui, fuiste, fue, fuimos, fuisteis, fueron；dar：di, diste, dio, dimos, disteis, dieron"
+				],
+				"body": [
+					"最常用的动词在简单过去时中都是不规则的。它们有特殊的词根和专门的词尾：-e, -iste, -o, -imos, -isteis, -ieron。Yo 和 él 的形式重读在词根上，所以不带重音符号：tener → tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron。按同样的模式：estar → estuve，poder → pude，poner → puse，saber → supe，querer → quise，venir → vine，还有 hacer → hice, hiciste, hizo（写 z 以保持读音）, hicimos, hicisteis, hicieron。",
+					"词根以 j 结尾的动词，ellos 形式的词尾去掉 i：decir → dije, dijiste, dijo, dijimos, dijisteis, dijeron；traer → traje, trajeron；conducir → conduje, condujeron（traducir → traduje, tradujeron 也一样）。Dijieron 和 trajieron 都不存在。",
+					"Ser 和 ir 的形式完全相同：fui, fuiste, fue, fuimos, fuisteis, fueron。要靠上下文判断是哪个动词：Fue un concierto fantástico（那是一场很棒的音乐会）是 ser，Fue a Granada en tren（她坐火车去了格拉纳达）是 ir，后面通常跟 a 和地点。Dar 用 -er 和 -ir 动词的词尾，但 di 和 dio 只有一个音节，不带重音符号：di, diste, dio, dimos, disteis, dieron。",
+					"学习者常常类推规则动词，给这些形式加上重音符号（tuvé, hizó, estuvó），这些都是错的。他们还会把动词规则化（tenió, hació），或者说 dijieron。多练习 vosotros 形式，它们虽然长，但很规则：estuvisteis, hicisteis, fuisteis，绝不能说 fuistes。有词根变化和拼写变化的动词，下一课再讲。"
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-irregular-1",
+						"text": "El verano pasado estuvimos en Asturias.",
+						"translation": "去年夏天我们去了阿斯图里亚斯。",
+						"focus": "estuvimos",
+						"distractors": [
+							"estamos",
+							"estuvemos",
+							"estubimos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-2",
+						"text": "Ayer no pude ir a clase.",
+						"translation": "昨天我没能去上课。",
+						"focus": "pude",
+						"distractors": [
+							"pudé",
+							"podí",
+							"puedo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-3",
+						"text": "¿Qué hicisteis el fin de semana?",
+						"translation": "你们周末做了什么？",
+						"focus": "hicisteis",
+						"distractors": [
+							"hicistes",
+							"hacisteis",
+							"hizisteis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-4",
+						"text": "Marta hizo una tarta de chocolate.",
+						"reading": "/ˈmaɾta ˈiθo ˈuna ˈtaɾta ðe t͡ʃokoˈlate/",
+						"translation": "玛尔塔做了一个巧克力蛋糕。",
+						"focus": "hizo",
+						"distractors": [
+							"hizó",
+							"hició",
+							"hació"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-5",
+						"text": "Mis amigos me dijeron la verdad.",
+						"translation": "我的朋友们跟我说了实话。",
+						"focus": "dijeron",
+						"distractors": [
+							"dijieron",
+							"decieron",
+							"dicieron"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-6",
+						"text": "Fue un concierto fantástico.",
+						"translation": "那是一场很棒的音乐会。",
+						"focus": "Fue",
+						"distractors": [
+							"Fué",
+							"Fui",
+							"Fuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-7",
+						"text": "Anoche fuimos al cine y luego dimos un paseo.",
+						"translation": "昨晚我们去看了电影，然后散了会儿步。",
+						"focus": "dimos",
+						"distractors": [
+							"diemos",
+							"dímos",
+							"dieramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-8",
+						"text": "¿Quién trajo el vino?",
+						"translation": "谁带的葡萄酒？",
+						"focus": "trajo",
+						"distractors": [
+							"trajó",
+							"traió",
+							"traejo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener",
+					"estar",
+					"poder",
+					"poner",
+					"saber",
+					"querer",
+					"venir",
+					"hacer",
+					"decir",
+					"traer",
+					"ser",
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "简单过去时：词根和拼写变化",
+			"lesson": {
+				"id": "a2-indefinido-stem-spelling",
+				"level": "a2",
+				"title": "简单过去时：词根变化、y 和拼写变化",
+				"summary": "词根变化的 -ir 动词在 él 和 ellos 形式中 e 变 i、o 变 u：pidió, pidieron, durmió。Leer、oír 和 construir 在这两个形式中写 y：leyó, oyeron。以 -car、-gar 和 -zar 结尾的动词在 yo 形式中改变拼写：busqué, llegué, empecé。",
+				"pattern": [
+					"-ir 动词，él / ellos：pedir → pidió, pidieron；sentir → sintió；dormir → durmió；morir → murieron",
+					"元音 + -er / -ir，él / ellos：leer → leyó, leyeron；oír → oyó, oyeron；construir → construyó",
+					"yo：buscar → busqué, llegar → llegué, empezar → empecé, cruzar → crucé"
+				],
+				"body": [
+					"在现在时中词根变化的 -ir 动词，在简单过去时中也会变化，但只发生在 él 和 ellos 形式中，而且变法不同：e 变 i，o 变 u。Pedir：pedí, pediste, pidió, pedimos, pedisteis, pidieron。sentir（sintió）、preferir（prefirió）、repetir（repitió）、servir（sirvió）、seguir（siguió）、dormir（durmió, durmieron）和 morir（murió, murieron）也是这样。在现在时中词根变化的 -ar 和 -er 动词，在这里是规则的：pensar → pensé, pensó；volver → volví, volvió；empezar → empezó；jugar → jugó。",
+					"当词根以元音结尾时，如 leer、creer、caer、oír 和 construir，-ió 和 -ieron 中的 i 要变成 y：leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron。leer、creer 和 oír 的其他形式在 i 上带重音符号：leí, leíste, leímos, leísteis；oí, oíste。",
+					"有些动词在 yo 形式中改变拼写，以便在 é 前保持原来的读音：c 变 qu（buscar → busqué, sacar → saqué, tocar → toqué），g 变 gu（llegar → llegué, pagar → pagué, jugar → jugué），z 变 c（empezar → empecé, cruzar → crucé）。变的只是拼写，读音不变：busqué /busˈke/，llegué /ʝeˈɣe/。其他形式都是规则的：buscó, llegó, empezó。",
+					"这些形式在人物生平中随处可见：Lorca nació en Fuente Vaqueros y murió en 1936。学习者常把现在时的词根变化带到过去时里（piensó, empiezó, vuelvió），或者忘记写 y（leió）；也有人在 -ir 动词需要变化的地方用了规则词根（pedió, dormió）。这一课不讲这个时态的新用法，只讲这些形式。"
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-stem-spelling-1",
+						"text": "Federico García Lorca murió en 1936.",
+						"translation": "费德里科·加西亚·洛尔卡于1936年去世。",
+						"focus": "murió",
+						"distractors": [
+							"morió",
+							"muerió",
+							"murío"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-2",
+						"text": "En el restaurante, Ana pidió una paella.",
+						"translation": "在餐厅里，安娜点了一份海鲜饭。",
+						"focus": "pidió",
+						"distractors": [
+							"pedió",
+							"pidé",
+							"piedió"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-3",
+						"text": "Mi abuelo leyó todos los libros de Galdós.",
+						"translation": "我爷爷读了加尔多斯的全部作品。",
+						"focus": "leyó",
+						"distractors": [
+							"leió",
+							"leó",
+							"leyió"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-4",
+						"text": "Ayer llegué tarde al trabajo.",
+						"reading": "/aˈʝeɾ ʝeˈɣe ˈtaɾðe al tɾaˈβaxo/",
+						"translation": "昨天我上班迟到了。",
+						"focus": "llegué",
+						"distractors": [
+							"llegé",
+							"llegue",
+							"lleguí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-5",
+						"text": "Los niños durmieron muy bien.",
+						"translation": "孩子们睡得很好。",
+						"focus": "durmieron",
+						"distractors": [
+							"dormieron",
+							"duermieron",
+							"durmeron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-6",
+						"text": "Picasso empezó a pintar muy joven.",
+						"translation": "毕加索很小就开始画画了。",
+						"focus": "empezó",
+						"distractors": [
+							"empiezó",
+							"empecó",
+							"empecé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-7",
+						"text": "Los vecinos oyeron un ruido muy raro.",
+						"translation": "邻居们听到了一个很奇怪的声音。",
+						"focus": "oyeron",
+						"distractors": [
+							"oieron",
+							"oyieron",
+							"oyron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-8",
+						"text": "Empecé a estudiar español en 2022.",
+						"translation": "我2022年开始学西班牙语。",
+						"focus": "Empecé",
+						"distractors": [
+							"Empezé",
+							"Empiecé",
+							"Empecí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "过去的时间：hace, desde, durante",
+			"lesson": {
+				"id": "a2-past-time-markers",
+				"level": "a2",
+				"title": "过去的时间：hace, desde, desde hace, durante",
+				"summary": "Hace + 时间表示“……以前”：llegué hace tres años。和现在时连用时，desde + 日期、desde hace + 时间段表示某事从过去一直持续到现在：vivo aquí desde 2020，desde hace seis años。Durante 表示一段已经结束的时间有多长。",
+				"pattern": [
+					"简单过去时 + hace + 时间：Llegué a Madrid hace tres años.",
+					"现在时 + desde + 日期 / desde hace + 时间段：Vivo aquí desde 2020. Vivo aquí desde hace seis años.",
+					"durante dos años；de 2015 a 2019；al año siguiente；dos años después；¿Cuánto tiempo hace que...?"
+				],
+				"body": [
+					"Hace + 一段时间表示“……以前”：Llegué a Madrid hace tres años（我三年前来到马德里），Hace un rato vi a Pablo。它也可以放在句首：Hace tres años llegué a Madrid。作简短回答：¿Cuándo llegaste? — Hace dos meses。注意语序：汉语“三年前”把时间放在前面，西班牙语则是 hace 在前、时间在后：hace tres años，不是 tres años hace。",
+					"对于从过去开始、到现在仍然成立的事，西班牙语用现在时。Desde（自从）后面跟时间点：Vivo en este piso desde 2020, desde enero, desde el lunes。Desde hace 后面跟一段时间：Estudio español desde hace seis meses（我学西班牙语已经六个月了）。常用的问句是 ¿Cuánto tiempo hace que vives aquí?（你在这里住多久了？）或 ¿Desde cuándo vives aquí?，一种回答是 Hace seis años que vivo aquí。",
+					"对于已经结束的一段时间，用 durante 或直接说时长：Viví en Berlín durante dos años，或 Viví dos años en Berlín。“从……到……”是 de... a：Trabajé en un banco de 2015 a 2019。按顺序讲故事时，用 al año siguiente（第二年）、dos años después 或 dos años más tarde（两年后）：Se casaron en 2010 y dos años después tuvieron una hija。用 por dos años 表示时长在拉丁美洲很常见；在西班牙要说 durante dos años。",
+					"汉语说“我在这里住了两年了”，里面有“了”，所以很多学习者会把动词放进过去时：Viví aquí desde hace dos años，可他们其实现在还住在这里。只要这件事现在仍然成立，动词就要用现在时：Vivo aquí desde hace dos años。学过英语的人还会受 I have lived here for two years 的影响，说成 He vivido aquí por dos años；同样要说 Vivo aquí desde hace dos años。Llevar + 副动词（llevo dos años viviendo aquí）到 B1 级再学。"
+				],
+				"examples": [
+					{
+						"id": "a2-past-time-markers-1",
+						"text": "Llegué a Madrid hace tres años.",
+						"translation": "我三年前来到马德里。",
+						"focus": "hace",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-2",
+						"text": "Vivo en este piso desde 2020.",
+						"translation": "我从2020年起就住在这套公寓里。",
+						"focus": "desde",
+						"distractors": [
+							"desde hace",
+							"hace",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-3",
+						"text": "Estudio español desde hace seis meses.",
+						"translation": "我学西班牙语已经六个月了。",
+						"focus": "Estudio",
+						"distractors": [
+							"Estudié",
+							"Estudiaré",
+							"Estudiando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-4",
+						"text": "Viví en Berlín durante dos años.",
+						"translation": "我在柏林住过两年。",
+						"focus": "durante",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-5",
+						"text": "¿Cuánto tiempo hace que trabajas aquí?",
+						"translation": "你在这里工作多久了？",
+						"focus": "hace que",
+						"distractors": [
+							"hace de",
+							"es que",
+							"desde hace que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-6",
+						"text": "Trabajé en un banco de 2015 a 2019.",
+						"translation": "2015年到2019年我在一家银行工作。",
+						"focus": "de 2015 a 2019",
+						"distractors": [
+							"en 2015 a 2019",
+							"hace 2015 a 2019",
+							"durante 2015 a 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-7",
+						"text": "Se casaron en 2010 y dos años después tuvieron una hija.",
+						"translation": "他们2010年结婚，两年后有了一个女儿。",
+						"focus": "después",
+						"distractors": [
+							"hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hace",
+					"desde",
+					"durante",
+					"después"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "现在完成时还是简单过去时（西班牙用法）",
+			"lesson": {
+				"id": "a2-perfecto-vs-indefinido",
+				"level": "a2",
+				"title": "现在完成时还是简单过去时：西班牙的规则",
+				"summary": "在西班牙由时间决定：包含现在的时间段（hoy, esta mañana, este año, últimamente）以及没有时间的经历用现在完成时；已经结束的时间（ayer, el año pasado, en agosto, hace un mes）用简单过去时。",
+				"pattern": [
+					"hoy, esta mañana, esta semana, este verano, este año, últimamente → he ido",
+					"ayer, anoche, la semana pasada, el año pasado, en agosto, hace un mes → fui",
+					"Esta semana he ido al Prado. / La semana pasada fui al Prado."
+				],
+				"body": [
+					"你现在已经学会了两个过去时。在西班牙，选哪一个主要取决于你谈论的时间。如果是包含现在这一时刻的时间段，比如 hoy、esta mañana、esta semana、este verano、este año 或 últimamente（最近），并且你觉得这段时间还没有结束，就用现在完成时（到了十月再说 este verano，通常就用简单过去时）：Esta semana he ido al Prado（这周我去了普拉多博物馆）。如果这段时间已经结束，比如 ayer、anoche、la semana pasada、el año pasado、en agosto 或 hace un mes，就用简单过去时：La semana pasada fui al Prado（上周我去了普拉多博物馆）。同样的动作、同样的地点，时态随着时间词而改变。",
+					"没有时间词时，要想想你想表达什么。到目前为止的人生经历，带 alguna vez、nunca 或 dos veces 时，用现在完成时：¿Has estado alguna vez en Japón? 在一个已知的、已经结束的时间发生过一次的事，用简单过去时：Estuve en Japón en 2018。对于刚刚发生的新闻，在西班牙即使没有时间词也用现在完成时：¡Se ha roto la tele!（电视坏了！），¡Ha ganado el Madrid!（皇马赢了！）。没有提到已经结束的时间时，ya 和 todavía no 通常和现在完成时连用：Todavía no he terminado。",
+					"这是马德里和西班牙大部分地区的体系。在加利西亚、阿斯图里亚斯、加那利群岛和拉丁美洲，人们即使说今天的事也更爱用简单过去时：Esta mañana fui al médico。这在当地是正常的。在马德里，说今天的事通常用现在完成时；如果觉得早上已经过去了，也能听到 esta mañana 和简单过去时连用，但听起来不那么自然，所以本课程采用西班牙的体系。",
+					"汉语的“了”和“过”帮不了你做选择：“我上周去了普拉多”和“我这周去了普拉多”都用“了”，西班牙语却分别要用 fui 和 he ido。所以不要看汉语里有没有“了”，而要看时间词：包含现在的时间用现在完成时，已经结束的时间用简单过去时。Ayer he ido al cine 在西班牙是错的，要说 Ayer fui al cine。还要记住，从过去一直持续到现在的事用现在时，而不是现在完成时：要说 vivo aquí desde...，不说 he vivido aquí desde...。"
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-vs-indefinido-1",
+						"text": "La semana pasada fui al Prado con mis padres.",
+						"translation": "上周我和我父母去了普拉多博物馆。",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-2",
+						"text": "Esta semana he ido dos veces al gimnasio.",
+						"translation": "这周我去了两次健身房。",
+						"focus": "he ido",
+						"distractors": [
+							"he fui",
+							"he iba",
+							"hay ido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-3",
+						"text": "¡Se ha roto la tele!",
+						"translation": "电视坏了！",
+						"focus": "ha roto",
+						"distractors": [
+							"ha rompido",
+							"ha rota",
+							"es roto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-4",
+						"text": "Estuve en Japón en 2018.",
+						"translation": "2018年我去了日本。",
+						"focus": "Estuve",
+						"distractors": [
+							"He estado",
+							"Estoy",
+							"Estuvé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-5",
+						"text": "¿Habéis probado alguna vez el pulpo a la gallega?",
+						"translation": "你们吃过加利西亚式章鱼吗？",
+						"focus": "alguna vez",
+						"distractors": [
+							"ayer",
+							"el año pasado",
+							"en 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-6",
+						"text": "Últimamente he dormido muy mal.",
+						"translation": "我最近睡得很不好。",
+						"focus": "Últimamente",
+						"distractors": [
+							"Ayer",
+							"El mes pasado",
+							"Hace un año"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-7",
+						"text": "Hace un mes empecé un curso de cocina.",
+						"translation": "一个月前我开始上一门烹饪课。",
+						"focus": "empecé",
+						"distractors": [
+							"he empezado",
+							"empiezo",
+							"empezé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-8",
+						"text": "Este verano hemos estado en Menorca.",
+						"translation": "今年夏天我们去了梅诺卡岛。",
+						"focus": "hemos estado",
+						"distractors": [
+							"habemos estado",
+							"hemos estados",
+							"somos estado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

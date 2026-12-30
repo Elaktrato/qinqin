@@ -1,0 +1,2377 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "虚拟式现在时：变位",
+			"lesson": {
+				"id": "b1-subjonctif-forms",
+				"level": "b1",
+				"title": "虚拟式现在时：变位",
+				"summary": "虚拟式现在时（que je parle, qu'il finisse, que nous prenions）以直陈式现在时的 ils 形式为基础：去掉 -ent，加上 -e, -es, -e, -ions, -iez, -ent。七个常用动词不规则：être, avoir, aller, faire, pouvoir, savoir, vouloir。",
+				"pattern": [
+					"ils finissent → que je finisse, que tu finisses, qu'il finisse, qu'ils finissent",
+					"nous 和 vous 的形式与未完成过去时相同：que nous prenions, que vous veniez",
+					"que je sois, que j'aie, que j'aille, que je fasse, que je puisse, que je sache, que je veuille"
+				],
+				"body": [
+					"虚拟式（subjonctif）是一种语式，法语在某些后接 que 的动词和连词之后使用它，具体是哪些，后面几课会讲。先学变位，它其实比看上去规则得多。取直陈式现在时的 ils 形式，去掉 -ent，再加上 -e, -es, -e, -ions, -iez, -ent。以 finir 为例：ils finissent，所以 que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent。Partir：ils partent，que je parte。Attendre：ils attendent，que j'attende。Écrire：ils écrivent，que j'écrive。Connaître：que je connaisse。语法书总是把 que 放在前面列出虚拟式，这也是最好的记法。",
+					"现在时有两个词根的动词，在虚拟式中也保留两个词根。je、tu、il 和 ils 用 ils 的词根；nous 和 vous 用 nous 的词根，形式与未完成过去时完全相同。Venir：qu'ils viennent, que je vienne，但 que nous venions, que vous veniez。Prendre：que je prenne, que nous prenions。Boire：que je boive, que nous buvions。devoir（doive, devions）、recevoir（reçoive, recevions）、voir（voie, voyions）和 croire（croie, croyions）也是如此。除 être 和 avoir 外，所有动词 nous、vous 的词尾 -ions、-iez 都是虚拟式的标志。",
+					"有七个动词需要死记。Être：que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient。Avoir：que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient。Aller：que j'aille, nous allions, ils aillent。Faire：que je fasse, nous fassions。Pouvoir：que je puisse, nous puissions。Savoir：que je sache, nous sachions。Vouloir：que je veuille, nous voulions, ils veuillent。另外还有无人称的 qu'il faille（falloir）和 qu'il pleuve（pleuvoir）。注意拼写：soyons 和 ayons 的 y 后面没有 i，常见的错误写法是 soyions。",
+					"对 -er 动词来说，单数和 ils 形式的读音、拼写都和直陈式现在时一样：que je parle 就是 je parle。其他动词的区别才显出来，因为词末辅音要读出来：il part /paʁ/，但 qu'il parte /paʁt/；il attend，但 qu'il attende；il finit，但 qu'il finisse。汉语动词没有词形变化，“我要他来”“他得来”里的“来”都一样，所以中国学习者很容易一律用直陈式。要养成习惯：遇到这类 que，先想一想后面的动词该用哪种形式。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-forms-1",
+						"text": "Il faut que tu finisses tes devoirs avant le dîner.",
+						"translation": "晚饭前你得把作业写完。",
+						"focus": "finisses",
+						"distractors": [
+							"finis",
+							"finiras",
+							"finissais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-2",
+						"text": "Je veux que vous soyez à l'heure demain.",
+						"translation": "我要你们明天准时到。",
+						"focus": "soyez",
+						"distractors": [
+							"êtes",
+							"serez",
+							"soyiez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-3",
+						"text": "Il faut que j'aille à la banque ce matin.",
+						"translation": "今天上午我得去一趟银行。",
+						"focus": "aille",
+						"distractors": [
+							"vais",
+							"alle",
+							"irai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-4",
+						"text": "Il est possible qu'elle ait raison.",
+						"translation": "她可能是对的。",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-5",
+						"text": "Il faut que nous prenions une décision rapidement.",
+						"translation": "我们得尽快做个决定。",
+						"focus": "prenions",
+						"distractors": [
+							"prenons",
+							"prennions",
+							"prenne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-6",
+						"text": "Mes parents aimeraient que je fasse des études de médecine.",
+						"translation": "我父母很想让我去学医。",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"ferai",
+							"faisse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-7",
+						"text": "Il faut que vous veniez avec nous.",
+						"translation": "你们得跟我们一起来。",
+						"focus": "veniez",
+						"distractors": [
+							"venez",
+							"vienniez",
+							"viendrez"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-8",
+						"text": "Bien que je sache la réponse, je préfère me taire.",
+						"translation": "虽然我知道答案，但我宁愿不作声。",
+						"focus": "sache",
+						"distractors": [
+							"sais",
+							"saches",
+							"saurai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"pouvoir",
+					"savoir",
+					"venir",
+					"prendre",
+					"finir"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "虚拟式：必要、意愿、情感",
+			"lesson": {
+				"id": "b1-subjonctif-uses",
+				"level": "b1",
+				"title": "il faut que、vouloir que、愿望和情感之后用虚拟式",
+				"summary": "表示必要（il faut que）、意愿和愿望（je veux que, je souhaite que, j'aimerais que）以及情感（je suis content que, j'ai peur que, c'est dommage que）的表达后，que 引导的从句用虚拟式。前后主语相同时，法语改用 de + 不定式或直接接不定式。",
+				"pattern": [
+					"il faut que, il vaut mieux que, je veux que, je souhaite que + 虚拟式",
+					"情感：je suis content que, j'ai peur que, je regrette que, c'est dommage que",
+					"主语相同 → 不定式：Je veux partir. Je suis content d'être là.（espérer que + 直陈式）"
+				],
+				"body": [
+					"虚拟式用于这样的从句：内容不是作为事实陈述出来的，而是透过某种需要、意愿或情感来看待。第一类是必要：il faut que, il est nécessaire que, il est important que, il vaut mieux que。Il faut que je parte 的意思是“我得走了”，说的是某个具体的人；如果是泛指的要求，法语用不定式：il faut partir，“该走了”。第二类是意愿：vouloir, souhaiter, aimer（j'aimerais que）, préférer, demander, exiger, accepter, refuser, attendre que。例如 Je voudrais que tu m'aides；le directeur exige que tout soit prêt lundi。",
+					"第三类是情感，不管是哪种情感：être content, heureux, ravi, triste, désolé, surpris que；avoir peur que；regretter que；c'est dommage que；ça m'étonne que。Je suis désolé que tu sois malade。“你病了”可能完全是事实，但它是通过说话人的反应表达出来的，这就足以用虚拟式。在 avoir peur que 和 craindre que 之后，规范的书面法语会加一个不表示否定的 ne：j'ai peur qu'il ne pleuve。你只需要认得它；口语里一般不说。",
+					"虚拟式要求前后两个主语不同。如果“想要”或“感到”的人和做事的人是同一个，法语用不定式：je veux partir（绝不说 je veux que je parte）、je suis content d'être ici、j'ai peur de me tromper、je regrette de ne pas être venu。表示情感的表达在不定式前加 de（content de, avoir peur de, regretter de）；vouloir, aimer, préférer 和 souhaiter 直接接不定式。注意 espérer：它后面用直陈式，通常是将来时：j'espère que tu viendras, j'espère qu'il fera beau。汉语的“希望”有时对应 souhaiter（+ 虚拟式），有时对应 espérer（+ 直陈式），要分清。",
+					"汉语说“我要你来”“我想让他帮我”，把“你”“他”直接放在两个动词之间。法语不能照搬（绝不能说 je veux toi venir），必须用 que + 虚拟式：je veux que tu viennes。“我想让你……”“我需要他……”“我在等他们……”也都是这样。学习者最常见的错误是在 il faut que 后面忘了用虚拟式，而这个说法法国人每天都要用很多次。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-uses-1",
+						"text": "Je voudrais que tu m'aides à déménager samedi.",
+						"translation": "我想请你星期六帮我搬家。",
+						"focus": "aides",
+						"distractors": [
+							"aider",
+							"aideras",
+							"aidais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-2",
+						"text": "Mes parents sont contents que nous venions pour Noël.",
+						"translation": "我们要回去过圣诞节，我父母很高兴。",
+						"focus": "venions",
+						"distractors": [
+							"venons",
+							"viendrons",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-3",
+						"text": "J'espère qu'il fera beau demain.",
+						"translation": "我希望明天天气好。",
+						"focus": "fera",
+						"distractors": [
+							"fasse",
+							"faire",
+							"faisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-4",
+						"text": "C'est dommage que Julie ne puisse pas venir ce soir.",
+						"translation": "真可惜，朱莉今晚来不了。",
+						"focus": "puisse",
+						"distractors": [
+							"peut",
+							"pourra",
+							"puisses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-5",
+						"text": "Je suis content d'être enfin en vacances.",
+						"translation": "终于放假了，我很高兴。",
+						"focus": "d'être",
+						"distractors": [
+							"que je sois",
+							"que je suis",
+							"être"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-6",
+						"text": "Le médecin veut que je fasse plus de sport.",
+						"translation": "医生要我多做运动。",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"faire",
+							"ferai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-7",
+						"text": "J'ai peur qu'il soit déjà trop tard.",
+						"translation": "我怕已经太晚了。",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-8",
+						"text": "Il vaut mieux que vous partiez avant les bouchons.",
+						"translation": "你们最好在堵车之前出发。",
+						"focus": "partiez",
+						"distractors": [
+							"partez",
+							"partirez",
+							"partir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"souhaiter",
+					"aimer",
+					"préférer",
+					"demander",
+					"content",
+					"peur",
+					"dommage",
+					"regretter",
+					"espérer"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "看法之后用虚拟式还是直陈式",
+			"lesson": {
+				"id": "b1-subjonctif-opinion",
+				"level": "b1",
+				"title": "看法之后用虚拟式还是直陈式（je pense que / je ne pense pas que）",
+				"summary": "Je pense que, je crois que, je trouve que 和 je suis sûr que 后面用直陈式：你陈述的是自己认为真实的事。否定或用倒装提问时（je ne pense pas que, crois-tu que...?），通常用虚拟式。表示怀疑和可能的表达（je doute que, il est possible que）总是用虚拟式。",
+				"pattern": [
+					"Je pense qu'il a raison.（直陈式：你认为是真的）",
+					"Je ne pense pas qu'il ait raison. Penses-tu qu'il ait raison ?（怀疑：虚拟式）",
+					"je doute que, il est possible que, il se peut que + 虚拟式；il est probable que + 直陈式"
+				],
+				"body": [
+					"表示看法和确信的动词在肯定句中用直陈式：penser, croire, trouver, être sûr, être certain, il me semble que, il est clair, évident, vrai, probable que。Je crois qu'elle est partie；je trouve que ce film est trop long；il est probable qu'il pleuvra demain。说话人把内容当作真实的，或至少当作自己相信的，所以用表示事实的语式。刚学了虚拟式的人往往在 que 后面一律用它；je pense qu'il soit 就是典型错误。",
+					"一旦看法被否定，内容就不再被当作真实的，法语通常改用虚拟式：je ne pense pas qu'il ait raison, je ne crois pas que ce soit une bonne idée, je ne suis pas sûr qu'elle puisse venir。倒装的疑问句也是如此，这属于比较讲究的语体：Crois-tu qu'il soit trop tard ? 日常用语调提问时，用直陈式是正常的：Tu crois qu'il est trop tard ? 口语中，如果说话人对事实有把握，或者说的是将来，否定之后也会听到直陈式（je ne pense pas qu'il viendra）；不过虚拟式是稳妥的选择，书面语中应该用它。",
+					"表示怀疑、可能和不可能的表达，不论肯定还是否定都用虚拟式：je doute que, il est possible que, il est impossible que, il se peut que, il semble que。Il se peut qu'il y ait du monde。注意几对看起来相似的说法：il est possible que + 虚拟式，但 il est probable que + 直陈式；il semble que 通常 + 虚拟式，但 il me semble que + 直陈式。确定用直陈式，可能用虚拟式；“很可能”算作接近确定。",
+					"汉语在这里动词完全不变：“我认为他是对的”“我不认为他是对的”，所以这个转换要当作条件反射来练：肯定的看法用直陈式；否定的看法或怀疑用虚拟式。有个小测试很管用：如果在从句后面加上 c'est vrai（这是真的）而不自相矛盾，就用直陈式。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-opinion-1",
+						"text": "Je pense que ce film est un peu trop long.",
+						"translation": "我觉得这部电影有点太长了。",
+						"focus": "est",
+						"distractors": [
+							"soit",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-2",
+						"text": "Je ne pense pas que ce film soit trop long.",
+						"translation": "我不觉得这部电影太长。",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-3",
+						"text": "Je doute qu'ils puissent arriver à l'heure avec cette neige.",
+						"translation": "下这么大的雪，我怀疑他们能不能准时到。",
+						"focus": "puissent",
+						"distractors": [
+							"peuvent",
+							"pouvoir",
+							"puisse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-4",
+						"text": "Crois-tu qu'elle soit vraiment malade ?",
+						"translation": "你认为她真的病了吗？",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-5",
+						"text": "Je suis sûr que tu vas réussir ton examen.",
+						"translation": "我肯定你考试会通过的。",
+						"focus": "vas",
+						"distractors": [
+							"ailles",
+							"aller",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-6",
+						"text": "Il est possible que le train ait du retard ce soir.",
+						"translation": "今晚火车可能会晚点。",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-7",
+						"text": "Je trouve que ton frère a changé.",
+						"translation": "我觉得你哥哥变了。",
+						"focus": "a changé",
+						"distractors": [
+							"ait changé",
+							"aie changé",
+							"avoir changé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-8",
+						"text": "Je ne suis pas sûr qu'il comprenne la question.",
+						"translation": "我不确定他能不能听懂这个问题。",
+						"focus": "comprenne",
+						"distractors": [
+							"comprendre",
+							"comprennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"croire",
+					"trouver",
+					"douter",
+					"sûr",
+					"possible",
+					"probable",
+					"sembler"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "条件式现在时：假设",
+			"lesson": {
+				"id": "b1-conditionnel",
+				"level": "b1",
+				"title": "条件式现在时：假设",
+				"summary": "条件式现在时（je voudrais, tu pourrais, nous irions）由简单将来时的词根加上未完成过去时的词尾构成。它表示假设情况下会发生的事、礼貌的请求、建议和愿望、尚未证实的消息，以及从过去看的将来。",
+				"pattern": [
+					"将来时词根 + -ais, -ais, -ait, -ions, -iez, -aient：parler → je parlerais",
+					"不规则词根与将来时相同：je serais, j'aurais, j'irais, je ferais, je pourrais",
+					"Je voudrais un café. Tu devrais te reposer. Pourriez-vous m'aider ?"
+				],
+				"body": [
+					"条件式的构成和简单将来时一样，只是把将来时的词尾换成未完成过去时的词尾。取不定式（-re 动词去掉词末的 e），加上 -ais, -ais, -ait, -ions, -iez, -aient：je parlerais, tu finirais, il prendrait, nous parlerions, vous finiriez, ils prendraient。不规则动词用它们的将来时词根：être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-, falloir faudr-。所以有 je serais, j'irais, il faudrait, nous viendrions。很多人把 je parlerai 和 je parlerais 读得一样，所以要靠拼写和上下文来区分。",
+					"先说日常用法。礼貌：je voudrais, j'aimerais, pourriez-vous, auriez-vous, ça vous dérangerait de... ? 汉语靠“请”“能不能”“想”这类词表示客气，法语则靠动词形式本身：je voudrais un café 比 je veux un café 礼貌得多。建议：tu devrais, vous pourriez, à ta place je + 条件式。愿望：j'aimerais bien vivre au bord de la mer；on irait bien au restaurant ce soir。想象的情况：avec plus d'argent, nous achèterions une maison。完整的条件句 si + 未完成过去时 + 条件式在下一课专门讲；现在先记住：表示条件的 si 后面绝不用条件式。",
+					"另外两种用法不那么显而易见。在新闻中，条件式表示转述而未经证实的消息：selon la presse, le ministre serait sur le point de démissionner（据报道，部长即将辞职）。在过去时的动词之后，它表示过去的将来：elle dit qu'elle viendra 变成 elle a dit qu'elle viendrait，“她说过她会来”。汉语的“她说她会来”无论指现在还是过去都不变，法语却必须改成条件式，这一点要特别注意。",
+					"过去的习惯不用条件式，而用未完成过去时：quand j'étais petit, je jouais au foot tous les jours（小时候我每天都踢足球）。学过英语的人要注意，英语 would 表示过去习惯的用法，法语条件式没有。新闻里的条件式相当于汉语的“据说”“据报道”：le ministre aurait démissionné，“据报道，部长已经辞职”。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-1",
+						"text": "Je voudrais un café et un croissant, s'il vous plaît.",
+						"translation": "我想要一杯咖啡和一个牛角面包，谢谢。",
+						"focus": "voudrais",
+						"distractors": [
+							"voudrai",
+							"vouloir",
+							"voudrait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-2",
+						"text": "Tu devrais te coucher plus tôt.",
+						"translation": "你应该早点睡。",
+						"focus": "devrais",
+						"distractors": [
+							"devrai",
+							"devrait",
+							"devoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-3",
+						"text": "Pourriez-vous fermer la fenêtre, s'il vous plaît ?",
+						"translation": "请问您能把窗户关上吗？",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pourrais",
+							"Pourrions",
+							"Pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-4",
+						"text": "Avec plus de temps, nous voyagerions davantage.",
+						"translation": "要是时间多一些，我们会多出去旅行。",
+						"focus": "voyagerions",
+						"distractors": [
+							"voyagerait",
+							"voyager",
+							"voyagez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-5",
+						"text": "Selon la presse, le ministre serait sur le point de démissionner.",
+						"translation": "据媒体报道，部长即将辞职。",
+						"focus": "serait",
+						"distractors": [
+							"serais",
+							"soit",
+							"être"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-6",
+						"text": "Elle m'a dit qu'elle viendrait demain.",
+						"translation": "她跟我说她明天会来。",
+						"focus": "viendrait",
+						"distractors": [
+							"viendrais",
+							"vienne",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-7",
+						"text": "À ta place, j'accepterais ce travail.",
+						"translation": "如果我是你，我会接受这份工作。",
+						"focus": "accepterais",
+						"distractors": [
+							"accepterai",
+							"accepterait",
+							"accepter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-8",
+						"text": "Quand j'étais petit, je jouais au foot tous les jours.",
+						"translation": "小时候我每天都踢足球。",
+						"focus": "jouais",
+						"distractors": [
+							"jouerais",
+							"jouerai",
+							"jouer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"devoir",
+					"aimer",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"place",
+					"selon"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Si + 未完成过去时，条件式",
+			"lesson": {
+				"id": "b1-si-imparfait",
+				"level": "b1",
+				"title": "Si + 未完成过去时，条件式",
+				"summary": "对于现在或将来不真实、不太可能的条件，法语在 si 后用未完成过去时，另一个分句用条件式：Si j'avais le temps, je t'aiderais. 条件式永远不能直接跟在 si 后面。",
+				"pattern": [
+					"si + 未完成过去时，条件式：Si j'avais le temps, je t'aiderais.",
+					"两个分句可以互换：Je t'aiderais si j'avais le temps.",
+					"绝不用 si + 条件式（si j'aurais 是错的）；s'il, s'ils，但 si elle, si on"
+				],
+				"body": [
+					"法语的条件句分三类。si + 现在时，主句用现在时或将来时，表示真实的可能（si tu viens, on ira au cinéma；见 A2）。si + 未完成过去时，主句用条件式现在时，这是本课的内容，表示想象中的情况：现在不真实（si j'étais riche, j'achèterais une maison），或者将来不太可能（si tu venais demain, on irait au cinéma）。si + 愈过去时，主句用条件式过去时，表示与过去事实相反，再过两课讲。用 si tu viens 还是 si tu venais 由说话人决定：后者听起来更像假设。",
+					"要记住的规则是：条件式放在结果分句里，绝不放在 si 后面。法国小学生用一句口诀来记：les si n'aiment pas les -rais（si 不喜欢 -rais）。Si j'aurais su 是通俗口语中有名的错误，常被拿来逗乐。两个分句的顺序可以互换，si 分句在前时加逗号：si j'avais une voiture, je viendrais / je viendrais si j'avais une voiture。Si 只在 il 和 ils 前省音：s'il faisait beau, s'ils venaient，但 si elle, si on, si un jour。",
+					"有几个固定用法值得整体记住。建议：si j'étais toi, si j'étais à ta place, je + 条件式。提议：单独用 si + 未完成过去时作问句，意思是“……怎么样？”：Si on allait au cinéma ? Si on commandait une pizza ? 愿望和遗憾：si seulement j'avais plus de temps !（要是……就好了）。这里 si 后面的未完成过去时根本不是说过去：si j'avais le temps 指的是现在。不要把这个 si 和间接疑问句中的 si 混淆（je me demandais si elle viendrait），后者意思是“是否”，后面可以用将来时和条件式。",
+					"汉语的“如果……就……”“要是……就……”本身不区分真实条件和假设：“要是我有时间，我就帮你”既可以是真实的可能，也可以是想象。法语必须用时态来区分：si j'ai le temps, je t'aiderai 是真实的可能，si j'avais le temps, je t'aiderais 是假设。所以用法语表达假设时，要有意识地把两个动词都换成相应的形式。"
+				],
+				"examples": [
+					{
+						"id": "b1-si-imparfait-1",
+						"text": "Si j'avais plus de temps, j'apprendrais le piano.",
+						"translation": "要是我有更多时间，我就去学钢琴。",
+						"focus": "avais",
+						"distractors": [
+							"aurais",
+							"ai",
+							"aurai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-2",
+						"text": "Si j'étais toi, je ne dirais rien.",
+						"translation": "要是我是你，我什么都不会说。",
+						"focus": "dirais",
+						"distractors": [
+							"dirai",
+							"dis",
+							"dirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-3",
+						"text": "Nous irions à la plage s'il faisait beau.",
+						"translation": "要是天气好，我们就会去海滩。",
+						"focus": "faisait",
+						"distractors": [
+							"ferait",
+							"fait",
+							"fasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-4",
+						"text": "Que ferais-tu si tu gagnais au loto ?",
+						"translation": "要是你中了彩票，你会做什么？",
+						"focus": "gagnais",
+						"distractors": [
+							"gagnerais",
+							"gagnes",
+							"gagnerai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-5",
+						"text": "Si elle parlait français, elle trouverait du travail plus facilement.",
+						"translation": "要是她会说法语，找工作就容易多了。",
+						"focus": "trouverait",
+						"distractors": [
+							"trouverais",
+							"trouvera",
+							"trouve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-6",
+						"text": "Si on allait au cinéma ce soir ?",
+						"translation": "今晚我们去看电影怎么样？",
+						"focus": "allait",
+						"distractors": [
+							"irait",
+							"aille",
+							"aller"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-7",
+						"text": "S'il pleuvait demain, le match serait annulé.",
+						"translation": "要是明天下雨，比赛就会取消。",
+						"focus": "pleuvait",
+						"distractors": [
+							"pleuvrait",
+							"pleut",
+							"pleuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-8",
+						"text": "Je serais ravie si vous pouviez venir.",
+						"translation": "要是您能来，我会非常高兴。",
+						"focus": "pouviez",
+						"distractors": [
+							"pourriez",
+							"pouvez",
+							"puissiez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"être",
+					"avoir",
+					"faire",
+					"aller",
+					"pouvoir",
+					"gagner",
+					"place"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "愈过去时",
+			"lesson": {
+				"id": "b1-plus-que-parfait",
+				"level": "b1",
+				"title": "愈过去时（plus-que-parfait）",
+				"summary": "愈过去时（j'avais fini, elle était partie）把一件过去的事放在另一件过去的事之前：quand nous sommes arrivés, le film avait déjà commencé. 它的构成和复合过去时一样，只是助动词用未完成过去时。",
+				"pattern": [
+					"avoir 或 être 的未完成过去时 + 过去分词：j'avais fini, tu étais parti, nous nous étions levés",
+					"Quand je suis arrivé, elle était déjà partie.（先 partie，后 arrivé）",
+					"déjà, jamais, pas encore 放在两部分之间：je n'avais jamais vu la mer"
+				],
+				"body": [
+					"愈过去时就是把复合过去时往前推一步。用复合过去时会用的那个助动词，把它变成未完成过去时，再加过去分词：j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini；j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti。复合过去时的规则照样适用。aller, venir, partir, arriver, rester, naître 这类动词以及所有代词式动词用 être，过去分词与主语性数配合：elles étaient sorties, je m'étais trompée。用 avoir 时，过去分词与前置的直接宾语配合：la lettre qu'il avait écrite。",
+					"它用来表示在所谈的那个过去时刻已经完成的事。Quand nous sommes arrivés, le film avait déjà commencé：先是电影开始，然后我们才到。对比 quand nous sommes arrivés, le film a commencé：我们一到，电影就开始了。愈过去时还可以表示过去某种状况背后的原因（j'étais épuisée parce que je n'avais pas dormi）、第一次的经历（je n'avais jamais vu la mer avant ce voyage）、转述某人所说的更早的事（il m'a dit qu'il avait perdu ses clés），以及和 si seulement 连用表示遗憾：si seulement j'avais su !",
+					"短副词放在助动词和过去分词之间，和复合过去时一样：j'avais déjà mangé, il n'était pas encore rentré, je n'avais jamais entendu ça, elle avait bien dormi。代词放在助动词前面：je l'avais déjà vu, nous y étions allés l'année précédente。在小说里你还会遇到先过去时（passé antérieur）：il eut fini, elle fut partie，用在 quand, lorsque, dès que 和 après que 之后，与简单过去时搭配；只需要认得它。",
+					"汉语用“已经”“之前”“早就”这类词表示先后，动词本身不变；法语则必须用愈过去时，光加 déjà 不够，只用复合过去时会让事情的先后顺序变得模糊：je me suis rendu compte que j'avais oublié mon portefeuille。助动词也要选对：j'avais nagé, j'avais couru，但 j'étais parti。选法和复合过去时相同。"
+				],
+				"examples": [
+					{
+						"id": "b1-plus-que-parfait-1",
+						"text": "Quand nous sommes arrivés à la gare, le train était déjà parti.",
+						"translation": "我们到车站的时候，火车已经开走了。",
+						"focus": "était",
+						"distractors": [
+							"avait",
+							"est",
+							"soit"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-2",
+						"text": "J'étais épuisée parce que je n'avais pas dormi la nuit précédente.",
+						"translation": "我累坏了，因为前一天晚上我没睡觉。",
+						"focus": "dormi",
+						"distractors": [
+							"dormie",
+							"dormir",
+							"dormé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-3",
+						"text": "Marc m'a dit qu'il avait perdu ses clés.",
+						"translation": "马克跟我说他把钥匙弄丢了。",
+						"focus": "avait perdu",
+						"distractors": [
+							"était perdu",
+							"avait perdre",
+							"avais perdu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-4",
+						"text": "Je n'avais jamais vu la mer avant ce voyage.",
+						"translation": "那次旅行之前，我从来没见过大海。",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"aucun",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-5",
+						"text": "Les filles étaient déjà sorties quand j'ai appelé.",
+						"translation": "我打电话的时候，女孩们已经出去了。",
+						"focus": "sorties",
+						"distractors": [
+							"sorti",
+							"sortie",
+							"sortis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-6",
+						"text": "Je me suis rendu compte que j'avais oublié mon portefeuille.",
+						"translation": "我发现自己忘带钱包了。",
+						"focus": "avais oublié",
+						"distractors": [
+							"étais oublié",
+							"avais oubliée",
+							"avais oublier"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-7",
+						"text": "J'avais déjà lu ce livre, donc je ne l'ai pas acheté.",
+						"translation": "那本书我已经读过了，所以就没买。",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"aie",
+							"aurais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-8",
+						"text": "La lettre qu'il avait écrite est arrivée trop tard.",
+						"translation": "他写的那封信到得太晚了。",
+						"focus": "écrite",
+						"distractors": [
+							"écrit",
+							"écrits",
+							"écrites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"déjà",
+					"jamais",
+					"encore",
+					"partir",
+					"perdre",
+					"oublier"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "条件式过去时和 si + 愈过去时",
+			"lesson": {
+				"id": "b1-conditionnel-passe",
+				"level": "b1",
+				"title": "条件式过去时和 si + 愈过去时",
+				"summary": "条件式过去时（j'aurais aimé, elle serait venue）表示本来会发生的事。与 si + 愈过去时连用，构成与过去事实相反的假设：si j'avais su, je serais venu. 它还表示遗憾和责备（j'aurais dû, tu aurais pu），以及未经证实的过去消息。",
+				"pattern": [
+					"avoir 或 être 的条件式 + 过去分词：j'aurais fini, elle serait partie",
+					"si + 愈过去时，条件式过去时：Si tu m'avais appelé, je serais venu.",
+					"遗憾和责备：J'aurais dû partir plus tôt. Tu aurais pu me le dire !"
+				],
+				"body": [
+					"条件式过去时由助动词的条件式加过去分词构成：j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient + fini；je serais, tu serais, il serait, nous serions, vous seriez, ils seraient + venu。助动词的选择和配合都和复合过去时一样：elle serait partie, nous nous serions perdus。它描述本来会发生、实际上却没有发生的事：sans toi, je ne serais jamais arrivé à l'heure。",
+					"与过去事实相反的假设，si 后面用愈过去时，结果分句用条件式过去时：si j'avais su, je serais venu plus tôt；si tu m'avais prévenu, je t'aurais attendu。和以前一样，si 后面绝不用条件式。如果过去的条件带来的是现在的结果，时态可以混用：si j'avais pris le train de huit heures, je serais déjà à Paris（过去的条件，现在的结果，用条件式现在时）。反过来也可以：si j'étais plus organisé, j'aurais fini hier。",
+					"它最常见的用法是表示遗憾和责备。J'aurais aimé, j'aurais voulu, j'aurais préféré 表示遗憾：j'aurais aimé te voir avant ton départ。和 devoir、pouvoir 连用：j'aurais dû prendre un parapluie（我本该……），tu aurais pu me le dire !（你本来可以……）。在新闻中，它转述未经证实的过去事件，就像条件式现在时用于现在一样：selon les témoins, l'incendie aurait commencé vers minuit。",
+					"汉语用“本来”“本该”“早知道”来表达这些意思，动词不变；法语则把“过去”放在情态动词上，后面跟普通的不定式：j'aurais dû prendre, tu aurais pu dire。表示遗憾时，不能把“应该”加“已经做了”拼成 je devrais avoir pris，这个形式只表示一种推测：il devrait avoir fini maintenant，“他现在应该已经做完了”。另一个要注意的是 aurais 和 serais 的选择，方法和复合过去时一样：je serais venu，不能说 j'aurais venu。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-passe-1",
+						"text": "Si j'avais su, je serais venu plus tôt.",
+						"translation": "早知道的话，我就早点来了。",
+						"focus": "serais venu",
+						"distractors": [
+							"aurais venu",
+							"serai venu",
+							"étais venu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-2",
+						"text": "Si tu m'avais prévenu, je t'aurais attendu.",
+						"translation": "要是你事先跟我说一声，我就等你了。",
+						"focus": "avais prévenu",
+						"distractors": [
+							"aurais prévenu",
+							"as prévenu",
+							"avais prévenir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-3",
+						"text": "J'aurais dû prendre un parapluie.",
+						"translation": "我本该带把伞的。",
+						"focus": "aurais dû",
+						"distractors": [
+							"aurais devoir",
+							"aurais devu",
+							"serais dû"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-4",
+						"text": "Tu aurais pu me le dire !",
+						"translation": "你本来可以告诉我的！",
+						"focus": "aurais pu",
+						"distractors": [
+							"pourrais avoir",
+							"aurais pouvoir",
+							"serais pu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-5",
+						"text": "Nous serions partis en vacances si nous avions eu assez d'argent.",
+						"translation": "要是我们当时有足够的钱，我们就去度假了。",
+						"focus": "serions partis",
+						"distractors": [
+							"aurions partis",
+							"serions parti",
+							"sommes partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-6",
+						"text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
+						"translation": "据目击者说，火灾大概是在午夜前后开始的。",
+						"focus": "aurait commencé",
+						"distractors": [
+							"aurait commencée",
+							"aurait commencer",
+							"aurais commencé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-7",
+						"text": "Si j'avais pris le train de huit heures, je serais déjà à Paris.",
+						"translation": "要是我坐了八点的火车，现在已经到巴黎了。",
+						"focus": "serais",
+						"distractors": [
+							"aurais",
+							"serait",
+							"serai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-8",
+						"text": "J'aurais aimé te voir avant ton départ.",
+						"translation": "真希望在你走之前能见你一面。",
+						"focus": "aurais aimé",
+						"distractors": [
+							"serais aimé",
+							"aurais aimer",
+							"aurai aimé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"devoir",
+					"pouvoir",
+					"aimer",
+					"savoir",
+					"si",
+					"avoir",
+					"être",
+					"regretter"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "先将来时",
+			"lesson": {
+				"id": "b1-futur-anterieur",
+				"level": "b1",
+				"title": "先将来时（futur antérieur）",
+				"summary": "先将来时（j'aurai fini, elle sera partie）表示在将来某一时刻之前就已经完成的事：quand tu rentreras, j'aurai fini. 它也可以用来推测过去的事：il n'est pas là ? Il aura oublié.",
+				"pattern": [
+					"avoir 或 être 的将来时 + 过去分词：j'aurai fini, nous serons arrivés",
+					"quand, lorsque, dès que, une fois que + 先将来时：Dès que j'aurai fini, je t'appellerai.",
+					"期限和推测：D'ici lundi, j'aurai terminé. Il n'est pas là ? Il aura oublié."
+				],
+				"body": [
+					"先将来时由助动词的简单将来时加过去分词构成：j'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront + fini；je serai, tu seras, il sera, nous serons, vous serez, ils seront + parti。助动词和配合规则与复合过去时相同：elles seront rentrées, nous nous serons couchés。要把 j'aurai fini /ʒɔʁe fini/ 和条件式过去时 j'aurais fini /ʒɔʁɛ fini/ 区分开：一个 -s 就把“将会已经做完”变成了“本来会做完”。普通话里没有 /e/ 和 /ɛ/ 这样的对立，要多听多练：/e/ 开口较小，嘴角向两边展开；/ɛ/ 开口更大。",
+					"它主要用在指将来的时间从句里。在 quand, lorsque, dès que, aussitôt que, une fois que 和 après que 之后，法语要用将来的时态。汉语说“我做完了就给你打电话”，动词不表示时间，所以中国学习者容易在这里用现在时或复合过去时；法语要说 quand j'aurai fini, je t'appellerai。时间从句里的先将来时表示这个动作在先。如果两个动作同时发生，用简单将来时就够了：quand tu seras à Paris, appelle-moi。",
+					"它还表示在某个期限之前会完成的事，常和 d'ici, avant 或 dans 连用：d'ici vendredi, nous aurons terminé les travaux；dans une heure, les invités seront partis。它也可以表示对过去的推测，给出一个可能的解释：Paul n'est pas encore là ; il aura raté son bus（他大概是没赶上公交车）。这个用法和 il a dû rater son bus 意思相同，只是稍微正式一些。",
+					"一个常见的错误是 dès que je suis arrivé, je t'appellerai；法语要说 dès que je serai arrivé。所以要记住：只要说的是将来，quand 和 dès que 后面就用将来的时态，先完成的动作用先将来时。推测过去的用法则相当于汉语的“准是……了”“大概……了”：il aura raté son bus，“他准是没赶上车”。"
+				],
+				"examples": [
+					{
+						"id": "b1-futur-anterieur-1",
+						"text": "Quand tu rentreras, j'aurai fini le ménage.",
+						"translation": "等你回家的时候，我就已经把家务做完了。",
+						"focus": "aurai fini",
+						"distractors": [
+							"aurais fini",
+							"ai fini",
+							"avais fini"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-2",
+						"text": "Je t'appellerai dès que je serai arrivé.",
+						"translation": "我一到就给你打电话。",
+						"focus": "serai arrivé",
+						"distractors": [
+							"suis arrivé",
+							"aurai arrivé",
+							"serais arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-3",
+						"text": "D'ici vendredi, nous aurons terminé les travaux.",
+						"translation": "到星期五，我们就会把工程做完。",
+						"focus": "aurons",
+						"distractors": [
+							"serons",
+							"avons",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-4",
+						"text": "Paul n'est pas encore là : il aura raté son bus.",
+						"translation": "保罗还没到：他准是没赶上公交车。",
+						"focus": "aura raté",
+						"distractors": [
+							"sera raté",
+							"aura rater",
+							"aurai raté"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-5",
+						"text": "Une fois que vous aurez lu le contrat, vous pourrez le signer.",
+						"translation": "您看完合同以后，就可以签字了。",
+						"focus": "aurez lu",
+						"distractors": [
+							"aurez lire",
+							"serez lu",
+							"auriez lu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-6",
+						"text": "Dans une heure, les invités seront partis.",
+						"translation": "一个小时以后，客人们就都已经走了。",
+						"focus": "seront partis",
+						"distractors": [
+							"auront partis",
+							"seront parti",
+							"étaient partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-7",
+						"text": "Elle pourra sortir quand elle aura fait ses devoirs.",
+						"translation": "她做完作业就可以出去了。",
+						"focus": "aura fait",
+						"distractors": [
+							"aura faite",
+							"sera fait",
+							"aurait fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-8",
+						"text": "Tu verras, dans dix ans, tout aura changé.",
+						"translation": "你等着瞧吧，十年以后一切都会变样的。",
+						"focus": "aura changé",
+						"distractors": [
+							"aurait changé",
+							"aura changer",
+							"aurai changé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"quand",
+					"lorsque",
+					"dès",
+					"finir",
+					"terminer",
+					"arriver"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "副动词：en + -ant",
+			"lesson": {
+				"id": "b1-gerondif",
+				"level": "b1",
+				"title": "副动词（gérondif）：en + -ant",
+				"summary": "副动词由 en + 现在分词构成（en marchant, en faisant），把一个动作和主语相同的主要动词联系起来。它可以表示“一边……一边……”（je chante en cuisinant）、手段“通过……”（il a appris l'anglais en regardant des séries）或条件“如果……”（en partant tôt, tu éviteras les bouchons）。",
+				"pattern": [
+					"en + nous 的词根 + -ant：nous parlons → en parlant, nous finissons → en finissant",
+					"三个不规则：en étant, en ayant, en sachant",
+					"同时、手段、条件：Il s'est blessé en jouant. Tout en souriant, elle a refusé."
+				],
+				"body": [
+					"现在分词以直陈式现在时的 nous 形式为基础：去掉 -ons，加 -ant。Parler：nous parlons, parlant；finir：nous finissons, finissant；faire：nous faisons, faisant；prendre：nous prenons, prenant；voir：nous voyons, voyant。拼写变化保留：nous mangeons, mangeant；nous commençons, commençant。只有三个动词不规则：être étant, avoir ayant, savoir sachant。副动词就是 en + 这个分词，它永远不变：en parlant, en faisant, en étant。",
+					"副动词描述主要动词的主语所做的、伴随主要动作的另一个动作。它可以表示同时做两件事，相当于“一边……一边……”（je chante souvent en cuisinant；ne téléphone pas en conduisant）；表示手段或方式，相当于“通过……”“靠……”（il a appris l'anglais en regardant des séries；c'est en forgeant qu'on devient forgeron，熟能生巧）；表示条件，相当于“如果……”（en prenant le métro, tu arriveras plus vite）；或者表示所发生事情的原因（elle s'est fait mal en tombant）。Tout en 增加了同时或对比的意味：tout en étant fatigué, il a terminé son travail，“虽然很累，他还是把工作做完了”。",
+					"副动词的主语必须是主要动词的主语。En sortant du cinéma, il pleuvait 在规范法语中是错的，因为从电影院出来的并不是雨；要说 quand nous sommes sortis du cinéma, il pleuvait。汉语说“从电影院出来的时候下雨了”完全没问题，法语却不行。副动词可以放在主句前或主句后，也可以否定：en ne disant rien, tu as évité une dispute。在 sans 后面法语用不定式，绝不用分词：il est parti sans dire au revoir。",
+					"动词后面接另一个动作时，法语用不定式：j'aime lire, je pense partir；表示正在进行的动作，用现在时或 être en train de（相当于汉语的“正在”）：je lis, je suis en train de lire。学过英语的人尤其要注意，不要把英语的 -ing 形式都换成 -ant。en + -ant 只用于“一边”“通过”“如果”这几种意思。"
+				],
+				"examples": [
+					{
+						"id": "b1-gerondif-1",
+						"text": "Je chante souvent en cuisinant.",
+						"translation": "我常常一边做饭一边唱歌。",
+						"focus": "en cuisinant",
+						"distractors": [
+							"en cuisiner",
+							"cuisinant",
+							"à cuisinant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-2",
+						"text": "Il a appris l'anglais en regardant des séries.",
+						"translation": "他通过看电视剧学会了英语。",
+						"focus": "regardant",
+						"distractors": [
+							"regarder",
+							"regardé",
+							"regardent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-3",
+						"text": "Ne téléphone pas en conduisant !",
+						"translation": "别一边开车一边打电话！",
+						"focus": "conduisant",
+						"distractors": [
+							"conduire",
+							"conduisent",
+							"conduitant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-4",
+						"text": "En prenant le métro, tu arriveras plus vite.",
+						"translation": "坐地铁的话，你会更快到。",
+						"focus": "prenant",
+						"distractors": [
+							"prendant",
+							"prendre",
+							"prenons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-5",
+						"text": "Elle s'est fait mal au dos en faisant du jardinage.",
+						"translation": "她在花园里干活的时候把背弄伤了。",
+						"focus": "faisant",
+						"distractors": [
+							"fesant",
+							"faire",
+							"fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-6",
+						"text": "Tout en étant très fatigué, il a terminé son travail.",
+						"translation": "虽然很累，他还是把工作做完了。",
+						"focus": "étant",
+						"distractors": [
+							"ayant",
+							"être",
+							"été"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-7",
+						"text": "J'aime lire dans le train.",
+						"translation": "我喜欢在火车上看书。",
+						"focus": "lire",
+						"distractors": [
+							"en lisant",
+							"lisant",
+							"lis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-8",
+						"text": "Il est parti sans dire au revoir.",
+						"translation": "他连声再见都没说就走了。",
+						"focus": "dire",
+						"distractors": [
+							"disant",
+							"en disant",
+							"dit"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"tout",
+					"sans",
+					"faire",
+					"être",
+					"avoir",
+					"savoir"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "现在分词和动词形容词",
+			"lesson": {
+				"id": "b1-participe-present",
+				"level": "b1",
+				"title": "现在分词和动词形容词",
+				"summary": "不带 en 的现在分词（parlant, ayant）主要用于书面语：它可以代替关系从句（des étudiants parlant italien）或表示原因（étant malade, il est resté chez lui），永远不配合。动词形容词（une soirée amusante）要配合，有些拼写不同：fatigant。",
+				"pattern": [
+					"分词 = qui + 动词，不变：Nous cherchons un vendeur parlant anglais.",
+					"原因，书面语：Étant en retard, j'ai pris un taxi. Ayant fini, il est sorti.",
+					"动词形容词要配合：des films amusants；拼写：fatigant, convaincant, différent"
+				],
+				"body": [
+					"现在分词的形式就是副动词里学过的那个（parlant, finissant, étant, ayant, sachant），只是不带 en。它主要用于书面和正式场合。它可以代替 qui 引导的关系从句：nous cherchons un vendeur parlant anglais（= qui parle anglais），les voyageurs ayant un billet électronique peuvent monter directement。招聘广告、通知和使用说明里到处都是这种用法。它也可以表示原因或背景：étant malade, Sophie n'est pas venue；ne sachant pas quoi répondre, je me suis tu。口语中则说 comme elle était malade, parce que je ne savais pas quoi répondre。",
+					"复合形式 ayant 或 étant + 过去分词表示“做完……之后”：ayant fini son travail, il est rentré chez lui；étant arrivés en avance, nous avons pris un café。用 étant 时，过去分词和复合过去时一样要配合（étant arrivée, elle...）。现在分词本身永远不配合：des enfants jouant dans la rue, une femme parlant trois langues。",
+					"动词形容词看起来像分词，但它是普通的形容词：描述一种持久的性质，与名词性数配合。Une soirée amusante, des enfants obéissants, une couleur brillante。判断方法是：分词起动词的作用，常常带宾语或补语（des enfants obéissant à leurs parents），而形容词只是描述。少数动词形容词的拼写和分词不同：fatigant（分词 fatiguant）、convaincant（convainquant）、provocant（provoquant）、communicant（communiquant）、négligent（négligeant）、différent（différant）、précédent（précédant）、excellent（excellant）。Ce voyage était fatigant，但 en fatiguant ses élèves。",
+					"现在分词在法语里远没有看上去那么常用；绝不能用它表示正在进行的动作（“我正在看书”是 je lis）。汉语可以把动词短语放在名词前面作修饰语（“正在笑的孩子们”），法语一般用关系从句：des enfants qui rient。动词形容词在 être 后面也要配合：la soirée était passionnante。"
+				],
+				"examples": [
+					{
+						"id": "b1-participe-present-1",
+						"text": "Nous cherchons un vendeur parlant anglais et espagnol.",
+						"translation": "我们在招一名会说英语和西班牙语的售货员。",
+						"focus": "parlant",
+						"distractors": [
+							"parlante",
+							"parlants",
+							"parlé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-2",
+						"text": "Étant malade, Sophie n'est pas venue au cours.",
+						"translation": "索菲生病了，所以没来上课。",
+						"focus": "Étant",
+						"distractors": [
+							"Été",
+							"Être",
+							"Ayant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-3",
+						"text": "Ayant fini son travail, il est rentré chez lui.",
+						"translation": "做完工作以后，他回家了。",
+						"focus": "Ayant",
+						"distractors": [
+							"Étant",
+							"Avant",
+							"Avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-4",
+						"text": "C'était une soirée vraiment amusante.",
+						"translation": "那天晚上真的很好玩。",
+						"focus": "amusante",
+						"distractors": [
+							"amusant",
+							"amusantes",
+							"amusants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-5",
+						"text": "Ce voyage en bus était très fatigant.",
+						"translation": "那次坐大巴的旅行非常累人。",
+						"focus": "fatigant",
+						"distractors": [
+							"fatiguant",
+							"fatigants",
+							"fatigante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-6",
+						"text": "Il m'a donné un argument convaincant.",
+						"translation": "他给了我一个很有说服力的论据。",
+						"focus": "convaincant",
+						"distractors": [
+							"convainquant",
+							"convaincante",
+							"convaincu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-7",
+						"text": "Les voyageurs ayant un billet électronique peuvent monter directement.",
+						"translation": "持电子票的乘客可以直接上车。",
+						"focus": "ayant",
+						"distractors": [
+							"ayants",
+							"étant",
+							"avant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-8",
+						"text": "Ne sachant pas quoi répondre, je me suis tu.",
+						"translation": "我不知道该怎么回答，就没有作声。",
+						"focus": "sachant",
+						"distractors": [
+							"savant",
+							"savoir",
+							"sachants"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"savoir",
+					"parler",
+					"amusant",
+					"fatigant",
+					"convaincant",
+					"intéressant"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "被动态；用 on 代替被动态",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "被动态（être + 过去分词，par/de）；用 on 代替被动态",
+				"summary": "被动态由 être + 过去分词构成，过去分词与主语配合：la maison a été construite en 1920. 施动者用 par 引出，表示情感和描述的动词后用 de（respecté de tous, couvert de neige）。口语中常用 on：on m'a volé mon vélo.",
+				"pattern": [
+					"任何时态的 être + 过去分词（配合）：Les lettres ont été envoyées hier.",
+					"施动者用 par（动作）或 de（情感、状态）：Il est respecté de tous.",
+					"口语：on + 主动态动词：On m'a volé mon portefeuille. On m'a demandé de venir."
+				],
+				"body": [
+					"被动态由所需时态的 être 加过去分词构成，过去分词与主语性数配合：le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée。时态由 être 体现：a été construite 是过去的事，sera construite 是将来的事。只有带直接宾语的动词才能变成被动态：on a arrêté le voleur 变成 le voleur a été arrêté。",
+					"施动者，也就是做这个动作的人，用 par 引出：le voleur a été arrêté par la police。在表示情感和描述的动词后，通常用 de：il est aimé de tous, respecté de ses élèves, connu de tout le monde；le sommet était couvert de neige, la maison est entourée d'arbres, il était accompagné de sa femme。这些动词也可以用 par，尤其是指一次具体的动作时。大多数被动句根本没有施动者，这往往正是选择被动态的原因。",
+					"法语口语用被动态比较少。最常见的替代办法是 on 加主动态动词：on a volé mon vélo, on parle français ici, on a annulé la réunion。代词式动词也可以有被动意义（ça se vend bien, ce mot ne se dit plus；见代词式动词一课），se faire + 不定式则表示主语遭遇的事：il s'est fait renverser par une voiture。汉语的“被”字句多用于不如意的事（“我的自行车被偷了”），法语的被动态没有这种色彩，好事坏事都可以用：il est aimé de tous。",
+					"汉语可以说“我被问了一个问题”“她被授予一个奖”，让接受的人当主语。法语不行：接受的人仍然是间接宾语，句子要用 on：on m'a demandé de remplir ce formulaire, on lui a donné un prix, on nous a dit d'attendre。绝不能说 j'ai été demandé。法语的 être 既可以表示动作也可以表示状态，靠时态来区分：la porte a été fermée à minuit（门在午夜被关上了），la porte est fermée（门关着）。"
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Cette église a été construite au douzième siècle.",
+						"translation": "这座教堂建于十二世纪。",
+						"focus": "construite",
+						"distractors": [
+							"construit",
+							"construites",
+							"construits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Le voleur a été arrêté par la police.",
+						"translation": "小偷被警察抓住了。",
+						"focus": "par",
+						"distractors": [
+							"de",
+							"pour",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Ce professeur est respecté de tous ses élèves.",
+						"translation": "这位老师受到所有学生的尊敬。",
+						"focus": "de",
+						"distractors": [
+							"pour",
+							"à",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Hier soir, on m'a volé mon vélo.",
+						"translation": "昨天晚上我的自行车被偷了。",
+						"focus": "m'a volé",
+						"distractors": [
+							"j'ai été volé",
+							"suis volé",
+							"m'est volé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Les résultats seront publiés la semaine prochaine.",
+						"translation": "结果将在下周公布。",
+						"focus": "seront publiés",
+						"distractors": [
+							"seront publié",
+							"auront publiés",
+							"seront publiées"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Le sommet de la montagne était couvert de neige.",
+						"translation": "山顶覆盖着积雪。",
+						"focus": "couvert",
+						"distractors": [
+							"couverte",
+							"couverts",
+							"couvrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "La réunion a été annulée à cause de la grève.",
+						"translation": "会议因为罢工被取消了。",
+						"focus": "a été annulée",
+						"distractors": [
+							"a annulée",
+							"est été annulée",
+							"a été annulé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Le blessé a été transporté à l'hôpital.",
+						"translation": "伤者被送到了医院。",
+						"focus": "transporté",
+						"distractors": [
+							"transportée",
+							"transporter",
+							"transportés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"par",
+					"de",
+					"on",
+					"construire",
+					"arrêter",
+					"respecter",
+					"couvrir",
+					"voler"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "间接引语：陈述句和时态变化",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "间接引语：陈述句和时态变化",
+				"summary": "间接引语把 Il dit : « Je suis fatigué » 变成 il dit qu'il est fatigué。转述动词是过去时时，时态要往前推：现在时 → 未完成过去时，复合过去时 → 愈过去时，将来时 → 条件式。命令式变成 de + 不定式。",
+				"pattern": [
+					"Elle dit qu'elle est fatiguée.（转述动词是现在时：时态不变）",
+					"Elle a dit qu'elle était fatiguée, qu'elle avait fini, qu'elle viendrait.",
+					"命令式 → de + 不定式：Il m'a dit de l'attendre. que 从不省略"
+				],
+				"body": [
+					"间接引语（le discours indirect）把某人的话放进 que 从句。人称代词和主有形容词要根据新的说话人改变：« Je suis prête » 变成 elle dit qu'elle est prête；« C'est mon livre » 变成 il dit que c'est son livre。Que 是必需的，不能省略：汉语说“他说他累了”，中间没有连接词，法语却一定要说 il dit qu'il est fatigué。常用的转述动词有 dire, répondre, expliquer, annoncer, affirmer, ajouter, promettre, raconter。转述动词是现在时或将来时时，时态保持不变：ma sœur dit qu'elle n'aime pas le poisson。",
+					"转述动词是过去时时，时态要往前推一步。现在时变成未完成过去时：« Je suis fatiguée » → elle a dit qu'elle était fatiguée。复合过去时变成愈过去时：« J'ai vu ce film » → il a dit qu'il avait vu ce film。简单将来时变成条件式现在时：« Je vous appellerai » → elle a promis qu'elle nous appellerait；先将来时变成条件式过去时。未完成过去时、愈过去时、条件式和虚拟式不变。如果内容到今天仍然成立，口语中常保留现在时：il m'a dit qu'il habite à Lyon。",
+					"表示时间和地点的词随视角而变：aujourd'hui 变成 ce jour-là，demain 变成 le lendemain，hier 变成 la veille，la semaine prochaine 变成 la semaine suivante，ici 变成 là。« Je partirai demain » → il a dit qu'il partirait le lendemain。命令式表示的命令或请求变成 de + 不定式：« Restez ensemble ! » → le guide nous a demandé de rester ensemble；« Ne m'attends pas » → elle m'a dit de ne pas l'attendre。",
+					"汉语转述时动词不变，“他说他累了”“他说他会来”都不用改动词，所以中国学习者很容易忘记时态后移：只要转述动词是过去时，就要检查从句里的动词。另外两个难点是必不可少的 que 和表示命令的 de + 不定式（il m'a dit d'attendre，“他让我等着”）。法语没有专门用于转述的语式，只是在直陈式中变换时态，而且 que 始终保留：il a dit qu'il était fatigué。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "Il m'a dit qu'il avait vu ce film la veille.",
+						"translation": "他告诉我他前一天看过那部电影。",
+						"focus": "avait vu",
+						"distractors": [
+							"avait vue",
+							"avais vu",
+							"avait voir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "Elle a promis qu'elle nous appellerait le lendemain.",
+						"translation": "她答应第二天给我们打电话。",
+						"focus": "appellerait",
+						"distractors": [
+							"appellera",
+							"appellerais",
+							"appeler"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "Paul a expliqué qu'il ne pouvait pas venir ce jour-là.",
+						"translation": "保罗解释说那天他来不了。",
+						"focus": "pouvait",
+						"distractors": [
+							"peut",
+							"puisse",
+							"pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Le guide nous a demandé de rester ensemble.",
+						"translation": "导游让我们待在一起。",
+						"focus": "de rester",
+						"distractors": [
+							"que rester",
+							"rester",
+							"à rester"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "Ma sœur dit qu'elle n'aime pas le poisson.",
+						"translation": "我姐姐说她不喜欢吃鱼。",
+						"focus": "aime",
+						"distractors": [
+							"aimer",
+							"aimes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "Il a annoncé qu'il partirait à la retraite en juin.",
+						"translation": "他宣布他将在六月退休。",
+						"focus": "partirait",
+						"distractors": [
+							"partirais",
+							"partir",
+							"parte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-7",
+						"text": "Tu m'as dit que tu avais déjà réservé l'hôtel.",
+						"translation": "你跟我说过你已经订好酒店了。",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"avait",
+							"aies"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-8",
+						"text": "Il a répondu que ce n'était pas sa faute.",
+						"translation": "他回答说那不是他的错。",
+						"focus": "sa",
+						"distractors": [
+							"son",
+							"mon",
+							"ses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dire",
+					"répondre",
+					"expliquer",
+					"demander",
+					"promettre",
+					"annoncer",
+					"lendemain",
+					"veille"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "间接疑问句（si, ce que, ce qui）",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "间接疑问句（si, ce que, ce qui）",
+				"summary": "间接疑问句不倒装，也不用 est-ce que。一般疑问句用 si 引出（il me demande si je viens）；疑问词保持不变（où, quand, pourquoi）；qu'est-ce que 变成 ce que，qu'est-ce qui 变成 ce qui。",
+				"pattern": [
+					"Tu viens ? → Il me demande si je viens.（s'il，但 si elle）",
+					"Qu'est-ce que tu veux ? → ce que tu veux；Qu'est-ce qui se passe ? → ce qui se passe",
+					"Où vas-tu ? → Il me demande où je vais. 时态变化与间接引语相同"
+				],
+				"body": [
+					"间接疑问句（l'interrogation indirecte）跟在 demander, se demander, vouloir savoir, ne pas savoir, dire（dis-moi...）, expliquer 等动词后面。它保持主语 + 动词的正常语序，不倒装，不用 est-ce que；除非整个句子本身是问句，否则不用问号。一般疑问句用 si 引出，si 只在 il 和 ils 前省音：« Tu as faim ? » → elle m'a demandé si j'avais faim；je me demande s'il va pleuvoir。汉语的“吗”在间接问句里要换成“……不……”的说法（“她问我饿不饿”），法语对应的就是 si。",
+					"疑问词保持不变：où, quand, comment, pourquoi, combien, qui, quel, lequel。« Où habite-t-il ? » → je ne sais pas où il habite；« Pourquoi êtes-vous en retard ? » → le professeur nous a demandé pourquoi nous étions en retard。名词作主语时，较短的动词可以放在主语前：je ne sais pas où habite Paul 是正确的，但代词作主语时绝不能这样（où habite-t-il 只能是直接问句）。",
+					"带 qu'est-ce 的形式要改变。Qu'est-ce que（“什么”，作宾语）变成 ce que：« Qu'est-ce qu'il veut dire ? » → je me demande ce qu'il veut dire。Qu'est-ce qui（“什么”，作主语）变成 ce qui：« Qu'est-ce qui ne va pas ? » → dis-moi ce qui ne va pas。在不定式前法语用 quoi，讲究的语体用 que：je ne sais pas quoi faire, je ne savais plus que dire。主句动词是过去时时，适用间接引语的时态变化：il voulait savoir quand le magasin ouvrait。",
+					"汉语的疑问句本来就不倒装，“他住哪儿？”变成“我不知道他住哪儿”语序不变；法语的间接疑问句也用陈述语序，这一点你可以借助汉语的习惯。汉语的“什么”作主语、作宾语都一样，法语则要区分：“什么”是后面动词的主语时用 ce qui，是宾语时用 ce que。学习者常把直接问句原样放进句子里：je me demande qu'est-ce qu'il veut 在随意的口语中能听到，但不规范。间接疑问句的 si 意思是“是否”，所以后面可以用将来时或条件式，这和表示条件的 si 不同：je me demande s'il viendra。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "Elle m'a demandé si j'avais faim.",
+						"translation": "她问我饿不饿。",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"est-ce que",
+							"ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "Je me demande ce qu'il veut dire.",
+						"translation": "我在想他这话是什么意思。",
+						"focus": "ce qu'il",
+						"distractors": [
+							"qu'est-ce qu'il",
+							"quoi il",
+							"qu'il"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "Dis-moi ce qui ne va pas.",
+						"translation": "告诉我出什么事了。",
+						"focus": "ce qui",
+						"distractors": [
+							"qu'est-ce qui",
+							"ce que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "我不知道他住在哪儿。",
+						"focus": "il habite",
+						"distractors": [
+							"habite-t-il",
+							"est-ce qu'il habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "Le client voulait savoir quand le magasin ouvrait.",
+						"translation": "那位顾客想知道商店什么时候开门。",
+						"focus": "ouvrait",
+						"distractors": [
+							"ouvert",
+							"ouvrir",
+							"ouvrais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "Ils se demandent s'il va pleuvoir demain.",
+						"translation": "他们在想明天会不会下雨。",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"qu'il",
+							"s'ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "Je ne sais pas quoi faire ce week-end.",
+						"translation": "我不知道这个周末该做什么。",
+						"focus": "quoi",
+						"distractors": [
+							"ce que",
+							"qu'est-ce que",
+							"quel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "Le professeur nous a demandé pourquoi nous étions en retard.",
+						"translation": "老师问我们为什么迟到。",
+						"focus": "nous étions",
+						"distractors": [
+							"étions-nous",
+							"est-ce que nous étions"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"demander",
+					"savoir",
+					"si",
+					"ce",
+					"quoi",
+					"où",
+					"pourquoi",
+					"comment"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "关系代词 lequel, auquel, duquel",
+			"lesson": {
+				"id": "b1-relative-lequel",
+				"level": "b1",
+				"title": "关系代词 lequel, auquel, duquel",
+				"summary": "在介词后面，指物的关系代词用 lequel, laquelle, lesquels, lesquelles：la raison pour laquelle。与 à 缩合成 auquel, auxquels, auxquelles（à laquelle 不变），与 de 缩合成 duquel，用在 près de、à côté de 这类短语后面。",
+				"pattern": [
+					"介词 + lequel（配合）：le stylo avec lequel j'écris, la raison pour laquelle",
+					"à + lequel → auquel, auxquels, auxquelles（但 à laquelle）：le projet auquel je pense",
+					"de + lequel → duquel，用在 près de, à côté de 之后：le parc près duquel nous habitons"
+				],
+				"body": [
+					"当关系从句依附于一个介词（avec, pour, dans, sur, sans, chez, entre...）时，指物的关系代词用 lequel，它与所代替的名词性数配合：lequel（阳性单数）、laquelle（阴性单数）、lesquels（阳性复数）、lesquelles（阴性复数）。Le stylo avec lequel j'ai signé, la raison pour laquelle je suis parti, les outils sans lesquels on ne peut rien faire, la maison dans laquelle j'ai grandi。表示地点时，代替 dans 加关系代词也常用 où：la maison où j'ai grandi。",
+					"和 à 连用时，阳性和复数形式像冠词一样缩合：auquel, auxquels, auxquelles；只有 à laquelle 仍是两个词。动词和短语要求 à 时就需要这些形式：penser à, participer à, assister à, s'intéresser à, répondre à。Le concours auquel j'ai participé, les questions auxquelles tu dois répondre, la conférence à laquelle j'ai assisté。和 de 连用时，形式为 duquel, desquels, desquelles（de laquelle 不变），用在以 de 结尾的介词短语后：près de, à côté de, au milieu de, en face de, au bord de, à cause de。Le parc près duquel nous habitons, la rivière au bord de laquelle on a pique-niqué。",
+					"指人时，法语在介词后更常用 qui：la collègue avec qui je travaille, l'ami à qui j'ai prêté ma voiture；也可以用 lequel（avec laquelle），在 parmi 和 entre 之后则用 lequel：les candidats parmi lesquels... 单独的 de 后面用 dont，不用 duquel：le livre dont je parle, l'ami dont je t'ai parlé。但 dont 绝不能跟在 près de 这类短语后面：绝不说 le parc près dont，要说 le parc près duquel。",
+					"汉语把修饰语放在名词前，用“的”连接，介词往往省掉或换个说法：“我签合同用的那支笔”“我们家附近的那个公园”。法语的关系从句放在名词后面，而且介词必须保留，放在关系代词前面：le stylo avec lequel j'ai signé。所以先想清楚动词要求哪个介词（signer avec, participer à, habiter près de），再选对 lequel 的形式。"
+				],
+				"examples": [
+					{
+						"id": "b1-relative-lequel-1",
+						"text": "Voici la raison pour laquelle je suis parti.",
+						"translation": "这就是我离开的原因。",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-2",
+						"text": "C'est le stylo avec lequel j'ai signé le contrat.",
+						"translation": "这就是我签合同用的那支笔。",
+						"focus": "lequel",
+						"distractors": [
+							"laquelle",
+							"que",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-3",
+						"text": "Le concours auquel j'ai participé était très difficile.",
+						"translation": "我参加的那场比赛非常难。",
+						"focus": "auquel",
+						"distractors": [
+							"à lequel",
+							"duquel",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-4",
+						"text": "Les questions auxquelles tu dois répondre sont au verso.",
+						"translation": "你要回答的问题在背面。",
+						"focus": "auxquelles",
+						"distractors": [
+							"auxquels",
+							"à lesquelles",
+							"desquelles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-5",
+						"text": "La conférence à laquelle j'ai assisté était passionnante.",
+						"translation": "我听的那场讲座非常精彩。",
+						"focus": "à laquelle",
+						"distractors": [
+							"auquelle",
+							"à lequel",
+							"à quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-6",
+						"text": "Le parc près duquel nous habitons est très calme.",
+						"translation": "我们家附近的那个公园很安静。",
+						"focus": "duquel",
+						"distractors": [
+							"dont",
+							"lequel",
+							"auquel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-7",
+						"text": "C'est une collègue avec qui je m'entends très bien.",
+						"translation": "她是一位跟我相处得很好的同事。",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-8",
+						"text": "La maison dans laquelle j'ai grandi a été vendue.",
+						"translation": "我长大的那栋房子已经卖掉了。",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"quoi",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lequel",
+					"auquel",
+					"duquel",
+					"qui",
+					"dont",
+					"raison",
+					"près",
+					"côté"
+				]
+			}
+		}
+	]
+}

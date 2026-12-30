@@ -1,0 +1,11 @@
+{
+	"of": "it",
+	"heading": "# Italian grammar explained in Chinese — coverage",
+	"source": "Italian grammar explained in Chinese, for Chinese speakers (Simplified characters): the lessons of it-grammar under the same ids, with the same examples. The Italian taught is standard Italian (italiano standard, the pronunciation of the neo-standard with open and\nclosed e and o); regional forms are named as regional, never taught as the norm. The CEFR describes what a learner\ncan do, not which grammar to teach, and no CILS, CELI or PLIDA text is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, IPA,\ntranslations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\nnative-speaker teachers, not yet by a person (REVIEW.md).",
+	"levels": {
+		"sounds": "发音与拼写",
+		"a1": "A1 级 · 第一批句子",
+		"a2": "A2 级 · 日常意大利语",
+		"b1": "B1 级 · 流利表达"
+	}
+}

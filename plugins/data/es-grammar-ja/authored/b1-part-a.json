@@ -1,0 +1,2134 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "過去の語り：現在完了・点過去・線過去",
+			"lesson": {
+				"id": "b1-past-narration",
+				"level": "b1",
+				"title": "過去を語る：現在完了・点過去・線過去を組み合わせる",
+				"summary": "実際の会話では三つの過去時制が混ざります。今日や今週のことには現在完了、終わった時点の出来事には点過去、その背景や周りの習慣には線過去を使います。",
+				"pattern": [
+					"hoy, esta semana, este fin de semana → he ido / ayer, el año pasado, en 2019 → fui",
+					"出来事：fui, llegamos, empezó / 背景：hacía calor, había mucha gente, estaba cerrado",
+					"estuve estudiando toda la tarde（終わったひとまとまりの時間）/ estaba estudiando cuando...（進行中）"
+				],
+				"body": [
+					"三つの過去時制は一つずつ学びました。実際の会話では三つすべてが使われるので、ここで組み合わせてみましょう。Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. それぞれの動詞が別々の役割を担っています。he ido：スペインの話し手にとって este fin de semana はまだ「今」に属する期間なので、hoy や esta semana と同じく現在完了を使います。fui：el año pasado は終わった時間なので、点過去で出来事を語ります。hacía：暑さは出来事ではなくその周りの状況なので、線過去で描写します。どの動詞についても同じ二つの問いを立てましょう。その時間はまだ続いているか（現在完了）、もう閉じているか（点過去）。起きたことを語っているのか（点過去または現在完了）、どういう様子だったかを描写しているのか（線過去）。",
+					"スペイン語の話し手は、まずニュースを現在完了で切り出し、終わった時点に話を置いたとたんに点過去と線過去で話を続けることがよくあります：¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. ニュース（me han ofrecido）は今にかかわることで、その経緯（me llamaron, estaba, oí）は金曜日に属します。同じようにしてみましょう。最初の文でニュースを伝え、時を表す語をきっかけに経緯の話へ移ります。",
+					"estar + 現在分詞でも同じ区別が成り立ちます。estuve haciendo は、終わった時間の中のひとまとまりの活動を表し、どれくらい続いたかを添えることがよくあります：Ayer estuve estudiando toda la tarde（昨日は午後ずっと勉強していた）。estaba haciendo は、別の何かが起きたときに進行中だった活動を表します：Estaba estudiando cuando me llamaste. 今日のことなら、スペインでは現在完了を使います：Esta mañana he estado limpiando la casa.",
+					"典型的な間違いは、文章全体を一つの時制で通してしまうことです。日本語の「た」は三つの時制のどれにも当たるので、日本語話者はつい点過去ばかり使いがちです。しかし今日や今週のことに点過去を使う（Hoy fui al médico）と、中南米やカナリア諸島、またはガリシア、アストゥリアス、レオンなど北西部の話し方に聞こえ、マドリードの話し方にはなりません。反対に、終わった時間に現在完了を使う El año pasado he ido a Toledo はスペインでは誤りです。また「〜していた」をすべて estaba で表すのも避けましょう。終わったひとまとまりの時間なら estuve を使います。過去よりさらに前の過去を表す過去完了は次の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-past-narration-1",
+						"text": "Este fin de semana he ido a Toledo con unos amigos.",
+						"translation": "今週末、友達何人かとトレドに行ったんだ。",
+						"focus": "Este fin de semana",
+						"distractors": [
+							"El año pasado",
+							"Hace un mes",
+							"En 2019"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-2",
+						"text": "El año pasado fui con mis padres y hacía un calor horrible.",
+						"translation": "去年は両親と行って、ものすごく暑かった。",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-3",
+						"text": "Cuando llegamos al museo, estaba cerrado.",
+						"translation": "美術館に着いたら、閉まっていた。",
+						"focus": "estaba",
+						"distractors": [
+							"estuvo",
+							"ha estado",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-4",
+						"text": "Ayer estuve estudiando toda la tarde.",
+						"translation": "昨日は午後ずっと勉強していた。",
+						"focus": "estuve estudiando",
+						"distractors": [
+							"he estado estudiando",
+							"estoy estudiando",
+							"estuve estudiar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-5",
+						"text": "Estaba duchándome cuando sonó el móvil.",
+						"translation": "シャワーを浴びていたら、携帯が鳴った。",
+						"focus": "Estaba duchándome",
+						"distractors": [
+							"Estuve duchándome",
+							"He estado duchándome",
+							"Estoy duchándome"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-6",
+						"text": "Esta mañana he estado limpiando la casa.",
+						"translation": "今朝はずっと家の掃除をしていた。",
+						"focus": "Esta mañana",
+						"distractors": [
+							"Ayer por la mañana",
+							"El lunes pasado",
+							"Hace dos semanas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-7",
+						"text": "¿Sabes qué? Me han ofrecido el trabajo.",
+						"translation": "ねえ、聞いて。あの仕事のオファーをもらったんだ。",
+						"focus": "han ofrecido",
+						"distractors": [
+							"han ofrecer",
+							"han ofrecida",
+							"hemos ofrecido"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-8",
+						"text": "Me llamaron el viernes, cuando estaba en el supermercado.",
+						"translation": "金曜日に電話がかかってきたんだ。スーパーにいたときにね。",
+						"focus": "llamaron",
+						"distractors": [
+							"han llamado",
+							"llamarán",
+							"llamen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "過去完了：過去より前の過去",
+			"lesson": {
+				"id": "b1-pluscuamperfecto",
+				"level": "b1",
+				"title": "過去完了：había hecho",
+				"summary": "過去完了（había + 過去分詞）は、過去のある時点から、それより前にすでに起きていたことへさかのぼります：Cuando llegué, la película ya había empezado.",
+				"pattern": [
+					"había, habías, había, habíamos, habíais, habían + 過去分詞",
+					"Cuando llegué al cine, la película ya había empezado.",
+					"No fui porque había quedado con Ana. / Nunca antes había visto el mar."
+				],
+				"body": [
+					"過去完了は、haber の線過去に、現在完了ですでに知っている過去分詞を続けたものです：había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho。過去のある時点から、その時点ですでに終わっていたことへさかのぼります：Cuando llegué al cine, la película ya había empezado（映画館に着いたとき、映画はもう始まっていた）。まず映画が始まり、そのあとで私が着きました。ya empezó と言うと、二つの出来事が横に並ぶだけになり、順序が失われます。",
+					"ya（もう）、todavía no（まだ…ない）、nunca、nunca antes（それまで一度も…ない）とよく一緒に使われます：Nunca antes habíamos visto el mar, Todavía no habían cenado. また、説明のための時制でもあり、過去の出来事の理由を述べるときに使います：No fui a la cena porque había quedado con Ana（アナと約束していたので、夕食会には行かなかった）。出来事を起きた順に語るだけなら点過去で十分です：Llegué, cené y me acosté. 過去完了が必要なのは、時間をさかのぼるときだけです。",
+					"haber と過去分詞はふつう離れません。目的格代名詞や再帰代名詞は había の前に置き、間に入れることはありません：Me había prestado el libro, Se había ido. ya, todavía, nunca, antes はふつう había の前か過去分詞の後に置きます：Ya habías estado en Sevilla または Habías estado ya en Sevilla。二つの部分の間に ya を入れる形（habías ya estado）は書き言葉には見られますが、話し言葉では堅苦しく響きます。nunca をそこに入れる形（había nunca visto）は誤りです。過去分詞は変化しません：la película había empezado であり、empezada ではありません。",
+					"日本語には過去完了という専用の形がなく、「もう始まっていた」も「始まった」も過去の「た」で表します。そのため日本語話者は過去完了を省いて点過去で済ませがちです（cuando llegué, la película ya empezó）。順序が大事な場面では、スペイン語ではこれははっきり誤りです。過去のある時点より前に終わっていたことを言うときは、había + 過去分詞を思い出しましょう。間接話法での過去完了は、このレベルの後の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-pluscuamperfecto-1",
+						"text": "Cuando llegué al cine, la película ya había empezado.",
+						"translation": "映画館に着いたとき、映画はもう始まっていた。",
+						"focus": "había empezado",
+						"distractors": [
+							"ha empezado",
+							"había empezada",
+							"habió empezado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-2",
+						"text": "No fui a la cena porque había quedado con Ana.",
+						"translation": "アナと約束していたので、夕食会には行かなかった。",
+						"focus": "había quedado",
+						"distractors": [
+							"he quedado",
+							"había quedada",
+							"hube quedado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-3",
+						"text": "Nunca antes habíamos visto el mar.",
+						"translation": "私たちはそれまで一度も海を見たことがなかった。",
+						"focus": "habíamos",
+						"distractors": [
+							"habemos",
+							"habíanos",
+							"teníamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-4",
+						"text": "Mis padres todavía no habían cenado cuando llegué.",
+						"translation": "私が着いたとき、両親はまだ夕食を食べていなかった。",
+						"focus": "habían cenado",
+						"distractors": [
+							"han cenado",
+							"habían cenados",
+							"habéis cenado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-5",
+						"text": "¿Ya habías estado en Sevilla antes del viaje?",
+						"translation": "旅行の前に、もうセビーリャに行ったことがあったの？",
+						"focus": "Ya habías estado",
+						"distractors": [
+							"Ya habiste estado",
+							"Ya habías estada",
+							"Ya hubiste estado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-6",
+						"text": "Le devolví el libro que me había prestado.",
+						"translation": "貸してもらっていた本を彼に返した。",
+						"focus": "me había prestado",
+						"distractors": [
+							"había me prestado",
+							"había prestádome",
+							"me había prestada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-7",
+						"text": "Estaba cansadísima porque había dormido muy mal.",
+						"translation": "ひどく眠りが浅かったので、くたくただった。",
+						"focus": "había dormido",
+						"distractors": [
+							"ha dormido",
+							"había dormida",
+							"había durmido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "llevar・seguir・ir + 現在分詞",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "llevar、seguir、ir + 現在分詞",
+				"summary": "llevar + 期間 + 現在分詞は何かがどれくらい続いているか（llevo tres años viviendo aquí）、seguir + 現在分詞はまだ続いていること（sigo trabajando allí）、ir + 現在分詞は少しずつ進んでいること（voy entendiendo）を表します。",
+				"pattern": [
+					"llevar + 期間 + 現在分詞：Llevo tres años viviendo en Madrid. / llevar + 期間 + sin + 不定詞",
+					"seguir + 現在分詞：Sigo trabajando allí. / seguir sin + 不定詞：Sigo sin entenderlo.",
+					"ir + 現在分詞：Poco a poco voy entendiendo."
+				],
+				"body": [
+					"今までどれくらいの間何かが続いているかを言うには、スペイン語では llevar の現在形 + 期間 + 現在分詞を使います：Llevo tres años viviendo en Madrid（マドリードに住んで3年になる）、Llevamos una hora esperándote（もう1時間も君を待っている）。期間は現在分詞の後に置くこともできます：Llevo viviendo tres años en Madrid. 代名詞は現在分詞の後ろにつける（esperándote）か、llevar の前に置きます（te llevamos esperando una hora）。活動ではなく状態なら、現在分詞なしでも llevar を使えます：Llevo tres años en Madrid. 過去の話では llevaba を使います：Cuando la conocí, llevaba cinco años trabajando en Londres. すでに知っている別の言い方も正しい表現です：Vivo en Madrid desde hace tres años, Hace tres años que vivo en Madrid.",
+					"ある期間何かをしていないことを言うには、llevar + 期間 + sin + 不定詞を使います：Mi hermano lleva dos semanas sin fumar（兄は2週間たばこを吸っていない）。seguir + 現在分詞は、何かがまだ続いていることを表します：Sigo trabajando en la misma empresa（今も同じ会社で働いている）。seguir sin + 不定詞は、何かがまだ起きていないことを表します：¿Seguís sin tener coche? seguir は語幹母音が変わる動詞（e → i）です：sigo, sigues, sigue, seguimos, seguís, siguen.",
+					"ir + 現在分詞は、少しずつ進んでいく変化を表します：Poco a poco voy entendiendo el subjuntivo, La ciudad va cambiando. a が入らないことに注意しましょう。voy entendiendo であって voy a entendiendo ではありません。後者は予定を表す ir a + 不定詞と混ざった形です。",
+					"英語の現在完了進行形（I've been living）を知っている人は、それをなぞって he estado viviendo aquí tres años と言いがちです。この文は文法的には正しいものの翻訳調に聞こえ、3年間がもう終わったようにも取れます。今も続いていることなら llevo tres años viviendo aquí か vivo aquí desde hace tres años と言いましょう。また、seguir の後は不定詞ではなく現在分詞です。sigo a trabajar とは言いません。desde hace は正しく通じますが、スペインではどれくらい続いているかを言うのに llevar が最も自然な言い方なので、積極的に使ってみましょう。"
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Llevo tres años viviendo en Madrid.",
+						"translation": "マドリードに住んで3年になる。",
+						"focus": "viviendo",
+						"distractors": [
+							"vivir",
+							"vivido",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Llevamos una hora esperándote.",
+						"translation": "私たち、もう1時間も君を待ってるんだよ。",
+						"focus": "esperándote",
+						"distractors": [
+							"esperarte",
+							"esperadote",
+							"esperando a te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Mi hermano lleva dos semanas sin fumar.",
+						"translation": "兄は2週間たばこを吸っていない。",
+						"focus": "sin fumar",
+						"distractors": [
+							"no fumando",
+							"sin fumando",
+							"sin fumado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Sigo trabajando en la misma empresa.",
+						"translation": "今も同じ会社で働いている。",
+						"focus": "Sigo trabajando",
+						"distractors": [
+							"Sigo a trabajar",
+							"Sigo trabajar",
+							"Sigo de trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "¿Seguís sin tener coche?",
+						"translation": "君たち、まだ車を持ってないの？",
+						"focus": "Seguís",
+						"distractors": [
+							"Siguéis",
+							"Seguéis",
+							"Siguís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Poco a poco voy entendiendo el subjuntivo.",
+						"translation": "少しずつ接続法がわかってきた。",
+						"focus": "voy entendiendo",
+						"distractors": [
+							"voy a entendiendo",
+							"voy entender",
+							"voy entendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Cuando la conocí, llevaba cinco años trabajando en Londres.",
+						"translation": "彼女と知り合ったとき、私はロンドンで働いて5年になっていた。",
+						"focus": "llevaba",
+						"distractors": [
+							"llevo",
+							"llevé",
+							"ha llevado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "推量の未来と未来完了",
+			"lesson": {
+				"id": "b1-future-probability",
+				"level": "b1",
+				"title": "Estará en el atasco：推量を表す未来",
+				"summary": "スペイン語では未来形で現在のことを推量し（estará en un atasco「渋滞にはまっているのだろう」）、未来完了（habré + 過去分詞）で、たった今起きたことを推量したり、未来のある時点までに終わっていることを表したりします。",
+				"pattern": [
+					"現在の推量：Estará en un atasco. Tendrá unos cuarenta años.",
+					"habré, habrás, habrá, habremos, habréis, habrán + 過去分詞",
+					"今日のことの推量：Habrá salido ya. / その時までに完了：Para junio habré terminado."
+				],
+				"body": [
+					"未来形はこれから起きることを表すと学びました。未来形にはもう一つ、とてもよく使われる役割があります。現在のことの推量です。Juan no ha llegado todavía. Estará en un atasco は「渋滞にはまっているのだろう」という意味で、未来のことは何も言っていません。日本語の「〜だろう」「〜でしょう」にあたると考えるとわかりやすいでしょう。同じように：¿Cuántos años tiene? — Tendrá unos cuarenta（40歳くらいだろう）。¿Qué hora es? — Serán las cinco（5時ごろだろう）。疑問文では「〜かな」「〜だろうか」の意味になります：¿Dónde estará mi móvil?（携帯、どこにあるんだろう）。確信があるなら現在形を使います：Está en un atasco.",
+					"未来完了は haber の未来形 + 過去分詞です：habré, habrás, habrá, habremos, habréis, habrán + salido, hecho, visto。たった今起きたことを推量するのに使い、スペインでは現在完了と対応するので、今日のことを推量するときの自然な形です：Ha llegado ya（確実）は Habrá llegado ya（たぶん）になります。No contesta al móvil. Se habrá quedado sin batería（電池が切れたんだろう）。¿Quién habrá llamado a estas horas?（こんな時間に誰が電話してきたんだろう）",
+					"文字どおりの意味もあります。未来のある時点より前に終わっている行為です：Para junio habré terminado la tesis（6月までには論文を書き終えているだろう）。para + 時点（para junio, para el lunes）がよく一緒に使われます。",
+					"推量は probablemente + 現在形（probablemente está en casa）でも言え、これも正しい言い方ですが、スペイン人が実際によく言うのは estará en casa です。ここでの estará を本当の未来と読み違えないようにしましょう。日本語で「たぶん〜だろう」と言いたくなったら、未来形を試してみてください。過去のことを過去未来で推量する言い方（serían las tres）は二つ後の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-future-probability-1",
+						"text": "Juan no ha llegado todavía. Estará en un atasco.",
+						"translation": "フアンはまだ来ていない。渋滞にはまっているんだろう。",
+						"focus": "Estará",
+						"distractors": [
+							"Estaría",
+							"Estuvo",
+							"Esté"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-2",
+						"text": "No sé cuántos años tiene; tendrá unos cuarenta.",
+						"translation": "彼が何歳かは知らないけど、40歳くらいだろう。",
+						"focus": "tendrá",
+						"distractors": [
+							"tenerá",
+							"tenía",
+							"tenga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-3",
+						"text": "Son las diez. Habrá salido ya del trabajo.",
+						"translation": "10時だ。もう職場を出ただろう。",
+						"focus": "Habrá salido",
+						"distractors": [
+							"Haberá salido",
+							"Habrá salida",
+							"Habrá saliendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-4",
+						"text": "No contesta al móvil. Se habrá quedado sin batería.",
+						"translation": "携帯に出ない。電池が切れたんだろう。",
+						"focus": "habrá quedado",
+						"distractors": [
+							"habrá quedada",
+							"haya quedado",
+							"habrá quedando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-5",
+						"text": "Para junio habré terminado la tesis.",
+						"translation": "6月までには論文を書き終えているだろう。",
+						"focus": "habré terminado",
+						"distractors": [
+							"he terminado",
+							"habré terminando",
+							"haya terminado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-6",
+						"text": "¿Quién habrá llamado a estas horas?",
+						"translation": "こんな時間に誰が電話してきたんだろう。",
+						"focus": "habrá llamado",
+						"distractors": [
+							"habrá llamada",
+							"ha llamará",
+							"habrán llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-7",
+						"text": "—¿Qué hora es? —No sé, serán las cinco.",
+						"translation": "「今何時？」「わからない、5時ごろじゃないかな。」",
+						"focus": "serán",
+						"distractors": [
+							"serían",
+							"estarán",
+							"será"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "ser と estar：受動態・結果・催し",
+			"lesson": {
+				"id": "b1-ser-estar-advanced",
+				"level": "b1",
+				"title": "ser と estar：受動態、結果の状態、催し",
+				"summary": "ser + 過去分詞は改まった受動態（el puente fue construido en 1880）、estar + 過去分詞は結果の状態（está terminado）を表します。催しが行われる場所や時には ser を使い、estar de は一時的な仕事や状態を表します。",
+				"pattern": [
+					"ser + 過去分詞 = 受動態（行為）：El puente fue construido en 1880.",
+					"estar + 過去分詞 = 結果（状態）：El puente ya está terminado.",
+					"催し + ser + 場所・時：La fiesta es en mi casa. / estar de vacaciones, de camarero, de mal humor"
+				],
+				"body": [
+					"ser + 過去分詞は受動態をつくり、行為を受ける側の視点から語ります：El puente fue construido en 1880（その橋は1880年に建設された）。過去分詞は形容詞のように性と数が一致し（la catedral fue construida）、行為者を示すときは por を使います：fue diseñado por un ingeniero francés. この受動態は改まった文体や書き言葉のもので、ニュース、歴史、ガイドブックなどで使われます。会話ではスペイン人は能動文（construyeron el puente en 1880）か se を使う文（el puente se construyó en 1880）を好みます。",
+					"estar + 過去分詞は、行為の結果としての状態を表します：El puente ya está terminado（橋はもう完成している）、La tienda está cerrada, Los deberes están hechos. 比べてみましょう：La puerta fue abierta por el portero（行為、改まった表現）と La puerta está abierta（状態、日常的な表現）。日本語でも「開けられた」と「開いている」は別の形なので、この区別は感覚的にわかりやすいはずです。行為を言いたいのか、結果の状態を言いたいのかを考えましょう。",
+					"estar は人や物の所在を表すと学びました。催しは別です。催しが行われる場所と時には ser を使います：El concierto es en el Teatro Real, La reunión es a las diez, ¿Dónde es la fiesta? 一方、¿Dónde está el Teatro Real? となるのは、劇場が催しではなく建物だからです。日本語でも「劇場は駅前にある」と「コンサートは劇場である」で助詞が「に」と「で」に分かれるのと似ています。",
+					"estar de + 名詞は一時的な仕事や状況を表します：Este verano mi primo está de camarero en Ibiza（いとこはこの夏イビサでウェイターをしている）、Estamos de vacaciones, Hoy mi jefe está de mal humor. 本当の職業なら es camarero です。ser の受動態は使いすぎないようにしましょう。fue decidido, es hablado などではなく、スペイン語では se decidió, se habla と言うのがふつうです。日本語の「〜られる」をいつも ser + 過去分詞で表すと、不自然に堅い文になります。受動の se はこのレベルの後の課で改めて扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-advanced-1",
+						"text": "El puente fue construido en 1880.",
+						"translation": "その橋は1880年に建設された。",
+						"focus": "fue construido",
+						"distractors": [
+							"estaba construyendo",
+							"fue construida",
+							"era construyendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-2",
+						"text": "Ahora el puente ya está terminado.",
+						"translation": "今では橋はもう完成している。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay",
+							"estuvo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-3",
+						"text": "El concierto es en el Teatro Real.",
+						"translation": "コンサートはテアトロ・レアルで行われる。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"estará"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-4",
+						"text": "¿Dónde es la boda de Marta?",
+						"translation": "マルタの結婚式はどこであるの？",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-5",
+						"text": "Este verano mi primo está de camarero en Ibiza.",
+						"translation": "この夏、いとこはイビサでウェイターをしている。",
+						"focus": "está de camarero",
+						"distractors": [
+							"es de camarero",
+							"está camarero",
+							"es en camarero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-6",
+						"text": "Estamos de vacaciones hasta el lunes.",
+						"translation": "私たちは月曜日まで休暇中だ。",
+						"focus": "Estamos de vacaciones",
+						"distractors": [
+							"Somos de vacaciones",
+							"Estamos en vacación",
+							"Estamos vacaciones"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-7",
+						"text": "Hoy mi jefe está de mal humor.",
+						"translation": "今日は上司の機嫌が悪い。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"tiene",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "過去未来：仮定と推量",
+			"lesson": {
+				"id": "b1-conditional",
+				"level": "b1",
+				"title": "過去未来：仮定、推量、過去から見た未来",
+				"summary": "過去未来（条件法）は、仮定のもとで起こること（en tu lugar, no lo haría）、過去についての推量（serían las tres）、過去から見た未来（dijo que vendría）を表します。habría hecho は過去未来完了です。",
+				"pattern": [
+					"不定詞（または未来形の語幹）+ -ía, -ías, -ía, -íamos, -íais, -ían：hablaría, haríais",
+					"仮定：En tu lugar, no lo haría. / 過去の推量：Serían las tres.",
+					"過去から見た未来：Dijo que vendría. / habría + 過去分詞：Habría preferido quedarme."
+				],
+				"body": [
+					"過去未来は、ていねいな依頼（¿Podrías...?）や助言（deberías）ですでに使っています。語尾は不定詞全体につく -ía, -ías, -ía, -íamos, -íais, -ían で（hablaría, comeríais）、不規則動詞は未来形と同じ語幹を使います：tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría. vosotros の形に注意しましょう：haríais, tendríais と í にアクセント記号がつきます。",
+					"主な役割は仮定、つまり現実ではない状況で起こることを表すことです：Yo, en tu lugar, no lo haría（私が君の立場なら、そうはしない）、Con más dinero, viajaríamos por todo el mundo, ¿Qué haríais vosotros en mi situación? 未来形が現在を推量するのと同じように、過去未来は過去を推量します：Serían las tres cuando llegó（彼が帰ってきたのは3時ごろだっただろう）。確かに知っているなら Eran las tres です。さらに、過去のある時点から見た未来も表します：Me dijo que vendría a la fiesta（彼はパーティーに来ると言った）。日本語では「来ると言った」と「来る」の形のままですが、過去から見た未来なので、スペイン語ではふつう vendría になります。",
+					"過去未来完了（habría + 過去分詞）は、起こったであろうことを表します。今は見てわかれば十分です：Habría preferido quedarme en casa（できれば家にいたかった）。",
+					"英語を知っている人は、過去の習慣を表す would（子どものころ毎年夏に村へ行ったものだ、という意味の would）を過去未来と取り違えがちです。この would は過去未来ではなく、スペイン語では線過去を使います。iría ではなく iba です。日本語の「よく〜したものだ」も線過去で表します。si を使う条件文（si tuviera dinero, viajaría）は接続法過去の後で学びます。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditional-1",
+						"text": "Yo, en tu lugar, no lo haría.",
+						"translation": "私が君の立場なら、そうはしないよ。",
+						"focus": "haría",
+						"distractors": [
+							"hacería",
+							"haré",
+							"haga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-2",
+						"text": "Con más dinero, viajaríamos por todo el mundo, pero no lo tenemos.",
+						"translation": "もっとお金があれば世界中を旅行するんだけど、そのお金がないんだ。",
+						"focus": "viajaríamos",
+						"distractors": [
+							"viajaremos",
+							"viajaríamo",
+							"viajeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-3",
+						"text": "Serían las tres cuando llegó a casa.",
+						"translation": "彼が家に着いたのは3時ごろだっただろう。",
+						"focus": "Serían",
+						"distractors": [
+							"Serán",
+							"Estarían",
+							"Sería"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-4",
+						"text": "Me dijo que vendría a la fiesta.",
+						"translation": "彼はパーティーに来ると言っていた。",
+						"focus": "vendría",
+						"distractors": [
+							"venería",
+							"vinería",
+							"vendriá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-5",
+						"text": "¿Qué haríais vosotros en mi situación?",
+						"reading": "/ke aˈɾiajs βoˈsotɾos en mi sitwaˈθjon/",
+						"translation": "君たちが私の立場だったら、どうする？",
+						"focus": "haríais",
+						"distractors": [
+							"hacerías",
+							"harías",
+							"haríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-6",
+						"text": "De pequeño, todos los veranos iba al pueblo de mis abuelos.",
+						"translation": "子どものころは、毎年夏に祖父母の村へ行っていた。",
+						"focus": "iba",
+						"distractors": [
+							"iría",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-7",
+						"text": "Habría preferido quedarme en casa.",
+						"translation": "できれば家にいたかった。",
+						"focus": "Habría preferido",
+						"distractors": [
+							"Haría preferido",
+							"Habría preferida",
+							"Habría preferir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "前置詞 + 関係詞：en el que",
+			"lesson": {
+				"id": "b1-relatives-extended",
+				"level": "b1",
+				"title": "前置詞と関係詞：en el que、con quien",
+				"summary": "前置詞の後では el que, la que, los que, las que（la empresa en la que trabajo）か、人なら quien（la persona con quien hablé）を使います。前置詞は必ず先頭に置き、節の最後に残すことはありません。",
+				"pattern": [
+					"前置詞 + el/la/los/las + que：la empresa en la que trabajo, el chico con el que sale",
+					"人：con quien, de quienes / 名詞なし：los que vinieron, la que está allí",
+					"文全体の内容には lo que / lo cual：Llegó tarde, lo cual me molestó."
+				],
+				"body": [
+					"que, donde, lo que はすでに知っています。関係節に前置詞が必要なときは、スペイン語では前置詞、冠詞、que の順に置きます：la empresa en la que trabajo（私が働いている会社）、el chico con el que sale mi hermana（姉が付き合っている男の子）、los amigos de los que te hablé（君に話した友人たち）。冠詞は先行詞の名詞と性・数が一致します：el chico → el que, la empresa → la que, los amigos → los que. en の場合は冠詞を省くこと（la empresa en que trabajo）も、場所なら donde を使うこと（la empresa donde trabajo）もできます。",
+					"人の場合は、前置詞の後で el que の代わりに quien（複数は quienes）を使うことができ、少し改まった文体になります：la persona con quien hablé, los vecinos de quienes te hablé. quien には冠詞がつかず、コンマのない関係節で名詞の直後に置くこともありません。el chico quien vino ではなく el chico que vino と言います（コンマの後なら、改まった文体で可能です：Mi hermano, quien vive en Bilbao, viene mañana）。",
+					"el que, la que, los que, las que は名詞なしでも使え、「〜する人（たち）」「〜するもの」という意味になります：Los que vinieron ayer eran compañeros de Luis, La que está allí es mi jefa, Me gusta más el que compraste ayer. lo que は名詞ではなく考えや内容を指します：No entiendo lo que dices. コンマの後で前の文全体を受けるには lo que も lo cual も正しく、lo cual のほうが改まった言い方です：Llegó tarde, lo cual me molestó mucho.",
+					"日本語の連体修飾（「私が働いている会社」）には関係詞も前置詞もなく、「で」などの助詞も消えてしまいます。そのため日本語話者は前置詞を落として la empresa que trabajo と言いがちです。スペイン語では前置詞を落とすことはなく、節の最後に残すこともありません（la empresa que trabajo en も誤り）。正しくは la empresa en la que trabajo です。冠詞は先行詞のスペイン語の名詞の性に合わせます：la carta en la que te lo explicaba. 関係節の中の接続法（busco un piso que tenga terraza）は接続法の課の後で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-extended-1",
+						"text": "La empresa en la que trabajo está en Alcobendas.",
+						"translation": "私が働いている会社はアルコベンダスにある。",
+						"focus": "en la que",
+						"distractors": [
+							"que",
+							"la que",
+							"en el que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-2",
+						"text": "El chico con el que sale mi hermana es médico.",
+						"translation": "姉が付き合っている人は医者だ。",
+						"focus": "con el que",
+						"distractors": [
+							"con la que",
+							"que",
+							"con lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-3",
+						"text": "Estos son los amigos de los que te hablé.",
+						"translation": "こちらが、前に話した友達だよ。",
+						"focus": "de los que",
+						"distractors": [
+							"que",
+							"de las que",
+							"de lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-4",
+						"text": "La persona con quien hablé no sabía nada.",
+						"translation": "私が話した人は何も知らなかった。",
+						"focus": "quien",
+						"distractors": [
+							"el que",
+							"quienes",
+							"cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-5",
+						"text": "Los que vinieron ayer eran compañeros de Luis.",
+						"translation": "昨日来た人たちはルイスの同僚だった。",
+						"focus": "Los que",
+						"distractors": [
+							"Los cuales",
+							"Lo que",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-6",
+						"text": "Llegó tarde, lo cual me molestó mucho.",
+						"translation": "彼は遅れてきて、それにはとても腹が立った。",
+						"focus": "lo cual",
+						"distractors": [
+							"el cual",
+							"que",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-7",
+						"text": "La que está allí es mi jefa.",
+						"translation": "あそこにいる女性が私の上司だ。",
+						"focus": "La que",
+						"distractors": [
+							"Lo que",
+							"La cual",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "接続法現在：活用",
+			"lesson": {
+				"id": "b1-subjunctive-forms",
+				"level": "b1",
+				"title": "接続法現在の形",
+				"summary": "接続法現在は語尾の母音を入れ替え（hable, coma, viva）、不規則動詞は直説法現在の yo の形から作り（tenga, haga, diga）、独自の形をもつ動詞が六つあります：sea, vaya, esté, dé, sepa, haya。usted に対する命令や否定命令ですでに使っています。",
+				"pattern": [
+					"-ar → -e：hable, hables, hable, hablemos, habléis, hablen / -er, -ir → -a：coma, viva, comáis",
+					"yo の形から：tengo → tenga, hago → haga, conozco → conozca / ser → sea, ir → vaya, saber → sepa",
+					"語幹母音変化：quiera, pueda; -ir：pidamos, durmáis, sintáis / つづりの変化：busque, llegue, empiece"
+				],
+				"body": [
+					"スペイン語には現在形がもう一組あります。接続法と呼ばれ、特定の動詞や表現の後で使います。使い方は次の課から始めるので、まず形を覚えましょう。思っているより多くの形をもう知っています。usted に対する命令（hable, tenga, vaya）と否定命令（no hables, no comáis）は、すべて接続法現在です。規則は「反対の母音」です：-ar 動詞は -e（hable, hables, hable, hablemos, habléis, hablen）、-er 動詞と -ir 動詞は -a（coma, comas, coma, comamos, comáis, coman; viva, vivas, viva, vivamos, viváis, vivan）になります。",
+					"不規則動詞は、直説法現在の yo の形から -o を取り、語尾をつけます：tengo → tenga, hago → haga, digo → diga, salgo → salga, pongo → ponga, conozco → conozca, veo → vea. この規則に従わない六つの動詞は個別に覚える必要があります：ser → sea, ir → vaya, estar → esté, dar → dé, saber → sepa, haber → haya.",
+					"語幹母音が変わる動詞は、直説法現在と同じ人称、つまり活用表にするとブーツ型になる単数の三つと3人称複数で語幹が変化します：quiera, quieras, quiera, queramos, queráis, quieran; pueda, podamos. -ir 動詞は nosotros と vosotros でも e → i、o → u と変わります：pedir → pida, pidamos, pidáis; dormir → duerma, durmamos, durmáis; sentir → sienta, sintamos, sintáis. つづりの変化は子音の発音を保つためのものです：buscar → busque, llegar → llegue, empezar → empiece, coger → coja.",
+					"日本語には接続法にあたる動詞の形がないので、つい直説法で済ませてしまいがちです。しかしスペイン語では、直説法と接続法の選び分けで文の意味が変わることがあります。まずは知っている命令形を通して形を練習しましょう。いつ使うかは次の課から見ていきます。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-forms-1",
+						"text": "No habléis tan alto, que está durmiendo el niño.",
+						"translation": "そんなに大きな声で話さないで。子どもが寝てるから。",
+						"focus": "habléis",
+						"distractors": [
+							"hablad",
+							"hablíais",
+							"hablaseis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-2",
+						"text": "No comas tanto chocolate.",
+						"translation": "チョコレートをそんなに食べちゃだめだよ。",
+						"focus": "comas",
+						"distractors": [
+							"comeas",
+							"comé",
+							"comis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-3",
+						"text": "Tenga cuidado con el escalón, señora.",
+						"translation": "奥様、段差にお気をつけください。",
+						"focus": "Tenga",
+						"distractors": [
+							"Tened",
+							"Tena",
+							"Tenge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-4",
+						"text": "No le des más vueltas.",
+						"translation": "もうそれ以上くよくよ考えないで。",
+						"focus": "des",
+						"distractors": [
+							"dés",
+							"dees",
+							"dad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-5",
+						"text": "No seáis tan pesados.",
+						"translation": "君たち、そんなにしつこくしないでよ。",
+						"focus": "seáis",
+						"distractors": [
+							"sed",
+							"seas",
+							"seís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-6",
+						"text": "Vaya todo recto y gire a la izquierda.",
+						"translation": "まっすぐ行って、左に曲がってください。",
+						"focus": "Vaya",
+						"distractors": [
+							"Va",
+							"Vaye",
+							"Ida"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-7",
+						"text": "No pidáis más vino, por favor.",
+						"translation": "お願いだから、もうワインを頼まないで。",
+						"focus": "pidáis",
+						"distractors": [
+							"pedáis",
+							"pidéis",
+							"pedid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-8",
+						"text": "No busques excusas.",
+						"reading": "/no ˈβuskes eksˈkusas/",
+						"translation": "言い訳ばかりしないで。",
+						"focus": "busques",
+						"distractors": [
+							"buskes",
+							"busces",
+							"buscues"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "接続法：願望と ojalá",
+			"lesson": {
+				"id": "b1-subjunctive-wishes",
+				"level": "b1",
+				"title": "願望の接続法：quiero que vengas、ojalá",
+				"summary": "他の人に何かを望んだり期待したりするときは que + 接続法（quiero que vengas）、自分自身のことなら不定詞（quiero venir）を使います。ojalá やスペインの決まった願いの言葉（¡que aproveche!）も接続法をとります。",
+				"pattern": [
+					"主語が異なる：Quiero que vengas. / 主語が同じ：Quiero venir.",
+					"querer, esperar, preferir, desear + que + 接続法 / Ojalá + 接続法",
+					"¡Que aproveche! ¡Que te mejores! ¡Que lo paséis bien! ¡Que tengas buen viaje!"
+				],
+				"body": [
+					"接続法の最初の用法は、他の人に向けた願望です。querer、esperar（期待する、望む）、preferir、desear の後で、望む人と行動する人が違うときは、que + 接続法を使います：Quiero que vengas a mi cumpleaños（誕生日パーティーに来てほしい）、Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje. 同じ人のときは que をつけず不定詞を使います：Quiero ir al concierto（コンサートに行きたい）、Espero aprobar. 規則は簡単です。主語が一つなら不定詞、二つなら que + 接続法です。日本語の「行きたい」と「来てほしい」の区別によく似ているので、「〜てほしい」と言いたいときは que + 接続法だと考えましょう。",
+					"ojalá は「神が望むなら」という意味のアラビア語の表現に由来し、願いを表して常に接続法をとります：Ojalá haga buen tiempo el sábado（土曜日、晴れるといいな）、Ojalá no llueva.",
+					"スペインでは、願う動詞を省いた que + 接続法だけの決まった願いの言葉がたくさん使われます：¡Que aproveche!（食事中の人にかける「ごゆっくり召し上がれ」）、¡Que te mejores!（お大事に）、¡Que lo paséis bien!（楽しんでね）、¡Que tengas buen viaje!（よい旅を）、¡Que descanses!（ゆっくり休んでね）。フレーズとして覚えましょう。どれも日常的に使うスペイン語です。",
+					"よくある間違いは、que を落としたり直説法を使ったりすることです。quiero tú vienes や quiero que tú vienes ではなく、quiero que vengas と言います。また、他の人のことに不定詞を使うのも誤りです。quiero venir は「私が来たい」という意味で、「君に来てほしい」にはなりません。二人の人がかかわるときは que が必要です。接続法過去を使う ojalá（ojalá tuviera tiempo）はその課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-wishes-1",
+						"text": "Quiero que vengas a mi cumpleaños.",
+						"translation": "誕生日パーティーに来てほしいな。",
+						"focus": "vengas",
+						"distractors": [
+							"vienes",
+							"venir",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-2",
+						"text": "Quiero ir al concierto.",
+						"translation": "コンサートに行きたい。",
+						"focus": "ir",
+						"distractors": [
+							"vaya",
+							"voy",
+							"que voy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-3",
+						"text": "Mis padres prefieren que cenemos en casa.",
+						"translation": "両親は私たちが家で夕食をとるほうがいいと思っている。",
+						"focus": "cenemos",
+						"distractors": [
+							"cenamos",
+							"cenar",
+							"cenaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-4",
+						"text": "Ojalá haga buen tiempo el sábado.",
+						"translation": "土曜日、晴れるといいな。",
+						"focus": "haga",
+						"distractors": [
+							"hace",
+							"hará",
+							"hago"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-5",
+						"text": "¡Que aproveche!",
+						"translation": "ごゆっくり召し上がれ！",
+						"focus": "aproveche",
+						"distractors": [
+							"aprovecha",
+							"aprovechar",
+							"aprovechará"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-6",
+						"text": "¡Que te mejores pronto!",
+						"translation": "早くよくなってね！",
+						"focus": "mejores",
+						"distractors": [
+							"mejoras",
+							"mejorar",
+							"mejorarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-7",
+						"text": "¡Que lo paséis muy bien en la boda!",
+						"translation": "結婚式、思いきり楽しんできてね！",
+						"focus": "paséis",
+						"distractors": [
+							"pasáis",
+							"pasad",
+							"pasaréis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-8",
+						"text": "Esperamos que tengáis buen viaje.",
+						"translation": "君たちがよい旅をできるよう願っているよ。",
+						"focus": "tengáis",
+						"distractors": [
+							"tenéis",
+							"tener",
+							"tenáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "接続法：依頼・助言・許可",
+			"lesson": {
+				"id": "b1-subjunctive-influence",
+				"level": "b1",
+				"title": "依頼・助言・許可の接続法",
+				"summary": "誰かに何かをするよう頼む、勧める、言いつける、許す、禁じるときは、その行為を que + 接続法で表します：te pido que me ayudes, os recomiendo que probéis el cocido。decir que + 直説法は伝達、decir que + 接続法は命令です。",
+				"pattern": [
+					"pedir, decir, aconsejar, recomendar, necesitar + que + 接続法：Te pido que me ayudes.",
+					"dejar, permitir, prohibir + 不定詞 または + que + 接続法：Te prohíbo salir / que salgas.",
+					"Dice que está cansada.（伝達）/ Me dice que vaya.（命令）"
+				],
+				"body": [
+					"他の人に行動させようとする動詞は que + 接続法をとります：pedir（〜してくれるよう頼む）、decir（〜するように言う）、aconsejar（助言する）、recomendar、necesitar、rogar. Te pido que me ayudes con la mudanza（引っ越しを手伝ってほしいんだ）、Mi médico me ha aconsejado que haga más deporte, Os recomiendo que probéis el cocido, Necesito que me llames esta tarde. 頼まれる人は、主動詞の前の間接目的格代名詞（te, os, le）で示されることがよくあります。",
+					"dejar（〜させておく、許す）、permitir、prohibir は、人がすでに代名詞で示されているので、不定詞だけをとることもできます：Mis padres no me dejan salir entre semana, Te prohíbo salir esta noche. どちらも正しく、te prohíbo que salgas も同じ意味です。recomendar と aconsejar でも不定詞は可能ですが（te recomiendo salir）、que + 接続法のほうがよく使われます。",
+					"decir には二つの意味があり、法によってどちらかがわかります。直説法なら情報を伝えます：Ana dice que está cansada（アナは疲れていると言っている）。接続法なら命令や依頼を伝えます：Mi madre siempre me dice que me ponga el abrigo（母はいつもコートを着なさいと言う）。比べてみましょう：Me dice que viene（彼は来ると言っている）と Me dice que venga（彼は私に来るように言っている）。",
+					"日本語では「来ると言う」と「来るように言う」を「ように」で区別しますが、スペイン語にはそのための語はなく、接続法だけが命令を表します。直説法で me dice que vengo とすると、命令ではなく伝達になってしまいます。また、le pido venir や le dije venir のように不定詞を使うのも誤りで、le pido que venga と言います。me pidió que viniera のような過去の形には接続法過去が必要で、後の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-influence-1",
+						"text": "Mi médico me ha aconsejado que haga más deporte.",
+						"translation": "医者にもっと運動するよう勧められた。",
+						"focus": "haga",
+						"distractors": [
+							"hago",
+							"hacer",
+							"haré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-2",
+						"text": "Te pido que me ayudes con la mudanza.",
+						"translation": "引っ越しを手伝ってほしいんだ。",
+						"focus": "ayudes",
+						"distractors": [
+							"ayudas",
+							"ayudar",
+							"ayudarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-3",
+						"text": "Mi madre siempre me dice que me ponga el abrigo.",
+						"translation": "母はいつも私にコートを着なさいと言う。",
+						"focus": "ponga",
+						"distractors": [
+							"poner",
+							"pona",
+							"pongue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-4",
+						"text": "Ana dice que está cansada.",
+						"translation": "アナは疲れていると言っている。",
+						"focus": "está",
+						"distractors": [
+							"esté",
+							"estar",
+							"estando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-5",
+						"text": "Mis padres no me dejan salir entre semana.",
+						"translation": "両親は平日に出かけさせてくれない。",
+						"focus": "salir",
+						"distractors": [
+							"salgo",
+							"saliendo",
+							"que salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-6",
+						"text": "Os recomiendo que probéis el cocido.",
+						"translation": "君たちにはコシードを食べてみることをおすすめするよ。",
+						"focus": "probéis",
+						"distractors": [
+							"probáis",
+							"pruebéis",
+							"probar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-7",
+						"text": "Necesito que me llames esta tarde.",
+						"translation": "今日の午後、電話してほしいんだ。",
+						"focus": "llames",
+						"distractors": [
+							"llamas",
+							"llamar",
+							"llamarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-8",
+						"text": "Le he pedido al camarero que nos traiga la cuenta.",
+						"translation": "ウェイターに勘定を持ってきてくれるよう頼んだ。",
+						"focus": "traiga",
+						"distractors": [
+							"trae",
+							"traer",
+							"trayga"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "接続法：感情と反応",
+			"lesson": {
+				"id": "b1-subjunctive-emotion",
+				"level": "b1",
+				"title": "感情の接続法：me alegro de que estés bien",
+				"summary": "他の人の行為に感情（喜び、いら立ち、悲しみ、驚き）で反応するときは、その行為を que + 接続法で表します：me molesta que la gente hable alto。自分自身の行為なら不定詞を使います：me alegro de verte。",
+				"pattern": [
+					"me alegra, me encanta, me molesta, me preocupa, me extraña, me da pena + que + 接続法",
+					"alegrarse de que, sentir que, es una pena que, ¡qué bien que! + 接続法",
+					"主語が同じ：Me alegro de verte. / 主語が異なる：Me alegro de que estés mejor."
+				],
+				"body": [
+					"他の人の行為についての感情は、事実が確かなときでも que + 接続法をとります：Me molesta que la gente hable alto en el metro（地下鉄で大声で話す人がいると、いらいらする）。事実は現実のことですが、文が述べているのは事実そのものではなく自分の反応です。me encanta que、me preocupa que、me da pena que（〜が悲しい）、me extraña que（〜が意外だ）、siento que（〜を残念に思う、申し訳なく思う。直説法なら「〜と感じる」の意味：Siento que no me escuchas）、es una pena que（〜は残念だ）、感嘆の ¡qué bien que...!（この感嘆文では直説法も聞かれます：¡Qué bien que has venido!）も同じです：Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil.",
+					"「うれしい」を表す動詞は二つあります。me alegra que は gustar と同じ仕組みです：Me alegra que estés mejor. alegrarse は再帰動詞で、de が必要です：Me alegro de que estés mejor, Nos alegramos mucho de que os caséis. de を落とす言い方（me alegro que）は話し言葉ではよく聞かれますが、正しい形では de を残します。",
+					"感じる人と行為する人が同じときは、que なしで不定詞を使います：Me alegro de verte（会えてうれしい）、Me encanta viajar, Siento llegar tarde. 比べてみましょう：Me alegro de verte（会うのは私）と Me alegro de que vengas（来るのは君）。",
+					"日本語の「君が元気でうれしい」には直説法と接続法の区別がないので、つい直説法を使ってしまいます。me alegro que estás bien は、de がない点と接続法でない点で二重に誤りです。me alegro de que estés bien と言いましょう。過去の形（me alegró que vinieras）は接続法過去の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-emotion-1",
+						"text": "Me molesta que la gente hable alto en el metro.",
+						"translation": "地下鉄で大声で話す人がいると、いらいらする。",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-2",
+						"text": "Nos alegramos mucho de que os caséis.",
+						"translation": "君たちが結婚することになって、私たちは本当にうれしいよ。",
+						"focus": "de que",
+						"distractors": [
+							"en que",
+							"a que",
+							"que de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-3",
+						"text": "Me alegro de que estés mejor.",
+						"translation": "具合がよくなってうれしいよ。",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"estar",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-4",
+						"text": "Me alegro mucho de verte.",
+						"translation": "会えて本当にうれしいよ。",
+						"focus": "verte",
+						"distractors": [
+							"que te veo",
+							"veote",
+							"te ver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-5",
+						"text": "Es una pena que no podáis venir.",
+						"translation": "君たちが来られないのは残念だ。",
+						"focus": "podáis",
+						"distractors": [
+							"podéis",
+							"poder",
+							"puedáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-6",
+						"text": "Me da pena que se vaya Lucía.",
+						"translation": "ルシアが行ってしまうのは悲しい。",
+						"focus": "se vaya",
+						"distractors": [
+							"se va",
+							"irse",
+							"se irá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-7",
+						"text": "¡Qué bien que estéis aquí!",
+						"translation": "君たちがここにいてくれて本当にうれしい！",
+						"focus": "estéis",
+						"distractors": [
+							"sois",
+							"estar",
+							"seáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-8",
+						"text": "Me extraña que Pablo no conteste al móvil.",
+						"translation": "パブロが携帯に出ないなんて、おかしいな。",
+						"focus": "conteste",
+						"distractors": [
+							"contesta",
+							"contestar",
+							"contestará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "接続法：es importante que、es verdad que",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "es importante que か es verdad que か",
+				"summary": "評価を表す表現（es importante, mejor, normal, posible que）は接続法を、事実を述べる表現（es verdad, es evidente, está claro que）は直説法をとります。特定の人を示さないときは不定詞を使います。",
+				"pattern": [
+					"es importante, necesario, mejor, normal, lógico, raro, posible, probable + que + 接続法",
+					"es verdad, es cierto, es evidente, es obvio, está claro + que + 直説法",
+					"人を示さない：Es importante descansar. / 人を示す：Es importante que descanses."
+				],
+				"body": [
+					"es + 形容詞 + que で始まる文はたくさんあります。法を決めるのは形容詞です。形容詞が行為を評価・判断するもの（重要だ、必要だ、〜したほうがいい、普通だ、当然だ、変だ、ありうる、ありそうだ）なら、動詞は接続法になります：Es importante que durmáis bien antes del examen, Es mejor que cojáis un taxi, Es normal que estés nervioso, Es posible que llueva mañana. その行為が現実かどうかは関係ありません。行為についての自分の見方を述べているからです。",
+					"表現が何かを真実だと述べるもの（es verdad, es cierto, es evidente, es obvio, está claro）なら、文は事実を示すので、動詞は直説法のままです：Es verdad que el piso tiene poca luz, Está claro que no quiere venir, Es obvio que Carlos sabe la respuesta. 簡単な見分け方があります。表現を取り除いて事実だけを述べても（El piso tiene poca luz）主張が変わらなければ、直説法が正しい形です。",
+					"特定の人を示さない一般的な文では、que なしで不定詞を使います：Es importante descansar（休むことは大切だ）、Es mejor no decir nada. 人が出てきたとたんに que + 接続法が必要になります：Es importante que descanses.",
+					"日本語の「よく眠ることが大切だ」には法の区別がないので、直説法で es importante que dormís と言ってしまいがちですが、これは誤りです。正しくは es importante que durmáis です。否定された事実（no es verdad que...）は接続法をとります。これは次の課、疑いの表現で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Es importante que durmáis bien antes del examen.",
+						"translation": "試験の前は、君たちがよく眠ることが大切だ。",
+						"focus": "durmáis",
+						"distractors": [
+							"dormáis",
+							"dormís",
+							"duermáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "Es verdad que el piso tiene poca luz.",
+						"translation": "確かに、そのマンションはあまり日が入らない。",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tiena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "Es mejor que cojáis un taxi.",
+						"reading": "/es meˈxoɾ ke koˈxajs un ˈtaksi/",
+						"translation": "君たちはタクシーに乗ったほうがいい。",
+						"focus": "cojáis",
+						"distractors": [
+							"cogéis",
+							"cogáis",
+							"coger"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "Es normal que estés nervioso.",
+						"translation": "君が緊張するのは当然だよ。",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"eres",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Está claro que no quiere venir.",
+						"translation": "彼女が来たくないのは明らかだ。",
+						"focus": "quiere",
+						"distractors": [
+							"quiera",
+							"querer",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "Es importante descansar.",
+						"translation": "休むことは大切だ。",
+						"focus": "descansar",
+						"distractors": [
+							"descansa",
+							"descanse",
+							"descansando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Es posible que llueva mañana.",
+						"translation": "明日は雨が降るかもしれない。",
+						"focus": "llueva",
+						"distractors": [
+							"llueve",
+							"lloverá",
+							"llover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "Es obvio que Carlos sabe la respuesta.",
+						"translation": "カルロスが答えを知っているのは明白だ。",
+						"focus": "sabe",
+						"distractors": [
+							"sepa",
+							"saba",
+							"saber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "接続法：疑い・意見・quizás",
+			"lesson": {
+				"id": "b1-subjunctive-doubt",
+				"level": "b1",
+				"title": "疑いと意見：creo que か no creo que か",
+				"summary": "意見を表す動詞は、肯定なら直説法（creo que viene）、否定なら接続法（no creo que venga）をとります。dudar que は接続法、quizás と tal vez はどちらの法も可能で、a lo mejor は常に直説法です。",
+				"pattern": [
+					"creo, pienso, me parece, estoy seguro de + que + 直説法：Creo que viene.",
+					"no creo, no pienso, no me parece, dudo, no es verdad + que + 接続法：No creo que venga.",
+					"quizás / tal vez + どちらの法も / a lo mejor + 直説法：A lo mejor vamos."
+				],
+				"body": [
+					"creer、pensar、parecer、estar seguro de で意見を述べるとき、que の後の動詞は直説法になります。内容を真実として示しているからです：Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar. 意見を否定すると、もう真実として示していないので、動詞は接続法になります：No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños.",
+					"dudar（疑う）は常に接続法をとります：Dudo que sea verdad. 前の課の事実を表す表現を否定した形も同じです：No es verdad que..., No es cierto que los españoles cenen a las once. ¿Crees que vendrá? のような疑問文ではどちらの法も可能で、ふつうは直説法を使います。",
+					"「もしかすると」を表す語は、スペイン語に三つあります。quizás（quizá とも）と tal vez はどちらの法もとり、接続法なら疑いが強く、直説法なら実現の見込みが高く感じられます（Quizás tengas razón, Quizás tienes razón）。動詞の後に置くと、quizás と tal vez は直説法をとります：Tienes razón, tal vez. スペインでとてもよく使われる a lo mejor は常に直説法をとります：A lo mejor vamos al cine esta tarde. a lo mejor vayamos とは決して言いません。",
+					"日本語では「来ないと思う」のように否定を「思う」の前の部分に置くのがふつうなので、creo que no viene と言いたくなるかもしれません。これも正しい言い方ですが、no creo que を使うなら接続法が必要で、no creo que viene は誤りです。逆に、接続法を覚えたばかりの人は no creo que からの類推で creo que の後にも接続法を使いがちです（creo que venga）。肯定の意見には直説法を使います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-doubt-1",
+						"text": "Creo que Marta viene esta noche.",
+						"translation": "マルタは今夜来ると思う。",
+						"focus": "viene",
+						"distractors": [
+							"venga",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-2",
+						"text": "No creo que Marta venga esta noche.",
+						"translation": "マルタは今夜来ないと思う。",
+						"focus": "venga",
+						"distractors": [
+							"viene",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-3",
+						"text": "Dudo que sea verdad.",
+						"translation": "それが本当かどうか怪しいものだ。",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-4",
+						"text": "No es cierto que los españoles cenen a las once.",
+						"translation": "スペイン人が11時に夕食をとるというのは本当ではない。",
+						"focus": "cenen",
+						"distractors": [
+							"cenien",
+							"cenar",
+							"cenando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-5",
+						"text": "A lo mejor vamos al cine esta tarde.",
+						"translation": "今日の午後、映画に行くかもしれない。",
+						"focus": "vamos",
+						"distractors": [
+							"vayamos",
+							"vayáis",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-6",
+						"text": "Tal vez tengas razón.",
+						"translation": "もしかしたら君の言うとおりかもしれない。",
+						"focus": "tengas",
+						"distractors": [
+							"tener",
+							"tengues",
+							"teniendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-7",
+						"text": "Estoy seguro de que vais a aprobar.",
+						"translation": "君たちはきっと合格するよ。",
+						"focus": "vais",
+						"distractors": [
+							"vayáis",
+							"vayas",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-8",
+						"text": "No me parece que esta película sea para niños.",
+						"translation": "この映画は子ども向けではないと思う。",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "接続法：未来を表す cuando",
+			"lesson": {
+				"id": "b1-subjunctive-time",
+				"level": "b1",
+				"title": "Cuando tenga tiempo：未来のことを表す時の節",
+				"summary": "cuando などの時を表す語の後では、未来の出来事は接続法（cuando tenga tiempo, te llamaré）、習慣や過去の出来事は直説法（cuando tengo tiempo, leo）になります。cuando の後に未来形は使いません。antes de que は常に接続法をとります。",
+				"pattern": [
+					"未来：Cuando tenga tiempo, te llamaré. / Cuando llegues, avísame.",
+					"習慣：Cuando tengo tiempo, leo. / 過去：Cuando llegué, no conocía a nadie.",
+					"hasta que, en cuanto, mientras, después de que：同じ規則 / antes de que + 常に接続法"
+				],
+				"body": [
+					"cuando がまだ起きていないことを導くとき、動詞は接続法現在になり、主節は未来形、命令形、または未来の意味の現在形になります：Cuando tenga tiempo, te llamaré（時間ができたら電話するね）、Cuando llegues a casa, avísame. cuando の後に未来形は使いません。cuando tendré tiempo は誤りです。疑問詞の cuándo は別の語で、ふつうに未来形をとります：¿Cuándo vendrás?",
+					"cuando が習慣や過去のことを述べるときは、出来事はすでにわかっていることなので、動詞は直説法になります：Normalmente, cuando tengo tiempo, leo en el parque（習慣、現在）、Cuando llegué a Madrid, no conocía a nadie（過去）。その出来事はまだ未来のことか。それなら接続法。習慣か過去のことか。それなら直説法、と考えましょう。",
+					"hasta que（〜まで）、en cuanto（〜するとすぐに）、mientras（〜する間、〜するかぎり）も同じ規則に従います。después de que（〜した後で）は未来のことなら接続法をとり（después de que cenemos）、過去のことでも接続法とともによく使われます。これは後で見ます。Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso. antes de que（〜する前に）は例外で、antes de que の後に述べる出来事はその時点ではまだ起きておらず、事実ではないので、常に接続法をとります：Recoged la cocina antes de que lleguen los invitados.",
+					"日本語の「時間があるとき」「時間ができたら」は、未来のことでも形が変わりません。そのため日本語話者はつい直説法現在で cuando tengo tiempo, te llamaré と言ってしまいます。未来形を使う cuando tendré tiempo も同じく誤りです。未来の出来事には cuando tenga tiempo と言いましょう。過去の文脈での接続法過去（dijo que me llamaría cuando llegara）は後の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-time-1",
+						"text": "Cuando tenga tiempo, te llamaré.",
+						"translation": "時間ができたら電話するね。",
+						"focus": "tenga",
+						"distractors": [
+							"tendré",
+							"tengo",
+							"tener"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-2",
+						"text": "Normalmente, cuando tengo tiempo, leo en el parque.",
+						"translation": "ふだん、時間があるときは公園で本を読む。",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendré",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-3",
+						"text": "Cuando llegues a casa, avísame.",
+						"translation": "家に着いたら知らせてね。",
+						"focus": "llegues",
+						"distractors": [
+							"llegarás",
+							"llegaste",
+							"llegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-4",
+						"text": "Cuando llegué a Madrid, no conocía a nadie.",
+						"translation": "マドリードに着いたとき、知り合いは一人もいなかった。",
+						"focus": "llegué",
+						"distractors": [
+							"llegue",
+							"llegaré",
+							"llego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-5",
+						"text": "Espera aquí hasta que vuelva tu padre.",
+						"translation": "お父さんが戻ってくるまで、ここで待っていなさい。",
+						"focus": "vuelva",
+						"distractors": [
+							"vuelve",
+							"volverá",
+							"volver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-6",
+						"text": "Te mandaré un mensaje en cuanto sepa algo.",
+						"translation": "何かわかったらすぐにメッセージを送るよ。",
+						"focus": "sepa",
+						"distractors": [
+							"sé",
+							"sabré",
+							"saba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-7",
+						"text": "Recoged la cocina antes de que lleguen los invitados.",
+						"translation": "君たち、お客さんが来る前に台所を片づけておいて。",
+						"focus": "lleguen",
+						"distractors": [
+							"llegan",
+							"lleguan",
+							"llegarán"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-8",
+						"text": "Mientras estéis en Madrid, podéis quedaros en mi piso.",
+						"translation": "君たちがマドリードにいる間は、私のマンションに泊まっていいよ。",
+						"focus": "estéis",
+						"distractors": [
+							"estaréis",
+							"sois",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
