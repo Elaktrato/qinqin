@@ -1,0 +1,2152 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Para que and purpose",
+			"lesson": {
+				"id": "b1-subjunctive-purpose",
+				"level": "b1",
+				"title": "Tujuan: para aprobar, para que lo entiendas",
+				"summary": "Para + infinitif digunakan jika orang yang sama bertindak dalam kedua-dua bahagian (estudio para aprobar); para que + subjunktif jika orangnya berlainan (te lo explico para que lo entiendas). Begitu juga dengan a que selepas kata kerja gerakan, serta sin dan sin que.",
+				"pattern": [
+					"subjek sama: para + infinitif: Estudio para aprobar.",
+					"subjek berlainan: para que + subjunktif: Te lo explico para que lo entiendas.",
+					"Vengo a que me ayudes. · sin decir nada / sin que nadie lo sepa · ¿Para qué...?"
+				],
+				"body": [
+					"Untuk menyatakan tujuan sesuatu perbuatan, gunakan para. Apabila orang yang bertindak sama dengan orang dalam bahagian tujuan, para diikuti infinitif: Estudio para aprobar (saya belajar untuk lulus: saya yang belajar, dan saya yang lulus). Ahorro para comprarme un coche. Apabila tujuan itu berkaitan dengan orang lain, gunakan para que, dan kata kerja selepasnya sentiasa dalam subjunktif: Te lo explico para que lo entiendas (saya menerangkannya supaya awak faham). Os lo digo para que no os preocupéis. Para que tidak pernah diikuti indikatif, kerana tujuan belum lagi menjadi fakta: ia sesuatu yang kita mahu berlaku. Bandingkan Hablo despacio para no equivocarme (saya tidak mahu tersilap) dengan Hablo despacio para que me entiendan (saya mahu mereka faham).",
+					"Selepas kata kerja gerakan seperti venir, ir, salir, bajar dan subir, bahasa Sepanyol sering menggunakan a dan bukannya para: Vengo a recoger las llaves (subjek sama, infinitif), Vengo a que me ayudes con la mudanza (subjek berlainan, a que + subjunktif), Bajo a comprar el pan. Untuk bertanya tentang tujuan, gunakan ¿para qué? (untuk apa): ¿Para qué quieres el coche? — Para ir a Toledo. Sebaliknya, ¿por qué? (mengapa) menanyakan sebab: ¿Por qué no vienes? — Porque estoy cansado. Sin berfungsi seperti para: sin + infinitif dengan subjek yang sama (Se fue sin decir nada, dia pergi tanpa berkata apa-apa) dan sin que + subjunktif dengan subjek yang berlainan (Siempre sale sin que nadie lo oiga, dia selalu keluar tanpa didengari sesiapa).",
+					"Dalam bahasa Melayu, kata kerja selepas “supaya” tidak berubah bentuk, maka mudah tersilap mengatakan para tú entiendes atau para que entiendes; kata kerja itu mesti dalam subjunktif: para que entiendas. Selain itu, “supaya” boleh digunakan walaupun subjeknya sama (saya belajar supaya lulus), tetapi para que tidak digunakan begitu: estudio para que yo apruebe salah, yang betul ialah estudio para aprobar. Tujuan pada masa lampau memerlukan bentuk lain, iaitu subjunktif imperfecto (Te lo expliqué para que lo entendieras); bentuk ini diajarkan dalam pelajaran kemudian."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-purpose-1",
+						"text": "Estudio todos los días para aprobar el examen.",
+						"translation": "Saya belajar setiap hari untuk lulus peperiksaan itu.",
+						"focus": "para aprobar",
+						"distractors": [
+							"para que yo apruebe",
+							"para apruebo",
+							"por aprobar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-2",
+						"text": "Te lo explico otra vez para que lo entiendas.",
+						"translation": "Saya terangkan sekali lagi supaya awak faham.",
+						"focus": "entiendas",
+						"distractors": [
+							"entiendes",
+							"entender",
+							"entenderás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-3",
+						"text": "Os lo digo para que no os preocupéis.",
+						"translation": "Saya beritahu kamu semua supaya kamu tidak risau.",
+						"focus": "preocupéis",
+						"distractors": [
+							"preocupáis",
+							"preocuparéis",
+							"preocupar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-4",
+						"text": "Vengo a que me ayudes con la mudanza.",
+						"translation": "Saya datang supaya awak dapat menolong saya berpindah rumah.",
+						"focus": "a que me ayudes",
+						"distractors": [
+							"a me ayudar",
+							"para me ayudas",
+							"a que me ayudas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-5",
+						"text": "—¿Para qué quieres el coche? —Para ir a Toledo.",
+						"translation": "“Untuk apa awak perlukan kereta itu?” “Untuk pergi ke Toledo.”",
+						"focus": "Para qué",
+						"distractors": [
+							"Para que",
+							"Qué para",
+							"Para cuál"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-6",
+						"text": "Se fue de la fiesta sin decir nada.",
+						"translation": "Dia meninggalkan majlis itu tanpa berkata apa-apa.",
+						"focus": "sin decir",
+						"distractors": [
+							"sin que diga",
+							"sin dice",
+							"sin diciendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-7",
+						"text": "Mi hermano siempre sale de casa sin que nadie lo oiga.",
+						"translation": "Abang saya selalu keluar dari rumah tanpa didengari sesiapa.",
+						"focus": "oiga",
+						"distractors": [
+							"oye",
+							"oír",
+							"oirá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Relative clauses with the subjunctive",
+			"lesson": {
+				"id": "b1-relative-subjunctive",
+				"level": "b1",
+				"title": "Klausa relatif dengan subjunktif: busco un piso que tenga terraza",
+				"summary": "Selepas kata nama, indikatif menerangkan sesuatu yang diketahui dan nyata (vivo en un piso que tiene terraza); subjunktif menerangkan sesuatu yang dicari, tidak dikenali atau dianggap tidak wujud (busco un piso que tenga terraza, no conozco a nadie que hable ruso).",
+				"pattern": [
+					"diketahui: indikatif: Vivo en un piso que tiene terraza.",
+					"tidak dikenali atau tidak wujud: subjunktif: Busco un piso que tenga terraza. No hay nadie que lo sepa.",
+					"pilihan terbuka: lo que + subjunktif: Haz lo que quieras."
+				],
+				"body": [
+					"Klausa relatif dengan que menerangkan kata nama, seperti klausa dengan “yang”. Kata kerjanya dalam indikatif apabila kita bercakap tentang sesuatu yang nyata dan diketahui: Vivo en un piso que tiene terraza (pangsapuri itu wujud; saya tinggal di situ). Trabajo en una empresa que está en Chamartín. Kata kerjanya dalam subjunktif apabila perkara itu belum dikenal pasti: sesuatu yang dicari, dimahukan atau diperlukan tetapi belum ditemukan, jadi kita tidak tahu sama ada ia wujud: Busco un piso que tenga terraza y que no sea muy caro. Necesitamos a alguien que hable inglés. Quiero un trabajo que me guste. Iklan rumah dan iklan jawatan di Sepanyol penuh dengan bentuk ini: Se busca camarero que tenga experiencia. Se alquila habitación a chica que no fume. Ayat yang sama boleh menggunakan kedua-duanya: Busco un piso que tiene terraza (lebih kerap busco el piso que tiene terraza) bermaksud anda sudah pernah melihat pangsapuri yang tertentu itu dan sedang mencarinya semula.",
+					"Subjunktif juga digunakan untuk sesuatu yang tidak wujud, selepas nadie, nada, ninguno dan no hay: No conozco a nadie que hable ruso. No hay nada que me guste en esta tienda. En mi barrio no hay ningún bar que abra los lunes. Begitu juga dalam soalan yang menanyakan sama ada sesuatu itu wujud: ¿Hay alguien que sepa arreglar la lavadora? ¿Conocéis algún restaurante que esté abierto ahora? Bandingkan dengan penyataan tentang sesuatu yang memang wujud: En mi clase hay un chico que habla ruso. Dengan lo que, subjunktif membiarkan pilihan terbuka, dan ini sangat lazim di Sepanyol: Haz lo que quieras (buatlah apa sahaja yang awak suka), Pide lo que te apetezca. Dengan indikatif, lo que merujuk perkara yang diketahui: Siempre hago lo que dice mi madre.",
+					"Dalam bahasa Melayu, “pangsapuri yang ada teres” tidak menunjukkan sama ada pangsapuri itu sudah ditemukan atau belum, maka penutur bahasa Melayu mudah menggunakan indikatif di mana-mana; dalam bahasa Sepanyol, pangsapuri yang belum ditemukan memerlukan tenga. Perhatikan juga a di hadapan orang: bagi orang tertentu yang anda tahu wujud, gunakan a dan indikatif: Busco a una chica que vive aquí (gadis yang tertentu; saya tahu dia tinggal di sini). Bagi orang yang belum dikenal pasti, biasanya tiada a dan kata kerjanya dalam subjunktif: Busco una chica que hable inglés para cuidar a los niños. Namun, apabila alguien atau nadie menjadi objek, a biasanya digunakan, kecuali selepas hay: Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-subjunctive-1",
+						"text": "Busco un piso que tenga terraza, pero no encuentro ninguno.",
+						"translation": "Saya sedang mencari pangsapuri yang ada teres, tetapi belum jumpa satu pun.",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tener",
+							"tengo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-2",
+						"text": "No conozco a nadie que hable ruso.",
+						"translation": "Saya tidak kenal sesiapa yang boleh bercakap bahasa Rusia.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-3",
+						"text": "Vivimos en un piso que tiene una terraza enorme.",
+						"translation": "Kami tinggal di pangsapuri yang mempunyai teres yang sangat luas.",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tienen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-4",
+						"text": "¿Hay alguien aquí que sepa arreglar la lavadora?",
+						"translation": "Ada sesiapa di sini yang pandai membaiki mesin basuh?",
+						"focus": "sepa",
+						"distractors": [
+							"saber",
+							"sepas",
+							"sé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-5",
+						"text": "Se busca dependiente que hable inglés y alemán.",
+						"translation": "Dikehendaki: pembantu kedai yang boleh bertutur dalam bahasa Inggeris dan Jerman.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-6",
+						"text": "Haz lo que quieras, a mí me da igual.",
+						"translation": "Buatlah apa sahaja yang awak suka, saya tidak kisah.",
+						"focus": "quieras",
+						"distractors": [
+							"querer",
+							"querrás",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-7",
+						"text": "Busco a una chica que vive en este edificio; se llama Lucía.",
+						"translation": "Saya mencari seorang gadis yang tinggal di bangunan ini; namanya Lucía.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivir",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-8",
+						"text": "No hay nada que me guste en esta tienda.",
+						"translation": "Tiada apa-apa yang saya suka di kedai ini.",
+						"focus": "guste",
+						"distractors": [
+							"gusta",
+							"gustar",
+							"gusten"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Perfect subjunctive: haya hecho",
+			"lesson": {
+				"id": "b1-perfect-subjunctive",
+				"level": "b1",
+				"title": "Subjunktif perfecto: me alegra que hayas venido",
+				"summary": "Haya, hayas, haya, hayamos, hayáis, hayan + partisipel ialah subjunktif bagi perfecto: Me alegra que hayas venido. No creo que haya llegado todavía. Dengan cuando, bentuk ini menandakan perbuatan akan datang yang akan selesai: Cuando hayas terminado, llámame.",
+				"pattern": [
+					"haya, hayas, haya, hayamos, hayáis, hayan + partisipel",
+					"Has venido. → Me alegra que hayas venido. Ha llegado. → No creo que haya llegado.",
+					"selesai sebelum suatu saat pada masa depan: Cuando hayas terminado, llámame."
+				],
+				"body": [
+					"Subjunktif perfecto terdiri daripada subjunktif kala kini haber diikuti partisipel: haya, hayas, haya, hayamos, hayáis, hayan + hablado, comido, vivido. Partisipelnya sama seperti dalam perfecto, termasuk yang tidak teratur: haya hecho, hayas dicho, hayamos visto, hayáis puesto, hayan vuelto. Seperti dalam perfecto, tiada apa-apa yang diletakkan antara haber dengan partisipel, dan kata ganti nama objek terletak di hadapan haya: No creo que lo haya visto. Me extraña que no te lo hayan dicho.",
+					"Gunakan bentuk ini apabila ungkapan pencetus daripada pelajaran terdahulu memerlukan subjunktif (perasaan, keraguan, harapan, ungkapan tak peribadi) dan peristiwanya termasuk dalam masa yang dinyatakan oleh perfecto: hari ini, minggu ini, baru-baru ini, pernah, dengan ya atau todavía no. Ha llegado bien → Espero que haya llegado bien. Habéis venido → Me alegra que hayáis venido. No ha llamado todavía → Es raro que no haya llamado todavía. Ojalá haya aprobado (saya harap dia sudah lulus; peperiksaan sudah selesai, keputusannya belum diketahui). Subjunktif kala kini menyatakan sesuatu sekarang atau kemudian; subjunktif perfecto menyatakan sesuatu yang sudah berlaku: Me alegra que vengas (awak akan datang) berbanding Me alegra que hayas venido (awak sudah datang, awak ada di sini).",
+					"Dengan cuando, hasta que, en cuanto dan después de que, subjunktif perfecto menandakan perbuatan akan datang yang akan selesai sebelum perbuatan lain: Cuando hayas terminado, llámame (apabila awak sudah selesai). No me voy hasta que hayáis recogido la cocina. Subjunktif kala kini sering boleh digunakan juga (Cuando termines, llámame); bentuk perfecto menegaskan bahawa perbuatan itu sudah lengkap. Dalam bahasa Melayu, kata “sudah” memadai dan kata kerja tidak berubah. Oleh itu, berhati-hatilah dengan dua kesilapan: menggunakan subjunktif kala kini untuk maksud “sudah datang” (me alegra que vengas), atau menggunakan indikatif selepas ungkapan pencetus (me alegra que has venido ✗). Subjunktif pluscuamperfecto (hubiera hecho) diajarkan pada tahap yang lebih tinggi."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-subjunctive-1",
+						"text": "Me alegra mucho que hayas venido a la fiesta.",
+						"translation": "Saya sangat gembira awak sudah datang ke majlis ini.",
+						"focus": "hayas venido",
+						"distractors": [
+							"has venido",
+							"hayas venir",
+							"habías venido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-2",
+						"text": "No creo que Marta haya llegado todavía.",
+						"translation": "Saya rasa Marta belum sampai lagi. (secara harfiah: saya tidak percaya Marta sudah sampai)",
+						"focus": "haya llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegada",
+							"hay llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-3",
+						"text": "Cuando hayas terminado los deberes, llámame.",
+						"translation": "Apabila awak sudah siap kerja rumah, telefonlah saya.",
+						"focus": "hayas terminado",
+						"distractors": [
+							"has terminado",
+							"habrás terminado",
+							"hayas terminada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-4",
+						"text": "Es raro que Pablo no nos haya llamado esta mañana.",
+						"translation": "Peliklah Pablo tidak menelefon kita pagi ini.",
+						"focus": "haya llamado",
+						"distractors": [
+							"ha llamado",
+							"haya llamando",
+							"hay llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-5",
+						"text": "Espero que lo hayáis pasado bien en Granada.",
+						"translation": "Saya harap kamu semua telah berseronok di Granada.",
+						"focus": "hayáis",
+						"distractors": [
+							"habéis",
+							"habíais",
+							"haber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-6",
+						"text": "Ojalá Lucía haya aprobado el examen de conducir.",
+						"translation": "Harap-harap Lucía sudah lulus ujian memandu.",
+						"focus": "haya aprobado",
+						"distractors": [
+							"ha aprobado",
+							"hay aprobado",
+							"haber aprobado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-7",
+						"text": "Me alegra que vengas a cenar mañana.",
+						"translation": "Saya gembira awak akan datang makan malam esok.",
+						"focus": "vengas",
+						"distractors": [
+							"hayas venido",
+							"vienes",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-8",
+						"text": "No me voy hasta que hayáis recogido la cocina.",
+						"translation": "Saya tidak akan pergi selagi kamu semua belum selesai mengemas dapur.",
+						"focus": "hayáis recogido",
+						"distractors": [
+							"habéis recogido",
+							"hayáis recogida",
+							"habréis recogido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Imperfect subjunctive: forms",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-forms",
+				"level": "b1",
+				"title": "Subjunktif imperfecto: hablara, comiera, tuviera, fuera",
+				"summary": "Ambil bentuk ellos bagi indefinido, buang -ron dan tambah -ra, -ras, -ra, -ramos, -rais, -ran: hablaron → hablara, tuvieron → tuviera, fueron → fuera. Bentuk nosotros mempunyai tanda aksen: habláramos. Bentuk -se (hablase, tuviese) sama maksudnya.",
+				"pattern": [
+					"bentuk ellos bagi indefinido − ron + -ra, -ras, -ra, -ramos, -rais, -ran",
+					"hablaron → hablara, habláramos, hablarais · tuvieron → tuviera · fueron → fuera",
+					"untuk dikenali sahaja: hablase, hablases, hablase, hablásemos, hablaseis, hablasen"
+				],
+				"body": [
+					"Subjunktif imperfecto dibina daripada satu bentuk yang sudah anda ketahui, iaitu bentuk ellos bagi indefinido. Buang -ron dan tambah -ra, -ras, -ra, -ramos, -rais, -ran. Hablaron → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Comieron → comiera, comieras, comiera, comiéramos, comierais, comieran. Vivieron → viviera. Bentuk yo dan bentuk él adalah sama, seperti dalam subjunktif kala kini, jadi subjek atau konteks menunjukkan siapa yang dimaksudkan. Bentuk nosotros mempunyai tanda aksen pada vokal sebelum -ramos: habláramos, comiéramos, tuviéramos, fuéramos. Bentuk vosotros tidak mempunyainya: hablarais, comierais, fuerais.",
+					"Peraturan ini sah untuk semua kata kerja, jadi bentuk tidak teratur diperoleh dengan mudah jika anda tahu indefinido: tuvieron → tuviera, estuvieron → estuviera, hicieron → hiciera, dijeron → dijera, trajeron → trajera, pudieron → pudiera, quisieron → quisiera, supieron → supiera, vinieron → viniera, dieron → diera, dan fueron → fuera untuk ser dan juga ir. Kata kerja -ir mengekalkan perubahan vokal dalam indefinido: pidieron → pidiera, sirvieron → sirviera, durmieron → durmiera, sintieron → sintiera. Begitu juga y dalam leer dan oír: leyeron → leyera, oyeron → oyera, construyeron → construyera.",
+					"Ada satu lagi set akhiran, iaitu -se, -ses, -se, -semos, -seis, -sen: hablase, comiese, tuviese, fuese, dengan tanda aksen yang sama pada nosotros (hablásemos). Maksudnya sama sahaja dan ia lazim di Sepanyol, dalam tulisan dan dalam pertuturan ramai orang, maka belajarlah mengenalinya; untuk kegunaan sendiri, pakailah bentuk -ra. Kesilapan yang biasa ialah membina bentuk ini daripada infinitif (tenera, hacera, decira) atau daripada bentuk yo bagi indefinido; mulakan sentiasa dengan bentuk ellos: tuvieron → tuviera, hicieron → hiciera, dijeron → dijera. Jangan pula gunakan bentuk ini untuk sekadar melaporkan kata-kata orang (dijo que estuviera cansado ✗ untuk “dia berkata dia letih”); bahasa Sepanyol melaporkannya dengan indikatif: dijo que estaba cansado. Kegunaannya menyusul dalam pelajaran-pelajaran berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-forms-1",
+						"text": "Mis padres querían que estudiara Medicina.",
+						"translation": "Ibu bapa saya mahu saya belajar perubatan. (pada masa lampau)",
+						"focus": "estudiara",
+						"distractors": [
+							"estudiera",
+							"estudiaría",
+							"estudiaba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-2",
+						"text": "Ojalá tuviéramos más vacaciones.",
+						"translation": "Alangkah baiknya kalau kita ada lebih banyak cuti.",
+						"focus": "tuviéramos",
+						"distractors": [
+							"teneramos",
+							"tuvéramos",
+							"tuvimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-3",
+						"text": "Me pidió que le trajera un café.",
+						"translation": "Dia meminta saya membawakan secawan kopi untuknya. (pada masa lampau)",
+						"focus": "trajera",
+						"distractors": [
+							"trayera",
+							"traera",
+							"traje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-4",
+						"text": "Nos sorprendió que fuerais los primeros en llegar.",
+						"translation": "Kami terkejut kerana kamu semua yang paling awal tiba.",
+						"focus": "fuerais",
+						"distractors": [
+							"fuérais",
+							"serais",
+							"fuisteis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-5",
+						"text": "El profesor nos pidió que leyéramos el capítulo entero.",
+						"translation": "Guru telah menyuruh kami membaca seluruh bab itu.",
+						"focus": "leyéramos",
+						"distractors": [
+							"leéramos",
+							"leíamos",
+							"leeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-6",
+						"text": "Quería que me lo dijeras tú.",
+						"translation": "Saya sebenarnya mahu awak sendiri yang memberitahu saya hal itu. (pada masa lampau)",
+						"focus": "dijeras",
+						"distractors": [
+							"decieras",
+							"dijieras",
+							"dirías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-7",
+						"text": "Le pedí al camarero que nos sirviera otra ronda.",
+						"translation": "Saya telah meminta pelayan menghidangkan satu pusingan minuman lagi untuk kami.",
+						"focus": "sirviera",
+						"distractors": [
+							"serviera",
+							"sirvía",
+							"servía"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-8",
+						"text": "Ayer mis compañeros hablaron con el jefe.",
+						"translation": "Semalam rakan-rakan sekerja saya bercakap dengan bos.",
+						"focus": "hablaron",
+						"distractors": [
+							"hablara",
+							"hablaran",
+							"hablaría"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Imperfect subjunctive in past contexts",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-uses",
+				"level": "b1",
+				"title": "Subjunktif imperfecto pada masa lampau: quería que vinieras",
+				"summary": "Apabila kata kerja utama dalam kala lampau atau kondisional, subjunktif selepas que menjadi subjunktif imperfecto: Quiero que vengas → Quería que vinieras. Ada juga quisiera yang sopan, dan ojalá + subjunktif imperfecto untuk harapan yang tipis kemungkinannya.",
+				"pattern": [
+					"kata kerja utama lampau atau kondisional + que + subjunktif imperfecto",
+					"Quiero que vengas. → Quería que vinieras. Me pide que lo llame. → Me pidió que lo llamara.",
+					"Quisiera una habitación doble. · Ojalá tuviera más tiempo."
+				],
+				"body": [
+					"Semua ungkapan pencetus daripada pelajaran terdahulu berfungsi juga pada masa lampau: kehendak, pengaruh, perasaan, ungkapan tak peribadi, keraguan dan tujuan. Yang berubah hanyalah kalanya. Selepas kata kerja utama dalam kala kini, kala depan, perfecto atau bentuk perintah, gunakan subjunktif kala kini: Quiero que vengas. Selepas indefinido, imperfecto, pluscuamperfecto atau kondisional, gunakan subjunktif imperfecto: Quería que vinieras a la fiesta. Mi jefe me pidió que lo llamara. Me molestó que no me avisaran. Era importante que llegáramos pronto. No creía que fuera verdad. Lo hice para que lo vieras. Me gustaría que vinierais a mi boda. Infinitif dengan subjek yang sama tidak berubah: Quería venir.",
+					"Quisiera ialah cara yang sangat sopan untuk meminta sesuatu, di kedai, di hotel dan dalam situasi rasmi: Quisiera una habitación doble para dos noches. Quisiera hablar con la directora. Quería dan me gustaría juga sopan dan lebih lazim dalam pertuturan harian. Ojalá + subjunktif imperfecto menyatakan harapan yang tipis atau mustahil: Ojalá tuviera más tiempo (tetapi saya tidak ada masa). Ojalá viviera cerca de la playa. Ojalá + subjunktif kala kini pula untuk harapan yang mungkin menjadi kenyataan: Ojalá haga sol mañana.",
+					"Dalam bahasa Melayu, kata kerja kedua tidak berubah: “saya mahu awak datang” boleh merujuk masa kini atau masa lampau. Oleh sebab itu, mudah tersilap mengekalkan subjunktif kala kini selepas kata kerja lampau. Di Sepanyol, kata kerja utama lampau memerlukan imperfecto: me pidió que lo llamara. Kala kini (me pidió que lo llame) hanya boleh digunakan apabila perbuatan itu masih belum berlaku (ayer me pidió que lo llame mañana); imperfecto sentiasa selamat. Jangan juga gunakan indikatif (me pidió que lo llamaba ✗, quería que venías ✗). Selepas perfecto, yang digunakan di Sepanyol untuk hari ini, kala kini lebih biasa tetapi imperfecto juga kedengaran: Esta mañana me ha pedido que lo llame (atau que lo llamara). Ungkapan pencetus dalam kala kini juga boleh merujuk kembali kepada peristiwa yang sudah selesai: Me alegra que vinieras ayer. Syarat dengan si diajarkan dalam pelajaran berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-uses-1",
+						"text": "Quería que vinieras a la cena de anoche.",
+						"translation": "Saya mahu awak datang ke makan malam semalam.",
+						"focus": "vinieras",
+						"distractors": [
+							"vengas",
+							"venías",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-2",
+						"text": "Ayer mi jefe me pidió que lo llamara antes de las cinco, pero se me olvidó.",
+						"translation": "Semalam bos meminta saya menelefonnya sebelum pukul lima, tetapi saya terlupa.",
+						"focus": "llamara",
+						"distractors": [
+							"llame",
+							"llamaba",
+							"llamaría"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-3",
+						"text": "Me molestó mucho que no me avisarais.",
+						"translation": "Saya sangat geram kerana kamu semua tidak memberitahu saya. (pada masa lampau)",
+						"focus": "avisarais",
+						"distractors": [
+							"avisáis",
+							"avisasteis",
+							"aviséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-4",
+						"text": "Era importante que llegáramos pronto al aeropuerto.",
+						"translation": "Waktu itu, penting untuk kami tiba awal di lapangan terbang.",
+						"focus": "llegáramos",
+						"distractors": [
+							"llegamos",
+							"lleguemos",
+							"llegábamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-5",
+						"text": "Al principio no creía que fuera verdad.",
+						"translation": "Pada mulanya saya tidak percaya bahawa hal itu benar.",
+						"focus": "fuera",
+						"distractors": [
+							"será",
+							"sea",
+							"fue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-6",
+						"text": "Buenos días, quisiera una habitación doble para dos noches.",
+						"translation": "Selamat pagi, saya ingin menempah sebuah bilik kelamin untuk dua malam.",
+						"focus": "quisiera",
+						"distractors": [
+							"quiera",
+							"quiso",
+							"quisieras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-7",
+						"text": "Ojalá tuviera más tiempo para leer.",
+						"translation": "Alangkah baiknya kalau saya ada lebih banyak masa untuk membaca.",
+						"focus": "tuviera",
+						"distractors": [
+							"tenía",
+							"tendría",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-8",
+						"text": "Mi jefe me pide que lo llame antes de las cinco.",
+						"translation": "Bos saya meminta saya menelefonnya sebelum pukul lima. (sekarang)",
+						"focus": "llame",
+						"distractors": [
+							"llamara",
+							"llamo",
+							"llamar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Si-clauses: real and hypothetical",
+			"lesson": {
+				"id": "b1-si-clauses",
+				"level": "b1",
+				"title": "Ayat syarat dengan si: si llueve, si tuviera dinero",
+				"summary": "Syarat nyata: si + kala kini, kemudian kala kini, kala depan atau bentuk perintah (si llueve, nos quedamos en casa). Syarat andaian: si + subjunktif imperfecto, kemudian kondisional (si tuviera dinero, me compraría un piso). Selepas si, jangan guna kondisional, kala depan atau subjunktif kala kini.",
+				"pattern": [
+					"nyata: si + kala kini → kala kini, kala depan atau perintah: Si vienes, avísame.",
+					"andaian: si + subjunktif imperfecto → kondisional: Si tuviera dinero, viajaría.",
+					"como si + subjunktif imperfecto: Habla como si fuera el jefe."
+				],
+				"body": [
+					"Syarat nyata ialah syarat yang memang mungkin berlaku. Kata kerja selepas si dalam kala kini, dan bahagian yang satu lagi dalam kala kini, kala depan atau bentuk perintah: Si llueve, nos quedamos en casa. Si tengo tiempo, te llamo (atau te llamaré). Si vienes a Madrid, avísame. Si queréis, os llevo en coche. Klausa dengan si juga boleh diletakkan di belakang: Avísame si vienes.",
+					"Syarat andaian ialah syarat yang tipis kemungkinannya atau mustahil sekarang atau pada masa depan. Kata kerja selepas si dalam subjunktif imperfecto, dan bahagian yang satu lagi dalam kondisional: Si tuviera dinero, me compraría un piso en Madrid (saya tidak ada wang itu). Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría (yo que tú juga sangat lazim di Sepanyol). Bandingkan Si tengo tiempo, voy (ada kemungkinan) dengan Si tuviera tiempo, iría (saya tidak ada masa). Bentuknya kelihatan seperti kala lampau, tetapi maksudnya tentang sekarang. Como si (seolah-olah) diikuti subjunktif imperfecto apabila kita bercakap tentang masa kini: Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
+					"Tiga bentuk tidak pernah digunakan selepas si dalam ayat syarat: kondisional (si tendría ✗), subjunktif kala kini (si tenga ✗) dan kala depan (si vendrás ✗). Dalam bahasa Melayu, “jika” dan “kalau” tidak mengubah kata kerja, dan perbezaan antara syarat nyata dengan andaian sering difahami daripada konteks atau daripada kata seperti “kalaulah”; dalam bahasa Sepanyol, bentuk kata kerja yang menunjukkannya. Katakan si tuviera dan si vienes. Anda akan mendengar si tendría dalam pertuturan di sebahagian utara Sepanyol, tetapi bentuk itu bukan bahasa baku. Dalam pertuturan harian di Sepanyol, anda juga akan mendengar imperfecto dalam bahagian kedua (Si tuviera dinero, me compraba un piso); kenalilah bentuk ini, tetapi gunakan kondisional untuk diri sendiri. Si yang bermaksud “sama ada”, selepas kata kerja seperti saber atau preguntar, ialah kata yang lain dan boleh diikuti kala depan: No sé si vendrá. Andaian tentang masa lampau (si hubiera sabido...) diajarkan pada tahap berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-si-clauses-1",
+						"text": "Si llueve mañana, nos quedamos en casa.",
+						"translation": "Jika hujan esok, kami tinggal di rumah sahaja.",
+						"focus": "llueve",
+						"distractors": [
+							"llueva",
+							"lloverá",
+							"llovería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-2",
+						"text": "Si vienes a Madrid, avísame.",
+						"translation": "Kalau awak datang ke Madrid, beritahulah saya.",
+						"focus": "vienes",
+						"distractors": [
+							"vengas",
+							"vendrás",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-3",
+						"text": "Si tuviera dinero, me compraría un piso en Madrid.",
+						"translation": "Kalaulah saya ada wang, saya akan membeli sebuah pangsapuri di Madrid. (andaian: saya tidak ada wang)",
+						"focus": "tuviera",
+						"distractors": [
+							"tendría",
+							"tenga",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-4",
+						"text": "Si yo fuera tú, no aceptaría ese trabajo.",
+						"translation": "Kalau saya di tempat awak, saya tidak akan menerima kerja itu.",
+						"focus": "fuera",
+						"distractors": [
+							"sería",
+							"sea",
+							"era"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-5",
+						"text": "Si vivierais más cerca, os veríamos más a menudo.",
+						"translation": "Kalaulah kamu semua tinggal lebih dekat, tentu kita lebih kerap berjumpa. (andaian: kamu tinggal jauh)",
+						"focus": "veríamos",
+						"distractors": [
+							"vimos",
+							"veamos",
+							"veremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-6",
+						"text": "Habla como si fuera el dueño del bar.",
+						"translation": "Dia bercakap seolah-olah dialah pemilik bar itu.",
+						"focus": "fuera",
+						"distractors": [
+							"es",
+							"sea",
+							"sería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-7",
+						"text": "Si tengo tiempo esta tarde, te llamo.",
+						"translation": "Kalau saya ada masa petang ini, saya telefon awak. (memang mungkin)",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendría",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-8",
+						"text": "Si me tocara la lotería, dejaría de trabajar.",
+						"translation": "Kalaulah saya menang loteri, saya akan berhenti kerja. (andaian yang tipis kemungkinannya)",
+						"focus": "dejaría",
+						"distractors": [
+							"dejé",
+							"deje",
+							"dejaré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Reported speech: dice que, pregunta si",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "Cakap pindah: dice que, pregunta si",
+				"summary": "Dengan kata kerja pelapor dalam kala kini, kala tidak berubah: “Vengo mañana” → Dice que viene mañana. Soalan ya/tidak memakai si (me pregunta si quiero ir), soalan lain mengekalkan kata tanya (pregunta dónde está la estación), dan perintah memakai que + subjunktif (dice que vengas).",
+				"pattern": [
+					"penyataan: dice que + kala yang sama: Dice que viene mañana. Dice que ha llegado.",
+					"soalan: pregunta si... / pregunta dónde, qué, cuándo...: Me pregunta si quiero ir.",
+					"perintah: dice que + subjunktif: “Ven” → Dice que vengas."
+				],
+				"body": [
+					"Apabila anda menyampaikan kata-kata seseorang yang diucapkan sekarang, melalui telefon, dalam mesej atau sebentar tadi, gunakan kata kerja pelapor dalam kala kini: dice que, cuenta que, explica que. Kala tetap seperti asal: “Estoy en el tren” → Dice que está en el tren. “He perdido el autobús” → Dice que ha perdido el autobús. “Llegaré tarde” → Dice que llegará tarde. Begitu juga selepas perfecto, yang dikira sebagai kala kini: Me ha dicho que viene. Que tidak digugurkan, walaupun dalam bahasa Melayu “bahawa” sering ditinggalkan (dia kata dia datang): dice que viene, bukan dice viene.",
+					"Soalan dilaporkan dengan preguntar. Soalan ya/tidak memakai si (sama ada): “¿Quieres venir?” → Me pregunta si quiero ir. Soalan dengan kata tanya mengekalkan kata tanya itu bersama tanda aksennya: “¿Dónde está la estación?” → Pregunta dónde está la estación. Pregunta qué hora es. Dalam pertuturan harian di Sepanyol, anda juga akan mendengar que di hadapannya: Pregunta que dónde está, Me pregunta que si quiero ir. Perintah atau permintaan dilaporkan dengan que + subjunktif kala kini: “Ven a las ocho” → Dice que vengas a las ocho. “No toques nada” → Dice que no toques nada. Pide que le llaméis.",
+					"Apabila penuturnya berubah, orang dan tempat turut berubah: Juan berkata “Mi coche está aquí” → Juan dice que su coche está allí. Yo menjadi él atau ella, mi menjadi su, aquí menjadi allí, dan venir serta traer boleh menjadi ir dan llevar: “¿Vienes a mi casa?” → Me pregunta si voy a su casa. Jangan laporkan soalan dengan decir (dice si quiero ✗); gunakan preguntar. Perhatikan juga perbezaan antara fakta dengan perintah: dice que venga tidak bermaksud “dia kata dia datang”, tetapi dia mengatakan bahawa seseorang patut datang. Untuk melaporkan fakta, gunakan indikatif: dice que viene. Cara melaporkan dengan kata kerja lampau diajarkan dalam pelajaran berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Laura dice que viene mañana a comer.",
+						"translation": "Laura kata dia akan datang makan tengah hari esok.",
+						"focus": "dice que",
+						"distractors": [
+							"dice a que",
+							"dice de que",
+							"dice"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Me pregunta si quiero ir al cine con ella.",
+						"translation": "Dia bertanya sama ada saya mahu pergi ke pawagam dengannya.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"qué",
+							"de que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Un turista me pregunta dónde está la estación de Atocha.",
+						"translation": "Seorang pelancong bertanya kepada saya di mana stesen Atocha.",
+						"focus": "dónde",
+						"distractors": [
+							"donde",
+							"si dónde",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Mamá dice que vengas a cenar ya.",
+						"translation": "Mak suruh awak datang makan malam sekarang.",
+						"focus": "vengas",
+						"distractors": [
+							"venir",
+							"vinieras",
+							"ven"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Juan dice que ha perdido el autobús y que llega tarde.",
+						"translation": "Juan kata dia sudah terlepas bas dan akan lewat.",
+						"focus": "ha perdido",
+						"distractors": [
+							"haya perdido",
+							"ha perdida",
+							"ha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Pablo: «Mi móvil está en la mesa». Pablo dice que su móvil está en la mesa.",
+						"translation": "Pablo: “Telefon saya ada di atas meja.” Pablo kata telefonnya ada di atas meja.",
+						"focus": "su móvil",
+						"distractors": [
+							"mi móvil",
+							"tu móvil",
+							"sus móvil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Mis padres preguntan qué queréis cenar esta noche.",
+						"translation": "Ibu bapa saya bertanya apa yang kamu semua mahu makan malam ini.",
+						"focus": "qué",
+						"distractors": [
+							"que",
+							"si qué",
+							"lo qué"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Reported speech in the past: dijo que",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "Cakap pindah pada masa lampau: dijo que estaba cansado",
+				"summary": "Dengan kata kerja pelapor lampau (dijo, preguntó, contó, explicó, pidió), kala berundur: estoy → estaba, he llegado atau llegué → había llegado, vendré → vendría, ven → que viniera. Kata keterangan waktu turut berubah: mañana → al día siguiente, ayer → el día anterior.",
+				"pattern": [
+					"kala kini → imperfecto · perfecto, indefinido → pluscuamperfecto · kala depan → kondisional",
+					"bentuk perintah, subjunktif kala kini → subjunktif imperfecto: “Llámame” → Me dijo que lo llamara.",
+					"hoy → aquel día · mañana → al día siguiente · ayer → el día anterior"
+				],
+				"body": [
+					"Apabila anda melaporkan kemudian, dengan kata kerja lampau seperti dijo, contó, explicó atau preguntó, kata kerja biasanya berundur satu langkah. Kala kini → imperfecto: “Estoy cansado” → Dijo que estaba cansado. Perfecto atau indefinido → pluscuamperfecto: “He llegado”, “Llegué ayer” → Dijo que había llegado. Dengan ungkapan waktu lampau, indefinido juga boleh kekal: Dijo que llegó el lunes. Kala depan → kondisional: “Vendré” → Dijo que vendría. Ir a + infinitif → iba a: “Voy a llamar” → Dijo que iba a llamar. Imperfecto, pluscuamperfecto dan kondisional kekal seperti asal. Soalan juga berubah dengan cara yang sama: “¿Tienes hambre?” → Me preguntó si tenía hambre. “¿Dónde vives?” → Me preguntó dónde vivía.",
+					"Perintah dan permintaan, dalam bentuk perintah atau subjunktif kala kini, menjadi subjunktif imperfecto: “Llámame” → Me dijo que lo llamara. “No llegues tarde” → Me pidió que no llegara tarde. “Venid” → Nos dijo que fuéramos. Kata keterangan waktu dan tempat berubah apabila hari dan tempatnya tidak lagi sama: hoy → aquel día atau ese día, mañana → al día siguiente, ayer → el día anterior, la semana que viene → la semana siguiente, aquí → allí. Jika anda melaporkan pada hari yang sama dengan perfecto (Esta mañana Ana me ha dicho que viene), tiada apa-apa yang berundur, kerana perfecto dikira sebagai kala kini.",
+					"Fakta yang masih benar boleh mengekalkan kalanya: Me dijo que es de Bilbao dan Me dijo que era de Bilbao kedua-duanya betul; yang pertama menegaskan bahawa hal itu masih benar. Dalam bahasa Melayu, kata kerja tidak berubah dalam cakap pindah (“saya letih” → dia berkata dia letih), maka penutur bahasa Melayu mudah mengekalkan kala asal (dijo que viene mañana ✗ tentang minggu lepas); apabila saat itu sudah berlalu, katakan dijo que vendría al día siguiente. Elakkan juga mengundurkan satu kata kerja tetapi tidak yang berikutnya, atau menggunakan kondisional untuk kala kini (dijo que estaría cansado ✗ untuk “estoy cansado”). Dalam pelajaran ini, kata kerja pelapornya ialah decir, preguntar, contar, explicar dan pedir; yang lain diajarkan pada tahap berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ayer Carlos me dijo que estaba muy cansado.",
+						"translation": "Semalam Carlos memberitahu saya bahawa dia sangat letih.",
+						"focus": "estaba",
+						"distractors": [
+							"estuviera",
+							"esté",
+							"estaban"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Me dijo que había llegado a Madrid el día anterior.",
+						"translation": "Dia memberitahu saya bahawa dia telah tiba di Madrid sehari sebelumnya.",
+						"focus": "había llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegado",
+							"hubo llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Lucía nos dijo que vendría a la fiesta, pero al final no vino.",
+						"translation": "Lucía memberitahu kami bahawa dia akan datang ke majlis itu, tetapi akhirnya dia tidak datang.",
+						"focus": "vendría",
+						"distractors": [
+							"vendrá",
+							"venga",
+							"vino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi madre me dijo que la llamara al llegar.",
+						"translation": "Emak menyuruh saya menelefonnya apabila saya sampai. (pada masa lampau)",
+						"focus": "llamara",
+						"distractors": [
+							"llamaré",
+							"llamar",
+							"llamiera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "El médico me preguntó si tenía fiebre.",
+						"translation": "Doktor bertanya sama ada saya demam. (pada masa lampau)",
+						"focus": "si tenía",
+						"distractors": [
+							"que tenía",
+							"si tenga",
+							"si tuviera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "En marzo, Ana me explicó que empezaba un trabajo nuevo al día siguiente.",
+						"translation": "Pada bulan Mac, Ana menjelaskan kepada saya bahawa dia akan memulakan kerja baharu pada keesokan harinya.",
+						"focus": "al día siguiente",
+						"distractors": [
+							"mañana",
+							"el día anterior",
+							"ayer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi compañera me dijo que es de Bilbao.",
+						"translation": "Rakan sekerja saya memberitahu saya bahawa dia berasal dari Bilbao. (dan hal itu masih benar)",
+						"focus": "es",
+						"distractors": [
+							"sea",
+							"será",
+							"fuera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Nos pidió que no hiciéramos ruido después de las once.",
+						"translation": "Dia telah meminta kami supaya tidak membuat bising selepas pukul sebelas.",
+						"focus": "hiciéramos",
+						"distractors": [
+							"hacíamos",
+							"hacemos",
+							"haceríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Por and para: more uses",
+			"lesson": {
+				"id": "b1-por-para-extended",
+				"level": "b1",
+				"title": "Por dan para: kegunaan lain",
+				"summary": "Para juga untuk perbandingan (para ser extranjero, hablas muy bien) dan tarikh akhir (para el viernes); por menyatakan pelaku (escrito por Cervantes), demi (lo hago por ti), anggaran masa dan tempat (por aquí, por Navidad), kadar (dos veces por semana) dan, di Sepanyol, ir a por (voy a por pan).",
+				"pattern": [
+					"para: para ser extranjero... · ¿para cuándo? · no estoy para bromas",
+					"por: escrito por · lo hago por ti · por aquí, por Navidad · dos veces por semana",
+					"Sepanyol: ir a por = pergi mengambil atau membeli: Voy a por pan."
+				],
+				"body": [
+					"Para mempunyai kegunaan lain selain tujuan dan destinasi. Ia membandingkan sesuatu dengan apa yang dijangka: Para ser extranjero, hablas muy bien español. Para enero, hace mucho calor. Para su edad, es muy alto. Ia menyatakan tarikh akhir: ¿Para cuándo lo necesitas? — Para el viernes. Estar para + infinitif bermaksud hampir hendak melakukan sesuatu (El tren está para salir; a punto de lebih lazim di Sepanyol), dan no estar para, sering dengan kata nama, bermaksud tiada mood untuk sesuatu: No estoy para bromas.",
+					"Por menandakan pelaku dalam ayat pasif, seperti “oleh”: El Quijote fue escrito por Cervantes. Ia juga bermaksud bagi pihak, sebagai ganti atau demi seseorang: Lo hago por ti. Hoy trabajo yo por Marta. Ia menyatakan tempat atau masa anggaran: ¿Hay una farmacia por aquí? Paseamos por el Retiro. Nos vemos por Navidad. Ia menyatakan kekerapan dan kadar: dos veces por semana (dos veces a la semana sama lazimnya), cien euros por persona. Estar por + infinitif bermaksud belum dilakukan (La cocina está por limpiar) atau terasa hendak melakukan sesuatu (Estoy por quedarme en casa).",
+					"Di Sepanyol, ir a por bermaksud pergi mengambil, membeli atau menjemput: Voy a por pan. Ve a por el coche. Ungkapan ini baku sepenuhnya dan digunakan oleh semua orang; di Amerika Latin, orang mengatakan ir por atau ir a buscar. Oleh itu, voy por pan kedengaran seperti bahasa Amerika Latin; di Sepanyol, katakan voy a por pan. Sesetengah pasangan berubah maksud mengikut kata sendi nama: Este regalo es para ti (awak yang menerimanya) berbanding Lo hago por ti (demi awak, atau sebagai ganti awak). Compro flores para mi madre (ibu yang menerimanya) berbanding Te cambio mi bocadillo por tu zumo (pertukaran). “Untuk” dalam bahasa Melayu boleh merangkumi para dan por, maka berhati-hatilah: untuk pertukaran dan untuk maksud bagi pihak, jangan gunakan para (gracias para ✗, pagué diez euros para el libro ✗)."
+				],
+				"examples": [
+					{
+						"id": "b1-por-para-extended-1",
+						"text": "Para ser extranjero, hablas muy bien español.",
+						"translation": "Bagi seorang warga asing, awak bertutur dalam bahasa Sepanyol dengan sangat baik.",
+						"focus": "Para ser",
+						"distractors": [
+							"Para estar",
+							"Por estar",
+							"Ser para"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-2",
+						"text": "El Quijote fue escrito por Cervantes.",
+						"translation": "Don Quixote ditulis oleh Cervantes.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"con"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-3",
+						"text": "Hoy no puedes ir a la reunión, así que voy yo por ti.",
+						"translation": "Hari ini awak tidak dapat menghadiri mesyuarat itu, jadi biar saya pergi sebagai ganti awak.",
+						"focus": "por ti",
+						"distractors": [
+							"para ti",
+							"por tú",
+							"para tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-4",
+						"text": "Este regalo es para ti, por tu cumpleaños.",
+						"translation": "Hadiah ini untuk awak, sempena hari jadi awak.",
+						"focus": "para ti",
+						"distractors": [
+							"por ti",
+							"para tú",
+							"a ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-5",
+						"text": "¿Hay una farmacia por aquí?",
+						"translation": "Ada farmasi di sekitar sini?",
+						"focus": "por aquí",
+						"distractors": [
+							"para aquí",
+							"a aquí",
+							"en por aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-6",
+						"text": "Voy al gimnasio dos veces por semana.",
+						"translation": "Saya pergi ke gim dua kali seminggu.",
+						"focus": "por semana",
+						"distractors": [
+							"para semana",
+							"en semana",
+							"de semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-7",
+						"text": "Espera, que voy a por pan y vuelvo.",
+						"translation": "Tunggu, saya pergi beli roti sekejap, nanti saya balik.",
+						"focus": "a por",
+						"distractors": [
+							"a para",
+							"para",
+							"de por"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-8",
+						"text": "¿Para cuándo necesitas el informe?",
+						"translation": "Selewat-lewatnya bila awak perlukan laporan itu?",
+						"focus": "Para cuándo",
+						"distractors": [
+							"Por cuándo",
+							"Cuándo para",
+							"Para cuando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Se constructions: passive and impersonal",
+			"lesson": {
+				"id": "b1-passive-se-extended",
+				"level": "b1",
+				"title": "Binaan se: se venden pisos, se busca a los responsables",
+				"summary": "Dengan benda, se + kata kerja bersesuaian dengan benda itu: se vende piso, se venden pisos, se ha cancelado el vuelo. Dengan orang tertentu, se + kata kerja tunggal + a: se busca a los responsables. Bahasa Sepanyol lebih suka se atau ayat aktif daripada pasif dengan ser.",
+				"pattern": [
+					"se + kata kerja mengikut benda: Se vende piso. Se venden pisos. Se han cancelado dos vuelos.",
+					"se + kata kerja tunggal + a + orang: Se busca a los responsables. Se contrató a dos personas.",
+					"se + kata kerja tanpa objek: Aquí se está muy bien. Se vive bien en Valencia."
+				],
+				"body": [
+					"Anda sudah mengenali se + kata kerja untuk perbuatan yang pelakunya tidak ditentukan. Dengan benda, kata kerja bersesuaian dengan benda itu: Se vende piso, Se venden pisos. Se ha cancelado el vuelo, Se han cancelado los vuelos. Se alquilan habitaciones. Se necesitan camareros. Pada papan tanda dan dalam pertuturan anda akan menemukan se vende pisos, tetapi bentuk jamak ialah bentuk baku, jadi tulislah se venden pisos.",
+					"Apabila objeknya orang atau kumpulan yang tertentu, objek itu memerlukan a untuk orang, dan kata kerjanya sentiasa tunggal: Se busca a los responsables del robo. Se contrató a dos personas nuevas. Se detuvo a tres sospechosos. Jangan tulis se buscan a los responsables. Dengan kata kerja tanpa objek langsung, se + kata kerja tunggal bermaksud orang pada umumnya: Aquí se está muy bien. Se vive bien en Valencia. En este bar se come de maravilla. En esta empresa se trabaja mucho.",
+					"Pasif dengan ser (El museo fue inaugurado por el rey) tergolong dalam tulisan rasmi dan berita, kebanyakannya apabila pelakunya disebut. Dalam bahasa Sepanyol harian, apabila tiada orang tertentu yang dimaksudkan, gunakan se (El museo se inauguró en 1992) atau kata kerja aktif dalam bentuk orang ketiga jamak (Han abierto un bar nuevo, Me han robado la cartera); apabila pelakunya penting, gunakan ayat aktif (Cervantes escribió el Quijote). Dalam bahasa Melayu, ayat pasif dengan “di-” sangat lazim, juga dalam perbualan (dompet saya dicuri). Jangan terjemahkan setiap satunya dengan ser (la cartera fue robada, el bar fue abierto): betul dari segi tatabahasa, tetapi kaku dalam perbualan. Untuk “orang” pada umumnya, uno memang wujud (aquí uno come bien), tetapi se ialah pilihan yang biasa. Se untuk kejadian tidak sengaja (se me ha olvidado) diajarkan dalam pelajaran berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-se-extended-1",
+						"text": "Se venden pisos nuevos en el centro.",
+						"translation": "Pangsapuri baharu di pusat bandar untuk dijual. (beberapa buah)",
+						"focus": "Se venden",
+						"distractors": [
+							"Se vende",
+							"Se venda",
+							"Se vendan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-2",
+						"text": "Esta mañana se ha cancelado el vuelo a Roma.",
+						"translation": "Pagi ini penerbangan ke Rom telah dibatalkan.",
+						"focus": "se ha cancelado",
+						"distractors": [
+							"se han cancelado",
+							"se ha cancelada",
+							"se es cancelado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-3",
+						"text": "Se busca a los responsables del robo.",
+						"translation": "Mereka yang bertanggungjawab atas rompakan itu sedang dicari.",
+						"focus": "Se busca",
+						"distractors": [
+							"Se buscan",
+							"Se busque",
+							"Busca se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-4",
+						"text": "El año pasado se contrató a dos personas nuevas en mi oficina.",
+						"translation": "Tahun lepas, dua orang baharu telah diambil bekerja di pejabat saya.",
+						"focus": "a dos personas",
+						"distractors": [
+							"dos personas",
+							"de dos personas",
+							"en dos personas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-5",
+						"text": "En este pueblo se vive muy bien.",
+						"translation": "Hidup di kampung ini sangat selesa.",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-6",
+						"text": "Han abierto un bar nuevo en mi calle.",
+						"translation": "Ada bar baharu dibuka di jalan saya. (secara harfiah: mereka telah membuka bar baharu)",
+						"focus": "Han abierto",
+						"distractors": [
+							"Han abrido",
+							"Se han abierto",
+							"Han abiertos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-7",
+						"text": "Aquí se está muy bien en verano.",
+						"translation": "Di sini memang selesa pada musim panas.",
+						"focus": "se está",
+						"distractors": [
+							"se es",
+							"se están",
+							"está se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Accidental se: se me ha olvidado",
+			"lesson": {
+				"id": "b1-accidental-se",
+				"level": "b1",
+				"title": "Se untuk kejadian tidak sengaja: se me ha olvidado, se me cayó el móvil",
+				"summary": "Untuk kejadian yang tidak disengajakan, bendanya menjadi subjek dan orangnya menjadi kata ganti nama objek tak langsung: se me ha olvidado, se me cayó el móvil, se nos ha roto la lavadora. Kata kerja bersesuaian dengan benda: se me han olvidado las llaves.",
+				"pattern": [
+					"se + me, te, le, nos, os, les + kata kerja yang bersesuaian dengan benda",
+					"Se me ha roto el móvil. Se me han roto las gafas.",
+					"a + orang untuk menyebut siapa: A Pablo se le ha olvidado la cartera."
+				],
+				"body": [
+					"Untuk mengatakan bahawa sesuatu berlaku kepada anda tanpa disengajakan, bahasa Sepanyol menggunakan se + kata ganti nama objek tak langsung + kata kerja: Se me ha olvidado (saya terlupa; secara harfiah, hal itu terlupa sendiri pada saya). Se me cayó el móvil. Se nos ha roto la lavadora. ¿Se te ha acabado la leche? Se le ha perdido la cartera. Urutannya tetap: se dahulu, kemudian kata ganti nama, kemudian kata kerja. Kata kerja yang lazim: olvidar, caer, romper, perder, acabar, estropear, quemar, escapar (se me ha escapado el tren) dan ocurrir (se me ha ocurrido una idea).",
+					"Kata kerja bersesuaian dengan benda, bukan dengan orang: Se me ha olvidado la contraseña, Se me han olvidado las llaves. Se me cayó el vaso, Se me cayeron los vasos. Kata ganti nama menunjukkan kepada siapa hal itu berlaku: me, te, le, nos, os, les. Untuk menyebut orangnya, tambah a + kata nama: A mi hermano se le ha estropeado el coche. A los niños se les ha caído el helado. Seperti biasa di Sepanyol, kejadian hari ini memakai perfecto (Esta mañana se me ha roto el móvil), dan kejadian semalam atau lebih awal memakai indefinido (Ayer se me cayó el móvil).",
+					"Dalam bahasa Melayu, imbuhan ter- sering menandakan perbuatan tidak sengaja: “terlupa”, “terjatuh”, “tertinggal”. Akan tetapi, dalam “saya terlupa kunci”, orangnya masih subjek, maka mudah terbawa-bawa kepada olvidé las llaves, perdí la cartera, rompí el vaso. Ayat-ayat ini betul dari segi tatabahasa, tetapi menampilkan anda sebagai pelakunya, dan rompí el vaso boleh kedengaran seperti disengajakan; untuk kemalangan, se me ha roto el vaso ialah pilihan yang wajar. Pelajar juga sering menyesuaikan kata kerja dengan orang (se me he olvidado ✗), melupakan bentuk jamak (se me ha olvidado las llaves ✗) atau menukar urutan kata ganti nama (me se ha olvidado ✗, kedengaran dalam pertuturan sesetengah orang tetapi tidak baku)."
+				],
+				"examples": [
+					{
+						"id": "b1-accidental-se-1",
+						"text": "¡Vaya! Se me ha olvidado el paraguas en el bar.",
+						"translation": "Alamak! Payung saya tertinggal di bar.",
+						"focus": "Se me ha olvidado",
+						"distractors": [
+							"Me se ha olvidado",
+							"Se me he olvidado",
+							"Se me han olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-2",
+						"text": "Esta mañana se me han olvidado las llaves en casa.",
+						"translation": "Pagi ini kunci-kunci saya tertinggal di rumah.",
+						"focus": "se me han olvidado",
+						"distractors": [
+							"se me ha olvidado",
+							"me se han olvidado",
+							"se me he olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-3",
+						"text": "Ayer se me cayó el móvil al suelo y se rompió la pantalla.",
+						"translation": "Semalam telefon saya terjatuh ke lantai dan skrinnya pecah.",
+						"focus": "se me cayó",
+						"distractors": [
+							"me se cayó",
+							"se me caí",
+							"se me cayeron"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-4",
+						"text": "¡Se nos ha roto la lavadora otra vez!",
+						"translation": "Mesin basuh kami rosak lagi!",
+						"focus": "Se nos ha roto",
+						"distractors": [
+							"Nos se ha roto",
+							"Se nos hemos roto",
+							"Se nos han roto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-5",
+						"text": "¿Se te ha acabado la leche? Te compro un cartón.",
+						"translation": "Susu awak sudah habis? Nanti saya belikan sekotak.",
+						"focus": "Se te ha acabado",
+						"distractors": [
+							"Te se ha acabado",
+							"Se te has acabado",
+							"Se te han acabado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-6",
+						"text": "A Pablo se le ha perdido la cartera en el metro.",
+						"translation": "Dompet Pablo tercicir di dalam metro.",
+						"focus": "se le",
+						"distractors": [
+							"le se",
+							"se lo",
+							"se la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-7",
+						"text": "Rompí la carta a propósito porque no quería leerla.",
+						"translation": "Saya sengaja mengoyakkan surat itu kerana saya tidak mahu membacanya.",
+						"focus": "Rompí",
+						"distractors": [
+							"Se me rompió",
+							"Rompió me",
+							"Se rompí"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Verbs of change: ponerse, quedarse, hacerse",
+			"lesson": {
+				"id": "b1-change-verbs",
+				"level": "b1",
+				"title": "Kata kerja perubahan: ponerse, quedarse, hacerse, volverse",
+				"summary": "“Menjadi” ada beberapa padanan: ponerse + kata adjektif (mendadak, sementara: se puso rojo), quedarse (akibat: me quedé sin batería), hacerse (beransur-ansur atau pilihan: se hizo famoso), volverse (watak: se ha vuelto muy raro) dan convertirse en + kata nama.",
+				"pattern": [
+					"ponerse + kata adjektif: me pongo nervioso · quedarse + kata adjektif atau sin: se quedó ciego, me quedé sin batería",
+					"hacerse + kata nama atau kata adjektif: se hizo famoso, hacerse vegetariano",
+					"volverse + kata adjektif: se ha vuelto muy raro · convertirse en + kata nama: se convirtió en un problema"
+				],
+				"body": [
+					"Ponerse + kata adjektif digunakan untuk perubahan mendadak, biasanya sementara, pada perasaan, kesihatan atau rupa: Me pongo nervioso en los exámenes. Se puso rojo. Se ha puesto enfermo. Se pone muy contenta cuando la llamas. Quedarse digunakan untuk akibat sesuatu yang berlaku, sering kali kehilangan atau keadaan yang berpanjangan: Se quedó embarazada. Me quedé sin batería. Nos hemos quedado sin dinero. Mi abuelo se quedó ciego. Quedarse calvo (menjadi botak), quedarse sordo (menjadi pekak), quedarse dormido (tertidur).",
+					"Hacerse digunakan untuk perubahan beransur-ansur, atau perubahan yang dicapai dengan usaha atau pilihan, dengan kata nama dan beberapa kata adjektif: Se hizo famoso con su primera película. Me he hecho vegetariana. Se hizo rico. Hacerse mayor (membesar menjadi dewasa, menjadi tua). Volverse + kata adjektif digunakan untuk perubahan mendalam pada watak seseorang, sering tidak dijangka dan bukan ke arah kebaikan: Desde que trabaja en el banco, se ha vuelto muy raro. Se volvió loco. Convertirse en + kata nama digunakan untuk penjelmaan menjadi sesuatu yang lain: El pueblo se convirtió en una ciudad. Anda juga akan menemukan llegar a ser untuk mencapai kedudukan setelah lama berusaha (llegó a ser ministra); kenalilah ungkapan ini, tetapi jangan gunakannya untuk perubahan harian.",
+					"Dalam bahasa Melayu, “menjadi” atau “jadi” boleh digunakan untuk kebanyakan perubahan ini, maka mudah memilih satu kata kerja Sepanyol untuk semuanya: llegó a ser nervioso ✗, me hago nervioso ✗ (me pongo nervioso), se hizo ciego ✗ (se quedó ciego). Tanya diri anda sama ada perubahan itu mendadak (ponerse), suatu akibat (quedarse), beransur-ansur atau atas pilihan (hacerse), tentang watak (volverse) atau penjelmaan menjadi sesuatu yang lain (convertirse en). Semua kata kerja ini memerlukan kata ganti nama refleksif: me puse nervioso, bukan puse nervioso."
+				],
+				"examples": [
+					{
+						"id": "b1-change-verbs-1",
+						"text": "Siempre me pongo nervioso antes de un examen.",
+						"translation": "Saya selalu jadi gementar sebelum peperiksaan.",
+						"focus": "me pongo",
+						"distractors": [
+							"me hago",
+							"me vuelvo",
+							"me quedo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-2",
+						"text": "Cuando vio a Lucía, se puso rojo como un tomate.",
+						"translation": "Apabila dia ternampak Lucía, mukanya terus merah padam seperti tomato.",
+						"focus": "se puso",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"se llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-3",
+						"text": "Me he quedado sin batería y no puedo llamarte.",
+						"translation": "Bateri telefon saya sudah habis dan saya tidak dapat menelefon awak.",
+						"focus": "quedado",
+						"distractors": [
+							"puesto",
+							"hecho",
+							"vuelto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-4",
+						"text": "Con su primera novela, se hizo famosa en toda España.",
+						"translation": "Dengan novel pertamanya, dia menjadi terkenal di seluruh Sepanyol.",
+						"focus": "se hizo",
+						"distractors": [
+							"se convirtió",
+							"se quedó",
+							"llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-5",
+						"text": "Mi hermana se ha hecho vegetariana este año.",
+						"translation": "Kakak saya sudah menjadi vegetarian tahun ini.",
+						"focus": "hecho",
+						"distractors": [
+							"puesto",
+							"quedado",
+							"convertido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-6",
+						"text": "Desde que es jefe, Álvaro se ha vuelto muy antipático.",
+						"translation": "Sejak menjadi bos, perangai Álvaro sudah berubah menjadi sangat tidak menyenangkan.",
+						"focus": "vuelto",
+						"distractors": [
+							"quedado",
+							"convertido",
+							"llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-7",
+						"text": "En pocos años, el pueblo se convirtió en una ciudad turística.",
+						"translation": "Dalam beberapa tahun sahaja, kampung itu berubah menjadi sebuah bandar pelancongan.",
+						"focus": "se convirtió en",
+						"distractors": [
+							"se hizo en",
+							"se puso en",
+							"se volvió en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-8",
+						"text": "Mi abuelo se quedó ciego a los setenta años.",
+						"translation": "Datuk saya menjadi buta pada usia tujuh puluh tahun.",
+						"focus": "se quedó",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"llegó a ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Neuter lo: lo bueno, lo que",
+			"lesson": {
+				"id": "b1-neuter-lo",
+				"level": "b1",
+				"title": "Lo neuter: lo bueno, lo de ayer, lo que",
+				"summary": "Lo + kata adjektif menjadikan sifat sebagai idea: lo bueno, lo mejor, lo importante. Lo de bermaksud “hal” (lo de ayer), lo que bermaksud “apa yang” (lo que más me gusta), dan lo + kata adjektif + que menyatakan darjah (no sabes lo cansada que estoy).",
+				"pattern": [
+					"lo + kata adjektif maskulin tunggal: Lo bueno es que... Lo mejor de Madrid es...",
+					"lo de + kata nama atau adverba: lo de ayer · lo que: Lo que más me gusta es...",
+					"lo + kata adjektif atau adverba + que: No sabes lo cansada que estoy."
+				],
+				"body": [
+					"Lo + kata adjektif dalam bentuk maskulin tunggal bermaksud “perkara yang ...” atau “bahagian yang ...”: Lo bueno es que el piso está cerca del metro. Lo malo de vivir en Madrid es el alquiler. Lo importante es la salud. Lo mejor del viaje fue la comida; lo peor, el calor. Untuk maksud ini, jangan gunakan el atau la: el bueno bermaksud “yang baik”, iaitu orang atau kata nama maskulin (el bueno de la película, watak baik dalam filem itu), dan la buena ialah seorang perempuan atau kata nama feminin.",
+					"Lo de + kata nama atau adverba bermaksud “hal” atau “perkara tentang”, tanpa menyebutnya dengan jelas: ¿Qué ha pasado con lo de ayer? Lo de tu hermano es increíble. Lo que bermaksud “apa yang” atau “perkara yang”: Lo que más me gusta de Madrid es la gente. No me creo lo que me cuentas. Lo que pasa es que... (masalahnya, sebenarnya...) sangat lazim dalam perbualan bahasa Sepanyol: Lo que pasa es que no tengo tiempo.",
+					"Lo + kata adjektif atau adverba + que menyatakan darjah, selepas kata kerja seperti saber, ver atau imaginar dan dalam ayat seruan: No sabes lo cansada que estoy (awak tidak tahu betapa letihnya saya). Ya verás lo bien que lo pasamos. ¡Lo caros que están los pisos! Di sini lo tidak berubah, tetapi kata adjektif bersesuaian dengan orang atau benda: lo cansada untuk seorang perempuan, lo caros untuk los pisos. “Betapa” dalam bahasa Melayu tidak menuntut persesuaian ini, maka jangan lupa akan jantina dan bilangan. Untuk “perkara yang baik”, jangan terjemahkan kata demi kata sebagai la cosa buena; bahasa Sepanyol mengatakan lo bueno. El bueno es que ✗ juga salah; untuk idea, gunakan sentiasa lo. Lo sebagai kata ganti nama objek langsung (lo veo) ialah kata yang lain, yang sudah dipelajari sebelum ini."
+				],
+				"examples": [
+					{
+						"id": "b1-neuter-lo-1",
+						"text": "Lo bueno de este piso es que tiene mucha luz.",
+						"translation": "Yang bagusnya tentang pangsapuri ini, ia sangat terang. (mendapat banyak cahaya)",
+						"focus": "Lo bueno",
+						"distractors": [
+							"El bueno",
+							"La buena",
+							"Lo buena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-2",
+						"text": "Lo malo de vivir en Madrid es el precio del alquiler.",
+						"translation": "Yang tidak eloknya tentang tinggal di Madrid ialah harga sewa.",
+						"focus": "Lo malo",
+						"distractors": [
+							"El malo",
+							"Los malos",
+							"Lo mala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-3",
+						"text": "Lo mejor del viaje fue la comida.",
+						"translation": "Yang paling bagus tentang perjalanan itu ialah makanannya.",
+						"focus": "Lo mejor",
+						"distractors": [
+							"El mejor",
+							"Lo más mejor",
+							"Lo mejores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-4",
+						"text": "¿Qué ha pasado al final con lo de tu hermano?",
+						"translation": "Apa jadi akhirnya dengan hal abang awak itu?",
+						"focus": "lo de",
+						"distractors": [
+							"lo que de",
+							"de lo",
+							"lo del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-5",
+						"text": "Lo que más me gusta de Madrid es la gente.",
+						"translation": "Apa yang paling saya suka tentang Madrid ialah orangnya.",
+						"focus": "Lo que",
+						"distractors": [
+							"El que",
+							"Que",
+							"Lo cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-6",
+						"text": "No sabes lo cansada que está mi madre.",
+						"translation": "Awak tidak tahu betapa letihnya emak saya.",
+						"focus": "lo cansada",
+						"distractors": [
+							"lo cansado",
+							"la cansada",
+							"el cansado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-7",
+						"text": "Lo que pasa es que no tengo tiempo.",
+						"translation": "Masalahnya, saya tidak ada masa.",
+						"focus": "Lo que pasa",
+						"distractors": [
+							"Que pasa",
+							"El que pasa",
+							"Lo cual pasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-8",
+						"text": "El bueno de la película muere al final.",
+						"translation": "Watak baik dalam filem itu mati pada akhirnya.",
+						"focus": "El bueno",
+						"distractors": [
+							"Lo bueno",
+							"Los bueno",
+							"El buena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Connectors for opinions and arguments",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "Penghubung untuk pendapat: aunque, sin embargo, como, sino",
+				"summary": "Aunque + indikatif untuk fakta (aunque llueve, salimos), sin embargo dan en cambio untuk pertentangan, por eso dan así que untuk akibat, como di awal ayat untuk sebab, ya que, además, en primer lugar, en resumen, sino selepas nafi, dan kata lisan di Sepanyol: vale, o sea, es que, pues.",
+				"pattern": [
+					"pertentangan: aunque + fakta, sin embargo, en cambio · no es X, sino Y",
+					"sebab dan akibat: como... (di awal ayat), ya que, por eso, así que",
+					"susunan: en primer lugar, además, por un lado... por otro, en resumen · lisan: vale, o sea, es que, pues"
+				],
+				"body": [
+					"Untuk pertentangan, aunque + indikatif memperkenalkan fakta yang tidak menghalang bahagian selebihnya: Aunque llueve, vamos a dar un paseo (memang sedang hujan). Aunque + subjunktif (aunque llueva) bermaksud “sekalipun”; buat masa ini, cukuplah sekadar mengenalinya. Sin embargo (namun begitu) menghubungkan dua ayat dan memulakan ayat kedua, diapit koma atau selepas koma bertitik: El piso es pequeño; sin embargo, tiene mucha luz. En cambio meletakkan dua perkara yang berbeza sebelah-menyebelah: Mi hermano es muy ordenado; yo, en cambio, soy un desastre. Sino membetulkan sesuatu selepas nafi (bukan ini, tetapi itu): No vivo en Madrid, sino en Alcalá. No es caro, sino barato. Pero selepas nafi pula menambah sesuatu: No es caro, pero es pequeño.",
+					"Untuk sebab dan akibat, como + sebab terletak di awal ayat, seperti “oleh sebab”: Como no venías, me fui a casa. Como es tarde, cojo un taxi. Di tengah ayat, gunakan porque: Me fui a casa porque no venías. Ya que (memandangkan) boleh diletakkan di kedua-dua tempat: Ya que estás aquí, ayúdame. Por eso (sebab itulah) dan así que (jadi) memperkenalkan akibat: Estaba cansado; por eso me fui pronto. No tengo coche, así que voy en metro. Untuk menyusun pendapat, gunakan en primer lugar, en segundo lugar, además, por un lado... por otro (lado), dan en resumen untuk merumuskan.",
+					"Bahasa Sepanyol lisan di Sepanyol penuh dengan penanda kecil. Vale bermaksud “okey” dan menyatakan persetujuan: —¿Quedamos a las ocho? —Vale. O sea bermaksud “maksud saya” atau “jadi”: O sea, que no vienes. Es que memperkenalkan alasan atau penjelasan: —¿Vienes? —Es que tengo que trabajar. Pues bermaksud “hmm, kalau saya” atau “kalau begitu”: Pues yo no estoy de acuerdo. —No tengo hambre. —Pues no comas.",
+					"Jangan letakkan como di tengah ayat dengan maksud “kerana” (me fui como no venías ✗); di tengah ayat, como bermaksud “seperti” atau “sebagai”, jadi gunakan porque di situ. “Tetapi” dalam bahasa Melayu boleh sepadan dengan pero dan juga sino, maka mudah tersilap menggunakan pero untuk membetulkan sesuatu selepas nafi (no vivo en Madrid pero en Alcalá ✗); di situ, gunakan sino. Sebagai panduan, ayat dengan “bukan ..., tetapi ...” biasanya sepadan dengan sino. Jangan juga letakkan sin embargo di hujung ayat untuk maksud “tetap” (voy sin embargo ✗ untuk “saya tetap pergi”); di situ, bahasa Sepanyol mengatakan voy de todas formas atau aun así. Sin embargo terletak di awal ayat kedua atau, diapit koma, di dalamnya (El piso, sin embargo, tiene mucha luz), bukan di hujung sekali. Penghubung tulisan rasmi seperti no obstante dan por consiguiente diajarkan pada tahap berikutnya."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Aunque llueve, vamos a dar un paseo.",
+						"translation": "Walaupun hujan, kami tetap akan pergi bersiar-siar.",
+						"focus": "Aunque",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"Así que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "El piso es pequeño; sin embargo, tiene mucha luz.",
+						"translation": "Pangsapuri itu kecil; namun begitu, ia sangat terang.",
+						"focus": "sin embargo",
+						"distractors": [
+							"sino",
+							"como",
+							"ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Como no venías, me fui a casa.",
+						"translation": "Oleh sebab awak tidak datang-datang, saya pun balik ke rumah.",
+						"focus": "Como",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"En cambio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Me fui a casa porque no venías.",
+						"translation": "Saya balik ke rumah kerana awak tidak datang-datang.",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"sino",
+							"por qué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "No vivo en Madrid, sino en Alcalá de Henares.",
+						"translation": "Saya bukan tinggal di Madrid, tetapi di Alcalá de Henares.",
+						"focus": "sino",
+						"distractors": [
+							"pero",
+							"si no",
+							"sin embargo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "No tengo coche, así que voy al trabajo en metro.",
+						"translation": "Saya tidak ada kereta, jadi saya pergi ke tempat kerja dengan metro.",
+						"focus": "así que",
+						"distractors": [
+							"aunque",
+							"sino",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "—¿Vienes al cine esta noche? —Es que tengo que trabajar.",
+						"translation": "“Awak nak datang ke pawagam malam ini?” “Sebenarnya, saya kena bekerja.”",
+						"focus": "Es que",
+						"distractors": [
+							"Es",
+							"Que es",
+							"Ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Mi hermano es muy ordenado; yo, en cambio, soy un desastre.",
+						"translation": "Abang saya sangat kemas; saya pula sebaliknya, memang tidak terurus.",
+						"focus": "en cambio",
+						"distractors": [
+							"sino",
+							"así que",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2560 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subject pronouns: tú, vosotros, usted, ustedes",
+			"lesson": {
+				"id": "a1-subject-pronouns-address",
+				"level": "a1",
+				"title": "Asmeniniai įvardžiai: yo, tú, vosotros, usted ir keturi būdai kreiptis",
+				"summary": "Ispanų kalboje kiekvienas asmuo turi savo įvardį, o kreiptis galima keturiais būdais: tú ir vosotros (neformaliai į vieną ar kelis), usted ir ustedes (mandagiai). Ispanijoje kasdien įprastos neformalios formos, o įvardžiai dažniausiai praleidžiami.",
+				"pattern": [
+					"yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+					"vienas asmuo: tú (neformaliai), usted (mandagiai); keli: vosotros (neformaliai), ustedes (mandagiai)",
+					"usted vartojamas su él forma: ¿Cómo estás? (tú) / ¿Cómo está usted? (usted)"
+				],
+				"body": [
+					"Veiksniu einantys asmeniniai įvardžiai yra yo (aš), tú (tu), él (jis), ella (ji), nosotros (mes), vosotros (jūs, keli), ellos ir ellas (jie, jos) ir mandagieji usted bei ustedes (jūs). Yo sakinio viduryje rašomas mažąja raide. Tú ir él turi kirčio ženklą, kuris juos skiria nuo tu (tavo) ir artikelio el. Nosotros, vosotros ir ellos turi moteriškosios giminės formas nosotras, vosotras ir ellas; jos vartojamos tik tada, kai visą grupę sudaro moterys. Mišriai grupei, kaip ir lietuviškai, tinka vyriškoji giminė: Ana ir Pedro yra ellos, o devynios moterys ir vienas vyras – taip pat ellos. Rašte usted ir ustedes dažnai trumpinami Ud. ir Uds. arba Vd. ir Vds.",
+					"Ispanijoje yra keturi būdai kreiptis. Tú sakoma vienam žmogui, kurį pažįstate ar laikote sau lygiu: draugams, šeimos nariams, kolegoms, kurso draugams, padavėjui bare, o iš tikrųjų – daugumai žmonių iki maždaug penkiasdešimties metų. Vosotros (moterų grupei vosotras) yra tú daugiskaita: taip kreipiamasi į draugų būrį, tėvus, kolegas. Usted (vienam) ir ustedes (keliems) yra mandagios formos: jos tinka pagyvenusiam nepažįstamam žmogui, labai oficialiai situacijai ar oficialiam laiškui. Ispanijoje usted vartojamas daug rečiau negu Lotynų Amerikoje, o jaunam žmogui ar kolegai pasakytas usted skamba šaltai, net šiek tiek ironiškai. Lietuviams čia du sunkumai. Pirma, lietuviškas jūs atitinka tris ispaniškus žodžius: vosotros, usted ir ustedes. Antra, padavėjui ar mažai pažįstamam kolegai lietuviškai dažnai sakome jūs, o Ispanijoje jam paprastai sakytume tú. Jei abejojate, su vyresniu žmogumi pradėkite nuo usted ir sekite jo pavyzdžiu: jei jis jums sako tú, sakykite taip ir jūs. Lotynų Amerikoje vosotros nevartojamas: ustedes ten yra daugiskaita visiems, net draugams, o kai kuriose šalyse vietoj tú sakoma vos. Ispanijoje vosotros būtinas, jį girdėsite nuolat.",
+					"Usted ir ustedes kilę iš seno kreipinio vuestra merced (jūsų malonybe), todėl su jais eina él ir ellos veiksmažodžio forma, o ne tú ar vosotros forma. Draugui sakome ¿Cómo estás? (Kaip laikaisi?), vyresniam nepažįstamam žmogui ¿Cómo está usted?, draugų būriui ¿Cómo estáis?, nepažįstamų žmonių grupei ¿Cómo están ustedes? Taip pat ¿Cómo te llamas? (tú), bet ¿Cómo se llama usted? (Kuo jūs vardu?). Lietuviškai mandagusis jūs eina su antruoju asmeniu (laikotės), o ispaniškai – su trečiuoju. Veiksmažodžių formų išmoksite po vieną kitose pamokose, o kol kas įsidėmėkite, kad usted eina su ta pačia forma kaip él ir ella.",
+					"Ispanų kalbos veiksmažodžio galūnė keičiasi pagal asmenį, taigi ji jau pasako, kas veikia, ir įvardis dažniausiai praleidžiamas. Jei prie kiekvieno veiksmažodžio pridėsite yo, skambės įkyriai, lyg vis pabrėžtumėte aš. Įvardis vartojamas priešpriešai ar pabrėžimui, vienas kaip trumpas atsakymas (¿Quién? Yo. Kas? Aš.), po y trumpame klausime (Bien, ¿y tú? Gerai, o tu?) ir usted atveju: šis įvardis dažnai paliekamas dėl mandagumo ir tam, kad nebūtų supainiotas su él ir ella."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-address-1",
+						"text": "Bien, gracias. ¿Y tú?",
+						"translation": "Gerai, ačiū. O tu?",
+						"focus": "tú",
+						"distractors": [
+							"tu",
+							"ti",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-2",
+						"text": "Buenos días, señora Martín. ¿Cómo está usted?",
+						"translation": "Labas rytas, ponia Martín. Kaip jūs laikotės?",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-3",
+						"text": "Muy bien. ¿Y vosotros, chicos?",
+						"translation": "Labai gerai. O jūs, vaikinai?",
+						"focus": "vosotros",
+						"distractors": [
+							"vosotras",
+							"os",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-4",
+						"text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+						"translation": "– Kas? Marta ir Juanas? – Taip, jie.",
+						"focus": "ellos",
+						"distractors": [
+							"ellas",
+							"él",
+							"nosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-5",
+						"text": "Y tú, ¿cómo te llamas?",
+						"translation": "O tu, kuo tu vardu?",
+						"focus": "tú",
+						"distractors": [
+							"usted",
+							"ti",
+							"yo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-6",
+						"text": "Y usted, ¿cómo se llama?",
+						"translation": "O jūs, kuo jūs vardu? (mandagiai, vienam asmeniui)",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-7",
+						"text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+						"translation": "Laba diena, ponai. Kaip jūs laikotės? (mandagiai, keliems asmenims)",
+						"focus": "ustedes",
+						"distractors": [
+							"vosotros",
+							"usted",
+							"tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ser: who you are and where you're from",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser: kas esate ir iš kur esate (soy, eres, es, somos, sois, son)",
+				"summary": "Ser (būti) pasako, kas esate: vardą, kilmę, tautybę ir profesiją, prieš kurią artikelio nereikia (soy profesora). Juo taip pat apibūdinama, kokie yra žmonės ir daiktai. Įvardis dažniausiai praleidžiamas: soy de Valencia.",
+				"pattern": [
+					"yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+					"Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+					"prieš profesiją artikelio nėra: Laura es médica (ne es una médica)"
+				],
+				"body": [
+					"Ser yra netaisyklingas veiksmažodis: soy (esu), eres (esi), es (jis, ji yra; taip pat usted es, jūs esate), somos (esame), sois (esate, keliems draugams), son (jie, jos yra; taip pat ustedes son). Sois eina su vosotros ir Ispanijoje vartojamas nuolat: ¿Sois de aquí? (Ar jūs vietiniai?, draugų būriui). Lotynų Amerikoje vietoj jo išgirstumėte ustedes son. Prisiminkite iš praėjusios pamokos, kad usted eina su trečiuoju asmeniu: Usted es el señor García, ¿verdad? (Jūs esate ponas García, ar ne?).",
+					"Ser vartojamas prisistatant ir pristatant kitus. Vardas: Soy Ana (Aš Ana); taip pat girdėsite Me llamo Ana, tai lygiai taip pat įprasta. Kilmė – ser + de: Soy de Valencia (Esu iš Valensijos), Somos de Londres (Esame iš Londono). Tautybė reiškiama žodžiu, kuris derinamas su asmeniu: vyras sako Soy inglés, soy alemán, soy español (anglas, vokietis, ispanas), moteris – Soy inglesa, soy alemana, soy española. Profesija – ser + profesijos pavadinimas be artikelio: Soy profesora (Esu mokytoja), Luis es camarero (Luisas yra padavėjas). Lietuviškai artikelių nėra, todėl čia tiesiog nieko nepridėkite: soy una profesora, kai tik pasakote savo profesiją, skamba netaisyklingai. Užtat nepraleiskite paties veiksmažodžio: lietuviškai galima sakyti „Laura mokytoja“, o ispaniškai es būtinas. Profesijų pavadinimai turi ir moteriškąją giminę: profesor, profesora; médico, médica; camarero, camarera. Ser taip pat apibūdina, koks yra žmogus ar daiktas: Las chicas son simpáticas (Merginos malonios), La casa es grande (Namas didelis).",
+					"Asmenį rodo veiksmažodžio forma, todėl įvardis paprastai praleidžiamas: įprasta sakyti Soy de Bilbao; Yo soy de Bilbao nėra klaida, bet pabrėžia aš. Įvardį vartokite tik priešpriešai: Ella es de Sevilla, pero yo soy de Bilbao (Ji iš Sevilijos, o aš iš Bilbao). Kadangi es gali reikšti jis yra, ji yra, tai yra arba jūs esate (usted), pridėkite vardą ar įvardį, jei iš konteksto neaišku, apie ką kalbama. Kai kalbate apie du žmones ir vienas iš jų esate jūs, reikia nosotros formos: Mark y yo somos de Londres (Mes su Marku esame iš Londono)."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "Me llamo Carmen y soy de Valencia.",
+						"translation": "Mano vardas Carmen, esu iš Valensijos.",
+						"focus": "soy",
+						"distractors": [
+							"eres",
+							"es",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "¿Vosotros sois de Madrid?",
+						"translation": "Ar jūs esate iš Madrido? (keliems draugams)",
+						"focus": "sois",
+						"distractors": [
+							"son",
+							"somos",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Laura es profesora.",
+						"translation": "Laura yra mokytoja.",
+						"focus": "es profesora",
+						"distractors": [
+							"es profesor",
+							"son profesora",
+							"somos profesora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "¿Eres inglesa, Sarah?",
+						"translation": "Ar tu anglė, Sarah?",
+						"focus": "Eres",
+						"distractors": [
+							"Sois",
+							"Somos",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "Mark y yo somos de Londres.",
+						"translation": "Mes su Marku esame iš Londono.",
+						"focus": "somos",
+						"distractors": [
+							"son",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+						"translation": "Ji iš Sevilijos, o aš iš Bilbao.",
+						"focus": "yo soy",
+						"distractors": [
+							"yo es",
+							"yo eres",
+							"me soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-7",
+						"text": "Usted es el señor García, ¿verdad?",
+						"translation": "Jūs esate ponas García, ar ne? (mandagiai)",
+						"focus": "es",
+						"distractors": [
+							"eres",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-8",
+						"text": "Las chicas son simpáticas.",
+						"translation": "Merginos yra malonios.",
+						"focus": "son",
+						"distractors": [
+							"es",
+							"eres",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gender and articles",
+			"lesson": {
+				"id": "a1-gender-articles",
+				"level": "a1",
+				"title": "Giminė ir artikeliai: el, la, un, una",
+				"summary": "Kiekvienas ispanų kalbos daiktavardis yra vyriškosios arba moteriškosios giminės. Dažnai padeda galūnė (-o vyriškoji; -a, -ción, -dad moteriškoji), bet yra išimčių, todėl daiktavardžius mokykitės su artikeliu: el coche, la casa, un día, una mano.",
+				"pattern": [
+					"el + vyriškosios giminės daiktavardis: el coche, el libro, el día; un coche, un día",
+					"la + moteriškosios giminės daiktavardis: la casa, la canción, la ciudad; una casa, una mano",
+					"el prieš kirčiuotą a-: el agua, el aula (bet jie lieka moteriškosios giminės)"
+				],
+				"body": [
+					"Kaip ir lietuvių kalboje, kiekvienas daiktavardis, net daikto ar sąvokos pavadinimas, yra vyriškosios arba moteriškosios giminės. Giminę parodo artikelis – tarnybinis žodis prieš daiktavardį, kurio lietuvių kalboje nėra. Žymimasis artikelis (kalbama apie konkretų, žinomą dalyką) vyriškajai giminei yra el, moteriškajai – la: el libro (knyga), la mesa (stalas). Nežymimasis artikelis (kažkoks, vienas iš daugelio) vyriškajai giminei yra un, moteriškajai – una: un libro, una mesa. Bevardės giminės daiktavardžių ispanų kalboje nėra, taigi nėra ir trečio artikelio daiktams. Lietuviams dvi giminės įprastos, bet lengva pamiršti patį artikelį arba parinkti jį pagal lietuviško žodžio giminę: knyga yra moteriškosios giminės, o libro – vyriškosios.",
+					"Galūnė gerai padeda. Dauguma daiktavardžių su -o yra vyriškosios giminės (el libro, el piso, el vaso), dauguma su -a – moteriškosios (la casa, la mesa, la playa). Daiktavardžiai su -ción, -sión ir -dad yra moteriškosios giminės: la canción (daina), la estación (stotis), la televisión, la ciudad (miestas), la universidad. Kiti daiktavardžiai, kurie baigiasi -e ar priebalsiu, giminės neparodo, juos tiesiog reikia išmokti: el coche (automobilis), el café, el hotel, la calle (gatvė), la noche (naktis), la luz (šviesa). Keli labai dažni žodžiai taisyklei nepaklūsta. El día (diena), el mapa (žemėlapis), el problema, el programa, el idioma (kalba) ir el sistema baigiasi -a, bet yra vyriškosios giminės. Čia būkite atidūs: lietuviški žodžiai problema, programa ir sistema yra moteriškosios giminės. La mano (ranka) baigiasi -o, bet yra moteriškosios giminės, kaip ir la foto bei la moto, sutrumpinti iš la fotografía ir la motocicleta. Taigi sakome el problema es el precio ir la foto es de Toledo.",
+					"Moteriškosios giminės daiktavardis, kuris prasideda kirčiuotu a-, vietoj la gauna el, kad nesusidurtų du garsai a: el agua (vanduo), el aula (klasė, auditorija); vietoj una prieš jį paprastai irgi vartojamas un (un águila, erelis; una águila taip pat taisyklinga). Daiktavardis vis tiek lieka moteriškosios giminės, todėl po jo einantis būdvardis irgi yra moteriškosios giminės: el agua fría (šaltas vanduo). Lietuviško žodžio giminė nepadės, nes ji dažnai kitokia: el sol yra vyriškosios giminės, o saulė – moteriškosios; la luna – moteriškosios, o mėnulis – vyriškosios; la casa – moteriškosios, o namas – vyriškosios. Įpraskite kiekvieną daiktavardį mokytis su artikeliu: ne coche, o el coche, ne mano, o la mano. Daugiskaita bus kitoje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-articles-1",
+						"text": "El coche es nuevo.",
+						"translation": "Automobilis yra naujas.",
+						"focus": "El coche",
+						"distractors": [
+							"La coche",
+							"Lo coche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-2",
+						"text": "La canción es preciosa.",
+						"translation": "Daina nuostabi.",
+						"focus": "La canción",
+						"distractors": [
+							"El canción",
+							"Lo canción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-3",
+						"text": "El problema es el precio.",
+						"translation": "Problema yra kaina.",
+						"focus": "El problema",
+						"distractors": [
+							"La problema",
+							"Lo problema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-4",
+						"text": "La foto es de Toledo.",
+						"translation": "Nuotrauka yra iš Toledo.",
+						"focus": "La foto",
+						"distractors": [
+							"El foto",
+							"Lo foto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-5",
+						"text": "La ciudad es bonita.",
+						"translation": "Miestas gražus.",
+						"focus": "La ciudad",
+						"distractors": [
+							"El ciudad",
+							"Lo ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-6",
+						"text": "Es un mapa de Madrid.",
+						"translation": "Tai Madrido žemėlapis.",
+						"focus": "un mapa",
+						"distractors": [
+							"una mapa",
+							"uno mapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-7",
+						"text": "El agua de Madrid es buena.",
+						"reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+						"translation": "Madrido vanduo geras.",
+						"focus": "El agua",
+						"distractors": [
+							"La agua",
+							"Lo agua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-8",
+						"text": "Es una universidad.",
+						"translation": "Tai universitetas.",
+						"focus": "una universidad",
+						"distractors": [
+							"un universidad",
+							"uno universidad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Plural of nouns and articles",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Daiktavardžių ir artikelių daugiskaita: los, las, unos, unas",
+				"summary": "Daiktavardžiai, kurie baigiasi balse, gauna -s (casas, cafés), o tie, kurie baigiasi priebalse, paprastai gauna -es (ciudades, canciones). Keičiasi ir artikeliai: los, las, unos, unas. Mišriai grupei tinka vyriškoji giminė: los padres.",
+				"pattern": [
+					"balsė + s: la casa, las casas; el café, los cafés",
+					"priebalsė + es: la ciudad, las ciudades; la canción, las canciones; la luz, las luces",
+					"el, la, un, una → los, las, unos, unas"
+				],
+				"body": [
+					"Daiktavardis, kuris baigiasi balse, gauna -s: la casa, las casas (namai); el libro, los libros; el café, los cafés; la calle, las calles. Daiktavardis, kuris baigiasi priebalse, paprastai gauna -es: la ciudad, las ciudades (miestai); el mes, los meses (mėnesiai); el hotel, los hoteles; el color, los colores. Lietuviškai galūnė keičiasi ir pagal skaičių, ir pagal linksnį, o ispanų kalboje linksnių galūnių nėra: išmokstate vieną daugiskaitos formą, ir ji tinka visur. Žodžio gale esanti z prieš -es virsta c: la luz, las luces (šviesos); el lápiz, los lápices. Daiktavardžiai su -ción ir -sión daugiskaitoje netenka kirčio ženklo, nes kirtis lieka tame pačiame skiemenyje, o šis jau nebe paskutinis: la canción, las canciones; la estación, las estaciones.",
+					"Keičiasi ir artikeliai: el virsta los, la – las, un – unos, una – unas: los coches, las casas, unos amigos, unas amigas. Dažna klaida – daiktavardį pavartoti daugiskaita, o artikelį pamiršti pakeisti: la casas. Unos ir unas reiškia keli, kažkokie: Son unos amigos de Ana (Tai keli Anos draugai). Prieš skaičių jie reiškia apie, maždaug: Son unos veinte euros (Kainuoja apie dvidešimt eurų).",
+					"Kai grupėje yra ir vyrų, ir moterų, ispanų kalboje vartojama vyriškosios giminės daugiskaita. Los padres reiškia tėvai (tėvas ir motina), kaip ir lietuviškai. Tačiau los hermanos reiškia ne tik broliai, bet ir broliai ir seserys, o mis tíos (mano dėdės) – taip pat mano teta ir dėdė. Taigi klausimu ¿Tienes hermanos? klausiama ir apie brolius, ir apie seseris. Las madres yra tik motinos, las hermanas – tik seserys."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Las casas son grandes.",
+						"translation": "Namai yra dideli.",
+						"focus": "Las casas",
+						"distractors": [
+							"La casas",
+							"Los casas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Los cafés son baratos.",
+						"translation": "Kavos gėrimai pigūs.",
+						"focus": "cafés",
+						"distractors": [
+							"cafées",
+							"café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Madrid y Barcelona son ciudades grandes.",
+						"translation": "Madridas ir Barselona yra dideli miestai.",
+						"focus": "ciudades",
+						"distractors": [
+							"ciudads",
+							"ciudadas",
+							"ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Las canciones son preciosas.",
+						"translation": "Dainos nuostabios.",
+						"focus": "canciones",
+						"distractors": [
+							"canciónes",
+							"cancións",
+							"canción"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Las luces son nuevas.",
+						"translation": "Šviestuvai nauji.",
+						"focus": "luces",
+						"distractors": [
+							"luzes",
+							"luzs",
+							"luz"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Los padres de Ana son de Cádiz.",
+						"translation": "Anos tėvai yra iš Kadiso.",
+						"focus": "Los padres",
+						"distractors": [
+							"Las padres",
+							"Los padre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Son unos veinte euros.",
+						"translation": "Kainuoja apie dvidešimt eurų.",
+						"focus": "unos",
+						"distractors": [
+							"unas",
+							"uno",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Adjectives: agreement and position",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Būdvardžiai: derinimas ir vieta sakinyje (un piso pequeño, una casa pequeña)",
+				"summary": "Būdvardis derinamas su daiktavardžiu gimine ir skaičiumi ir paprastai eina po jo: un piso pequeño, unas casas pequeñas. Būdvardžiai su -e ir dauguma su priebalse gale turi vieną formą abiem giminėms: grande, azul, joven.",
+				"pattern": [
+					"būdvardžiai su -o: pequeño, pequeña, pequeños, pequeñas",
+					"su -e ir dauguma su priebalse: grande, grandes; azul, azules; joven, jóvenes",
+					"tautybė: español, española; alemán, alemana; inglés, inglesa"
+				],
+				"body": [
+					"Ispanų kalbos būdvardžiai derinami su daiktavardžiu gimine ir skaičiumi. Būdvardžiai su -o turi keturias formas: un piso pequeño (mažas butas), una casa pequeña, unos pisos pequeños, unas casas pequeñas. Būdvardžiai su -e ir dauguma tų, kurie baigiasi priebalse, turi vieną formą vyriškajai ir moteriškajai giminei, o daugiskaitoje tik gauna -s arba -es: un coche grande, una casa grande, unas casas grandes; un coche azul, unas camisetas azules; un chico joven, unas chicas jóvenes (jóvenes reikia kirčio ženklo, kad kirtis liktų skiemenyje jo-). Dažniausiai būdvardis eina po daiktavardžio: un coche rojo (raudonas automobilis), una ciudad bonita (gražus miestas), unos amigos simpáticos (keli malonūs draugai). Lietuviškai jis įprastai eina prieš daiktavardį, todėl norisi sakyti un rojo coche, o tai klaida. Kai kurie būdvardžiai gali eiti ir prieš daiktavardį, tada šiek tiek pasikeičia atspalvis, bet kol kas dėkite juos po daiktavardžio.",
+					"Būdvardis derinamas ir po ser, toliau nuo daiktavardžio. Lietuviams tai įprasta, nes ir lietuviškai sakome „namas mažas“, „butai brangūs“; tik žiūrėkite ispaniško, o ne lietuviško žodžio giminės: La casa es pequeña, ne la casa es pequeño; Los pisos son caros. Spalvų pavadinimai elgiasi kaip kiti būdvardžiai: rojo, roja, rojos, rojas (raudonas); blanco (baltas); negro (juodas); amarillo (geltonas); bet azul (mėlynas), verde (žalias) ir gris (pilkas) turi vieną formą abiem giminėms. Kiti dažni būdvardžiai žmonėms ir vietoms apibūdinti: alto ir bajo (aukštas, žemas), simpático (malonus), antiguo (senas, apie pastatus), moderno, bonito (gražus), feo (negražus), caro ir barato (brangus, pigus), grande, pequeño, nuevo ir viejo (senas).",
+					"Tautybę reiškiantys būdvardžiai, kurie baigiasi priebalse, kitokie: moteriškojoje giminėje jie gauna -a. Español, española (ispanas, ispanė); alemán, alemana (vokietis, vokietė); inglés, inglesa (anglas, anglė); francés, francesa (prancūzas, prancūzė). Žodžių alemán, inglés ir francés kirčio ženklas moteriškojoje giminėje ir daugiskaitoje išnyksta, nes kirčiuojamas jau nebe paskutinis skiemuo: Emma es inglesa, los chicos son ingleses. Tautybės ir kalbos ispaniškai, kaip ir lietuviškai, rašomos mažąja raide."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Es un piso pequeño.",
+						"translation": "Tai mažas butas.",
+						"focus": "pequeño",
+						"distractors": [
+							"pequeña",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Son unas casas pequeñas.",
+						"translation": "Tai keli maži namai.",
+						"focus": "pequeñas",
+						"distractors": [
+							"pequeños",
+							"pequeña",
+							"pequeñes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "La casa es pequeña.",
+						"translation": "Namas mažas.",
+						"focus": "pequeña",
+						"distractors": [
+							"pequeño",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "Es un coche azul.",
+						"translation": "Tai mėlynas automobilis.",
+						"focus": "azul",
+						"distractors": [
+							"azula",
+							"azulo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Las chicas son jóvenes.",
+						"translation": "Merginos jaunos.",
+						"focus": "jóvenes",
+						"distractors": [
+							"jóvenas",
+							"joven",
+							"jovenes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Anna es alemana.",
+						"translation": "Anna yra vokietė.",
+						"focus": "alemana",
+						"distractors": [
+							"alemán",
+							"alemána",
+							"alemanes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "Emma es inglesa y Tom es inglés.",
+						"translation": "Emma yra anglė, o Tomas – anglas.",
+						"focus": "inglesa",
+						"distractors": [
+							"inglés",
+							"inglésa",
+							"ingleses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Es una mesa grande.",
+						"translation": "Tai didelis stalas.",
+						"focus": "grande",
+						"distractors": [
+							"granda",
+							"grando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Questions and question words",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Klausimai ir klausiamieji žodžiai: qué, quién, dónde, cómo, cuál, cuánto",
+				"summary": "Klausimo, į kurį atsakoma taip arba ne, žodžiai tokie patys kaip teiginio, tik balsas kyla. Klausiamieji žodžiai visada turi kirčio ženklą, po jų paprastai iškart eina veiksmažodis: ¿De dónde eres? Su ser vartokite cuál, ne qué: ¿Cuál es tu número?",
+				"pattern": [
+					"taip / ne: ¿Eres de Madrid? (balsas kyla)",
+					"klausiamasis žodis + veiksmažodis: ¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+					"¿Cuál es tu número?, bet ¿Qué día es hoy? / ¿Por qué? Porque..."
+				],
+				"body": [
+					"Rašte ispaniškas klausimas pradedamas ženklu ¿ ir baigiamas ženklu ?. Klausimas, į kurį atsakoma taip arba ne, paprastai sudaromas iš tų pačių žodžių kaip teiginys, tik balsas gale kyla: Eres de Madrid (Tu esi iš Madrido) virsta ¿Eres de Madrid? (Ar tu iš Madrido?). Atitikmens lietuviškam žodeliui ar tokiame klausime nėra, nieko pridėti nereikia. Klausiamieji žodžiai yra qué (kas, koks), quién ir quiénes (kas, apie žmones), dónde (kur), de dónde (iš kur), cómo (kaip), cuál ir cuáles (kuris, koks), cuánto, cuánta, cuántos, cuántas (kiek), cuándo (kada) ir por qué (kodėl). Klausime jie visada turi kirčio ženklą. Veiksmažodis paprastai eina iškart po klausiamojo žodžio arba po jo daiktavardžio (¿Qué día es hoy?), o veiksnys, jei jis yra, – po veiksmažodžio: ¿De dónde es Lucía? (Iš kur yra Lucía?). Prielinksnis eina prieš klausiamąjį žodį ir ten lieka, kaip ir lietuviškame iš kur: ¿De dónde eres?, niekada ¿Dónde eres de? ¿Cómo te llamas? (Kuo tu vardu?) yra pastovus pasakymas, pažodžiui „kaip vadiniesi“: išmokite jį visą.",
+					"Cuánto derinamas su daiktavardžiu, apie kurį klausiama, o lietuviškas kiek nesikeičia: ¿Cuántas personas sois? (Kiek jūsų yra?), ¿Cuántos años...? (Kiek metų...?). Kai klausiama apie kelis žmones, quién virsta quiénes: ¿Quiénes son Pedro y Lola? Ir qué, ir cuál dažnai verčiami žodžiu koks. Prieš daiktavardį vartokite qué: ¿Qué día es hoy? (Kokia šiandien diena?), ¿Qué número? Lotynų Amerikoje prieš daiktavardį galite išgirsti cuál, bet Ispanijoje sakoma qué. Su ser, kai prašote vienos konkrečios informacijos, vartokite cuál: ¿Cuál es tu número de móvil? (Koks tavo mobiliojo telefono numeris?), ¿Cuál es la capital de Australia? Qué es tu número skamba netaisyklingai; ¿Qué es? klausia apibrėžimo, pavyzdžiui, ¿Qué es un pincho? (Kas yra pincho?). Lietuviškas kas tinka ir žmonėms, ir daiktams, todėl įsidėmėkite skirtumą: apie žmogų klausiame quién, apie daiktą – qué.",
+					"Kodėl ir nes ispaniškai skamba panašiai, bet rašomi skirtingai. Klausiame por qué – du žodžiai su kirčio ženklu: ¿Por qué es tan caro? (Kodėl jis toks brangus?). Atsakome porque – vienas žodis be kirčio ženklo: Porque es nuevo (Nes jis naujas). Tariant skiriasi kirtis: por qué kirčiuojamas skiemuo qué, o porque šis skiemuo nekirčiuojamas niekada. Porque paprastai šliejasi prie kito žodžio ir savo kirčio neturi; lėtai ir aiškiai tariant, kirtis tenka skiemeniui por."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "¿De dónde eres?",
+						"translation": "Iš kur tu esi?",
+						"focus": "De dónde",
+						"distractors": [
+							"Dónde",
+							"De donde",
+							"Dónde de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "¿Cómo te llamas?",
+						"translation": "Kuo tu vardu?",
+						"focus": "Cómo",
+						"distractors": [
+							"Qué",
+							"Cuál",
+							"Como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "¿Cuál es tu número de móvil?",
+						"translation": "Koks tavo mobiliojo telefono numeris?",
+						"focus": "Cuál",
+						"distractors": [
+							"Qué",
+							"Cuáles",
+							"Quién"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "¿Qué día es hoy?",
+						"translation": "Kokia šiandien diena?",
+						"focus": "Qué",
+						"distractors": [
+							"Cuál",
+							"Quién",
+							"Cómo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "¿Quiénes son Pedro y Lola?",
+						"translation": "Kas yra Pedro ir Lola?",
+						"focus": "Quiénes",
+						"distractors": [
+							"Quién",
+							"Cuál",
+							"Dónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "¿Cuántas personas sois?",
+						"translation": "Kiek jūsų yra?",
+						"focus": "Cuántas",
+						"distractors": [
+							"Cuántos",
+							"Cuánta",
+							"Cuánto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
+						"reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
+						"translation": "– Kodėl jis toks brangus? – Nes naujas.",
+						"focus": "Por qué",
+						"distractors": [
+							"Porque",
+							"Por que",
+							"Porqué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "¿Cuándo es tu cumpleaños?",
+						"translation": "Kada tavo gimtadienis?",
+						"focus": "Cuándo",
+						"distractors": [
+							"Cuando",
+							"Quién",
+							"Quiénes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Present tense: -ar verbs",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "Esamasis laikas: taisyklingi veiksmažodžiai su -ar (hablo, hablas, habla, hablamos, habláis, hablan)",
+				"summary": "Taisyklingi veiksmažodžiai su -ar netenka -ar ir gauna -o, -as, -a, -amos, -áis, -an. Neiginys sudaromas su no prieš veiksmažodį: no hablo alemán. Esamuoju laiku sakomi ir įpročiai bei planai: mañana trabajo.",
+				"pattern": [
+					"hablar: hablo, hablas, habla, hablamos, habláis, hablan",
+					"no + veiksmažodis: No hablo alemán. (jokio kito žodžio nereikia)",
+					"įpročiai ir planai: Trabajo en un banco. Mañana Lucía trabaja en casa."
+				],
+				"body": [
+					"Daugumos ispanų kalbos veiksmažodžių bendratis baigiasi -ar: hablar (kalbėti), trabajar (dirbti), estudiar (mokytis, studijuoti), comprar (pirkti), tomar (imti, gerti), llegar (atvykti). Atmeskite -ar ir pridėkite galūnes: hablo (kalbu), hablas (kalbi), habla (jis, ji kalba; usted habla), hablamos (kalbame), habláis (kalbate, keliems draugams), hablan (jie, jos kalba; ustedes hablan). Lietuviškai trečiasis asmuo abiejų skaičių vienodas (jis kalba, jie kalba), o ispaniškai skiriasi: habla, bet hablan. Vosotros formoje habláis ant á rašomas kirčio ženklas, nepamirškite jo: kirtis tenka -áis, /aˈβlajs/. Kaip matėte su ser, asmenį rodo galūnė, todėl įvardis paprastai praleidžiamas: Me llamo Tom y trabajo en un banco (Mano vardas Tomas, dirbu banke). Me llamo kol kas išmokite kaip pastovų pasakymą. Yo vartokite tik priešpriešai: Yo tomo un café con leche, ¿y tú? (Aš geriu kavą su pienu, o tu?).",
+					"Neiginys sudaromas su no tiesiai prieš veiksmažodį: No hablo alemán (Nekalbu vokiškai), Lucía no trabaja hoy (Lucía šiandien nedirba). Lietuviškas ne- rašomas kartu su veiksmažodžiu, o ispaniškas no – atskirai. Pagalbinio veiksmažodžio, koks yra anglų kalbos do, ispanų kalboje nereikia: no hago hablar yra pažodinis vertinys iš anglų kalbos ir klaida. Jo nereikia ir klausimui: ¿Hablas inglés? (Ar kalbi angliškai?).",
+					"Ispanų kalbos esamasis laikas vartojamas panašiai kaip lietuvių. Juo reiškiami faktai ir įpročiai, Estudiamos inglés los lunes (Pirmadieniais mokomės anglų kalbos), tai, kas vyksta dabar, ¿Qué compras? (Ką perki?), ir tvirti artimos ateities planai, dažnai su laiko žodžiu: Mañana trabajo en casa (Rytoj dirbu namie). Kai kurių labai dažnų veiksmažodžių su -ar kamienas kinta, daug veiksmažodžių yra sangrąžiniai; apie juos bus kitose pamokose."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Me llamo Tom y trabajo en un banco.",
+						"translation": "Mano vardas Tomas, dirbu banke.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajas",
+							"trabajáis",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "¿Vosotros habláis inglés?",
+						"reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+						"translation": "Ar jūs kalbate angliškai? (keliems draugams)",
+						"focus": "habláis",
+						"distractors": [
+							"hablais",
+							"hablan",
+							"hablamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "No hablo alemán.",
+						"translation": "Nekalbu vokiškai.",
+						"focus": "No hablo",
+						"distractors": [
+							"Hablo no",
+							"No hago hablar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "Mañana Lucía trabaja en casa.",
+						"translation": "Rytoj Lucía dirba namie.",
+						"focus": "trabaja",
+						"distractors": [
+							"trabajas",
+							"trabajo",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Pablo y yo estudiamos inglés.",
+						"translation": "Mes su Pablo mokomės anglų kalbos.",
+						"focus": "estudiamos",
+						"distractors": [
+							"estudian",
+							"estudiáis",
+							"estudio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "Ana y Marta compran fruta en el mercado.",
+						"translation": "Ana ir Marta perka vaisius turguje.",
+						"focus": "compran",
+						"distractors": [
+							"compra",
+							"compráis",
+							"compramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Yo tomo un café con leche, ¿y tú?",
+						"translation": "Aš geriu kavą su pienu, o tu?",
+						"focus": "tomo",
+						"distractors": [
+							"toma",
+							"tomas",
+							"tomamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Present tense: -er and -ir verbs",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "Esamasis laikas: taisyklingi veiksmažodžiai su -er ir -ir (como, comes; vivo, vives)",
+				"summary": "Taisyklingi veiksmažodžiai su -er baigiasi -o, -es, -e, -emos, -éis, -en; veiksmažodžių su -ir galūnės tokios pačios, išskyrus nosotros ir vosotros: vivimos, vivís. Taigi coméis, bet vivís.",
+				"pattern": [
+					"comer: como, comes, come, comemos, coméis, comen",
+					"vivir: vivo, vives, vive, vivimos, vivís, viven",
+					"skiriasi tik nosotros ir vosotros: comemos, coméis / vivimos, vivís"
+				],
+				"body": [
+					"Antrosios grupės veiksmažodžiai baigiasi -er: comer (valgyti), beber (gerti), leer (skaityti), aprender (mokytis, išmokti), comprender (suprasti). Atmeskite -er ir pridėkite -o, -es, -e, -emos, -éis, -en: como (valgau), comes, come, comemos, coméis, comen. Trečioji grupė baigiasi -ir: vivir (gyventi), escribir (rašyti), abrir (atidaryti). Keturių asmenų galūnės tokios pačios kaip veiksmažodžių su -er: vivo, vives, vive, viven. Skiriasi tik nosotros ir vosotros, kurie išlaiko bendraties i: vivimos (gyvename), vivís (gyvenate, keliems draugams).",
+					"Daugiausia klystama vartojant vosotros formas. Veiksmažodžių su -er galūnė yra -éis: coméis, bebéis, leéis, aprendéis. Veiksmažodžių su -ir galūnė yra -ís: vivís, escribís, abrís. Formų vivéis ir escribéis nėra; draugų būrio klausiame ¿Dónde vivís? (Kur jūs gyvenate?). Abi galūnės turi kirčio ženklą, nes kirčiuojamas paskutinis skiemuo: /koˈmejs/, /biˈβis/. Lotynų Amerikoje vietoj vosotros vivís sakoma ustedes viven, bet Ispanijoje šių formų prireiks kasdien.",
+					"Veiksmažodžių su -er ir -ir vienaskaitos trečiasis asmuo baigiasi -e, be -s: Lucía lee el periódico (Lucía skaito laikraštį), niekada lees, nes tai tú forma. Lietuviškai skaito ir ji, ir jie, o ispaniškai daugiskaitai reikia -en: lee, bet leen. Neiginiai ir klausimai sudaromi kaip su -ar veiksmažodžiais: Marta no bebe café (Marta negeria kavos), ¿Vosotros coméis en casa? (Ar jūs valgote namie?). Daug dažnų veiksmažodžių su -er ir -ir yra netaisyklingi; apie juos bus vėliau."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "¿Vosotros vivís en Madrid?",
+						"reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+						"translation": "Ar jūs gyvenate Madride? (keliems draugams)",
+						"focus": "vivís",
+						"distractors": [
+							"vivéis",
+							"viven",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "¿Vosotros coméis en casa?",
+						"translation": "Ar jūs valgote namie? (keliems draugams)",
+						"focus": "coméis",
+						"distractors": [
+							"comís",
+							"comen",
+							"comeis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+						"translation": "Aš gyvenu Madride, o mano tėvai gyvena Tolede.",
+						"focus": "viven",
+						"distractors": [
+							"vive",
+							"vivís",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Lucía lee el periódico.",
+						"translation": "Lucía skaito laikraštį.",
+						"focus": "lee",
+						"distractors": [
+							"lees",
+							"leen",
+							"leo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Nosotros comemos a las dos.",
+						"translation": "Mes pietaujame antrą valandą.",
+						"focus": "comemos",
+						"distractors": [
+							"comen",
+							"coméis",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Mis amigos y yo escribimos en español.",
+						"translation": "Mes su draugais rašome ispaniškai.",
+						"focus": "escribimos",
+						"distractors": [
+							"escribemos",
+							"escriben",
+							"escribís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Marta no bebe café.",
+						"translation": "Marta negeria kavos.",
+						"focus": "bebe",
+						"distractors": [
+							"bebes",
+							"beben",
+							"bebo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "Las tiendas abren a las diez.",
+						"translation": "Parduotuvės atsidaro dešimtą valandą.",
+						"focus": "abren",
+						"distractors": [
+							"abre",
+							"abrís",
+							"abrimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Numbers 0–100",
+			"lesson": {
+				"id": "a1-numbers-0-100",
+				"level": "a1",
+				"title": "Skaičiai nuo 0 iki 100",
+				"summary": "Skaičiai iki trisdešimties rašomi vienu žodžiu (dieciséis, veintidós), o nuo trisdešimt vieno dešimtys ir vienetai jungiami žodžiu y: treinta y uno, cuarenta y cinco. Uno prieš vyriškosios giminės daiktavardį virsta un, prieš moteriškosios – una.",
+				"pattern": [
+					"0–15: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+					"16–29 vienu žodžiu: dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+					"30–100: treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+				],
+				"body": [
+					"Nuo cero iki quince kiekvienas skaičius turi savo žodį: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince. Skaičiai nuo 16 iki 29 rašomi vienu žodžiu: dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve. Dieciséis, veintidós, veintitrés ir veintiséis paskutinis skiemuo turi kirčio ženklą, /djeθiˈsejs/, /bejntiˈðos/. Veinte y dos, parašyta trimis žodžiais, yra pasenusi rašyba: rašykite veintidós.",
+					"Dešimtys yra treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, o 100 yra cien. Nuo 31 vienetai eina po dešimčių ir jungiami žodžiu y (ir): treinta y uno, cuarenta y cinco, noventa y nueve. Tvarka tokia pati kaip lietuviškai, bet lietuviškai tarp dešimčių ir vienetų ir nesakome, todėl lengva suklysti ir pasakyti cuarenta cinco. Nekeiskite ir tvarkos: cinco y veinte ispaniškai nėra skaičius, ispanas išgirs laiką – dvidešimt minučių po penkių. Cien vartojamas vienas, be un priekyje: Son cien euros (Kainuoja šimtą eurų). Didesni už šimtą skaičiai bus kartu su datomis.",
+					"Uno ir kiekvienas skaičius, kuris baigiasi uno, prieš daiktavardį pasikeičia: prieš vyriškosios giminės daiktavardį – un, prieš moteriškosios – una. Veintiún euros (dvidešimt vienas euras), treinta y un años (trisdešimt vieni metai), bet veintiuna personas (dvidešimt vienas žmogus). Po dvidešimt vieno lietuviškai sakome vienaskaitą (euras, žmogus), o ispaniškai daiktavardis yra daugiskaitos: euros, personas. Vartojamas vienas, žodis lieka uno: ¿Cuántos? Veintiuno. Skaičiais sakomos kainos, Son treinta y cinco euros (Kainuoja trisdešimt penkis eurus), ir amžius, Mi abuela tiene noventa y un años (Mano močiutei devyniasdešimt vieni metai). Ispanijoje telefono numeriai paprastai skaitomi poromis: 645 28 19 07 yra seis, cuarenta y cinco, veintiocho, diecinueve, cero siete (kai kas pirmąją grupę skaito seiscientos cuarenta y cinco)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-0-100-1",
+						"text": "Son veintidós euros.",
+						"translation": "Kainuoja dvidešimt du eurus.",
+						"focus": "veintidós",
+						"distractors": [
+							"veinte dos",
+							"veintedós",
+							"veintidos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-2",
+						"text": "Somos dieciséis en clase.",
+						"reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+						"translation": "Klasėje mūsų yra šešiolika.",
+						"focus": "dieciséis",
+						"distractors": [
+							"diesiséis",
+							"dieciseis",
+							"dieceséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-3",
+						"text": "Son treinta y cinco euros.",
+						"translation": "Kainuoja trisdešimt penkis eurus.",
+						"focus": "treinta y cinco",
+						"distractors": [
+							"treinta cinco",
+							"cinco y treinta",
+							"treintecinco"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-4",
+						"text": "Son veintiún euros.",
+						"reading": "/son bejnˈtjun ˈewɾos/",
+						"translation": "Kainuoja dvidešimt vieną eurą.",
+						"focus": "veintiún",
+						"distractors": [
+							"veintiuno",
+							"veintiuna",
+							"veintiunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-5",
+						"text": "Somos veintiuna personas.",
+						"translation": "Mūsų yra dvidešimt vienas žmogus.",
+						"focus": "veintiuna",
+						"distractors": [
+							"veintiuno",
+							"veintiunas",
+							"veinte una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-6",
+						"text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+						"translation": "Numeris yra 645 28 19 07.",
+						"focus": "cuarenta y cinco",
+						"distractors": [
+							"cinco y cuarenta",
+							"cuarenta cinco",
+							"cuarentaycinco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-7",
+						"text": "Mi abuela tiene noventa y un años.",
+						"translation": "Mano močiutei devyniasdešimt vieni metai.",
+						"focus": "noventa y un",
+						"distractors": [
+							"noventa y uno",
+							"noventa y una",
+							"uno y noventa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-8",
+						"text": "Son cien euros.",
+						"translation": "Kainuoja šimtą eurų.",
+						"focus": "cien",
+						"distractors": [
+							"ciento",
+							"un cien",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Tener: having, age and states",
+			"lesson": {
+				"id": "a1-tener",
+				"level": "a1",
+				"title": "Tener: ką turite, kiek jums metų ir kaip jaučiatės (tengo, tienes, tiene)",
+				"summary": "Tener (turėti) yra netaisyklingas: tengo, tienes, tiene, tenemos, tenéis, tienen. Ispaniškai juo sakomas amžius, tengo treinta años, taip pat alkis, troškulys, šaltis, karštis ir kt.: tengo hambre, tengo frío.",
+				"pattern": [
+					"tengo, tienes, tiene, tenemos, tenéis, tienen",
+					"amžius: Tengo treinta años. ¿Cuántos años tienes? (niekada soy treinta)",
+					"tener hambre, sed, frío, calor, sueño, prisa, miedo; tengo mucha hambre"
+				],
+				"body": [
+					"Tener (turėti) yra netaisyklingas. Yo forma yra tengo, o kitose formose, kur kirčiuojamas kamienas, e virsta ie: tienes, tiene, tienen. Tenemos ir tenéis išlaiko bendraties e: tengo (turiu), tienes (turi), tiene (jis, ji turi; usted tiene), tenemos (turime), tenéis (turite, keliems draugams), tienen (jie, jos turi; ustedes tienen). Šis veiksmažodis vartojamas kalbant apie nuosavybę ir šeimą: Mis padres tienen una casa en el pueblo (Mano tėvai turi namą kaime), ¿Vosotros tenéis coche? (Ar jūs turite automobilį?), Tengo dos hermanos (Turiu du brolius arba brolį ir seserį).",
+					"Amžių ispaniškai „turime“: Tengo treinta años (Man trisdešimt metų, pažodžiui „turiu trisdešimt metų“), ¿Cuántos años tienes? (Kiek tau metų?). Lietuviškai vartojame naudininką (man, tau), o ispaniškai žmogus yra veiksnys, ir reikia tener. Ser ir estar čia netinka: soy treinta ir estoy treinta yra klaidos. Visada pridėkite años, nebent iš klausimo jau aišku, apie ką kalbama.",
+					"Su tener ir daiktavardžiu reiškiama ir daug fizinių pojūčių, kuriuos lietuviškai sakome įvairiai: tener hambre (būti alkanam), tener sed (norėti gerti), tener frío (kam nors šalta), tener calor (kam nors karšta), tener sueño (norėti miego), tener prisa (skubėti), tener miedo (bijoti). Taigi Tengo frío (Man šalta), ne estoy frío; Lo siento, tengo prisa (Atsiprašau, skubu); Los niños tienen sueño (Vaikai nori miego). Estoy hambriento sakoma, bet skamba dramatiškai, lyg „mirštu iš bado“: kasdien sakoma tengo hambre. Kadangi tai daiktavardžiai, labai čia yra ne muy, o su daiktavardžiu derinamas mucho: tengo mucho frío, tengo mucho calor, o su moteriškosios giminės daiktavardžiais hambre ir sed – tengo mucha hambre, tengo mucha sed. Tener que (reikėti, privalėti) vėliau turės atskirą pamoką."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-1",
+						"text": "Tengo treinta años.",
+						"translation": "Man trisdešimt metų.",
+						"focus": "Tengo",
+						"distractors": [
+							"Soy",
+							"Estoy",
+							"Hay"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-2",
+						"text": "¿Cuántos años tienes?",
+						"translation": "Kiek tau metų?",
+						"focus": "tienes",
+						"distractors": [
+							"eres",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-3",
+						"text": "¿Vosotros tenéis coche?",
+						"translation": "Ar jūs turite automobilį? (keliems draugams)",
+						"focus": "tenéis",
+						"distractors": [
+							"tienéis",
+							"tienes",
+							"tenemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-4",
+						"text": "Tengo mucha hambre.",
+						"translation": "Labai noriu valgyti.",
+						"focus": "mucha hambre",
+						"distractors": [
+							"mucho hambre",
+							"muy hambre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-5",
+						"text": "Mis padres tienen una casa en el pueblo.",
+						"translation": "Mano tėvai turi namą kaime.",
+						"focus": "tienen",
+						"distractors": [
+							"tiene",
+							"tenen",
+							"tienéis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-6",
+						"text": "—¿Tienes frío? —No, tengo calor.",
+						"translation": "– Ar tau šalta? – Ne, man karšta.",
+						"focus": "tengo calor",
+						"distractors": [
+							"estoy calor",
+							"soy calor",
+							"tengo caliente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-7",
+						"text": "Lo siento, tengo prisa.",
+						"translation": "Atsiprašau, skubu.",
+						"focus": "tengo prisa",
+						"distractors": [
+							"estoy prisa",
+							"soy prisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-8",
+						"text": "Los niños tienen sueño.",
+						"translation": "Vaikai nori miego.",
+						"focus": "tienen sueño",
+						"distractors": [
+							"están sueño",
+							"son sueño"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Estar: where things are and how you are",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar: kur kas nors yra ir kaip jaučiatės (estoy, estás, está)",
+				"summary": "Estar yra antrasis veiksmažodis, reiškiantis būti. Juo sakoma, kur kas nors yra, Madrid está en el centro, ir kaip kas nors jaučiasi ar kokios būsenos yra šiuo metu: estoy cansado, ¿cómo estás?",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están",
+					"vieta: Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+					"būsenos: Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+				],
+				"body": [
+					"Veiksmažodžio estar (būti) netaisyklinga yo forma ir kirčiavimas: estoy (esu), estás (esi), está (jis, ji yra; usted está), estamos (esame), estáis (esate, keliems draugams), están (jie, jos yra; ustedes están). Estás, está, estáis ir están paskutinis skiemuo turi kirčio ženklą. Be jo esta ir estas yra kiti žodžiai (ši, šios), todėl kirčio ženklas čia svarbus.",
+					"Pirmoji estar vartosena – vieta: kur yra žmogus, daiktas ar vietovė. Madrid está en el centro de España (Madridas yra Ispanijos centre), Mis padres están en Sevilla (Mano tėvai yra Sevilijoje), ¿Dónde estás? Estoy en el trabajo (Kur tu? Esu darbe). Lietuviškai visur tinka būti, todėl dažnai per klaidą pasirenkamas ser ir sakoma es en la calle: kai sakote, kur kas nors yra, reikia estar.",
+					"Antroji vartosena – būsenos ir jausmai, tai, kaip kas nors jaučiasi šiuo metu: Estoy cansado (Esu pavargęs), Elena está enfadada (Elena supykusi), Estamos contentos (Esame patenkinti). Apie tai klausiama ir pasisveikinus ¿Cómo estás? (Kaip laikaisi?), o atsakoma Estoy bien, gracias arba tiesiog Bien. Būdvardis derinamas su asmeniu: vyras sako estoy cansado, moteris – estoy cansada, grupė – estamos cansados. Bien ir mal nesikeičia, nes tai prieveiksmiai: estamos bien. Kada apibūdinant žmones vartoti ser, o kada estar, netrukus bus atskira pamoka."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "Madrid está en el centro de España.",
+						"translation": "Madridas yra Ispanijos centre.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "—¿Cómo estás? —Muy bien, gracias.",
+						"translation": "– Kaip laikaisi? – Labai gerai, ačiū.",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "Hoy Elena está cansada.",
+						"translation": "Šiandien Elena pavargusi.",
+						"focus": "está cansada",
+						"distractors": [
+							"es cansada",
+							"está cansado",
+							"está cansados"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Mis padres están en Sevilla.",
+						"translation": "Mano tėvai yra Sevilijoje.",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "¿Vosotros estáis bien?",
+						"translation": "Ar jums viskas gerai? (keliems draugams)",
+						"focus": "estáis",
+						"distractors": [
+							"estás",
+							"estan",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "Marta y Luis están enfadados.",
+						"translation": "Marta ir Luisas yra supykę.",
+						"focus": "enfadados",
+						"distractors": [
+							"enfadado",
+							"enfadadas",
+							"enfadada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-7",
+						"text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+						"translation": "– Ana, kur tu? – Esu darbe.",
+						"focus": "Estoy",
+						"distractors": [
+							"Soy",
+							"Estás",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Hay versus estar",
+			"lesson": {
+				"id": "a1-hay",
+				"level": "a1",
+				"title": "Hay ar estar: kas kur nors yra ir kur yra konkretus daiktas",
+				"summary": "Hay reiškia yra (kas nors egzistuoja) ir turi vieną formą abiem skaičiams. Vartokite jį tam, kas dar neminėta (hay un bar, no hay leche), o estar – kai sakote, kur yra žinomas, konkretus daiktas (el bar está en la plaza).",
+				"pattern": [
+					"hay + un / una / unos / skaičius / be artikelio: Hay un bar. Hay dos farmacias. No hay leche.",
+					"el / la / vardas + estar: El bar está en la plaza. El Museo del Prado está en Madrid.",
+					"¿Hay un cajero por aquí? / ¿Dónde está el cajero?"
+				],
+				"body": [
+					"Hay reiškia yra ir vienaskaitoje, ir daugiskaitoje, jo forma nesikeičia: Hay un bar en la plaza (Aikštėje yra baras), Hay dos farmacias en la calle Mayor (Mayor gatvėje yra dvi vaistinės). Neiginys yra no hay: No hay leche (Nėra pieno). Klausimas – tiesiog ¿Hay...?: ¿Hay un cajero por aquí? (Ar čia kur nors yra bankomatas?). Hay yra veiksmažodžio haber forma, bet kol kas pakaks jos vienos. Nesakykite es hay: antro būti čia nereikia. Neieškokite ir daugiskaitos formos, están dos bancos yra klaida: hay tinka ir vienam, ir keliems daiktams, o veiksnio prieš jį nėra.",
+					"Hay įveda ką nors nauja: tai, apie ką klausiate ar ką minite pirmą kartą. Estar pasako, kur yra konkretus, jau žinomas dalykas: su el, la, los, las, vardu arba mi ir tu. Lietuviškai abiem atvejais sakome yra, o skirtumą dažnai rodo žodžių tvarka. Palyginkite: Hay un bar en la plaza (Aikštėje yra baras: pranešu, kad jis ten yra) ir El bar está en la plaza (Baras yra aikštėje: žinote, apie kurį barą kalbama, sakau, kur jis). Ši paprasta taisyklė tinka beveik visada: po hay eina un, una, unos, unas, skaičius, mucho arba daiktavardis be artikelio, o prieš estar – el, la, los, las arba vardas. Taigi sakome Hay un museo, bet El Museo del Prado está en el paseo del Prado. Hay el museo ir están dos bancos yra tipiškos klaidos.",
+					"Todėl skiriasi ir klausimai. ¿Hay una farmacia por aquí? klausia, ar netoliese apskritai yra vaistinė, o ¿Dónde está la farmacia? – kur yra tam tikra vaistinė. Kiti haber laikai bus daug vėliau."
+				],
+				"examples": [
+					{
+						"id": "a1-hay-1",
+						"text": "Hay un bar en la plaza.",
+						"translation": "Aikštėje yra baras.",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Ha",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-2",
+						"text": "El bar está en la plaza.",
+						"translation": "Baras yra aikštėje.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-3",
+						"text": "Hay dos farmacias en la calle Mayor.",
+						"translation": "Mayor gatvėje yra dvi vaistinės.",
+						"focus": "Hay",
+						"distractors": [
+							"Están",
+							"Hayan",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-4",
+						"text": "No hay leche.",
+						"translation": "Nėra pieno.",
+						"focus": "hay",
+						"distractors": [
+							"está",
+							"están",
+							"hayan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-5",
+						"text": "¿Hay un cajero por aquí?",
+						"translation": "Ar čia kur nors yra bankomatas?",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Es",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-6",
+						"text": "El Museo del Prado está en el paseo del Prado.",
+						"translation": "Prado muziejus yra Prado bulvare.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-7",
+						"text": "Hay muchos turistas en Madrid.",
+						"translation": "Madride yra daug turistų.",
+						"focus": "Hay",
+						"distractors": [
+							"Es",
+							"Ha",
+							"Hayan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Ser or estar: the basic contrast",
+			"lesson": {
+				"id": "a1-ser-estar-basics",
+				"level": "a1",
+				"title": "Ser ar estar: pagrindinis skirtumas",
+				"summary": "Ser pasako, kas ar koks kas nors yra: tapatybė, kilmė, profesija, būdas, medžiaga, laikas. Estar pasako, kur kas nors yra ir kokios būsenos yra dabar: Carlos es guapo, bet hoy Carlos está muy guapo.",
+				"pattern": [
+					"ser: tapatybė, kilmė, profesija, savybės, medžiaga, laikas: Es de Granada. Son las tres.",
+					"estar: vieta ir būsenos: Estamos en Toledo. Estoy enfadada.",
+					"es guapo (apskritai) / está guapo hoy (šiandien, gražiai atrodo)"
+				],
+				"body": [
+					"Ispanų kalboje yra du veiksmažodžiai, reiškiantys būti, ir vertimas nepadės pasirinkti, nes lietuviškas būti apima abu. Ser apibūdina, kas ar koks kas nors yra. Juo sakoma tapatybė, Soy Ana; kilmė, Lucía es de Granada; profesija, Marta y yo somos profesoras; savybės, kurios apibrėžia žmogų ar daiktą, Carlos es alto, La casa es grande; medžiaga, La mesa es de madera (Stalas yra iš medžio); ir laikas, Son las tres (Trečia valanda).",
+					"Estar apibūdina, kur kas nors yra ir kokios būsenos yra šiuo metu. Juo sakoma vieta, Marta y yo estamos en Toledo (Mes su Marta esame Tolede), ir kintančios būsenos bei jausmai, Hoy estoy enfadada con Luis (Šiandien esu supykusi ant Luiso), El café está frío (Kava šalta, ji atšalo). Dažnos klaidos yra soy cansado ir es en Madrid: nuovargis yra būsena, o Madridas – vieta, todėl abiem atvejais reikia estar.",
+					"Su kai kuriais būdvardžiais galimi abu veiksmažodžiai, ir nuo jų keičiasi reikšmė. Carlos es guapo reiškia, kad Carlosas gražus: toks jis yra. ¡Hoy estás muy guapa! reiškia „Šiandien tu labai graži!“: kalbama apie tai, kaip atrodai dabar. Panašiai La película es aburrida (Filmas nuobodus) apibūdina filmą, o Estoy aburrido (Man nuobodu) – savijautą. Naudinga savęs paklausti: ar sakau, koks šis dalykas yra, ar koks jis yra dabar? Kai kurių būdvardžių reikšmė su ser ir estar pasikeičia visiškai; apie juos bus A2 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-basics-1",
+						"text": "¡Hoy estás muy guapa!",
+						"translation": "Šiandien tu labai graži!",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-2",
+						"text": "Lucía es de Granada.",
+						"translation": "Lucía yra iš Granados.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-3",
+						"text": "Hoy estoy enfadada con Luis.",
+						"translation": "Šiandien esu supykusi ant Luiso.",
+						"focus": "estoy",
+						"distractors": [
+							"soy",
+							"es"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-4",
+						"text": "¡Uf! El café está frío.",
+						"translation": "Fui! Kava šalta.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-5",
+						"text": "La mesa es de madera.",
+						"translation": "Stalas yra iš medžio.",
+						"focus": "es de madera",
+						"distractors": [
+							"está de madera",
+							"hay de madera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-6",
+						"text": "Son las tres.",
+						"translation": "Trečia valanda.",
+						"focus": "Son",
+						"distractors": [
+							"Están",
+							"Hay",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-7",
+						"text": "Marta y yo somos profesoras.",
+						"translation": "Mes su Marta esame mokytojos.",
+						"focus": "somos",
+						"distractors": [
+							"estamos",
+							"son",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-8",
+						"text": "Marta y yo estamos en Toledo.",
+						"translation": "Mes su Marta esame Tolede.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"son",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "This and that: este, ese, aquel",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Šis, tas, anas: este, ese, aquel ir esto, eso, aquello",
+				"summary": "Ispanų kalboje yra trys rodomieji įvardžiai: este (šis, prie manęs), ese (tas, prie jūsų arba netoli) ir aquel (anas, ten toli). Kiekvienas derinamas su daiktavardžiu. Nežinomam daiktui vartokite esto, eso, aquello: ¿Qué es esto?",
+				"pattern": [
+					"este, esta, estos, estas (aquí: prie manęs)",
+					"ese, esa, esos, esas (ahí: prie jūsų) / aquel, aquella, aquellos, aquellas (allí: toli)",
+					"esto, eso, aquello – nežinomam daiktui ar minčiai: ¿Qué es esto?"
+				],
+				"body": [
+					"Trys ispanų kalbos rodomieji įvardžiai primena lietuviškus šis, tas ir anas. Este (šis, šitas) rodo tai, kas yra arti kalbančiojo, ir siejasi su aquí (čia): Este libro es muy bueno (Ši knyga labai gera). Ese (tas) rodo tai, kas yra prie pašnekovo arba netoli, ir siejasi su ahí (ten): Esas gafas son de Ana (Tie akiniai – Anos). Aquel (anas, tas ten) rodo tai, kas toli nuo abiejų, ir siejasi su allí (ten, toliau): Aquella casa de allí es de mis abuelos (Anas namas ten yra mano senelių). Visi jie derinami su daiktavardžiu: este, esta, estos, estas; ese, esa, esos, esas; aquel, aquella, aquellos, aquellas. Atkreipkite dėmesį, kad vyriškosios giminės formos este ir ese baigiasi -e, o vyriškosios giminės daugiskaita yra estos ir esos.",
+					"Kasdienėje Ispanijos kalboje ese labai dažnas, daug kas jį vartoja ir ten, kur galėtų būti aquel. Juo nusakomas ir laikas, jau minėtas momentas: Ese día no trabajo (Tą dieną nedirbu). Lietuviškai apie tolimą daiktą dažnai pasakome tiesiog tas, todėl besimokantieji linkę visai vengti aquel; jo prireikia nedažnai, bet vartokite jį tam, kas aiškiai toli: aquellas montañas (anie kalnai).",
+					"Kai nežinote, kas tai per daiktas, arba kalbate apie situaciją ar mintį, nėra daiktavardžio, su kuriuo būtų galima derinti, todėl vartojamos bevardės giminės formos esto, eso ir aquello, kurios nesikeičia: ¿Qué es esto? (Kas tai yra?), ¿Qué es aquello de allí? (Kas tai yra ten, toliau?), Eso es (Būtent). Dažna klaida – klausti ¿Qué es este? apie daiktą, kurio nemokate pavadinti; este reikalauja numanomo vyriškosios giminės daiktavardžio, todėl nežinomam daiktui vartokite esto. Anksčiau atskirai vartojami rodomieji įvardžiai buvo rašomi su kirčio ženklu (éste); pagal dabartinę RAE (Ispanijos karališkosios akademijos) rašybą jie rašomi be jo: Este es mi hermano (Tai mano brolis)."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "¿Qué es esto?",
+						"translation": "Kas tai yra? (apie daiktą šalia manęs)",
+						"focus": "esto",
+						"distractors": [
+							"estos",
+							"estas",
+							"ésto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Este libro es muy bueno.",
+						"translation": "Ši knyga labai gera.",
+						"focus": "Este",
+						"distractors": [
+							"Esto",
+							"Esta",
+							"Estos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Esas gafas son de Ana.",
+						"translation": "Tie akiniai yra Anos.",
+						"focus": "Esas",
+						"distractors": [
+							"Esos",
+							"Esa",
+							"Eso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Aquella casa de allí es de mis abuelos.",
+						"translation": "Anas namas ten yra mano senelių.",
+						"focus": "Aquella",
+						"distractors": [
+							"Aquel",
+							"Aquello",
+							"Aquellas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Ese día no trabajo.",
+						"translation": "Tą dieną nedirbu.",
+						"focus": "Ese",
+						"distractors": [
+							"Esa",
+							"Eso",
+							"Esos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "¿Qué es aquello de allí?",
+						"translation": "Kas tai yra ten, toliau?",
+						"focus": "aquello",
+						"distractors": [
+							"aquellos",
+							"aquellas",
+							"aquéllo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Estos zapatos son nuevos.",
+						"translation": "Šie batai nauji.",
+						"focus": "Estos",
+						"distractors": [
+							"Estas",
+							"Este",
+							"Estes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Possessives: mi, tu, su, vuestro",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Savybiniai įvardžiai: mi, tu, su, nuestro, vuestro",
+				"summary": "Savybinis įvardis derinamas su tuo, kas turima, o ne su savininku: mis amigos, nuestras casas, vuestro piso. Su gali reikšti jo, jos, jų arba jūsų (usted, ustedes); jei neaišku, pridėkite de + asmenį.",
+				"pattern": [
+					"mi / mis, tu / tus, su / sus (derinami tik skaičiumi)",
+					"nuestro, nuestra, nuestros, nuestras; vuestro, vuestra, vuestros, vuestras",
+					"su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+				],
+				"body": [
+					"Savybiniai įvardžiai eina prieš daiktavardį: mi (mano), tu (tavo), su (jo, jos; jūsų, kai kreipiamasi usted), nuestro (mūsų), vuestro (jūsų, keliems draugams) ir vėl su (jų; jūsų, kai kreipiamasi ustedes). Mi, tu ir su prieš daugiskaitos daiktavardį tik gauna -s: mi amigo, mis amigos; tu llave, tus llaves (tavo raktai). Nuestro ir vuestro turi keturias formas: nuestro piso, nuestra casa, nuestros amigos, nuestras casas. Savybinis tu rašomas be kirčio ženklo; tú su kirčio ženklu yra asmeninis įvardis tu.",
+					"Savybinis įvardis derinamas su tuo, kas turima, o ne su savininku. Lietuviams tai pagrindinis sunkumas, nes mano, tavo, mūsų, jūsų nesikeičia: mano draugas, mano draugai. Ana vive con sus padres (Ana gyvena su savo tėvais): sus yra daugiskaita, nes padres yra daugiskaita, o ne dėl Anos. Nuestra casa (mūsų namas) yra moteriškosios giminės, nes tokia yra casa, net jei visi mes vyrai. Lietuviškai skiriame jo, jos ir jų, o ispaniškai visa tai yra su, kaip ir mandagusis jūsų. Atskiro žodžio, atitinkančio savo, ispanų kalboje irgi nėra: vartojamas asmenį atitinkantis mi, tu, su ir t. t.",
+					"Kadangi su turi tiek daug reikšmių, prireikus pridedama de + asmuo: Es su coche gali reikšti jo, jos, jų arba jūsų automobilį, todėl galima sakyti el coche de él, el coche de ella, el coche de usted. Kreipiantis usted, įprastas žodis jūsų yra su: ¿Este es su coche, señor Martín? (Ar čia jūsų automobilis, pone Martínai?). Draugų būriui sakome vuestro, vosotros atitikmenį: Chicos, ¿dónde están vuestras mochilas? (Vaikinai, kur jūsų kuprinės?), ¿Vuestro piso es grande? Lotynų Amerikoje čia vartojami su ir sus, nes vosotros ten nevartojamas, bet Ispanijoje įprasta forma yra vuestro. Formos mío ir el mío bus A2 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Nuestra casa es pequeña.",
+						"translation": "Mūsų namas mažas.",
+						"focus": "Nuestra",
+						"distractors": [
+							"Nuestro",
+							"Nuestras",
+							"Nuestros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "¿Vuestro piso es grande?",
+						"translation": "Ar jūsų butas didelis? (keliems draugams)",
+						"focus": "Vuestro",
+						"distractors": [
+							"Vuestra",
+							"Vuestros",
+							"Vosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Mis amigos son de Bilbao.",
+						"translation": "Mano draugai yra iš Bilbao.",
+						"focus": "Mis",
+						"distractors": [
+							"Mi",
+							"Míos",
+							"Mías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Ana vive con sus padres.",
+						"translation": "Ana gyvena su savo tėvais.",
+						"focus": "sus",
+						"distractors": [
+							"su",
+							"suyos",
+							"ses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "¿Este es su coche, señor Martín?",
+						"translation": "Ar čia jūsų automobilis, pone Martínai?",
+						"focus": "su",
+						"distractors": [
+							"sus",
+							"suyo",
+							"vuestro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Tus llaves están en la mesa.",
+						"translation": "Tavo raktai yra ant stalo.",
+						"focus": "Tus",
+						"distractors": [
+							"Tu",
+							"Tús",
+							"Tuyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Chicos, ¿dónde están vuestras mochilas?",
+						"translation": "Vaikinai, kur jūsų kuprinės?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Muy or mucho",
+			"lesson": {
+				"id": "a1-muy-mucho",
+				"level": "a1",
+				"title": "Muy ar mucho: labai ir daug",
+				"summary": "Muy (labai) eina prieš būdvardį arba prieveiksmį: muy grande, muy bien. Mucho eina po veiksmažodžio (trabaja mucho), o prieš daiktavardį derinamas su juo (mucha gente, muchos amigos). Niekada nesakykite muy mucho.",
+				"pattern": [
+					"muy + būdvardis arba prieveiksmis: muy grande, muy bien, muy cerca",
+					"veiksmažodis + mucho: Trabaja mucho. / mucho, mucha, muchos, muchas + daiktavardis: mucha gente",
+					"taip pat poco ir bastante: poca leche, pocos amigos, bastante grande"
+				],
+				"body": [
+					"Muy reiškia labai ir eina tik prieš būdvardį arba prieveiksmį: Madrid es muy grande (Madridas labai didelis), Estoy muy bien (Jaučiuosi labai gerai), Vivimos muy cerca del centro (Gyvename labai arti centro). Jo forma nesikeičia.",
+					"Mucho turi dvi paskirtis. Po veiksmažodžio jis reiškia daug ir nesikeičia: Mi padre trabaja mucho (Mano tėvas daug dirba), Lees mucho (Tu daug skaitai). Prieš daiktavardį jis irgi reiškia daug, bet derinamas su daiktavardžiu, nors lietuviškas daug nesikeičia: mucho dinero (daug pinigų), mucha gente (daug žmonių; gente yra moteriškosios giminės vienaskaita), muchos amigos (daug draugų), muchas casas. Mucho gali būti ir savarankiškas atsakymas, kur lietuviškai sakome labai: —¿Estás cansado? —Sí, mucho (– Ar tu pavargęs? – Taip, labai.). Muy vienas nevartojamas: sí, muy yra klaida.",
+					"Lietuviškai sakome labai alkanas arba labai noriu valgyti, todėl kyla pagunda sakyti muy hambre. Tačiau junginyje tengo hambre žodis hambre yra daiktavardis, todėl reikia mucha: Tengo mucha hambre (Labai noriu valgyti). Taip pat Tengo mucho trabajo (Turiu daug darbo), ne muy trabajo. Neverskite pažodžiui ir labai daug: ne muy mucho, o tiesiog mucho: Trabaja mucho. Poco (mažai, nedaug) vartojamas lygiai taip pat kaip mucho: Como poco (Mažai valgau), poca leche, pocos amigos. Bastante (gana, nemažai, pakankamai) prieš būdvardžius eina kaip muy, La casa es bastante grande (Namas gana didelis), o prieš daiktavardžius derinamas tik skaičiumi: bastantes bares. Priesaga -ísimo (grandísimo) bus vėliau."
+				],
+				"examples": [
+					{
+						"id": "a1-muy-mucho-1",
+						"text": "Madrid es muy grande.",
+						"translation": "Madridas labai didelis.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-2",
+						"text": "Mi padre trabaja mucho.",
+						"translation": "Mano tėvas daug dirba.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-3",
+						"text": "Hay mucha gente en la plaza.",
+						"translation": "Aikštėje yra daug žmonių.",
+						"focus": "mucha",
+						"distractors": [
+							"mucho",
+							"muy",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-4",
+						"text": "Tengo muchos amigos en Sevilla.",
+						"translation": "Sevilijoje turiu daug draugų.",
+						"focus": "muchos",
+						"distractors": [
+							"muy",
+							"mucho",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-5",
+						"text": "Tengo mucho trabajo.",
+						"translation": "Turiu daug darbo.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-6",
+						"text": "—¿Estás cansado? —Sí, mucho.",
+						"translation": "– Ar tu pavargęs? – Taip, labai.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-7",
+						"text": "La casa es bastante grande.",
+						"translation": "Namas gana didelis.",
+						"focus": "bastante",
+						"distractors": [
+							"bastantes",
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-8",
+						"text": "Vivimos muy cerca del centro.",
+						"translation": "Gyvename labai arti centro.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Telling the time",
+			"lesson": {
+				"id": "a1-telling-time",
+				"level": "a1",
+				"title": "Kaip pasakyti laiką: ¿Qué hora es? Son las dos y media",
+				"summary": "¿Qué hora es? Es la una; son las dos, las tres... Pridėkite y cuarto, y media, menos cuarto arba minutes. ¿A qué hora...? A las ocho. Ispanijoje la tarde trunka maždaug nuo antros dienos iki devintos vakaro.",
+				"pattern": [
+					"¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+					"¿A qué hora...? A la una, a las ocho, a las 17:30",
+					"de la mañana, de la tarde (maždaug iki 21 val.), de la noche"
+				],
+				"body": [
+					"Laiko klausiama ¿Qué hora es? (Kelinta valanda?). Atsakoma su ser ir artikeliu la arba las, nes numanomas moteriškosios giminės žodis hora (valanda): Es la una (Pirma valanda) – su es ir la, nes viena yra vienaskaita, o visoms kitoms valandoms son las: Son las dos, son las diez. Lietuviškai valandą sakome kelintiniu skaitvardžiu (antra), o ispaniškai – kiekiniu (dos). Artikelis būtinas: son dos yra dažna klaida. Minutės po valandos pridedamos su y (ir): Son las dos y cinco, y cuarto (penkiolika minučių), y veinte, y media (trisdešimt minučių). Minutės iki valandos atimamos su menos (minus, be): Son las ocho menos cuarto (Be ketvirčio aštuonios), Son las ocho menos diez.",
+					"Būkite atidūs sakydami pusę valandos. Son las dos y media yra 2.30, lietuviškai pusė trijų. Lietuviškai skaičiuojame iki ateinančios valandos, o ispaniškai y media pridedama prie jau praėjusios, todėl skaičius kitas: dos, ne tres. Pasakymo son las media tres nėra. Kai klausiate, kada kas nors vyksta, vartokite ¿A qué hora...? (Kelintą valandą...?), o atsakykite su a la arba a las: El autobús llega a las ocho (Autobusas atvyksta aštuntą valandą), a la una. Tvarkaraščiuose, parduotuvėse ir per radiją vartojama 24 valandų sistema: El autobús llega a las 17:30, sakoma a las diecisiete treinta.",
+					"Šnekant pridedama de la mañana (ryto), de la tarde (dienos arba vakaro) arba de la noche (vakaro arba nakties). Ispanijoje para skirstoma savaip: la mañana trunka iki pietų, maždaug iki antros valandos; mediodía yra pietų metas, apie antrą; la tarde tęsiasi maždaug iki devynių, todėl las ocho de la tarde yra 20 val., nors lietuviškai sakome aštunta vakaro; po to prasideda la noche. Po tikslaus laiko sakykite de la tarde. Kai tikslaus laiko nėra, sakykite por: Trabajo por la mañana (Dirbu rytais), Por la tarde estudio (Lotynų Amerikoje čia girdėsite ir en la tarde). Ispanai valgo vėlai: En España comemos a las dos (Ispanijoje pietaujame antrą valandą), o vakarieniaujama dažnai devintą ar dešimtą. ¿A qué hora cenáis? (Kelintą valandą jūs vakarieniaujate?) yra įprastas klausimas draugams."
+				],
+				"examples": [
+					{
+						"id": "a1-telling-time-1",
+						"text": "—¿Qué hora es? —Es la una.",
+						"translation": "– Kelinta valanda? – Pirma.",
+						"focus": "Es la una",
+						"distractors": [
+							"Son la una",
+							"Es una",
+							"Son las una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-2",
+						"text": "Son las dos y cuarto.",
+						"translation": "Dabar penkiolika minučių po dviejų.",
+						"focus": "Son las",
+						"distractors": [
+							"Es las",
+							"Son",
+							"Están las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-3",
+						"text": "Son las dos y media.",
+						"translation": "Dabar pusė trijų (2.30).",
+						"focus": "las dos y media",
+						"distractors": [
+							"las media tres",
+							"las dos media",
+							"la media dos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-4",
+						"text": "Son las ocho menos cuarto.",
+						"translation": "Dabar be ketvirčio aštuonios.",
+						"focus": "menos cuarto",
+						"distractors": [
+							"menos de cuarto",
+							"cuarto menos",
+							"antes cuarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-5",
+						"text": "El autobús llega a las 17:30.",
+						"translation": "Autobusas atvyksta 17.30 val.",
+						"focus": "a las",
+						"distractors": [
+							"en las",
+							"a la",
+							"las"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-6",
+						"text": "En España comemos a las dos.",
+						"translation": "Ispanijoje pietaujame antrą valandą.",
+						"focus": "a las dos",
+						"distractors": [
+							"en las dos",
+							"a dos",
+							"las dos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-7",
+						"text": "Lucía trabaja hasta las ocho de la tarde.",
+						"translation": "Lucía dirba iki aštuntos vakaro (Ispanijoje tai dar popietė).",
+						"focus": "de la tarde",
+						"distractors": [
+							"de las tarde",
+							"en la tarde",
+							"a la tarde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-8",
+						"text": "¿A qué hora cenáis?",
+						"translation": "Kelintą valandą jūs vakarieniaujate? (keliems draugams)",
+						"focus": "A qué hora",
+						"distractors": [
+							"Qué hora",
+							"En qué hora",
+							"A cuál hora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

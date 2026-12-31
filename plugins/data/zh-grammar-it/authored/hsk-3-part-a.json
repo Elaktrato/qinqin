@@ -1,0 +1,4553 @@
+{
+	"level": {
+		"id": "hsk-3"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "前缀 (老-)",
+			"lesson": {
+				"id": "hsk3-prefix-lao",
+				"level": "hsk-3",
+				"title": "老-: prefisso per appellativi familiari, ordine di nascita e alcuni nomi",
+				"summary": "老 davanti a un cognome forma un appellativo amichevole, davanti a un numero indica l'ordine di nascita tra fratelli e sorelle, ed è parte fissa di alcuni nomi come 老师 e 老虎.",
+				"pattern": [
+					"老 + cognome",
+					"老 + 大 / 二 / 三 …",
+					"老 + radice nominale (老师, 老虎, 老家)"
+				],
+				"body": [
+					"老 (lǎo) è un prefisso con tre funzioni comuni. Davanti a un cognome di una sillaba forma un modo amichevole e familiare di chiamare o nominare una persona della tua età o più grande: 老王, 老张, 老李. Davanti a 大, 二, 三 e così via indica l'ordine dei figli in una famiglia: 老大 è il primogenito, 老二 il secondo, 老三 il terzo. In alcuni nomi è semplicemente parte della parola e non aggiunge alcuna idea di età: 老师 (insegnante), 老虎 (tigre, anche un cucciolo), 老家 (paese d'origine), 老板 (capo).",
+					"L'esempio di contrasto usa 小 (livello 1): 小李. 小 + cognome è la forma amichevole per chi è più giovane di te; 老 + cognome è per chi ha la tua età o è più grande. Entrambi si uniscono solo al cognome.",
+					"Errore comune: mettere 老 davanti a un nome completo o a un nome proprio (老王小明). Di' 老王, oppure il nome completo senza 老."
+				],
+				"examples": [
+					{
+						"id": "hsk3-prefix-lao-1",
+						"text": "老张是我们的经理。",
+						"reading": "Lǎo Zhāng shì wǒmen de jīnglǐ.",
+						"translation": "Il vecchio Zhang è il nostro direttore.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-2",
+						"text": "他是家里的老大。",
+						"reading": "tā shì jiā li de lǎodà.",
+						"translation": "Lui è il primogenito della famiglia.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"子",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-3",
+						"text": "我妹妹是老三。",
+						"reading": "wǒ mèimei shì lǎosān.",
+						"translation": "Mia sorella minore è la terzogenita.",
+						"focus": "老",
+						"distractors": [
+							"们",
+							"吗",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-4",
+						"text": "老虎在山上睡觉。",
+						"reading": "lǎohǔ zài shān shang shuìjiào.",
+						"translation": "La tigre dorme sulla montagna.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"们",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-5",
+						"text": "我的老家在南方。",
+						"reading": "wǒ de lǎojiā zài nánfāng.",
+						"translation": "Il mio paese d'origine è nel sud.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-6",
+						"text": "小李是新来的同事。",
+						"reading": "Xiǎo Lǐ shì xīn lái de tóngshì.",
+						"translation": "Xiao Li è il collega appena arrivato. (Xiao Li è più giovane di chi parla)",
+						"focus": "小",
+						"distractors": [
+							"第",
+							"们",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "后缀 (-家, -子, -员)",
+			"lesson": {
+				"id": "hsk3-suffixes-jia-zi-yuan",
+				"level": "hsk-3",
+				"title": "I suffissi -家, -子 e -员: esperti, nomi di uso quotidiano e personale",
+				"summary": "-家 indica un esperto o un artista, -子 è una terminazione comune dei nomi e -员 indica chi svolge un lavoro o fa parte di un gruppo.",
+				"pattern": [
+					"campo + 家 (画家, 科学家)",
+					"radice + 子 (桌子, 帽子, 儿子)",
+					"attività + 员 (服务员, 运动员)"
+				],
+				"body": [
+					"Un suffisso si attacca alla fine di una parola. 家 (jiā) dopo un campo di attività indica un esperto o un artista riconosciuto: 画家 (pittore), 科学家 (scienziato), 音乐家 (musicista), 作家 (scrittore). 子 (zi, tono neutro) è una terminazione comune dei nomi di uso quotidiano: 桌子, 椅子, 帽子, 儿子, 孩子, 筷子. 员 (yuán) indica chi svolge un lavoro o è membro di un gruppo: 服务员 (cameriere), 运动员 (atleta), 演员 (attore), 售货员 (commesso).",
+					"L'esempio di contrasto usa 们 (livello 1), che rende plurale un nome di persona: 演员们. 们 può seguire un nome che ha già 员 o 家; aggiunge l'idea di più persone, non un mestiere.",
+					"Errore comune: scambiare i suffissi. In italiano -ista va bene sia per «pianista» sia per «barista», in cinese invece devi scegliere: 家 è per un esperto stimato (科学家, non 科学员); 员 è per un addetto o un giocatore (服务员, non 服务家)."
+				],
+				"examples": [
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-1",
+						"text": "他爸爸是一位画家。",
+						"reading": "tā bàba shì yí wèi huàjiā.",
+						"translation": "Suo padre è un pittore.",
+						"focus": "家",
+						"distractors": [
+							"员",
+							"子",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-2",
+						"text": "我想当科学家。",
+						"reading": "wǒ xiǎng dāng kēxuéjiā.",
+						"translation": "Voglio diventare scienziato.",
+						"focus": "家",
+						"distractors": [
+							"员",
+							"子",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-3",
+						"text": "服务员，请给我一双筷子。",
+						"reading": "fúwùyuán, qǐng gěi wǒ yì shuāng kuàizi.",
+						"translation": "Cameriere, mi dia un paio di bacchette, per favore.",
+						"focus": "员",
+						"distractors": [
+							"家",
+							"子",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-4",
+						"text": "她是一名游泳运动员。",
+						"reading": "tā shì yì míng yóuyǒng yùndòngyuán.",
+						"translation": "Lei è un'atleta di nuoto.",
+						"focus": "员",
+						"distractors": [
+							"家",
+							"子",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-5",
+						"text": "我的帽子在哪儿？",
+						"reading": "wǒ de màozi zài nǎr?",
+						"translation": "Dov'è il mio cappello?",
+						"focus": "子",
+						"distractors": [
+							"家",
+							"员",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-6",
+						"text": "他们的儿子今年五岁。",
+						"reading": "tāmen de érzi jīnnián wǔ suì.",
+						"translation": "Il loro figlio compie cinque anni quest'anno.",
+						"focus": "子",
+						"distractors": [
+							"家",
+							"员",
+							"面"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-7",
+						"text": "演员们都很累。",
+						"reading": "yǎnyuánmen dōu hěn lèi.",
+						"translation": "Gli attori sono tutti molto stanchi.",
+						"focus": "们",
+						"distractors": [
+							"子",
+							"边",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "方位名词 (东, 南, 西, 北, 北方, 东方, 南方, 西方, 中间)",
+			"lesson": {
+				"id": "hsk3-compass-directions",
+				"level": "hsk-3",
+				"title": "Punti cardinali: 东 南 西 北, 北方 南方 东方 西方, e 中间",
+				"summary": "东, 南, 西 e 北 si combinano con 边 per indicare un lato di un luogo e con 方 per indicare una direzione o una regione; 中间 significa «in mezzo» o «tra».",
+				"pattern": [
+					"N + 的 + 东边 / 南边 / 西边 / 北边",
+					"东方 / 南方 / 西方 / 北方 (+ 的 + N)",
+					"在 + A 和 B + 中间"
+				],
+				"body": [
+					"东 (dōng, est), 南 (nán, sud), 西 (xī, ovest) e 北 (běi, nord) non si usano da soli come nomi di luogo, ma possono seguire 往 o 向 (往东走, 向东流). Dopo un nome di luogo prendono 边: 学校的东边, 城市的北边. Con 方 indicano una direzione o una grande regione: 北方 (il nord di un paese), 南方, 东方 (l'est; anche l'Oriente), 西方 (l'ovest; anche l'Occidente, i paesi occidentali). Nelle direzioni composte est e ovest vengono per primi, al contrario dell'italiano «sud-est» e «nord-ovest»: 东南, 西北.",
+					"中间 (zhōngjiān) è il centro di qualcosa o lo spazio tra due cose: 在超市和书店中间. 中 da solo qui non funziona come parola di luogo.",
+					"L'esempio di contrasto usa 右 (livello 2): 往右走. 左 e 右 danno la direzione rispetto a chi parla, mentre i punti cardinali danno una direzione fissa. Errore comune: usare il punto cardinale da solo, o 方, per il lato di un luogo piccolo (中国的北, 超市东方). Usa 北方 per una regione e 东边 per il lato di un edificio."
+				],
+				"examples": [
+					{
+						"id": "hsk3-compass-directions-1",
+						"text": "太阳从东边出来了。",
+						"reading": "tàiyáng cóng dōngbian chūlai le.",
+						"translation": "Il sole è sorto a est.",
+						"focus": "东",
+						"distractors": [
+							"中",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-2",
+						"text": "我家在城市的北边。",
+						"reading": "wǒ jiā zài chéngshì de běibian.",
+						"translation": "Casa mia è nella parte nord della città.",
+						"focus": "北",
+						"distractors": [
+							"中",
+							"们",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-3",
+						"text": "北方的冬天非常冷。",
+						"reading": "běifāng de dōngtiān fēicháng lěng.",
+						"translation": "Al nord gli inverni sono molto freddi.",
+						"focus": "北方",
+						"distractors": [
+							"北",
+							"中",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-4",
+						"text": "南方人喜欢吃米饭。",
+						"reading": "nánfāng rén xǐhuan chī mǐfàn.",
+						"translation": "Alla gente del sud piace mangiare il riso.",
+						"focus": "南方",
+						"distractors": [
+							"南",
+							"左",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-5",
+						"text": "西方的节日跟中国的不一样。",
+						"reading": "xīfāng de jiérì gēn Zhōngguó de bù yíyàng.",
+						"translation": "Le feste occidentali sono diverse da quelle cinesi.",
+						"focus": "西方",
+						"distractors": [
+							"西",
+							"里",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-6",
+						"text": "东方的天已经亮了。",
+						"reading": "dōngfāng de tiān yǐjīng liàng le.",
+						"translation": "Il cielo a oriente è già chiaro.",
+						"focus": "东方",
+						"distractors": [
+							"东",
+							"中",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-7",
+						"text": "银行在超市和书店中间。",
+						"reading": "yínháng zài chāoshì hé shūdiàn zhōngjiān.",
+						"translation": "La banca è tra il supermercato e la libreria.",
+						"focus": "中间",
+						"distractors": [
+							"东方",
+							"南方",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-compass-directions-8",
+						"text": "请往右走，银行就在那儿。",
+						"reading": "qǐng wǎng yòu zǒu, yínháng jiù zài nàr.",
+						"translation": "Vada a destra, la banca è proprio lì.",
+						"focus": "右",
+						"distractors": [
+							"中",
+							"们",
+							"的"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "能愿动词 (需要, 该, 应该, 愿意, 得)",
+			"lesson": {
+				"id": "hsk3-modal-verbs",
+				"level": "hsk-3",
+				"title": "I verbi modali 需要, 应该/该, 愿意 e 得 (děi)",
+				"summary": "需要 dice che qualcosa è necessario, 应该 e 该 dicono che cosa è giusto o previsto, 愿意 dice che qualcuno è disposto a fare qualcosa e 得 (děi) dice che bisogna farlo.",
+				"pattern": [
+					"A + 需要 + V / N",
+					"A + 应该 / 该 / 得 + V",
+					"A + (很) 愿意 + V"
+				],
+				"body": [
+					"需要 (xūyào) significa «avere bisogno di». Può reggere un verbo (你需要多休息) o un nome (我需要一张地图), senza niente che corrisponda al nostro «di», e il soggetto può essere una cosa: 这个问题需要好好想一想. 应该 (yīnggāi) e il più breve e colloquiale 该 (gāi) dicono che cosa è giusto o previsto: 你应该早点儿告诉我, 你不该这么晚才回家. 愿意 (yuànyì) dice che una persona è disposta a fare qualcosa e può prendere 很: 我很愿意帮助你.",
+					"得 (děi) è colloquiale e significa «dovere»: 我得早点儿睡. Si scrive come la particella 得 (de), ma si legge děi e sta davanti a un verbo. La sua negazione è 不用 (non c'è bisogno), non 不得.",
+					"L'esempio di contrasto usa 会 (livello 1) per una previsione: 明天会下雨吗？ 会 può riferirsi al tempo atmosferico; 愿意 no, perché il tempo non ha volontà. Errore comune: usare 愿意 con una cosa come soggetto, o dire 不得 per «non c'è bisogno di»."
+				],
+				"examples": [
+					{
+						"id": "hsk3-modal-verbs-1",
+						"text": "我需要一张地图。",
+						"reading": "wǒ xūyào yì zhāng dìtú.",
+						"translation": "Ho bisogno di una cartina.",
+						"focus": "需要",
+						"distractors": [
+							"应该",
+							"愿意",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-2",
+						"text": "这个问题需要好好想一想。",
+						"reading": "zhège wèntí xūyào hǎohǎo xiǎng yi xiǎng.",
+						"translation": "Questo problema richiede un'attenta riflessione.",
+						"focus": "需要",
+						"distractors": [
+							"愿意",
+							"很",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-3",
+						"text": "你不该这么晚才回家。",
+						"reading": "nǐ bù gāi zhème wǎn cái huí jiā.",
+						"translation": "Non dovresti tornare a casa così tardi.",
+						"focus": "该",
+						"distractors": [
+							"很",
+							"了",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-4",
+						"text": "你应该早点儿告诉我。",
+						"reading": "nǐ yīnggāi zǎo diǎnr gàosu wǒ.",
+						"translation": "Avresti dovuto dirmelo prima.",
+						"focus": "应该",
+						"distractors": [
+							"很",
+							"过",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-5",
+						"text": "我很愿意帮助你。",
+						"reading": "wǒ hěn yuànyì bāngzhù nǐ.",
+						"translation": "Sono dispostissimo ad aiutarti.",
+						"focus": "愿意",
+						"distractors": [
+							"得",
+							"吗",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-6",
+						"text": "明天要考试，我得早点儿睡。",
+						"reading": "míngtiān yào kǎoshì, wǒ děi zǎo diǎnr shuì.",
+						"translation": "Domani c'è l'esame, devo andare a dormire presto.",
+						"focus": "得",
+						"distractors": [
+							"的",
+							"地",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-7",
+						"text": "明天会下雨吗？",
+						"reading": "míngtiān huì xià yǔ ma?",
+						"translation": "Domani pioverà?",
+						"focus": "会",
+						"distractors": [
+							"愿意",
+							"很",
+							"过"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"需要",
+					"应该",
+					"该",
+					"愿意",
+					"得"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "离合词 (放假, 见面, 结婚, 洗澡; 离开, 完成, 分开)",
+			"lesson": {
+				"id": "hsk3-separable-verbs",
+				"level": "hsk-3",
+				"title": "Verbi separabili: 放假 见面 结婚 洗澡 e 离开 完成 分开",
+				"summary": "Le parole verbo-oggetto come 见面 si aprono per accogliere 了, 过, un classificatore o 的; le parole verbo-complemento come 离开 si aprono per accogliere 得 o 不.",
+				"pattern": [
+					"V + 了 / 过 / 个 / numero + classificatore + O (见过一次面)",
+					"V + 得 / 不 + C (离不开, 完得成)",
+					"跟 + persona + 见面"
+				],
+				"body": [
+					"I verbi separabili verbo-oggetto hanno una parte verbale e una parte oggetto. 放假 (essere in vacanza), 见面 (incontrarsi), 结婚 (sposarsi) e 洗澡 (fare il bagno) lasciano entrare altre parole tra le due parti: 放了一个星期的假, 见过一次面, 是去年结的婚, 洗个澡. Poiché la parola contiene già un oggetto, non può prenderne un altro: in italiano «incontrare» regge un oggetto diretto, in cinese si dice 跟他见面, non 见面他.",
+					"Le parole verbo-complemento hanno un verbo e un risultato: 离开 (lasciare, andarsene), 完成 (portare a termine), 分开 (separare). 得 o 不 si mette tra le due parti per dire «potere» o «non potere»: 离得开 / 离不开, 完得成 / 完不成, 分不开.",
+					"L'esempio di contrasto usa 帮助, un verbo normale che regge direttamente un oggetto: 他经常帮助我. 帮忙 (livello 2) è separabile e non può farlo: 他经常帮忙我 è sbagliato, 他经常帮我的忙 è corretto. Errore comune: mettere l'oggetto o il classificatore dopo la parola intera, come in 见面他 o 见面一次."
+				],
+				"examples": [
+					{
+						"id": "hsk3-separable-verbs-1",
+						"text": "学校放了一个星期的假。",
+						"reading": "xuéxiào fàng le yí ge xīngqī de jià.",
+						"translation": "La scuola ha fatto una settimana di vacanza.",
+						"focus": "了",
+						"distractors": [
+							"着",
+							"在",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-2",
+						"text": "我们俩只见过两次面。",
+						"reading": "wǒmen liǎ zhǐ jiàn guo liǎng cì miàn.",
+						"translation": "Noi due ci siamo incontrati solo due volte.",
+						"focus": "过",
+						"distractors": [
+							"在",
+							"得",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-3",
+						"text": "他们是去年结的婚。",
+						"reading": "tāmen shì qùnián jié de hūn.",
+						"translation": "Si sono sposati l'anno scorso.",
+						"focus": "的",
+						"distractors": [
+							"得",
+							"地",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-4",
+						"text": "累了一天，快去洗个澡吧。",
+						"reading": "lèi le yì tiān, kuài qù xǐ ge zǎo ba.",
+						"translation": "È stata una giornata faticosa, vai subito a farti un bagno.",
+						"focus": "个",
+						"distractors": [
+							"们",
+							"张",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-5",
+						"text": "我离不开这个城市。",
+						"reading": "wǒ lí bu kāi zhège chéngshì.",
+						"translation": "Non riesco a staccarmi da questa città.",
+						"focus": "开",
+						"distractors": [
+							"完",
+							"见",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-6",
+						"text": "作业太多了，我完不成。",
+						"reading": "zuòyè tài duō le, wǒ wán bu chéng.",
+						"translation": "Ci sono troppi compiti, non riesco a finirli.",
+						"focus": "成",
+						"distractors": [
+							"开",
+							"见",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-7",
+						"text": "他们俩感情很好，分不开。",
+						"reading": "tāmen liǎ gǎnqíng hěn hǎo, fēn bu kāi.",
+						"translation": "Quei due sono molto legati, non si possono separare.",
+						"focus": "不",
+						"distractors": [
+							"没",
+							"很",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-8",
+						"text": "他经常帮助我。",
+						"reading": "tā jīngcháng bāngzhù wǒ.",
+						"translation": "Lui mi aiuta spesso.",
+						"focus": "帮助",
+						"distractors": [
+							"帮忙",
+							"见面",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "疑问代词 (怎样)",
+			"lesson": {
+				"id": "hsk3-question-zenyang",
+				"level": "hsk-3",
+				"title": "怎样: chiedere come, in che modo e di che tipo",
+				"summary": "怎样 chiede il modo davanti a un verbo, lo stato alla fine di una frase e il tipo davanti a 的 + nome.",
+				"pattern": [
+					"A + 怎样 + V？",
+					"A + 怎样？",
+					"一个怎样的 + N？"
+				],
+				"body": [
+					"怎样 (zěnyàng) è un equivalente un po' più formale di 怎么 e 怎么样. Davanti a un verbo chiede come si fa qualcosa: 这个字怎样写？ 我们应该怎样学好汉语？ Alla fine di una frase chiede uno stato o un'opinione: 你最近身体怎样？ 你看这件衣服怎样？ Davanti a 的 e a un nome chiede di che tipo: 他是一个怎样的人？",
+					"L'esempio di contrasto usa 怎么 per esprimere sorpresa o chiedere il perché: 你怎么又迟到了？ 怎么 può chiedere «perché» o «come mai»; 怎样 chiede solo «come» o «di che tipo», quindi 你怎样又迟到了 è sbagliato.",
+					"Errore comune: usare 怎么 davanti a 的 (一个怎么的人). Davanti a 的 + nome usa 怎样 o 怎么样."
+				],
+				"examples": [
+					{
+						"id": "hsk3-question-zenyang-1",
+						"text": "这个字怎样写？",
+						"reading": "zhège zì zěnyàng xiě?",
+						"translation": "Come si scrive questo carattere?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"多少",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-2",
+						"text": "你最近身体怎样？",
+						"reading": "nǐ zuìjìn shēntǐ zěnyàng?",
+						"translation": "Come va la tua salute ultimamente?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"哪儿",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-zenyang-3",
+						"text": "他是一个怎样的人？",
+						"reading": "tā shì yí ge zěnyàng de rén?",
+						"translation": "Che tipo di persona è?",
+						"focus": "怎样",
+						"distractors": [
+							"怎么",
+							"哪",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-4",
+						"text": "我们应该怎样学好汉语？",
+						"reading": "wǒmen yīnggāi zěnyàng xuéhǎo Hànyǔ?",
+						"translation": "Come dobbiamo fare per imparare bene il cinese?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"哪",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-5",
+						"text": "你看这件衣服怎样？",
+						"reading": "nǐ kàn zhè jiàn yīfu zěnyàng?",
+						"translation": "Come ti sembra questo vestito?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"谁",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-6",
+						"text": "你怎么又迟到了？",
+						"reading": "nǐ zěnme yòu chídào le?",
+						"translation": "Come mai sei di nuovo in ritardo?",
+						"focus": "怎么",
+						"distractors": [
+							"怎样",
+							"什么",
+							"哪"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"怎样"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "疑问代词的非疑问用法 (任指, 不定指)",
+			"lesson": {
+				"id": "hsk3-question-words-indefinite",
+				"level": "hsk-3",
+				"title": "Interrogativi senza domanda: qualsiasi cosa, chiunque, ovunque e qualcosa",
+				"summary": "Un interrogativo seguito da 都 o 也 significa «qualsiasi» o «ogni» (什么都, 谁都); lo stesso interrogativo ripetuto collega due frasi; in un'affermazione può significare «qualcosa», «da qualche parte» o «qualcuno».",
+				"pattern": [
+					"interrogativo + 都 / 也 + (不 / 没) + V",
+					"…interrogativo…, 就…interrogativo…",
+					"V + 点儿 + 什么 / 在哪儿 + V"
+				],
+				"body": [
+					"Un interrogativo non pone sempre una domanda. Davanti a 都 o 也 significa «qualsiasi» o «ogni», e con 不 o 没 significa «niente», «nessuno» o «da nessuna parte»: 他什么都不想吃, 谁都知道这件事, 周末我哪儿也没去, 怎么走都可以. L'interrogativo sta prima di 都 o 也, davanti al verbo.",
+					"Lo stesso interrogativo può comparire in due frasi collegate da 就, e i due si riferiscono alla stessa cosa: 你想吃什么就吃什么 (mangia quello che vuoi). In un'affermazione un interrogativo può anche indicare qualcosa, un luogo o qualcuno che non si precisa: 吃点儿什么吧, 我好像在哪儿见过他.",
+					"L'esempio di contrasto è una domanda normale: 你周末去哪儿了？ Qui 哪儿 chiede un luogo e vuole una risposta. Con 都 o 也, nella struttura doppia o in un'affermazione, l'interrogativo non chiede nulla. Errore comune: lasciare l'interrogativo dopo il verbo, come il nostro «niente» in «non voglio mangiare niente» (我都不想吃什么); di' 我什么都不想吃."
+				],
+				"examples": [
+					{
+						"id": "hsk3-question-words-indefinite-1",
+						"text": "他什么都不想吃。",
+						"reading": "tā shénme dōu bù xiǎng chī.",
+						"translation": "Non vuole mangiare niente.",
+						"focus": "都",
+						"distractors": [
+							"还",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-2",
+						"text": "周末我哪儿也没去。",
+						"reading": "zhōumò wǒ nǎr yě méi qù.",
+						"translation": "Nel fine settimana non sono andato da nessuna parte.",
+						"focus": "哪儿",
+						"distractors": [
+							"什么",
+							"谁",
+							"几"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-words-indefinite-3",
+						"text": "谁都知道这件事。",
+						"reading": "shéi dōu zhīdào zhè jiàn shì.",
+						"translation": "Lo sanno tutti.",
+						"focus": "谁",
+						"distractors": [
+							"什么",
+							"哪儿",
+							"几"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-words-indefinite-4",
+						"text": "你想吃什么就吃什么。",
+						"reading": "nǐ xiǎng chī shénme jiù chī shénme.",
+						"translation": "Mangia quello che vuoi.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"都",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-5",
+						"text": "去车站怎么走都可以。",
+						"reading": "qù chēzhàn zěnme zǒu dōu kěyǐ.",
+						"translation": "Per andare alla stazione va bene qualsiasi strada.",
+						"focus": "怎么",
+						"distractors": [
+							"什么",
+							"为什么",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-6",
+						"text": "我好像在哪儿见过他。",
+						"reading": "wǒ hǎoxiàng zài nǎr jiàn guo tā.",
+						"translation": "Mi sembra di averlo già visto da qualche parte.",
+						"focus": "哪儿",
+						"distractors": [
+							"什么",
+							"谁",
+							"几"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-words-indefinite-7",
+						"text": "你饿了就吃点儿什么吧。",
+						"reading": "nǐ è le jiù chī diǎnr shénme ba.",
+						"translation": "Se hai fame, mangia qualcosa.",
+						"focus": "什么",
+						"distractors": [
+							"哪儿",
+							"谁",
+							"怎么"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-8",
+						"text": "你周末去哪儿了？",
+						"reading": "nǐ zhōumò qù nǎr le?",
+						"translation": "Dove sei andato nel fine settimana?",
+						"focus": "哪儿",
+						"distractors": [
+							"什么",
+							"谁",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "人称代词 (别人, 咱们)",
+			"lesson": {
+				"id": "hsk3-bieren-zanmen",
+				"level": "hsk-3",
+				"title": "别人 (gli altri) e 咱们 (noi, te compreso)",
+				"summary": "别人 significa «gli altri» e si usa da solo come pronome; 咱们 significa «noi» e include sempre la persona con cui parli.",
+				"pattern": [
+					"别人 (+ 的 + N)",
+					"V + 别人",
+					"咱们 + V (+ 吧)"
+				],
+				"body": [
+					"别人 (biéren) significa «gli altri», chiunque tranne la persona in questione. Funziona come un pronome: come soggetto (别人都走了), come oggetto (他总是想着别人) e davanti a 的 (别人的东西). 咱们 (zánmen) significa «noi» e include sempre chi ascolta; è comune nel cinese parlato del nord: 咱们一起去吃饭吧, 咱们班.",
+					"L'esempio di contrasto usa 我们 (livello 1): 老师，我们先走了，您慢慢吃. Chi parla se ne va e l'insegnante resta, quindi chi ascolta non è incluso e 咱们 è sbagliato; 我们 può includere o escludere chi ascolta, come il nostro «noi».",
+					"Errore comune: usare 别的 da solo per le persone (别的都走了 per «gli altri se ne sono andati»). 别的 ha bisogno di un nome oppure significa «altre cose»; per le persone di' 别人 o 别的人."
+				],
+				"examples": [
+					{
+						"id": "hsk3-bieren-zanmen-1",
+						"text": "这是别人的东西，你不能拿。",
+						"reading": "zhè shì biéren de dōngxi, nǐ bù néng ná.",
+						"translation": "Questa è roba di qualcun altro, non puoi prenderla.",
+						"focus": "别人",
+						"distractors": [
+							"吗",
+							"很",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-2",
+						"text": "咱们一起去吃饭吧。",
+						"reading": "zánmen yìqǐ qù chī fàn ba.",
+						"translation": "Andiamo a mangiare insieme.",
+						"focus": "咱们",
+						"distractors": [
+							"别的",
+							"这些",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-3",
+						"text": "别人都走了，只有他还在。",
+						"reading": "biéren dōu zǒu le, zhǐyǒu tā hái zài.",
+						"translation": "Gli altri se ne sono andati tutti, solo lui è ancora qui.",
+						"focus": "别人",
+						"distractors": [
+							"别的",
+							"吗",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-4",
+						"text": "咱们班的同学都很友好。",
+						"reading": "zánmen bān de tóngxué dōu hěn yǒuhǎo.",
+						"translation": "I compagni della nostra classe sono tutti molto cordiali.",
+						"focus": "咱们",
+						"distractors": [
+							"它们",
+							"吗",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-5",
+						"text": "你要多听听别人的意见。",
+						"reading": "nǐ yào duō tīngting biéren de yìjiàn.",
+						"translation": "Dovresti ascoltare di più le opinioni degli altri.",
+						"focus": "别人",
+						"distractors": [
+							"这么",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-6",
+						"text": "老师，我们先走了，您慢慢吃。",
+						"reading": "lǎoshī, wǒmen xiān zǒu le, nín mànmàn chī.",
+						"translation": "Professore, noi andiamo, Lei mangi con calma.",
+						"focus": "我们",
+						"distractors": [
+							"咱们",
+							"这些",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"别人",
+					"咱们"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "指示代词 (别的, 其他)",
+			"lesson": {
+				"id": "hsk3-biede-qita",
+				"level": "hsk-3",
+				"title": "别的 e 其他: altre cose, altre persone",
+				"summary": "别的 e 其他 significano entrambi «altro»; 别的 può stare da solo per «altre cose», mentre 其他 indica spesso il resto di un gruppo noto.",
+				"pattern": [
+					"别的 + N / 别的 (da solo)",
+					"其他 + N / 其他的",
+					"除了 A，其他 + N + 都…"
+				],
+				"body": [
+					"别的 (bié de) significa «altro». Sta davanti a un nome (别的颜色) o da solo per «altre cose» (你还想要别的吗？). Anche 其他 (qítā) significa «altro» e di solito indica il resto di un gruppo noto: 其他同学都回家了, 除了小王，其他人都来了. Usato da solo prende 的: 其他的都没买.",
+					"L'esempio di contrasto usa 别人 (vedi la lezione su 别人): 我没有把这件事告诉别人. Per «gli altri», cioè altre persone, il pronome è 别人; 别的 e 其他 hanno bisogno di un nome come 人 per indicare persone.",
+					"Errore comune: mettere 别人 davanti a un nome come se significasse «altro» (别人颜色). Usa 别的颜色 o 其他颜色."
+				],
+				"examples": [
+					{
+						"id": "hsk3-biede-qita-1",
+						"text": "你还想要别的吗？",
+						"reading": "nǐ hái xiǎng yào bié de ma?",
+						"translation": "Vuoi qualcos'altro?",
+						"focus": "别的",
+						"distractors": [
+							"别",
+							"这么",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-2",
+						"text": "我不喜欢这个颜色，有别的颜色吗？",
+						"reading": "wǒ bù xǐhuan zhège yánsè, yǒu bié de yánsè ma?",
+						"translation": "Questo colore non mi piace, ce ne sono altri?",
+						"focus": "别的",
+						"distractors": [
+							"别人",
+							"别",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-3",
+						"text": "其他同学都回家了。",
+						"reading": "qítā tóngxué dōu huí jiā le.",
+						"translation": "Gli altri studenti sono tutti tornati a casa.",
+						"focus": "其他",
+						"distractors": [
+							"别人",
+							"别",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-4",
+						"text": "除了小王，其他人都来了。",
+						"reading": "chúle Xiǎo Wáng, qítā rén dōu lái le.",
+						"translation": "A parte Xiao Wang, sono venuti tutti gli altri.",
+						"focus": "其他",
+						"distractors": [
+							"别人",
+							"那么",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-5",
+						"text": "我只买了水果，其他的都没买。",
+						"reading": "wǒ zhǐ mǎi le shuǐguǒ, qítā de dōu méi mǎi.",
+						"translation": "Ho comprato solo la frutta, il resto non l'ho comprato.",
+						"focus": "其他",
+						"distractors": [
+							"吗",
+							"很",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-6",
+						"text": "我没有把这件事告诉别人。",
+						"reading": "wǒ méiyǒu bǎ zhè jiàn shì gàosu biéren.",
+						"translation": "Non l'ho detto a nessun altro.",
+						"focus": "别人",
+						"distractors": [
+							"别的",
+							"其他",
+							"们"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"别的",
+					"其他"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "名量词 (把, 双, 张, 种, 层, 封, 页, 辆, 节, 所, 班, 段, 头, 句)",
+			"lesson": {
+				"id": "hsk3-measure-words-objects",
+				"level": "hsk-3",
+				"title": "Classificatori per oggetti, luoghi, veicoli e discorso: 把 双 张 种 层 封 页 辆 节 所 班 段 头 句",
+				"summary": "Ogni classificatore sta tra un numero o 这/那 e un nome e si adatta a un tipo di cose: 把 per le cose con il manico, 张 per le cose piatte, 辆 per i veicoli, 句 per le frasi.",
+				"pattern": [
+					"numero / 这 / 那 + classificatore + N",
+					"一把雨伞, 两张票, 几辆车, 一句话"
+				],
+				"body": [
+					"把 (bǎ) è per le cose che si tengono per un manico: 一把雨伞, 一把椅子. 双 (shuāng) è un paio: 一双鞋, 一双筷子. 张 (zhāng) è per le cose piatte: 一张票, 一张纸, 一张桌子. 种 (zhǒng) è un tipo: 这种楼. 层 (céng) è un piano o uno strato: 六层. 封 (fēng) è per le lettere, 页 (yè) per le pagine: 一封三页的信. 辆 (liàng) è per i veicoli: 几辆车.",
+					"节 (jié) conta le ore di lezione: 这节课. 所 (suǒ) è per scuole e ospedali: 那所大学. 班 (bān) conta le corse di linea di autobus, treni o aerei: 下一班车. 段 (duàn) è un tratto o una parte: 这段路, 这段话. 头 (tóu) è per gli animali grandi: 一头牛. 句 (jù) conta le frasi: 一句话.",
+					"L'esempio di contrasto usa 位 (livello 2), il classificatore cortese per le persone: 一位新同学. Nella stessa frase 班 è un nome (una classe di studenti), non il classificatore per le corse di un autobus. Errore comune: usare 个 o il classificatore sbagliato per veicoli e animali (一个车, 一张牛); di' 一辆车, 一头牛."
+				],
+				"examples": [
+					{
+						"id": "hsk3-measure-words-objects-1",
+						"text": "外面下雨了，你带一把雨伞吧。",
+						"reading": "wàimian xià yǔ le, nǐ dài yì bǎ yǔsǎn ba.",
+						"translation": "Fuori piove, prendi un ombrello.",
+						"focus": "把",
+						"distractors": [
+							"本",
+							"头",
+							"封"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-2",
+						"text": "我买了两张下一班车的票。",
+						"reading": "wǒ mǎi le liǎng zhāng xià yì bān chē de piào.",
+						"translation": "Ho comprato due biglietti per la prossima corsa dell'autobus.",
+						"focus": "班",
+						"distractors": [
+							"双",
+							"封",
+							"页"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-3",
+						"text": "这种楼一般有六层。",
+						"reading": "zhè zhǒng lóu yìbān yǒu liù céng.",
+						"translation": "Questo tipo di edificio ha di solito sei piani.",
+						"focus": "层",
+						"distractors": [
+							"节",
+							"页",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-4",
+						"text": "第一节课八点开始。",
+						"reading": "dì yī jié kè bā diǎn kāishǐ.",
+						"translation": "La prima ora di lezione comincia alle otto.",
+						"focus": "节",
+						"distractors": [
+							"辆",
+							"封",
+							"头"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-5",
+						"text": "这封信有三页，是那所大学寄来的。",
+						"reading": "zhè fēng xìn yǒu sān yè, shì nà suǒ dàxué jìlai de.",
+						"translation": "Questa lettera è di tre pagine, l'ha spedita quell'università.",
+						"focus": "封",
+						"distractors": [
+							"张",
+							"双",
+							"辆"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-6",
+						"text": "路上有一头牛，后面的几辆车都停下来了。",
+						"reading": "lù shang yǒu yì tóu niú, hòumian de jǐ liàng chē dōu tíng xiàlai le.",
+						"translation": "Sulla strada c'era una mucca e le macchine dietro si sono fermate tutte.",
+						"focus": "头",
+						"distractors": [
+							"张",
+							"把",
+							"封"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-7",
+						"text": "这段话里有一句我不懂。",
+						"reading": "zhè duàn huà li yǒu yí jù wǒ bù dǒng.",
+						"translation": "In questo brano c'è una frase che non capisco.",
+						"focus": "段",
+						"distractors": [
+							"双",
+							"辆",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-8",
+						"text": "我们班有一位新同学。",
+						"reading": "wǒmen bān yǒu yí wèi xīn tóngxué.",
+						"translation": "Nella nostra classe c'è un nuovo compagno.",
+						"focus": "位",
+						"distractors": [
+							"头",
+							"把",
+							"辆"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "名量词 (公斤, 斤, 角, 毛, 刻, 米; 借用 碗, 盘)",
+			"lesson": {
+				"id": "hsk3-measure-words-units",
+				"level": "hsk-3",
+				"title": "Unità e classificatori presi in prestito: 公斤 斤 角 毛 刻 米, 碗 盘",
+				"summary": "公斤 e 斤 misurano il peso, 角 e 毛 contano i decimi di yuan, 刻 è un quarto d'ora, 米 è un metro, e 碗 e 盘 usano la ciotola e il piatto come misura.",
+				"pattern": [
+					"numero + 公斤 / 斤 / 米 (+ N)",
+					"…块 / 元 + numero + 毛 / 角",
+					"numero + 碗 / 盘 + N"
+				],
+				"body": [
+					"公斤 (gōngjīn) è un chilogrammo e 斤 (jīn) è mezzo chilo, l'unità abituale nei mercati cinesi: 两斤苹果 è quindi un chilo di mele, non due. 米 (mǐ) è un metro; l'altezza si dice 一米八 (1,80 m). 刻 (kè) è un quarto d'ora: 三点一刻 (3:15), 三点三刻 (3:45).",
+					"Il denaro: 1 元 = 10 角 = 100 分. Nel parlato 块 sostituisce 元 e 毛 sostituisce 角: 三块五毛 nel parlato, 三元五角 nello scritto. I classificatori presi in prestito usano un recipiente: 一碗米饭, 一盘饺子.",
+					"L'esempio di contrasto usa 分钟 (livello 1): 二十分钟. 分 conta i minuti e va con qualsiasi numero; 刻 conta solo i quarti, quindi si dice 一刻 o 三刻, mai 二十刻. Errore comune: mescolare le parole del denaro parlate e scritte (三元五毛). Tieni 块 con 毛 e 元 con 角."
+				],
+				"examples": [
+					{
+						"id": "hsk3-measure-words-units-1",
+						"text": "我想买两斤苹果。",
+						"reading": "wǒ xiǎng mǎi liǎng jīn píngguǒ.",
+						"translation": "Vorrei comprare un chilo di mele.",
+						"focus": "斤",
+						"distractors": [
+							"米",
+							"刻",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-2",
+						"text": "这个箱子有二十公斤。",
+						"reading": "zhège xiāngzi yǒu èrshí gōngjīn.",
+						"translation": "Questa valigia pesa venti chili.",
+						"focus": "公斤",
+						"distractors": [
+							"刻",
+							"角",
+							"双"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-3",
+						"text": "一个面包三块五毛。",
+						"reading": "yí ge miànbāo sān kuài wǔ máo.",
+						"translation": "Un pane costa tre yuan e cinquanta.",
+						"focus": "毛",
+						"distractors": [
+							"刻",
+							"米",
+							"斤"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-4",
+						"text": "这张票三元五角。",
+						"reading": "zhè zhāng piào sān yuán wǔ jiǎo.",
+						"translation": "Questo biglietto costa 3,50 yuan.",
+						"focus": "角",
+						"distractors": [
+							"刻",
+							"米",
+							"碗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-5",
+						"text": "现在是三点一刻。",
+						"reading": "xiànzài shì sān diǎn yí kè.",
+						"translation": "Sono le tre e un quarto.",
+						"focus": "刻",
+						"distractors": [
+							"毛",
+							"米",
+							"斤"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-6",
+						"text": "他有一米八高。",
+						"reading": "tā yǒu yì mǐ bā gāo.",
+						"translation": "È alto un metro e ottanta.",
+						"focus": "米",
+						"distractors": [
+							"斤",
+							"刻",
+							"公斤"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-7",
+						"text": "他吃了一碗米饭和一盘饺子。",
+						"reading": "tā chī le yì wǎn mǐfàn hé yì pán jiǎozi.",
+						"translation": "Ha mangiato una ciotola di riso e un piatto di ravioli.",
+						"focus": "盘",
+						"distractors": [
+							"张",
+							"双",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-measure-words-units-8",
+						"text": "我等了你二十分钟。",
+						"reading": "wǒ děng le nǐ èrshí fēnzhōng.",
+						"translation": "Ti ho aspettato venti minuti.",
+						"focus": "分",
+						"distractors": [
+							"刻",
+							"毛",
+							"米"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "动量词 (口, 回, 遍, 声)",
+			"lesson": {
+				"id": "hsk3-verbal-measures",
+				"level": "hsk-3",
+				"title": "Classificatori per le azioni: 口, 回, 遍 e 声",
+				"summary": "Dopo un verbo, 口 conta bocconi e sorsi, 回 conta le volte, 遍 conta le esecuzioni complete dall'inizio alla fine e 声 conta i suoni o le brevi parole dette.",
+				"pattern": [
+					"V + (了) + numero + 口 / 回 / 遍 / 声 (+ O)",
+					"V + pronome + 一声"
+				],
+				"body": [
+					"Un classificatore verbale conta quante volte avviene un'azione. 口 (kǒu) conta bocconi e sorsi: 喝了一口茶, 尝了一口. 回 (huí) è una parola colloquiale per «volta», come 次: 我去过两回. 遍 (biàn) conta un'esecuzione completa dall'inizio alla fine: 读三遍, 看了两遍. 声 (shēng) conta un suono o una breve parola: 笑了一声, 跟我说一声 (fammi sapere).",
+					"Il numero e il classificatore seguono il verbo (e 了 o 过). Un nome oggetto di solito viene dopo di loro (喝了一口茶), ma un pronome viene prima: 叫了我一声.",
+					"L'esempio di contrasto usa 次 (livello 2): 游三次泳. 次 conta semplicemente le occorrenze; 遍 aggiunge l'idea di fare tutto da cima a fondo, quindi 游三遍泳 è sbagliato. In italiano diciamo «volta» in entrambi i casi, perciò l'errore comune è usare 遍 per l'andare in un posto (去过两遍上海); di' 两次 o 两回."
+				],
+				"examples": [
+					{
+						"id": "hsk3-verbal-measures-1",
+						"text": "他喝了一口茶。",
+						"reading": "tā hē le yì kǒu chá.",
+						"translation": "Ha bevuto un sorso di tè.",
+						"focus": "口",
+						"distractors": [
+							"页",
+							"声",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-2",
+						"text": "老师让我们把课文读三遍。",
+						"reading": "lǎoshī ràng wǒmen bǎ kèwén dú sān biàn.",
+						"translation": "L'insegnante ci ha fatto leggere il testo tre volte dall'inizio alla fine.",
+						"focus": "遍",
+						"distractors": [
+							"口",
+							"声",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-3",
+						"text": "那家饭馆我去过两回。",
+						"reading": "nà jiā fànguǎn wǒ qù guo liǎng huí.",
+						"translation": "In quel ristorante ci sono stato due volte.",
+						"focus": "回",
+						"distractors": [
+							"遍",
+							"口",
+							"声"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-verbal-measures-4",
+						"text": "到家了跟我说一声。",
+						"reading": "dào jiā le gēn wǒ shuō yì shēng.",
+						"translation": "Quando arrivi a casa, fammelo sapere.",
+						"focus": "声",
+						"distractors": [
+							"口",
+							"张",
+							"双"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-5",
+						"text": "她笑了一声，没说话。",
+						"reading": "tā xiào le yì shēng, méi shuō huà.",
+						"translation": "Ha fatto una risata e non ha detto niente.",
+						"focus": "声",
+						"distractors": [
+							"口",
+							"遍",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-6",
+						"text": "我尝了一口，太辣了。",
+						"reading": "wǒ cháng le yì kǒu, tài là le.",
+						"translation": "Ne ho assaggiato un boccone, era troppo piccante.",
+						"focus": "口",
+						"distractors": [
+							"声",
+							"页",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-7",
+						"text": "我每个星期游三次泳。",
+						"reading": "wǒ měi ge xīngqī yóu sān cì yǒng.",
+						"translation": "Vado a nuotare tre volte alla settimana.",
+						"focus": "次",
+						"distractors": [
+							"口",
+							"声",
+							"遍"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "量词重叠 (个个, 张张)",
+			"lesson": {
+				"id": "hsk3-measure-reduplication",
+				"level": "hsk-3",
+				"title": "Classificatori raddoppiati: 个个, 张张 significano «ognuno, senza eccezione»",
+				"summary": "Un classificatore raddoppiato come 个个 o 张张 significa «ognuno di essi»; sta davanti al verbo, di solito con 都.",
+				"pattern": [
+					"N + classificatore raddoppiato + 都 + predicato",
+					"个个 / 张张 / 本本 / 样样 / 天天"
+				],
+				"body": [
+					"Il raddoppiamento di un classificatore dà il significato di «ognuno, senza eccezione»: 同学个个都很努力, 照片张张都很好看. Lo stesso vale per altri classificatori: 本本 (ogni libro), 样样 (ogni tipo), 件件 (ogni capo, ogni cosa). Le parole di tempo si raddoppiano allo stesso modo: 天天 (ogni giorno). Il classificatore raddoppiato viene dopo la cosa che conta e prima del verbo, e di solito è accompagnato da 都.",
+					"L'esempio di contrasto usa 每 (livello 2): 每个人都有自己的爱好. 每 di norma vuole un classificatore dopo di sé e sta davanti al nome; il classificatore raddoppiato sostituisce 每 + classificatore e segue il nome.",
+					"Errore comune: mettere il classificatore raddoppiato dopo il verbo (我喜欢张张照片). Di' 这些照片我张张都喜欢 o 每张照片我都喜欢."
+				],
+				"examples": [
+					{
+						"id": "hsk3-measure-reduplication-1",
+						"text": "我们班的同学个个都很努力。",
+						"reading": "wǒmen bān de tóngxué gègè dōu hěn nǔlì.",
+						"translation": "Gli studenti della nostra classe sono tutti, dal primo all'ultimo, molto diligenti.",
+						"focus": "个个",
+						"distractors": [
+							"个",
+							"每",
+							"张张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-2",
+						"text": "这些照片张张都很好看。",
+						"reading": "zhèxiē zhàopiàn zhāngzhāng dōu hěn hǎokàn.",
+						"translation": "Queste foto sono belle una per una, tutte quante.",
+						"focus": "张张",
+						"distractors": [
+							"张",
+							"本本",
+							"每"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-3",
+						"text": "他做的菜样样都好吃。",
+						"reading": "tā zuò de cài yàngyàng dōu hǎochī.",
+						"translation": "Ogni piatto che cucina è buono.",
+						"focus": "样样",
+						"distractors": [
+							"样",
+							"每",
+							"张张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-4",
+						"text": "书架上的书本本都是新的。",
+						"reading": "shūjià shang de shū běnběn dōu shì xīn de.",
+						"translation": "I libri sullo scaffale sono nuovi, dal primo all'ultimo.",
+						"focus": "本本",
+						"distractors": [
+							"张张",
+							"每",
+							"本"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-5",
+						"text": "他天天早上去跑步。",
+						"reading": "tā tiāntiān zǎoshang qù pǎobù.",
+						"translation": "Va a correre tutte le mattine.",
+						"focus": "天天",
+						"distractors": [
+							"天",
+							"每",
+							"张张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-measure-reduplication-6",
+						"text": "每个人都有自己的爱好。",
+						"reading": "měi ge rén dōu yǒu zìjǐ de àihào.",
+						"translation": "Ogni persona ha i propri hobby.",
+						"focus": "每",
+						"distractors": [
+							"个个",
+							"张张",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "程度副词 (比较, 更, 还, 越)",
+			"lesson": {
+				"id": "hsk3-degree-adverbs-comparative",
+				"level": "hsk-3",
+				"title": "Avverbi di grado per confrontare: 比较, 更, 还 e 越",
+				"summary": "比较 significa «piuttosto» o «relativamente», 更 «ancora più», 还 «ancora più» in una frase con 比 o «abbastanza» davanti a 不错, e 越……越 significa «più … più».",
+				"pattern": [
+					"A + 比较 / 更 + Agg / V",
+					"A + 比 B + 还 + Agg；A + 还 + 不错 / 可以",
+					"A + 越 + V + 越 + Agg"
+				],
+				"body": [
+					"比较 (bǐjiào) esprime un grado moderato, «piuttosto» o «relativamente»: 今天比较冷. 更 (gèng) significa «ancora più» e sottintende un confronto con qualcosa di già menzionato: 我喜欢春天，更喜欢秋天. 还 (hái) come avverbio di grado ha due usi: in una frase con 比 significa «ancora più», spesso con sorpresa (今天比昨天还热); davanti a 不错 o 可以 significa «abbastanza, non male» (这个饭馆的菜还不错).",
+					"越 (yuè) si usa due volte: 越 + verbo + 越 + aggettivo dice che una cosa cresce insieme a un'altra: 他的汉语越说越好. L'espressione fissa 越来越 (sempre più) si studia con le espressioni fisse.",
+					"L'esempio di contrasto usa 最 (livello 2): 他跑得最快. 最 sceglie il primo di un gruppo; 更 e 还 confrontano con un'altra cosa. Errore comune: mettere 很 o 非常 in una frase con 比 (今天比昨天很热). Davanti all'aggettivo, dopo 比, usa 更 o 还, oppure niente: il nostro «più» non va tradotto."
+				],
+				"examples": [
+					{
+						"id": "hsk3-degree-adverbs-comparative-1",
+						"text": "今天比较冷，多穿点儿衣服。",
+						"reading": "jīntiān bǐjiào lěng, duō chuān diǎnr yīfu.",
+						"translation": "Oggi fa piuttosto freddo, copriti di più.",
+						"focus": "比较",
+						"distractors": [
+							"越",
+							"了",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-2",
+						"text": "我喜欢春天，更喜欢秋天。",
+						"reading": "wǒ xǐhuan chūntiān, gèng xǐhuan qiūtiān.",
+						"translation": "Mi piace la primavera, ma l'autunno mi piace ancora di più.",
+						"focus": "更",
+						"distractors": [
+							"越",
+							"了",
+							"有"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-3",
+						"text": "这个饭馆的菜还不错。",
+						"reading": "zhège fànguǎn de cài hái búcuò.",
+						"translation": "In questo ristorante si mangia abbastanza bene.",
+						"focus": "还",
+						"distractors": [
+							"越",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-4",
+						"text": "今天比昨天还热。",
+						"reading": "jīntiān bǐ zuótiān hái rè.",
+						"translation": "Oggi fa ancora più caldo di ieri.",
+						"focus": "还",
+						"distractors": [
+							"很",
+							"非常",
+							"越"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-5",
+						"text": "他的汉语越说越好。",
+						"reading": "tā de Hànyǔ yuè shuō yuè hǎo.",
+						"translation": "Più parla cinese, meglio lo parla.",
+						"focus": "越好",
+						"distractors": [
+							"更好",
+							"很好",
+							"好极"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-6",
+						"text": "我们三个人里，他跑得最快。",
+						"reading": "wǒmen sān ge rén li, tā pǎo de zuì kuài.",
+						"translation": "Di noi tre, lui è quello che corre più veloce.",
+						"focus": "最",
+						"distractors": [
+							"越",
+							"吗",
+							"在"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"比较",
+					"更",
+					"还",
+					"越"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "程度副词 (特别, 挺, 有些, 极)",
+			"lesson": {
+				"id": "hsk3-degree-adverbs-intensity",
+				"level": "hsk-3",
+				"title": "Avverbi di intensità: 特别, 挺, 有些 e 极",
+				"summary": "特别 significa «particolarmente» o «soprattutto», 挺 è un «piuttosto» colloquiale, 有些 significa «un po'» (di solito per cose sgradite) e 极 significa «estremamente», davanti a un aggettivo o in Agg + 极了.",
+				"pattern": [
+					"A + 特别 / 挺 / 有些 / 极 + Agg / V",
+					"A + 挺 + Agg + 的",
+					"Agg + 极了；…，特别是 + N"
+				],
+				"body": [
+					"特别 (tèbié) significa «molto» o «particolarmente»: 他对我们特别好. 特别是 + nome mette in rilievo un membro di un gruppo: 我喜欢水果，特别是苹果. 挺 (tǐng) è colloquiale e significa «piuttosto»; spesso ha 的 alla fine: 这本书挺有意思的.",
+					"有些 (yǒuxiē) come avverbio significa «un po'», come 有点儿, di solito per qualcosa di sgradito: 我有些担心他. 极 (jí) significa «estremamente». Davanti a un aggettivo è formale (这一点极重要); dopo un aggettivo, 极了 è colloquiale e forte: 好极了.",
+					"L'esempio di contrasto usa 有些 come pronome (livello 1), con il significato di «alcuni»: 有些人不喜欢吃辣的. Davanti a un nome 有些 significa «alcuni»; davanti a un aggettivo o a un verbo significa «un po'». Errore comune: mettere 了 dopo 极 + aggettivo (极好了). Di' 极好 o 好极了."
+				],
+				"examples": [
+					{
+						"id": "hsk3-degree-adverbs-intensity-1",
+						"text": "我喜欢水果，特别是苹果。",
+						"reading": "wǒ xǐhuan shuǐguǒ, tèbié shì píngguǒ.",
+						"translation": "Mi piace la frutta, soprattutto le mele.",
+						"focus": "特别",
+						"distractors": [
+							"挺",
+							"极",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-2",
+						"text": "他对我们特别好。",
+						"reading": "tā duì wǒmen tèbié hǎo.",
+						"translation": "Con noi è particolarmente gentile.",
+						"focus": "特别",
+						"distractors": [
+							"越",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-3",
+						"text": "这本书挺有意思的。",
+						"reading": "zhè běn shū tǐng yǒu yìsi de.",
+						"translation": "Questo libro è piuttosto interessante.",
+						"focus": "挺",
+						"distractors": [
+							"越",
+							"着",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-4",
+						"text": "我有些担心他。",
+						"reading": "wǒ yǒuxiē dānxīn tā.",
+						"translation": "Sono un po' preoccupato per lui.",
+						"focus": "有些",
+						"distractors": [
+							"越",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-5",
+						"text": "你的主意好极了！",
+						"reading": "nǐ de zhǔyi hǎo jí le!",
+						"translation": "La tua idea è assolutamente fantastica!",
+						"focus": "极",
+						"distractors": [
+							"特别",
+							"挺",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-6",
+						"text": "这一点极重要。",
+						"reading": "zhè yì diǎn jí zhòngyào.",
+						"translation": "Questo punto è estremamente importante.",
+						"focus": "极",
+						"distractors": [
+							"越",
+							"着",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-7",
+						"text": "有些人不喜欢吃辣的。",
+						"reading": "yǒuxiē rén bù xǐhuan chī là de.",
+						"translation": "Ad alcune persone non piace il cibo piccante.",
+						"focus": "有些",
+						"distractors": [
+							"特别",
+							"挺",
+							"极"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"特别",
+					"挺",
+					"有些",
+					"极"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "范围副词 (就, 一块儿, 一共, 只, 到处, 只是)",
+			"lesson": {
+				"id": "hsk3-scope-adverbs",
+				"level": "hsk-3",
+				"title": "Avverbi di ambito: 就 (solo), 一块儿, 一共, 只, 到处 e 只是",
+				"summary": "就 e 只 limitano a «solo», 只是 significa «semplicemente», 一共 dà un totale, 一块儿 significa «insieme» e 到处 significa «dappertutto».",
+				"pattern": [
+					"就 + N / pronome / numero；A + 只 + V",
+					"A + 一共 + numero / 多少",
+					"A + 一块儿 + V；到处 + 都 + …"
+				],
+				"body": [
+					"就 (jiù) può significare «solo» e sta davanti a un nome, a un pronome o a un numero: 今天就我一个人在家. 只 (zhǐ) significa «solo» e sta davanti al verbo, mentre in italiano «solo» segue spesso il verbo («ho solo cento yuan»): 我只有一百块钱. 只是 (zhǐshì) significa «semplicemente, soltanto»: 我只是问问. Tra due frasi 只是 può anche significare «solo che», un «ma» attenuato.",
+					"一共 (yígòng) significa «in totale» e va con un numero o con 多少: 这些东西一共多少钱？ 一块儿 (yíkuàir) è una parola colloquiale per «insieme», come 一起: 咱们一块儿去爬山吧. 到处 (dàochù) significa «dappertutto» e di solito va con 都: 到处都是花.",
+					"L'esempio di contrasto usa 都 (livello 1): 这些菜我都喜欢吃. 都 si riferisce a ciascuna delle cose menzionate prima; 一共 somma le cose fino a un numero, quindi vuole dopo di sé un numero o 多少. Errore comune: mettere 只 davanti a un soggetto (只我知道). Di' 只有我知道 o 就我知道."
+				],
+				"examples": [
+					{
+						"id": "hsk3-scope-adverbs-1",
+						"text": "今天就我一个人在家。",
+						"reading": "jīntiān jiù wǒ yí ge rén zài jiā.",
+						"translation": "Oggi a casa ci sono solo io.",
+						"focus": "就",
+						"distractors": [
+							"都",
+							"着",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-2",
+						"text": "咱们一块儿去爬山吧。",
+						"reading": "zánmen yíkuàir qù pá shān ba.",
+						"translation": "Andiamo insieme a fare una gita in montagna!",
+						"focus": "一块儿",
+						"distractors": [
+							"一共",
+							"一边",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-3",
+						"text": "这些东西一共多少钱？",
+						"reading": "zhèxiē dōngxi yígòng duōshao qián?",
+						"translation": "Quanto costano in totale queste cose?",
+						"focus": "一共",
+						"distractors": [
+							"到处",
+							"一边",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-4",
+						"text": "我只有一百块钱。",
+						"reading": "wǒ zhǐ yǒu yìbǎi kuài qián.",
+						"translation": "Ho solo cento yuan.",
+						"focus": "只",
+						"distractors": [
+							"到处",
+							"很",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-5",
+						"text": "春天到了，到处都是花。",
+						"reading": "chūntiān dào le, dàochù dōu shì huā.",
+						"translation": "È arrivata la primavera, ci sono fiori dappertutto.",
+						"focus": "到处",
+						"distractors": [
+							"一共",
+							"只是",
+							"一块儿"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-6",
+						"text": "我只是问问，不想买。",
+						"reading": "wǒ zhǐshì wènwen, bù xiǎng mǎi.",
+						"translation": "Sto semplicemente chiedendo, non voglio comprarlo.",
+						"focus": "只是",
+						"distractors": [
+							"一共",
+							"到处",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-7",
+						"text": "这些菜我都喜欢吃。",
+						"reading": "zhèxiē cài wǒ dōu xǐhuan chī.",
+						"translation": "Questi piatti mi piacciono tutti.",
+						"focus": "都",
+						"distractors": [
+							"一共",
+							"到处",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"就",
+					"一块儿",
+					"一共",
+					"只",
+					"到处",
+					"只是"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "时间副词 (才, 马上, 先, 一会儿, 刚, 刚刚, 一直)",
+			"lesson": {
+				"id": "hsk3-time-adverbs",
+				"level": "hsk-3",
+				"title": "Avverbi di tempo: 才, 马上, 先, 一会儿, 刚, 刚刚 e 一直",
+				"summary": "才 dice «più tardi del previsto», 马上 «subito», 先 «prima», 一会儿 «tra un momento», 刚 e 刚刚 «appena, poco fa» e 一直 «ininterrottamente».",
+				"pattern": [
+					"A + tempo + 才 + V",
+					"A + 马上 / 一会儿 + (就) + V",
+					"A + 刚 / 刚刚 / 一直 / 先 + V"
+				],
+				"body": [
+					"才 (cái) dopo un'espressione di tempo dice che l'azione è avvenuta più tardi del previsto: 他七点半才到. 马上 (mǎshàng) significa «subito», spesso con 就 o 就要: 电影马上就要开始了. 先 (xiān) significa «prima, per prima cosa»: 你先坐一下. 一会儿 (yíhuìr) davanti a un verbo significa «tra un momento»: 我一会儿就来; dopo un verbo significa «per un po'».",
+					"刚 (gāng) e 刚刚 (gānggāng) significano «appena», pochissimo tempo fa: 我刚到家. 刚 è un avverbio e resta dopo il soggetto; 刚刚 può essere anche un'espressione di tempo e stare davanti al soggetto: 刚刚你去哪儿了？ 一直 (yìzhí) significa «continuamente, per tutto il tempo»: 雨一直下了三天.",
+					"L'esempio di contrasto usa 已经 (livello 2): 我们已经认识很多年了. 已经 dice che si è raggiunto un punto, non importa quanto tempo fa; 刚 dice che qualcosa è successo solo un momento fa, quindi non può andare con 很多年. Errore comune: chiudere con 了 una frase con 刚 (我刚到家了), perché in italiano «sono appena arrivato» è un passato. Di' 我刚到家."
+				],
+				"examples": [
+					{
+						"id": "hsk3-time-adverbs-1",
+						"text": "电影七点开始，他七点半才到。",
+						"reading": "diànyǐng qī diǎn kāishǐ, tā qī diǎn bàn cái dào.",
+						"translation": "Il film cominciava alle sette, ma lui è arrivato solo alle sette e mezza.",
+						"focus": "才",
+						"distractors": [
+							"都",
+							"很",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-time-adverbs-2",
+						"text": "电影马上就要开始了。",
+						"reading": "diànyǐng mǎshàng jiù yào kāishǐ le.",
+						"translation": "Il film sta per cominciare, manca pochissimo.",
+						"focus": "马上",
+						"distractors": [
+							"刚",
+							"一直",
+							"常常"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-3",
+						"text": "你先坐一下，我去倒茶。",
+						"reading": "nǐ xiān zuò yíxià, wǒ qù dào chá.",
+						"translation": "Tu intanto siediti, io vado a versare il tè.",
+						"focus": "先",
+						"distractors": [
+							"刚",
+							"已经",
+							"一直"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-4",
+						"text": "你等一下，我一会儿就来。",
+						"reading": "nǐ děng yíxià, wǒ yíhuìr jiù lái.",
+						"translation": "Aspetta, arrivo tra un momento.",
+						"focus": "一会儿",
+						"distractors": [
+							"刚",
+							"一直",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-5",
+						"text": "我刚到家，你就打电话来了。",
+						"reading": "wǒ gāng dào jiā, nǐ jiù dǎ diànhuà lái le.",
+						"translation": "Ero appena arrivato a casa quando hai telefonato.",
+						"focus": "刚",
+						"distractors": [
+							"一直",
+							"一会儿",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-6",
+						"text": "刚刚你去哪儿了？",
+						"reading": "gānggāng nǐ qù nǎr le?",
+						"translation": "Dove sei andato poco fa?",
+						"focus": "刚刚",
+						"distractors": [
+							"一直",
+							"先",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-time-adverbs-7",
+						"text": "雨一直下了三天。",
+						"reading": "yǔ yìzhí xià le sān tiān.",
+						"translation": "Ha piovuto ininterrottamente per tre giorni.",
+						"focus": "一直",
+						"distractors": [
+							"马上",
+							"一会儿",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-8",
+						"text": "我们已经认识很多年了。",
+						"reading": "wǒmen yǐjīng rènshi hěn duō nián le.",
+						"translation": "Ci conosciamo già da molti anni.",
+						"focus": "已经",
+						"distractors": [
+							"刚",
+							"马上",
+							"一会儿"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"才",
+					"马上",
+					"先",
+					"一会儿",
+					"刚",
+					"刚刚",
+					"一直"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "频率副词 (总, 总是, 又, 常常)",
+			"lesson": {
+				"id": "hsk3-frequency-adverbs",
+				"level": "hsk-3",
+				"title": "Avverbi di frequenza: 总, 总是, 常常 e 又",
+				"summary": "总 e 总是 significano «sempre», 常常 significa «spesso» e 又 significa «di nuovo» per qualcosa che è già successo o che ritorna regolarmente.",
+				"pattern": [
+					"A + 总 / 总是 / 常常 + V",
+					"A + 又 + V + 了",
+					"又 + 是 + tempo + 了"
+				],
+				"body": [
+					"总 (zǒng) e 总是 (zǒngshì) significano «sempre, ogni volta»: 他总是忘带钥匙, 周末他总在家看书. 总 è più breve e più colloquiale. 常常 (chángcháng) significa «spesso», meno di «sempre»: 我常常跟朋友一起去游泳. La sua negazione è 不常. In italiano «sempre» e «spesso» seguono di solito il verbo, in cinese questi avverbi stanno prima.",
+					"又 (yòu) significa «di nuovo» per qualcosa che è già successo, di solito con 了: 他昨天又迟到了. Si usa anche per qualcosa che ritorna regolarmente: 明天又是星期一了.",
+					"L'esempio di contrasto usa 再 (livello 1): 我想再看一遍. 再 è «di nuovo» per qualcosa che non è ancora successo; 又 è «di nuovo» per qualcosa che è successo. Errore comune: usare 又 per un desiderio futuro (我想又看一遍) o 再 per un fatto passato (他昨天再迟到了)."
+				],
+				"examples": [
+					{
+						"id": "hsk3-frequency-adverbs-1",
+						"text": "他总是忘带钥匙。",
+						"reading": "tā zǒngshì wàng dài yàoshi.",
+						"translation": "Dimentica sempre di prendere le chiavi.",
+						"focus": "总是",
+						"distractors": [
+							"再",
+							"已经",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-frequency-adverbs-2",
+						"text": "他昨天又迟到了。",
+						"reading": "tā zuótiān yòu chídào le.",
+						"translation": "Ieri è arrivato di nuovo in ritardo.",
+						"focus": "又",
+						"distractors": [
+							"再",
+							"总是",
+							"常常"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-frequency-adverbs-3",
+						"text": "周末他总在家看书。",
+						"reading": "zhōumò tā zǒng zài jiā kàn shū.",
+						"translation": "Nel fine settimana sta sempre a casa a leggere.",
+						"focus": "总",
+						"distractors": [
+							"再",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-frequency-adverbs-4",
+						"text": "我常常跟朋友一起去游泳。",
+						"reading": "wǒ chángcháng gēn péngyou yìqǐ qù yóuyǒng.",
+						"translation": "Vado spesso a nuotare con gli amici.",
+						"focus": "常常",
+						"distractors": [
+							"很",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-frequency-adverbs-5",
+						"text": "明天又是星期一了。",
+						"reading": "míngtiān yòu shì xīngqīyī le.",
+						"translation": "Domani è di nuovo lunedì.",
+						"focus": "又",
+						"distractors": [
+							"再",
+							"常常",
+							"总是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-frequency-adverbs-6",
+						"text": "这个电影很好看，我想再看一遍。",
+						"reading": "zhège diànyǐng hěn hǎokàn, wǒ xiǎng zài kàn yí biàn.",
+						"translation": "Questo film è molto bello, voglio rivederlo.",
+						"focus": "再",
+						"distractors": [
+							"又",
+							"总是",
+							"常常"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"总",
+					"总是",
+					"常常",
+					"又"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "关联副词 (一边)",
+			"lesson": {
+				"id": "hsk3-yibian",
+				"level": "hsk-3",
+				"title": "一边……一边……: fare due cose insieme",
+				"summary": "一边 davanti a ciascuno di due verbi dice che due azioni avvengono nello stesso momento, di solito compiute da una sola persona.",
+				"pattern": [
+					"A + 一边 + V1 (+ O)，一边 + V2 (+ O)",
+					"A + 边 + V1 + 边 + V2"
+				],
+				"body": [
+					"一边 (yìbiān) si usa in coppia: 一边 + verbo, 一边 + verbo. Dice che un solo soggetto compie due azioni nello stesso momento: 他一边听音乐，一边写作业. In italiano basta un «mentre» o un gerundio, in cinese 一边 va ripetuto davanti a entrambi i verbi. Entrambi i verbi devono indicare azioni che durano un po', come 听, 看, 走, 唱, 聊. Con verbi di una sillaba e senza oggetto, il parlato lo abbrevia spesso in 边走边聊.",
+					"L'esempio di contrasto usa 着 (livello 2) tra due verbi: 孩子们唱着歌回家了. Con V1 + 着 + V2 la prima azione è solo il modo in cui si svolge quella principale; con 一边……一边…… le due azioni hanno lo stesso peso.",
+					"Errore comune: usare 一边 con un'azione che finisce in un attimo (一边到, 一边开门). Entrambe le azioni devono durare un po'; di solito le compie una sola persona, ma sono possibili anche due soggetti (老师一边说，我们一边写)."
+				],
+				"examples": [
+					{
+						"id": "hsk3-yibian-1",
+						"text": "他一边听音乐，一边写作业。",
+						"reading": "tā yìbiān tīng yīnyuè, yìbiān xiě zuòyè.",
+						"translation": "Fa i compiti mentre ascolta la musica.",
+						"focus": "一边写",
+						"distractors": [
+							"一起写",
+							"一下写",
+							"写一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-2",
+						"text": "我们一边走一边聊吧。",
+						"reading": "wǒmen yìbiān zǒu yìbiān liáo ba.",
+						"translation": "Chiacchieriamo mentre camminiamo.",
+						"focus": "一边走",
+						"distractors": [
+							"一下走",
+							"走一边",
+							"很走"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-3",
+						"text": "妈妈一边做饭，一边唱歌。",
+						"reading": "māma yìbiān zuò fàn, yìbiān chàng gē.",
+						"translation": "La mamma canta mentre cucina.",
+						"focus": "一边唱",
+						"distractors": [
+							"一起唱",
+							"一下唱",
+							"唱一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-4",
+						"text": "不要一边吃饭一边看手机。",
+						"reading": "búyào yìbiān chī fàn yìbiān kàn shǒujī.",
+						"translation": "Non guardare il telefono mentre mangi.",
+						"focus": "一边吃",
+						"distractors": [
+							"一起吃",
+							"一下吃",
+							"吃一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-5",
+						"text": "他一边开车，一边打电话，太危险了。",
+						"reading": "tā yìbiān kāichē, yìbiān dǎ diànhuà, tài wēixiǎn le.",
+						"translation": "Guida e intanto telefona: è troppo pericoloso.",
+						"focus": "一边打",
+						"distractors": [
+							"一起打",
+							"一下打",
+							"打一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-6",
+						"text": "孩子们唱着歌回家了。",
+						"reading": "háizimen chàng zhe gē huí jiā le.",
+						"translation": "I bambini sono tornati a casa cantando.",
+						"focus": "着",
+						"distractors": [
+							"得",
+							"地",
+							"在"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"一边"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "情态副词 (大概, 必须, 差不多, 一定, 好像, 几乎)",
+			"lesson": {
+				"id": "hsk3-modal-adverbs",
+				"level": "hsk-3",
+				"title": "Avverbi di probabilità e necessità: 大概, 必须, 差不多, 一定, 好像, 几乎",
+				"summary": "大概 significa «probabilmente», 必须 «dovere», 差不多 «più o meno uguale» o «quasi», 一定 «sicuramente», 好像 «sembra» e 几乎 «quasi».",
+				"pattern": [
+					"A + 大概 / 好像 / 一定 + V",
+					"A + 必须 + V",
+					"A + 差不多；A + 几乎 + 没 / 每…"
+				],
+				"body": [
+					"大概 (dàgài) significa «probabilmente»: 他大概已经到家了. 好像 (hǎoxiàng) significa «sembra che»: 外面好像下雨了. 一定 (yídìng) significa «sicuramente»; con l'intenzione di una persona è una promessa (我一定来), con una supposizione equivale al nostro «deve essere» (他一定很累了). 必须 (bìxū) significa «dovere, essere obbligati a»: 开车的时候必须小心. La sua negazione è 不用 o 不必, mai 不必须.",
+					"差不多 (chàbuduō) come predicato significa «più o meno uguale»: 颜色差不多; davanti a un verbo significa «quasi»: 饭差不多做好了. 几乎 (jīhū) significa «quasi» e va spesso con 没 o 每: 他几乎没吃东西.",
+					"L'esempio di contrasto usa 可能 (livello 2): 明天可能会下雨. 可能 dice che qualcosa può succedere; 必须 dice che deve succedere e 几乎 dice che è quasi successo. Errore comune: usare 差不多 o 几乎 per una supposizione sul futuro (我差不多明天来). Usa 大概 o 可能."
+				],
+				"examples": [
+					{
+						"id": "hsk3-modal-adverbs-1",
+						"text": "他大概已经到家了。",
+						"reading": "tā dàgài yǐjīng dào jiā le.",
+						"translation": "Probabilmente è già arrivato a casa.",
+						"focus": "大概",
+						"distractors": [
+							"必须",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-modal-adverbs-2",
+						"text": "开车的时候必须小心。",
+						"reading": "kāichē de shíhou bìxū xiǎoxīn.",
+						"translation": "Quando si guida bisogna fare attenzione.",
+						"focus": "必须",
+						"distractors": [
+							"好像",
+							"几乎",
+							"大概"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-3",
+						"text": "这两件衣服的颜色差不多。",
+						"reading": "zhè liǎng jiàn yīfu de yánsè chàbuduō.",
+						"translation": "Il colore di questi due capi è più o meno uguale.",
+						"focus": "差不多",
+						"distractors": [
+							"几乎",
+							"必须",
+							"大概"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-4",
+						"text": "你放心，我一定来。",
+						"reading": "nǐ fàngxīn, wǒ yídìng lái.",
+						"translation": "Stai tranquillo, vengo sicuramente.",
+						"focus": "一定",
+						"distractors": [
+							"好像",
+							"几乎",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-5",
+						"text": "外面好像下雨了。",
+						"reading": "wàimian hǎoxiàng xià yǔ le.",
+						"translation": "Sembra che fuori piova.",
+						"focus": "好像",
+						"distractors": [
+							"必须",
+							"几乎",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-modal-adverbs-6",
+						"text": "他几乎没吃东西。",
+						"reading": "tā jīhū méi chī dōngxi.",
+						"translation": "Non ha mangiato quasi niente.",
+						"focus": "几乎",
+						"distractors": [
+							"必须",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-7",
+						"text": "明天可能会下雨。",
+						"reading": "míngtiān kěnéng huì xià yǔ.",
+						"translation": "Domani potrebbe piovere.",
+						"focus": "可能",
+						"distractors": [
+							"差不多",
+							"几乎",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"大概",
+					"必须",
+					"差不多",
+					"一定",
+					"好像",
+					"几乎"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "语气副词 (当然, 其实, 终于, 才, 就)",
+			"lesson": {
+				"id": "hsk3-mood-adverbs",
+				"level": "hsk-3",
+				"title": "Avverbi di atteggiamento: 当然, 其实, 终于, 才 e 就 enfatici",
+				"summary": "当然 significa «certo, naturalmente», 其实 «in realtà», 终于 «finalmente»; 才 può significare «solo» (una piccola quantità) o rafforzare una negazione decisa, e 就 può sottolineare che qualcosa è proprio così.",
+				"pattern": [
+					"A + 当然 / 其实 / 终于 + V",
+					"才 + numero；A + 才 + 不 + V + 呢；这才是…",
+					"A + 就 + 在 / 是…"
+				],
+				"body": [
+					"当然 (dāngrán) significa «certo, naturalmente»: 你当然要帮他. 其实 (qíshí) significa «in realtà, in effetti» e corregge ciò che la gente pensa: 其实他是日本人. 终于 (zhōngyú) significa «finalmente», dopo una lunga attesa: 车终于来了.",
+					"才 (cái) ha due usi di atteggiamento. Davanti a un numero significa «solo», una piccola quantità: 现在才七点. In 才不……呢 o 这才是 sottolinea con forza il punto di vista di chi parla: 我才不相信他的话呢, 这才是真正的朋友. 就 (jiù) può sottolineare che qualcosa è proprio così o vicinissimo: 我家就在学校旁边.",
+					"L'esempio di contrasto usa 就 come collegamento tra due frasi (livello 2): 你不去，我就一个人去. Quel 就 significa «allora, in tal caso»; il 就 di atteggiamento sottolinea un fatto. Errore comune: usare 终于 per qualcosa che è arrivato in fretta. 终于 richiede prima un'attesa o uno sforzo."
+				],
+				"examples": [
+					{
+						"id": "hsk3-mood-adverbs-1",
+						"text": "他是你的朋友，你当然要帮他。",
+						"reading": "tā shì nǐ de péngyou, nǐ dāngrán yào bāng tā.",
+						"translation": "È tuo amico, certo che devi aiutarlo.",
+						"focus": "当然",
+						"distractors": [
+							"几乎",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-mood-adverbs-2",
+						"text": "大家都以为他是中国人，其实他是日本人。",
+						"reading": "dàjiā dōu yǐwéi tā shì Zhōngguó rén, qíshí tā shì Rìběn rén.",
+						"translation": "Tutti pensavano che fosse cinese, in realtà è giapponese.",
+						"focus": "其实",
+						"distractors": [
+							"当然",
+							"终于",
+							"几乎"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-mood-adverbs-3",
+						"text": "等了一个小时，车终于来了。",
+						"reading": "děng le yí ge xiǎoshí, chē zhōngyú lái le.",
+						"translation": "Dopo un'ora di attesa l'autobus è finalmente arrivato.",
+						"focus": "终于",
+						"distractors": [
+							"几乎",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-4",
+						"text": "现在才七点，你再睡一会儿吧。",
+						"reading": "xiànzài cái qī diǎn, nǐ zài shuì yíhuìr ba.",
+						"translation": "Sono solo le sette, dormi ancora un po'.",
+						"focus": "才",
+						"distractors": [
+							"都",
+							"终于",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-5",
+						"text": "我才不相信他的话呢！",
+						"reading": "wǒ cái bù xiāngxìn tā de huà ne!",
+						"translation": "Io alle sue parole non ci credo proprio!",
+						"focus": "才",
+						"distractors": [
+							"终于",
+							"刚",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-6",
+						"text": "这才是真正的朋友。",
+						"reading": "zhè cái shì zhēnzhèng de péngyou.",
+						"translation": "Questo sì che è un vero amico.",
+						"focus": "才",
+						"distractors": [
+							"刚",
+							"在",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-7",
+						"text": "我家就在学校旁边。",
+						"reading": "wǒ jiā jiù zài xuéxiào pángbiān.",
+						"translation": "Casa mia è proprio accanto alla scuola.",
+						"focus": "就",
+						"distractors": [
+							"终于",
+							"刚",
+							"才"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-8",
+						"text": "你不去，我就一个人去。",
+						"reading": "nǐ bú qù, wǒ jiù yí ge rén qù.",
+						"translation": "Se tu non vai, allora vado da solo.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"终于",
+							"刚"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"当然",
+					"其实",
+					"终于",
+					"才",
+					"就"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "否定副词 (不必, 不用)",
+			"lesson": {
+				"id": "hsk3-bubi-buyong",
+				"level": "hsk-3",
+				"title": "不用 e 不必: non c'è bisogno di",
+				"summary": "不用 e 不必 dicono entrambi che non c'è bisogno; 不用 è colloquiale, 不必 un po' più formale, ed entrambi sono la negazione di 必须, 得 e 要.",
+				"pattern": [
+					"A + 不用 / 不必 + V",
+					"不用了 / 不必了"
+				],
+				"body": [
+					"不用 (búyòng) e 不必 (búbì) dicono che qualcosa non è necessario: 你不用担心, 大家不必等我. 不用 è la forma parlata di ogni giorno; 不必 è leggermente più formale. Entrambi possono stare da soli con 了 per rifiutare un'offerta con cortesia: 不用了，谢谢.",
+					"Sono la negazione di 必须 (dovere), 得 (děi, dovere) e 要 (dovere, avere bisogno di): 明天不用上班. La negazione di 必须 non è mai 不必须.",
+					"L'esempio di contrasto usa 别 (livello 2): 你别忘了带钥匙. 别 vieta o avverte («non fare…»); 不用 e 不必 dicono solo che non c'è bisogno, e nessuno ha mai bisogno di dimenticare, quindi 你不用忘了 non ha senso. Attento all'italiano «non devi», che può esprimere sia un divieto sia l'assenza di necessità: in cinese devi scegliere. Errore comune: dire 不必须 per «non c'è bisogno»."
+				],
+				"examples": [
+					{
+						"id": "hsk3-bubi-buyong-1",
+						"text": "你不用担心，我自己能去。",
+						"reading": "nǐ búyòng dānxīn, wǒ zìjǐ néng qù.",
+						"translation": "Non c'è bisogno che ti preoccupi, posso andarci da solo.",
+						"focus": "不用",
+						"distractors": [
+							"没用",
+							"不了",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-2",
+						"text": "你不必为这件事着急。",
+						"reading": "nǐ búbì wèi zhè jiàn shì zháojí.",
+						"translation": "Non è necessario che ti agiti per questa faccenda.",
+						"focus": "不必",
+						"distractors": [
+							"不必须",
+							"不了",
+							"没用"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-3",
+						"text": "不用了，谢谢。",
+						"reading": "búyòng le, xièxie.",
+						"translation": "Non serve, grazie.",
+						"focus": "不用",
+						"distractors": [
+							"不必须",
+							"不是",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-4",
+						"text": "大家不必等我，先吃吧。",
+						"reading": "dàjiā búbì děng wǒ, xiān chī ba.",
+						"translation": "Non è necessario che mi aspettiate, cominciate pure a mangiare.",
+						"focus": "不必",
+						"distractors": [
+							"不必须",
+							"不了",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-5",
+						"text": "明天是星期六，不用上班。",
+						"reading": "míngtiān shì xīngqīliù, búyòng shàngbān.",
+						"translation": "Domani è sabato, non c'è bisogno di andare al lavoro.",
+						"focus": "不用",
+						"distractors": [
+							"不必须",
+							"不了",
+							"没用"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-6",
+						"text": "你别忘了带钥匙。",
+						"reading": "nǐ bié wàng le dài yàoshi.",
+						"translation": "Non dimenticare di prendere le chiavi.",
+						"focus": "别",
+						"distractors": [
+							"不用",
+							"不必",
+							"不"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"不用",
+					"不必"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "介词: 引出对象 (为, 向, 关于)",
+			"lesson": {
+				"id": "hsk3-wei-xiang-guanyu",
+				"level": "hsk-3",
+				"title": "为, 向 e 关于: per qualcuno, verso qualcuno, riguardo a qualcosa",
+				"summary": "为 introduce la persona che trae beneficio, 向 la persona a cui è rivolta un'azione e 关于 l'argomento di cui si tratta.",
+				"pattern": [
+					"A + 为 + persona + V",
+					"A + 向 + persona + V",
+					"关于 + argomento (+ 的 + N)；关于 + argomento，…"
+				],
+				"body": [
+					"为 (wèi) introduce la persona che trae beneficio da un'azione, «per»: 妈妈为我们做了一桌子菜, 医生为病人看病. 向 (xiàng) introduce la persona a cui è rivolta un'azione, «a» o «da»: 你应该向他学习, 他向大家介绍了自己的家乡.",
+					"关于 (guānyú) introduce un argomento, «su, riguardo a». Può stare davanti a 的 e a un nome (一个关于长城的故事) o aprire una frase, seguito da una virgola (关于这件事，大家还有什么问题吗？).",
+					"L'esempio di contrasto usa 对 (livello 1): 老师对学生很热情. 对 mostra un atteggiamento verso qualcuno; 向 è per un'azione rivolta a qualcuno, 为 per un beneficio e 关于 per un argomento. Errore comune: usare 关于 dopo il soggetto e davanti a un verbo, come in 我关于这个问题有意见. Metti 关于 all'inizio della frase o davanti a 的 + nome, oppure usa 对."
+				],
+				"examples": [
+					{
+						"id": "hsk3-wei-xiang-guanyu-1",
+						"text": "妈妈为我们做了一桌子菜。",
+						"reading": "māma wèi wǒmen zuò le yì zhuōzi cài.",
+						"translation": "La mamma ha preparato per noi una tavola piena di piatti.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-2",
+						"text": "你应该向他学习。",
+						"reading": "nǐ yīnggāi xiàng tā xuéxí.",
+						"translation": "Dovresti imparare da lui.",
+						"focus": "向",
+						"distractors": [
+							"关于",
+							"把",
+							"往"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-3",
+						"text": "他向大家介绍了自己的家乡。",
+						"reading": "tā xiàng dàjiā jièshào le zìjǐ de jiāxiāng.",
+						"translation": "Ha presentato a tutti il suo paese d'origine.",
+						"focus": "向",
+						"distractors": [
+							"关于",
+							"往",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-4",
+						"text": "他给我们讲了一个关于长城的故事。",
+						"reading": "tā gěi wǒmen jiǎng le yí ge guānyú Chángchéng de gùshi.",
+						"translation": "Ci ha raccontato una storia sulla Grande Muraglia.",
+						"focus": "关于",
+						"distractors": [
+							"为",
+							"向",
+							"跟"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-5",
+						"text": "关于这件事，大家还有什么问题吗？",
+						"reading": "guānyú zhè jiàn shì, dàjiā hái yǒu shénme wèntí ma?",
+						"translation": "Riguardo a questa faccenda, avete altre domande?",
+						"focus": "关于",
+						"distractors": [
+							"向",
+							"把",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-6",
+						"text": "医生为病人看病。",
+						"reading": "yīshēng wèi bìngrén kànbìng.",
+						"translation": "Il medico visita i pazienti.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-7",
+						"text": "老师对学生很热情。",
+						"reading": "lǎoshī duì xuéshēng hěn rèqíng.",
+						"translation": "L'insegnante è molto cordiale con gli studenti.",
+						"focus": "对",
+						"distractors": [
+							"关于",
+							"向",
+							"被"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"为",
+					"向",
+					"关于"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "介词: 引出方向、路径 (向)",
+			"lesson": {
+				"id": "hsk3-xiang-direction",
+				"level": "hsk-3",
+				"title": "向 per la direzione: verso una direzione, un luogo o una persona",
+				"summary": "向 davanti a una parola di direzione o a una persona dice verso dove va un'azione; nello scritto può anche seguire un verbo di movimento, come in 飞向.",
+				"pattern": [
+					"向 + 前 / 后 / 左 / 右 / 东… + V",
+					"向 + persona + V (+ 过来 / 过去)",
+					"V + 向 + luogo (scritto)"
+				],
+				"body": [
+					"向 (xiàng) dice verso dove va un'azione. Davanti a una parola di direzione funziona come 往 (livello 2): 一直向前走, 向右转, 河水向东流. Il gruppo con 向 sta prima del verbo, mentre in italiano la direzione viene di solito dopo («gira a destra»). Nello scritto può seguire un verbo di movimento di una sillaba: 飞向北京, 走向门口.",
+					"向 può anche avere una persona come meta di un movimento: 他向我走过来. 往 è più naturale con un luogo o una parola di direzione, quindi con una persona di' 往我这儿走; 向 o 朝 reggono direttamente la persona.",
+					"L'esempio di contrasto usa 从 (livello 2): 我们从这个门进去吧. 从 indica il punto di partenza o il percorso; 向 indica la direzione del movimento. Errore comune: usare 在 per la direzione (在右转). Di' 向右转 o 往右转."
+				],
+				"examples": [
+					{
+						"id": "hsk3-xiang-direction-1",
+						"text": "一直向前走就到了。",
+						"reading": "yìzhí xiàng qián zǒu jiù dào le.",
+						"translation": "Vai sempre dritto e sei arrivato.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"关于",
+							"为"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-2",
+						"text": "到了路口向右转。",
+						"reading": "dào le lùkǒu xiàng yòu zhuǎn.",
+						"translation": "All'incrocio gira a destra.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"为",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-3",
+						"text": "河水向东流。",
+						"reading": "héshuǐ xiàng dōng liú.",
+						"translation": "Il fiume scorre verso est.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"为",
+							"关于"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-4",
+						"text": "飞机飞向北京。",
+						"reading": "fēijī fēi xiàng Běijīng.",
+						"translation": "L'aereo vola verso Pechino.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"为",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-5",
+						"text": "他向我走过来。",
+						"reading": "tā xiàng wǒ zǒu guòlai.",
+						"translation": "È venuto verso di me.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-6",
+						"text": "我们从这个门进去吧。",
+						"reading": "wǒmen cóng zhège mén jìnqu ba.",
+						"translation": "Entriamo da questa porta.",
+						"focus": "从",
+						"distractors": [
+							"对",
+							"为",
+							"关于"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"向"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "介词: 引出目的、原因 (为了, 为)",
+			"lesson": {
+				"id": "hsk3-weile-wei",
+				"level": "hsk-3",
+				"title": "为了 e 为: per uno scopo, a causa di qualcosa",
+				"summary": "为了 introduce uno scopo, «per, al fine di» o «per il bene di»; 为 introduce la causa di un sentimento, come in 为你高兴.",
+				"pattern": [
+					"为了 + scopo，A + V",
+					"A + 是为了 + scopo",
+					"A + 为 + causa + 高兴 / 着急 / 生气"
+				],
+				"body": [
+					"为了 (wèile) introduce uno scopo: «per, al fine di», «per il bene di». Può aprire la frase (为了学好汉语，他每天听中文歌) o seguire 是 alla fine (他跑步是为了身体健康). Può reggere un sintagma verbale o un nome: 为了孩子.",
+					"为 (wèi) può introdurre la causa di un sentimento, con verbi come 高兴, 着急, 担心 e 生气: 大家都为你感到高兴, 别为这点儿小事生气.",
+					"L'esempio di contrasto usa 因为 (livello 2): 因为感冒了，他没去上班. 因为 dà una ragione che esiste già; 为了 dà uno scopo. Nessuno prende il raffreddore apposta, quindi 为了感冒了 è sbagliato. Errore comune: usare 为了 per una causa (为了下雨，我们没去), perché il nostro «per» copre entrambe («per imparare», «per la pioggia»). Per la causa usa 因为."
+				],
+				"examples": [
+					{
+						"id": "hsk3-weile-wei-1",
+						"text": "为了学好汉语，他每天听中文歌。",
+						"reading": "wèile xuéhǎo Hànyǔ, tā měitiān tīng Zhōngwén gē.",
+						"translation": "Per imparare bene il cinese, ascolta canzoni cinesi ogni giorno.",
+						"focus": "为了",
+						"distractors": [
+							"因为",
+							"关于",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-weile-wei-2",
+						"text": "他这样做都是为了你。",
+						"reading": "tā zhèyàng zuò dōu shì wèile nǐ.",
+						"translation": "Tutto quello che fa, lo fa per te.",
+						"focus": "为了",
+						"distractors": [
+							"向",
+							"被",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-3",
+						"text": "大家都为你感到高兴。",
+						"reading": "dàjiā dōu wèi nǐ gǎndào gāoxìng.",
+						"translation": "Tutti sono felici per te.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-4",
+						"text": "别为这点儿小事生气。",
+						"reading": "bié wèi zhè diǎnr xiǎo shì shēngqì.",
+						"translation": "Non arrabbiarti per una sciocchezza del genere.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-5",
+						"text": "为了孩子，她换了一份离家近的工作。",
+						"reading": "wèile háizi, tā huàn le yí fèn lí jiā jìn de gōngzuò.",
+						"translation": "Per il bene del figlio, ha cambiato lavoro e ne ha preso uno vicino a casa.",
+						"focus": "为了",
+						"distractors": [
+							"关于",
+							"向",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-weile-wei-6",
+						"text": "他跑步是为了身体健康。",
+						"reading": "tā pǎobù shì wèile shēntǐ jiànkāng.",
+						"translation": "Corre per mantenersi in salute.",
+						"focus": "为了",
+						"distractors": [
+							"关于",
+							"向",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-7",
+						"text": "因为感冒了，他没去上班。",
+						"reading": "yīnwèi gǎnmào le, tā méi qù shàngbān.",
+						"translation": "Non è andato al lavoro perché era raffreddato.",
+						"focus": "因为",
+						"distractors": [
+							"为了",
+							"关于",
+							"向"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"为了",
+					"为"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "介词: 引出施事、受事 (把, 被)",
+			"lesson": {
+				"id": "hsk3-ba-bei-prepositions",
+				"level": "hsk-3",
+				"title": "把 e 被: anticipare l'oggetto, nominare l'agente",
+				"summary": "把 mette l'oggetto davanti al verbo per dire che cosa gli si fa; 被 rende soggetto la cosa che subisce l'azione e nomina l'agente dopo 被.",
+				"pattern": [
+					"A + 把 + O + V + altro elemento (了 / 在… / 给… / risultato)",
+					"O + 被 + (agente) + V + altro elemento"
+				],
+				"body": [
+					"把 (bǎ) porta l'oggetto davanti al verbo per dire che cosa gli succede: 请把门关上, 我把作业忘在家里了, 你把这本书带给他吧. Il verbo non può stare da solo; ha bisogno di qualcosa dopo di sé, come un risultato (关上), un luogo (在家里) o un destinatario (给他).",
+					"被 (bèi) capovolge la frase: la cosa che subisce l'azione diventa il soggetto e l'agente segue 被, come il nostro «da» nel passivo, ma prima del verbo: 他被老师批评了, 蛋糕被弟弟吃完了. L'agente può essere un generico 人: 我的自行车被人借走了. Le frasi con 被 descrivono spesso qualcosa di sgradito. Le negazioni e i verbi modali stanno davanti a 把 e 被: 没把, 不能被.",
+					"L'esempio di contrasto usa 给 (livello 2): 他给朋友打了一个电话. 给 introduce la persona che riceve qualcosa; non sposta l'oggetto e non indica un agente. Errore comune: un verbo da solo dopo 把 o 被 (我把书看). Aggiungi un risultato o 了: 我把书看完了."
+				],
+				"examples": [
+					{
+						"id": "hsk3-ba-bei-prepositions-1",
+						"text": "请把门关上。",
+						"reading": "qǐng bǎ mén guānshang.",
+						"translation": "Chiudi la porta, per favore.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-2",
+						"text": "我把作业忘在家里了。",
+						"reading": "wǒ bǎ zuòyè wàng zài jiā li le.",
+						"translation": "Ho dimenticato i compiti a casa.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-3",
+						"text": "我的自行车被人借走了。",
+						"reading": "wǒ de zìxíngchē bèi rén jiè zǒu le.",
+						"translation": "La mia bicicletta è stata presa in prestito da qualcuno.",
+						"focus": "被",
+						"distractors": [
+							"把",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-4",
+						"text": "他被老师批评了。",
+						"reading": "tā bèi lǎoshī pīpíng le.",
+						"translation": "È stato rimproverato dall'insegnante.",
+						"focus": "被",
+						"distractors": [
+							"对",
+							"为",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-5",
+						"text": "蛋糕被弟弟吃完了。",
+						"reading": "dàngāo bèi dìdi chī wán le.",
+						"translation": "La torta è stata mangiata tutta dal mio fratellino.",
+						"focus": "被",
+						"distractors": [
+							"把",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-6",
+						"text": "你把这本书带给他吧。",
+						"reading": "nǐ bǎ zhè běn shū dài gěi tā ba.",
+						"translation": "Portagli questo libro, dai.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-7",
+						"text": "他给朋友打了一个电话。",
+						"reading": "tā gěi péngyou dǎ le yí ge diànhuà.",
+						"translation": "Ha telefonato a un amico.",
+						"focus": "给",
+						"distractors": [
+							"把",
+							"被",
+							"关于"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"把",
+					"被"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "介词: 引出凭借、依据 (根据)",
+			"lesson": {
+				"id": "hsk3-genju",
+				"level": "hsk-3",
+				"title": "根据: secondo, in base a",
+				"summary": "根据 introduce la base di un'affermazione o di una decisione, «secondo, in base a»; come nome significa «fondamento» o «base».",
+				"pattern": [
+					"根据 + base，A + V",
+					"A + 根据 + base + V",
+					"有 / 没有 + 根据"
+				],
+				"body": [
+					"根据 (gēnjù) introduce l'informazione o la regola su cui si basa qualcosa: 根据这张地图，前面就是火车站. Può aprire la frase, seguito da una virgola, o stare dopo il soggetto e prima del verbo: 老师根据我们的水平分了班, 我们要根据自己的情况来选择. Compare spesso in 是根据……的: 这个电影是根据他自己的故事拍的.",
+					"根据 è anche un nome che significa «fondamento, prova»: 你这么说有什么根据？",
+					"L'esempio di contrasto usa 关于 (vedi la lezione su 为, 向 e 关于): 一本关于熊猫的书. 关于 dà l'argomento, ciò di cui parla il libro; 根据 dà la fonte o la base, ciò su cui qualcosa si fonda. Errore comune: usare 关于 per una base (关于这张地图，前面就是火车站). Usa 根据."
+				],
+				"examples": [
+					{
+						"id": "hsk3-genju-1",
+						"text": "根据这张地图，前面就是火车站。",
+						"reading": "gēnjù zhè zhāng dìtú, qiánmian jiù shì huǒchēzhàn.",
+						"translation": "Secondo questa cartina, la stazione è proprio qui davanti.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"为了",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-2",
+						"text": "我们要根据自己的情况来选择。",
+						"reading": "wǒmen yào gēnjù zìjǐ de qíngkuàng lái xuǎnzé.",
+						"translation": "Dobbiamo scegliere in base alla nostra situazione.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"向",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-3",
+						"text": "这个电影是根据他自己的故事拍的。",
+						"reading": "zhège diànyǐng shì gēnjù tā zìjǐ de gùshi pāi de.",
+						"translation": "Questo film è basato sulla sua storia personale.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"为了",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-4",
+						"text": "你这么说有什么根据？",
+						"reading": "nǐ zhème shuō yǒu shénme gēnjù?",
+						"translation": "Che prove hai per dire questo?",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"为了",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-5",
+						"text": "老师根据我们的水平分了班。",
+						"reading": "lǎoshī gēnjù wǒmen de shuǐpíng fēn le bān.",
+						"translation": "L'insegnante ci ha diviso in classi in base al nostro livello.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"向",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-6",
+						"text": "这是一本关于熊猫的书。",
+						"reading": "zhè shì yì běn guānyú xióngmāo de shū.",
+						"translation": "Questo è un libro sui panda.",
+						"focus": "关于",
+						"distractors": [
+							"根据",
+							"为了",
+							"向"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"根据"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "连词: 连接词或短语 (或, 或者)",
+			"lesson": {
+				"id": "hsk3-huo-huozhe",
+				"level": "hsk-3",
+				"title": "或 e 或者: «o» nelle affermazioni",
+				"summary": "或者 e la sua forma scritta più breve 或 uniscono due possibilità in un'affermazione; in una domanda che chiede a chi ascolta di scegliere, usa 还是.",
+				"pattern": [
+					"A + 或者 / 或 + B",
+					"A 或者 B + 都 + 可以 / 行",
+					"domanda: A + 还是 + B？"
+				],
+				"body": [
+					"或者 (huòzhě) unisce due possibilità, entrambe ammesse, in un'affermazione: 你可以坐地铁或者坐公共汽车去. Può unire nomi, sintagmi verbali o frasi intere: 你可以给王老师打电话，或者给他发电子邮件. 或 (huò) è la forma più breve e più scritta, spesso tra due parole corte: 星期六或星期天.",
+					"Con 都 dopo, la frase dice che qualsiasi scelta va bene: 喝茶或者喝咖啡都可以.",
+					"L'esempio di contrasto usa 还是 (livello 2) in una domanda: 你今天去还是明天去呢？ 还是 chiede a chi ascolta di sceglierne una; 或者 elenca solo le possibilità in un'affermazione. In italiano «o» serve per entrambi i casi, da qui l'errore comune: usare 或者 in una domanda di scelta (你喝茶或者喝咖啡？). Usa 还是."
+				],
+				"examples": [
+					{
+						"id": "hsk3-huo-huozhe-1",
+						"text": "你可以坐地铁或者坐公共汽车去。",
+						"reading": "nǐ kěyǐ zuò dìtiě huòzhě zuò gōnggòng qìchē qù.",
+						"translation": "Puoi andarci in metropolitana o in autobus.",
+						"focus": "或者",
+						"distractors": [
+							"还是",
+							"但是",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-huo-huozhe-2",
+						"text": "你可以给王老师打电话，或者给他发电子邮件。",
+						"reading": "nǐ kěyǐ gěi Wáng lǎoshī dǎ diànhuà, huòzhě gěi tā fā diànzǐ yóujiàn.",
+						"translation": "Puoi telefonare al professor Wang oppure mandargli un'e-mail.",
+						"focus": "或者",
+						"distractors": [
+							"还是",
+							"可是",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-huo-huozhe-3",
+						"text": "我们星期六或星期天去看你。",
+						"reading": "wǒmen xīngqīliù huò xīngqītiān qù kàn nǐ.",
+						"translation": "Veniamo a trovarti sabato o domenica.",
+						"focus": "或",
+						"distractors": [
+							"还是",
+							"但",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-huo-huozhe-4",
+						"text": "喝茶或者喝咖啡都可以。",
+						"reading": "hē chá huòzhě hē kāfēi dōu kěyǐ.",
+						"translation": "Tè o caffè, vanno bene entrambi.",
+						"focus": "或者",
+						"distractors": [
+							"可是",
+							"而且",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-huo-huozhe-5",
+						"text": "这本书你可以借，或者买一本。",
+						"reading": "zhè běn shū nǐ kěyǐ jiè, huòzhě mǎi yì běn.",
+						"translation": "Questo libro puoi prenderlo in prestito, oppure comprarne una copia.",
+						"focus": "或者",
+						"distractors": [
+							"还是",
+							"可是",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-huo-huozhe-6",
+						"text": "你今天去还是明天去呢？",
+						"reading": "nǐ jīntiān qù háishi míngtiān qù ne?",
+						"translation": "Vai oggi o domani?",
+						"focus": "还是",
+						"distractors": [
+							"或者",
+							"可是",
+							"而且"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"或",
+					"或者"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "连词: 连接分句 (只有, 只要, 如果)",
+			"lesson": {
+				"id": "hsk3-zhiyou-zhiyao-ruguo",
+				"level": "hsk-3",
+				"title": "只要, 只有 e 如果: condizioni tra frasi",
+				"summary": "只要 dà una condizione sufficiente (con 就), 只有 dà l'unica condizione che funziona (con 才) e 如果 dà un'ipotesi (con 就).",
+				"pattern": [
+					"只要 + condizione，(A) + 就 + risultato",
+					"只有 + condizione，(A) + 才 + risultato",
+					"如果 + ipotesi，(A) + 就 + risultato"
+				],
+				"body": [
+					"只要 (zhǐyào) dice che la condizione è sufficiente, «basta che, purché»; la frase del risultato prende 就: 只要你努力，就一定能学好. 只有 (zhǐyǒu) dice che questa è l'unica condizione che funziona, «solo se»; la frase del risultato prende 才: 只有多练习，才能说得好, 只有周末，我们才有时间一起吃饭.",
+					"如果 (rúguǒ) introduce un'ipotesi, «se»; la frase del risultato prende spesso 就: 如果明天下雨，我们就不去了. 如果 può essere accompagnato da ……的话 alla fine della sua frase.",
+					"L'esempio di contrasto usa 因为……所以…… (livello 2): 因为下大雪，所以学校今天放假. 因为 dà una causa reale, non una condizione. Errore comune: mescolare le coppie (只有……就, 只要……才). Tieni 只要 con 就 e 只有 con 才."
+				],
+				"examples": [
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-1",
+						"text": "只要你努力，就一定能学好。",
+						"reading": "zhǐyào nǐ nǔlì, jiù yídìng néng xuéhǎo.",
+						"translation": "Basta che ti impegni e lo imparerai di sicuro bene.",
+						"focus": "只要",
+						"distractors": [
+							"只有",
+							"但是",
+							"而且"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-2",
+						"text": "只有多练习，才能说得好。",
+						"reading": "zhǐyǒu duō liànxí, cái néng shuō de hǎo.",
+						"translation": "Solo esercitandosi molto si riesce a parlare bene.",
+						"focus": "只有",
+						"distractors": [
+							"只要",
+							"可是",
+							"然后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-3",
+						"text": "只要有时间，我就去看你。",
+						"reading": "zhǐyào yǒu shíjiān, wǒ jiù qù kàn nǐ.",
+						"translation": "Basta che abbia tempo e vengo a trovarti.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"很",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-4",
+						"text": "只有周末，我们才有时间一起吃饭。",
+						"reading": "zhǐyǒu zhōumò, wǒmen cái yǒu shíjiān yìqǐ chī fàn.",
+						"translation": "Solo nel fine settimana abbiamo il tempo di mangiare insieme.",
+						"focus": "才",
+						"distractors": [
+							"就",
+							"很",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-5",
+						"text": "如果明天下雨，我们就不去了。",
+						"reading": "rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le.",
+						"translation": "Se domani piove, non ci andiamo più.",
+						"focus": "如果",
+						"distractors": [
+							"只有",
+							"可是",
+							"然后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-6",
+						"text": "因为下大雪，所以学校今天放假。",
+						"reading": "yīnwèi xià dà xuě, suǒyǐ xuéxiào jīntiān fàngjià.",
+						"translation": "Siccome nevica forte, oggi la scuola è chiusa.",
+						"focus": "所以",
+						"distractors": [
+							"只要",
+							"如果",
+							"然后"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"只要",
+					"只有",
+					"如果"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "连词: 连接分句 (不但, 而且, 可, 可是, 然后)",
+			"lesson": {
+				"id": "hsk3-budan-erqie-keshi-ranhou",
+				"level": "hsk-3",
+				"title": "不但……而且, 可/可是 e 然后: aggiungere, contrapporre e mettere in sequenza",
+				"summary": "不但……而且 aggiunge un ulteriore elemento, 可是 e il più breve 可 introducono un contrasto e 然后 dice che cosa succede dopo.",
+				"pattern": [
+					"A + 不但 + X，而且 + Y",
+					"X，可是 / 可 + Y",
+					"X，然后 + Y"
+				],
+				"body": [
+					"不但 (búdàn) … 而且 (érqiě) … significa «non solo … ma anche»: 我哥哥不但会做饭，而且做得很好吃. 而且 si può usare anche da solo per aggiungere un elemento. 可是 (kěshì) significa «ma», come 但是: 我很想去，可是没有时间. 可 (kě) è una forma parlata più breve e sta dopo il soggetto o all'inizio della frase: 他说今天来，可到现在也没来.",
+					"然后 (ránhòu) significa «poi, dopo» e collega le azioni in ordine di tempo: 下了课我去图书馆，然后回家. Segue spesso una prima azione che ha 先 nella prima frase.",
+					"L'esempio di contrasto usa 也 (livello 1): 他会唱歌，也会跳舞. 也 aggiunge semplicemente un fatto simile; 不但……而且 aggiunge un elemento più forte o ulteriore, e 然后 aggiunge un'azione successiva, non un secondo fatto. Errore comune: usare 然后 per «e» in un elenco di fatti (他很高，然后很帅), come si fa con «poi» nell'italiano parlato. Usa 而且 o 也."
+				],
+				"examples": [
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-1",
+						"text": "我哥哥不但会做饭，而且做得很好吃。",
+						"reading": "wǒ gēge búdàn huì zuò fàn, érqiě zuò de hěn hǎochī.",
+						"translation": "Mio fratello maggiore non solo sa cucinare, ma cucina anche molto bene.",
+						"focus": "不但",
+						"distractors": [
+							"虽然",
+							"如果",
+							"但是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-2",
+						"text": "这家饭馆的菜不但便宜，而且好吃。",
+						"reading": "zhè jiā fànguǎn de cài búdàn piányi, érqiě hǎochī.",
+						"translation": "I piatti di questo ristorante sono non solo economici, ma anche buoni.",
+						"focus": "而且",
+						"distractors": [
+							"可是",
+							"然后",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-3",
+						"text": "我很想去，可是没有时间。",
+						"reading": "wǒ hěn xiǎng qù, kěshì méiyǒu shíjiān.",
+						"translation": "Vorrei tanto andarci, ma non ho tempo.",
+						"focus": "可是",
+						"distractors": [
+							"而且",
+							"然后",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-4",
+						"text": "他说今天来，可到现在也没来。",
+						"reading": "tā shuō jīntiān lái, kě dào xiànzài yě méi lái.",
+						"translation": "Ha detto che veniva oggi, ma non è ancora arrivato.",
+						"focus": "可",
+						"distractors": [
+							"而且",
+							"然后",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-5",
+						"text": "下了课我去图书馆，然后回家。",
+						"reading": "xià le kè wǒ qù túshūguǎn, ránhòu huí jiā.",
+						"translation": "Dopo la lezione vado in biblioteca e poi torno a casa.",
+						"focus": "然后",
+						"distractors": [
+							"而且",
+							"可是",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-6",
+						"text": "他起床以后喝了一杯水，然后去跑步了。",
+						"reading": "tā qǐchuáng yǐhòu hē le yì bēi shuǐ, ránhòu qù pǎobù le.",
+						"translation": "Dopo essersi alzato ha bevuto un bicchiere d'acqua, poi è andato a correre.",
+						"focus": "然后",
+						"distractors": [
+							"而且",
+							"可是",
+							"因为"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-7",
+						"text": "他会唱歌，也会跳舞。",
+						"reading": "tā huì chàng gē, yě huì tiàowǔ.",
+						"translation": "Sa cantare e sa anche ballare.",
+						"focus": "也",
+						"distractors": [
+							"可是",
+							"然后",
+							"所以"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"不但",
+					"而且",
+					"可",
+					"可是",
+					"然后"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "助词 (的话)",
+			"lesson": {
+				"id": "hsk3-dehua",
+				"level": "hsk-3",
+				"title": "……的话: «se», alla fine di una condizione",
+				"summary": "的话 chiude una frase condizionale e significa «se»; si può usare da solo o insieme a 如果 all'inizio.",
+				"pattern": [
+					"condizione + 的话，(A) + (就) + risultato",
+					"如果 + condizione + 的话，…"
+				],
+				"body": [
+					"的话 (de huà) sta alla fine di una frase e la trasforma in una condizione, mentre il nostro «se» sta all'inizio: 明天下雨的话，我们就在家看电影, 有时间的话，来我家玩儿吧. La frase del risultato ha spesso 就. 的话 è comune nel parlato e si può usare da solo o con 如果 all'inizio: 如果你有问题的话，可以问我.",
+					"L'esempio di contrasto usa 的时候 (livello 2): 我到家的时候，妈妈正在做饭. 的时候 dice quando qualcosa è successo davvero; 的话 dice «se» qualcosa succede. Un fatto passato reale prende 的时候, non 的话.",
+					"Errore comune: mettere 的话 all'inizio della frase (的话明天下雨). Sta sempre alla fine della condizione, prima della virgola."
+				],
+				"examples": [
+					{
+						"id": "hsk3-dehua-1",
+						"text": "明天下雨的话，我们就在家看电影。",
+						"reading": "míngtiān xià yǔ de huà, wǒmen jiù zài jiā kàn diànyǐng.",
+						"translation": "Se domani piove, guardiamo un film a casa.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"说话",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-2",
+						"text": "如果你有问题的话，可以问我。",
+						"reading": "rúguǒ nǐ yǒu wèntí de huà, kěyǐ wèn wǒ.",
+						"translation": "Se hai domande, puoi chiedere a me.",
+						"focus": "如果",
+						"distractors": [
+							"只有",
+							"虽然",
+							"因为"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-dehua-3",
+						"text": "你不想去的话，就别去了。",
+						"reading": "nǐ bù xiǎng qù de huà, jiù bié qù le.",
+						"translation": "Se non vuoi andarci, non andarci.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"着",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-4",
+						"text": "有时间的话，来我家玩儿吧。",
+						"reading": "yǒu shíjiān de huà, lái wǒ jiā wánr ba.",
+						"translation": "Se hai tempo, vieni a trovarmi a casa.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"过",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-5",
+						"text": "不舒服的话，就请假吧。",
+						"reading": "bù shūfu de huà, jiù qǐngjià ba.",
+						"translation": "Se non ti senti bene, prendi un permesso.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"说话",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-6",
+						"text": "我到家的时候，妈妈正在做饭。",
+						"reading": "wǒ dào jiā de shíhou, māma zhèngzài zuò fàn.",
+						"translation": "Quando sono arrivato a casa, la mamma stava cucinando.",
+						"focus": "的时候",
+						"distractors": [
+							"的话",
+							"如果",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"的话"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "短语: 其他结构类型 (同位短语, 动补短语2, 数量重叠)",
+			"lesson": {
+				"id": "hsk3-phrase-types-more",
+				"level": "hsk-3",
+				"title": "Altri tipi di sintagma: apposizioni, complementi con 得/不 e numero + classificatore raddoppiati",
+				"summary": "Un sintagma appositivo affianca due nomi della stessa cosa (我们俩); un verbo può prendere 得 o 不 davanti al suo complemento (听不懂); numero + classificatore raddoppiati (一个一个) significano «uno dopo l'altro».",
+				"pattern": [
+					"pronome + 俩 / numero + 个 / 大家；N + nome proprio (首都北京)",
+					"V + 得 / 不 + complemento",
+					"一 + Cl + 一 + Cl (+ 地) + V"
+				],
+				"body": [
+					"In un sintagma appositivo due parti indicano le stesse persone o la stessa cosa: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) significa già 两个, quindi non prende mai 个.",
+					"I sintagmi verbo-complemento di questo livello mettono 得 o 不 tra il verbo e il suo complemento per dire «riuscire» o «non riuscire» (听得懂, 听不懂), oppure mettono 得 davanti a una descrizione di come è riuscita l'azione (说得太快, 写得很漂亮). Numero + classificatore raddoppiati significano «uno dopo l'altro, a poco a poco»: 一个一个进来, 一口一口地喝, 一天一天长大.",
+					"L'esempio di contrasto usa 个个 (vedi la lezione sui classificatori raddoppiati): 这些苹果个个都很甜. Un classificatore raddoppiato senza numero significa «ognuno, tutti»; 一个一个, con il numero, descrive il modo, «uno alla volta». Errore comune: 我们俩个. Di' 我们俩 o 我们两个."
+				],
+				"examples": [
+					{
+						"id": "hsk3-phrase-types-more-1",
+						"text": "我们俩是好朋友。",
+						"reading": "wǒmen liǎ shì hǎo péngyou.",
+						"translation": "Noi due siamo buoni amici.",
+						"focus": "俩",
+						"distractors": [
+							"两",
+							"二",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-2",
+						"text": "你们两个跟我来。",
+						"reading": "nǐmen liǎng ge gēn wǒ lái.",
+						"translation": "Voi due, venite con me.",
+						"focus": "两",
+						"distractors": [
+							"二",
+							"俩",
+							"第"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-3",
+						"text": "他们大家都同意了。",
+						"reading": "tāmen dàjiā dōu tóngyì le.",
+						"translation": "Loro sono stati tutti d'accordo.",
+						"focus": "大家",
+						"distractors": [
+							"别人",
+							"每",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-4",
+						"text": "老师说得太快，我听不懂。",
+						"reading": "lǎoshī shuō de tài kuài, wǒ tīng bu dǒng.",
+						"translation": "L'insegnante parla troppo in fretta, non riesco a capire.",
+						"focus": "不",
+						"distractors": [
+							"没",
+							"别",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-5",
+						"text": "请大家一个一个进来。",
+						"reading": "qǐng dàjiā yí ge yí ge jìnlai.",
+						"translation": "Entrate uno alla volta, per favore.",
+						"focus": "一个一个",
+						"distractors": [
+							"一个",
+							"一些",
+							"每个"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-6",
+						"text": "他一口一口地把药喝完了。",
+						"reading": "tā yì kǒu yì kǒu de bǎ yào hē wán le.",
+						"translation": "Ha bevuto tutta la medicina sorso dopo sorso.",
+						"focus": "一口一口",
+						"distractors": [
+							"一口",
+							"口口",
+							"一下"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-7",
+						"text": "他的汉字写得很漂亮。",
+						"reading": "tā de Hànzì xiě de hěn piàoliang.",
+						"translation": "Scrive i caratteri cinesi in modo molto bello.",
+						"focus": "得",
+						"distractors": [
+							"地",
+							"了",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-8",
+						"text": "这些苹果个个都很甜。",
+						"reading": "zhèxiē píngguǒ gègè dōu hěn tián.",
+						"translation": "Queste mele sono tutte dolci, dalla prima all'ultima.",
+						"focus": "个个",
+						"distractors": [
+							"一个",
+							"每",
+							"一下"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"得",
+					"不"
+				]
+			}
+		}
+	]
+}

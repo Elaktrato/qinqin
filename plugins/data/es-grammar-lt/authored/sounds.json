@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The five vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Penki balsiai: /a e i o u/",
+				"summary": "Ispanų kalboje yra penki balsiai, ir kiekvienas visada tariamas vienodai: trumpai, aiškiai ir grynai, nesvarbu, ar skiemuo kirčiuotas. Visus juos aiškiai girdite žodžiuose casa, mesa, piso, todo ir luna ir kiekviename žodžio chocolate skiemenyje.",
+				"pattern": [
+					"a /a/: casa; e /e/: mesa; i /i/: piso; o /o/: todo; u /u/: luna",
+					"visi balsiai trumpi ir gryni, tariant jų garsas nekinta: se, no",
+					"nekirčiuoti balsiai nesilpnėja: chocolate, Barcelona, noche"
+				],
+				"body": [
+					"Ispanų kalba turi tik penkis balsių garsus, ir kiekviena balsė žymi vieną iš jų. Šioje programėlėje tarimas užrašomas tarptautine fonetine abėcėle (IPA) tarp pasvirųjų brūkšnių ir rodo Madrido tarimą, o ženklas ˈ rašomas prieš pat kirčiuotą skiemenį. /a/ yra atviras, panašus į trumpąjį a žodyje mama: casa (namas) /ˈkasa/. /e/ yra tarp lietuviško e žodyje medus ir ė žodyje tėvas, bet trumpas: mesa (stalas) /ˈmesa/. /i/ skamba kaip y žodyje vynas, tik trumpai: piso (butas) /ˈpiso/. /o/ panašus į trumpąjį o žodyje opera, lūpos neįtemptos: todo (viskas, visas) /ˈtoðo/ (/ð/ yra silpnasis d, apie jį rašoma b, v ir d pamokoje). /u/ skamba kaip ū žodyje būti, tik trumpai: luna (mėnulis) /ˈluna/. Tai ir visa sistema: nėra ilgųjų ir trumpųjų balsių porų, ir nė vienas balsis nepakinta, kai kirtis persikelia.",
+					"Kalbantiems lietuviškai labiausiai trukdo balsių ilgumas. Lietuviškuose žodžiuose kirčiuoti a ir e dažnai pailgėja, kaip žodžiuose namas ir medis, todėl norisi tęsti ir casa ar mesa. Ispaniškas balsis lieka trumpas ir kirčiuotas: piso nėra „pyso“, o mesa neturi ilgo, plataus e. Nekirčiuoti balsiai taip pat nesusilpnėja ir neišnyksta: chocolate tariamas /t͡ʃokoˈlate/ su keturiais aiškiais balsiais, o žodyje Barcelona /baɾθeˈlona/ nekirčiuoti a, e ir a tokie pat aiškūs kaip kirčiuotas o. Visi skiemenys trunka maždaug vienodai, todėl ispanų kalbos ritmas tolygus ir greitas. Tariant se ir no liežuvis ir lūpos nejuda, kol balsis baigiasi.",
+					"Antras dalykas – balsių kokybė. Lietuviški trumpieji i ir u tariami laisviau negu ispaniški, todėl žodžiuose piso ir luna galvokite apie y ir ū garsą, tik jo netęskite. Be to, prieš e ir i lietuviškai priebalsius minkštiname, o ispaniškai m žodyje mesa ar p žodyje piso lieka kietas. Žodžio gale e yra visavertis /e/, o ne platus lietuviškas e ir ne ilgas ė: noche (naktis) /ˈnot͡ʃe/, nombre (vardas) /ˈnombɾe/.",
+					"Viena taisyklė galioja visiems: tariamas kiekvienas parašytas balsis, taip pat ir žodžio gale. Išimtis yra netariamas u junginiuose que, qui, gue ir gui. Nebylaus e ispanų kalboje nėra. Nube (debesis) turi du skiemenis, nu-be, calle (gatvė) – taip pat du. Jei žodis atrodo ilgas, ištarkite kiekvieną balsį greitai ir aiškiai, ir jis skambės taisyklingai."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "stalas",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "butas",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "viskas gerai",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "mėnulis",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "šokoladas",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "Barselona",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "naktis",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Stress and the written accent",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kur krinta kirtis ir kada rašomas kirčio ženklas",
+				"summary": "Dvi paprastos taisyklės parodo, kuris ispaniško žodžio skiemuo kirčiuotas, o kirčio ženklas (isp. tilde) rašomas visuose žodžiuose, kurie jų nesilaiko: café, árbol, música, canción. Jis taip pat skiria trumpus žodžius, pavyzdžiui, tú ir tu.",
+				"pattern": [
+					"žodis baigiasi balsiu, n arba s → kirčiuotas priešpaskutinis skiemuo: casa, hablan, libros",
+					"žodis baigiasi kitu priebalsiu → kirčiuotas paskutinis skiemuo: hotel, Madrid, hablar",
+					"kirčio ženklas žymi kirtį, kuris prieštarauja šioms taisyklėms: café, árbol, música, canción"
+				],
+				"body": [
+					"Beveik kiekvienas dviejų ar daugiau skiemenų ispaniškas žodis turi vieną kirčiuotą skiemenį, kuris tariamas truputį garsiau ir ilgiau. Kuris tai skiemuo, matyti iš rašybos. Jei žodis baigiasi balsiu, n arba s, kirčiuojamas priešpaskutinis skiemuo: casa (namas) /ˈkasa/, hablan (jie kalba) /ˈaβlan/, libros (knygos) /ˈliβɾos/. Jei žodis baigiasi bet kuriuo kitu priebalsiu, kirčiuojamas paskutinis skiemuo: hotel (viešbutis) /oˈtel/, Madrid /maˈðɾið/, hablar (kalbėti) /aˈβlaɾ/. Tarimo užrašuose ženklas ˈ stovi prieš pat kirčiuotą skiemenį.",
+					"Kai žodis šių taisyklių nesilaiko, virš kirčiuoto balsio rašomas kirčio ženklas, ispaniškai tilde (´). Café (kava) /kaˈfe/ ir canción (daina) /kanˈθjon/ baigiasi balsiu ir n, bet kirčiuojami gale; árbol (medis) /ˈaɾβol/ ir lápiz (pieštukas) /ˈlapiθ/ baigiasi kitais priebalsiais, bet kirčiuojamas jų priešpaskutinis skiemuo. Žodis, kurio kirčiuotas trečias skiemuo nuo galo, kirčio ženklą turi visada: música /ˈmusika/, teléfono /teˈlefono/, sábado (šeštadienis) /ˈsaβaðo/. Taisyklės žiūri į paskutinę raidę, todėl daugiskaitoje ženklas gali dingti arba atsirasti: canción, bet canciones, joven (jaunas), bet jóvenes. Dėl kirčio ženklo bet kurį žodį galite taisyklingai perskaityti iš pirmo karto.",
+					"Kirčio ženklas gali keisti reikšmę. El papa (popiežius) /ˈpapa/ nėra papá (tėtis) /paˈpa/; hablo (kalbu) /ˈaβlo/ nėra habló (jis ar ji kalbėjo) /aˈβlo/; esta (ši) nėra está (yra). Kai kuriuose trumpuose žodžiuose ženklas skiria du vienodai rašomus žodžius: žodis su ženklu yra kirčiuotas, o be ženklo tariamas be kirčio ir šliejasi prie tolesnio žodžio. Tú (tu) ir tu (tavo), él (jis) ir el (artikelis), sí (taip) ir si (jeigu), más (daugiau) ir mas (bet, vartojamas tik knyginėje kalboje): tú tienes, tu coche; sí, quiero, si quieres. Pagal dabartinę rašybą solo (tik) ir este (šitas) paprastai rašomi be ženklo.",
+					"Lietuviškame tekste kirtis paprastai nežymimas, todėl ispanišką ženklą lengva praleisti pro akis ir žodį kirčiuoti kaip lietuvišką. Música pavyksta savaime, nes ir muzika kirčiuojama pirmame skiemenyje, bet teléfono dažnai ištariamas „teleFOno“, kaip lietuviškai telefonas. Lietuviškuose žodynuose kirčio ženklai rodo ir priegaidę, o ispaniškas ženklas rodo tik kirčio vietą. Prieš tardami pažiūrėkite, ar jis parašytas: tai ne puošmena, o praleistas ženklas yra rašybos klaida."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "kava",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "medis",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "muzika",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "daina",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "telefonas",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "Mano tėtis daug dirba.",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "Ji pasikalbėjo su Ana.",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "Ar tu turi automobilį?",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b and v, d: one sound, soft between vowels",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b, v ir d: stiprūs po pauzės, silpni tarp balsių",
+				"summary": "Ispanijoje b ir v yra tas pats garsas: po pauzės, m ir n – tikras b, o tarp balsių – silpnas, ne visai uždaras garsas. Taip pat elgiasi ir d, o žodžio gale, pavyzdžiui, Madrid, jis tariamas silpnai arba visai netariamas.",
+				"pattern": [
+					"b ir v → /b/ po pauzės, m, n: vino, ambos, un vaso; silpnas /β/ kitur: la vaca, uva, el vino",
+					"d → /d/ po pauzės, n, l: donde, falda, el dedo; silpnas /ð/ kitur: cada, nada, todo",
+					"d žodžio gale → labai silpnas, Madride dažnai netariamas: Madrid, usted, verdad"
+				],
+				"body": [
+					"Ispanų kalboje vienas garsas rašomas dviem raidėmis: b ir v skamba visiškai vienodai. Baca (automobilio stogo bagažinė) ir vaca (karvė) tariami taip pat, o kurią raidę rašyti, reikia išmokti su kiekvienu žodžiu. Šis garsas turi du variantus. Po pauzės ir po m ar n tai tikras b suglaustomis lūpomis, kaip lietuviškas: vino (vynas) /ˈbino/, ambos (abu) /ˈambos/, un vaso (stiklinė) /um ˈbaso/ (n prieš jį virsta m). Visur kitur, ypač tarp balsių, lūpos suartėja, bet visai nesusiglaudžia, ir oras teka toliau: uva (vynuogė) /ˈuβa/, Cuba /ˈkuβa/, la vaca /la ˈβaka/, el vino /el ˈβino/. Garsų pamokose šis silpnas garsas žymimas /β/.",
+					"Raidė d elgiasi taip pat. Po pauzės, po n ir po l tai tikras d, tariamas liežuviui liečiant viršutinių dantų vidinę pusę, kaip ir lietuviškas d: donde (kur) /ˈdonde/, falda (sijonas) /ˈfalda/, el dedo (pirštas) /el ˈdeðo/. Kitur jis silpnas: liežuvio galiukas tik priartėja prie dantų, oras nesustabdomas, panašiai kaip tariant anglų kalbos th žodyje this, tik švelniau: cada (kiekvienas) /ˈkaða/, nada (nieko) /ˈnaða/, todo /ˈtoðo/. Žodžio gale d dar silpnesnis. Madride jis dažnai vos girdimas arba netariamas, o kai kurie madrileños (madridiečiai) taria lengvą /θ/: Madrid /maˈðɾið/, usted (jūs, mandagiai) /usˈteð/, verdad (tiesa) /beɾˈðað/. Laisvoje kalboje išgirsite ir cansao vietoj cansado (pavargęs); supraskite tai, bet sakykite ir rašykite cansado.",
+					"Lietuviškas v tariamas viršutiniais dantimis prie apatinės lūpos, o ispanų kalboje tokio v nėra, todėl vino prasideda kaip lietuviškas b. Kalbantys lietuviškai taip pat linkę tarp balsių tarti stiprius b ir d, tad uva ir cada skamba sunkiai ir lėtai: tardami /β/ atpalaiduokite lūpas, o tardami /ð/ neužspauskite oro. Tačiau nepaverskite d trumpu liežuvio smūgiu, nes tada cada skambės kaip cara (veidas). Žodžio gale lietuviškas d duslėja ir skamba kaip t (kad), todėl usted ir verdad norisi baigti t garsu; geriau tarkite labai silpną /ð/."
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "vynas",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "stiklinė vandens",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "vynuogė",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "Kur tai yra?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "kiekvieną dieną",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "Ar jūs iš Madrido? (mandagiai, vienam žmogui)",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "pirštas",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "tiesa",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c, z, s and qu: distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c, z, s ir qu: Ispanijos distinción",
+				"summary": "Ispanijoje z, taip pat c prieš e ar i tariami kaip anglų kalbos th žodyje think, o s visada yra s. Todėl casa ir caza, coser ir cocer yra skirtingi žodžiai. Taip pat sužinosite, kaip rašomas garsas /k/ ir kodėl iš lápiz atsiranda lápices.",
+				"pattern": [
+					"z, taip pat c prieš e ar i → /θ/ (angl. think): zapato, cine, cerveza, gracias",
+					"s → /s/, prieš balsį niekada ne skardus z: casa, mesa, rosa; todėl casa ≠ caza, coser ≠ cocer",
+					"/k/ → ca, que, qui, co, cu: casa, queso, aquí, cosa, cuna; z → c prieš e: lápiz, lápices"
+				],
+				"body": [
+					"Didžiojoje Ispanijos dalyje skiriami du garsai, ir besimokantiesiems tai neįprasta: z, taip pat c prieš e ar i tariami kaip th angliškame žodyje think, liežuvio galiuką prikišus prie viršutinių dantų krašto; šis garsas žymimas /θ/: zapato (batas) /θaˈpato/, cine (kino teatras) /ˈθine/, cerveza (alus) /θeɾˈβeθa/, gracias (ačiū) /ˈɡɾaθjas/. Raidė s yra /s/. Vidurio ir šiaurės Ispanijoje ji tariama liežuvio galiuką pakėlus prie alveolių, iškilimo už viršutinių dantų (apikalinis s), todėl gali truputį priminti š; tačiau neperdėkite ir netarkite tikro š. Kadangi /θ/ ir /s/ yra skirtingi garsai, casa (namas) /ˈkasa/ ir caza (medžioklė) /ˈkaθa/ yra skirtingi žodžiai, kaip ir coser (siūti) /koˈseɾ/ ir cocer (virti) /koˈθeɾ/.",
+					"Tai vadinama distinción. Didelėje Andalūzijos dalyje, Kanarų salose ir visoje Lotynų Amerikoje vartojamas seseo: z, taip pat c prieš e ar i tariami /s/, todėl casa ir caza skamba vienodai. Seseo yra visiškai taisyklinga ispanų kalba, bet ši programėlė moko vidurio Ispanijos distinción. Nesukeiskite garsų į kitą pusę: s, ištartas kaip /θ/, už kelių Andalūzijos vietovių ribų skamba kaip šveplavimas.",
+					"Garsas /k/ prieš a, o ir u rašomas c, o prieš e ir i – qu su netariamu u: casa, cosa (daiktas), cuna (lopšys), queso (sūris) /ˈkeso/, aquí (čia) /aˈki/; k pasitaiko tik keliuose skoliniuose, pavyzdžiui, kilo. Garsas /θ/ prieš a, o ir u rašomas z, o prieš e ir i – c: zapato, azúcar (cukrus), cena (vakarienė), cine. Todėl kai žodis, kuris baigiasi z, gauna -es, z virsta c: lápiz (pieštukas), lápices; vez (kartas), veces; luz (šviesa), luces.",
+					"Lietuviškai z yra skardus garsas, kaip žodyje zuikis, o c tariamas kaip žodyje cukrus, todėl zapato norisi skaityti su skardžiu z, o cine – su lietuvišku c. Garso /θ/ lietuvių kalboje nėra, tad jo teks pasimokyti: iškiškite liežuvio galiuką tarp dantų ir pūskite orą. Nepakeiskite jo s garsu, nes tada caza taps casa. O s prieš balsį lieka duslus, kaip lietuviškai: sopa (sriuba), casa. Taigi z ir ce, ci tarkite su /θ/, o s – kaip aiškų, duslų /s/."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "batas",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "kino teatras",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "vienas alus",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "Labai ačiū.",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "Gyvenu name.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "Turiu įsiūti sagą.",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "sūris",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "du pieštukai",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g, j and gu, gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g ir j: jota, silpnasis g, gu ir gü",
+				"summary": "Raidė j, taip pat g prieš e ar i, yra jota: stiprus garsas burnos gilumoje, panašus į ch žodyje choras. Kitur g yra g: stiprus po pauzės ar n, silpnas tarp balsių. Rašyba gue, gui ir güe, güi parodo, ar u tariamas.",
+				"pattern": [
+					"j, taip pat g prieš e ar i → /x/ (stiprus ch, kaip žodyje choras): jamón, joven, gente, página",
+					"g + a, o, u ar priebalsis → stiprus /ɡ/ po pauzės ar n: gato, tengo; silpnas /ɣ/ kitur: agua, lago",
+					"gue, gui: u netariamas (guerra, guitarra); güe, güi: u tariamas (pingüino, vergüenza)"
+				],
+				"body": [
+					"Raidė j, taip pat g prieš e ar i, žymi garsą, vadinamą jota ir užrašomą /x/: jamón (kumpis) /xaˈmon/, joven (jaunas) /ˈxoβen/, gente (žmonės) /ˈxente/, página (puslapis) /ˈpaxina/. Ispanijoje jis tariamas pačioje burnos gilumoje, su aiškia trintimi, panašiai kaip lietuviškas ch žodyje choras, tik stipriau. Kanarų salose, kai kuriose Andalūzijos vietose ir didelėje Lotynų Amerikos dalyje jis švelnesnis, panašesnis į anglišką h, bet programėlė moko stiprios vidurio Ispanijos jota. Prieš a, o ir u šį garsą gali žymėti tik j (jamón, joven, jugar); prieš e ir i vartojamos abi raidės, ir tai išmokstama su kiekvienu žodžiu: jefe (viršininkas), bet gente, jirafa (žirafa), bet girar (sukti).",
+					"Prieš a, o, u ir prieš priebalsį g yra g. Po pauzės ir po n tai stiprus /ɡ/, kaip lietuviškame žodyje galva: gato (katinas) /ˈɡato/, tengo (turiu) /ˈtenɡo/ (n prieš jį tariamas burnos gilumoje, kaip žodyje bangos; tarimo užrašuose rašoma n). Visur kitur, ypač tarp balsių, liežuvio užpakalinė dalis priartėja prie gomurio, bet jo neužspaudžia, ir gaunamas silpnas /ɣ/: agua (vanduo) /ˈaɣwa/, lago (ežeras) /ˈlaɣo/, algo (kažkas) /ˈalɣo/, el gato /el ˈɣato/.",
+					"Kad prieš e ar i būtų užrašytas g garsas, po g rašomas netariamas u: guerra (karas) /ˈɡera/, guitarra (gitara) /ɡiˈtara/, Miguel. Kai u reikia ištarti, virš jo dedami du taškai, diéresis: pingüino (pingvinas) /pinˈɡwino/, vergüenza (gėda, drovumas) /beɾˈɣwenθa/. Taigi gui yra /ɡi/, o güi yra /ɡwi/.",
+					"Kalbančius lietuviškai klaidina pačios raidės: lietuviškai j skaitome kaip žodyje jūra, o g prieš e ir i lieka g, todėl jamón virsta „jamon“, o gente prasideda g garsu. Abiem atvejais reikia jota. Lietuviškas ch prieš e ir i suminkštėja, kaip žodyje chemija, bet ispaniškai gente prasideda tokiu pat kietu, giliu garsu kaip jamón. Tarp balsių lietuviškas g lieka stiprus; ispaniškame žodyje agua toks g skamba sunkiai, todėl atpalaiduokite liežuvį. Silpnasis /ɣ/ artimas lietuviškam h žodyje humoras, tik dar švelnesnis."
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "kumpis",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "žmonės",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "puslapis",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "vanduo",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "Turiu katiną.",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "gitara",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "pingvinas",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "karas",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll and y: yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll ir y: vienas garsas (yeísmo)",
+				"summary": "Didžiojoje Ispanijos dalyje ll ir y šiandien skamba vienodai, kaip lietuviškas j, tik su stipresne trintimi: calle, llamar, yo, playa. Atskiras žodis y (ir) yra balsis i (tú y yo), o žodžio gale y yra trumpas i, kuriuo baigiasi dvigarsis: hoy, muy.",
+				"pattern": [
+					"ll, taip pat y prieš balsį → tas pats /ʝ/ (yeísmo): calle, llamar, yo, playa",
+					"po n, l ar pabrėžiant /ʝ/ gali skambėti beveik kaip dž žodyje džemas: cónyuge, el yate, ¡yo!",
+					"žodis y (ir) → balsis /i/: tú y yo; y žodžio gale → trumpas /j/: hoy, rey, muy"
+				],
+				"body": [
+					"Dauguma Ispanijos gyventojų šiandien ll, taip pat y prieš balsį taria vienodai. Tai vadinama yeísmo, o tarimo užrašuose šis garsas žymimas /ʝ/: calle (gatvė) /ˈkaʝe/, llamar (vadinti, skambinti) /ʝaˈmaɾ/, me llamo (mano vardas) /me ˈʝamo/, yo (aš) /ʝo/, playa (paplūdimys) /ˈplaʝa/. Jis panašus į lietuvišką j žodyje jūra, bet liežuvio vidurys labiau priartėja prie gomurio, todėl girdėti nedidelė trintis. Kadangi abi rašybos skamba vienodai, pollo (vištiena) ir poyo (akmeninis suolas) tariami taip pat, ir rašybą reikia išmokti su kiekvienu žodžiu.",
+					"Tarp balsių šis garsas švelnus. Po n ar l, taip pat pabrėžiant žodį, jis sustiprėja ir gali skambėti beveik kaip lietuviškas dž žodyje džemas: cónyuge (sutuoktinis) /ˈkonʝuxe/, el yate (jachta) /el ˈʝate/, pabrėžtas ¡Yo! Tarimo užrašuose visais atvejais rašoma /ʝ/. Argentinoje ir Urugvajuje tos pačios raidės skamba kaip š arba ž, todėl llamo ten girdėti kaip „šamo“; tai Lotynų Amerikos tarimas, čia jo nemokoma. Senasis ll garsas /ʎ/, panašus į minkštąjį l žodyje valia, dar išlikęs kai kurių šiaurės Ispanijos kaimo vietovių ir Pietų Amerikos dalių gyventojų kalboje, bet ši programėlė laikosi yeísmo.",
+					"Žodis y (ir) yra tiesiog balsis /i/: tú y yo (tu ir aš) /tu i ʝo/. Žodžio gale y taip pat tariamas balsiškai: tai trumpas i, kuriuo baigiasi dvigarsis, kaip lietuviškame žodyje tai, o tarimo užrašuose jis žymimas /j/: hoy (šiandien) /oj/, rey (karalius) /rej/, muy (labai) /muj/, estoy (esu) /esˈtoj/.",
+					"Lietuviškas j yra artimas šiam garsui ir visiems suprantamas, tik dažnai per silpnas; pridėkite truputį trinties. Didesnė kliūtis yra rašyba: raidę y lietuviškai skaitome kaip ilgąjį i, bet prieš balsį ispaniškai ji žymi priebalsį, tad yo yra vienas skiemuo. Neskaitykite ll nei kaip l ir j junginio, nei kaip paprasto l: paella yra /paˈeʝa/, o ne „pa-el-la“, ir žodyje calle jokio l garso nėra."
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "gatvė",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "Mano vardas Ana.",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "paplūdimys",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "Aš esu iš Madrido.",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "kava ir arbata",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "labai gerai",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "karalius",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "paelija",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r and rr: tap and trill",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r ir rr: vienadūžis ir virpamasis r",
+				"summary": "Ispanų kalboje yra du r garsai: vienas greitas liežuvio smūgis, kaip žodžiuose pero ir caro, ir ilgesnis virpamasis r, kaip žodžiuose perro, carro ir rosa. Nuo jų priklauso reikšmė, todėl pero (bet) ir perro (šuo) neturi skambėti vienodai.",
+				"pattern": [
+					"r tarp balsių, po to paties skiemens priebalsio ar skiemens gale → vienadūžis /ɾ/: pero, tres, carta, hablar",
+					"rr, taip pat r žodžio pradžioje ar po n, l, s → virpamasis /r/: perro, rosa, Enrique, alrededor",
+					"pero ≠ perro, caro ≠ carro, coro ≠ corro: vienadūžis ar virpamasis r keičia žodį"
+				],
+				"body": [
+					"Vienadūžis r, žymimas /ɾ/, yra vienas labai greitas liežuvio galiuko prisilietimas prie alveolių, iškilimo už viršutinių dantų. Vienas r tarp balsių, po to paties skiemens priebalsio (tres, otro, libro) ir skiemens ar žodžio gale (carta, hablar) yra vienadūžis: pero (bet) /ˈpeɾo/, caro (brangus) /ˈkaɾo/, tres (trys) /tɾes/, hablar (kalbėti) /aˈβlaɾ/. Žodžio gale r visada tariamas.",
+					"Virpamasis r žymimas /r/: liežuvio galiukas prie alveolių suvirpa du, tris ar daugiau kartų. Tarp balsių jis rašomas rr: perro (šuo) /ˈpero/, carro (vežimas) /ˈkaro/. Vienas r žodžio pradžioje arba po n, l ar s taip pat yra virpamasis: rosa (rožė) /ˈrosa/, la rosa /la ˈrosa/, Enrique /enˈrike/, alrededor (aplink) /alreðeˈðoɾ/, Israel /israˈel/. Dviguba raidė rr niekada nerašoma po priebalsio ar žodžio pradžioje.",
+					"Kadangi šie du garsai skiria žodžius, verta pasimokyti tokių porų: pero (bet) ir perro (šuo), caro (brangus) ir carro (vežimas; automobilis Ispanijoje yra el coche), coro (choras) ir corro (žmonių ratas). Sakykite Es caro, pero me gusta (Tai brangu, bet man patinka) su dviem greitais smūgiais, o El perro come (Šuo ėda) – su ilgu virpėjimu.",
+					"Lietuviškas r taip pat tariamas liežuvio galiuku, todėl pats garsas jums pažįstamas. Sunku kas kita: lietuvių kalboje virptelėjimų skaičius žodžio reikšmės nekeičia, todėl skirtumo tarp pero ir perro galima nė nepastebėti. Tardami pero, caro ar para (dėl, skirta) palieskite alveoles tik vieną kartą, lyg labai greitai ir lengvai tartumėte d: „pada“. Tardami perro virpėjimą pratęskite; pradėkite nuo tr ar dr, kaip žodyje tres, ir ilginkite. Prieš e ir i lietuviškas r minkštėja, o ispaniškas lieka kietas. Netarkite r gerklėje: rojo (raudonas) tada gali priminti „jojo“ su dviem jota. Kol virpamasis nepavyksta, stiprus vienadūžis r geriau negu gerklinis."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "Tai brangu, bet man patinka.",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "Šuo ėda.",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "trys",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "rožė",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "Enrique (vyro vardas)",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "Noriu pakalbėti.",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "Šis automobilis labai brangus.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch, ñ, h and x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch, ñ, h ir x",
+				"summary": "ch visada tariamas kaip lietuviškas č, ñ yra vienas garsas, panašus į minkštąjį n žodyje žinios, o h niekada netariamas. Raidė x paprastai yra /ks/, prieš priebalsį dažnai tik /s/, o žodyje México – jota.",
+				"pattern": [
+					"ch → /t͡ʃ/ (č žodyje čekis): chico, coche, mucho; ñ → /ɲ/ (panašiai kaip žinios): año, España, mañana",
+					"h netariamas: hola, hay, ahora, zanahoria (svarbus tik junginyje ch; skolinyje hámster – jota)",
+					"x → /ks/ tarp balsių: taxi, examen; prieš priebalsį dažnai /s/: extranjero; /x/ žodyje México"
+				],
+				"body": [
+					"Raidžių pora ch žymi vieną garsą /t͡ʃ/, kaip č lietuviškame žodyje čekis: chico (berniukas) /ˈt͡ʃiko/, coche (automobilis) /ˈkot͡ʃe/, mucho (daug) /ˈmut͡ʃo/. Tai niekada nėra š ir niekada nėra lietuviškas ch, kaip žodyje choras. Raidė ñ taip pat žymi vieną garsą, /ɲ/: liežuvio vidurys prispaudžiamas prie gomurio, panašiai kaip tariant minkštąjį n žodyje žinios, vienu trumpu judesiu, o ne kaip n ir po jo ilgas j: año (metai) /ˈaɲo/, España /esˈpaɲa/, mañana (rytoj, rytas) /maˈɲana/. Nepraleiskite banguoto ženklo virš ñ: be jo año virsta kitu žodžiu, kurio tikrai nenorėtumėte ištarti.",
+					"Raidė h visada nebyli: hola (labas) /ˈola/, hay (yra) /aj/, ahora (dabar) /aˈoɾa/, zanahoria (morka) /θanaˈoɾja/, hablar /aˈβlaɾ/. Ji svarbi tik junginyje ch, o keli skoliniai, pavyzdžiui, hámster (žiurkėnas), tariami su jota. Kadangi h netariamas, hola ir ola (banga) skamba vienodai, kaip ir hay ir ay (oi).",
+					"Raidė x tarp balsių yra /ks/: taxi /ˈtaksi/, examen (egzaminas) /ekˈsamen/. Prieš priebalsį dauguma Ispanijos gyventojų kasdienėje kalboje taria tik /s/: extranjero (užsienietiškas, užsienis) /estɾanˈxeɾo/, explicar (aiškinti) /espliˈkaɾ/; tariantys rūpestingai išlaiko /ks/, ir abu tarimai taisyklingi. Žodžiuose México, Texas, Oaxaca ir keliuose senuose varduose x pagal seną rašybą žymi jota: México /ˈmexiko/, mexicano.",
+					"Lietuviškai h tariame, kaip žodyje humoras, todėl norisi jį ištarti ir žodžiuose hoy (šiandien) bei hablar (kalbėti); ispaniškai iš karto pradėkite balsiu. Neskaitykite ñ kaip paprasto n, nes España virs „Espana“, o año – tuo kitu žodžiu. Raidžių ch neskaitykite lietuviškai: chico prasideda č, o ne garsu iš žodžio choras. O žodyje examen, kitaip negu lietuviškame egzaminas, girdėti duslus /ks/, ne „gz“."
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "automobilis",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "metai",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "Ispanija",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "Labas, kaip sekasi?",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "Ne dabar.",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "taksi",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "Gyvenu užsienyje.",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "Meksika",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Diphthongs and hiatus",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Dvigarsiai ir hiatas: vienas skiemuo ar du",
+				"summary": "Silpnieji balsiai i ir u su stipriuoju balsiu sudaro vieną skiemenį, kaip žodžiuose bueno, tiene ir aire. Du stiprieji balsiai priklauso skirtingiems skiemenims, kaip leer, o kirčio ženklas ant i ar u šalia stipriojo balsio taip pat juos išskiria: día, país, Raúl.",
+				"pattern": [
+					"i ar u šalia a, e, o arba i ir u kartu → vienas skiemuo: bueno, tiene, aire, ciudad, hoy",
+					"du stiprieji balsiai (a, e, o) → du skiemenys: le-er, ma-es-tro, pa-se-o",
+					"kirčio ženklas ant i ar u šalia a, e, o skiria balsius: dí-a, pa-ís, rí-o, ba-úl; Ra-úl, bet cau-sa"
+				],
+				"body": [
+					"Ispanų kalboje yra trys stiprieji balsiai – a, e ir o – ir du silpnieji – i ir u. Kai silpnasis balsis stovi šalia stipriojo arba kai i ir u stovi kartu, jie susilieja į vieną skiemenį, dvigarsį. Silpnasis balsis virsta trumpu pereinamuoju garsu, kuris tarimo užrašuose žymimas /j/ (kaip lietuviškas j) ir /w/ (trumpas u, tariamas suapvalintomis lūpomis): bueno (geras) /ˈbweno/, tiene (jis ar ji turi) /ˈtjene/, aire (oras) /ˈajɾe/, ciudad (miestas) /θjuˈðað/, causa (priežastis) /ˈkawsa/, seis (šeši) /sejs/, euro /ˈewɾo/, hoy (šiandien) /oj/. Pagal kirčiavimo taisykles dvigarsis laikomas vienu skiemeniu: bueno turi du skiemenis, bue-no. Kai kuriose veiksmažodžių formose viename skiemenyje būna net trys balsiai, pavyzdžiui, estudiáis (jūs mokotės) /estuˈðjajs/.",
+					"Žodžio viduje, tariant rūpestingai, du stiprieji balsiai nesusilieja: kiekvienas turi savo skiemenį ir skamba aiškiai (greitoje kalboje ir žodžių sandūroje jie gali susilieti, kaip parodyta žodžių jungimo pamokoje). Leer (skaityti) yra le-er /leˈeɾ/, maestro (mokytojas) yra ma-es-tro /maˈestɾo/, paseo (pasivaikščiojimas) yra pa-se-o /paˈseo/, o teatro (teatras) yra te-a-tro.",
+					"Kirčio ženklas ant silpnojo balsio šalia stipriojo suardo dvigarsį: i ar u tampa visaverčiu kirčiuotu balsiu atskirame skiemenyje. Día (diena) yra dí-a /ˈdia/, país (šalis) yra pa-ís /paˈis/, río (upė) /ˈrio/, frío (šaltas) /ˈfɾio/, baúl (skrynia) /baˈul/, tenía (aš turėjau, jis turėjo) te-ní-a /teˈnia/. Šis ženklas rašomas ir tada, kai pagal įprastas taisykles jo nereikėtų, nes jis rodo, kad balsiai tariami atskirai. Palyginkite Raúl, dviejų skiemenų vardą su kirčiuotu u /raˈul/, ir causa, kur au yra vienas skiemuo /ˈkawsa/.",
+					"Dalis šių dvigarsių jums pažįstami: ai panašus kaip žodyje vaikas, au – kaip laukas, ei – kaip seimas. Tik žodžiuose seis ir euro pradėkite aiškiu, ne per plačiu e: seis neturi skambėti kaip „sais“. Sunkesnis yra ue, nes lietuvių kalboje tokio dvigarsio nėra: netarkite bueno nei trimis skiemenimis „bu-e-no“, nei su v, „bveno“; tai vienas greitas slystelėjimas, /ˈbweno/. Ispaniškas ie taip pat ne visai toks kaip lietuviškame žodyje pienas: tiene /ˈtjene/ prasideda labai trumpu j, o visas svoris tenka aiškiam e."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "labai geras",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "Jam šešeri metai.",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "euras",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "diena",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "šalis",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "miestas",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "Raúl (vyro vardas)",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "Noriu skaityti.",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Linking words in speech",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Žodžių jungimas kalbant",
+				"summary": "Ispaniškai frazės žodžiai tariami kartu. Žodžio galo priebalsis jungiasi su kito žodžio pradžios balsiu, balsiai žodžių sandūroje susilieja, n prieš b, p ir m virsta m, o silpnieji b, d ir g tariami ir žodžių sandūroje.",
+				"pattern": [
+					"priebalsis žodžio gale + balsis → vienas skiemuo: los amigos (lo-sa-mi-gos), el agua, un euro",
+					"vienodi balsiai susilieja, skirtingi jungiasi į skiemenį: la amiga, de España; mi amigo, todo el día",
+					"n → /m/ prieš b, v, p, m: un poco, en Barcelona; silpni /β ð ɣ/ po balsio: la boca, mi dedo"
+				],
+				"body": [
+					"Ispaniškai frazės žodžiai liejasi vienas į kitą be pertrūkio, lyg visa frazė būtų vienas ilgas žodis. Žodžio galo priebalsis prisijungia prie kito žodžio pradžios balsio: los amigos (draugai) /los‿aˈmiɣos/ skamba kaip lo-sa-mi-gos, el agua – kaip e-la-gua, un euro – kaip u-neu-ro. Tarimo užrašuose toks jungimas žymimas ‿. Jei kiekvieną žodį tarsite atskirai ir prieš balsį trumpam užspausite orą gerklėje, kalba skambės kapotai ir svetimai: leiskite priebalsiui pereiti tiesiai į balsį.",
+					"Jungiasi ir balsiai. Du vienodi balsiai žodžių sandūroje susilieja į vieną, truputį ilgesnį: la amiga (draugė) /la‿aˈmiɣa/ skamba beveik kaip „lamiga“, o de España /de‿esˈpaɲa/ – kaip „des-pa-ña“. Du skirtingi balsiai susijungia į vieną skiemenį, panašiai kaip dvigarsyje: mi amigo (mano draugas) /mi‿aˈmiɣo/, todo el día (visą dieną) /ˈtoðo‿el ˈdia/, kuris skamba kaip to-doel-dí-a.",
+					"Taisyklės apie b, v, d ir g žodžių sandūroje galioja taip pat kaip žodžio viduje. Po balsio šie garsai silpni: la boca (burna) /la ˈβoka/, mi dedo (mano pirštas) /mi ˈðeðo/, la gata (katė) /la ˈɣata/. Po n jie stiprūs, o d stiprus ir po l: un dedo /un ˈdeðo/, el dedo /el ˈdeðo/, un gato /un ˈɡato/.",
+					"Garsas n taip pat prisitaiko prie tolesnio garso. Prieš b, v, p ir m jis virsta /m/, nors rašoma n: un poco (truputį) /um ˈpoko/, en Barcelona /em baɾθeˈlona/, un vaso /um ˈbaso/, con Pedro /kom ˈpeðɾo/. Prieš junginių ca, co, cu ir qu garsą /k/, taip pat prieš g ir j jis tariamas burnos gilumoje, kaip n lietuviškuose žodžiuose bankas ir bangos: tengo (turiu), cinco (penki), un gato; tarimo užrašuose rašoma n. Kai kalbate sklandžiai, šie pokyčiai atsiranda savaime, todėl jiems nesipriešinkite."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "draugai",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "Esu iš Ispanijos.",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "mano draugas",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "visą dieną",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "truputį",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "Gyvenu Barselonoje.",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "Man skauda pirštą.",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "burna",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Intonation of statements and questions",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Intonacija: teiginiai ir klausimai",
+				"summary": "Teiginių ir klausimų su klausiamuoju žodžiu tonas gale krinta; bendrųjų klausimų – kyla, o jų žodžiai dažnai tokie pat kaip teiginio. Raštu klausimas pradedamas ¿, sušukimas – ¡, o Ispanijoje sakiniai dažnai baigiami ¿verdad?, ¿no? arba ¿vale?",
+				"pattern": [
+					"teiginių ir klausimų su klausiamuoju žodžiu tonas gale krinta: Tienes hambre. ¿Dónde vives?",
+					"klausimų, į kuriuos atsakoma taip ar ne, tonas gale kyla, žodžių tvarka dažnai kaip teiginio: ¿Tienes hambre?",
+					"¿ ? ir ¡ ! rašomi iš abiejų pusių; ¿verdad?, ¿no? kyla; ¿vale? po siūlymo vos kyla arba krinta"
+				],
+				"body": [
+					"Ispaniško teiginio tonas gale krinta: Tienes hambre (Esi alkanas), balsas leidžiasi ties ham-bre. Krinta ir klausimo su klausiamuoju žodžiu tonas: ¿Dónde vives? (Kur gyveni?), ¿Cómo te llamas? (Kuo tu vardu?). Aukščiausiai tariamas klausiamasis žodis, o nuo jo balsas leidžiasi žemyn. Jei tokio klausimo gale balsą pakelsite, ispaniškai tai skambės nustebusiai arba taip, lyg klaustumėte dar kartą.",
+					"Klausimas, į kurį atsakoma taip arba ne, dažnai turi lygiai tuos pačius žodžius kaip teiginys, ir klausimu jį paverčia tik melodija: ties paskutiniu kirčiuotu skiemeniu balsas truputį nusileidžia, o paskui kyla iki galo. Tienes hambre krinta; ¿Tienes hambre? (Ar esi alkanas?) ties ham- žemas, o ties -bre kyla. Jokio papildomo žodžio nereikia, žodžių tvarkos keisti taip pat: ¿Vives en Madrid? (Ar gyveni Madride?) yra teiginys Vives en Madrid, pasakytas kylančiu tonu. Kalbantys lietuviškai ieško dalelytės ar, bet ispanų kalboje tokios dalelytės klausimo pradžioje nėra. Klauskite taip, kaip lietuviškai šnekamojoje kalboje be ar: Gyveni Madride? Klausiamųjų žodžių gramatika aiškinama A1 lygio pamokoje apie klausimus.",
+					"Raštu klausimas pradedamas ¿ ir baigiamas ?, o sušukimas pradedamas ¡ ir baigiamas !: ¡Qué bien! (Kaip gerai!). Pradžios ženklas rašomas ten, kur prasideda klausimas ar sušukimas, net jei tai sakinio vidurys: Y tú, ¿de dónde eres? (O tu iš kur esi?).",
+					"Ispanijoje prie teiginio pridedami trumpi klausiamieji žodeliai. ¿Verdad? ir ¿no? prašo pašnekovo patvirtinti, ir jų tonas kyla: Eres de Madrid, ¿verdad? (Tu iš Madrido, tiesa?), Hace frío, ¿no? (Šalta, ar ne?). ¿Vale? (Gerai?) užbaigia siūlymą arba nurodymą; kadangi laukiama sutikimo, tonas tik truputį kyla arba net krinta, kitaip negu tikrame klausime: Quedamos a las ocho, ¿vale? (Susitinkame aštuntą, gerai?). Atsakymas, tiesiog Vale, krinta. Vale labai būdingas Ispanijai; Lotynų Amerikoje jis retas, ten sakoma ¿está bien? arba ¿ok?"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "Kur gyveni?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Ar esi alkanas?",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Esi alkanas.",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "Ar gyveni Madride?",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "Tu iš Madrido, tiesa?",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "Šalta, ar ne?",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "Susitinkame aštuntą, gerai?",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "Kaip gerai!",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

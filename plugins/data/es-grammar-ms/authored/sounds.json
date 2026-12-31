@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The five vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Lima vokal: /a e i o u/",
+				"summary": "Bahasa Sepanyol ada lima vokal, dan setiap satunya sentiasa mengekalkan bunyinya: pendek, jelas dan tulen, sama ada suku kata itu bertekanan atau tidak. Semuanya kedengaran penuh dalam casa, mesa, piso, todo dan luna, dan dalam setiap suku kata chocolate.",
+				"pattern": [
+					"a /a/: casa; e /e/: mesa; i /i/: piso; o /o/: todo; u /u/: luna",
+					"setiap vokal pendek dan tulen, tanpa geluncuran: se bukan say Inggeris, no bukan know Inggeris",
+					"vokal tanpa tekanan mengekalkan bunyi penuhnya: chocolate, Barcelona, noche"
+				],
+				"body": [
+					"Bahasa Sepanyol hanya ada lima bunyi vokal, dan setiap huruf vokal mewakili satu daripadanya. Panduan sebutan dalam aplikasi ini menunjukkan bunyi Madrid dalam IPA di antara garis condong, dan tanda ˈ diletakkan betul-betul sebelum suku kata yang bertekanan. /a/ ialah a yang terbuka, seperti a pertama dalam mata: casa (rumah) /ˈkasa/. /e/ hampir dengan e taling dalam meja, bukan e pepet dalam emas: mesa (meja) /ˈmesa/. /i/ seperti i dalam kiri: piso (pangsapuri) /ˈpiso/. /o/ hampir dengan o dalam bola, dengan bibir yang santai: todo (semua, segala-galanya) /ˈtoðo/ (/ð/ ialah d lembut yang diterangkan dalam pelajaran tentang b, v dan d). /u/ seperti u dalam buku: luna (bulan) /ˈluna/. Itulah keseluruhan sistemnya: tiada pasangan vokal panjang dan pendek, dan tiada vokal yang berubah apabila tekanan berpindah.",
+					"Penutur bahasa Melayu perlu berhati-hati dengan dua kebiasaan. Yang pertama ialah e pepet. Dalam bahasa Melayu, huruf e boleh dibaca sebagai e taling (meja) atau e pepet (emas, telur), tetapi e Sepanyol tidak pernah menjadi pepet. Yang kedua ialah a di hujung kata: ramai orang di Malaysia menyebut a akhir dalam saya atau mata seperti e pepet, tetapi a akhir dalam casa dan mesa kekal /a/ yang jelas. Vokal Sepanyol tidak dilemahkan: chocolate ialah /t͡ʃokoˈlate/ dengan empat vokal penuh, dan dalam Barcelona /baɾθeˈlona/, a, e dan a yang tidak bertekanan sama jelas dengan o yang bertekanan. Setiap suku kata mengambil masa yang lebih kurang sama, dan inilah yang memberi bahasa Sepanyol rentak yang sekata dan pantas.",
+					"Vokal Sepanyol kekal pendek walaupun bertekanan: piso bukan “piiso”. Lidah dan bibir tidak bergerak sehingga vokal itu tamat, jadi mesa tidak berbunyi seperti “meisa”, dan se serta no tidak menggeluncur ke bunyi lain seperti say dan know dalam bahasa Inggeris. Untuk o dan u, bibir dibundarkan sedikit sahaja. Huruf e di hujung kata juga ialah /e/ yang penuh, bukan pepet: noche (malam) /ˈnot͡ʃe/, nombre (nama) /ˈnombɾe/.",
+					"Satu peraturan berguna untuk semua pelajar: setiap vokal yang anda lihat disebut, termasuk di hujung kata. Pengecualiannya ialah u senyap dalam que, qui, gue dan gui. Bahasa Sepanyol tiada e senyap seperti dalam perkataan Inggeris make. Nube (awan) ada dua suku kata, nu-be, dan calle (jalan) juga ada dua. Jika sesuatu perkataan kelihatan panjang, sebutlah setiap vokalnya dengan pantas dan jelas, dan bunyinya akan betul."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "meja itu",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "pangsapuri itu",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "semuanya baik",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "bulan",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "coklat",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "Barcelona",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "malam itu",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Stress and the written accent",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kedudukan tekanan dan tanda aksen",
+				"summary": "Dua peraturan mudah menunjukkan suku kata yang bertekanan dalam perkataan Sepanyol, dan tanda aksen (tilde) menandai setiap perkataan yang melanggarnya: café, árbol, música, canción. Tilde juga membezakan perkataan pendek seperti tú dan tu.",
+				"pattern": [
+					"berakhir dengan vokal, n atau s → tekanan pada suku kata kedua dari belakang: casa, hablan, libros",
+					"berakhir dengan konsonan lain → tekanan pada suku kata terakhir: hotel, Madrid, hablar",
+					"tanda aksen menandai tekanan yang melanggar peraturan ini: café, árbol, música, canción"
+				],
+				"body": [
+					"Hampir setiap perkataan Sepanyol yang mempunyai dua suku kata atau lebih ada satu suku kata bertekanan, yang disebut sedikit lebih kuat dan lebih panjang. Ejaannya menunjukkan suku kata yang mana. Perkataan yang berakhir dengan vokal, n atau s bertekanan pada suku kata kedua dari belakang: casa (rumah) /ˈkasa/, hablan (mereka bercakap) /ˈaβlan/, libros (buku-buku) /ˈliβɾos/. Perkataan yang berakhir dengan konsonan lain bertekanan pada suku kata terakhir: hotel /oˈtel/, Madrid /maˈðɾið/, hablar (bercakap) /aˈβlaɾ/. Dalam panduan sebutan, tanda ˈ diletakkan betul-betul sebelum suku kata yang bertekanan.",
+					"Apabila sesuatu perkataan melanggar peraturan ini, vokal yang bertekanan diberi tanda aksen, iaitu tilde (´). Café (kopi) /kaˈfe/ dan canción (lagu) /kanˈθjon/ masing-masing berakhir dengan vokal dan n tetapi bertekanan di hujung; árbol (pokok) /ˈaɾβol/ dan lápiz (pensel) /ˈlapiθ/ berakhir dengan konsonan lain tetapi bertekanan pada suku kata kedua dari belakang. Perkataan yang bertekanan pada suku kata ketiga dari belakang sentiasa bertanda: música /ˈmusika/, teléfono /teˈlefono/, sábado (Sabtu) /ˈsaβaðo/. Oleh sebab peraturan ini melihat huruf terakhir, bentuk jamak boleh kehilangan atau mendapat tilde: canción tetapi canciones, joven (muda) tetapi jóvenes. Dengan bantuan tilde, anda boleh membaca mana-mana perkataan dengan betul sejak kali pertama melihatnya.",
+					"Tilde boleh mengubah makna. El papa (Paus) /ˈpapa/ bukan papá (ayah) /paˈpa/; hablo (saya bercakap) /ˈaβlo/ bukan habló (dia telah bercakap) /aˈβlo/; esta (ini) bukan está (berada, ialah). Pada beberapa perkataan pendek, tilde membezakan dua perkataan yang ejaannya serupa: yang bertilde disebut dengan tekanan, yang tidak bertilde disebut tanpa tekanan dan bersandar pada perkataan berikutnya. Tú (awak) dan tu (milik awak), él (dia, lelaki) dan el (kata sandang), sí (ya) dan si (jika), más (lebih) dan mas (tetapi, hanya dalam tulisan sastera): tú tienes, tu coche; sí, quiero, si quieres. Ejaan masa kini biasanya menulis solo (hanya) dan este (yang ini) tanpa tilde.",
+					"Dalam bahasa Melayu, tekanan lemah dan lazimnya tidak membezakan makna, dan ejaan biasa tidak menandainya. Oleh itu, penutur bahasa Melayu mudah mengabaikan tilde, atau meletakkan tekanan pada suku kata kedua dari belakang dalam semua perkataan: casa menjadi betul, tetapi teléfono menjadi “teleFOno” dan música menjadi “muSIca”. Cari tilde sebelum anda menyebut perkataan itu: tilde bukan hiasan, dan meninggalkannya dalam tulisan ialah kesalahan ejaan."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "kopi itu",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "pokok itu",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "muzik",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "lagu itu",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "telefon itu",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "Ayah saya banyak bekerja.",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "Dia sudah bercakap dengan Ana. (dia = perempuan)",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "Awak ada kereta?",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b and v, d: one sound, soft between vowels",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b dan v, serta d: keras selepas jeda, lembut di antara vokal",
+				"summary": "Di Sepanyol, b dan v ialah bunyi yang sama. Bunyinya b penuh selepas jeda atau selepas m dan n, dan bunyi lembut separuh tertutup di antara vokal. Huruf d berkelakuan serupa, dan di hujung kata, seperti dalam Madrid, bunyinya lemah atau senyap.",
+				"pattern": [
+					"b dan v → /b/ selepas jeda atau m, n: vino, ambos, un vaso; /β/ lembut di tempat lain: la vaca, uva, el vino",
+					"d → /d/ selepas jeda, n atau l: donde, falda, el dedo; /ð/ lembut di tempat lain: cada, nada, todo",
+					"d di hujung kata → sangat lemah, sering senyap di Madrid: Madrid, usted, verdad"
+				],
+				"body": [
+					"Bahasa Sepanyol mengeja satu bunyi dengan dua huruf: b dan v berbunyi betul-betul sama. Baca (para di atas bumbung kereta) dan vaca (lembu) disebut serupa, dan huruf yang digunakan perlu dihafal bagi setiap perkataan. Bunyi ini ada dua versi. Selepas jeda, dan selepas m atau n, bunyinya b penuh dengan bibir tertutup, seperti b dalam buku: vino (wain) /ˈbino/, ambos (kedua-duanya) /ˈambos/, un vaso (sebiji gelas) /um ˈbaso/ (n menjadi m sebelum bunyi ini). Di tempat lain, terutamanya di antara vokal, kedua-dua bibir hampir bertemu tetapi tidak bersentuhan sepenuhnya, dan udara terus mengalir: uva (anggur) /ˈuβa/, Cuba /ˈkuβa/, la vaca /la ˈβaka/, el vino /el ˈβino/. Pelajaran sebutan menulis bunyi lembut ini sebagai /β/.",
+					"Huruf d mengikut pola yang sama. Selepas jeda, selepas n dan selepas l, bunyinya d penuh, dengan lidah menyentuh belakang gigi atas dan bukan gusi di belakangnya: donde (di mana) /ˈdonde/, falda (skirt) /ˈfalda/, el dedo (jari) /el ˈdeðo/. Di tempat lain bunyinya lembut, seperti th yang ringan dalam perkataan Inggeris this: cada (setiap) /ˈkaða/, nada (tiada apa-apa) /ˈnaða/, todo /ˈtoðo/. Di hujung kata, d lebih lemah lagi. Di Madrid bunyinya sering hampir tidak kedengaran atau senyap, dan sesetengah orang Madrid menyebut /θ/ yang ringan: Madrid /maˈðɾið/, usted (anda, sopan) /usˈteð/, verdad (kebenaran) /beɾˈðað/. Dalam pertuturan santai anda juga akan mendengar cansao untuk cansado (letih); fahamilah bentuk itu, tetapi sebut dan tulis cansado.",
+					"Dalam bahasa Melayu, v pada kata pinjaman seperti video lazimnya disebut dengan gigi atas pada bibir bawah. Sebutan biasa bahasa Sepanyol tidak menggunakan bunyi ini, jadi vino bermula seperti b dalam bila. Penutur bahasa Melayu juga biasa menyebut b dan d dengan hentian penuh di antara vokal, seperti dalam abu dan ada, dan ini menjadikan uva dan cada kedengaran berat dan lambat. Jangan pula menyentuh gusi dengan hujung lidah secara pantas, kerana cada akan berbunyi seperti cara (muka). Kekalkan /ð/ lembut seperti dalam this, dan longgarkan bibir untuk /β/. Di hujung kata, jangan ubah d menjadi t: verdad bukan “verdat”."
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "wain itu",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "segelas air",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "buah anggur itu",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "Di mana tempatnya?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "setiap hari",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "Adakah anda berasal dari Madrid? (sopan)",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "jari itu",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "kebenaran",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c, z, s and qu: distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c, z, s dan qu: distinción di Sepanyol",
+				"summary": "Di Sepanyol, z, dan c sebelum e atau i, berbunyi seperti th dalam perkataan Inggeris think, manakala s sentiasa s. Maka casa dan caza, coser dan cocer ialah perkataan yang berbeza. Anda juga belajar cara mengeja bunyi /k/, dan sebab lápiz menjadi lápices.",
+				"pattern": [
+					"z, dan c sebelum e atau i → /θ/ (th dalam think): zapato, cine, cerveza, gracias",
+					"s → /s/, tidak pernah z yang bergetar sebelum vokal: casa, mesa, rosa; maka casa ≠ caza, coser ≠ cocer",
+					"/k/ → ca, que, qui, co, cu: casa, queso, aquí, cosa, cuna; z → c sebelum e: lápiz, lápices"
+				],
+				"body": [
+					"Sebahagian besar Sepanyol membuat perbezaan yang terasa luar biasa bagi pelajar: z, dan c sebelum e atau i, disebut seperti th dalam perkataan Inggeris think, ditulis /θ/: zapato (kasut) /θaˈpato/, cine (pawagam) /ˈθine/, cerveza (bir) /θeɾˈβeθa/, gracias (terima kasih) /ˈɡɾaθjas/. Huruf s ialah /s/. Di bahagian tengah dan utara Sepanyol, bunyi ini dibuat dengan hujung lidah dinaikkan ke gusi di belakang gigi atas (s apikal), jadi kedengaran sedikit ke arah sy bagi sesetengah telinga; jangan melebih-lebihkannya sehingga menjadi sy yang sebenar. Oleh sebab /θ/ dan /s/ ialah bunyi yang berbeza, casa (rumah) /ˈkasa/ dan caza (pemburuan) /ˈkaθa/ ialah perkataan yang berbeza, begitu juga coser (menjahit) /koˈseɾ/ dan cocer (merebus, memasak) /koˈθeɾ/.",
+					"Perbezaan ini dipanggil distinción. Di kebanyakan kawasan Andalusia, di Kepulauan Canary dan di seluruh Amerika Latin, orang menggunakan seseo: z dan c sebelum e atau i disebut /s/, jadi casa dan caza berbunyi sama. Seseo ialah bahasa Sepanyol yang betul sepenuhnya, tetapi aplikasi ini mengikut distinción Sepanyol tengah. Jangan tukar bunyi itu ke arah sebaliknya: s yang disebut /θ/ kedengaran pelat di luar beberapa kawasan di Andalusia.",
+					"Bunyi /k/ ditulis c sebelum a, o dan u, dan qu sebelum e dan i, dengan u senyap: casa, cosa (benda), cuna (buaian), queso (keju) /ˈkeso/, aquí (di sini) /aˈki/; k hanya muncul dalam beberapa kata pinjaman seperti kilo. Bunyi /θ/ ditulis z sebelum a, o dan u, dan c sebelum e dan i: zapato, azúcar (gula), cena (makan malam), cine. Oleh itu, apabila perkataan yang berakhir dengan z ditambah -es, z menjadi c: lápiz (pensel), lápices; vez (kali), veces; luz (cahaya, lampu), luces.",
+					"Bagi penutur bahasa Melayu, huruf c ialah perangkap utama. Dalam ejaan Melayu, c dibaca seperti dalam cari, tetapi dalam bahasa Sepanyol c tanpa h tidak pernah berbunyi begitu: casa bermula dengan /k/ dan cine dengan /θ/. Huruf z juga bukan z dalam zaman: zapato tidak bermula dengan bunyi yang bergetar. Bunyi /θ/ tiada dalam kata asli bahasa Melayu dan mudah diganti dengan s atau t; letakkan hujung lidah di antara gigi dan hembuskan udara. Huruf s pula mudah, kerana s dalam casa hampir sama dengan s dalam masa; cuma jangan sebut seperti z sebelum vokal. Kekalkan /θ/ untuk z dan ce, ci, dan /s/ yang tajam dan tidak bersuara untuk s."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "kasut itu",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "pawagam itu",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "segelas bir",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "Terima kasih banyak-banyak.",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "Saya tinggal di sebuah rumah.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "Saya perlu menjahit sebiji butang.",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "keju itu",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "dua batang pensel",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g, j and gu, gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g dan j: jota, g lembut, gu dan gü",
+				"summary": "Huruf j, dan g sebelum e atau i, ialah jota: bunyi kuat dari belakang mulut, seperti kh dalam akhir. Di tempat lain g ialah g, keras selepas jeda atau n dan lembut di antara vokal. Ejaan gue, gui dan güe, güi menunjukkan sama ada u disebut.",
+				"pattern": [
+					"j, dan g sebelum e atau i → /x/ (kh dalam akhir): jamón, joven, gente, página",
+					"g + a, o, u atau konsonan → /ɡ/ keras selepas jeda atau n: gato, tengo; /ɣ/ lembut di tempat lain: agua, lago",
+					"gue, gui: u senyap (guerra, guitarra); güe, güi: u disebut (pingüino, vergüenza)"
+				],
+				"body": [
+					"Huruf j, dan g sebelum e atau i, mewakili jota, yang ditulis /x/: jamón (ham) /xaˈmon/, joven (muda) /ˈxoβen/, gente (orang ramai) /ˈxente/, página (halaman) /ˈpaxina/. Di Sepanyol bunyi ini dibuat jauh di belakang mulut, dengan geseran yang jelas, jauh lebih kuat daripada h dan dekat dengan kh dalam akhir atau khabar apabila kh itu disebut dengan geseran penuh. Di Kepulauan Canary, di beberapa bahagian Andalusia dan di kebanyakan kawasan Amerika Latin, bunyinya lebih lembut, lebih menyerupai h, tetapi aplikasi ini mengikut jota yang kuat di Sepanyol tengah. Sebelum a, o dan u, hanya j boleh mengejanya (jamón, joven, jugar); sebelum e dan i, kedua-dua huruf digunakan dan perlu dihafal bagi setiap perkataan: jefe (bos) tetapi gente, jirafa (zirafah) tetapi girar (membelok, berpusing).",
+					"Sebelum a, o, u dan sebelum konsonan, g ialah g. Selepas jeda dan selepas n, bunyinya /ɡ/ yang keras, seperti dalam gula: gato (kucing) /ˈɡato/, tengo (saya ada) /ˈtenɡo/ (n sebelumnya disebut di belakang mulut, seperti ng dalam mangga; panduan sebutan menulisnya n). Di tempat lain, terutamanya di antara vokal, belakang lidah mendekati lelangit tanpa menutupnya, iaitu /ɣ/ yang lembut: agua (air) /ˈaɣwa/, lago (tasik) /ˈlaɣo/, algo (sesuatu) /ˈalɣo/, el gato /el ˈɣato/.",
+					"Untuk menulis bunyi g keras sebelum e atau i, bahasa Sepanyol meletakkan u senyap selepasnya: guerra (perang) /ˈɡera/, guitarra (gitar) /ɡiˈtara/, Miguel. Apabila u itu mesti disebut, dua titik diletakkan di atasnya, iaitu diéresis: pingüino (penguin) /pinˈɡwino/, vergüenza (rasa malu) /beɾˈɣwenθa/. Jadi gui ialah /ɡi/, tetapi güi ialah /ɡwi/.",
+					"Penutur bahasa Melayu mudah membaca j seperti dalam jalan, atau g sebelum e seperti g dalam gelas. Kedua-duanya salah: jamón dan gente bermula dengan jota. Dalam pertuturan seharian, kh Melayu juga sering menjadi k atau h, jadi jangan sebut jamón sebagai “kamon” atau “hamon”; tolak bunyi itu lebih ke belakang dan beri geseran. Jota sebelum e dan i sama belakangnya dengan jota dalam jamón. Di antara vokal, g penuh seperti dalam lagu menjadikan agua kedengaran kaku; longgarkan lidah untuk /ɣ/, yang dekat dengan gh dalam ghaib."
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "ham itu",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "orang ramai",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "halaman itu",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "air itu",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "Saya ada seekor kucing.",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "gitar itu",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "penguin itu",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "perang itu",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll and y: yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll dan y: satu bunyi (yeísmo)",
+				"summary": "Di kebanyakan tempat di Sepanyol hari ini, ll dan y berbunyi sama, iaitu y dengan geseran sedikit lebih kuat daripada y Melayu: calle, llamar, yo, playa. Bersendirian, dengan makna “dan”, y ialah vokal i (tú y yo); di hujung kata, y ialah i pendek yang menutup diftong: hoy, muy.",
+				"pattern": [
+					"ll, dan y sebelum vokal → /ʝ/ yang sama (yeísmo): calle, llamar, yo, playa",
+					"selepas n atau l, atau dengan penegasan, /ʝ/ boleh hampir seperti j dalam jalan: cónyuge, el yate, ¡yo!",
+					"y bermakna “dan” → vokal /i/: tú y yo; y di hujung kata → geluncuran /j/: hoy, rey, muy"
+				],
+				"body": [
+					"Kebanyakan penutur di Sepanyol hari ini menyebut ll dan y sebelum vokal dengan cara yang sama. Ini dipanggil yeísmo, dan panduan sebutan menulis bunyi itu /ʝ/: calle (jalan) /ˈkaʝe/, llamar (memanggil) /ʝaˈmaɾ/, me llamo (nama saya) /me ˈʝamo/, yo (saya) /ʝo/, playa (pantai) /ˈplaʝa/. Bunyinya seperti y dalam yang, tetapi bahagian tengah lidah lebih rapat ke lelangit, jadi ada sedikit geseran yang kedengaran. Oleh sebab kedua-dua huruf berbunyi serupa, pollo (ayam) dan poyo (bangku batu) disebut sama, dan ejaannya perlu dihafal bagi setiap perkataan.",
+					"Di antara vokal bunyinya lembut. Selepas n atau l, dan apabila anda menegaskan perkataan itu, bunyinya lebih kuat dan boleh hampir seperti j dalam jalan: cónyuge (pasangan suami atau isteri) /ˈkonʝuxe/, el yate (kapal persiaran mewah) /el ˈʝate/, ¡Yo! yang ditegaskan. Panduan sebutan menulis /ʝ/ dalam semua keadaan. Di Argentina dan Uruguay, huruf yang sama berbunyi seperti sy atau seperti s dalam perkataan Inggeris measure, jadi llamo berbunyi seperti “syamo”; itu sebutan Amerika Latin dan bukan model di sini. Bunyi ll yang lama, /ʎ/, seperti lli dalam perkataan Inggeris million, masih digunakan oleh sesetengah penutur di kawasan luar bandar di utara Sepanyol dan di beberapa bahagian Amerika Selatan, tetapi aplikasi ini menggunakan yeísmo.",
+					"Perkataan y (dan) hanyalah vokal /i/: tú y yo (awak dan saya) /tu i ʝo/. Di hujung kata, y juga vokal: ia i pendek yang menutup diftong, seperti i dalam pandai, dan panduan sebutan menulisnya /j/: hoy (hari ini) /oj/, rey (raja) /rej/, muy (sangat) /muj/, estoy (saya berada) /esˈtoj/.",
+					"Dengan y seperti dalam yang, penutur bahasa Melayu sudah hampir betul, tetapi bunyi itu mudah menjadi terlalu lemah; tambah sedikit sentuhan. Jangan baca ll sebagai l diikuti y, atau sebagai l biasa kerana ejaannya: paella ialah /paˈeʝa/, bukan “pa-el-la”, dan calle langsung tiada bunyi l."
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "jalan itu",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "Nama saya Ana.",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "pantai itu",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "Saya berasal dari Madrid.",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "kopi dan teh",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "sangat baik",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "raja itu",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "paella itu",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r and rr: tap and trill",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r dan rr: r sentuhan dan r getaran",
+				"summary": "Bahasa Sepanyol ada dua bunyi r: satu sentuhan pantas, seperti dalam pero dan caro, dan r yang digetarkan, seperti dalam perro, carro dan rosa. Perbezaan ini mengubah perkataan, jadi pero (tetapi) dan perro (anjing) tidak boleh berbunyi sama.",
+				"pattern": [
+					"satu r antara vokal, selepas konsonan sesuku kata, atau di akhir suku kata → /ɾ/: pero, tres, carta, hablar",
+					"rr, dan r di awal kata atau selepas n, l, s → getaran /r/: perro, rosa, Enrique, alrededor",
+					"pero ≠ perro, caro ≠ carro, coro ≠ corro: sentuhan atau getaran mengubah perkataan"
+				],
+				"body": [
+					"R sentuhan, ditulis /ɾ/, ialah satu sentuhan hujung lidah yang sangat pantas pada gusi di belakang gigi atas. Bunyinya seperti r dalam cara atau dari apabila disebut dengan pantas dan ringan. Satu r di antara vokal, selepas konsonan dalam suku kata yang sama (tres, otro, libro) dan di akhir suku kata atau perkataan (carta, hablar) ialah r sentuhan: pero (tetapi) /ˈpeɾo/, caro (mahal) /ˈkaɾo/, tres (tiga) /tɾes/, hablar (bercakap) /aˈβlaɾ/. R di hujung kata sentiasa disebut.",
+					"R getaran, ditulis /r/, ialah r yang digetarkan: hujung lidah bergetar pada gusi di belakang gigi dua, tiga kali atau lebih. Di antara vokal, bunyi ini ditulis rr: perro (anjing) /ˈpero/, carro (pedati) /ˈkaro/. Satu r di awal kata, atau selepas n, l atau s, juga r getaran: rosa (bunga ros) /ˈrosa/, la rosa /la ˈrosa/, Enrique /enˈrike/, alrededor (di sekeliling) /alreðeˈðoɾ/, Israel /israˈel/. Huruf berganda rr tidak pernah ditulis selepas konsonan atau di awal kata.",
+					"Oleh sebab dua bunyi ini menghasilkan perkataan yang berbeza, pasangan minimalnya elok dilatih: pero (tetapi) dan perro (anjing), caro (mahal) dan carro (pedati; kereta di Sepanyol ialah el coche), coro (koir) dan corro (bulatan orang). Sebut Es caro, pero me gusta (Mahal, tetapi saya suka) dengan dua sentuhan pantas, dan El perro come (Anjing itu sedang makan) dengan getaran yang panjang.",
+					"Dalam bahasa Melayu, r yang disentuh sekali atau digetarkan masih r yang sama dan tidak mengubah makna, jadi latihlah telinga anda untuk membezakan pero dan perro. Ramai penutur di Malaysia juga tidak menyebut r di hujung kata, seperti dalam besar; dalam bahasa Sepanyol, hablar tanpa r berbunyi seperti habla (dia bercakap), walaupun tekanannya berbeza. Dalam sesetengah dialek Melayu, r dibuat di kerongkong; r begini kedengaran asing dan boleh disangka jota: rojo (merah) yang disebut begitu hampir menjadi “jojo”. Untuk mencari r sentuhan, sebut d dengan sangat pantas: “pada” yang disebut ringan dan laju menjadi para (untuk). R getaran memerlukan latihan; mulakan daripada tr atau dr, seperti dalam tres, dan panjangkannya. Sementara belum berjaya, r sentuhan yang kuat lebih baik daripada r kerongkong."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "Mahal, tetapi saya suka.",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "Anjing itu sedang makan.",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "tiga",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "bunga ros itu",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "Enrique (nama lelaki)",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "Saya mahu bercakap.",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "Kereta ini sangat mahal.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch, ñ, h and x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch, ñ, h dan x",
+				"summary": "ch sentiasa berbunyi seperti c dalam cari, ñ ialah satu bunyi seperti ny dalam nyanyi, dan h sentiasa senyap. Huruf x biasanya /ks/, sering hanya /s/ sebelum konsonan, dan jota dalam México.",
+				"pattern": [
+					"ch → /t͡ʃ/ (c dalam cari): chico, coche, mucho; ñ → /ɲ/ (ny dalam nyanyi): año, España, mañana",
+					"h sentiasa senyap: hola, hay, ahora, zanahoria (berbunyi hanya dalam ch; kata pinjaman hámster ada jota)",
+					"x → /ks/ di antara vokal: taxi, examen; sering /s/ sebelum konsonan: extranjero; /x/ dalam México"
+				],
+				"body": [
+					"Pasangan ch ialah satu bunyi, /t͡ʃ/, iaitu c dalam cari: chico (budak lelaki) /ˈt͡ʃiko/, coche (kereta) /ˈkot͡ʃe/, mucho (banyak) /ˈmut͡ʃo/. Bunyinya tidak pernah sy seperti dalam syarikat, dan tidak pernah kh. Huruf ñ juga satu bunyi, /ɲ/: bahagian tengah lidah menekan lelangit, seperti ny dalam nyanyi, dalam satu gerakan pendek, bukan n diikuti y yang panjang: año (tahun) /ˈaɲo/, España /esˈpaɲa/, mañana (esok, pagi) /maˈɲana/. Jangan tinggalkan tanda di atas ñ: tanpanya, año menjadi perkataan lain yang anda tidak mahu sebut.",
+					"Huruf h sentiasa senyap: hola (helo) /ˈola/, hay (ada) /aj/, ahora (sekarang) /aˈoɾa/, zanahoria (lobak merah) /θanaˈoɾja/, hablar /aˈβlaɾ/. Huruf ini hanya bermakna sebagai sebahagian daripada ch, dan beberapa kata pinjaman, seperti hámster, disebut dengan jota. Oleh sebab h senyap, hola dan ola (ombak) berbunyi sama, begitu juga hay dan ay (aduh).",
+					"Huruf x ialah /ks/ di antara vokal: taxi /ˈtaksi/, examen (peperiksaan) /ekˈsamen/. Sebelum konsonan, kebanyakan orang di Sepanyol hanya menyebut /s/ dalam pertuturan seharian: extranjero (asing, luar negara) /estɾanˈxeɾo/, explicar (menerangkan) /espliˈkaɾ/; penutur yang teliti mengekalkan /ks/, dan kedua-duanya betul. Dalam México, Texas, Oaxaca dan beberapa nama lama, x mengekalkan ejaan lama bagi jota: México /ˈmexiko/, mexicano.",
+					"Bunyi ch dan ñ mudah bagi penutur bahasa Melayu, kerana c dan ny sudah ada; yang perlu diingat ialah ejaannya. Tulis ch, bukan c, untuk bunyi dalam chico, dan jangan baca ñ sebagai n biasa: España akan menjadi “Espana” dan año akan menjadi perkataan lain itu. Yang lebih sukar ialah h. Dalam bahasa Melayu, h pada awal kata seperti hari lazimnya disebut, jadi anda mungkin tersebut h dalam hoy (hari ini) dan hablar (bercakap); dalam bahasa Sepanyol, mulakan terus dengan vokal."
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "kereta itu",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "tahun itu",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "Sepanyol",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "Helo, apa khabar?",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "Bukan sekarang.",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "teksi itu",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "Saya tinggal di luar negara.",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "Mexico",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Diphthongs and hiatus",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Diftong dan hiatus: satu suku kata atau dua",
+				"summary": "Vokal lemah i dan u bergabung dengan vokal kuat dalam satu suku kata, seperti dalam bueno, tiene dan aire. Dua vokal kuat kekal dalam suku kata berasingan, seperti dalam leer, dan tilde pada i atau u di sebelah vokal kuat juga memisahkan pasangan itu: día, país, Raúl.",
+				"pattern": [
+					"i atau u di sebelah a, e, o, atau i dan u bersama → satu suku kata: bueno, tiene, aire, ciudad, hoy",
+					"dua vokal kuat (a, e, o) → dua suku kata: le-er, ma-es-tro, pa-se-o",
+					"tilde pada i atau u di sebelah a, e, o memisahkan pasangan: dí-a, pa-ís, rí-o, ba-úl; Ra-úl, tetapi cau-sa"
+				],
+				"body": [
+					"Bahasa Sepanyol ada tiga vokal kuat, a, e dan o, dan dua vokal lemah, i dan u. Apabila vokal lemah berada di sebelah vokal kuat, atau i dan u berada bersama, kedua-duanya bergabung dalam satu suku kata, iaitu diftong. Vokal lemah menjadi geluncuran pendek, yang ditulis dalam panduan sebutan sebagai /j/ (y dalam yang) dan /w/ (w dalam wang): bueno (baik) /ˈbweno/, tiene (dia ada) /ˈtjene/, aire (udara) /ˈajɾe/, ciudad (bandar) /θjuˈðað/, causa (sebab) /ˈkawsa/, seis (enam) /sejs/, euro /ˈewɾo/, hoy (hari ini) /oj/. Diftong dikira sebagai satu suku kata dalam peraturan tekanan: bueno ada dua suku kata, bue-no. Sesetengah bentuk kata kerja malah meletakkan tiga vokal dalam satu suku kata, seperti estudiáis (kamu semua belajar) /estuˈðjajs/.",
+					"Di dalam perkataan, dalam pertuturan yang teliti, dua vokal kuat tidak bergabung: setiap satunya mengekalkan suku kata dan bunyi penuhnya (dalam pertuturan pantas, dan antara perkataan, kedua-duanya boleh menggeluncur bersama, seperti yang ditunjukkan dalam pelajaran tentang penyambungan). Leer (membaca) ialah le-er /leˈeɾ/, maestro (guru) ialah ma-es-tro /maˈestɾo/, paseo (bersiar-siar) ialah pa-se-o /paˈseo/, dan teatro (teater) ialah te-a-tro.",
+					"Tilde pada vokal lemah di sebelah vokal kuat memecahkan diftong: i atau u menjadi vokal penuh yang bertekanan dalam suku katanya sendiri. Día (hari) ialah dí-a /ˈdia/, país (negara) ialah pa-ís /paˈis/, río (sungai) /ˈrio/, frío (sejuk) /ˈfɾio/, baúl (peti besar) /baˈul/, tenía (saya ada, dia ada, pada masa lampau) te-ní-a /teˈnia/. Tilde ini ditulis walaupun peraturan biasa tidak memerlukannya, kerana tilde ini menunjukkan bahawa vokal itu terpisah. Bandingkan Raúl, dua suku kata dengan tekanan pada u /raˈul/, dengan causa, yang au-nya satu suku kata /ˈkawsa/.",
+					"Bahasa Melayu ada diftong ai, au dan oi, seperti dalam pandai, pulau dan amboi, tetapi ua dan ia dalam buah dan dia lazimnya dua suku kata. Oleh itu, anda mungkin menyebut bueno sebagai “bu-e-no” dan tiene sebagai “ti-e-ne”. Dalam bahasa Sepanyol, ue dan ie ialah satu gerakan pantas: /ˈbweno/, /ˈtjene/. Jangan pula memendekkan bueno menjadi “bono”. Sebaliknya, ai dan au Melayu boleh menjadi dua suku kata, seperti dalam kain dan laut, tetapi aire dan causa tanpa tilde sentiasa bermula dengan diftong. Setiap huruf mengekalkan bunyinya: seis bermula dengan e taling yang jelas, bukan “sais”, dan euro dengan e diikuti u."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "sangat baik",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "Dia berumur enam tahun.",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "euro",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "hari itu",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "negara itu",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "bandar itu",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "Raúl (nama lelaki)",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "Saya mahu membaca.",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Linking words in speech",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Penyambungan perkataan dalam pertuturan",
+				"summary": "Bahasa Sepanyol menyambungkan perkataan dalam satu frasa. Konsonan akhir bersambung dengan vokal berikutnya, vokal bercantum atau menggeluncur antara perkataan, n menjadi m sebelum b, p dan m, dan b, d serta g yang lembut juga muncul di sempadan perkataan.",
+				"pattern": [
+					"konsonan akhir + vokal → satu suku kata: los amigos (lo-sa-mi-gos), el agua, un euro",
+					"vokal yang sama bercantum, vokal yang berbeza menggeluncur: la amiga, de España; mi amigo, todo el día",
+					"n → /m/ sebelum b, v, p, m: un poco, en Barcelona; /β ð ɣ/ lembut selepas vokal: la boca, mi dedo"
+				],
+				"body": [
+					"Dalam bahasa Sepanyol, perkataan dalam satu frasa mengalir tanpa terputus, seolah-olah frasa itu satu perkataan yang panjang. Konsonan di hujung satu perkataan bersambung dengan vokal di awal perkataan berikutnya: los amigos (kawan-kawan itu) /los‿aˈmiɣos/ berbunyi seperti lo-sa-mi-gos, el agua seperti e-la-gua, un euro seperti u-neu-ro. Panduan sebutan menandai sambungan ini dengan ‿. Jika anda biasa memulakan perkataan yang berawalan vokal dengan hentian kecil di kerongkong, tinggalkan kebiasaan itu di sini. Dalam bahasa Sepanyol, hentian itu menjadikan pertuturan kedengaran terputus-putus dan asing: biarkan konsonan itu terus masuk ke dalam vokal.",
+					"Vokal juga bersambung. Dua vokal yang sama di sempadan perkataan bercantum menjadi satu, sedikit lebih panjang: la amiga (kawan perempuan itu) /la‿aˈmiɣa/ berbunyi hampir seperti “lamiga”, dan de España /de‿esˈpaɲa/ seperti “des-pa-ña”. Dua vokal yang berbeza menggeluncur ke dalam satu suku kata, hampir seperti dalam diftong: mi amigo (kawan saya) /mi‿aˈmiɣo/, todo el día (sepanjang hari) /ˈtoðo‿el ˈdia/, yang berbunyi seperti to-doel-dí-a.",
+					"Peraturan bagi b, v, d dan g berlaku antara perkataan sama seperti di dalam perkataan. Selepas vokal bunyinya lembut: la boca (mulut) /la ˈβoka/, mi dedo (jari saya) /mi ˈðeðo/, la gata /la ˈɣata/. Selepas n bunyinya keras, dan d juga keras selepas l: un dedo /un ˈdeðo/, el dedo /el ˈdeðo/, un gato /un ˈɡato/.",
+					"Bunyi n juga berubah mengikut bunyi berikutnya. Sebelum b, v, p dan m, n menjadi /m/, walaupun ejaannya kekal n: un poco (sedikit) /um ˈpoko/, en Barcelona /em baɾθeˈlona/, un vaso /um ˈbaso/, con Pedro /kom ˈpeðɾo/. Sebelum /k/ dalam ca, co, cu dan qu, dan sebelum g dan j, n berpindah ke belakang mulut, seperti ng dalam bunga: tengo (saya ada), cinco (lima), un gato; panduan sebutan menulisnya n. Anda mengenal perubahan yang serupa daripada imbuhan Melayu, seperti mem- dalam membaca dan meng- dalam menggali, tetapi ejaan Melayu menunjukkannya, manakala ejaan Sepanyol mengekalkan n antara perkataan. Perubahan ini berlaku dengan sendirinya apabila anda bercakap dengan lancar, jadi jangan melawannya."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "kawan-kawan itu",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "Saya berasal dari Sepanyol.",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "kawan saya (seorang)",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "sepanjang hari",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "sedikit",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "Saya tinggal di Barcelona.",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "Jari saya sakit. (sebatang jari)",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "mulut itu",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Intonation of statements and questions",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Intonasi: ayat penyata dan ayat tanya",
+				"summary": "Ayat penyata dan soalan dengan kata tanya menurun di hujung; soalan ya/tidak menaik, dan sering sama perkataannya dengan ayat penyata. Dalam tulisan, soalan dibuka dengan ¿ dan seruan dengan ¡, dan di Sepanyol banyak ayat ditutup dengan ¿verdad?, ¿no? atau ¿vale?",
+				"pattern": [
+					"ayat penyata dan soalan dengan kata tanya menurun di hujung: Tienes hambre. ¿Dónde vives?",
+					"soalan ya/tidak menaik di hujung, sering dengan susunan kata ayat penyata: ¿Tienes hambre?",
+					"¿ ? dan ¡ ! membuka dan menutup; ¿verdad?, ¿no? menaik; ¿vale? menutup cadangan, menaik sedikit atau menurun"
+				],
+				"body": [
+					"Nada ayat penyata Sepanyol menurun di hujung: Tienes hambre (Awak lapar), dengan suara menurun pada ham-bre. Soalan dengan kata tanya juga menurun: ¿Dónde vives? (Awak tinggal di mana?), ¿Cómo te llamas? (Siapa nama awak?). Kata tanya membawa nada paling tinggi, dan suara menurun dari situ. Dalam bahasa Melayu, kata tanya sering berada di hujung, seperti dalam Awak tinggal di mana?, tetapi dalam soalan Sepanyol ini kata tanya berada di depan. Jika anda menaikkan suara di hujung soalan begini, anda kedengaran terkejut, atau seolah-olah bertanya sekali lagi.",
+					"Soalan ya/tidak sering menggunakan perkataan yang betul-betul sama dengan ayat penyata, dan hanya melodinya menjadikannya soalan: suara turun sedikit pada suku kata bertekanan yang terakhir, kemudian menaik hingga ke hujung. Tienes hambre menurun; ¿Tienes hambre? (Awak lapar?) rendah pada ham- dan naik pada -bre. Bahasa Sepanyol tidak memerlukan kata bantu atau perubahan susunan: ¿Vives en Madrid? (Awak tinggal di Madrid?) ialah ayat penyata Vives en Madrid dengan nada menaik. Hal ini biasa bagi penutur bahasa Melayu, kerana dalam pertuturan kita juga boleh bertanya Awak lapar? dengan nada sahaja. Jangan cari padanan bagi adakah, -kah atau ke; dalam bahasa Sepanyol, nada menaik sudah memadai. Tatabahasa kata tanya diterangkan dalam pelajaran A1 tentang soalan.",
+					"Dalam tulisan, soalan dibuka dengan ¿ dan ditutup dengan ?, dan seruan dibuka dengan ¡ dan ditutup dengan !: ¡Qué bien! (Bagusnya!). Tanda pembuka diletakkan di tempat soalan atau seruan itu bermula, walaupun di tengah-tengah ayat: Y tú, ¿de dónde eres? (Awak pula, dari mana?).",
+					"Di Sepanyol, orang menambah kata penutup yang pendek pada ayat penyata. ¿Verdad? dan ¿no? meminta pendengar mengesahkan sesuatu, seperti kan dalam bahasa Melayu, dan nadanya menaik: Eres de Madrid, ¿verdad? (Awak dari Madrid, kan?), Hace frío, ¿no? (Sejuk, kan?). ¿Vale? (Okey?) menutup cadangan atau arahan; oleh sebab jawapan yang dijangka ialah ya, nadanya menaik sedikit sahaja atau malah menurun, tidak seperti soalan sebenar: Quedamos a las ocho, ¿vale? (Kita jumpa pukul lapan, okey?). Jawapannya, Vale sahaja, menurun. Vale sangat khas bagi Sepanyol; di Amerika Latin perkataan ini jarang digunakan, dan orang berkata ¿está bien? atau ¿ok?"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "Awak tinggal di mana?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Awak lapar?",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Awak lapar.",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "Awak tinggal di Madrid?",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "Awak dari Madrid, kan?",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "Sejuk, kan?",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "Kita jumpa pukul lapan, okey?",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "Bagusnya!",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

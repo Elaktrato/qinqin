@@ -1,0 +1,2237 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Perfecto: irregular participles, experiences",
+			"lesson": {
+				"id": "a2-perfecto-experiences",
+				"level": "a2",
+				"title": "Pretérito perfecto: netaisyklingieji dalyviai ir gyvenimo patirtis",
+				"summary": "Keliolika dažnų veiksmažodžių turi netaisyklingus dalyvius: abierto, escrito, puesto, vuelto, roto, muerto, cubierto, descubierto, resuelto, hecho, visto, dicho. Perfecto vartojamas ir patirčiai be datos nusakyti: ¿Has estado alguna vez en Galicia?",
+				"pattern": [
+					"abrir → abierto, escribir → escrito, poner → puesto, volver → vuelto, romper → roto",
+					"morir → muerto, (des)cubrir → (des)cubierto, resolver → resuelto; hecho, visto, dicho",
+					"¿Has + dalyvis + alguna vez...? — Sí, dos veces. / No, nunca he..."
+				],
+				"body": [
+					"Pretérito perfecto jau pažįstate: he, has, ha, hemos, habéis, han + dalyvis su -ado arba -ido, taip pat trys netaisyklingieji dalyviai hecho (hacer), visto (ver) ir dicho (decir). Netaisyklingą dalyvį turi ir nedidelė grupė labai dažnų veiksmažodžių, juos reikia tiesiog išmokti: abrir → abierto (atidaryta), escribir → escrito (parašyta), poner → puesto (padėta), volver → vuelto (grįžęs), romper → roto (sudaužyta), morir → muerto (miręs), cubrir → cubierto (uždengta), descubrir → descubierto (atrasta) ir resolver → resuelto (išspręsta). Iš jų padaryti veiksmažodžiai turi tokį pat dalyvį: devolver → devuelto, describir → descrito, deshacer → deshecho. Po haber dalyvio galūnė niekada nekinta: Marta ha abierto la ventana, ne ha abierta.",
+					"Perfecto vartojamas ir kalbant apie iki šiol sukauptą gyvenimo patirtį, kai nesakoma, kada tai įvyko: ¿Has estado alguna vez en Galicia? (Ar esi kada nors buvęs Galisijoje?) — Sí, he estado dos veces (Taip, esu buvęs du kartus). Nunca he comido percebes (Niekada nesu valgęs percebes, tokių jūros vėžiagyvių). Dažniausiai pasakoma alguna vez (kada nors), nunca (niekada), una vez, dos veces, muchas veces. Nunca gali eiti prieš veiksmažodžio junginį (nunca he comido) arba po jo, jei priekyje yra no (no he comido nunca). Kai tik nurodote datą ar laiką, pavyzdžiui, en 2019 arba el verano pasado, ispanų kalboje vartojamas kitas būtasis laikas, indefinido. Jis aiškinamas vėliau šiame lygyje.",
+					"Ispanijoje perfecto yra ir įprastas kasdienis laikas viskam, kas įvyko šiandien, net prieš kelias valandas: Esta mañana he desayunado churros (Šįryt pusryčiams valgiau churros), ¿Qué has hecho hoy? (Ką šiandien veikei?). Lotynų Amerikoje, taip pat Galisijoje, Astūrijoje ir Kanarų salose čia vartojamas vientisinis būtasis laikas, bet Madride ir didžiojoje Ispanijos dalyje įprastas perfecto, jo laikomasi ir šiame kurse.",
+					"Būdingos dvi klaidos. Pirma, haber ir dalyvis sudaro vieną junginį, kurio niekas negali perskirti. Lietuviškai galima sakyti „esu jau valgęs“, todėl kyla pagunda pasakyti He ya comido arba He nunca estado, bet ispaniškai tai klaida. Įvardžiai eina prieš haber (me he levantado, niekada he me levantado), o tokie žodžiai kaip nunca – prieš visą junginį (nunca he comido) arba po jo, kai priekyje yra no (no he comido nunca). Antra, besimokantieji dalyvius daro pagal taisyklę, tačiau formų escribido, rompido, abrido, ponido ir volvido nėra; sakykite escrito, roto, abierto, puesto, vuelto. Be to, atminkite, kad lietuviškai pagalbinis veiksmažodis yra būti, o dalyvis derinamas su veiksniu (esu buvęs, esu buvusi); ispaniškai visada vartojamas haber, o dalyvis nekinta."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-experiences-1",
+						"text": "Chicos, ¿habéis estado alguna vez en Galicia?",
+						"translation": "Draugai, ar esate kada nors buvę Galisijoje?",
+						"focus": "habéis",
+						"distractors": [
+							"habés",
+							"sois",
+							"estáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-2",
+						"text": "Yo nunca he comido percebes.",
+						"translation": "Aš niekada nesu valgęs percebes (tokių jūros vėžiagyvių).",
+						"focus": "nunca he comido",
+						"distractors": [
+							"he nunca comido",
+							"nunca comido he",
+							"nunca he comiendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-3",
+						"text": "¿Quién ha abierto la ventana?",
+						"translation": "Kas atidarė langą?",
+						"focus": "abierto",
+						"distractors": [
+							"abrido",
+							"abierta",
+							"abriendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-4",
+						"text": "Esta mañana he desayunado churros con chocolate.",
+						"translation": "Šįryt pusryčiams valgiau churros su šokoladu.",
+						"focus": "he desayunado",
+						"distractors": [
+							"hay desayunado",
+							"he desayunando",
+							"soy desayunado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-5",
+						"text": "¿Dónde has puesto las llaves del coche?",
+						"translation": "Kur padėjai automobilio raktus?",
+						"focus": "puesto",
+						"distractors": [
+							"ponido",
+							"puesta",
+							"pongado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-6",
+						"text": "El niño ha roto un vaso.",
+						"translation": "Berniukas sudaužė stiklinę.",
+						"focus": "roto",
+						"distractors": [
+							"rompido",
+							"rota",
+							"rompiendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-7",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Šiandien atsikėliau septintą valandą.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"he levantado me",
+							"me he levantada"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ya, todavía and todavía no",
+			"lesson": {
+				"id": "a2-ya-todavia",
+				"level": "a2",
+				"title": "Ya, todavía ir todavía no: jau, dar, dar ne",
+				"summary": "Ya reiškia „jau“, todavía no ir aún no – „dar ne“, vieni todavía ir aún – „(vis) dar“, o ya no – „nebe“, „jau ne“. Su perfecto jais klausiama ir atsakoma, ar kas nors jau įvyko: ¿Ya has terminado? — Todavía no.",
+				"pattern": [
+					"ya + veiksmažodis = jau: Ya he comido. ¿Ya has terminado? / ¿Has terminado ya?",
+					"todavía no / aún no + veiksmažodis = dar ne; taip pat no + veiksmažodis + todavía",
+					"todavía / aún + veiksmažodis = vis dar; ya no + veiksmažodis = nebe, jau ne"
+				],
+				"body": [
+					"Ya reiškia „jau“. Paprastai jis eina prieš veiksmažodį, o su perfecto – prieš visą junginį: Ya he comido (Jau pavalgiau), ¿Ya has terminado? (Ar jau baigei?). Klausimuose jis dažnai nukeliamas ir į galą: ¿Has terminado ya? Niekada nedėkite jo tarp haber ir dalyvio: He ya comido yra klaida. Trumpai atsakoma Sí, ya (Taip, jau) arba Todavía no (Dar ne). Šnekamojoje kalboje ya gali reikšti ir „tuoj pat“: ¡Ya voy! (Jau einu!).",
+					"Todavía no ir aún no reiškia „dar ne“: Todavía no he comido (Dar nevalgiau), Aún no han llegado (Jie dar neatvyko). Taip pat galima no dėti prieš veiksmažodį, o todavía – į galą: No he comido todavía. Be no žodžiai todavía ir aún reiškia „vis dar“: Todavía vivo con mis padres (Vis dar gyvenu su tėvais), ¿Aún estás en la oficina? (Ar tu dar biure?). Aún su kirčio ženklu reiškia tą patį kaip todavía; aun be kirčio ženklo reiškia „net“, bet jo jums kol kas nereikia.",
+					"Ya no reiškia „nebe“, „jau ne“: Ya no vivo en Madrid (Nebegyvenu Madride), Ya no fumo (Neberūkau). Tai todavía priešingybė: Todavía vivo aquí (Vis dar čia gyvenu) ir Ya no vivo aquí (Čia nebegyvenu).",
+					"Todavía, kaip ir lietuvių „dar“, tinka ir teigiamame, ir neigiamame sakinyje, o reikšmę keičia no: Todavía he comido nieko nereiškia, „dar nevalgiau“ yra Todavía no he comido. Sunkiau su „nebe“: lietuviškai tai priešdėlis (nebegyvenu), o ispaniškai – du atskiri žodžiai, einantys būtent tokia tvarka: ya no. Nepainiokite „dar ne“ ir „nebe“: „dar ne“ yra todavía no, „nebe“ yra ya no. „Berlyne nebegyvenu“ yra Ya no vivo en Berlín; Todavía no vivo en Berlín reikštų, kad ketinate ten gyventi, bet dar nepersikėlėte."
+				],
+				"examples": [
+					{
+						"id": "a2-ya-todavia-1",
+						"text": "Tengo mucha hambre: son las tres y todavía no he comido.",
+						"translation": "Esu labai alkanas: jau trečia valanda, o aš dar nevalgiau.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"no todavía",
+							"aún sí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-2",
+						"text": "Tengo treinta años y todavía vivo con mis padres.",
+						"translation": "Man trisdešimt metų, o aš vis dar gyvenu su tėvais.",
+						"focus": "todavía",
+						"distractors": [
+							"no todavía",
+							"ya todavía",
+							"todavía ya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-3",
+						"text": "Ya no vivo en Berlín: ahora vivo en Sevilla.",
+						"translation": "Berlyne nebegyvenu: dabar gyvenu Sevilijoje.",
+						"focus": "Ya no",
+						"distractors": [
+							"No ya",
+							"Más no",
+							"No todavía"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-4",
+						"text": "¿Habéis comprado ya los billetes?",
+						"translation": "Ar jau nupirkote bilietus?",
+						"focus": "ya",
+						"distractors": [
+							"todavía",
+							"no ya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-5",
+						"text": "No he terminado todavía.",
+						"translation": "Dar nebaigiau.",
+						"focus": "todavía",
+						"distractors": [
+							"todavía no",
+							"aún no",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-6",
+						"text": "—¿Ha llegado Pablo? —No, todavía no.",
+						"translation": "– Ar Pablo atvyko? – Ne, dar ne.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"ya",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ya",
+					"todavía",
+					"aún"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Direct object pronouns: lo, la, los, las",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Tiesioginio papildinio įvardžiai: me, te, lo, la, nos, os, los, las",
+				"summary": "Šie įvardžiai pakeičia asmenį ar daiktą, į kurį nukreiptas veiksmas. Jie eina prieš asmenuojamąją formą (lo compro, no la veo), o prie bendraties ar gerundio gali būti prijungti (voy a comprarlo = lo voy a comprar). Prieš asmenį vartojamas a: veo a María → la veo.",
+				"pattern": [
+					"me, te, lo / la, nos, os, los / las",
+					"(no) + įvardis + asmenuojamoji forma: Lo compro. No la veo. Lo he comprado.",
+					"Voy a comprarlo. = Lo voy a comprar. Estoy leyéndolo. = Lo estoy leyendo."
+				],
+				"body": [
+					"Tiesioginis papildinys – tai asmuo ar daiktas, į kurį nukreiptas veiksmas: sakinyje Compro el pan tiesioginis papildinys yra el pan. Kad jo nekartotumėte, vartojate įvardį: ¿El pan? Lo compro yo (Duoną? Ją nupirksiu aš). Formos: me (mane), te (tave), lo (jį arba „jus“, kai į vyrą kreipiamasi usted), la (ją arba „jus“, kai į moterį kreipiamasi usted), nos (mus), os (jus, Ispanijoje vartojama daugiskaita, atitinkanti vosotros: Os veo mañana, Pasimatysime rytoj), los (juos, vyrai arba mišri grupė, taip pat „jus“, kai kreipiamasi ustedes) ir las (jas, moterys). Kalbant apie daiktus, įvardis derinamas su daiktavardžio gimine ir skaičiumi: el libro → lo, la casa → la, los zapatos → los, las llaves → las. Žiūrėkite ispaniško žodžio giminės: „knyga“ yra moteriškosios giminės, bet el libro – vyriškosios, todėl lo.",
+					"Įvardis eina tiesiai prieš asmenuojamąją veiksmažodžio formą, o jei yra no, – po jo: Lo compro. No la veo. ¿Me oyes? Su perfecto jis eina prieš haber: Lo he comprado. Su bendratimi ar gerundiu (gerundio) galima rinktis: prijungti jį prie galo (Voy a comprarlo, Estoy leyéndolo, su kirčio ženklu, kad kirtis liktų savo vietoje) arba dėti prieš visą junginį (Lo voy a comprar, Lo estoy leyendo). Abu būdai vienodai taisyklingi. Įvardis niekada nededamas į vidurį (voy lo a comprar) ir niekada po asmenuojamosios formos (compro lo).",
+					"Kai tiesioginis papildinys yra konkretus asmuo, prieš jį ispaniškai dedamas prielinksnis a, vadinamasis asmens a: Veo a María. Conozco a tu hermano. Busco a mi hijo. Prieš daiktus a nededamas (Veo la tele), paprastai jo nebūna ir po tener (Tengo dos hermanos). Įvardis pakeičia visą žodžių junginį kartu su a: Veo a María → La veo. Lo gali pakeisti ir visą mintį: ¿Sabes dónde está Pablo? — No, no lo sé (Ne, nežinau).",
+					"Lietuviškai žodžių tvarka laisva: galima sakyti ir „ją perku“, ir „perku ją“, todėl lengva suklysti ir pasakyti compro lo. Ispaniškai įvardis eina pirmas: lo compro, la veo. Dažnai pamirštamas ir asmens a (veo María), nes lietuviškai pakanka galininko be prielinksnio. Taip pat nesupainiokite dėl neiginio: lietuviškai po neiginio vartojamas kilmininkas („jos nematau“), o ispaniškai įvardis nesikeičia: la veo, no la veo. Vidurio Ispanijoje, kalbant apie vyrą, vietoj lo dažnai girdėsite le (le veo); apie tai – kita pamoka."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "¿El pan? Lo compro yo.",
+						"translation": "Duoną? Ją nupirksiu aš.",
+						"focus": "Lo compro",
+						"distractors": [
+							"Compro lo",
+							"La compro",
+							"Compro la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "¿Las llaves? No las encuentro.",
+						"translation": "Raktai? Niekaip jų nerandu.",
+						"focus": "No las encuentro",
+						"distractors": [
+							"No encuentro las",
+							"Las no encuentro",
+							"No los encuentro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Este libro es muy bueno. Voy a comprarlo.",
+						"translation": "Ši knyga labai gera. Ketinu ją nusipirkti.",
+						"focus": "comprarlo",
+						"distractors": [
+							"comprar lo",
+							"comprarla",
+							"comprarlos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "¿La tortilla? La estoy haciendo ahora.",
+						"translation": "Tortilija? Ją dabar kaip tik kepu.",
+						"focus": "La estoy haciendo",
+						"distractors": [
+							"Estoy la haciendo",
+							"Estoy haciendo la",
+							"La estoy haciéndola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Mañana veo a María en el centro.",
+						"translation": "Rytoj centre susitinku su María (pažodžiui: matau Maríą).",
+						"focus": "a María",
+						"distractors": [
+							"María",
+							"de María",
+							"en María"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Chicos, ¿os veo mañana en la fiesta?",
+						"translation": "Draugai, ar pamatysiu jus rytoj vakarėlyje?",
+						"focus": "os veo",
+						"distractors": [
+							"vos veo",
+							"vosotros veo",
+							"veo os"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "—¿Sabes a qué hora abre el museo? —No, no lo sé.",
+						"translation": "– Ar žinai, kelintą valandą atidaromas muziejus? – Ne, nežinau.",
+						"focus": "lo sé",
+						"distractors": [
+							"sé lo",
+							"la sé",
+							"le sé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Leísmo de persona in Spain",
+			"lesson": {
+				"id": "a2-leismo-de-persona",
+				"level": "a2",
+				"title": "Leísmo: le kalbant apie vyrą Ispanijoje",
+				"summary": "Vidurio ir šiaurės Ispanijoje daug kas, kalbėdami apie vyrą, tiesioginiam papildiniui vietoj lo vartoja le: ¿A Juan? No le conozco. RAE tai pripažįsta vienam vyriškosios giminės asmeniui; lo irgi taisyklinga, tad tinka abu. Moteriai visada la, daiktams – lo arba la.",
+				"pattern": [
+					"vyras: Le veo. = Lo veo. (Ispanijoje taisyklinga abu)",
+					"moteris: La veo. (niekada le) / daiktas: ¿El libro? Lo tengo yo. (niekada le)",
+					"usted: Le acompaño, señor. / La acompaño, señora."
+				],
+				"body": [
+					"Pagal bendrąją sistemą, kurios mokėtės praėjusioje pamokoje, lo ir la yra tiesioginis papildinys (jį, ją), o le – netiesioginis (jam, jai). Tačiau Madride ir didelėje vidurio bei šiaurės Ispanijos dalyje, kalbant apie vyrą, le vartojamas ir tiesioginiam papildiniui: A Juan le veo mañana (Su Juanu matausi rytoj), ¿A tu hermano? No le conozco (Tavo brolis? Aš jo nepažįstu). Šis reiškinys vadinamas leísmo. Ispanijos karališkoji akademija (Real Academia Española) jį pripažįsta vienam vyriškosios giminės asmeniui, o lo lieka taisyklinga visur: No lo conozco. Tokį le vyrams nuolat matysite ispaniškose knygose, laikraščiuose ir girdėsite per televiziją, todėl išmokite jį atpažinti; patys galite vartoti bet kurį. Lotynų Amerikoje, Andalūzijoje ir Kanarų salose sakoma lo. Kai papildinys eina pirmas, kaip sakinyje A Juan le veo, ispaniškai jis pakartojamas įvardžiu.",
+					"Toliau leísmo nesiekia. Moteriai tiesioginis papildinys visada yra la: ¿A Ana? La veo mañana, niekada le veo. Daiktams visada vartojama lo arba la, net ir Madride: ¿El coche? Lo tengo en el garaje, niekada le tengo. Apie kelis vyrus išgirsite les (a mis primos les veo), bet taisyklingoje kalboje tai nepriimtina: rašykite los (a mis primos los veo). Madrido šnekamojoje kalboje yra ir priešingas įprotis, laísmo: la vartojamas moteriai kaip netiesioginis papildinys, pavyzdžiui, La digo la verdad. Jis nepripažįstamas; su decir, dar ir kitais davimo bei sakymo veiksmažodžiais moteriai vartojamas le: A mi madre le digo la verdad.",
+					"Leísmo labai dažnas kreipiantis usted, ypač parduotuvėse, restoranuose ir įstaigose: Le acompaño, señor (Aš jus palydėsiu, pone), ¿Le ayudo? (Ar galiu jums padėti?). Lo acompaño, señor irgi taisyklinga. Moteriai vartokite la: La acompaño, señora. Nusistovėjusiose mandagumo formulėse le pasitaiko ir tada, kai usted kreipiamasi į moterį (Le saludo atentamente); patiems saugiausia sakyti la acompaño, señora.",
+					"Pastebėję, kad ispaniškuose tekstuose le vartojamas žmonėms, besimokantieji dažnai šią taisyklę išplečia per plačiai: a María le veo ir el coche le tengo yra klaidos. Paprasta taisyklė jums patiems: le kaip tiesioginį papildinį vartokite tik ten, kur galėtumėte pasakyti ir lo, o papildinys yra vienas vyras. Jei abejojate, lo ir la visada taisyklinga."
+				],
+				"examples": [
+					{
+						"id": "a2-leismo-de-persona-1",
+						"text": "¿A tu hermano? No le conozco.",
+						"translation": "Tavo brolis? Aš jo nepažįstu.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-2",
+						"text": "¿A tu hermana? No la conozco.",
+						"translation": "Tavo sesuo? Aš jos nepažįstu.",
+						"focus": "la",
+						"distractors": [
+							"le",
+							"lo",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-3",
+						"text": "¿El coche? Lo tengo en el garaje.",
+						"translation": "Automobilis? Jį laikau garaže.",
+						"focus": "Lo",
+						"distractors": [
+							"Le",
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-4",
+						"text": "A Juan le veo mañana en la oficina.",
+						"translation": "Juaną rytoj pamatysiu biure.",
+						"focus": "le veo",
+						"distractors": [
+							"veo le",
+							"la veo",
+							"les veo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-5",
+						"text": "Buenos días, señor. ¿Le acompaño a su mesa?",
+						"translation": "Labas rytas, pone. Ar palydėti jus prie staliuko?",
+						"focus": "Le acompaño",
+						"distractors": [
+							"La acompaño",
+							"Acompaño le",
+							"Les acompaño"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-6",
+						"text": "A mis primos los veo en Navidad.",
+						"translation": "Pusbrolius pamatau per Kalėdas.",
+						"focus": "los veo",
+						"distractors": [
+							"las veo",
+							"lo veo",
+							"veo los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-7",
+						"text": "A mi madre le digo siempre la verdad.",
+						"translation": "Mamai visada sakau tiesą.",
+						"focus": "le digo",
+						"distractors": [
+							"la digo",
+							"lo digo",
+							"digo le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Indirect object pronouns: le, les",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Netiesioginio papildinio įvardžiai: me, te, le, nos, os, les",
+				"summary": "Netiesioginio papildinio įvardžiai nurodo, kam kas nors daroma: me, te, le, nos, os, les. Le ar les ispaniškai paprastai lieka net tada, kai asmuo įvardytas: Le doy el libro a mi madre. Jų vieta sakinyje tokia pati kaip tiesioginio papildinio įvardžių.",
+				"pattern": [
+					"me, te, le, nos, os, les",
+					"Le doy el libro a mi madre. A mis amigos les mando un mensaje.",
+					"dar, decir, regalar, mandar, preguntar, explicar, enseñar + a alguien"
+				],
+				"body": [
+					"Netiesioginis papildinys – tai asmuo, kuris ką nors gauna arba kuriam kas nors sakoma ar rodoma, taip pat asmuo, kurio klausiama: sakinyje Doy el libro a mi madre netiesioginis papildinys yra a mi madre. Įvardžiai: me (man), te (tau), le (jam, jai arba „jums“, kai kreipiamasi usted), nos (mums), os (jums, Ispanijoje vartojama daugiskaita, atitinkanti vosotros: Os explico el plan) ir les (jiems, joms arba „jums“, kai kreipiamasi ustedes). Le ir les giminės neskiria: le doy gali reikšti „duodu jam“, „duodu jai“ arba „duodu jums“ (usted). Jų vietos taisyklės tokios pačios kaip lo ir la: prieš asmenuojamąją formą (Le doy el libro), prijungti prie bendraties ar gerundio arba prieš visą junginį (Voy a decirle la verdad = Le voy a decir la verdad).",
+					"Ispaniškai įvardis išlieka net tada, kai asmuo taip pat įvardytas: Le doy el libro a mi madre. Les mando un mensaje a mis amigos. Toks dvigubas pasakymas įprastas su dar, decir, regalar (dovanoti), mandar (siųsti), preguntar (klausti), explicar (aiškinti) ir enseñar (rodyti, mokyti), o kai asmuo eina pirmas, jis privalomas: A mi madre le doy el libro. Gavėjas žymimas prielinksniu a, ne para: para mi madre reiškia, kad daiktas jai skirtas (Este regalo es para mi madre), o ne tai, kam jį paduodate.",
+					"Kai kurie veiksmažodžiai valdo kitaip negu lietuviškai. Preguntar asmuo yra netiesioginis papildinys, todėl vartojamas le: Le pregunto a la profesora (Klausiu mokytojos), ne la pregunto, nors lietuviškai „klausti“ reikalauja kilmininko, ne naudininko. Ayudar, priešingai, turi tiesioginį papildinį, todėl moteriai vartojamas la: ¿Tu madre? La ayudo en la tienda, nors lietuviškai „padėti“ reikalauja naudininko (padedu jai). Vyrui sakoma lo ayudo arba, Ispanijoje, le ayudo (praėjusios pamokos leísmo). Llamar (skambinti telefonu) irgi turi tiesioginį papildinį: La llamo esta noche, nors lietuviškai skambiname „jai“.",
+					"Lietuviškai pakanka pasakyti „duodu knygą mamai“, todėl dažnai pamirštamas dvigubas le, o be jo kasdienėje ispanų kalboje sakinys skamba nenatūraliai. Lietuvių naudininkas tinka ir gavėjui, ir tam, kam daiktas skirtas, todėl klaidingai pasakoma doy el libro para mi madre; čia reikia a. Nesakykite ir la pregunto; su ayudar moteriai saugiausia vartoti la ayudo, nors Ispanijoje išgirsite ir le ayudo. Du įvardžiai kartu, kaip se lo doy, – kitos pamokos tema."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Le doy el libro a mi madre.",
+						"translation": "Duodu knygą mamai.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lo",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "¿Qué le regalas a tu novio?",
+						"translation": "Ką dovanosi savo vaikinui?",
+						"focus": "le",
+						"distractors": [
+							"lo",
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Chicos, ahora os explico el plan.",
+						"translation": "Draugai, dabar paaiškinsiu jums planą.",
+						"focus": "os explico",
+						"distractors": [
+							"vos explico",
+							"explico os",
+							"vosotros explico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Voy a preguntarle a la profesora.",
+						"translation": "Paklausiu mokytojos.",
+						"focus": "preguntarle",
+						"distractors": [
+							"preguntarla",
+							"preguntar la",
+							"preguntarles"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "¿Tu madre? La ayudo los sábados en la tienda.",
+						"translation": "Tavo mama? Šeštadieniais padedu jai parduotuvėje.",
+						"focus": "La ayudo",
+						"distractors": [
+							"Ayudo la",
+							"Ayudo a ella",
+							"Las ayudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Pablo me ha dicho la verdad.",
+						"translation": "Pablo man pasakė tiesą.",
+						"focus": "me",
+						"distractors": [
+							"mí",
+							"yo",
+							"a mí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "A mis abuelos les mando una postal cada verano.",
+						"translation": "Seneliams kiekvieną vasarą siunčiu atviruką.",
+						"focus": "les mando",
+						"distractors": [
+							"los mando",
+							"se mando",
+							"mando les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Two pronouns: me lo, se lo",
+			"lesson": {
+				"id": "a2-double-pronouns",
+				"level": "a2",
+				"title": "Du įvardžiai kartu: me lo, te la, se lo",
+				"summary": "Kai veiksmažodis turi netiesioginio ir tiesioginio papildinio įvardžius, pirmas eina netiesioginio: me lo das, te la compro, nos los traen. Prieš lo, la, los, las įvardžiai le ir les virsta se: se lo doy, niekada le lo.",
+				"pattern": [
+					"netiesioginis + tiesioginis + veiksmažodis: ¿Me lo das? Te la compro. Nos los traen.",
+					"le / les + lo, la, los, las → se lo, se la, se los, se las",
+					"Voy a dártelo. = Te lo voy a dar. Ya se lo he dado."
+				],
+				"body": [
+					"Kai vartojami abu įvardžiai, netiesioginis (asmuo) eina prieš tiesioginį (daiktą): ¿Me das el libro? → ¿Me lo das? (Ar man ją duosi?). Te compro la camiseta → Te la compro. Nos traen los platos → Nos los traen. Os doy las llaves → Os las doy. Naudinga įsiminti taip: asmuo eina pirmas, todėl me, te, nos ir os visada stovi prieš lo, la, los ir las.",
+					"Le ir les negali stovėti prieš lo, la, los ar las: jie virsta se. Le doy el libro → Se lo doy (Duodu ją jam, jai arba jums). Les mando las fotos → Se las mando. Junginių le lo ir les las nėra. Šis se nėra sangrąžinių veiksmažodžių se; jis tik pakeičia le ir les. Kadangi se gali reikšti „jam“, „jai“, „jums“, „jiems“ ar „joms“, aiškumo dėlei galima pridurti a él, a ella, a usted arba a ellos: Se lo doy a ella.",
+					"Pora juda kaip vienas junginys ir laikosi įprastų vietos taisyklių. Ji eina prieš asmenuojamąją formą, taip pat ir prieš perfecto: Se lo he dado. Su bendratimi ar gerundiu abu įvardžiai ta pačia tvarka gali būti prijungti prie galo, o veiksmažodis gauna kirčio ženklą, kad kirtis nepasislinktų: dar + te + lo → dártelo, explicar + se + lo → explicárselo, contando + te + lo → contándotelo. Arba abu eina prieš visą junginį: Te lo voy a dar. Jie niekada neišskiriami: te voy a darlo yra klaida. Atsakant į klausimą, įvardžiais virsta ir asmuo, ir daiktas: ¿Le has dado el regalo a tu hermana? — Sí, ya se lo he dado. Lo čia vyriškosios giminės, nes el regalo yra vyriškosios giminės.",
+					"Lietuviškai galima sakyti ir „duok man ją“, ir „duok ją man“, todėl lengva sukeisti įvardžius ir pasakyti lo me das arba la te compro; ispaniškai tvarka viena: me lo das, te la compro. Kita klasikinė klaida – le lo vietoj se lo. Liepiamieji pasakymai, tokie kaip dámelo, bus vėliau, kartu su liepiamąja nuosaka."
+				],
+				"examples": [
+					{
+						"id": "a2-double-pronouns-1",
+						"text": "¿El libro? Mañana te lo doy.",
+						"translation": "Knyga? Rytoj tau ją duosiu.",
+						"focus": "te lo",
+						"distractors": [
+							"lo te",
+							"te le",
+							"lo a ti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-2",
+						"text": "—¿Le has dado el regalo a tu hermana? —Sí, ya se lo he dado.",
+						"translation": "– Ar atidavei dovaną seseriai? – Taip, jau ją jai atidaviau.",
+						"focus": "se lo he dado",
+						"distractors": [
+							"le lo he dado",
+							"lo le he dado",
+							"se la he dado"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-3",
+						"text": "¿La bici nueva? Me la han regalado mis padres.",
+						"translation": "Naujasis dviratis? Man jį padovanojo tėvai.",
+						"focus": "Me la",
+						"distractors": [
+							"La me",
+							"Me lo",
+							"Me le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-4",
+						"text": "¿Las fotos? Se las mando ahora a tus padres.",
+						"translation": "Nuotraukos? Tuoj jas nusiųsiu tavo tėvams.",
+						"focus": "Se las",
+						"distractors": [
+							"Les las",
+							"Las les",
+							"Se los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-5",
+						"text": "Es una historia muy bonita. Voy a contártela.",
+						"translation": "Tai labai graži istorija. Tuoj tau ją papasakosiu.",
+						"focus": "contártela",
+						"distractors": [
+							"contarte la",
+							"contárlate",
+							"contarlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-6",
+						"text": "No te lo voy a explicar otra vez.",
+						"translation": "Dar kartą tau to neaiškinsiu.",
+						"focus": "te lo voy a explicar",
+						"distractors": [
+							"te voy a explicarlo",
+							"lo te voy a explicar",
+							"voy te lo a explicar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-7",
+						"text": "¿Las llaves? Ya os las he dejado en la mesa.",
+						"translation": "Raktai? Jau palikau juos jums ant stalo.",
+						"focus": "os las",
+						"distractors": [
+							"las os",
+							"os les",
+							"vos las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "More verbs like gustar",
+			"lesson": {
+				"id": "a2-gustar-type-verbs",
+				"level": "a2",
+				"title": "Kiti veiksmažodžiai kaip gustar: doler, apetecer, parecer, quedar",
+				"summary": "Daug veiksmažodžių vartojami kaip gustar: daiktas yra veiksnys, o asmuo – netiesioginio papildinio įvardis. Veiksmažodis derinamas su daiktu: me duele la cabeza, me duelen los pies, ¿te apetece un café?",
+				"pattern": [
+					"(a mí) me / te / le / nos / os / les + su daiktu suderintas veiksmažodis",
+					"Me duele la cabeza. Me duelen los pies. Nos interesa el arte. ¿Qué te parece?",
+					"interesar, molestar, preocupar, importar, doler, parecer, quedar, faltar, apetecer"
+				],
+				"body": [
+					"Gustar jau mokate: me gusta el café, me gustan las tapas. Taip pat sudaroma daug kitų veiksmažodžių sakinių. Daiktas yra gramatinis veiksnys, todėl veiksmažodis vartojamas vienaskaita, kai daiktas vienas arba kai eina bendratis, ir daugiskaita, kai daiktų keli, o asmuo yra netiesioginio papildinio įvardis: Me interesa la historia (Mane domina istorija), Me interesan los idiomas, Me apetece salir. Norint pabrėžti ar patikslinti asmenį, pridedama a + įvardis arba vardas: A Luis le molesta el ruido (Luisui trukdo triukšmas). Naudingiausi veiksmažodžiai: interesar (dominti), molestar (trukdyti, erzinti), preocupar (kelti nerimą), importar (rūpėti, būti svarbiam: ¿Te importa cerrar la ventana?, Ar negalėtum uždaryti lango?), faltar (trūkti: Me faltan dos euros), doler (skaudėti, kamieno o virsta ue: duele, duelen), parecer (atrodyti, manyti apie ką: ¿Qué te parece el piso? Me parece caro) ir quedar (tikti, būti tam tikro dydžio: Esa camisa te queda bien; Los zapatos me quedan pequeños).",
+					"Apetecer – vienas būdingiausių Ispanijos žodžių: jis reiškia „norėtis“, „turėti ūpo“ ir girdimas visą dieną: ¿Te apetece un café? (Ar norėtum kavos?), Hoy no me apetece salir (Šiandien man nesinori niekur eiti), ¿Os apetece ir al cine? Lotynų Amerikoje čia dažniau sakoma tener ganas de arba querer.",
+					"Su doler ir kūno dalimis ispaniškai vartojamas artikelis, o ne savybinis įvardis, nes me jau pasako, kieno galva: Me duele la cabeza (Man skauda galvą), Me duelen las piernas. Lietuviškai čia irgi nesakome „mano“, tad belieka nepamiršti artikelio: ne me duele mi cabeza, ne mi cabeza duele ir ne yo duelo, o me duele la cabeza.",
+					"Dažniausia visų šių veiksmažodžių klaida – derinimas: veiksmažodis derinamas su daiktu, ne su asmeniu. Me duelen los pies, ne me duele los pies; nos preocupa el precio, ne nos preocupamos el precio. Su doler lietuviui ypač lengva suklysti: „skauda“ yra beasmenis, o kūno dalis eina galininku (man skauda galvą, man skauda kojas), taigi veiksmažodis nekinta. Panašiai ir „man trūksta dviejų eurų“. Ispaniškai kūno dalis ar trūkstamas daiktas yra veiksnys, todėl daugiskaita būtina: me duelen, me faltan. Tokie sakiniai kaip me molesta que + kitas veiksmažodis bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-gustar-type-verbs-1",
+						"text": "Me duelen mucho los pies.",
+						"translation": "Man labai skauda pėdas.",
+						"focus": "duelen",
+						"distractors": [
+							"duele",
+							"dolen",
+							"duelo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-2",
+						"text": "Me duele la cabeza: no voy a salir.",
+						"translation": "Man skauda galvą: niekur neisiu.",
+						"focus": "la",
+						"distractors": [
+							"mi",
+							"mía",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-3",
+						"text": "¿Te apetece un café?",
+						"translation": "Ar norėtum kavos?",
+						"focus": "apetece",
+						"distractors": [
+							"apeteces",
+							"apetezco",
+							"apetecen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-4",
+						"text": "¿Qué os parece el piso nuevo?",
+						"translation": "Kaip jums atrodo naujasis butas? (klausiama kelių draugų)",
+						"focus": "os parece",
+						"distractors": [
+							"parecéis",
+							"os parecen",
+							"vos parece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-5",
+						"text": "Esa camisa te queda muy bien.",
+						"translation": "Tie marškiniai tau labai tinka.",
+						"focus": "te queda",
+						"distractors": [
+							"quedas",
+							"te quedas",
+							"tú quedas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-6",
+						"text": "A mis padres les preocupa el precio de los pisos.",
+						"translation": "Mano tėvams nerimą kelia butų kainos (ispaniškai vienaskaita: kaina).",
+						"focus": "les preocupa",
+						"distractors": [
+							"preocupan",
+							"les preocupan",
+							"se preocupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-7",
+						"text": "Solo me faltan dos euros.",
+						"translation": "Man trūksta tik dviejų eurų.",
+						"focus": "me faltan",
+						"distractors": [
+							"me falta",
+							"falto",
+							"me faltas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"interesar",
+					"molestar",
+					"preocupar",
+					"importar",
+					"doler",
+					"parecer",
+					"quedar",
+					"faltar",
+					"apetecer"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Comparatives: más que, tan como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Lyginimas: más que, menos que, tan como, tanto como",
+				"summary": "Lyginama taip: más arba menos + būdvardis, daiktavardis ar prieveiksmis + que; tan + būdvardis ar prieveiksmis + como; tanto, tanta, tantos, tantas + daiktavardis + como; veiksmažodis + tanto como. Mejor, peor, mayor ir menor yra netaisyklingi, o su skaičiais sakoma más de.",
+				"pattern": [
+					"más / menos + būdvardis, daiktavardis ar prieveiksmis + que: El AVE es más rápido que el coche.",
+					"tan + būdvardis / prieveiksmis + como; tanto/a/os/as + daiktavardis + como; veiksmažodis + tanto como",
+					"bueno → mejor, malo → peor, mayor / menor (amžius); más de / menos de + skaičius"
+				],
+				"body": [
+					"Norėdami pasakyti „daugiau“ ar „mažiau“, prieš būdvardį, daiktavardį ar prieveiksmį dėkite más arba menos, o prieš antrąjį lyginamąjį dalyką – que: El AVE es más rápido que el coche (AVE greitesnis už automobilį), Tengo menos tiempo que tú (Turiu mažiau laiko negu tu), Vivo más lejos que Ana. Po veiksmažodžio más que ir menos que eina kartu: Mi hermano trabaja más que yo. Po que vartokite veiksnio įvardžius yo ir tú: más alto que yo, niekada que mí.",
+					"Lygybei reikšti yra trys formos. Su būdvardžiu ar prieveiksmiu – tan... como: Toledo es tan bonito como Segovia, Hablo tan rápido como tú. Su daiktavardžiu – tanto... como, o tanto derinamas su daiktavardžiu: tanto dinero, tanta gente, tantos amigos, tantas horas como. Su veiksmažodžiu tanto como eina po veiksmažodžio: Mi padre trabaja tanto como mi madre. Būdingos dvi klaidos: tan gente como (sakykite tanta gente como) ir tan... que, kuris reiškia „toks..., kad“ (es tan caro que no lo compro).",
+					"Keturi aukštesnieji laipsniai netaisyklingi: bueno ir bien → mejor (geresnis, geriau), malo ir mal → peor (blogesnis, blogiau), o kalbant apie amžių – mayor (vyresnis) ir menor (jaunesnis): Este restaurante es mejor que el otro, Mi hermana es mayor que yo. Apie dydį sakykite más grande ir más pequeño: Mi piso es más grande que el de Ana. Mejor jau yra aukštesnysis laipsnis, todėl más mejor visada klaida. Apie kokybę sakykite mejor (este coche es mejor), ne más bueno; más bueno girdimas tik kalbant apie gerą žmogų ar skanų maistą (este pan está más bueno), o mejor tinka visada.",
+					"Su skaičiais „daugiau kaip“ ir „mažiau kaip“ yra más de ir menos de: Hay más de veinte personas, Cuesta menos de diez euros. Lietuviškai sakome „daugiau kaip dvidešimt“ arba „daugiau negu dvidešimt“, todėl klaidingai pasakoma más que veinte ar más como veinte; ispaniškai tai más de veinte. Lyginant lygius dalykus, „toks pat... kaip“ yra tan... como, ne tan... que. Lietuviškas pasakymas „vyresnis už mane“ skatina sakyti que mí, bet ispaniškai yra que yo. Aukščiausiasis laipsnis (el más caro) – kitos pamokos tema."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Mi hermano es mayor que yo.",
+						"translation": "Mano brolis vyresnis už mane.",
+						"focus": "que yo",
+						"distractors": [
+							"que mí",
+							"como yo",
+							"de yo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "El AVE es más rápido que el coche.",
+						"translation": "AVE (greitasis traukinys) greitesnis už automobilį.",
+						"focus": "más rápido que",
+						"distractors": [
+							"más rápido de",
+							"tan rápido que",
+							"más rápido como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "En mi clase hay más de veinte personas.",
+						"translation": "Mano grupėje yra daugiau kaip dvidešimt žmonių.",
+						"focus": "más de",
+						"distractors": [
+							"más que",
+							"más como",
+							"mucho que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Toledo es tan bonito como Segovia.",
+						"translation": "Toledas toks pat gražus kaip Segovija.",
+						"focus": "tan bonito como",
+						"distractors": [
+							"tan bonito que",
+							"tanto bonito como",
+							"más bonito como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "No tengo tanto tiempo como tú.",
+						"translation": "Neturiu tiek laiko, kiek tu.",
+						"focus": "tanto",
+						"distractors": [
+							"tan",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "En verano hay tanta gente como en Navidad.",
+						"translation": "Vasarą būna tiek pat žmonių, kiek per Kalėdas.",
+						"focus": "tanta",
+						"distractors": [
+							"tan",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Este restaurante es mejor que el de mi barrio.",
+						"translation": "Šis restoranas geresnis už tą, kuris yra mano rajone.",
+						"focus": "mejor",
+						"distractors": [
+							"más mejor",
+							"más bien",
+							"bueno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "Mi padre trabaja tanto como mi madre.",
+						"translation": "Mano tėvas dirba tiek pat, kiek ir mama.",
+						"focus": "tanto como",
+						"distractors": [
+							"tan como",
+							"tanto que",
+							"tan mucho como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"más",
+					"menos",
+					"tan",
+					"tanto",
+					"mejor",
+					"peor",
+					"mayor",
+					"menor"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Superlatives: el más, -ísimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Aukščiausiasis laipsnis: el más caro, la mejor, buenísimo",
+				"summary": "Aukščiausiasis laipsnis: el, la, los ar las + daiktavardis + más ar menos + būdvardis + de: el piso más caro del barrio. Mejor ir peor eina prieš daiktavardį: la mejor paella de Valencia. „Nepaprastai“ reiškiama priesaga -ísimo: carísimo, buenísimo, riquísimo.",
+				"pattern": [
+					"el / la / los / las + daiktavardis + más / menos + būdvardis + de: el piso más caro del barrio",
+					"el mejor, la peor + daiktavardis + de: la mejor paella de Valencia",
+					"būdvardis + -ísimo: caro → carísimo, rico → riquísimo, largo → larguísimo"
+				],
+				"body": [
+					"Norint pasakyti „labiausiai“ ar „mažiausiai“, ispaniškai vartojamas artikelis ir aukštesnysis laipsnis: el piso más caro (brangiausias butas), la calle más bonita, los meses menos fríos. Daiktavardis eina tarp artikelio ir más, o antro artikelio nėra: el piso más caro, ne el piso el más caro. Be daiktavardžio sakoma el más caro, la más alta: Lucía es la más alta de la clase. Grupė, su kuria lyginama, žymima prielinksniu de (del, de la): el piso más caro del barrio, el mejor día del año.",
+					"Mejor ir peor paprastai eina prieš daiktavardį: la mejor paella de Valencia, el peor día de mi vida. Mayor ir menor vartojami amžiui: mi hermano mayor (mano vyresnysis brolis), la menor de la familia (jauniausia šeimoje). Mejor jau reiškia „geresnis“, todėl más mejor visada klaida.",
+					"Reikšmei „nepaprastai“, „be galo“ ispaniškai prie būdvardžio pridedama -ísimo, ir toks žodis derinamas kaip bet kuris būdvardis: caro → carísimo, guapa → guapísima, bueno → buenísimo, fácil → facilísimo, o -ble virsta -bilísimo: amable → amabilísimo. Kad garsas liktų tas pats, kartais keičiasi rašyba: c → qu (rico → riquísimo, poco → poquísimo), g → gu (largo → larguísimo), z → c (feliz → felicísimo). Ant pirmosios -ísimo i visada rašomas kirčio ženklas. Tai stipriau negu muy (caro, muy caro, carísimo) ir Ispanijoje labai dažna, ypač kalbant apie maistą: ¡Está buenísimo! Niekada nejunkite abiejų: muy carísimo yra klaida.",
+					"Lietuviškai grupė dažnai nusakoma vietininku („aukščiausia klasėje“), todėl norisi sakyti el más alto en la clase. Ispaniškai vartojamas de: el más alto de la clase. Kita dažna klaida – prie mejor pridėti más: la más mejor. Sakykite la mejor. Nepainiokite ir priesagų: lietuvių -iausias dažniausiai atitinka el más caro, o carísimo reiškia „labai labai brangus“, su niekuo nelyginant."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Es el piso más caro del barrio.",
+						"translation": "Tai brangiausias butas rajone.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"que el",
+							"como el"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Esta es la mejor paella de Valencia.",
+						"translation": "Tai geriausia paelija Valensijoje.",
+						"focus": "la mejor",
+						"distractors": [
+							"la más mejor",
+							"la mejora",
+							"lo mejor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este jamón está riquísimo.",
+						"translation": "Šis kumpis be galo skanus.",
+						"focus": "riquísimo",
+						"distractors": [
+							"ricísimo",
+							"riquísima",
+							"más riquísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Lucía es la más alta de la clase.",
+						"translation": "Lucía yra aukščiausia klasėje.",
+						"focus": "la más alta",
+						"distractors": [
+							"la alta más",
+							"más alta",
+							"la mayor alta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "El viaje en autobús es larguísimo.",
+						"reading": "/el ˈβjaxe en awtoˈβus es laɾˈɣisimo/",
+						"translation": "Kelionė autobusu nepaprastai ilga.",
+						"focus": "larguísimo",
+						"distractors": [
+							"largísimo",
+							"larguisimo",
+							"muy larguísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Diciembre y enero son los meses más fríos del año.",
+						"translation": "Gruodis ir sausis yra šalčiausi metų mėnesiai.",
+						"focus": "los meses más fríos",
+						"distractors": [
+							"los más fríos meses",
+							"los meses los más fríos",
+							"los meses mayor fríos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "La camarera ha sido amabilísima.",
+						"translation": "Padavėja buvo nepaprastai maloni.",
+						"focus": "amabilísima",
+						"distractors": [
+							"amablísima",
+							"amabilísimo",
+							"muy amabilísima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Stressed possessives: mío, el tuyo",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Kirčiuotieji savybiniai įvardžiai: mío, tuyo, el nuestro",
+				"summary": "Kirčiuotieji savybiniai įvardžiai mío, tuyo, suyo, nuestro, vuestro ir suyo derinami su turimu daiktu. Jie eina po ser (es mío), po daiktavardžio (un amigo mío), o su artikeliu pakeičia daiktavardį (mi casa y la tuya).",
+				"pattern": [
+					"mío, tuyo, suyo, nuestro, vuestro, suyo + -o / -a / -os / -as",
+					"ser + savybinis įvardis: Es mío. ¿Es vuestra? / daiktavardis + savybinis įvardis: un amigo mío",
+					"artikelis + savybinis įvardis: mi coche y el tuyo; ¿Este es el vuestro?"
+				],
+				"body": [
+					"Be trumpųjų savybinių įvardžių mi, tu, su, ispanų kalba turi kirčiuotąsias formas: mío (mano), tuyo (tavo), suyo (jo, jos, jų, taip pat „jūsų“, kai kreipiamasi usted ar ustedes), nuestro (mūsų) ir vuestro (jūsų, kai kreipiamasi vosotros). Kaip ir būdvardžiai, jos derinamos su turimu daiktu, ne su savininku: mío, mía, míos, mías (su kirčio ženklu), tuyo, tuya, tuyos, tuyas ir t. t. Po ser jos paprastai vartojamos be artikelio: ¿De quién es esta chaqueta? — Es mía (Kieno ši striukė? – Mano). Chicos, ¿estas maletas son vuestras?",
+					"Po daiktavardžio jos reiškia „vienas iš mano, tavo ir pan.“: un amigo mío (vienas mano draugas), una prima suya (viena jo ar jos pusseserė), unos compañeros nuestros. Ispaniškai niekada nesakoma un amigo de mí. Pažįstate ir sustabarėjusį šūksnį ¡Dios mío! (Dieve mano!).",
+					"Su artikeliu jos pakeičia jau minėtą daiktavardį: Mi casa es pequeña y la tuya es grande (Mano namas mažas, o tavo didelis), Tu móvil es mejor que el mío, Nuestro piso tiene dos habitaciones y el vuestro tres. Čia artikelis būtinas: mi coche es más pequeño que el tuyo, niekada que tuyo. Po ser galimi abu variantai, tik šiek tiek skiriasi reikšmė: ¿Este coche es vuestro? klausia, kam automobilis priklauso, o ¿Este coche es el vuestro? – kuris iš jų jūsų. Kadangi suyo gali reikšti labai daug ką, vietoj jo dažnai sakoma el de él, el de ella arba el de usted.",
+					"Lietuvių „mano“, „tavo“, „mūsų“ nekinta ir tinka visur: „mano draugas“, „mano striukė“, „ši striukė – mano“. Todėl lengva pamiršti ispaniškų formų derinimą su daiktu (estas gafas son mías) ir artikelį (mi coche es más grande que tuyo yra klaida). Klaidingai pasakoma ir un amigo de mí. Atminkite: un amigo mío, o kai savybinis įvardis pakeičia daiktavardį, – el tuyo, la mía, los nuestros."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "¿De quién es esta chaqueta? ¿Es tuya?",
+						"translation": "Kieno ši striukė? Ar tavo?",
+						"focus": "tuya",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"la tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Esta noche viene a cenar un amigo mío.",
+						"translation": "Šįvakar vakarienės ateina vienas mano draugas.",
+						"focus": "un amigo mío",
+						"distractors": [
+							"un amigo de mí",
+							"un mío amigo",
+							"un amigo mi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Mi coche es más pequeño que el tuyo.",
+						"translation": "Mano automobilis mažesnis už tavo.",
+						"focus": "el tuyo",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"el tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Chicos, ¿estas maletas son vuestras?",
+						"translation": "Draugai, ar šie lagaminai jūsų?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nuestro piso tiene dos habitaciones y el vuestro tres.",
+						"translation": "Mūsų butas turi du miegamuosius, o jūsų – tris. (kreipiamasi į draugus)",
+						"focus": "el vuestro",
+						"distractors": [
+							"vuestro",
+							"la vuestra",
+							"el vosotros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Estas gafas no son mías.",
+						"translation": "Šie akiniai ne mano.",
+						"focus": "mías",
+						"distractors": [
+							"mis",
+							"míos",
+							"mía"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "Carlos y yo somos vecinos, pero mis padres viven en Bilbao y los suyos en Sevilla.",
+						"translation": "Mudu su Carlosu esame kaimynai, bet mano tėvai gyvena Bilbao mieste, o jo – Sevilijoje.",
+						"focus": "los suyos",
+						"distractors": [
+							"sus",
+							"los sus",
+							"las suyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Indefinido: regular verbs",
+			"lesson": {
+				"id": "a2-indefinido-regular",
+				"level": "a2",
+				"title": "Pretérito indefinido: taisyklingieji veiksmažodžiai",
+				"summary": "Indefinido – būtasis laikas veiksmams, baigtiems jau pasibaigusiu laiku: ayer, anoche, el lunes pasado, en 2019, hace dos años. Taisyklingieji -ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron; -er ir -ir: comí, comiste, comió, comimos, comisteis, comieron.",
+				"pattern": [
+					"-ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron",
+					"-er / -ir: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió...",
+					"ayer, anoche, el lunes pasado, la semana pasada, en 2019, hace dos años"
+				],
+				"body": [
+					"Pretérito indefinido (dar vadinamas pretérito perfecto simple) pasako, kas įvyko jau pasibaigusiu laiku: Ayer hablé con mi madre (Vakar kalbėjau su mama), Anoche cenamos en un bar, En 2019 viví en Londres, Mis padres compraron un piso hace dos años. Būdingi laiko žodžiai: ayer (vakar), anoche (vakar vakare), anteayer (užvakar), el lunes pasado, la semana pasada, el año pasado, en agosto, en 2019 ir hace dos años (prieš dvejus metus). Ispanijoje jau pažįstamas perfecto apima šiandieną ir patirtį be datos; kaip šie du laikai pasidalija praeitį, aiškinama atskiroje pamokoje.",
+					"Veiksmažodžių su -ar galūnės yra -é, -aste, -ó, -amos, -asteis, -aron: hablé, hablaste, habló, hablamos, hablasteis, hablaron. Veiksmažodžių su -er ir -ir galūnės vienodos: -í, -iste, -ió, -imos, -isteis, -ieron: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió, vivimos, vivisteis, vivieron. Veiksmažodžių su -ar ir -ir forma nosotros sutampa su esamuoju laiku (hablamos, vivimos), todėl laiką parodo laiko žodis: Ayer hablamos con Ana. Veiksmažodžių su -er ji skiriasi: comemos (valgome), comimos (valgėme).",
+					"Formų yo ir él kirtis krinta ant galūnės, ir jos rašomos su kirčio ženklu: hablé, habló, comí, comió (vienskiemenės formos, pavyzdžiui, ver → vi, vio, jo neturi). Be kirčio ženklo išeina kitas žodis: hablo /ˈaβlo/ yra „kalbu“, habló /aˈβlo/ – „jis ar ji kalbėjo“. Forma vosotros baigiasi -steis: hablasteis, comisteis, vivisteis. Išgirsite hablastes ir comistes, pasakytus vietoj tú formos, bet tai klaidos: tú forma yra hablaste, comiste, be -s gale, o vosotros forma – hablasteis, comisteis.",
+					"Lietuviškuose tekstuose kirčio ženklai paprastai nerašomi, todėl ispaniškai juos lengva pamiršti, o nuo jų priklauso reikšmė (hablo, habló). Be to, lietuvių būtasis kartinis laikas tinka ir šiandienai, ir vakarykštei dienai („šiandien kalbėjau“, „vakar kalbėjau“), o Ispanijoje su ayer, el año pasado ar en 2019 reikia būtent indefinido. Veiksmažodžiai su rašybos pakitimais, pavyzdžiui, busqué, ir netaisyklingieji veiksmažodžiai bus kitose dviejose pamokose."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-regular-1",
+						"text": "Ayer hablé con mi madre por teléfono.",
+						"reading": "/aˈʝeɾ aˈβle kom mi ˈmaðɾe poɾ teˈlefono/",
+						"translation": "Vakar kalbėjau su mama telefonu.",
+						"focus": "hablé",
+						"distractors": [
+							"hablo",
+							"hablí",
+							"hablié"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-2",
+						"text": "Juan llamó a su hermana anoche.",
+						"reading": "/xwan ʝaˈmo a su eɾˈmana aˈnot͡ʃe/",
+						"translation": "Vakar vakare Juanas paskambino savo seseriai.",
+						"focus": "llamó",
+						"distractors": [
+							"llamo",
+							"llamé",
+							"llamaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-3",
+						"text": "¿Vosotros cenasteis en casa el sábado pasado?",
+						"translation": "Ar praėjusį šeštadienį vakarieniavote namie? (klausiama kelių draugų)",
+						"focus": "cenasteis",
+						"distractors": [
+							"cenastes",
+							"cenáis",
+							"cenaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-4",
+						"text": "En 2019 viví seis meses en Londres.",
+						"translation": "2019 metais šešis mėnesius gyvenau Londone.",
+						"focus": "viví",
+						"distractors": [
+							"vivé",
+							"vivo",
+							"vivi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-5",
+						"text": "Mis padres compraron un piso hace dos años.",
+						"translation": "Mano tėvai prieš dvejus metus nusipirko butą.",
+						"focus": "compraron",
+						"distractors": [
+							"comprieron",
+							"compran",
+							"compró"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-6",
+						"text": "Ayer comimos en un bar de tapas.",
+						"translation": "Vakar pietavome tapas bare.",
+						"focus": "comimos",
+						"distractors": [
+							"comemos",
+							"comiemos",
+							"comímos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-7",
+						"text": "¿A qué hora saliste ayer del trabajo?",
+						"translation": "Kelintą valandą vakar išėjai iš darbo?",
+						"focus": "saliste",
+						"distractors": [
+							"salistes",
+							"saliestes",
+							"salaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indefinido: irregular verbs",
+			"lesson": {
+				"id": "a2-indefinido-irregular",
+				"level": "a2",
+				"title": "Indefinido: netaisyklingieji veiksmažodžiai (tuve, hice, dije, fui)",
+				"summary": "Daug dažnų veiksmažodžių indefinido laiku turi netaisyklingą kamieną ir galūnes be kirčio ženklo: tuve, estuve, pude, puse, supe, quise, vine, hice, dije, traje, conduje. Ser ir ir formos bendros (fui, fuiste, fue...), o dar formos yra di, dio.",
+				"pattern": [
+					"tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, querer → quis-, venir → vin-",
+					"galūnės: -e, -iste, -o, -imos, -isteis, -ieron: hice, hiciste, hizo; decir, traer: dijeron, trajeron",
+					"ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron; dar: di, diste, dio, dimos, disteis, dieron"
+				],
+				"body": [
+					"Dažniausi veiksmažodžiai indefinido laiku netaisyklingi. Jie turi ypatingą kamieną ir savas galūnes: -e, -iste, -o, -imos, -isteis, -ieron. Formų yo ir él kirtis krinta ant kamieno, todėl kirčio ženklo jos neturi: tener → tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron. Pagal tą patį pavyzdį: estar → estuve, poder → pude, poner → puse, saber → supe, querer → quise, venir → vine ir hacer → hice, hiciste, hizo (su z, kad garsas liktų tas pats), hicimos, hicisteis, hicieron.",
+					"Veiksmažodžiai, kurių kamienas baigiasi j, ellos formos galūnėje netenka i: decir → dije, dijiste, dijo, dijimos, dijisteis, dijeron; traer → traje, trajeron; conducir → conduje, condujeron (taip pat traducir → traduje, tradujeron). Formų dijieron ir trajieron nėra.",
+					"Ser (būti) ir ir (eiti, vykti) formos visiškai vienodos: fui, fuiste, fue, fuimos, fuisteis, fueron. Kuris tai veiksmažodis, parodo kontekstas: Fue un concierto fantástico (Tai buvo nuostabus koncertas) yra ser, Fue a Granada en tren (Ji nuvyko į Granadą traukiniu) yra ir, po kurio paprastai eina a ir vieta. Dar gauna -er ir -ir veiksmažodžių galūnes, bet di ir dio yra vienskiemenės ir kirčio ženklo neturi: di, diste, dio, dimos, disteis, dieron.",
+					"Dažna klaida – pagal taisyklinguosius veiksmažodžius pridėti kirčio ženklą (tuvé, hizó, estuvó); šios formos klaidingos. Klaidingai daromos ir taisyklingos formos (tenió, hació), taip pat sakoma dijieron. Pasitreniruokite vosotros formas: jos ilgos, bet sudaromos dėsningai: estuvisteis, hicisteis, fuisteis, niekada fuistes. Toliau bus veiksmažodžiai su kamieno ir rašybos pakitimais."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-irregular-1",
+						"text": "El verano pasado estuvimos en Asturias.",
+						"translation": "Praėjusią vasarą buvome Astūrijoje.",
+						"focus": "estuvimos",
+						"distractors": [
+							"estamos",
+							"estuvemos",
+							"estubimos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-2",
+						"text": "Ayer no pude ir a clase.",
+						"translation": "Vakar negalėjau nueiti į pamoką.",
+						"focus": "pude",
+						"distractors": [
+							"pudé",
+							"podí",
+							"puedo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-3",
+						"text": "¿Qué hicisteis el fin de semana?",
+						"translation": "Ką veikėte savaitgalį? (klausiama kelių draugų)",
+						"focus": "hicisteis",
+						"distractors": [
+							"hicistes",
+							"hacisteis",
+							"hizisteis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-4",
+						"text": "Marta hizo una tarta de chocolate.",
+						"reading": "/ˈmaɾta ˈiθo ˈuna ˈtaɾta ðe t͡ʃokoˈlate/",
+						"translation": "Marta iškepė šokoladinį tortą.",
+						"focus": "hizo",
+						"distractors": [
+							"hizó",
+							"hició",
+							"hació"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-5",
+						"text": "Mis amigos me dijeron la verdad.",
+						"translation": "Draugai man pasakė tiesą.",
+						"focus": "dijeron",
+						"distractors": [
+							"dijieron",
+							"decieron",
+							"dicieron"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-6",
+						"text": "Fue un concierto fantástico.",
+						"translation": "Tai buvo nuostabus koncertas.",
+						"focus": "Fue",
+						"distractors": [
+							"Fué",
+							"Fui",
+							"Fuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-7",
+						"text": "Anoche fuimos al cine y luego dimos un paseo.",
+						"translation": "Vakar vakare nuėjome į kiną, o paskui pasivaikščiojome.",
+						"focus": "dimos",
+						"distractors": [
+							"diemos",
+							"dímos",
+							"dieramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-8",
+						"text": "¿Quién trajo el vino?",
+						"translation": "Kas atnešė vyno?",
+						"focus": "trajo",
+						"distractors": [
+							"trajó",
+							"traió",
+							"traejo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener",
+					"estar",
+					"poder",
+					"poner",
+					"saber",
+					"querer",
+					"venir",
+					"hacer",
+					"decir",
+					"traer",
+					"ser",
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Indefinido: stem and spelling changes",
+			"lesson": {
+				"id": "a2-indefinido-stem-spelling",
+				"level": "a2",
+				"title": "Indefinido: kamieno kaita, y ir rašybos pakitimai",
+				"summary": "Kintamo kamieno -ir veiksmažodžių él ir ellos formose e → i arba o → u: pidió, pidieron, durmió. Leer, oír ir construir ten turi y: leyó, oyeron. Veiksmažodžių su -car, -gar ir -zar rašyba keičiasi yo formoje: busqué, llegué, empecé.",
+				"pattern": [
+					"-ir veiksmažodžiai, él / ellos: pedir → pidió, pidieron; sentir → sintió; dormir → durmió; morir → murieron",
+					"balsis + -er / -ir, él / ellos: leer → leyó, leyeron; oír → oyó, oyeron; construir → construyó",
+					"yo: buscar → busqué, llegar → llegué, empezar → empecé, cruzar → crucé"
+				],
+				"body": [
+					"Veiksmažodžių su -ir, kurių kamienas kinta esamajame laike, kamienas kinta ir indefinido laiku, tačiau tik él ir ellos formose ir kitaip: e virsta i, o virsta u. Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. Taip pat kinta sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) ir morir (murió, murieron). Veiksmažodžių su -ar ir -er, kurių kamienas kinta esamajame laike, kamienas čia nekinta: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
+					"Kai kamienas baigiasi balsiu, kaip leer, creer, caer, oír ir construir, galūnių -ió ir -ieron i virsta y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Kitose leer, creer, caer ir oír formose ant i rašomas kirčio ženklas: leí, leíste, leímos, leísteis; oí, oíste.",
+					"Kai kurių veiksmažodžių yo formoje keičiasi rašyba, kad prieš é garsas liktų tas pats: c virsta qu (buscar → busqué, sacar → saqué, tocar → toqué), g virsta gu (llegar → llegué, pagar → pagué, jugar → jugué), o z virsta c (empezar → empecé, cruzar → crucé). Keičiasi tik rašyba, garsas lieka: busqué /busˈke/, llegué /ʝeˈɣe/. Kitos formos taisyklingos: buscó, llegó, empezó.",
+					"Šių formų nuolat pasitaiko biografijose: Lorca nació en Fuente Vaqueros y murió en 1936 (Lorca gimė Fuente Vaqueros ir mirė 1936 metais). Dažnai esamojo laiko kaita klaidingai perkeliama į būtąjį laiką (piensó, empiezó, vuelvió) arba pamirštama y (leió); kartais paliekamas nepakitęs kamienas ten, kur -ir veiksmažodžiams kaita būtina (pedió, dormió). Naujų šio laiko vartojimo atvejų čia nėra, tik šios formos."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-stem-spelling-1",
+						"text": "Federico García Lorca murió en 1936.",
+						"translation": "Federico García Lorca mirė 1936 metais.",
+						"focus": "murió",
+						"distractors": [
+							"morió",
+							"muerió",
+							"murío"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-2",
+						"text": "En el restaurante, Ana pidió una paella.",
+						"translation": "Restorane Ana užsisakė paeliją.",
+						"focus": "pidió",
+						"distractors": [
+							"pedió",
+							"pidé",
+							"piedió"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-3",
+						"text": "Mi abuelo leyó todos los libros de Galdós.",
+						"translation": "Mano senelis perskaitė visas Galdóso knygas.",
+						"focus": "leyó",
+						"distractors": [
+							"leió",
+							"leó",
+							"leyió"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-4",
+						"text": "Ayer llegué tarde al trabajo.",
+						"reading": "/aˈʝeɾ ʝeˈɣe ˈtaɾðe al tɾaˈβaxo/",
+						"translation": "Vakar pavėlavau į darbą.",
+						"focus": "llegué",
+						"distractors": [
+							"llegé",
+							"llegue",
+							"lleguí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-5",
+						"text": "Los niños durmieron muy bien.",
+						"translation": "Vaikai labai gerai miegojo.",
+						"focus": "durmieron",
+						"distractors": [
+							"dormieron",
+							"duermieron",
+							"durmeron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-6",
+						"text": "Picasso empezó a pintar muy joven.",
+						"translation": "Picasso pradėjo tapyti labai jaunas.",
+						"focus": "empezó",
+						"distractors": [
+							"empiezó",
+							"empecó",
+							"empecé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-7",
+						"text": "Los vecinos oyeron un ruido muy raro.",
+						"translation": "Kaimynai išgirdo labai keistą garsą.",
+						"focus": "oyeron",
+						"distractors": [
+							"oieron",
+							"oyieron",
+							"oyron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-8",
+						"text": "Empecé a estudiar español en 2022.",
+						"translation": "Ispanų kalbos pradėjau mokytis 2022 metais.",
+						"focus": "Empecé",
+						"distractors": [
+							"Empezé",
+							"Empiecé",
+							"Empecí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Time in the past: hace, desde, durante",
+			"lesson": {
+				"id": "a2-past-time-markers",
+				"level": "a2",
+				"title": "Laikas praeityje: hace, desde, desde hace, durante",
+				"summary": "Hace + laikas reiškia „prieš“: llegué hace tres años. Su esamuoju laiku desde + data ir desde hace + trukmė pasako, kiek laiko kas nors tęsiasi iki šiol: vivo aquí desde 2020, desde hace seis años. Durante nurodo pasibaigusio laikotarpio trukmę.",
+				"pattern": [
+					"indefinido + hace + laikas: Llegué a Madrid hace tres años.",
+					"esamasis laikas + desde + data / desde hace + trukmė: Vivo aquí desde 2020. Vivo aquí desde hace seis años.",
+					"durante dos años; de 2015 a 2019; al año siguiente; dos años después; ¿Cuánto tiempo hace que...?"
+				],
+				"body": [
+					"Hace + laiko trukmė reiškia „prieš“: Llegué a Madrid hace tres años (Į Madridą atvykau prieš trejus metus), Hace un rato vi a Pablo. Šis junginys gali eiti ir pirmas: Hace tres años llegué a Madrid. Trumpas atsakymas: ¿Cuándo llegaste? — Hace dos meses.",
+					"Kas prasidėjo praeityje ir tebesitęsia, ispaniškai sakoma esamuoju laiku, kaip ir lietuviškai („čia gyvenu nuo 2020 metų“). Desde (nuo) vartojamas su laiko tašku: Vivo en este piso desde 2020, desde enero, desde el lunes. Desde hace (jau) vartojamas su trukme: Estudio español desde hace seis meses (Ispanų kalbos mokausi jau šešis mėnesius). Įprastas klausimas – ¿Cuánto tiempo hace que vives aquí? (Kiek laiko čia gyveni?) arba ¿Desde cuándo vives aquí?, o vienas iš galimų atsakymų – Hace seis años que vivo aquí.",
+					"Jau pasibaigusiam laikotarpiui vartokite durante arba vien trukmę: Viví en Berlín durante dos años arba Viví dos años en Berlín. „Nuo... iki“ yra de... a: Trabajé en un banco de 2015 a 2019. Pasakodami įvykius iš eilės, vartokite al año siguiente (kitais metais), dos años después arba dos años más tarde (po dvejų metų): Se casaron en 2010 y dos años después tuvieron una hija. Trukmei nusakyti Lotynų Amerikoje dažnai sakoma por dos años; Ispanijoje sakykite durante dos años.",
+					"Kai kas veiksmažodį pavartoja būtuoju laiku: Viví aquí desde hace dos años, nors ten tebegyvena. Jei tai tebesitęsia, veiksmažodis eina esamuoju laiku: Vivo aquí desde hace dos años, visai kaip lietuviškai „čia gyvenu jau dvejus metus“. Nesakykite ir He vivido aquí por dos años. Lietuviškai trukmei pakanka galininko („dvejus metus“), todėl atidžiai rinkitės: jei tebesitęsia – desde hace, jei baigėsi – durante. Neapsirikite ir dėl „nuo“: su data tai desde, o su trukme – desde hace. Llevar + gerundio (llevo dos años viviendo aquí) bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-past-time-markers-1",
+						"text": "Llegué a Madrid hace tres años.",
+						"translation": "Į Madridą atvykau prieš trejus metus.",
+						"focus": "hace",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-2",
+						"text": "Vivo en este piso desde 2020.",
+						"translation": "Šiame bute gyvenu nuo 2020 metų.",
+						"focus": "desde",
+						"distractors": [
+							"desde hace",
+							"hace",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-3",
+						"text": "Estudio español desde hace seis meses.",
+						"translation": "Ispanų kalbos mokausi jau šešis mėnesius.",
+						"focus": "Estudio",
+						"distractors": [
+							"Estudié",
+							"Estudiaré",
+							"Estudiando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-4",
+						"text": "Viví en Berlín durante dos años.",
+						"translation": "Berlyne gyvenau dvejus metus. (dabar ten nebegyvenu)",
+						"focus": "durante",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-5",
+						"text": "¿Cuánto tiempo hace que trabajas aquí?",
+						"translation": "Kiek laiko jau čia dirbi?",
+						"focus": "hace que",
+						"distractors": [
+							"hace de",
+							"es que",
+							"desde hace que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-6",
+						"text": "Trabajé en un banco de 2015 a 2019.",
+						"translation": "Nuo 2015 iki 2019 metų dirbau banke.",
+						"focus": "de 2015 a 2019",
+						"distractors": [
+							"en 2015 a 2019",
+							"hace 2015 a 2019",
+							"durante 2015 a 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-7",
+						"text": "Se casaron en 2010 y dos años después tuvieron una hija.",
+						"translation": "Jie susituokė 2010 metais, o po dvejų metų jiems gimė dukra.",
+						"focus": "después",
+						"distractors": [
+							"hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hace",
+					"desde",
+					"durante",
+					"después"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Perfecto or indefinido, as in Spain",
+			"lesson": {
+				"id": "a2-perfecto-vs-indefinido",
+				"level": "a2",
+				"title": "Perfecto ar indefinido: Ispanijos taisyklė",
+				"summary": "Ispanijoje lemia laikas: perfecto vartojamas laikotarpiui, apimančiam dabartį (hoy, esta mañana, este año, últimamente), ir patirčiai be nurodyto laiko; indefinido – pasibaigusiam laikui (ayer, el año pasado, en agosto, hace un mes).",
+				"pattern": [
+					"hoy, esta mañana, esta semana, este verano, este año, últimamente → he ido",
+					"ayer, anoche, la semana pasada, el año pasado, en agosto, hace un mes → fui",
+					"Esta semana he ido al Prado. / La semana pasada fui al Prado."
+				],
+				"body": [
+					"Dabar mokate du būtuosius laikus. Ispanijoje pasirinkimas daugiausia priklauso nuo to, apie kokį laiką kalbate. Jei laikotarpis apima dabartį, pavyzdžiui, hoy, esta mañana, esta semana, este verano, este año ar últimamente (pastaruoju metu), vartokite perfecto, jeigu jaučiate, kad laikotarpis tebesitęsia (spalį pasakius este verano, paprastai tinka indefinido): Esta semana he ido al Prado (Šią savaitę buvau Prado muziejuje). Jei laikotarpis baigėsi, pavyzdžiui, ayer, anoche, la semana pasada, el año pasado, en agosto ar hace un mes, vartokite indefinido: La semana pasada fui al Prado (Praėjusią savaitę buvau Prado muziejuje). Tas pats veiksmas toje pačioje vietoje keičia laiką kartu su laiko žodžiu.",
+					"Jei laiko žodžio nėra, pagalvokite, ką norite pasakyti. Iki šiol sukauptai gyvenimo patirčiai su alguna vez, nunca ar dos veces vartokite perfecto: ¿Has estado alguna vez en Japón? Vienam kartui žinomu, pasibaigusiu laiku vartokite indefinido: Estuve en Japón en 2018. Ką tik įvykusioms naujienoms Ispanijoje irgi vartojamas perfecto, net be laiko žodžio: ¡Se ha roto la tele! (Sugedo televizorius!), ¡Ha ganado el Madrid! (Laimėjo Madrido „Real“!). Su ya ir todavía no paprastai eina perfecto, kai nenurodytas pasibaigęs laikas: Todavía no he terminado.",
+					"Tokia sistema galioja Madride ir didžiojoje Ispanijos dalyje. Galisijoje, Astūrijoje, Kanarų salose ir Lotynų Amerikoje net kalbant apie šiandieną labiau mėgstamas indefinido: Esta mañana fui al médico. Ten tai normalu. Madride, kalbant apie šiandieną, įprasta rinktis perfecto; indefinido su esta mañana girdimas, kai rytas suvokiamas kaip pasibaigęs, bet skamba ne taip natūraliai, todėl šiame kurse laikykitės Ispanijos sistemos.",
+					"Lietuviškai abiem atvejais paprastai tinka tas pats būtasis kartinis laikas: „šįryt buvau pas gydytoją“, „vakar buvau kine“. Todėl gimtoji kalba pasirinkti nepadeda, reikia žiūrėti į laiko žodį. Iš čia dvi priešingos klaidos: fui esta mañana, kaip sakoma Lotynų Amerikoje ar Galisijoje, bet ne Madride, ir perfecto viskam: Ayer he ido al cine Ispanijoje yra klaida, sakykite Ayer fui al cine. O kas tebesitęsia iki šiol, ispaniškai, kaip ir lietuviškai, sakoma esamuoju laiku: vivo aquí desde..., ne he vivido."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-vs-indefinido-1",
+						"text": "La semana pasada fui al Prado con mis padres.",
+						"translation": "Praėjusią savaitę su tėvais buvau Prado muziejuje.",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-2",
+						"text": "Esta semana he ido dos veces al gimnasio.",
+						"translation": "Šią savaitę du kartus buvau sporto salėje.",
+						"focus": "he ido",
+						"distractors": [
+							"he fui",
+							"he iba",
+							"hay ido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-3",
+						"text": "¡Se ha roto la tele!",
+						"translation": "Sugedo televizorius!",
+						"focus": "ha roto",
+						"distractors": [
+							"ha rompido",
+							"ha rota",
+							"es roto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-4",
+						"text": "Estuve en Japón en 2018.",
+						"translation": "2018 metais buvau Japonijoje.",
+						"focus": "Estuve",
+						"distractors": [
+							"He estado",
+							"Estoy",
+							"Estuvé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-5",
+						"text": "¿Habéis probado alguna vez el pulpo a la gallega?",
+						"translation": "Ar esate kada nors ragavę aštuonkojo galisiškai?",
+						"focus": "alguna vez",
+						"distractors": [
+							"ayer",
+							"el año pasado",
+							"en 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-6",
+						"text": "Últimamente he dormido muy mal.",
+						"translation": "Pastaruoju metu labai blogai miegu (ispaniškai perfecto: miegojau).",
+						"focus": "Últimamente",
+						"distractors": [
+							"Ayer",
+							"El mes pasado",
+							"Hace un año"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-7",
+						"text": "Hace un mes empecé un curso de cocina.",
+						"translation": "Prieš mėnesį pradėjau lankyti maisto gaminimo kursus.",
+						"focus": "empecé",
+						"distractors": [
+							"he empezado",
+							"empiezo",
+							"empezé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-8",
+						"text": "Este verano hemos estado en Menorca.",
+						"translation": "Šią vasarą buvome Menorkoje.",
+						"focus": "hemos estado",
+						"distractors": [
+							"habemos estado",
+							"hemos estados",
+							"somos estado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

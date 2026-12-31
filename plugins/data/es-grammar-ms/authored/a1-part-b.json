@@ -1,0 +1,2365 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Days, months, dates and big numbers",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Hari, bulan, tarikh dan nombor hingga satu juta",
+				"summary": "Nama hari dan bulan ditulis dengan huruf kecil. Pada hari Isnin ialah el lunes, setiap hari Isnin ialah los lunes. Tarikh: el 3 de mayo. Tahun dibaca sebagai satu nombor penuh (dos mil veintiséis), dan angka ratusan bersesuaian dengan kata nama: doscientas personas.",
+				"pattern": [
+					"el lunes (pada hari Isnin), los lunes (setiap hari Isnin); hoy es lunes, tres de mayo",
+					"el + nombor + de + bulan + de + tahun: el doce de octubre de 2026; el uno (atau el primero) de enero",
+					"cien, ciento uno, doscientos/as, quinientos/as, setecientos/as, novecientos/as, mil, un millón de"
+				],
+				"body": [
+					"Nama hari ialah lunes, martes, miércoles, jueves, viernes, sábado dan domingo, bermula dengan hari Isnin. Semuanya maskulin dan, seperti nama bulan, ditulis dengan huruf kecil: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Untuk menyatakan pada hari Isnin, bahasa Sepanyol menggunakan artikel tanpa kata sendi nama: El lunes tengo un examen (Pada hari Isnin saya ada peperiksaan). Artikel jamak bermaksud setiap minggu: Los lunes tengo clase de inglés (Setiap hari Isnin saya ada kelas bahasa Inggeris). Nama hari yang berakhir dengan -s tidak berubah dalam bentuk jamak (el martes, los martes), manakala sábado dan domingo menerima -s (los sábados, los domingos). Untuk menyatakan hari ini hari apa, gunakan ser tanpa artikel: Hoy es viernes. Hujung minggu ialah el fin de semana, dan di Sepanyol sering disebut el finde sahaja.",
+					"Tarikh dibentuk dengan el + nombor + de + bulan: el tres de mayo, el veinticinco de diciembre. Tanyalah ¿Qué día es hoy? dan jawab Hoy es tres de mayo atau, sangat lazim di Sepanyol, Estamos a tres de mayo. Hanya hari pertama dalam bulan boleh memakai nombor ordinal: el uno de enero atau el primero de enero; di Sepanyol el uno lebih lazim, manakala primero juga kedengaran dan lebih kerap dipakai di Amerika Latin. Bagi hari lain, sebut nombor biasa: el dos, el tres, bukan el tercero de mayo. Tahun dibaca sebagai satu nombor penuh, seperti seribu sembilan ratus tujuh puluh dalam bahasa Melayu: 1970 ialah mil novecientos setenta, 2026 ialah dos mil veintiséis. Jangan pecahkan tahun kepada dua bahagian: diecinueve setenta tidak bermakna dalam bahasa Sepanyol. Tahun ditulis tanpa titik (2026), dan tarikh penuh memakai de dua kali: el doce de octubre de 2026.",
+					"Cien ialah seratus apabila berdiri sendiri dan di hadapan kata nama atau mil: cien euros, cien mil personas. Dari 101 hingga 199 bentuknya menjadi ciento: ciento uno, ciento veinte euros (bukan cien veinte). Angka ratusan dari 200 hingga 900 bersesuaian dengan kata nama: doscientos libros tetapi doscientas personas, trescientas casas. Hafal tiga bentuk tidak teratur: quinientos (500, bukan cincocientos), setecientos (700, bukan sietecientos) dan novecientos (900, bukan nuevecientos). Mil (seribu) tidak memakai un dan tidak ada bentuk jamak sebagai nombor: mil euros, dos mil, tres mil quinientos (miles de, beribu-ribu, ialah kata nama: miles de personas). Millón ialah kata nama: un millón, dos millones, dan memerlukan de di hadapan kata nama: un millón de euros, tres millones de habitantes. Kata y hanya menghubungkan puluh dengan sa: ciento treinta y dos, bukan ciento y treinta. Sepanyol memakai koma untuk perpuluhan: 2,5 kilos (di Malaysia 2.5). Untuk ribuan anda sering melihat titik (1.500 euros), tetapi RAE kini mengesyorkan supaya nombor empat digit ditulis tanpa pemisah dan nombor yang lebih panjang dengan ruang: 1500 euros, 25 000 habitantes.",
+					"Penutur bahasa Melayu mudah menterjemah pada hari Isnin kata demi kata lalu berkata en lunes; contoh kontras El lunes tengo un examen menunjukkan cara Sepanyol, iaitu artikel sahaja. Oleh sebab Isnin dan Mei berhuruf besar dalam bahasa Melayu, ada juga yang menulis Lunes dan Mayo dengan huruf besar. Selain itu, de dalam tarikh sering tertinggal (el tres mayo), kerana kita hanya berkata 3 Mei. Contoh kontras kedua, doscientas personas, menunjukkan satu lagi perangkap: nombor Melayu tidak berubah mengikut kata nama, tetapi angka ratusan Sepanyol bersesuaian dengan kata nama feminin, maka doscientos personas salah."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "El lunes tengo un examen.",
+						"translation": "Pada hari Isnin saya ada peperiksaan.",
+						"focus": "El lunes",
+						"distractors": [
+							"En lunes",
+							"En el lunes",
+							"A lunes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "Los sábados trabajo en un bar.",
+						"translation": "Setiap hari Sabtu saya bekerja di sebuah bar.",
+						"focus": "Los sábados",
+						"distractors": [
+							"En sábados",
+							"Los sábado",
+							"En los sábados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Hoy es jueves, tres de mayo.",
+						"translation": "Hari ini hari Khamis, tiga Mei.",
+						"focus": "tres de mayo",
+						"distractors": [
+							"tres mayo",
+							"tercero de mayo",
+							"tres de Mayo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Mi cumpleaños es el uno de enero.",
+						"translation": "Hari lahir saya pada satu Januari.",
+						"focus": "el uno de enero",
+						"distractors": [
+							"el un de enero",
+							"el uno enero",
+							"la una de enero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Mi piso es de mil novecientos setenta.",
+						"translation": "Pangsapuri saya dibina pada tahun 1970.",
+						"focus": "mil novecientos setenta",
+						"distractors": [
+							"diecinueve setenta",
+							"mil nuevecientos setenta",
+							"un mil novecientos setenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "En la boda hay doscientas personas.",
+						"translation": "Ada dua ratus orang di majlis perkahwinan itu.",
+						"focus": "doscientas",
+						"distractors": [
+							"doscientos",
+							"dos cientas",
+							"doscientes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "Son ciento veinte euros.",
+						"translation": "Semuanya seratus dua puluh euro.",
+						"focus": "ciento",
+						"distractors": [
+							"cien",
+							"cientos",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Madrid tiene más de tres millones de habitantes.",
+						"translation": "Madrid mempunyai lebih daripada tiga juta penduduk.",
+						"focus": "millones de",
+						"distractors": [
+							"millón de",
+							"millones",
+							"millón"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Stem-changing verbs: e > ie",
+			"lesson": {
+				"id": "a1-stem-e-ie",
+				"level": "a1",
+				"title": "Kata kerja yang berubah akar: e → ie (quiero, queremos)",
+				"summary": "Dalam sesetengah kata kerja, e yang bertekanan dalam akar menjadi ie: quiero, quieres, quiere, quieren. Nosotros dan vosotros mengekalkan e kerana tekanan jatuh pada akhiran: queremos, queréis. Akhirannya sendiri tetap teratur.",
+				"pattern": [
+					"querer: quiero, quieres, quiere, queremos, queréis, quieren",
+					"sama juga: pensar (pienso), empezar (empiezo), cerrar (cierro), entender (entiendo), preferir (prefiero)",
+					"querer / preferir + infinitif: quiero aprender español, prefiero ir en metro"
+				],
+				"body": [
+					"Dalam sekumpulan kata kerja yang lazim, e terakhir dalam akar bertukar menjadi ie apabila tekanan suara jatuh padanya. Dalam kala kini hal ini berlaku pada empat bentuk: yo, tú, él atau ella atau usted, dan ellos atau ustedes. Bagi nosotros dan vosotros tekanan beralih ke akhiran, maka e kekal: quiero, quieres, quiere, queremos, queréis, quieren. Tulis enam bentuk itu dalam dua lajur (yo, tú, él di kiri, nosotros, vosotros, ellos di kanan) dan lukis garisan mengelilingi empat bentuk yang berubah: garisan itu berbentuk but, dengan nosotros dan vosotros tertinggal di luar. Sebab itulah kata kerja ini digelar kata kerja but. Akhirannya ialah akhiran teratur bagi -ar, -er dan -ir: pensar menjadi pienso, piensas, piensa, pensamos, pensáis, piensan; empezar menjadi empiezo, empezamos; cerrar menjadi cierro, cerramos; entender menjadi entiendo, entendemos; preferir menjadi prefiero, preferimos, preferís, prefieren.",
+					"Bentuk infinitif tidak menunjukkan sama ada sesuatu kata kerja berubah, jadi hafal kata kerja ini bersama bentuk yo, atau dengan tanda (ie) seperti dalam banyak kamus. Querer bermaksud mahu, dan dengan orang bermaksud sayang atau cinta: Te quiero (Saya sayang awak). Querer dan preferir terus diikuti infinitif tanpa kata sendi nama: Quiero aprender español. Prefiero ir en metro. Pensar + infinitif bermaksud merancang atau bercadang: Pensamos ir a Sevilla en abril. Empezar memerlukan a di hadapan infinitif: Empiezo a trabajar a las nueve. Cerrar (tutup) sering dipakai tentang kedai: ¿A qué hora cierra la farmacia?",
+					"Kata kerja Melayu tidak berubah mengikut orang, jadi pola ini perlu dilatih. Ada dua kesilapan yang bertentangan. Sesetengah pelajar membawa perubahan itu ke bentuk vosotros atau nosotros: quieréis, empiezáis, piensamos. Yang lain melupakannya dalam bentuk tunggal lalu berkata quero atau penso, seperti dalam bahasa Portugis. Biar tekanan suara yang menentukan: dalam que-RÉIS dan pen-SA-mos tekanan ada pada akhiran, maka e kekal. Contoh kontras ¿Queréis tomar algo? (Kamu semua mahu minum apa-apa?), yang ditanyakan kepada sekumpulan kawan, menunjukkan bentuk vosotros tanpa ie. Di Amerika Latin vosotros tidak dipakai; di sana soalan kepada sekumpulan orang ialah ¿Quieren tomar algo?, dengan ustedes."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-ie-1",
+						"text": "¿Queréis tomar algo?",
+						"translation": "Kamu semua mahu minum apa-apa? (kepada beberapa orang kawan)",
+						"focus": "Queréis",
+						"distractors": [
+							"Quieréis",
+							"Quierís",
+							"Querís"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-2",
+						"text": "Mi hermana quiere estudiar Medicina.",
+						"translation": "Kakak saya mahu belajar perubatan.",
+						"focus": "quiere",
+						"distractors": [
+							"quere",
+							"quiero",
+							"quieres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-3",
+						"text": "Pensamos ir a Sevilla en abril.",
+						"translation": "Kami bercadang pergi ke Seville pada bulan April.",
+						"focus": "Pensamos",
+						"distractors": [
+							"Piensamos",
+							"Piensáis",
+							"Pensimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-4",
+						"text": "La farmacia cierra a las nueve.",
+						"translation": "Farmasi itu tutup pukul sembilan.",
+						"focus": "cierra",
+						"distractors": [
+							"cerra",
+							"cierran",
+							"cierro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-5",
+						"text": "¿Empezáis a trabajar a las ocho?",
+						"translation": "Kamu semua mula bekerja pukul lapan? (kepada beberapa orang kawan)",
+						"focus": "Empezáis",
+						"distractors": [
+							"Empiezáis",
+							"Empiezís",
+							"Empezan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-6",
+						"text": "Yo no entiendo la pregunta.",
+						"translation": "Saya tidak faham soalan itu.",
+						"focus": "entiendo",
+						"distractors": [
+							"entendo",
+							"entiendes",
+							"entiende"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-7",
+						"text": "Prefiero ir en metro.",
+						"translation": "Saya lebih suka naik metro.",
+						"focus": "Prefiero ir",
+						"distractors": [
+							"Prefiero a ir",
+							"Prefero ir",
+							"Prefiero que ir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Stem-changing verbs: o > ue",
+			"lesson": {
+				"id": "a1-stem-o-ue",
+				"level": "a1",
+				"title": "Kata kerja yang berubah akar: o → ue (puedo, podemos)",
+				"summary": "Dalam kata kerja seperti poder, volver, dormir dan costar, o yang bertekanan menjadi ue: puedo, puedes, puede, pueden. Seperti perubahan e → ie, nosotros dan vosotros mengekalkan o: podemos, podéis. Jugar ialah satu-satunya kata kerja yang menukar u kepada ue: juego.",
+				"pattern": [
+					"poder: puedo, puedes, puede, podemos, podéis, pueden",
+					"sama juga: volver, dormir, costar (cuesta, cuestan), encontrar, recordar; jugar: juego, jugamos",
+					"poder + infinitif: ¿Puedo pagar con tarjeta? No puedo venir el sábado."
+				],
+				"body": [
+					"Kata kerja ini mengikut pola but yang sama seperti quiero dan queremos, tetapi o yang bertekanan dalam akar menjadi ue: puedo, puedes, puede, podemos, podéis, pueden. Hal yang sama berlaku pada volver (vuelvo, volvemos), dormir (duermo, dormimos, dormís), encontrar (encuentro, encontramos) dan recordar (recuerdo, recordamos). Costar (berharga) hampir selalu dipakai dalam orang ketiga: ¿Cuánto cuesta? (Berapa harganya?) ¿Cuánto cuestan las patatas? Jugar ialah satu-satunya kata kerja yang menukar u kepada ue: juego, juegas, juega, jugamos, jugáis, juegan. Bukan semua o berubah: comer, comprar, tomar dan tocar adalah teratur (como, compro, tomo, toco), jadi hafal kata kerja but satu demi satu, atau cari tanda (ue) dalam kamus.",
+					"Poder + infinitif menyatakan perkara yang anda mampu atau dibenarkan lakukan, seperti boleh dalam bahasa Melayu, tanpa kata sendi nama di tengah: No puedo venir el sábado (Saya tidak boleh datang pada hari Sabtu). ¿Puedo pagar con tarjeta? (Boleh saya bayar dengan kad?) ¿Podéis venir el sábado? ialah ajakan biasa kepada sekumpulan kawan. Di Sepanyol jugar memerlukan a dan artikel di hadapan nama sukan atau permainan, dan a + el bercantum menjadi al: Juego al fútbol, Mi hijo juega al tenis, Jugamos a las cartas. Di kebanyakan tempat di Amerika Latin artikel dan a sering digugurkan (juego fútbol), seperti main bola sepak dalam bahasa Melayu, tetapi di Sepanyol kekalkan kedua-duanya.",
+					"Ada dua kesilapan biasa. Yang pertama ialah menukar bentuk vosotros atau nosotros juga: puedéis, puedemos, duermís. Tekanan ada pada akhiran dalam po-DÉIS dan dor-MÍS, maka o kekal. Yang kedua ialah meletakkan ue dalam setiap kata kerja yang ada o, seperti cuempro atau cuemo; contoh kontras kedua, Compro el pan en esta panadería, mengingatkan bahawa comprar adalah teratur. Contoh kontras pertama, ¿Podéis venir el sábado?, menunjukkan bentuk vosotros tanpa ue."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-o-ue-1",
+						"text": "¿Puedo pagar con tarjeta?",
+						"translation": "Boleh saya bayar dengan kad?",
+						"focus": "Puedo",
+						"distractors": [
+							"Podo",
+							"Puedio",
+							"Podio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-2",
+						"text": "¿Podéis venir el sábado?",
+						"translation": "Kamu semua boleh datang pada hari Sabtu? (kepada beberapa orang kawan)",
+						"focus": "Podéis",
+						"distractors": [
+							"Puedéis",
+							"Puedís",
+							"Podís"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-3",
+						"text": "¿Cuánto cuestan estas patatas?",
+						"translation": "Berapa harga kentang-kentang ini?",
+						"focus": "cuestan",
+						"distractors": [
+							"costan",
+							"cuesta",
+							"cuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-4",
+						"text": "Los niños duermen ocho horas.",
+						"translation": "Kanak-kanak itu tidur selama lapan jam.",
+						"focus": "duermen",
+						"distractors": [
+							"dormen",
+							"duermon",
+							"durmen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-5",
+						"text": "Vuelvo a casa a las siete.",
+						"translation": "Saya pulang ke rumah pukul tujuh.",
+						"focus": "Vuelvo",
+						"distractors": [
+							"Volvo",
+							"Vuelvio",
+							"Vuelbo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-6",
+						"text": "Mi hijo juega al fútbol los sábados.",
+						"translation": "Anak lelaki saya bermain bola sepak setiap hari Sabtu.",
+						"focus": "juega al",
+						"distractors": [
+							"juga al",
+							"juega el",
+							"jugue al"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-7",
+						"text": "No recuerdo su nombre.",
+						"translation": "Saya tidak ingat namanya.",
+						"focus": "recuerdo",
+						"distractors": [
+							"recordo",
+							"ricuerdo",
+							"recuerdio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-8",
+						"text": "Compro el pan en esta panadería.",
+						"translation": "Saya membeli roti di kedai roti ini.",
+						"focus": "Compro",
+						"distractors": [
+							"Cuempro",
+							"Compruo",
+							"Cumpro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Stem-changing verbs: e > i",
+			"lesson": {
+				"id": "a1-stem-e-i",
+				"level": "a1",
+				"title": "Kata kerja yang berubah akar: e → i (pido, pedimos)",
+				"summary": "Beberapa kata kerja -ir menukar e yang bertekanan kepada i: pedir (pido, pides, pide, piden), repetir, servir dan seguir (sigo). Nosotros dan vosotros mengekalkan e: pedimos, pedís. Pedir bermaksud meminta sesuatu; preguntar bermaksud bertanya.",
+				"pattern": [
+					"pedir: pido, pides, pide, pedimos, pedís, piden",
+					"sama juga: repetir (repito), servir (sirvo), seguir (sigo, sigues, seguimos)",
+					"pedir algo (minta, pesan) ≠ preguntar (bertanya): pido la cuenta, pregunto dónde está"
+				],
+				"body": [
+					"Pola but yang ketiga hanya ada pada kata kerja -ir: e yang bertekanan dalam akar menjadi i, dan nosotros serta vosotros mengekalkan e. Pedir (meminta, memesan) menjadi pido, pides, pide, pedimos, pedís, piden. Repetir hanya menukar e yang terakhir: repito, repites, repite, repetimos, repetís, repiten. Servir menjadi sirvo, sirves, sirve. Seguir (mengikut, meneruskan, masih) ada satu lagi perubahan ejaan: dalam sigo huruf u daripada gu digugurkan, kerana g di hadapan o memang berbunyi keras, jadi sigo, sigues, sigue, seguimos, seguís, siguen. Vestirse (me visto) berubah dengan cara yang sama; anda akan menemuinya dalam pelajaran kata kerja refleksif. Ingat bahawa preferir menukar e kepada ie (prefiero), jadi infinitif sahaja tidak menunjukkan perubahan yang mana.",
+					"Pedir ialah kata kerja untuk memesan di bar atau restoran. Sesama kawan orang bertanya ¿Qué pedís? (Kamu semua mahu pesan apa?), lalu ada yang berkata Pedimos unas cañas y unas bravas (kami pesan beberapa gelas kecil bir dan patatas bravas). Anda boleh pedir la cuenta (minta bil), pedir ayuda (minta tolong) dan pedir un taxi, sentiasa tanpa kata sendi nama: pido un café, bukan pido por un café. Preguntar bermaksud bertanya: Pregunto dónde está el baño. Pregunto el precio. Untuk bertanya tentang seseorang, gunakan preguntar por: Mi madre pregunta por ti.",
+					"Bahasa Melayu juga membezakan minta dengan tanya, jadi gunakan padanan itu: minta bil ialah pido la cuenta, bukan pregunto la cuenta. Contoh kontras Cuando terminamos, pido la cuenta menunjukkan kata kerja yang betul. Perhatikan bentuk vosotros dalam contoh kontras yang satu lagi, ¿Qué pedís?: e kekal (pedís, bukan pidís). Jangan sekali-kali lupa i dalam pido: bentuk pedo, yang nampak teratur, ialah perkataan Sepanyol yang bermaksud kentut."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-i-1",
+						"text": "¿Qué pedís?",
+						"translation": "Kamu semua mahu pesan apa? (kepada beberapa orang kawan)",
+						"focus": "pedís",
+						"distractors": [
+							"pidís",
+							"pedéis",
+							"pidéis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-2",
+						"text": "Pedimos unas cañas y unas bravas.",
+						"translation": "Kami pesan beberapa gelas kecil bir dan patatas bravas.",
+						"focus": "Pedimos",
+						"distractors": [
+							"Pidimos",
+							"Pidemos",
+							"Pedemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-3",
+						"text": "El profesor repite la pregunta.",
+						"translation": "Guru itu mengulang soalan.",
+						"focus": "repite",
+						"distractors": [
+							"repete",
+							"repiti",
+							"ripite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-4",
+						"text": "Cuando terminamos, pido la cuenta.",
+						"translation": "Apabila kami selesai makan, saya minta bil.",
+						"focus": "pido",
+						"distractors": [
+							"pregunto",
+							"pedo",
+							"pidio"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-5",
+						"text": "Pregunto dónde está el baño.",
+						"translation": "Saya bertanya di mana tandas.",
+						"focus": "Pregunto",
+						"distractors": [
+							"Pido",
+							"Pido por",
+							"Pidio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-6",
+						"text": "¿Sigues en Madrid?",
+						"translation": "Awak masih di Madrid?",
+						"focus": "Sigues",
+						"distractors": [
+							"Siges",
+							"Segues",
+							"Siguis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-7",
+						"text": "Yo sigo la receta de mi abuela.",
+						"reading": "/ʝo ˈsiɣo la reˈθeta ðe mi aˈβwela/",
+						"translation": "Saya mengikut resipi nenek saya.",
+						"focus": "sigo",
+						"distractors": [
+							"siguo",
+							"sego",
+							"seguo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-8",
+						"text": "Este bar sirve tapas gratis.",
+						"translation": "Bar ini menghidangkan tapas percuma.",
+						"focus": "sirve",
+						"distractors": [
+							"serve",
+							"sierve",
+							"servi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Verbs irregular in the yo form",
+			"lesson": {
+				"id": "a1-yo-irregulars",
+				"level": "a1",
+				"title": "Kata kerja tidak teratur pada bentuk yo: hago, pongo, salgo, conozco",
+				"summary": "Banyak kata kerja lazim teratur kecuali pada bentuk yo: hago, pongo, salgo, traigo, veo, doy, sé, conozco. Tener, venir dan decir juga menukar akar (tengo, vienes; digo, dices), dan oír menjadi oigo, oyes. Saber untuk fakta dan kemahiran, conocer untuk orang dan tempat.",
+				"pattern": [
+					"-go: hago, pongo, salgo, traigo; akar turut berubah: tengo, vengo, digo; oír: oigo, oyes",
+					"-zco: conozco, conduzco, traduzco, parezco; juga veo, doy, sé",
+					"saber + fakta atau infinitif (sé nadar); conocer + tempat, atau a + orang (conozco a Ana)"
+				],
+				"body": [
+					"Beberapa kata kerja yang sangat kerap dipakai hanya tidak teratur pada bentuk yo, manakala lima bentuk lain teratur. Hacer (membuat, melakukan): hago, haces, hace, hacemos, hacéis, hacen. Poner (meletakkan): pongo, pones. Salir (keluar, bertolak): salgo, sales. Traer (membawa ke sini): traigo, traes. Ver (melihat): veo, ves, ve, vemos, veis, ven. Dar (memberi): doy, das, da, damos, dais, dan. Saber (tahu): sé, sabes, sabe; sé bertanda aksen supaya berbeza daripada kata ganti nama se. Kebanyakan kata kerja yang berakhir dengan -cer dan -cir selepas vokal memakai -zco (hacer dan decir ialah pengecualian): conocer (conozco, conoces), conducir (conduzco), traducir (traduzco), parecer (parezco). Tiga kata kerja mempunyai yo dengan -go serta perubahan akar pola but: tener (tengo, tienes), venir (vengo, vienes, viene, venimos, venís, vienen) dan decir (digo, dices, dice, decimos, decís, dicen). Oír (mendengar) menjadi oigo, dengan y antara vokal dalam oyes, oye, oyen, serta oímos dan oís.",
+					"Saber dipakai untuk fakta dan maklumat (No sé dónde vive Marta, ¿Sabes a qué hora cierra?) dan, dengan infinitif, untuk kemahiran: Sé nadar (Saya pandai berenang), ¿Sabes conducir? Conocer bermaksud biasa dengan sesuatu tempat atau kenal seseorang: Conozco Barcelona. Dengan orang kata kerja ini memerlukan a, iaitu a personal yang diletakkan oleh bahasa Sepanyol di hadapan orang sebagai objek: Conozco a tu hermano. Hacer juga dipakai tentang cuaca: hace frío (cuaca sejuk), hace calor, hace sol, hace viento, hace buen tiempo; ¿Qué tiempo hace? Hujan dan salji mempunyai kata kerja sendiri: llueve, nieva.",
+					"Pelajar cenderung menjadikan kata kerja ini teratur: hacio, poneo, salo, conoco. Hafal bentuk yo sebagai satu senarai, kerana bentuk ini antara perkataan yang paling kerap anda sebut. Beza tahu dengan kenal dalam bahasa Melayu membantu anda memilih antara saber dengan conocer; dalam contoh kontras No sé dónde vive Marta hanya saber yang sesuai, kerana tempat tinggal Marta ialah fakta. Namun, a dalam Conozco a tu hermano mudah tertinggal, sebab kenal abang awak tidak memerlukan kata sendi nama. Satu lagi perangkap ialah cuaca: jangan berkata es frío atau está frío, kerana cuaca memerlukan hacer, seperti dalam contoh kontras kedua, Hoy hace mucho frío."
+				],
+				"examples": [
+					{
+						"id": "a1-yo-irregulars-1",
+						"text": "Los sábados hago la compra.",
+						"translation": "Setiap hari Sabtu saya membeli barang keperluan rumah.",
+						"focus": "hago",
+						"distractors": [
+							"hacio",
+							"hazo",
+							"haco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-2",
+						"text": "¿Dónde pongo las llaves?",
+						"translation": "Di mana patut saya letak kunci?",
+						"focus": "pongo",
+						"distractors": [
+							"poneo",
+							"pono",
+							"puengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-3",
+						"text": "Salgo de casa a las ocho.",
+						"translation": "Saya keluar dari rumah pukul lapan.",
+						"focus": "Salgo",
+						"distractors": [
+							"Salo",
+							"Salgio",
+							"Saligo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-4",
+						"text": "No sé dónde vive Marta.",
+						"translation": "Saya tidak tahu di mana Marta tinggal.",
+						"focus": "sé",
+						"distractors": [
+							"conozco",
+							"sabo",
+							"se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-5",
+						"text": "Conozco a tu hermano.",
+						"reading": "/koˈnoθko a tu eɾˈmano/",
+						"translation": "Saya kenal abang awak.",
+						"focus": "Conozco a",
+						"distractors": [
+							"Sé a",
+							"Conozco",
+							"Conoco a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-6",
+						"text": "Hoy hace mucho frío.",
+						"translation": "Cuaca hari ini sangat sejuk.",
+						"focus": "hace",
+						"distractors": [
+							"es",
+							"está",
+							"hacen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-7",
+						"text": "¿Oyes la música?",
+						"reading": "/ˈoʝes la ˈmusika/",
+						"translation": "Awak dengar muzik itu?",
+						"focus": "Oyes",
+						"distractors": [
+							"Oigues",
+							"Oies",
+							"Oyés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-8",
+						"text": "Yo traigo el vino y tú traes el postre.",
+						"translation": "Saya bawa wain dan awak bawa pencuci mulut.",
+						"focus": "traigo",
+						"distractors": [
+							"traio",
+							"traego",
+							"traygo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Ir, a/al and de/del",
+			"lesson": {
+				"id": "a1-ir-contractions",
+				"level": "a1",
+				"title": "Ir, a/al dan de/del: voy al cine, vengo del trabajo",
+				"summary": "Ir tidak teratur: voy, vas, va, vamos, vais, van. Tempat yang dituju memerlukan a, dan a + el sentiasa menjadi al, sebagaimana de + el menjadi del: voy al cine, vengo del trabajo. Pengangkutan memakai en (en metro, en coche), tetapi berjalan kaki ialah a pie.",
+				"pattern": [
+					"ir: voy, vas, va, vamos, vais, van; ir a + tempat: voy a Madrid, vamos a la playa",
+					"a + el = al (voy al cine); de + el = del (vengo del trabajo); a la, a los, de la, de los kekal terpisah",
+					"en coche, en metro, en tren, en autobús, en bici; tetapi a pie"
+				],
+				"body": [
+					"Ir (pergi) tidak teratur sama sekali dalam kala kini: voy, vas, va, vamos, vais, van. Tempat yang dituju datang selepas a, seperti ke dalam bahasa Melayu: Voy a Madrid. Vamos a la playa. Van a casa (pulang ke rumah, tanpa artikel). Soalannya ialah ¿Adónde vas? atau ¿A dónde vas? Tempat asal memakai de, seperti dari: Vengo de Sevilla. ¿De dónde venís?",
+					"Apabila a atau de bertemu artikel el, kedua-duanya sentiasa bercantum, dalam pertuturan dan tulisan: a + el = al, de + el = del. Voy al cine, al médico, al trabajo; vengo del trabajo, del centro; la casa del vecino. Hanya el yang bercantum, jadi a la, a los, a las, de la, de los dan de las kekal sebagai dua perkataan: voy a la oficina, vengo de los Pirineos. Kata ganti nama él tidak bercantum (un regalo de él), begitu juga El dalam nama khas: Vamos a El Escorial. Untuk pengangkutan, gunakan en: en coche, en metro, en tren, en autobús, en avión, en bici. Pengecualiannya ialah a pie (berjalan kaki); dalam percakapan harian orang juga berkata andando.",
+					"Vamos juga bermaksud jom atau mari: ¡Vamos! Pada penghujung malam ada yang bertanya ¿Vamos? (Jom kita pergi?), dan jawapannya di Sepanyol ialah Vale (Okey). ¿Vamos al cine? Vale. Pelajar sering berkata voy a el cine, yang dibetulkan oleh contoh kontras pertama, Esta tarde voy al cine. Ada juga yang berkata voy en pie dan bukan voy a pie. Contoh kontras kedua, Mis padres van a Madrid en tren, menunjukkan a untuk destinasi dan en untuk pengangkutan; voy en Madrid salah. Bezanya seperti ke dengan di: en dipakai untuk tempat anda berada, Estoy en Madrid. Ir a + infinitif, untuk rancangan, akan diajar dua pelajaran lagi."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-contractions-1",
+						"text": "Esta tarde voy al cine.",
+						"translation": "Petang ini saya pergi ke pawagam.",
+						"focus": "al",
+						"distractors": [
+							"a el",
+							"en el",
+							"el"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-2",
+						"text": "Vengo del trabajo.",
+						"translation": "Saya datang dari tempat kerja.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"de lo",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-3",
+						"text": "¿Vais a la playa este fin de semana?",
+						"translation": "Kamu semua pergi ke pantai hujung minggu ini? (kepada beberapa orang kawan)",
+						"focus": "Vais",
+						"distractors": [
+							"Váis",
+							"Vayáis",
+							"Vaes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-4",
+						"text": "Mis padres van a Madrid en tren.",
+						"translation": "Ibu bapa saya pergi ke Madrid naik kereta api.",
+						"focus": "a Madrid",
+						"distractors": [
+							"en Madrid",
+							"al Madrid",
+							"a la Madrid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-5",
+						"text": "Voy a la oficina a pie.",
+						"translation": "Saya pergi ke pejabat dengan berjalan kaki.",
+						"focus": "a pie",
+						"distractors": [
+							"en pie",
+							"con pie",
+							"por pie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-6",
+						"text": "Vamos al centro en metro.",
+						"translation": "Kami pergi ke pusat bandar naik metro.",
+						"focus": "en metro",
+						"distractors": [
+							"con metro",
+							"con el metro",
+							"a metro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-7",
+						"text": "Es tarde. ¿Vamos?",
+						"translation": "Sudah lewat. Jom kita pergi?",
+						"focus": "Vamos",
+						"distractors": [
+							"Imos",
+							"Vayamos",
+							"Vamosnos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir",
+					"al",
+					"del"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Prepositions and adverbs of place",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Kedudukan benda: en, al lado de, enfrente de, entre",
+				"summary": "Gunakan estar untuk menyatakan kedudukan benda yang sudah diketahui dan hay untuk apa yang ada. Kebanyakan ungkapan tempat berakhir dengan de, yang bercantum dengan el menjadi del: al lado del banco. En meliputi di, di dalam dan di atas: en la mesa, en la pared.",
+				"pattern": [
+					"estar / hay + en, entre, encima de, debajo de, delante de, detrás de, al lado de, enfrente de",
+					"cerca de, lejos de, a la derecha de, a la izquierda de; de + el = del: al lado del cine",
+					"aquí (di sini), ahí (di situ, dekat anda), allí (di sana)"
+				],
+				"body": [
+					"Untuk menyatakan kedudukan sesuatu, gunakan estar bagi benda yang sudah diketahui dan hay bagi apa yang ada: El metro está cerca de mi piso (Stesen metro itu dekat dengan pangsapuri saya). Hay un bar enfrente de mi casa (Ada sebuah bar bertentangan dengan rumah saya). Kebanyakan kata tempat ialah frasa yang berakhir dengan de: encima de (di atas), debajo de (di bawah), delante de (di hadapan), detrás de (di belakang), al lado de (di sebelah), enfrente de (bertentangan dengan), cerca de (dekat dengan), lejos de (jauh dari), a la derecha de (di sebelah kanan), a la izquierda de (di sebelah kiri). Entre (di antara) tidak memakai de: entre el banco y el bar. Tanpa kata nama selepasnya, de digugurkan: El metro está cerca. El baño está a la derecha. Vivo lejos.",
+					"Kata de dalam frasa ini bercantum dengan el menjadi del seperti biasa: al lado del banco, detrás del autobús, enfrente del ayuntamiento; tetapi al lado de la farmacia, cerca de los bares. Kata sendi nama en yang ringkas meliputi di, di dalam dan di atas: Las llaves están en la mesa (di atas meja), El cuadro está en la pared (di dinding), Estoy en casa, en el trabajo, en el centro. Sobre la mesa juga betul untuk di atas meja, tetapi en ialah kata harian, dan encima de menekankan bahagian atas. Delante de bermaksud betul-betul di hadapan; enfrente de bermaksud menghadap, selalunya di seberang jalan: Hay una panadería enfrente de mi piso. Di Amerika Latin anda juga mendengar adelante de dan atrás de; di Sepanyol sebutlah delante de dan detrás de.",
+					"Aquí, ahí dan allí berpadanan dengan este, ese dan aquel, dan hampir sama dengan sini, situ dan sana: aquí ialah di sini, dekat saya; ahí ialah di situ, dekat anda; allí ialah di sana, jauh daripada kita berdua: Mi coche está allí. Oleh sebab di sebelah bank tidak memerlukan kata penghubung dalam bahasa Melayu, de mudah tertinggal: al lado el banco. Contoh kontras pertama, La farmacia está al lado del banco, menunjukkan de dan juga percantumannya. Jangan pula mencari kata khas setiap kali bahasa Melayu berkata di atas; contoh kontras kedua, Las llaves están en la mesa, menunjukkan bahawa en ialah pilihan biasa di Sepanyol untuk di atas meja atau di dinding."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "La farmacia está al lado del banco.",
+						"translation": "Farmasi itu di sebelah bank.",
+						"focus": "al lado del",
+						"distractors": [
+							"al lado el",
+							"al lado de el",
+							"a lado del"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "Hay un bar enfrente de mi piso.",
+						"translation": "Ada sebuah bar bertentangan dengan pangsapuri saya.",
+						"focus": "enfrente de",
+						"distractors": [
+							"enfrente",
+							"frente de",
+							"en frente del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Las llaves están en la mesa.",
+						"translation": "Kunci itu ada di atas meja.",
+						"focus": "en la mesa",
+						"distractors": [
+							"a la mesa",
+							"de la mesa",
+							"entre la mesa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "El gato duerme debajo de la cama.",
+						"translation": "Kucing itu tidur di bawah katil.",
+						"focus": "debajo de",
+						"distractors": [
+							"debajo",
+							"bajo de",
+							"debajo a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "El metro está muy cerca de aquí.",
+						"translation": "Stesen metro sangat dekat dari sini.",
+						"focus": "cerca de",
+						"distractors": [
+							"cerca",
+							"cercano de",
+							"en cerca de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "El baño está entre la cocina y el salón.",
+						"translation": "Bilik air terletak di antara dapur dengan ruang tamu.",
+						"focus": "entre",
+						"distractors": [
+							"entre de",
+							"en entre",
+							"dentro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Mi coche está allí, detrás del autobús.",
+						"translation": "Kereta saya di sana, di belakang bas.",
+						"focus": "detrás del",
+						"distractors": [
+							"detrás el",
+							"detrás de el",
+							"delante el"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Ir a + infinitive: plans",
+			"lesson": {
+				"id": "a1-ir-a-infinitive",
+				"level": "a1",
+				"title": "Rancangan: ir a + infinitif (voy a estudiar)",
+				"summary": "Ir a + infinitif menyatakan rancangan dan perkara yang akan berlaku tidak lama lagi: esta tarde voy a estudiar (petang ini saya akan belajar). Hanya ir yang berubah, dan a sentiasa ada. Kala kini biasa juga menyatakan perkara yang sudah ditetapkan: mañana trabajo.",
+				"pattern": [
+					"voy, vas, va, vamos, vais, van + a + infinitif: voy a estudiar",
+					"mañana, esta tarde, esta noche, el fin de semana, la semana que viene, el próximo verano",
+					"perkara yang sudah ditetapkan, dengan kala kini: mañana trabajo hasta las tres"
+				],
+				"body": [
+					"Ir a + infinitif ialah cara harian untuk bercakap tentang masa depan di Sepanyol, lebih kurang seperti akan atau hendak dalam bahasa Melayu. Hanya ir yang berubah, a tidak pernah hilang, dan infinitif kekal: voy a estudiar, vas a comer, vamos a salir, vais a ver. Bentuk ini menyatakan rancangan dan niat (Esta tarde voy a estudiar), masa depan yang dekat, dan ramalan yang tanda-tandanya sudah kelihatan: Creo que va a llover. Soalan biasa pada hari Jumaat ialah ¿Qué vais a hacer el finde? (Kamu semua akan buat apa hujung minggu ini?). Untuk rancangan pergi ke sesuatu tempat, ir boleh muncul dua kali, Mañana vamos a ir a la playa, walaupun Mañana vamos a la playa sama wajarnya. Dalam ayat nafi, no diletakkan di hadapan ir: No voy a salir esta noche.",
+					"Ungkapan masa yang berguna: mañana (esok), esta tarde (petang ini), esta noche (malam ini), el fin de semana (pada hujung minggu), la semana que viene dan el mes que viene (minggu depan, bulan depan), el próximo verano atau el verano que viene (musim panas depan). Ingat bahawa kala kini biasa juga menyatakan masa depan apabila sesuatu sudah ditetapkan, seperti jadual waktu atau janji temu: Mañana trabajo hasta las tres. El tren sale a las ocho. ¿Qué haces esta noche? Bahasa Sepanyol mempunyai kala depan ringkas juga, tetapi itu diajar kemudian, dan dalam pertuturan ir a serta kala kini jauh lebih lazim.",
+					"Dalam bahasa Melayu kata kerja terus mengikuti akan (saya akan belajar), jadi a mudah tertinggal: voy estudiar. Contoh kontras pertama, Esta tarde voy a estudiar, mengekalkannya. Bahasa Melayu juga sering membiarkan ungkapan masa sahaja menunjukkan masa depan (esok saya kerja). Kala kini Sepanyol memang betul untuk perkara yang sudah ditetapkan, seperti dalam contoh kontras kedua, Mañana trabajo hasta las tres, tetapi untuk rancangan dan niat orang Sepanyol biasanya memilih ir a."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-a-infinitive-1",
+						"text": "Esta tarde voy a estudiar.",
+						"translation": "Petang ini saya akan belajar.",
+						"focus": "voy a estudiar",
+						"distractors": [
+							"voy estudiar",
+							"voy a estudio",
+							"voy de estudiar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-2",
+						"text": "¿Qué vais a hacer el finde?",
+						"translation": "Kamu semua akan buat apa hujung minggu ini? (kepada beberapa orang kawan)",
+						"focus": "a hacer",
+						"distractors": [
+							"hacer",
+							"de hacer",
+							"a hacemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-3",
+						"text": "Mañana vamos a ir a la playa.",
+						"translation": "Esok kami akan pergi ke pantai.",
+						"focus": "a ir",
+						"distractors": [
+							"ir",
+							"a vamos",
+							"a va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-4",
+						"text": "Creo que va a llover.",
+						"translation": "Saya rasa hari akan hujan.",
+						"focus": "va a llover",
+						"distractors": [
+							"va llover",
+							"va a llueve",
+							"van a llover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-5",
+						"text": "La semana que viene mis padres van a visitar Toledo.",
+						"translation": "Minggu depan ibu bapa saya akan melawat Toledo.",
+						"focus": "van a visitar",
+						"distractors": [
+							"van visitar",
+							"va a visitar",
+							"van a visitan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-6",
+						"text": "El próximo verano voy a trabajar en un hotel.",
+						"translation": "Musim panas depan saya akan bekerja di sebuah hotel.",
+						"focus": "El próximo verano",
+						"distractors": [
+							"Próximo verano",
+							"Al próximo verano",
+							"Para próximo verano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-7",
+						"text": "Mañana trabajo hasta las tres.",
+						"translation": "Esok saya kerja sampai pukul tiga.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajar",
+							"trabajado",
+							"voy trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Obligation: tener que and hay que",
+			"lesson": {
+				"id": "a1-tener-que-hay-que",
+				"level": "a1",
+				"title": "Kewajipan: tener que dan hay que",
+				"summary": "Tener que + infinitif menyatakan perkara yang perlu dilakukan oleh seseorang: tengo que trabajar el sábado. Hay que + infinitif ialah peraturan umum tanpa orang tertentu: hay que reservar. No tener que bermaksud tidak perlu; untuk tidak boleh, sebut no se puede.",
+				"pattern": [
+					"tener que + infinitif: tengo que trabajar, ¿tenéis que madrugar?",
+					"hay que + infinitif (satu bentuk, tanpa subjek): hay que reservar mesa",
+					"necesitar + infinitif; no tener que (tidak perlu) ≠ no se puede (tidak boleh)"
+				],
+				"body": [
+					"Tener que + infinitif ialah kewajipan peribadi: seseorang mesti atau perlu melakukan sesuatu. Tener berubah seperti biasa (tengo, tienes, tiene, tenemos, tenéis, tienen), dan que sentiasa ada: Tengo que trabajar el sábado. ¿Tenéis que madrugar mañana? (Kamu semua perlu bangun awal esok?) Los niños tienen que hacer los deberes (Kanak-kanak itu perlu membuat kerja rumah). Necesitar + infinitif hampir sama maksudnya, iaitu perlu atau memerlukan: Necesito dormir más.",
+					"Hay que + infinitif ialah kewajipan umum tanpa orang tertentu: apa yang perlu dilakukan secara am. Ini hay yang sama seperti dalam hay un bar, bentuknya tidak pernah berubah, dan tidak ada subjek: Para este restaurante hay que reservar. Hay que llevar el DNI (Kad pengenalan perlu dibawa). Gunakannya untuk peraturan, nasihat kepada semua orang dan arahan; gunakan tener que apabila anda menyatakan siapa yang perlu melakukannya.",
+					"Dalam ayat nafi, no tener que bermaksud tidak perlu: Mañana es fiesta, así que no tienes que ir a clase (awak tidak perlu pergi ke kelas). Ungkapan ini tidak melarang apa-apa. Untuk menyatakan bahawa sesuatu tidak dibenarkan, gunakan no se puede: Aquí no se puede fumar. Bezanya sama seperti tidak perlu dengan tidak boleh. Dalam bahasa Melayu perlu dan mesti terus diikuti kata kerja, jadi que mudah tertinggal: tengo trabajar. Contoh kontras Tengo que trabajar el sábado mengekalkannya. Contoh kontras kedua menunjukkan no tener que dengan maksud tidak perlu; jangan terjemahkannya sebagai tidak boleh. Deber, untuk nasihat, diajar pada tahap A2."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-que-hay-que-1",
+						"text": "Tengo que trabajar el sábado.",
+						"translation": "Saya perlu bekerja pada hari Sabtu.",
+						"focus": "Tengo que",
+						"distractors": [
+							"Tengo",
+							"Tengo de",
+							"Tengo a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-2",
+						"text": "Para este restaurante hay que reservar.",
+						"translation": "Untuk restoran ini, tempahan perlu dibuat. (peraturan umum)",
+						"focus": "hay que",
+						"distractors": [
+							"hay",
+							"hay de",
+							"hayan que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-3",
+						"text": "¿Tenéis que madrugar mañana?",
+						"translation": "Kamu semua perlu bangun awal esok? (kepada beberapa orang kawan)",
+						"focus": "Tenéis",
+						"distractors": [
+							"Tienéis",
+							"Tenís",
+							"Teneís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-4",
+						"text": "Mañana es fiesta, así que no tienes que ir a clase.",
+						"translation": "Esok cuti umum, jadi awak tidak perlu pergi ke kelas.",
+						"focus": "no tienes que ir",
+						"distractors": [
+							"no tienes ir",
+							"no tienes que vas",
+							"tienes no que ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-5",
+						"text": "Aquí no se puede fumar.",
+						"translation": "Di sini tidak boleh merokok.",
+						"focus": "se puede",
+						"distractors": [
+							"se pueden",
+							"puede se",
+							"se puedo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-6",
+						"text": "Necesito dormir más.",
+						"translation": "Saya perlu tidur lebih lama.",
+						"focus": "Necesito dormir",
+						"distractors": [
+							"Necesito que dormir",
+							"Necesito a dormir",
+							"Necesito dormo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-7",
+						"text": "Los niños tienen que hacer los deberes.",
+						"translation": "Kanak-kanak itu perlu membuat kerja rumah.",
+						"focus": "tienen que",
+						"distractors": [
+							"tienen",
+							"tiene que",
+							"tenen que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Reflexive verbs and daily routine",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Kata kerja refleksif dan rutin harian: me levanto, os acostáis",
+				"summary": "Kata kerja refleksif membawa kata ganti nama yang sepadan dengan subjek: me levanto, te duchas, se viste, nos acostamos, os acostáis, se llaman. Kata ganti nama itu mendahului kata kerja yang dikonjugasikan atau bercantum pada infinitif: voy a ducharme.",
+				"pattern": [
+					"me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan",
+					"di hadapan kata kerja yang dikonjugasikan (me ducho) atau bercantum pada infinitif (voy a ducharme)",
+					"anggota badan memakai artikel: me lavo los dientes, bukan mis dientes"
+				],
+				"body": [
+					"Kata kerja refleksif mempunyai -se pada hujung infinitif dan kata ganti nama yang merujuk kembali kepada subjek: levantarse (bangun), ducharse (mandi pancuran), vestirse (berpakaian), acostarse (masuk tidur), llamarse (bernama) dan irse (beredar). Kata ganti nama berubah mengikut orang: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. Kata kerja itu mengekalkan perubahannya sendiri, maka vestirse menjadi me visto dan acostarse menjadi me acuesto, tetapi nos acostamos dan os acostáis. Llamarse dipakai untuk memberitahu nama: Me llamo Lucía. ¿Cómo te llamas? Irse bermaksud beredar atau pergi dari situ: Es tarde, nos vamos. Dengan vosotros kata ganti nama sentiasa os: ¿A qué hora os acostáis? Di Amerika Latin, tempat ustedes menggantikan vosotros, bentuknya ialah se acuestan.",
+					"Kata ganti nama ialah perkataan yang terpisah di hadapan kata kerja yang dikonjugasikan, dan no diletakkan di hadapannya: Me levanto a las siete. No me levanto pronto. Dengan infinitif, kata ganti nama bercantum pada hujungnya: Voy a ducharme. Tengo que levantarme pronto. Anda juga boleh meletakkannya di hadapan seluruh kumpulan itu, Me voy a duchar, dengan maksud yang sama.",
+					"Banyak kata kerja wujud dengan dan tanpa kata ganti nama. Lavo el coche (Saya membasuh kereta) mempunyai objek; me lavo (saya membasuh diri) bermaksud perbuatan itu kembali kepada saya. Begitu juga, levanto la mano (saya mengangkat tangan) tetapi me levanto (saya bangun). Dengan anggota badan dan pakaian, bahasa Sepanyol memakai artikel, kerana kata ganti nama sudah menunjukkan pemiliknya: Me lavo los dientes (Saya menggosok gigi), me pongo la chaqueta. Dalam bahasa Melayu bangun dan mandi tidak memerlukan kata ganti nama tambahan, jadi pelajar mudah berkata levanto a las siete; contoh kontras pertama, Me levanto a las siete, mengekalkan me. Jangan pula letakkannya selepas kata kerja, levanto me, atau berkata mis dientes. Contoh kontras kedua, Me lavo los dientes después de comer, menunjukkan artikel sebagai ganti mis."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Me levanto a las siete.",
+						"translation": "Saya bangun pukul tujuh.",
+						"focus": "Me levanto",
+						"distractors": [
+							"Levanto",
+							"Levanto me",
+							"Yo levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "¿A qué hora os acostáis?",
+						"translation": "Pukul berapa kamu semua masuk tidur? (kepada beberapa orang kawan)",
+						"focus": "os acostáis",
+						"distractors": [
+							"se acostáis",
+							"os acuestáis",
+							"nos acostáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi hermano se ducha por la noche.",
+						"translation": "Abang saya mandi pada waktu malam.",
+						"focus": "se ducha",
+						"distractors": [
+							"ducha",
+							"ducha se",
+							"se ducho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "Voy a ducharme.",
+						"translation": "Saya hendak mandi.",
+						"focus": "ducharme",
+						"distractors": [
+							"duchar",
+							"me duchar",
+							"ducharse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Me lavo los dientes después de comer.",
+						"translation": "Saya menggosok gigi selepas makan tengah hari.",
+						"focus": "los",
+						"distractors": [
+							"mis",
+							"mi",
+							"míos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "¿Cómo te llamas?",
+						"translation": "Siapa nama awak?",
+						"focus": "te llamas",
+						"distractors": [
+							"llamas",
+							"se llamas",
+							"tú llamas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Es tarde, nos vamos.",
+						"translation": "Sudah lewat, kami beredar dulu.",
+						"focus": "nos vamos",
+						"distractors": [
+							"vamos nos",
+							"se vamos",
+							"os vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "How often: frequency expressions",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Kekerapan: siempre, a veces, todos los días",
+				"summary": "Kata kekerapan menyatakan berapa kerap sesuatu berlaku: siempre, normalmente, a menudo, a veces, de vez en cuando, casi nunca. Biasanya di awal ayat atau selepas kata kerja, tidak pernah di antara kata ganti nama seperti me dengan kata kerjanya: siempre me levanto pronto.",
+				"pattern": [
+					"siempre, normalmente, a menudo, muchas veces, a veces, de vez en cuando, casi nunca",
+					"todos los días, los fines de semana, una vez a la semana, dos veces al mes",
+					"di awal atau selepas kata kerja: siempre me levanto pronto, me levanto siempre pronto"
+				],
+				"body": [
+					"Daripada yang paling kerap kepada yang paling jarang: siempre (selalu, sentiasa), normalmente (biasanya, sangat lazim di Sepanyol), a menudo dan muchas veces (kerap kali), a veces (kadang-kadang), de vez en cuando (sekali-sekala), casi nunca (hampir tidak pernah). Ungkapan yang lebih panjang menyatakan kekerapan dengan tepat: todos los días (setiap hari), todas las semanas (setiap minggu), los fines de semana (pada hujung minggu), los lunes (setiap hari Isnin), una vez a la semana (sekali seminggu), dos veces al mes (dua kali sebulan), tres veces al año (tiga kali setahun). Perhatikan a la dan al di tempat bahasa Melayu memakai se-: dos veces a la semana ialah dua kali seminggu. Todos bersesuaian dengan kata namanya: todos los días, todas las semanas.",
+					"Adverba pendek seperti siempre, normalmente dan a menudo diletakkan di hadapan kata kerja atau betul-betul selepasnya: Siempre desayuno en casa, atau Desayuno siempre en casa. Ungkapan yang lebih panjang biasanya berada di awal atau di akhir ayat: Los fines de semana me acuesto tarde. Voy al gimnasio dos veces a la semana. Walau di mana pun kedudukannya, kata ganti nama seperti me, te atau se tetap melekat pada kata kerjanya, jadi adverba itu diletakkan sebelum kata ganti nama atau selepas kata kerja: Siempre me levanto a las siete, bukan me siempre levanto.",
+					"Kita berkata saya selalu bangun, dengan selalu betul-betul di hadapan kata kerja, jadi pelajar mudah tersilap berkata me siempre levanto; contoh kontras pertama, Siempre me levanto a las siete, menunjukkan susunan Sepanyol. Setiap hari tidak ada bentuk jamak dalam bahasa Melayu, sebab itu ada yang berkata todo los días; contoh kontras kedua, Todos los días desayuno en casa, menunjukkan kesesuaian yang betul. Di sini casi nunca dipakai di hadapan kata kerja; nunca sebagai kata nafi, dengan peraturannya sendiri, ialah pelajaran seterusnya."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Siempre me levanto a las siete.",
+						"translation": "Saya selalu bangun pukul tujuh.",
+						"focus": "Siempre me levanto",
+						"distractors": [
+							"Me siempre levanto",
+							"Siempre levanto me",
+							"Siempre levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Voy al gimnasio dos veces a la semana.",
+						"translation": "Saya pergi ke gim dua kali seminggu.",
+						"focus": "a la semana",
+						"distractors": [
+							"a semana",
+							"al semana",
+							"de la semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Todos los días desayuno en casa.",
+						"translation": "Setiap hari saya bersarapan di rumah.",
+						"focus": "Todos los días",
+						"distractors": [
+							"Todo los días",
+							"Todos días",
+							"Todo el días"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "De vez en cuando comemos en un restaurante.",
+						"translation": "Sekali-sekala kami makan di restoran.",
+						"focus": "De vez en cuando",
+						"distractors": [
+							"De vez a cuando",
+							"De una vez en cuando",
+							"De vez en cuanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Los fines de semana me acuesto tarde.",
+						"translation": "Pada hujung minggu saya masuk tidur lewat.",
+						"focus": "me acuesto",
+						"distractors": [
+							"me acosto",
+							"acuesto me",
+							"me acuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A veces voy al trabajo en bici.",
+						"translation": "Kadang-kadang saya pergi kerja naik basikal.",
+						"focus": "A veces",
+						"distractors": [
+							"En veces",
+							"Algunas vez",
+							"A vez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Casi nunca veo la tele.",
+						"translation": "Saya hampir tidak pernah menonton TV.",
+						"focus": "Casi nunca",
+						"distractors": [
+							"Casi no nunca",
+							"Casi ningún",
+							"Casi nunca no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Mis padres van a menudo al teatro.",
+						"translation": "Ibu bapa saya kerap pergi ke teater.",
+						"focus": "a menudo",
+						"distractors": [
+							"a menudos",
+							"de menudo",
+							"en menudo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Negation: nunca, nada, nadie, tampoco",
+			"lesson": {
+				"id": "a1-negative-words",
+				"level": "a1",
+				"title": "Penafian: nada, nadie, nunca, tampoco",
+				"summary": "Bahasa Sepanyol memakai penafian berganda: selepas kata kerja, nada, nadie dan nunca memerlukan no di hadapan kata kerja (no veo nada, no viene nadie). Sebelum kata kerja, kata itu berdiri sendiri: nunca voy, nadie sabe. Tampoco ialah bentuk nafi bagi también.",
+				"pattern": [
+					"no + kata kerja + nada / nadie / nunca: no veo nada, no viene nadie, no voy nunca",
+					"nada / nadie / nunca / tampoco + kata kerja, tanpa no: nadie sabe, nunca voy, tampoco tengo coche",
+					"ni... ni: no bebo ni café ni té; yo también (saya pun), yo tampoco (saya pun tidak)"
+				],
+				"body": [
+					"Kata nafi ialah nada (tiada apa-apa), nadie (tiada sesiapa), nunca (tidak pernah), tampoco (juga tidak) dan ni... ni (tidak... mahupun). Apabila salah satu kata ini datang selepas kata kerja, kata kerja itu tetap memerlukan no di hadapannya: No veo nada (Saya tidak nampak apa-apa). No viene nadie (Tiada sesiapa datang). No voy nunca a la playa. No bebo ni café ni té. Dalam bahasa Sepanyol dua penafian ini tidak saling membatalkan; kedua-duanya bekerjasama, dan ayat itu tetap nafi. Sebagai jawapan pendek, kata itu boleh berdiri sendiri: ¿Quieres algo? No, nada, gracias.",
+					"Apabila kata nafi datang sebelum kata kerja, kata itu sendiri sudah menjalankan tugas no: Nadie sabe la respuesta. Nunca voy al gimnasio. Tampoco tengo coche. Ni Ana ni Luis vienen. Di sini tambahan no adalah salah: nadie no sabe dan nunca no voy ialah kesilapan. Jadi ada dua pola yang betul dengan maksud yang sama: No voy nunca al gimnasio dan Nunca voy al gimnasio.",
+					"Untuk menyambut kata-kata orang lain, también bersetuju dengan ayat positif dan tampoco dengan ayat nafi: Tengo hambre. Yo también. No tengo coche. Yo tampoco. Untuk menyatakan sebaliknya, sebut yo sí atau yo no. Dalam bahasa Melayu apa-apa dan sesiapa bukan kata nafi (tidak nampak apa-apa), jadi pelajar mudah berkata no veo algo; ada pula yang memakai nada tanpa no: veo nada. Contoh kontras No veo nada menunjukkan bahawa bahasa Sepanyol memerlukan kedua-duanya; begitu juga viene nadie salah tanpa no. Contoh kontras kedua, Yo tampoco, menunjukkan sambutan kepada ayat nafi; yo también hanya mengikuti ayat positif, dan untuk menyatakan bahawa anda memang ada kereta, jawab yo sí. Algún dan ningún di hadapan kata nama diajar pada tahap A2."
+				],
+				"examples": [
+					{
+						"id": "a1-negative-words-1",
+						"text": "No veo nada.",
+						"translation": "Saya tidak nampak apa-apa.",
+						"focus": "No veo nada",
+						"distractors": [
+							"Veo nada",
+							"Nada no veo",
+							"No veo nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-2",
+						"text": "Nadie sabe la respuesta.",
+						"translation": "Tiada sesiapa tahu jawapannya.",
+						"focus": "Nadie sabe",
+						"distractors": [
+							"Nadie no sabe",
+							"No nadie sabe",
+							"Ningún sabe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-3",
+						"text": "Los domingos no viene nadie a la tienda.",
+						"translation": "Pada hari Ahad tiada sesiapa datang ke kedai.",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningunos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-4",
+						"text": "Nunca voy al gimnasio.",
+						"translation": "Saya tidak pernah pergi ke gim.",
+						"focus": "Nunca voy",
+						"distractors": [
+							"Nunca no voy",
+							"No nunca voy",
+							"Voy nunca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-5",
+						"text": "—No tengo coche. —Yo tampoco.",
+						"translation": "“Saya tidak ada kereta.” “Saya pun tidak ada.”",
+						"focus": "tampoco",
+						"distractors": [
+							"también",
+							"también no",
+							"no también"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-6",
+						"text": "No bebo ni café ni té.",
+						"translation": "Saya tidak minum kopi mahupun teh.",
+						"focus": "ni café ni té",
+						"distractors": [
+							"o café o té",
+							"ni café o té",
+							"no café no té"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-7",
+						"text": "—¿Quieres algo? —No, nada, gracias.",
+						"translation": "“Awak mahu apa-apa?” “Tidak, tak mahu apa-apa, terima kasih.”",
+						"focus": "nada",
+						"distractors": [
+							"nadie",
+							"algo",
+							"ningún"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nada",
+					"nadie",
+					"nunca",
+					"tampoco",
+					"ni"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Gustar and encantar",
+			"lesson": {
+				"id": "a1-gustar",
+				"level": "a1",
+				"title": "Gustar dan encantar: me gusta, me gustan",
+				"summary": "Dengan gustar, benda yang disukai ialah subjek, dan orang yang menyukainya ialah me, te, le, nos, os atau les: me gusta el café, me gustan las tapas. Gunakan gusta dengan satu benda atau infinitif dan gustan dengan bentuk jamak. Encantar berfungsi dengan cara yang sama.",
+				"pattern": [
+					"me, te, le, nos, os, les + gusta + kata nama tunggal atau infinitif: me gusta el café, nos gusta bailar",
+					"me, te, le, nos, os, les + gustan + kata nama jamak: me gustan las tapas",
+					"a mí me gusta, a ti te gusta, a ella le gusta, a Pedro le gusta; a mí también, a mí tampoco"
+				],
+				"body": [
+					"Gustar tidak berfungsi seperti suka, tetapi lebih seperti menyenangkan hati: me gusta el café secara harfiah bermaksud kopi menyenangkan saya. Jadi kata kerja bersesuaian dengan benda yang disukai, bukan dengan anda: gusta untuk satu benda atau infinitif, gustan untuk beberapa benda. Me gusta el fútbol. Me gusta leer y bailar (dua infinitif, tetap gusta). Me gustan las tapas. Orang yang menyukainya ditunjukkan oleh me, te, le, nos, os, les: ¿Os gusta Madrid? A mis padres les gusta el cine. Le dipakai untuk dia (lelaki atau perempuan) dan usted; les untuk mereka dan ustedes. Apabila anda bercakap tentang sesuatu secara umum, kata nama memerlukan artikel: Me gustan los perros, bukan me gustan perros.",
+					"Untuk penekanan atau untuk menjelaskan siapa le atau les itu, tambahkan a + kata ganti nama atau a + nama: a mí me gusta, a ti te gusta, a él, a ella atau a usted le gusta, a nosotros nos gusta, a vosotros os gusta, a ellos les gusta; A mi hermana le gusta bailar. Kata ganti nama pendek tetap ada: a mí me gusta, bukan a mí gusta. Encantar (sangat suka, untuk benda dan kegiatan) dibina dengan cara yang sama: Me encanta el jamón. A mis padres les encantan los perros. Maksudnya sudah kuat, jadi kata ini tidak pernah memakai muy: me encanta muy salah.",
+					"Untuk menyambut kata-kata orang lain, kekalkan bentuk a mí: Me gusta el café. A mí también. No me gustan las aceitunas. A mí tampoco. Untuk menyatakan sebaliknya: A mí sí. A mí no. Dalam saya suka kopi, saya ialah subjek, jadi penutur bahasa Melayu sering berkata yo gusto el café, atau me gusta los churros kerana terlupa bentuk jamak; contoh kontras Me gustan las tapas memerlukan gustan kerana tapas ialah kata nama jamak. Ada juga yang menggugurkan kata ganti nama pendek selepas a mí; contoh kontras kedua, A mí me encanta el jamón, mengekalkan kedua-duanya. Kata kerja yang serupa seperti doler, apetecer dan parecer diajar pada tahap A2."
+				],
+				"examples": [
+					{
+						"id": "a1-gustar-1",
+						"text": "Me gustan las tapas.",
+						"translation": "Saya suka tapas.",
+						"focus": "gustan",
+						"distractors": [
+							"gusta",
+							"gusto",
+							"gustas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-2",
+						"text": "¿Os gusta Madrid?",
+						"translation": "Kamu semua suka Madrid? (kepada beberapa orang kawan)",
+						"focus": "Os gusta",
+						"distractors": [
+							"Vosotros gustáis",
+							"Os gustan",
+							"Os gustáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-3",
+						"text": "A mi hermana le gusta bailar.",
+						"translation": "Kakak saya suka menari.",
+						"focus": "le gusta",
+						"distractors": [
+							"gusta",
+							"le gustan",
+							"se gusta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-4",
+						"text": "A mí me encanta el jamón.",
+						"translation": "Saya memang sangat suka jamón (ham Sepanyol).",
+						"focus": "A mí me encanta",
+						"distractors": [
+							"A mí encanta",
+							"Yo encanto",
+							"A me encanta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-5",
+						"text": "—No me gustan las aceitunas. —A mí tampoco.",
+						"translation": "“Saya tidak suka buah zaitun.” “Saya pun tidak.”",
+						"focus": "A mí tampoco",
+						"distractors": [
+							"A mí también no",
+							"Me tampoco",
+							"A mí no tampoco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-6",
+						"text": "A mis padres les encantan los perros.",
+						"translation": "Ibu bapa saya sangat suka anjing.",
+						"focus": "les encantan",
+						"distractors": [
+							"les encanta",
+							"encantan",
+							"les encantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-7",
+						"text": "Nos gusta mucho cocinar.",
+						"translation": "Kami sangat suka memasak.",
+						"focus": "gusta",
+						"distractors": [
+							"gustan",
+							"gustamos",
+							"gusto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gustar",
+					"encantar"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Linking ideas: y, o, pero, porque",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Menghubungkan idea: y, o, pero, porque",
+				"summary": "Y (dan) menjadi e di hadapan bunyi i, dan o (atau) menjadi u di hadapan bunyi o: padre e hijo, siete u ocho. Pero bermaksud tetapi dan porque bermaksud kerana; kata tanya ¿por qué? (mengapa?) ialah dua perkataan dengan tanda aksen.",
+				"pattern": [
+					"y (dan), tetapi e di hadapan i-, hi-: padre e hijo; o (atau), tetapi u di hadapan o-, ho-: siete u ocho",
+					"pero (tetapi), también (juga), entonces (jadi, kalau begitu), bueno (baiklah)",
+					"¿Por qué...? (mengapa) Porque... (kerana): ¿Por qué estudias español? Porque vivo en Madrid."
+				],
+				"body": [
+					"Y (dan) dan o (atau) berubah di hadapan bunyi tertentu supaya dua vokal yang sama tidak bertembung. Y menjadi e di hadapan perkataan yang bermula dengan bunyi i, yang dieja i- atau hi-: Juan e Isabel, padre e hijo, geografía e historia. Y kekal di hadapan hie- dan hia-, yang bermula dengan bunyi lain: agua y hielo. O menjadi u di hadapan perkataan yang bermula dengan bunyi o, yang dieja o- atau ho-: siete u ocho, mujeres u hombres. Hanya kata hubung yang pendek itu berubah, dan hanya kerana bunyi perkataan yang berikutnya.",
+					"Pero (tetapi) menghubungkan dua idea yang bertentangan: El piso es pequeño, pero es muy bonito. También bermaksud juga: Hablo inglés y también un poco de francés. Untuk bertanya sebab, gunakan ¿por qué?, dua perkataan dengan tanda aksen pada qué; untuk menjawab, gunakan porque, satu perkataan tanpa tanda aksen: ¿Por qué estudias español? Porque vivo en Madrid. Dalam pertuturan, orang Sepanyol sering memulakan ayat dengan bueno (baiklah) dan memakai entonces untuk jadi atau kalau begitu: Bueno, entonces nos vemos a las ocho.",
+					"Bahasa Melayu mempunyai dua kata yang jelas berbeza, mengapa dan kerana, tetapi por qué dan porque hampir sama bunyinya, jadi ejaannya sering tertukar; contoh kontras ¿Por qué estudias español? Porque vivo en Madrid menunjukkan kedua-duanya. Kata dan serta atau tidak berubah mengikut bunyi, maka perubahan y dan o perlu dilatih; contoh kontras yang satu lagi, Juan e Isabel son hermanos, menunjukkan y menjadi e. Pero sepadan dengan tetapi. Selepas penafian, apabila bahasa Melayu berkata bukan merah, sebaliknya biru, bahasa Sepanyol memakai sino (no es rojo, sino azul), bukan pero. Sino diajar dalam pelajaran lain; buat masa ini, gunakan pero hanya untuk tetapi, bukan untuk sebaliknya. Aunque dan sin embargo juga diajar kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Juan e Isabel son hermanos.",
+						"reading": "/xwan e iˈsaβel son eɾˈmanos/",
+						"translation": "Juan dan Isabel adik-beradik.",
+						"focus": "e Isabel",
+						"distractors": [
+							"y Isabel",
+							"i Isabel",
+							"u Isabel"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "¿Quieres siete u ocho?",
+						"reading": "/ˈkjeɾes ˈsjete u ˈot͡ʃo/",
+						"translation": "Awak mahu tujuh atau lapan?",
+						"focus": "u ocho",
+						"distractors": [
+							"o ocho",
+							"e ocho",
+							"ou ocho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "El piso es pequeño, pero es muy bonito.",
+						"translation": "Pangsapuri itu kecil, tetapi sangat cantik.",
+						"focus": "pero",
+						"distractors": [
+							"sino",
+							"si no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "—¿Por qué estudias español? —Porque vivo en Madrid.",
+						"translation": "“Mengapa awak belajar bahasa Sepanyol?” “Kerana saya tinggal di Madrid.”",
+						"focus": "Porque",
+						"distractors": [
+							"Por qué",
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "¿Por qué no vienes a la fiesta?",
+						"translation": "Mengapa awak tidak datang ke majlis itu?",
+						"focus": "Por qué",
+						"distractors": [
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "Hablo inglés y también un poco de francés.",
+						"translation": "Saya bercakap bahasa Inggeris dan juga sedikit bahasa Perancis.",
+						"focus": "también",
+						"distractors": [
+							"tampoco",
+							"tan bien",
+							"también no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"e",
+					"o",
+					"u",
+					"pero",
+					"porque",
+					"también",
+					"entonces"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Estar + gerund: happening now",
+			"lesson": {
+				"id": "a1-estar-gerund",
+				"level": "a1",
+				"title": "Estar + gerund: estoy leyendo",
+				"summary": "Estar + gerund menggambarkan apa yang sedang berlaku sekarang atau sekitar masa ini: estoy leyendo, estamos viviendo en Madrid este año. Gerund berakhir dengan -ando bagi kata kerja -ar dan -iendo bagi kata kerja -er dan -ir, dan bentuknya tidak pernah berubah.",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están + -ando / -iendo: estoy hablando, estás comiendo",
+					"leyendo, oyendo; durmiendo, pidiendo, diciendo",
+					"kata ganti nama: me estoy duchando = estoy duchándome"
+				],
+				"body": [
+					"Gerund ialah bentuk kata kerja yang menyatakan perbuatan sedang berjalan. Kata kerja -ar memakai -ando (hablar, hablando; trabajar, trabajando) dan kata kerja -er dan -ir memakai -iendo (comer, comiendo; vivir, viviendo). Hanya estar berubah mengikut orang: estoy, estás, está, estamos, estáis, están; gerund sentiasa sama. Apabila akar berakhir dengan vokal, i dalam -iendo menjadi y: leer, leyendo; oír, oyendo; traer, trayendo. Kata kerja -ir yang berubah akar juga mengalami perubahan kecil dalam gerund: dormir, durmiendo; pedir, pidiendo; decir, diciendo; repetir, repitiendo.",
+					"Estar + gerund menggambarkan sesuatu yang sedang berlangsung sekarang, seperti sedang dalam bahasa Melayu: ¿Qué estáis haciendo? Estoy cocinando. Bentuk ini juga meliputi keadaan sementara sekitar masa ini: Este año estamos viviendo en Madrid. Estoy aprendiendo español. Kata ganti nama diletakkan di hadapan estar atau bercantum pada hujung gerund, yang kemudiannya memerlukan tanda aksen untuk mengekalkan tekanannya: Me estoy duchando atau Estoy duchándome.",
+					"Jangan gunakan bentuk ini secara berlebihan. Untuk masa depan bahasa Sepanyol memakai kala kini atau ir a, bukan estar + gerund: mañana trabajo, voy a cenar con Ana. Kata kerja keadaan seperti tener, querer, saber atau conocer kekal dalam kala kini biasa: Tengo dos hermanos, bukan estoy teniendo, seperti yang ditunjukkan oleh salah satu contoh kontras. Penutur bahasa Melayu pula perlu ingat bahawa sedang tidak berubah, tetapi estar mesti dikonjugasikan, dan kata kerja selepasnya mesti dalam bentuk gerund, bukan infinitif. Kala kini biasa sering betul juga (¿Qué haces? Awak buat apa?), tetapi estar + gerund menekankan bahawa perbuatan itu sedang berjalan. Contoh kontras yang satu lagi, Los niños están durmiendo, menunjukkan gerund bagi kata kerja yang berubah akar: durmiendo, bukan dormiendo."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-gerund-1",
+						"text": "Ahora estoy leyendo un libro muy bueno.",
+						"reading": "/aˈoɾa esˈtoj leˈʝendo un ˈliβɾo muj ˈβweno/",
+						"translation": "Sekarang saya sedang membaca sebuah buku yang sangat bagus.",
+						"focus": "leyendo",
+						"distractors": [
+							"leiendo",
+							"leendo",
+							"leído"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-2",
+						"text": "¿Qué estáis haciendo?",
+						"translation": "Kamu semua sedang buat apa? (kepada beberapa orang kawan)",
+						"focus": "estáis haciendo",
+						"distractors": [
+							"estáis haciando",
+							"sois haciendo",
+							"estáis hacer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-3",
+						"text": "Los niños están durmiendo.",
+						"translation": "Kanak-kanak itu sedang tidur.",
+						"focus": "durmiendo",
+						"distractors": [
+							"dormiendo",
+							"duermiendo",
+							"dormindo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-4",
+						"text": "Este año estamos viviendo en Madrid.",
+						"translation": "Tahun ini kami tinggal di Madrid. (buat sementara)",
+						"focus": "estamos viviendo",
+						"distractors": [
+							"somos viviendo",
+							"estamos vivando",
+							"estamos vivir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-5",
+						"text": "Ahora no puedo, estoy duchándome.",
+						"translation": "Sekarang tak boleh, saya sedang mandi.",
+						"focus": "duchándome",
+						"distractors": [
+							"duchandome",
+							"duchándose",
+							"me duchando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-6",
+						"text": "Tengo dos hermanos.",
+						"translation": "Saya ada dua orang adik-beradik.",
+						"focus": "Tengo",
+						"distractors": [
+							"Estoy teniendo",
+							"Estoy tengo",
+							"Teniendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-7",
+						"text": "¿Qué está diciendo el profesor?",
+						"translation": "Guru itu sedang cakap apa?",
+						"focus": "diciendo",
+						"distractors": [
+							"deciendo",
+							"diziendo",
+							"dicendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Pretérito perfecto: what you've done today",
+			"lesson": {
+				"id": "a1-preterito-perfecto",
+				"level": "a1",
+				"title": "Pretérito perfecto: hoy me he levantado a las siete",
+				"summary": "Di Sepanyol haber + partisipel dipakai untuk perkara lampau dalam tempoh yang masih merangkumi sekarang: hoy, esta mañana, esta semana, este año, ya, todavía no. Hoy me he levantado a las siete. Partisipel berakhir dengan -ado atau -ido; hecho, visto dan dicho tidak teratur.",
+				"pattern": [
+					"he, has, ha, hemos, habéis, han + partisipel: he hablado, has comido, hemos vivido",
+					"hoy, esta mañana, esta semana, este año, ya, todavía no",
+					"tidak teratur: hecho (hacer), visto (ver), dicho (decir); tiada apa-apa di antara haber dengan partisipel"
+				],
+				"body": [
+					"Pretérito perfecto ialah kala kini haber ditambah partisipel: he, has, ha, hemos, habéis, han. Kata kerja -ar membentuk partisipel dengan -ado (hablar, hablado; trabajar, trabajado), kata kerja -er dan -ir dengan -ido (comer, comido; vivir, vivido; ir, ido). Di sini partisipel tidak pernah berubah: Ana ha llegado, las chicas han llegado. Tiga kata kerja lazim mempunyai partisipel tidak teratur yang anda perlukan sekarang: hacer, hecho; ver, visto; decir, dicho. Partisipel tidak teratur yang lain diajar pada tahap A2.",
+					"Di Sepanyol, terutamanya di Madrid dan kawasan tengah, inilah kala untuk perkara lampau dalam tempoh yang merangkumi hari ini atau sekarang: hoy, esta mañana (walaupun waktu pagi sudah berlalu), esta tarde, esta semana, este mes, este año. Hoy me he levantado a las siete. Esta semana hemos trabajado mucho. Bentuk ini juga dipakai dengan ya (sudah) dan todavía no (belum): ¿Habéis comido ya? Todavía no he hecho los deberes. Di kebanyakan Amerika Latin, dan di sebahagian Sepanyol seperti Kepulauan Canary dan barat laut, orang memakai kala lampau ringkas di sini (hoy me levanté); anda akan belajar kala itu, indefinido, pada tahap A2, untuk masa yang sudah tamat seperti ayer.",
+					"Haber dan partisipel membentuk satu blok yang tidak boleh dipisahkan. Kata ganti nama dan no diletakkan di hadapan haber: me he levantado, no se ha levantado. Jangan berkata he me levantado atau ha no comido. Bahasa Melayu tidak mempunyai kala; sudah atau telah tidak berubah dan sering digugurkan, jadi jangan lupa haber yang dikonjugasikan. Me levanté hoy ialah cara Amerika Latin, bukan kebiasaan di Madrid; contoh kontras pertama, Hoy me he levantado a las siete, ialah pilihan Sepanyol. Jangan pula samakan bentuk ini dengan sudah bagi semua peristiwa lampau: dengan ayer (semalam), Sepanyol memerlukan indefinido. Contoh kontras kedua, Mi hijo no se ha levantado todavía, menunjukkan no dan se di hadapan ha."
+				],
+				"examples": [
+					{
+						"id": "a1-preterito-perfecto-1",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Hari ini saya bangun pukul tujuh. (sudah berlaku)",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"me he levantar",
+							"me levantado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-2",
+						"text": "¿Habéis comido ya?",
+						"translation": "Kamu semua sudah makan? (kepada beberapa orang kawan)",
+						"focus": "Habéis",
+						"distractors": [
+							"Habís",
+							"Hais",
+							"Hayáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-3",
+						"text": "Esta semana hemos trabajado mucho.",
+						"translation": "Minggu ini kami sudah banyak bekerja.",
+						"focus": "hemos trabajado",
+						"distractors": [
+							"habemos trabajado",
+							"hemos trabajando",
+							"hemos trabajada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-4",
+						"text": "Todavía no he hecho los deberes.",
+						"translation": "Saya belum membuat kerja rumah.",
+						"focus": "hecho",
+						"distractors": [
+							"hacido",
+							"hechado",
+							"hecha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-5",
+						"text": "Esta mañana he visto a tu hermano en el metro.",
+						"translation": "Pagi tadi saya nampak abang awak di dalam metro.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"veído",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-6",
+						"text": "Mi hijo no se ha levantado todavía.",
+						"translation": "Anak lelaki saya belum bangun lagi.",
+						"focus": "no se ha levantado",
+						"distractors": [
+							"no ha se levantado",
+							"se no ha levantado",
+							"no ha levantado se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-7",
+						"text": "¿Qué has dicho?",
+						"translation": "Apa yang awak cakap tadi?",
+						"focus": "dicho",
+						"distractors": [
+							"decido",
+							"dicido",
+							"dichado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haber"
+				]
+			}
+		}
+	]
+}

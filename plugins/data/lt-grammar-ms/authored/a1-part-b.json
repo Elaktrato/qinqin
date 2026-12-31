@@ -1,0 +1,2310 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Having: turėti",
+			"lesson": {
+				"id": "a1-turi",
+				"level": "a1",
+				"title": "Mempunyai: turėti (turiu, turi)",
+				"summary": "Turėti bermaksud mempunyai. Kala kininya memakai -i: turiu, turi, turi, turime, turite, turi. Benda yang dimiliki ialah objek langsung dalam akusatif: Turiu brolį. Untuk sejumlah sesuatu, seperti masa atau wang, genitif lazim dipakai: Ar turi laiko?",
+				"pattern": [
+					"turiu, turi, turi · turime, turite, turi",
+					"turėti + akusatif: Turiu brolį. (Saya mempunyai saudara lelaki.)",
+					"turėti + genitif untuk sejumlah sesuatu: Ar turi laiko? (Awak ada masa?)"
+				],
+				"body": [
+					"Turėti (mempunyai) ialah kata kerja harian untuk pemilikan. Susunannya sama seperti ayat dengan mempunyai dalam bahasa Melayu: pemilik ialah subjek dan benda yang dimiliki ialah objek. Tiga bentuk utamanya ialah turėti, turi, turėjo, jadi kata kerja ini tergolong dalam kumpulan yang memakai -i pada kala kini, seperti tikėti (percaya): aš turiu (saya mempunyai), tu turi (awak mempunyai), jis atau ji turi (dia mempunyai), mes turime (kami atau kita mempunyai), jūs turite (anda atau kamu semua mempunyai), jie atau jos turi (mereka mempunyai). Kata kerja bahasa Melayu tidak berubah mengikut orang, jadi akhiran ini perlu dihafal. Seperti semua kata kerja bahasa Lithuania, bentuk orang ketiga turi dipakai untuk dia dan mereka, dan kata ganti nama sering digugurkan kerana akhiran sudah menunjukkan siapa subjeknya: Turiu automobilį (saya mempunyai kereta).",
+					"Benda yang dimiliki ialah objek langsung, jadi kasusnya akusatif, yang sudah anda temui dalam pelajaran tentang objek langsung: Turiu brolį (saya mempunyai saudara lelaki), Jie turi namą (mereka mempunyai rumah), Ji turi katę (dia mempunyai kucing), Turiu klausimą (saya ada soalan). Dua kata yang lazim tidak mengikut pola biasa dan patut dihafal begitu sahaja: akusatif sesuo (saudara perempuan) ialah seserį, dan akusatif šuo (anjing) ialah šunį: Turiu seserį (saya mempunyai saudara perempuan), Ar turite šunį? (adakah anda mempunyai anjing?).",
+					"Apabila yang dimiliki ialah sejumlah sesuatu dan bukan satu benda yang utuh, penutur bahasa Lithuania biasanya memakai genitif. Di sini genitif bermaksud sedikit atau sejumlah: Ar turi laiko? (awak ada masa?), Turiu pinigų (saya ada sedikit wang), Ar turite duonos? (anda ada roti?), Ar turite vaikų? (adakah anda mempunyai anak?). Genitif mempunyai pelajarannya sendiri nanti; buat masa ini, hafal laiko (masa), pinigų (wang), duonos (roti) dan vaikų (anak-anak) seperti dalam ayat-ayat ini.",
+					"Dalam ayat nafi, objek sentiasa menjadi genitif: Neturiu laiko (saya tidak ada masa), Neturiu brolio (saya tidak mempunyai saudara lelaki). Pelajaran seterusnya menerangkan peraturan ini. Satu peringatan: turėti yang diikuti infinitif bermaksud mesti atau terpaksa, bukan mempunyai, seperti dalam Turiu eiti (saya mesti pergi). Penggunaan itu diajarkan dalam pelajaran kemudian, jadi buat masa ini pakailah turėti dengan kata nama."
+				],
+				"examples": [
+					{
+						"id": "a1-turi-1",
+						"text": "Aš turiu brolį.",
+						"translation": "Saya mempunyai saudara lelaki.",
+						"focus": "turiu",
+						"distractors": [
+							"turi",
+							"turime",
+							"turėti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-turi-2",
+						"text": "Ar tu turi šunį?",
+						"translation": "Adakah awak mempunyai anjing?",
+						"focus": "turi",
+						"distractors": [
+							"turiu",
+							"turite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-turi-3",
+						"text": "Mes turime butą Vilniuje.",
+						"translation": "Kami mempunyai pangsapuri di Vilnius.",
+						"focus": "turime",
+						"distractors": [
+							"turite",
+							"turiu",
+							"turi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-turi-4",
+						"text": "Ar jūs turite vaikų?",
+						"translation": "Adakah anda mempunyai anak?",
+						"focus": "turite",
+						"distractors": [
+							"turime",
+							"turi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-turi-5",
+						"text": "Ji turi katę.",
+						"translation": "Dia mempunyai kucing.",
+						"focus": "katę",
+						"distractors": [
+							"katė",
+							"kate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-turi-6",
+						"text": "Jie turi automobilį.",
+						"translation": "Mereka mempunyai kereta.",
+						"focus": "automobilį",
+						"distractors": [
+							"automobilis",
+							"automobilio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-turi-7",
+						"text": "Ar turi laiko?",
+						"translation": "Awak ada masa?",
+						"focus": "laiko",
+						"distractors": [
+							"laikas",
+							"laike"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"turėti"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "After a negative verb: the genitive",
+			"lesson": {
+				"id": "a1-neg-genitive",
+				"level": "a1",
+				"title": "Selepas kata kerja nafi: genitif",
+				"summary": "Apabila kata kerja yang mempunyai objek langsung dinafikan, objek bertukar daripada akusatif kepada genitif: Turiu automobilį menjadi Neturiu automobilio, Matau knygą menjadi Nematau knygos. Nėra (tidak ada) juga memerlukan genitif: Čia nėra kavos.",
+				"pattern": [
+					"Matau knygą. → Nematau knygos.",
+					"nėra + genitif: Čia nėra kavos. (Tidak ada kopi di sini.)",
+					"-as → -o, -ys dan kebanyakan -is → -io, -us → -aus, -a → -os, -ė → -ės, jamak → -ų"
+				],
+				"body": [
+					"Bahasa Lithuania mempunyai satu peraturan yang tiada dalam bahasa Melayu: apabila kata kerja dinafikan, kasus objek langsungnya berubah. Dalam ayat positif, objek berada dalam akusatif, seperti Matau knygą (saya nampak buku itu) atau Geriu kavą (saya minum kopi). Letakkan ne di hadapan kata kerja, dan objek menjadi genitif: Nematau knygos (saya tidak nampak buku itu), Negeriu kavos (saya tidak minum kopi). Ini bukan soal gaya: Nematau knygą memang salah dalam bahasa Lithuania baku.",
+					"Untuk itu anda memerlukan akhiran genitif tunggal, dan akhiran ini teratur. Kata nama maskulin berakhiran -as mengambil -o: laikas (masa) menjadi laiko, pienas (susu) menjadi pieno. Kebanyakan kata nama berakhiran -is, dan kata nama berakhiran -ys, mengambil -io: brolis (saudara lelaki) menjadi brolio, kambarys (bilik) menjadi kambario. Kata nama berakhiran -us mengambil -aus: sūnus (anak lelaki) menjadi sūnaus. Kata nama feminin berakhiran -a mengambil -os: knyga (buku) menjadi knygos, kava (kopi) menjadi kavos. Kata nama berakhiran -ė mengambil -ės: katė (kucing) menjadi katės. Kata nama jamak mengambil -ų: Neturiu pinigų (saya tidak ada wang), Nematau vaikų (saya tidak nampak seorang kanak-kanak pun).",
+					"Nėra (tidak ada, tiada di sini), iaitu gabungan ne dengan yra, mengikut cara yang sama. Čia yra kava bermaksud ada kopi di sini, tetapi bentuk nafinya ialah Čia nėra kavos (tidak ada kopi di sini). Malah orang yang sekadar tidak hadir pun menjadi genitif selepas nėra: Mamos nėra namie (emak tiada di rumah), Jono šiandien nėra (Jonas tiada di sini hari ini). Dalam pertuturan santai anda mungkin mendengar Mama nėra namie, tetapi genitif ialah bentuk baku dan bentuk yang patut anda pakai. Hal yang sama berlaku pada kala lampau dan kala depan: Nebuvo laiko (tidak ada masa ketika itu), Nebus pamokos (pelajaran tidak akan diadakan).",
+					"Ada unsur yang mengekalkan kasusnya. Subjek tetap dalam nominatif di sisi kata kerja nafi: Brolis nedirba (saudara lelaki saya tidak bekerja). Apabila nesu atau nėra menghubungkan seseorang dengan keterangan tentang dirinya, yang dalam bahasa Melayu dinafikan dengan bukan, keterangan itu juga tetap dalam nominatif: Aš nesu studentas (saya bukan pelajar universiti), Jis nėra gydytojas (dia bukan doktor). Kata sendi nama juga mengekalkan kasusnya sendiri: Neinu į mokyklą (saya tidak pergi ke sekolah) tetap memakai į dengan akusatif. Hanya objek langsung, dan benda atau orang yang tiada selepas nėra, menjadi genitif."
+				],
+				"examples": [
+					{
+						"id": "a1-neg-genitive-1",
+						"text": "Neturiu laiko.",
+						"translation": "Saya tidak ada masa.",
+						"focus": "laiko",
+						"distractors": [
+							"laiką",
+							"laikas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-neg-genitive-2",
+						"text": "Nematau knygos.",
+						"translation": "Saya tidak nampak buku itu.",
+						"focus": "knygos",
+						"distractors": [
+							"knygą",
+							"knyga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-neg-genitive-3",
+						"text": "Čia nėra kavos.",
+						"translation": "Tidak ada kopi di sini.",
+						"focus": "kavos",
+						"distractors": [
+							"kavai",
+							"kavą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-neg-genitive-4",
+						"text": "Jis negeria pieno.",
+						"translation": "Dia tidak minum susu.",
+						"focus": "pieno",
+						"distractors": [
+							"pieną",
+							"pienas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-neg-genitive-5",
+						"text": "Mes neturime automobilio.",
+						"translation": "Kami tidak mempunyai kereta.",
+						"focus": "automobilio",
+						"distractors": [
+							"automobilį",
+							"automobilis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-neg-genitive-6",
+						"text": "Mamos nėra namie.",
+						"translation": "Emak tiada di rumah.",
+						"focus": "Mamos",
+						"distractors": [
+							"Mamai",
+							"Mamą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-neg-genitive-7",
+						"text": "Aš nesu studentas.",
+						"translation": "Saya bukan pelajar universiti.",
+						"focus": "studentas",
+						"distractors": [
+							"studento",
+							"studentą"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Where? The locative",
+			"lesson": {
+				"id": "a1-locative",
+				"level": "a1",
+				"title": "Di mana? Lokatif (mieste, Vilniuje)",
+				"summary": "Untuk menyatakan di mana seseorang atau sesuatu berada, bahasa Lithuania memakai kasus lokatif tanpa kata sendi nama: mieste (di bandar), Vilniuje (di Vilnius), mokykloje (di sekolah), namuose (di rumah). Esu Kaune bermaksud saya berada di Kaunas.",
+				"pattern": [
+					"-as → -e: miestas → mieste · -is, -ys → -yje · -ius → -iuje: Vilnius → Vilniuje · -us → -uje: turgus → turguje",
+					"-a → -oje: mokykla → mokykloje · -ė → -ėje: upė → upėje",
+					"jamak -ai → -uose: namai → namuose (di rumah)"
+				],
+				"body": [
+					"Bahasa Melayu memakai kata sendi nama di; bahasa Lithuania pula biasanya mengubah akhiran kata nama. Akhiran ini ialah kasus lokatif, yang menjawab soalan kur? (di mana?): Gyvenu mieste (saya tinggal di bandar), Esu Kaune (saya berada di Kaunas), Dirbu mokykloje (saya bekerja di sekolah). Tidak ada kata tersendiri untuk di: akhiran itulah yang membawa maknanya. Lokatif dipakai untuk berada di sesuatu tempat, bukan untuk pergi ke situ; pergi ke sesuatu tempat mempunyai pelajarannya sendiri, dengan į dan akusatif.",
+					"Kata nama maskulin berakhiran -as menukarnya kepada -e: miestas (bandar) menjadi mieste, Kaunas menjadi Kaune, darbas (kerja, tempat kerja) menjadi darbe, parkas (taman) menjadi parke. Kata nama berakhiran -is dan -ys mengambil -yje: viešbutis (hotel) menjadi viešbutyje, kambarys (bilik) menjadi kambaryje, Panevėžys menjadi Panevėžyje. Kata nama berakhiran -ius mengambil -iuje: Vilnius menjadi Vilniuje. Kata nama berakhiran -us mengambil -uje: turgus (pasar) menjadi turguje.",
+					"Kata nama feminin berakhiran -a mengambil -oje: mokykla (sekolah) menjadi mokykloje, Lietuva (Lithuania) menjadi Lietuvoje, Klaipėda menjadi Klaipėdoje. Kata nama berakhiran -ė mengambil -ėje: upė (sungai) menjadi upėje, parduotuvė (kedai) menjadi parduotuvėje, kavinė (kafe) menjadi kavinėje, gatvė (jalan) menjadi gatvėje.",
+					"Sesetengah kata nama hanya dipakai dalam bentuk jamak, dan jamak maskulin berakhiran -ai mengambil -uose: namai (rumah, kediaman) menjadi namuose (di rumah), Trakai menjadi Trakuose, Šiauliai menjadi Šiauliuose. Untuk di rumah, anda juga akan mendengar namie, yang sama maksudnya: Esu namie atau Esu namuose (saya di rumah). Untuk di atas sesuatu, bahasa Lithuania memakai ant (di atas) dengan genitif dan bukan lokatif: ant stalo (di atas meja), kerana stale akan bermaksud di dalam meja. Bertanyalah dengan kur: Kur tu gyveni? Gyvenu Vilniuje (Awak tinggal di mana? Saya tinggal di Vilnius)."
+				],
+				"examples": [
+					{
+						"id": "a1-locative-1",
+						"text": "Esu Kaune.",
+						"translation": "Saya berada di Kaunas.",
+						"focus": "Kaune",
+						"distractors": [
+							"Kaunas",
+							"Kauną",
+							"Kauno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-2",
+						"text": "Mes gyvename Vilniuje.",
+						"translation": "Kami tinggal di Vilnius.",
+						"focus": "Vilniuje",
+						"distractors": [
+							"Vilnius",
+							"Vilnių",
+							"Vilniaus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-3",
+						"text": "Brolis dirba mokykloje.",
+						"translation": "Saudara lelaki saya bekerja di sekolah.",
+						"focus": "mokykloje",
+						"distractors": [
+							"mokykla",
+							"mokyklą",
+							"mokykle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-4",
+						"text": "Ar tu esi parduotuvėje?",
+						"translation": "Adakah awak berada di kedai?",
+						"focus": "parduotuvėje",
+						"distractors": [
+							"parduotuvė",
+							"parduotuvę",
+							"parduotuvoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-5",
+						"text": "Mama yra namuose.",
+						"translation": "Emak ada di rumah.",
+						"focus": "namuose",
+						"distractors": [
+							"namai",
+							"namus",
+							"namų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-6",
+						"text": "Tėtis dirba turguje.",
+						"translation": "Ayah bekerja di pasar.",
+						"focus": "turguje",
+						"distractors": [
+							"turgus",
+							"turgų",
+							"turge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-7",
+						"text": "Ar viešbutyje yra kavinė?",
+						"translation": "Adakah terdapat kafe di hotel itu?",
+						"focus": "viešbutyje",
+						"distractors": [
+							"viešbutis",
+							"viešbutį",
+							"viešbute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-locative-8",
+						"text": "Knyga yra ant stalo.",
+						"translation": "Buku itu ada di atas meja.",
+						"focus": "ant stalo",
+						"distractors": [
+							"ant stale",
+							"ant stalas",
+							"ant stalą"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Where to? į + accusative",
+			"lesson": {
+				"id": "a1-direction",
+				"level": "a1",
+				"title": "Ke mana? į + akusatif, dan namo",
+				"summary": "Untuk pergerakan ke sesuatu tempat, bahasa Lithuania memakai į (ke, ke dalam) dengan akusatif: Einu į mokyklą (saya pergi ke sekolah), Važiuoju į Vilnių (saya pergi ke Vilnius). Rumah sebagai destinasi hanya satu kata, namo: Einu namo.",
+				"pattern": [
+					"į + akusatif: į mokyklą, į Vilnių, į parduotuvę, į turgų",
+					"Kur esi? Mokykloje. · Kur eini? Į mokyklą.",
+					"namo (ke rumah): Einu namo. · pas + orang: Einu pas draugą."
+				],
+				"body": [
+					"Bahasa Lithuania membezakan berada di sesuatu tempat daripada pergi ke situ, sama seperti di dan ke dalam bahasa Melayu. Berada di sesuatu tempat memakai lokatif tanpa kata sendi nama: Esu mokykloje (saya berada di sekolah). Pergi ke sesuatu tempat memakai kata sendi nama į (ke, ke dalam) yang diikuti akusatif: Einu į mokyklą (saya pergi ke sekolah). Tetapi kata tanya kur dipakai untuk kedua-duanya, baik di mana mahupun ke mana, dan kata kerjalah yang menunjukkan maksudnya: Kur tu esi? (awak di mana?) tetapi Kur tu eini? (awak hendak ke mana?).",
+					"Akhiran akusatif ialah akhiran yang diajarkan dalam pelajaran tentang objek langsung. Kata nama maskulin berakhiran -as mengambil -ą: į Kauną (ke Kaunas), į darbą (ke tempat kerja), į parką (ke taman). Kata nama berakhiran -is dan -ys mengambil -į: į viešbutį (ke hotel), į kambarį (ke dalam bilik). Kata nama berakhiran -us dan -ius mengambil -ų: į turgų (ke pasar), į Vilnių (ke Vilnius). Kata nama feminin berakhiran -a mengambil -ą dan kata nama berakhiran -ė mengambil -ę: į Lietuvą (ke Lithuania), į parduotuvę (ke kedai), į kavinę (ke kafe). Kata nama jamak berakhiran -ai mengambil -us: į Trakus (ke Trakai).",
+					"Kata kerja gerakan dipakai dengan į: eiti (pergi berjalan kaki: einu, eini, eina), važiuoti (pergi dengan kereta, bas atau kereta api: važiuoju, važiuoji, važiuoja), bėgti (berlari), grįžti (kembali). Kata pergi dalam bahasa Melayu tidak menunjukkan caranya, tetapi bahasa Lithuania membezakan berjalan kaki daripada menaiki kenderaan. Jadi, pilih kata kerja mengikut cara anda bergerak: Einu į parduotuvę (saya berjalan kaki ke kedai) tetapi Važiuoju į Kauną (saya pergi ke Kaunas, dengan kereta atau bas).",
+					"Rumah ialah kes khas. Sebagai destinasi, dipakai adverba namo (ke rumah, pulang) tanpa į: Einu namo (saya pulang ke rumah), Grįžtame namo (kami kembali ke rumah). Jangan kelirukannya dengan namuose atau namie, yang menyatakan tempat anda berada: Esu namuose (saya di rumah). Apabila anda pergi kepada seseorang dan bukan ke sesuatu tempat, bahasa Lithuania memakai pas (ke tempat seseorang) dengan akusatif: Einu pas draugą (saya pergi ke rumah kawan), Važiuoju pas mamą (saya pergi berjumpa emak). Į draugą salah di sini."
+				],
+				"examples": [
+					{
+						"id": "a1-direction-1",
+						"text": "Einu į mokyklą.",
+						"translation": "Saya pergi ke sekolah.",
+						"focus": "mokyklą",
+						"distractors": [
+							"mokykloje",
+							"mokykla",
+							"mokyklos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-2",
+						"text": "Rytoj važiuoju į Vilnių.",
+						"translation": "Esok saya pergi ke Vilnius.",
+						"focus": "Vilnių",
+						"distractors": [
+							"Vilniui",
+							"Vilnius",
+							"Vilniaus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-3",
+						"text": "Mama eina į parduotuvę.",
+						"translation": "Emak pergi ke kedai.",
+						"focus": "parduotuvę",
+						"distractors": [
+							"parduotuvėje",
+							"parduotuvė",
+							"parduotuvės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-4",
+						"text": "Ar jūs važiuojate į Kauną?",
+						"translation": "Adakah anda pergi ke Kaunas?",
+						"focus": "Kauną",
+						"distractors": [
+							"Kaunui",
+							"Kaunas",
+							"Kauno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-5",
+						"text": "Po darbo einame į kavinę.",
+						"translation": "Selepas kerja, kami pergi ke kafe.",
+						"focus": "kavinę",
+						"distractors": [
+							"kavinėje",
+							"kavinė"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-6",
+						"text": "Vaikai bėga į parką.",
+						"translation": "Kanak-kanak berlari ke taman.",
+						"focus": "parką",
+						"distractors": [
+							"parkui",
+							"parkas",
+							"parko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-7",
+						"text": "Vakare grįžtu namo.",
+						"translation": "Pada waktu malam, saya pulang ke rumah.",
+						"focus": "namo",
+						"distractors": [
+							"į namo",
+							"namuose",
+							"namie"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-direction-8",
+						"text": "Šiandien einu pas draugą.",
+						"translation": "Hari ini saya pergi ke rumah kawan saya.",
+						"focus": "pas draugą",
+						"distractors": [
+							"į draugą",
+							"draugą",
+							"pas draugo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"į",
+					"namo",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Where from? iš + genitive",
+			"lesson": {
+				"id": "a1-from",
+				"level": "a1",
+				"title": "Dari mana? iš + genitif",
+				"summary": "Iš (dari, keluar dari) memerlukan genitif: iš Lietuvos (dari Lithuania), iš Vilniaus (dari Vilnius), iš darbo (dari tempat kerja). Iš kur jūs esate? menanyakan asal seseorang.",
+				"pattern": [
+					"iš + genitif: iš Lietuvos, iš Vilniaus, iš darbo, iš namų",
+					"Iš kur jūs esate? Aš esu iš Anglijos.",
+					"-as → -o, -ys dan kebanyakan -is → -io, -ius → -iaus, -us → -aus, -a → -os, -ė → -ės"
+				],
+				"body": [
+					"Soalan tempat yang ketiga ialah iš kur? (dari mana?). Jawapannya memakai iš (dari, keluar dari) dan kasus genitif: Esu iš Lietuvos (saya dari Lithuania), Grįžtu iš darbo (saya pulang dari tempat kerja), Išeinu iš kambario (saya keluar dari bilik). Jadi, tiga soalan tempat mempunyai tiga pola yang sepadan dengan di, ke dan dari: kur? dengan maksud di mana memerlukan lokatif, kur? dengan maksud ke mana memerlukan į dan akusatif, dan iš kur? memerlukan iš dan genitif.",
+					"Akhiran genitif sama seperti selepas kata kerja nafi. Kata nama maskulin berakhiran -as mengambil -o: Kaunas menjadi iš Kauno, darbas (kerja) menjadi iš darbo. Kebanyakan kata nama berakhiran -is, dan kata nama berakhiran -ys, mengambil -io: kambarys (bilik) menjadi iš kambario, dan viešbutis (hotel) menjadi iš viešbučio, kerana t bertukar menjadi č di hadapan io. Kata nama berakhiran -ius mengambil -iaus: Vilnius menjadi iš Vilniaus. Kata nama berakhiran -us mengambil -aus: turgus (pasar) menjadi iš turgaus. Kata nama feminin berakhiran -a mengambil -os: Lietuva menjadi iš Lietuvos, mokykla (sekolah) menjadi iš mokyklos; kata nama berakhiran -ė mengambil -ės: parduotuvė (kedai) menjadi iš parduotuvės. Kata nama jamak mengambil -ų: namai (rumah) menjadi iš namų (dari rumah).",
+					"Untuk menyatakan asal anda, pakailah būti (kata kerja untuk ialah atau berada) dengan iš: Aš esu iš Airijos (saya dari Ireland), Mes esame iš Kanados (kami dari Kanada). Dalam jawapan pendek, kata kerja biasanya digugurkan: Iš kur jūs? Iš Škotijos (Anda dari mana? Dari Scotland). Kebanyakan nama negara ialah kata nama feminin berakhiran -a atau -ija, jadi genitifnya berakhir dengan -os: Anglija (England) menjadi iš Anglijos, Vokietija (Jerman) menjadi iš Vokietijos, Amerika menjadi iš Amerikos. Nama bandar mengikut jenis akhirannya sendiri: Londonas (London) menjadi iš Londono, Paryžius (Paris) menjadi iš Paryžiaus.",
+					"Iš dipakai untuk tempat dan untuk keluar dari sesuatu. Untuk titik mula dari segi masa, misalnya sejak hari Isnin, bahasa Lithuania memakai nuo (dari, sejak): nuo pirmadienio. Nuo diajarkan dalam pelajaran tersendiri bersama kata sendi nama lain yang memerlukan genitif. Ingat juga pasangan namo (ke rumah, sebagai destinasi) dan iš namų (dari rumah): Grįžtu namo (saya pulang ke rumah), Išeinu iš namų (saya keluar dari rumah)."
+				],
+				"examples": [
+					{
+						"id": "a1-from-1",
+						"text": "Aš esu iš Lietuvos.",
+						"translation": "Saya dari Lithuania.",
+						"focus": "Lietuvos",
+						"distractors": [
+							"Lietuvą",
+							"Lietuvoje",
+							"Lietuva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-from-2",
+						"text": "Iš kur jūs esate?",
+						"translation": "Anda berasal dari mana?",
+						"focus": "Iš",
+						"distractors": [
+							"Į",
+							"Ant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-from-3",
+						"text": "Brolis grįžta iš darbo.",
+						"translation": "Saudara lelaki saya pulang dari tempat kerja.",
+						"focus": "darbo",
+						"distractors": [
+							"darbą",
+							"darbe",
+							"darbas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-from-4",
+						"text": "Mano draugė yra iš Vilniaus.",
+						"translation": "Kawan perempuan saya berasal dari Vilnius.",
+						"focus": "Vilniaus",
+						"distractors": [
+							"Vilnių",
+							"Vilniuje",
+							"Vilnius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-from-5",
+						"text": "Vaikai išeina iš mokyklos.",
+						"translation": "Kanak-kanak keluar dari sekolah.",
+						"focus": "mokyklos",
+						"distractors": [
+							"mokyklą",
+							"mokykloje",
+							"mokykla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-from-6",
+						"text": "Ji atvažiuoja iš Anglijos.",
+						"translation": "Dia datang dari England.",
+						"focus": "Anglijos",
+						"distractors": [
+							"Angliją",
+							"Anglijoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-from-7",
+						"text": "Kasdien išeinu iš namų anksti.",
+						"translation": "Setiap hari saya keluar dari rumah awal-awal lagi.",
+						"focus": "namų",
+						"distractors": [
+							"namai",
+							"namus",
+							"namuose"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"iš"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Numbers 0–20 with nouns",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Nombor 0–20 dengan kata nama",
+				"summary": "Nombor 1 hingga 9 bersesuaian dengan kata nama: vienas brolis, viena knyga, du broliai, dvi knygos, trys knygos. Dari 10 hingga 20, kata nama menjadi genitif jamak: dešimt knygų, penkiolika vaikų, dvidešimt minučių.",
+				"pattern": [
+					"1–9 + nominatif: vienas brolis, viena knyga, du broliai, dvi knygos, trys knygos",
+					"10–20 + genitif jamak: dešimt knygų, dvylika vaikų, dvidešimt minučių",
+					"0 nulis · 11 vienuolika · 12 dvylika · 15 penkiolika · 20 dvidešimt"
+				],
+				"body": [
+					"Nombor dari sifar hingga sepuluh ialah nulis (0), vienas (1), du (2), trys (3), keturi (4), penki (5), šeši (6), septyni (7), aštuoni (8), devyni (9) dan dešimt (10). Dari 11 hingga 19, nombor berakhir dengan -lika: vienuolika (11), dvylika (12), trylika (13), keturiolika (14), penkiolika (15), šešiolika (16), septyniolika (17), aštuoniolika (18), devyniolika (19). Dua puluh ialah dvidešimt, secara harfiah dua sepuluh.",
+					"Nombor satu hingga sembilan berkelakuan seperti kata adjektif: jantinanya bersesuaian dengan kata nama, dan kata nama mengekalkan kasus biasanya. Penjodoh bilangan seperti orang atau buah tidak diperlukan. Vienas (satu) mempunyai bentuk feminin viena dan diikuti kata nama tunggal: vienas brolis (seorang saudara lelaki), viena knyga (sebuah buku). Mulai dua, kata nama mesti dalam bentuk jamak, tidak seperti dalam bahasa Melayu, dan kebanyakan nombor mempunyai bentuk feminin: du broliai tetapi dvi knygos (dua), keturi broliai tetapi keturios knygos (empat), dan begitu juga penki dan penkios (lima), šeši dan šešios (enam), septyni dan septynios (tujuh), aštuoni dan aštuonios (lapan), devyni dan devynios (sembilan). Trys (tiga) sama untuk kedua-dua jantina: trys broliai, trys knygos.",
+					"Dešimt, nombor berakhiran -lika dan dvidešimt berbeza: nombor ini tidak berubah mengikut jantina, dan kata nama selepasnya menjadi genitif jamak, yang berakhir dengan -ų: dešimt knygų (sepuluh buah buku), vienuolika vaikų (sebelas orang kanak-kanak), penkiolika studentų (lima belas orang pelajar), dvidešimt minučių (dua puluh minit). Nulis juga memerlukan genitif jamak: nulis laipsnių (sifar darjah). Genitif jamak mempunyai pelajarannya sendiri nanti; pada peringkat ini, hafal bentuk yang anda perlukan bersama nombornya.",
+					"Dalam pelajaran ini, nombor berada pada subjek atau selepas yra (ada), jadi 1 hingga 9 kekal dalam nominatif: Klasėje yra trys studentai (ada tiga orang pelajar di dalam kelas). Apabila kata nama yang dibilang menjadi objek, nombor satu hingga sembilan dan kata namanya kedua-duanya menjadi akusatif, seperti Turiu du brolius (saya mempunyai dua orang saudara lelaki); kasus nombor diajarkan pada tahap berikutnya. Dešimt hingga dvidešimt tidak berubah: Turiu dešimt knygų (saya mempunyai sepuluh buah buku). Untuk bertanya berapa, pakailah kiek (berapa, berapa banyak) dengan genitif jamak: Kiek vaikų? (berapa orang kanak-kanak?)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Ant stalo yra dvi knygos.",
+						"translation": "Ada dua buah buku di atas meja.",
+						"focus": "dvi",
+						"distractors": [
+							"du",
+							"dviem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Klasėje yra trys studentai.",
+						"translation": "Ada tiga orang pelajar di dalam kelas.",
+						"focus": "studentai",
+						"distractors": [
+							"studentų",
+							"studentas",
+							"studentus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Name gyvena keturios šeimos.",
+						"translation": "Empat buah keluarga tinggal di bangunan itu.",
+						"focus": "keturios",
+						"distractors": [
+							"keturi",
+							"keturių"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Parke žaidžia septyni vaikai.",
+						"translation": "Tujuh orang kanak-kanak sedang bermain di taman.",
+						"focus": "septyni",
+						"distractors": [
+							"septynios",
+							"septynių"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Kambaryje yra viena lova.",
+						"translation": "Ada sebuah katil di dalam bilik.",
+						"focus": "viena",
+						"distractors": [
+							"vienas",
+							"vienos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Čia yra dešimt knygų.",
+						"translation": "Ada sepuluh buah buku di sini.",
+						"focus": "knygų",
+						"distractors": [
+							"knygos",
+							"knyga",
+							"knygas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Mūsų grupėje yra penkiolika studentų.",
+						"translation": "Ada lima belas orang pelajar dalam kumpulan kami.",
+						"focus": "studentų",
+						"distractors": [
+							"studentai",
+							"studentas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Pamoka trunka dvidešimt minučių.",
+						"translation": "Pelajaran itu berlangsung selama dua puluh minit.",
+						"focus": "minučių",
+						"distractors": [
+							"minutės",
+							"minutes",
+							"minutė"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Telling the time and the days",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Menyatakan waktu dan hari",
+				"summary": "Kelinta valanda? (pukul berapa sekarang?) dijawab dengan nombor ordinal feminin: Pirma valanda (pukul satu), Antra valanda (pukul dua). Pada pukul dan pada hari memakai akusatif: septintą valandą, pirmadienį. Šiandien, rytoj dan vakar bermaksud hari ini, esok dan semalam.",
+				"pattern": [
+					"Kelinta valanda? Dabar trečia valanda.",
+					"Kelintą valandą? Septintą valandą. (pada pukul tujuh)",
+					"Kada? Pirmadienį, šeštadienį · šiandien, rytoj, vakar"
+				],
+				"body": [
+					"Untuk menanyakan waktu, sebut Kelinta valanda? (pukul berapa sekarang?, secara harfiah jam yang keberapa?). Jawapannya memakai valanda (jam), iaitu kata nama feminin, dengan nombor ordinal feminin di hadapannya, bukan nombor biasa seperti dalam pukul satu: pirma (pertama) valanda ialah pukul satu, antra valanda pukul dua, kemudian trečia, ketvirta, penkta, šešta, septinta, aštunta, devinta, dešimta, vienuolikta dan dvylikta valanda. Jadi Dabar penkta valanda bermaksud sekarang pukul lima. Jadual waktu di Lithuania memakai sistem 24 jam, jadi 17.00 ialah septyniolikta valanda. Waktu setengah jam memakai pusė (setengah) dan jam yang berikutnya dalam genitif: pusė trijų ialah pukul dua setengah, secara harfiah setengah daripada tiga. Berhati-hati, kerana bahasa Melayu menyebut jam yang sudah berlalu: pusė trijų bukan pukul tiga setengah.",
+					"Untuk menyatakan pada pukul berapa sesuatu berlaku, letakkan kedua-dua kata dalam akusatif: Pamoka prasideda devintą valandą (pelajaran bermula pada pukul sembilan), Susitinkame septintą valandą (kita berjumpa pada pukul tujuh). Soalannya ialah Kelintą valandą? (pada pukul berapa?) atau ringkasnya Kada? (bila?).",
+					"Nama hari ialah kata nama maskulin yang dibina daripada nombor ordinal dan berakhir dengan -dienis, daripada diena (hari): pirmadienis (Isnin), antradienis (Selasa), trečiadienis (Rabu), ketvirtadienis (Khamis), penktadienis (Jumaat), šeštadienis (Sabtu) dan sekmadienis (Ahad). Nama hari ditulis dengan huruf kecil. Untuk pada hari Isnin, pakailah akusatif yang berakhir dengan -į, tanpa kata sendi nama: Pirmadienį dirbu (pada hari Isnin saya bekerja), Šeštadienį važiuojame į Trakus (pada hari Sabtu kami pergi ke Trakai). Untuk menyebut hari apa, pakailah nominatif: Šiandien yra penktadienis (hari ini hari Jumaat). Untuk kebiasaan, kiekvieną pirmadienį bermaksud setiap hari Isnin, dan pirmadieniais (pada setiap hari Isnin) juga sangat lazim.",
+					"Sesetengah kata waktu tidak pernah berubah: šiandien (hari ini), rytoj (esok), vakar (semalam), poryt (lusa) dan užvakar (kelmarin). Bahagian hari dipakai dengan cara yang sama: ryte (pada waktu pagi), dieną (pada waktu siang), vakare (pada waktu petang atau awal malam), naktį (pada waktu malam). Oleh itu, frasa waktu yang lengkap boleh berbunyi rytoj vakare, septintą valandą (malam esok, pada pukul tujuh)."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Dabar trečia valanda.",
+						"translation": "Sekarang pukul tiga.",
+						"focus": "trečia",
+						"distractors": [
+							"trys",
+							"trečią",
+							"trečias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "Kelinta valanda?",
+						"translation": "Pukul berapa sekarang?",
+						"focus": "Kelinta",
+						"distractors": [
+							"Kelintą",
+							"Kada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "Pamoka prasideda devintą valandą.",
+						"translation": "Pelajaran bermula pada pukul sembilan.",
+						"focus": "devintą",
+						"distractors": [
+							"devinta",
+							"devyni",
+							"devynios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Pirmadienį einu į baseiną.",
+						"translation": "Pada hari Isnin saya pergi ke kolam renang.",
+						"focus": "Pirmadienį",
+						"distractors": [
+							"Pirmadienis",
+							"Pirmadienio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "Susitinkame sekmadienį vakare.",
+						"translation": "Kita berjumpa pada malam hari Ahad.",
+						"focus": "sekmadienį",
+						"distractors": [
+							"sekmadienis",
+							"sekmadieniui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "Rytoj neinu į darbą.",
+						"translation": "Esok saya tidak pergi kerja.",
+						"focus": "Rytoj",
+						"distractors": [
+							"Vakar",
+							"Užvakar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "Šiandien yra šeštadienis.",
+						"translation": "Hari ini hari Sabtu.",
+						"focus": "šeštadienis",
+						"distractors": [
+							"šeštadienį",
+							"šeštadienio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"valanda",
+					"šiandien",
+					"rytoj",
+					"vakar"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Past tense",
+			"lesson": {
+				"id": "a1-past",
+				"level": "a1",
+				"title": "Kala lampau: dirbo, tikėjo, skaitė",
+				"summary": "Kala lampau mempunyai dua jenis, yang ditunjukkan oleh bentuk ketiga kata kerja dalam kamus: dirbo, tikėjo (akhiran -au, -ai, -o) dan skaitė (akhiran -iau, -ei, -ė). Satu bentuk, iaitu orang ketiga, dipakai untuk dia dan mereka.",
+				"pattern": [
+					"dirbo: dirbau, dirbai, dirbo · dirbome, dirbote, dirbo",
+					"skaitė: skaičiau, skaitei, skaitė · skaitėme, skaitėte, skaitė",
+					"t → č dan d → dž di hadapan -iau: matė → mačiau, rodė → rodžiau"
+				],
+				"body": [
+					"Bahasa Melayu menunjukkan masa lampau dengan kata seperti semalam, sudah atau telah; dalam bahasa Lithuania, kata kerja itu sendiri mesti berubah, walaupun ayat sudah mengandungi kata waktu. Ada satu kala lampau mudah untuk perkara yang telah berlaku: Vakar dirbau (semalam saya bekerja), Ji skaitė knygą (dia telah membaca buku, atau dia sedang membaca buku ketika itu). Untuk membentuknya, ambil bentuk ketiga daripada tiga bentuk utama yang diberikan dalam kamus, contohnya dirbti, dirba, dirbo (bekerja) atau skaityti, skaito, skaitė (membaca). Bentuk ketiga itu sudah pun kala lampau untuk dia dan mereka, dan berakhir sama ada dengan -o atau dengan -ė. Akhiran itulah yang menunjukkan set akhiran yang dipakai oleh kata kerja tersebut.",
+					"Kata kerja yang kala lampaunya berakhir dengan -o mengambil -au, -ai, -o, -ome, -ote: dirbau (saya bekerja), dirbai (awak bekerja), dirbo (dia, mereka bekerja), dirbome (kami bekerja), dirbote (anda semua bekerja), semuanya pada masa lampau. Tikėti, tiki, tikėjo (percaya) juga tergolong di sini: tikėjau, tikėjai, tikėjo. Begitu juga banyak kata kerja yang lazim: gyventi, gyveno (tinggal, hidup), kalbėti, kalbėjo (bercakap), eiti, ėjo (pergi) dan būti, buvo (ialah, berada: buvau, buvai, buvo). Jenis kala kini dan jenis kala lampau ialah dua perkara yang berasingan bagi sesuatu kata kerja: tikėti memakai -i pada kala kini tetapi -o pada kala lampau.",
+					"Kata kerja yang kala lampaunya berakhir dengan -ė mengambil -iau, -ei, -ė, -ėme, -ėte: skaičiau (saya membaca), skaitei (awak membaca), skaitė (dia, mereka membaca), skaitėme (kami membaca), skaitėte (anda semua membaca), juga pada masa lampau. Huruf i dalam -iau melembutkan konsonan di hadapannya, dan ejaan t dan d berubah: t menjadi č dan d menjadi dž. Jadi skaitė menjadi skaičiau, matė (nampak) menjadi mačiau, dan rodė (menunjukkan) menjadi rodžiau. Kata kerja lazim yang lain daripada jenis ini ialah valgyti, valgė (makan: valgiau) dan rašyti, rašė (menulis: rašiau).",
+					"Seperti pada kala kini, orang ketiga mempunyai satu bentuk untuk tunggal dan jamak: jis dirbo, ji dirbo, jie dirbo (dia, mereka bekerja pada masa lampau). Penafian juga sama seperti pada kala kini: ne dicantumkan pada kata kerja, dan objek menjadi genitif: Vakar nedirbau (semalam saya tidak bekerja), Neskaičiau tos knygos (saya tidak membaca buku itu), Nebuvau namie (saya tidak berada di rumah ketika itu). Hafal bentuk kala lampau bersama setiap kata kerja baharu, kerana bentuk itu tidak selalu dapat diteka daripada infinitif."
+				],
+				"examples": [
+					{
+						"id": "a1-past-1",
+						"text": "Vakar aš dirbau namie.",
+						"translation": "Semalam saya bekerja di rumah.",
+						"focus": "dirbau",
+						"distractors": [
+							"dirbo",
+							"dirbiau",
+							"dirbu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-2",
+						"text": "Vakar ji skaitė knygą.",
+						"translation": "Semalam dia membaca buku.",
+						"focus": "skaitė",
+						"distractors": [
+							"skaito",
+							"skaitėjo",
+							"skaitau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-3",
+						"text": "Pernai mes gyvenome Kaune.",
+						"translation": "Tahun lepas kami tinggal di Kaunas.",
+						"focus": "gyvenome",
+						"distractors": [
+							"gyvenėme",
+							"gyvename",
+							"gyveno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-4",
+						"text": "Ar tu vakar matei Joną?",
+						"translation": "Adakah awak nampak Jonas semalam?",
+						"focus": "matei",
+						"distractors": [
+							"mačiai",
+							"matai",
+							"matė"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-5",
+						"text": "Vakar aš mačiau tavo brolį parke.",
+						"translation": "Semalam saya nampak saudara lelaki awak di taman.",
+						"focus": "mačiau",
+						"distractors": [
+							"matiau",
+							"matau",
+							"matėjau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-6",
+						"text": "Vakar mes valgėme picą.",
+						"translation": "Semalam kami makan piza.",
+						"focus": "valgėme",
+						"distractors": [
+							"valgome",
+							"valgiau",
+							"valgėjome"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-7",
+						"text": "Praeitą savaitę jie buvo Vilniuje.",
+						"translation": "Minggu lepas mereka berada di Vilnius.",
+						"focus": "buvo",
+						"distractors": [
+							"buvau",
+							"buvote",
+							"yra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-8",
+						"text": "Vakar kalbėjau su mokytoju.",
+						"translation": "Semalam saya bercakap dengan guru.",
+						"focus": "kalbėjau",
+						"distractors": [
+							"kalbėjiau",
+							"kalbėiau",
+							"kalbu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dirbti",
+					"tikėti",
+					"skaityti"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Future tense",
+			"lesson": {
+				"id": "a1-future",
+				"level": "a1",
+				"title": "Kala depan: dirbsiu, dirbs",
+				"summary": "Kala depan dibentuk daripada infinitif: gugurkan -ti dan tambahkan s dengan akhiran -iu, -i, tiada akhiran, -ime, -ite: dirbsiu, dirbsi, dirbs, dirbsime, dirbsite. Rytoj dirbsiu bermaksud esok saya akan bekerja. Būti menjadi būsiu, būsi, bus, būsime, būsite.",
+				"pattern": [
+					"dirbti → dirb + s: dirbsiu, dirbsi, dirbs · dirbsime, dirbsite, dirbs",
+					"skaityti → skaitysiu, skaitys · būti → būsiu, bus, būsime",
+					"Rytoj dirbsiu. (Esok saya akan bekerja.)"
+				],
+				"body": [
+					"Kala depan ialah kala yang paling mudah dibentuk dalam bahasa Lithuania, kerana kala ini dibina terus daripada infinitif. Tiada kata tersendiri seperti akan: maknanya terkandung dalam s dan akhiran. Buang -ti dan tambahkan s serta akhiran: dirbti (bekerja) menjadi dirbsiu (saya akan bekerja), dirbsi (awak akan bekerja), dirbs (dia, mereka akan bekerja), dirbsime (kami akan bekerja), dirbsite (anda semua akan bekerja). Orang ketiga langsung tidak mempunyai akhiran selepas s, dan seperti biasa bentuk ini dipakai untuk tunggal dan jamak: jis dirbs, jie dirbs.",
+					"Caranya sama untuk hampir semua kata kerja, walau apa pun bentuk kala kini atau kala lampaunya: skaityti (membaca) menjadi skaitysiu, skaitysi, skaitys; tikėti (percaya) menjadi tikėsiu, tikės; kalbėti (bercakap) menjadi kalbėsiu, kalbės; važiuoti (pergi dengan kenderaan) menjadi važiuosiu, važiuos; eiti (pergi) menjadi eisiu, eis. Jika kata dasar itu sendiri berakhir dengan s, š, z atau ž, s tambahan itu bergabung dengannya: nešti (membawa) menjadi nešiu, neš, dan vežti (membawa dengan kenderaan) menjadi vešiu, veš.",
+					"Būti (ialah, berada) mengekalkan ū panjang dalam semua bentuk kecuali orang ketiga, yang mempunyai u pendek: būsiu (saya akan berada), būsi, bus, būsime, būsite. Bus sangat lazim: Rytoj bus šalta (esok cuaca akan sejuk), Ten bus daug žmonių (akan ada ramai orang di sana). Bentuk nafinya, nebus, memerlukan genitif seperti nėra: Rytoj nebus pamokos (esok tidak akan ada pelajaran).",
+					"Pakailah kala depan untuk rancangan, janji dan ramalan: Vasarą važiuosime į Palangą (pada musim panas kami akan pergi ke Palanga), Aš tau paskambinsiu (saya akan menelefon awak). Kala kini juga boleh dipakai untuk rancangan yang sudah tetap dalam masa terdekat, terutamanya dengan kata kerja gerakan, sama seperti ayat Melayu tanpa akan: Rytoj važiuoju į Kauną (esok saya pergi ke Kaunas). Penafian sama seperti pada kala yang lain: Rytoj nedirbsiu (esok saya tidak akan bekerja)."
+				],
+				"examples": [
+					{
+						"id": "a1-future-1",
+						"text": "Rytoj aš dirbsiu namie.",
+						"translation": "Esok saya akan bekerja di rumah.",
+						"focus": "dirbsiu",
+						"distractors": [
+							"dirbsi",
+							"dirbau",
+							"dirbs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-2",
+						"text": "Ką tu veiksi šeštadienį?",
+						"translation": "Apakah yang akan awak buat pada hari Sabtu?",
+						"focus": "veiksi",
+						"distractors": [
+							"veiks",
+							"veiksiu",
+							"veiksite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-3",
+						"text": "Vakare vaikai skaitys knygas.",
+						"translation": "Malam nanti kanak-kanak akan membaca buku.",
+						"focus": "skaitys",
+						"distractors": [
+							"skaitysiu",
+							"skaitysime",
+							"skaityti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-4",
+						"text": "Vasarą mes važiuosime į Palangą.",
+						"translation": "Pada musim panas kami akan pergi ke Palanga.",
+						"focus": "važiuosime",
+						"distractors": [
+							"važiuosite",
+							"važiuoti",
+							"važiuos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-5",
+						"text": "Ar jūs vakare būsite namie?",
+						"translation": "Adakah anda akan berada di rumah malam nanti?",
+						"focus": "būsite",
+						"distractors": [
+							"busite",
+							"būsime",
+							"bus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-6",
+						"text": "Aš tau paskambinsiu.",
+						"translation": "Saya akan menelefon awak.",
+						"focus": "paskambinsiu",
+						"distractors": [
+							"paskambinsi",
+							"paskambino",
+							"paskambins"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-7",
+						"text": "Rytoj bus šalta.",
+						"translation": "Esok cuaca akan sejuk.",
+						"focus": "bus",
+						"distractors": [
+							"būs",
+							"yra",
+							"buvo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-future-8",
+						"text": "Rytoj nebus pamokos.",
+						"translation": "Esok tidak akan ada pelajaran.",
+						"focus": "pamokos",
+						"distractors": [
+							"pamokai",
+							"pamoką"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Noriu, galiu, moku, mėgstu + infinitive",
+			"lesson": {
+				"id": "a1-want-can",
+				"level": "a1",
+				"title": "Noriu, galiu, moku, mėgstu + infinitif",
+				"summary": "Empat kata kerja sering diikuti infinitif: norėti (mahu), galėti (boleh, dapat), mokėti (pandai, tahu cara) dan mėgti (suka melakukan). Noriu valgyti bermaksud saya mahu makan; Moku plaukti bermaksud saya pandai berenang.",
+				"pattern": [
+					"noriu, nori, nori · galiu, gali, gali · moku, moki, moka · mėgstu, mėgsti, mėgsta",
+					"kata kerja + infinitif: Noriu valgyti. Galiu ateiti. Moku plaukti. Mėgstu skaityti.",
+					"norėti + genitif: Noriu kavos. (Saya mahu kopi.)"
+				],
+				"body": [
+					"Sesetengah kata kerja diikuti kata kerja kedua dalam bentuk infinitif, iaitu bentuk yang berakhir dengan -ti, sama susunannya seperti mahu makan dalam bahasa Melayu. Empat yang paling berguna ialah norėti (mahu), galėti (boleh, dapat), mokėti (pandai, tahu cara) dan mėgti (suka, gemar). Hanya kata kerja pertama berubah mengikut orang; infinitif tidak berubah: Noriu valgyti (saya mahu makan), Ar gali ateiti? (bolehkah awak datang?), Moku plaukti (saya pandai berenang), Mėgstu skaityti (saya suka membaca).",
+					"Norėti dan galėti memakai -i pada kala kini: noriu, nori, nori, norime, norite, nori dan galiu, gali, gali, galime, galite, gali. Mokėti memakai -a: moku, moki, moka, mokame, mokate, moka. Mėgti mendapat tambahan st pada kala kini: mėgstu, mėgsti, mėgsta, mėgstame, mėgstate, mėgsta; kala lampaunya ialah mėgo. Kata nafi dicantumkan pada kata kerja seperti biasa: nenoriu (saya tidak mahu), negaliu (saya tidak boleh), nemoku (saya tidak pandai).",
+					"Bahasa Lithuania membezakan galėti daripada mokėti, lebih kurang seperti boleh dan pandai dalam bahasa Melayu. Galėti bermaksud dapat atau dibenarkan melakukan sesuatu pada masa tertentu: Šiandien negaliu ateiti (hari ini saya tidak dapat datang), Ar galiu paklausti? (bolehkah saya bertanya?). Mokėti pula ialah kemahiran yang telah dipelajari: Moku vairuoti (saya pandai memandu), Ji moka groti gitara (dia pandai bermain gitar). Dalam bahasa Melayu, boleh kadang-kadang dipakai juga untuk kemahiran, seperti saya boleh berenang; dalam bahasa Lithuania, pakailah mokėti untuk maksud itu. Jadi Nemoku plaukti bermaksud saya tidak pernah belajar berenang, manakala Dabar negaliu plaukti bermaksud saya tidak dapat berenang sekarang, mungkin kerana airnya terlalu sejuk. Mokėti juga boleh mengambil bahasa sebagai objek: Moku lietuvių kalbą (saya tahu bahasa Lithuania).",
+					"Mėgti bermaksud suka melakukan sesuatu secara tetap, sebagai kebiasaan atau kegemaran: Mėgstu gaminti (saya suka memasak), Jis mėgsta futbolą (dia suka bola sepak). Satu lagi cara untuk menyatakan suka, iaitu man patinka, mempunyai pelajarannya sendiri. Apabila norėti diikuti kata nama dan bukan kata kerja, kata nama itu biasanya menjadi genitif: Noriu kavos (saya mahu kopi), Ko nori? (awak mahu apa?)."
+				],
+				"examples": [
+					{
+						"id": "a1-want-can-1",
+						"text": "Noriu valgyti.",
+						"translation": "Saya mahu makan.",
+						"focus": "valgyti",
+						"distractors": [
+							"valgau",
+							"valgo",
+							"valgys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-2",
+						"text": "Ar tu gali man padėti?",
+						"translation": "Bolehkah awak menolong saya?",
+						"focus": "gali",
+						"distractors": [
+							"galiu",
+							"galite",
+							"galėti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-3",
+						"text": "Mano sesuo moka plaukti.",
+						"translation": "Saudara perempuan saya pandai berenang.",
+						"focus": "moka",
+						"distractors": [
+							"moki",
+							"mokame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-4",
+						"text": "Jis mėgsta skaityti.",
+						"translation": "Dia suka membaca.",
+						"focus": "mėgsta",
+						"distractors": [
+							"mėgstu",
+							"mėgstame",
+							"mėgti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-5",
+						"text": "Šiandien negaliu ateiti.",
+						"translation": "Hari ini saya tidak dapat datang.",
+						"focus": "ateiti",
+						"distractors": [
+							"ateinu",
+							"ateis",
+							"atėjau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-6",
+						"text": "Mes norime eiti į kiną.",
+						"translation": "Kami mahu pergi ke pawagam.",
+						"focus": "norime",
+						"distractors": [
+							"norite",
+							"noriu",
+							"nori"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-7",
+						"text": "Noriu kavos.",
+						"translation": "Saya mahu kopi.",
+						"focus": "kavos",
+						"distractors": [
+							"kava",
+							"kavoje"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-want-can-8",
+						"text": "Moku lietuvių kalbą.",
+						"translation": "Saya tahu bahasa Lithuania.",
+						"focus": "kalbą",
+						"distractors": [
+							"kalba",
+							"kalboje"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"norėti",
+					"galėti",
+					"mokėti",
+					"mėgti"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Reikia, galima, negalima + dative",
+			"lesson": {
+				"id": "a1-reikia",
+				"level": "a1",
+				"title": "Reikia, galima, negalima + datif",
+				"summary": "Reikia (perlu), galima (dibenarkan) dan negalima (tidak dibenarkan) tidak mempunyai subjek dan tidak pernah berubah mengikut orang. Orang yang terlibat berada dalam datif: Man reikia eiti (saya perlu pergi). Ar čia galima rūkyti? Ne, negalima.",
+				"pattern": [
+					"man, tau, jam, jai, mums, jums, jiems, joms + reikia + infinitif",
+					"Man reikia eiti. · Man reikia laiko. (genitif)",
+					"Ar čia galima rūkyti? Ne, negalima."
+				],
+				"body": [
+					"Reikia bermaksud perlu atau memerlukan. Kata ini tidak pernah berubah mengikut orang, kerana dalam bahasa Lithuania ayat itu tidak mempunyai subjek. Orang yang memerlukan sesuatu berada dalam datif, iaitu kasus yang bermaksud kepada atau bagi: Man reikia eiti (saya perlu pergi, secara harfiah bagi saya perlu pergi), Tau reikia pailsėti (awak perlu berehat), Mums reikia pasikalbėti (kita perlu berbincang). Bentuk datif kata ganti nama diri ialah man (saya), tau (awak), jam (dia, lelaki), jai (dia, perempuan), mums (kami, kita), jums (anda, jamak dan sopan), jiems (mereka, maskulin) dan joms (mereka, feminin). Kata nama juga mempunyai akhiran datif, seperti broliui (kepada saudara lelaki) dan mamai (kepada emak); datif mempunyai pelajarannya sendiri pada tahap berikutnya.",
+					"Reikia boleh diikuti infinitif, seperti di atas, atau kata nama untuk benda yang diperlukan. Kata nama itu menjadi genitif: Man reikia laiko (saya memerlukan masa), Jai reikia pagalbos (dia memerlukan pertolongan), Ko tau reikia? (apakah yang awak perlukan?). Dalam pertuturan santai anda juga akan mendengar akusatif, seperti Man reikia pagalbą, tetapi bentuk bakunya ialah genitif. Pada kala lampau, reikia menjadi reikėjo, dan pada kala depan reikės: Vakar man reikėjo dirbti (semalam saya perlu bekerja), Rytoj mums reikės automobilio (esok kami akan memerlukan kereta). Tanpa menyebut orang, ayatnya menyatakan peraturan umum: Reikia gerti daug vandens (kita perlu minum banyak air).",
+					"Galima bermaksud boleh dalam erti dibenarkan, dan negalima bermaksud tidak boleh, dilarang. Kedua-duanya lazim pada papan tanda dan dalam peraturan: Čia negalima rūkyti (dilarang merokok di sini), Čia galima statyti automobilį (kereta boleh diletakkan di sini). Ar galima? (bolehkah?) ialah cara yang sopan untuk meminta izin, misalnya sebelum duduk atau masuk, dan jawapan pendeknya ialah Galima atau Negalima. Orang boleh ditambahkan dalam datif: Ar vaikams čia galima žaisti? (bolehkah kanak-kanak bermain di sini?).",
+					"Kesilapan yang biasa ialah memakai nominatif, kerana dalam bahasa Melayu saya ialah subjek dalam saya perlu dan saya boleh: Aš reikia adalah salah, begitu juga Aš galima. Kekalkan orang dalam datif dan kata kerja dalam satu bentuknya yang tetap. Jangan kelirukan galima dengan galiu dan gali daripada galėti (boleh, dapat), yang mempunyai subjek dalam nominatif: Aš galiu ateiti (saya boleh datang)."
+				],
+				"examples": [
+					{
+						"id": "a1-reikia-1",
+						"text": "Man reikia eiti.",
+						"translation": "Saya perlu pergi.",
+						"focus": "Man",
+						"distractors": [
+							"Aš",
+							"Mane",
+							"Mano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-2",
+						"text": "Tau reikia pailsėti.",
+						"translation": "Awak perlu berehat.",
+						"focus": "Tau",
+						"distractors": [
+							"Tu",
+							"Tave",
+							"Tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-3",
+						"text": "Ar čia galima rūkyti?",
+						"translation": "Bolehkah merokok di sini?",
+						"focus": "galima",
+						"distractors": [
+							"galimai",
+							"galėti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-4",
+						"text": "Čia negalima stovėti.",
+						"translation": "Tidak boleh berdiri di sini.",
+						"focus": "negalima",
+						"distractors": [
+							"ne galima",
+							"negalimas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-5",
+						"text": "Rytoj mums reikės automobilio.",
+						"translation": "Esok kami akan memerlukan kereta.",
+						"focus": "mums",
+						"distractors": [
+							"mes",
+							"mus",
+							"mūsų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-6",
+						"text": "Ko jums reikia?",
+						"translation": "Apakah yang anda perlukan?",
+						"focus": "jums",
+						"distractors": [
+							"jūs",
+							"jus",
+							"jūsų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-7",
+						"text": "Jai reikia pagalbos.",
+						"translation": "Dia memerlukan pertolongan.",
+						"focus": "pagalbos",
+						"distractors": [
+							"pagalba",
+							"pagalbai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reikia-8",
+						"text": "Aš galiu ateiti rytoj.",
+						"translation": "Saya boleh datang esok.",
+						"focus": "galiu",
+						"distractors": [
+							"galima",
+							"gali",
+							"galite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"reikėti",
+					"galima",
+					"negalima"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Verbs with -si",
+			"lesson": {
+				"id": "a1-reflexive",
+				"level": "a1",
+				"title": "Kata kerja dengan -si: praustis, mokytis",
+				"summary": "Kata kerja refleksif berakhir dengan -tis dalam infinitif dan menambahkan -si selepas akhiran orang: prausiuosi, prausiesi, prausiasi. Dengan ne atau awalan, si berpindah ke bahagian depan kata kerja: nesimoko (tidak belajar), apsirengia (memakai pakaian).",
+				"pattern": [
+					"praustis: prausiuosi, prausiesi, prausiasi · prausiamės, prausiatės, prausiasi",
+					"mokytis: mokausi, mokaisi, mokosi · mokomės, mokotės, mokosi",
+					"ne + si + kata kerja: nesimoko · awalan + si + kata kerja: apsirengia"
+				],
+				"body": [
+					"Banyak kata kerja bahasa Lithuania mempunyai bentuk refleksif yang berakhir dengan -tis dan bukan -ti. Akhiran refleksif sering bermaksud diri sendiri: prausti (membasuh atau memandikan seseorang) dan praustis (membersihkan diri), rengti (memakaikan pakaian kepada seseorang) dan rengtis (berpakaian). Banyak kata kerja harian lazim dipakai dalam bentuk ini, dan padanannya dalam bahasa Melayu tidak mengandungi kata diri: mokytis (belajar), keltis (bangun), juoktis (ketawa), jaustis (berasa), vadintis (bernama, dipanggil).",
+					"Pada kala kini, akhiran refleksif ditambahkan selepas akhiran biasa. Ambil praustis, yang kata kerja biasanya prausti mempunyai kala kini prausia: aš prausiuosi (saya membersihkan diri), tu prausiesi (awak membersihkan diri), jis prausiasi (dia membersihkan diri), mes prausiamės (kami membersihkan diri), jūs prausiatės (anda semua membersihkan diri), jie prausiasi (mereka membersihkan diri). Peraturannya: -iu menjadi -iuosi, -i menjadi -iesi, orang ketiga menambahkan -si, dan -me serta -te menjadi -mės dan -tės. Selepas -au dan -ai, hanya -si yang ditambahkan, jadi mokytis, dengan kala kini mokosi, menjadi mokausi, mokaisi, mokosi, mokomės, mokotės, mokosi, dan keltis menjadi keliuosi, keliesi, keliasi.",
+					"Partikel refleksif berpindah apabila ada unsur di hadapan kata kerja. Dengan ne, si terletak antara ne dengan kata kerja, dan hujung kata kerja kehilangannya: mokosi (belajar) tetapi nesimoko (tidak belajar), keliuosi (saya bangun) tetapi nesikeliu (saya tidak bangun). Hal yang sama berlaku dengan awalan: rengiasi (sedang berpakaian) tetapi apsirengia (memakai pakaian hingga siap), daripada apsirengti. Jadi si terletak sama ada selepas awalan atau di hujung sekali, tidak pernah di kedua-dua tempat.",
+					"Sesetengah kata kerja refleksif tidak mengambil objek akusatif, tetapi kasus lain. Mokytis memerlukan genitif untuk perkara yang dipelajari: Mokausi lietuvių kalbos (saya belajar bahasa Lithuania). Vadintis mengambil nama dalam nominatif: Kaip vadinasi ši gatvė? (apakah nama jalan ini?). Praustis sudah mengandungi makna diri sendiri, jadi apabila anda memandikan orang lain, pakailah kata kerja biasa dengan objek akusatif: Mama prausia vaiką (emak memandikan anaknya). Hafal kata kerja refleksif bersama tiga bentuk utamanya, seperti yang disenaraikan dalam kamus: mokytis, mokosi, mokėsi."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-1",
+						"text": "Aš prausiuosi kas rytą.",
+						"translation": "Saya membersihkan diri setiap pagi.",
+						"focus": "prausiuosi",
+						"distractors": [
+							"prausiesi",
+							"prausiasi",
+							"prausuosi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-2",
+						"text": "Kur tu mokaisi?",
+						"translation": "Awak belajar di mana?",
+						"focus": "mokaisi",
+						"distractors": [
+							"mokausi",
+							"mokosi",
+							"mokiesi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-3",
+						"text": "Mes mokomės lietuvių kalbos.",
+						"translation": "Kami belajar bahasa Lithuania.",
+						"focus": "mokomės",
+						"distractors": [
+							"mokotės",
+							"mokamės",
+							"mokosi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-4",
+						"text": "Kada jūs keliatės?",
+						"translation": "Pukul berapa anda bangun?",
+						"focus": "keliatės",
+						"distractors": [
+							"keliamės",
+							"keliasi",
+							"kelatės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-5",
+						"text": "Vaikai greitai apsirengia.",
+						"translation": "Kanak-kanak itu cepat memakai pakaian.",
+						"focus": "apsirengia",
+						"distractors": [
+							"apsirengiasi",
+							"aprengiasi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-6",
+						"text": "Kaip vadinasi ši gatvė?",
+						"translation": "Apakah nama jalan ini?",
+						"focus": "vadinasi",
+						"distractors": [
+							"vadina",
+							"vadinuosi",
+							"vadiniesi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-7",
+						"text": "Mano brolis nesimoko, jis dirba.",
+						"translation": "Saudara lelaki saya tidak belajar, dia bekerja.",
+						"focus": "nesimoko",
+						"distractors": [
+							"nemokosi",
+							"nesimokosi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-8",
+						"text": "Mama prausia vaiką.",
+						"translation": "Emak memandikan anaknya.",
+						"focus": "prausia",
+						"distractors": [
+							"prausiasi",
+							"prausiuosi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"praustis",
+					"mokytis",
+					"keltis",
+					"vadintis"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Liking: man patinka",
+			"lesson": {
+				"id": "a1-patinka",
+				"level": "a1",
+				"title": "Menyatakan suka: man patinka",
+				"summary": "Dalam bahasa Lithuania, saya suka biasanya man patinka, secara harfiah menyenangkan bagi saya. Orang yang suka berada dalam datif dan benda yang disukai ialah subjek dalam nominatif: Man patinka kava. Jai patinka šokti. Patinka tidak berubah untuk benda jamak.",
+				"pattern": [
+					"datif + patinka + nominatif: Man patinka kava.",
+					"datif + patinka + infinitif: Jai patinka šokti.",
+					"Man patinka obuoliai. · Man nepatinka lietus."
+				],
+				"body": [
+					"Cara yang paling lazim untuk menyatakan suka ialah dengan kata kerja patikti (menyenangkan hati). Susunannya terbalik berbanding bahasa Melayu. Orang yang suka berada dalam datif, iaitu kasus yang anda temui bersama reikia, dan benda yang disukai ialah subjek dalam nominatif: Man patinka kava (saya suka kopi, secara harfiah kopi menyenangkan bagi saya), Ar tau patinka Vilnius? (adakah awak suka Vilnius?), Jam patinka muzika (dia suka muzik). Bentuk datifnya ialah man, tau, jam, jai, mums, jums, jiems, joms (bagi saya, awak, dia lelaki, dia perempuan, kami atau kita, anda, mereka maskulin, mereka feminin); dengan kata nama: Broliui patinka futbolas (saudara lelaki saya suka bola sepak).",
+					"Patinka ialah bentuk orang ketiga kala kini, jadi bentuk ini dipakai untuk satu benda dan juga untuk banyak benda: Man patinka šis miestas (saya suka bandar ini) dan Man patinka obuoliai (saya suka epal), Vaikams patinka ledai (kanak-kanak suka aiskrim). Patinka juga boleh diikuti infinitif: Jai patinka šokti (dia suka menari), Mums patinka keliauti (kami suka mengembara). Pada kala lampau bentuknya patiko: Ar tau patiko filmas? (adakah awak suka filem tadi?), dan pada kala depan patiks.",
+					"Oleh sebab benda yang disukai ialah subjek, benda itu tetap dalam nominatif walaupun dalam ayat nafi: Man nepatinka lietus (saya tidak suka hujan), Jam nepatiko filmas (dia tidak suka filem itu). Hanya objek langsung yang dinafikan menjadi genitif, dan di sini tiada objek langsung. Apabila yang disukai ialah orang, patikti berubah mengikut orang itu: Tu man patinki (saya suka awak, secara harfiah awak menyenangkan bagi saya), Ar aš tau patinku? (adakah awak suka saya?).",
+					"Mėgti (suka, gemar) juga bermaksud suka, tetapi susunannya sama seperti suka dalam bahasa Melayu, dengan subjek dan objek, dan objeknya dalam akusatif: Aš mėgstu kavą (saya suka kopi). Patinka ialah pilihan harian, terutamanya untuk tanggapan pertama dan untuk sesuatu yang sedang anda nikmati, manakala mėgti lebih cenderung menggambarkan kegemaran dan kebiasaan yang berkekalan. Kedua-duanya betul, tetapi jangan campurkan polanya: Aš patinka kava dan Man mėgstu kavą adalah salah."
+				],
+				"examples": [
+					{
+						"id": "a1-patinka-1",
+						"text": "Man patinka kava.",
+						"translation": "Saya suka kopi.",
+						"focus": "Man",
+						"distractors": [
+							"Aš",
+							"Mane",
+							"Mano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-2",
+						"text": "Jai patinka šokti.",
+						"translation": "Dia suka menari.",
+						"focus": "Jai",
+						"distractors": [
+							"Ji",
+							"Ją"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-3",
+						"text": "Ar tau patinka Vilnius?",
+						"translation": "Adakah awak suka Vilnius?",
+						"focus": "Vilnius",
+						"distractors": [
+							"Vilnių",
+							"Vilniaus",
+							"Vilniui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-4",
+						"text": "Vaikams patinka ledai.",
+						"translation": "Kanak-kanak suka aiskrim.",
+						"focus": "ledai",
+						"distractors": [
+							"ledus",
+							"ledų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-5",
+						"text": "Mums patinka keliauti.",
+						"translation": "Kami suka mengembara.",
+						"focus": "keliauti",
+						"distractors": [
+							"keliaujame",
+							"keliauja"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-6",
+						"text": "Tu man labai patinki.",
+						"translation": "Saya sangat suka awak.",
+						"focus": "patinki",
+						"distractors": [
+							"patinka",
+							"patinku"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-7",
+						"text": "Man nepatinka lietus.",
+						"translation": "Saya tidak suka hujan.",
+						"focus": "lietus",
+						"distractors": [
+							"lietaus",
+							"lietų"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-patinka-8",
+						"text": "Aš mėgstu kavą.",
+						"translation": "Saya suka kopi.",
+						"focus": "kavą",
+						"distractors": [
+							"kava",
+							"kavos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"patikti"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Adverbs: gerai, greitai, lietuviškai",
+			"lesson": {
+				"id": "a1-adverbs",
+				"level": "a1",
+				"title": "Adverba: gerai, greitai, lietuviškai",
+				"summary": "Kebanyakan adverba dibentuk daripada kata adjektif dengan akhiran -ai: geras → gerai, greitas → greitai, dan gražus → gražiai. Kata adjektif berakhiran -iškas menghasilkan adverba untuk bahasa: kalbėti lietuviškai, angliškai.",
+				"pattern": [
+					"-as → -ai: geras → gerai, greitas → greitai, lėtas → lėtai",
+					"-us → -iai: gražus → gražiai, garsus → garsiai, tylus → tyliai",
+					"kalbėti lietuviškai, angliškai, vokiškai, rusiškai"
+				],
+				"body": [
+					"Kata adjektif menerangkan kata nama; adverba menerangkan kata kerja dan menyatakan cara sesuatu dilakukan. Dalam bahasa Lithuania, kebanyakan adverba dibentuk daripada kata adjektif dengan akhiran -ai. Kata adjektif berakhiran -as menggugurkannya dan menambahkan -ai: geras (baik, bagus) menjadi gerai (dengan baik), greitas (laju, cepat) menjadi greitai (dengan cepat), lėtas (perlahan) menjadi lėtai (dengan perlahan), blogas (buruk) menjadi blogai (dengan buruk), lengvas (mudah) menjadi lengvai (dengan mudah). Akhiran adverba tidak pernah berubah: jis dirba gerai, ji dirba gerai, jie dirba gerai (dia, mereka bekerja dengan baik). Adverba sering terletak di hadapan kata kerja, tetapi boleh juga mengikutinya.",
+					"Kata adjektif berakhiran -us mengambil -iai: gražus (cantik, indah) menjadi gražiai (dengan indah), garsus (kuat bunyinya) menjadi garsiai (dengan suara kuat), tylus (senyap) menjadi tyliai (dengan senyap), sunkus (sukar, berat) menjadi sunkiai (dengan susah payah). Dalam bahasa Melayu, satu kata seperti laju boleh menerangkan kata nama dan juga kata kerja; dalam bahasa Lithuania, pakailah kata adjektif untuk kata nama dan adverba untuk kata kerja: Ji gera mokytoja (dia guru yang baik) tetapi Ji gerai moko (dia mengajar dengan baik); Jis greitas vairuotojas (dia pemandu yang laju) tetapi Jis greitai vairuoja (dia memandu laju). Jis kalba geras adalah salah. Gerai juga ialah jawapan harian kepada Kaip sekasi? (apa khabar?): Gerai, ačiū (baik, terima kasih).",
+					"Kata adjektif berakhiran -iškas, yang banyak daripadanya dibentuk daripada nama bangsa, menghasilkan adverba berakhiran -iškai, dan inilah cara untuk menyatakan dalam sesuatu bahasa: lietuviškai (dalam bahasa Lithuania), angliškai (dalam bahasa Inggeris), vokiškai (dalam bahasa Jerman), rusiškai (dalam bahasa Rusia), prancūziškai (dalam bahasa Perancis), ispaniškai (dalam bahasa Sepanyol). Adverba ini dipakai dengan kalbėti (bercakap), rašyti (menulis) dan suprasti (memahami): Ar kalbate angliškai? (adakah anda bertutur dalam bahasa Inggeris?), Truputį kalbu lietuviškai (saya bertutur sedikit dalam bahasa Lithuania), Nesuprantu vokiškai (saya tidak faham bahasa Jerman)."
+				],
+				"examples": [
+					{
+						"id": "a1-adverbs-1",
+						"text": "Tu labai gerai kalbi lietuviškai.",
+						"translation": "Awak bertutur dalam bahasa Lithuania dengan sangat baik.",
+						"focus": "gerai",
+						"distractors": [
+							"geras",
+							"gera",
+							"geri"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adverbs-2",
+						"text": "Jis vairuoja greitai.",
+						"translation": "Dia memandu laju.",
+						"focus": "greitai",
+						"distractors": [
+							"greitas",
+							"greita",
+							"greito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adverbs-3",
+						"text": "Ji gražiai dainuoja.",
+						"translation": "Dia menyanyi dengan indah.",
+						"focus": "gražiai",
+						"distractors": [
+							"graži",
+							"gražus",
+							"gražai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adverbs-4",
+						"text": "Ar jūs kalbate angliškai?",
+						"translation": "Adakah anda bertutur dalam bahasa Inggeris?",
+						"focus": "angliškai",
+						"distractors": [
+							"angliškas",
+							"angliškų",
+							"angliška"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adverbs-5",
+						"text": "Bibliotekoje reikia kalbėti tyliai.",
+						"translation": "Di perpustakaan, kita perlu bercakap dengan perlahan.",
+						"focus": "tyliai",
+						"distractors": [
+							"tylus",
+							"tyli",
+							"tylai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adverbs-6",
+						"text": "Nesuprantu vokiškai.",
+						"translation": "Saya tidak faham bahasa Jerman.",
+						"focus": "vokiškai",
+						"distractors": [
+							"vokiškas",
+							"vokiška"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adverbs-7",
+						"text": "Jis geras mokytojas.",
+						"translation": "Dia guru yang baik.",
+						"focus": "geras",
+						"distractors": [
+							"gerai",
+							"gero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gerai",
+					"greitai",
+					"lietuviškai"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Joining sentences: ir, o, bet, nes, todėl",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "Menghubungkan ayat: ir, o, bet, nes, todėl",
+				"summary": "Ir bermaksud dan; o menyatakan perbandingan, seperti manakala; bet bermaksud tetapi; nes bermaksud kerana dan todėl bermaksud jadi. Letakkan koma di hadapan o, bet, nes dan todėl apabila kata itu menghubungkan dua ayat, tetapi tidak di hadapan ir yang tunggal.",
+				"pattern": [
+					"A ir B · A, o B · A, bet B",
+					"A, nes B (kerana) · A, todėl B (jadi)",
+					"Aš dirbu, o tu mokaisi. Sergu, todėl nedirbu."
+				],
+				"body": [
+					"Ir (dan) menghubungkan kata dan ayat yang sekadar seiring: brolis ir sesuo (saudara lelaki dan saudara perempuan), Aš dirbu ir mokausi (saya bekerja dan belajar). Ir juga boleh bermaksud juga: Ir aš! (saya juga!). Tiada koma di hadapan ir yang tunggal, walaupun antara dua ayat lengkap: Lyja ir pučia vėjas (hujan turun dan angin bertiup).",
+					"O ialah kata hubung khas bahasa Lithuania. Pakailah o apabila dua orang atau dua perkara diletakkan sebelah-menyebelah dan dibandingkan, seperti manakala atau sedangkan dalam bahasa Melayu: Aš dirbu, o tu mokaisi (saya bekerja, manakala awak belajar), Brolis gyvena Kaune, o sesuo Vilniuje (saudara lelaki saya tinggal di Kaunas, manakala saudara perempuan saya di Vilnius). O juga membentuk pola bukan ini tetapi itu: Jis ne gydytojas, o mokytojas (dia bukan doktor tetapi guru). Pada permulaan soalan, o bermaksud bagaimana pula dengan: O tu? (awak pula?). Bet (tetapi) dipakai untuk sesuatu yang di luar jangkaan atau untuk bantahan: Noriu eiti, bet neturiu laiko (saya mahu pergi, tetapi saya tidak ada masa). Sebagai panduan kasar, o membandingkan dua fakta, manakala bet menyatakan bahawa yang kedua bercanggah dengan jangkaan yang timbul daripada yang pertama. Berhati-hati dengan pola bukan … tetapi: di situ bahasa Lithuania memakai o.",
+					"Nes (kerana) memberikan sebab dan terletak selepas ayat utama: Šiandien nedirbu, nes sergu (hari ini saya tidak bekerja kerana saya sakit). Todėl (jadi, oleh itu) memberikan akibat, dan sebabnya disebut dahulu: Sergu, todėl šiandien nedirbu (saya sakit, jadi hari ini saya tidak bekerja). Kedua-duanya menyatakan hal yang sama dari dua hujung yang bertentangan. Untuk bertanya mengapa, pakailah kodėl (mengapa).",
+					"Peraturan tanda baca bahasa Lithuania tegas tentang kata-kata ini. Letakkan koma di hadapan o, bet dan nes, dan di hadapan todėl apabila kata itu memulakan bahagian kedua ayat: Lyja, todėl liekame namie (hujan turun, jadi kami tinggal di rumah sahaja). Ir yang tunggal tidak memerlukan koma. Koma juga diletakkan di hadapan kad (bahawa) dan kuris (yang), yang akan anda temui kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "Aš dirbu, o tu mokaisi.",
+						"translation": "Saya bekerja, manakala awak belajar.",
+						"focus": "o tu",
+						"distractors": [
+							"kodėl tu",
+							"nei tu",
+							"o tau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Noriu eiti, bet neturiu laiko.",
+						"translation": "Saya mahu pergi, tetapi saya tidak ada masa.",
+						"focus": "bet",
+						"distractors": [
+							"kodėl",
+							"nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Šiandien nedirbu, nes sergu.",
+						"translation": "Hari ini saya tidak bekerja kerana saya sakit.",
+						"focus": "nes",
+						"distractors": [
+							"todėl",
+							"kodėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Sergu, todėl šiandien nedirbu.",
+						"translation": "Saya sakit, jadi hari ini saya tidak bekerja.",
+						"focus": "todėl",
+						"distractors": [
+							"nes",
+							"kodėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Brolis gyvena Kaune, o sesuo Vilniuje.",
+						"translation": "Saudara lelaki saya tinggal di Kaunas, manakala saudara perempuan saya di Vilnius.",
+						"focus": "o sesuo",
+						"distractors": [
+							"kodėl sesuo",
+							"nei sesuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Turiu brolį ir seserį.",
+						"translation": "Saya mempunyai seorang saudara lelaki dan seorang saudara perempuan.",
+						"focus": "ir",
+						"distractors": [
+							"o",
+							"nes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "Jis ne gydytojas, o mokytojas.",
+						"translation": "Dia bukan doktor tetapi guru.",
+						"focus": "o mokytojas",
+						"distractors": [
+							"kodėl mokytojas",
+							"ir mokytojas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-8",
+						"text": "Lyja ir pučia vėjas.",
+						"translation": "Hujan turun dan angin bertiup.",
+						"focus": "ir",
+						"distractors": [
+							"kodėl",
+							"todėl"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir",
+					"o",
+					"bet",
+					"nes",
+					"todėl"
+				]
+			}
+		}
+	]
+}

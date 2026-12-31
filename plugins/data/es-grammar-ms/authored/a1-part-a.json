@@ -1,0 +1,2560 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subject pronouns: tú, vosotros, usted, ustedes",
+			"lesson": {
+				"id": "a1-subject-pronouns-address",
+				"level": "a1",
+				"title": "Kata ganti nama subjek: yo, tú, vosotros, usted dan empat cara menyapa lawan bicara",
+				"summary": "Bahasa Sepanyol mempunyai kata ganti nama bagi setiap orang dan empat cara menyapa lawan bicara: tú dan vosotros (tidak formal, seorang atau beberapa orang), usted dan ustedes (formal). Di Sepanyol bentuk tidak formal ialah kebiasaan harian, dan kata ganti nama biasanya digugurkan.",
+				"pattern": [
+					"yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+					"seorang: tú (tidak formal), usted (formal); beberapa orang: vosotros (tidak formal), ustedes (formal)",
+					"usted memakai bentuk kata kerja él: ¿Cómo estás? (tú) / ¿Cómo está usted? (usted)"
+				],
+				"body": [
+					"Kata ganti nama subjek ialah yo (saya), tú (awak, seorang), él (dia, lelaki), ella (dia, perempuan), nosotros (kami atau kita), vosotros (kamu semua), ellos dan ellas (mereka), serta bentuk hormat usted dan ustedes. Bahasa Melayu memakai dia untuk lelaki dan perempuan, tetapi bahasa Sepanyol membezakan él dengan ella; sebaliknya, nosotros merangkumi kami dan kita. Yo tidak ditulis dengan huruf besar di tengah ayat. Tú dan él mempunyai tanda aksen, yang membezakannya daripada tu (milik awak) dan el (artikel tentu). Nosotros, vosotros dan ellos mempunyai bentuk feminin, iaitu nosotras, vosotras dan ellas, yang dipakai hanya apabila seluruh kumpulan itu perempuan. Kumpulan campuran memakai bentuk maskulin: Ana dan Pedro ialah ellos, dan kumpulan sembilan orang perempuan dan seorang lelaki tetap ellos. Dalam tulisan, usted dan ustedes sering disingkatkan menjadi Ud. dan Uds., atau Vd. dan Vds.",
+					"Di Sepanyol ada empat cara menyapa lawan bicara. Tú dipakai untuk seorang yang anda kenal atau anggap setaraf: kawan, keluarga, rakan sekerja, rakan sekelas, pelayan di bar, dan pada amalannya kebanyakan orang yang berumur bawah kira-kira lima puluh tahun. Vosotros (vosotras untuk kumpulan perempuan) ialah bentuk jamak tú: anda memakainya kepada sekumpulan kawan, ibu bapa anda dan rakan-rakan sekerja. Usted (seorang) dan ustedes (beberapa orang) adalah formal: untuk orang tua yang tidak dikenali, situasi yang sangat formal atau surat rasmi. Sepanyol jauh lebih jarang memakai usted berbanding Amerika Latin, dan jika dipakai kepada orang muda atau rakan sekerja, bunyinya dingin, malah sedikit menyindir. Penutur bahasa Melayu yang biasa menyapa rakan sekerja dengan Encik, Cik atau Puan mudah tersilap di sini: kepada rakan sekerja di Sepanyol, orang biasanya memakai tú. Jika ragu-ragu, mulakan dengan usted kepada orang yang lebih tua dan ikut cara mereka: jika mereka memakai tú kepada anda, buatlah begitu juga. Di Amerika Latin vosotros tidak dipakai: ustedes ialah bentuk jamak untuk semua orang, termasuk kawan, dan di beberapa buah negara vos menggantikan tú. Di Sepanyol anda memerlukan vosotros, dan anda akan mendengarnya sepanjang masa.",
+					"Usted dan ustedes berasal daripada gelaran lama, vuestra merced (lebih kurang “tuan yang mulia”), maka kedua-duanya memakai bentuk kata kerja él dan ellos, bukan bentuk tú dan vosotros. Kepada kawan anda berkata ¿Cómo estás? (Apa khabar?), kepada orang tua yang tidak dikenali ¿Cómo está usted?; kepada sekumpulan kawan ¿Cómo estáis?, kepada sekumpulan orang yang tidak dikenali ¿Cómo están ustedes? Begitu juga ¿Cómo te llamas? (tú) tetapi ¿Cómo se llama usted? (Siapa nama encik atau puan?). Anda akan mempelajari bentuk kata kerja satu demi satu dalam pelajaran yang berikutnya; buat masa ini, perhatikan bahawa usted memakai bentuk yang sama dengan él dan ella.",
+					"Kata kerja bahasa Sepanyol berubah akhirannya mengikut orang, jadi akhiran itu sudah menunjukkan siapa yang melakukan sesuatu, dan kata ganti nama biasanya digugurkan. Kata kerja bahasa Melayu tidak berubah mengikut orang, maka penuturnya cenderung meletakkan yo di hadapan setiap kata kerja seperti saya; dalam bahasa Sepanyol bunyinya terlalu mendesak, seolah-olah anda menekankan saya sepanjang masa. Kata ganti nama subjek dipakai untuk pertentangan atau penegasan, bersendirian sebagai jawapan pendek (¿Quién? Yo. Siapa? Saya.), selepas y dalam soalan pendek (Bien, ¿y tú? Baik, awak pula?), dan dengan usted, yang sering dikekalkan supaya kedengaran sopan dan tidak dikelirukan dengan él dan ella."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-address-1",
+						"text": "Bien, gracias. ¿Y tú?",
+						"translation": "Baik, terima kasih. Awak pula?",
+						"focus": "tú",
+						"distractors": [
+							"tu",
+							"ti",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-2",
+						"text": "Buenos días, señora Martín. ¿Cómo está usted?",
+						"translation": "Selamat pagi, Puan Martín. Puan apa khabar?",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-3",
+						"text": "Muy bien. ¿Y vosotros, chicos?",
+						"translation": "Sangat baik. Kamu semua pula, kawan-kawan?",
+						"focus": "vosotros",
+						"distractors": [
+							"vosotras",
+							"os",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-4",
+						"text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+						"translation": "“Siapa? Marta dan Juan?” “Ya, mereka.”",
+						"focus": "ellos",
+						"distractors": [
+							"ellas",
+							"él",
+							"nosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-5",
+						"text": "Y tú, ¿cómo te llamas?",
+						"translation": "Awak pula, siapa nama awak?",
+						"focus": "tú",
+						"distractors": [
+							"usted",
+							"ti",
+							"yo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-6",
+						"text": "Y usted, ¿cómo se llama?",
+						"translation": "Encik pula, siapa nama encik? (formal)",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-7",
+						"text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+						"translation": "Selamat petang, tuan-tuan. Tuan-tuan apa khabar?",
+						"focus": "ustedes",
+						"distractors": [
+							"vosotros",
+							"usted",
+							"tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ser: who you are and where you're from",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser: siapa anda dan dari mana asal anda (soy, eres, es, somos, sois, son)",
+				"summary": "Ser menyatakan siapa anda: nama, tempat asal, kewarganegaraan dan pekerjaan, yang tidak memakai artikel (soy profesora). Ser juga menggambarkan sifat orang dan benda. Kata ganti nama subjek biasanya digugurkan: soy de Valencia.",
+				"pattern": [
+					"yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+					"Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+					"tiada artikel di hadapan pekerjaan: Laura es médica (bukan es una médica)"
+				],
+				"body": [
+					"Ser ialah kata kerja tidak sekata: soy (saya), eres (awak), es (dia atau benda itu, dan juga usted es), somos (kami, kita), sois (kamu semua, kepada beberapa orang kawan), son (mereka, dan juga ustedes son). Dalam bahasa Melayu ayat seperti Saya guru lengkap tanpa kata kerja, tetapi dalam bahasa Sepanyol ser tidak boleh ditinggalkan: Soy profesora. Sois dipakai dengan vosotros dan sentiasa kedengaran di Sepanyol: ¿Sois de aquí? (Kamu semua orang sini?, kepada sekumpulan kawan). Di Amerika Latin anda akan mendengar ustedes son sebagai ganti. Ingat daripada pelajaran lepas bahawa usted memakai bentuk orang ketiga: Usted es el señor García, ¿verdad? (Encik ini Encik García, bukan?).",
+					"Anda memakai ser untuk memperkenalkan diri dan orang lain. Untuk nama: Soy Ana (Saya Ana); anda juga akan mendengar Me llamo Ana, yang sama biasa. Untuk tempat asal, ser + de: Soy de Valencia (Saya berasal dari Valencia), Somos de Londres (Kami berasal dari London). Untuk kewarganegaraan, kata adjektif mengikut jantina orangnya: lelaki berkata Soy inglés, soy alemán, soy español; perempuan berkata Soy inglesa, soy alemana, soy española. Untuk pekerjaan, ser + pekerjaan tanpa artikel: Soy profesora (Saya guru), Luis es camarero (Luis seorang pelayan). Oleh sebab bahasa Melayu boleh berkata seorang guru, penuturnya mudah menambah un atau una di sini; dalam bahasa Sepanyol soy una profesora kedengaran salah jika anda sekadar menyatakan pekerjaan. Nama pekerjaan juga berubah untuk perempuan: profesor, profesora (guru); médico, médica (doktor); camarero, camarera (pelayan). Ser juga menggambarkan sifat orang atau benda: Las chicas son simpáticas (Gadis-gadis itu baik dan ramah), La casa es grande (Rumah itu besar).",
+					"Oleh sebab akhiran menunjukkan orangnya, kata ganti nama subjek lazimnya digugurkan: Soy de Bilbao ialah cara yang biasa; Yo soy de Bilbao tidak salah, tetapi menekankan saya. Masukkan kata ganti nama hanya untuk pertentangan: Ella es de Sevilla, pero yo soy de Bilbao (Dia berasal dari Seville, tetapi saya dari Bilbao). Es boleh merujuk kepada dia (lelaki atau perempuan), sesuatu benda atau usted, jadi tambahkan nama atau kata ganti nama apabila konteks tidak menjelaskannya. Apabila anda bercakap tentang dua orang termasuk diri anda, kata kerjanya dalam bentuk nosotros: Mark y yo somos de Londres (Saya dan Mark berasal dari London)."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "Me llamo Carmen y soy de Valencia.",
+						"translation": "Nama saya Carmen dan saya berasal dari Valencia.",
+						"focus": "soy",
+						"distractors": [
+							"eres",
+							"es",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "¿Vosotros sois de Madrid?",
+						"translation": "Kamu semua berasal dari Madrid? (kepada beberapa orang kawan)",
+						"focus": "sois",
+						"distractors": [
+							"son",
+							"somos",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Laura es profesora.",
+						"translation": "Laura seorang guru.",
+						"focus": "es profesora",
+						"distractors": [
+							"es profesor",
+							"son profesora",
+							"somos profesora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "¿Eres inglesa, Sarah?",
+						"translation": "Awak orang Inggeris, Sarah?",
+						"focus": "Eres",
+						"distractors": [
+							"Sois",
+							"Somos",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "Mark y yo somos de Londres.",
+						"translation": "Saya dan Mark berasal dari London.",
+						"focus": "somos",
+						"distractors": [
+							"son",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+						"translation": "Dia berasal dari Seville, tetapi saya dari Bilbao.",
+						"focus": "yo soy",
+						"distractors": [
+							"yo es",
+							"yo eres",
+							"me soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-7",
+						"text": "Usted es el señor García, ¿verdad?",
+						"translation": "Encik ini Encik García, bukan?",
+						"focus": "es",
+						"distractors": [
+							"eres",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-8",
+						"text": "Las chicas son simpáticas.",
+						"translation": "Gadis-gadis itu baik dan ramah.",
+						"focus": "son",
+						"distractors": [
+							"es",
+							"eres",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gender and articles",
+			"lesson": {
+				"id": "a1-gender-articles",
+				"level": "a1",
+				"title": "Jantina tatabahasa dan artikel: el, la, un, una",
+				"summary": "Setiap kata nama bahasa Sepanyol adalah maskulin atau feminin, termasuk nama benda. Akhirannya sering membantu (-o maskulin; -a, -ción, -dad feminin), tetapi ada pengecualian, jadi pelajari setiap kata nama bersama-sama artikelnya: el coche, la casa, un día, una mano.",
+				"pattern": [
+					"el + kata nama maskulin: el coche, el libro, el día; un coche, un día",
+					"la + kata nama feminin: la casa, la canción, la ciudad; una casa, una mano",
+					"el di hadapan a- yang bertekanan: el agua, el aula (tetapi tetap feminin)"
+				],
+				"body": [
+					"Setiap kata nama bahasa Sepanyol adalah maskulin atau feminin, termasuk nama benda dan idea, dan artikel menunjukkan jantinanya. Artikel tentu, yang merujuk kepada sesuatu yang sudah diketahui, ialah el untuk kata nama maskulin dan la untuk kata nama feminin: el libro (buku itu), la mesa (meja itu). Artikel tak tentu ialah un untuk kata nama maskulin dan una untuk kata nama feminin: un libro (sebuah buku), una mesa (sebuah meja). Tiada kata nama neuter dalam bahasa Sepanyol, jadi tiada artikel ketiga untuk benda. Bahasa Melayu tidak mempunyai jantina tatabahasa dan tidak mewajibkan artikel, maka penuturnya mudah meninggalkan artikel atau lupa bahawa artikel mesti sepadan dengan kata nama.",
+					"Akhiran ialah petunjuk yang baik. Kebanyakan kata nama yang berakhir dengan -o adalah maskulin (el libro, el piso, el vaso) dan kebanyakan yang berakhir dengan -a adalah feminin (la casa, la mesa, la playa). Kata nama dengan -ción, -sión dan -dad adalah feminin: la canción (lagu), la estación (stesen), la televisión, la ciudad (bandar), la universidad. Kata nama lain yang berakhir dengan -e atau konsonan tidak memberikan petunjuk, dan anda perlu menghafalnya: el coche (kereta), el café, el hotel, la calle (jalan), la noche (malam), la luz (cahaya, lampu). Beberapa perkataan yang sangat biasa melanggar peraturan ini. El día (hari), el mapa (peta), el problema, el programa, el idioma (bahasa) dan el sistema berakhir dengan -a tetapi maskulin. La mano (tangan) berakhir dengan -o tetapi feminin, begitu juga la foto dan la moto, iaitu singkatan la fotografía dan la motocicleta. Jadi anda berkata el problema es el precio dan la foto es de Toledo.",
+					"Kata nama feminin yang bermula dengan a- bertekanan memakai el, bukan la, semata-mata untuk mengelakkan pertembungan dua bunyi a: el agua (air), el aula (bilik darjah); kata nama ini biasanya memakai un dan bukan una juga (un águila, seekor helang; una águila juga betul). Kata nama itu tetap feminin, jadi kata adjektif selepasnya berbentuk feminin: el agua fría (air sejuk). Makna benda itu sendiri tidak menunjukkan jantinanya: el sol (matahari) maskulin, la luna (bulan) feminin, dan el coche maskulin. Biasakan diri mempelajari setiap kata nama bersama-sama artikelnya: bukan coche tetapi el coche, bukan mano tetapi la mano. Bentuk jamak akan dibincangkan dalam pelajaran yang berikutnya."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-articles-1",
+						"text": "El coche es nuevo.",
+						"translation": "Kereta itu baharu.",
+						"focus": "El coche",
+						"distractors": [
+							"La coche",
+							"Lo coche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-2",
+						"text": "La canción es preciosa.",
+						"translation": "Lagu itu sangat indah.",
+						"focus": "La canción",
+						"distractors": [
+							"El canción",
+							"Lo canción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-3",
+						"text": "El problema es el precio.",
+						"translation": "Masalahnya ialah harga.",
+						"focus": "El problema",
+						"distractors": [
+							"La problema",
+							"Lo problema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-4",
+						"text": "La foto es de Toledo.",
+						"translation": "Foto itu dari Toledo.",
+						"focus": "La foto",
+						"distractors": [
+							"El foto",
+							"Lo foto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-5",
+						"text": "La ciudad es bonita.",
+						"translation": "Bandar itu cantik.",
+						"focus": "La ciudad",
+						"distractors": [
+							"El ciudad",
+							"Lo ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-6",
+						"text": "Es un mapa de Madrid.",
+						"translation": "Ini sebuah peta Madrid.",
+						"focus": "un mapa",
+						"distractors": [
+							"una mapa",
+							"uno mapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-7",
+						"text": "El agua de Madrid es buena.",
+						"reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+						"translation": "Air di Madrid bagus.",
+						"focus": "El agua",
+						"distractors": [
+							"La agua",
+							"Lo agua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-8",
+						"text": "Es una universidad.",
+						"translation": "Itu sebuah universiti.",
+						"focus": "una universidad",
+						"distractors": [
+							"un universidad",
+							"uno universidad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Plural of nouns and articles",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Bentuk jamak kata nama dan artikel: los, las, unos, unas",
+				"summary": "Kata nama yang berakhir dengan vokal ditambah -s (casas, cafés) dan yang berakhir dengan konsonan ditambah -es (ciudades, canciones). Artikel turut menjadi jamak: los, las, unos, unas. Kumpulan campuran memakai bentuk maskulin: los padres.",
+				"pattern": [
+					"vokal + s: la casa, las casas; el café, los cafés",
+					"konsonan + es: la ciudad, las ciudades; la canción, las canciones; la luz, las luces",
+					"el, la, un, una → los, las, unos, unas"
+				],
+				"body": [
+					"Kata nama yang berakhir dengan vokal umumnya ditambah -s: la casa, las casas (rumah-rumah); el libro, los libros; el café, los cafés; la calle, las calles. Kata nama yang berakhir dengan konsonan umumnya ditambah -es: la ciudad, las ciudades (bandar-bandar); el mes, los meses (bulan-bulan); el hotel, los hoteles; el color, los colores. Dalam bahasa Melayu, bentuk tunggal sudah memadai apabila bilangannya jelas (dua rumah), tetapi dalam bahasa Sepanyol kata nama jamak biasanya tetap menunjukkan bentuk jamaknya, walaupun selepas angka: dos casas. Huruf z di hujung perkataan menjadi c di hadapan -es: la luz, las luces (lampu-lampu); el lápiz, los lápices. Kata nama dengan -ción dan -sión kehilangan tanda aksen dalam bentuk jamak, kerana tekanan kekal pada suku kata yang sama dan suku kata itu bukan lagi yang terakhir: la canción, las canciones; la estación, las estaciones.",
+					"Artikel juga berubah: el menjadi los, la menjadi las, un menjadi unos dan una menjadi unas: los coches, las casas, unos amigos, unas amigas. Pelajar sering menjadikan kata nama jamak tetapi terlupa artikelnya; yang betul ialah las casas, bukan la casas. Unos dan unas bermaksud beberapa: Son unos amigos de Ana (Mereka beberapa orang kawan Ana). Di hadapan angka, maksudnya lebih kurang: Son unos veinte euros (Lebih kurang dua puluh euro).",
+					"Apabila sesuatu kumpulan terdiri daripada lelaki dan perempuan, bahasa Sepanyol memakai jamak maskulin. Los padres bermaksud ibu bapa, los hermanos bermaksud adik-beradik lelaki, atau adik-beradik lelaki dan perempuan, dan mis tíos (bapa-bapa saudara saya) juga bermaksud bapa dan ibu saudara saya. Jadi soalan ¿Tienes hermanos? bertanya tentang adik-beradik lelaki dan perempuan, seperti adik-beradik dalam bahasa Melayu. Las madres hanya bermaksud para ibu, dan las hermanas hanya adik-beradik perempuan."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Las casas son grandes.",
+						"translation": "Rumah-rumah itu besar.",
+						"focus": "Las casas",
+						"distractors": [
+							"La casas",
+							"Los casas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Los cafés son baratos.",
+						"translation": "Kopi-kopi itu murah.",
+						"focus": "cafés",
+						"distractors": [
+							"cafées",
+							"café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Madrid y Barcelona son ciudades grandes.",
+						"translation": "Madrid dan Barcelona ialah bandar-bandar besar.",
+						"focus": "ciudades",
+						"distractors": [
+							"ciudads",
+							"ciudadas",
+							"ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Las canciones son preciosas.",
+						"translation": "Lagu-lagu itu sangat indah.",
+						"focus": "canciones",
+						"distractors": [
+							"canciónes",
+							"cancións",
+							"canción"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Las luces son nuevas.",
+						"translation": "Lampu-lampu itu baharu.",
+						"focus": "luces",
+						"distractors": [
+							"luzes",
+							"luzs",
+							"luz"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Los padres de Ana son de Cádiz.",
+						"translation": "Ibu bapa Ana berasal dari Cádiz.",
+						"focus": "Los padres",
+						"distractors": [
+							"Las padres",
+							"Los padre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Son unos veinte euros.",
+						"translation": "Harganya lebih kurang dua puluh euro.",
+						"focus": "unos",
+						"distractors": [
+							"unas",
+							"uno",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Adjectives: agreement and position",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Kata adjektif: keselarasan dan kedudukan (un piso pequeño, una casa pequeña)",
+				"summary": "Kata adjektif selaras dengan kata namanya dari segi jantina dan bilangan, dan biasanya terletak selepasnya: un piso pequeño, unas casas pequeñas. Kata adjektif dengan -e dan kebanyakan yang berakhir dengan konsonan mempunyai satu bentuk untuk kedua-dua jantina: grande, azul, joven.",
+				"pattern": [
+					"kata adjektif -o: pequeño, pequeña, pequeños, pequeñas",
+					"-e dan kebanyakan yang berakhir dengan konsonan: grande, grandes; azul, azules; joven, jóvenes",
+					"kewarganegaraan: español, española; alemán, alemana; inglés, inglesa"
+				],
+				"body": [
+					"Kata adjektif bahasa Sepanyol selaras dengan kata nama dari segi jantina dan bilangan. Kata adjektif dengan -o mempunyai empat bentuk: un piso pequeño (sebuah pangsapuri kecil), una casa pequeña, unos pisos pequeños, unas casas pequeñas. Kata adjektif dengan -e dan kebanyakan yang berakhir dengan konsonan mempunyai satu bentuk untuk maskulin dan feminin, dan hanya ditambah -s atau -es untuk jamak: un coche grande, una casa grande, unas casas grandes; un coche azul, unas camisetas azules; un chico joven, unas chicas jóvenes (jóvenes memerlukan tanda aksen supaya tekanan kekal pada jo-). Lazimnya kata adjektif terletak selepas kata nama: un coche rojo (sebuah kereta merah), una ciudad bonita (sebuah bandar yang cantik), unos amigos simpáticos (beberapa orang kawan yang baik dan ramah). Susunan ini mudah bagi penutur bahasa Melayu kerana sama dengan kereta merah; un rojo coche salah. Sesetengah kata adjektif boleh juga diletakkan sebelum kata nama dengan sedikit perubahan nada, tetapi buat masa ini letakkannya selepas kata nama.",
+					"Keselarasan ini juga berlaku selepas ser, walaupun jauh daripada kata nama. Inilah yang sukar bagi penutur bahasa Melayu, kerana kecil tidak berubah dalam rumah itu kecil; dalam bahasa Sepanyol kata adjektif tetap selaras: La casa es pequeña, bukan la casa es pequeño; Los pisos son caros. Warna berkelakuan seperti kata adjektif lain: rojo, roja, rojos, rojas (merah); blanco (putih); negro (hitam); amarillo (kuning); tetapi azul (biru), verde (hijau) dan gris (kelabu) mempunyai satu bentuk untuk kedua-dua jantina. Kata adjektif lain yang biasa untuk orang dan tempat ialah alto dan bajo (tinggi, rendah), simpático (baik, ramah), antiguo (lama, tentang bangunan), moderno (moden), bonito (cantik), feo (hodoh), caro dan barato (mahal, murah), grande (besar), pequeño (kecil), nuevo dan viejo (baharu, tua atau lama).",
+					"Kata adjektif kewarganegaraan yang berakhir dengan konsonan berbeza: bentuk femininnya ditambah -a. Español, española (Sepanyol); alemán, alemana (Jerman); inglés, inglesa (Inggeris); francés, francesa (Perancis). Tanda aksen pada alemán, inglés dan francés hilang dalam bentuk feminin dan jamak, kerana tekanan tidak lagi jatuh pada suku kata terakhir: Emma es inglesa, los chicos son ingleses. Nama kewarganegaraan dan bahasa ditulis dengan huruf kecil dalam bahasa Sepanyol, berbeza daripada Inggeris atau Sepanyol dalam bahasa Melayu."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Es un piso pequeño.",
+						"translation": "Itu sebuah pangsapuri kecil.",
+						"focus": "pequeño",
+						"distractors": [
+							"pequeña",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Son unas casas pequeñas.",
+						"translation": "Itu beberapa buah rumah kecil.",
+						"focus": "pequeñas",
+						"distractors": [
+							"pequeños",
+							"pequeña",
+							"pequeñes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "La casa es pequeña.",
+						"translation": "Rumah itu kecil.",
+						"focus": "pequeña",
+						"distractors": [
+							"pequeño",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "Es un coche azul.",
+						"translation": "Itu sebuah kereta biru.",
+						"focus": "azul",
+						"distractors": [
+							"azula",
+							"azulo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Las chicas son jóvenes.",
+						"translation": "Gadis-gadis itu muda.",
+						"focus": "jóvenes",
+						"distractors": [
+							"jóvenas",
+							"joven",
+							"jovenes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Anna es alemana.",
+						"translation": "Anna orang Jerman.",
+						"focus": "alemana",
+						"distractors": [
+							"alemán",
+							"alemána",
+							"alemanes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "Emma es inglesa y Tom es inglés.",
+						"translation": "Emma orang Inggeris dan Tom juga orang Inggeris.",
+						"focus": "inglesa",
+						"distractors": [
+							"inglés",
+							"inglésa",
+							"ingleses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Es una mesa grande.",
+						"translation": "Itu sebuah meja besar.",
+						"focus": "grande",
+						"distractors": [
+							"granda",
+							"grando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Questions and question words",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Soalan dan kata tanya: qué, quién, dónde, cómo, cuál, cuánto",
+				"summary": "Soalan ya/tidak memakai perkataan yang sama dengan ayat penyata, dengan nada menaik. Kata tanya sentiasa mempunyai tanda aksen dan kata kerja biasanya terus mengikutinya: ¿De dónde eres? Dengan ser, pakai cuál, bukan qué: ¿Cuál es tu número?",
+				"pattern": [
+					"ya/tidak: ¿Eres de Madrid? (nada menaik)",
+					"kata tanya + kata kerja: ¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+					"¿Cuál es tu número? tetapi ¿Qué día es hoy? / ¿Por qué? Porque..."
+				],
+				"body": [
+					"Dalam tulisan, soalan bahasa Sepanyol dibuka dengan ¿ dan ditutup dengan ?. Soalan ya/tidak lazimnya memakai perkataan yang sama dengan ayat penyata, dengan nada menaik di hujung: Eres de Madrid (Awak berasal dari Madrid) menjadi ¿Eres de Madrid? (Awak berasal dari Madrid?). Tiada perkataan seperti adakah yang perlu ditambah. Kata tanya ialah qué (apa), quién dan quiénes (siapa), dónde (di mana), de dónde (dari mana), cómo (bagaimana), cuál dan cuáles (yang mana, apa), cuánto, cuánta, cuántos, cuántas (berapa, berapa banyak), cuándo (bila) dan por qué (mengapa). Dalam soalan, semuanya sentiasa mempunyai tanda aksen. Kata kerja biasanya terletak terus selepas kata tanya, atau selepas kata namanya (¿Qué día es hoy?), dan subjek, jika ada, terletak selepas kata kerja: ¿De dónde es Lucía? (Lucía berasal dari mana?). Bahasa Melayu boleh meletakkan kata tanya di hujung ayat, seperti Awak dari mana?, tetapi dalam soalan biasa bahasa Sepanyol kata tanya berada di hadapan. Kata sendi nama terletak di hadapan kata tanya dan kekal di situ: ¿De dónde eres?, bukan ¿Dónde eres de? ¿Cómo te llamas? (Siapa nama awak?) ialah ungkapan tetap yang memakai cómo, bukan quién seperti siapa dalam bahasa Melayu: hafalkannya secara keseluruhan.",
+					"Cuánto selaras dengan kata nama yang ditanyakan: ¿Cuántas personas sois? (Kamu semua berapa orang?), ¿Cuántos años...? (Berapa tahun...?). Quién menjadi quiénes untuk lebih daripada seorang: ¿Quiénes son Pedro y Lola? Qué dan cuál kedua-duanya boleh diterjemahkan sebagai apa. Di hadapan kata nama, pakai qué: ¿Qué día es hoy? (Hari ini hari apa?), ¿Qué número? (Nombor berapa?). Di Amerika Latin anda mungkin mendengar cuál di hadapan kata nama, tetapi di Sepanyol qué yang dipakai. Dengan ser, apabila anda meminta satu maklumat tertentu, pakai cuál: ¿Cuál es tu número de móvil? (Berapa nombor telefon bimbit awak?), ¿Cuál es la capital de Australia? (Apakah ibu negara Australia?). Qué es tu número kedengaran salah; ¿Qué es? meminta takrif, seperti dalam ¿Qué es un pincho? (Apakah itu pincho?). Jangan kelirukan quién (siapa) dengan dónde (di mana).",
+					"Mengapa dan kerana dalam bahasa Sepanyol hampir sama bunyinya tetapi berbeza ejaannya. Soalannya por qué, dua perkataan dengan tanda aksen: ¿Por qué es tan caro? (Mengapa mahal sangat?). Jawapannya porque, satu perkataan tanpa tanda aksen: Porque es nuevo (Kerana baharu). Dalam pertuturan kedua-duanya berbeza dari segi tekanan: por qué bertekanan pada qué, tetapi porque tidak pernah begitu. Porque lazimnya bersandar pada perkataan yang berikutnya tanpa tekanan sendiri; jika disebut perlahan-lahan dan dengan teliti, tekanannya pada por."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "¿De dónde eres?",
+						"translation": "Awak berasal dari mana?",
+						"focus": "De dónde",
+						"distractors": [
+							"Dónde",
+							"De donde",
+							"Dónde de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "¿Cómo te llamas?",
+						"translation": "Siapa nama awak?",
+						"focus": "Cómo",
+						"distractors": [
+							"Qué",
+							"Cuál",
+							"Como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "¿Cuál es tu número de móvil?",
+						"translation": "Berapa nombor telefon bimbit awak?",
+						"focus": "Cuál",
+						"distractors": [
+							"Qué",
+							"Cuáles",
+							"Quién"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "¿Qué día es hoy?",
+						"translation": "Hari ini hari apa?",
+						"focus": "Qué",
+						"distractors": [
+							"Cuál",
+							"Quién",
+							"Cómo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "¿Quiénes son Pedro y Lola?",
+						"translation": "Siapakah Pedro dan Lola?",
+						"focus": "Quiénes",
+						"distractors": [
+							"Quién",
+							"Cuál",
+							"Dónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "¿Cuántas personas sois?",
+						"translation": "Kamu semua berapa orang?",
+						"focus": "Cuántas",
+						"distractors": [
+							"Cuántos",
+							"Cuánta",
+							"Cuánto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
+						"reading": "/poɾ ˈke es tan ˈkaɾo poɾke es ˈnweβo/",
+						"translation": "“Mengapa mahal sangat?” “Kerana baharu.”",
+						"focus": "Por qué",
+						"distractors": [
+							"Porque",
+							"Por que",
+							"Porqué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "¿Cuándo es tu cumpleaños?",
+						"translation": "Bila hari jadi awak?",
+						"focus": "Cuándo",
+						"distractors": [
+							"Cuando",
+							"Quién",
+							"Quiénes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Present tense: -ar verbs",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "Kala kini: kata kerja sekata -ar (hablo, hablas, habla, hablamos, habláis, hablan)",
+				"summary": "Kata kerja sekata -ar menggugurkan -ar dan menerima -o, -as, -a, -amos, -áis, -an. Untuk ayat nafi, letakkan no di hadapan kata kerja: no hablo alemán. Kala kini juga merangkumi kebiasaan dan rancangan: mañana trabajo.",
+				"pattern": [
+					"hablar: hablo, hablas, habla, hablamos, habláis, hablan",
+					"no + kata kerja: No hablo alemán. (tanpa perkataan tambahan)",
+					"kebiasaan dan rancangan: Trabajo en un banco. Mañana Lucía trabaja en casa."
+				],
+				"body": [
+					"Kebanyakan kata kerja bahasa Sepanyol berakhir dengan -ar dalam bentuk infinitif: hablar (bercakap), trabajar (bekerja), estudiar (belajar), comprar (membeli), tomar (mengambil, minum), llegar (tiba). Buang -ar dan tambahkan akhiran: hablo (saya bercakap), hablas (awak bercakap), habla (dia bercakap; usted habla), hablamos (kami atau kita bercakap), habláis (kamu semua bercakap, kepada beberapa orang kawan), hablan (mereka bercakap; ustedes hablan). Dalam bahasa Melayu bercakap tidak berubah mengikut orang, jadi keenam-enam akhiran ini perlu dilatih. Bentuk vosotros habláis mempunyai tanda aksen pada á, yang sering tertinggal oleh pelajar: tekanan jatuh pada -áis, /aˈβlajs/. Seperti yang anda lihat pada ser, akhiran menunjukkan orangnya, maka kata ganti nama biasanya digugurkan: Me llamo Tom y trabajo en un banco (Nama saya Tom dan saya bekerja di bank). Anggap me llamo sebagai ungkapan tetap buat masa ini. Pakai yo hanya untuk pertentangan: Yo tomo un café con leche, ¿y tú? (Saya minum kopi susu, awak pula?).",
+					"Untuk menafikan, letakkan no terus di hadapan kata kerja: No hablo alemán (Saya tidak bercakap bahasa Jerman), Lucía no trabaja hoy (Lucía tidak bekerja hari ini). Kedudukannya sama dengan tidak dalam bahasa Melayu. Bahasa Sepanyol tidak memerlukan kata kerja bantu untuk ayat nafi: no hago hablar salah. Soalan juga tidak memerlukan kata bantu: ¿Hablas inglés? (Awak bercakap bahasa Inggeris?).",
+					"Kala kini bahasa Sepanyol luas pemakaiannya. Kala ini dipakai untuk fakta dan kebiasaan, Estudiamos inglés los lunes (Kami belajar bahasa Inggeris pada hari Isnin), untuk perkara yang sedang berlaku sekarang, ¿Qué compras? (Awak sedang membeli apa?), dan untuk rancangan yang sudah tetap dalam masa terdekat, sering dengan kata keterangan waktu: Mañana trabajo en casa (Esok saya bekerja dari rumah). Beberapa kata kerja -ar yang sangat biasa berubah kata dasarnya, dan banyak kata kerja adalah refleksif; kedua-duanya akan dibincangkan dalam pelajaran kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Me llamo Tom y trabajo en un banco.",
+						"translation": "Nama saya Tom dan saya bekerja di bank.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajas",
+							"trabajáis",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "¿Vosotros habláis inglés?",
+						"reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+						"translation": "Kamu semua bercakap bahasa Inggeris? (kepada beberapa orang kawan)",
+						"focus": "habláis",
+						"distractors": [
+							"hablais",
+							"hablan",
+							"hablamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "No hablo alemán.",
+						"translation": "Saya tidak bercakap bahasa Jerman.",
+						"focus": "No hablo",
+						"distractors": [
+							"Hablo no",
+							"No hago hablar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "Mañana Lucía trabaja en casa.",
+						"translation": "Esok Lucía bekerja dari rumah.",
+						"focus": "trabaja",
+						"distractors": [
+							"trabajas",
+							"trabajo",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Pablo y yo estudiamos inglés.",
+						"translation": "Saya dan Pablo belajar bahasa Inggeris.",
+						"focus": "estudiamos",
+						"distractors": [
+							"estudian",
+							"estudiáis",
+							"estudio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "Ana y Marta compran fruta en el mercado.",
+						"translation": "Ana dan Marta membeli buah di pasar.",
+						"focus": "compran",
+						"distractors": [
+							"compra",
+							"compráis",
+							"compramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Yo tomo un café con leche, ¿y tú?",
+						"translation": "Saya minum kopi susu, awak pula?",
+						"focus": "tomo",
+						"distractors": [
+							"toma",
+							"tomas",
+							"tomamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Present tense: -er and -ir verbs",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "Kala kini: kata kerja sekata -er dan -ir (como, comes; vivo, vives)",
+				"summary": "Kata kerja sekata -er berakhir dengan -o, -es, -e, -emos, -éis, -en; kata kerja -ir mempunyai akhiran yang sama kecuali untuk nosotros dan vosotros: vivimos, vivís. Jadi: coméis tetapi vivís.",
+				"pattern": [
+					"comer: como, comes, come, comemos, coméis, comen",
+					"vivir: vivo, vives, vive, vivimos, vivís, viven",
+					"hanya nosotros dan vosotros berbeza: comemos, coméis / vivimos, vivís"
+				],
+				"body": [
+					"Kumpulan kedua kata kerja berakhir dengan -er: comer (makan), beber (minum), leer (membaca), aprender (belajar), comprender (memahami). Buang -er dan tambahkan -o, -es, -e, -emos, -éis, -en: como (saya makan), comes, come, comemos, coméis, comen. Kumpulan ketiga berakhir dengan -ir: vivir (tinggal, hidup), escribir (menulis), abrir (membuka). Akhirannya sama dengan akhiran kata kerja -er bagi empat orang: vivo, vives, vive, viven. Hanya nosotros dan vosotros berbeza, dan kedua-duanya mengekalkan i daripada infinitif: vivimos (kami atau kita tinggal), vivís (kamu semua tinggal, kepada beberapa orang kawan).",
+					"Bentuk vosotros ialah tempat pelajar sering tersilap. Untuk kata kerja -er, akhirannya -éis: coméis, bebéis, leéis, aprendéis. Untuk kata kerja -ir, akhirannya -ís: vivís, escribís, abrís. Vivéis dan escribéis tidak wujud; ¿Dónde vivís? (Kamu semua tinggal di mana?) ialah soalan kepada sekumpulan kawan. Kedua-dua akhiran mempunyai tanda aksen, kerana tekanan jatuh pada suku kata terakhir: /koˈmejs/, /biˈβis/. Di Amerika Latin ustedes viven menggantikan vosotros vivís, tetapi di Sepanyol anda memerlukan bentuk ini setiap hari.",
+					"Orang ketiga tunggal kata kerja -er dan -ir berakhir dengan -e, tanpa -s. Jangan tambah -s seperti pada kata kerja bahasa Inggeris yang mungkin sudah anda pelajari (she reads): Lucía lee el periódico (Lucía membaca surat khabar), bukan lees, iaitu bentuk tú. Ayat nafi dan soalan dibentuk seperti kata kerja -ar: Marta no bebe café (Marta tidak minum kopi), ¿Vosotros coméis en casa? (Kamu semua makan di rumah?). Banyak kata kerja -er dan -ir yang biasa adalah tidak sekata; kata kerja itu akan dipelajari kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "¿Vosotros vivís en Madrid?",
+						"reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+						"translation": "Kamu semua tinggal di Madrid? (kepada beberapa orang kawan)",
+						"focus": "vivís",
+						"distractors": [
+							"vivéis",
+							"viven",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "¿Vosotros coméis en casa?",
+						"translation": "Kamu semua makan di rumah? (kepada beberapa orang kawan)",
+						"focus": "coméis",
+						"distractors": [
+							"comís",
+							"comen",
+							"comeis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+						"translation": "Saya tinggal di Madrid dan ibu bapa saya tinggal di Toledo.",
+						"focus": "viven",
+						"distractors": [
+							"vive",
+							"vivís",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Lucía lee el periódico.",
+						"translation": "Lucía membaca surat khabar.",
+						"focus": "lee",
+						"distractors": [
+							"lees",
+							"leen",
+							"leo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Nosotros comemos a las dos.",
+						"translation": "Kami makan tengah hari pada pukul dua.",
+						"focus": "comemos",
+						"distractors": [
+							"comen",
+							"coméis",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Mis amigos y yo escribimos en español.",
+						"translation": "Saya dan kawan-kawan saya menulis dalam bahasa Sepanyol.",
+						"focus": "escribimos",
+						"distractors": [
+							"escribemos",
+							"escriben",
+							"escribís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Marta no bebe café.",
+						"translation": "Marta tidak minum kopi.",
+						"focus": "bebe",
+						"distractors": [
+							"bebes",
+							"beben",
+							"bebo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "Las tiendas abren a las diez.",
+						"translation": "Kedai-kedai dibuka pada pukul sepuluh.",
+						"focus": "abren",
+						"distractors": [
+							"abre",
+							"abrís",
+							"abrimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Numbers 0–100",
+			"lesson": {
+				"id": "a1-numbers-0-100",
+				"level": "a1",
+				"title": "Nombor dari 0 hingga 100",
+				"summary": "Nombor hingga tiga puluh ialah satu perkataan (dieciséis, veintidós); mulai tiga puluh satu, puluh dan sa digabungkan dengan y: treinta y uno, cuarenta y cinco. Uno menjadi un di hadapan kata nama maskulin dan una di hadapan kata nama feminin.",
+				"pattern": [
+					"0–15: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+					"16–29 sebagai satu perkataan: dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+					"30–100: treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+				],
+				"body": [
+					"Dari cero hingga quince setiap nombor mempunyai perkataannya sendiri: cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince. Dari 16 hingga 29 nombor ditulis sebagai satu perkataan: dieciséis, diecisiete, dieciocho, diecinueve, veinte, veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve. Dieciséis, veintidós, veintitrés dan veintiséis mempunyai tanda aksen pada suku kata terakhir, /djeθiˈsejs/, /bejntiˈðos/. Veinte y dos, yang ditulis sebagai tiga perkataan, sudah ketinggalan zaman: tulislah veintidós.",
+					"Nombor puluh ialah treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, dan 100 ialah cien. Mulai 31, sa mengikuti puluh dan digabungkan dengan y (dan): treinta y uno, cuarenta y cinco, noventa y nueve. Susunannya sama dengan empat puluh lima, tetapi bahasa Melayu tidak memakai dan di situ, maka penuturnya mudah terlupa y dan berkata cuarenta cinco. Jangan pula terbalikkan susunannya: cinco y veinte bukan nombor dalam bahasa Sepanyol; orang Sepanyol akan mendengarnya sebagai waktu, pukul lima dua puluh minit. Cien ialah cien sahaja, tanpa un di hadapannya, walaupun seratus dalam bahasa Melayu bermula dengan se-: Son cien euros (Harganya seratus euro). Nombor yang melebihi seratus akan dipelajari bersama-sama tarikh.",
+					"Uno, dan setiap nombor yang berakhir dengan uno, berubah di hadapan kata nama: menjadi un di hadapan kata nama maskulin dan una di hadapan kata nama feminin. Veintiún euros (dua puluh satu euro), treinta y un años (tiga puluh satu tahun), tetapi veintiuna personas (dua puluh satu orang). Jika bersendirian, bentuknya kekal uno: ¿Cuántos? Veintiuno. Pakai nombor untuk harga, Son treinta y cinco euros (Harganya tiga puluh lima euro), dan umur, Mi abuela tiene noventa y un años (Nenek saya berumur sembilan puluh satu tahun). Di Sepanyol, nombor telefon biasanya dibaca secara berpasangan: 645 28 19 07 ialah seis, cuarenta y cinco, veintiocho, diecinueve, cero siete (sesetengah orang membaca kumpulan pertama sebagai seiscientos cuarenta y cinco)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-0-100-1",
+						"text": "Son veintidós euros.",
+						"translation": "Harganya dua puluh dua euro.",
+						"focus": "veintidós",
+						"distractors": [
+							"veinte dos",
+							"veintedós",
+							"veintidos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-2",
+						"text": "Somos dieciséis en clase.",
+						"reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+						"translation": "Kami enam belas orang di dalam kelas.",
+						"focus": "dieciséis",
+						"distractors": [
+							"diesiséis",
+							"dieciseis",
+							"dieceséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-3",
+						"text": "Son treinta y cinco euros.",
+						"translation": "Harganya tiga puluh lima euro.",
+						"focus": "treinta y cinco",
+						"distractors": [
+							"treinta cinco",
+							"cinco y treinta",
+							"treintecinco"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-4",
+						"text": "Son veintiún euros.",
+						"reading": "/son bejnˈtjun ˈewɾos/",
+						"translation": "Harganya dua puluh satu euro.",
+						"focus": "veintiún",
+						"distractors": [
+							"veintiuno",
+							"veintiuna",
+							"veintiunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-5",
+						"text": "Somos veintiuna personas.",
+						"translation": "Kami dua puluh satu orang.",
+						"focus": "veintiuna",
+						"distractors": [
+							"veintiuno",
+							"veintiunas",
+							"veinte una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-6",
+						"text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+						"translation": "Nombornya 645 28 19 07.",
+						"focus": "cuarenta y cinco",
+						"distractors": [
+							"cinco y cuarenta",
+							"cuarenta cinco",
+							"cuarentaycinco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-7",
+						"text": "Mi abuela tiene noventa y un años.",
+						"translation": "Nenek saya berumur sembilan puluh satu tahun.",
+						"focus": "noventa y un",
+						"distractors": [
+							"noventa y uno",
+							"noventa y una",
+							"uno y noventa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-8",
+						"text": "Son cien euros.",
+						"translation": "Harganya seratus euro.",
+						"focus": "cien",
+						"distractors": [
+							"ciento",
+							"un cien",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Tener: having, age and states",
+			"lesson": {
+				"id": "a1-tener",
+				"level": "a1",
+				"title": "Tener: memiliki, umur dan perasaan (tengo, tienes, tiene)",
+				"summary": "Tener (mempunyai) ialah kata kerja tidak sekata: tengo, tienes, tiene, tenemos, tenéis, tienen. Bahasa Sepanyol memakainya untuk umur, tengo treinta años, dan untuk lapar, dahaga, sejuk, panas dan sebagainya: tengo hambre, tengo frío.",
+				"pattern": [
+					"tengo, tienes, tiene, tenemos, tenéis, tienen",
+					"umur: Tengo treinta años. ¿Cuántos años tienes? (jangan soy treinta)",
+					"tener hambre, sed, frío, calor, sueño, prisa, miedo; tengo mucha hambre"
+				],
+				"body": [
+					"Tener (mempunyai) ialah kata kerja tidak sekata. Bentuk yo ialah tengo, dan dalam bentuk lain yang bertekanan pada kata dasar, e menjadi ie: tienes, tiene, tienen. Tenemos dan tenéis mengekalkan e daripada infinitif: tengo (saya ada), tienes (awak ada), tiene (dia ada; usted tiene), tenemos (kami atau kita ada), tenéis (kamu semua ada, kepada beberapa orang kawan), tienen (mereka ada; ustedes tienen). Anda memakainya untuk barang milik dan keluarga: Mis padres tienen una casa en el pueblo (Ibu bapa saya mempunyai sebuah rumah di kampung), ¿Vosotros tenéis coche? (Kamu semua ada kereta?), Tengo dos hermanos (Saya ada dua orang adik-beradik: dua orang lelaki, atau seorang lelaki dan seorang perempuan).",
+					"Dalam bahasa Sepanyol umur ialah sesuatu yang dimiliki: Tengo treinta años (Saya berumur tiga puluh tahun, secara harfiah saya mempunyai tiga puluh tahun), ¿Cuántos años tienes? (Berapa umur awak?). Soy treinta atau estoy treinta salah. Tambahkan años sentiasa, melainkan nombor itu sudah jelas daripada soalan.",
+					"Banyak perasaan fizikal juga dinyatakan dengan tener dan kata nama, sedangkan bahasa Melayu memakai kata adjektif seperti lapar atau dahaga: tener hambre (lapar), tener sed (dahaga), tener frío (kesejukan), tener calor (kepanasan), tener sueño (mengantuk), tener prisa (tergesa-gesa), tener miedo (takut). Jadi Tengo frío, bukan estoy frío; Lo siento, tengo prisa (Maaf, saya hendak cepat); Los niños tienen sueño (Kanak-kanak itu mengantuk). Estoy hambriento wujud tetapi kedengaran berlebihan, seperti saya kebuluran: ungkapan hariannya tengo hambre. Oleh sebab semua ini kata nama, sangat dinyatakan dengan mucho, yang selaras dengan kata nama, bukan muy: tengo mucho frío, tengo mucho calor, dan dengan kata nama feminin hambre dan sed, tengo mucha hambre, tengo mucha sed. Tener que (perlu, mesti) mempunyai pelajarannya sendiri kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-1",
+						"text": "Tengo treinta años.",
+						"translation": "Saya berumur tiga puluh tahun.",
+						"focus": "Tengo",
+						"distractors": [
+							"Soy",
+							"Estoy",
+							"Hay"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-2",
+						"text": "¿Cuántos años tienes?",
+						"translation": "Berapa umur awak?",
+						"focus": "tienes",
+						"distractors": [
+							"eres",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-3",
+						"text": "¿Vosotros tenéis coche?",
+						"translation": "Kamu semua ada kereta? (kepada beberapa orang kawan)",
+						"focus": "tenéis",
+						"distractors": [
+							"tienéis",
+							"tienes",
+							"tenemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-4",
+						"text": "Tengo mucha hambre.",
+						"translation": "Saya sangat lapar.",
+						"focus": "mucha hambre",
+						"distractors": [
+							"mucho hambre",
+							"muy hambre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-5",
+						"text": "Mis padres tienen una casa en el pueblo.",
+						"translation": "Ibu bapa saya mempunyai sebuah rumah di kampung.",
+						"focus": "tienen",
+						"distractors": [
+							"tiene",
+							"tenen",
+							"tienéis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-6",
+						"text": "—¿Tienes frío? —No, tengo calor.",
+						"translation": "“Awak kesejukan?” “Tidak, saya kepanasan.”",
+						"focus": "tengo calor",
+						"distractors": [
+							"estoy calor",
+							"soy calor",
+							"tengo caliente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-7",
+						"text": "Lo siento, tengo prisa.",
+						"translation": "Maaf, saya hendak cepat.",
+						"focus": "tengo prisa",
+						"distractors": [
+							"estoy prisa",
+							"soy prisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-8",
+						"text": "Los niños tienen sueño.",
+						"translation": "Kanak-kanak itu mengantuk.",
+						"focus": "tienen sueño",
+						"distractors": [
+							"están sueño",
+							"son sueño"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Estar: where things are and how you are",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar: di mana sesuatu berada dan bagaimana keadaan anda (estoy, estás, está)",
+				"summary": "Estar ialah kata kerja kedua di samping ser. Pakai estar untuk tempat seseorang atau sesuatu berada, Madrid está en el centro, dan untuk perasaan atau keadaan seseorang pada masa ini: estoy cansado, ¿cómo estás?",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están",
+					"lokasi: Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+					"keadaan: Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+				],
+				"body": [
+					"Estar tidak sekata dalam bentuk yo dan dari segi tekanannya: estoy (saya), estás (awak), está (dia atau benda itu; usted está), estamos (kami, kita), estáis (kamu semua, kepada beberapa orang kawan), están (mereka; ustedes están). Estás, está, estáis dan están mempunyai tanda aksen pada suku kata terakhir. Tanpa tanda aksen, esta dan estas ialah perkataan lain (ini, tunggal dan jamak), jadi tanda aksen itu penting.",
+					"Kegunaan pertama estar ialah lokasi: tempat seseorang, sesuatu benda atau sesuatu tempat berada. Madrid está en el centro de España (Madrid terletak di tengah-tengah Sepanyol), Mis padres están en Sevilla (Ibu bapa saya berada di Seville), ¿Dónde estás? Estoy en el trabajo (Awak di mana? Saya di tempat kerja). Bahasa Melayu boleh berkata Saya di tempat kerja tanpa kata kerja, tetapi bahasa Sepanyol memerlukannya. Pelajar juga sering memilih ser di sini dan berkata es en la calle: untuk tempat sesuatu berada, kata kerjanya estar.",
+					"Kegunaan kedua ialah untuk keadaan dan perasaan, iaitu bagaimana seseorang pada masa ini: Estoy cansado (Saya letih), Elena está enfadada (Elena marah), Estamos contentos (Kami gembira). Sapaan ¿Cómo estás? (Apa khabar?) bertanya tentang hal ini, dan jawapannya Estoy bien, gracias, atau Bien sahaja. Kata adjektif selaras dengan orangnya: lelaki berkata estoy cansado, perempuan estoy cansada, dan sekumpulan orang estamos cansados. Bien dan mal tidak berubah, kerana kedua-duanya kata adverba: estamos bien. Bila memakai ser dan bila memakai estar untuk menggambarkan orang akan dibincangkan dalam pelajaran tersendiri tidak lama lagi."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "Madrid está en el centro de España.",
+						"translation": "Madrid terletak di tengah-tengah Sepanyol.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "—¿Cómo estás? —Muy bien, gracias.",
+						"translation": "“Awak apa khabar?” “Sangat baik, terima kasih.”",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "Hoy Elena está cansada.",
+						"translation": "Hari ini Elena letih.",
+						"focus": "está cansada",
+						"distractors": [
+							"es cansada",
+							"está cansado",
+							"está cansados"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Mis padres están en Sevilla.",
+						"translation": "Ibu bapa saya berada di Seville.",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "¿Vosotros estáis bien?",
+						"translation": "Kamu semua tidak apa-apa? (kepada beberapa orang kawan)",
+						"focus": "estáis",
+						"distractors": [
+							"estás",
+							"estan",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "Marta y Luis están enfadados.",
+						"translation": "Marta dan Luis sedang marah.",
+						"focus": "enfadados",
+						"distractors": [
+							"enfadado",
+							"enfadadas",
+							"enfadada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-7",
+						"text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+						"translation": "“Ana, awak di mana?” “Saya di tempat kerja.”",
+						"focus": "Estoy",
+						"distractors": [
+							"Soy",
+							"Estás",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Hay versus estar",
+			"lesson": {
+				"id": "a1-hay",
+				"level": "a1",
+				"title": "Hay atau estar: menyatakan adanya sesuatu dan tempat sesuatu berada",
+				"summary": "Hay bermaksud ada, dengan satu bentuk untuk tunggal dan jamak. Pakai hay untuk perkara yang belum disebut (hay un bar, no hay leche); pakai estar untuk tempat sesuatu yang khusus dan sudah diketahui berada (el bar está en la plaza).",
+				"pattern": [
+					"hay + un / una / unos / angka / tanpa artikel: Hay un bar. Hay dos farmacias. No hay leche.",
+					"el / la / nama khas + estar: El bar está en la plaza. El Museo del Prado está en Madrid.",
+					"¿Hay un cajero por aquí? / ¿Dónde está el cajero?"
+				],
+				"body": [
+					"Hay bermaksud ada, untuk satu atau banyak benda, dan bentuknya tidak berubah: Hay un bar en la plaza (Ada sebuah bar di dataran), Hay dos farmacias en la calle Mayor (Ada dua buah farmasi di Calle Mayor). Bentuk nafinya no hay: No hay leche (Tidak ada susu). Soalannya ¿Hay...? sahaja: ¿Hay un cajero por aquí? (Ada mesin ATM di sekitar sini?). Hay berasal daripada kata kerja haber, tetapi buat masa ini anda hanya memerlukan bentuk yang satu ini. Jangan berkata es hay, dan jangan cari bentuk jamak seperti están dos bancos: hay dipakai untuk tunggal dan jamak, tanpa subjek di hadapannya. Awas juga: ada dalam bahasa Melayu boleh menyatakan pemilikan (Saya ada kereta), tetapi untuk itu bahasa Sepanyol memakai tener, bukan hay.",
+					"Hay memperkenalkan sesuatu yang baharu: sesuatu yang anda tanyakan atau sebut buat pertama kali. Estar menyatakan tempat sesuatu yang khusus berada: sesuatu yang sudah diketahui, dengan el, la, los, las, nama khas, atau mi dan tu. Bandingkan Hay un bar en la plaza (Ada sebuah bar di dataran: saya memberitahu bahawa bar itu wujud) dengan El bar está en la plaza (Bar itu di dataran: anda tahu bar yang mana, saya memberitahu tempatnya). Panduan ini berkesan hampir setiap kali: selepas hay datang un, una, unos, unas, angka, mucho atau kata nama tanpa artikel; sebelum estar datang el, la, los, las atau nama khas. Jadi anda berkata Hay un museo tetapi El Museo del Prado está en el paseo del Prado. Hay el museo dan están dos bancos ialah kesalahan yang lazim.",
+					"Itulah juga sebabnya soalan berubah. ¿Hay una farmacia por aquí? bertanya sama ada wujud farmasi di sekitar sini; ¿Dónde está la farmacia? bertanya di mana farmasi yang tertentu. Kala lain bagi haber akan dipelajari jauh kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-hay-1",
+						"text": "Hay un bar en la plaza.",
+						"translation": "Ada sebuah bar di dataran.",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Ha",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-2",
+						"text": "El bar está en la plaza.",
+						"translation": "Bar itu terletak di dataran.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-3",
+						"text": "Hay dos farmacias en la calle Mayor.",
+						"translation": "Ada dua buah farmasi di Calle Mayor.",
+						"focus": "Hay",
+						"distractors": [
+							"Están",
+							"Hayan",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-4",
+						"text": "No hay leche.",
+						"translation": "Tidak ada susu.",
+						"focus": "hay",
+						"distractors": [
+							"está",
+							"están",
+							"hayan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-5",
+						"text": "¿Hay un cajero por aquí?",
+						"translation": "Ada mesin ATM di sekitar sini?",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Es",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-6",
+						"text": "El Museo del Prado está en el paseo del Prado.",
+						"translation": "Muzium Prado terletak di Paseo del Prado.",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-7",
+						"text": "Hay muchos turistas en Madrid.",
+						"translation": "Ada ramai pelancong di Madrid.",
+						"focus": "Hay",
+						"distractors": [
+							"Es",
+							"Ha",
+							"Hayan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Ser or estar: the basic contrast",
+			"lesson": {
+				"id": "a1-ser-estar-basics",
+				"level": "a1",
+				"title": "Ser atau estar: perbezaan asas",
+				"summary": "Ser menyatakan siapa atau apa sesuatu itu: identiti, asal, pekerjaan, sifat, bahan dan waktu. Estar menyatakan di mana sesuatu berada dan keadaannya pada masa ini: Carlos es guapo, tetapi hoy Carlos está muy guapo.",
+				"pattern": [
+					"ser: identiti, asal, pekerjaan, ciri, bahan, waktu: Es de Granada. Son las tres.",
+					"estar: lokasi dan keadaan: Estamos en Toledo. Estoy enfadada.",
+					"es guapo (sifatnya) / está guapo hoy (hari ini, nampak kacak)"
+				],
+				"body": [
+					"Bahasa Sepanyol mempunyai dua kata kerja di tempat yang sering tidak memerlukan kata kerja dalam bahasa Melayu (Saya letih, Dia guru), jadi terjemahan tidak dapat membantu anda memilih. Ser menggambarkan siapa atau apa sesuatu itu. Ser menyatakan identiti, Soy Ana; asal, Lucía es de Granada; pekerjaan, Marta y yo somos profesoras; ciri yang mentakrifkan seseorang atau sesuatu, Carlos es alto (Carlos tinggi), La casa es grande (Rumah itu besar); bahan sesuatu, La mesa es de madera (Meja itu diperbuat daripada kayu); dan waktu, Son las tres (Pukul tiga).",
+					"Estar menggambarkan tempat sesuatu berada dan keadaannya pada masa ini. Estar menyatakan lokasi, Marta y yo estamos en Toledo (Saya dan Marta berada di Toledo), serta keadaan dan perasaan yang boleh berubah, Hoy estoy enfadada con Luis (Hari ini saya marah kepada Luis), El café está frío (Kopi ini sejuk, sudah menjadi sejuk). Pelajar sering berkata soy cansado atau es en Madrid: keletihan ialah keadaan dan Madrid ialah tempat, jadi kedua-duanya memakai estar.",
+					"Dengan sesetengah kata adjektif, kedua-dua kata kerja boleh dipakai, dan kata kerja itu mengubah maknanya. Carlos es guapo bermaksud Carlos kacak: ayat ini menggambarkan dirinya. ¡Hoy estás muy guapa! bermaksud Cantiknya awak hari ini: ayat ini tentang rupa anda sekarang. Begitu juga, La película es aburrida (Filem itu membosankan) menggambarkan filem itu, tetapi Estoy aburrido (Saya bosan) menggambarkan perasaan anda. Soalan yang baik untuk ditanyakan: adakah saya menyatakan sifat sesuatu, atau keadaannya sekarang? Beberapa kata adjektif berubah makna sepenuhnya dengan ser dan estar; kata adjektif itu akan dipelajari pada tahap A2."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-basics-1",
+						"text": "¡Hoy estás muy guapa!",
+						"translation": "Cantiknya awak hari ini!",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-2",
+						"text": "Lucía es de Granada.",
+						"translation": "Lucía berasal dari Granada.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-3",
+						"text": "Hoy estoy enfadada con Luis.",
+						"translation": "Hari ini saya marah kepada Luis.",
+						"focus": "estoy",
+						"distractors": [
+							"soy",
+							"es"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-4",
+						"text": "¡Uf! El café está frío.",
+						"translation": "Alamak! Kopi ini sudah sejuk.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-5",
+						"text": "La mesa es de madera.",
+						"translation": "Meja itu diperbuat daripada kayu.",
+						"focus": "es de madera",
+						"distractors": [
+							"está de madera",
+							"hay de madera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-6",
+						"text": "Son las tres.",
+						"translation": "Sekarang pukul tiga.",
+						"focus": "Son",
+						"distractors": [
+							"Están",
+							"Hay",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-7",
+						"text": "Marta y yo somos profesoras.",
+						"translation": "Saya dan Marta ialah guru.",
+						"focus": "somos",
+						"distractors": [
+							"estamos",
+							"son",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-8",
+						"text": "Marta y yo estamos en Toledo.",
+						"translation": "Saya dan Marta berada di Toledo.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"son",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "This and that: este, ese, aquel",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Ini dan itu: este, ese, aquel dan esto, eso, aquello",
+				"summary": "Bahasa Sepanyol mempunyai tiga kata tunjuk: este (ini, dekat saya), ese (itu, dekat anda atau tidak jauh) dan aquel (itu, di sana). Setiap satunya selaras dengan kata namanya. Untuk benda yang tidak diketahui, pakai esto, eso, aquello: ¿Qué es esto?",
+				"pattern": [
+					"este, esta, estos, estas (aquí: dekat saya)",
+					"ese, esa, esos, esas (ahí: dekat anda) / aquel, aquella, aquellos, aquellas (allí: jauh)",
+					"esto, eso, aquello untuk benda yang tidak diketahui atau idea: ¿Qué es esto?"
+				],
+				"body": [
+					"Bahasa Melayu mempunyai dua kata tunjuk, ini dan itu, tetapi bahasa Sepanyol mempunyai tiga. Este (ini) untuk sesuatu yang dekat dengan penutur, berkait dengan aquí (sini): Este libro es muy bueno (Buku ini sangat bagus). Ese (itu) untuk sesuatu yang dekat dengan lawan bicara, atau tidak jauh, berkait dengan ahí (situ): Esas gafas son de Ana (Cermin mata itu milik Ana). Aquel (itu, di sana) untuk sesuatu yang jauh daripada kedua-duanya, berkait dengan allí (sana): Aquella casa de allí es de mis abuelos (Rumah di sana itu milik datuk dan nenek saya). Sini, situ dan sana boleh membantu anda mengingat ketiga-tiganya. Kata tunjuk ini terletak di hadapan kata nama, bukan di belakang seperti dalam buku ini, dan selaras dengannya: este, esta, estos, estas; ese, esa, esos, esas; aquel, aquella, aquellos, aquellas. Perhatikan bahawa bentuk maskulin este dan ese berakhir dengan -e, manakala jamak maskulinnya estos dan esos.",
+					"Dalam pertuturan harian di Sepanyol, ese sangat biasa, dan ramai orang memakainya walaupun aquel juga boleh dipakai. Ese juga dipakai untuk waktu, bagi masa yang sudah disebut: Ese día no trabajo (Pada hari itu saya tidak bekerja). Pelajar yang hanya biasa dengan ini dan itu cenderung mengelakkan aquel sama sekali; anda tidak kerap memerlukannya, tetapi pakailah untuk sesuatu yang jelas jauh: aquellas montañas (gunung-ganang di sana itu).",
+					"Apabila anda tidak tahu apa sesuatu itu, atau anda merujuk kepada situasi atau idea, tiada kata nama untuk diselaraskan, dan bahasa Sepanyol memakai bentuk neuter esto, eso dan aquello, yang tidak pernah berubah: ¿Qué es esto? (Apakah ini?), ¿Qué es aquello de allí? (Apakah benda di sana itu?), Eso es (Betul, begitulah). Pelajar sering berkata ¿Qué es este? tentang sesuatu yang tidak dapat mereka namakan; este memerlukan kata nama maskulin dalam fikiran, jadi untuk benda yang tidak diketahui pakai esto. Dahulu kata tunjuk mempunyai tanda aksen apabila berdiri sendiri (éste); ejaan masa kini, mengikut RAE, menulisnya tanpa tanda aksen: Este es mi hermano (Ini adik-beradik lelaki saya)."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "¿Qué es esto?",
+						"translation": "Apakah ini?",
+						"focus": "esto",
+						"distractors": [
+							"estos",
+							"estas",
+							"ésto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Este libro es muy bueno.",
+						"translation": "Buku ini sangat bagus.",
+						"focus": "Este",
+						"distractors": [
+							"Esto",
+							"Esta",
+							"Estos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Esas gafas son de Ana.",
+						"translation": "Cermin mata itu milik Ana. (dekat dengan lawan bicara)",
+						"focus": "Esas",
+						"distractors": [
+							"Esos",
+							"Esa",
+							"Eso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Aquella casa de allí es de mis abuelos.",
+						"translation": "Rumah di sana itu milik datuk dan nenek saya.",
+						"focus": "Aquella",
+						"distractors": [
+							"Aquel",
+							"Aquello",
+							"Aquellas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Ese día no trabajo.",
+						"translation": "Pada hari itu saya tidak bekerja.",
+						"focus": "Ese",
+						"distractors": [
+							"Esa",
+							"Eso",
+							"Esos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "¿Qué es aquello de allí?",
+						"translation": "Apakah benda di sana itu?",
+						"focus": "aquello",
+						"distractors": [
+							"aquellos",
+							"aquellas",
+							"aquéllo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Estos zapatos son nuevos.",
+						"translation": "Kasut ini baharu.",
+						"focus": "Estos",
+						"distractors": [
+							"Estas",
+							"Este",
+							"Estes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Possessives: mi, tu, su, vuestro",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Kata milik: mi, tu, su, nuestro, vuestro",
+				"summary": "Kata milik selaras dengan benda yang dimiliki, bukan dengan pemiliknya: mis amigos, nuestras casas, vuestro piso. Su boleh bermaksud milik dia, milik mereka atau milik usted dan ustedes; tambahkan de + orang apabila maksudnya tidak jelas.",
+				"pattern": [
+					"mi / mis, tu / tus, su / sus (selaras dari segi bilangan sahaja)",
+					"nuestro, nuestra, nuestros, nuestras; vuestro, vuestra, vuestros, vuestras",
+					"su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+				],
+				"body": [
+					"Kata milik terletak di hadapan kata nama, terbalik daripada susunan kawan saya: mi (saya), tu (awak), su (dia; juga untuk usted), nuestro (kami, kita), vuestro (kamu semua, kepada beberapa orang kawan) dan su sekali lagi (mereka; juga untuk ustedes). Mi, tu dan su hanya ditambah -s untuk kata nama jamak: mi amigo, mis amigos; tu llave, tus llaves (kunci-kunci awak). Nuestro dan vuestro mempunyai empat bentuk: nuestro piso, nuestra casa, nuestros amigos, nuestras casas. Tu, kata milik, tidak mempunyai tanda aksen; tú dengan tanda aksen ialah kata ganti nama awak.",
+					"Kata milik selaras dengan benda yang dimiliki, bukan dengan pemiliknya. Inilah kesukaran utama, kerana dalam bahasa Melayu saya atau kami tidak berubah mengikut benda yang dimiliki. Ana vive con sus padres (Ana tinggal bersama ibu bapanya): sus berbentuk jamak kerana padres jamak, bukan kerana Ana. Nuestra casa (rumah kami) berbentuk feminin kerana casa feminin, walaupun kami semua lelaki. Su tidak menunjukkan sama ada pemiliknya lelaki atau perempuan, seperti -nya dalam bahasa Melayu; su juga boleh merujuk kepada milik sesuatu benda, milik mereka dan milik usted.",
+					"Oleh sebab su boleh membawa begitu banyak maksud, bahasa Sepanyol menambah de + orang apabila konteks tidak mencukupi: Es su coche boleh bermaksud kereta dia (lelaki atau perempuan), kereta mereka atau kereta encik, jadi anda boleh berkata el coche de él, el coche de ella, el coche de usted. Dengan usted, su ialah kata milik yang biasa: ¿Este es su coche, señor Martín? (Ini kereta encik, Encik Martín?). Kepada sekumpulan kawan, kata miliknya vuestro, pasangan vosotros: Chicos, ¿dónde están vuestras mochilas? (Kawan-kawan, di mana beg galas kamu semua?), ¿Vuestro piso es grande? (Pangsapuri kamu semua besar?). Di Amerika Latin su dan sus dipakai di sini, kerana vosotros tidak dipakai, tetapi di Sepanyol vuestro ialah bentuk yang biasa. Bentuk mío dan el mío akan dipelajari pada tahap A2."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Nuestra casa es pequeña.",
+						"translation": "Rumah kami kecil.",
+						"focus": "Nuestra",
+						"distractors": [
+							"Nuestro",
+							"Nuestras",
+							"Nuestros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "¿Vuestro piso es grande?",
+						"translation": "Pangsapuri kamu semua besar? (kepada beberapa orang kawan)",
+						"focus": "Vuestro",
+						"distractors": [
+							"Vuestra",
+							"Vuestros",
+							"Vosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Mis amigos son de Bilbao.",
+						"translation": "Kawan-kawan saya berasal dari Bilbao.",
+						"focus": "Mis",
+						"distractors": [
+							"Mi",
+							"Míos",
+							"Mías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Ana vive con sus padres.",
+						"translation": "Ana tinggal bersama ibu bapanya.",
+						"focus": "sus",
+						"distractors": [
+							"su",
+							"suyos",
+							"ses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "¿Este es su coche, señor Martín?",
+						"translation": "Ini kereta encik, Encik Martín?",
+						"focus": "su",
+						"distractors": [
+							"sus",
+							"suyo",
+							"vuestro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Tus llaves están en la mesa.",
+						"translation": "Kunci-kunci awak ada di atas meja.",
+						"focus": "Tus",
+						"distractors": [
+							"Tu",
+							"Tús",
+							"Tuyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Chicos, ¿dónde están vuestras mochilas?",
+						"translation": "Kawan-kawan, di mana beg-beg galas kamu semua?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Muy or mucho",
+			"lesson": {
+				"id": "a1-muy-mucho",
+				"level": "a1",
+				"title": "Muy atau mucho: sangat dan banyak",
+				"summary": "Muy (sangat) terletak di hadapan kata adjektif atau adverba: muy grande, muy bien. Mucho terletak selepas kata kerja (trabaja mucho) dan selaras dengan kata nama di belakangnya (mucha gente, muchos amigos). Jangan sekali-kali berkata muy mucho.",
+				"pattern": [
+					"muy + kata adjektif atau adverba: muy grande, muy bien, muy cerca",
+					"kata kerja + mucho: Trabaja mucho. / mucho, mucha, muchos, muchas + kata nama: mucha gente",
+					"sama juga dengan poco dan bastante: poca leche, pocos amigos, bastante grande"
+				],
+				"body": [
+					"Muy bermaksud sangat dan hanya terletak di hadapan kata adjektif atau adverba: Madrid es muy grande (Madrid sangat besar), Estoy muy bien (Saya sangat sihat), Vivimos muy cerca del centro (Kami tinggal sangat dekat dengan pusat bandar). Bentuknya tidak pernah berubah.",
+					"Mucho mempunyai dua tugas. Selepas kata kerja, maksudnya banyak dan bentuknya tidak berubah: Mi padre trabaja mucho (Bapa saya banyak bekerja), Lees mucho (Awak banyak membaca). Di hadapan kata nama, maksudnya banyak atau ramai dan bentuknya selaras dengan kata nama: mucho dinero (banyak wang), mucha gente (ramai orang; gente ialah kata nama feminin tunggal), muchos amigos (ramai kawan), muchas casas (banyak rumah). Mucho juga boleh berdiri sendiri sebagai jawapan: —¿Estás cansado? —Sí, mucho (“Awak letih?” “Ya, sangat.”). Dalam bahasa Melayu sangat boleh menjadi jawapan pendek begini, tetapi muy tidak boleh berdiri sendiri: sí, muy salah.",
+					"Oleh sebab lapar ialah kata adjektif dalam bahasa Melayu, penuturnya mudah menterjemahkan sangat lapar sebagai muy hambre; muy trabajo juga salah. Dalam tengo hambre, hambre ialah kata nama, jadi memerlukan mucha: Tengo mucha hambre (Saya sangat lapar), Tengo mucho trabajo (Saya ada banyak kerja). Untuk sangat banyak pun jangan berkata muy mucho; dalam bahasa Sepanyol cukup mucho sahaja: Trabaja mucho. Poco (sedikit, tidak banyak) berfungsi sama seperti mucho: Como poco (Saya makan sedikit sahaja), poca leche, pocos amigos. Bastante (agak, agak banyak, cukup) terletak di hadapan kata adjektif seperti muy, La casa es bastante grande (Rumah itu agak besar), dan di hadapan kata nama hanya selaras dari segi bilangan: bastantes bares. Akhiran -ísimo (grandísimo) akan dipelajari kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-muy-mucho-1",
+						"text": "Madrid es muy grande.",
+						"translation": "Madrid sangat besar.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-2",
+						"text": "Mi padre trabaja mucho.",
+						"translation": "Bapa saya banyak bekerja.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-3",
+						"text": "Hay mucha gente en la plaza.",
+						"translation": "Ada ramai orang di dataran.",
+						"focus": "mucha",
+						"distractors": [
+							"mucho",
+							"muy",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-4",
+						"text": "Tengo muchos amigos en Sevilla.",
+						"translation": "Saya ada ramai kawan di Seville.",
+						"focus": "muchos",
+						"distractors": [
+							"muy",
+							"mucho",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-5",
+						"text": "Tengo mucho trabajo.",
+						"translation": "Saya ada banyak kerja.",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-6",
+						"text": "—¿Estás cansado? —Sí, mucho.",
+						"translation": "“Awak letih?” “Ya, sangat.”",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-7",
+						"text": "La casa es bastante grande.",
+						"translation": "Rumah itu agak besar.",
+						"focus": "bastante",
+						"distractors": [
+							"bastantes",
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-8",
+						"text": "Vivimos muy cerca del centro.",
+						"translation": "Kami tinggal sangat dekat dengan pusat bandar.",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Telling the time",
+			"lesson": {
+				"id": "a1-telling-time",
+				"level": "a1",
+				"title": "Menyatakan waktu: ¿Qué hora es? Son las dos y media",
+				"summary": "¿Qué hora es? Es la una; son las dos, las tres... Tambahkan y cuarto, y media, menos cuarto atau minit. ¿A qué hora...? A las ocho. Di Sepanyol la tarde berlangsung dari kira-kira pukul dua petang hingga sembilan malam.",
+				"pattern": [
+					"¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+					"¿A qué hora...? A la una, a las ocho, a las 17:30",
+					"de la mañana, de la tarde (hingga kira-kira pukul 9 malam), de la noche"
+				],
+				"body": [
+					"Untuk bertanya waktu, anda berkata ¿Qué hora es? (Pukul berapa sekarang?). Jawapannya memakai ser dan artikel la atau las, kerana hora (jam) ialah kata nama feminin yang difahami walaupun tidak disebut: Es la una (Pukul satu), dengan es dan la kerana satu ialah tunggal, dan untuk semua jam yang lain son las: Son las dos, son las diez. Artikel ini wajib: son dos ialah kesalahan yang lazim. Minit selepas jam ditambah dengan y (dan): Son las dos y cinco, y cuarto (suku), y veinte, y media (setengah). Minit sebelum jam ditolak dengan menos (kurang): Son las ocho menos cuarto (Pukul lapan kurang suku), Son las ocho menos diez.",
+					"Untuk setengah jam, Son las dos y media ialah 2:30. Penutur bahasa Melayu mudah memahaminya, kerana pukul dua setengah juga dikira daripada jam yang sudah berlalu; son las media tres tidak wujud. Untuk bertanya bila sesuatu berlaku, pakai ¿A qué hora...? (Pada pukul berapa...?), dan jawab dengan a la atau a las: El autobús llega a las ocho (Bas tiba pada pukul lapan), a la una. Jadual perjalanan, kedai dan radio memakai sistem 24 jam: El autobús llega a las 17:30, disebut a las diecisiete treinta.",
+					"Dalam pertuturan, orang menambah de la mañana (pagi), de la tarde (petang, juga awal malam) atau de la noche (malam). Sepanyol membahagikan hari dengan caranya sendiri: la mañana berlangsung hingga waktu makan tengah hari, sekitar pukul dua; mediodía ialah waktu makan tengah hari, sekitar pukul dua; la tarde berterusan hingga kira-kira pukul sembilan, jadi las ocho de la tarde ialah pukul 8 malam bagi kita; dan la noche bermula selepas itu. Selepas waktu jam, katakan de la tarde. Tanpa waktu jam, pakai por: Trabajo por la mañana (Saya bekerja pada waktu pagi), Por la tarde estudio (Pada waktu petang saya belajar; di Amerika Latin anda juga akan mendengar en la tarde di sini). Orang Sepanyol makan lewat: En España comemos a las dos (Di Sepanyol kami makan tengah hari pada pukul dua), dan makan malam sering pada pukul sembilan atau sepuluh. ¿A qué hora cenáis? (Kamu semua makan malam pukul berapa?) ialah soalan biasa kepada kawan-kawan."
+				],
+				"examples": [
+					{
+						"id": "a1-telling-time-1",
+						"text": "—¿Qué hora es? —Es la una.",
+						"translation": "“Pukul berapa sekarang?” “Pukul satu.”",
+						"focus": "Es la una",
+						"distractors": [
+							"Son la una",
+							"Es una",
+							"Son las una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-2",
+						"text": "Son las dos y cuarto.",
+						"translation": "Sekarang pukul dua suku.",
+						"focus": "Son las",
+						"distractors": [
+							"Es las",
+							"Son",
+							"Están las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-3",
+						"text": "Son las dos y media.",
+						"translation": "Sekarang pukul dua setengah.",
+						"focus": "las dos y media",
+						"distractors": [
+							"las media tres",
+							"las dos media",
+							"la media dos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-4",
+						"text": "Son las ocho menos cuarto.",
+						"translation": "Sekarang pukul lapan kurang suku.",
+						"focus": "menos cuarto",
+						"distractors": [
+							"menos de cuarto",
+							"cuarto menos",
+							"antes cuarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-5",
+						"text": "El autobús llega a las 17:30.",
+						"translation": "Bas tiba pada pukul 17:30.",
+						"focus": "a las",
+						"distractors": [
+							"en las",
+							"a la",
+							"las"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-6",
+						"text": "En España comemos a las dos.",
+						"translation": "Di Sepanyol kami makan tengah hari pada pukul dua.",
+						"focus": "a las dos",
+						"distractors": [
+							"en las dos",
+							"a dos",
+							"las dos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-7",
+						"text": "Lucía trabaja hasta las ocho de la tarde.",
+						"translation": "Lucía bekerja hingga pukul lapan malam. (di Sepanyol waktu ini masih dikira petang)",
+						"focus": "de la tarde",
+						"distractors": [
+							"de las tarde",
+							"en la tarde",
+							"a la tarde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-8",
+						"text": "¿A qué hora cenáis?",
+						"translation": "Kamu semua makan malam pukul berapa? (kepada beberapa orang kawan)",
+						"focus": "A qué hora",
+						"distractors": [
+							"Qué hora",
+							"En qué hora",
+							"A cuál hora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

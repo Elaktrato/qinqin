@@ -1,0 +1,2328 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Imperfecto: habits and descriptions",
+			"lesson": {
+				"id": "a2-imperfecto",
+				"level": "a2",
+				"title": "Imperfecto: praeities įpročiai, aprašymai, amžius ir laikas",
+				"summary": "Imperfecto pasakoja, kaip būdavo ar buvo anksčiau: įpročiai (de pequeño jugaba en la calle), žmonės, vietos ir aplinkybės (era alto, hacía frío, había mucha gente), amžius ir valandos (tenía diez años, eran las once). Netaisyklingi tik ser, ir ir ver.",
+				"pattern": [
+					"-ar: hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban",
+					"-er/-ir: comía, comías, comía, comíamos, comíais, comían (vivía... vivíais)",
+					"ser: era, eras... erais; ir: iba, ibas... ibais; ver: veía, veías... veíais"
+				],
+				"body": [
+					"Imperfecto yra antrasis būtasis laikas, kurio reikia pasakojant. Jo formos labai taisyklingos. -ar veiksmažodžiai gauna -aba: hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban. -er ir -ir veiksmažodžių galūnės bendros, su -ía: comía, comías, comía, comíamos, comíais, comían; vivía, vivías, vivía, vivíamos, vivíais, vivían. Atkreipkite dėmesį į kirčio ženklą: formoje hablábamos jis rašomas ant a prieš -bamos (ha-blá-ba-mos), o visose -ía formose – ant í, nes i yra kirčiuotas ir nesudaro vieno skiemens su a. Formos yo ir él/ella/usted sutampa (yo hablaba, ella hablaba), todėl, kai neaišku, apie ką kalbama, pridėkite veiksnį. Esamojo laiko kamieno kaitos čia nėra: jugar – jugaba, querer – quería, poder – podía.",
+					"Netaisyklingi tik trys veiksmažodžiai, juos reikia tiesiog išmokti: ser (era, eras, era, éramos, erais, eran), ir (iba, ibas, iba, íbamos, ibais, iban) ir ver (veía, veías, veía, veíamos, veíais, veían). Hay virsta į había, nesvarbu, ar kalbama apie vieną, ar apie daug: había un bar, había mucha gente, había muchos coches.",
+					"Imperfecto vartojamas trimis atvejais. Pirma, įpročiams ir pasikartojantiems praeities veiksmams, dažnai su antes, de pequeño, de niña, cuando era joven, siempre arba todos los días: De pequeño jugaba en la calle (Vaikystėje žaisdavau gatvėje). Antes ir ahora sudaro natūralią priešpriešą: Antes vivíamos en Sevilla, pero ahora vivimos en Madrid. Antra, aprašant, kokie buvo žmonės, vietos ir aplinkybės: Mi abuelo era alto y tenía los ojos azules; Hacía frío y había mucha gente. Trečia, nurodant amžių ir valandas praeityje: Tenía diez años; Eran las once de la noche. Kas įvyko vienas po kito, pasakoja indefinido; kaip abu laikai dera viename pasakojime, aiškinama kitoje pamokoje.",
+					"Įpročius lietuviškai dažnai reiškia būtasis dažninis laikas: jugaba – žaisdavau, los domingos íbamos al parque – sekmadieniais eidavome į parką. Tačiau nelaikykite imperfecto vien dažninio laiko atitikmeniu: aprašymams, amžiui ir valandoms lietuviškai paprastai vartojame būtąjį kartinį (era alto – buvo aukštas, tenía diez años – jam buvo dešimt metų), o ispaniškai ir čia reikia imperfecto. Taip pat dažnai pamirštamas -ía kirčio ženklas ir rašoma comia ar vivia. Dar vienas pavojus – imperfecto vartoti kiekvienam praeities įvykiui: Ayer iba al cine reiškia ne įvykusį apsilankymą kine, o nebaigtą ar tik planuotą ėjimą. Sakykite Ayer fui al cine."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfecto-1",
+						"text": "De pequeño, jugaba en la calle con mis primos.",
+						"translation": "Vaikystėje žaisdavau gatvėje su pusbroliais ir pusseserėmis.",
+						"focus": "jugaba",
+						"distractors": [
+							"jugía",
+							"jugava",
+							"juegaba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-2",
+						"text": "Antes vivíamos en Sevilla, pero ahora vivimos en Madrid.",
+						"reading": "/ˈantes βiˈβiamos en seˈβiʝa ˈpeɾo aˈoɾa βiˈβimos em maˈðɾið/",
+						"translation": "Anksčiau gyvenome Sevilijoje, o dabar gyvename Madride.",
+						"focus": "vivíamos",
+						"distractors": [
+							"vivábamos",
+							"viviamos",
+							"vivíbamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-3",
+						"text": "Cuando erais niños, ¿ibais al colegio andando?",
+						"translation": "Kai buvote vaikai, ar į mokyklą eidavote pėsčiomis?",
+						"focus": "ibais",
+						"distractors": [
+							"iabais",
+							"ibáis",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-4",
+						"text": "Mi abuelo era alto y tenía los ojos azules.",
+						"translation": "Mano senelis buvo aukštas ir mėlynų akių.",
+						"focus": "era",
+						"distractors": [
+							"ería",
+							"eraba",
+							"iba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-5",
+						"text": "Hacía frío y había mucha gente en la plaza.",
+						"translation": "Buvo šalta, ir aikštėje buvo daug žmonių.",
+						"focus": "había",
+						"distractors": [
+							"habían",
+							"estaba",
+							"habió"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-6",
+						"text": "Tenía diez años cuando aprendí a nadar.",
+						"translation": "Man buvo dešimt metų, kai išmokau plaukti.",
+						"focus": "Tenía",
+						"distractors": [
+							"Tuve",
+							"Tenié",
+							"Teneba"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-7",
+						"text": "Eran las once de la noche y todos veíamos la tele.",
+						"reading": "/ˈeɾan las ˈonθe ðe la ˈnot͡ʃe i ˈtoðos βeˈiamos la ˈtele/",
+						"translation": "Buvo vienuolikta valanda vakaro, ir mes visi žiūrėjome televizorių.",
+						"focus": "veíamos",
+						"distractors": [
+							"víamos",
+							"veábamos",
+							"veiamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Imperfecto or indefinido in stories",
+			"lesson": {
+				"id": "a2-imperfecto-vs-indefinido",
+				"level": "a2",
+				"title": "Imperfecto ar indefinido: fonas ir įvykiai",
+				"summary": "Pasakojime imperfecto piešia foną (eran las diez, había mucha gente, estaba lloviendo), o indefinido pasakoja įvykius, kurie stumia veiksmą pirmyn (entonces llegó Pedro). Vykstantį veiksmą pertraukia įvykis: cuando salía, me llamó.",
+				"pattern": [
+					"Fonas, imperfecto: eran las diez, hacía sol, había mucha gente, estaba lloviendo",
+					"Įvykiai, indefinido: entonces llegó Pedro, cenamos, fuimos a la playa",
+					"Cuando salía de casa (vyksta), me llamó (įvykis). / Estuve dos horas esperando (užbaigta)."
+				],
+				"body": [
+					"Įsivaizduokite pasakojimą kaip filmą. Imperfecto – tai dekoracijos ir apšvietimas: kelinta buvo valanda, koks buvo oras, ką žmonės veikė, kaip jautėsi. Eran las diez, hacía un calor horrible, había mucha gente en la playa, los niños estaban jugando. Kol kas nieko neįvyksta. Indefinido – tai veiksmas: kiekvienas veiksmažodis pastumia pasakojimą vienu žingsniu pirmyn. Entonces llegó Pedro con una tarta; cenamos y luego fuimos a bailar. Jei po veiksmažodžio norisi klausti „o kas toliau?“, greičiausiai tai indefinido.",
+					"Dažnai abu laikai susitinka viename sakinyje: vykstantį veiksmą pertraukia įvykis. Vykstantis veiksmas reiškiamas imperfecto, jį pertraukiantis įvykis – indefinido: Cuando salía de casa, me llamó mi hermana (Ėjau iš namų, kai man paskambino sesuo); Estábamos cenando cuando se fue la luz. Ta pati taisyklė galioja ir estar + gerundijui. Estaba lloviendo yra fonas (lijo); estuve + gerundijus yra užbaigtas laikotarpis, į kurį žiūrima kaip į visumą, paprastai nurodant trukmę: Ayer estuve dos horas esperando el autobús (Vakar dvi valandas laukiau autobuso). Tokie žodžiai kaip dos horas, toda la tarde ar tres veces vieną konkretų veiksmą užbaigia, todėl su jais paprastai vartojamas indefinido.",
+					"Pasakodami apie savaitgalį ar atostogas, abu laikus derinkite: El sábado fuimos a Toledo. Hacía muy buen tiempo y había muchos turistas. Comimos en una terraza y luego visitamos la catedral. Estábamos muy cansados, así que volvimos pronto. Viso įvykio vertinimas pabaigoje reiškiamas indefinido: Fue un fin de semana muy bonito; el viaje fue estupendo.",
+					"Lietuviškai ir fonui, ir įvykiams dažnai tinka tas pats būtasis kartinis laikas (buvo dešimta, atėjo Pedro), todėl skirtumo galūnė neparodo ir renkantis ispanišką laiką reikia klausti, ar tai fonas, ar įvykis. Amžius ir valandos pasakojime yra fonas: Cuando tenía diez años, o ne cuando tuve diez años; eran las diez, o ne fueron las diez. Klystama ir atvirkščiai: apie įvykius pasakoma Entonces llegaba Pedro ar Ayer iba al cine, o tai skamba kaip nebaigta scena. Kiekvieną įvykį reikškite indefinido. Pasakojimai, kuriems dar reikia perfecto ir ankstesnės praeities, bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfecto-vs-indefinido-1",
+						"text": "Eran las diez cuando llegó Pedro.",
+						"translation": "Buvo dešimta valanda, kai atėjo Pedro.",
+						"focus": "Eran",
+						"distractors": [
+							"Fueron",
+							"Estaban",
+							"Son"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-2",
+						"text": "Cuando tenía diez años, me rompí un brazo.",
+						"translation": "Kai man buvo dešimt metų, susilaužiau ranką.",
+						"focus": "tenía",
+						"distractors": [
+							"tuve",
+							"tengo",
+							"tení"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-3",
+						"text": "Ayer estuve dos horas esperando el autobús.",
+						"translation": "Vakar dvi valandas laukiau autobuso.",
+						"focus": "estuve",
+						"distractors": [
+							"estaba",
+							"estuvé",
+							"estoy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-4",
+						"text": "Había mucha gente en la playa y hacía un calor horrible.",
+						"translation": "Paplūdimyje buvo daug žmonių ir buvo siaubingai karšta.",
+						"focus": "hacía",
+						"distractors": [
+							"estaba",
+							"hacíba",
+							"hace"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-5",
+						"text": "Estábamos cenando cuando de repente se fue la luz.",
+						"translation": "Vakarieniavome, kai staiga dingo elektra.",
+						"focus": "Estábamos",
+						"distractors": [
+							"Estuvimos",
+							"Estamos",
+							"Estábais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-6",
+						"text": "Cuando yo salía de casa, me llamó mi hermana.",
+						"translation": "Kai ėjau iš namų, man paskambino sesuo.",
+						"focus": "salía",
+						"distractors": [
+							"salaba",
+							"saldré",
+							"salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-7",
+						"text": "Entonces llegó Pedro con una tarta.",
+						"translation": "Tada atėjo Pedro su tortu.",
+						"focus": "llegó",
+						"distractors": [
+							"llegué",
+							"llegaste",
+							"lleguó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Verb phrases: acabar de, soler, volver a",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "Veiksmažodžių junginiai su bendratimi: acabar de, volver a, soler",
+				"summary": "Reikšmes „ką tik“, „vėl“, „paprastai“, „pradėti“ ir „nustoti“ ispanai reiškia veiksmažodžiu su bendratimi: acabo de llegar, he vuelto a perder las llaves, suelo comer a las dos, empiezo a trabajar, he dejado de fumar, se puso a llorar. Nepamirškite prielinksnio.",
+				"pattern": [
+					"acabar de + bendratis (ką tik) · volver a + bendratis (vėl) · soler + bendratis (paprastai)",
+					"empezar a / ponerse a + bendratis (pradėti) · dejar de + bendratis (nustoti)",
+					"Acabo de llegar. He vuelto a perder las llaves. Suelo comer a las dos."
+				],
+				"body": [
+					"Kai kurias reikšmes, kurias lietuviškai perteikia prieveiksmis ar dalelytė, ispanai reiškia veiksmažodžiu, po kurio eina bendratis. Pirmasis veiksmažodis asmenuojamas, antrasis lieka bendraties forma, o tarp jų dažniausiai reikia prielinksnio. Acabar de + bendratis reiškia „ką tik“, „prieš akimirką“: Acabo de llegar (Ką tik atėjau); Acabamos de comer. Volver a + bendratis reiškia „vėl“, „dar kartą“: He vuelto a perder las llaves (Vėl pamečiau raktus); ¿Vuelves a llamar mañana? Soler + bendratis, be prielinksnio, reiškia „paprastai“: Suelo comer a las dos (Paprastai pietauju antrą valandą). Soler kamieno o virsta ue kaip poder: suelo, sueles, suele, solemos, soléis, suelen, o kalbant apie praeitį vartojamas imperfecto: solía.",
+					"Empezar a + bendratis reiškia „pradėti ką nors daryti“: Empecé a estudiar español hace un año. Ponerse a + bendratis taip pat reiškia „pradėti“, bet staiga arba ryžtingai: El niño se puso a llorar (Vaikas ėmė verkti); Me pongo a trabajar después del café. Dejar de + bendratis reiškia „nustoti ką nors daryti“ arba „mesti“: Mi padre ha dejado de fumar; ¡Deja de hablar! Dar galite išgirsti deber de + bendratis, kai spėjama: Debe de estar en casa (Jis tikriausiai namie). Kol kas užtenka tai atpažinti.",
+					"Šie junginiai skamba natūraliau nei prieveiksmiai, kuriuos norisi versti pažodžiui. Otra vez ir normalmente yra taisyklinga, bet ispanas pasakys He vuelto a perder las llaves ir Suelo cenar a las diez. Dažniausia klaida – praleistas prielinksnis, nes lietuviškai po „pradėti“ ar „nustoti“ bendratis eina be jo: empiezo trabajar, he dejado fumar ir acabo llegar yra neteisinga; sakykite empiezo a trabajar, he dejado de fumar, acabo de llegar. (Dejar be de irgi yra, bet reiškia ką kita: dejar + bendratis – „leisti kam nors ką nors daryti“: Mis padres no me dejan salir.) O prie soler prielinksnio nepridėkite: suelo comer, niekada suelo de comer.",
+					"Lietuvišką „ką tik“ besimokantieji kartais verčia pažodžiui ir sako justo llegué arba ahora he llegado; apie tai, kas įvyko prieš akimirką, sakykite acabar de: Acabo de llegar. „Vėl“ galima versti de nuevo arba otra vez, tai gerai, bet volver a natūraliau. Junginiai su gerundijumi, pavyzdžiui, llevar ar seguir + gerundijus, bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Acabo de llegar a casa.",
+						"translation": "Ką tik grįžau namo.",
+						"focus": "Acabo de",
+						"distractors": [
+							"Acabo",
+							"Justo",
+							"Acabo a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "He vuelto a perder las llaves.",
+						"translation": "Vėl pamečiau raktus.",
+						"focus": "vuelto a",
+						"distractors": [
+							"vuelto",
+							"vuelto de",
+							"volvido a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Los domingos suelo comer en casa de mis padres.",
+						"translation": "Sekmadieniais paprastai pietauju pas tėvus.",
+						"focus": "suelo",
+						"distractors": [
+							"soleo",
+							"suelo de",
+							"suelto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Mi padre ha dejado de fumar.",
+						"translation": "Mano tėvas metė rūkyti.",
+						"focus": "dejado de",
+						"distractors": [
+							"dejando de",
+							"dejado a",
+							"terminado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "¿Cuándo empezaste a estudiar español?",
+						"translation": "Kada pradėjai mokytis ispanų kalbos?",
+						"focus": "empezaste a",
+						"distractors": [
+							"empezaste",
+							"empezaste de",
+							"empezaste en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "El niño se puso a llorar.",
+						"translation": "Vaikas ėmė verkti.",
+						"focus": "se puso a",
+						"distractors": [
+							"se puso",
+							"se puso de",
+							"puso a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Indefinites: algo, alguien, algún, ningún",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Nežymimieji žodžiai: algo, alguien, alguno, ninguno, otro",
+				"summary": "Algo ir nada sakoma apie daiktus, alguien ir nadie – apie žmones. Alguno ir ninguno derinami su daiktavardžiu, o prieš vyriškosios giminės vienaskaitą trumpėja: algún, ningún. ¿Tienes algún libro? No, no tengo ninguno. Su otro niekada nevartojamas un: otro café.",
+				"pattern": [
+					"algo / nada (daiktai) · alguien / nadie (žmonės)",
+					"algún libro, alguna casa, algunos amigos · ningún libro, ninguna casa",
+					"¿Quieres otro café? (niekada un otro) · No, no tengo ninguno."
+				],
+				"body": [
+					"Nada, nadie ir dvigubą neiginį jau pažįstate iš A1 lygio (no hay nadie, no quiero nada). Jų teigiami atitikmenys yra algo (kažkas, kas nors) apie daiktus ir alguien (kažkas, kas nors) apie žmones: ¿Quieres algo de beber? ¿Ha llamado alguien? Nė vieno iš jų forma nekinta. Neigiamame sakinyje jie virsta į nada ir nadie: No hay nadie en la oficina, o ne no hay alguien.",
+					"Alguno (koks nors, kai kuris) ir ninguno (joks, nė vienas) eina su daiktavardžiu arba jį pakeičia ir su juo derinami: alguna película, algunos amigos, algunas veces, ninguna idea. Prieš vyriškosios giminės vienaskaitos daiktavardį jie netenka galinio o: algún libro, ningún problema. Vartojant vienus, o grįžta: ¿Tienes algún libro en inglés? No, no tengo ninguno. Ninguno beveik visada yra vienaskaitos, net kai lietuviškai sakytume daugiskaitą: No tengo ningún amigo allí (Neturiu ten jokių draugų). Kaip ir nadie bei nada, jam reikia no prieš veiksmažodį, kai pats eina po veiksmažodžio (no tengo ninguno), bet ne tada, kai stovi pirmas (Ningún alumno ha hecho los deberes).",
+					"Otro (kitas, dar vienas) derinamas kaip būdvardis (otro café, otra vez, otros días) ir niekada neturi un ar una: ¿Quieres otro café?, niekada un otro café. Su skaičiais jis eina pirmas: otros dos cafés (dar dvi kavos).",
+					"Lietuviškas „kažkas“ ar „kas nors“ tinka ir žmogui, ir daiktui, o ispaniškai reikia rinktis: alguien – žmogus, algo – daiktas. „Dar vienas“ gundo sakyti un otro, bet užtenka otro. Pagal „jokių knygų“ kartais pasakoma ningunos libros; sakykite ningún libro. Lietuviškai veiksmažodis neigiamas ir tada, kai „niekas“ ar „nė vienas“ stovi pirmas (nė vienas mokinys neatliko), o ispaniškai tada no nereikia. Apie niekam nežinomą, nereikšmingą žmogų ispanai sako un don nadie: „jis niekas“ – Es un don nadie."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "¿Tienes algún libro en inglés?",
+						"translation": "Ar turi kokią nors knygą anglų kalba?",
+						"focus": "algún",
+						"distractors": [
+							"alguno",
+							"alguien",
+							"algo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "—¿Tienes algún libro en inglés? —No, no tengo ninguno.",
+						"translation": "– Ar turi kokią nors knygą anglų kalba? – Ne, neturiu nė vienos.",
+						"focus": "ninguno",
+						"distractors": [
+							"ningún",
+							"ningunos",
+							"nadie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "¿Quieres otro café?",
+						"translation": "Nori dar vienos kavos?",
+						"focus": "otro",
+						"distractors": [
+							"un otro",
+							"otra",
+							"uno otro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "¿Ha llamado alguien?",
+						"translation": "Ar kas nors skambino?",
+						"focus": "alguien",
+						"distractors": [
+							"algo",
+							"algún",
+							"algien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "No hay nadie en la oficina.",
+						"translation": "Biure nieko nėra (nė vieno žmogaus).",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningún"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Ningún alumno ha hecho los deberes.",
+						"translation": "Nė vienas mokinys neatliko namų darbų.",
+						"focus": "Ningún",
+						"distractors": [
+							"Ninguno",
+							"Ningunos",
+							"Nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "¿Quieres algo de beber?",
+						"translation": "Nori ko nors atsigerti?",
+						"focus": "algo",
+						"distractors": [
+							"alguien",
+							"algún",
+							"alguno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Algunos amigos míos viven en Londres.",
+						"translation": "Kai kurie mano draugai gyvena Londone.",
+						"focus": "Algunos",
+						"distractors": [
+							"Algún",
+							"Alguien",
+							"Ningunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Ser and estar: adjectives that change",
+			"lesson": {
+				"id": "a2-ser-estar-meaning",
+				"level": "a2",
+				"title": "Ser ir estar: būdvardžiai, kurie keičia reikšmę",
+				"summary": "Kai kurie būdvardžiai su ser reiškia viena, su estar – kita: es listo (protingas), está listo (pasiruošęs); es malo (blogas), está malo (serga). Estar + dalyvis rodo rezultatą (la tienda está cerrada), estar – ir įspūdį (¡qué guapa estás!). Su renginiu eina ser: la fiesta es en mi casa.",
+				"pattern": [
+					"ser/estar: listo (protingas/pasiruošęs), aburrido (nuobodus/nuobodžiauja), malo (blogas/serga), rico (turtingas/skanus)",
+					"estar + dalyvis rezultatui: la tienda está cerrada, estoy sentado",
+					"renginys su ser: la fiesta es en mi casa · įspūdis su estar: ¡qué guapa estás!"
+				],
+				"body": [
+					"A1 lygyje išmokote pagrindinį skirtumą: ser sako, kas ar koks kas nors yra, estar – būseną ir vietą. Dalis dažnų būdvardžių keičia reikšmę pagal veiksmažodį. Ser listo – būti protingam, estar listo – būti pasiruošusiam: Tu hermana es muy lista; ¿Estás lista? Ser aburrido – būti nuobodžiam, estar aburrido – nuobodžiauti: Esta película es aburrida; Los niños están aburridos. Ser malo – būti blogam, estar malo – sirgti: Este café es malo; Mi abuela está mala. Ser bueno – būti geram, estar bueno – būti skaniam, o šnekamojoje Ispanijos kalboje dar ir patraukliam, todėl apie žmones sakykite atsargiai. Ser rico – būti turtingam, estar rico – būti skaniam: ¡Qué rica está la paella! Ser abierto – būti atviram, plačių pažiūrų, estar abierto – būti atidarytam (apie parduotuvę). Ser despierto – būti guviam, nuovokiam, estar despierto – nemiegoti.",
+					"Estar + dalyvis nusako veiksmo rezultatą, būseną: La tienda está cerrada (Parduotuvė uždaryta); La ventana está abierta; Estoy sentado (Sėdžiu). Dalyvis derinamas kaip būdvardis: la puerta está cerrada, los niños están sentados. Gerundijaus čia nevartokite: „sėdėti“ yra estar sentado, o ne estar sentando, nes pastarasis reiškia „sodinti ką nors“.",
+					"Estar taip pat perteikia asmeninį, dažnai netikėtą įspūdį, kaip kas nors tuo metu atrodo: ¡Qué guapa estás! (Kaip gražiai atrodai!), Estás muy alto (Kaip tu užaugai). Ser tiesiog konstatuotų faktą: Es muy guapa. Tačiau sakydami, kur ar kada vyksta renginys, vartokite ser, o ne estar: La fiesta es en mi casa; El concierto es el viernes. Palyginkite: La fiesta es en mi casa ir Mis padres están en casa.",
+					"Lietuviškai yra vienas veiksmažodis „būti“, o reikšmę skiria patys žodžiai (protingas / pasiruošęs, nuobodus / nuobodžiauja), todėl lengva pasirinkti ne tą ispanišką veiksmažodį ir pasakyti ne tai, ką norėta: Soy aburrido reiškia „esu nuobodus žmogus“, o ne „man nuobodu“. Mokykitės būdvardį kartu su jo veiksmažodžiu. Neveikiamoji rūšis su ser + dalyvis bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-ser-estar-meaning-1",
+						"text": "Tu hermana es muy lista: siempre saca buenas notas.",
+						"translation": "Tavo sesuo labai protinga: visada gauna gerus pažymius.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"son",
+							"esta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-2",
+						"text": "¿Estás lista? Nos vamos ya.",
+						"translation": "Ar jau pasiruošusi? Tuoj išeiname.",
+						"focus": "Estás",
+						"distractors": [
+							"Eres",
+							"Estas",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-3",
+						"text": "Hoy los niños están aburridos: llueve y no pueden salir.",
+						"translation": "Šiandien vaikai nuobodžiauja: lyja, ir jie negali išeiti į lauką.",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-4",
+						"text": "Mi abuela está mala; tiene gripe.",
+						"translation": "Mano močiutė serga, jai gripas.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"estoy"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-5",
+						"text": "Mi vecino es muy rico: tiene un yate.",
+						"translation": "Mano kaimynas labai turtingas: jis turi jachtą.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"esta",
+							"eres"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-6",
+						"text": "La tienda está cerrada los domingos.",
+						"translation": "Sekmadieniais parduotuvė uždaryta.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"están"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-7",
+						"text": "El concierto es mañana por la noche.",
+						"translation": "Koncertas bus rytoj vakare.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-8",
+						"text": "El niño está sentado en el sofá.",
+						"translation": "Berniukas sėdi ant sofos.",
+						"focus": "está sentado",
+						"distractors": [
+							"es sentado",
+							"está sentando",
+							"estado sentado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Por and para: first uses",
+			"lesson": {
+				"id": "a2-por-para",
+				"level": "a2",
+				"title": "Por ir para: pirmosios reikšmės",
+				"summary": "Para žiūri į priekį: tikslas (para aprender), gavėjas (es para ti), kelionės tikslas, terminas (para el lunes), nuomonė (para mí). Por rodo priežastį ar būdą: priežastis (por el tráfico), per vietą (por el Retiro), paros metas (por la mañana), priemonė (por teléfono), kaina (por diez euros).",
+				"pattern": [
+					"para: tikslas (para + bendratis), gavėjas, kelionės tikslas, terminas, nuomonė (para mí)",
+					"por: priežastis, per vietą ar po ją, por la mañana, priemonė (por teléfono), kaina",
+					"Gracias por la cena. · Este regalo es para ti. · Lo compré por diez euros."
+				],
+				"body": [
+					"Para rodo į priekį, į tikslą. Jis reiškia, kam kas nors daroma, dažniausiai su bendratimi: Estudio español para trabajar en Madrid (kad galėčiau dirbti). Jis nurodo, kam kas nors skirta: Este regalo es para ti. Nurodo kelionės tikslą: el tren para Sevilla; Salgo para la oficina. Nurodo terminą: Necesito el informe para el lunes (iki pirmadienio). O para mí reiškia „mano nuomone“: Para mí, el mejor barrio es Lavapiés.",
+					"Por rodo atgal, į priežastį, arba nusako kelią ir būdą. Jis nurodo priežastį: Llegamos tarde por el tráfico (dėl eismo); Gracias por la cena; Lo hago por ti (dėl tavęs). Reiškia judėjimą per vietą, po ją ar pro ją: Paseamos por el Retiro; El tren pasa por Zaragoza. Eina su paros metu: por la mañana, por la tarde, por la noche. Lotynų Amerikoje išgirsite en la mañana; Ispanijoje sakoma por la mañana, o su tikslia valanda – de: a las diez de la mañana. Nurodo priemonę: Te llamo por teléfono; Lo mandé por correo. Nurodo kainą arba tai, į ką keičiama: Compré esta bici por cien euros. Jis yra ir pastoviuose posakiuose: por favor, por eso (todėl), por fin (pagaliau), por ejemplo.",
+					"Greitas patikrinimas: jei tinka „tam, kad“, „iki“ (datos) arba „skirta kam“, rinkitės para; jei tinka „dėl“, „per“ arba „už“, „mainais į“, rinkitės por. Kartais tinka ir por, ir para, bet reikšmė skiriasi, todėl žiūrėkite, ką norite pasakyti: Lo hago por ti (dėl tavęs) ir Lo hago para ti (tai skirta tau) yra taisyklinga.",
+					"Padėka lietuviškai reiškiama su „už“, ispaniškai – su por: gracias por la cena; gracias para la cena yra neteisinga. Tikslui reikia para, todėl estudio por trabajar irgi klaida. Lietuviškai gavėją, priemonę ir paros metą dažnai rodo vien linksnis (tau, telefonu, rytą), o ispaniškai reikia prielinksnio: para ti, por teléfono, por la mañana. Trukmei, priešingai, prielinksnio nereikia, kaip ir lietuviškame „mokiausi dvi valandas“: Estudié dos horas, o ne Estudié por dos horas. Daugiau por ir para reikšmių bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-por-para-1",
+						"text": "Este regalo es para ti.",
+						"translation": "Ši dovana skirta tau.",
+						"focus": "para",
+						"distractors": [
+							"con",
+							"a",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-2",
+						"text": "Gracias por la cena.",
+						"translation": "Ačiū už vakarienę.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-3",
+						"text": "Fui a la farmacia para comprar aspirinas.",
+						"translation": "Nuėjau į vaistinę nusipirkti aspirino.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"de",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-4",
+						"text": "Por la mañana voy al gimnasio.",
+						"translation": "Rytais einu į sporto salę.",
+						"focus": "Por",
+						"distractors": [
+							"Para",
+							"En",
+							"Con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-5",
+						"text": "Los domingos paseamos por el Retiro.",
+						"translation": "Sekmadieniais vaikštome po Retiro parką.",
+						"focus": "por",
+						"distractors": [
+							"de",
+							"a",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-6",
+						"text": "Compré esta bici por cien euros.",
+						"translation": "Šį dviratį pirkau už šimtą eurų.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"hacia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-7",
+						"text": "Necesito el informe para el lunes.",
+						"translation": "Ataskaitos man reikia iki pirmadienio (tai terminas).",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"en",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-8",
+						"text": "Llegamos tarde por el tráfico.",
+						"translation": "Pavėlavome dėl eismo.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"a",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Imperative: tú and vosotros",
+			"lesson": {
+				"id": "a2-imperative-tu-vosotros",
+				"level": "a2",
+				"title": "Liepiamoji nuosaka su tú ir vosotros: habla, hablad",
+				"summary": "Liepdami ką nors draugui, vartokite esamojo laiko él formą: habla, come, escribe; aštuonių veiksmažodžių formos trumpos: ven, pon, haz, di, sal, ten, ve, sé. Kreipdamiesi į kelis draugus, bendraties -r pakeiskite į -d: hablad, comed, escribid, venid, id.",
+				"pattern": [
+					"tú: habla, come, escribe (esamojo laiko él/ella forma)",
+					"ven, pon, haz, di, sal, ten, ve (ir), sé (ser)",
+					"vosotros: hablad, comed, escribid, venid, id (bendraties -r → -d)"
+				],
+				"body": [
+					"Teigiama liepiamoji nuosaka su tú lengva: ji sutampa su esamojo laiko él/ella forma. Hablar → habla, comer → come, escribir → escribe, kamieno kaita išlieka: cierra la puerta, vuelve pronto, pide un café. Aštuoni dažni veiksmažodžiai turi trumpą formą, kurią reikia išmokti: venir → ven, poner → pon, hacer → haz, decir → di, salir → sal, tener → ten, ir → ve, ser → sé. Ven aquí; Pon la mesa; Haz los deberes; Di la verdad; Sé bueno.",
+					"Su vosotros paimkite bendratį ir galinę -r pakeiskite į -d: hablad, comed, escribid, venid, poned, haced, decid, salid, o iš ir gaunama id. Išimčių nėra. Šnekamojoje Ispanijos kalboje vietoj šios formos dažnai išgirsite bendratį (¡Venir aquí!), bet tai šnekamosios kalbos bruožas ir čia jo nemokome; rašykite ir sakykite venid. Argentinoje ir Urugvajuje vietoj tú išgirsite vos formas (vení, decí, poné); Ispanijoje jos nevartojamos. Lotynų Amerikoje, Kanaruose ir dalyje vakarų Andalūzijos vosotros nevartojamas ir draugams sakoma vengan; kitur Ispanijoje vengan yra mandagioji ustedes forma, kuria į draugus nesikreiptumėte.",
+					"Liepiamoji nuosaka tinka nurodymams, receptams ir kelio aiškinimui (corta las patatas; coge el metro hasta Sol, luego cambia a la línea dos), taip pat draugiškiems pasiūlymams ir kvietimams, o jiems ispanai ją vartoja labai dažnai: Pasa, pasa (Užeik, užeik); Siéntate; Coge otro. Tarp draugų tai nėra nemandagu. Norėdami sušvelninti, pridėkite por favor arba klauskite esamuoju laiku: Pon la mesa, por favor; ¿Me pasas el pan?",
+					"Lietuviškai „ateikite“ sakoma ir keliems draugams, ir vienam žmogui, į kurį kreipiamasi mandagiai, ir mandagiai kelių žmonių grupei, o Ispanijoje tai trys formos: venid (draugams), venga (usted) ir vengan (ustedes). Todėl dažna klaida – grupei draugų sakyti hablen ar vengan, kaip Lotynų Amerikoje; Ispanijoje sakykite hablad, venid. Bendratis (pasar, venir) ar usted formos (pase, venga) kalbant su draugu skamba keistai arba per oficialiai. Neigiamos formos (no hables) ir liepiamoji nuosaka su įvardžiais (siéntate) bus kitose pamokose."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-vosotros-1",
+						"text": "Pasa, estás en tu casa.",
+						"translation": "Užeik, jauskis kaip namie.",
+						"focus": "Pasa",
+						"distractors": [
+							"Pasas",
+							"Pase",
+							"Pasar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-2",
+						"text": "Ven aquí ahora mismo.",
+						"translation": "Tuoj pat ateik čia.",
+						"focus": "Ven",
+						"distractors": [
+							"Vien",
+							"Vení",
+							"Vene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-3",
+						"text": "Niños, haced los deberes antes de cenar.",
+						"translation": "Vaikai, prieš vakarienę paruoškite pamokas.",
+						"focus": "haced",
+						"distractors": [
+							"hagan",
+							"hacen",
+							"hacé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-4",
+						"text": "Coge el metro hasta Sol.",
+						"translation": "Važiuok metro iki Sol stoties.",
+						"focus": "Coge",
+						"distractors": [
+							"Cogé",
+							"Cogue",
+							"Cojas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-5",
+						"text": "Pon la mesa, por favor.",
+						"translation": "Padenk stalą, prašau.",
+						"focus": "Pon",
+						"distractors": [
+							"Pone",
+							"Poné",
+							"Pona"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-6",
+						"text": "Chicos, venid a cenar.",
+						"translation": "Draugai, ateikite vakarieniauti.",
+						"focus": "venid",
+						"distractors": [
+							"vengan",
+							"vienen",
+							"vened"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-7",
+						"text": "Di la verdad.",
+						"translation": "Sakyk tiesą.",
+						"focus": "Di",
+						"distractors": [
+							"Dici",
+							"Dí",
+							"Decí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-8",
+						"text": "Id al supermercado y comprad leche.",
+						"translation": "Eikite į prekybos centrą ir nupirkite pieno (sakoma draugams).",
+						"focus": "Id",
+						"distractors": [
+							"Vayan",
+							"Ved",
+							"Vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Imperative: usted and ustedes",
+			"lesson": {
+				"id": "a2-imperative-usted",
+				"level": "a2",
+				"title": "Liepiamoji nuosaka su usted ir ustedes: hable, hablen",
+				"summary": "Su usted ir ustedes liepiamojoje nuosakoje pasikeičia balsis: -ar veiksmažodžiai gauna e (hable, hablen), -er ir -ir – a (coma, escriba). Jei yo forma netaisyklinga, jos kamienas išlieka: tengo → tenga, hago → haga. Išmokite vaya, sea, dé, esté ir sepa.",
+				"pattern": [
+					"-ar → -e/-en: hable, hablen · -er/-ir → -a/-an: coma, coman, escriba, escriban",
+					"yo kamienas: tengo → tenga, hago → haga, vengo → venga, pongo → ponga, digo → diga, salgo → salga",
+					"ir → vaya, ser → sea, dar → dé, estar → esté, saber → sepa"
+				],
+				"body": [
+					"Kreipiantis į žmogų usted arba į grupę ustedes, liepiamojoje nuosakoje vartojamas priešingas balsis. -ar veiksmažodžiai gauna e: hablar → hable, hablen; girar → gire, giren. -er ir -ir veiksmažodžiai gauna a: comer → coma, coman; escribir → escriba, escriban. Forma daroma iš esamojo laiko yo formos be -o, todėl veiksmažodžiai, kurių yo forma netaisyklinga, išlaiko netaisyklingą kamieną: tengo → tenga, hago → haga, vengo → venga, pongo → ponga, digo → diga, salgo → salga; išlieka ir kamieno kaita: cierre, vuelva, pida. Kad garsas nepasikeistų, keičiasi rašyba: cruzar → cruce, coger → coja, seguir → siga, buscar → busque.",
+					"Penki veiksmažodžiai yo taisyklės nesilaiko: ir → vaya, ser → sea, dar → dé, estar → esté, saber → sepa. Išmokite juos tokius, kokie yra. Daugiskaitoje pridėkite -n: vayan, sean, den, estén, sepan.",
+					"Šias formas matysite ir girdėsite visur: iškabose ir instrukcijose (Pulse el botón, Mantenga la distancia), parduotuvėse (Pase, pase; Dígame) ir mandagiai aiškinant kelią: Siga todo recto y gire a la derecha; Perdone, ¿dónde está la estación? Ustedes yra ir daugiskaita, kai oficialiai kreipiamasi į bet kokią grupę: Señores, pasen por aquí. Haga el favor de + bendratis (Haga el favor de cerrar la puerta) skamba griežtai, dažnai nekantriai; neutraliai prašydami sakykite Cierre la puerta, por favor. Ispanijoje draugų grupei sakoma vosotros forma iš ankstesnės pamokos, o ne ustedes.",
+					"Dažniausia klaida – viename nurodyme maišyti tú ir usted: Siga todo recto y gira a la derecha. Pasirinkite vieną ir jo laikykitės, kartu su savybiniais įvardžiais: escriba su nombre (usted), escribe tu nombre (tú). Lietuviškai abiem atvejais sakome „savo“, todėl apie su ir tu reikia pagalvoti atskirai. Dar viena klaida – hable ar venga sakyti draugams; Ispanijoje tai skamba oficialiai. Šios formos priklauso nuosakai, su kuria iš tikrųjų susipažinsite B1 lygyje; kol kas mokykitės jų kaip mandagiosios liepiamosios nuosakos."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-usted-1",
+						"text": "Siga todo recto y gire a la derecha.",
+						"translation": "Eikite tiesiai ir pasukite į dešinę (kreipiamasi mandagiai į vieną žmogų).",
+						"focus": "gire",
+						"distractors": [
+							"gira",
+							"giré",
+							"gíre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-2",
+						"text": "Perdone, ¿dónde está la estación?",
+						"translation": "Atsiprašau, kur yra stotis?",
+						"focus": "Perdone",
+						"distractors": [
+							"Perdono",
+							"Perdóne",
+							"Perdena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-3",
+						"text": "Señora, tenga cuidado con el escalón.",
+						"translation": "Ponia, būkite atsargi, čia laiptelis.",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tena",
+							"tiena"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-4",
+						"text": "Señores, pasen por aquí.",
+						"translation": "Ponai, prašom, eikite pro čia.",
+						"focus": "pasen",
+						"distractors": [
+							"pasád",
+							"pase",
+							"pasén"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-5",
+						"text": "Haga el favor de cerrar la puerta.",
+						"translation": "Malonėkite uždaryti duris.",
+						"focus": "Haga",
+						"distractors": [
+							"Hace",
+							"Hazca",
+							"Hacga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-6",
+						"text": "Vaya por esta calle hasta la plaza.",
+						"translation": "Eikite šia gatve iki aikštės.",
+						"focus": "Vaya",
+						"distractors": [
+							"Vayas",
+							"Ira",
+							"Vaye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-7",
+						"text": "Por favor, sean puntuales.",
+						"translation": "Prašau, būkite punktualūs.",
+						"focus": "sean",
+						"distractors": [
+							"son",
+							"seen",
+							"sian"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-8",
+						"text": "Escriba su nombre aquí, por favor.",
+						"translation": "Prašau, parašykite čia savo vardą.",
+						"focus": "Escriba",
+						"distractors": [
+							"Escribas",
+							"Escribá",
+							"Escriva"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Imperative with pronouns: dámelo, sentaos",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "Liepiamoji nuosaka su įvardžiais: dime, dámelo, sentaos",
+				"summary": "Teigiamoje liepiamojoje nuosakoje įvardžiai prijungiami prie veiksmažodžio galo: dime, cómpralo, siéntate, dígamelo, o kirčio ženklas išlaiko kirtį senoje vietoje. Vosotros forma prieš os netenka -d (sentaos, levantaos), nosotros forma prieš nos – -s (vámonos).",
+				"pattern": [
+					"dime, dámelo, cómpralo, siéntate (tú) · dígamelo, siéntese (usted)",
+					"vosotros: sentad + os → sentaos, levantaos, callaos; bet idos (šnek. iros)",
+					"nosotros: vamos + nos → vámonos; sentemos + nos → sentémonos"
+				],
+				"body": [
+					"Jau žinote, kad papildinio ir sangrąžiniai įvardžiai paprastai eina prieš veiksmažodį: me lo das, te sientas. Teigiamoje liepiamojoje nuosakoje jie eina po jo ir rašomi kartu, vienu žodžiu: Dime la verdad (Pasakyk man tiesą); Cómpralo tú; Siéntate aquí; Dígamelo usted. Dviejų įvardžių tvarka tokia pati kaip visada, netiesioginis papildinys prieš tiesioginį: dámelo, díselo (prieš lo vietoj le vartojamas se).",
+					"Prijungus skiemenų, kirtis atsiduria toliau nuo žodžio galo, todėl dažnai atsiranda kirčio ženklas, kad būtų kirčiuojamas tas pats skiemuo kaip anksčiau: da → dámelo, compra → cómpralo, sienta → siéntate, diga → dígamelo. Trumpam veiksmažodžiui su vienu įvardžiu ženklo nereikia: dime, dame, ponlo, hazlo. Skaitykite balsu: kirtis lieka ten, kur buvo paprastoje liepiamojoje formoje.",
+					"Dvi formos netenka raidės. Vosotros formoje prieš os dingsta -d: sentad + os → sentaos, levantad + os → levantaos, callad + os → callaos. Sentados yra dalyvis (atsisėdę, sėdintys): kaip trumpą komandą išgirsite ¡Todos sentados!, bet sentarse liepiamoji nuosaka yra sentaos, be kirčio ženklo. Vienintelė išimtis yra irse: idos, nors Ispanijoje dažniausiai girdėsite iros, kuri dabar pripažįstama kaip šnekamoji forma. Nosotros formoje prieš nos dingsta -s: vamos + nos → vámonos (Eime!); sentemos + nos → sentémonos. Vámonos išmokite kaip posakį, o kitas formas užtenka atpažinti.",
+					"Lietuviška sangrąžos dalelytė taip pat gali stovėti žodžio gale (sėskis, kelkitės), tad siéntate ir levantaos sandara neturėtų stebinti. Tačiau „man“, „jį“ ar „tai“ lietuviškai yra atskiri žodžiai, todėl suklystama rašant di me ar da me lo; ispaniškai viskas rašoma kartu. Kita klaida – palikti įvardį priekyje kaip esamajame laike: Me da el libro yra teiginys, o ne liepimas; sakykite Dame el libro. Taip pat pamirštamas kirčio ženklas (damelo, sientate), o vietoj sentaos rašoma sentados. Neigiamoje liepiamojoje nuosakoje įvardžiai grįžta į priekį; tai bus kitoje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dime la verdad.",
+						"translation": "Pasakyk man tiesą.",
+						"focus": "Dime",
+						"distractors": [
+							"Di me",
+							"Díme",
+							"Dice me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "¿El libro? Dámelo, por favor.",
+						"reading": "/el ˈliβɾo ˈdamelo poɾ faˈβoɾ/",
+						"translation": "Knyga? Prašau, duok ją man.",
+						"focus": "Dámelo",
+						"distractors": [
+							"Damelo",
+							"Dalome",
+							"Me lo dá"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Siéntate aquí, a mi lado.",
+						"translation": "Sėskis čia, šalia manęs.",
+						"focus": "Siéntate",
+						"distractors": [
+							"Sientate",
+							"Siéntete",
+							"Sentate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Niños, sentaos a la mesa.",
+						"translation": "Vaikai, sėskitės prie stalo.",
+						"focus": "sentaos",
+						"distractors": [
+							"sentáos",
+							"sentadnos",
+							"sientaos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Cómpralo tú, que yo no tengo dinero.",
+						"translation": "Nupirk jį tu, nes aš neturiu pinigų.",
+						"focus": "Cómpralo",
+						"distractors": [
+							"Compralo",
+							"Lo compra",
+							"Cómpralé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Dígamelo usted, por favor.",
+						"translation": "Prašau, pasakykite man tai (kreipiamasi mandagiai).",
+						"focus": "Dígamelo",
+						"distractors": [
+							"Me lo diga",
+							"Digamelo",
+							"Díceme"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "¡Levantaos ya, que es tarde!",
+						"translation": "Kelkitės pagaliau, jau vėlu!",
+						"focus": "Levantaos",
+						"distractors": [
+							"Levantados",
+							"Levantadvos",
+							"Os levantad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Vámonos, que llegamos tarde.",
+						"translation": "Eime, nes pavėluosime.",
+						"focus": "Vámonos",
+						"distractors": [
+							"Vamosnos",
+							"Vámosnos",
+							"Vamonos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Negative imperative: no hables, no habléis",
+			"lesson": {
+				"id": "a2-imperative-negative",
+				"level": "a2",
+				"title": "Neigiama liepiamoji nuosaka: no hables, no habléis",
+				"summary": "Neigiamoje liepiamojoje nuosakoje visi asmenys gauna priešingą balsį: no hables, no habléis, no hable, no hablen; no comas, no comáis. Netaisyklingų veiksmažodžių pagrindas – yo forma (no vengas, no hagáis), o įvardžiai eina prieš veiksmažodį: no me lo digas, no os sentéis, no te preocupes.",
+				"pattern": [
+					"-ar: no hables, no habléis, no hable, no hablen · -er/-ir: no comas, no comáis, no coma, no coman",
+					"yo kamienas: no vengas, no hagáis, no digas, no salgas · no vayas, no seas",
+					"įvardžiai prieš veiksmažodį: no me lo digas, no te preocupes, no os sentéis"
+				],
+				"body": [
+					"Neigiama liepiamoji nuosaka nėra teigiama forma su no priekyje. Visiems asmenims vartojamas tas pats priešingas balsis kaip usted formoje. -ar veiksmažodžiai: no hables (tú), no habléis (vosotros), no hable (usted), no hablen (ustedes). -er ir -ir veiksmažodžiai: no comas, no comáis, no coma, no coman; no escribas, no escribáis. Taigi pusę jau mokate: paimkite usted formą ir pridėkite -s, jei kreipiatės tú, arba -is su kirčio ženklu, jei vosotros: hable → no hables, no habléis.",
+					"Kamienas toks pat kaip usted formos, iš esamojo laiko yo formos: venir → no vengas, no vengáis; hacer → no hagas, no hagáis; decir → no digas; salir → no salgas; tener → no tengas; poner → no pongas. Ir ir ser vėl netaisyklingi: no vayas, no vayáis; no seas, no seáis. -ar ir -er veiksmažodžių kamieno kaita išlieka visose formose, išskyrus vosotros (no vuelvas, no vuelva, no vuelvan; no cierres, no cierre, no cierren), o vosotros formoje jos nėra (no volváis, no cerréis); -ir veiksmažodžiai ir vosotros formoje išlaiko nedidelį pokytį: no pidáis, no durmáis. Dar formose su tú ir vosotros kirčio ženklo neturi, no des, no deis, bet usted formoje jis lieka: no dé.",
+					"Įvardžiai, kurie teigiamoje liepiamojoje nuosakoje eina po veiksmažodžio, neigiamoje grįžta prieš jį ir rašomi atskirai: dímelo → no me lo digas; siéntate → no te sientes; sentaos → no os sentéis; preocúpate → no te preocupes. Kirčio ženklo nereikia, nes prie galo niekas neprijungta. Palyginkite: Cómpralo / No lo compres; Levantaos / No os levantéis todavía.",
+					"Lietuviškai prie tos pačios formos tiesiog pridedame ne- (kalbėk – nekalbėk), todėl norisi sakyti no habla ar no hablas, no hablad ar no comed. Ispaniškai tai klaidos: neiginiui reikia kitos formos, o -d forma būna tik teigiama. Įvardžių nepalikite gale: no dímelo neteisinga. Čia gali padėti lietuviška sangrąža, kuri po neiginio irgi persikelia į priekį: kelkitės – nesikelkite, levantaos – no os levantéis. Šios formos B1 lygyje grįš kita paskirtimi; kol kas mokykitės jų kaip neigiamos liepiamosios nuosakos."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-negative-1",
+						"text": "No hables tan alto, por favor.",
+						"translation": "Prašau, nekalbėk taip garsiai.",
+						"focus": "hables",
+						"distractors": [
+							"habla",
+							"hablas",
+							"hablad"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-2",
+						"text": "Chicos, no comáis tantas patatas fritas.",
+						"translation": "Draugai, nevalgykite tiek daug bulvyčių.",
+						"focus": "comáis",
+						"distractors": [
+							"comed",
+							"comás",
+							"comís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-3",
+						"text": "No me lo digas.",
+						"translation": "Nesakyk man to.",
+						"focus": "me lo digas",
+						"distractors": [
+							"dímelo",
+							"me lo di",
+							"lo me digas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-4",
+						"text": "No te preocupes, todo va a salir bien.",
+						"translation": "Nesijaudink, viskas bus gerai.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocúpate",
+							"preocupes te",
+							"te preocupad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-5",
+						"text": "No vengas mañana; estoy de viaje.",
+						"translation": "Rytoj neateik, aš išvykęs.",
+						"focus": "vengas",
+						"distractors": [
+							"ven",
+							"venas",
+							"vengues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-6",
+						"text": "No os sentéis ahí, que está mojado.",
+						"translation": "Nesisėskite ten, nes šlapia (sakoma draugams).",
+						"focus": "os sentéis",
+						"distractors": [
+							"sentaos",
+							"os sentad",
+							"sentéisos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-7",
+						"text": "No salgas sin abrigo.",
+						"translation": "Neik į lauką be palto.",
+						"focus": "salgas",
+						"distractors": [
+							"sal",
+							"salas",
+							"salgues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-8",
+						"text": "Por favor, no hagan ruido.",
+						"translation": "Prašau, netriukšmaukite (kreipiamasi mandagiai).",
+						"focus": "hagan",
+						"distractors": [
+							"haced",
+							"hacan",
+							"hagen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Future: regular and irregular",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "Būsimasis laikas: hablaré, tendré",
+				"summary": "Būsimasis laikas prie visos bendraties prideda -é, -ás, -á, -emos, -éis, -án: hablaré, comerás, vivirá. Vienuolika dažnų veiksmažodžių keičia kamieną: tendré, vendré, pondré, saldré, podré, sabré, querré, habrá, haré, diré, cabré. Tinka spėjimams, pažadams ir sakiniams si + esamasis + būsimasis.",
+				"pattern": [
+					"bendratis + -é, -ás, -á, -emos, -éis, -án: hablaré, comerás, vivirá, iremos, seréis",
+					"tendr-, vendr-, pondr-, saldr-, podr-, sabr-, querr-, habr-, har-, dir-, cabr-",
+					"Si tengo tiempo, iré. (niekada si tendré)"
+				],
+				"body": [
+					"Būsimasis laikas – vienas taisyklingiausių ispanų kalbos laikų. Imkite visą bet kurios asmenuotės bendratį ir pridėkite -é, -ás, -á, -emos, -éis, -án: hablaré, hablarás, hablará, hablaremos, hablaréis, hablarán; comeré, viviré, iré, seré. Visų formų, išskyrus nosotros, galūnėje rašomas kirčio ženklas, nes ten krinta kirtis: hablaré, o ne hablare.",
+					"Vienuolika dažnų veiksmažodžių keičia kamieną, bet galūnės lieka tos pačios. Vieni netenka bendraties balsio: poder → podré, saber → sabré, querer → querré, haber → habrá, caber → cabré. Kitų balsį pakeičia d: tener → tendré, venir → vendré, poner → pondré, salir → saldré. Dviejų kamienas trumpas: hacer → haré, decir → diré. Taip pat kaitomi ir iš jų padaryti veiksmažodžiai: mantener → mantendré, deshacer → desharé.",
+					"Būsimąjį laiką vartokite prognozėms (Mañana lloverá en el norte), pažadams (Te llamaré esta noche) ir tam, kas, jūsų manymu, įvyks (El año que viene tendremos un piso más grande). Sąlygos sakinyje su si (jei) dalis su si lieka esamojo laiko, o rezultatas reiškiamas būsimuoju: Si tengo tiempo, iré a verte. Dabar apie ateitį mokate kalbėti trimis būdais. Ir a + bendratis tinka planams ir ketinimams (Voy a estudiar medicina); esamasis laikas – sutartiems dalykams (Mañana trabajo hasta las ocho); būsimasis laikas neutralesnis ar tolimesnis ir dažnas prognozėse bei pažaduose. Kasdienėje kalboje ispanai dažnai renkasi ir a arba esamąjį laiką.",
+					"Lietuviškai sakome „jei turėsiu laiko, ateisiu“, su būsimuoju laiku abiejose dalyse, todėl lietuviams ypač būdinga klaida si tendré tiempo. Po sąlygą reiškiančio si būsimasis laikas neteisingas, vartokite esamąjį: si tengo tiempo. Kita vertus, lietuviškas būsimasis laikas tinka ir planams, ir ketinimams, todėl jį norisi visur versti ispanišku būsimuoju; kasdieniams planams natūraliau ir a, o prognozėms ir pažadams gerai tinka būsimasis: Te llamaré. Būsimasis laikas spėjimams apie dabartį (Serán las diez) bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Mañana lloverá en el norte.",
+						"reading": "/maˈɲana ʝoβeˈɾa en el ˈnoɾte/",
+						"translation": "Rytoj šiaurėje lis.",
+						"focus": "lloverá",
+						"distractors": [
+							"llovará",
+							"llovirá",
+							"lluevá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "Te llamaré esta noche.",
+						"translation": "Paskambinsiu tau šį vakarą.",
+						"focus": "llamaré",
+						"distractors": [
+							"llamare",
+							"llamaró",
+							"llamerá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "Si tengo tiempo, iré a verte.",
+						"translation": "Jei turėsiu laiko, ateisiu tavęs aplankyti (ispaniškai po si – ne būsimasis laikas).",
+						"focus": "tengo",
+						"distractors": [
+							"tendré",
+							"tenga",
+							"tendría"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "El año que viene tendremos un piso más grande.",
+						"translation": "Kitais metais turėsime didesnį butą.",
+						"focus": "tendremos",
+						"distractors": [
+							"teneremos",
+							"tenderemos",
+							"tenremos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "¿Qué haréis este verano?",
+						"translation": "Ką veiksite šią vasarą?",
+						"focus": "haréis",
+						"distractors": [
+							"haceréis",
+							"hacéreis",
+							"haráis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "Ana no podrá venir a la cena.",
+						"translation": "Ana negalės ateiti į vakarienę.",
+						"focus": "podrá",
+						"distractors": [
+							"poderá",
+							"podirá",
+							"pudrá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Os lo diré mañana.",
+						"translation": "Pasakysiu jums tai rytoj.",
+						"focus": "diré",
+						"distractors": [
+							"deciré",
+							"diceré",
+							"dicré"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Saldremos a las ocho.",
+						"translation": "Išvyksime aštuntą valandą.",
+						"focus": "Saldremos",
+						"distractors": [
+							"Saliremos",
+							"Salremos",
+							"Salderemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Conditional: polite requests and advice",
+			"lesson": {
+				"id": "a2-conditional-courtesy",
+				"level": "a2",
+				"title": "Tariamoji nuosaka (condicional): mandagūs prašymai, norai ir patarimai",
+				"summary": "Condicional prie būsimojo laiko kamieno prideda -ía: hablaría, comería, tendría, podría, haría. Juo mandagiai prašoma (¿Podrías pasarme la sal?), sakoma, ko norėtųsi (me gustaría, me encantaría), ir patariama (deberías descansar, yo que tú iría al médico).",
+				"pattern": [
+					"būsimojo laiko kamienas + -ía, -ías, -ía, -íamos, -íais, -ían: hablaría, comería, viviría",
+					"tendría, vendría, pondría, saldría, podría, sabría, querría, haría, diría",
+					"¿Podrías...? · Me gustaría... · Deberías... · Yo que tú, iría..."
+				],
+				"body": [
+					"Condicional sudaromas kaip būsimasis laikas: visa bendratis arba tas pats netaisyklingas kamienas ir imperfecto galūnės su -ía: hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían. Kirčio ženklas visada ant í. Netaisyklingi kamienai lygiai tokie pat kaip būsimojo laiko: tendría, vendría, pondría, saldría, podría, sabría, querría, habría, haría, diría.",
+					"Pirmoji kasdienė jo paskirtis – mandagumas. Klausimas su condicional skamba švelniau nei esamuoju laiku: ¿Podrías pasarme la sal? (Ar galėtum paduoti man druską?); ¿Me dejarías tu bici el sábado? Parduotuvėje ar bare querría yra labai mandagu (Querría un café con leche, por favor), nors Ispanijoje dauguma tiesiog sako Quería arba Me pones un café. Taip pat reiškiami ir norai: Me gustaría ir a Granada en primavera; Me encantaría ir con vosotros.",
+					"Antroji paskirtis – patarimai. Dažniausiai sakoma deberías + bendratis (turėtum) ir tendrías que + bendratis (tau reikėtų): Deberías descansar un poco; Tendrías que llamar a tu madre. Ispanijoje labai mėgstama yo que tú (tavo vietoje) + condicional: Yo que tú, iría al médico. Nesupainiokite asmens: su yo que tú eina yo forma, iría, o ne irías, kaip ir lietuviškai „tavo vietoje eičiau“.",
+					"Lietuviškai tariamoji nuosaka vartojama abiejose sakinio dalyse: „jei galėčiau, ateičiau“. Todėl norisi condicional dėti ir po sąlygą reiškiančio si, bet si podría čia neteisinga. Kol kas condicional vartokite tik pagrindinėje dalyje, kaip prašymuose ir patarimuose; sakiniai, tokie kaip „jei galėčiau, ateičiau“, kuriuose po si eina praeities forma, bus B1 lygyje, kartu su condicional spėjimams. ¿Podrías...? lengvai atsimenama iš „ar galėtum“, bet „norėčiau“ neverskite kaskart quisiera: tokia forma yra, tačiau Ispanijoje daug dažniau sakoma me gustaría, querría arba tiesiog ¿me pones...?"
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-courtesy-1",
+						"text": "¿Podrías pasarme la sal?",
+						"translation": "Ar galėtum paduoti man druską?",
+						"focus": "Podrías",
+						"distractors": [
+							"Poderías",
+							"Puedrías",
+							"Podiarías"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-2",
+						"text": "Me gustaría ir a Granada en primavera.",
+						"reading": "/me ɣustaˈɾia iɾ a ɣɾaˈnaða em pɾimaˈβeɾa/",
+						"translation": "Norėčiau pavasarį nuvažiuoti į Granadą.",
+						"focus": "gustaría",
+						"distractors": [
+							"gustaré",
+							"gustería",
+							"gustarían"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-3",
+						"text": "Deberías descansar un poco.",
+						"translation": "Turėtum truputį pailsėti.",
+						"focus": "Deberías",
+						"distractors": [
+							"Debrías",
+							"Deberíes",
+							"Deberíos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-4",
+						"text": "Yo que tú, iría al médico.",
+						"translation": "Tavo vietoje eičiau pas gydytoją.",
+						"focus": "iría",
+						"distractors": [
+							"irías",
+							"iré",
+							"fuería"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-5",
+						"text": "¿Me dejarías tu bici el sábado?",
+						"translation": "Ar paskolintum man šeštadienį savo dviratį?",
+						"focus": "dejarías",
+						"distractors": [
+							"dejaríes",
+							"dejerías",
+							"dejeras"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-6",
+						"text": "Querría un café con leche, por favor.",
+						"translation": "Norėčiau kavos su pienu, prašau.",
+						"focus": "Querría",
+						"distractors": [
+							"Quereria",
+							"Quiería",
+							"Querrá"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-7",
+						"text": "Me encantaría ir con vosotros.",
+						"translation": "Labai norėčiau eiti su jumis.",
+						"focus": "encantaría",
+						"distractors": [
+							"encantarían",
+							"encantaré",
+							"encantería"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-8",
+						"text": "Tendrías que llamar a tu madre.",
+						"translation": "Tau reikėtų paskambinti mamai.",
+						"focus": "Tendrías",
+						"distractors": [
+							"Tenerías",
+							"Tendríes",
+							"Tiendrías"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Relative clauses: que, donde, lo que",
+			"lesson": {
+				"id": "a2-relatives-que-donde",
+				"level": "a2",
+				"title": "Šalutiniai pažyminio sakiniai: que, donde ir lo que",
+				"summary": "Que prijungia apibūdinimą prie žmogaus ar daikto: el chico que vive arriba, el libro que me dejaste. Donde skirtas vietai: el bar donde nos conocimos. Lo que žymi visą mintį: lo que quiero es descansar. Que niekada nepraleidžiamas.",
+				"pattern": [
+					"žmogus ar daiktas + que: el chico que vive arriba, el libro que me dejaste",
+					"vieta + donde: el bar donde nos conocimos",
+					"lo que = tai, kas; tai, ką: Lo que quiero es descansar. No entiendo lo que dices."
+				],
+				"body": [
+					"Šalutinis pažyminio sakinys apibūdina daiktavardį tarsi būdvardis, padarytas iš viso sakinio. Ispaniškai jį dažniausiai jungia que – ir apie žmones, ir apie daiktus, ir kaip veiksnys, ir kaip papildinys: El chico que vive arriba es muy simpático (Viršuje gyvenantis vaikinas labai malonus); ¿Dónde está el libro que me dejaste? (Kur knyga, kurią man paskolinai?). Šis que kirčio ženklo neturi; qué su ženklu yra klausiamasis žodis, taip pat ir sakinio viduje: No sé qué quieres.",
+					"Apie vietą sakykite donde, be kirčio ženklo: Este es el bar donde nos conocimos (Tai baras, kuriame susipažinome); Es el pueblo donde nació mi padre. Dónde su ženklu vartojamas klausimams, taip pat ir sakinio viduje: ¿Dónde vives? No sé dónde vive.",
+					"Lo que (tai, kas; tai, ką) nurodo mintį, o ne jau paminėtą daiktavardį: Lo que quiero es descansar (Ko aš noriu, tai pailsėti); No entiendo lo que dices (Nesuprantu, ką sakai); Haz lo que te digo (Daryk, ką tau sakau). Tokiame sakinyje kaip Lo que quiero es descansar vietoj lo que negalima sakyti que ar qué: niekada Que quiero es descansar. (Po tokių veiksmažodžių kaip entender ar saber qué su kirčio ženklu reiškia netiesioginį klausimą, No entiendo qué dices, ir tai taip pat taisyklinga.)",
+					"Lietuviškas „kuris“ derinamas gimine ir skaičiumi ir dar linksniuojamas (kuris, kuri, kurią, kurie), o ispaniškas que nekinta. Todėl que atrodo per paprastas ir „kuri“ verčiama cual (la chica cual...), o tai neteisinga; užtenka que. Neteisinga ir la chica quien trabaja conmigo: quien taip nevartojamas, sakykite la chica que trabaja conmigo. Kas moka angliškai, tegul nepraleidžia que: el libro que me dejaste, niekada el libro me dejaste. Lietuviškai prieš „kuris“ rašome kablelį, o ispaniškuose šios pamokos sakiniuose prieš que jo nėra. Šalutiniai sakiniai su prielinksniais (la casa en la que vivo) ir su subjuntivo bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-relatives-que-donde-1",
+						"text": "El chico que vive arriba es muy simpático.",
+						"translation": "Vaikinas, kuris gyvena viršuje, labai malonus.",
+						"focus": "que",
+						"distractors": [
+							"quien",
+							"qué",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-2",
+						"text": "¿Dónde está el libro que me dejaste?",
+						"translation": "Kur yra knyga, kurią man paskolinai?",
+						"focus": "que",
+						"distractors": [
+							"qué",
+							"quien",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-3",
+						"text": "Este es el bar donde nos conocimos.",
+						"translation": "Tai baras, kuriame susipažinome.",
+						"focus": "donde",
+						"distractors": [
+							"dónde",
+							"que",
+							"cuando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-4",
+						"text": "Lo que quiero es descansar.",
+						"translation": "Ko aš noriu, tai pailsėti.",
+						"focus": "Lo que",
+						"distractors": [
+							"Que",
+							"El que",
+							"Qué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-5",
+						"text": "No entiendo lo que dices.",
+						"translation": "Nesuprantu to, ką sakai.",
+						"focus": "lo que",
+						"distractors": [
+							"quien",
+							"el que",
+							"lo cual"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-6",
+						"text": "La chica que trabaja conmigo es de Valencia.",
+						"translation": "Mergina, kuri dirba su manimi, yra iš Valensijos.",
+						"focus": "que",
+						"distractors": [
+							"quien",
+							"cual",
+							"la que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-7",
+						"text": "Es el pueblo donde nació mi padre.",
+						"translation": "Tai kaimas, kuriame gimė mano tėvas.",
+						"focus": "donde",
+						"distractors": [
+							"dónde",
+							"que",
+							"cuando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-8",
+						"text": "Las fotos que hiciste en Cádiz son preciosas.",
+						"translation": "Nuotraukos, kurias padarei Kadise, yra nuostabios.",
+						"focus": "que",
+						"distractors": [
+							"qué",
+							"quienes",
+							"cuales"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Impersonal and passive se",
+			"lesson": {
+				"id": "a2-se-impersonal",
+				"level": "a2",
+				"title": "Beasmenis ir neveikiamasis se: se cena tarde, se alquilan pisos",
+				"summary": "Se + trečiojo asmens veiksmažodis kalba apie žmones apskritai: en España se cena tarde, ¿cómo se dice...? Jei yra daiktavardis, veiksmažodis su juo derinamas: se vende piso, se alquilan habitaciones. Apie žmones apskritai kalbama ir su Dicen que... bei tú.",
+				"pattern": [
+					"se + veiksmažodis (vienaskaita) apie žmones apskritai: se cena tarde, aquí se vive bien",
+					"se + veiksmažodis pagal daiktavardį: se vende piso, se alquilan habitaciones, se habla inglés",
+					"dar: Dicen que va a nevar. / Aquí, si llegas tarde, no te dejan entrar."
+				],
+				"body": [
+					"Norėdami pasakyti, ką žmonės daro apskritai, nieko neįvardydami, ispanai vartoja se su trečiojo asmens vienaskaitos veiksmažodžiu: En España se cena muy tarde (Ispanijoje vakarieniaujama labai vėlai); Aquí se vive muy bien; ¿Cómo se dice «window» en español? (Kaip ispaniškai pasakyti...?). Šis se nėra sangrąžinis; jis tik palieka veikėją neįvardytą, panašiai kaip lietuviškos formos „vakarieniaujama“, „sakoma“, „kalbama“.",
+					"Jei veiksmažodis turi daiktavardį, kuris šiaip būtų papildinys, šis tampa gramatiniu veiksniu ir veiksmažodis su juo derinamas: Se vende piso (Parduodamas butas), bet Se alquilan habitaciones (Nuomojami kambariai); Se habla inglés, bet En Madrid se comen muchos bocadillos de calamares. Iškabose tai matysite visur. Žiūrėkite į daiktavardį: daiktavardžio vienaskaita – veiksmažodžio vienaskaita, daugiskaita – daugiskaita.",
+					"Šnekant labai įprasti dar du būdai. Trečiojo asmens daugiskaita be veiksnio, kai žmonės neįvardijami: Dicen que mañana va a nevar (Sako, kad rytoj snigs); Me han robado el móvil. Ir tú apie žmones apskritai, kaip lietuviškas apibendrinamasis „tu“: En este bar, si pides una caña, te ponen una tapa.",
+					"Lietuviško veiksmažodžio trečiasis asmuo vienaskaitoje ir daugiskaitoje toks pat (parduoda, nuomoja), todėl lengva pamiršti derinimą: se vende pisos ir se alquila habitaciones bendrinėje ispanų kalboje neteisinga; sakykite se venden pisos, se alquilan habitaciones. Padeda lietuviškas dalyvis, kuris skaičių parodo: parduodamas butas, nuomojami kambariai. Žodžio uno visur nekiškite: jis vartojamas (uno nunca sabe), bet se daug dažnesnis: se dice, o ne uno dice. Se su žmonėmis kaip papildiniu (se busca a un camarero) ir neveikiamoji rūšis su ser bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-se-impersonal-1",
+						"text": "En España se cena muy tarde.",
+						"translation": "Ispanijoje vakarieniaujama labai vėlai.",
+						"focus": "se cena",
+						"distractors": [
+							"se cenan",
+							"cena se",
+							"es cena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-2",
+						"text": "¿Cómo se dice «window» en español?",
+						"translation": "Kaip ispaniškai sakoma „window“?",
+						"focus": "se dice",
+						"distractors": [
+							"se dicen",
+							"dice se",
+							"es dice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-3",
+						"text": "Se alquilan habitaciones.",
+						"translation": "Nuomojami kambariai.",
+						"focus": "alquilan",
+						"distractors": [
+							"alquila",
+							"alquilo",
+							"alquilas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-4",
+						"text": "Se vende piso con terraza.",
+						"translation": "Parduodamas butas su terasa.",
+						"focus": "vende",
+						"distractors": [
+							"venden",
+							"vendo",
+							"vendes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-5",
+						"text": "En esta tienda se habla inglés.",
+						"translation": "Šioje parduotuvėje kalbama angliškai.",
+						"focus": "habla",
+						"distractors": [
+							"hablan",
+							"hablo",
+							"hablas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-6",
+						"text": "Dicen que mañana va a nevar.",
+						"translation": "Sako, kad rytoj snigs.",
+						"focus": "Dicen",
+						"distractors": [
+							"Se dicen",
+							"Dicen se",
+							"Decen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-7",
+						"text": "Aquí se vive muy bien.",
+						"translation": "Čia labai gerai gyvenama.",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-8",
+						"text": "En Madrid se comen muchos bocadillos de calamares.",
+						"translation": "Madride valgoma daug sumuštinių su kalmarais.",
+						"focus": "comen",
+						"distractors": [
+							"come",
+							"comemos",
+							"comes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Connectors for telling a story",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "Pasakojimo jungiamieji žodžiai: primero, luego, al final",
+				"summary": "Pasakojimo eigą rodo primero, luego, después, más tarde, entonces, al final ir por fin; įvykius jungia cuando ir mientras; vartokite antes de, después de ir al + bendratis (al llegar), o netikėtumui – de repente.",
+				"pattern": [
+					"primero → luego / después / más tarde → entonces → al final / por fin",
+					"cuando llegué... · mientras yo cocinaba... · de repente...",
+					"antes de / después de + bendratis · al + bendratis: al llegar (kai atėjau, atėjęs)"
+				],
+				"body": [
+					"Jungiamieji žodžiai klausytojui parodo, kaip įvykiai eina vienas po kito. Veiksmams išvardyti vartokite primero (pirmiausia), luego arba después (paskui, po to), más tarde (vėliau), entonces (tada, tuo metu, taigi) ir al final (galiausiai). Por fin reiškia „pagaliau“, po laukimo ar pastangų: Esperamos dos horas y por fin llegó el tren. De repente (staiga) įveda netikėtumą, paprastai su indefinido: De repente, se apagaron todas las luces.",
+					"Cuando ir mientras jungia du veiksmus. Cuando (kai) tinka su abiem būtaisiais laikais: Cuando llegué, todos estaban dormidos. Mientras (kol, tuo metu, kai) paprastai eina su imperfecto, kai du veiksmai vyksta vienu metu: Mientras yo cocinaba, Pablo ponía la mesa.",
+					"Po trijų junginių, kai veiksnys tas pats, eina bendratis, o ne asmenuojamas veiksmažodis. Antes de + bendratis (prieš): Antes de salir, cierra la ventana. Después de + bendratis (po): Después de cenar, vimos una película. Al + bendratis reiškia „tuo momentu, kai“: Al llegar a casa, me di cuenta de que no tenía las llaves (Grįžęs namo supratau, kad neturiu raktų). Jie gerai dera su šio lygio laikais: el domingo primero fuimos al Rastro, luego comimos en La Latina y al final, como hacía calor, volvimos a casa.",
+					"Lietuviškai čia dažnai vartojame dalyvį ar pusdalyvį (grįžęs, pavakarieniavę, prieš išeidamas), o ispaniškai po al, antes de ir después de reikia bendraties: al llegar, o ne al llegando. Kita klaida – después que la cena arba después que cenar; su daiktavardžiu ar bendratimi sakoma después de: después de la cena, después de cenar. Lietuviškas „tada“ sakinyje gali stovėti įvairiai, bet pasakodami entonces dėkite ne į galą (Fuimos a casa entonces), o į pradžią: Entonces fuimos a casa. Jungiamieji žodžiai argumentams, pavyzdžiui, sin embargo ir aunque, bus B1 lygyje."
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Primero desayuné y luego fui a clase.",
+						"translation": "Pirmiausia papusryčiavau, o paskui nuėjau į paskaitą.",
+						"focus": "luego",
+						"distractors": [
+							"después que",
+							"antes",
+							"mientras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Cuando llegué, todos estaban dormidos.",
+						"translation": "Kai atėjau, visi miegojo.",
+						"focus": "Cuando",
+						"distractors": [
+							"Mientras",
+							"Al",
+							"Después"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Después de cenar, vimos una película.",
+						"translation": "Pavakarieniavę pažiūrėjome filmą.",
+						"focus": "Después de",
+						"distractors": [
+							"Después que",
+							"Después",
+							"Después de que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "Al llegar a casa, me di cuenta de que no tenía las llaves.",
+						"translation": "Grįžęs namo supratau, kad neturiu raktų.",
+						"focus": "Al llegar",
+						"distractors": [
+							"A llegar",
+							"El llegar",
+							"Al llegando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Mientras yo cocinaba, Pablo ponía la mesa.",
+						"translation": "Kol aš gaminau valgį, Pablo dengė stalą.",
+						"focus": "Mientras",
+						"distractors": [
+							"Durante",
+							"Al",
+							"Después de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "De repente, se apagaron todas las luces.",
+						"translation": "Staiga užgeso visos šviesos.",
+						"focus": "De repente",
+						"distractors": [
+							"De repentes",
+							"En repente",
+							"Por repente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Esperamos dos horas y por fin llegó el tren.",
+						"translation": "Laukėme dvi valandas, ir pagaliau traukinys atvažiavo.",
+						"focus": "por fin",
+						"distractors": [
+							"por final",
+							"para fin",
+							"a fin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Antes de salir, cierra la ventana.",
+						"translation": "Prieš išeidamas uždaryk langą.",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes",
+							"Antes de que",
+							"Delante de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

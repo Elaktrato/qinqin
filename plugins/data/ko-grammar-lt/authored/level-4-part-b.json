@@ -1,0 +1,1405 @@
+{
+	"level": {
+		"id": "level-4"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "Passive verbs",
+			"lesson": {
+				"id": "l4-passive",
+				"level": "level-4",
+				"title": "Neveikiamosios rūšies veiksmažodžiai: -이-, -히-, -리-, -기-",
+				"summary": "Daug veiksmažodžių neveikiamąją rūšį sudaro prie kamieno pridėdami -이-, -히-, -리- arba -기-: 보다 → 보이다 (būti matomam), 닫다 → 닫히다 (užsidaryti), 열다 → 열리다 (atsidaryti), 안다 → 안기다 (būti apkabintam).",
+				"pattern": [
+					"-이-: 보이다, 쓰이다, 놓이다",
+					"-히-: 닫히다, 먹히다, 잡히다, 막히다",
+					"-리-: 열리다, 팔리다, 들리다; -기-: 끊기다, 안기다"
+				],
+				"body": [
+					"Kiekvienas veiksmažodis turi savo neveikiamosios rūšies priesagą, todėl ją reikia išmokti kartu su veiksmažodžiu: 문이 닫혔어요 (Durys užsidarė), 창문이 열려 있어요 (Langas atidarytas), 멀리 산이 보여요 (Tolumoje matyti kalnai), 이 책이 많이 팔렸어요 (Šios knygos parduota labai daug), 음악 소리가 들려요 (Girdėti muzika).",
+					"Korėjiečių kalboje neveikiamoji rūšis daugiausia vartojama tada, kai kas nors vyksta savaime arba kai veikėjas nesvarbus. Lietuviškai tokiais atvejais dažnai sakome sangrąžinį veiksmažodį (užsidarė, atsidarė) arba „matyti“, „girdėti“, todėl nesistenkite kiekvieno tokio sakinio versti dalyviu. Pasiekta būsena reiškiama pridedant -아/어 있다: 문이 열려 있어요. Veiksmažodžiams, kurie priesagos neturi, tinka -아/어지다 arba 되다: 만들어지다, 사용되다 (būti vartojamam). Kasdienis pavyzdys – 길이 막혀요 (Keliai užsikimšę). Jei veikėjas yra žmogus arba gyvūnas, prie jo dedama 에게 arba 한테: 모기한테 물렸어요 (Man įkando uodas)."
+				],
+				"examples": [
+					{
+						"id": "l4-passive-1",
+						"text": "바람 때문에 문이 닫혔어요.",
+						"reading": "바람 때무네 무니 다처써요.",
+						"translation": "Dėl vėjo užsidarė durys.",
+						"focus": "닫혔어요",
+						"distractors": [
+							"닫았어요",
+							"닫리었어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-passive-2",
+						"text": "창문이 열려 있어요.",
+						"reading": "창무니 열려 이써요.",
+						"translation": "Langas atidarytas.",
+						"focus": "열려",
+						"distractors": [
+							"열어",
+							"열혀"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-passive-3",
+						"text": "멀리 산이 보여요.",
+						"reading": "멀리 사니 보여요.",
+						"translation": "Tolumoje matyti kalnai.",
+						"focus": "보여요",
+						"distractors": [
+							"봐요",
+							"보혀요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-passive-4",
+						"text": "이 책이 많이 팔렸어요.",
+						"reading": "이 채기 마니 팔려써요.",
+						"translation": "Šios knygos parduota labai daug.",
+						"focus": "팔렸어요",
+						"distractors": [
+							"팔았어요",
+							"팔히었어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-passive-5",
+						"text": "출근 시간에는 길이 막혀요.",
+						"reading": "출근 시가네는 기리 마켜요.",
+						"translation": "Piko metu keliai užsikemša.",
+						"focus": "막혀요",
+						"distractors": [
+							"막아요",
+							"막려요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-passive-6",
+						"text": "제가 문을 닫았어요.",
+						"reading": "제가 무늘 다다써요.",
+						"translation": "Aš uždariau duris.",
+						"focus": "닫았어요",
+						"distractors": [
+							"닫혔어요",
+							"닫혀 있어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"닫히다"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Causative verbs",
+			"lesson": {
+				"id": "l4-causative",
+				"level": "level-4",
+				"title": "Priversti, leisti, padėti ką nors daryti: priežastiniai veiksmažodžiai ir -게 하다",
+				"summary": "Priežastiniai veiksmažodžiai prie kamieno prideda -이-, -히-, -리-, -기-, -우- arba -추-: 먹다 → 먹이다 (maitinti), 입다 → 입히다 (aprengti kitą), 울다 → 울리다 (pravirkdyti). -게 하다 tinka bet kuriam veiksmažodžiui.",
+				"pattern": [
+					"-이-: 먹이다, 보이다 (rodyti); -히-: 입히다, 앉히다",
+					"-리-: 울리다, 알리다; -기-: 웃기다, 벗기다",
+					"-우-: 깨우다, 재우다; -추-: 늦추다, 낮추다; bet kuris veiksmažodis: -게 하다"
+				],
+				"body": [
+					"Priežastinis veiksmažodis rodo, kad veiksnys priverčia ką nors kitą veikti arba padeda jam tai daryti. Panašių porų turi ir lietuvių kalba: juoktis – juokinti, miegoti – migdyti. 엄마가 아기에게 밥을 먹여요 (Mama maitina kūdikį), 아이에게 옷을 입혔어요 (Aprengiau vaiką), 아침 7시에 깨워 주세요 (Prašom pažadinti mane septintą ryto), 그 영화는 정말 웃겨요 (Tas filmas tikrai juokingas). 보이다 yra ir neveikiamosios rūšies (būti matomam), ir priežastinis (rodyti) veiksmažodis: 사진 좀 보여 주세요.",
+					"Bendrasis modelis -게 하다 vartojamas su bet kuriuo veiksmažodžiu ir dažnai reiškia „priversti, liepti, leisti“: 선생님이 학생들에게 책을 읽게 하셨어요 (Mokytojas liepė mokiniams skaityti knygą). 기다리게 해서 미안해요 (Atsiprašau, kad priverčiau jus laukti) yra nusistovėjęs pasakymas."
+				],
+				"examples": [
+					{
+						"id": "l4-causative-1",
+						"text": "엄마가 아기에게 밥을 먹여요.",
+						"reading": "엄마가 아기에게 바블 머겨요.",
+						"translation": "Mama maitina kūdikį.",
+						"focus": "먹여요",
+						"distractors": [
+							"먹어요",
+							"먹혀요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-causative-2",
+						"text": "아침 7시에 깨워 주세요.",
+						"reading": "아침 일곱 씨에 깨워 주세요.",
+						"translation": "Prašom pažadinti mane septintą ryto.",
+						"focus": "깨워",
+						"distractors": [
+							"깨어",
+							"깨게"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-causative-3",
+						"text": "사진 좀 보여 주세요.",
+						"translation": "Prašom parodyti man nuotrauką.",
+						"focus": "보여",
+						"distractors": [
+							"봐",
+							"보게"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-causative-4",
+						"text": "그 영화는 정말 웃겨요.",
+						"translation": "Tas filmas tikrai juokingas.",
+						"focus": "웃겨요",
+						"distractors": [
+							"웃어요",
+							"웃혀요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-causative-5",
+						"text": "기다리게 해서 미안해요.",
+						"translation": "Atsiprašau, kad priverčiau jus laukti.",
+						"focus": "기다리게",
+						"distractors": [
+							"기다려서",
+							"기다리고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-causative-6",
+						"text": "아이가 옷을 입었어요.",
+						"reading": "아이가 오슬 이버써요.",
+						"translation": "Vaikas apsirengė (pats).",
+						"focus": "입었어요",
+						"distractors": [
+							"입혔어요",
+							"입게 했어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"먹이다",
+					"깨우다",
+					"웃기다"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "So that: -도록",
+			"lesson": {
+				"id": "l4-dorok",
+				"level": "level-4",
+				"title": "Kad, tiek, kad; iki: -도록",
+				"summary": "Veiksmažodžio kamienas + -도록 reiškia „kad“ (tikslas) arba „tiek, kad“: 감기에 걸리지 않도록 조심하세요 (Saugokitės, kad neperšaltumėte). Su 하다 reiškia „pasistenkite, pasirūpinkite, kad“: 늦지 않도록 하세요.",
+				"pattern": [
+					"kamienas + 도록: 잊지 않도록, 잘 들리도록",
+					"-도록 하다: pasirūpinti, pasistengti (mandagus nurodymas)",
+					"laipsnis: 밤새도록, 목이 아프도록"
+				],
+				"body": [
+					"-도록 nurodo veiksmo tikslą, dažnai kai abiejų dėmenų veiksniai skiriasi: 뒤에 있는 사람도 들리도록 크게 말해 주세요 (Prašom kalbėti garsiai, kad girdėtų ir sėdintys gale), 잊어버리지 않도록 메모했어요 (Užsirašiau, kad nepamirščiau).",
+					"-도록 하세요 yra mandagus nurodymas, dažnas skelbimuose ir pranešimuose: 내일까지 서류를 내도록 하세요 (Pasirūpinkite iki rytojaus pateikti dokumentus). -도록 taip pat reiškia laipsnį arba laiko ribą: 밤이 새도록 이야기했어요 (Kalbėjomės visą naktį iki ryto). Palyginkite su -게: reikšmė panaši, bet -게 skamba laisviau."
+				],
+				"examples": [
+					{
+						"id": "l4-dorok-1",
+						"text": "감기에 걸리지 않도록 조심하세요.",
+						"reading": "감기에 걸리지 안토록 조심하세요.",
+						"translation": "Saugokitės, kad neperšaltumėte.",
+						"focus": "않도록",
+						"distractors": [
+							"않게서",
+							"않으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dorok-2",
+						"text": "뒤에 있는 사람도 들리도록 크게 말해 주세요.",
+						"reading": "뒤에 인는 사람도 들리도록 크게 말해 주세요.",
+						"translation": "Prašom kalbėti garsiai, kad girdėtų ir sėdintys gale.",
+						"focus": "들리도록",
+						"distractors": [
+							"들리려고",
+							"들리러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dorok-3",
+						"text": "잊어버리지 않도록 메모했어요.",
+						"reading": "이저버리지 안토록 메모해써요.",
+						"translation": "Užsirašiau, kad nepamirščiau.",
+						"focus": "않도록",
+						"distractors": [
+							"않아서",
+							"않는데"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dorok-4",
+						"text": "내일까지 서류를 내도록 하세요.",
+						"translation": "Pasirūpinkite iki rytojaus pateikti dokumentus.",
+						"focus": "내도록",
+						"distractors": [
+							"내려고",
+							"내러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dorok-5",
+						"text": "밤이 새도록 이야기했어요.",
+						"reading": "바미 새도록 이야기해써요.",
+						"translation": "Kalbėjomės visą naktį iki ryto.",
+						"focus": "새도록",
+						"distractors": [
+							"새려고",
+							"새서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dorok-6",
+						"text": "한국어를 배우려고 학원에 다녀요.",
+						"reading": "한구거를 배우려고 하궈네 다녀요.",
+						"translation": "Lankau kalbų mokyklą, nes noriu išmokti korėjiečių kalbą.",
+						"focus": "배우려고",
+						"distractors": [
+							"배우도록",
+							"배우게"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-도록"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Because busy with: -느라고",
+			"lesson": {
+				"id": "l4-neurago",
+				"level": "level-4",
+				"title": "Nes buvau užsiėmęs kuo nors: -느라고",
+				"summary": "Veiksmažodžio kamienas + -느라고 (arba -느라) nurodo veiklą, dėl kurios kas nors kita neįvyko arba nepavyko: 숙제하느라고 못 잤어요 (Negalėjau miegoti, nes dariau namų darbus).",
+				"pattern": [
+					"kamienas + 느라고: 공부하느라고, 일하느라",
+					"ㄹ kamienai netenka ㄹ: 놀다 → 노느라고",
+					"paprastai toliau eina neigiamas rezultatas: 못, 늦다, 바쁘다, 힘들다"
+				],
+				"body": [
+					"-느라고 paaiškina, kad buvote užsiėmę viena veikla, todėl ką nors praleidote arba nukentėjote: 게임하느라고 전화를 못 받았어요 (Negalėjau atsiliepti į skambutį, nes žaidžiau žaidimą), 아침에 준비하느라 바빴어요 (Rytą buvau užsiėmusi, nes ruošiausi). Abiejų dėmenų veiksnys tas pats, vartojami tik veiksmą reiškiantys veiksmažodžiai, o antrasis dėmuo negali būti nei liepimas, nei siūlymas.",
+					"Veiksmažodis prieš -느라고 negauna būtojo laiko rodiklio: laiką rodo pagrindinis veiksmažodis. Čia lengva suklysti, nes lietuviškai abu veiksmažodžius sakome būtuoju laiku (pavėlavau, nes ieškojau). Taip dažnai atsiprašoma: 길을 찾느라고 늦었어요 (Pavėlavau, nes ieškojau kelio). Paprastai priežasčiai nurodyti vartokite -아서/어서 arba -기 때문에."
+				],
+				"examples": [
+					{
+						"id": "l4-neurago-1",
+						"text": "숙제하느라고 못 잤어요.",
+						"reading": "숙쩨하느라고 몯 짜써요.",
+						"translation": "Negalėjau miegoti, nes dariau namų darbus.",
+						"focus": "숙제하느라고",
+						"distractors": [
+							"숙제했느라고",
+							"숙제해서느라"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neurago-2",
+						"text": "게임하느라고 전화를 못 받았어요.",
+						"reading": "게임하느라고 전화를 몯 빠다써요.",
+						"translation": "Negalėjau atsiliepti į skambutį, nes žaidžiau žaidimą.",
+						"focus": "게임하느라고",
+						"distractors": [
+							"게임하려고",
+							"게임하도록"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neurago-3",
+						"text": "아침에 준비하느라 바빴어요.",
+						"reading": "아치메 준비하느라 바빠써요.",
+						"translation": "Rytą buvau užsiėmusi, nes ruošiausi.",
+						"focus": "준비하느라",
+						"distractors": [
+							"준비했느라",
+							"준비하러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neurago-4",
+						"text": "친구랑 노느라고 시간 가는 줄 몰랐어요.",
+						"reading": "친구랑 노느라고 시간 가는 줄 몰라써요.",
+						"translation": "Taip smagiai leidau laiką su draugu, kad nepastebėjau, kaip jis prabėgo.",
+						"focus": "노느라고",
+						"distractors": [
+							"놀느라고",
+							"놀으느라고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neurago-5",
+						"text": "길을 찾느라고 늦었어요.",
+						"reading": "기를 찬느라고 느저써요.",
+						"translation": "Pavėlavau, nes ieškojau kelio.",
+						"focus": "찾느라고",
+						"distractors": [
+							"찾았느라고",
+							"찾으느라고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neurago-6",
+						"text": "날씨가 추워서 집에 있었어요.",
+						"reading": "날씨가 추워서 지베 이써써요.",
+						"translation": "Buvo šalta, todėl likau namie.",
+						"focus": "추워서",
+						"distractors": [
+							"춥느라고",
+							"추우느라고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Not only: -(으)ㄹ 뿐만 아니라",
+			"lesson": {
+				"id": "l4-ppunman",
+				"level": "level-4",
+				"title": "Ne tik…, bet ir: -(으)ㄹ 뿐만 아니라",
+				"summary": "Kamienas + -(으)ㄹ 뿐만 아니라 reiškia „ne tik…, bet ir“: 이 식당은 음식이 맛있을 뿐만 아니라 값도 싸요 (Šiame restorane ne tik skanus maistas, bet ir mažos kainos). Po daiktavardžio: N뿐만 아니라.",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + ㄹ 뿐만 아니라: 쌀 뿐만 아니라",
+					"kamienas (priebalsis) + 을 뿐만 아니라: 맛있을 뿐만 아니라",
+					"daiktavardis + 뿐만 아니라: 한국어뿐만 아니라 일본어도"
+				],
+				"body": [
+					"Antrasis dėmuo prideda dar vieną tos pačios krypties dalyką, ir jame dažnai būna 도 (ir, taip pat): 그 사람은 노래를 잘할 뿐만 아니라 춤도 잘 춰요 (Ji ne tik gerai dainuoja, bet ir gerai šoka), 비가 올 뿐만 아니라 바람도 불어요 (Ne tik lyja, bet ir pučia vėjas). Būtasis laikas – -았/었을 뿐만 아니라.",
+					"Prie daiktavardžio 뿐만 아니라 jungiama tiesiogiai: 학생들뿐만 아니라 선생님들도 왔어요 (Atėjo ne tik mokiniai, bet ir mokytojai). Vienas 뿐 reiškia „tik“: 저는 그냥 물어봤을 뿐이에요 (Aš tik paklausiau)."
+				],
+				"examples": [
+					{
+						"id": "l4-ppunman-1",
+						"text": "이 식당은 음식이 맛있을 뿐만 아니라 값도 싸요.",
+						"reading": "이 식땅은 음시기 마시쓸 뿐만 아니라 갑또 싸요.",
+						"translation": "Šiame restorane ne tik skanus maistas, bet ir mažos kainos.",
+						"focus": "맛있을",
+						"distractors": [
+							"맛있는",
+							"맛있은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ppunman-2",
+						"text": "그 사람은 노래를 잘할 뿐만 아니라 춤도 잘 춰요.",
+						"reading": "그 사라믄 노래를 잘할 뿐만 아니라 춤도 잘 춰요.",
+						"translation": "Ji ne tik gerai dainuoja, bet ir gerai šoka.",
+						"focus": "뿐만",
+						"distractors": [
+							"만큼",
+							"때문"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ppunman-3",
+						"text": "비가 올 뿐만 아니라 바람도 불어요.",
+						"reading": "비가 올 뿐만 아니라 바람도 부러요.",
+						"translation": "Ne tik lyja, bet ir pučia vėjas.",
+						"focus": "올",
+						"distractors": [
+							"오는",
+							"온"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ppunman-4",
+						"text": "학생들뿐만 아니라 선생님들도 왔어요.",
+						"reading": "학쌩들뿐만 아니라 선생님들도 와써요.",
+						"translation": "Atėjo ne tik mokiniai, bet ir mokytojai.",
+						"focus": "학생들뿐만",
+						"distractors": [
+							"학생들을뿐만",
+							"학생들일 뿐만"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ppunman-5",
+						"text": "저는 그냥 물어봤을 뿐이에요.",
+						"reading": "저는 그냥 무러봐쓸 뿌니에요.",
+						"translation": "Aš tik paklausiau.",
+						"focus": "뿐이에요",
+						"distractors": [
+							"뿐만이에요",
+							"뿐만 아니에요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Might: -(으)ㄹ지도 모르다",
+			"lesson": {
+				"id": "l4-ljido",
+				"level": "level-4",
+				"title": "Galbūt, gali būti, kad: -(으)ㄹ지도 모르다",
+				"summary": "Kamienas + -(으)ㄹ지도 몰라요 reiškia „galbūt, gali būti, kad“: 내일 비가 올지도 몰라요 (Rytoj gali lyti). Pažodžiui – „net nežinau, ar…“.",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + ㄹ지도 몰라요: 갈지도, 알지도",
+					"kamienas (priebalsis) + 을지도 몰라요: 늦을지도",
+					"būtasis laikas: -았/었을지도 몰라요"
+				],
+				"body": [
+					"-(으)ㄹ지도 모르다 reiškia galimybę, dažnai nuogąstavimą arba atsargumą: 길이 막힐지도 모르니까 일찍 출발해요 (Keliai gali būti užsikimšę, tad išvykime anksti), 그 사람이 벌써 집에 갔을지도 몰라요 (Galbūt jis jau išėjo namo). Paprastai sakomas esamasis laikas 몰라요, net kai kalbama apie ateitį.",
+					"Ši konstrukcija susijusi su -(으)ㄹ지 (ar), vartojamu netiesioginiuose klausimuose: 내일 올지 안 올지 모르겠어요 (Nežinau, ar jis rytoj ateis, ar ne). Dėl 도 (net) galimybė skamba reali, bet netikra."
+				],
+				"examples": [
+					{
+						"id": "l4-ljido-1",
+						"text": "내일 비가 올지도 몰라요.",
+						"reading": "내일 비가 올찌도 몰라요.",
+						"translation": "Rytoj gali lyti.",
+						"focus": "올지도",
+						"distractors": [
+							"오을지도",
+							"온지도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ljido-2",
+						"text": "길이 막힐지도 모르니까 일찍 출발해요.",
+						"reading": "기리 마킬찌도 모르니까 일찍 출발해요.",
+						"translation": "Keliai gali būti užsikimšę, tad išvykime anksti.",
+						"focus": "막힐지도",
+						"distractors": [
+							"막혀지도",
+							"막힌지도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ljido-3",
+						"text": "그 사람이 벌써 집에 갔을지도 몰라요.",
+						"reading": "그 사라미 벌써 지베 가쓸찌도 몰라요.",
+						"translation": "Galbūt jis jau išėjo namo.",
+						"focus": "갔을지도",
+						"distractors": [
+							"가을지도",
+							"갔ㄹ지도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ljido-4",
+						"text": "조금 늦을지도 몰라요.",
+						"reading": "조금 느즐찌도 몰라요.",
+						"translation": "Galbūt truputį pavėluosiu.",
+						"focus": "늦을지도",
+						"distractors": [
+							"늦ㄹ지도",
+							"늦은지도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-ljido-5",
+						"text": "내일 올지 안 올지 모르겠어요.",
+						"reading": "내일 올찌 안 올찌 모르게써요.",
+						"translation": "Nežinau, ar jis rytoj ateis, ar ne.",
+						"focus": "모르겠어요",
+						"distractors": [
+							"몰라지도요",
+							"알겠어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Tend to: -는 편이다",
+			"lesson": {
+				"id": "l4-pyeonida",
+				"level": "level-4",
+				"title": "Gana, veikiau, linkęs: -는 편이다",
+				"summary": "Pažyminio forma + 편이다 sako, kad kas nors yra „gana, apskritai“ toks: 저는 매운 음식을 잘 먹는 편이에요 (Aš gana lengvai valgau aštrų maistą), 이 동네는 조용한 편이에요 (Šis rajonas gana ramus).",
+				"pattern": [
+					"veiksmažodžiai + 는 편이다: 자주 가는 편이에요",
+					"būdvardžiai + (으)ㄴ 편이다: 큰 편이에요, 작은 편이에요",
+					"vienas praeities įvykis: veiksmažodžiai -(으)ㄴ 편이다; praeities polinkis: -는 편이었다"
+				],
+				"body": [
+					"편 reiškia „pusė“, taigi -는 편이다 priskiria dalyką vienai skalės pusei, bet neteigia kategoriškai: 저는 일찍 일어나는 편이에요 (Aš paprastai keliuosi gana anksti), 그 사람은 키가 큰 편이에요 (Jis gana aukštas), 한국어 발음은 쉬운 편이에요 (Korėjiečių kalbos tarimas palyginti lengvas).",
+					"Ši konstrukcija sušvelnina apibūdinimą ir padeda neskambėti pernelyg tiesmukai, todėl tinka mandagiam pokalbiui. Su veiksmažodžiais dažnai eina prieveiksmiai 잘, 자주 ir 많이: 영화를 자주 보는 편이에요. Apie praeities įvykį: 시험이 어려웠는데 잘 본 편이에요 (Egzaminas buvo sunkus, bet man pavyko gana gerai)."
+				],
+				"examples": [
+					{
+						"id": "l4-pyeonida-1",
+						"text": "저는 매운 음식을 잘 먹는 편이에요.",
+						"reading": "저는 매운 음시글 잘 멍는 펴니에요.",
+						"translation": "Aš gana lengvai valgau aštrų maistą.",
+						"focus": "먹는",
+						"distractors": [
+							"먹은",
+							"먹을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-pyeonida-2",
+						"text": "이 동네는 조용한 편이에요.",
+						"reading": "이 동네는 조용한 펴니에요.",
+						"translation": "Šis rajonas gana ramus.",
+						"focus": "조용한",
+						"distractors": [
+							"조용하는",
+							"조용할"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-pyeonida-3",
+						"text": "그 사람은 키가 큰 편이에요.",
+						"reading": "그 사라믄 키가 큰 펴니에요.",
+						"translation": "Jis gana aukštas.",
+						"focus": "편이에요",
+						"distractors": [
+							"편해요",
+							"편에요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-pyeonida-4",
+						"text": "저는 일찍 일어나는 편이에요.",
+						"reading": "저는 일찌기러나는 펴니에요.",
+						"translation": "Aš paprastai keliuosi gana anksti.",
+						"focus": "일어나는",
+						"distractors": [
+							"일어난",
+							"일어날"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-pyeonida-5",
+						"text": "시험이 어려웠는데 잘 본 편이에요.",
+						"reading": "시허미 어려원는데 잘 본 펴니에요.",
+						"translation": "Egzaminas buvo sunkus, bet man pavyko gana gerai.",
+						"focus": "본",
+						"distractors": [
+							"보는",
+							"볼"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Since I will: -(으)ㄹ 테니까",
+			"lesson": {
+				"id": "l4-l-tenikka",
+				"level": "level-4",
+				"title": "Aš padarysiu, tad jūs…: -(으)ㄹ 테니까",
+				"summary": "Kamienas + -(으)ㄹ 테니까 kalbėtojo ketinimą arba tvirtą spėjimą pateikia kaip prašymo priežastį: 제가 설거지할 테니까 쉬세요 (Aš išplausiu indus, o jūs pailsėkite).",
+				"pattern": [
+					"kamienas + (으)ㄹ 테니까: 할 테니까, 먹을 테니까",
+					"su „aš“: mano ketinimas; su kitais: spėjimas",
+					"toliau eina prašymas arba siūlymas"
+				],
+				"body": [
+					"Su pirmuoju asmeniu -(으)ㄹ 테니까 praneša, ką kalbėtojas darys, kad klausytojas galėtų į tai atsižvelgti: 제가 표를 살 테니까 커피를 사세요 (Aš nupirksiu bilietus, o jūs nupirkite kavos), 금방 갈 테니까 조금만 기다려 (Tuoj ateisiu, tad truputį palauk).",
+					"Kai kalbama apie kitą žmogų (taip pat apie klausytoją) arba apie aplinkybes, ši forma reiškia tvirtą spėjimą: 길이 막힐 테니까 지하철을 타세요 (Keliai tikriausiai bus užsikimšę, tad važiuokite metro), 많이 피곤할 테니까 일찍 자요 (Tikriausiai esate labai pavargę, tad eikite anksti miegoti)."
+				],
+				"examples": [
+					{
+						"id": "l4-l-tenikka-1",
+						"text": "제가 설거지할 테니까 쉬세요.",
+						"translation": "Aš išplausiu indus, o jūs pailsėkite.",
+						"focus": "설거지할",
+						"distractors": [
+							"설거지하는",
+							"설거지한"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-l-tenikka-2",
+						"text": "제가 표를 살 테니까 커피를 사세요.",
+						"translation": "Aš nupirksiu bilietus, o jūs nupirkite kavos.",
+						"focus": "테니까",
+						"distractors": [
+							"때문에",
+							"더니까"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-l-tenikka-3",
+						"text": "금방 갈 테니까 조금만 기다려.",
+						"translation": "Tuoj ateisiu, tad truputį palauk.",
+						"focus": "갈",
+						"distractors": [
+							"가는",
+							"간"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-l-tenikka-4",
+						"text": "길이 막힐 테니까 지하철을 타세요.",
+						"reading": "기리 마킬 테니까 지하처를 타세요.",
+						"translation": "Keliai tikriausiai bus užsikimšę, tad važiuokite metro.",
+						"focus": "막힐",
+						"distractors": [
+							"막히는",
+							"막힌"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-l-tenikka-5",
+						"text": "비가 왔기 때문에 경기가 취소됐어요.",
+						"reading": "비가 왇끼 때무네 경기가 취소돼써요.",
+						"translation": "Varžybos buvo atšauktos, nes lijo.",
+						"focus": "왔기",
+						"distractors": [
+							"올 테니까",
+							"올 테니"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "You see: -거든요",
+			"lesson": {
+				"id": "l4-geodeunyo",
+				"level": "level-4",
+				"title": "Mat, nes: -거든요",
+				"summary": "Kamienas + -거든요 nurodo priežastį arba aplinkybę, kurios klausytojas nežinojo, panašiai kaip lietuvių „mat“: 오늘은 못 가요. 약속이 있거든요 (Šiandien negaliu eiti. Mat jau turiu planų).",
+				"pattern": [
+					"kamienas + 거든요: 바쁘거든요, 있거든요",
+					"būtasis laikas: -았/었거든요",
+					"N(이)거든요: 생일이거든요"
+				],
+				"body": [
+					"-거든요 eina po pagrindinio teiginio ir jį paaiškina: 이 식당 자주 와요. 음식이 맛있거든요 (Į šį restoraną ateinu dažnai. Mat maistas čia skanus), 어제 못 왔어요. 아팠거든요 (Vakar negalėjau ateiti. Mat sirgau). Šnekamojoje kalboje ši forma labai dažna. Atkreipkite dėmesį: „mat“ paprastai stovi sakinio pradžioje, o -거든요 – pačioje pabaigoje.",
+					"Ja galima ir pradėti pasakojimą, pateikiant aplinkybes tam, kas bus toliau: 제가 어제 명동에 갔거든요. 그런데… (Žinote, vakar buvau Mjongdonge. Ir štai…). Familiariai kalbant sakoma -거든. Nepainiokite jos su jungiamąja galūne -거든, kuri nurodymuose reiškia „jei“."
+				],
+				"examples": [
+					{
+						"id": "l4-geodeunyo-1",
+						"text": "오늘은 못 가요. 약속이 있거든요.",
+						"reading": "오느른 몯 까요. 약쏘기 읻꺼드뇨.",
+						"translation": "Šiandien negaliu eiti. Mat jau turiu planų.",
+						"focus": "있거든요",
+						"distractors": [
+							"있는거든요",
+							"있는데요거든"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geodeunyo-2",
+						"text": "이 식당 자주 와요. 음식이 맛있거든요.",
+						"reading": "이 식땅 자주 와요. 음시기 마싣꺼드뇨.",
+						"translation": "Į šį restoraną ateinu dažnai. Mat maistas čia skanus.",
+						"focus": "맛있거든요",
+						"distractors": [
+							"맛있니까요",
+							"맛있으면요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geodeunyo-3",
+						"text": "어제 못 왔어요. 아팠거든요.",
+						"reading": "어제 모돠써요. 아팓꺼드뇨.",
+						"translation": "Vakar negalėjau ateiti. Mat sirgau.",
+						"focus": "아팠거든요",
+						"distractors": [
+							"아프거든요었",
+							"아파거든요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geodeunyo-4",
+						"text": "오늘 케이크를 샀어요. 동생 생일이거든요.",
+						"reading": "오늘 케이크를 사써요. 동생 생이리거드뇨.",
+						"translation": "Šiandien nupirkau tortą. Mat jaunesniojo brolio gimtadienis.",
+						"focus": "생일이거든요",
+						"distractors": [
+							"생일거든이요",
+							"생일이라서거든"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geodeunyo-5",
+						"text": "비가 와서 못 갔어요.",
+						"reading": "비가 와서 몯 까써요.",
+						"translation": "Lijo, todėl negalėjau nueiti.",
+						"focus": "와서",
+						"distractors": [
+							"오거든요",
+							"왔거든요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "As soon as, as: -는 대로",
+			"lesson": {
+				"id": "l4-neun-daero",
+				"level": "level-4",
+				"title": "Kai tik; taip, kaip: -는 대로",
+				"summary": "Veiksmažodžio kamienas + -는 대로 reiškia „kai tik“ (도착하는 대로 연락할게요, Susisieksiu su jumis, kai tik atvyksiu) arba „taip, kaip“ (제가 말하는 대로 하세요, Darykite taip, kaip sakau).",
+				"pattern": [
+					"kai tik: kamienas + 는 대로 + būsimasis laikas arba prašymas",
+					"taip, kaip: -는 대로 (esamasis laikas), -(으)ㄴ 대로 (kaip buvo padaryta)",
+					"daiktavardis + 대로: 계획대로, 마음대로, 순서대로"
+				],
+				"body": [
+					"Kai reikšmė „kai tik“, antrasis dėmuo yra pažadas arba prašymas: 일이 끝나는 대로 갈게요 (Ateisiu, kai tik baigsis darbas), 결과가 나오는 대로 알려 주세요 (Praneškite man, kai tik paaiškės rezultatai). Lietuviškai čia sakome būsimąjį laiką (kai tik baigsis), o korėjietiškai prieš 대로 lieka -는.",
+					"Kai reikšmė „taip, kaip“, nusakomas būdas: 배운 대로 해 보세요 (Pabandykite daryti taip, kaip mokėtės), 생각한 대로 잘 됐어요 (Viskas pavyko gerai, kaip ir maniau). Po daiktavardžių 대로 reiškia „pagal“: 계획대로 (pagal planą), 마음대로 하세요 (Darykite, kaip norite)."
+				],
+				"examples": [
+					{
+						"id": "l4-neun-daero-1",
+						"text": "도착하는 대로 연락할게요.",
+						"reading": "도차카는 대로 열라칼께요.",
+						"translation": "Susisieksiu su jumis, kai tik atvyksiu.",
+						"focus": "도착하는",
+						"distractors": [
+							"도착한",
+							"도착할"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-daero-2",
+						"text": "일이 끝나는 대로 갈게요.",
+						"reading": "이리 끈나는 대로 갈께요.",
+						"translation": "Ateisiu, kai tik baigsis darbas.",
+						"focus": "대로",
+						"distractors": [
+							"데로",
+							"때로"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-daero-3",
+						"text": "제가 말하는 대로 하세요.",
+						"translation": "Darykite taip, kaip sakau.",
+						"focus": "말하는",
+						"distractors": [
+							"말할",
+							"말해"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-daero-4",
+						"text": "배운 대로 해 보세요.",
+						"translation": "Pabandykite daryti taip, kaip mokėtės.",
+						"focus": "배운",
+						"distractors": [
+							"배우는",
+							"배울"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-daero-5",
+						"text": "모든 것이 계획대로 됐어요.",
+						"reading": "모든 거시 계획때로 돼써요.",
+						"translation": "Viskas pavyko pagal planą.",
+						"focus": "계획대로",
+						"distractors": [
+							"계획처럼대로",
+							"계획에대로"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-daero-6",
+						"text": "도착하면 연락할게요.",
+						"reading": "도차카면 열라칼께요.",
+						"translation": "Atvykęs susisieksiu su jumis.",
+						"focus": "도착하면",
+						"distractors": [
+							"도착하는 대로면",
+							"도착한 대로"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Only, nothing but: 밖에 + negative",
+			"lesson": {
+				"id": "l4-bakke",
+				"level": "level-4",
+				"title": "Tik, vos, nieko daugiau: N밖에 + neiginys",
+				"summary": "Daiktavardis + 밖에 ir neigiamas veiksmažodis reiškia „tik, vos, nieko daugiau“: 천 원밖에 없어요 (Teturiu tūkstantį vonų). Kitaip nei 만, ši konstrukcija pabrėžia, kad kiekis mažas.",
+				"pattern": [
+					"N밖에 없다: 하나밖에 없어요",
+					"N밖에 안 / 못 + veiksmažodis: 조금밖에 안 먹었어요",
+					"-(으)ㄹ 수밖에 없다: neturėti kitos išeities, tik"
+				],
+				"body": [
+					"밖 reiškia „išorė“, taigi 밖에 없다 pažodžiui – „už N ribų nieko nėra“: 지갑에 오천 원밖에 없어요 (Piniginėje teturiu penkis tūkstančius vonų), 어제 3시간밖에 못 잤어요 (Vakar temiegojau tris valandas). Veiksmažodis turi būti neigiamas (없다, 안, 못, 모르다), nors lietuviškame sakinyje su „tik“, „vos“ ar priešdėliu te- jis teigiamas.",
+					"Palyginkite su 만 (tik): šis žodis neutralus ir paprastai eina su teigiamu veiksmažodžiu: 물만 마셨어요 (Gėriau tik vandenį). 밖에 rodo, kad kalbėtojui kiekis atrodo per mažas. -(으)ㄹ 수밖에 없다 reiškia „galėti tik, neturėti kitos išeities“: 버스가 없어서 걸어갈 수밖에 없었어요 (Autobuso nebuvo, tad neliko nieko kito, kaip eiti pėsčiomis)."
+				],
+				"examples": [
+					{
+						"id": "l4-bakke-1",
+						"text": "지갑에 오천 원밖에 없어요.",
+						"reading": "지가베 오천 원바께 업써요.",
+						"translation": "Piniginėje teturiu penkis tūkstančius vonų.",
+						"focus": "원밖에",
+						"distractors": [
+							"원만",
+							"원도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-bakke-2",
+						"text": "어제 3시간밖에 못 잤어요.",
+						"reading": "어제 세 시간바께 몯 짜써요.",
+						"translation": "Vakar temiegojau tris valandas.",
+						"focus": "못",
+						"distractors": [
+							"잘",
+							"많이"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-bakke-3",
+						"text": "저는 한국어를 조금밖에 몰라요.",
+						"reading": "저는 한구거를 조금바께 몰라요.",
+						"translation": "Korėjiečių kalbą moku tik truputį.",
+						"focus": "조금밖에",
+						"distractors": [
+							"조금만",
+							"조금도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-bakke-4",
+						"text": "버스가 없어서 걸어갈 수밖에 없었어요.",
+						"reading": "버스가 업써서 거러갈 쑤바께 업써써요.",
+						"translation": "Autobuso nebuvo, tad neliko nieko kito, kaip eiti pėsčiomis.",
+						"focus": "수밖에",
+						"distractors": [
+							"수만",
+							"수도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-bakke-5",
+						"text": "물만 마셨어요.",
+						"reading": "물만 마셔써요.",
+						"translation": "Gėriau tik vandenį.",
+						"focus": "물만",
+						"distractors": [
+							"물밖에",
+							"물도"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-bakke-6",
+						"text": "하나밖에 없어요.",
+						"reading": "하나바께 업써요.",
+						"translation": "Tėra tik vienas.",
+						"focus": "없어요",
+						"distractors": [
+							"있어요",
+							"있다요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"밖에"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Want to: -(으)ㄹ래요",
+			"lesson": {
+				"id": "l4-llaeyo",
+				"level": "level-4",
+				"title": "Noriu, gal norite: -(으)ㄹ래요",
+				"summary": "Kamienas + -(으)ㄹ래요 pasako, ką kalbėtojas nori daryti (저는 커피 마실래요, Aš gersiu kavą), arba klausia, ko nori klausytojas (뭐 먹을래요? Ką norite valgyti?). Forma mandagi, bet neoficiali.",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + ㄹ래요: 갈래요, 만들래요",
+					"kamienas (priebalsis) + 을래요: 먹을래요, 앉을래요",
+					"familiariai: -(으)ㄹ래?; neiginys: 안 -(으)ㄹ래요"
+				],
+				"body": [
+					"-(으)ㄹ래요 reiškia asmeninį norą arba pasirinkimą tuo metu, dažniausiai užsisakant ar apsisprendžiant: 저는 비빔밥 먹을래요 (Aš valgysiu bibimbapą), 오늘은 그냥 집에 있을래요 (Šiandien tiesiog liksiu namie). Klausimu teiraujamasi, ko norėtų klausytojas: 같이 영화 볼래요? (Gal norite kartu pažiūrėti filmą?).",
+					"Forma mandagi, bet neoficiali. Su vyresniais ir aukštesnes pareigas einančiais žmonėmis vartokite pagarbiąją formą -(으)실래요? (뭐 드실래요?) arba oficialesnę -(으)시겠어요? (뭐 드시겠어요?). Palyginkite su -(으)ㄹ게요: tai pažadas, kuriuo atsižvelgiama į klausytoją (제가 할게요, Aš tai padarysiu už jus), o -(으)ㄹ래요 sako, ko norite jūs pats. Lietuviškai abiem atvejais dažnai tinka tas pats būsimasis laikas, todėl žiūrėkite, ar tai pažadas, ar noras. Galimi tik pirmojo asmens teiginiai ir antrojo asmens klausimai."
+				],
+				"examples": [
+					{
+						"id": "l4-llaeyo-1",
+						"text": "저는 커피 마실래요.",
+						"translation": "Aš gersiu kavą.",
+						"focus": "마실래요",
+						"distractors": [
+							"마시을래요",
+							"마셔래요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-llaeyo-2",
+						"text": "뭐 먹을래요?",
+						"reading": "뭐 머글래요?",
+						"translation": "Ką norite valgyti?",
+						"focus": "먹을래요",
+						"distractors": [
+							"먹ㄹ래요",
+							"먹어래요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-llaeyo-3",
+						"text": "같이 영화 볼래요?",
+						"reading": "가치 영화 볼래요?",
+						"translation": "Gal norite kartu pažiūrėti filmą?",
+						"focus": "볼래요",
+						"distractors": [
+							"봐래요",
+							"보을래요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-llaeyo-4",
+						"text": "오늘은 그냥 집에 있을래요.",
+						"reading": "오느른 그냥 지베 이쓸래요.",
+						"translation": "Šiandien tiesiog liksiu namie.",
+						"focus": "있을래요",
+						"distractors": [
+							"있ㄹ래요",
+							"있어래요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-llaeyo-5",
+						"text": "뭐 드시겠어요?",
+						"reading": "뭐 드시게써요?",
+						"translation": "Ką pageidautumėte valgyti ar gerti? (labai mandagiai)",
+						"focus": "드시겠어요",
+						"distractors": [
+							"드실래요요",
+							"드시겠요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-llaeyo-6",
+						"text": "제가 할게요.",
+						"reading": "제가 할께요.",
+						"translation": "Aš tai padarysiu už jus. (pažadas)",
+						"focus": "할게요",
+						"distractors": [
+							"할래요",
+							"하을게요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-을래"
+				]
+			}
+		}
+	]
+}

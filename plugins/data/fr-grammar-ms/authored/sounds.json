@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The oral vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Vokal oral: u dan ou, é tertutup dan è terbuka, o dan eu, serta e bisu",
+				"summary": "Bahasa Perancis mempunyai lebih banyak vokal daripada lima hurufnya: u /y/ bukan ou /u/, é /e/ bukan è /ɛ/, manakala o dan eu masing-masing ada bunyi tertutup dan terbuka. Setiap vokal tulen, bukan diftong, dan e biasa di hujung suku kata berbunyi /ə/ pendek atau tidak disebut langsung.",
+				"pattern": [
+					"i /i/ lit, u /y/ tu, ou /u/ tout; é /e/ été; è, ê, ai /ɛ/ mère, tête, lait",
+					"o: tertutup /o/ (mot, eau, au, ô) atau terbuka /ɔ/ (porte); eu, œu: /ø/ (deux) atau /œ/ (peur, sœur)",
+					"e biasa: /ə/ (le, petit) atau bisu (table, porte); tiada diftong: beau /bo/, bukan au dalam pulau"
+				],
+				"body": [
+					"Ejaan Perancis menggunakan gabungan huruf untuk satu vokal, dan panduan sebutan dalam aplikasi ini memberikan sebutan baku dalam IPA di antara garis condong. /i/ seperti i dalam ibu, pendek dan tegang: lit (katil) /li/. /u/, yang ditulis ou, seperti u dalam buku: tout (semua) /tu/. /y/, yang ditulis u, tiada dalam bahasa Melayu: sebut /i/ dan bundarkan bibir seperti untuk /u/ tanpa menggerakkan lidah. Penutur bahasa Melayu mudah tersilap membaca huruf u ini sebagai /u/. Tu (awak) /ty/ dan tout /tu/, rue (jalan) /ʁy/ dan roue (roda) /ʁu/, dessus (di atas) dan dessous (di bawah) dibezakan oleh bunyi ini sahaja, jadi latihannya memang berbaloi.",
+					"Bagi keluarga e, ejaan paling banyak membantu. é hampir selalu tertutup /e/, lebih kurang seperti e taling dalam meja: été (musim panas) /ete/, café /kafe/. è dan ê ialah /ɛ/ terbuka, dengan mulut dibuka lebih luas: mère (ibu) /mɛʁ/, tête (kepala) /tɛt/; begitu juga ai dan ei (lait /lɛ/, neige /nɛʒ/), yang tidak dibaca sebagai diftong ai dalam pandai, dan e sebelum konsonan yang disebut dalam suku kata yang sama (mer /mɛʁ/, sept /sɛt/). Akhiran infinitif -er dan akhiran -ez ialah /e/ (parler, nez). Di selatan Perancis dan dalam kalangan ramai penutur muda, kedua-dua bunyi e ini bercampur di hujung kata (j'ai dan j'aimais); panduan sebutan di sini mengekalkan bentuk baku.",
+					"o ialah /o/ tertutup, dengan bibir bundar dan tanpa bunyi u di hujungnya, apabila mengakhiri kata atau ditulis eau, dan biasanya apabila ditulis au atau ô (tetapi restaurant dan hôpital sering berbunyi /ɔ/): mot (kata) /mo/, beau (cantik) /bo/, chaud (panas) /ʃo/, côte /kot/. Sebelum konsonan yang disebut, o biasanya /ɔ/ terbuka, dengan mulut dibuka lebih luas: porte (pintu) /pɔʁt/, robe /ʁɔb/; sebelum bunyi /z/, o kekal tertutup: rose /ʁoz/. eu dan œu berfungsi dengan cara yang sama: /ø/ tertutup, disebut seperti /e/ dengan bibir bundar, biasanya di hujung suku kata (deux /dø/, bleu /blø/); /œ/ terbuka, disebut seperti /ɛ/ dengan bibir bundar, sebelum konsonan yang disebut (peur /pœʁ/, sœur /sœʁ/), kecuali sebelum /z/ (eu kedua dalam heureuse /œʁøz/; yang pertama terbuka) dan dalam beberapa kata seperti neutre /nøtʁ/. a dalam patte /pat/ ialah a depan, dekat dengan a dalam mata pada suku kata pertama; kamus masih menulis /ɑ/ belakang dalam beberapa kata seperti pâte /pɑt/, tetapi kebanyakan penutur di Perancis kini menyebut /a/ di situ juga.",
+					"e biasa tanpa aksen ialah e bisu (e muet atau e caduc). Di hujung kata, e ini tidak disebut: table /tabl/, porte /pɔʁt/. Di dalam kata atau dalam kata pendek seperti le, je, de, ce, e ini ialah /ə/ pendek yang bundar, dekat dengan /œ/ dalam peur: petit (kecil) /pəti/, le /lə/; e pepet dalam emas hampir serupa, tetapi bibir perlu dibundarkan sedikit. Dalam pertuturan, e ini sering gugur (pelajaran tentang irama menunjukkan bila). Dua kebiasaan perlu ditinggalkan: membaca au, eau dan ai sebagai diftong seperti dalam pulau dan pandai (beau ialah /bo/; café berakhir dengan /e/ tulen, tanpa y), dan melemahkan a di hujung kata menjadi e pepet, seperti mata dalam sebutan Johor-Riau. Dalam bahasa Perancis, setiap vokal kecuali e bisu kekal jelas."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "Jalan itu tenang.",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "Saya jalan terus ke hadapan.",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "Saya telah berjumpa dengan ibu saya.",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "Cuaca cantik pada musim panas.",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "Kopi itu panas.",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "Tutup pintu itu.",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "Saya mempunyai dua orang saudara perempuan.",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "Dia takut akan gelap.",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The nasal vowels",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Empat vokal sengau: an/en, in/ain/un, on",
+				"summary": "Vokal yang diikuti n atau m dalam suku kata yang sama menjadi sengau: udara keluar melalui hidung dan n atau m tidak disebut. an dan en ialah /ɑ̃/, on /ɔ̃/, in, ain dan ein /ɛ̃/, un /œ̃/ (kini /ɛ̃/ bagi kebanyakan orang). Sebelum vokal atau n, m berganda, tiada sengau: bon /bɔ̃/ tetapi bonne /bɔn/.",
+				"pattern": [
+					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein /ɛ̃/ (vin, pain, plein); un /œ̃/ (brun)",
+					"sengau hanya sebelum konsonan atau di hujung kata: bon /bɔ̃/, tetapi bonne /bɔn/, une /yn/, fine /fin/",
+					"m, bukan n, sebelum p dan b: chambre, impossible, nombre; un /œ̃/ ialah /ɛ̃/ bagi kebanyakan penutur"
+				],
+				"body": [
+					"Bahasa Perancis mempunyai vokal sengau: vokal disebut dengan lelangit lembut diturunkan supaya udara keluar melalui hidung dan mulut serentak, dan tiada bunyi n atau m selepasnya. Huruf n atau m dalam ejaan hanya menandakan sengau. /ɑ̃/, yang ditulis an, am, en atau em, ialah a belakang yang disebut melalui hidung: enfant (anak, kanak-kanak) /ɑ̃fɑ̃/, chambre (bilik tidur) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, yang ditulis on atau om, ialah o bundar melalui hidung: bon (baik, sedap) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, yang ditulis in, im, ain, aim, ein atau yn, ialah e terbuka melalui hidung: vin (wain) /vɛ̃/, pain (roti) /pɛ̃/, plein /plɛ̃/. Akhiran -ien ialah /jɛ̃/ (bien, chien), dan -éen ialah /eɛ̃/ (européen); en juga berbunyi /ɛ̃/ dalam beberapa kata lain (examen /ɛɡzamɛ̃/).",
+					"Vokal sengau keempat, /œ̃/, yang ditulis un atau um, ialah /ɛ̃/ dengan bibir bundar: un /œ̃/, brun, parfum. Kamus mengekalkannya dan panduan sebutan di sini menulisnya, tetapi kebanyakan penutur di Perancis kini menyebut /ɛ̃/ sebagai gantinya, jadi brin dan brun berbunyi sama; di selatan Perancis dan di Belgium perbezaan itu masih dikekalkan. Yang penting bagi pelajar ialah membezakan tiga yang lain: vent /vɑ̃/ (angin), vont /vɔ̃/ (mereka pergi) dan vin /vɛ̃/ (wain) ialah tiga kata yang berlainan. Penutur bahasa Melayu cenderung menambah n atau ng penuh selepas vokal, seperti dalam abang; hentikan bunyi itu sebelum lidah menyentuh lelangit.",
+					"Vokal menjadi sengau hanya apabila n atau m berada dalam suku kata yang sama, iaitu sebelum konsonan lain atau di hujung kata. Apabila n atau m diikuti vokal, atau digandakan, vokal itu oral dan n atau m disebut: bon /bɔ̃/ tetapi bonne /bɔn/, an /ɑ̃/ tetapi âne /ɑn/, fin /fɛ̃/ tetapi fine /fin/, un /œ̃/ tetapi une /yn/. Pengecualian utama ialah beberapa kata yang bermula dengan emm- atau enn-, yang mengekalkan sengau: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/ (tetapi bukan ennemi /ɛnmi/). Dalam beberapa kata seperti film /film/ dan amen, m atau n akhir disebut dan vokalnya oral. Inilah sebabnya banyak bentuk feminin kehilangan sengau: italien /italjɛ̃/, italienne /italjɛn/. Ejaan menggunakan m dan bukan n sebelum p dan b (kecuali dalam beberapa kata seperti bonbon): chambre, impossible, nombre, ensemble. Dalam liaison, n kedengaran dan vokal biasanya kekal sengau: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; beberapa kata adjektif kehilangan sengau, seperti bentuk feminin: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "Saya mempunyai seorang anak.",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "Wain itu sedap.",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "Itu idea yang bagus.",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "Kek itu sedap.",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "Saya ambil sedikit roti.",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "Bilik tidur saya besar.",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "Itu mustahil.",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "Dia mempunyai seorang saudara lelaki.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Silent letters",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Huruf bisu: konsonan akhir, e akhir dan CaReFuL",
+				"summary": "Kebanyakan konsonan akhir bahasa Perancis tidak disebut: petit /pəti/, trois /tʁwa/, chez /ʃe/; -s jamak dan akhiran kata kerja -ent juga bisu. c, r, f dan l akhir (CaReFuL) biasanya disebut. e akhir bisu, tetapi menyebabkan konsonan sebelumnya kedengaran: petit /pəti/, petite /pətit/.",
+				"pattern": [
+					"konsonan akhir kebanyakannya bisu: petit /pəti/, grand, trois, chez; juga -s jamak dan -ent kata kerja",
+					"CaReFuL: c, r, f, l akhir biasanya disebut: sac, mer, neuf, sel (bukan kata kerja -er, clef, gentil)",
+					"-e akhir bisu dan membuat konsonan sebelumnya kedengaran: petit /pəti/, petite /pətit/"
+				],
+				"body": [
+					"Bahasa Perancis menulis banyak huruf yang tidak disebut, sedangkan ejaan bahasa Melayu jauh lebih dekat dengan sebutannya. Konsonan di hujung kata biasanya bisu: petit (kecil) /pəti/, grand /ɡʁɑ̃/, trois (tiga) /tʁwa/, chez /ʃe/, nez /ne/, Paris /paʁi/, beaucoup /boku/. -s dan -x jamak bisu, jadi dalam pertuturan le livre dan les livres hanya berbeza pada artikel: /lə livʁ/, /le livʁ/. Akhiran -ent pada kata kerja orang ketiga jamak juga bisu: ils parlent (mereka bercakap) berbunyi sama dengan il parle, /il paʁl/. Pelajar yang menyebut -ent ini masih difahami tetapi terus kedengaran asing; -ent pada kata nama dan adverba (le vent, souvent) ialah /ɑ̃/ sengau dan tidak terjejas.",
+					"Pengecualian utama ialah empat konsonan dalam kata Inggeris careful: c, r, f dan l biasanya disebut di hujung kata. Sac (beg) /sak/, avec /avɛk/, mer (laut) /mɛʁ/, pour /puʁ/, neuf (sembilan, baharu) /nœf/, chef /ʃɛf/, sel (garam) /sɛl/, il /il/. Sebut k akhir dalam sac dengan jelas, bukan sebagai hentian glotis seperti k dalam budak. Aturan r mempunyai satu pengecualian besar: akhiran infinitif -er dan kebanyakan kata nama dan kata adjektif berakhiran -ier dan -er ialah /e/: parler (bercakap) /paʁle/, premier /pʁəmje/, boulanger; beberapa kata pendek mengekalkan /ɛʁ/: mer, fer, hiver, cher, fier. Beberapa kata mempunyai huruf CaReFuL yang bisu (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), dan beberapa kata lain menyebut konsonan yang sepatutnya bisu (bus /bys/, ouest, sept /sɛt/, os). Pelajari semua ini bersama-sama katanya.",
+					"e akhir tanpa aksen juga tidak disebut, tetapi mengubah bunyi sebelumnya: konsonan di hadapannya kini kedengaran. Petit /pəti/ menjadi petite /pətit/, grand /ɡʁɑ̃/ menjadi grande /ɡʁɑ̃d/, vert /vɛʁ/ menjadi verte /vɛʁt/. Beginilah kebanyakan kata adjektif menunjukkan bentuk feminin dalam pertuturan, dan beginilah anda mendengar perbezaan antara il sort /il sɔʁ/ dengan ils sortent /il sɔʁt/. Jangan tambah vokal di hujungnya: petite berakhir pada /t/, dan /t/ ini perlu dilepaskan dengan jelas, tidak ditahan seperti t dalam empat. Huruf bisu lain yang perlu diberi perhatian: h di awal kata tidak pernah disebut (l'homme /lɔm/), dan p dalam sept serta g dalam vingt bisu (/sɛt/, /vɛ̃/). Konsonan akhir yang bisu boleh muncul semula dalam liaison sebelum vokal; itu pelajaran lain."
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "Kucing itu kecil.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "Rumah itu kecil.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "Mereka bertutur dalam bahasa Perancis.",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "Saya telah kehilangan beg saya.",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "Saya suka laut.",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "Bas itu baharu.",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "Saya akan bercakap.",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "Dia tinggal di Paris.",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "The French r and other consonants",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r Perancis dan konsonan lain: r, j dan g lembut, ch, gn, ill",
+				"summary": "r Perancis /ʁ/ dihasilkan di belakang mulut, dekat anak tekak. j dan g sebelum e atau i ialah /ʒ/ (bukan j dalam jalan), ch ialah /ʃ/ (sy dalam syarikat), gn ialah /ɲ/ dan ill selepas vokal atau i biasanya /j/. h tidak pernah disebut; qu ialah /k/, ph /f/ dan th /t/.",
+				"pattern": [
+					"r /ʁ/ di belakang mulut: rue, Paris, merci; j dan ge, gi /ʒ/: je, rouge, gilet",
+					"ch /ʃ/ (chat, bukan tch); gn /ɲ/ (montagne); ill /j/ (fille, travailler), tetapi ville, mille /il/",
+					"h tidak pernah disebut: l'homme, l'hôtel; qu /k/ (qui), ph /f/ (photo), th /t/ (thé)"
+				],
+				"body": [
+					"r Perancis, yang ditulis /ʁ/ dalam panduan sebutan, dihasilkan di belakang mulut: belakang lidah mendekati anak tekak dan udara bergeser melaluinya, sedikit seperti berkumur perlahan. r baku bahasa Melayu dihasilkan dengan hujung lidah, jadi biarkan hujung lidah berehat di belakang gigi bawah. Titik mula yang mudah ialah bunyi gh dalam ghaib atau /ɡ/, kemudian longgarkan: rue (jalan) /ʁy/, Paris /paʁi/, merci /mɛʁsi/. r disebut penuh selepas vokal dan di hujung kata, jadi jangan gugurkannya: mer /mɛʁ/, pour /puʁ/, porte /pɔʁt/. r getar hujung lidah kedengaran di beberapa daerah dan dalam lagu lama; r itu difahami tetapi bukan norma.",
+					"j ialah /ʒ/, seperti bunyi di tengah kata Inggeris pleasure, dan begitu juga g sebelum e, i dan y: je /ʒə/, jus (jus) /ʒy/, rouge /ʁuʒ/, gilet /ʒilɛ/. Bunyi ini tiada d di hadapannya, tidak seperti j dalam jalan. Untuk menghasilkannya, sebut sy dan tambahkan getaran suara. ch ialah /ʃ/, seperti sy dalam syarikat: chat (kucing) /ʃa/, chercher /ʃɛʁʃe/; ch bukan bunyi c dalam cari (bunyi itu ditulis tch, seperti dalam Tchèque). Dalam beberapa kata daripada bahasa Yunani, ch ialah /k/: chœur, orchestre.",
+					"gn ialah /ɲ/, sama seperti ny dalam nyanyi, satu bunyi sahaja: montagne (gunung) /mɔ̃taɲ/, champagne, Espagne. Gabungan ill biasanya mewakili separuh vokal /j/, seperti y dalam saya: selepas vokal (travailler /tʁavaje/, feuille; begitu juga il akhir selepas vokal: travail, soleil) dan dalam i campur ll (fille /fij/, famille, juillet). Pengecualian yang lazim mengekalkan /il/: ville (bandar) /vil/, mille, tranquille, dan kata sekeluarganya (village, million). Terkeliru antara fille dengan ville ialah kesilapan klasik.",
+					"Huruf h tidak pernah disebut, tidak seperti h dalam hari: homme /ɔm/, hôtel /otɛl/, thé /te/, dan dalam ph dan th huruf ini biasanya menandakan kata daripada bahasa Yunani: photo /foto/, théâtre /teatʁ/. Beberapa kata dengan h menghalang elisi dan liaison (le héros, les haricots); pelajaran tentang liaison membincangkannya. qu ialah /k/, tanpa bunyi w dalam kata biasa: qui /ki/, quatre /katʁ/. Konsonan p, t dan k disebut tanpa hembusan udara yang diberikan oleh bahasa Inggeris di awal kata. Di sini p, t dan k di awal kata Melayu, seperti dalam pagi dan tali, ialah panduan yang baik: letakkan tangan di hadapan mulut semasa menyebut toi dan pas, dan anda sepatutnya hampir tidak merasakan apa-apa."
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "Terima kasih banyak-banyak.",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "Saya sedang minum jus oren.",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "Kucing itu sedang tidur.",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "Gunung itu cantik.",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "Anak perempuan saya berumur sepuluh tahun.",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "Bandar itu besar.",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "Saya telah menempah hotel.",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "Dia bekerja di sini.",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c and g: hard and soft",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c dan g: keras dan lembut, sedila ç, serta ge dan gu",
+				"summary": "c ialah /k/ keras sebelum a, o, u dan kebanyakan konsonan, dan /s/ lembut sebelum e, i, y; g ialah /ɡ/ keras atau /ʒ/ lembut mengikut aturan yang sama. Bunyi lembut dikekalkan sebelum a, o, u dengan ç dan ge (ça, garçon, mangeons); g keras dikekalkan sebelum e dan i dengan gu (guerre, guide).",
+				"pattern": [
+					"c sebelum a, o, u atau konsonan selain h = /k/ (café, cours, classe); sebelum e, i, y = /s/ (ce, merci, cycle)",
+					"ç kekal /s/ sebelum a, o, u: ça, garçon, reçu; g sebelum e, i, y = /ʒ/ (gilet), selainnya /ɡ/ (gare), bukan gn",
+					"ge kekal /ʒ/ sebelum a, o: mangeons; gu kekal /ɡ/ sebelum e, i: guerre, guide; qu = /k/"
+				],
+				"body": [
+					"Huruf c dan g masing-masing mempunyai dua bunyi, dan huruf berikutnya menentukan yang mana. Sebelum a, o, u atau konsonan, bunyinya keras: c ialah /k/ (café /kafe/, cours /kuʁ/, classe /klas/) dan g ialah /ɡ/ (gare /ɡaʁ/, goût /ɡu/, grand /ɡʁɑ̃/); hanya ch dan gn mempunyai bunyi sendiri (chat, montagne). Sebelum e, i dan y, bunyinya lembut: c ialah /s/ (ce /sə/, merci /mɛʁsi/, cinéma /sinema/) dan g ialah /ʒ/ (gilet /ʒilɛ/, âge /ɑʒ/, gymnase). c Perancis sebelum e atau i ialah /s/ (kecuali dalam beberapa kata pinjaman), bukan c dalam cicak; g lembut pula ialah /ʒ/, bukan g keras dalam gigi dan bukan juga /dʒ/ seperti j dalam jalan.",
+					"Ejaan mempunyai cara untuk mengekalkan bunyi apabila huruf berikutnya akan mengubahnya. Sedila menjadikan c /s/ sebelum a, o dan u: ça /sa/, garçon (budak lelaki) /ɡaʁsɔ̃/, leçon, reçu. Tanpanya, garcon akan dibaca /ɡaʁkɔ̃/. e bisu selepas g mengekalkan bunyi lembut sebelum a dan o: nous mangeons /mɑ̃ʒɔ̃/, je mangeais, Georges /ʒɔʁʒ/. u bisu selepas g mengekalkan bunyi keras sebelum e dan i: guerre /ɡɛʁ/, guide /ɡid/, langue /lɑ̃ɡ/ (dalam beberapa kata, seperti aiguille, u itu disebut). Tanpa u, gide akan dibaca /ʒid/.",
+					"Hal ini paling penting pada kata kerja, kerana akhirannya mengubah vokal berikutnya. Kata kerja -cer ditulis dengan ç sebelum a dan o: commencer, nous commençons, je commençais. Kata kerja -ger mengekalkan e sebelum a dan o: manger, nous mangeons, il mangeait. Kata kerja -guer mengekalkan u di semua tempat: nous fatiguons. Aturan ini berlaku ke arah sebaliknya juga: dalam kata seperti cœur, c keras kerana huruf berikutnya o. Huruf qu hampir selalu /k/ (qui, quand; tetapi aquarium ada /kw/) dan k hanya terdapat dalam kata asing (kilo); oleh itu bunyi c keras sebelum e atau i ditulis qu: Afrique, musique."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "Budak lelaki itu ada di situ.",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "Awak sihat?",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "Kami makan pada pukul 12 tengah hari.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "Kami akan mula esok.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "Saya telah membeli sebuah buku panduan.",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "Kardigan itu berwarna merah.",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "Pawagam itu tutup.",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "Kelas itu sedang bermula.",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Accents and cedilla",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Aksen dan sedila: é è ê à ù ë ï ô ç, dan apa yang ditunjukkannya",
+				"summary": "Aksen Perancis ialah sebahagian daripada ejaan. Pada e, aksen menunjukkan bunyi: é /e/, è dan ê /ɛ/. Pada huruf lain, aksen kebanyakannya membezakan kata (a dan à, ou dan où, sur dan sûr) atau mengingatkan s yang hilang (fête, hôpital). Trema ë, ï memisahkan dua vokal; sedila menjadikan c /s/.",
+				"pattern": [
+					"é /e/ (été); è /ɛ/ (mère); ê /ɛ/ (fête); pada a, i, o, u aksen jarang mengubah bunyi",
+					"a (ada) ≠ à (ke, di); ou (atau) ≠ où (di mana); la ≠ là (di situ); sur (di atas) ≠ sûr (pasti)",
+					"ë, ï: sebut vokal berasingan (Noël, maïs); ç: c berbunyi /s/ (français); huruf besar kekal beraksen: À, É"
+				],
+				"body": [
+					"Bahasa Perancis mempunyai lima tanda, dan tiada satu pun yang menunjukkan tekanan suara. Aksen akut hanya terdapat pada e, dan é hampir selalu /e/ tertutup (satu pengecualian ialah événement /evɛnmɑ̃/): été (musim panas) /ete/, café, répéter. Aksen grave pada e memberikan /ɛ/ terbuka: mère /mɛʁ/, père /pɛʁ/, très /tʁɛ/; inilah aksen bagi e sebelum konsonan campur e bisu (mère, achète). Sirkumfleks pada e juga memberikan /ɛ/: fête /fɛt/, tête, forêt. e tanpa aksen mengikut pelajaran tentang vokal: /ə/ atau bisu di hujung suku kata, /ɛ/ atau /e/ sebelum konsonan dalam suku kata yang sama.",
+					"Pada a, i, o dan u, tanda ini sedikit sahaja atau langsung tidak mengubah bunyi, tetapi tanda ini wajib: kata tanpa aksennya salah eja, dan sesetengah pasangan kata hanya berbeza pada aksen. a (ada) dan à (ke, di), ou (atau) dan où (di mana), la (artikel feminin) dan là (di situ), du (artikel, sebahagian daripada sesuatu) dan dû (terhutang), sur (di atas) dan sûr (pasti) berbunyi sama dan dibezakan dalam tulisan sahaja. Aksen grave terdapat pada a dan u hanya dalam kata seperti ini (à, là, déjà, où). Sirkumfleks sering menandakan s yang telah hilang: fête (pesta), forêt (hutan), hôpital (hospital), île (pulau); s itu masih kelihatan dalam kata Melayu hospital dan dalam kata Inggeris forest. Tanda ini biasanya menjadikan ô /o/ tertutup (côte /kot/, hôtel; tetapi hôpital sering berbunyi /ɔ/) dan, dalam kamus, â menjadi /ɑ/ belakang (pâte /pɑt/), perbezaan yang tidak lagi dibuat oleh kebanyakan penutur.",
+					"Trema, yang ditulis di atas vokal kedua daripada dua vokal, menyatakan bahawa kedua-duanya disebut berasingan: Noël /nɔɛl/, maïs (jagung) /mais/ berbanding mais (tetapi) /mɛ/, naïf. Sedila pada c (ç) mengekalkan /s/ sebelum a, o dan u: ça, français, leçon. Aksen dikekalkan pada huruf besar dalam tulisan yang teliti: À bientôt, État, Égypte; pengguguran aksen itu lazim pada papan kekunci lama tetapi bukan bentuk baku. ë dan ï biasanya tidak mengubah vokal itu sendiri, hanya memisahkannya daripada vokal sebelumnya.",
+					"Apabila anda mempelajari sesuatu kata, pelajarilah aksennya sekali, seperti yang dilakukan oleh kanak-kanak Perancis. Panduan yang paling berguna: e di hujung kata yang kedengaran sebagai /e/ ditulis é (atau -er, -ez), dan e yang kedengaran sebagai /ɛ/ sebelum konsonan dan e bisu akhir ditulis è (mère, problème), kecuali jika konsonannya digandakan (belle, terre). Kata dengan ê paling baik dipelajari satu demi satu."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "Dia ada sebuah kereta.",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "Saya pergi ke Lyon.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "Di manakah stesen kereta api?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "Ini sebuah pesta.",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "Bapa saya ada di sini.",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "Selamat Hari Krismas!",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "Awak pasti?",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "Saya bertutur dalam bahasa Perancis.",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Liaison",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Liaison: wajib, dilarang dan pilihan",
+				"summary": "Dalam liaison, konsonan akhir yang biasanya bisu disebut sebelum kata yang bermula dengan vokal atau h bisu, dan disambungkan kepadanya: les amis /lez‿ami/. s dan x berbunyi /z/, d berbunyi /t/. Sesetengah liaison wajib, sesetengahnya dilarang, dan banyak yang boleh dipilih.",
+				"pattern": [
+					"les‿amis /lez‿ami/: konsonan akhir bisu disebut sebelum vokal; s, x sebagai /z/, d sebagai /t/, n sebagai /n/",
+					"wajib: penentu + kata nama, ganti nama + kata kerja, adjektif pendek + kata nama: un‿ami, ils‿ont, petit‿enfant",
+					"dilarang selepas et, sebelum h beraspirat (les héros), selepas kata nama tunggal; di tempat lain sering pilihan"
+				],
+				"body": [
+					"Konsonan akhir yang bisu boleh hidup semula sebelum vokal. Dalam liaison, konsonan itu disebut dan disambungkan kepada kata berikutnya, seolah-olah menjadi permulaan kata itu: les amis (kawan-kawan) ialah /lez‿ami/, disebut le-za-mi. Panduan sebutan menandakannya dengan ‿. Huruf s, x dan z disebut /z/ (deux‿enfants /døz‿ɑ̃fɑ̃/), t dan d disebut /t/ (petit‿hôtel /pətit‿otɛl/, grand‿homme /ɡʁɑ̃t‿ɔm/), n disebut /n/ dengan vokal yang masih sengau (un‿ami /œ̃n‿ami/, mon‿enfant), dan f ialah /v/ dalam neuf‿ans /nœv‿ɑ̃/ dan neuf‿heures. Liaison juga berfungsi sebagai tatabahasa: ils‿ont (mereka ada) /ilz‿ɔ̃/ dibezakan daripada ils sont (mereka ialah) /il sɔ̃/ oleh /z/ itu sahaja.",
+					"Liaison wajib di dalam kumpulan kata yang rapat: selepas penentu (les, des, un, mon, ces, deux, trois: les‿enfants, mes‿amis), antara kata ganti nama dengan kata kerjanya dan sebaliknya (nous‿avons, vous‿êtes, ils‿arrivent, ont-ils, allez-y), selepas kata adjektif sebelum kata namanya (petit‿enfant, grand‿arbre), selepas adverba dan kata sendi nama yang pendek (très‿utile, chez‿elle, dans‿un, en‿été), dan dalam ungkapan tetap (tout‿à fait, de temps‿en temps, les États-Unis). Jika salah satu daripadanya tertinggal, bunyinya salah di telinga orang Perancis.",
+					"Liaison dilarang selepas et (grand et intelligent, tidak sekali-kali dengan t), selepas kata nama tunggal (un enfant intelligent tiada liaison antara enfant dengan intelligent), selepas nama khas, dan sebelum apa yang dipanggil h beraspirat pada kata seperti héros, haricot, huit dan hors: les haricots /le aʁiko/, les héros /le eʁo/. h itu tidak juga disebut, tetapi menghalang liaison dan elisi, dan kamus menandakannya. Sebelum oui, onze dan beberapa kata yang bermula dengan y, tiada liaison: les onze joueurs, les yaourts; tetapi les‿yeux /lez‿jø/.",
+					"Yang selebihnya ialah pilihan, dan di sini laras bahasa yang menentukan. Selepas est, sont, bentuk avoir dan être, selepas pas, kata nama jamak dan kata yang lebih panjang, pertuturan yang teliti dan bacaan kuat menggunakan lebih banyak liaison (ils sont‿arrivés, pas‿encore), pertuturan harian lebih sedikit. Pelajar yang membuat semua liaison wajib dan hanya sedikit liaison pilihan kedengaran semula jadi. Jangan mulakan vokal dengan sekatan kecil di kerongkong (hentian glotis, seperti di tengah kata saat): biarkan konsonan mengalir terus ke dalam vokal."
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "Kanak-kanak itu sedang bermain.",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "Mereka lapar.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "Mereka ada di sini.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "Ini sebuah hotel kecil.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "Kami mempunyai dua orang anak.",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "Dia tinggi dan cerdas.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "Kacang buncis itu berwarna hijau.",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "Adakah anda orang Perancis?",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Elision",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Elisi: l', j', d', qu', n', s'il",
+				"summary": "Sebelum vokal atau h bisu, kata pendek seperti le, la, je, de, ne dan que menggugurkan vokalnya dan mengambil apostrof: l'ami, j'aime, d'eau, qu'il, n'est. Si menjadi s' hanya sebelum il dan ils. Dalam tulisan, elisi wajib, bukan pilihan, dan h beraspirat menghalangnya.",
+				"pattern": [
+					"le, la, je, me, te, se, de, ne, que gugur vokalnya sebelum vokal atau h bisu: l'ami, j'aime, d'eau",
+					"si menjadi s' hanya sebelum il, ils: s'il te plaît, tetapi si elle; tiada elisi sebelum konsonan",
+					"tiada elisi sebelum h beraspirat, oui, onze: le héros, le onze; tu kekal tu dalam tulisan (tu as)"
+				],
+				"body": [
+					"Bahasa Perancis mengelakkan pertemuan dua vokal selepas kata pendek. Kata le, la, je, me, te, se, de, ne dan que, serta ce sebelum kata kerja être, kehilangan vokalnya sebelum kata yang bermula dengan vokal atau h bisu, dan apostrof menunjukkannya: l'ami /lami/, l'école /lekɔl/, l'homme, j'aime /ʒɛm/, j'habite, il m'appelle, d'eau, je n'ai pas, qu'il, c'est. Ini bukan kependekan tidak formal seperti tak bagi tidak, yang boleh dipilih: la école atau je aime memang salah, dalam pertuturan dan dalam tulisan. Kedua-dua kata disebut sebagai satu, tanpa putus: l'ami ialah dua suku kata, la-mi.",
+					"Hal yang sama berlaku pada lorsque, puisque (lorsqu'il, puisqu'on) dan jusque (jusqu'à). Si (jika) istimewa: elisi berlaku hanya sebelum il dan ils, jadi s'il vous plaît, s'ils viennent, tetapi si elle vient, si on part. Presque dan quelque mengalami elisi hanya dalam beberapa kata tetap (presqu'île, quelqu'un). Kata ganti nama tu ditulis penuh (tu as, tu es), walaupun dalam pertuturan santai sering disebut t'as, t'es; ejaan itu hanya untuk teks tidak formal.",
+					"Dua jenis kata menghalang elisi. Kata dengan h beraspirat, yang bisu tetapi berkelakuan seperti konsonan, mengekalkan artikel penuh: le héros /lə eʁo/, la Hollande, le haricot, le huit. Kamus menandakannya, sering dengan asterisk atau apostrof sebelum h; yang lazim wajar dipelajari apabila anda menemuinya. Beberapa kata yang bermula dengan y, serta oui dan onze, juga mengekalkannya: le yaourt, le oui, le onze. Perhatikan bahawa kata ganti nama le dan la selepas kata kerja imperatif tidak mengalami elisi (fais-le entrer).",
+					"Dalam bahasa Perancis, elisi ialah tatabahasa, bukan gaya percakapan santai, jadi semakannya mudah: selain kes di atas, setiap kali le, la, je, de, ne atau que berada sebelum vokal, bentuknya mesti l', j', d', n', qu'. Satu perkara lagi, terutamanya jika anda biasa dengan 's dalam bahasa Inggeris: apostrof tidak pernah menandakan milik dalam bahasa Perancis. Susunan rumah kawan itu memerlukan de: la maison de l'ami."
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "Saya suka sekolah.",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "Saya tinggal di Lille.",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "Saya tidak lapar.",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "Tolong beri saya segelas air. (sopan)",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "Jika dia datang, saya akan tunggu di sini. (dia: perempuan)",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "Dia kata dia letih. (dia: lelaki)",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "Dialah hero filem itu.",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "Namanya Marc.",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Enchaînement, the dropped e and rhythm",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Enchaînement, e bisu yang gugur dalam pertuturan, dan irama",
+				"summary": "Bahasa Perancis dituturkan dalam kumpulan, bukan kata demi kata: konsonan akhir bersambung dengan vokal berikutnya (elle arrive disebut e-la-rive), e bisu sering gugur (samedi /samdi/), dan tiada tekanan kata. Suku kata sama rata; hanya suku kata terakhir setiap kumpulan sedikit lebih panjang.",
+				"pattern": [
+					"enchaînement: konsonan akhir yang disebut memulakan suku kata berikutnya: elle arrive /ɛ.la.ʁiv/",
+					"e bisu sering gugur: samedi /samdi/, je ne sais pas /ʒən sɛ pa/; tidak pernah dua berturut-turut",
+					"tiada tekanan kata: suku kata sama rata, yang terakhir dalam kumpulan sedikit lebih panjang: un.pro.blème"
+				],
+				"body": [
+					"Bahasa Perancis menyambungkan kata dengan rapat. Dalam enchaînement, konsonan yang memang selalu disebut di hujung kata berpindah ke awal suku kata berikutnya apabila diikuti vokal: elle arrive (dia sedang tiba) disebut /ɛ.la.ʁiv/, e-la-rive, dan une amie ialah /y.na.mi/. Dalam pelajaran ini, beberapa panduan sebutan menandakan suku kata dengan titik untuk menunjukkannya. Tidak seperti liaison, tiada bunyi bisu yang muncul semula; bunyi itu hanya bertukar tempat. Hasilnya, kebanyakan suku kata Perancis berakhir dengan vokal, dan pendengar mendengar satu aliran, bukan kata yang terpisah. Itulah sebabnya bahasa Perancis lisan terasa laju pada mulanya.",
+					"e bisu (/ə/) sering tidak disebut. Di dalam kata selepas satu konsonan, e ini biasanya gugur: samedi /samdi/, maintenant, tellement; ramai penutur menggugurkannya dalam appartement /apaʁtmɑ̃/ juga, walaupun dua konsonan mendahuluinya. Dalam rangkaian kata pendek, setiap e yang kedua gugur: je ne sais pas ialah /ʒən sɛ pa/ dalam pertuturan biasa, je te le dis /ʒət lə di/. Panduannya, e ini biasanya kekal apabila pengguguran akan menemukan tiga konsonan (vendredi /vɑ̃dʁədi/, une petite table), dan dua yang berturut-turut tidak pernah gugur bersama. Dalam pertuturan santai yang laju, lebih banyak lagi yang gugur (/ʃɛ pa/ bagi je sais pas, dengan ne turut digugurkan). Panduan sebutan dalam pelajaran ini menunjukkan pengguguran harian yang biasa; tulisan Perancis mengekalkan setiap e.",
+					"Bahasa Perancis tiada tekanan kata seperti dalam bahasa Inggeris. Semua suku kata lebih kurang sama panjang dan sama kuat, dan hanya suku kata penuh yang terakhir dalam kumpulan irama, iaitu beberapa kata yang berkaitan rapat, sedikit lebih panjang dan membawa naik atau turun nada: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Jadi penekanan sesuatu kata berpindah mengikut kumpulannya: dalam petit suku kata kedua panjang, dalam petit-déjeuner tidak. Jangan bawa kebiasaan daripada bahasa Inggeris: jangan tekan suku kata pertama (bukan SAmedi, bukan CAfé) dan jangan pendekkan suku kata yang lain. Berikan setiap suku kata vokalnya yang penuh dan kekalkan rentak yang sekata, seperti mesin taip, kemudian panjangkan yang terakhir."
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "Dia akan tiba esok. (dia: seorang perempuan)",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "Kita jumpa hari Sabtu.",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "Saya tidak tahu.",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "Seorang kawan perempuan sedang tiba.",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "Awak ada masa?",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "Pangsapuri saya kecil.",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "Saya beritahu awak hal itu.",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "Itu satu masalah.",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Intonation",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Intonasi: ayat penyata, ayat tanya dan senarai",
+				"summary": "Nada Perancis menandakan kumpulan kata dan jenis ayat. Ayat penyata naik di hujung setiap kumpulan dan turun di akhir ayat. Soalan ya/tidak boleh mengekalkan kata ayat penyata dan naik di hujung: Tu viens ? Soalan dengan kata tanya bermula tinggi lalu turun. Butir senarai naik, yang terakhir turun.",
+				"pattern": [
+					"ayat penyata: naik di hujung setiap kumpulan, turun di akhir ayat: Demain, je pars à Paris.",
+					"soalan ya/tidak: kata yang sama, hujung naik (Tu viens ?); est-ce que dan songsangan juga naik",
+					"kata tanya: bermula tinggi, lalu turun (Où habites-tu ?); senarai: naik, naik, naik, turun"
+				],
+				"body": [
+					"Dalam bahasa Perancis, nada boleh membezakan soalan daripada pernyataan tanpa mengubah susunan kata. Ayat penyata terdiri daripada kumpulan irama; suara naik sedikit pada suku kata terakhir setiap kumpulan yang bukan terakhir, untuk menyatakan bahawa ada sambungannya, dan turun pada suku kata terakhir ayat: Demain soir, je vais au cinéma (naik pada soir, turun pada -ma). Oleh sebab hujung kumpulan membawa nada dan kepanjangan, bahasa Perancis kedengaran mendatar di dalam kumpulan dan hanya bergerak di hujungnya.",
+					"Soalan ya/tidak boleh dibuat dengan kata yang sama seperti ayat penyata dan hujung yang naik: Tu viens demain ? berbanding Tu viens demain. Inilah bentuk soalan yang paling lazim dalam pertuturan, dan suara sahaja yang membawanya, seperti Awak datang esok? dalam bahasa Melayu lisan; susunan kata tidak berubah. Soalan yang sama boleh juga bermula dengan est-ce que (Est-ce que tu viens ?), yang neutral dan lazim, dan fungsinya mirip adakah di awal ayat, atau menyongsangkan kata kerja dan kata ganti nama dengan tanda sempang (Viens-tu ?, Parlez-vous anglais ?), yang lebih formal dan kebanyakannya dalam tulisan; kedua-duanya biasanya naik di hujung juga. Kata tambahan seperti non ? atau n'est-ce pas ?, yang mirip bukan? di hujung ayat, bernada naik: Il fait beau, non ?",
+					"Soalan dengan kata tanya (où, quand, comment, pourquoi, qui) biasanya bermula tinggi pada kata itu dan turun hingga ke hujung: Où habites-tu ?, Quand est-ce que tu pars ? Dalam pertuturan, kata tanya sering berada di akhir (Tu habites où ?), seperti Awak tinggal di mana?, dan ketika itu kata tanya membawa nada tinggi atau naik. Senarai naik pada setiap butir dan turun pada yang terakhir, yang memberitahu pendengar bahawa senarai sudah tamat: du pain, du lait et des œufs. Elakkan nada naik di akhir ayat penyata, kerana dalam bahasa Perancis ayat itu akan kedengaran seperti soalan; elakkan juga nada turun-naik yang biasa dalam bahasa Inggeris."
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Awak datang esok?",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Awak datang esok.",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "Adakah awak lapar?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "Adakah anda bertutur dalam bahasa Inggeris?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "Di manakah awak tinggal?",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "Saya membeli roti, susu dan telur.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "Cuaca cantik, bukan?",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "Bilakah awak akan bertolak?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

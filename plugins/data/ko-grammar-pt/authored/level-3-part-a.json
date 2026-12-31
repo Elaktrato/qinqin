@@ -1,0 +1,1458 @@
+{
+	"level": {
+		"id": "level-3"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "ㄷ irregular",
+			"lesson": {
+				"id": "l3-d-irregular",
+				"level": "level-3",
+				"title": "Verbos irregulares: ㄷ passa a ㄹ",
+				"summary": "Em alguns verbos, o ㄷ final do radical transforma-se em ㄹ antes de vogal: 듣다 → 들어요 (ouvir), 걷다 → 걸어요 (andar a pé), 묻다 → 물어요 (perguntar). Antes de consoante mantém-se: 듣고, 듣지만.",
+				"pattern": [
+					"듣다 → 들어요, 들었어요, 들으면",
+					"걷다 → 걸어요; 묻다 (perguntar) → 물어요; 깨닫다 → 깨달아요",
+					"regulares: 받다 → 받아요, 닫다 → 닫아요, 믿다 → 믿어요"
+				],
+				"body": [
+					"Um pequeno grupo de verbos frequentes troca ㄷ por ㄹ quando a terminação começa por vogal (-아/어요, -았/었어요, -(으)면, -(으)세요): 음악을 들어요 (Ouço música), 공원을 걸었어요 (Passeei a pé pelo parque), 길을 물어보세요 (Pergunte o caminho). Antes de -고, -지, -기 e de outras terminações começadas por consoante, o ㄷ mantém-se: 음악을 듣고 있어요.",
+					"Muitos verbos em ㄷ são regulares, por isso convém aprender os irregulares como uma lista: 듣다, 걷다, 묻다 (perguntar), 싣다 (carregar), 깨닫다 (aperceber-se). Entre os regulares estão 받다 (receber), 닫다 (fechar), 믿다 (acreditar) e 묻다 no sentido de enterrar: 문을 닫아요 (Fecho a porta)."
+				],
+				"examples": [
+					{
+						"id": "l3-d-irregular-1",
+						"text": "저는 매일 음악을 들어요.",
+						"reading": "저는 매일 으마글 드러요.",
+						"translation": "Ouço música todos os dias.",
+						"focus": "들어요",
+						"distractors": [
+							"듣어요",
+							"들러요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-d-irregular-2",
+						"text": "어제 공원을 걸었어요.",
+						"reading": "어제 공워늘 거러써요.",
+						"translation": "Ontem passeei a pé pelo parque.",
+						"focus": "걸었어요",
+						"distractors": [
+							"걷었어요",
+							"걸렀어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-d-irregular-3",
+						"text": "모르면 선생님께 물어보세요.",
+						"reading": "모르면 선생님께 무러보세요.",
+						"translation": "Se não souber, pergunte ao professor.",
+						"focus": "물어보세요",
+						"distractors": [
+							"묻어보세요",
+							"물보세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-d-irregular-4",
+						"text": "지금 음악을 듣고 있어요.",
+						"reading": "지금 으마글 듣꼬 이써요.",
+						"translation": "Agora estou a ouvir música.",
+						"focus": "듣고",
+						"distractors": [
+							"들고",
+							"들어고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-d-irregular-5",
+						"text": "창문을 닫아 주세요.",
+						"reading": "창무늘 다다 주세요.",
+						"translation": "Feche a janela, por favor.",
+						"focus": "닫아",
+						"distractors": [
+							"달아",
+							"닫어"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "ㅂ irregular",
+			"lesson": {
+				"id": "l3-b-irregular",
+				"level": "level-3",
+				"title": "Verbos irregulares: ㅂ passa a 우",
+				"summary": "A maioria dos adjetivos e alguns verbos terminados em ㅂ trocam ㅂ por 우 antes de vogal: 덥다 → 더워요 (estar calor), 춥다 → 추워요 (estar frio), 쉽다 → 쉬워요 (ser fácil). 돕다 e 곱다 dão 도와요 e 고와요.",
+				"pattern": [
+					"덥다 → 더워요, 더웠어요, 더우면",
+					"어렵다 → 어려워요; 맵다 → 매워요; 가깝다 → 가까워요",
+					"돕다 → 도와요; regulares: 입다 → 입어요, 좁다 → 좁아요"
+				],
+				"body": [
+					"Quando a terminação começa por vogal, ㅂ passa a 우, e 우 + 어 contrai-se em 워: 오늘 정말 더워요 (Hoje está mesmo calor), 한국어는 어렵지만 재미있어요 (O coreano é difícil, mas interessante), 김치가 너무 매워요 (O kimchi está demasiado picante). Em -(으)면 e -(으)ㄴ, este 우 ocupa o lugar do 으: 추우면, 쉬운 문제 (uma pergunta fácil).",
+					"Só 돕다 (ajudar) e 곱다 (ser belo, delicado) têm 와: 도와주세요 (Ajude-me, por favor). Algumas palavras em ㅂ são regulares e têm de se decorar: 입다 (vestir) → 입어요, 잡다 (apanhar) → 잡아요, 좁다 (ser estreito) → 좁아요. Antes de terminações começadas por consoante, nada muda: 덥고, 덥지만."
+				],
+				"examples": [
+					{
+						"id": "l3-b-irregular-1",
+						"text": "오늘 정말 더워요.",
+						"translation": "Hoje está mesmo calor.",
+						"focus": "더워요",
+						"distractors": [
+							"덥어요",
+							"더와요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-b-irregular-2",
+						"text": "김치가 너무 매워요.",
+						"translation": "O kimchi está demasiado picante.",
+						"focus": "매워요",
+						"distractors": [
+							"맵어요",
+							"매와요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-b-irregular-3",
+						"text": "이건 쉬운 문제예요.",
+						"translation": "Esta é uma pergunta fácil.",
+						"focus": "쉬운",
+						"distractors": [
+							"쉽은",
+							"쉬은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-b-irregular-4",
+						"text": "좀 도와주세요.",
+						"translation": "Ajude-me, por favor.",
+						"focus": "도와주세요",
+						"distractors": [
+							"도워주세요",
+							"돕아주세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-b-irregular-5",
+						"text": "추우면 코트를 입으세요.",
+						"reading": "추우면 코트를 이브세요.",
+						"translation": "Se tiver frio, vista um casaco.",
+						"focus": "입으세요",
+						"distractors": [
+							"이우세요",
+							"입우세요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"덥다",
+					"춥다",
+					"쉽다",
+					"돕다"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "ㅅ irregular",
+			"lesson": {
+				"id": "l3-s-irregular",
+				"level": "level-3",
+				"title": "Verbos irregulares: o ㅅ cai",
+				"summary": "Em alguns verbos, o ㅅ final do radical desaparece antes de vogal: 낫다 → 나아요 (curar-se), 짓다 → 지어요 (construir), 붓다 → 부어요 (deitar um líquido; inchar). As vogais que ficam lado a lado não se contraem.",
+				"pattern": [
+					"낫다 → 나아요, 나았어요, 나으면",
+					"짓다 → 지어요; 붓다 → 부어요; 잇다 → 이어요",
+					"regulares: 웃다 → 웃어요, 씻다 → 씻어요, 벗다 → 벗어요"
+				],
+				"body": [
+					"Quando a terminação começa por vogal, o ㅅ destes verbos cai, mas as sílabas continuam separadas: 감기가 다 나았어요 (Já estou curado da constipação), 집을 지었어요 (Construíram uma casa), 빨리 나으세요 (Que recupere depressa). Antes de consoante, o ㅅ mantém-se: 짓고, 낫지만.",
+					"Há verbos em ㅅ muito frequentes que são regulares: 웃다 (rir) → 웃어요, 씻다 (lavar) → 씻어요, 벗다 (despir, tirar) → 벗어요. Atenção para não confundir 나아요 (cura-se) com 나요 (sai, aparece), nem 지어요 (constrói) com 져요 (perde)."
+				],
+				"examples": [
+					{
+						"id": "l3-s-irregular-1",
+						"text": "감기가 다 나았어요.",
+						"reading": "감기가 다 나아써요.",
+						"translation": "Já estou completamente curado da constipação.",
+						"focus": "나았어요",
+						"distractors": [
+							"낫었어요",
+							"났어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-s-irregular-2",
+						"text": "빨리 나으세요.",
+						"translation": "Que recupere depressa.",
+						"focus": "나으세요",
+						"distractors": [
+							"낫으세요",
+							"나세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-s-irregular-3",
+						"text": "그 사람은 집을 지었어요.",
+						"reading": "그 사라믄 지블 지어써요.",
+						"translation": "Ele construiu uma casa.",
+						"focus": "지었어요",
+						"distractors": [
+							"짓었어요",
+							"졌어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-s-irregular-4",
+						"text": "컵에 물을 부어 주세요.",
+						"reading": "커베 무를 부어 주세요.",
+						"translation": "Deite água no copo, por favor.",
+						"focus": "부어",
+						"distractors": [
+							"붓어",
+							"부워"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-s-irregular-5",
+						"text": "아이가 크게 웃어요.",
+						"reading": "아이가 크게 우서요.",
+						"translation": "A criança ri alto.",
+						"focus": "웃어요",
+						"distractors": [
+							"우어요",
+							"웄어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"짓다"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "르 irregular",
+			"lesson": {
+				"id": "l3-reu-irregular",
+				"level": "level-3",
+				"title": "Verbos irregulares: 르 duplica o ㄹ",
+				"summary": "Os verbos terminados em 르 perdem o 으 e ganham mais um ㄹ antes de -아/어: 모르다 → 몰라요 (não saber, não conhecer), 부르다 → 불러요 (chamar, cantar), 다르다 → 달라요 (ser diferente).",
+				"pattern": [
+					"모르다 → 몰라요, 몰랐어요",
+					"부르다 → 불러요; 빠르다 → 빨라요; 고르다 → 골라요",
+					"antes de outras terminações: 모르고, 모르면, 모르는"
+				],
+				"body": [
+					"Quase todos os radicais em 르 se comportam assim antes das terminações em -아/어: 저는 그 사람을 몰라요 (Não conheço essa pessoa), 노래를 불렀어요 (Cantei uma canção), 지하철이 빨라요 (O metro é rápido), 한국과 일본은 문화가 달라요 (A Coreia e o Japão têm culturas diferentes). A vogal segue a regra habitual: 몰라 (antes há ㅗ), mas 불러 (antes há ㅜ).",
+					"Antes de terminações que não começam por -아/어, nada muda: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Alguns verbos, como 따르다 (seguir; deitar um líquido), 치르다 (pagar; realizar) e 들르다 (passar por um sítio), são antes verbos com queda do 으: 따라요, 치러요, 들러요."
+				],
+				"examples": [
+					{
+						"id": "l3-reu-irregular-1",
+						"text": "저는 그 사람을 몰라요.",
+						"reading": "저는 그 사라믈 몰라요.",
+						"translation": "Não conheço essa pessoa.",
+						"focus": "몰라요",
+						"distractors": [
+							"모라요",
+							"모르어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-reu-irregular-2",
+						"text": "노래방에서 노래를 불렀어요.",
+						"reading": "노래방에서 노래를 불러써요.",
+						"translation": "Cantei no karaoke.",
+						"focus": "불렀어요",
+						"distractors": [
+							"부렀어요",
+							"부르었어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-reu-irregular-3",
+						"text": "지하철이 버스보다 빨라요.",
+						"reading": "지하처리 버스보다 빨라요.",
+						"translation": "O metro é mais rápido do que o autocarro.",
+						"focus": "빨라요",
+						"distractors": [
+							"빠라요",
+							"빠르아요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-reu-irregular-4",
+						"text": "두 나라는 문화가 달라요.",
+						"translation": "Os dois países têm culturas diferentes.",
+						"focus": "달라요",
+						"distractors": [
+							"다라요",
+							"다르아요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-reu-irregular-5",
+						"text": "모르면 물어보세요.",
+						"reading": "모르면 무러보세요.",
+						"translation": "Se não souber, pergunte.",
+						"focus": "모르면",
+						"distractors": [
+							"몰르면",
+							"몰라면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"모르다",
+					"다르다"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "ㅎ irregular",
+			"lesson": {
+				"id": "l3-h-irregular",
+				"level": "level-3",
+				"title": "Adjetivos irregulares: as cores e 이렇다 perdem o ㅎ",
+				"summary": "Adjetivos em ㅎ como 빨갛다 (ser vermelho), 그렇다 (ser assim) e 어떻다 (ser como) perdem o ㅎ antes de vogal: 빨개요, 그래요, 어때요, e 빨간, 그런, 어떤 antes de um nome.",
+				"pattern": [
+					"빨갛다 → 빨개요, 빨간 사과; 하얗다 → 하얘요, 하얀",
+					"그렇다 → 그래요, 그런; 이렇다 → 이래요, 이런",
+					"어떻다 → 어때요?, 어떤; regulares: 좋다 → 좋아요, 놓다 → 놓아요"
+				],
+				"body": [
+					"As palavras de cor e a família 이렇다/그렇다/저렇다/어떻다 perdem o ㅎ e mudam a vogal para ㅐ antes de -아/어: 하늘이 파래요 (O céu está azul), 네, 그래요 (Sim, é isso), 날씨가 어때요? (Como está o tempo?). Antes de -(으)ㄴ caem o ㅎ e o 으: 빨간 사과 (uma maçã vermelha), 어떤 음식 (que tipo de comida), 그런 사람 (uma pessoa assim).",
+					"좋다 (ser bom), 놓다 (pousar) e 낳다 (dar à luz) são regulares: 좋아요, 놓았어요. Antes de consoante, nada muda: 빨갛고, 그렇지만 (mas). 하얗다 (ser branco) dá 하얘요, com ㅒ."
+				],
+				"examples": [
+					{
+						"id": "l3-h-irregular-1",
+						"text": "오늘 하늘이 정말 파래요.",
+						"reading": "오늘 하느리 정말 파래요.",
+						"translation": "Hoje o céu está mesmo azul.",
+						"focus": "파래요",
+						"distractors": [
+							"파랗아요",
+							"파라요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-h-irregular-2",
+						"text": "날씨가 어때요?",
+						"translation": "Como está o tempo?",
+						"focus": "어때요",
+						"distractors": [
+							"어떻어요",
+							"어떠요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-h-irregular-3",
+						"text": "빨간 사과를 샀어요.",
+						"reading": "빨간 사과를 사써요.",
+						"translation": "Comprei uma maçã vermelha.",
+						"focus": "빨간",
+						"distractors": [
+							"빨갛은",
+							"빨개는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-h-irregular-4",
+						"text": "어떤 음식을 좋아해요?",
+						"reading": "어떤 음시글 조아해요?",
+						"translation": "De que tipo de comida gosta?",
+						"focus": "어떤",
+						"distractors": [
+							"어떻은",
+							"어때는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-h-irregular-5",
+						"text": "이 노래가 정말 좋아요.",
+						"reading": "이 노래가 정말 조아요.",
+						"translation": "Esta canção é mesmo boa.",
+						"focus": "좋아요",
+						"distractors": [
+							"좋애요",
+							"조애요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"빨갛다",
+					"그렇다",
+					"어떻다"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ㄹ-drop and 으-drop",
+			"lesson": {
+				"id": "l3-l-eu-drop",
+				"level": "level-3",
+				"title": "Radicais que perdem ㄹ ou 으",
+				"summary": "Os radicais terminados em ㄹ perdem-no antes de ㄴ, ㅂ e ㅅ: 살다 → 사세요, 삽니다, 사는 곳. Os radicais terminados em 으 perdem-no antes de -아/어: 쓰다 → 써요, 바쁘다 → 바빠요, 예쁘다 → 예뻐요.",
+				"pattern": [
+					"radicais em ㄹ: 알다 → 아세요, 압니다, 아는; 만들다 → 만드는",
+					"os radicais em ㄹ mantêm o ㄹ com -아요, -고: 살아요, 살고",
+					"radicais em 으: 쓰다 → 써요, 크다 → 커요, 아프다 → 아파요"
+				],
+				"body": [
+					"Com as terminações em -(으), os radicais em ㄹ comportam-se como se o ㄹ fosse uma vogal (não se acrescenta 으: 살면, 만들러), e perdem o ㄹ antes de ㄴ, ㅂ, ㅅ: 어디 사세요? (Onde mora?), 저는 그 사람을 압니다 (Conheço essa pessoa), 빵을 만드는 사람 (uma pessoa que faz pão). Com -아/어요 e -고, o ㄹ mantém-se: 서울에 살아요.",
+					"Os radicais terminados na vogal 으 perdem-na antes de -아/어, e a escolha entre 아 e 어 depende da sílaba anterior: 바쁘다 → 바빠요, 예쁘다 → 예뻐요. Os radicais de uma só sílaba levam 어: 쓰다 → 써요 (escrever, usar), 크다 → 커요 (ser grande), 끄다 → 꺼요 (apagar, desligar). Os radicais em 르 são uma classe à parte, já vista numa lição anterior."
+				],
+				"examples": [
+					{
+						"id": "l3-l-eu-drop-1",
+						"text": "어디 사세요?",
+						"translation": "Onde mora?",
+						"focus": "사세요",
+						"distractors": [
+							"살으세요",
+							"살세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-eu-drop-2",
+						"text": "빵을 만드는 사람이에요.",
+						"reading": "빵을 만드는 사라미에요.",
+						"translation": "É uma pessoa que faz pão.",
+						"focus": "만드는",
+						"distractors": [
+							"만들는",
+							"만들으는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-eu-drop-3",
+						"text": "요즘 너무 바빠요.",
+						"translation": "Ando demasiado ocupado ultimamente.",
+						"focus": "바빠요",
+						"distractors": [
+							"바쁘어요",
+							"바뻐요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-eu-drop-4",
+						"text": "편지를 써요.",
+						"translation": "Escrevo uma carta.",
+						"focus": "써요",
+						"distractors": [
+							"쓰어요",
+							"쓰요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-eu-drop-5",
+						"text": "저는 서울에 살아요.",
+						"reading": "저는 서우레 사라요.",
+						"translation": "Moro em Seul.",
+						"focus": "살아요",
+						"distractors": [
+							"사아요",
+							"사라요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"살다",
+					"바쁘다"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adnominal -는",
+			"lesson": {
+				"id": "l3-neun",
+				"level": "level-3",
+				"title": "Descrever nomes com verbos: -는",
+				"summary": "O radical de um verbo de ação + -는 antes de um nome forma uma oração relativa no presente: 지금 자는 아이 (a criança que está a dormir agora), 제가 좋아하는 음식 (a comida de que gosto). Também com 있다/없다: 맛있는 빵.",
+				"pattern": [
+					"radical do verbo + 는 + nome: 읽는 책, 가는 사람",
+					"os radicais em ㄹ perdem o ㄹ: 살다 → 사는 곳, 만들다 → 만드는",
+					"있다/없다: 재미있는 영화, 맛없는 음식"
+				],
+				"body": [
+					"O coreano põe a descrição antes do nome, ao passo que em português a oração com «que», «quem» ou «onde» vem depois: 저기 커피를 마시는 사람이 제 친구예요 (A pessoa que está ali a beber café é minha amiga), 제가 다니는 회사 (a empresa onde trabalho). A oração não tem pronome relativo, nem nada que corresponda à preposição de «de que gosto», e o seu sujeito leva 이/가, e não 은/는.",
+					"-는 usa-se com verbos de ação e com os compostos de 있다/없다: 재미있는 책 (um livro interessante), 맛있는 음식 (comida saborosa). Os adjetivos levam -(으)ㄴ (lição seguinte): 큰 집, e não 크는 집. Para as relativas de passado e de futuro, os verbos usam -(으)ㄴ e -(으)ㄹ."
+				],
+				"examples": [
+					{
+						"id": "l3-neun-1",
+						"text": "커피를 마시는 사람이 제 친구예요.",
+						"reading": "커피를 마시는 사라미 제 친구예요.",
+						"translation": "A pessoa que está a beber café é minha amiga.",
+						"focus": "마시는",
+						"distractors": [
+							"마신는",
+							"마셔는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-2",
+						"text": "제가 좋아하는 음식은 비빔밥이에요.",
+						"reading": "제가 조아하는 음시근 비빔바비에요.",
+						"translation": "A comida de que gosto é o bibimbap.",
+						"focus": "좋아하는",
+						"distractors": [
+							"좋아한는",
+							"좋아해는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-3",
+						"text": "지금 사는 곳이 어디예요?",
+						"reading": "지금 사는 고시 어디예요?",
+						"translation": "Onde fica o sítio onde mora agora?",
+						"focus": "사는",
+						"distractors": [
+							"살는",
+							"살으는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-4",
+						"text": "재미있는 영화를 봤어요.",
+						"reading": "재미인는 영화를 봐써요.",
+						"translation": "Vi um filme interessante.",
+						"focus": "재미있는",
+						"distractors": [
+							"재미있은",
+							"재미있을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-5",
+						"text": "저는 큰 집에 살아요.",
+						"reading": "저는 큰 지베 사라요.",
+						"translation": "Moro numa casa grande.",
+						"focus": "큰",
+						"distractors": [
+							"크는",
+							"클"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-는"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Adnominal -(으)ㄴ",
+			"lesson": {
+				"id": "l3-eun",
+				"level": "level-3",
+				"title": "Descrever nomes: adjetivos e verbos no passado com -(으)ㄴ",
+				"summary": "Antes de um nome, -(으)ㄴ faz de um adjetivo uma descrição (예쁜 꽃, uma flor bonita; 작은 방, um quarto pequeno) e de um verbo uma oração relativa no passado (어제 본 영화, o filme que vi ontem).",
+				"pattern": [
+					"adjetivo (vogal) + ㄴ: 예쁜, 큰, 바쁜; (consoante) + 은: 작은, 좋은",
+					"verbo no passado: 본 영화, 먹은 음식, 만든 케이크",
+					"이다: 학생인 친구 (um amigo que é estudante)"
+				],
+				"body": [
+					"Os adjetivos coreanos conjugam-se como verbos, por isso precisam de uma terminação adnominal para descrever um nome: 예쁜 꽃 (uma flor bonita), 좋은 사람 (uma boa pessoa), 따뜻한 커피 (café quente). Essa forma não varia em género nem em número. Depois de vogal junta-se -ㄴ, depois de consoante -은; os irregulares em ㅂ e ㅎ mudam como de costume (추운 날, 빨간 차).",
+					"Com verbos de ação, -(으)ㄴ indica que a ação está concluída: 어제 본 영화가 재미있었어요 (O filme que vi ontem foi interessante), 엄마가 만든 음식 (a comida que a mãe fez). Compare-se 읽는 책 (o livro que estou a ler) com 읽은 책 (o livro que li). 이다 dá -인: 의사인 언니 (a minha irmã mais velha, que é médica)."
+				],
+				"examples": [
+					{
+						"id": "l3-eun-1",
+						"text": "예쁜 꽃을 샀어요.",
+						"reading": "예쁜 꼬츨 사써요.",
+						"translation": "Comprei flores bonitas.",
+						"focus": "예쁜",
+						"distractors": [
+							"예쁘는",
+							"예쁠"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eun-2",
+						"text": "작은 방이 좋아요.",
+						"reading": "자근 방이 조아요.",
+						"translation": "Gosto do quarto pequeno.",
+						"focus": "작은",
+						"distractors": [
+							"작는",
+							"작ㄴ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eun-3",
+						"text": "어제 본 영화가 재미있었어요.",
+						"reading": "어제 본 영화가 재미이써써요.",
+						"translation": "O filme que vi ontem foi interessante.",
+						"focus": "본",
+						"distractors": [
+							"보는",
+							"볼"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eun-4",
+						"text": "엄마가 만든 음식이 제일 맛있어요.",
+						"reading": "엄마가 만든 음시기 제일 마시써요.",
+						"translation": "A comida que a minha mãe fez é a mais saborosa.",
+						"focus": "만든",
+						"distractors": [
+							"만들은",
+							"만들는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eun-5",
+						"text": "지금 읽는 책은 어려워요.",
+						"reading": "지금 잉는 채근 어려워요.",
+						"translation": "O livro que estou a ler agora é difícil.",
+						"focus": "읽는",
+						"distractors": [
+							"읽은",
+							"읽을"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-은"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Adnominal -(으)ㄹ",
+			"lesson": {
+				"id": "l3-eul",
+				"level": "level-3",
+				"title": "Descrever nomes com o futuro: -(으)ㄹ",
+				"summary": "Antes de um nome, -(으)ㄹ descreve algo que está para vir ou que é possível: 내일 할 일 (o trabalho a fazer amanhã), 먹을 것 (alguma coisa para comer), 갈 사람 (uma pessoa que vai, que há de ir).",
+				"pattern": [
+					"radical (vogal/ㄹ) + ㄹ: 볼, 할, 만들; (consoante) + 을: 먹을, 읽을",
+					"frequentes: 할 일, 먹을 것, 마실 것, 살 집",
+					"também em estruturas fixas: -(으)ㄹ 때, -(으)ㄹ 수 있다, -(으)ㄹ 거예요"
+				],
+				"body": [
+					"Esta forma prospetiva usa-se para ações ainda não realizadas: 내일 할 일이 많아요 (Amanhã tenho muito que fazer), 뭐 마실 것 좀 주세요 (Dê-me alguma coisa para beber, por favor), 같이 여행 갈 사람? (Quem quer ir viajar comigo?). Em português corresponde-lhe muitas vezes «para», «a» ou «que» + infinitivo. Depois de vogal ou de ㄹ é -ㄹ, depois de consoante -을.",
+					"Muitas estruturas gramaticais assentam nela, como -(으)ㄹ 거예요, -(으)ㄹ 수 있다 e -(으)ㄹ 때. Uma consoante simples depois de -(으)ㄹ pronuncia-se tensa: 먹을 것 (pronuncia-se 머글 껃), 갈 사람 (pronuncia-se 갈 싸람); antes de 이 insere-se um ㄴ, que se pronuncia ㄹ: 할 일 (pronuncia-se 할릴). Compare-se 먹은 음식 (comida que se comeu), 먹는 음식 (comida que se está a comer) e 먹을 음식 (comida para comer)."
+				],
+				"examples": [
+					{
+						"id": "l3-eul-1",
+						"text": "내일 할 일이 많아요.",
+						"reading": "내일 할 리리 마나요.",
+						"translation": "Amanhã tenho muito que fazer.",
+						"focus": "할",
+						"distractors": [
+							"하기",
+							"한"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eul-2",
+						"text": "마실 것 좀 주세요.",
+						"reading": "마실 껃 좀 주세요.",
+						"translation": "Dê-me alguma coisa para beber, por favor.",
+						"focus": "마실",
+						"distractors": [
+							"마시는",
+							"마신"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eul-3",
+						"text": "먹을 음식을 샀어요.",
+						"reading": "머글 음시글 사써요.",
+						"translation": "Comprei comida para comer.",
+						"focus": "먹을",
+						"distractors": [
+							"먹기",
+							"먹ㄹ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eul-4",
+						"text": "같이 여행 갈 사람을 찾아요.",
+						"reading": "가치 여행 갈 싸라믈 차자요.",
+						"translation": "Procuro alguém para ir viajar comigo.",
+						"focus": "갈",
+						"distractors": [
+							"가기",
+							"간"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-eul-5",
+						"text": "어제 먹은 음식이 맛있었어요.",
+						"reading": "어제 머근 음시기 마시써써요.",
+						"translation": "A comida que comi ontem estava deliciosa.",
+						"focus": "먹은",
+						"distractors": [
+							"먹을",
+							"먹는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-을"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "When: -(으)ㄹ 때",
+			"lesson": {
+				"id": "l3-l-ttae",
+				"level": "level-3",
+				"title": "Quando: -(으)ㄹ 때",
+				"summary": "Radical + -(으)ㄹ 때 significa «quando, no momento em que»: 어릴 때 (quando era pequeno), 한국에 갈 때 (quando vou à Coreia). Com um nome: 방학 때, 점심 때.",
+				"pattern": [
+					"radical + (으)ㄹ 때: 갈 때, 먹을 때, 바쁠 때",
+					"passado: -았/었을 때: 도착했을 때 (quando cheguei)",
+					"nome + 때: 휴가 때, 학생 때"
+				],
+				"body": [
+					"-(으)ㄹ 때 situa no tempo a oração principal: 시간이 있을 때 책을 읽어요 (Quando tenho tempo, leio), 어릴 때 부산에 살았어요 (Quando era pequeno, morava em Busan), 밥 먹을 때 TV를 봐요 (Vejo televisão quando como). A terminação é a prospetiva -(으)ㄹ mais o nome 때 (tempo, momento). A mesma forma serve para «quando tenho» e para «quando tiver»: o coreano não tem aqui um conjuntivo.",
+					"Para uma ação concluída antes da principal, usa-se o passado -았/었을 때: 집에 도착했을 때 비가 왔어요 (Quando cheguei a casa, estava a chover). Com nomes, basta juntar 때: 방학 때 (nas férias), 고등학생 때 (quando andava no ensino secundário). Alguns nomes de tempo levam antes 에: 아침에, e não 아침 때."
+				],
+				"examples": [
+					{
+						"id": "l3-l-ttae-1",
+						"text": "시간이 있을 때 책을 읽어요.",
+						"reading": "시가니 이쓸 때 채글 일거요.",
+						"translation": "Quando tenho tempo, leio.",
+						"focus": "있을",
+						"distractors": [
+							"있는",
+							"있은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-ttae-2",
+						"text": "어릴 때 부산에 살았어요.",
+						"reading": "어릴 때 부사네 사라써요.",
+						"translation": "Quando era pequeno, morava em Busan.",
+						"focus": "어릴",
+						"distractors": [
+							"어린",
+							"어리는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-ttae-3",
+						"text": "밥 먹을 때 TV를 봐요.",
+						"reading": "밤 머글 때 티비를 봐요.",
+						"translation": "Vejo televisão quando como.",
+						"focus": "먹을",
+						"distractors": [
+							"먹는",
+							"먹은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-ttae-4",
+						"text": "집에 도착했을 때 비가 왔어요.",
+						"reading": "지베 도차캐쓸 때 비가 와써요.",
+						"translation": "Quando cheguei a casa, estava a chover.",
+						"focus": "도착했을",
+						"distractors": [
+							"도착하는",
+							"도착한"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-ttae-5",
+						"text": "방학 때 여행을 가요.",
+						"translation": "Nas férias, vou viajar.",
+						"focus": "때",
+						"distractors": [
+							"에서",
+							"을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-l-ttae-6",
+						"text": "아침에 운동해요.",
+						"reading": "아치메 운동해요.",
+						"translation": "Faço exercício de manhã.",
+						"focus": "아침에",
+						"distractors": [
+							"아침 때",
+							"아침을"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Nominalisers -는 것, -기",
+			"lesson": {
+				"id": "l3-geot-gi",
+				"level": "level-3",
+				"title": "Transformar verbos em nomes: -는 것 e -기",
+				"summary": "Radical + -는 것 ou -기 faz de um verbo um nome, papel que em português cabe muitas vezes ao infinitivo: 요리하는 것을 좋아해요 (Gosto de cozinhar), 한국어는 읽기가 쉬워요 (O coreano é fácil de ler). Na fala, 것 passa muitas vezes a 거.",
+				"pattern": [
+					"radical + 는 것 (거): 노래하는 것, 보는 거",
+					"radical + 기: 듣기, 말하기; 쓰기가 어려워요",
+					"fixas: -기 시작하다, -기 싫다, -기 좋다, -기 쉽다"
+				],
+				"body": [
+					"-는 것 é a maneira geral de falar de uma ação como de uma coisa: 저는 영화 보는 것을 좋아해요 (Gosto de ver filmes), 제 취미는 사진 찍는 거예요 (O meu passatempo é tirar fotografias). Na fala, 것을 encurta-se para 걸, 것이 para 게 e 것 para 거. Em português basta o infinitivo («gosto de ver»), mas em coreano o radical ou a forma do dicionário não chegam: é preciso -는 것 ou -기.",
+					"-기 aparece em estruturas fixas e com adjetivos de facilidade e de gosto: 이 책은 읽기 쉬워요 (Este livro é fácil de ler), 비가 오기 시작했어요 (Começou a chover), 오늘은 나가기 싫어요 (Hoje não me apetece sair). Também dá nome às competências: 듣기, 말하기, 읽기, 쓰기 (ouvir, falar, ler, escrever)."
+				],
+				"examples": [
+					{
+						"id": "l3-geot-gi-1",
+						"text": "저는 영화 보는 것을 좋아해요.",
+						"reading": "저는 영화 보는 거슬 조아해요.",
+						"translation": "Gosto de ver filmes.",
+						"focus": "보는",
+						"distractors": [
+							"보기는",
+							"본"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-geot-gi-2",
+						"text": "제 취미는 사진 찍는 거예요.",
+						"reading": "제 취미는 사진 찡는 거예요.",
+						"translation": "O meu passatempo é tirar fotografias.",
+						"focus": "거예요",
+						"distractors": [
+							"기예요",
+							"것이요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-geot-gi-3",
+						"text": "이 책은 읽기 쉬워요.",
+						"reading": "이 채근 일끼 쉬워요.",
+						"translation": "Este livro é fácil de ler.",
+						"focus": "읽기",
+						"distractors": [
+							"읽는",
+							"읽어"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-geot-gi-4",
+						"text": "비가 오기 시작했어요.",
+						"reading": "비가 오기 시자캐써요.",
+						"translation": "Começou a chover.",
+						"focus": "오기",
+						"distractors": [
+							"오는",
+							"와"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-geot-gi-5",
+						"text": "오늘은 나가기 싫어요.",
+						"reading": "오느른 나가기 시러요.",
+						"translation": "Hoje não me apetece sair.",
+						"focus": "나가기",
+						"distractors": [
+							"나가게",
+							"나가고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"것"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Background: -는데",
+			"lesson": {
+				"id": "l3-neunde",
+				"level": "level-3",
+				"title": "Situar o que se vai dizer: -는데 / -(으)ㄴ데",
+				"summary": "-는데 (depois de verbos e de 있다/없다) ou -(으)ㄴ데 (depois de adjetivos) liga duas orações, dando o contexto, um contraste ou uma introdução: 비가 오는데 우산이 없어요 (Está a chover e não tenho guarda-chuva).",
+				"pattern": [
+					"verbos, 있다/없다 + 는데: 가는데, 맛있는데",
+					"adjetivos + (으)ㄴ데: 큰데, 작은데; 이다 → 인데",
+					"passado: -았/었는데: 갔는데, 좋았는데"
+				],
+				"body": [
+					"-는데 é um dos conectores mais frequentes. Apresenta a situação a que a segunda oração reage: 배가 고픈데 뭐 먹을까요? (Tenho fome; vamos comer alguma coisa?), 지금 회의 중인데 나중에 전화할게요 (Agora estou numa reunião; ligo mais tarde). Também exprime contraste: 이 옷은 예쁜데 너무 비싸요 (Esta roupa é bonita, mas demasiado cara). Não há em português uma palavra única que lhe corresponda: conforme a frase, traduz-se por «e», «mas», «é que» ou apenas por uma pausa.",
+					"No fim da frase, -는데요 suaviza uma afirmação e convida a uma resposta: 저는 괜찮은데요 (Eu estou bem, mas…). No passado, todos os radicais levam -았/었는데: 어제 갔는데 문을 닫았어요 (Fui lá ontem, mas estava fechado). Usa-se -는데 com verbos e com 있다/없다, e -(으)ㄴ데 com adjetivos."
+				],
+				"examples": [
+					{
+						"id": "l3-neunde-1",
+						"text": "비가 오는데 우산이 없어요.",
+						"reading": "비가 오는데 우사니 업써요.",
+						"translation": "Está a chover e não tenho guarda-chuva.",
+						"focus": "오는데",
+						"distractors": [
+							"온데",
+							"오은데"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neunde-2",
+						"text": "배가 고픈데 뭐 먹을까요?",
+						"reading": "배가 고픈데 뭐 머글까요?",
+						"translation": "Tenho fome; vamos comer alguma coisa?",
+						"focus": "고픈데",
+						"distractors": [
+							"고프는데",
+							"고프은데"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neunde-3",
+						"text": "이 옷은 예쁜데 너무 비싸요.",
+						"reading": "이 오슨 예쁜데 너무 비싸요.",
+						"translation": "Esta roupa é bonita, mas demasiado cara.",
+						"focus": "예쁜데",
+						"distractors": [
+							"예쁘는데",
+							"예쁘고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neunde-4",
+						"text": "지금 회의 중인데 나중에 전화할게요.",
+						"reading": "지금 회의 중인데 나중에 전화할께요.",
+						"translation": "Agora estou numa reunião; ligo-lhe mais tarde.",
+						"focus": "중인데",
+						"distractors": [
+							"중는데",
+							"중이는데"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neunde-5",
+						"text": "어제 갔는데 문을 닫았어요.",
+						"reading": "어제 간는데 무늘 다다써요.",
+						"translation": "Fui lá ontem, mas estava fechado.",
+						"focus": "갔는데",
+						"distractors": [
+							"간데",
+							"갔은데"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neunde-6",
+						"text": "그 식당은 맛있는데 좀 멀어요.",
+						"reading": "그 식땅은 마신는데 좀 머러요.",
+						"translation": "Aquele restaurante é bom, mas fica um pouco longe.",
+						"focus": "맛있는데",
+						"distractors": [
+							"맛있은데",
+							"맛있데"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-는데"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Casual speech 반말",
+			"lesson": {
+				"id": "l3-banmal",
+				"level": "level-3",
+				"title": "A fala informal: 반말",
+				"summary": "Entre amigos chegados, com crianças e com familiares mais novos, tira-se 요 às formas em 해요: 가요 → 가, 먹어요 → 먹어, 했어요 → 했어. 이에요/예요 passa a 이야/야.",
+				"pattern": [
+					"해요 sem 요: 가, 먹어, 좋아, 했어, 갈 거야",
+					"N이에요 → N이야; N예요 → N야",
+					"sim/não: 응 / 아니; eu: 나, 내가; tu: 너, 네가 (na fala, muitas vezes 니가)"
+				],
+				"body": [
+					"반말 (à letra, «meia fala») é o estilo 해요 sem 요: 뭐 해? (O que estás a fazer?), 밥 먹었어? (Já comeste?), 나 지금 바빠 (Agora estou ocupado). A mesma forma serve para afirmar, perguntar e propor; é a entoação que as distingue. 이다 passa a 이야 depois de consoante e a 야 depois de vogal: 내 친구야 (É meu amigo).",
+					"Com o 반말 vêm também palavras informais: 나 (eu) em vez de 저, 너 (tu), 응 (sim) e 아니 (não). Só se usa com amigos chegados, crianças, familiares mais novos e pessoas que o aceitaram; falar em 반말 a um desconhecido, mesmo a um adulto mais novo, ou a uma pessoa mais velha com quem isso não está combinado é falta de educação. Não se deve decidir pelo «tu» português: há pessoas que em Portugal se tratam por «tu» e com quem em coreano o 반말 seria impróprio. Na dúvida, fica-se por 해요."
+				],
+				"examples": [
+					{
+						"id": "l3-banmal-1",
+						"text": "뭐 해?",
+						"translation": "O que estás a fazer?",
+						"focus": "해",
+						"distractors": [
+							"하요",
+							"합니다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-banmal-2",
+						"text": "밥 먹었어?",
+						"reading": "밤 머거써?",
+						"translation": "Já comeste?",
+						"focus": "먹었어",
+						"distractors": [
+							"먹았어",
+							"먹었다요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-banmal-3",
+						"text": "나 지금 바빠.",
+						"translation": "Agora estou ocupado. (a falar com um amigo)",
+						"focus": "나",
+						"distractors": [
+							"저",
+							"제"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-banmal-4",
+						"text": "이건 내 동생이야.",
+						"translation": "Este é o meu irmão mais novo. (a falar com um amigo)",
+						"focus": "동생이야",
+						"distractors": [
+							"동생야",
+							"동생이에"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-banmal-5",
+						"text": "응, 내일 학교 가.",
+						"reading": "응, 내일 학꾜 가.",
+						"translation": "Sim, amanhã vou à escola. (a falar com um amigo)",
+						"focus": "응",
+						"distractors": [
+							"네",
+							"아니요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-banmal-6",
+						"text": "선생님, 안녕하세요?",
+						"translation": "Bom dia, professor.",
+						"focus": "안녕하세요",
+						"distractors": [
+							"안녕",
+							"안녕해"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

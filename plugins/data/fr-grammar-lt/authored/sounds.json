@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The oral vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Burnos balsiai: u ir ou, uždaroji é ir atviroji è, o ir eu, nebylioji e",
+				"summary": "Prancūzų kalba turi daugiau balsių nei raidžių jiems užrašyti: u /y/ nėra ou /u/, é /e/ nėra è /ɛ/, o ir eu turi po uždarą ir atvirą garsą. Visi balsiai gryni, ne dvibalsiai, o paprasta e skiemens gale yra trumpas /ə/ arba visai netariama.",
+				"pattern": [
+					"i /i/ lit, u /y/ tu, ou /u/ tout; é /e/ été; è, ê, ai /ɛ/ mère, tête, lait",
+					"o: uždaras /o/ (mot, eau, au, ô) arba atviras /ɔ/ (porte); eu, œu: /ø/ (deux) arba /œ/ (peur, sœur)",
+					"paprasta e: /ə/ (le, petit) arba netariama (table, porte); jokių dvibalsių: beau /bo/"
+				],
+				"body": [
+					"Prancūzų rašyboje vienas balsis dažnai žymimas raidžių junginiu, o šioje programėlėje norminis tarimas pateikiamas tarptautine fonetine abėcėle tarp pasvirųjų brūkšnių. /i/ yra įtemptas kaip lietuvių y, bet trumpas: lit (lova) /li/. /u/, rašomas ou, panašus į lietuvių ū, tik trumpesnis: tout (viskas) /tu/. Garso /y/, rašomo u, lietuvių kalboje nėra: tarkite /i/ ir, nejudindami liežuvio, suapvalinkite lūpas kaip tardami /u/. Tik šis garsas skiria tu (tu) /ty/ ir tout /tu/, rue (gatvė) /ʁy/ ir roue (ratas) /ʁu/, dessus (viršuje) ir dessous (apačioje), todėl verta pasistengti. Nesupainiokite: transkripcijos ženklas /y/ nėra lietuviška raidė y.",
+					"Tariant e grupės garsus rašyba padeda labiausiai. é beveik visada yra uždaras /e/, panašus į lietuvių ė, tik trumpesnis: été (vasara) /ete/, café /kafe/. è ir ê yra atviras /ɛ/, panašus į trumpą lietuvių e žodyje „mes“: mère (motina) /mɛʁ/, tête (galva) /tɛt/; taip pat tariami ai ir ei (lait /lɛ/, neige /nɛʒ/) ir e prieš tariamą to paties skiemens priebalsį (mer /mɛʁ/, sept /sɛt/). Bendraties galūnė -er ir galūnė -ez tariamos /e/ (parler, nez). Pietų Prancūzijoje ir daugelio jaunesnių žmonių kalboje šie du e garsai žodžio gale painiojami (j'ai ir j'aimais); čia pateikiamas norminis tarimas.",
+					"o yra uždaras /o/, panašus į ilgąjį lietuvių o žodyje „namo“, tik trumpesnis, kai juo baigiasi žodis arba kai rašoma eau, ir paprastai kai rašoma au ar ô (tačiau restaurant ir hôpital dažnai tariami su /ɔ/): mot (žodis) /mo/, beau (gražus) /bo/, chaud (karštas) /ʃo/, côte /kot/. Prieš tariamą priebalsį jis paprastai atviras, /ɔ/, kaip trumpasis o žodyje „tortas“: porte (durys) /pɔʁt/, robe /ʁɔb/; prieš garsą /z/ lieka uždaras: rose /ʁoz/. Taip pat elgiasi eu ir œu: uždaras /ø/, tariamas kaip /e/ suapvalintomis lūpomis, paprastai būna skiemens gale (deux /dø/, bleu /blø/), o atviras /œ/, tariamas kaip /ɛ/ suapvalintomis lūpomis, – prieš tariamą priebalsį (peur /pœʁ/, sœur /sœʁ/), išskyrus padėtį prieš /z/ (antrasis eu žodyje heureuse /œʁøz/; pirmasis yra atviras) ir kelis žodžius, pavyzdžiui, neutre /nøtʁ/. Žodžio patte /pat/ a yra priešakinis; keliuose žodžiuose, pavyzdžiui, pâte /pɑt/, žodynai dar rašo užpakalinį /ɑ/, bet dauguma Prancūzijos gyventojų ir čia dabar taria /a/.",
+					"Paprasta e be ženklo yra nebylioji e (e muet arba e caduc). Žodžio gale ji netariama: table /tabl/, porte /pɔʁt/. Žodžio viduje arba trumpuose žodžiuose le, je, de, ce tai trumpas, suapvalintas /ə/, artimas žodžio peur /œ/: petit (mažas) /pəti/, le /lə/; šnekant jis dažnai iškrinta (kada, paaiškinta ritmo pamokoje). Lietuviškai kalbantiems reikia atsikratyti dviejų įpročių. Pirma, neskaitykite au, ai, ei kaip lietuviškų dvibalsių: beau yra /bo/, lait yra /lɛ/, o café baigiasi grynu /e/. Antra, netarkite galinės e vien todėl, kad ji parašyta. Visi kiti balsiai, išskyrus nebyliąją e, lieka aiškūs kiekviename skiemenyje."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "Gatvė rami.",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "Einu tiesiai.",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "Mačiau savo mamą.",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "Vasarą oras gražus.",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "Kava karšta.",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "Uždaryk duris.",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "Turiu dvi seseris.",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "Jis bijo tamsos.",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The nasal vowels",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Keturi nosiniai balsiai: an/en, in/ain/un, on",
+				"summary": "Balsis prieš to paties skiemens n ar m tampa nosinis: oras eina pro nosį, o n ar m netariama. an, en yra /ɑ̃/, on – /ɔ̃/, in, ain, ein – /ɛ̃/, un – /œ̃/ (dabar dažniausiai /ɛ̃/). Prieš balsį arba dvigubą n ar m balsis nenosinis: bon /bɔ̃/, bet bonne /bɔn/.",
+				"pattern": [
+					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein /ɛ̃/ (vin, pain, plein); un /œ̃/ (brun)",
+					"nosinis tik prieš priebalsį arba žodžio gale: bon /bɔ̃/, bet bonne /bɔn/, une /yn/, fine /fin/",
+					"prieš p ir b rašoma m, ne n: chambre, impossible, nombre; un /œ̃/ dauguma taria /ɛ̃/"
+				],
+				"body": [
+					"Prancūzų kalba turi nosinių balsių: juos tariant minkštasis gomurys nuleistas, todėl oras eina kartu pro nosį ir pro burną, o garso n ar m po balsio nėra. Raidė n ar m čia tik rodo, kad balsis nosinis. /ɑ̃/, rašomas an, am, en arba em, yra užpakalinis a, tariamas pro nosį: enfant (vaikas) /ɑ̃fɑ̃/, chambre (miegamasis) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, rašomas on arba om, yra suapvalintas o pro nosį: bon (geras) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, rašomas in, im, ain, aim, ein arba yn, yra atviras e pro nosį: vin (vynas) /vɛ̃/, pain (duona) /pɛ̃/, plein /plɛ̃/. Galūnė -ien tariama /jɛ̃/ (bien, chien), o -éen – /eɛ̃/ (européen); en tariama /ɛ̃/ ir keliuose kituose žodžiuose (examen /ɛɡzamɛ̃/).",
+					"Ketvirtasis nosinis balsis /œ̃/, rašomas un arba um, yra suapvalintas /ɛ̃/: un /œ̃/, brun, parfum. Žodynai jį išlaiko, jis rašomas ir čia, bet dauguma Prancūzijos gyventojų vietoj jo dabar taria /ɛ̃/, todėl brin ir brun skamba vienodai; pietuose ir Belgijoje jie tebeskiriami. Mokantis svarbiausia atskirti kitus tris: vent /vɑ̃/ (vėjas), vont /vɔ̃/ (jie eina) ir vin /vɛ̃/ (vynas) yra trys skirtingi žodžiai. Lietuvių bendrinėje kalboje raidės ą, ę, į, ų nosinių balsių nebežymi, todėl jos čia nepadės. Dažna klaida – po balsio ištarti tikrą n arba tokį n kaip žodyje „banga“: nutraukite garsą anksčiau, nei liežuvis paliečia gomurį.",
+					"Balsis nosinis tik tada, kai n ar m yra tame pačiame skiemenyje, tai yra prieš kitą priebalsį arba žodžio gale. Jei po n ar m eina balsis arba raidė dviguba, balsis nenosinis, o n ar m tariama: bon /bɔ̃/, bet bonne /bɔn/, an /ɑ̃/, bet âne /ɑn/, fin /fɛ̃/, bet fine /fin/, un /œ̃/, bet une /yn/. Pagrindinės išimtys – keli žodžiai, prasidedantys emm- arba enn-, kuriuose balsis lieka nosinis: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/ (bet ne ennemi /ɛnmi/). Keliuose žodžiuose, pavyzdžiui, film /film/ ir amen, galinis m ar n tariamas, o balsis nenosinis. Todėl daug moteriškosios giminės formų netenka nosinio balsio: italien /italjɛ̃/, italienne /italjɛn/. Prieš p ir b paprastai rašoma m, o ne n: chambre, impossible, nombre, ensemble. Liaison atveju n girdima, o balsis paprastai lieka nosinis: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; keli būdvardžiai nosinį balsį praranda, kaip ir moteriškojoje giminėje: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "Turiu vieną vaiką.",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "Vynas geras.",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "Tai gera mintis.",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "Pyragas geras.",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "Paimsiu duonos.",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "Mano miegamasis didelis.",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "Tai neįmanoma.",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "Jis turi brolį.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Silent letters",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Netariamos raidės: galiniai priebalsiai, galinė e ir CaReFuL",
+				"summary": "Dauguma galinių priebalsių netariami: petit /pəti/, trois /tʁwa/, chez /ʃe/; netariama ir daugiskaitos -s bei veiksmažodžio galūnė -ent. Galinės c, r, f ir l (CaReFuL) paprastai tariamos. Galinė e netariama, bet dėl jos girdimas priebalsis prieš ją: petit /pəti/, petite /pətit/.",
+				"pattern": [
+					"galiniai priebalsiai dažniausiai netariami: petit /pəti/, grand, trois, chez; taip pat daugiskaitos -s ir -ent",
+					"CaReFuL: galinės c, r, f, l paprastai tariamos: sac, mer, neuf, sel (bet ne -er veiksmažodžiai, clef, gentil)",
+					"galinė -e netariama, bet priebalsis prieš ją girdimas: petit /pəti/, petite /pətit/"
+				],
+				"body": [
+					"Prancūzai rašo daug raidžių, kurių netaria, todėl lietuviškas įprotis skaityti beveik viską, kas parašyta, čia trukdo. Priebalsis žodžio gale paprastai netariamas: petit (mažas) /pəti/, grand /ɡʁɑ̃/, trois (trys) /tʁwa/, chez /ʃe/, nez /ne/, Paris /paʁi/, beaucoup /boku/. Daugiskaitos -s ir -x netariamos, todėl šnekant le livre ir les livres skiriasi tik artikeliu: /lə livʁ/, /le livʁ/. Netariama ir veiksmažodžių daugiskaitos trečiojo asmens galūnė -ent: ils parlent (jie kalba) skamba lygiai taip pat kaip il parle (jis kalba), /il paʁl/. Kas ištaria šią -ent, bus suprastas, bet svetimas tarimas iškart girdėti; daiktavardžių ir prieveiksmių -ent (le vent, souvent) yra nosinis /ɑ̃/, jam ši taisyklė negalioja.",
+					"Pagrindinės išimtys – keturios angliško žodžio careful (atsargus) raidės: c, r, f ir l žodžio gale paprastai tariamos. Sac (krepšys) /sak/, avec /avɛk/, mer (jūra) /mɛʁ/, pour /puʁ/, neuf (devyni, naujas) /nœf/, chef /ʃɛf/, sel (druska) /sɛl/, il /il/. Taisyklė dėl r turi vieną didelę išimtį: bendraties galūnė -er ir daugumos daiktavardžių bei būdvardžių -ier ir -er tariamos /e/: parler (kalbėti) /paʁle/, premier /pʁəmje/, boulanger; keli trumpi žodžiai išlaiko /ɛʁ/: mer, fer, hiver, cher, fier. Kai kuriuose žodžiuose CaReFuL raidė netariama (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), o kai kuriuose kituose tariamas priebalsis, kuris turėtų būti nebylus (bus /bys/, ouest, sept /sɛt/, os). Tokių žodžių tarimą išmokite kartu su pačiu žodžiu.",
+					"Galinė e be ženklo taip pat netariama, bet ji keičia tai, kas eina prieš ją: prieš ją esantis priebalsis tampa girdimas. Petit /pəti/ virsta petite /pətit/, grand /ɡʁɑ̃/ – grande /ɡʁɑ̃d/, vert /vɛʁ/ – verte /vɛʁt/. Taip šnekamojoje kalboje girdima daugumos būdvardžių moteriškoji giminė ir taip skiriasi il sort /il sɔʁ/ nuo ils sortent /il sɔʁt/. Nepridėkite galinio balsio: petite baigiasi garsu /t/. Lietuvių kalboje skardieji priebalsiai žodžio gale duslėja („daug“ tariame su k), o prancūzų kalboje lieka skardūs: grande baigiasi aiškiu /d/. Atkreipkite dėmesį ir į kitas netariamas raides: h žodžio pradžioje niekada netariama (l'homme /lɔm/), netariama ir p žodyje sept bei g žodyje vingt (/sɛt/, /vɛ̃/). Nebylus galinis priebalsis prieš balsį gali vėl pasigirsti per liaison; apie tai kita pamoka."
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "Katinas mažas.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "Namas mažas. (prancūzų kalboje maison yra moteriškosios giminės)",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "Jie kalba prancūziškai.",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "Pamečiau savo krepšį.",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "Myliu jūrą.",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "Autobusas naujas.",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "Tuoj kalbėsiu.",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "Jis gyvena Paryžiuje.",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "The French r and other consonants",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Prancūzų r ir kiti priebalsiai: r, j ir minkštoji g, ch, gn, ill",
+				"summary": "Prancūzų r /ʁ/ tariama burnos gilumoje, prie liežuvėlio. j ir g prieš e ar i yra /ʒ/ (kaip ž), ch yra /ʃ/ (kaip š), gn yra /ɲ/, o ill po balsio arba i + ll paprastai yra /j/. h niekada netariama; qu yra /k/, ph – /f/, th – /t/.",
+				"pattern": [
+					"r /ʁ/ burnos gilumoje: rue, Paris, merci; j ir ge, gi /ʒ/: je, rouge, gilet",
+					"ch /ʃ/ (chat, niekada ne tch); gn /ɲ/ (montagne); ill /j/ (fille, travailler), bet ville, mille /il/",
+					"h niekada netariama: l'homme, l'hôtel; qu /k/ (qui), ph /f/ (photo), th /t/ (thé)"
+				],
+				"body": [
+					"Prancūzų r, transkripcijoje žymima /ʁ/, tariama burnos gilumoje: užpakalinė liežuvio dalis priartėja prie liežuvėlio, ir oras pro tarpą eina su trintimi, šiek tiek panašiai kaip tyliai skalaujant gerklę. Lietuvių r tariama virpinant liežuvio galiuką, todėl čia jį reikia palikti ramybėje, apačioje. Lengviausia pradėti nuo lietuviško h žodyje „herojus“ arba nuo /ɡ/ ar /x/, nukelti garsą giliau ir atpalaiduoti: rue (gatvė) /ʁy/, Paris /paʁi/, merci /mɛʁsi/. Po balsio ir žodžio gale r taip pat aiškiai tariama: mer /mɛʁ/, pour /puʁ/, porte /pɔʁt/. Liežuvio galiuku virpinama r girdima kai kuriuose regionuose ir senose dainose; ją supras, bet tai ne norma.",
+					"j tariama /ʒ/, kaip lietuvių ž, o ne kaip lietuviška j; taip pat tariama g prieš e, i ir y: je /ʒə/, jus (sultys) /ʒy/, rouge /ʁuʒ/, gilet /ʒilɛ/. Prieš šį garsą niekada nėra d, tai yra jis netariamas kaip dž. Žodžio gale jis lieka skardus: rouge nesibaigia garsu š. ch tariama /ʃ/, kaip lietuvių š, o ne kaip lietuviška ch: chat (katinas) /ʃa/, chercher /ʃɛʁʃe/; tai ir ne č (šis garsas rašomas tch, kaip žodyje Tchèque). Keliuose graikų kilmės žodžiuose ch tariama /k/: chœur, orchestre.",
+					"gn yra /ɲ/ – vienas garsas, panašus į minkštąjį lietuvių n žodyje „niūrus“ ir toks pat kaip italų gn ar ispanų ñ: montagne (kalnas) /mɔ̃taɲ/, champagne, Espagne. Raidžių grupė ill paprastai žymi garsą /j/, kaip lietuvių j: po balsio (travailler /tʁavaje/, feuille; taip pat ir galinis il po balsio: travail, soleil) ir junginyje i su ll (fille /fij/, famille, juillet). Dažniausios išimtys išlaiko /il/: ville (miestas) /vil/, mille, tranquille ir jų šeimų žodžiai (village, million). Supainioti fille ir ville – klasikinė klaida.",
+					"Raidė h niekada netariama: homme /ɔm/, hôtel /otɛl/, thé /te/, o junginiuose ph ir th ji paprastai rodo graikų kilmės žodį: photo /foto/, théâtre /teatʁ/. Lietuviškai tariame „hotelis“, „herojus“ su h, todėl čia reikia saugotis įpročio. Kai kurie žodžiai su h neleidžia elizijos ir liaison (le héros, les haricots); apie juos kalbama liaison pamokoje. qu yra /k/, įprastuose žodžiuose be jokio v ar u garso: qui /ki/, quatre /katʁ/. Priebalsiai p, t ir k tariami be oro pliūpsnio, kaip ir lietuvių kalboje: tardami toi ir pas laikykite ranką prieš burną – neturėtumėte beveik nieko pajusti."
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "Labai ačiū.",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "Geriu apelsinų sultis.",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "Katinas miega.",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "Kalnas gražus.",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "Mano dukrai dešimt metų.",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "Miestas didelis.",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "Užsisakiau viešbutį.",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "Jis čia dirba.",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c and g: hard and soft",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c ir g: kietasis ir minkštasis tarimas, ç su sedila, ge ir gu",
+				"summary": "c prieš a, o, u ir daugumą priebalsių yra kietoji /k/, prieš e, i, y – minkštoji /s/; g pagal tą pačią taisyklę yra /ɡ/ arba /ʒ/. Kad prieš a, o, u liktų minkštasis garsas, rašoma ç ir ge (ça, garçon, mangeons); kad g prieš e ir i liktų kietoji, rašoma gu (guerre, guide).",
+				"pattern": [
+					"c prieš a, o, u ar priebalsį, išskyrus h = /k/ (café, cours, classe); prieš e, i, y = /s/ (ce, merci, cycle)",
+					"ç prieš a, o, u lieka /s/: ça, garçon, reçu; g prieš e, i, y = /ʒ/ (gilet), kitur /ɡ/ (gare), bet ne junginyje gn",
+					"ge prieš a, o lieka /ʒ/: mangeons; gu prieš e, i lieka /ɡ/: guerre, guide; qu = /k/"
+				],
+				"body": [
+					"Raidės c ir g turi po du garsus, ir kurį tarti, lemia kita raidė. Kietaisiais ir minkštaisiais čia vadinami skirtingi garsai, o ne lietuviškas priebalsių minkštumas. Prieš a, o, u arba priebalsį jos kietosios: c yra /k/ (café /kafe/, cours /kuʁ/, classe /klas/), g yra /ɡ/ (gare /ɡaʁ/, goût /ɡu/, grand /ɡʁɑ̃/); tik ch ir gn turi savus garsus (chat, montagne). Prieš e, i ir y jos minkštosios: c yra /s/ (ce /sə/, merci /mɛʁsi/, cinéma /sinema/), g yra /ʒ/ (gilet /ʒilɛ/, âge /ɑʒ/, gymnase). Prancūzų c prieš e ar i visada yra /s/, niekada ne lietuviška c: cinéma prasideda garsu s, nors sakome „cirkas“, „centras“. Minkštoji g yra /ʒ/, ne dž.",
+					"Rašyba turi priemonių garsui išlaikyti, kai kita raidė jį pakeistų. Sedila (cédille) paverčia c garsu /s/ prieš a, o ir u: ça /sa/, garçon (berniukas) /ɡaʁsɔ̃/, leçon, reçu. Be jos garcon būtų skaitoma /ɡaʁkɔ̃/. Netariama e po g išlaiko ją minkštąją prieš a ir o: nous mangeons /mɑ̃ʒɔ̃/, je mangeais, Georges /ʒɔʁʒ/. Netariama u po g išlaiko ją kietąją prieš e ir i: guerre /ɡɛʁ/, guide /ɡid/, langue /lɑ̃ɡ/ (keliuose žodžiuose, pavyzdžiui, aiguille, u tariama). Be u gide būtų skaitoma /ʒid/.",
+					"Labiausiai tai svarbu veiksmažodžiams, nes keičiantis galūnei keičiasi ir po kamieno einantis balsis. Veiksmažodžiuose su -cer prieš a ir o rašoma ç: commencer, nous commençons, je commençais. Veiksmažodžiai su -ger prieš a ir o išlaiko e: manger, nous mangeons, il mangeait. Veiksmažodžiai su -guer visur išlaiko u: nous fatiguons. Taisyklė veikia ir atvirkščiai: tokiame žodyje kaip cœur c yra kietoji, nes kita raidė yra o. qu beveik visada yra /k/ (qui, quand; bet aquarium tariama su /kw/), o k būna tik svetimos kilmės žodžiuose (kilo); todėl kietasis /k/ prieš e ar i rašomas qu: Afrique, musique."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "Berniukas čia.",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "Ar viskas gerai?",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "Valgome vidurdienį.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "Pradedame rytoj.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "Nusipirkau kelionių vadovą.",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "Liemenė raudona.",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "Kino teatras uždarytas.",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "Pamoka prasideda.",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Accents and cedilla",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Diakritiniai ženklai ir sedila: é è ê à ù ë ï ô ç – ką jie rodo",
+				"summary": "Diakritiniai ženklai yra rašybos dalis. Ant e jie rodo garsą: é /e/, è ir ê /ɛ/. Ant kitų raidžių jie dažniausiai skiria žodžius (a ir à, ou ir où, sur ir sûr) arba primena išnykusią s (fête, hôpital). Du taškai (ë, ï) atskiria du balsius; su sedila c tariama /s/.",
+				"pattern": [
+					"é /e/ (été); è /ɛ/ (mère); ê /ɛ/ (fête); ant a, i, o, u ženklas garsą keičia retai",
+					"a (turi) ≠ à (į, prie); ou (arba) ≠ où (kur); la ≠ là (ten); sur (ant) ≠ sûr (tikras)",
+					"ë, ï: balsiai tariami atskirai (Noël, maïs); ç: c tariama /s/ (français); didžiosios raidės: À, É"
+				],
+				"body": [
+					"Prancūzų kalba turi penkis tokius ženklus, ir nė vienas nerodo kirčio. Akūtas (accent aigu) rašomas tik ant e, ir é beveik visada yra uždaras /e/ (viena išimtis – événement /evɛnmɑ̃/): été (vasara) /ete/, café, répéter. Gravis (accent grave) ant e žymi atvirą /ɛ/: mère /mɛʁ/, père /pɛʁ/, très /tʁɛ/; tokį ženklą gauna e prieš priebalsį, po kurio eina nebylioji e (mère, achète). Cirkumfleksas (accent circonflexe) ant e taip pat žymi /ɛ/: fête /fɛt/, tête, forêt. Raidei e be ženklo galioja balsių pamokos taisyklė: skiemens gale ji yra /ə/ arba netariama, prieš to paties skiemens priebalsį – /ɛ/ arba /e/.",
+					"Ant a, i, o ir u ženklai garso beveik arba visai nekeičia, bet jie privalomi, kaip lietuvių ą, š ar ė: žodis be savo ženklo parašytas klaidingai, o kai kurios poros tik juo ir skiriasi. a (turi) ir à (į, prie), ou (arba) ir où (kur), la (artikelis) ir là (ten), du (dalies artikelis) ir dû (privalėtas, skolingas), sur (ant) ir sûr (tikras) skamba vienodai ir skiriasi tik raštu. Gravis ant a ir u rašomas tik tokiuose žodžiuose (à, là, déjà, où). Cirkumfleksas dažnai žymi išnykusią s, kurią dar matome giminiškuose kitų kalbų žodžiuose: fête (šventė, plg. „festivalis“), forêt (miškas, plg. anglų forest), hôpital (ligoninė, plg. „hospitalizuoti“), île (sala, plg. anglų isle). Paprastai jis rodo, kad ô yra uždaras /o/ (côte /kot/, hôtel; bet hôpital dažnai tariama su /ɔ/), o žodynuose – kad â yra užpakalinis /ɑ/ (pâte /pɑt/), nors dauguma kalbėtojų šio skirtumo nebedaro.",
+					"Du taškai (tréma), rašomi virš antrojo iš dviejų balsių, paprastai rodo, kad balsiai tariami atskirai: Noël /nɔɛl/, maïs (kukurūzai) /mais/, plg. mais (bet) /mɛ/, naïf. Sedila po c (ç) išlaiko garsą /s/ prieš a, o ir u: ça, français, leçon. Rūpestingai rašant ženklai dedami ir ant didžiųjų raidžių: À bientôt, État, Égypte; rašant senomis klaviatūromis jie dažnai praleidžiami, bet tai ne norma. Taškai ant ë ir ï paprastai naujo garso nesukuria, o tik atskiria balsį nuo prieš jį esančio. Lietuvių ė su vienu tašku yra visai kita raidė: jos garsui artimesnė prancūzų é.",
+					"Mokydamiesi žodžio, iš karto mokykitės ir jo ženklų, kaip daro prancūzų vaikai. Naudingiausia praktinė taisyklė: jei žodžio gale girdite /e/, rašoma é (arba -er, -ez), o jei prieš galinę netariamą e girdite /ɛ/, rašoma è (mère, problème), nebent priebalsis dvigubas (belle, terre). Žodžius su ê geriausia išmokti po vieną."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "Jis turi automobilį.",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "Važiuoju į Lioną.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "Kur yra stotis?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "Tai šventė.",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "Mano tėvas čia.",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "Linksmų Kalėdų!",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "Ar tu tikras?",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "Kalbu prancūziškai.",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Liaison",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Liaison (žodžių susiejimas): privaloma, draudžiama ir laisvai pasirenkama",
+				"summary": "Liaison – tai paprastai netariamo galinio priebalsio ištarimas prieš žodį, prasidedantį balsiu ar nebyliąja h; jis prijungiamas prie to žodžio: les amis /lez‿ami/. s ir x tariamos /z/, d – /t/. Vieni atvejai privalomi, kiti draudžiami, daug kur galima rinktis.",
+				"pattern": [
+					"les‿amis /lez‿ami/: nebylus galinis priebalsis tariamas prieš balsį; s, x kaip /z/, d kaip /t/, n kaip /n/",
+					"privaloma: pažymimasis žodis, trumpas būdvardis + dktv., įvardis + vksm.: un‿ami, ils‿ont, petit‿enfant",
+					"draudžiama po et, prieš aspiruotąją h (les héros), po vienaskaitos daiktavardžio; kitur dažnai laisva"
+				],
+				"body": [
+					"Netariamas galinis priebalsis prieš balsį gali atgyti. Liaison metu jis ištariamas ir prijungiamas prie kito žodžio, tarsi šis juo prasidėtų: les amis (draugai) yra /lez‿ami/, skiemenimis le-za-mi. Transkripcijoje tai žymima ženklu ‿. Raidės s, x ir z tariamos /z/ (deux‿enfants /døz‿ɑ̃fɑ̃/), t ir d – /t/ (petit‿hôtel /pətit‿otɛl/, grand‿homme /ɡʁɑ̃t‿ɔm/), n – /n/, o balsis paprastai lieka nosinis (un‿ami /œ̃n‿ami/, mon‿enfant), f tariama /v/ junginiuose neuf‿ans /nœv‿ɑ̃/ ir neuf‿heures. Liaison atlieka ir gramatinį vaidmenį: ils‿ont (jie turi) /ilz‿ɔ̃/ nuo ils sont (jie yra) /il sɔ̃/ skiriasi tik garsu /z/ vietoj /s/.",
+					"Liaison privaloma glaudžiai susijusių žodžių grupėse: po artikelių, savybinių ir parodomųjų žodelių bei skaitvardžių prieš daiktavardį (les, des, un, mon, ces, deux, trois: les‿enfants, mes‿amis), tarp įvardžio ir jo veiksmažodžio ir atvirkščiai (nous‿avons, vous‿êtes, ils‿arrivent, ont-ils, allez-y), po būdvardžio prieš daiktavardį (petit‿enfant, grand‿arbre), po trumpų prieveiksmių ir prielinksnių (très‿utile, chez‿elle, dans‿un, en‿été) ir pastoviuose junginiuose (tout‿à fait, de temps‿en temps, les États-Unis). Jei čia jos nepadarysite, prancūzo ausiai tai skambės neteisingai.",
+					"Liaison draudžiama po et (grand et intelligent, niekada su t), po vienaskaitos daiktavardžio (un enfant intelligent – tarp enfant ir intelligent jos nėra), po tikrinio vardo ir prieš vadinamąją aspiruotąją h tokiuose žodžiuose kaip héros, haricot, huit ir hors: les haricots /le aʁiko/, les héros /le eʁo/. Ši h taip pat netariama, bet neleidžia nei liaison, nei elizijos, o žodynai ją pažymi. Prieš oui, onze ir kelis žodžius, prasidedančius y, liaison nedaroma: les onze joueurs, les yaourts; bet les‿yeux /lez‿jø/.",
+					"Visur kitur galima rinktis, ir čia lemia kalbos stilius. Po est, sont, avoir ir être formų, po pas, daugiskaitos daiktavardžių ir ilgesnių žodžių rūpestingai kalbant ar skaitant garsiai liaison daroma dažniau (ils sont‿arrivés, pas‿encore), kasdien šnekant – rečiau. Kas padaro visas privalomas liaison ir tik kelias laisvai pasirenkamas, kalba natūraliai. Nepradėkite balsio užkirsdami orą gerklėje: tegul priebalsis be pertrūkio pereina į balsį. Lietuviškai kalbant galinis skardusis priebalsis prieš balsiu prasidedantį žodį dažnai duslėja, o čia /z/ turi likti skardus."
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "Vaikai žaidžia.",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "Jie alkani. (pažodžiui: jie turi alkį)",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "Jie čia. (pažodžiui: jie yra čia)",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "Tai mažas viešbutis.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "Turime du vaikus.",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "Jis aukštas ir protingas.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "Pupelės žalios.",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "Ar jūs prancūzas?",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Elision",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Elizija: l', j', d', qu', n', s'il",
+				"summary": "Prieš balsį arba nebyliąją h trumpi žodžiai le, la, je, de, ne, que ir panašūs netenka balsio ir gauna apostrofą: l'ami, j'aime, d'eau, qu'il, n'est. Si virsta s' tik prieš il ir ils. Raštu elizija privaloma, o prieš aspiruotąją h jos nebūna.",
+				"pattern": [
+					"le, la, je, me, te, se, de, ne, que netenka balsio prieš balsį ar nebyliąją h: l'ami, j'aime, d'eau",
+					"si virsta s' tik prieš il, ils: s'il te plaît, bet si elle; prieš priebalsį elizijos nėra",
+					"elizijos nėra prieš aspiruotąją h, oui, onze: le héros, le onze; tu raštu lieka tu (tu as)"
+				],
+				"body": [
+					"Prancūzų kalba vengia dviejų balsių sandūros po trumpo žodžio. Žodžiai le, la, je, me, te, se, de, ne ir que, taip pat ce prieš veiksmažodį être, netenka balsio prieš žodį, prasidedantį balsiu ar nebyliąja h, ir tai rodo apostrofas: l'ami /lami/, l'école /lekɔl/, l'homme, j'aime /ʒɛm/, j'habite, il m'appelle, d'eau, je n'ai pas, qu'il, c'est. Tai ne šnekamosios kalbos trumpinys, kaip lietuvių „būt“ vietoj „būti“, ir ne laisvas pasirinkimas: la école ar je aime yra tiesiog klaida ir šnekant, ir rašant. Abu žodžiai tariami kaip vienas, be pertraukos: l'ami turi du skiemenis, la-mi.",
+					"Tas pat galioja žodžiams lorsque, puisque (lorsqu'il, puisqu'on) ir jusque (jusqu'à). Si (jei) ypatingas: balsio jis netenka tik prieš il ir ils, todėl sakoma s'il vous plaît, s'ils viennent, bet si elle vient, si on part. Presque ir quelque sutrumpėja tik keliuose sustabarėjusiuose žodžiuose (presqu'île, quelqu'un). Įvardis tu rašomas visas (tu as, tu es), nors laisvai šnekant dažnai sakoma t'as, t'es; tokia rašyba tinka tik neformaliuose tekstuose.",
+					"Elizijos neleidžia dviejų rūšių žodžiai. Prieš žodžius su aspiruotąja h, kuri netariama, bet elgiasi kaip priebalsis, lieka visas artikelis: le héros /lə eʁo/, la Hollande, le haricot, le huit. Žodynai juos pažymi, dažnai žvaigždute arba apostrofu prieš h; dažniausius verta įsiminti, kai juos sutinkate. Visas artikelis lieka ir prieš kelis žodžius, prasidedančius y, taip pat prieš oui ir onze: le yaourt, le oui, le onze. Įsidėmėkite, kad įvardžiai le ir la po liepiamosios nuosakos veiksmažodžio balsio nepraranda (fais-le entrer).",
+					"Prancūzų kalboje elizija yra gramatikos taisyklė, o ne laisvos šnekos ypatybė, todėl pasitikrinti lengva: išskyrus minėtus atvejus, kai le, la, je, de, ne ar que atsiduria prieš balsį, turi būti l', j', d', n', qu'. Dar vienas dalykas: apostrofas prancūzų kalboje niekada nežymi priklausymo. Tai, ką lietuviškai reiškiame kilmininku, prancūziškai pasakoma su de: draugo namas yra la maison de l'ami."
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "Man patinka mokykla.",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "Gyvenu Lilyje.",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "Aš nealkanas.",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "Prašyčiau stiklinę vandens.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "Jei ji ateis, aš liksiu.",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "Jis sako, kad yra pavargęs.",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "Tai filmo herojus.",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "Jo vardas Markas.",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Enchaînement, the dropped e and rhythm",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Enchaînement, šnekant iškrintanti nebylioji e ir ritmas",
+				"summary": "Prancūziškai kalbama žodžių grupėmis: galinis priebalsis prisijungia prie kito balsio (elle arrive tariama e-la-rive), nebylioji e dažnai iškrinta (samedi /samdi/), o žodžio kirčio nėra. Skiemenys lygūs, tik paskutinis grupės skiemuo šiek tiek ilgesnis.",
+				"pattern": [
+					"enchaînement: tariamas galinis priebalsis pradeda kitą skiemenį: elle arrive /ɛ.la.ʁiv/",
+					"nebylioji e dažnai iškrinta: samedi /samdi/, je ne sais pas /ʒən sɛ pa/; niekada dvi iš eilės",
+					"žodžio kirčio nėra: skiemenys lygūs, paskutinis grupės skiemuo kiek ilgesnis: un.pro.blème"
+				],
+				"body": [
+					"Prancūzų kalboje žodžiai glaudžiai jungiami vienas su kitu. Enchaînement reiškia, kad žodžio gale visada tariamas priebalsis prieš balsį persikelia į kito skiemens pradžią: elle arrive (ji atvyksta) tariama /ɛ.la.ʁiv/, e-la-rive, o une amie – /y.na.mi/. Kad tai matytųsi, šioje pamokoje kai kur skiemenys transkripcijoje atskirti tašku. Kitaip nei liaison atveju, joks nebylus garsas neatgyja; garsas tiesiog pakeičia vietą. Todėl prancūzų skiemenys dažniausiai baigiasi balsiu, o klausytojas girdi ištisą srautą, ne atskirus žodžius, – dėl to šnekamoji prancūzų kalba iš pradžių atrodo greita.",
+					"Nebylioji e (/ə/) dažnai netariama. Žodžio viduje po vieno priebalsio ji paprastai iškrinta: samedi /samdi/, maintenant, tellement; daugelis ją praleidžia ir žodyje appartement /apaʁtmɑ̃/, nors prieš ją yra du priebalsiai. Trumpų žodžių virtinėje iškrinta kas antra: je ne sais pas įprastai tariama /ʒən sɛ pa/, je te le dis – /ʒət lə di/. Praktinė taisyklė: e paprastai lieka, jei jai iškritus susidurtų trys priebalsiai (vendredi /vɑ̃dʁədi/, une petite table), o dvi iš eilės niekada neiškrinta. Greitai ir laisvai šnekant praleidžiama dar daugiau (/ʃɛ pa/ vietoj je sais pas, kur iškritęs ir ne). Šios pamokos transkripcijoje rodomi įprasti kasdienės kalbos iškritimai; raštu visos e lieka.",
+					"Žodžio kirčio tokia prasme kaip lietuvių kalboje prancūzų kalba neturi. Visi skiemenys maždaug vienodo ilgio ir stiprumo, tik paskutinis pilnas ritminės grupės, tai yra kelių kartu einančių žodžių, skiemuo yra kiek ilgesnis ir jame melodija kyla arba krinta: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Taigi žodžio kirtis juda kartu su grupe: žodyje petit ilgas antrasis skiemuo, o junginyje petit-déjeuner – nebe. Lietuvių kalboje kirtis laisvas ir skiria žodžius, todėl norisi vieną kurį nors žodžio skiemenį pabrėžti. Prancūziškai to nedarykite (ne SAmedi, ne CAfé) ir netrumpinkite kitų skiemenų: kiekvienam skirkite visą balsį, išlaikykite lygų ritmą, kaip rašomosios mašinėlės, ir pailginkite tik paskutinį."
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "Ji atvyksta rytoj.",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "Pasimatysime šeštadienį.",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "Nežinau.",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "Atvyksta draugė.",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "Ar turi laiko?",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "Mano butas mažas.",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "Aš tau tai sakau.",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "Tai problema.",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Intonation",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Intonacija: teiginiai, klausimai ir vardijimas",
+				"summary": "Melodija žymi žodžių grupes ir sakinio tipą. Teiginyje balsas kyla grupių gale ir krinta sakinio gale. Bendrasis klausimas gali turėti tuos pačius žodžius ir kylančią pabaigą: Tu viens ? Su klausiamuoju žodžiu pradžia aukšta, toliau balsas krinta. Vardijant balsas kyla iki paskutinio nario.",
+				"pattern": [
+					"teiginys: kiekvienos grupės gale kyla, sakinio gale krinta: Demain, je pars à Paris.",
+					"bendrasis klausimas: tie patys žodžiai, pabaiga kyla (Tu viens ?); kyla ir su est-ce que ar inversija",
+					"klausiamasis žodis: pradžia aukšta, toliau krinta (Où habites-tu ?); vardijimas: kyla, kyla, kyla, krinta"
+				],
+				"body": [
+					"Prancūzų kalboje melodija atlieka daug darbo: ji parodo, kur baigiasi žodžių grupė ir ar sakinys yra klausimas. Teiginys sudarytas iš ritminių grupių; kiekvienos grupės, išskyrus paskutinę, paskutiniame skiemenyje balsas šiek tiek pakyla – tai ženklas, kad bus tęsinys, – o paskutiniame sakinio skiemenyje nusileidžia: Demain soir, je vais au cinéma (kyla ties soir, krinta ties -ma). Kadangi ir melodija, ir ilgumas tenka grupės galui, prancūzų kalba grupės viduje skamba lygiai ir juda tik jos pakraščiuose.",
+					"Bendrąjį klausimą (į kurį atsakoma „taip“ arba „ne“) galima užduoti tais pačiais teiginio žodžiais, tik pakėlus balsą gale: Tu viens demain ?, plg. Tu viens demain. Šnekamojoje kalboje tai dažniausias klausimas, ir jį rodo vien balsas, kaip lietuvių klausime be „ar“: „Ateini rytoj?“ Žodžių tvarka nesikeičia. Tą patį klausimą galima pradėti ir est-ce que (Est-ce que tu viens ?) – šis posakis panašus į lietuvių „ar“, stilistiškai neutralus ir dažnas – arba sukeisti veiksmažodį su įvardžiu ir sujungti juos brūkšneliu (Viens-tu ?, Parlez-vous anglais ?); tai oficialiau ir dažniausiai vartojama raštu. Abiem atvejais pabaiga paprastai taip pat kyla. Pridėtinis klausimėlis non ? arba n'est-ce pas ? tariamas kylančia intonacija: Il fait beau, non ?",
+					"Klausimas su klausiamuoju žodžiu (où, quand, comment, pourquoi, qui) paprastai prasideda aukštai ties tuo žodžiu ir krinta iki galo: Où habites-tu ?, Quand est-ce que tu pars ? Šnekant klausiamasis žodis dažnai atsiduria gale (Tu habites où ?), ir tada jo tonas aukštas arba kylantis. Vardijant balsas kyla ties kiekvienu nariu ir krinta ties paskutiniu, o tai klausytojui rodo, kad vardijimas baigtas: du pain, du lait et des œufs. Saugokitės kelti balsą teiginio pabaigoje: prancūzui toks sakinys skamba kaip klausimas."
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Ar tu ateini rytoj?",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Tu ateini rytoj.",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "Ar tu alkanas?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "Ar kalbate angliškai?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "Kur tu gyveni?",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "Perku duonos, pieno ir kiaušinių.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "Gražus oras, ar ne?",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "Kada tu išvyksti?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

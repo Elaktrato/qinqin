@@ -1,0 +1,1308 @@
+{
+	"level": {
+		"id": "level-2"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "If: -(으)면",
+			"lesson": {
+				"id": "l2-myeon",
+				"level": "level-2",
+				"title": "Jei ir kai: -(으)면",
+				"summary": "Kamienas + -(으)면 reiškia „jei“ arba „kai, kaskart kai“: 비가 오면 집에 있어요 (Jei lyja, būnu namuose). Po balsio arba ㄹ rašoma -면, po kito priebalsio – -으면.",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + 면: 가면, 살면, 바쁘면",
+					"kamienas (priebalsis) + 으면: 먹으면, 있으면",
+					"daiktavardis (priebalsis) + 이면 / daiktavardis (balsis) + 면: 학생이면, 친구면"
+				],
+				"body": [
+					"-(으)면 nusako sąlygą: 시간이 있으면 같이 가요 (Jei turite laiko, eikime kartu), 이 버튼을 누르면 문이 열려요 (Jei paspausite šį mygtuką, durys atsidarys). Ta pati galūnė tinka ir įpročiams, kai lietuviškai sakome „kai“ arba „kaskart kai“: 피곤하면 커피를 마셔요 (Kai pavargstu, geriu kavą). Prie kamieno, kuris baigiasi ㄹ, tiesiog pridedama -면 (만들면, 알면).",
+					"Kai sąlyga įsivaizduojama arba praeities, pridedamas būtasis laikas (lietuviškai čia dažnai vartojama tariamoji nuosaka): 돈이 많았으면 좋겠어요 (Norėčiau turėti daug pinigų). Pasakymas -(으)면 좋겠어요 yra labai dažnas būdas išreikšti norą: 내일 날씨가 좋으면 좋겠어요 (Būtų gerai, jei rytoj oras būtų geras). Šnekamojoje kalboje sakinio pradžioje dažnai pridedama 만약 (jei, jeigu), kad sąlyga būtų aiškesnė: 만약 늦으면 전화하세요 (Jei vėluosite, paskambinkite)."
+				],
+				"examples": [
+					{
+						"id": "l2-myeon-1",
+						"text": "시간이 있으면 같이 가요.",
+						"reading": "시가니 이쓰면 가치 가요.",
+						"translation": "Jei turite laiko, eikime kartu.",
+						"focus": "있으면",
+						"distractors": [
+							"있면",
+							"있어서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-2",
+						"text": "비가 오면 집에 있어요.",
+						"reading": "비가 오면 지베 이써요.",
+						"translation": "Jei lyja, būnu namuose.",
+						"focus": "오면",
+						"distractors": [
+							"오으면",
+							"와면"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-3",
+						"text": "피곤하면 커피를 마셔요.",
+						"translation": "Kai pavargstu, geriu kavą.",
+						"focus": "피곤하면",
+						"distractors": [
+							"피곤해면",
+							"피곤하으면"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-4",
+						"text": "내일 날씨가 좋으면 좋겠어요.",
+						"reading": "내일 날씨가 조으면 조케써요.",
+						"translation": "Būtų gerai, jei rytoj oras būtų geras.",
+						"focus": "좋으면",
+						"distractors": [
+							"좋면",
+							"좋아서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-5",
+						"text": "이 문제를 알면 말해 주세요.",
+						"translation": "Jei žinote šio klausimo atsakymą, pasakykite man.",
+						"focus": "알면",
+						"distractors": [
+							"알으면",
+							"아면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으면"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Can: -(으)ㄹ 수 있다",
+			"lesson": {
+				"id": "l2-l-su-itda",
+				"level": "level-2",
+				"title": "Galėti ir negalėti: -(으)ㄹ 수 있어요/없어요",
+				"summary": "Kamienas + -(으)ㄹ 수 있어요 reiškia „galiu“, -(으)ㄹ 수 없어요 – „negaliu“: 한국어를 읽을 수 있어요 (Galiu skaityti korėjietiškai). Taip nusakomas ir gebėjimas, ir galimybė.",
+				"pattern": [
+					"kamienas (balsis) + ㄹ 수 있어요: 갈 수 있어요",
+					"kamienas (priebalsis) + 을 수 있어요: 먹을 수 있어요",
+					"kamienai su ㄹ: 만들다 → 만들 수 있어요"
+				],
+				"body": [
+					"수 reiškia „būdas, priemonė“, todėl -(으)ㄹ 수 있다 pažodžiui yra „yra būdas tai padaryti“: 저는 운전할 수 있어요 (Galiu vairuoti), 여기에서 사진을 찍을 수 있어요? (Ar čia galima fotografuoti?). Neigiama forma yra -(으)ㄹ 수 없다: 지금은 갈 수 없어요 (Dabar negaliu eiti). Kaitomas tik 있다/없다: 할 수 있었어요 (Galėjau tai padaryti).",
+					"Kasdienėje kalboje, kai tiesiog ko nors negalime, trumpasis 못 + veiksmažodis dažnai skamba natūraliau (못 가요), o -(으)ㄹ 수 없다 yra griežtesnis ir dažnai vartojamas kalbant apie taisykles ar aplinkybes. Apie išmoktą įgūdį sakoma ir -(으)ㄹ 줄 알다, panašiai kaip lietuvių „mokėti“: 수영할 줄 알아요 (Moku plaukti). Tariama įtemptai: 갈 수 (tariama 갈 쑤)."
+				],
+				"examples": [
+					{
+						"id": "l2-l-su-itda-1",
+						"text": "저는 한국어를 읽을 수 있어요.",
+						"reading": "저는 한구거를 일글 쑤 이써요.",
+						"translation": "Galiu skaityti korėjietiškai.",
+						"focus": "읽을",
+						"distractors": [
+							"읽ㄹ",
+							"읽는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-2",
+						"text": "지금은 갈 수 없어요.",
+						"reading": "지그믄 갈 쑤 업써요.",
+						"translation": "Dabar negaliu eiti.",
+						"focus": "없어요",
+						"distractors": [
+							"아니에요",
+							"못해요요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-3",
+						"text": "여기에서 사진을 찍을 수 있어요?",
+						"reading": "여기에서 사지늘 찌글 쑤 이써요?",
+						"translation": "Ar čia galima fotografuoti?",
+						"focus": "찍을",
+						"distractors": [
+							"찍는",
+							"찍ㄹ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-4",
+						"text": "저는 김치를 만들 수 있어요.",
+						"reading": "저는 김치를 만들 쑤 이써요.",
+						"translation": "Galiu pagaminti kimči.",
+						"focus": "만들",
+						"distractors": [
+							"만들을",
+							"만드는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-5",
+						"text": "저는 수영할 줄 알아요.",
+						"reading": "저는 수영할 쭐 아라요.",
+						"translation": "Moku plaukti.",
+						"focus": "줄",
+						"distractors": [
+							"수",
+							"것"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Must: -아야/어야 하다",
+			"lesson": {
+				"id": "l2-aya-hada",
+				"level": "level-2",
+				"title": "Privalėti, turėti ką nors daryti: -아야/-어야 해요",
+				"summary": "Kamienas + -아야/-어야 해요 (arba 돼요) reiškia „turiu, privalau, reikia“: 일찍 일어나야 해요 (Turiu anksti keltis). Ši forma sudaroma iš -아/-어 formos ir 야.",
+				"pattern": [
+					"kamienai su ㅏ/ㅗ + 아야 해요: 가야 해요, 봐야 해요",
+					"kiti kamienai + 어야 해요: 먹어야 해요; 하다 → 해야 해요",
+					"해요 arba 돼요: 가야 돼요 (šnekamoji kalba)"
+				],
+				"body": [
+					"Imama veiksmažodžio -아/-어 forma (가, 먹어, 해), pridedama 야, o tada 하다 arba 되다: 내일 시험이 있어서 공부해야 해요 (Rytoj egzaminas, todėl turiu mokytis), 약을 먹어야 돼요 (Turiu išgerti vaistus). 해요 ir 돼요 čia reiškia tą patį; 돼요 labai dažnas šnekamojoje kalboje. Būtasis laikas yra -아야/어야 했어요 (turėjau).",
+					"„Neprivalai, nereikia“ korėjietiškai sakoma „gerai, net jei nedarai“: -지 않아도 돼요 arba 안 -아도 돼요: 오늘은 안 와도 돼요 (Šiandien ateiti nereikia). Draudimui „negalima“ vartojama -(으)면 안 돼요: 여기에서 담배를 피우면 안 돼요 (Čia rūkyti negalima)."
+				],
+				"examples": [
+					{
+						"id": "l2-aya-hada-1",
+						"text": "내일 일찍 일어나야 해요.",
+						"reading": "내일 일찌기러나야 해요.",
+						"translation": "Rytoj turiu anksti keltis.",
+						"focus": "일어나야",
+						"distractors": [
+							"일어나아야",
+							"일어나서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-2",
+						"text": "약을 먹어야 돼요.",
+						"reading": "야글 머거야 돼요.",
+						"translation": "Turiu išgerti vaistus.",
+						"focus": "먹어야",
+						"distractors": [
+							"먹아야",
+							"먹으야"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-3",
+						"text": "시험이 있어서 공부해야 해요.",
+						"reading": "시허미 이써서 공부해야 해요.",
+						"translation": "Turiu egzaminą, todėl reikia mokytis.",
+						"focus": "공부해야",
+						"distractors": [
+							"공부하야",
+							"공부해서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-4",
+						"text": "오늘은 안 와도 돼요.",
+						"reading": "오느른 안 와도 돼요.",
+						"translation": "Šiandien ateiti nereikia.",
+						"focus": "와도",
+						"distractors": [
+							"와야",
+							"오면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-5",
+						"text": "여기에서 담배를 피우면 안 돼요.",
+						"translation": "Čia rūkyti negalima.",
+						"focus": "피우면",
+						"distractors": [
+							"피워야",
+							"피워도"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-어야"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Try: -아/어 보다",
+			"lesson": {
+				"id": "l2-a-boda",
+				"level": "level-2",
+				"title": "Ką nors pabandyti: -아/-어 보다",
+				"summary": "-아/-어 forma + 보다 reiškia „pabandyti ką nors daryti“, o būtuoju laiku – „yra tekę tai daryti“: 이거 먹어 보세요 (paragaukite šito), 한국에 가 봤어요 (man yra tekę būti Korėjoje).",
+				"pattern": [
+					"-아/어 보세요: pabandykite (mandagus siūlymas)",
+					"-아/어 봤어요: esu bandęs, yra tekę",
+					"-아/어 보고 싶어요: norėčiau pabandyti"
+				],
+				"body": [
+					"보다 (matyti, žiūrėti) po kito veiksmažodžio -아/-어 formos reiškia, kad ką nors darome norėdami pamatyti, kaip tai yra: 이 옷을 입어 보세요 (Pasimatuokite šiuos drabužius), 한번 해 볼게요 (Pabandysiu). -아/어 보세요 yra įprasta draugiška rekomendacija parduotuvėse ir kalbant su visais, į kuriuos kreipiamės mandagiai.",
+					"Būtuoju laiku kalbama apie patirtį: 김치를 먹어 봤어요? (Ar jums yra tekę ragauti kimči?) – 네, 먹어 봤어요 (Taip, yra tekę). Su 가다 ir 오다 formos yra 가 보다 ir 와 보다: 제주도에 가 봤어요 (Man yra tekę būti Čedžu saloje). Norint pasakyti „niekada neteko“, vartojama 안 -아/어 봤어요 arba -아/어 본 적이 없어요 (apie tai vėlesnėje pamokoje)."
+				],
+				"examples": [
+					{
+						"id": "l2-a-boda-1",
+						"text": "이 옷을 입어 보세요.",
+						"reading": "이 오슬 이버 보세요.",
+						"translation": "Pasimatuokite šiuos drabužius.",
+						"focus": "입어",
+						"distractors": [
+							"입고",
+							"입은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-2",
+						"text": "김치를 먹어 봤어요?",
+						"reading": "김치를 머거 봐써요?",
+						"translation": "Ar jums yra tekę ragauti kimči?",
+						"focus": "봤어요",
+						"distractors": [
+							"봐요었",
+							"보았다요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-3",
+						"text": "제주도에 가 봤어요.",
+						"reading": "제주도에 가 봐써요.",
+						"translation": "Man yra tekę būti Čedžu saloje.",
+						"focus": "가",
+						"distractors": [
+							"가아",
+							"가고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-4",
+						"text": "한번 해 볼게요.",
+						"reading": "한번 해 볼께요.",
+						"translation": "Pabandysiu.",
+						"focus": "해",
+						"distractors": [
+							"하",
+							"하고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-5",
+						"text": "한복을 입어 보고 싶어요.",
+						"reading": "한보글 이버 보고 시퍼요.",
+						"translation": "Norėčiau pasimatuoti hanboką.",
+						"focus": "보고",
+						"distractors": [
+							"봐",
+							"보는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Progressive: -고 있다",
+			"lesson": {
+				"id": "l2-go-itda",
+				"level": "level-2",
+				"title": "Veiksmas vyksta dabar: -고 있어요",
+				"summary": "Kamienas + -고 있어요 rodo, kad veiksmas tebevyksta: 지금 밥을 먹고 있어요 (Dabar valgau). Taip pat nusakoma ilgiau trunkanti veikla, pavyzdžiui, darbas ar mokslai.",
+				"pattern": [
+					"kamienas + 고 있어요: 자고 있어요, 비가 오고 있어요",
+					"būtasis laikas: 공부하고 있었어요 (tuo metu mokiausi)",
+					"pagarbos forma: 하고 계세요"
+				],
+				"body": [
+					"Paprastas esamasis laikas 먹어요 jau gali reikšti „dabar valgau“, bet -고 있다 pabrėžia, kad veiksmas kaip tik vyksta: 동생은 지금 자고 있어요 (Jaunesnysis brolis dabar miega), 무엇을 하고 있어요? (Ką dabar veikiate?). Lietuvių kalboje tam paprastai pakanka esamojo laiko, kartais su žodžiais „dabar“ arba „kaip tik“, todėl šią formą lengva pamiršti. Ji tinka ir ilgiau trunkančiai padėčiai: 요즘 한국어를 배우고 있어요 (Pastaruoju metu mokausi korėjiečių kalbos).",
+					"Būtuoju laiku ji sukuria foną kitam įvykiui: 전화가 왔을 때 샤워하고 있었어요 (Kai suskambo telefonas, prausiausi duše). Apie vyresnį žmogų sakoma 계시다: 할머니는 주무시고 계세요 (Močiutė miega). Su dėvėjimo veiksmažodžiais -고 있다 nusako, ką žmogus vilki, avi ar yra užsidėjęs: 안경을 쓰고 있어요 (Ji su akiniais)."
+				],
+				"examples": [
+					{
+						"id": "l2-go-itda-1",
+						"text": "지금 밥을 먹고 있어요.",
+						"reading": "지금 바블 먹꼬 이써요.",
+						"translation": "Aš dabar valgau.",
+						"focus": "먹고",
+						"distractors": [
+							"먹어",
+							"먹는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-2",
+						"text": "동생은 자고 있어요.",
+						"reading": "동생은 자고 이써요.",
+						"translation": "Jaunesnysis brolis miega (kaip tik dabar).",
+						"focus": "있어요",
+						"distractors": [
+							"이에요",
+							"해요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-3",
+						"text": "요즘 한국어를 배우고 있어요.",
+						"reading": "요즘 한구거를 배우고 이써요.",
+						"translation": "Pastaruoju metu mokausi korėjiečių kalbos.",
+						"focus": "배우고",
+						"distractors": [
+							"배워",
+							"배운"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-4",
+						"text": "전화가 왔을 때 샤워하고 있었어요.",
+						"reading": "전화가 와쓸 때 샤워하고 이써써요.",
+						"translation": "Kai suskambo telefonas, prausiausi duše.",
+						"focus": "있었어요",
+						"distractors": [
+							"있어요었",
+							"이었어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-5",
+						"text": "할머니는 주무시고 계세요.",
+						"translation": "Močiutė miega (kaip tik dabar; pagarbiai).",
+						"focus": "계세요",
+						"distractors": [
+							"있어요세",
+							"있으세요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Honorific -(으)시-",
+			"lesson": {
+				"id": "l2-honorific-si",
+				"level": "level-2",
+				"title": "Pagarbos raiška: pagarbos priesaga -(으)시-",
+				"summary": "-(으)시- po kamieno rodo pagarbą veiksmo atlikėjui, pavyzdžiui, mokytojui, vienam iš tėvų ar klientui: 선생님이 오세요 (mokytojas ateina). Po balsio rašoma -시-, po priebalsio – -으시-.",
+				"pattern": [
+					"esamasis laikas: 가세요, 읽으세요 (-(으)시 + 어요)",
+					"būtasis laikas: 가셨어요, 읽으셨어요",
+					"oficialioji forma: 가십니다, 계십니다"
+				],
+				"body": [
+					"Korėjiečių kalboje pagarba veiksniui išreiškiama pačiame veiksmažodyje. Prie kamieno, kuris baigiasi balsiu, pridedama -시-, prie kamieno su priebalsiu – -으시-: 아버지가 신문을 읽으세요 (Tėvas skaito laikraštį), 사장님이 어제 오셨어요 (Vadovas atvyko vakar). Kasdieniame mandagiame 해요 stiliuje -시 + 어요 susitraukia į -세요, būtasis laikas yra -셨어요, o oficialioji forma – -십니다. Apie save šios priesagos niekada nevartokite.",
+					"Pagarbos forma priklauso nuo žmogaus, apie kurį kalbama, o ne nuo klausytojo: apie savo mokytoją ją vartojate ir kalbėdami su draugu. Lietuviškai apie trečiąjį asmenį veiksmažodžio forma paprastai lieka tokia pati, todėl čia reikia ypač atidžiai žiūrėti, kas yra veiksnys. Kamienai su ㄹ šį priebalsį praranda: 사시다 (gyventi, pagarbiai), 아세요 (jūs žinote). Ta pati forma vartojama ir mandagiai klausiant apie patį klausytoją: 어디 사세요? (Kur gyvenate?), 뭐 하세요? (Ką veikiate?). Kai kurie veiksmažodžiai vietoj jos turi atskirus pagarbos žodžius (kita pamoka)."
+				],
+				"examples": [
+					{
+						"id": "l2-honorific-si-1",
+						"text": "아버지가 신문을 읽으세요.",
+						"reading": "아버지가 신무늘 일그세요.",
+						"translation": "Tėvas skaito laikraštį (pagarbiai).",
+						"focus": "읽으세요",
+						"distractors": [
+							"읽세요",
+							"읽어요세"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-2",
+						"text": "사장님이 어제 오셨어요.",
+						"reading": "사장니미 어제 오셔써요.",
+						"translation": "Vadovas atvyko vakar (pagarbiai).",
+						"focus": "오셨어요",
+						"distractors": [
+							"오시었어요요",
+							"왔으셨어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-3",
+						"text": "어디 사세요?",
+						"translation": "Kur gyvenate?",
+						"focus": "사세요",
+						"distractors": [
+							"살으세요",
+							"살세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-4",
+						"text": "선생님은 지금 수업 중이십니다.",
+						"reading": "선생니믄 지금 수업 쭝이심니다.",
+						"translation": "Mokytojas dabar veda pamoką (pagarbiai, oficialiai).",
+						"focus": "중이십니다",
+						"distractors": [
+							"중입니다시",
+							"중이세요습"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-5",
+						"text": "저는 학생이에요.",
+						"reading": "저는 학쌩이에요.",
+						"translation": "Aš esu studentas.",
+						"focus": "학생이에요",
+						"distractors": [
+							"학생이세요",
+							"학생이십니다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Honorific words",
+			"lesson": {
+				"id": "l2-honorific-words",
+				"level": "level-2",
+				"title": "Ypatingi pagarbos žodžiai: 께서, 드시다, 계시다, 주무시다",
+				"summary": "Kai kurie veiksmažodžiai, daiktavardžiai ir dalelytės turi atskiras pagarbos formas: 먹다 → 드시다, 있다 → 계시다, 자다 → 주무시다, 이/가 → 께서, 집 → 댁, 나이 → 연세, 이름 → 성함.",
+				"pattern": [
+					"veiksmažodžiai: 드시다 (valgyti), 계시다 (būti, pasilikti), 주무시다 (miegoti), 말씀하시다 (kalbėti)",
+					"dalelytės: 께서 (veiksnys), 께 (kam)",
+					"daiktavardžiai: 댁 (namai), 연세 (amžius), 성함 (vardas), 생신 (gimtadienis), 분 (asmuo)"
+				],
+				"body": [
+					"Keliems dažniems žodžiams vien -(으)시- nepakanka. Vartokite atskirą pagarbos žodį: 할머니께서 진지를 드세요 (Močiutė valgo), 아버지는 집에 계세요 (Tėvas yra namuose), 안녕히 주무세요 (Labos nakties, sakoma vyresniam žmogui). 께서 pakeičia 이/가, kai veiksnys yra gerbiamas asmuo, 께 pakeičia 에게. Atkreipkite dėmesį, kad 있다 turi dvi pagarbos formas: 계시다, kai žmogus kur nors yra, ir 있으시다, kai žmogus ką nors turi: 시간 있으세요? (Ar turite laiko?).",
+					"Nuolankieji žodžiai, priešingai, pažemina patį kalbėtoją: 저 (aš), 드리다 (duoti aukštesnės padėties žmogui, vietoj 주다), 여쭙다 (klausti), 뵙다 (susitikti su aukštesnės padėties žmogumi). Mandagiuose klausimuose dažnai vartojami pagarbos daiktavardžiai: 성함이 어떻게 되세요? (Koks jūsų vardas?), 연세가 어떻게 되세요? (Kiek jums metų?, klausiant vyresnio žmogaus)."
+				],
+				"examples": [
+					{
+						"id": "l2-honorific-words-1",
+						"text": "할머니께서 진지를 드세요.",
+						"translation": "Močiutė valgo (pagarbiai).",
+						"focus": "할머니께서",
+						"distractors": [
+							"할머니가께서",
+							"할머니께가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-2",
+						"text": "아버지는 지금 집에 계세요.",
+						"reading": "아버지는 지금 지베 게세요.",
+						"translation": "Tėvas dabar yra namuose (pagarbiai).",
+						"focus": "계세요",
+						"distractors": [
+							"있으세요",
+							"있어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-3",
+						"text": "안녕히 주무세요.",
+						"translation": "Labos nakties (vyresniam žmogui).",
+						"focus": "주무세요",
+						"distractors": [
+							"자세요",
+							"잘 자요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-4",
+						"text": "성함이 어떻게 되세요?",
+						"reading": "성하미 어떠케 되세요?",
+						"translation": "Atsiprašau, koks jūsų vardas? (labai mandagiai)",
+						"focus": "성함이",
+						"distractors": [
+							"이름이세요",
+							"성함을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-5",
+						"text": "선생님께 선물을 드렸어요.",
+						"reading": "선생님께 선무를 드려써요.",
+						"translation": "Įteikiau mokytojui dovaną (nuolankiai, reiškiant pagarbą mokytojui).",
+						"focus": "드렸어요",
+						"distractors": [
+							"줬어요",
+							"주셨어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-6",
+						"text": "시간 있으세요?",
+						"reading": "시간 이쓰세요?",
+						"translation": "Ar turite laiko? (pagarbiai)",
+						"focus": "있으세요",
+						"distractors": [
+							"계세요",
+							"있어요세"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"께서",
+					"주무시다"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "In order to: -(으)려고",
+			"lesson": {
+				"id": "l2-ryeogo",
+				"level": "level-2",
+				"title": "Tikslas ir ketinimas: -(으)려고 (하다)",
+				"summary": "-(으)려고 nurodo tikslą: 한국어를 배우려고 학원에 다녀요 (Lankau kalbų kursus, kad išmokčiau korėjiečių kalbą). Su 하다 reiškia „ketinti, planuoti“: 내일 떠나려고 해요 (Rytoj ketinu išvykti).",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + 려고: 보려고, 만들려고",
+					"kamienas (priebalsis) + 으려고: 먹으려고, 읽으려고",
+					"-(으)려고 해요: ketinu; 했어요: ketinau"
+				],
+				"body": [
+					"-(으)려고 prijungia prie veiksmo jo tikslą: 살을 빼려고 매일 운동해요 (Kasdien sportuoju, kad numesčiau svorio), 친구에게 주려고 케이크를 샀어요 (Nupirkau tortą, kad padovanočiau draugui). Abiejų sakinio dalių veiksnys yra tas pats, o lietuvių „kad“ gali jungti ir skirtingus veiksnius (perku, kad tu valgytum). Po balsio arba ㄹ vartojama -려고, po priebalsio – -으려고. Dažna klaida yra nereikalingas ㄹ: rašykite 가려고, ne 갈려고.",
+					"-(으)려고 해요 išreiškia ketinimą: 이번 여름에 한국에 가려고 해요 (Šią vasarą ketinu vykti į Korėją). Būtuoju laiku tai dažnai reiškia, kad ketinote, bet nepadarėte: 전화하려고 했어요 (Ketinau jums paskambinti). Ši forma nevartojama prieš liepimą ar siūlymą; pasakymui „eiti ką nors daryti“ vartokite -(으)러 su 가다/오다 (kita pamoka)."
+				],
+				"examples": [
+					{
+						"id": "l2-ryeogo-1",
+						"text": "한국어를 배우려고 학원에 다녀요.",
+						"reading": "한구거를 배우려고 하궈네 다녀요.",
+						"translation": "Lankau kalbų kursus, kad išmokčiau korėjiečių kalbą.",
+						"focus": "배우려고",
+						"distractors": [
+							"배워려고",
+							"배우으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-2",
+						"text": "살을 빼려고 매일 운동해요.",
+						"reading": "사를 빼려고 매일 운동해요.",
+						"translation": "Kasdien sportuoju, kad numesčiau svorio.",
+						"focus": "빼려고",
+						"distractors": [
+							"빼으려고",
+							"빼러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-3",
+						"text": "친구에게 주려고 케이크를 샀어요.",
+						"reading": "친구에게 주려고 케이크를 사써요.",
+						"translation": "Nupirkau tortą, kad padovanočiau draugui.",
+						"focus": "주려고",
+						"distractors": [
+							"줘려고",
+							"주으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-4",
+						"text": "이번 여름에 한국에 가려고 해요.",
+						"reading": "이번 여르메 한구게 가려고 해요.",
+						"translation": "Šią vasarą ketinu vykti į Korėją.",
+						"focus": "가려고",
+						"distractors": [
+							"가러",
+							"가으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-5",
+						"text": "점심을 먹으려고 했어요.",
+						"reading": "점시믈 머그려고 해써요.",
+						"translation": "Ketinau papietauti.",
+						"focus": "먹으려고",
+						"distractors": [
+							"먹려고",
+							"먹으러"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으려고"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Go to do: -(으)러 가다",
+			"lesson": {
+				"id": "l2-reo",
+				"level": "level-2",
+				"title": "Eiti kur nors ko nors daryti: -(으)러 가다/오다",
+				"summary": "Kamienas + -(으)러 + 가다/오다/다니다 nurodo, ko einate ar ateinate: 밥 먹으러 가요 (Einu valgyti). Ši forma vartojama tik su judėjimo veiksmažodžiais.",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + 러: 보러, 놀러",
+					"kamienas (priebalsis) + 으러: 먹으러, 찾으러",
+					"+ 가다, 오다, 다니다, 나가다, 들어오다"
+				],
+				"body": [
+					"-(으)러 nurodo judėjimo tikslą, kaip lietuvių bendratis po „eiti“ ar „ateiti“: 영화 보러 가요 (Einu žiūrėti filmo), 친구가 놀러 왔어요 (Draugas atėjo į svečius), 책을 빌리러 도서관에 가요 (Einu į biblioteką pasiskolinti knygų). Po balsio arba ㄹ pridedama -러 (놀다 → 놀러), po priebalsio – -으러.",
+					"Kitaip nei -(으)려고, ši forma gali eiti prieš siūlymą ar liepimą: 같이 점심 먹으러 가요! (Eikime kartu pietauti!). Po jos būtinai turi eiti judėjimo veiksmažodis; su kitais veiksmažodžiais vartokite -(으)려고: 한국어를 배우려고 책을 샀어요 (Nusipirkau knygą, kad mokyčiausi korėjiečių kalbos), ne 배우러 샀어요."
+				],
+				"examples": [
+					{
+						"id": "l2-reo-1",
+						"text": "영화 보러 가요.",
+						"translation": "Einu žiūrėti filmo.",
+						"focus": "보러",
+						"distractors": [
+							"보으러",
+							"봐러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-2",
+						"text": "친구가 놀러 왔어요.",
+						"reading": "친구가 놀러 와써요.",
+						"translation": "Draugas atėjo į svečius.",
+						"focus": "놀러",
+						"distractors": [
+							"놀으러",
+							"노러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-3",
+						"text": "책을 빌리러 도서관에 가요.",
+						"reading": "채글 빌리러 도서과네 가요.",
+						"translation": "Einu į biblioteką pasiskolinti knygų.",
+						"focus": "빌리러",
+						"distractors": [
+							"빌려러",
+							"빌리으러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-4",
+						"text": "같이 점심 먹으러 가요!",
+						"reading": "가치 점심 머그러 가요!",
+						"translation": "Eikime kartu pietauti!",
+						"focus": "먹으러",
+						"distractors": [
+							"먹러",
+							"먹으려고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-5",
+						"text": "한국어를 배우려고 책을 샀어요.",
+						"reading": "한구거를 배우려고 채글 사써요.",
+						"translation": "Nusipirkau knygą, kad mokyčiausi korėjiečių kalbos.",
+						"focus": "배우려고",
+						"distractors": [
+							"배우러",
+							"배워러"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으러"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Shall we?: -(으)ㄹ까요?",
+			"lesson": {
+				"id": "l2-lkkayo",
+				"level": "level-2",
+				"title": "Gal darykime? Įdomu, ar? -(으)ㄹ까요?",
+				"summary": "-(으)ㄹ까요? siūlo ką nors daryti kartu (같이 갈까요? Gal eikime kartu?), siūlo pagalbą (제가 도와드릴까요? Gal jums padėti?) arba reiškia svarstymą (내일 비가 올까요? Įdomu, ar rytoj lis?).",
+				"pattern": [
+					"kamienas (balsis) + ㄹ까요: 갈까요, 마실까요",
+					"kamienas (priebalsis) + 을까요: 먹을까요, 앉을까요",
+					"kamienai su ㄹ: 만들까요"
+				],
+				"body": [
+					"Kai veiksnys yra „mes“ arba jo nėra, -(으)ㄹ까요? yra švelnus siūlymas arba klausimas, ką mano klausytojas: 뭐 먹을까요? (Ką valgysime?), 커피 한잔할까요? (Gal išgerkime kavos?). Kai veiksnys yra „aš“, siūloma pagalba: 창문을 열까요? (Gal atidaryti langą?). Paprastai atsakoma -아요/어요 forma (네, 그래요) arba -(으)ㅂ시다.",
+					"Kai kalbama apie trečiąjį asmenį ar aplinkybes, forma reiškia „įdomu, ar“ ir prašo klausytojo spėti: 그 사람이 올까요? (Kaip manote, ar jis ateis?), 이게 맞을까요? (Ar tai gali būti teisinga?). Neformali forma yra -(으)ㄹ까?."
+				],
+				"examples": [
+					{
+						"id": "l2-lkkayo-1",
+						"text": "같이 영화 볼까요?",
+						"reading": "가치 영화 볼까요?",
+						"translation": "Gal kartu pažiūrėkime filmą?",
+						"focus": "볼까요",
+						"distractors": [
+							"봐까요",
+							"보을까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-2",
+						"text": "뭐 먹을까요?",
+						"reading": "뭐 머글까요?",
+						"translation": "Ką valgysime?",
+						"focus": "먹을까요",
+						"distractors": [
+							"먹ㄹ까요",
+							"먹어까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-3",
+						"text": "제가 도와드릴까요?",
+						"translation": "Gal jums padėti?",
+						"focus": "도와드릴까요",
+						"distractors": [
+							"도와드리을까요",
+							"도와드려까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-4",
+						"text": "내일 비가 올까요?",
+						"translation": "Kaip manote, ar rytoj lis?",
+						"focus": "올까요",
+						"distractors": [
+							"오을까요",
+							"와까요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-5",
+						"text": "네, 같이 가요.",
+						"reading": "네, 가치 가요.",
+						"translation": "Taip, eikime kartu.",
+						"focus": "가요",
+						"distractors": [
+							"갈까요",
+							"가읍시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-을까"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Let's: -(으)ㅂ시다",
+			"lesson": {
+				"id": "l2-eupsida",
+				"level": "level-2",
+				"title": "Siūlymas veikti kartu: -(으)ㅂ시다 ir -아요/어요",
+				"summary": "-(으)ㅂ시다 oficialiuoju stiliumi reiškia „darykime“: 갑시다 (eikime), 먹읍시다 (valgykime). Kasdienėje mandagioje kalboje tą patį atlieka 해요 forma: 같이 가요! (Eikime kartu!)",
+				"pattern": [
+					"kamienas (balsis/ㄹ) + ㅂ시다: 갑시다, 만듭시다",
+					"kamienas (priebalsis) + 읍시다: 먹읍시다, 앉읍시다",
+					"kasdienė mandagi forma: 가요! 먹어요!; neigiama: -지 맙시다"
+				],
+				"body": [
+					"-(으)ㅂ시다 siūlo veiksmą, kuriame dalyvauja ir kalbėtojas, kaip lietuvių liepiamosios nuosakos forma su -kime: 자, 시작합시다 (Na, pradėkime), 여기에서 잠깐 쉽시다 (Trumpam čia pailsėkime). Taip kalba tarsi grupės vadovas, todėl nemandagu taip kreiptis į aiškiai vyresnį ar aukštesnės padėties žmogų; jam sakykite -(으)시지요 arba klauskite su -(으)ㄹ까요?.",
+					"Tarp draugų ir kasdienėje mandagioje kalboje įprastas „darykime“ yra 해요 forma, tariama krintančia, kviečiančia intonacija: 우리 같이 가요! (Eikime kartu!). Kamienai su ㄹ šį priebalsį praranda (만들다 → 만듭시다). „Nedarykime“ yra -지 맙시다: 늦지 맙시다 (Nevėluokime). Neformali forma yra -자 (vėlesnė pamoka)."
+				],
+				"examples": [
+					{
+						"id": "l2-eupsida-1",
+						"text": "자, 시작합시다.",
+						"reading": "자, 시자캅씨다.",
+						"translation": "Na, pradėkime.",
+						"focus": "시작합시다",
+						"distractors": [
+							"시작하읍시다",
+							"시작해습시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-2",
+						"text": "여기에서 잠깐 쉽시다.",
+						"reading": "여기에서 잠깐 쉽씨다.",
+						"translation": "Trumpam čia pailsėkime.",
+						"focus": "쉽시다",
+						"distractors": [
+							"쉬읍시다",
+							"쉬어습시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-3",
+						"text": "점심을 먹읍시다.",
+						"reading": "점시믈 머급씨다.",
+						"translation": "Papietaukime.",
+						"focus": "먹읍시다",
+						"distractors": [
+							"먹ㅂ시다",
+							"먹어읍시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-4",
+						"text": "우리 같이 가요!",
+						"reading": "우리 가치 가요!",
+						"translation": "Eikime kartu!",
+						"focus": "가요",
+						"distractors": [
+							"갑시다요",
+							"가읍시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-5",
+						"text": "내일은 늦지 맙시다.",
+						"reading": "내이른 늗찌 맙씨다.",
+						"translation": "Rytoj nevėluokime.",
+						"focus": "맙시다",
+						"distractors": [
+							"않읍시다",
+							"못합시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-읍시다"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Before and after: -기 전에, -(으)ㄴ 후에",
+			"lesson": {
+				"id": "l2-before-after",
+				"level": "level-2",
+				"title": "Prieš ir po: -기 전에, -(으)ㄴ 후에",
+				"summary": "Kamienas + -기 전에 reiškia „prieš ką nors darant“: 자기 전에 (prieš einant miegoti). Kamienas + -(으)ㄴ 후에 (arba 다음에) reiškia „ką nors padarius“: 먹은 후에 (pavalgius). Su daiktavardžiais: 수업 전에 (prieš pamoką), 식사 후에 (po valgio).",
+				"pattern": [
+					"kamienas + 기 전에: 가기 전에, 먹기 전에",
+					"kamienas (balsis/ㄹ) + ㄴ 후에, (priebalsis) + 은 후에: 끝난 후에, 먹은 후에",
+					"daiktavardis + 전에 / 후에: 회의 전에, 일주일 후에"
+				],
+				"body": [
+					"-기 전에 jungiama prie bet kurio veiksmažodžio kamieno: 자기 전에 이를 닦아요 (Prieš eidamas miegoti valausi dantis), 한국에 오기 전에 한국어를 공부했어요 (Prieš atvykdamas į Korėją mokiausi korėjiečių kalbos). Veiksmažodis prieš 전에 niekada neturi būtojo laiko formos; laiką rodo pagrindinis veiksmažodis.",
+					"-(으)ㄴ 후에 sudaroma su būtojo laiko pažymimąja forma: po balsio arba ㄹ vartojama -ㄴ, o pats ㄹ iškrinta (본 후에, 만든 후에), po priebalsio – -은 (먹은 후에). 다음에 ir 뒤에 reiškia tą patį: 수업이 끝난 다음에 만나요 (Susitikime pasibaigus pamokai). Prie daiktavardžio tiesiog pridedama 전에 arba 후에: 식사 후에 (po valgio), 3년 전에 (prieš trejus metus). Lietuvių prielinksniai „prieš“ ir „po“ eina prieš daiktavardį, o korėjiečių 전에 ir 후에 – po jo."
+				],
+				"examples": [
+					{
+						"id": "l2-before-after-1",
+						"text": "자기 전에 이를 닦아요.",
+						"reading": "자기 저네 이를 다까요.",
+						"translation": "Prieš eidamas miegoti valausi dantis.",
+						"focus": "자기",
+						"distractors": [
+							"잤기",
+							"자는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-2",
+						"text": "한국에 오기 전에 한국어를 공부했어요.",
+						"reading": "한구게 오기 저네 한구거를 공부해써요.",
+						"translation": "Prieš atvykdamas į Korėją mokiausi korėjiečių kalbos.",
+						"focus": "오기",
+						"distractors": [
+							"왔기",
+							"온"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-3",
+						"text": "밥을 먹은 후에 산책해요.",
+						"reading": "바블 머근 후에 산채캐요.",
+						"translation": "Pavalgęs einu pasivaikščioti.",
+						"focus": "먹은",
+						"distractors": [
+							"먹는",
+							"먹기"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-4",
+						"text": "수업이 끝난 다음에 만나요.",
+						"reading": "수어비 끈난 다으메 만나요.",
+						"translation": "Susitikime pasibaigus pamokai.",
+						"focus": "끝난",
+						"distractors": [
+							"끝나는",
+							"끝날"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-5",
+						"text": "3년 전에 서울에 왔어요.",
+						"reading": "삼년 저네 서우레 와써요.",
+						"translation": "Į Seulą atvykau prieš trejus metus.",
+						"focus": "전에",
+						"distractors": [
+							"후에",
+							"동안"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
