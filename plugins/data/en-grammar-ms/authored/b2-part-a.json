@@ -1,0 +1,1392 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Mixed conditionals",
+			"lesson": {
+				"id": "b2-mixed-conditionals",
+				"level": "b2",
+				"title": "Ayat syarat campuran: If I had studied, I would be...",
+				"summary": "Dalam ayat syarat campuran, kedua-dua bahagian ayat merujuk masa yang berlainan: syarat pada masa lampau dengan akibat pada masa kini, atau syarat pada masa kini dengan akibat pada masa lampau. Masa setiap klausa menentukan bentuknya.",
+				"pattern": [
+					"If + past perfect, would + bentuk dasar: If I had taken the job, I would live in London now.",
+					"If + past simple, would have + past participle: If I spoke French, I would have applied.",
+					"Formal: If you were to / If you should + bentuk dasar: If you should need help, call me."
+				],
+				"body": [
+					"Anda sudah mengenal dua jenis ayat syarat tidak nyata (conditionals): If I had more money, I would buy a car (kalau saya ada lebih banyak wang, saya akan membeli kereta) merujuk masa kini, manakala If I had left earlier, I would have caught the train (kalau saya bertolak lebih awal tadi, tentu saya sempat menaiki kereta api itu) merujuk masa lampau. Namun, dalam kehidupan sebenar, syarat dan akibat sering berlaku pada masa yang berlainan. Dalam hal ini, anda mencampurkan kedua-dua pola itu, dan setiap klausa mendapat bentuk yang sesuai dengan masanya sendiri. Ayat seperti ini disebut mixed conditionals (ayat syarat campuran).",
+					"Yang paling kerap ditemui ialah syarat pada masa lampau dengan akibat yang masih berlaku hingga kini: If I had studied medicine, I would be a doctor now (kalau dahulu saya belajar perubatan, sekarang saya seorang doktor). Klausa if menggunakan past perfect (had + past participle, bentuk untuk masa yang lebih awal pada masa lampau) kerana pengajian itu terletak pada masa lampau; klausa utama menggunakan would + bentuk dasar kerana yang dibincangkan ialah keadaan sekarang. Kata seperti now (sekarang) atau today (hari ini) sering menunjukkan bahawa klausa utama merujuk masa kini. Kes yang sebaliknya ialah syarat yang benar secara umum (dahulu dan sekarang) dengan akibat pada masa lampau: If I spoke French, I would have applied for the job (kalau saya boleh berbahasa Perancis, tentu saya sudah memohon jawatan itu dahulu). Saya tidak boleh berbahasa Perancis, baik dahulu mahupun sekarang, maka klausa if menggunakan past simple (kala lampau mudah) dan klausa utama menggunakan would have + past participle.",
+					"Dalam bahasa Melayu, kata kerja selepas kalau atau jika tidak berubah bentuk; masa difahami daripada kata seperti dahulu, tadi dan sekarang. Dalam bahasa Inggeris, masa itu mesti kelihatan pada kata kerja, jadi tanya diri anda bagi setiap klausa: dahulu atau sekarang? Berhati-hati dengan dua kesilapan biasa. Pertama, klausa if tidak menggunakan would untuk menyatakan syarat: bukan If I would have known, tetapi If I had known (kalau saya tahu ketika itu). Would selepas if hanya digunakan dalam kes khas, misalnya dalam permintaan yang sopan seperti If you would follow me (sila ikut saya) atau untuk akibat seperti If it would help, I can stay longer (kalau itu dapat membantu, saya boleh tinggal lebih lama). Kedua, would have + past participle tidak sesuai dengan now: If I had saved money, I would be rich now (kalau dahulu saya menyimpan wang, sekarang saya sudah kaya), bukan I would have been rich now.",
+					"Dalam bahasa Inggeris formal, anda juga akan menemui were to dan should dalam klausa if. If you were to lose your passport, what would you do? (seandainya pasport awak hilang, apakah yang akan awak lakukan?) sengaja menampilkan sesuatu kemungkinan sebagai andaian semata-mata. If you should have any questions (sekiranya tuan atau puan mempunyai sebarang pertanyaan) menjadikan syarat lebih berhati-hati dan lebih sopan, seperti kata sekiranya dalam surat rasmi; selepasnya sering ada permintaan atau ayat perintah. Yang penting, anda dapat mengenali bentuk-bentuk ini, misalnya dalam surat dan teks rasmi."
+				],
+				"examples": [
+					{
+						"id": "b2-mixed-conditionals-1",
+						"text": "If I had studied medicine, I would be a doctor now.",
+						"translation": "Kalau dahulu saya belajar perubatan, sekarang saya seorang doktor.",
+						"focus": "would be",
+						"distractors": [
+							"will be",
+							"had been",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-2",
+						"text": "If she weren't so shy, she would have spoken to him at the party last night.",
+						"translation": "Kalau dia (perempuan) bukan seorang yang pemalu, tentu dia sudah bercakap dengan lelaki itu di majlis malam tadi.",
+						"focus": "would have spoken",
+						"distractors": [
+							"would speak",
+							"will have spoken",
+							"had spoken"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-3",
+						"text": "If I spoke French, I would have applied for the job in Paris.",
+						"translation": "Kalau saya boleh berbahasa Perancis, tentu saya sudah memohon jawatan di Paris itu dahulu. (sebenarnya saya tidak boleh, dahulu dan sekarang)",
+						"focus": "spoke",
+						"distractors": [
+							"speak",
+							"would speak",
+							"will speak"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-4",
+						"text": "If we had left earlier this morning, we wouldn't be stuck in this traffic now.",
+						"translation": "Kalau kami bertolak lebih awal pagi tadi, tentu kami tidak tersangkut dalam kesesakan lalu lintas ini sekarang.",
+						"focus": "had left",
+						"distractors": [
+							"left",
+							"would have left",
+							"have left"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-5",
+						"text": "If I had won the lottery last year, I wouldn't be working here now.",
+						"translation": "Kalau saya memenangi loteri tahun lepas, tentu saya tidak bekerja di sini sekarang.",
+						"focus": "wouldn't be working",
+						"distractors": [
+							"won't be working",
+							"wouldn't have worked",
+							"am not working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-6",
+						"text": "If you were to lose your passport, what would you do?",
+						"translation": "Seandainya pasport awak hilang, apakah yang akan awak lakukan?",
+						"focus": "were to",
+						"distractors": [
+							"would",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-mixed-conditionals-7",
+						"text": "If you should have any questions, please contact our office.",
+						"translation": "Sekiranya tuan atau puan mempunyai sebarang pertanyaan, sila hubungi pejabat kami.",
+						"focus": "should",
+						"distractors": [
+							"would",
+							"shall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"should",
+					"study",
+					"apply"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Never have I seen...: inversion",
+			"lesson": {
+				"id": "b2-inversion",
+				"level": "b2",
+				"title": "Songsangan untuk penegasan: Never have I seen...",
+				"summary": "Apabila adverba nafi atau adverba pembatas seperti never, rarely atau not only berada di awal ayat, susunan kata menjadi seperti ayat tanya: kata kerja bantu sebelum subjek. Kesannya tegas dan formal. Syarat tanpa if juga memakai songsangan ini: Had I known...",
+				"pattern": [
+					"Never / Rarely / Seldom + kata kerja bantu + subjek + kata kerja: Never have I seen such a mess.",
+					"No sooner had I... than / Hardly had I... when / Not until... did I...",
+					"Had I known... / Should you need... / Were it not for... (syarat tanpa if)"
+				],
+				"body": [
+					"Dalam ayat penyata bahasa Inggeris yang biasa, subjek berada sebelum kata kerja: I have never seen such a beautiful sunset (saya tidak pernah melihat matahari terbenam yang seindah ini). Jika anda mahu memberikan penegasan khas kepada never (tidak pernah), anda boleh meletakkannya di awal ayat. Akan tetapi, anda mesti menukar kedudukan subjek dengan kata kerja bantu, seperti dalam ayat tanya: Never have I seen such a beautiful sunset. Pertukaran ini disebut inversion (songsangan). Bunyinya tegas dan bergaya tinggi, dan terutamanya terdapat dalam bahasa Inggeris bertulis, ucapan dan cerita; dalam perbualan harian, orang lebih kerap berkata I've never seen...",
+					"Jika tiada kata kerja bantu dan tiada be, anda memerlukan do, does atau did seperti dalam ayat tanya: Rarely does she complain (dia jarang merungut), Not only did he forget my birthday (dia bukan sahaja terlupa hari lahir saya). Songsangan digunakan selepas never, rarely (jarang), seldom (jarang), little (hampir tidak, sedikit sekali), not only... but also (bukan sahaja... malah juga), under no circumstances (dalam apa-apa keadaan pun tidak), only then (barulah ketika itu) dan not until (hanya setelah). Dengan not until, yang disongsangkan bukan klausa yang mengandungi until, tetapi klausa utama selepasnya: Not until I got home did I realise (hanya setelah sampai di rumah, barulah saya sedar). Ada dua pasangan tetap yang perlu diingat: No sooner had we arrived than it started to rain (sebaik sahaja kami tiba, hujan mula turun) dengan than, tetapi Hardly had I sat down when the phone rang (baru sahaja saya duduk, telefon berdering) dengan when.",
+					"Bagi penutur bahasa Melayu, meletakkan unsur nafi di hadapan bukan perkara baharu: Tidak pernah saya melihat perkara seperti itu. Yang sukar ialah langkah seterusnya. Dalam ayat Melayu itu, saya masih berada sebelum melihat, tetapi dalam bahasa Inggeris, kata kerja bantu mesti melompat ke hadapan subjek, jadi Never I have seen salah. Hanya kata kerja bantu (atau be) yang berpindah; kata kerja utama yang lain kekal selepas subjek. Oleh itu, Never saw I such a thing salah; yang betul ialah Never did I see such a thing. Sebaliknya, selepas adverba biasa seperti yesterday (semalam), tiada songsangan: Yesterday I saw Tom.",
+					"Syarat juga boleh dinyatakan tanpa if apabila anda meletakkan had, should atau were di hadapan: Had I known about the strike (kalau saya tahu tentang mogok itu) bermaksud If I had known about the strike. Should you need help (sekiranya tuan atau puan memerlukan bantuan) bermaksud If you should need help, dan Were it not for your help (kalau bukan kerana bantuan awak) bermaksud If it were not for your help. Dalam bahasa Melayu, kata seperti kalau atau sekiranya lazimnya dikekalkan, jadi biasakan diri mengenali had, should dan were di awal ayat sebagai tanda syarat. Bentuk ini lazim dalam surat rasmi dan teks perniagaan."
+				],
+				"examples": [
+					{
+						"id": "b2-inversion-1",
+						"text": "Never have I seen such a beautiful sunset.",
+						"translation": "Tidak pernah saya melihat matahari terbenam yang seindah ini.",
+						"focus": "have I",
+						"distractors": [
+							"I have",
+							"I did",
+							"I"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-2",
+						"text": "Rarely does she complain about her job.",
+						"translation": "Jarang sekali dia merungut tentang kerjanya.",
+						"focus": "does she",
+						"distractors": [
+							"she does",
+							"she",
+							"is she"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-3",
+						"text": "Not only did he forget my birthday, but he also lost the present I gave him.",
+						"translation": "Dia bukan sahaja terlupa hari lahir saya, malah menghilangkan hadiah yang saya berikan kepadanya.",
+						"focus": "did he",
+						"distractors": [
+							"he",
+							"he did",
+							"has he"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-4",
+						"text": "No sooner had we arrived than it started to rain.",
+						"translation": "Sebaik sahaja kami tiba, hujan mula turun.",
+						"focus": "had we",
+						"distractors": [
+							"we had",
+							"we",
+							"did we"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-5",
+						"text": "Hardly had I sat down when the phone rang.",
+						"translation": "Baru sahaja saya duduk, telefon berdering.",
+						"focus": "when",
+						"distractors": [
+							"than",
+							"then"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-6",
+						"text": "Under no circumstances should you open this door.",
+						"translation": "Dalam apa-apa keadaan pun, awak tidak patut membuka pintu ini.",
+						"focus": "should you",
+						"distractors": [
+							"you should",
+							"you must",
+							"you"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-7",
+						"text": "Not until I got home did I realise I had lost my keys.",
+						"translation": "Hanya setelah sampai di rumah, barulah saya sedar bahawa kunci saya sudah hilang.",
+						"focus": "did I realise",
+						"distractors": [
+							"I realised",
+							"I did realise",
+							"had I realise"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-inversion-8",
+						"text": "Had I known about the strike, I would have taken the train.",
+						"translation": "Kalau saya tahu tentang mogok itu, tentu saya sudah menaiki kereta api. (sebenarnya saya tidak tahu ketika itu)",
+						"focus": "Had I known",
+						"distractors": [
+							"I had known",
+							"Did I know",
+							"Would I know"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"never",
+					"rarely",
+					"seldom",
+					"hardly",
+					"circumstance"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "It was Tom who...: cleft sentences",
+			"lesson": {
+				"id": "b2-cleft-sentences",
+				"level": "b2",
+				"title": "Ayat belah untuk penegasan: It was Tom who...",
+				"summary": "Dengan ayat belah (cleft sentence), anda menonjolkan satu bahagian ayat: It was Tom who broke it, What I need is a holiday, All I want is some sleep. Bahasa Melayu sering memakai -lah dan yang untuk tujuan ini; bahasa Inggeris menyusun semula ayat.",
+				"pattern": [
+					"It is / It was + bahagian yang ditegaskan + who / that...: It was Tom who broke it.",
+					"What + subjek + kata kerja + is / was...: What I need is a holiday.",
+					"All I want is... / The reason why... / The place where..."
+				],
+				"body": [
+					"Dalam bahasa Melayu, anda boleh menonjolkan sesuatu unsur dengan partikel -lah dan kata yang: Tomlah yang memecahkan tingkap itu, bukan Anna. Bahasa Inggeris tidak mempunyai partikel seperti -lah dan susunan katanya agak tetap, maka ayat dibahagikan kepada dua bahagian. Ini disebut cleft sentence (ayat belah). Bentuk yang paling mudah ialah it is atau it was + bahagian yang ditegaskan + who atau that: It was Tom who broke the window, not Anna (Tomlah yang memecahkan tingkap itu, bukan Anna). Jangan lupakan it was di awal ayat, kerana dalam ayat Melayu tiada kata yang sepadan dengannya. Untuk orang, gunakan who atau that; untuk yang lain, gunakan that: It was in Paris that they first met (di Parislah mereka mula-mula bertemu). Which jarang digunakan di sini untuk benda, dan salah selepas keterangan tempat atau masa seperti in Paris; what tidak boleh digunakan sama sekali.",
+					"Bentuk kedua bermula dengan what (apa yang) dan meletakkan perkara yang paling penting di hujung ayat: What I need is a long holiday (apa yang saya perlukan ialah cuti yang panjang). What happened was that the car broke down (apa yang berlaku ialah kereta itu rosak) memperkenalkan suatu penjelasan. Klausa dengan what ialah subjek tunggal, maka biasanya diikuti is atau was. Pola ini mirip dengan apa yang dalam bahasa Melayu, tetapi satu kata what sudah merangkumi apa dan yang. Jangan mulakan ayat seperti ini dengan That atau Which untuk menterjemahkan yang; pada kedudukan ini, hanya what yang betul.",
+					"All (segala yang, hanya) berfungsi dengan cara yang serupa: All I want is some sleep (saya cuma mahu tidur sekejap). Awas, di sini jangan sekali-kali gunakan all what, walaupun ungkapan semua yang atau segala apa yang mungkin mendorong anda berbuat demikian; yang betul ialah All I want atau All that I want. The reason why (sebab, mengapa) dan the place where (tempat, di mana) juga menonjolkan sesuatu: The reason why I left was the noise (sebab saya pergi ialah bunyi bising itu). Selepas the reason, gunakan why atau that, bukan because. Semasa bertutur, tekankan bahagian yang ditonjolkan dengan jelas: It was TOM who broke it. Dengan itu, pendengar segera tahu perkara yang penting."
+				],
+				"examples": [
+					{
+						"id": "b2-cleft-sentences-1",
+						"text": "It was Tom who broke the window, not Anna.",
+						"translation": "Tomlah yang memecahkan tingkap itu, bukan Anna.",
+						"focus": "who",
+						"distractors": [
+							"which",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-2",
+						"text": "What I need is a long holiday.",
+						"translation": "Apa yang saya perlukan ialah cuti yang panjang.",
+						"focus": "What",
+						"distractors": [
+							"That",
+							"Which",
+							"It"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-3",
+						"text": "All I want is some sleep.",
+						"translation": "Yang saya mahukan hanyalah tidur sekejap.",
+						"focus": "All",
+						"distractors": [
+							"All what",
+							"Everything what",
+							"What all"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-4",
+						"text": "What happened was that the car broke down on the motorway.",
+						"translation": "Apa yang berlaku ialah kereta itu rosak di lebuh raya.",
+						"focus": "What happened",
+						"distractors": [
+							"That happened",
+							"It happened",
+							"Which happened"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-5",
+						"text": "It was in Paris that they first met.",
+						"translation": "Di Parislah mereka mula-mula bertemu.",
+						"focus": "that",
+						"distractors": [
+							"which",
+							"what",
+							"when"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-6",
+						"text": "The reason why I left was the noise.",
+						"translation": "Sebab saya pergi ialah bunyi bising itu.",
+						"focus": "why",
+						"distractors": [
+							"because",
+							"what",
+							"for"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-cleft-sentences-7",
+						"text": "The place where we stayed was right next to the beach.",
+						"translation": "Tempat kami menginap terletak betul-betul di sebelah pantai.",
+						"focus": "where",
+						"distractors": [
+							"what",
+							"which",
+							"who"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"reason",
+					"place",
+					"need",
+					"happen",
+					"want"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Participle clauses: Having finished, she left",
+			"lesson": {
+				"id": "b2-participle-clauses",
+				"level": "b2",
+				"title": "Klausa partisipel: Walking home..., Having finished..., Built in 1890...",
+				"summary": "Klausa partisipel memendekkan klausa sampingan: Walking home (semasa berjalan pulang), Having finished the report (setelah menyiapkan laporan itu), Built in 1890 (dibina pada tahun 1890). Subjeknya mesti sama dengan subjek klausa utama.",
+				"pattern": [
+					"-ing: serentak atau sebab: Walking home, I met Tom. Not knowing what to do, I waited.",
+					"Having + past participle: berlaku lebih dahulu: Having finished the report, she went home.",
+					"Past participle (pasif): Built in 1890, the house needs a new roof."
+				],
+				"body": [
+					"Daripada berkata When I was walking home, I met an old friend (semasa saya berjalan pulang, saya terserempak dengan seorang kawan lama), anda boleh berkata dengan lebih ringkas: Walking home, I met an old friend. Bahagian ayat tanpa subjek dan tanpa kata kerja yang menunjukkan kala seperti ini disebut participle clause (klausa partisipel). Bentuk -ing menerangkan perbuatan yang berlaku serentak dengan perbuatan utama, atau suatu sebab: Feeling tired, he went to bed early (kerana berasa letih, dia tidur awal). Kata nafi diletakkan di hadapan: Not knowing what to do, I waited (kerana tidak tahu apa yang patut dibuat, saya menunggu). Ayat seperti ini berbunyi agak seperti bahasa tulisan; anda sering menemuinya dalam cerita, laporan dan surat khabar.",
+					"Jika perbuatan itu berlaku sebelum perbuatan utama, gunakan having + past participle: Having finished the report, she went home (setelah menyiapkan laporan itu, dia pulang). Jika klausa itu bermakna pasif, past participle berdiri sendiri: Built in 1890, the house needs a new roof (dibina pada tahun 1890, rumah itu memerlukan bumbung baharu). Rumah itu dibina, bukan membina sesuatu, maka kita tidak berkata Building in 1890 atau Having built. Begitu juga Written in simple English, the book is ideal for beginners (ditulis dalam bahasa Inggeris yang mudah, buku itu sesuai benar untuk pelajar baharu). Satu petua: jika kata kerja Melayu berimbuhan di- (dibina, ditulis), biasanya anda memerlukan past participle, bukan -ing.",
+					"Aturan yang paling penting: Klausa partisipel mempunyai subjek yang sama dengan klausa utama. Walking to the station, I was caught in the rain (semasa berjalan ke stesen, saya ditimpa hujan) betul, kerana saya yang berjalan dan saya yang basah. Walking to the station, the rain started salah, kerana maknanya seolah-olah hujan yang berjalan ke stesen. Guru bahasa Inggeris menyebutnya dangling participle (partisipel tergantung). Dalam bahasa Melayu, klausa tanpa subjek seperti semasa berjalan ke stesen juga lazim, tetapi kata hubungnya biasanya dikekalkan dan subjek yang tidak sepadan mudah terlepas pandang. Oleh itu, wajarlah anda berlatih menggunakan klausa ini dalam bahasa Inggeris dengan sedar: gaya anda menjadi lebih padat dan lebih kemas."
+				],
+				"examples": [
+					{
+						"id": "b2-participle-clauses-1",
+						"text": "Walking home, I met an old friend.",
+						"translation": "Semasa berjalan pulang, saya terserempak dengan seorang kawan lama.",
+						"focus": "Walking",
+						"distractors": [
+							"Walk",
+							"Walked",
+							"To walk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-2",
+						"text": "Not knowing what to do, I waited by the phone.",
+						"translation": "Kerana tidak tahu apa yang patut dibuat, saya menunggu di tepi telefon.",
+						"focus": "Not knowing",
+						"distractors": [
+							"Knowing not",
+							"Don't knowing",
+							"No knowing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-3",
+						"text": "Having finished the report, she went home.",
+						"translation": "Setelah menyiapkan laporan itu, dia pulang.",
+						"focus": "Having finished",
+						"distractors": [
+							"Have finished",
+							"Had finished",
+							"Having finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-4",
+						"text": "Built in 1890, the house needs a new roof.",
+						"translation": "Dibina pada tahun 1890, rumah itu memerlukan bumbung baharu.",
+						"focus": "Built",
+						"distractors": [
+							"Building",
+							"Having built",
+							"Builds"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-5",
+						"text": "Feeling tired, he went to bed early.",
+						"translation": "Kerana berasa letih, dia tidur awal.",
+						"focus": "Feeling",
+						"distractors": [
+							"Felt",
+							"Feel",
+							"To feel"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-6",
+						"text": "Walking to the station, I was caught in the rain.",
+						"translation": "Semasa berjalan ke stesen, saya ditimpa hujan.",
+						"focus": "I was caught in the rain",
+						"distractors": [
+							"the rain started",
+							"it started to rain",
+							"the rain caught"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-clauses-7",
+						"text": "Written in simple English, the book is ideal for beginners.",
+						"translation": "Ditulis dalam bahasa Inggeris yang mudah, buku itu sesuai benar untuk pelajar baharu.",
+						"focus": "Written",
+						"distractors": [
+							"Writing",
+							"Wrote",
+							"Having written"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"walk",
+					"finish",
+					"build",
+					"write",
+					"feel"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "The man sitting there, the book written by",
+			"lesson": {
+				"id": "b2-reduced-relatives",
+				"level": "b2",
+				"title": "Klausa relatif yang dipendekkan: the woman standing there, a book written in 1900",
+				"summary": "Banyak klausa relatif boleh dipendekkan: the woman standing by the door (yang berdiri di tepi pintu), a book written in 1900 (yang ditulis pada tahun 1900), the first person to arrive (yang pertama tiba). Bentuk -ing tidak boleh dipakai untuk perbuatan aktif yang berlaku sekali dan sudah selesai.",
+				"pattern": [
+					"Kata nama + -ing (aktif): the woman standing by the door = who is standing",
+					"Kata nama + past participle (pasif): a book written in 1900 = which was written",
+					"the first / the last / the only + kata nama + to-infinitive: the first person to arrive"
+				],
+				"body": [
+					"Klausa relatif dengan who atau which serta be sering boleh dipendekkan. The woman who is standing by the door (wanita yang berdiri di tepi pintu) menjadi the woman standing by the door: gugurkan who is dan kekalkan bentuk -ing. Cara ini juga boleh digunakan apabila klausa relatif mempunyai kata kerja biasa yang menerangkan keadaan atau sesuatu yang berterusan: a box containing old letters (kotak yang mengandungi surat-surat lama) bermaksud a box which contains old letters. Begitu juga Passengers travelling to Leeds (penumpang yang menuju ke Leeds) bermaksud passengers who are travelling to Leeds. Jika klausa relatif itu bermakna pasif, yang tinggal hanyalah past participle: a book written in 1900 (buku yang ditulis pada tahun 1900) dan bukannya a book which was written in 1900, cars made in this factory (kereta yang dibuat di kilang ini).",
+					"Seperti dalam bahasa Melayu, partisipel yang mempunyai keterangan tambahan diletakkan selepas kata nama: the woman standing by the door, bukan the by the door standing woman. Perbezaannya, bahasa Melayu biasanya mengekalkan yang (wanita yang berdiri di tepi pintu), manakala dalam bentuk pendek bahasa Inggeris tiada kata yang sepadan dengannya: who standing salah. Hanya partisipel tanpa pelengkap, paling banyak dengan satu adverba pendek sebelumnya, boleh berada di hadapan kata nama, seperti a broken window (tingkap yang pecah) atau a recently built house (rumah yang baru dibina).",
+					"Selepas the first (yang pertama), the last (yang terakhir), the only (satu-satunya) dan sering juga selepas bentuk superlatif, gunakan to-infinitive: Neil Armstrong was the first person to walk on the moon (Neil Armstrong ialah orang pertama yang berjalan di bulan). Bentuk ini menggantikan satu klausa relatif yang lengkap, who walked on the moon.",
+					"Yang tidak boleh dipendekkan dengan bentuk -ing ialah klausa relatif aktif tentang perbuatan yang berlaku sekali, sudah selesai dan mendahului perbuatan utama. The man who stole my bike was arrested (lelaki yang mencuri basikal saya telah ditangkap) kekal begitu; the man stealing my bike bermaksud lelaki itu sedang mencurinya. Apabila kata ganti nama relatif menjadi objek, bentuk partisipel juga tidak wujud: the film that I saw yesterday (filem yang saya tonton semalam) hanya boleh dipendekkan menjadi the film I saw yesterday."
+				],
+				"examples": [
+					{
+						"id": "b2-reduced-relatives-1",
+						"text": "The woman standing by the door is my aunt.",
+						"translation": "Wanita yang berdiri di tepi pintu itu ialah mak cik saya.",
+						"focus": "standing",
+						"distractors": [
+							"stands",
+							"is standing",
+							"to stand"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-2",
+						"text": "She gave me a book written by her grandfather.",
+						"translation": "Dia memberi saya sebuah buku yang ditulis oleh datuknya.",
+						"focus": "written",
+						"distractors": [
+							"writing",
+							"wrote",
+							"was written"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-3",
+						"text": "Neil Armstrong was the first person to walk on the moon.",
+						"translation": "Neil Armstrong ialah orang pertama yang berjalan di bulan.",
+						"focus": "to walk",
+						"distractors": [
+							"walked",
+							"who walk",
+							"walk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-4",
+						"text": "Passengers travelling to Leeds should change at York.",
+						"translation": "Penumpang yang menuju ke Leeds hendaklah bertukar kereta api di York.",
+						"focus": "travelling",
+						"distractors": [
+							"travelled",
+							"travel",
+							"who travelling"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-5",
+						"text": "The cars made in this factory are sold all over Europe.",
+						"translation": "Kereta yang dibuat di kilang ini dijual di seluruh Eropah.",
+						"focus": "made",
+						"distractors": [
+							"making",
+							"make",
+							"are made"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-6",
+						"text": "The only person to help me was my neighbour.",
+						"translation": "Satu-satunya orang yang menolong saya ialah jiran saya.",
+						"focus": "to help",
+						"distractors": [
+							"helped",
+							"who help",
+							"help"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-reduced-relatives-7",
+						"text": "The man who stole my bike last week was arrested yesterday.",
+						"translation": "Lelaki yang mencuri basikal saya minggu lepas telah ditangkap semalam.",
+						"focus": "who stole",
+						"distractors": [
+							"stealing",
+							"stolen",
+							"stole"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"stand",
+					"write",
+					"first",
+					"only",
+					"travel",
+					"make"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "It is said that...: reporting with the passive",
+			"lesson": {
+				"id": "b2-passive-reporting",
+				"level": "b2",
+				"title": "Melaporkan dengan ayat pasif: It is said that..., He is said to be...",
+				"summary": "Seperti dikatakan atau dipercayai dalam bahasa Melayu, bahasa Inggeris menggunakan ayat pasif: It is said that he is rich atau He is said to be rich (dia dikatakan kaya). Untuk masa lampau, gunakan perfect infinitive: is believed to have been built.",
+				"pattern": [
+					"It is said / believed / thought / expected + that + klausa: It is said that the hotel is haunted.",
+					"Subjek + is said / believed + to + bentuk dasar: He is said to be very rich.",
+					"Masa lampau: to have + past participle: The castle is believed to have been built in 1200."
+				],
+				"body": [
+					"Dalam berita dan teks yang objektif, kita sering mahu menyampaikan perkara yang didakwa atau dipercayai umum tanpa menyebut siapa yang mengatakannya. Bahasa Melayu menggunakan kata seperti dikatakan, dipercayai, dijangka atau kononnya. Bahasa Inggeris juga menggunakan ayat pasif, dengan kata kerja seperti say (berkata), believe (percaya), think (berfikir, menganggap), expect (menjangka), report (melaporkan), know (tahu) dan consider (menganggap). Bentuk pertama bermula dengan it: It is said that the hotel is haunted (dikatakan bahawa hotel itu berhantu), It is believed that the fire was started deliberately (dipercayai bahawa kebakaran itu disengajakan). Dalam bahasa Melayu, ayat boleh bermula terus dengan dikatakan; dalam bahasa Inggeris, it mesti ada di hadapan, dan bukan there atau one.",
+					"Bentuk kedua menjadikan orang atau benda itu subjek dan menambahkan to-infinitive: He is said to be very rich (dia dikatakan sangat kaya), Prices are expected to rise again next year (harga dijangka naik lagi tahun depan). Bentuk ini paling dekat dengan ayat Melayu Dia dikatakan sangat kaya, tetapi dalam bahasa Inggeris to be tidak boleh digugurkan. Klausa that tidak boleh mengikutinya: bukan He is said that he is rich. Jika anda merujuk perkara yang sudah berlaku, gunakan perfect infinitive, iaitu to have + past participle: The suspect is thought to have left the country (suspek itu dipercayai telah meninggalkan negara ini). Dalam bentuk pasif, susunannya ialah to have been + past participle: The castle is believed to have been built in 1200 (istana kota itu dipercayai telah dibina pada tahun 1200).",
+					"Dalam perbualan harian, anda sering mendengar be supposed to (dikatakan, khabarnya) dengan makna yang sama: The film is supposed to be very good (khabarnya filem itu sangat bagus), iaitu menurut apa yang didengar daripada orang. Semasa bertutur, bunyi d dalam supposed mudah hilang, tetapi dalam tulisan huruf itu sentiasa ada: supposed to, bukan suppose to. Bentuk-bentuk yang lain berbunyi agak formal dan sesuai untuk berita, laporan dan buku panduan pelancongan; dalam perbualan, lebih baik gunakan People say... (orang kata) atau Apparently... (nampaknya, khabarnya)."
+				],
+				"examples": [
+					{
+						"id": "b2-passive-reporting-1",
+						"text": "It is said that the hotel is haunted.",
+						"translation": "Dikatakan bahawa hotel itu berhantu.",
+						"focus": "said",
+						"distractors": [
+							"say",
+							"told",
+							"spoken"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-2",
+						"text": "He is said to be very rich.",
+						"translation": "Dia dikatakan sangat kaya.",
+						"focus": "to be",
+						"distractors": [
+							"being",
+							"is",
+							"that he is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-3",
+						"text": "The castle is believed to have been built in 1200.",
+						"translation": "Istana kota itu dipercayai telah dibina pada tahun 1200.",
+						"focus": "to have been built",
+						"distractors": [
+							"to be built",
+							"to have built",
+							"that it was built"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-4",
+						"text": "Prices are expected to rise again next year.",
+						"translation": "Harga dijangka naik lagi tahun depan.",
+						"focus": "are expected to",
+						"distractors": [
+							"are expected that",
+							"expect to",
+							"are expecting to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-5",
+						"text": "The suspect is thought to have left the country last week.",
+						"translation": "Suspek itu dipercayai telah meninggalkan negara ini minggu lepas.",
+						"focus": "to have left",
+						"distractors": [
+							"to leave",
+							"that he left",
+							"having left"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-6",
+						"text": "It is believed that the fire was started deliberately.",
+						"translation": "Dipercayai bahawa kebakaran itu disengajakan.",
+						"focus": "It",
+						"distractors": [
+							"There",
+							"One",
+							"That"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-reporting-7",
+						"text": "The film is supposed to be very good.",
+						"translation": "Khabarnya filem itu sangat bagus.",
+						"focus": "supposed",
+						"distractors": [
+							"suppose",
+							"supposing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"say",
+					"believe",
+					"think",
+					"expect",
+					"suppose",
+					"report"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "was going to, would, was about to",
+			"lesson": {
+				"id": "b2-future-in-past",
+				"level": "b2",
+				"title": "Masa depan dari sudut masa lampau: was going to, would, was about to",
+				"summary": "Apabila anda bercerita tentang masa lampau, will menjadi would, am going to menjadi was going to dan am about to menjadi was about to. Was going to sering menerangkan rancangan yang tidak menjadi: I was going to call you, but...",
+				"pattern": [
+					"was / were going to + bentuk dasar: rancangan pada masa lampau (sering tidak terlaksana)",
+					"would + bentuk dasar: She knew she would be late. Tom said he would help.",
+					"was / were about to (baru hendak): We were about to leave. Formal: He was to become..."
+				],
+				"body": [
+					"Kadangkala dalam cerita, anda berada pada masa lampau dan memandang ke hadapan dari situ. Dalam hal ini, bentuk masa depan diundurkan satu langkah ke masa lampau. Will menjadi would: She knew she would be late (dia tahu dia akan lewat). Am going to menjadi was going to: I thought it was going to rain (saya sangka hari akan hujan). Am about to (baru hendak, sebentar lagi) menjadi was about to: We were about to leave when it started to snow (kami baru hendak pergi apabila salji mula turun). Bentuk-bentuk ini disebut future in the past (masa depan dalam masa lampau). Dalam bahasa Melayu, akan tidak berubah: dia tahu dia akan lewat boleh merujuk hari ini atau tahun lepas. Sebab itulah penutur bahasa Melayu mudah tersilap menggunakan will di sini.",
+					"Was going to amat berguna untuk rancangan yang tidak menjadi: I was going to call you, but my battery ran out (saya memang hendak menelefon awak, tetapi bateri saya habis). Bahasa Melayu menggunakan hendak, mahu atau bercadang di sini; will salah dalam ayat ini. I wanted to call you juga betul, tetapi menekankan keinginan; was going to menunjukkan rancangan yang sudah tetap. They were going to get married in June, but they split up (mereka bercadang untuk berkahwin pada bulan Jun, tetapi kemudian mereka berpisah).",
+					"Dalam cakap pindah, will juga berubah menjadi would: Tom said he would help us move, but he never turned up (Tom berkata dia akan menolong kami berpindah rumah, tetapi dia langsung tidak muncul). Jika janji itu masih berlaku, anda boleh mengekalkan will; jika perkara itu sudah berakhir, seperti dalam contoh ini, hanya would yang betul. Dalam bahasa Inggeris formal yang bersifat penceritaan, was to menyatakan perkara yang benar-benar berlaku kemudian, sering seolah-olah sudah ditakdirkan: He was to become president ten years later (sepuluh tahun kemudian, dia menjadi presiden). Dalam bahasa Melayu, makna ini kadangkala disampaikan dengan ungkapan seperti ditakdirkan atau bakal."
+				],
+				"examples": [
+					{
+						"id": "b2-future-in-past-1",
+						"text": "I was going to call you, but my battery ran out.",
+						"translation": "Saya memang hendak menelefon awak, tetapi bateri saya habis.",
+						"focus": "was going to",
+						"distractors": [
+							"will",
+							"am going to",
+							"would have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-2",
+						"text": "When she missed the bus, she knew she would be late for the meeting.",
+						"translation": "Apabila dia terlepas bas itu, dia tahu bahawa dia akan lewat ke mesyuarat.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"is going to",
+							"shall"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-3",
+						"text": "We were about to leave when it started to snow.",
+						"translation": "Kami baru hendak pergi apabila salji mula turun.",
+						"focus": "were about to",
+						"distractors": [
+							"are about to",
+							"were about",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-4",
+						"text": "He was to become president ten years later.",
+						"translation": "Sepuluh tahun kemudian, dia bakal menjadi presiden. (dilihat dari suatu masa pada masa lampau; hal itu memang berlaku)",
+						"focus": "was to",
+						"distractors": [
+							"is to",
+							"was going",
+							"has to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-5",
+						"text": "Tom said he would help us move, but he never turned up.",
+						"translation": "Tom berkata dia akan menolong kami berpindah rumah, tetapi dia langsung tidak muncul.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"is going to",
+							"shall"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-6",
+						"text": "I thought it was going to rain, so I took an umbrella.",
+						"translation": "Saya sangka hari akan hujan, jadi saya membawa payung.",
+						"focus": "was going to",
+						"distractors": [
+							"is going to",
+							"will",
+							"goes to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-future-in-past-7",
+						"text": "They were going to get married in June, but they split up.",
+						"translation": "Mereka bercadang untuk berkahwin pada bulan Jun, tetapi kemudian mereka berpisah.",
+						"focus": "were going to",
+						"distractors": [
+							"are going to",
+							"will",
+							"were going"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"about",
+					"would",
+					"become",
+					"plan"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "needn't have, had better, be supposed to",
+			"lesson": {
+				"id": "b2-modals-advanced",
+				"level": "b2",
+				"title": "Kata kerja modal lanjutan: needn't have, had better, be supposed to",
+				"summary": "Needn't have done bermaksud perkara itu sudah dibuat, tetapi tidak perlu. Had better ialah nasihat mendesak atau amaran. Be supposed to menerangkan jangkaan dan peraturan, be bound to dan be likely to menyatakan kemungkinan, would rather menyatakan pilihan yang lebih disukai.",
+				"pattern": [
+					"needn't have + past participle (dibuat, tetapi tidak perlu) / didn't need to + bentuk dasar (tidak perlu)",
+					"had better ('d better) + bentuk dasar: You'd better hurry. / be supposed to: We're supposed to...",
+					"be bound to / be likely to + bentuk dasar; would rather + bentuk dasar; would rather + orang + past simple"
+				],
+				"body": [
+					"Needn't have + past participle menyatakan bahawa seseorang telah melakukan sesuatu yang sebenarnya tidak perlu: You needn't have brought a present (sebenarnya awak tidak perlu membawa hadiah) diucapkan apabila hadiah itu sudah ada di atas meja. Didn't need to + bentuk dasar hanya menyatakan bahawa sesuatu tidak perlu, dan biasanya perkara itu memang tidak dilakukan: We didn't need to queue, so we went straight in (kami tidak perlu beratur, jadi kami terus masuk). Dalam bahasa Melayu, tidak perlu boleh digunakan untuk kedua-dua makna ini, maka tanya diri anda: adakah perkara itu sudah dilakukan? Jika ya dan anda mahu menyatakan bahawa hal itu sebenarnya tidak perlu, gunakan needn't have.",
+					"Had better, yang hampir selalu dipendekkan menjadi 'd better, ialah nasihat yang mendesak, sering dengan amaran: You'd better hurry, or you'll miss the bus (baik awak cepat, nanti terlepas bas). Bentuk ini lebih kuat daripada should (patut) dan merujuk masa sekarang atau sebentar lagi, walaupun mengandungi had. Selepasnya, gunakan bentuk dasar tanpa to: bukan better to hurry. Bentuk nafinya ialah You'd better not... (baik awak jangan). Be supposed to (sepatutnya, dikehendaki) menerangkan perkara yang dijangka atau yang menjadi peraturan, dan sering juga membayangkan bahawa hal yang sebenar berlainan: We're supposed to be at the station by six (kami sepatutnya berada di stesen selewat-lewatnya pukul enam).",
+					"Be bound to (pasti, tentu) dan be likely to (mungkin sekali) menyatakan sejauh mana sesuatu itu pasti: It's bound to rain at the weekend (pasti hujan pada hujung minggu), She's likely to be late again (besar kemungkinan dia akan lewat lagi). Di sini likely ialah kata adjektif yang digunakan dengan be; sebaliknya, probably (mungkin sekali) ialah adverba dan tidak boleh diikuti to: She'll probably be late.",
+					"Would rather, bentuk pendeknya 'd rather (lebih suka), menyatakan pilihan yang lebih disukai dan diikuti bentuk dasar tanpa to: I'd rather stay at home tonight (saya lebih suka tinggal di rumah malam ini). Jika anda merujuk perkara yang patut dilakukan oleh orang lain, gunakan orang itu sebagai subjek dan past simple, walaupun yang dimaksudkan ialah masa kini: I'd rather you didn't tell anyone (saya lebih suka kalau awak tidak memberitahu sesiapa). Dalam bahasa Melayu, tiada perubahan kata kerja di sini, jadi past simple selepas would rather + orang perlu dihafal."
+				],
+				"examples": [
+					{
+						"id": "b2-modals-advanced-1",
+						"text": "You needn't have brought a present, but thank you!",
+						"translation": "Sebenarnya awak tidak perlu membawa hadiah, tetapi terima kasih! (hadiah itu sudah dibawa)",
+						"focus": "needn't have brought",
+						"distractors": [
+							"mustn't have brought",
+							"needn't brought",
+							"don't need brought"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-2",
+						"text": "You'd better hurry, or you'll miss the bus.",
+						"translation": "Baik awak cepat, nanti terlepas bas.",
+						"focus": "better hurry",
+						"distractors": [
+							"better to hurry",
+							"better hurried",
+							"better hurrying"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-3",
+						"text": "We're supposed to be at the station by six.",
+						"translation": "Kami sepatutnya berada di stesen selewat-lewatnya pukul enam.",
+						"focus": "supposed to",
+						"distractors": [
+							"suppose to",
+							"supposed",
+							"supposing to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-4",
+						"text": "It's bound to rain at the weekend.",
+						"translation": "Pasti hujan pada hujung minggu ini.",
+						"focus": "bound to",
+						"distractors": [
+							"bound",
+							"binding to",
+							"bound for"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-5",
+						"text": "I'd rather stay at home tonight.",
+						"translation": "Saya lebih suka tinggal di rumah malam ini.",
+						"focus": "stay",
+						"distractors": [
+							"to stay",
+							"staying",
+							"stayed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-6",
+						"text": "I'd rather you didn't tell anyone.",
+						"translation": "Saya lebih suka kalau awak tidak memberitahu sesiapa.",
+						"focus": "didn't tell",
+						"distractors": [
+							"not to tell",
+							"wouldn't tell",
+							"to not tell"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-7",
+						"text": "She's likely to be late again.",
+						"translation": "Besar kemungkinan dia akan lewat lagi.",
+						"focus": "likely to",
+						"distractors": [
+							"likely",
+							"probably to",
+							"likely that"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modals-advanced-8",
+						"text": "We didn't need to queue, so we went straight in.",
+						"translation": "Kami tidak perlu beratur, jadi kami terus masuk.",
+						"focus": "didn't need to",
+						"distractors": [
+							"needn't",
+							"mustn't",
+							"hadn't to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"need",
+					"better",
+					"suppose",
+					"bound",
+					"likely",
+					"rather"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "It's time we left, as if he knew",
+			"lesson": {
+				"id": "b2-unreal-past",
+				"level": "b2",
+				"title": "Bentuk lampau yang tidak nyata: It's time we left, as if he knew",
+				"summary": "Selepas it's time, would rather, as if, suppose dan if only, past simple sering digunakan walaupun yang dimaksudkan ialah masa kini: bentuk ini menunjukkan bahawa sesuatu tidak benar-benar begitu. Selepas if only, as if dan suppose, gaya yang teliti memakai were bagi semua orang.",
+				"pattern": [
+					"It's (high) time + subjek + past simple: It's time we went home.",
+					"would rather / would sooner + orang + past simple: I'd sooner you didn't smoke.",
+					"as if / as though, suppose, if only + past simple: He talks as if he knew everything."
+				],
+				"body": [
+					"Anda sudah mengenal past simple (kala lampau mudah) daripada ayat seperti If I had more time (kalau saya ada lebih banyak masa): dalam ayat itu, bentuk ini merujuk masa kini dan menunjukkan bahawa sesuatu tidak benar. Unreal past (bentuk lampau yang tidak nyata) ini juga digunakan selepas beberapa ungkapan tetap. It's time atau it's high time + subjek + past simple menyatakan bahawa sesuatu patut berlaku sekarang dan sebenarnya sudah terlewat: It's time we went home (sudah tiba masanya kita pulang), It's high time you found a job (sudah lama tiba masanya awak mencari kerja). Tanpa subjek, anda juga boleh berkata It's time to go (sudah tiba masanya untuk pergi).",
+					"Selepas would rather dan would sooner (lebih suka) + orang, past simple juga digunakan: I'd sooner you didn't smoke in the car (saya lebih suka kalau awak tidak merokok di dalam kereta). As if dan as though (seolah-olah) dengan past simple menerangkan sesuatu yang tidak benar: He talks as if he knew everything (dia bercakap seolah-olah dia tahu segala-galanya), padahal dia tidak tahu segala-galanya. Sebaliknya, jika perkara itu mungkin benar, gunakan kala yang biasa: It looks as if it's going to rain (nampaknya hari akan hujan), dan mungkin sekali hujan memang akan turun sebentar lagi. Dalam bahasa Melayu, kata kerja selepas seolah-olah tidak berubah; dalam bahasa Inggeris, yang menentukan bentuknya ialah sama ada perkara itu mungkin benar atau tidak.",
+					"Suppose atau supposing (andaikan) dengan past simple membayangkan suatu kemungkinan: Suppose you lost your job, what would you do? (andaikan awak hilang pekerjaan, apakah yang akan awak lakukan?). If only (alangkah baiknya kalau) menyatakan hajat yang tidak tercapai sekarang: If only I had more time! (alangkah baiknya kalau saya ada lebih banyak masa!). Dalam gaya yang teliti, terutamanya dalam tulisan, were digunakan bagi semua orang dan bukannya was: If only she were here (alangkah baiknya kalau dia ada di sini). Dalam perbualan, anda juga akan mendengar was. Untuk menyatakan keadaan, jangan gunakan would selepas if only: bukan If only I would have more time. If only + would hanya digunakan apabila anda berharap seseorang melakukan sesuatu atau sesuatu berlaku: If only he would listen! (alangkah baiknya kalau dia mahu mendengar!)"
+				],
+				"examples": [
+					{
+						"id": "b2-unreal-past-1",
+						"text": "It's time we went home.",
+						"translation": "Sudah tiba masanya kita pulang.",
+						"focus": "went",
+						"distractors": [
+							"will go",
+							"have gone",
+							"are going"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-2",
+						"text": "I'd sooner you didn't smoke in the car.",
+						"translation": "Saya lebih suka kalau awak tidak merokok di dalam kereta.",
+						"focus": "didn't smoke",
+						"distractors": [
+							"not to smoke",
+							"won't smoke",
+							"wouldn't smoke"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-3",
+						"text": "He talks as if he knew everything.",
+						"translation": "Dia bercakap seolah-olah dia tahu segala-galanya. (sebenarnya tidak)",
+						"focus": "knew",
+						"distractors": [
+							"would know",
+							"has known",
+							"is knowing"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-4",
+						"text": "It looks as if it's going to rain.",
+						"translation": "Nampaknya seolah-olah hari akan hujan.",
+						"focus": "as if",
+						"distractors": [
+							"like if",
+							"as when",
+							"how if"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-5",
+						"text": "If only I had more time!",
+						"translation": "Alangkah baiknya kalau saya ada lebih banyak masa!",
+						"focus": "had",
+						"distractors": [
+							"have",
+							"would have",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-6",
+						"text": "Suppose you lost your job, what would you do?",
+						"translation": "Andaikan awak hilang pekerjaan, apakah yang akan awak lakukan?",
+						"focus": "lost",
+						"distractors": [
+							"will lose",
+							"would lose",
+							"have lost"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-7",
+						"text": "If only she were here!",
+						"translation": "Alangkah baiknya kalau dia ada di sini sekarang!",
+						"focus": "were",
+						"distractors": [
+							"is",
+							"be",
+							"would be"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-unreal-past-8",
+						"text": "It's high time you found a job.",
+						"translation": "Sudah lama tiba masanya awak mencari kerja.",
+						"focus": "found",
+						"distractors": [
+							"will find",
+							"have found",
+							"would find"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"time",
+					"rather",
+					"sooner",
+					"suppose",
+					"only"
+				]
+			}
+		}
+	]
+}

@@ -287,7 +287,7 @@
 				],
 				"body": [
 					"ようだ s’attache à la forme neutre des verbes et des adjectifs en い (来たようだ, 寒いようだ), aux noms avec の (風邪のようだ) et aux adjectifs en な avec な (静かなようだ). みたいだ a le même sens, mais il est familier et s’attache plus simplement : comme ようだ après les verbes et les adjectifs en い à la forme neutre, et directement, sans の ni な, après les noms et le radical des adjectifs en な (留守みたいだ, 静かみたいだ).",
-					"Les deux expriment la conclusion que le locuteur tire lui-même d’indices : 外は寒いようです, parce que les gens entrent en grelottant. Les deux servent aussi à comparer : 日本人のように話す (parler comme un Japonais), 姉みたいな先生 (un professeur comme ma grande sœur). Devant un nom, employez ような ou みたいな ; devant un verbe, ように ou みたいに. Réservez ようだ à l’écrit et au langage soutenu, et みたいだ (poli : みたいです) à la conversation.",
+					"Les deux expriment la conclusion que le locuteur tire lui-même d’indices : 外は寒いようです, parce que les gens entrent en grelottant. Les deux servent aussi à comparer : 日本人のように話す (parler comme un Japonais), 姉みたいな先生 (un professeur comme ma grande sœur). Devant un nom, employez ような ou みたいな ; devant un verbe, ように ou みたいに. Employez plutôt ようだ à l’écrit et dans le langage soutenu, et みたいだ (poli : みたいです) dans la conversation.",
 					"L’exemple de contraste emploie le そうだ d’apparence avec le radical d’un verbe (落ちそう), qui dit que quelque chose semble sur le point d’arriver là, maintenant. ようだ et みたいだ tirent une conclusion ; ils ne s’attachent pas au radical en ます.",
 					"Erreur fréquente : mélanger les deux constructions. ×風邪ようです et ×留守のみたいです sont toutes deux fausses ; dites 風邪のようです et 留守みたいです."
 				],
@@ -430,7 +430,7 @@
 				"body": [
 					"らしい s’attache à la forme neutre des verbes et des adjectifs en い (来るらしい, おいしいらしい, あったらしい), et directement aux noms et au radical des adjectifs en な, sans だ (病気らしい, 便利らしい). Il se conjugue comme un adjectif en い (らしくない, surtout au sens de « typique de », et らしかった) ; dans le style poli, ajoutez です.",
 					"Il rapporte, avec une certaine distance, une information venue de l’extérieur, comme une rumeur ou quelque chose que vous avez lu : 来週、新しい先生が来るらしい (apparemment, un nouveau professeur arrive). Il est moins direct que le そうだ de ouï-dire, qui répète une source, et plus distant que ようだ, qui est votre propre conclusion. Après un nom, らしい peut aussi vouloir dire « typique de » (春らしい日, une vraie journée de printemps) ; cet emploi vient plus tard.",
-					"L’exemple de contraste emploie ようだ : le locuteur voit que la pièce est sombre et en conclut 寝たようです. Quand l’indice vient de vous, ようだ ou みたいだ convient mieux que らしい.",
+					"L’exemple de contraste emploie ようだ : le locuteur voit que la pièce est sombre et en conclut 寝たようです. Quand vous avez constaté l’indice vous-même, ようだ ou みたいだ convient mieux que らしい.",
 					"Erreur fréquente : mettre une forme polie ou だ devant らしい (×来ますらしい, ×病気だらしい) ; ce qui précède らしい est à la forme neutre, et les noms s’y attachent directement."
 				],
 				"examples": [
@@ -1064,7 +1064,7 @@
 				],
 				"body": [
 					"Prenez la forme en ない, enlevez い et ajoutez くてもいい : 来ない → 来なくてもいい, 急がない → 急がなくてもいい. Les adjectifs en い prennent くなくてもいい (広くなくてもいい), les noms et les adjectifs en な じゃなくてもいい ou, plus soutenu, でなくてもいい. Formes polies : なくてもいいです ou なくてもかまいません.",
-					"Le sens littéral est « même si on ne le fait pas, c’est bien » : on autorise donc l’autre à ne pas faire quelque chose. C’est la réponse habituelle à une question en なければなりませんか : 名前を書かなければなりませんか, いいえ、書かなくてもいいです. Avec よ, le ton est bienveillant (無理に食べなくてもいいよ). En français, dites « vous n’êtes pas obligé de » ou « ce n’est pas la peine de » plutôt que « il ne faut pas », qui interdit.",
+					"Le sens littéral est « même si on ne le fait pas, c’est bien » : la tournure donne donc la permission de ne pas faire quelque chose. C’est la réponse habituelle à une question en なければなりませんか : 名前を書かなければなりませんか, いいえ、書かなくてもいいです. Avec よ, le ton est bienveillant (無理に食べなくてもいいよ). En français, dites « vous n’êtes pas obligé de » ou « ce n’est pas la peine de » plutôt que « il ne faut pas », qui interdit.",
 					"L’exemple de contraste emploie なければならない, qui dit que l’action est obligatoire. Les deux partent de la forme en ない, mais なければ est suivi de ならない, alors que なくても est suivi de いい.",
 					"Erreur fréquente : dire なくてはいい ou ないくてもいい ; la forme est なくてもいい, avec ても."
 				],
@@ -1197,7 +1197,7 @@
 			"lesson": {
 				"id": "n4-hougaii",
 				"level": "n4",
-				"title": "ほうがいい : il vaut mieux, tu ferais mieux de",
+				"title": "ほうがいい : il vaut mieux, vous feriez mieux de",
 				"summary": "V-た + ほうがいい conseille de faire quelque chose, V-ない + ほうがいい conseille de ne pas le faire ; après un adjectif, l’expression indique une préférence.",
 				"pattern": [
 					"V-た + ほうがいい",
@@ -1748,7 +1748,7 @@
 					"celui qui reçoit は celui qui donne に / から N を もらう"
 				],
 				"body": [
-					"あげる s’emploie quand le locuteur (ou quelqu’un de son côté) donne à quelqu’un d’autre, ou quand deux autres personnes se donnent quelque chose : 私は妹に本をあげました. くれる s’emploie quand on donne au locuteur ou à quelqu’un de son groupe : 友だちが私に花をくれました ; 私に est souvent omis. もらう veut dire « recevoir », du point de vue de celui qui reçoit ; celui qui donne prend に ou から : 父から時計をもらいました.",
+					"あげる s’emploie quand le locuteur (ou quelqu’un de son côté) donne à quelqu’un d’autre, ou quand une autre personne donne quelque chose à une troisième : 私は妹に本をあげました. くれる s’emploie quand on donne au locuteur ou à quelqu’un de son groupe : 友だちが私に花をくれました ; 私に est souvent omis. もらう veut dire « recevoir », du point de vue de celui qui reçoit ; celui qui donne prend に ou から : 父から時計をもらいました.",
 					"Le choix dépend de qui se trouve du côté du locuteur, et pas seulement de qui tient l’objet. Le français dit « donner » dans les deux sens (je lui donne, il me donne), le japonais non : ×友だちが私に花をあげました est faux, car le cadeau vient vers moi, ce qui demande くれる. Des formes plus polies (さしあげる, くださる, いただく) viennent au niveau suivant. Dans le style poli, les verbes prennent ます : あげます, くれます, もらいます.",
 					"L’exemple de contraste emploie 借りる (emprunter), qui prend aussi から ou に pour l’autre personne, mais il faut rendre l’objet. もらう veut dire que vous le gardez.",
 					"Erreur fréquente : employer あげる quand c’est à vous qu’on donne quelque chose ; avec un verbe « donner », ce qui vient vers le locuteur se dit くれる."
@@ -1986,7 +1986,7 @@
 						"id": "n4-te-ageru-kureru-morau-7",
 						"text": "先輩が古い自転車をくれました。",
 						"reading": "せんぱいがふるいじてんしゃをくれました。",
-						"translation": "Un étudiant plus ancien m’a donné son vieux vélo.",
+						"translation": "Un étudiant d’une année supérieure m’a donné son vieux vélo.",
 						"focus": "くれ",
 						"distractors": [
 							"てくれ",
@@ -2017,7 +2017,7 @@
 				],
 				"body": [
 					"Les verbes en う remplacent le u final par la série あ et ajoutent れる : 書く → 書かれる, 踏む → 踏まれる, 読む → 読まれる, 歌う → 歌われる (う devient わ). Les verbes en る ajoutent られる : ほめる → ほめられる, 建てる → 建てられる. する devient される et 来る devient 来られる. La forme passive est un verbe en る : られます, られました, られて.",
-					"Dans le passif direct, la personne ou la chose touchée est le sujet et celui qui agit prend に, là où le français dit « par » : 弟は先生にほめられました. Le japonais a aussi un passif avec complément d’objet, pour ce qui arrive à votre corps ou à vos affaires : 足を踏まれました, 母に日記を読まれました. Le passif français ne peut pas rendre cette tournure mot à mot ; on traduit souvent par « on m’a… » ou « se faire… ». Un troisième type, le passif de désagrément, fonctionne même avec des verbes intransitifs et montre que le locuteur en a pâti : 雨に降られました (j’ai pris la pluie). Pour les bâtiments et les œuvres, on emploie souvent le passif sans dire qui agit : この寺は六百年前に建てられました.",
+					"Dans le passif direct, la personne ou la chose touchée est le sujet et celui qui agit prend に, là où le français dit en général « par » : 弟は先生にほめられました. Le japonais a aussi un passif avec complément d’objet, pour ce qui arrive à votre corps ou à vos affaires : 足を踏まれました, 母に日記を読まれました. Le passif français ne peut pas rendre cette tournure mot à mot ; on traduit souvent par « on m’a… » ou « se faire… ». Un troisième type, le passif de désagrément, fonctionne même avec des verbes intransitifs et montre que le locuteur en a pâti : 雨に降られました (j’ai pris la pluie). Pour les bâtiments et les œuvres, on emploie souvent le passif sans dire qui agit : この寺は六百年前に建てられました.",
 					"L’exemple de contraste emploie la forme potentielle 食べられる (pouvoir manger), identique au passif pour les verbes en る. Le potentiel marque d’ordinaire l’objet par が (on entend aussi を), et le sujet est celui qui est capable de faire l’action ; c’est le sens qui les distingue.",
 					"Erreur fréquente : marquer celui qui agit par が ou で (×先生がほめられました pour « il a été félicité par le professeur ») ; au passif, celui qui agit prend に."
 				],

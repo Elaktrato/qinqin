@@ -1,0 +1,1528 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "If it rains, we will stay at home",
+			"lesson": {
+				"id": "a2-first-conditional",
+				"level": "a2",
+				"title": "First conditional: If it rains, we'll stay at home",
+				"summary": "Untuk kemungkinan yang nyata pada masa depan: if + present simple, dan dalam bahagian satu lagi will + bentuk dasar. Dalam klausa if tidak ada will. Unless bermaksud jika tidak atau melainkan. Gunakan when jika sesuatu pasti berlaku, dan if jika hal itu hanya mungkin.",
+				"pattern": [
+					"If + present simple, will + bentuk dasar: If it rains, we'll stay at home.",
+					"will + bentuk dasar + if + present simple: We'll stay at home if it rains.",
+					"unless = if not (jika tidak, melainkan): You won't pass unless you study."
+				],
+				"body": [
+					"Dengan first conditional (ayat syarat jenis pertama), anda bercakap tentang sesuatu yang benar-benar mungkin berlaku pada masa depan dan tentang akibatnya: If it rains tomorrow, we'll stay at home (Jika hujan esok, kami akan tinggal di rumah). Ayat ini mempunyai dua bahagian. Dalam klausa if, iaitu syaratnya, gunakan present simple (kala kini mudah): if it rains, if I see him, if you don't hurry. Dalam klausa utama, iaitu akibatnya, gunakan will + bentuk dasar, yang biasanya dipendekkan menjadi 'll: we'll stay, I'll tell him (saya akan beritahu dia), you'll miss the bus (awak akan terlepas bas). Bentuk nafinya won't: If you don't hurry, you won't catch the train (Jika awak tidak cepat, awak tidak akan sempat naik kereta api itu).",
+					"Kesalahan yang paling penting: Dalam klausa if seperti ini tidak ada will, walaupun syarat itu terletak pada masa depan. Yang betul ialah If I see Tom, I'll tell him (Jika saya berjumpa Tom, saya akan beritahu dia), bukan If I will see Tom. Dalam bahasa Melayu pun, kita biasanya berkata jika saya berjumpa dia tanpa akan; kesalahan ini lebih kerap timbul kerana pelajar menyangka bahawa will diperlukan di mana-mana sahaja apabila bercakap tentang masa depan. Sebaliknya, dalam klausa utama anda memerlukan will. Dalam bahasa Melayu, akan boleh digugurkan (nanti saya beritahu dia), tetapi bahasa Inggeris menggunakan I'll tell him. Would juga tidak sesuai dalam ayat ini; would digunakan untuk keadaan yang kecil kemungkinannya atau hanya dibayangkan, dan diajarkan dalam pelajaran kemudian.",
+					"Kedua-dua bahagian ini boleh disusun mengikut mana-mana urutan. Jika klausa if berada di hadapan, letakkan koma: If the shop is closed, I'll go to the supermarket (Jika kedai itu tutup, saya akan pergi ke pasar raya). Jika klausa if berada di belakang, biasanya tidak ada koma: I'll go to the supermarket if the shop is closed. Ayat tanya juga boleh dibentuk: What will you do if the shop is closed? (Apakah yang akan awak buat jika kedai itu tutup?)",
+					"Unless bermaksud if not, iaitu jika tidak, kecuali jika atau melainkan: You won't pass the exam unless you study harder (Awak tidak akan lulus peperiksaan itu jika awak tidak belajar dengan lebih rajin). Selepas unless, ayatnya positif, iaitu unless you study, bukan unless you don't study. Bezakan juga if dengan when. If seperti jika atau kalau: gunakannya apabila sesuatu hanya mungkin berlaku (If I have time, I'll come, jika saya ada masa, saya akan datang). When seperti apabila: gunakannya apabila sesuatu pasti berlaku dan hanya waktunya yang belum tentu: When I get home, I'll call you (Apabila saya sampai di rumah, saya akan telefon awak). Berhati-hatilah dengan kalau, kerana dalam percakapan kata ini kadang-kadang digunakan juga untuk hal yang pasti. Selepas when dalam klausa waktu seperti ini juga tidak ada will."
+				],
+				"examples": [
+					{
+						"id": "a2-first-conditional-1",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Jika hujan esok, kami akan tinggal di rumah.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rained",
+							"rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-2",
+						"text": "If I see Tom, I'll tell him.",
+						"translation": "Jika saya berjumpa Tom, saya akan beritahu dia.",
+						"focus": "see",
+						"distractors": [
+							"will see",
+							"saw",
+							"sees"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-3",
+						"text": "If you don't hurry, you'll miss the bus.",
+						"translation": "Jika awak tidak cepat, awak akan terlepas bas.",
+						"focus": "you'll miss",
+						"distractors": [
+							"you would miss",
+							"you missed",
+							"you will missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-4",
+						"text": "You won't pass the exam unless you study harder.",
+						"translation": "Awak tidak akan lulus peperiksaan itu melainkan awak belajar dengan lebih rajin.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-5",
+						"text": "What will you do if the shop is closed?",
+						"translation": "Apakah yang akan awak buat jika kedai itu tutup?",
+						"focus": "is",
+						"distractors": [
+							"will be",
+							"would be",
+							"be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-6",
+						"text": "She'll be really happy if you send her a card.",
+						"translation": "Dia pasti akan gembira sekali jika awak menghantar kad kepadanya.",
+						"focus": "send",
+						"distractors": [
+							"will send",
+							"sent",
+							"sends"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-7",
+						"text": "I'll call you when I get home.",
+						"translation": "Saya akan telefon awak apabila saya sampai di rumah.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"gets"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"unless",
+					"will",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The man who lives next door",
+			"lesson": {
+				"id": "a2-relative-clauses",
+				"level": "a2",
+				"title": "Klausa relatif: the man who lives next door, the book I bought",
+				"summary": "Klausa relatif yang perlu menyatakan orang atau benda yang dimaksudkan: who untuk orang, which untuk benda, that untuk kedua-duanya, where untuk tempat, whose untuk pemilikan. Jika kata ganti itu objek, kata itu boleh digugurkan (the book I bought). Tanpa koma, tanpa kata ganti tambahan.",
+				"pattern": [
+					"Orang + who / that: the man who lives next door; benda + which / that: the bus that goes to the station",
+					"Tempat + where: the café where we met; pemilikan + whose: a friend whose sister is a pilot",
+					"Objek: the book (that) I bought, bukan the book I bought it"
+				],
+				"body": [
+					"Klausa relatif menerangkan kata nama dengan lebih tepat. Pelajaran ini membincangkan klausa relatif yang perlu (defining relative clauses): klausa ini menyatakan orang atau benda yang dimaksudkan, dan tanpanya ayat itu tidak jelas. The man who lives next door is a doctor (Lelaki yang tinggal di sebelah rumah itu ialah doktor). Dalam bahasa Melayu, satu kata sahaja, iaitu yang, digunakan untuk orang dan benda. Dalam bahasa Inggeris, anda perlu memilih: Who digunakan untuk orang, which untuk benda dan haiwan, dan that untuk kedua-duanya; that sangat kerap digunakan dalam bahasa lisan: the bus that goes to the station (bas yang pergi ke stesen). Gunakan where untuk tempat: the café where we first met (kafe tempat kami mula-mula berkenalan). Whose menunjukkan pemilikan, seperti yang diikuti kata nama dengan -nya: a friend whose sister is a pilot (kawan yang kakaknya juruterbang). Jangan keliru antara whose dengan who's, iaitu bentuk pendek who is.",
+					"Satu kesalahan yang biasa ialah penggunaan what sebagai kata ganti relatif. The film what we saw salah dalam bahasa Inggeris; yang betul ialah the film that we saw atau the film which we saw. What digunakan hanya tanpa kata nama di hadapannya, dan ketika itu bermaksud apa yang atau perkara yang: What you said is true (Apa yang awak katakan itu benar). Jadi, jika dalam bahasa Melayu anda berkata apa yang, gunakan what; jika ada kata nama sebelum yang, gunakan who, which atau that.",
+					"Jika kata ganti relatif menjadi subjek klausa relatif, kata itu mesti ada: Do you know anyone who speaks Japanese? (Adakah awak kenal sesiapa yang boleh bertutur dalam bahasa Jepun?) Jika kata ganti itu objek, iaitu apabila selepasnya ada subjek lain seperti I atau we, kata itu boleh digugurkan, dan orang British sangat kerap berbuat demikian dalam perbualan: the book I bought yesterday (buku yang saya beli semalam), the film we saw (filem yang kami tonton). Penting: Kata ganti relatif menggantikan objek, jadi anda tidak boleh mengulang objek itu dengan it atau him. Yang betul ialah the man who I met, bukan the man who I met him; the film we saw, bukan the film we saw it. Semak hal ini setiap kali anda menulis klausa relatif.",
+					"Klausa relatif yang perlu ditulis tanpa koma dalam bahasa Inggeris: The woman who lives upstairs is a nurse (Wanita yang tinggal di tingkat atas itu jururawat). Koma akan bermaksud bahawa klausa itu hanya maklumat tambahan, dan ketika itu that tidak boleh digunakan lagi. Jadi, jangan letakkan koma dalam ayat seperti ini."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-clauses-1",
+						"text": "The man who lives next door is a doctor.",
+						"translation": "Lelaki yang tinggal di sebelah rumah itu ialah doktor.",
+						"focus": "who",
+						"distractors": [
+							"which",
+							"what",
+							"whose"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-2",
+						"text": "Is this the bus that goes to the station?",
+						"translation": "Inikah bas yang pergi ke stesen?",
+						"focus": "that",
+						"distractors": [
+							"what",
+							"who",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-3",
+						"text": "That's the café where we first met.",
+						"translation": "Itulah kafe tempat kami mula-mula berkenalan.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"who",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-4",
+						"text": "I've got a friend whose sister is a pilot.",
+						"translation": "Saya ada seorang kawan yang kakaknya juruterbang.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"which"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-5",
+						"text": "The film we saw last night was brilliant.",
+						"translation": "Filem yang kami tonton malam tadi memang hebat.",
+						"focus": "we saw",
+						"distractors": [
+							"we saw it",
+							"what we saw",
+							"which we saw it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-6",
+						"text": "Do you know anyone who speaks Japanese?",
+						"translation": "Adakah awak kenal sesiapa yang boleh bertutur dalam bahasa Jepun?",
+						"focus": "who speaks",
+						"distractors": [
+							"speaks",
+							"who speak",
+							"which speaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-7",
+						"text": "Here's the key which opens the back door.",
+						"translation": "Ini kunci yang membuka pintu belakang.",
+						"focus": "which",
+						"distractors": [
+							"who",
+							"where",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"that",
+					"where",
+					"whose"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "used to: I used to play football",
+			"lesson": {
+				"id": "a2-used-to",
+				"level": "a2",
+				"title": "used to: I used to play football (dahulu saya selalu ...)",
+				"summary": "Used to + bentuk dasar menerangkan tabiat dan keadaan pada masa lampau yang tidak lagi berlaku sekarang: I used to smoke. Ayat tanya dan ayat nafi dengan did: Did you use to...? I didn't use to... Used to tidak ada untuk masa kini; gunakan present simple, sering dengan usually.",
+				"pattern": [
+					"used to + bentuk dasar: I used to smoke. There used to be a cinema here.",
+					"Ayat tanya dan ayat nafi: Did you use to live here? We didn't use to have a car.",
+					"Masa kini: I usually get up at seven (bukan I use to)"
+				],
+				"body": [
+					"Dengan used to + bentuk dasar, anda menyatakan bahawa sesuatu kerap atau lazim berlaku pada masa dahulu tetapi tidak lagi sekarang: I used to smoke, but I stopped five years ago (Dahulu saya merokok, tetapi saya berhenti lima tahun yang lalu). Dalam bahasa Melayu, makna ini biasanya dinyatakan dengan dahulu atau dulu; dalam bahasa Inggeris, used to sudah membawa makna itu. Used to sesuai untuk perbuatan yang berulang (I used to play football, dahulu saya selalu bermain bola sepak) dan untuk keadaan (She used to be very shy, dahulu dia sangat pemalu). Dengan there: There used to be a cinema in our street (Dahulu ada pawagam di jalan kami). Sebutannya /ˈjuːs tə/, dengan bunyi s yang tajam, bukan z seperti dalam kata kerja use.",
+					"Ayat tanya dan ayat nafi dibentuk dengan did, dan oleh sebab did sudah menunjukkan masa lampau, selepasnya gunakan use tanpa d: Did you use to live in Manchester? (Adakah awak dahulu tinggal di Manchester?), We didn't use to have a car (Dahulu kami tidak ada kereta). Anda akan sering melihat tulisan Did you used to, tetapi dalam pengajaran dan dalam bahasa Inggeris yang teliti, bentuknya ialah use. Dalam semua ayat ini, anda boleh juga menggunakan past simple (kala lampau mudah): I played football when I was young. Used to hanya lebih menekankan bahawa hal itu suatu tabiat yang sudah berakhir.",
+					"Used to hanya ada untuk masa lampau. Untuk tabiat pada masa kini, gunakan present simple, sering dengan usually (biasanya): These days I usually get up at seven (Sekarang saya biasanya bangun pada pukul tujuh). I use to get up at seven salah. Selain itu, jangan keliru antara used to dengan be used to + -ing (sudah biasa dengan sesuatu, I'm used to getting up early); itu struktur lain yang diajarkan dalam pelajaran kemudian. Oleh sebab itu, I was used to smoke salah dari dua segi."
+				],
+				"examples": [
+					{
+						"id": "a2-used-to-1",
+						"text": "I used to smoke, but I stopped five years ago.",
+						"translation": "Dahulu saya merokok, tetapi saya berhenti lima tahun yang lalu.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"was used to",
+							"usually"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-2",
+						"text": "Did you use to live in Manchester?",
+						"translation": "Adakah awak dahulu tinggal di Manchester?",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"using",
+							"uses"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-3",
+						"text": "We didn't use to have a car.",
+						"translation": "Dahulu kami tidak ada kereta.",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"uses",
+							"using"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-4",
+						"text": "There used to be a cinema in our street.",
+						"translation": "Dahulu ada pawagam di jalan kami.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"used to being"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-5",
+						"text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+						"translation": "Semasa kecil dahulu, saya selalu menghabiskan setiap musim panas di ladang datuk dan nenek saya.",
+						"focus": "used to spend",
+						"distractors": [
+							"use to spend",
+							"was used to spend",
+							"used to spending"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-6",
+						"text": "These days I usually get up at seven.",
+						"translation": "Sekarang saya biasanya bangun pada pukul tujuh.",
+						"focus": "usually",
+						"distractors": [
+							"use to",
+							"used to",
+							"am used to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-7",
+						"text": "She used to be very shy, but now she loves parties.",
+						"translation": "Dahulu dia sangat pemalu, tetapi sekarang dia suka sekali akan majlis keramaian.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"is used to be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"use",
+					"usually",
+					"smoke"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Phrasal verbs: get up, turn on",
+			"lesson": {
+				"id": "a2-phrasal-verbs",
+				"level": "a2",
+				"title": "Phrasal verb: get up, turn on, look after",
+				"summary": "Phrasal verb ialah kata kerja + partikel seperti up, on, off dengan makna baharu: get up, look for, give up. Dalam banyak phrasal verb, kata nama boleh berada sebelum atau selepas partikel, tetapi kata ganti nama mesti di tengah: turn it on. Ada yang tidak boleh dipisahkan: look after the children.",
+				"pattern": [
+					"Kata kerja + partikel: get up, give up, find out, look for, look after",
+					"boleh dipisahkan: turn the light on / turn on the light, tetapi hanya turn it on",
+					"tidak boleh dipisahkan: look after the children, look for them"
+				],
+				"body": [
+					"Phrasal verb terdiri daripada kata kerja dan partikel kecil seperti up, down, on, off, out atau for. Gabungan ini sering membawa makna yang tidak dapat diteka daripada setiap katanya: give up (berhenti melakukan sesuatu, berputus asa), find out (mengetahui, mencari tahu), look after (menjaga seseorang), pick up (menjemput). Phrasal verb terdapat di mana-mana dalam bahasa Inggeris British sehari-hari, jauh lebih kerap daripada kata tunggal yang lebih formal: Orang berkata He gave up smoking (Dia sudah berhenti merokok) dan Can you find out when the train leaves? (Bolehkah awak cari tahu bila kereta api itu bertolak?). Pelajarilah phrasal verb seperti kosa kata, sentiasa bersama ayat contoh. Dalam bahasa Melayu, makna yang sama sering dinyatakan dengan satu kata kerja sahaja: get up (bangun), turn on (menghidupkan, memasang), put on (memakai), take off (menanggalkan). Oleh itu, jangan lupakan partikelnya.",
+					"Banyak phrasal verb yang mempunyai objek boleh dipisahkan: Kata nama boleh berada sebelum atau selepas partikel. Turn the light on dan turn on the light (Pasang lampu) kedua-duanya betul, begitu juga Take your shoes off dan Take off your shoes (Tanggalkan kasut awak). Namun, jika objeknya kata ganti nama seperti it, them, him atau you, kata itu mesti berada antara kata kerja dengan partikel: Turn it on, bukan turn on it; Put it on (Pakailah), bukan put on it; I'll pick you up (Saya akan jemput awak), bukan I'll pick up you. Inilah kesalahan yang paling kerap dengan phrasal verb.",
+					"Sesetengah phrasal verb tidak boleh dipisahkan; objeknya sentiasa berada selepas partikel, termasuk kata ganti nama. Antaranya look after (menjaga) dan look for (mencari): My grandmother looks after the children (Nenek saya menjaga kanak-kanak itu), I'm looking for my glasses (Saya sedang mencari cermin mata saya), Can you help me look for them? Di sini partikel itu sebenarnya kata sendi nama. Sama ada sesuatu phrasal verb boleh dipisahkan dapat disemak dalam kamus; kebanyakan yang menggunakan for, after dan into tidak boleh dipisahkan. Sesetengah phrasal verb biasanya digunakan tanpa objek: get up (bangun dari katil), wake up (terjaga), go out (keluar bersiar-siar)."
+				],
+				"examples": [
+					{
+						"id": "a2-phrasal-verbs-1",
+						"text": "The TV is too loud. Can you turn it down?",
+						"translation": "TV itu terlalu kuat. Boleh awak perlahankan?",
+						"focus": "turn it down",
+						"distractors": [
+							"turn down it",
+							"it turn down",
+							"turn it under"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-2",
+						"text": "I've lost my glasses. Can you help me look for them?",
+						"translation": "Cermin mata saya hilang. Boleh awak tolong saya mencarinya?",
+						"focus": "for",
+						"distractors": [
+							"up",
+							"out",
+							"on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-3",
+						"text": "Here's your coat. Put it on, it's freezing outside.",
+						"translation": "Ini kot awak. Pakailah, di luar sejuk sekali.",
+						"focus": "Put it on",
+						"distractors": [
+							"Put on it",
+							"Puts it on",
+							"On put it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-4",
+						"text": "My grandmother looks after the children on Fridays.",
+						"translation": "Nenek saya menjaga kanak-kanak itu pada hari Jumaat.",
+						"focus": "looks after the children",
+						"distractors": [
+							"looks the children after",
+							"looks after of the children"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-5",
+						"text": "He gave up smoking last year.",
+						"translation": "Dia berhenti merokok tahun lepas.",
+						"focus": "gave up",
+						"distractors": [
+							"gave off",
+							"gave out",
+							"gave in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-6",
+						"text": "Can you find out when the next train leaves?",
+						"translation": "Boleh awak cari tahu bila kereta api yang berikutnya bertolak?",
+						"focus": "find out",
+						"distractors": [
+							"find up",
+							"found out",
+							"find off"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-7",
+						"text": "I'll pick you up at the station at eight.",
+						"translation": "Saya akan jemput awak di stesen pada pukul lapan.",
+						"focus": "pick you up",
+						"distractors": [
+							"pick up you",
+							"you pick up",
+							"pick you on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-8",
+						"text": "Take your shoes off before you come in, please.",
+						"translation": "Tolong tanggalkan kasut awak sebelum masuk.",
+						"focus": "off",
+						"distractors": [
+							"of",
+							"out",
+							"down"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"get",
+					"turn",
+					"put",
+					"look",
+					"give",
+					"find",
+					"pick",
+					"take"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "into, out of, across: movement",
+			"lesson": {
+				"id": "a2-prepositions-movement",
+				"level": "a2",
+				"title": "Kata sendi nama untuk pergerakan: into, out of, across, through, past",
+				"summary": "Kata sendi nama untuk pergerakan menunjukkan arah: to, into, out of, onto, across, through, along, past, up, down, over, towards. Go home dan come home digunakan tanpa to. Arrive in untuk bandar dan negara, arrive at untuk bangunan dan tempat, bukan arrive to.",
+				"pattern": [
+					"to (ke), into (ke dalam), out of (keluar dari), onto (ke atas)",
+					"across (menyeberangi), through (melalui, menembusi), along (sepanjang), past (melepasi), towards (ke arah)",
+					"go home (tanpa to); arrive in London, arrive at the hotel; get on / off the bus, get in / out of the car"
+				],
+				"body": [
+					"Kata sendi nama untuk pergerakan menyatakan arah atau laluan pergerakan seseorang. To bermaksud ke: go to school (pergi ke sekolah), fly to Spain (terbang ke Sepanyol). Into bermaksud ke dalam: He jumped into the pool (Dia terjun ke dalam kolam renang). Out of ialah lawannya, iaitu keluar dari atau dari dalam: She took her phone out of her bag (Dia mengeluarkan telefonnya dari dalam beg). Onto bermaksud ke atas: The cat jumped onto the sofa (Kucing itu melompat ke atas sofa). Across bermaksud dari satu sisi ke sisi yang lain, iaitu menyeberangi atau merentasi: walk across the bridge (berjalan menyeberangi jambatan). Through bermaksud melalui bahagian dalam sesuatu: The train goes through a tunnel (Kereta api itu melalui terowong). Along bermaksud sepanjang atau menyusuri: walk along the river (berjalan menyusuri sungai). Past bermaksud melepasi atau melalui hadapan sesuatu: go past the church (berjalan melepasi gereja); jangan tulis seperti passed, iaitu bentuk lampau pass. Selain itu, ada up (naik), down (turun), over (melintasi bahagian atas sesuatu) dan towards (ke arah).",
+					"Bahasa Melayu membezakan tempat dengan arah melalui di dan ke: di dalam dapur (tempat) dan ke dalam dapur (arah). Bahasa Inggeris juga mempunyai kata yang berlainan: in dan on untuk tempat, into dan onto untuk pergerakan. Namun, selepas sesetengah kata kerja seperti get, put atau jump, in atau on juga digunakan untuk pergerakan dalam bahasa sehari-hari: get in the car (masuk ke dalam kereta), put it in the fridge (letakkannya di dalam peti sejuk). Home istimewa: Selepas go, come dan get, home digunakan tanpa kata sendi nama. I'm going home (Saya hendak pulang), What time did you get home? (Pukul berapa awak sampai di rumah?). Jadi, walaupun kita berkata pulang ke rumah, jangan tambah to di sini. I'm going to home atau at home untuk menyatakan arah salah; at home bermaksud di rumah, iaitu tempat anda berada.",
+					"Arrive (tiba, sampai) tidak digunakan dengan to, walaupun anda terfikir akan arah seperti dalam go to, atau akan ungkapan sampai ke. Untuk bandar dan negara, gunakan arrive in: What time did you arrive in London? (Pukul berapa awak tiba di London?) Untuk bangunan, stesen, lapangan terbang dan tempat lain, gunakan arrive at: We arrived at the hotel just before midnight (Kami tiba di hotel sejurus sebelum tengah malam). Dalam bahasa Melayu, kedua-duanya hanya tiba di, jadi anda perlu memilih antara in dengan at. Untuk kenderaan, pilihannya bergantung pada sama ada anda boleh berdiri dan berjalan di dalamnya atau duduk di atasnya: Bas, kereta api, kapal terbang, kapal, dan juga basikal menggunakan get on dan get off (naik, turun): Get off the bus at the next stop (Turun dari bas di perhentian yang berikutnya). Dalam kereta dan teksi, anda duduk di dalam, jadi gunakan get in dan get out of: Get in the car, we're late! (Masuk ke dalam kereta, kita sudah lewat!)"
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-movement-1",
+						"text": "He jumped into the pool.",
+						"translation": "Dia terjun ke dalam kolam renang.",
+						"focus": "into",
+						"distractors": [
+							"onto",
+							"to",
+							"in to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-2",
+						"text": "She took her phone out of her bag.",
+						"translation": "Dia mengeluarkan telefonnya dari dalam beg.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"off",
+							"from out"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-3",
+						"text": "I'm tired. I'm going home.",
+						"translation": "Saya penat. Saya hendak pulang ke rumah.",
+						"focus": "going home",
+						"distractors": [
+							"going to home",
+							"going at home",
+							"going in home"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-4",
+						"text": "What time did you arrive in London?",
+						"translation": "Pukul berapa awak tiba di London?",
+						"focus": "in",
+						"distractors": [
+							"to",
+							"on",
+							"onto"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-5",
+						"text": "We arrived at the hotel just before midnight.",
+						"translation": "Kami tiba di hotel sejurus sebelum tengah malam.",
+						"focus": "at",
+						"distractors": [
+							"to",
+							"on",
+							"into"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-6",
+						"text": "Get off the bus at the next stop.",
+						"translation": "Turun dari bas di perhentian yang berikutnya.",
+						"focus": "off",
+						"distractors": [
+							"out",
+							"down",
+							"away"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-7",
+						"text": "Get in the car, we're late!",
+						"translation": "Masuk ke dalam kereta, kita sudah lewat!",
+						"focus": "in",
+						"distractors": [
+							"on",
+							"onto",
+							"up"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-8",
+						"text": "Walk across the bridge and go past the church.",
+						"translation": "Berjalanlah menyeberangi jambatan dan melepasi gereja itu.",
+						"focus": "past",
+						"distractors": [
+							"passed",
+							"pass",
+							"over"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"into",
+					"across",
+					"through",
+					"along",
+					"past",
+					"arrive",
+					"home"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "all, every, each and both",
+			"lesson": {
+				"id": "a2-all-every-each",
+				"level": "a2",
+				"title": "all, every, each dan both: semua, setiap, kedua-dua",
+				"summary": "Every + tunggal (every day, every child), all + jamak atau kata nama tak terbilang (all children, all day = sepanjang hari). Each menekankan setiap anggota (each of them). Both bermaksud kedua-dua. All dan both berada selepas be dan sebelum kata kerja utama: They are all here, We both like jazz.",
+				"pattern": [
+					"every / each + tunggal: every child, each room has; all + jamak: all the shops are",
+					"each of / both of / all of + the, my, them: each of the students, both of them",
+					"Kedudukan: They are all here. We both like jazz."
+				],
+				"body": [
+					"Every bermaksud setiap atau tiap-tiap dan all bermaksud semua, tetapi bentuk selepasnya berbeza. Every digunakan dengan kata nama tunggal dan kata kerja tunggal (hanya dengan bilangan seperti every two weeks, setiap dua minggu, kata nama menjadi jamak): Every child in the class has got a tablet (Setiap kanak-kanak di dalam kelas itu mempunyai tablet). All digunakan dengan kata nama jamak atau kata nama tak terbilang: All the shops are closed on Sunday (Semua kedai tutup pada hari Ahad). Dalam bahasa Melayu, bentuk kata nama tidak berubah (setiap kedai, semua kedai), jadi perhatikan akhiran -s: every children atau all child tidak wujud. Berhati-hatilah dengan ungkapan masa: every day bermaksud setiap hari, all day bermaksud sepanjang hari: Yesterday I was in bed all day with a cold (Semalam saya terbaring di katil sepanjang hari kerana selesema). Begitu juga all morning (sepanjang pagi), all week (sepanjang minggu).",
+					"Each (setiap satu, masing-masing) serupa dengan every, tetapi menekankan setiap anggota dalam kumpulan, yang sering kali kecil: Each room has its own bathroom (Setiap bilik mempunyai bilik air sendiri). Each juga digunakan dengan bentuk tunggal. Sebelum the, my, these atau kata ganti nama, anda memerlukan of: each of the students, each of them (setiap seorang daripada mereka). Every tidak boleh digunakan begitu; every of them salah, dan yang betul ialah every one of them atau hanya each of them.",
+					"Both bermaksud kedua-dua dan sentiasa merujuk kepada tepat dua: I've got two sisters, and both of them live in Leeds (Saya ada dua orang kakak, dan kedua-duanya tinggal di Leeds). Both of digunakan sebelum them, us, the dan my, tetapi of sebelum the dan my boleh juga digugurkan: both my sisters. Untuk lebih daripada dua, gunakan all. All dan both boleh juga berada selepas subjek. Ketika itu, kedudukannya selepas be dan selepas kata kerja bantu, tetapi sebelum kata kerja utama: They are all here (Mereka semua ada di sini), We both like jazz (Kami berdua suka jaz). We like both jazz salah; dalam bahasa Inggeris, both berada sebelum like, sama seperti berdua berada sebelum suka dalam kami berdua suka jaz."
+				],
+				"examples": [
+					{
+						"id": "a2-all-every-each-1",
+						"text": "Every child in the class has got a tablet.",
+						"translation": "Setiap kanak-kanak di dalam kelas itu mempunyai tablet.",
+						"focus": "Every child",
+						"distractors": [
+							"All child",
+							"Every children",
+							"All the child"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-2",
+						"text": "All the shops are closed on Sunday.",
+						"translation": "Semua kedai tutup pada hari Ahad.",
+						"focus": "All",
+						"distractors": [
+							"Every",
+							"Each"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-3",
+						"text": "Yesterday I was in bed all day with a cold.",
+						"translation": "Semalam saya terbaring di katil sepanjang hari kerana selesema.",
+						"focus": "all day",
+						"distractors": [
+							"every day",
+							"all the days",
+							"whole day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-4",
+						"text": "The teacher spoke to each of the students.",
+						"translation": "Guru itu bercakap dengan setiap seorang daripada pelajar itu.",
+						"focus": "each of",
+						"distractors": [
+							"every of",
+							"each",
+							"every"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-5",
+						"text": "We both like jazz.",
+						"translation": "Kami berdua suka jaz.",
+						"focus": "We both like",
+						"distractors": [
+							"Both we like",
+							"We like both"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-6",
+						"text": "They are all here now, so we can start.",
+						"translation": "Mereka semua sudah ada di sini sekarang, jadi kita boleh mula.",
+						"focus": "all",
+						"distractors": [
+							"every",
+							"each of",
+							"whole"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-7",
+						"text": "I've got two sisters, and both of them live in Leeds.",
+						"translation": "Saya ada dua orang kakak, dan kedua-duanya tinggal di Leeds.",
+						"focus": "both of them",
+						"distractors": [
+							"both them",
+							"all of them",
+							"them both of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-8",
+						"text": "Each room has its own bathroom.",
+						"translation": "Setiap bilik mempunyai bilik air sendiri.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"all",
+					"every",
+					"each",
+					"both"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "before, after, when, until, while",
+			"lesson": {
+				"id": "a2-time-clauses",
+				"level": "a2",
+				"title": "Klausa waktu: before, after, when, until, while, as soon as",
+				"summary": "Selepas before, after, when, while, until dan as soon as, gunakan present simple untuk masa depan, bukan will: after I finish. Until bermaksud sampai (berterusan hingga waktu itu), by bermaksud selewat-lewatnya. During digunakan dengan kata nama, while dengan klausa.",
+				"pattern": [
+					"when / before / after / until / as soon as + present simple, will dalam klausa utama",
+					"until five (sepanjang masa sampai pukul lima) / by five (selewat-lewatnya pukul lima)",
+					"during + kata nama: during the film; while + klausa: while you were out"
+				],
+				"body": [
+					"Klausa waktu bermula dengan before (sebelum), after (selepas), when (apabila, ketika), while (semasa, sementara), until atau till (sampai, sehingga) dan as soon as (sebaik sahaja). Apabila anda bercakap tentang masa depan, klausa waktu menggunakan present simple, bukan will, sama seperti selepas if: I'll call you as soon as I get to the airport (Saya akan telefon awak sebaik sahaja saya sampai di lapangan terbang), After we finish dinner, we'll watch a film (Selepas kita habis makan malam, kita akan menonton filem), Brush your teeth before you go to bed (Gosok gigi sebelum awak masuk tidur). Will hanya berada dalam klausa utama. Seperti dengan if, klausa waktu boleh berada di hadapan atau di belakang; jika di hadapan, letakkan koma.",
+					"Until dan by kedua-duanya boleh dikaitkan dengan sampai, hingga atau sebelum, tetapi maknanya berbeza. Until (atau till) menyatakan bahawa sesuatu berterusan sepanjang masa sampai waktu tertentu: I'll be here until five (Saya akan berada di sini sampai pukul lima), Wait here until I come back (Tunggu di sini sampai saya kembali). By bermaksud selewat-lewatnya, tidak lebih lewat daripada: Please send me the report by Friday (Tolong hantar laporan itu kepada saya selewat-lewatnya pada hari Jumaat). Jika anda boleh berkata selewat-lewatnya dalam bahasa Melayu, by ialah pilihan yang betul. Send it until Friday ialah kesalahan yang biasa. Perhatikan juga bahawa by Friday merangkumi hari Jumaat itu sendiri, sedangkan before Friday bermaksud sebelum hari Jumaat.",
+					"During dan while kedua-duanya boleh bermaksud semasa, dan dalam bahasa Melayu semasa boleh diikuti kata nama atau klausa. Dalam bahasa Inggeris, anda perlu memilih. During ialah kata sendi nama dan digunakan dengan kata nama: I fell asleep during the film (Saya tertidur semasa filem itu). While ialah kata hubung dan memulakan klausa lengkap dengan subjek dan kata kerja: Somebody called while you were out (Ada orang telefon semasa awak keluar). Jadi, while the film atau during you were out salah."
+				],
+				"examples": [
+					{
+						"id": "a2-time-clauses-1",
+						"text": "I'll call you as soon as I get to the airport.",
+						"translation": "Saya akan telefon awak sebaik sahaja saya sampai di lapangan terbang.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"am getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-2",
+						"text": "Wait here until I come back.",
+						"translation": "Tunggu di sini sampai saya kembali.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"during",
+							"while"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-3",
+						"text": "Please send me the report by Friday.",
+						"translation": "Tolong hantar laporan itu kepada saya selewat-lewatnya pada hari Jumaat.",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"during"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-4",
+						"text": "I fell asleep during the film.",
+						"translation": "Saya tertidur semasa filem itu.",
+						"focus": "during",
+						"distractors": [
+							"while",
+							"for",
+							"when"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-5",
+						"text": "Somebody called while you were out.",
+						"translation": "Ada orang telefon semasa awak keluar.",
+						"focus": "while",
+						"distractors": [
+							"during",
+							"until",
+							"by"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-6",
+						"text": "Brush your teeth before you go to bed.",
+						"translation": "Gosok gigi sebelum awak masuk tidur.",
+						"focus": "go",
+						"distractors": [
+							"will go",
+							"went",
+							"goes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-7",
+						"text": "After we finish dinner, we'll watch a film.",
+						"translation": "Selepas kita habis makan malam, kita akan menonton filem.",
+						"focus": "finish",
+						"distractors": [
+							"will finish",
+							"finished",
+							"finishes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"before",
+					"after",
+					"until",
+					"while",
+					"during",
+					"soon"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "a few, a little, few, little",
+			"lesson": {
+				"id": "a2-few-little",
+				"level": "a2",
+				"title": "a few, a little, few, little: beberapa, sedikit, tidak banyak",
+				"summary": "A few digunakan dengan jamak, a little dengan kata nama tak terbilang; maknanya beberapa atau sedikit, dan nadanya positif. Tanpa a, few dan little bermaksud sedikit sahaja, tidak cukup, dan nadanya negatif. Dalam perbualan, orang sering berkata a bit of. Quite a few bermaksud agak banyak.",
+				"pattern": [
+					"a few + jamak (beberapa): a few questions; a little + tak terbilang (sedikit): a little milk",
+					"few / little tanpa a = sedikit sahaja, tidak cukup: very few people, very little time",
+					"a bit of + tak terbilang (lisan): a bit of Spanish; quite a few = agak banyak"
+				],
+				"body": [
+					"Few dan little kedua-duanya bermaksud jumlah yang kecil. Few digunakan dengan kata nama terbilang dalam bentuk jamak, little dengan kata nama tak terbilang: a few questions (beberapa soalan), a few minutes (beberapa minit), tetapi a little milk (sedikit susu), a little time (sedikit masa). Perbezaan ini sama seperti antara many dengan much. Bahasa Melayu membantu di sini: Jika anda akan menggunakan beberapa, biasanya pilihannya a few; jika anda akan menggunakan sedikit untuk sesuatu yang tidak dibilang, pilihannya a little. Namun, berhati-hatilah: sedikit boleh juga digunakan dengan benda yang boleh dibilang, dan ketika itu bahasa Inggeris tetap memerlukan few.",
+					"Artikel kecil a mengubah maknanya. A few dan a little positif: Ada sesuatu, tidak banyak, tetapi sekurang-kurangnya ada. Don't worry, we've still got a few minutes (Jangan risau, kita masih ada beberapa minit). Few dan little tanpa a negatif: hampir tidak ada, tidak cukup, seperti sedikit sahaja atau tidak banyak. Very few people came to the party (Sedikit sekali orang yang datang ke majlis itu), We've got very little time, so let's hurry (Masa kita sangat sedikit, jadi mari cepat). Few dan little sahaja berbunyi agak formal; dalam perbualan, kata ini biasanya digunakan bersama very, atau orang berkata not many dan not much.",
+					"Dalam bahasa lisan, orang British sangat kerap menyebut a bit of sebagai ganti a little: I speak a bit of Spanish (Saya boleh bertutur sedikit dalam bahasa Sepanyol), Can I have a bit of cake? (Boleh saya minta sedikit kek?) Kata of diperlukan di sini; a bit Spanish salah untuk makna ini. Quite a few pula bermaksud agak banyak, berlainan daripada yang mungkin anda sangka: There are quite a few good restaurants near here (Ada agak banyak restoran yang bagus berhampiran sini)."
+				],
+				"examples": [
+					{
+						"id": "a2-few-little-1",
+						"text": "Can I ask you a few questions?",
+						"translation": "Boleh saya tanya awak beberapa soalan?",
+						"focus": "a few",
+						"distractors": [
+							"a little",
+							"few",
+							"a bit"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-2",
+						"text": "Would you like a little milk in your tea?",
+						"translation": "Awak mahu sedikit susu dalam teh awak?",
+						"focus": "a little",
+						"distractors": [
+							"a few",
+							"little",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-3",
+						"text": "Very few people came to the party.",
+						"translation": "Sedikit sekali orang yang datang ke majlis itu.",
+						"focus": "few",
+						"distractors": [
+							"little",
+							"a few",
+							"less"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-4",
+						"text": "We've got very little time, so let's hurry.",
+						"translation": "Masa kita sangat sedikit, jadi mari cepat.",
+						"focus": "little",
+						"distractors": [
+							"few",
+							"a little",
+							"less"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-5",
+						"text": "I speak a bit of Spanish.",
+						"translation": "Saya boleh bertutur sedikit dalam bahasa Sepanyol.",
+						"focus": "a bit of",
+						"distractors": [
+							"a bit",
+							"a few",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-6",
+						"text": "There are quite a few good restaurants near here.",
+						"translation": "Ada agak banyak restoran yang bagus berhampiran sini.",
+						"focus": "quite a few",
+						"distractors": [
+							"quite a little",
+							"quite few",
+							"quite little"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-7",
+						"text": "Don't worry, we've still got a few minutes before the train leaves.",
+						"translation": "Jangan risau, kita masih ada beberapa minit sebelum kereta api bertolak.",
+						"focus": "a few",
+						"distractors": [
+							"few",
+							"a little",
+							"little"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"few",
+					"little",
+					"bit",
+					"quite"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "the red one, the new ones",
+			"lesson": {
+				"id": "a2-one-ones",
+				"level": "a2",
+				"title": "one dan ones: the red one, the brown ones",
+				"summary": "One dan ones menggantikan kata nama terbilang supaya anda tidak perlu mengulangnya, terutamanya selepas kata adjektif atau selepas this, that, which: I prefer the brown ones. Dengan kata nama tak terbilang, one tidak digunakan: I like white wine more than red.",
+				"pattern": [
+					"the / a + kata adjektif + one (tunggal) / ones (jamak): a new one, the brown ones",
+					"this one, that one, which one: Which one is yours?",
+					"tak terbilang tanpa one: white wine or red, bukan red one"
+				],
+				"body": [
+					"Dalam bahasa Melayu, anda boleh menggugurkan kata nama dan menggunakan yang: Saya tidak suka kasut hitam itu, saya lebih suka yang coklat. Dalam bahasa Inggeris, hal ini biasanya tidak boleh dilakukan dengan kata nama terbilang; selepas the, a atau this, kata adjektif biasa lazimnya tidak boleh berdiri sendiri. Supaya kata nama tidak diulang, gunakan one (tunggal) atau ones (jamak): I don't like the black shoes. I prefer the brown ones (Saya tidak suka kasut hitam itu. Saya lebih suka yang coklat). My old phone was slow, so I bought a new one (Telefon lama saya perlahan, jadi saya membeli yang baharu). Jadi, yang baharu ialah a new one, bukan a new. Kesalahan ini mudah berlaku, begitu juga kesalahan memilih one untuk jamak, kerana yang tidak membezakan tunggal dengan jamak.",
+					"One juga digunakan selepas this, that dan which: Do you want this cake or that one? (Awak mahu kek ini atau yang itu?), There are three bags here. Which one is yours? (Ada tiga buah beg di sini. Yang mana satu milik awak?). Dalam bentuk jamak, orang biasanya menyebut these dan those tanpa ones, tetapi which ones lazim digunakan. Selepas a, one digunakan bersama kata adjektif (a clean one, yang bersih); tanpa kata adjektif, sebut one sahaja: Have you got a pen? Yes, I've got one (Awak ada pen? Ya, saya ada satu).",
+					"One hanya menggantikan kata nama terbilang. Dengan kata nama tak terbilang seperti wine, milk, bread atau music, biarkan kata adjektif berdiri sendiri: I like white wine more than red (Saya lebih suka wain putih daripada wain merah). Red one salah di sini kerana wain tidak dibilang. Selepas bilangan tanpa kata adjektif juga biasanya tidak ada one: I've got two (saya ada dua). Sebagai ganti my one, biasanya sebut mine sahaja: It's mine (Itu milik saya)."
+				],
+				"examples": [
+					{
+						"id": "a2-one-ones-1",
+						"text": "I don't like the black shoes. I prefer the brown ones.",
+						"translation": "Saya tidak suka kasut hitam itu. Saya lebih suka yang coklat.",
+						"focus": "brown ones",
+						"distractors": [
+							"brown",
+							"brown one",
+							"brown them"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-2",
+						"text": "These cups are dirty. Can you get me a clean one?",
+						"translation": "Cawan-cawan ini kotor. Boleh awak ambilkan saya satu yang bersih?",
+						"focus": "a clean one",
+						"distractors": [
+							"a clean",
+							"clean one",
+							"a clean it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-3",
+						"text": "There are three bags here. Which one is yours?",
+						"translation": "Ada tiga buah beg di sini. Yang mana satu milik awak?",
+						"focus": "one",
+						"distractors": [
+							"ones",
+							"it",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-4",
+						"text": "I like white wine more than red.",
+						"translation": "Saya lebih suka wain putih daripada wain merah.",
+						"focus": "than red",
+						"distractors": [
+							"than red one",
+							"than red ones"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-5",
+						"text": "My old phone was slow, so I bought a new one.",
+						"translation": "Telefon lama saya perlahan, jadi saya membeli yang baharu.",
+						"focus": "a new one",
+						"distractors": [
+							"a new",
+							"new one",
+							"a new ones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-6",
+						"text": "Do you want this cake or that one?",
+						"translation": "Awak mahu kek ini atau yang itu?",
+						"focus": "that one",
+						"distractors": [
+							"that ones",
+							"those one",
+							"that it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-7",
+						"text": "These apples are nice, but the green ones are sweeter.",
+						"translation": "Epal-epal ini sedap, tetapi yang hijau lebih manis.",
+						"focus": "green ones",
+						"distractors": [
+							"green",
+							"green one",
+							"green apple"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"one"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "bored or boring?",
+			"lesson": {
+				"id": "a2-adjectives-ed-ing",
+				"level": "a2",
+				"title": "Kata adjektif dengan -ed dan -ing: bored atau boring?",
+				"summary": "Kata adjektif dengan -ed menyatakan perasaan seseorang (I'm bored, saya bosan), kata adjektif dengan -ing menyatakan perkara yang menimbulkan perasaan itu (The film is boring). Beberapa kata adjektif disusun mengikut urutan tetap: pendapat, saiz, usia, warna, bahan.",
+				"pattern": [
+					"-ed: perasaan seseorang: bored, interested, tired, excited, surprised",
+					"-ing: perkara yang menimbulkan perasaan itu: boring, interesting, tiring, exciting, surprising",
+					"Urutan: pendapat, saiz, usia, warna, bahan: a nice little old wooden box"
+				],
+				"body": [
+					"Banyak kata kerja perasaan mempunyai dua kata adjektif. Kata adjektif dengan -ed menerangkan perasaan seseorang: I'm bored (Saya bosan), We were very surprised (Kami sangat terkejut), The kids are so excited (Anak-anak sangat teruja). Kata adjektif dengan -ing menerangkan benda atau orang yang menimbulkan perasaan itu: The film was boring (Filem itu membosankan), It was a long, tiring journey (Perjalanan itu panjang dan memenatkan). Pasangan lain ialah interested dan interesting (berminat, menarik), tired dan tiring (penat, memenatkan), excited dan exciting (teruja, mengujakan).",
+					"Bahasa Melayu sering membuat perbezaan yang serupa dengan imbuhan: bosan ialah perasaan (bored), membosankan ialah sifat perkara yang menimbulkannya (boring); begitu juga penat dan memenatkan. Gunakan pasangan ini sebagai panduan. Pelajar mudah berkata I'm boring sedangkan yang dimaksudkan ialah I'm bored. Akan tetapi, I'm boring bermaksud saya membosankan, iaitu saya orang yang membosankan, dan tentu anda tidak mahu berkata begitu tentang diri sendiri. Begitu juga: Are you interested in history? (Adakah awak berminat dengan sejarah?), bukan Are you interesting in history. Panduan mudah: Untuk perasaan seseorang, gunakan -ed; jika anda menggunakan -ing tentang seseorang, anda menerangkan kesannya terhadap orang lain.",
+					"Jika ada beberapa kata adjektif sebelum kata nama, bahasa Inggeris menyusunnya mengikut urutan tetap: mula-mula pendapat (nice, beautiful, lovely), kemudian saiz (big, little), usia (old, new), warna (red, black) dan bahan (wooden, glass). Jadi, a nice little old wooden box (sebuah kotak kayu lama yang kecil dan cantik) dan He bought a beautiful old wooden table (Dia membeli sebuah meja kayu lama yang cantik). Perhatikan bahawa dalam bahasa Melayu, kata adjektif biasanya berada selepas kata nama, tetapi dalam bahasa Inggeris semuanya berada sebelum kata nama. Penutur jati tidak memikirkan urutan ini, tetapi urutan yang lain biasanya terus berbunyi janggal bagi mereka. Lebih daripada dua atau tiga kata adjektif jarang digunakan dalam bahasa sehari-hari."
+				],
+				"examples": [
+					{
+						"id": "a2-adjectives-ed-ing-1",
+						"text": "The film was so boring that I fell asleep.",
+						"translation": "Filem itu begitu membosankan sehingga saya tertidur.",
+						"focus": "boring",
+						"distractors": [
+							"bored",
+							"boredom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-2",
+						"text": "I'm so bored. Shall we go for a walk?",
+						"translation": "Saya bosan betul. Jom kita pergi berjalan-jalan?",
+						"focus": "bored",
+						"distractors": [
+							"boring",
+							"boredom"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-3",
+						"text": "Are you interested in history?",
+						"translation": "Adakah awak berminat dengan sejarah?",
+						"focus": "interested",
+						"distractors": [
+							"interesting",
+							"interest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-4",
+						"text": "It was a long, tiring journey.",
+						"translation": "Perjalanan itu panjang dan memenatkan.",
+						"focus": "tiring",
+						"distractors": [
+							"tired",
+							"tiredly"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-5",
+						"text": "We were very surprised to see him.",
+						"translation": "Kami sangat terkejut melihat dia.",
+						"focus": "surprised",
+						"distractors": [
+							"surprising",
+							"surprise"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-6",
+						"text": "The kids are so excited about the holiday.",
+						"translation": "Anak-anak sangat teruja tentang percutian itu.",
+						"focus": "excited",
+						"distractors": [
+							"exciting",
+							"excite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-7",
+						"text": "He bought a beautiful old wooden table.",
+						"translation": "Dia membeli sebuah meja kayu lama yang cantik.",
+						"focus": "beautiful old wooden",
+						"distractors": [
+							"wooden old beautiful",
+							"old beautiful wooden",
+							"beautiful wooden old"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bored",
+					"boring",
+					"interested",
+					"interesting",
+					"tired",
+					"excited",
+					"surprised"
+				]
+			}
+		}
+	]
+}

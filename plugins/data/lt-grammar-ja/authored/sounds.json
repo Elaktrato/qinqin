@@ -1,0 +1,317 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading Lithuanian: letters and sounds",
+			"lesson": {
+				"id": "sounds-letters",
+				"level": "sounds",
+				"title": "リトアニア語の読み方:文字と発音",
+				"summary": "リトアニア語のつづりは、ほぼ発音どおりです。追加の文字(ą ę į ų ė y ū č š ž)、2文字の組み合わせch、dz、dž、「ツ」の子音で読むc、そしてačiūのように前の子音を軟らかくするだけのiを覚えましょう。",
+				"pattern": [
+					"č = 「チャ」の子音、š = 「シャ」の子音、ž = 舌先を付けずに出す「ジャ」の子音、c = 「ツ」の子音",
+					"ą ę į ų ū y ėは長母音。įとyは同じ音",
+					"子音 + i + a・o・u系の母音:iは子音を軟らかくするだけ(ačiū、šiuo、kiaušinis)"
+				],
+				"body": [
+					"リトアニア語はラテン文字にいくつかの文字を加えて書きます。つづりはとても規則的で、それぞれの文字の音を覚えれば、ほとんどの単語を声に出して読めます。子音の多くは、ローマ字の読み方からおよその見当がつきます。まず覚えたいのは、「チャ」の子音に近いč(čia「ここ」)、「シャ」の子音に近いš(šuo「犬」)、「ジャ」の子音に近いž(žmona「妻」)です。žは、舌先を上あごに付けずに、息をこすらせて出し続けます。cは「カ」や「サ」の子音にはならず、いつも「ツ」の子音です(centras「中心」)。2文字で1つの音を表すこともあります。chは「ハ」の子音よりも口の奥で強くこする音で、ドイツ語のBachの最後の音に当たります(choras「合唱団」)。dzはdとzを一気に発音する音(dzūkas「ズーキヤ(Dzūkija)地方の男性」)、džは舌先をいったん上あごに付けてから出す「ジャ」の子音です(džiaugsmas「喜び」)。日本語ではžとdžの違いを意味の区別に使わないので、意識して練習しましょう。",
+					"リトアニア語には短母音と長母音があり、長さだけで単語が区別されることもあるので、母音は一つ一つ丁寧に読みましょう。「おばさん」と「おばあさん」を区別する日本語話者には、なじみやすい点です。下に小さなかぎの付いた文字ą、ę、į、ųは、昔は鼻母音でしたが、今は単に長いa、長いe、長いi、長いuです。knygą(「本を」という目的語の形)のąも長いaで、鼻にかかる響きはまったくありません。yも長いiなので、gyventi(住む、生きる)のyとįdomus(おもしろい)のįは同じ音です。ローマ字の「ヤ行」のyとは違うので注意してください。ūはačiū(ありがとう)やsūnus(息子)のように長いu、ただのuは短い音です。どちらも、日本語の「ウ」より唇を丸めて発音します。ėは口をあまり開けずに出す長い「エー」で、終わりを「イ」に近づけません(upė「川」)。ただのeは口を大きめに開け、「エ」と「ア」の間のような音になることがよくあります(medis「木」)。oはたいてい長く、「オー」のように読みます(namo「家へ」)。",
+					"j以外の子音には、硬い音と軟らかい音があります。i、y、į、e、ę、ėの前の子音は軟らかくなります。舌の中ほどを上あごに近づけて出す音で、「カ・ク・コ」に対する「キャ・キュ・キョ」の子音を思い浮かべるとよいでしょう。母音につられて自然に軟らかくなるので、特に練習が必要なことはあまりありません。注意したいのはつづりのほうです。a、o、u、ūの前で子音を軟らかくするとき、リトアニア語ではiを書きますが、このiは独立した母音ではありません。ačiū(ありがとう)のiはčを軟らかくするだけなので、a-či-ūではなく、a-čūと2音節で読みます。「アチウー」ではなく「アチュー」です。同じ働きのiは、šiuo(「これで」の「これ」に当たる形)、kiaušinis(卵。およそkyau-shi-nis、「キャウシニス」)のほか、broliai(兄弟たち)やtikiu(私は信じる)など、多くの語尾にも現れます。",
+					"この軟音のしるしのiを除けば、リトアニア語には原則として読まない文字がないので、書いてある文字はすべて読みましょう。laikraštis(新聞)は3音節で、子音も全部発音します。このとき、kとrの間やšとtの間に「ウ」などの母音を入れないようにするのが、日本語話者の注意点です。母音2つの組み合わせには、1音節で読むものがあります。aiは「アイ」(laikas「時間」)、eiは「エイ」(eiti「行く」)、auは「アウ」(autobusas「バス」)、ieは「イ」から「エ」へ滑らかに移る音(pienas「牛乳」)、uoは「ウ」から「オ」へ滑らかに移る音です(duona「パン」)。eiを「エー」と伸ばさないようにしましょう。どの音節に力点(アクセント)があるかは、文字からは分かりません。力点については別の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "sounds-letters-1",
+						"text": "Ačiū, labai skanu.",
+						"translation": "ありがとう、とてもおいしいです。",
+						"focus": "Ačiū",
+						"distractors": [
+							"Aciu",
+							"Ačių",
+							"Aču"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-2",
+						"text": "Čia mano šuo.",
+						"translation": "これは私の犬です。",
+						"focus": "šuo",
+						"distractors": [
+							"suo",
+							"šiuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-3",
+						"text": "Kiaušinis yra šaldytuve.",
+						"translation": "卵は冷蔵庫にあります。",
+						"focus": "Kiaušinis",
+						"distractors": [
+							"Kaušinis",
+							"Kiausinis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-4",
+						"text": "Mano draugas gyvena Vilniuje.",
+						"translation": "私の友達はビリニュスに住んでいます。",
+						"focus": "gyvena",
+						"distractors": [
+							"givena",
+							"gyvęna"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-5",
+						"text": "Mano žmona geria arbatą.",
+						"translation": "私の妻はお茶を飲んでいます。",
+						"focus": "žmona",
+						"distractors": [
+							"zmona",
+							"šmona"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-6",
+						"text": "Vaikai žaidžia kieme.",
+						"translation": "子供たちが庭で遊んでいます。",
+						"focus": "žaidžia",
+						"distractors": [
+							"žaidzia",
+							"žaidčia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-7",
+						"text": "Centras yra netoli.",
+						"translation": "中心街は遠くありません。",
+						"focus": "Centras",
+						"distractors": [
+							"Tsentras",
+							"Čentras",
+							"Kentras"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-8",
+						"text": "Choras dainuoja bažnyčioje.",
+						"translation": "合唱団が教会で歌っています。",
+						"focus": "Choras",
+						"distractors": [
+							"Koras",
+							"Horas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"tags": [
+					"pronunciation"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Stress and the accent marks",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"title": "力点とアクセント記号",
+				"summary": "リトアニア語の力点は自由で、どの音節にも置かれ、同じ単語でも形によって移ることがあります。辞書とこのアプリでは、鋭アクセント、重アクセント、波形の3つの記号で示しますが、普通の文章には書きません。",
+				"pattern": [
+					"力点は自由:単語のどの音節にも置かれる",
+					"同じ単語でも、形によって力点が移ることがある",
+					"記号は辞書とこのアプリで使い、普通の文章には書かない"
+				],
+				"body": [
+					"リトアニア語の2音節以上の単語には、ほかより強く発音する音節が1つあります。これを力点のある音節といいますが、普通のつづりを見ても、どの音節かは分かりません。日本語(共通語)のアクセントは主に声の高低ですが、リトアニア語の力点では、強さも大切です。力点の位置は自由です。vyras(男性)のように最初の音節にも、ranka(手)のように最後の音節にも、長い単語なら途中の音節にも置かれます。また、力点は移動します。つまり、同じ単語でも形によって位置が変わることがあります。vaikas(子供)の力点は最初の音節ですが、複数形のvaikai(子供たち)では最後の音節です。このような名詞や動詞は多いので、ある形の力点が分かっても、ほかの形の力点までは分かりません。",
+					"普通の文章ではこれがまったく分からないので、辞書、教科書、そしてこのアプリでは、3つのアクセント記号で力点を示します。鋭アクセント(右上がりの線)は、力点のある長母音や二重母音に付きます:výras(男性)。重アクセント(右下がりの線)は、力点のある短母音に付きます:rankà(手)、knygà(本)、žmogùs(人)。波形(波線)も力点のある長い音節を示します:vaĩkas(子供)、namõ(家へ)。同じ音節の中で母音の後にl、m、n、rが続くときは、波形がその子音の上に付くことがあります:vil̃kas(オオカミ)。複数形では、vaĩkasの力点は最後に移ります:vaikaĩ(子供たち)。",
+					"鋭アクセントと波形は、どちらも「この音節に力点を置いて長く発音する」という印です。2つの違いは声の高さの動きにあります。鋭アクセントでは声が高く始まって下がり、波形では上がります。言語学では重要な区別で、語尾の変化の一部もこれで説明できますが、学習者は区別しなくても十分に通じます。大切なのは、正しい音節に力点を置くこと、そして長い母音は長く、短い母音は短く保つことです。新しい単語を覚えるときは、記号の位置を確かめ、その力点で何度か声に出して言ってみましょう。",
+					"普通のリトアニア語では、この記号を書くことはありません。本にも新聞にも看板にもメッセージにも書かないので、自分で書くときも付けないでください。このアプリの文は普通の書き方で書かれていて、アプリが辞書のデータをもとに、単語の上にアクセント記号を表示します。つづりの一部ではなく、読むための助けとして使ってください。"
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Tas vyras yra mano tėvas.",
+						"translation": "あの男性は私の父です。",
+						"focus": "vyras",
+						"distractors": [
+							"vyrą",
+							"vyro"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Mano ranka šalta.",
+						"translation": "私の手は冷たいです。",
+						"focus": "ranka",
+						"distractors": [
+							"ranką",
+							"rankos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Vaikas miega.",
+						"translation": "子供が眠っています。(子供は一人)",
+						"focus": "Vaikas",
+						"distractors": [
+							"Vaiką",
+							"Vaiko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "Vaikai jau miega.",
+						"translation": "子供たちはもう眠っています。",
+						"focus": "Vaikai",
+						"distractors": [
+							"Vaikų",
+							"Vaikus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Miške gyvena vilkas.",
+						"translation": "森にオオカミが(一匹)すんでいます。",
+						"focus": "vilkas",
+						"distractors": [
+							"vilką",
+							"vilko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Vakare einu namo.",
+						"translation": "夕方、私は家へ帰ります。",
+						"focus": "namo",
+						"distractors": [
+							"namuose",
+							"namas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Ši knyga labai įdomi.",
+						"translation": "この本はとてもおもしろいです。",
+						"focus": "knyga",
+						"distractors": [
+							"knygą",
+							"knygos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Jis geras žmogus.",
+						"translation": "彼はいい人です。",
+						"focus": "žmogus",
+						"distractors": [
+							"žmogų",
+							"žmonės"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"tags": [
+					"pronunciation"
+				]
+			}
+		}
+	]
+}

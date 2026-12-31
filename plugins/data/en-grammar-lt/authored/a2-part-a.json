@@ -1,0 +1,1507 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Past continuous: I was working",
+			"lesson": {
+				"id": "a2-past-continuous",
+				"level": "a2",
+				"title": "Past continuous: I was working",
+				"summary": "Past continuous (was/were + -ing) nusako veiksmą, kuris tam tikru praeities momentu kaip tik vyko: At eight I was having dinner. Kartu su past simple jis rodo, kad veiksmą kas nors pertraukė: I was cooking when the phone rang.",
+				"pattern": [
+					"I / he / she / it was + -ing; you / we / they were + -ing",
+					"Neiginys: wasn't / weren't + -ing; klausimas: Was she working? Were you sleeping?",
+					"I was cooking (fonas) when the phone rang (trumpas įvykis)."
+				],
+				"body": [
+					"Past continuous (būtasis tęstinis laikas) sudaromas iš was arba were ir veiksmažodžio -ing formos: I was working (aš kaip tik dirbau), they were sleeping (jie kaip tik miegojo). Was vartojamas su I, he, she ir it, were – su you, we ir they. Neiginys yra wasn't arba weren't: I wasn't listening (aš nesiklausiau). Klausime veiksnys ir was/were susikeičia vietomis: What were you doing at ten last night? (Ką tu veikei vakar dešimtą vakaro?) Lietuvių kalboje atskiros įprastos formos tam nėra: sakome dirbau, viriau, o prireikus pridedame kaip tik arba tuo metu. Angliškai šią formą vartoti būtina, kai norima pasakyti, kad tam tikru momentu veiksmas jau vyko: At eight o'clock I was having dinner (Aštuntą valandą aš kaip tik vakarieniavau). O sakinys I had dinner at eight (aš pavakarieniavau aštuntą) reiškia, kad vakarienė aštuntą prasidėjo.",
+					"Ypač dažnai past continuous pasitaiko kartu su past simple (paprastuoju būtuoju laiku: I cooked, the phone rang). Ilgesnis veiksmas, kuris jau vyko, sakomas past continuous, o trumpas įvykis, kuris jį pertraukia, – past simple: I was cooking when the phone rang (Aš gaminau valgyti, kai suskambo telefonas). Įsiminkite: po when (kai) dažniausiai eina trumpas įvykis su past simple, po while (kol, tuo metu, kai) – ilgesnis veiksmas su past continuous: While we were walking home, it started to rain (Kai ėjome namo, pradėjo lyti). Lietuviai dažnai sako I cooked when the phone rang, nes ir gaminau, ir suskambo yra tas pats būtasis kartinis laikas; angliškai tai skamba taip, lyg gaminti būtumėte pradėję tik suskambus telefonui.",
+					"Pasakojimuose past continuous piešia foną, sceną prieš prasidedant tikrajam veiksmui: The sun was shining and the children were playing in the garden (Švietė saulė, ir vaikai žaidė sode). Toliau istorija pasakojama past simple: Suddenly a dog ran into the garden (Staiga į sodą įbėgo šuo). Būseną reiškiantys veiksmažodžiai, pavyzdžiui, know (žinoti), like (mėgti) ar want (norėti), paprastai -ing formos neturi: I knew the answer (aš žinojau atsakymą), ne I was knowing the answer."
+				],
+				"examples": [
+					{
+						"id": "a2-past-continuous-1",
+						"text": "At eight o'clock I was having dinner with my family.",
+						"translation": "Aštuntą valandą aš kaip tik vakarieniavau su šeima.",
+						"focus": "was having",
+						"distractors": [
+							"were having",
+							"was have",
+							"am having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-2",
+						"text": "I was cooking when the phone rang.",
+						"translation": "Aš gaminau valgyti, kai suskambo telefonas.",
+						"focus": "rang",
+						"distractors": [
+							"ringed",
+							"rings",
+							"has rung"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-3",
+						"text": "While we were walking home, it started to rain.",
+						"translation": "Kai ėjome namo, pradėjo lyti.",
+						"focus": "were walking",
+						"distractors": [
+							"was walking",
+							"are walking",
+							"have walked"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-4",
+						"text": "What were you doing at ten last night?",
+						"translation": "Ką tu veikei vakar dešimtą vakaro?",
+						"focus": "were you doing",
+						"distractors": [
+							"was you doing",
+							"you were doing",
+							"are you doing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-5",
+						"text": "Sorry, I wasn't listening. Can you say that again?",
+						"translation": "Atsiprašau, aš nesiklausiau. Ar gali pakartoti?",
+						"focus": "wasn't listening",
+						"distractors": [
+							"weren't listening",
+							"wasn't listen",
+							"not was listening"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-6",
+						"text": "The sun was shining and the children were playing in the garden.",
+						"translation": "Švietė saulė, ir vaikai žaidė sode.",
+						"focus": "were playing",
+						"distractors": [
+							"was playing",
+							"were play",
+							"are playing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-continuous-7",
+						"text": "Were you working yesterday afternoon?",
+						"translation": "Ar vakar po pietų tu dirbai?",
+						"focus": "Were",
+						"distractors": [
+							"Was",
+							"Did",
+							"Are"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"while",
+					"when"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Present perfect: I have seen",
+			"lesson": {
+				"id": "a2-present-perfect",
+				"level": "a2",
+				"title": "Present perfect: I have seen",
+				"summary": "Present perfect (have/has + past participle) pasako, ką gyvenime jau esate patyrę, nenurodant laiko: Have you ever been to Scotland? I've never eaten sushi. Pamokoje – ir svarbiausi netaisyklingi dalyviai bei been ir gone skirtumas.",
+				"pattern": [
+					"I / you / we / they have ('ve) + past participle; he / she / it has ('s) + past participle",
+					"Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+					"He's been to Spain (buvo ten ir grįžo) / He's gone to Spain (dabar yra ten)"
+				],
+				"body": [
+					"Present perfect (esamasis atliktinis laikas) sudaromas iš have arba has ir past participle (būtojo laiko dalyvio, trečiosios veiksmažodžio formos): I have seen (aš esu matęs, mačiau), she has worked (ji yra dirbusi, dirbo). Has vartojamas su he, she ir it, have – su visais kitais. Kalbant beveik visada sutraukiama: I've, you've, we've, they've, he's, she's, it's; neiginiai – haven't ir hasn't: I haven't done my homework (Aš nepadariau namų darbų). Dėmesio: he's gali būti he is arba he has; tai parodo po jo einantis veiksmažodis: he's working (jis dabar dirba), he's worked (jis yra dirbęs). Lietuviškai tokioje formoje vartojame būti (esu matęs, yra atvykusi), o angliškai pagalbinis veiksmažodis yra have, taip pat ir su judėjimo veiksmažodžiais: She has arrived (ji atvyko, yra atvykusi), ne she is arrived.",
+					"Taisyklingų veiksmažodžių dalyvis turi galūnę -ed, kaip ir past simple: work, worked; play, played. Dažniausius netaisyklingus veiksmažodžius geriausia išmokti atmintinai su visomis trimis formomis: be, was/were, been (būti); do, did, done (daryti); see, saw, seen (matyti); go, went, gone (eiti, važiuoti); make, made, made (gaminti, daryti); write, wrote, written (rašyti); eat, ate, eaten (valgyti). Tipiška klaida – pavartoti antrąją formą: I've never ate sushi yra neteisinga, taisyklinga I've never eaten sushi (Aš niekada nesu valgęs sušių).",
+					"Present perfect vartojamas kalbant apie gyvenimo patirtį iki dabar, kai nesvarbu, kada tiksliai kas nors įvyko. Lietuviškai tai panašu į esu buvęs, esu matęs. Čia tinka ever (kada nors) klausimuose ir never (niekada): Have you ever been to Scotland? (Ar esi kada nors buvęs Škotijoje?) We've seen that film three times (Tą filmą esame matę tris kartus). Jeigu nurodote praėjusį laiką, pavyzdžiui, yesterday (vakar) ar last year (pernai), reikia past simple; apie tai – kita pamoka.",
+					"Su go present perfect turi dvi galimybes, kurių reikšmė skiriasi: gone ir been, veiksmažodžio be dalyvį. Been reiškia, kad žmogus kur nors buvo ir jau grįžo: She's been to Spain (Ji yra buvusi Ispanijoje). Gone reiškia, kad žmogus išvyko ir tebėra ten: She's gone to Spain. She'll be back next week (Ji išvažiavo į Ispaniją. Grįš kitą savaitę). Todėl apie kelionių patirtį klausiama Have you ever been to ...?, o ne su gone. Atkreipkite dėmesį ir į prielinksnį: lietuviškai sakome buvęs Ispanijoje, o angliškai šioje reikšmėje – been to Spain."
+				],
+				"examples": [
+					{
+						"id": "a2-present-perfect-1",
+						"text": "Have you ever been to Scotland?",
+						"translation": "Ar esi kada nors buvęs Škotijoje?",
+						"focus": "been",
+						"distractors": [
+							"was",
+							"go",
+							"went"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-2",
+						"text": "I've never eaten sushi.",
+						"translation": "Aš niekada nesu valgęs sušių.",
+						"focus": "eaten",
+						"distractors": [
+							"ate",
+							"eat",
+							"eated"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-3",
+						"text": "She's gone to Spain. She'll be back next week.",
+						"translation": "Ji išvažiavo į Ispaniją. Grįš kitą savaitę.",
+						"focus": "gone",
+						"distractors": [
+							"been",
+							"went",
+							"go"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-4",
+						"text": "We've seen that film three times.",
+						"translation": "Tą filmą esame matę tris kartus.",
+						"focus": "seen",
+						"distractors": [
+							"saw",
+							"see",
+							"seed"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-5",
+						"text": "My brother has written two books.",
+						"translation": "Mano brolis yra parašęs dvi knygas.",
+						"focus": "has written",
+						"distractors": [
+							"have written",
+							"has wrote",
+							"is written"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-6",
+						"text": "I haven't done my homework.",
+						"translation": "Aš nepadariau namų darbų.",
+						"focus": "haven't done",
+						"distractors": [
+							"haven't did",
+							"hasn't done",
+							"don't have done"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-present-perfect-7",
+						"text": "They've made a cake for your birthday.",
+						"translation": "Jie iškepė tortą tavo gimtadieniui.",
+						"focus": "made",
+						"distractors": [
+							"maked",
+							"make",
+							"makes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"ever",
+					"never",
+					"be",
+					"go"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "I have seen or I saw?",
+			"lesson": {
+				"id": "a2-perfect-or-past",
+				"level": "a2",
+				"title": "I have seen ar I saw? Present perfect ar past simple",
+				"summary": "Present perfect sieja praeitį su dabartimi ir nenurodo praėjusio laiko (Have you ever met ...? So far we have had three tests). Kai laikas nurodytas ir jau praėjęs arba kai klausiama su when, vartojamas past simple: I saw Anna yesterday. When did you arrive?",
+				"pattern": [
+					"praėjęs laikas nenurodytas, ryšys su dabartimi: Have you ever ...? I've lost my keys. so far this term",
+					"praėjęs laikas: I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+					"ne: I have seen him yesterday."
+				],
+				"body": [
+					"Lietuviškai mačiau tinka abiem atvejais: ir Vakar mačiau Aną, ir Šį filmą jau mačiau. Angliškai reikia rinktis, ir present perfect negali eiti kartu su jau praėjusio, užbaigto laiko nuoroda. I have seen Anna yesterday yra klaida. Vos tik pasakote, kada tai buvo – yesterday (vakar), last week (praėjusią savaitę), in 2019 (2019 metais), two days ago (prieš dvi dienas) ar at the weekend (savaitgalį, kai jis jau praėjęs), – reikia past simple: I saw Anna yesterday (Vakar mačiau Aną). Tas pats galioja klausimams su when (kada), nes jais klausiama apie praėjusį momentą: When did you arrive? (Kada tu atvykai?), ne When have you arrived?",
+					"Present perfect renkamės tada, kai praeitis susijusi su dabartimi ir praėjęs laikas nenurodomas. Tai gali būti gyvenimo patirtis iki šiandien: Have you ever met a famous person? (Ar esi kada nors sutikęs įžymų žmogų?) Tai gali būti rezultatai, svarbūs ir dabar: I've lost my keys (Aš pamečiau raktus, ir jų vis dar nėra). Taip pat tai gali būti dar nepasibaigę laikotarpiai, pavyzdžiui, today (šiandien), this week (šią savaitę) ar so far (iki šiol, kol kas): So far we have had three tests this term (Šį trimestrą kol kas rašėme tris kontrolinius).",
+					"Past simple tinka ir užbaigtoms istorijoms bei žmonėms ir dalykams, kurių jau nebėra: Shakespeare wrote Hamlet (Šekspyras parašė „Hamletą“), nes jo gyvenimas baigėsi. Pokalbis dažnai prasideda present perfect, o kai pereinama prie smulkmenų, tęsiamas past simple: Have you ever been to Paris? Yes, we went there last summer (Ar esi kada nors buvęs Paryžiuje? Taip, važiavome ten praėjusią vasarą). Taigi paklauskite savęs: ar sakau, kada tai buvo, ar dalykas jau baigtas? Tada past simple. Ar kalbu apie laiką iki dabar? Tada present perfect."
+				],
+				"examples": [
+					{
+						"id": "a2-perfect-or-past-1",
+						"text": "I saw Anna yesterday.",
+						"translation": "Vakar mačiau Aną.",
+						"focus": "saw",
+						"distractors": [
+							"have seen",
+							"see",
+							"am seeing"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-2",
+						"text": "When did you arrive?",
+						"translation": "Kada tu atvykai?",
+						"focus": "did you arrive",
+						"distractors": [
+							"have you arrived",
+							"you arrived",
+							"did you arrived"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-3",
+						"text": "Have you ever met a famous person?",
+						"translation": "Ar esi kada nors sutikęs įžymų žmogų?",
+						"focus": "Have",
+						"distractors": [
+							"Do",
+							"Are",
+							"Has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-4",
+						"text": "We went to Paris last summer.",
+						"translation": "Praėjusią vasarą važiavome į Paryžių.",
+						"focus": "went",
+						"distractors": [
+							"have gone",
+							"have been",
+							"go"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-5",
+						"text": "Shakespeare wrote Hamlet.",
+						"translation": "Šekspyras parašė „Hamletą“.",
+						"focus": "wrote",
+						"distractors": [
+							"has written",
+							"has wrote",
+							"was write"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-6",
+						"text": "So far we have had three tests this term.",
+						"translation": "Šį trimestrą kol kas rašėme tris kontrolinius.",
+						"focus": "have had",
+						"distractors": [
+							"had",
+							"were having",
+							"has had"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfect-or-past-7",
+						"text": "Did you see the match last night?",
+						"translation": "Ar matei vakar vakare rungtynes?",
+						"focus": "Did",
+						"distractors": [
+							"Have",
+							"Do",
+							"Has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"yesterday",
+					"when",
+					"ever",
+					"last"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "just, already and yet",
+			"lesson": {
+				"id": "a2-just-already-yet",
+				"level": "a2",
+				"title": "Just, already ir yet su present perfect",
+				"summary": "Britų anglų kalboje just (ką tik), already (jau) ir yet (jau, dar ne) vartojami su present perfect. Just ir already dažniausiai stovi prieš dalyvį, yet – klausimų ir neiginių gale: Have you eaten yet? I haven't finished yet. I still haven't ...",
+				"pattern": [
+					"I've just arrived. We've already booked. (tarp have ir dalyvio)",
+					"Have you eaten yet? I haven't finished yet. (yet sakinio gale)",
+					"I still haven't found it. (still prieš haven't)"
+				],
+				"body": [
+					"Britų anglų kalboje su just, already ir yet vartojamas present perfect, nes kalbama apie tai, kas iki šiol įvyko arba neįvyko. Just reiškia ką tik, visai neseniai: I've just arrived at the station (Aš ką tik atvykau į stotį). Already reiškia jau, anksčiau, nei tikėtasi: We've already booked the tickets (Mes jau užsisakėme bilietus). Abu dažniausiai stovi tarp have/has ir dalyvio; already išgirsite ir sakinio gale: I've done it already (Aš jau tai padariau). Amerikiečių anglų kalboje čia dažnai girdimas past simple: I just arrived, did you eat yet?; britų anglų kalboje norma yra present perfect.",
+					"Yet vartojamas klausimuose ir neiginiuose ir stovi sakinio gale. Klausime jis reiškia jau: Have you eaten yet? (Ar tu jau pavalgei?) Neiginyje kartu su haven't jis reiškia dar ne: I haven't finished yet (Aš dar nebaigiau). Čia slypi tipiški spąstai: lietuviškas jau klausime angliškai paprastai yra yet, ne already. Already klausime reiškia nuostabą: Have you already finished? That was quick! (Negi tu jau baigei? Kaip greitai!)",
+					"Still (vis dar, tebe-) neiginyje stovi prieš haven't arba hasn't ir pabrėžia, kad kas nors jau seniai turėjo įvykti: I still haven't found my passport (Aš vis dar neradau savo paso). Palyginkite: I haven't found it yet skamba neutraliai (dar neradau), o I still haven't found it – nekantriai arba susirūpinus (vis dar neradau). Atsakymuose yet taip pat stovi gale: Is Tom here? No, he hasn't arrived yet (Ar Tomas čia? Ne, jis dar neatvyko)."
+				],
+				"examples": [
+					{
+						"id": "a2-just-already-yet-1",
+						"text": "I've just arrived at the station.",
+						"translation": "Aš ką tik atvykau į stotį.",
+						"focus": "just",
+						"distractors": [
+							"yet",
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-2",
+						"text": "Have you eaten yet?",
+						"translation": "Ar tu jau pavalgei?",
+						"focus": "yet",
+						"distractors": [
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-3",
+						"text": "I haven't finished yet.",
+						"translation": "Aš dar nebaigiau.",
+						"focus": "yet",
+						"distractors": [
+							"already",
+							"still",
+							"since"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-4",
+						"text": "We've already booked the tickets.",
+						"translation": "Mes jau užsisakėme bilietus.",
+						"focus": "already",
+						"distractors": [
+							"yet",
+							"still",
+							"ever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-5",
+						"text": "I still haven't found my passport.",
+						"translation": "Aš vis dar neradau savo paso.",
+						"focus": "still",
+						"distractors": [
+							"yet",
+							"already",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-6",
+						"text": "Is Tom here? No, he hasn't arrived yet.",
+						"translation": "Ar Tomas čia? Ne, jis dar neatvyko.",
+						"focus": "hasn't arrived",
+						"distractors": [
+							"has arrived",
+							"hasn't arrive",
+							"isn't arrived"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-just-already-yet-7",
+						"text": "Have you already finished? That was quick!",
+						"translation": "Negi tu jau baigei? Kaip greitai!",
+						"focus": "already",
+						"distractors": [
+							"yet",
+							"still"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"just",
+					"already",
+					"yet",
+					"still"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "for, since and How long have you...?",
+			"lesson": {
+				"id": "a2-for-since",
+				"level": "a2",
+				"title": "For, since ir How long have you ...?",
+				"summary": "Tam, kas prasidėjo praeityje ir tebesitęsia, anglų kalboje vartojamas present perfect, o ne esamasis laikas kaip lietuvių kalboje: I've lived here for three years / since 2021. For eina prieš trukmę, since – prieš pradžios momentą; ago pasako, prieš kiek laiko kas nors įvyko.",
+				"pattern": [
+					"I've lived here for three years. (for + trukmė)",
+					"I've lived here since 2021 / since I was a child. (since + pradžios momentas)",
+					"How long have you known her? / I met him ten years ago. (past simple)"
+				],
+				"body": [
+					"Lietuviškai sakome Aš čia gyvenu trejus metus, esamuoju laiku. Angliškai taip negalima: I live here since three years yra klaida. Būsenai, kuri prasidėjo praeityje ir tebesitęsia, reikia present perfect: I've lived here for three years (Aš čia gyvenu trejus metus). Esamasis laikas I live here pasako tik tai, kur gyvenate dabar; ryšį tarp praeities ir šiandienos angliškai išreiškia veiksmažodžio laikas.",
+					"For stovi prieš laikotarpį, tai yra trukmę, kurią lietuviškai dažniausiai nusakome vienu galininku, be prielinksnio: for three years (trejus metus), for two weeks (dvi savaites), for ages (visą amžinybę). Since stovi prieš momentą, kada viskas prasidėjo, ir atitinka lietuvišką nuo: since 2021 (nuo 2021 metų), since Monday (nuo pirmadienio), since last June (nuo praėjusio birželio), since I was a child (nuo tada, kai buvau vaikas). Paklauskite savęs: kiek laiko? Tada for. Nuo kada? Tada since. Apie trukmę klausiama How long have you ...?: How long have you known her? (Kiek laiko tu ją pažįsti?), ne How long do you know her?",
+					"Ago yra kas kita: jis atitinka lietuvišką prieš, bet stovi po laiko nuorodos ir pasako, kada įvyko užbaigtas veiksmas, skaičiuojant atgal nuo šiandien. Todėl jis vartojamas su past simple: I met him ten years ago (Aš su juo susipažinau prieš dešimt metų). Palyginkite: I've known him for ten years (Aš jį pažįstu dešimt metų) nusako būseną iki šiandien, o I met him ten years ago nurodo momentą, kada ji prasidėjo. For tinka ir neiginiuose: I haven't seen Mark for ages (Visą amžinybę nemačiau Marko)."
+				],
+				"examples": [
+					{
+						"id": "a2-for-since-1",
+						"text": "I've lived here for three years.",
+						"translation": "Aš čia gyvenu trejus metus.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"during",
+							"ago"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-2",
+						"text": "She's worked at the hospital since 2021.",
+						"translation": "Ji dirba ligoninėje nuo 2021 metų.",
+						"focus": "since",
+						"distractors": [
+							"for",
+							"from",
+							"ago"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-3",
+						"text": "How long have you known her?",
+						"translation": "Kiek laiko tu ją pažįsti?",
+						"focus": "have you known",
+						"distractors": [
+							"do you know",
+							"are you knowing",
+							"you have known"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-4",
+						"text": "They have had their dog since Christmas.",
+						"translation": "Jie turi savo šunį nuo Kalėdų.",
+						"focus": "have had",
+						"distractors": [
+							"have",
+							"are having",
+							"had"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-5",
+						"text": "I met him ten years ago.",
+						"translation": "Aš su juo susipažinau prieš dešimt metų.",
+						"focus": "ago",
+						"distractors": [
+							"for",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-6",
+						"text": "I haven't seen Mark for ages.",
+						"translation": "Visą amžinybę nemačiau Marko.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"ago",
+							"during"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-for-since-7",
+						"text": "I've lived in London since I was a child.",
+						"translation": "Gyvenu Londone nuo tada, kai buvau vaikas.",
+						"focus": "I've lived",
+						"distractors": [
+							"I live",
+							"I'm living",
+							"I lived"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"for",
+					"since",
+					"ago",
+					"long"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "going to: plans and predictions",
+			"lesson": {
+				"id": "a2-going-to",
+				"level": "a2",
+				"title": "Going to: planai ir spėjimai",
+				"summary": "Be going to + bendratis be to pasako, ką jau esate suplanavę (I'm going to study medicine), ir nuspėja tai, kas jau dabar matyti (Look at those clouds, it's going to rain). Going to go yra taisyklinga; gonna girdima tik šnekamojoje kalboje.",
+				"pattern": [
+					"am / is / are + going to + bendratis be to: I'm going to study medicine.",
+					"Neiginys: I'm not / she isn't / we aren't going to ...; klausimas: Are you going to ...?",
+					"Look at those clouds. It's going to rain."
+				],
+				"body": [
+					"Going to konstrukciją sudaro tinkama be forma (am, is, are), going to ir pagrindinė veiksmažodžio forma, bendratis be to: I'm going to study medicine (Aš ketinu studijuoti mediciną). Neiginys: We aren't going to move house this year (Šiemet mes neketiname kraustytis); klausimas: Are you going to watch the match tonight? (Ar žiūrėsi šįvakar rungtynes?) Po šio to visada eina pagrindinė forma, niekada -ing forma: going to study, ne going to studying. Be praleisti negalima: I'm going to, ne I going to.",
+					"Going to vartojamas planams, kuriuos nusprendėte dar prieš kalbėdami: I've decided. I'm going to learn to drive (Aš apsisprendžiau. Mokysiuosi vairuoti). Lietuviškai tam pakanka būsimojo laiko (mokysiuosi) arba sakome ketinu, žadu, ruošiuosi. Su going to sakomi ir spėjimai, kuriems jau dabar matote aiškų pagrindą; lietuviškai čia dažnai pridedame tuoj: Look at those clouds. It's going to rain (Pažiūrėk į tuos debesis. Tuoj lis). Be careful! You're going to fall (Atsargiai! Tuoj pargriūsi).",
+					"Going to go gali atrodyti kaip pasikartojimas, bet tai visiškai įprasta: She's going to go to Italy in the summer (Vasarą ji ketina važiuoti į Italiją). Tiesa, daug kas sako ir trumpiau, She's going to Italy in the summer, su present continuous, kuriuo nusakomi sutarti dalykai. Gonna yra greitas šnekamosios kalbos going to tarimas (I'm gonna call her – aš jai paskambinsiu); jį girdėsite filmuose ir dainose, bet įprastuose tekstuose taip nerašoma."
+				],
+				"examples": [
+					{
+						"id": "a2-going-to-1",
+						"text": "I'm going to study medicine next year.",
+						"translation": "Kitais metais ketinu studijuoti mediciną.",
+						"focus": "going to study",
+						"distractors": [
+							"going study",
+							"going to studying",
+							"go to study"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-2",
+						"text": "Look at those clouds. It's going to rain.",
+						"translation": "Pažiūrėk į tuos debesis. Tuoj lis.",
+						"focus": "going to rain",
+						"distractors": [
+							"going to raining",
+							"going rain",
+							"go to rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-3",
+						"text": "Are you going to watch the match tonight?",
+						"translation": "Ar žiūrėsi šįvakar rungtynes?",
+						"focus": "going to watch",
+						"distractors": [
+							"going watch",
+							"go to watch",
+							"going to watched"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-4",
+						"text": "We aren't going to move house this year.",
+						"translation": "Šiemet mes neketiname kraustytis.",
+						"focus": "aren't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"won't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-5",
+						"text": "She's going to go to Italy in the summer.",
+						"translation": "Vasarą ji ketina važiuoti į Italiją.",
+						"focus": "going to go",
+						"distractors": [
+							"going go",
+							"going to going",
+							"go to go"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-6",
+						"text": "Be careful! You're going to fall.",
+						"translation": "Atsargiai! Tuoj pargriūsi.",
+						"focus": "going to fall",
+						"distractors": [
+							"going to falling",
+							"going fall",
+							"go to fall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-going-to-7",
+						"text": "I've decided. I'm going to learn to drive.",
+						"translation": "Aš apsisprendžiau. Mokysiuosi vairuoti.",
+						"focus": "I'm going to learn",
+						"distractors": [
+							"I going to learn",
+							"I'm go to learn",
+							"I'm going learn"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "will and shall",
+			"lesson": {
+				"id": "a2-will",
+				"level": "a2",
+				"title": "Will ir shall: I'll help you, Shall I ...?",
+				"summary": "Will ('ll) vartojamas kalbant priimtiems sprendimams (I'll take the green one), pasiūlymams ir pažadams (I'll phone you tomorrow) bei nuomone pagrįstiems spėjimams (I think she'll win). Shall I ...? ir Shall we ...? – britiški pasiūlymai. Will čia nereiškia norėti.",
+				"pattern": [
+					"will ('ll) + bendratis be to; neiginys won't + bendratis be to",
+					"I'll take the green one. I think she'll win. He won't eat his vegetables.",
+					"Shall I open the window? Shall we go for a walk?"
+				],
+				"body": [
+					"Will visiems asmenims vienodas ir stovi prieš pagrindinę veiksmažodžio formą, bendratį be to: I will help (aš padėsiu), she will help (ji padės). Kalbant jis beveik visada sutraukiamas į 'll: I'll, you'll, she'll, we'll. Neiginys yra won't (will not): I won't tell anyone, I promise (Niekam nesakysiu, pažadu). Lietuviškai būsimąjį laiką rodo priesaga ir galūnė (padėsiu, padės), o angliškai – atskiras žodis will. Nepainiokite jo su norėti: I will go reiškia aš eisiu, ne aš noriu eiti; aš noriu yra I want: I want to go home (Aš noriu namo).",
+					"Will vartojamas sprendimui, kurį priimate čia pat kalbėdami: The green one or the blue one? I'll take the green one (Žalią ar mėlyną? Imsiu žalią). Jeigu apsisprendėte jau anksčiau, vartokite going to (žr. pamoką apie going to). Lietuviškas būsimasis laikas šio skirtumo nerodo, todėl jį reikia įsidėmėti. Will vartojamas ir pasiūlymams bei pažadams: I'll phone you tomorrow (Rytoj tau paskambinsiu), taip pat spėjimams, pagrįstiems jūsų nuomone, dažnai su I think: I think she'll win the race (Manau, ji laimės lenktynes). Won't gali reikšti ir tai, kad žmogus ko nors nenori daryti ir atsisako: He won't eat his vegetables (Jis atsisako valgyti daržoves).",
+					"Shall britų anglų kalboje daugiausia vartojamas klausimuose su I ir we, kai ką nors siūlome: Shall I open the window? (Ar atidaryti langą?) Shall we go for a walk after lunch? (Gal po pietų eikime pasivaikščioti?) Taigi lietuviškas klausimas su bendratimi, pavyzdžiui, Ar padėti?, virsta Shall I ...?, o siūlymas Gal eikime ...? – Shall we ...?. Amerikiečių anglų kalboje čia dažniau išgirsite Should I ...? arba Do you want me to ...?."
+				],
+				"examples": [
+					{
+						"id": "a2-will-1",
+						"text": "The green one or the blue one? I'll take the green one.",
+						"translation": "Žalią ar mėlyną? Imsiu žalią.",
+						"focus": "I'll take",
+						"distractors": [
+							"I will to take",
+							"I taking",
+							"I'll taking"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-2",
+						"text": "I won't tell anyone, I promise.",
+						"translation": "Niekam nesakysiu, pažadu.",
+						"focus": "won't",
+						"distractors": [
+							"willn't",
+							"not will",
+							"don't will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-3",
+						"text": "I think she'll win the race.",
+						"translation": "Manau, ji laimės lenktynes.",
+						"focus": "she'll win",
+						"distractors": [
+							"she will to win",
+							"she'll wins",
+							"she going to win"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-4",
+						"text": "Shall I make you a cup of tea?",
+						"translation": "Ar padaryti tau puodelį arbatos?",
+						"focus": "Shall",
+						"distractors": [
+							"Let",
+							"Am"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-5",
+						"text": "Shall we go for a walk after lunch?",
+						"translation": "Gal po pietų eikime pasivaikščioti?",
+						"focus": "Shall we",
+						"distractors": [
+							"Shall us",
+							"Let we",
+							"Will we to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-6",
+						"text": "I'll phone you tomorrow, I promise.",
+						"translation": "Rytoj tau paskambinsiu, pažadu.",
+						"focus": "I'll phone",
+						"distractors": [
+							"I phone",
+							"I'm phone",
+							"I will phoning"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-will-7",
+						"text": "He won't eat his vegetables.",
+						"translation": "Jis atsisako valgyti daržoves.",
+						"focus": "won't",
+						"distractors": [
+							"willn't",
+							"not will",
+							"don't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"will",
+					"shall",
+					"promise"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Talking about the future with the present",
+			"lesson": {
+				"id": "a2-future-present",
+				"level": "a2",
+				"title": "Ateitis esamuoju laiku: I'm meeting Tom, the train leaves",
+				"summary": "Sutarti susitikimai sakomi present continuous (I'm meeting Tom on Friday), tvarkaraščiai ir programos – present simple (The train leaves at six). Laiko ir sąlygos sakiniuose su when, if, as soon as, before ir after will nevartojamas: When I get home, I'll call you.",
+				"pattern": [
+					"Susitarimas: I'm meeting Tom on Friday. Tvarkaraštis: The train leaves at six.",
+					"Apžvalga: going to = planas, will = ką tik nuspręsta, nuomonė, pažadas",
+					"When / If / As soon as / Before / After + esamasis laikas, ... will: When I get home, I'll call you."
+				],
+				"body": [
+					"Kai su kitais žmonėmis tvirtai susitarta ir žinoma valanda, diena ar vieta, anglų kalboje vartojamas present continuous (am/is/are + -ing): I'm meeting Tom on Friday (Penktadienį susitinku su Tomu). We're flying to Rome on Saturday morning (Šeštadienio rytą skrendame į Romą; bilietai jau nupirkti). Lietuviškai čia taip pat tinka esamasis laikas, susitinku, skrendame, bet angliškai reikia būtent -ing formos: I meet Tom on Friday skamba neteisingai.",
+					"Traukinių, pamokų ir renginių tvarkaraščiams, kurie nuo jūsų nepriklauso, vartojamas present simple: The train leaves at six (Traukinys išvyksta šeštą valandą). The film starts at half past eight (Filmas prasideda pusę devynių). Atsargiai: kasdienėje britų kalboje dažnai išgirsite trumpai half eight; tai reiškia 8.30, taigi pusę devynių, o ne pusę aštuonių. Trumpa ateities raiškos apžvalga: present continuous – susitarimams, present simple – tvarkaraščiams, going to – planams ir spėjimams iš to, kas matyti, will – kalbant priimtiems sprendimams, pasiūlymams, pažadams ir nuomonei.",
+					"Svarbi taisyklė: po laiko ir sąlygos žodžių when (kai), if (jei), as soon as (kai tik), before (prieš, kol) ir after (po to, kai) šalutiniame sakinyje vartojamas esamasis laikas, nors kalbama apie ateitį. Will būna tik pagrindiniame sakinyje: When I get home, I'll call you (Kai grįšiu namo, tau paskambinsiu), ne when I will get home. Taip pat: If it rains tomorrow, we'll stay at home (Jei rytoj lis, liksime namie) ir I'll text you as soon as I arrive (Parašysiu tau žinutę, kai tik atvyksiu). Lietuviams čia lengva suklysti, nes lietuviškai būsimasis laikas vartojamas abiejose sakinio dalyse: grįšiu ir paskambinsiu, lis ir liksime."
+				],
+				"examples": [
+					{
+						"id": "a2-future-present-1",
+						"text": "I'm meeting Tom on Friday.",
+						"translation": "Penktadienį susitinku su Tomu.",
+						"focus": "I'm meeting",
+						"distractors": [
+							"I meet",
+							"I'm meet",
+							"I meeting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-2",
+						"text": "The train leaves at six.",
+						"translation": "Traukinys išvyksta šeštą valandą.",
+						"focus": "leaves",
+						"distractors": [
+							"leave",
+							"will leaving",
+							"leaving"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-3",
+						"text": "When I get home, I'll call you.",
+						"translation": "Kai grįšiu namo, tau paskambinsiu.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"getting"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-4",
+						"text": "We're flying to Rome on Saturday morning.",
+						"translation": "Šeštadienio rytą skrendame į Romą.",
+						"focus": "We're flying",
+						"distractors": [
+							"We flying",
+							"We're fly",
+							"We'll flying"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-5",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Jei rytoj lis, liksime namie.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rain",
+							"raining"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-6",
+						"text": "The film starts at half past eight.",
+						"translation": "Filmas prasideda pusę devynių.",
+						"focus": "starts",
+						"distractors": [
+							"start",
+							"is start",
+							"starting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-present-7",
+						"text": "I'll text you as soon as I arrive.",
+						"translation": "Parašysiu tau žinutę, kai tik atvyksiu.",
+						"focus": "arrive",
+						"distractors": [
+							"will arrive",
+							"arrived",
+							"arriving"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"when",
+					"if",
+					"soon",
+					"before",
+					"after"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Comparing: bigger, more expensive",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Lyginimas: bigger, more expensive, as ... as",
+				"summary": "Trumpi būdvardžiai gauna -er (bigger, nicer, happier), ilgi vartojami su more (more expensive). Netaisyklingi: better, worse, further/farther. Po aukštesniojo laipsnio eina than (taller than me, than I am); lygybę reiškia as ... as, nelygybę – not as ... as.",
+				"pattern": [
+					"trumpi: tall, taller; big, bigger; nice, nicer; happy, happier. ilgi: more expensive",
+					"good, better; bad, worse; far, further / farther. much / a bit + aukštesnysis laipsnis",
+					"taller than me / than I am; as heavy as; not as heavy as"
+				],
+				"body": [
+					"Vienskiemenių būdvardžių aukštesnysis laipsnis paprastai turi -er: tall, taller (aukštas, aukštesnis), cheap, cheaper (pigus, pigesnis). Kartais keičiasi rašyba. Jeigu žodis baigiasi raide -e, pridedama tik -r: nice, nicer (malonus, malonesnis). Jeigu baigiasi vienu balsiu ir vienu priebalsiu (ne w), priebalsis dvigubinamas: big, bigger (didelis, didesnis), hot, hotter (karštas, karštesnis); bet cheap, cheaper ir new, newer (naujas, naujesnis). Dviskiemeniai būdvardžiai su -y gale gauna -ier: happy, happier (laimingas, laimingesnis), easy, easier (lengvas, lengvesnis). Dauguma kitų dviskiemenių būdvardžių ir būdvardžiai iš trijų ar daugiau skiemenų vartojami su more: more expensive (brangesnis), more interesting (įdomesnis). Lietuviškai priesaga -esnis tinka ir ilgiems žodžiams, o žodžio expensiver anglų kalboje nėra.",
+					"Trys dažni būdvardžiai yra netaisyklingi: good, better (geras, geresnis), bad, worse (blogas, blogesnis), far, further arba farther (tolimas, tolimesnis). Britų anglų kalboje įprasta forma yra further. Skirtumą sustiprinti ar sušvelninti galima su much (daug) arba a bit (truputį): She feels much better now (Dabar ji jaučiasi daug geriau). The flat is a bit smaller than our old one (Butas truputį mažesnis už mūsų senąjį).",
+					"Lietuviški negu, nei, už ar kaip po aukštesniojo laipsnio angliškai yra than, ne as ir ne then: My brother is taller than me (Mano brolis aukštesnis už mane). Kasdienėje kalboje po than eina papildinio įvardis me, him, her, us, them arba visas sakinys: taller than I am (aukštesnis, negu esu aš). Lygybei vartojama as ... as (toks pat ... kaip): Tom is as tall as his dad (Tomas toks pat aukštas kaip jo tėtis). Neiginys yra not as ... as (ne toks ... kaip): My bag isn't as heavy as yours (Mano krepšys ne toks sunkus kaip tavo). Lietuviškai kaip galima pasakyti ir aukštesnis kaip aš, ir toks pat kaip aš, todėl than ir as lengva supainioti. Tipiškos klaidos: as heavy than ir heavier as."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "My brother is taller than me.",
+						"translation": "Mano brolis aukštesnis už mane.",
+						"focus": "taller",
+						"distractors": [
+							"more tall",
+							"tall",
+							"tallest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "This hotel is more expensive than the other one.",
+						"translation": "Šis viešbutis brangesnis už aną.",
+						"focus": "more expensive",
+						"distractors": [
+							"expensiver",
+							"most expensive",
+							"more expensiver"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "It's hotter today than yesterday.",
+						"translation": "Šiandien karščiau negu vakar.",
+						"focus": "hotter",
+						"distractors": [
+							"hoter",
+							"more hot",
+							"hottest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "She feels much better now.",
+						"translation": "Dabar ji jaučiasi daug geriau.",
+						"focus": "better",
+						"distractors": [
+							"gooder",
+							"more good",
+							"well"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "The flat is a bit smaller than our old one.",
+						"translation": "Butas truputį mažesnis už mūsų senąjį.",
+						"focus": "than",
+						"distractors": [
+							"as",
+							"then",
+							"like"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "My bag isn't as heavy as yours.",
+						"translation": "Mano krepšys ne toks sunkus kaip tavo.",
+						"focus": "as heavy as",
+						"distractors": [
+							"as heavy than",
+							"so heavy like",
+							"heavier as"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Is it further to Leeds or to York?",
+						"translation": "Kur toliau – iki Lidso ar iki Jorko?",
+						"focus": "further",
+						"distractors": [
+							"farer",
+							"more far",
+							"furthest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "You're happier than you were last year.",
+						"translation": "Tu laimingesnis, negu buvai pernai.",
+						"focus": "happier",
+						"distractors": [
+							"happyer",
+							"happiest",
+							"more happier"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"than",
+					"more",
+					"good",
+					"bad",
+					"far",
+					"much"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "The best, the most expensive",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Aukščiausiasis laipsnis: the tallest, the most expensive, the best",
+				"summary": "Aukščiausiasis laipsnis: the + -est (the tallest) arba the most (the most expensive); netaisyklingi: the best, the worst, the furthest. Su vieta ar grupe eina in (the biggest city in the world), kitur dažnai of (the youngest of the three). Dar: the second biggest, the best film I've ever seen.",
+				"pattern": [
+					"the tallest, the biggest, the happiest; the most expensive; the best, the worst, the furthest",
+					"in + vieta ar grupė: the best in the team; of + skaičius ar laikotarpis: the youngest of the three",
+					"the second biggest; the best film I've ever seen"
+				],
+				"body": [
+					"Aukščiausiasis laipsnis sudaromas panašiai kaip aukštesnysis: trumpi būdvardžiai gauna -est, ilgi vartojami su most, o prieš abu beveik visada stovi the. Tall, the tallest (aukščiausias), big, the biggest (didžiausias, su dvigubu priebalsiu), happy, the happiest (laimingiausias); expensive, the most expensive (brangiausias). Netaisyklingi yra good, the best (geriausias), bad, the worst (blogiausias) ir far, the furthest (tolimiausias; rečiau farthest). Lietuviškai priesaga -iausias tinka ir ilgiems žodžiams (brangiausias, įdomiausias), bet expensivest anglų kalboje nėra, o tokios formos kaip the most tall ar the baddest yra klaidos.",
+					"Koks prielinksnis eina po aukščiausiojo laipsnio? Su vietomis ir grupėmis – in: It's the tallest building in the city (Tai aukščiausias pastatas mieste), the biggest city in the world (didžiausias pasaulio miestas), the best player in the team (geriausias komandos žaidėjas). Lietuviai čia dažnai pasako of, nes lietuviškai vartojame kilmininką (pasaulio, komandos); taisyklinga yra in. O su skaičiumi arba laikotarpiu eina of: She was the youngest of the three sisters (Ji buvo jauniausia iš trijų seserų), the worst day of the year (blogiausia metų diena). Lietuviškas iš čia verčiamas of, ne from.",
+					"Kelintiniu skaitvardžiu pasakoma, kelintas kas nors yra: Birmingham is the second biggest city in the UK (Birmingamas yra antras pagal dydį Jungtinės Karalystės miestas); taigi lietuviškas antras pagal dydį angliškai yra the second biggest. Labai dažnai po aukščiausiojo laipsnio eina sakinys su ever (kada nors) ir present perfect: That was the best film I've ever seen (Tai buvo geriausias filmas, kokį esu kada nors matęs). Ever čia reiškia kada nors; never (niekada) šioje vietoje netinka."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "It's the tallest building in the city.",
+						"translation": "Tai aukščiausias pastatas mieste.",
+						"focus": "tallest",
+						"distractors": [
+							"taller",
+							"most tall",
+							"tallst"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "This is the most expensive restaurant in town.",
+						"translation": "Tai brangiausias restoranas mieste.",
+						"focus": "most expensive",
+						"distractors": [
+							"expensivest",
+							"more expensive",
+							"most expensivest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "It's the biggest city in the world.",
+						"translation": "Tai didžiausias pasaulio miestas.",
+						"focus": "in",
+						"distractors": [
+							"of",
+							"at"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "That was the best film I've ever seen.",
+						"translation": "Tai buvo geriausias filmas, kokį esu kada nors matęs.",
+						"focus": "ever",
+						"distractors": [
+							"never",
+							"still"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Yesterday was the worst day of the year.",
+						"translation": "Vakar buvo blogiausia metų diena.",
+						"focus": "worst",
+						"distractors": [
+							"baddest",
+							"worse",
+							"most bad"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Birmingham is the second biggest city in the UK.",
+						"translation": "Birmingamas yra antras pagal dydį Jungtinės Karalystės miestas.",
+						"focus": "second biggest",
+						"distractors": [
+							"second bigger",
+							"biggest second",
+							"two biggest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Which is the furthest planet from the sun?",
+						"translation": "Kuri planeta labiausiai nutolusi nuo Saulės?",
+						"focus": "furthest",
+						"distractors": [
+							"farest",
+							"further",
+							"most far"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-8",
+						"text": "She was the youngest of the three sisters.",
+						"translation": "Ji buvo jauniausia iš trijų seserų.",
+						"focus": "of",
+						"distractors": [
+							"in",
+							"from",
+							"than"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"most",
+					"good",
+					"bad",
+					"far",
+					"ever"
+				]
+			}
+		}
+	]
+}

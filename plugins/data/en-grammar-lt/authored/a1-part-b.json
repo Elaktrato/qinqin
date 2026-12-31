@@ -1,0 +1,1660 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 11,
+			"label": "Present simple: I work, she works",
+			"lesson": {
+				"id": "a1-present-simple",
+				"level": "a1",
+				"title": "Present Simple: I work, she works",
+				"summary": "Present simple – paprastasis anglų kalbos esamasis laikas. Jis vartojamas kalbant apie įpročius, kasdienius dalykus ir faktus. Tik su he, she ir it veiksmažodis gauna -s: I work, bet she works. Tam, kas vyksta kaip tik dabar, jis paprastai netinka.",
+				"pattern": [
+					"I / you / we / they work – he / she / it works",
+					"-es po s, x, sh, ch ir o (watches, goes); priebalsis + y virsta -ies (studies); have virsta has",
+					"Įpročiai ir faktai: She works in a bank. Water boils at a hundred degrees."
+				],
+				"body": [
+					"Present simple (paprastasis esamasis laikas) sudaromas iš veiksmažodžio bendraties be to: I work (aš dirbu), you work (tu dirbi, jūs dirbate), we work (mes dirbame), they work (jie dirba). Lietuvių kalboje beveik kiekvienas asmuo turi savo galūnę, o anglų kalboje keičiasi tik viena forma: vienaskaitos trečiojo asmens, tai yra su he (jis), she (ji) ir it (tai, jis, ji), veiksmažodis gauna -s: she works (ji dirba). Tas pats galioja po vardo arba vienaskaitos daiktavardžio: Tom works (Tomas dirba), my sister lives in Leeds (mano sesuo gyvena Lidse). Lietuviškai sakome „ji dirba“ ir „jie dirba“, forma ta pati, o angliškai jos skiriasi: she works, bet they work. Kaip tik šią -s besimokantieji dažniausiai pamiršta (she work) arba prideda ne tam asmeniui (they works). Įsiminkite: he, she, it – būtina -s.",
+					"Rašyba. Po s, ss, x, sh ir ch rašoma -es: watch virsta watches (žiūri), wash – washes (plauna), fix – fixes (taiso), miss – misses (ilgisi). Taip pat go virsta goes (eina), o do – does (daro). Jei prieš y yra priebalsis, y virsta -ies: study – studies (studijuoja, mokosi), carry – carries (neša). Jei prieš y yra balsis, pridedama tik -s: play – plays (žaidžia), buy – buys (perka). Netaisyklingas yra have (turėti): he has (jis turi). Tarimas. Po dusliųjų priebalsių, tokių kaip p, t, k, f, galūnė tariama s (works, stops, likes); po skardžiųjų priebalsių ir balsių – z (lives, plays, goes); po s, z, š, ž, č, dž tipo garsų ji sudaro atskirą skiemenį iz (watches, washes, closes). Does tariamas maždaug kaip „daz“ su trumpu a ir skardžiu z gale, o says (sako) turi trumpą e, sez, ir su days nesirimuoja.",
+					"Present simple vartojamas kalbant apie įpročius ir kasdienius dalykus (I get up at seven, keliuosi septintą; she goes to the gym twice a week, ji eina į sporto klubą du kartus per savaitę), apie tai, kas yra nuolat (He lives in Bristol, jis gyvena Bristolyje; my brother works in a hospital, mano brolis dirba ligoninėje), ir apie bendrus faktus (Water boils at a hundred degrees, vanduo verda šimto laipsnių temperatūroje). Svarbu: lietuviškas „aš dirbu“ gali reikšti du dalykus – dirbu apskritai arba dirbu kaip tik dabar. Anglų kalba tai griežtai skiria. I work in a shop (dirbu parduotuvėje) nusako jūsų darbą, bet ne tai, ką darote šią akimirką. Kas vyksta kaip tik dabar, pasakoma su present continuous, I'm working (aš dabar dirbu), jo mokysitės atskiroje pamokoje. Klausimai ir neiginiai su do ir does aiškinami kitoje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a1-present-simple-1",
+						"text": "My brother works in a hospital.",
+						"translation": "Mano brolis dirba ligoninėje.",
+						"focus": "works",
+						"distractors": [
+							"work",
+							"working",
+							"is work"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-2",
+						"text": "She watches the news every evening.",
+						"translation": "Ji kas vakarą žiūri žinias.",
+						"focus": "watches",
+						"distractors": [
+							"watchs",
+							"watch",
+							"is watch"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-3",
+						"text": "Tom studies French at university.",
+						"translation": "Tomas universitete studijuoja prancūzų kalbą.",
+						"focus": "studies",
+						"distractors": [
+							"studys",
+							"study",
+							"studyes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-4",
+						"text": "We live in a small flat near the station.",
+						"translation": "Mes gyvename mažame bute netoli stoties.",
+						"focus": "live",
+						"distractors": [
+							"lives",
+							"living",
+							"are live"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-5",
+						"text": "I usually walk to work, but today I'm taking the bus.",
+						"translation": "Paprastai į darbą einu pėsčiomis, bet šiandien važiuoju autobusu.",
+						"focus": "walk",
+						"distractors": [
+							"walks",
+							"am walk",
+							"walking"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-6",
+						"text": "My sister has two children.",
+						"translation": "Mano sesuo turi du vaikus.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"haves",
+							"is have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-7",
+						"text": "The shop opens at nine and closes at six.",
+						"translation": "Parduotuvė atsidaro devintą, o užsidaro šeštą.",
+						"focus": "opens",
+						"distractors": [
+							"open",
+							"opening",
+							"to open"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-8",
+						"text": "He goes to the gym twice a week.",
+						"translation": "Jis eina į sporto klubą du kartus per savaitę.",
+						"focus": "goes",
+						"distractors": [
+							"go",
+							"gos",
+							"is go"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"work",
+					"go",
+					"watch",
+					"study",
+					"have",
+					"live"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Present simple questions and negatives: do and does",
+			"lesson": {
+				"id": "a1-present-simple-questions",
+				"level": "a1",
+				"title": "Present Simple klausimai ir neiginiai: do ir does",
+				"summary": "Present simple klausimai sudaromi su do arba does prieš veiksnį, neiginiai – su don't arba doesn't prieš veiksmažodį. Po jų visada eina bendratis be to: Does she work here? She doesn't work here. Be ir can (taip pat have got) do nereikia.",
+				"pattern": [
+					"Do I / you / we / they + bendratis be to...? – Does he / she / it + bendratis be to...?",
+					"I / you / we / they don't + bendratis be to – he / she / it doesn't + bendratis be to",
+					"Trumpi atsakymai: Yes, I do. / No, she doesn't. – bet: Are you...? Yes, I am. Can you...? No, I can't."
+				],
+				"body": [
+					"Lietuviškai klausiame su „ar“ arba vien intonacija: Ar tu čia dirbi? Tu čia dirbi? Angliškai su paprastais veiksmažodžiais reikia pagalbinio veiksmažodžio do (su he, she ir it – does), jis stovi prieš veiksnį: Do you work here? (Ar tu čia dirbi?), Does she like coffee? (Ar ji mėgsta kavą?). Tiesiog sukeisti žodžių negalima: Work you here? yra klaida. Do čia neturi savo reikšmės, jis tik rodo, kad tai klausimas, panašiai kaip „ar“, tačiau, kitaip nei „ar“, derinamas su asmeniu. Su klausiamuoju žodžiu yra taip pat: Where do you live? (Kur tu gyveni?). Klausiamiesiems žodžiams skirta atskira pamoka.",
+					"Lietuviškai neigiame priešdėliu ne-: nedirbu. Angliškai prieš veiksmažodį stovi atskiras žodis don't (do not) arba doesn't (does not): I don't work on Fridays (penktadieniais nedirbu), he doesn't eat meat (jis nevalgo mėsos). I work not yra klaida. Šnekant beveik visada sakoma don't ir doesn't, o do not ir does not skamba oficialiai arba pabrėžtinai. Taip neigiamas ir have (turėti): My parents don't have a car (mano tėvai neturi automobilio).",
+					"Trečiojo asmens -s persikelia: kai sakinyje yra does arba doesn't, -s turi does, o pagrindinis veiksmažodis lieka bendratis be to. Todėl sakoma Does he live here? (Ar jis čia gyvena?), ne Does he lives here?, ir She doesn't know (ji nežino), ne She doesn't knows. Has taip pat vėl virsta have: Does she have a car? (Ar ji turi automobilį?), She doesn't have time (ji neturi laiko). Tai viena dažniausių klaidų; kaskart pavartoję does patikrinkite, ar veiksmažodis po jo tikrai be -s.",
+					"Į klausimą, į kurį atsakoma „taip“ arba „ne“, trumpai atsakoma pagalbiniu, o ne pagrindiniu veiksmažodžiu: Do you speak English? – Yes, I do. (Ar kalbi angliškai? – Taip.) Does she work here? – No, she doesn't. (Ar ji čia dirba? – Ne.) Lietuviškai galima atsakyti „taip, kalbu“, bet angliškas trumpas atsakymas Yes, I speak yra klaida, o vien Yes arba No dažnai skamba šiurkštokai. Do nereikia su be (būti) ir can (galėti, mokėti), taip pat su have got iš pamokos apie have got (Have you got a car?). Su jais veiksmažodis tiesiog keliamas prieš veiksnį: Are you tired? (Ar tu pavargęs?) – Yes, I am. Can you swim? (Ar moki plaukti?) – No, I can't. Do you are tired? ir Do you can swim? yra klaidos, o neiginys yra isn't, aren't arba can't, ne doesn't be ar don't can."
+				],
+				"examples": [
+					{
+						"id": "a1-present-simple-questions-1",
+						"text": "Do you like spicy food?",
+						"translation": "Ar mėgsti aštrų maistą?",
+						"focus": "Do",
+						"distractors": [
+							"Does",
+							"Are",
+							"Have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-2",
+						"text": "Does your sister live in Manchester?",
+						"translation": "Ar tavo sesuo gyvena Mančesteryje?",
+						"focus": "live",
+						"distractors": [
+							"lives",
+							"living",
+							"lived"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-3",
+						"text": "He doesn't eat meat.",
+						"translation": "Jis nevalgo mėsos.",
+						"focus": "doesn't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"not"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-4",
+						"text": "I don't work on Fridays.",
+						"translation": "Penktadieniais aš nedirbu.",
+						"focus": "don't",
+						"distractors": [
+							"doesn't",
+							"not",
+							"am not"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-5",
+						"text": "My parents don't have a car.",
+						"translation": "Mano tėvai neturi automobilio.",
+						"focus": "have",
+						"distractors": [
+							"has",
+							"haves",
+							"having"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-6",
+						"text": "Do you speak English? – Yes, I do.",
+						"translation": "Ar kalbi angliškai? – Taip.",
+						"focus": "do",
+						"distractors": [
+							"am",
+							"does",
+							"have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-7",
+						"text": "Does she work here? – No, she doesn't.",
+						"translation": "Ar ji čia dirba? – Ne.",
+						"focus": "doesn't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"not work"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-8",
+						"text": "Are you tired? – Yes, I am.",
+						"translation": "Ar tu pavargęs? – Taip.",
+						"focus": "Are",
+						"distractors": [
+							"Do",
+							"Does",
+							"Have"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"do",
+					"not"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Questions with what, where, who and how",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Klausiamieji žodžiai: what, where, who, how ir kiti",
+				"summary": "Klausiamaisiais žodžiais teiraujamės informacijos. Po jų dažniausiai eina: pagalbinis veiksmažodis + veiksnys + veiksmažodis (Where do you live?). Prielinksnis stovi gale: Where are you from? Who are you waiting for?",
+				"pattern": [
+					"Klausiamasis žodis + do / does / am / is / are / can + veiksnys + veiksmažodis...?",
+					"Where do you live? What time does the film start? How old are you?",
+					"Prielinksnis gale: Where are you from? Who are you waiting for?"
+				],
+				"body": [
+					"Svarbiausi klausiamieji žodžiai: what (kas, ką, koks), where (kur), when (kada), who (kas, ką, kam – apie žmogų), why (kodėl), how (kaip), which (kuris, kuri) ir whose (kieno): Whose bag is this? (Kieno šis krepšys?). Atkreipkite dėmesį: lietuviškas „kas“ tinka ir žmogui, ir daiktui, o angliškai apie žmogų klausiama who, apie daiktą – what. Su how sudaromi ir kiti klausimai: how old (kiek metų), how often (kaip dažnai), how much (kiek – su neskaičiuojamaisiais daiktavardžiais ir klausiant kainos: How much is this jacket?, Kiek kainuoja ši striukė?) ir how many (kiek – su skaičiuojamųjų daiktavardžių daugiskaita: How many brothers and sisters have you got?, Kiek turi brolių ir seserų?). Laiko klausiama what time (kelintą valandą, kiek valandų). O vardo klausiama What's your name? (Kuo tu vardu?), ne How is your name?",
+					"Po klausiamojo žodžio žodžių tvarka tokia pati kaip klausime, į kurį atsakoma „taip“ arba „ne“: pirma pagalbinis veiksmažodis, tada veiksnys, tada pagrindinis veiksmažodis. Su paprastais veiksmažodžiais present simple laiku pagalbinis veiksmažodis yra do arba does: Where do you live? (Kur tu gyveni?), What does she do? (Kuo ji dirba?), What time does the film start? (Kelintą valandą prasideda filmas?). Lietuviškai pagalbinio žodžio nereikia (Kur tu gyveni?), todėl lengva suklysti ir pasakyti Where you live? arba Where live you?; abu variantai neteisingi. Su be ir can tik sukeičiama tvarka: Where is the station? (Kur yra stotis?), How old are you? (Kiek tau metų?), How can I help? (Kuo galiu padėti?). Išimtis: kai who arba what klausia paties veiksnio, do nevartojamas: Who lives here? (Kas čia gyvena?), What happened? (Kas atsitiko?).",
+					"What ar which? What klausiama atvirai, be nustatyto pasirinkimo, panašiai kaip „koks“: What music do you like? (Kokia muzika tau patinka?). Which vartojamas, kai renkamasi iš nedaug žinomų dalykų, panašiai kaip „kuris“: Which colour do you want, red or blue? (Kurios spalvos nori – raudonos ar mėlynos?). Kai pasirinkimas išvardytas, dažnai galima ir what, bet įprastas yra which.",
+					"Jei klausime yra prielinksnis, angliškai jis stovi sakinio gale, o ne priekyje kaip lietuviškai: Where are you from? (Iš kur tu?), Who are you waiting for? (Ko lauki?), What are you looking at? (Į ką žiūri?). From where are you? yra klaida, o For whom are you waiting? skamba labai oficialiai ir senamadiškai."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Where do you live? – In Leeds.",
+						"translation": "Kur gyveni? – Lidse.",
+						"focus": "Where",
+						"distractors": [
+							"Who",
+							"What",
+							"Which"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Who are you waiting for?",
+						"translation": "Ko tu lauki? (klausiama apie žmogų)",
+						"focus": "Who",
+						"distractors": [
+							"Where",
+							"How",
+							"Whose"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "How many brothers and sisters have you got?",
+						"translation": "Kiek turi brolių ir seserų?",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"often",
+							"old"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "How much is this jacket?",
+						"translation": "Kiek kainuoja ši striukė?",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"price",
+							"cost"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "What time does the film start?",
+						"translation": "Kelintą valandą prasideda filmas?",
+						"focus": "does the film start",
+						"distractors": [
+							"the film starts",
+							"does the film starts",
+							"the film does start"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Where are you from? – I'm from Glasgow.",
+						"translation": "Iš kur tu? – Aš iš Glazgo.",
+						"focus": "Where are you from",
+						"distractors": [
+							"From where are you",
+							"Where from are you",
+							"Where you are from"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Which colour do you want, red or blue?",
+						"translation": "Kurios spalvos nori – raudonos ar mėlynos?",
+						"focus": "Which",
+						"distractors": [
+							"Who",
+							"Whose",
+							"How"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "How often do you go swimming?",
+						"translation": "Kaip dažnai eini plaukioti?",
+						"focus": "often",
+						"distractors": [
+							"many",
+							"time",
+							"old"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"what",
+					"where",
+					"when",
+					"who",
+					"why",
+					"how",
+					"which",
+					"whose",
+					"much",
+					"many"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "always, usually, often, never",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Kaip dažnai? always, usually, often, sometimes, never",
+				"summary": "Dažnumo prieveiksmiai always, usually, often, sometimes, rarely ir never stovi prieš pagrindinį veiksmažodį (I often walk to work), bet po be (She is always late). Never jau yra neiginys. Once a week, every day ir panašūs pasakymai dažniausiai eina sakinio gale.",
+				"pattern": [
+					"always, usually, often, sometimes, rarely, never + pagrindinis veiksmažodis: I often walk to work.",
+					"po am / is / are: She is always late. They are never at home.",
+					"once a week, twice a month, every day dažniausiai sakinio gale: I go swimming twice a week."
+				],
+				"body": [
+					"Šie prieveiksmiai pasako, kaip dažnai kas nors vyksta: always (visada), usually (paprastai, dažniausiai), often (dažnai), sometimes (kartais), rarely (retai) ir never (niekada). Daugiausia jie vartojami su present simple, nes kalbama apie įpročius: I usually get up at seven (paprastai keliuosi septintą).",
+					"Įprasta jų vieta – prieš pagrindinį veiksmažodį: I often walk to work (dažnai einu į darbą pėsčiomis), we usually have dinner at seven (paprastai vakarieniaujame septintą). Lietuviškai žodžių tvarka laisvesnė, galima sakyti ir „einu dažnai“, bet I walk often to work yra klaida. Jei veiksmažodis yra be forma (am, is, are), prieveiksmis eina po jo: She is always late (ji visada vėluoja), they are never at home (jų niekada nebūna namie). Klausimuose ir neiginiuose jis stovi po veiksnio ir prieš pagrindinį veiksmažodį: Do you usually walk? (Ar paprastai eini pėsčiomis?), I don't often eat meat (nedažnai valgau mėsą).",
+					"Never jau yra neiginys. Lietuviškai sakome „jis niekada negeria kavos“, su dviem neiginiais, o angliškai užtenka vieno: He never drinks coffee, be jokio not. He doesn't never drink coffee bendrinėje anglų kalboje laikoma klaida. Taip pat I never have time (niekada neturiu laiko), ne I never have no time. Vietoj never galima sakyti not ever, tai skamba kiek pabrėžtinai: I don't ever drink coffee. Klausimuose vartojamas ever (kada nors, apskritai): Do you ever go to the cinema? (Ar kada nors eini į kiną?).",
+					"Sometimes ir usually gali stovėti ir sakinio pradžioje: Sometimes I take the bus (kartais važiuoju autobusu), Usually we eat at seven (dažniausiai valgome septintą). O always ir never teiginiuose pradžioje paprastai nestovi; Always I take the bus yra klaida, nors lietuviškai „visada važiuoju autobusu“ skamba natūraliai. Raginant taip galima: Never give up (niekada nepasiduok). Tikslūs pasakymai, tokie kaip once a week (kartą per savaitę), twice a month (du kartus per mėnesį), three times a year (tris kartus per metus) ir every day (kasdien), dažniausiai eina sakinio gale: I go swimming twice a week (einu plaukioti du kartus per savaitę). Apie tai klausiama How often...? (Kaip dažnai...?)."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "I often walk to work.",
+						"translation": "Aš dažnai einu į darbą pėsčiomis.",
+						"focus": "often walk",
+						"distractors": [
+							"walk often",
+							"often am walking",
+							"am often walk"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "She is always late for meetings.",
+						"translation": "Ji visada vėluoja į susitikimus.",
+						"focus": "is always",
+						"distractors": [
+							"always be",
+							"are always",
+							"does always"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "We usually have dinner at seven.",
+						"translation": "Paprastai vakarieniaujame septintą.",
+						"focus": "usually have",
+						"distractors": [
+							"have usually",
+							"are usually have",
+							"usually having"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "He never drinks coffee.",
+						"translation": "Jis niekada negeria kavos.",
+						"focus": "never drinks",
+						"distractors": [
+							"doesn't never drink",
+							"never drink",
+							"drinks never"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Do you ever go to the cinema?",
+						"translation": "Ar kada nors eini į kiną?",
+						"focus": "ever",
+						"distractors": [
+							"every",
+							"once",
+							"yet"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "Sometimes I take the bus, but I usually cycle.",
+						"translation": "Kartais važiuoju autobusu, bet dažniausiai – dviračiu.",
+						"focus": "Sometimes",
+						"distractors": [
+							"Always",
+							"Never",
+							"Ever"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "I go swimming twice a week.",
+						"translation": "Einu plaukioti du kartus per savaitę.",
+						"focus": "twice a week",
+						"distractors": [
+							"two times in week",
+							"twice in the week",
+							"twice the week"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "How often do you visit your parents? – Every Sunday.",
+						"translation": "Kaip dažnai aplankai tėvus? – Kiekvieną sekmadienį.",
+						"focus": "Every",
+						"distractors": [
+							"All",
+							"The every",
+							"Any"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"always",
+					"usually",
+					"often",
+					"sometimes",
+					"rarely",
+					"never",
+					"ever",
+					"once",
+					"twice",
+					"every"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "can and can't",
+			"lesson": {
+				"id": "a1-can",
+				"level": "a1",
+				"title": "can ir can't: mokėti, galėti",
+				"summary": "Can reiškia gebėjimą (I can swim) ir leidimą (Can I sit here?), juo ir prašoma (Can you help me?). Visų asmenų forma ta pati, be -s ir be to: She can drive. Neiginys – can't arba cannot. Britiškai can silpnai tariamas kən, can't – kɑːnt.",
+				"pattern": [
+					"Veiksnys + can / can't + bendratis be to: I can swim. She can't drive.",
+					"Can + veiksnys + bendratis be to...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
+					"Tarimas: can silpnai kən, can't britiškai kɑːnt (ilgas a kaip žodyje car)"
+				],
+				"body": [
+					"Can atitinka kelis lietuviškus žodžius. Kalbant apie gebėjimą jis reiškia „mokėti“ arba „galėti“: I can swim (moku plaukti), my grandmother can speak three languages (mano močiutė moka kalbėti trimis kalbomis). Kalbant apie leidimą jis reiškia „galėti“, „galima“: Can I sit here? (Ar galiu čia atsisėsti?), we can't park here (čia mums statyti automobilio negalima). Lietuviškai sakome „moku anglų kalbą“, o angliškai po can reikia dar vieno veiksmažodžio: I can speak English.",
+					"Can yra modalinis veiksmažodis ir elgiasi kitaip nei paprasti veiksmažodžiai. Visų asmenų forma ta pati, su he, she ir it -s nepridedama: She can drive (ji moka vairuoti), ne She cans drive. Po jo eina bendratis be to: She can drive, ne She can to drive ir ne She can drives. Do su can irgi nereikia: klausimas sudaromas sukeičiant žodžius, Can you swim? (Ar moki plaukti?), ne Do you can swim?, o neiginys yra can't, I can't swim (nemoku plaukti), ne I don't can swim. Rašant ir oficialiai neiginys yra cannot, vienu žodžiu. Trumpi atsakymai: Yes, I can. No, I can't.",
+					"Su Can you...? ko nors prašoma: Can you help me with this bag, please? (Ar gali man padėti su šiuo krepšiu?), Can you open the window? (Ar gali atidaryti langą?). Su Can I...? prašoma leidimo arba ko nors užsisakoma: Can I have a coffee, please? (Ar galėčiau gauti kavos?). Su please tai skamba draugiškai ir visai įprastai.",
+					"Atkreipkite dėmesį į tarimą. Sakinyje can yra nekirčiuotas ir tariamas silpnai, kən, su trumpu neaiškiu balsiu: I can swim. O can't paprastai kirčiuojamas ir britų anglų kalboje turi ilgą a kaip žodyje car: kɑːnt. Galinis t dažnai beveik negirdimas, tad can't atpažinsite iš ilgo kirčiuoto balsio. Amerikiečių anglų kalboje can't tariamas su trumpu a kaip žodyje cat, kænt; taip išgirsite filmuose. Trumpame atsakyme Yes, I can žodis can taip pat kirčiuotas ir turi aiškų a kaip žodyje cat."
+				],
+				"examples": [
+					{
+						"id": "a1-can-1",
+						"text": "My daughter can swim, but she can't ride a bike yet.",
+						"translation": "Mano dukra moka plaukti, bet važiuoti dviračiu dar nemoka.",
+						"focus": "can't ride",
+						"distractors": [
+							"doesn't can ride",
+							"can't to ride",
+							"can't rides"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-2",
+						"text": "My grandmother can speak three languages.",
+						"translation": "Mano močiutė moka kalbėti trimis kalbomis.",
+						"focus": "can speak",
+						"distractors": [
+							"cans speak",
+							"can to speak",
+							"can speaks"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-3",
+						"text": "Can I sit here? – Yes, of course.",
+						"translation": "Ar galiu čia atsisėsti? – Taip, žinoma.",
+						"focus": "Can I sit",
+						"distractors": [
+							"Do I can sit",
+							"Can I to sit",
+							"Can sit I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-4",
+						"text": "Can you help me with this bag, please?",
+						"translation": "Ar gali man padėti su šiuo krepšiu, prašau?",
+						"focus": "Can you help",
+						"distractors": [
+							"Do you can help",
+							"Can help you",
+							"Can you to help"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-5",
+						"text": "I'm sorry, I can't come to your party on Saturday.",
+						"translation": "Atsiprašau, šeštadienį negaliu ateiti į tavo vakarėlį.",
+						"focus": "can't come",
+						"distractors": [
+							"don't can come",
+							"can't to come",
+							"can't coming"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-6",
+						"text": "Can he play the piano? – Yes, he can.",
+						"translation": "Ar jis moka skambinti pianinu? – Taip.",
+						"focus": "can",
+						"distractors": [
+							"does",
+							"is",
+							"cans"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-7",
+						"text": "We cannot park here. It's a bus stop.",
+						"translation": "Čia mums statyti automobilio negalima. Tai autobusų stotelė.",
+						"focus": "cannot",
+						"distractors": [
+							"can not to",
+							"don't can",
+							"not can"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"can",
+					"cannot"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Instructions: Open the door, Let's go",
+			"lesson": {
+				"id": "a1-imperatives",
+				"level": "a1",
+				"title": "Raginimai: Open the door, Don't worry, Let's go",
+				"summary": "Nurodymams ir kvietimams vartojama bendratis be to ir be veiksnio: Sit down, Come in. Neiginys – su Don't: Don't worry. Please raginimą sušvelnina. Let's + bendratis be to reiškia siūlymą: Let's go, Let's not wait.",
+				"pattern": [
+					"Bendratis be to, be veiksnio: Sit down. Come in. Open the window, please.",
+					"Neiginys: Don't + bendratis be to: Don't worry. Don't be late.",
+					"Siūlymas: Let's + bendratis be to: Let's go. Let's not wait."
+				],
+				"body": [
+					"Angliška liepiamoji nuosaka yra tiesiog bendratis be to ir be veiksnio: Sit down (sėskis, sėskitės), Come in (užeik, užeikite). Lietuviškai skiriame „užeik“ ir „užeikite“, o angliškai viena forma tinka visiems: vienam žmogui, keliems ir kreipiantis mandagiai. Liepiamoji nuosaka vartojama nurodymams, kelio aiškinimui ir receptams (Turn left at the traffic lights, prie šviesoforo pasukite į kairę) ir kvietimams (Help yourself, vaišinkis).",
+					"Neiginys sudaromas su Don't + bendratis be to: Don't worry (nesijaudink), Don't touch that (neliesk to). Tai galioja ir be (būti): Be careful (būk atsargus), bet Don't be late (nevėluok). Not touch, Touch not ar Be not late yra klaidos. Do not rašoma ženkluose ir oficialiuose nurodymuose: Do not enter (įeiti draudžiama).",
+					"Vien liepiamoji nuosaka angliškai greitai nuskamba kaip įsakymas. Please (prašau) pradžioje arba gale ją sušvelnina: Please sit down, Sit down, please. Nepažįstamų žmonių ar kolegų dažnai geriau prašyti su Can you...? (Ar gali...?), to mokomasi pamokoje apie can. O kvietimai ir geri linkėjimai draugiški ir be please: Come in (užeik), Have a nice weekend (gero savaitgalio).",
+					"Su Let's (sutrumpinta let us) + bendratis be to siūloma ką nors daryti kartu, kaip lietuviškai „eikime“, „išgerkime“: Let's go (eikime), Let's have a coffee (išgerkime kavos). Neiginys yra Let's not + bendratis be to: Let's not wait (nelaukime). Po Let's nebūna nei to, nei -ing formos: Let's to go ir Let's going yra klaidos. Sutikti galima taip: Yes, let's (taip, gerai) arba Good idea (gera mintis)."
+				],
+				"examples": [
+					{
+						"id": "a1-imperatives-1",
+						"text": "Come in and sit down.",
+						"translation": "Užeik ir sėskis.",
+						"focus": "sit",
+						"distractors": [
+							"sits",
+							"sitting",
+							"you sit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-2",
+						"text": "Don't worry, it's not your fault.",
+						"translation": "Nesijaudink, tai ne tavo kaltė.",
+						"focus": "Don't",
+						"distractors": [
+							"Not",
+							"No",
+							"Doesn't"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-3",
+						"text": "Don't be late tomorrow.",
+						"translation": "Rytoj nevėluok.",
+						"focus": "Don't be",
+						"distractors": [
+							"Be not",
+							"Not be",
+							"Don't are"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-4",
+						"text": "Let's have a coffee before the meeting.",
+						"translation": "Prieš susitikimą išgerkime kavos.",
+						"focus": "Let's have",
+						"distractors": [
+							"Let's to have",
+							"Let's having",
+							"Let us to have"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-5",
+						"text": "It's raining. Let's not go for a walk today.",
+						"translation": "Lyja. Šiandien neikime pasivaikščioti.",
+						"focus": "Let's not go",
+						"distractors": [
+							"Let's no go",
+							"Not let's go",
+							"Let's not to go"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-6",
+						"text": "Turn left at the traffic lights.",
+						"translation": "Prie šviesoforo pasukite į kairę.",
+						"focus": "Turn",
+						"distractors": [
+							"Turns",
+							"Turning",
+							"You turning"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-7",
+						"text": "Please close the window, children.",
+						"translation": "Vaikai, uždarykite, prašau, langą.",
+						"focus": "close",
+						"distractors": [
+							"closes",
+							"to close",
+							"closing"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-8",
+						"text": "Be careful, the plate is hot.",
+						"translation": "Atsargiai, lėkštė karšta.",
+						"focus": "Be",
+						"distractors": [
+							"Are",
+							"Is",
+							"You are"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"let",
+					"please",
+					"do"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Present continuous: I am working",
+			"lesson": {
+				"id": "a1-present-continuous",
+				"level": "a1",
+				"title": "Present Continuous: I am working",
+				"summary": "Present continuous (am, is, are + veiksmažodis su -ing) nusako, kas vyksta dabar arba šiuo laikotarpiu: She's working, I'm reading a good book. Klausime am, is, are eina prieš veiksnį, be do. Lietuviškai čia vartojamas įprastas esamasis laikas.",
+				"pattern": [
+					"am / is / are + veiksmažodis su -ing: I'm working. She's reading. They're watching TV.",
+					"Are you working? Is it raining? – I'm not working. He isn't listening.",
+					"-ing: work → working, make → making, run → running, lie → lying"
+				],
+				"body": [
+					"Present continuous (tęstinis esamasis laikas) sudaromas iš am, is arba are ir veiksmažodžio su -ing: I am working (aš dabar dirbu), you are working, he, she arba it is working, we are working, they are working. Šnekant beveik visada vartojamos sutrumpintos formos: I'm, you're, he's, she's, it's, we're, they're. Be formos praleisti negalima: She working yra klaida, reikia sakyti She's working. Lietuviškai čia užtenka vieno žodžio („ji dirba“), todėl be formą lengva pamiršti.",
+					"Present continuous vartojamas tam, kas vyksta kaip tik šią akimirką (Look, it's snowing!, žiūrėk, sninga!), ir tam, kas vyksta šiuo laikotarpiu, net jei to nedarote kaip tik dabar: I'm reading a good book at the moment (šiuo metu skaitau gerą knygą). Lietuviškai abiem atvejais vartojamas įprastas esamasis laikas, nebent pridedame „dabar“ ar „šiuo metu“. Todėl lengva suklysti ir pasakyti Sorry, I can't talk, I drive; teisingai yra I'm driving (aš dabar vairuoju). Tipiški signalai: now (dabar), at the moment (šiuo metu), Look! (Žiūrėk!) ir Listen! (Klausyk!).",
+					"-ing formos rašyba. Dažniausiai tiesiog pridedama -ing: work virsta working, read – reading. Netariama galinė e iškrinta: make – making (gaminti), write – writing (rašyti); bet be – being, o see – seeing. Jei trumpas veiksmažodis baigiasi kirčiuotu trumpu balsiu ir vienu priebalsiu, priebalsis dvigubinamas: run – running (bėgti), sit – sitting (sėdėti), swim – swimming (plaukti), stop – stopping. x niekada nedvigubinama: fix – fixing (taisyti). Britų anglų kalboje dvigubinama ir žodžio travel raidė l, travelling (keliauti); amerikiečių anglų kalboje rašoma traveling. ie virsta y: lie – lying (gulėti), die – dying (mirti).",
+					"Klausime am, is arba are keliamas prieš veiksnį, do nereikia: Are you listening? (Ar klausaisi?), Is it raining? (Ar lyja?), What are you doing? (Ką dabar darai?). Trumpi atsakymai: Yes, I am. No, it isn't. Neiginys sudaromas su not po be: I'm not working (aš dabar nedirbu), he isn't working (jis dabar nedirba), they aren't coming (jie neateina). Do you working? ir I don't working yra klaidos."
+				],
+				"examples": [
+					{
+						"id": "a1-present-continuous-1",
+						"text": "Look! It's snowing.",
+						"translation": "Žiūrėk! Sninga.",
+						"focus": "snowing",
+						"distractors": [
+							"snows",
+							"to snow",
+							"snowwing"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-2",
+						"text": "Sorry, I can't talk now. I'm driving.",
+						"translation": "Atsiprašau, dabar negaliu kalbėti. Vairuoju.",
+						"focus": "I'm driving",
+						"distractors": [
+							"I drive",
+							"I driving",
+							"I'm driveing"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-3",
+						"text": "She's making dinner at the moment.",
+						"translation": "Ji šiuo metu gamina vakarienę.",
+						"focus": "making",
+						"distractors": [
+							"makeing",
+							"make",
+							"makes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-4",
+						"text": "The children are running in the garden.",
+						"translation": "Vaikai laksto sode. (dabar)",
+						"focus": "running",
+						"distractors": [
+							"runing",
+							"run",
+							"runs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-5",
+						"text": "Are you listening to me?",
+						"translation": "Ar tu manęs klausaisi? (dabar)",
+						"focus": "Are",
+						"distractors": [
+							"Do",
+							"Is",
+							"Does"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-6",
+						"text": "He isn't working today. He's at home with a cold.",
+						"translation": "Jis šiandien nedirba. Jis peršalęs ir yra namie.",
+						"focus": "isn't working",
+						"distractors": [
+							"doesn't working",
+							"not working",
+							"isn't work"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-7",
+						"text": "What are you reading at the moment?",
+						"translation": "Ką šiuo metu skaitai?",
+						"focus": "are you reading",
+						"distractors": [
+							"do you reading",
+							"you are reading",
+							"are you read"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-8",
+						"text": "I'm lying on the sofa and watching TV.",
+						"translation": "Guliu ant sofos ir žiūriu televizorių.",
+						"focus": "lying",
+						"distractors": [
+							"lieing",
+							"lie",
+							"lyeing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"now",
+					"moment"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "I work or I am working?",
+			"lesson": {
+				"id": "a1-simple-or-continuous",
+				"level": "a1",
+				"title": "I work ar I am working? Present Simple ar Present Continuous",
+				"summary": "Present simple nusako įpročius ir nuolatinius faktus (I live in Zagreb), o present continuous – kas vyksta dabar arba laikinai (I'm staying with friends this week). Tokie veiksmažodžiai kaip know, like, want ir need continuous forma paprastai nevartojami.",
+				"pattern": [
+					"Simple: įprotis, nuolatinis dalykas: I live in Zagreb. I usually walk to work.",
+					"Continuous: dabar, laikinai: I'm staying with friends this week. Listen! Someone is knocking.",
+					"paprastai ne Continuous: know, like, want, need, believe, understand, belong (I know, ne I'm knowing)"
+				],
+				"body": [
+					"Lietuviškai abiem atvejais sakome „gyvenu“, „dirbu“, o kai kas nors galioja tik dabar, galime pridėti „dabar“ ar „šiuo metu“. Angliškai reikia rinktis vieną iš dviejų formų. Present simple vartojamas įpročiams ir tam, kas yra nuolat; present continuous – tam, kas vyksta kaip tik dabar arba tik ribotą laiką. I live in Zagreb, but I'm staying with friends this week (gyvenu Zagrebe, bet šią savaitę esu apsistojęs pas draugus): Zagrebas yra nuolatinė gyvenamoji vieta, o savaitė pas draugus – laikina.",
+					"Tam tikri žodžiai dažniausiai tinka prie vienos iš formų. Prie present simple: always (visada), usually (paprastai), often (dažnai), never (niekada), every day (kasdien) ir on Mondays (pirmadieniais): I usually walk to work (paprastai einu į darbą pėsčiomis). Prie present continuous: now (dabar), at the moment (šiuo metu), today (šiandien), this week (šią savaitę), Look! (Žiūrėk!) ir Listen! (Klausyk!): Listen! Someone is knocking at the door (klausyk, kažkas beldžiasi į duris). Šie žodžiai padeda, bet lemia reikšmė: ar kalbama apie tai, kas įprasta, ar apie tai, kas vyksta dabar?",
+					"Kai kurie veiksmažodžiai reiškia ne vyksmą, o būseną: know (žinoti, pažinti), like (mėgti), want (norėti), need (reikėti), believe (tikėti), understand (suprasti) ir belong (priklausyti). Jie paprastai vartojami present simple laiku, net kai kalbama apie šią akimirką: I know the answer (žinau atsakymą), ne I'm knowing; Do you understand? (Ar supranti?); This umbrella belongs to my sister (šis skėtis priklauso mano seseriai); I don't need a bag (man nereikia maišelio). Mintyse pridėjus „dabar“ lengva pasakyti I'm needing; tai klaida.",
+					"Klasikinė pora: What do you do? (Kuo dirbi?) klausia apie profesiją, ir atsakoma present simple laiku, pavyzdžiui, I'm a nurse (esu slaugytojas) arba I work in a bank. What are you doing? (Ką dabar darai?) klausia, kuo esate užsiėmęs šią akimirką: I'm cooking (gaminu valgyti)."
+				],
+				"examples": [
+					{
+						"id": "a1-simple-or-continuous-1",
+						"text": "I live in Zagreb, but I'm staying with friends this week.",
+						"translation": "Gyvenu Zagrebe, bet šią savaitę esu apsistojęs pas draugus.",
+						"focus": "I'm staying",
+						"distractors": [
+							"I stay",
+							"I'm stay",
+							"I staying"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-2",
+						"text": "What do you do? – I'm a nurse.",
+						"translation": "Kuo dirbi? – Esu slaugytoja.",
+						"focus": "do you do",
+						"distractors": [
+							"are you doing",
+							"you do",
+							"do you doing"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-3",
+						"text": "Listen! Someone is knocking at the door.",
+						"translation": "Klausyk! Kažkas beldžiasi į duris.",
+						"focus": "is knocking",
+						"distractors": [
+							"knocks",
+							"knock",
+							"is knock"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-4",
+						"text": "Do you know the answer?",
+						"translation": "Ar žinai atsakymą?",
+						"focus": "Do you know",
+						"distractors": [
+							"Are you knowing",
+							"Do you knowing",
+							"Know you"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-5",
+						"text": "This umbrella belongs to my sister.",
+						"translation": "Šis skėtis priklauso mano seseriai.",
+						"focus": "belongs",
+						"distractors": [
+							"is belonging",
+							"belong",
+							"belonging"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-6",
+						"text": "She doesn't like coffee, but she loves tea.",
+						"translation": "Ji nemėgsta kavos, bet labai mėgsta arbatą.",
+						"focus": "doesn't like",
+						"distractors": [
+							"isn't liking",
+							"doesn't likes",
+							"not like"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-7",
+						"text": "It's raining, so take an umbrella.",
+						"translation": "Lyja, tad pasiimk skėtį.",
+						"focus": "It's raining",
+						"distractors": [
+							"It rains",
+							"It raining",
+							"It's rain"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-8",
+						"text": "I don't need a bag, thanks.",
+						"translation": "Man nereikia maišelio, ačiū.",
+						"focus": "I don't need",
+						"distractors": [
+							"I'm not needing",
+							"I not need",
+							"I don't needing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"know",
+					"like",
+					"want",
+					"need",
+					"believe",
+					"understand",
+					"belong"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Adjectives: a big house",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Būdvardžiai: a big house, the house is big",
+				"summary": "Angliški būdvardžiai nekaitomi gimine, skaičiumi ar linksniu: a big house, big houses, in a big house. Jie stovi prieš daiktavardį arba po be (The house is big). Very ir really juos sustiprina. Vietoj daiktavardžio vienas būdvardis paprastai nevartojamas: the red one.",
+				"pattern": [
+					"viena forma viskam: a big house, a big dog, big houses, in a big house",
+					"prieš daiktavardį arba po be: an old car – The car is old.",
+					"very / really + būdvardis: a very good film, It's really cold."
+				],
+				"body": [
+					"Lietuviškai būdvardis derinamas su daiktavardžio gimine, skaičiumi ir linksniu: didelis namas, didelė katė, dideli namai, dideliame name. Angliškai jis visada toks pat: a big house (didelis namas), a big dog (didelis šuo), big houses (dideli namai), in a big house (dideliame name). Derinimo galūnių nėra, ir daugiskaitoje būdvardis negauna -s: new shoes (nauji batai), ne news shoes. Tai tikras palengvinimas; tereikia neperkelti lietuviško įpročio derinti.",
+					"Būdvardis stovi arba tiesiai prieš daiktavardį, an old car (senas automobilis), arba po be formos: The car is old (automobilis senas). Lietuviškai „yra“ dažnai praleidžiame, o angliškai is čia būtinas. Po daiktavardžio būdvardis nededamas; a car old yra klaida. Keli būdvardžiai stovi vienas šalia kito prieš daiktavardį: She's got long dark hair (jos plaukai ilgi ir tamsūs). Atkreipkite dėmesį: lietuviškai „plaukai“ yra daugiskaita, o angliškai hair čia yra vienaskaita.",
+					"Būdvardį sustiprina very (labai) ir really (tikrai, labai): a very good film (labai geras filmas), It's really cold today (šiandien tikrai šalta). Really skamba kiek laisviau nei very. Much (daug) čia netinka; much good ar much cold yra klaidos.",
+					"Angliškai vienas būdvardis paprastai negali pakeisti daiktavardžio. Lietuviškai sakome „imsiu raudoną“, o angliškai reikia žodžio one (vienas): I'll take the red one, I prefer the red one (man labiau patinka raudoni). Daugiau apie one sužinosite vėlesnėje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "They live in a big house near the sea.",
+						"translation": "Jie gyvena dideliame name prie jūros.",
+						"focus": "a big house",
+						"distractors": [
+							"a house big",
+							"a bigs house",
+							"big a house"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "I need some new shoes.",
+						"translation": "Man reikia naujų batų.",
+						"focus": "new",
+						"distractors": [
+							"news",
+							"newes",
+							"new's"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "The coffee here is very good.",
+						"translation": "Kava čia labai gera.",
+						"focus": "very good",
+						"distractors": [
+							"much good",
+							"very much good",
+							"good very"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Their garden is beautiful in summer.",
+						"translation": "Jų sodas vasarą labai gražus.",
+						"focus": "beautiful",
+						"distractors": [
+							"beautifully",
+							"beautifuls",
+							"beauty"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "She's got long dark hair.",
+						"translation": "Jos plaukai ilgi ir tamsūs.",
+						"focus": "long dark",
+						"distractors": [
+							"longe dark",
+							"longs darks",
+							"dark longs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "It's really cold today.",
+						"translation": "Šiandien tikrai šalta.",
+						"focus": "really cold",
+						"distractors": [
+							"really colds",
+							"much cold",
+							"cold really"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "My grandparents have got two old cats.",
+						"translation": "Mano seneliai turi dvi senas kates.",
+						"focus": "old",
+						"distractors": [
+							"olds",
+							"olde",
+							"old's"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "I don't like the blue shirt. I prefer the red one.",
+						"translation": "Mėlyni marškiniai man nepatinka. Man labiau patinka raudoni.",
+						"focus": "one",
+						"distractors": [
+							"this",
+							"it",
+							"that"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"big",
+					"small",
+					"old",
+					"new",
+					"very",
+					"really"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "in, on, at: where things are",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "in, on, at ir kiti prielinksniai: kur kas yra",
+				"summary": "In reiškia vidų (in the box, in London), on – paviršių (on the table, on the wall), taip pat autobusą ir traukinį, at – tašką arba veiklos vietą (at the door, at home, at work). Dar yra under, next to, between, behind, in front of, opposite ir near.",
+				"pattern": [
+					"in: viduje, mieste, šalyje (in the box, in London); on: ant paviršiaus (on the table, on the wall, on the bus)",
+					"at: taške arba vietoje (at the door, at home, at work, at school)",
+					"under, next to, between, behind, in front of, opposite, near"
+				],
+				"body": [
+					"In vartojamas, kai kas nors yra ko nors viduje; lietuviškai čia dažniausiai tinka vietininkas: in the box (dėžutėje), in the kitchen (virtuvėje), in London, in Germany, in the car (automobilyje). On (ant) žymi paviršių, taip pat ir vertikalų: on the table (ant stalo), on the floor (ant grindų), on the wall (ant sienos). Dėmesio: kas kabo ant sienos, yra on the wall, ne at the wall. Su autobusu, traukiniu ir lėktuvu taip pat sakoma on: on the bus (autobuse), on the train (traukinyje), on the plane (lėktuve). Su automobiliu ir taksi lieka in: in the car, in a taxi. Lietuviškai visur vartojame vietininką, todėl norisi sakyti in the bus; įprastai sakoma on the bus.",
+					"At (prie, vietininkas) žymi tašką arba vietą, kurioje kas nors veikiama: at the door (prie durų), at the bus stop (autobusų stotelėje), at a party (vakarėlyje). Be artikelio vartojami at home (namie), at work (darbe) ir at school (mokykloje): She's at work (ji darbe). In home, at the work ar on work yra klaidos.",
+					"Kiti vietos prielinksniai: under (po), next to (šalia), between (tarp), behind (už), in front of (prieš, priešais), opposite (priešais, kitoje pusėje) ir near (netoli). Lietuviškas „prieš“ tinka ir laikui, ir vietai, o angliškai kalbant apie vietą sakoma in front of, ne before: Let's meet in front of the station (susitikime prieš stotį). Po opposite ir near of nededamas: The bank is opposite the post office (bankas yra priešais paštą, kitoje pusėje), We live near York (gyvename netoli Jorko). O next to visada turi to: next to the window (šalia lango).",
+					"Kai kurie pastovūs pasakymai vartojami be the: in bed (lovoje), at school, at work, at home, o britų anglų kalboje ir in hospital (ligoninėje, kaip pacientas). Taigi My grandmother is in hospital reiškia, kad močiutė ten gydoma. Amerikiečių anglų kalboje sakoma in the hospital."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "The chemist's is between the bank and the café.",
+						"translation": "Vaistinė yra tarp banko ir kavinės.",
+						"focus": "between",
+						"distractors": [
+							"among",
+							"next",
+							"from"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "There's a picture of my grandparents on the wall.",
+						"translation": "Ant sienos kabo mano senelių nuotrauka.",
+						"focus": "on",
+						"distractors": [
+							"in",
+							"at",
+							"onto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "I'm sorry, she isn't here. She's at work.",
+						"translation": "Atsiprašau, jos čia nėra. Ji darbe.",
+						"focus": "at work",
+						"distractors": [
+							"on work",
+							"at the work",
+							"by work"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "We live in a small village near York.",
+						"translation": "Gyvename mažame kaime netoli Jorko.",
+						"focus": "in",
+						"distractors": [
+							"at",
+							"on",
+							"to"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "Let's meet in front of the station at eight.",
+						"translation": "Susitikime aštuntą prieš stotį.",
+						"focus": "in front of",
+						"distractors": [
+							"before",
+							"in front",
+							"in the front of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "My grandmother is in hospital with a broken leg.",
+						"translation": "Mano močiutė guli ligoninėje, jai lūžo koja.",
+						"focus": "in hospital",
+						"distractors": [
+							"at hospital",
+							"on hospital",
+							"by hospital"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "The bank is opposite the post office.",
+						"translation": "Bankas yra priešais paštą, kitoje gatvės pusėje.",
+						"focus": "opposite",
+						"distractors": [
+							"opposite of",
+							"in front",
+							"against"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-8",
+						"text": "Sorry, I can't hear you. I'm on the bus.",
+						"translation": "Atsiprašau, negirdžiu tavęs. Aš autobuse.",
+						"focus": "on",
+						"distractors": [
+							"at",
+							"of",
+							"to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"in",
+					"on",
+					"at",
+					"under",
+					"next",
+					"between",
+					"behind",
+					"front",
+					"opposite",
+					"near",
+					"hospital",
+					"bed"
+				]
+			}
+		}
+	]
+}

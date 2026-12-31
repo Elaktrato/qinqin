@@ -1,0 +1,1430 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 19,
+			"label": "stop doing or stop to do?",
+			"lesson": {
+				"id": "b1-ing-or-to-meaning",
+				"level": "b1",
+				"title": "Veiksmažodžiai su -ing arba to: stop doing ar stop to do?",
+				"summary": "Po remember, forget, stop, try, regret ir go on reikšmė priklauso nuo to, ar eina -ing, ar to: remember doing yra prisiminimas, remember to do – užduotis; stop doing reiškia liautis, stop to do – sustoti, kad ką nors padarytum.",
+				"pattern": [
+					"remember/forget doing (prisiminimas) · remember/forget to do (užduotis, kurios nereikia pamiršti)",
+					"stop doing (liautis) · stop to do (sustoti, kad) · try doing (išmėginti) · try to do (stengtis)",
+					"regret doing (gailėtis) · regret to say (apgailestaujant pranešti) · like doing · would like to do"
+				],
+				"body": [
+					"Dauguma veiksmažodžių reikalauja arba -ing, arba to + bendraties; su kai kuriais (begin, pradėti; start, pradėti) tinka abi formos, o reikšmė nesiskiria. Tačiau su keliais svarbiais veiksmažodžiais forma keičia prasmę. Praktinė taisyklė: -ing žvelgia į tai, kas jau įvyko arba kaip tik vyksta, o to – į priekį, į tai, ką dar reikia padaryti. I remember locking the door (prisimenu, kad užrakinau duris) yra praeities prisiminimas. Remember to lock the door (nepamiršk užrakinti durų) yra užduotis, kuri dar laukia. Taip pat su forget: I'll never forget seeing the sea for the first time (niekada nepamiršiu, kaip pirmą kartą pamačiau jūrą), bet I forgot to buy milk (pamiršau nupirkti pieno). Forget doing vartojama beveik vien su never; kasdienėje kalboje dažniausiai prireiks forget to do.",
+					"Su stop skirtumas ypač didelis. Stop doing reiškia liautis ką nors daryti: My dad stopped smoking (mano tėtis metė rūkyti). Stop to do reiškia sustoti, kad padarytum ką nors kita; to čia rodo tikslą: We stopped to have lunch (sustojome papietauti). Lietuviškai abiem atvejais vartojame bendratį (metė rūkyti, sustojo parūkyti), todėl lengva pasakyti stopped to smoke, kai norima pasakyti, kad žmogus metė rūkyti. Iš tikrųjų taip papasakojama, kad jis padarė pertrauką parūkyti. Try taip pat turi dvi reikšmes. Try to do (stengtis, bandyti) vartojama kalbant apie ką nors sunkaus, kas gali ir nepavykti: I tried to open the window, but it was stuck (bandžiau atidaryti langą, bet jis buvo užstrigęs). Try doing reiškia ką nors išmėginti kaip eksperimentą, pažiūrėti, ar padės: Try turning it off and on again (pamėgink jį išjungti ir vėl įjungti).",
+					"Regret doing reiškia gailėtis to, ką padarei: I regret not studying harder (gailiuosi, kad nesimokiau stropiau). Regret to say, regret to tell arba regret to inform yra oficialus posakis blogai žiniai pranešti: We regret to inform you that your flight has been cancelled (apgailestaudami pranešame, kad jūsų skrydis atšauktas). Go on doing reiškia tęsti tą patį (She went on talking, ji kalbėjo toliau), o go on to do – paskui imtis ko nors naujo (He went on to become a doctor, vėliau jis tapo gydytoju). Ir pagaliau: I like cooking (mėgstu gaminti valgį) nusako, ką apskritai mėgstate daryti, o I'd like to book a table (norėčiau rezervuoti staliuką) yra mandagus noras, ir veiksmažodis po would like visada eina su to."
+				],
+				"examples": [
+					{
+						"id": "b1-ing-or-to-meaning-1",
+						"text": "I clearly remember locking the door when we left.",
+						"translation": "Aiškiai prisimenu, kad užrakinau duris, kai išėjome.",
+						"focus": "locking",
+						"distractors": [
+							"to lock",
+							"lock"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-2",
+						"text": "Please remember to post this letter on your way to work.",
+						"translation": "Nepamiršk, prašau, pakeliui į darbą išsiųsti šio laiško.",
+						"focus": "to post",
+						"distractors": [
+							"posting",
+							"post"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-3",
+						"text": "We were hungry, so we stopped to have lunch at a pub.",
+						"translation": "Buvome alkani, todėl sustojome papietauti užeigoje.",
+						"focus": "to have",
+						"distractors": [
+							"having",
+							"have"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-4",
+						"text": "My dad stopped smoking ten years ago.",
+						"translation": "Mano tėtis metė rūkyti prieš dešimt metų.",
+						"focus": "smoking",
+						"distractors": [
+							"to smoke",
+							"smoke"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-5",
+						"text": "I tried to open the window, but it was stuck.",
+						"translation": "Bandžiau atidaryti langą, bet jis buvo užstrigęs.",
+						"focus": "to open",
+						"distractors": [
+							"to opening",
+							"open"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-6",
+						"text": "We regret to inform you that your flight has been cancelled.",
+						"translation": "Apgailestaudami pranešame, kad jūsų skrydis atšauktas.",
+						"focus": "to inform",
+						"distractors": [
+							"informing",
+							"inform"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-7",
+						"text": "I regret not studying harder at school.",
+						"translation": "Gailiuosi, kad mokykloje nesimokiau stropiau.",
+						"focus": "studying",
+						"distractors": [
+							"to study",
+							"study"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-8",
+						"text": "I'd like to book a table for four, please.",
+						"translation": "Norėčiau rezervuoti staliuką keturiems.",
+						"focus": "to book",
+						"distractors": [
+							"booking",
+							"book"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"remember",
+					"forget",
+					"stop",
+					"try",
+					"regret",
+					"like"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Articles: life, the life, a life",
+			"lesson": {
+				"id": "b1-articles",
+				"level": "b1",
+				"title": "Artikeliai: life, the life, a life – kada artikelio nereikia?",
+				"summary": "Kalbant apskritai, anglų kalboje artikelio nėra: Life is short, Dogs are loyal, I like music. The vartojamas tik kalbant apie ką nors konkretaus. Be artikelio vartojami ir go to bed, have breakfast, play tennis bei daugelis vietovardžių, pvz., Britain ar Mount Everest.",
+				"pattern": [
+					"apskritai: be artikelio: Life is short. Dogs need exercise. I like music.",
+					"konkrečiai: the: the music in this film, the dogs next door",
+					"go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, bet Britain"
+				],
+				"body": [
+					"Lietuvių kalboje artikelių nėra, todėl „muzika“ gali reikšti ir muziką apskritai, ir tą vieną muziką iš filmo. Angliškai šį skirtumą reikia parodyti. Gyvenimas trumpas yra Life is short, ne The life is short. Mėgstu muziką yra I like music. Taisyklė: jei apskritai kalbate apie neskaičiuojamąjį daiktavardį (life, gyvenimas; music, muzika; love, meilė; money, pinigai) arba apie visą grupę daugiskaita (dogs, šunys; children, vaikai), artikelio nėra: Dogs need a lot of exercise (šunims reikia daug judėti). The atsiranda tik tada, kai turite galvoje ką nors konkretaus, kas aišku iš sakinio ar situacijos: The music in this film is wonderful (muzika šiame filme nuostabi), the dogs next door (kaimynų šunys). Taigi paklauskite savęs: ar kalbu apie dalyką apskritai, ar kaip tik apie šį vieną?",
+					"Su kai kuriomis vietomis svarbu, ko ten einate. School (mokykla), university (universitetas), hospital (ligoninė), prison (kalėjimas), church (bažnyčia), bed (lova) ir work (darbas) vartojami be the, kai kalbama apie tikrąją jų paskirtį: go to school (eiti į mokyklą, kaip mokiniui), go to bed (eiti miegoti), go to work (eiti į darbą), be in hospital (gulėti ligoninėje, kaip pacientui). Jei tik užsukate, pavyzdžiui, kaip lankytojas ar meistras, reikia the: I went to the school to talk to his teacher (nuėjau į mokyklą pasikalbėti su jo mokytoju). Amerikiečių anglų kalboje sakoma in the hospital, o britų – in hospital. Be artikelio vartojami ir valgymų bei sporto šakų pavadinimai: have breakfast (pusryčiauti), have lunch, have dinner, play tennis (žaisti tenisą), play football. Artikelis čia atsiranda daugiausia tada, kai prieš daiktavardį yra būdvardis: We had a big breakfast (sočiai papusryčiavome).",
+					"Vietovardžius padeda įsiminti paprastas skirstymas. Be artikelio vartojama dauguma šalių, miestų, žemynų, pavienių kalnų ir ežerų pavadinimų: Britain (Didžioji Britanija), England, France, London, Europe, Mount Everest, Lake Geneva (Ženevos ežeras). Su the vartojami šalių pavadinimai, kuriuose yra Kingdom, States arba Republic, ir daugiskaitiniai šalių pavadinimai (the UK, the United States, the Netherlands), upių (the Thames), jūrų ir vandenynų (the Atlantic) bei kalnynų pavadinimai (the Alps, the Pyrenees). Lietuvių kalba čia nepadeda, tad kas išmoko the Alps, kartais ima sakyti ir the Mount Everest, the Lake Geneva ar the Switzerland. Taisyklinga yra Mount Everest, Lake Geneva ir Switzerland (Šveicarija), bet the Alps (Alpės)."
+				],
+				"examples": [
+					{
+						"id": "b1-articles-1",
+						"text": "Life is too short to worry about small things.",
+						"translation": "Gyvenimas per trumpas, kad jaudintumeisi dėl smulkmenų.",
+						"focus": "Life",
+						"distractors": [
+							"The life",
+							"A life"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-2",
+						"text": "The music in this film is wonderful.",
+						"translation": "Muzika šiame filme nuostabi.",
+						"focus": "The music",
+						"distractors": [
+							"Music",
+							"A music"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-3",
+						"text": "In general, dogs need more exercise than cats.",
+						"translation": "Apskritai šunims reikia daugiau judėti nei katėms.",
+						"focus": "dogs",
+						"distractors": [
+							"the dogs",
+							"a dog"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-4",
+						"text": "It's late, so I'm going to bed.",
+						"translation": "Jau vėlu, todėl einu miegoti.",
+						"focus": "to bed",
+						"distractors": [
+							"to the bed",
+							"in bed"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-5",
+						"text": "We usually have breakfast at about seven.",
+						"translation": "Paprastai pusryčiaujame apie septintą.",
+						"focus": "breakfast",
+						"distractors": [
+							"the breakfast",
+							"a breakfast"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-6",
+						"text": "My sister plays tennis every Saturday.",
+						"translation": "Mano sesuo kiekvieną šeštadienį žaidžia tenisą.",
+						"focus": "tennis",
+						"distractors": [
+							"the tennis",
+							"a tennis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-7",
+						"text": "We spent a week walking in the Alps.",
+						"translation": "Savaitę žygiavome po Alpes.",
+						"focus": "the Alps",
+						"distractors": [
+							"Alps",
+							"an Alps"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-8",
+						"text": "Mount Everest is the highest mountain in the world.",
+						"translation": "Everestas yra aukščiausias pasaulio kalnas.",
+						"focus": "Mount Everest",
+						"distractors": [
+							"The Mount Everest",
+							"A Mount Everest"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"life",
+					"music",
+					"dog",
+					"school",
+					"hospital",
+					"bed",
+					"breakfast",
+					"tennis"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "although, however, despite",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "Kaip reikšti priešpriešą: although, however, despite",
+				"summary": "Although ir even though pradeda šalutinį sakinį, despite ir in spite of eina prieš daiktavardį arba -ing formą, o however susieja du sakinius. Svarbu: jei sakinyje yra although, pagrindiniame sakinyje but nebereikia.",
+				"pattern": [
+					"although / even though + sakinys: Although it was raining, we went out.",
+					"despite / in spite of + daiktavardis arba -ing: Despite the rain... · despite feeling ill",
+					"Sakinys. However, sakinys. · but, yet · whereas, while (lyginimas) · ne although ... but"
+				],
+				"body": [
+					"Although (nors) ir even though (nors, nors ir; kiek stipresnis) pradeda šalutinį sakinį, turintį veiksnį ir veiksmažodį: Although it was raining, we went for a walk (nors lijo, išėjome pasivaikščioti). Šalutinis sakinys gali eiti ir po pagrindinio: We went for a walk although it was raining. Despite ir in spite of (nepaisant) reiškia tą patį, bet po jų eina ne sakinys, o daiktavardis arba -ing forma: Despite the rain (nepaisant lietaus), She went to work despite feeling ill (ji nuėjo į darbą, nors jautėsi prastai). Atkreipkite dėmesį į formą: despite vartojamas be of, o in spite of – su of. Junginio despite of nėra.",
+					"However (tačiau, vis dėlto) susieja du savarankiškus sakinius. Dažniausiai jis stovi antrojo sakinio pradžioje, po taško arba kabliataškio, ir po jo rašomas kablelis: The hotel was lovely. However, it was very expensive (viešbutis buvo puikus, tačiau labai brangus). Šnekant paprasčiau sakoma but (bet): It was a cold day, but the sun was shining (diena buvo šalta, bet švietė saulė). Yet (ir vis dėlto) skamba kiek knygiškiau ir pabrėžia nuostabą: He's very rich, yet he's never happy (jis labai turtingas, ir vis dėlto niekada nebūna laimingas). Whereas ir while (o, tuo tarpu) sugretina du dalykus, kurie tiesiog skiriasi: My brother loves football, whereas I prefer swimming (mano brolis dievina futbolą, o man labiau patinka plaukimas).",
+					"Dažna klaida – sujungti although ir but, nes lietuviškai galima sakyti „nors ..., bet ...“ arba „nors ..., tačiau ...“. Angliškai priešpriešai pakanka vieno žodžio: Although the flat is small, it's very comfortable (nors butas mažas, jis labai jaukus) arba The flat is small, but it's very comfortable. Abu kartu yra klaida. Taip pat nesupainiokite despite ir although: visam sakiniui su veiksmažodžiu reikia although (although it rained), daiktavardžiui – despite (despite the rain). Jei po despite vis dėlto norite pavartoti sakinį, padės despite the fact that (nepaisant to, kad): despite the fact that it rained."
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Although it was raining, we went for a walk.",
+						"translation": "Nors lijo, išėjome pasivaikščioti.",
+						"focus": "Although",
+						"distractors": [
+							"Despite",
+							"However"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Despite the rain, we went for a walk.",
+						"translation": "Nepaisant lietaus, išėjome pasivaikščioti.",
+						"focus": "Despite",
+						"distractors": [
+							"Although",
+							"Even though"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "She went to work despite feeling ill.",
+						"translation": "Ji nuėjo į darbą, nors jautėsi prastai.",
+						"focus": "despite",
+						"distractors": [
+							"despite of",
+							"in spite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "The hotel was lovely. However, it was very expensive.",
+						"translation": "Viešbutis buvo puikus. Tačiau jis buvo labai brangus.",
+						"focus": "However",
+						"distractors": [
+							"Even though",
+							"Despite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Even though he's lived here for years, he still gets lost.",
+						"translation": "Nors jis čia gyvena jau daug metų, vis dar pasiklysta.",
+						"focus": "Even though",
+						"distractors": [
+							"Even",
+							"Despite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Although the flat is small, it's very comfortable.",
+						"translation": "Nors butas mažas, jis labai jaukus.",
+						"focus": "it's",
+						"distractors": [
+							"but it's",
+							"however it's"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "My brother loves football, whereas I prefer swimming.",
+						"translation": "Mano brolis dievina futbolą, o man labiau patinka plaukimas.",
+						"focus": "whereas",
+						"distractors": [
+							"despite",
+							"in spite of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "It was a cold day, but the sun was shining.",
+						"translation": "Diena buvo šalta, bet švietė saulė.",
+						"focus": "but",
+						"distractors": [
+							"despite",
+							"in spite of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"although",
+					"however",
+					"despite",
+					"spite",
+					"whereas",
+					"yet"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "so that, in order to, so...that",
+			"lesson": {
+				"id": "b1-purpose-result",
+				"level": "b1",
+				"title": "Tikslas ir pasekmė: to, in order to, so that ir so ... that",
+				"summary": "Tikslas (kam?) reiškiamas su to, in order to, so as to arba so that, bet niekada su for + to. Prieš daiktavardį eina for: for a coffee. Pasekmė reiškiama su so + būdvardis + that, such a + būdvardis + daiktavardis + that, so arba as a result.",
+				"pattern": [
+					"Tikslas: to / in order to / so as to + bendratis · so that + can/could/will/would · for + daiktavardis",
+					"Pasekmė: so + būdvardis + that · such (a) + būdvardis + daiktavardis + that",
+					"Pasekmė tarp sakinių: so · therefore · as a result"
+				],
+				"body": [
+					"Kai sakote, kam ką nors darote, angliškai dažniausiai pakanka to + bendraties, panašiai kaip lietuviškai bendraties po judėjimo veiksmažodžio: I went to the shop to buy some bread (nuėjau į parduotuvę nusipirkti duonos). In order to ir so as to (kad, tam, kad) reiškia tą patį, bet skamba oficialiau. Neigiamos formos yra in order not to ir so as not to: We spoke quietly in order not to wake the baby (kalbėjome tyliai, kad nepažadintume kūdikio). Besimokantieji čia dažnai sako for to buy arba for buying, nes for atrodo tinkamas tikslui reikšti. Tai klaida: veiksmo tikslui for vartojamas tik prieš daiktavardį, taigi Let's stop for a coffee (sustokime kavos), bet I stopped to buy a coffee. For + -ing nusako tik tai, kam skirtas daiktas: a knife for cutting bread (peilis duonai pjaustyti).",
+					"So that (kad, tam, kad) labiausiai reikalingas tada, kai tiksle veikia kitas asmuo arba kai reikia modalinio veiksmažodžio. Po jo eina visas sakinys, dažniausiai su can arba will kalbant apie dabartį ir su could arba would kalbant apie praeitį: I left early so that I could catch the train (išėjau anksti, kad suspėčiau į traukinį). I'll write it down so that I don't forget (užsirašysiu, kad nepamirščiau). Šnekant that dažnai praleidžiamas: I left early so I could catch the train.",
+					"Pasekmei (taip ..., kad; toks ..., kad) yra du pastovūs modeliai. So eina prieš vieną būdvardį arba prieveiksmį: It was so cold that the lake froze (buvo taip šalta, kad ežeras užšalo). Such eina prieš daiktavardį, o jei tai skaičiuojamojo daiktavardžio vienaskaita, – su a: It was such a nice day that we had lunch in the garden (buvo tokia graži diena, kad pietavome sode). Tarp dviejų sakinių pasekmė reiškiama žodžiu so (todėl, taigi): The road was closed, so we had to take the motorway (kelias buvo uždarytas, todėl turėjome važiuoti autostrada). Oficialesni yra therefore (todėl, tad) ir as a result (dėl to): The trains were cancelled. As a result, many people were late for work."
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-result-1",
+						"text": "I went to the shop to buy some bread.",
+						"translation": "Nuėjau į parduotuvę nusipirkti duonos.",
+						"focus": "to buy",
+						"distractors": [
+							"for buying",
+							"for to buy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-2",
+						"text": "I left early so that I could catch the train.",
+						"translation": "Išėjau anksti, kad suspėčiau į traukinį.",
+						"focus": "so that",
+						"distractors": [
+							"for",
+							"in order to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-3",
+						"text": "Let's stop for a coffee.",
+						"translation": "Sustokime kavos.",
+						"focus": "for",
+						"distractors": [
+							"to",
+							"for to"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-4",
+						"text": "We spoke quietly in order not to wake the baby.",
+						"translation": "Kalbėjome tyliai, kad nepažadintume kūdikio.",
+						"focus": "in order not to",
+						"distractors": [
+							"for not to",
+							"so that not to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-5",
+						"text": "It was so cold that the lake froze.",
+						"translation": "Buvo taip šalta, kad ežeras užšalo.",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-6",
+						"text": "It was such a nice day that we had lunch in the garden.",
+						"translation": "Buvo tokia graži diena, kad pietavome sode.",
+						"focus": "such a",
+						"distractors": [
+							"so",
+							"such"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-7",
+						"text": "The trains were cancelled. As a result, many people were late for work.",
+						"translation": "Traukiniai buvo atšaukti. Dėl to daug žmonių pavėlavo į darbą.",
+						"focus": "As a result",
+						"distractors": [
+							"So that",
+							"In order to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-8",
+						"text": "The road was closed, so we had to take the motorway.",
+						"translation": "Kelias buvo uždarytas, todėl turėjome važiuoti autostrada.",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"in order"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"order",
+					"so",
+					"such",
+					"therefore",
+					"result",
+					"for"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "be used to and get used to",
+			"lesson": {
+				"id": "b1-be-used-to",
+				"level": "b1",
+				"title": "be used to ir get used to: būti prie ko nors pripratusiam",
+				"summary": "I'm used to getting up early reiškia „esu įpratęs anksti keltis“; get used to – priprasti. Po jų eina daiktavardis arba -ing forma. Visai kas kita yra used to + bendratis, kuria kalbama apie ankstesnius įpročius: I used to smoke.",
+				"pattern": [
+					"be used to + daiktavardis / -ing: I'm used to the noise. I'm used to getting up early.",
+					"get used to + daiktavardis / -ing: You'll soon get used to it.",
+					"anksčiau: used to + bendratis (įpročiai ir būsenos) · would + bendratis (tik veiksmai)"
+				],
+				"body": [
+					"Be used to (būti pripratusiam, įpratusiam) nusako, kad kas nors jums pažįstama ir nebesunku: I'm used to getting up early (esu įpratęs anksti keltis). She isn't used to the British weather yet (ji dar nepripratusi prie britiškų orų). Get used to (priprasti, įprasti) nusako kelią iki to, tai yra patį procesą: It took me months to get used to driving on the left (prireikė kelių mėnesių, kol pripratau važiuoti kairiąja puse). You'll soon get used to it (greitai prie to priprasi). Abu posakiai vartojami visais laikais, nes be ir get kaitomi kaip įprasta: I was used to, I've got used to, I'll get used to.",
+					"Žodelis to junginiuose be used to ir get used to yra prielinksnis, o ne bendraties dalis. Todėl po jo eina daiktavardis, įvardis arba -ing forma, bet niekada bendratis: I'm used to getting up early, ne I'm used to get up early. Čia klystama labai dažnai, nes to šiaip dažnai eina prieš bendratį, o ir lietuviškai po „įpratęs“ vartojame bendratį: įpratęs keltis. Padeda toks patikrinimas: jei vietoj veiksmažodžio galite įrašyti it (I'm used to it), to yra prielinksnis ir veiksmažodžiui reikia -ing. Klausimuose yra taip pat: Are you used to working at night? (ar esi įpratęs dirbti naktimis?)",
+					"Visai kas kita yra used to + bendratis, kai prieš used nėra be (anksčiau, kadaise). Taip pasakojama apie praeities įpročius ir būsenas, kurių šiandien nebėra: We used to live in Manchester, but now we live in Leeds (anksčiau gyvenome Mančesteryje, o dabar gyvename Lidse). I used to have long hair (anksčiau turėjau ilgus plaukus). Kai kalbama apie pasikartojančius veiksmus, used to dažnai atitinka lietuvių kalbos būtąjį dažninį laiką (I used to smoke, anksčiau rūkydavau), o būsenas lietuviškai dažniau nusakome būtuoju kartiniu laiku su žodžiu „anksčiau“. Apie pasikartojančius veiksmus pasakojimuose ir prisiminimuose galima vartoti ir would: Every summer we would go to the seaside (kiekvieną vasarą važiuodavome prie jūros). Tačiau would tinka tik veiksmams, o ne būsenoms, tokioms kaip have, live, be ar like. Taigi vietoj I used to have long hair negalima sakyti I would have long hair."
+				],
+				"examples": [
+					{
+						"id": "b1-be-used-to-1",
+						"text": "I'm used to getting up early.",
+						"translation": "Esu įpratęs anksti keltis.",
+						"focus": "getting",
+						"distractors": [
+							"get",
+							"got"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-2",
+						"text": "It took me months to get used to driving on the left.",
+						"translation": "Prireikė kelių mėnesių, kol pripratau važiuoti kairiąja puse.",
+						"focus": "get used to",
+						"distractors": [
+							"be used to",
+							"use to"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-3",
+						"text": "We used to live in Manchester, but now we live in Leeds.",
+						"translation": "Anksčiau gyvenome Mančesteryje, o dabar gyvename Lidse.",
+						"focus": "used to live",
+						"distractors": [
+							"are used to living",
+							"use to live"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-4",
+						"text": "She isn't used to the British weather yet.",
+						"translation": "Ji dar nepripratusi prie britiškų orų.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"using to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-5",
+						"text": "Don't worry, you'll soon get used to it.",
+						"translation": "Nesijaudink, greitai prie to priprasi.",
+						"focus": "get used",
+						"distractors": [
+							"get use",
+							"used",
+							"use"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-6",
+						"text": "Every summer we would go to the seaside with our grandparents.",
+						"translation": "Kiekvieną vasarą su seneliais važiuodavome prie jūros.",
+						"focus": "would go",
+						"distractors": [
+							"are used to go",
+							"would going"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-7",
+						"text": "I used to have long hair when I was a student.",
+						"translation": "Kai buvau studentas, turėjau ilgus plaukus.",
+						"focus": "used to",
+						"distractors": [
+							"would",
+							"was used to"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-8",
+						"text": "Are you used to working at night?",
+						"translation": "Ar esi įpratęs dirbti naktimis?",
+						"focus": "working",
+						"distractors": [
+							"work",
+							"worked"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"used",
+					"get",
+					"would"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "I had my hair cut",
+			"lesson": {
+				"id": "b1-have-done",
+				"level": "b1",
+				"title": "Kai darbą už jus atlieka kitas: I had my hair cut",
+				"summary": "Tai, ką jums padaro kas nors kitas, reiškiama su have arba get + papildinys + dalyvis: I had my hair cut (man nukirpo plaukus). Tas pats modelis tinka ir nemaloniems įvykiams: He had his phone stolen. Let čia netinka: jis reiškia „leisti“.",
+				"pattern": [
+					"have / get + papildinys + būtojo laiko dalyvis: I had my hair cut. We're having the kitchen painted.",
+					"Nemalonūs įvykiai: He had his phone stolen.",
+					"priversti ar prikalbinti ką nors: get somebody to do · have somebody do"
+				],
+				"body": [
+					"Kai ką nors darote ne pats, o tai už jus atlieka kirpėjas, autoservisas ar meistras, angliškai sakoma have + papildinys + būtojo laiko dalyvis (trečioji veiksmažodžio forma, past participle): I had my hair cut yesterday (vakar man nukirpo plaukus). Šnekant lygiai taip pat įprasta get: She got her car repaired (jai sutaisė automobilį). Have gali būti visų laikų, taip pat ir eigos formos, kai kalbama apie susitartą laiką: We're having the kitchen painted next week (kitą savaitę mums dažys virtuvę). Klausimai ir neiginiai sudaromi su do, did arba atitinkamo laiko pagalbiniu veiksmažodžiu: How often do you have your car serviced? (kaip dažnai atiduodi automobilį techninei priežiūrai?)",
+					"Lietuviškai dažnai sakome „nusikirpau plaukus“ arba „susitaisiau automobilį“, nors darbą atliko kirpėjas ar meistras. Angliškai I cut my hair paprastai suprantama taip, kad kirpotės pats, todėl reikia have arba get. Sakyti I let cut my hair arba I let my hair cut irgi negalima: let reiškia „leisti, netrukdyti“ ir čia netinka. Atkreipkite dėmesį ir į žodžių tvarką: papildinys stovi tarp have ir dalyvio. I had cut my hair yra Past Perfect ir reiškia, kad plaukus buvote nusikirpęs pats. Skirtumą rodo palyginimas: I painted the flat myself (butą išdažiau pats) ir I had it painted (man jį išdažė). Dar vienas dažnas sakinys: You should get your eyes tested (tau reikėtų pasitikrinti regėjimą).",
+					"Tas pats modelis nusako ir ką nors nemalonaus, kas jums nutiko ne jūsų valia: He had his phone stolen on the bus (autobuse jam pavogė telefoną). She had her bag searched at the airport (oro uoste jai apieškojo krepšį). Be to, yra du giminiški modeliai, kai pasiekiate, kad kas nors ką nors padarytų: get somebody to do something (prikalbinti ar priversti ką nors ką nors padaryti) su to, pavyzdžiui, I got my brother to help me (prikalbinau brolį man padėti), ir have somebody do something be to, kurį daugiausia girdėsite viešbučiuose ir parduotuvėse: I'll have someone bring your bags up (paprašysiu, kad jums užneštų lagaminus)."
+				],
+				"examples": [
+					{
+						"id": "b1-have-done-1",
+						"text": "I had my hair cut yesterday.",
+						"translation": "Vakar kirpykloje man nukirpo plaukus.",
+						"focus": "had",
+						"distractors": [
+							"let",
+							"made"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-2",
+						"text": "We're having the kitchen painted next week.",
+						"translation": "Kitą savaitę mums dažys virtuvę.",
+						"focus": "painted",
+						"distractors": [
+							"paint",
+							"to paint"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-3",
+						"text": "She's getting her car repaired at the garage.",
+						"translation": "Jai dabar servise taiso automobilį.",
+						"focus": "repaired",
+						"distractors": [
+							"repair",
+							"to repair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-4",
+						"text": "He had his phone stolen on the bus.",
+						"translation": "Autobuse jam pavogė telefoną.",
+						"focus": "stolen",
+						"distractors": [
+							"stole",
+							"steal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-5",
+						"text": "I didn't paint the flat myself. I had it painted.",
+						"translation": "Butą dažiau ne pats. Man jį išdažė kiti.",
+						"focus": "had it painted",
+						"distractors": [
+							"let it paint",
+							"had painted it"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-6",
+						"text": "You should get your eyes tested.",
+						"translation": "Tau reikėtų pasitikrinti regėjimą.",
+						"focus": "tested",
+						"distractors": [
+							"test",
+							"testing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-7",
+						"text": "I got my brother to help me move house.",
+						"translation": "Prikalbinau brolį padėti man persikraustyti.",
+						"focus": "to help",
+						"distractors": [
+							"help",
+							"helped"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-8",
+						"text": "How often do you have your car serviced?",
+						"translation": "Kaip dažnai atiduodi automobilį techninei priežiūrai?",
+						"focus": "serviced",
+						"distractors": [
+							"service",
+							"to service"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"get",
+					"cut",
+					"repair",
+					"steal",
+					"service"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "More phrasal verbs: look forward to, get on with",
+			"lesson": {
+				"id": "b1-phrasal-verbs",
+				"level": "b1",
+				"title": "Trijų dalių phrasal verbs: look forward to, get on with",
+				"summary": "Kai kurie phrasal verbs turi tris dalis: look forward to, get on with, run out of, put up with, come up with. Papildinys nestovi tarp dalių, jis eina gale, kaip ir su look after ar deal with. Po look forward to eina -ing forma: I look forward to hearing from you.",
+				"pattern": [
+					"veiksmažodis + dalelytė + prielinksnis + papildinys: run out of milk, put up with the noise",
+					"look forward to + -ing: I look forward to hearing from you.",
+					"neskiriama: look after the children (ne look the children after)"
+				],
+				"body": [
+					"Phrasal verb yra veiksmažodis su trumpa dalelyte, tokia kaip up, out ar on, kartu įgyjantis naują reikšmę, panašiai kaip lietuvių kalboje reikšmę keičia priešdėlis (eiti, išeiti, praeiti). Kai kurie turi net tris dalis: veiksmažodį, dalelytę ir prielinksnį. Dažniausi: look forward to (nekantriai ko nors laukti), get on with (gerai su kuo nors sutarti), run out of (ko nors nebeturėti, baigtis), put up with (ką nors kęsti, taikstytis) ir come up with (ką nors sugalvoti). Iš atskirų dalių reikšmę retai atspėsite, todėl mokykitės jų kaip visumos: We've run out of milk (mums baigėsi pienas). I can't put up with this noise any longer (nebegaliu ilgiau kęsti šito triukšmo). She came up with a brilliant idea (ji sugalvojo puikią idėją).",
+					"Su šiais trijų dalių phrasal verbs papildinys niekada nestovi tarp dalių, jis eina po jų visų; įsiterpti gali tik prieveiksmis, pavyzdžiui, well (get on well with): Do you get on with your neighbours? (ar gerai sutari su kaimynais?) Tas pats galioja veiksmažodžiams tik su vienu prielinksniu, tokiems kaip look after (rūpintis, prižiūrėti) ir deal with (ką nors tvarkyti, būti už ką nors atsakingam): Could you look after the children on Saturday? (ar galėtum šeštadienį prižiūrėti vaikus?), ne look the children after. Nepraleiskite nė vienos dalies: run out milk ar put up this noise yra klaidos, o vien put up reiškia ką nors pakabinti arba pastatyti.",
+					"Ypač klastingas yra look forward to. Čia to yra prielinksnis, todėl po jo eina daiktavardis arba -ing forma: I look forward to hearing from you (nekantriai laukiu jūsų žinių); taip baigiasi daug oficialių laiškų. Daug kas rašo look forward to hear, nes šiaip to dažnai eina prieš bendratį. Dėl stiliaus: šnekamojoje anglų kalboje phrasal verbs yra visiškai įprasti ir dažnai natūralesni už vieną veiksmažodį. Oficialiuose tekstuose vietoj jų mėgstami lotyniškos kilmės veiksmažodžiai: pokalbyje find out (sužinoti), ataskaitoje discover; put up with ir atitinkamai tolerate. Kasdienėje kalboje I've just found out (ką tik sužinojau) skamba natūraliau nei I've just discovered."
+				],
+				"examples": [
+					{
+						"id": "b1-phrasal-verbs-1",
+						"text": "I look forward to hearing from you.",
+						"translation": "Nekantriai laukiu jūsų žinių.",
+						"focus": "hearing",
+						"distractors": [
+							"hear",
+							"to hear"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-2",
+						"text": "Do you get on with your neighbours?",
+						"translation": "Ar gerai sutari su kaimynais?",
+						"focus": "get on with",
+						"distractors": [
+							"get on",
+							"get with"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-3",
+						"text": "We've run out of milk.",
+						"translation": "Mums baigėsi pienas.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"of"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-4",
+						"text": "I can't put up with this noise any longer.",
+						"translation": "Nebegaliu ilgiau kęsti šito triukšmo.",
+						"focus": "put up with",
+						"distractors": [
+							"put with",
+							"put up"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-5",
+						"text": "She came up with a brilliant idea.",
+						"translation": "Ji sugalvojo puikią idėją.",
+						"focus": "came up with",
+						"distractors": [
+							"came up of",
+							"came up"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-6",
+						"text": "Could you look after the children on Saturday?",
+						"translation": "Ar galėtum šeštadienį prižiūrėti vaikus?",
+						"focus": "look after the children",
+						"distractors": [
+							"look the children after",
+							"look after of the children"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-7",
+						"text": "Who deals with complaints in your company?",
+						"translation": "Kas tavo įmonėje nagrinėja skundus?",
+						"focus": "deals with",
+						"distractors": [
+							"deals",
+							"deals of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-8",
+						"text": "I've just found out that the shop closes at six.",
+						"translation": "Ką tik sužinojau, kad parduotuvė užsidaro šeštą.",
+						"focus": "found out",
+						"distractors": [
+							"discovered out",
+							"found up"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"look",
+					"forward",
+					"run",
+					"put",
+					"come",
+					"deal",
+					"find"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "so, such and such a",
+			"lesson": {
+				"id": "b1-so-such",
+				"level": "b1",
+				"title": "so, such ir such a: taip šalta, tokia diena",
+				"summary": "So eina prieš būdvardį arba prieveiksmį be daiktavardžio (so cold, so quickly). Such eina prieš daugiskaitos arba neskaičiuojamąjį daiktavardį (such nice people), such a – prieš skaičiuojamojo daiktavardžio vienaskaitą (such a long day). Lietuviškas „toks“ gali atitikti ir so, ir such.",
+				"pattern": [
+					"so + būdvardis / prieveiksmis: so cold, so well · so much / so many + daiktavardis",
+					"such + (būdvardis +) daugiskaita arba neskaičiuojamasis: such nice people, such good weather",
+					"such a + (būdvardis +) vienaskaita: such a long day, such a mess"
+				],
+				"body": [
+					"So ir such abu reiškia „taip“ arba „toks“, bet stovi skirtingose vietose. So eina prieš būdvardį arba prieveiksmį, po kurio nėra daiktavardžio: It's so cold today! (šiandien taip šalta!) You speak English so well (tu taip gerai kalbi angliškai). Don't drive so fast! (nevažiuok taip greitai!) O jei toliau eina daiktavardis, reikia such, net jei tarp jų dar yra būdvardis: They're such nice people (jie tokie malonūs žmonės). We've had such good weather this week (šią savaitę buvo toks geras oras). Prieš daugiskaitą ir neskaičiuojamuosius daiktavardžius, tokius kaip weather (oras), advice (patarimas) ar music, such vartojamas be a.",
+					"Su skaičiuojamojo daiktavardžio vienaskaita reikia such a, ir a stovi po such: It was such a long day (tai buvo tokia ilga diena). I've never seen such a mess! (dar niekada nesu matęs tokios netvarkos!) Čia lengva suklysti, nes lietuviškai „toks“ tinka abiem atvejais: diena tokia ilga (so long) ir tokia ilga diena (such a long day). Be to, artikelio lietuvių kalboje nėra, todėl jis pamirštamas arba atsiduria ne vietoje: a so long day ir so a day yra klaidos. Įsiminkite tvarką such a + būdvardis + daiktavardis.",
+					"Prieš daiktavardį vartojami ir so much bei so many (tiek daug): so much work (tiek daug darbo) su neskaičiuojamaisiais daiktavardžiais, so many people (tiek daug žmonių) su daugiskaita: There were so many people at the party (vakarėlyje buvo tiek daug žmonių). Šnekamojoje anglų kalboje so ir such dažniausiai sustiprina susižavėjimą ar pyktį, neretai su šauktuku. Kai toliau eina that, jie reiškia pasekmę (so tired that, such a nice day that); to mokomasi kartu su tikslu ir pasekme."
+				],
+				"examples": [
+					{
+						"id": "b1-so-such-1",
+						"text": "It's so cold today!",
+						"translation": "Šiandien taip šalta!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-2",
+						"text": "They're such nice people.",
+						"translation": "Jie tokie malonūs žmonės.",
+						"focus": "such",
+						"distractors": [
+							"so",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-3",
+						"text": "It was such a long day.",
+						"translation": "Tai buvo tokia ilga diena.",
+						"focus": "such a",
+						"distractors": [
+							"so",
+							"a so"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-4",
+						"text": "We've had such good weather this week.",
+						"translation": "Šią savaitę buvo toks geras oras.",
+						"focus": "such",
+						"distractors": [
+							"such a",
+							"so"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-5",
+						"text": "You speak English so well!",
+						"translation": "Tu taip gerai kalbi angliškai!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-6",
+						"text": "There were so many people at the party.",
+						"translation": "Vakarėlyje buvo tiek daug žmonių.",
+						"focus": "so many",
+						"distractors": [
+							"so much",
+							"such many"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-7",
+						"text": "I've never seen such a mess!",
+						"translation": "Dar niekada nesu matęs tokios netvarkos!",
+						"focus": "such a",
+						"distractors": [
+							"so a",
+							"so"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-8",
+						"text": "Don't drive so fast!",
+						"translation": "Nevažiuok taip greitai!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"so much"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"so",
+					"such",
+					"much",
+					"many"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Swimming is good for you: -ing as a noun",
+			"lesson": {
+				"id": "b1-gerund-subject",
+				"level": "b1",
+				"title": "-ing forma kaip daiktavardis: Swimming is good for you",
+				"summary": "-ing forma gali eiti daiktavardžio vietoje: kaip veiksnys (Swimming is good for you), po prielinksnių (before leaving, good at cooking, by reading) ir po pastovių posakių, tokių kaip It's no use, It's worth, There's no point in ir I can't help.",
+				"pattern": [
+					"-ing kaip veiksnys: Swimming is good for you. Smoking is bad for you.",
+					"prielinksnis + -ing: before leaving, without saying, good at cooking, instead of waiting, by reading",
+					"It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+				],
+				"body": [
+					"Veiksmažodžio -ing forma (gerundijus) anglų kalboje gali būti vartojama kaip daiktavardis, panašiai kaip lietuvių kalbos plaukimas ar rūkymas. Ji gali būti sakinio veiksnys: Swimming is good for your back (plaukimas naudingas nugarai). Smoking is bad for you (rūkyti kenksminga). Kalbant apskritai, artikelio prieš ją nėra: ne The swimming is good, o Swimming is good. Lietuviškai veiksnio vietoje dažnai pavartojame bendratį (plaukti sveika), bet angliškai bendratis be to čia netinka: Swim is good yra klaida. -ing forma gali būti ir papildinys: I love cooking (labai mėgstu gaminti valgį).",
+					"Po prielinksnio veiksmažodis anglų kalboje vartojamas -ing forma, o ne bendratimi su to ar be to: before leaving (prieš išeinant), after eating (pavalgius), without saying goodbye (neatsisveikinus), instead of waiting (užuot laukus), good at cooking (gerai gaminantis valgį), interested in learning (norintis mokytis). Lietuviškai čia dažnai vartojame padalyvį, pusdalyvį arba dalyvį, o kartais ir bendratį, todėl angliškos formos tiesiogiai išversti neišeina ir atsiranda klaidų, tokių kaip without to say. Angliškai sakoma: He left without saying goodbye (jis išėjo neatsisveikinęs). Būdas, kuriuo ko nors pasiekiama, reiškiamas su by + -ing, o lietuviškai čia tinka pusdalyvis: You can improve your English by reading a lot (gali pagerinti savo anglų kalbą daug skaitydamas). With čia nevartokite.",
+					"Kai kurie pastovūs posakiai taip pat reikalauja -ing formos. It's no use crying (nėra prasmės verkti). It's worth seeing (verta pamatyti); taip pat The museum is worth seeing (muziejų verta pamatyti). There's no point in waiting (nėra prasmės laukti). I can't help laughing (negaliu nesijuokti). Mokykitės šių posakių kaip visumos, nes lietuviškai šiose vietose paprastai vartojame bendratį ir ją lengva perkelti į anglų kalbą."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-subject-1",
+						"text": "Swimming is good for your back.",
+						"translation": "Plaukimas naudingas nugarai.",
+						"focus": "Swimming",
+						"distractors": [
+							"Swim",
+							"Swims"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-2",
+						"text": "Before leaving, please turn off the lights.",
+						"translation": "Prieš išeidamas išjunk šviesą.",
+						"focus": "leaving",
+						"distractors": [
+							"leave",
+							"to leave"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-3",
+						"text": "He left without saying goodbye.",
+						"translation": "Jis išėjo neatsisveikinęs.",
+						"focus": "saying",
+						"distractors": [
+							"say",
+							"to say"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-4",
+						"text": "I'm not very good at cooking.",
+						"translation": "Aš nelabai gerai gaminu valgį.",
+						"focus": "cooking",
+						"distractors": [
+							"cook",
+							"to cook"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-5",
+						"text": "It's no use crying about it now.",
+						"translation": "Dabar nebėra prasmės dėl to verkti.",
+						"focus": "crying",
+						"distractors": [
+							"cry",
+							"cried"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-6",
+						"text": "The museum is really worth seeing.",
+						"translation": "Muziejų tikrai verta pamatyti.",
+						"focus": "seeing",
+						"distractors": [
+							"to see",
+							"see"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-7",
+						"text": "There's no point in waiting any longer.",
+						"translation": "Nėra prasmės ilgiau laukti.",
+						"focus": "waiting",
+						"distractors": [
+							"to wait",
+							"wait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-8",
+						"text": "You can improve your English by reading a lot.",
+						"translation": "Gali pagerinti savo anglų kalbą daug skaitydamas.",
+						"focus": "by reading",
+						"distractors": [
+							"with reading",
+							"by read"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"swim",
+					"smoke",
+					"without",
+					"instead",
+					"worth",
+					"point",
+					"use",
+					"help"
+				]
+			}
+		}
+	]
+}

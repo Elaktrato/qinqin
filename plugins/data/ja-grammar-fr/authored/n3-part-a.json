@@ -134,7 +134,7 @@
 				"id": "n3-wake-dewa-nai",
 				"level": "n3",
 				"title": "わけではない : ce n’est pas que, pas forcément",
-				"summary": "わけではない rejette une conclusion que l’interlocuteur pourrait tirer : ce n’est pas que…, cela ne veut pas dire que…, pas tous….",
+				"summary": "わけではない rejette une conclusion que l’interlocuteur pourrait tirer : ce n’est pas que…, cela ne veut pas dire que…, pas tous…",
 				"pattern": [
 					"forme neutre + わけではない",
 					"N / な-A + な + わけではない",
@@ -722,7 +722,7 @@
 						"id": "n3-sasete-kudasai-5",
 						"text": "本日は休ませていただきます。",
 						"reading": "ほんじつはやすませていただきます。",
-						"translation": "Je me permets de prendre congé aujourd’hui.",
+						"translation": "Je me permets de prendre un jour de congé aujourd’hui.",
 						"focus": "休ませて",
 						"distractors": [
 							"休まれて",
@@ -769,7 +769,7 @@
 				],
 				"body": [
 					"Le causatif passif combine させる (faire faire) et られる (passif). La personne qui subit est le sujet ; celle qui oblige est marquée par に. Verbes du groupe 2 : 食べる → 食べさせられる. する → させられる, 来る → 来させられる. Les verbes du groupe 1 prennent en général la forme courte : 待つ → 待たされる, 飲む → 飲まされる, 言う → 言わされる (la forme longue 待たせられる existe aussi). Les verbes en す n’ont que la forme longue : 話す → 話させられる.",
-					"Cette forme exprime presque toujours la contrainte ou l’agacement : on m’a fait attendre, on m’a forcé à boire. Le français garde ici une tournure active (on m’a fait…) ; en japonais, c’est la personne contrainte qui est le sujet.",
+					"Cette forme exprime presque toujours la contrainte ou l’agacement : on m’a fait attendre, on m’a forcé à boire. Le français emploie souvent ici une tournure active (on m’a fait…), même si « j’ai été obligé de » est possible ; en japonais, c’est la personne contrainte qui est le sujet.",
 					"L’exemple de contraste utilise le passif simple 踏まれた : quelqu’un m’a marché sur le pied. Au passif simple, le sujet subit une action ; au causatif passif, le sujet est forcé de faire l’action. Une erreur fréquente est de mélanger les deux terminaisons, comme dans 待ちさせられた ou 待たせされた."
 				],
 				"examples": [
@@ -794,7 +794,7 @@
 						"id": "n3-saserareru-2",
 						"text": "先輩にお酒を飲まされた。",
 						"reading": "せんぱいにおさけをのまされた。",
-						"translation": "Un aîné de mon club m’a forcé à boire de l’alcool.",
+						"translation": "Un aîné (senpai) m’a forcé à boire de l’alcool.",
 						"focus": "飲まされた",
 						"distractors": [
 							"飲みさせられた",
@@ -2167,7 +2167,7 @@
 				"id": "n3-saichuu-ni",
 				"level": "n3",
 				"title": "最中に : en plein milieu de",
-				"summary": "V-ている ou N + の + 最中に dit que quelque chose, souvent d’inattendu, s’est produit en plein milieu d’une action.",
+				"summary": "V-ている ou N + の + 最中に dit que quelque chose, souvent un imprévu, s’est produit en plein milieu d’une action.",
 				"pattern": [
 					"V-ている + 最中に",
 					"N + の + 最中に",
@@ -2822,7 +2822,7 @@
 						"id": "n3-question-temo-2",
 						"text": "どんなに忙しくても、朝ご飯は食べる。",
 						"reading": "どんなにいそがしくても、あさごはんはたべる。",
-						"translation": "Même quand je suis débordé, je prends mon petit-déjeuner.",
+						"translation": "Si occupé que je sois, je prends mon petit-déjeuner.",
 						"focus": "忙しくても",
 						"distractors": [
 							"忙しければ",
@@ -3302,7 +3302,7 @@
 				"id": "n3-sae",
 				"level": "n3",
 				"title": "さえ et さえ〜ば : même, il suffit que",
-				"summary": "N + さえ signifie « même » (un exemple extrême) ; さえ〜ば signifie « il suffit que », « pourvu que », la seule condition nécessaire.",
+				"summary": "N + さえ signifie « même » (un exemple extrême) ; さえ〜ば signifie « il suffit que », « pourvu que » : la seule condition qui suffit.",
 				"pattern": [
 					"N + (で)さえ + prédicat (même)",
 					"N + さえ + V-ば / A-ければ (pourvu que)",
@@ -3311,7 +3311,7 @@
 				"body": [
 					"さえ suit un nom et le présente comme le cas minimal ou extrême, dont le reste découle : 自分の名前さえ書けない (ne même pas savoir écrire son propre nom), 子どもでさえ知っている (même un enfant le sait). Avec le sujet, on a souvent でさえ. Il remplace は, が et を, et se place après les autres particules : 先生にさえ.",
 					"Avec une condition en ば, さえ marque la seule chose qui suffit : 時間さえあれば (il suffirait d’avoir le temps), 天気さえよければ (pourvu qu’il fasse beau). Pour un verbe, employez la base en ます + さえすれば : 飲みさえすれば (il suffit de le prendre).",
-					"L’exemple de contraste utilise まで (même, en plus de cela) : 雪まで降ってきた. まで ajoute un élément de plus à la fin d’une liste ; さえ choisit un cas extrême. Le français dit « même » dans les deux cas. Une erreur fréquente est de donner à さえ〜ば une terminaison qui n’est pas conditionnelle, comme dans 時間さえあるので ; le verbe qui suit さえ doit être au conditionnel, normalement en ば."
+					"L’exemple de contraste utilise まで (même, en plus de cela) : 雪まで降ってきた. まで ajoute un élément de plus à la fin d’une liste ; さえ choisit un cas extrême. Le français dit « même » dans les deux cas. Une erreur fréquente est de donner à さえ〜ば une terminaison qui n’est pas conditionnelle, comme dans 時間さえあるので ; le verbe ou l’adjectif qui suit さえ doit être au conditionnel, normalement en ば."
 				],
 				"examples": [
 					{

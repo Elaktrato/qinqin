@@ -278,7 +278,7 @@
 						"id": "n1-tobakarini-1",
 						"text": "「待ってました」とばかりに、観客から拍手が起こった。",
 						"reading": "「まってました」とばかりに、かんきゃくからはくしゅがおこった。",
-						"translation": "Dal pubblico si è levato un applauso, come per dire: «Era ora!».",
+						"translation": "Dal pubblico si è levato un applauso, come per dire: «Non aspettavamo altro!».",
 						"focus": "とばかりに",
 						"distractors": [
 							"とあって",
@@ -1543,7 +1543,7 @@
 					"N + に即した + N"
 				],
 				"body": [
-					"に即して segue un nome che fa da metro della realtà: 事実, 実態, 現実, 法律, 時代, 状況. Dice che un resoconto, un giudizio o un provvedimento segue quel metro da vicino. Davanti a un nome diventa に即した (実態に即した対策). È un'espressione scritta e formale, comune nei testi ufficiali e accademici.",
+					"に即して segue un nome che indica un criterio legato alla realtà: 事実, 実態, 現実, 法律, 時代, 状況. Dice che un resoconto, un giudizio o un provvedimento segue fedelmente quel criterio. Davanti a un nome diventa に即した (実態に即した対策). È un'espressione scritta e formale, comune nei testi ufficiali e accademici.",
 					"È vicino a に基づいて («in base a») e a に応じて («a seconda di»), ma sottolinea l'aderenza al caso reale, più che il partire da esso o il cambiare insieme a esso.",
 					"L'esempio di contrasto usa に沿って (川に沿って桜並木が続いている). に沿って può indicare sia lo svilupparsi lungo una linea fisica sia il seguire un piano; に即して non è mai fisico. Un errore comune è usare に即して con una strada o un fiume."
 				],
@@ -2295,7 +2295,7 @@
 						"id": "n1-waoroka-1",
 						"text": "漢字はおろか、ひらがなもまだ読めない。",
 						"reading": "かんじはおろか、ひらがなもまだよめない。",
-						"translation": "Non so leggere ancora nemmeno gli hiragana, figuriamoci i kanji.",
+						"translation": "Non so ancora leggere nemmeno gli hiragana, figuriamoci i kanji.",
 						"focus": "はおろか",
 						"distractors": [
 							"をおいて",

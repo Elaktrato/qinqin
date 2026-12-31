@@ -881,7 +881,7 @@
 				],
 				"body": [
 					"かねる s’attache à la base en ます : お答えしかねます, 納得しかねる, 決めかねている. Il n’exprime pas un manque de capacité, mais une réticence ou une difficulté : le locuteur voudrait bien, mais ne peut pas, à cause d’un règlement, de ses sentiments ou d’un choix difficile. Dans les magasins et les bureaux, お〜しかねます est une façon douce et polie d’opposer un refus à un client, un peu comme « nous ne sommes pas en mesure de ». L’expression figée 見るに見かねて signifie « ne pas pouvoir rester là à regarder sans rien faire ».",
-					"L’exemple de contraste emploie かねない, qui se ressemble mais dit tout autre chose : « pourrait bien arriver » (病気につながりかねない). かねる, c’est « ne pas pouvoir » ; かねない, c’est « pouvoir bien (arriver) ». Une erreur fréquente consiste à employer かねる pour une incapacité physique, comme 重くて持ちかねる ; dans ce cas, employez 持てない."
+					"L’exemple de contraste emploie かねない, qui lui ressemble mais dit tout autre chose : « pourrait bien arriver » (病気につながりかねない). かねる, c’est « ne pas pouvoir » ; かねない, c’est « pouvoir bien (arriver) ». Une erreur fréquente consiste à employer かねる pour une incapacité physique, comme 重くて持ちかねる ; dans ce cas, employez 持てない."
 				],
 				"examples": [
 					{
@@ -1601,7 +1601,7 @@
 						"id": "n2-kotokara-5",
 						"text": "漢字が読めないことから、誤解が生まれた。",
 						"reading": "かんじがよめないことから、ごかいがうまれた。",
-						"translation": "Le malentendu est né du fait que les kanji n’avaient pas pu être lus.",
+						"translation": "Le malentendu est né du fait qu’on n’arrivait pas à lire les kanji.",
 						"focus": "ことから",
 						"distractors": [
 							"ことなく",
@@ -3071,7 +3071,7 @@
 						"id": "n2-kkonai-4",
 						"text": "いくら言っても、分かりっこない。",
 						"reading": "いくらいっても、わかりっこない。",
-						"translation": "On aura beau lui dire, aucune chance qu’il comprenne.",
+						"translation": "On aura beau le lui dire, aucune chance qu’il comprenne.",
 						"focus": "分かりっこない",
 						"distractors": [
 							"分かるっこない",
@@ -3360,7 +3360,7 @@
 						"id": "n2-teirai-5",
 						"text": "その歌を聞いて以来、彼女のファンになった。",
 						"reading": "そのうたをきいていらい、かのじょのファンになった。",
-						"translation": "Depuis que j’ai entendu cette chanson, je suis fan d’elle.",
+						"translation": "Depuis que j’ai entendu cette chanson, je suis fan de la chanteuse.",
 						"focus": "聞いて",
 						"distractors": [
 							"聞いた",

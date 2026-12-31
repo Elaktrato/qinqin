@@ -1,0 +1,1695 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "in, on, at: when things happen",
+			"lesson": {
+				"id": "a1-prepositions-time",
+				"level": "a1",
+				"title": "Laiko prielinksniai: at, on, in",
+				"summary": "Su valandomis vartojamas at (at eight), su dienomis ir datomis – on (on Monday, on 3 May), su mėnesiais, metais, metų laikais ir paros dalimis – in (in July, in 2024, in the morning). Prieš next, last, this, every, today ir tomorrow prielinksnio nereikia.",
+				"pattern": [
+					"at + valanda, at night, at the weekend, at Christmas",
+					"on + diena arba data: on Monday, on 3 May, on Christmas Day",
+					"in + mėnuo, metai, metų laikas, paros dalis: in July, in 2024, in the morning"
+				],
+				"body": [
+					"Lietuviškai laiką dažniausiai nusakome vien linksniu, be prielinksnio: aštuntą valandą, pirmadienį, liepos mėnesį, ryte. Angliškai čia reikia prielinksnio, ir kiekvienas iš trijų turi savo sritį. At rašomas prieš tikslų laiko momentą, pirmiausia prieš valandas: at eight o'clock (aštuntą valandą), at half past six (pusę septynių). Taip pat sakoma at night (naktį), at the weekend (savaitgalį) ir at Christmas (per Kalėdas, kalėdiniu laikotarpiu). At the weekend yra britiškas pasakymas; amerikiečiai sako on the weekend, tai girdėsite filmuose. On rašomas prieš konkrečią dieną ar datą: on Monday (pirmadienį), on Friday evening (penktadienio vakarą), on 3 May (gegužės 3 d.), on Christmas Day (pirmąją Kalėdų dieną), on my birthday (per mano gimtadienį).",
+					"In rašomas prieš ilgesnius laikotarpius: mėnesius, metus, metų laikus ir šimtmečius, taigi in July (liepos mėnesį), in 2024 (2024 metais), in summer arba in the summer (vasarą). In vartojamas ir su paros dalimis: in the morning (ryte), in the afternoon (po pietų), in the evening (vakare). Čia lengva suklysti: „pirmadienį“ yra on Monday, bet „ryte“ – in the morning, ne on the morning. Išimtis yra naktis: at night. Prielinksnio reikia ir prieš metų skaičių: lietuviškai pakanka pasakyti „2024 metais“, o angliškai sakoma in 2024.",
+					"Prieš next (kitas), last (praėjęs), this (šis), every (kiekvienas), taip pat prieš today (šiandien), tomorrow (rytoj) ir yesterday (vakar) prielinksnio nėra: next summer (kitą vasarą), last week (praėjusią savaitę), this morning (šįryt), every Sunday (kiekvieną sekmadienį). Išmokus on Monday, norisi sakyti ir on next Monday, bet taisyklinga tik next Monday (kitą pirmadienį). Taip pat ir see you tomorrow (iki rytojaus) sakoma be at ar on. Jei abejojate, paklauskite savęs: valanda – at; diena ar data – on; visa, kas ilgiau, ir paros dalys – in."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-time-1",
+						"text": "The film starts at eight o'clock.",
+						"translation": "Filmas prasideda aštuntą valandą.",
+						"focus": "at eight",
+						"distractors": [
+							"in eight",
+							"on eight"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-2",
+						"text": "We usually visit my grandparents at the weekend.",
+						"translation": "Savaitgalį dažniausiai lankome mano senelius.",
+						"focus": "at the weekend",
+						"distractors": [
+							"in the weekend",
+							"on weekend"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-3",
+						"text": "My birthday is on 3 May.",
+						"translation": "Mano gimtadienis yra gegužės 3 d.",
+						"focus": "on 3 May",
+						"distractors": [
+							"in 3 May",
+							"at 3 May"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-4",
+						"text": "I'll see you on Monday.",
+						"translation": "Pasimatysime pirmadienį.",
+						"focus": "on Monday",
+						"distractors": [
+							"in Monday",
+							"at Monday"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-5",
+						"text": "It's very cold here in January.",
+						"translation": "Sausio mėnesį čia labai šalta.",
+						"focus": "in January",
+						"distractors": [
+							"on January",
+							"at January"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-6",
+						"text": "I always drink a coffee in the morning.",
+						"translation": "Ryte visada geriu kavą.",
+						"focus": "in the morning",
+						"distractors": [
+							"on the morning",
+							"at the morning"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-7",
+						"text": "I don't like walking home alone at night.",
+						"translation": "Man nepatinka naktį vienam eiti namo.",
+						"focus": "at night",
+						"distractors": [
+							"in night",
+							"on night"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-8",
+						"text": "We're going to Italy next summer.",
+						"translation": "Kitą vasarą važiuosime į Italiją.",
+						"focus": "next summer",
+						"distractors": [
+							"in next summer",
+							"on next summer"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"at",
+					"on",
+					"in",
+					"weekend",
+					"night",
+					"morning",
+					"next"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Numbers, dates and the time",
+			"lesson": {
+				"id": "a1-numbers-time",
+				"level": "a1",
+				"title": "Skaičiai, data ir laikas: the third of May, half past two",
+				"summary": "Kelintiniai skaitvardžiai dažniausiai baigiasi -th, bet: first, second, third. Britiška data: 3 May, sakoma the third of May; 03/05 yra gegužės 3-ioji. Laikas: half past two (pusė trijų), quarter to six, ten past nine. Skaičiai: two hundred and fifty, metai: nineteen ninety-nine.",
+				"pattern": [
+					"kelintinis skaitvardis: first, second, third, fourth ... twenty-first, twenty-second",
+					"data: 3 May, sakoma the third of May; laikas: ten past nine, half past two, quarter to six",
+					"skaičius: two hundred and fifty; metai: nineteen ninety-nine, twenty twenty-four"
+				],
+				"body": [
+					"Kiekinius skaitvardžius (cardinal numbers) jau žinote: one, two, three ... twenty, twenty-one. Kaip ir lietuviškai, pirma sakomos dešimtys, bet žodžiai jungiami brūkšneliu: twenty-one (dvidešimt vienas), ninety-nine (devyniasdešimt devyni). Didesniuose skaičiuose britai po hundred sako and, nors lietuviškai „ir“ čia nebūna: two hundred and fifty (du šimtai penkiasdešimt), three thousand four hundred and twelve. Dauguma kelintinių skaitvardžių (ordinal numbers) sudaromi su -th: fourth (ketvirtas), seventh, tenth, twentieth. Netaisyklingi yra first (pirmas), second (antras) ir third (trečias), taip pat ir sudėtiniuose skaitvardžiuose: twenty-first (dvidešimt pirmas), thirty-second, forty-third. Kelintiniais skaitvardžiais skaičiuojami ir aukštai, tik britai pirmąjį aukštą vadina ground floor ir skaičiuoti pradeda nuo kito, todėl on the third floor lietuviškai yra ketvirtame aukšte.",
+					"Didžiojoje Britanijoje data dažniausiai rašoma 3 May arba 3rd May, o sakoma the third of May (gegužės trečioji) arba May the third. Skaičiais ji rašoma kita tvarka nei lietuviškai: ne metai, mėnuo, diena, o diena, mėnuo, metai. Taigi 03/05 yra gegužės 3-ioji, ne kovo 5-oji. Amerikiečiai pirma rašo mėnesį, todėl jų 03/05 yra kovo 5-oji; turėkite tai omenyje pildydami amerikietiškas formas. Metai skaitomi poromis: 1999 yra nineteen ninety-nine, 1984 – nineteen eighty-four, 2024 – twenty twenty-four; 2000–2009 metai sakomi two thousand, two thousand and five ir pan.",
+					"Sakant laiką, su pilnomis valandomis vartojamas o'clock: at five o'clock (penktą valandą). Minutės po pilnos valandos nusakomos su past (po), o minutės iki jos – su to (be, iki): ten past nine (dešimt po devynių), quarter past four (ketvirtis po keturių), quarter to six (be ketvirčio šešios), twenty to eight (be dvidešimt aštuonios). Atsargiai su puse valandos: lietuviškas „pusė trijų“ siejamas su ateinančia valanda, o angliškas half past two (pusė trijų, pažodžiui „pusė po dviejų“) – su praėjusia. Šnekamojoje britų kalboje dažnai išgirsite trumpąją formą half two, ir ji taip pat reiškia 2.30, o ne 1.30. Todėl niekada nesakykite half three, jei turite omenyje „pusė trijų“. Tvarkaraščių ir skaitmeninių laikrodžių laikas skaitomas tiesiog skaičiais: 14.30 yra fourteen thirty."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-time-1",
+						"text": "The train leaves at half past two.",
+						"translation": "Traukinys išvyksta pusę trijų.",
+						"focus": "half past",
+						"distractors": [
+							"half to",
+							"half before"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-2",
+						"text": "It's quarter to six.",
+						"translation": "Dabar be ketvirčio šešios.",
+						"focus": "quarter to",
+						"distractors": [
+							"quarter before",
+							"a quarter for"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-3",
+						"text": "The meeting is at ten past nine.",
+						"translation": "Susirinkimas yra dešimt minučių po devynių.",
+						"focus": "ten past nine",
+						"distractors": [
+							"ten over nine",
+							"nine and ten"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-4",
+						"text": "The shop closes at five o'clock.",
+						"translation": "Parduotuvė užsidaro penktą valandą.",
+						"focus": "o'clock",
+						"distractors": [
+							"hours",
+							"clock",
+							"o'clocks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-5",
+						"text": "My flat is on the third floor.",
+						"translation": "Mano butas yra ketvirtame aukšte (britai skaičiuoja be pirmojo aukšto, taigi jiems jis trečias).",
+						"focus": "third",
+						"distractors": [
+							"three",
+							"threeth",
+							"thirdth"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-6",
+						"text": "Her birthday is on the twenty-first of June.",
+						"translation": "Jos gimtadienis yra birželio dvidešimt pirmąją.",
+						"focus": "twenty-first",
+						"distractors": [
+							"twenty-one",
+							"twenty-oneth",
+							"twenty-firsth"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-7",
+						"text": "The tickets cost two hundred and fifty pounds.",
+						"translation": "Bilietai kainuoja du šimtus penkiasdešimt svarų.",
+						"focus": "hundred and fifty",
+						"distractors": [
+							"hundreds and fifty",
+							"hundreds fifty"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-8",
+						"text": "In Britain, 03/05 is the third of May.",
+						"translation": "Didžiojoje Britanijoje 03/05 yra gegužės trečioji.",
+						"focus": "third of May",
+						"distractors": [
+							"fifth of March",
+							"third of March"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hundred",
+					"first",
+					"third",
+					"half",
+					"past",
+					"quarter",
+					"o'clock"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Countable and uncountable nouns",
+			"lesson": {
+				"id": "a1-countable",
+				"level": "a1",
+				"title": "Skaičiuojamieji ir neskaičiuojamieji daiktavardžiai: some advice, ne an advice",
+				"summary": "Skaičiuojamieji daiktavardžiai turi a ir daugiskaitą (a chair, two chairs). Neskaičiuojamieji, pvz., water, money, information, advice, news, furniture, luggage, homework ir bread, neturi nei a, nei daugiskaitos: some advice, a piece of advice. Po news veiksmažodis yra vienaskaitos.",
+				"pattern": [
+					"skaičiuojamieji: a chair, two chairs; neskaičiuojamieji: water, some information (ne an information, informations)",
+					"kiekis: a piece of advice, a cup of tea, a bottle of water",
+					"news + vienaskaita: The news is good."
+				],
+				"body": [
+					"Anglų kalbos daiktavardžiai yra skaičiuojamieji (countable) arba neskaičiuojamieji (uncountable); kai kurie, pavyzdžiui, coffee, būna ir vieni, ir kiti (coffee – kava kaip gėrimas, a coffee – puodelis kavos). Skaičiuojamieji pavadina daiktus, kuriuos galima suskaičiuoti po vieną; jie turi a arba an ir daugiskaitą: a chair (kėdė), two chairs (dvi kėdės), an apple, three apples. Neskaičiuojamieji pavadina medžiagas, skysčius ir abstrakčius dalykus, kurių po vieną nesuskaičiuosi: water (vanduo), money (pinigai), music (muzika), milk. Jie neturi nei a, nei daugiskaitos, o veiksmažodis būna vienaskaitos: The water is cold (Vanduo šaltas). Prieš juos eina tokie žodžiai kaip some (šiek tiek, keletas), a lot of (daug) arba nieko.",
+					"Sunkiausi yra žodžiai, kurie lietuviškai skaičiuojami arba turi daugiskaitą, o angliškai ne. Svarbiausi: information (informacija), advice (patarimas, patarimai), news (žinia, naujienos), furniture (baldai), homework (namų darbai), bread (duona), work (darbas) ir travel (keliavimas, kelionės; viena kelionė yra a trip arba a journey, ne a travel). Taigi sakoma some information (šiek tiek informacijos), ne an information ar informations, some good advice (keli geri patarimai), ne an advice ar advices, ir some new furniture (nauji baldai), ne furnitures. Namų darbai angliškai irgi vienaskaita: a lot of homework. O pirkdami parduotuvėje kepalą duonos, angliškai perkate a loaf of bread arba tiesiog some bread, ne a bread. Luggage (bagažas), kaip ir lietuviškai, daugiskaitos neturi; atskiri lagaminai ar krepšiai yra pieces of luggage arba bags, ne luggages.",
+					"Kai norite suskaičiuoti atskirus vienetus, prieš tokį žodį pridėkite skaičiuojamąjį: a piece of advice (vienas patarimas), a piece of information (informacijos dalelė, vienas faktas), a piece of furniture (vienas baldas), a cup of tea (puodelis arbatos), a glass of water (stiklinė vandens), a bottle of milk (butelis pieno). Ypač atkreipkite dėmesį į news: žodis baigiasi -s, o lietuviškai sakome „naujienos“, bet angliškai jis yra vienaskaitos ir neskaičiuojamasis. Sakoma The news is good (Naujienos geros) ir The news isn't good, niekada The news are. Bagažas taip pat vienaskaita: My luggage is heavy (Mano bagažas sunkus)."
+				],
+				"examples": [
+					{
+						"id": "a1-countable-1",
+						"text": "Can you give me some information about the trains?",
+						"translation": "Gal gali man suteikti šiek tiek informacijos apie traukinius?",
+						"focus": "some information",
+						"distractors": [
+							"an information",
+							"some informations"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-2",
+						"text": "My dad gave me a good piece of advice.",
+						"translation": "Tėtis man davė vieną gerą patarimą.",
+						"focus": "piece of advice",
+						"distractors": [
+							"advice",
+							"advices"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-3",
+						"text": "I'm afraid the news isn't good.",
+						"translation": "Deja, naujienos nėra geros.",
+						"focus": "news isn't",
+						"distractors": [
+							"news aren't",
+							"newses aren't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-4",
+						"text": "We need some new furniture for the living room.",
+						"translation": "Mums reikia naujų baldų svetainei.",
+						"focus": "some new furniture",
+						"distractors": [
+							"a new furniture",
+							"some new furnitures"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-5",
+						"text": "My luggage is very heavy.",
+						"translation": "Mano bagažas labai sunkus.",
+						"focus": "luggage is",
+						"distractors": [
+							"luggages are",
+							"luggage are"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-6",
+						"text": "Can you get some bread on the way home?",
+						"translation": "Gal gali pakeliui namo nupirkti duonos?",
+						"focus": "some bread",
+						"distractors": [
+							"a bread",
+							"some breads"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-7",
+						"text": "We've got a lot of homework this week.",
+						"translation": "Šią savaitę turime daug namų darbų.",
+						"focus": "homework",
+						"distractors": [
+							"homeworks",
+							"a homework"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-8",
+						"text": "There are three chairs in the kitchen.",
+						"translation": "Virtuvėje yra trys kėdės.",
+						"focus": "chairs",
+						"distractors": [
+							"chair",
+							"chair's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"information",
+					"advice",
+					"news",
+					"furniture",
+					"luggage",
+					"homework",
+					"bread",
+					"piece"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "some and any",
+			"lesson": {
+				"id": "a1-some-any",
+				"level": "a1",
+				"title": "some ir any: I've got some eggs, I haven't got any milk",
+				"summary": "Some vartojamas teigiamuosiuose sakiniuose, any – neigiamuosiuose ir klausimuose: I've got some eggs, I haven't got any milk, Have you got any brothers? Siūlant ir prašant some lieka ir klausime: Would you like some tea? Abu eina prieš daugiskaitą ir neskaičiuojamuosius daiktavardžius.",
+				"pattern": [
+					"teiginys: some + daugiskaita arba neskaičiuojamasis: I've got some eggs. There's some cheese.",
+					"neigimas ir klausimas: any: I haven't got any milk. Have you got any brothers?",
+					"siūlymas ir prašymas: some: Would you like some tea? Can I have some water?"
+				],
+				"body": [
+					"Some ir any eina prieš daugiskaitos arba neskaičiuojamąjį daiktavardį ir reiškia neapibrėžtą kiekį: šiek tiek, keletas, keli. Lietuviškai tam dažnai pakanka vien kilmininko („Šaldytuve turiu kiaušinių“), o angliškai dažniausiai pridedama some arba any. Teigiamuosiuose sakiniuose vartojamas some: I've got some eggs (turiu kiaušinių), There's some cheese on the table (ant stalo yra sūrio). Neigiamuosiuose sakiniuose ir klausimuose vartojamas any: I haven't got any milk (neturiu pieno), There aren't any shops (nėra jokių parduotuvių), Have you got any brothers or sisters? (ar turi brolių ar seserų?). Šia reikšme nė vienas jų neina prieš skaičiuojamojo daiktavardžio vienaskaitą; ten reikia a: I've got a sister.",
+					"Svarbi išimtis: siūlant ir prašant some vartojamas ir klausime, nes tikitės arba norite išgirsti „taip“. Would you like some tea? (gal norėtum arbatos?) yra siūlymas, Can I have some water, please? (ar galėčiau gauti vandens?) – prašymas. Any čia skambėtų taip, lyg lauktumėte neigiamo atsakymo.",
+					"Įsidėmėkite, kad angliškame sakinyje pakanka vieno neigimo. Lietuviškai neigimą įprasta kartoti: „neturiu jokio pieno“, „niekas nieko nežino“. Angliškai „ne... jokio“ yra not + any: I haven't got any milk. Jei vartojate no (joks), veiksmažodis lieka teigiamas: There's no sugar in my coffee (mano kavoje nėra cukraus). I haven't got no milk yra klaida, nes čia du neigimai. None (nė vieno, nė kiek) vartojamas vienas, be daiktavardžio po jo: Have you got any milk? No, none at all. Daugiau apie no ir none bus vėlesnėje pamokoje apie kiekio žodžius."
+				],
+				"examples": [
+					{
+						"id": "a1-some-any-1",
+						"text": "I've got some eggs in the fridge.",
+						"translation": "Šaldytuve turiu kiaušinių.",
+						"focus": "some",
+						"distractors": [
+							"any",
+							"a"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-2",
+						"text": "I haven't got any milk.",
+						"translation": "Neturiu pieno.",
+						"focus": "any",
+						"distractors": [
+							"some",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-3",
+						"text": "Have you got any brothers or sisters?",
+						"translation": "Ar turi brolių ar seserų?",
+						"focus": "any",
+						"distractors": [
+							"a",
+							"one"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-4",
+						"text": "There aren't any shops in our village.",
+						"translation": "Mūsų kaime nėra jokių parduotuvių.",
+						"focus": "any",
+						"distractors": [
+							"some",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-5",
+						"text": "There's some cheese on the table.",
+						"translation": "Ant stalo yra sūrio.",
+						"focus": "some",
+						"distractors": [
+							"any",
+							"many"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-6",
+						"text": "Would you like some tea?",
+						"translation": "Gal norėtum arbatos?",
+						"focus": "some",
+						"distractors": [
+							"many",
+							"an"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-7",
+						"text": "Can I have some water, please?",
+						"translation": "Ar galėčiau gauti vandens?",
+						"focus": "some",
+						"distractors": [
+							"an",
+							"many"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-8",
+						"text": "There's no sugar in my coffee.",
+						"translation": "Mano kavoje nėra cukraus.",
+						"focus": "no",
+						"distractors": [
+							"not",
+							"none"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"some",
+					"any",
+					"no",
+					"none"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "much, many and a lot of",
+			"lesson": {
+				"id": "a1-much-many",
+				"level": "a1",
+				"title": "Kiekis: much, many ir a lot of",
+				"summary": "Many eina prieš daugiskaitą, much – prieš neskaičiuojamuosius, abu daugiausia klausimuose ir neigiamuosiuose sakiniuose: How many children? I don't drink much coffee. Teigiamuosiuose sakoma a lot of arba lots of: We've got a lot of time. A lot vartojamas ir vienas: I like it a lot.",
+				"pattern": [
+					"many + daugiskaita, much + neskaičiuojamasis: How many children? How much money? not many people, not much coffee",
+					"teiginys: a lot of / lots of + daugiskaita arba neskaičiuojamasis: We've got a lot of time.",
+					"vienas sakinio gale: I like it a lot."
+				],
+				"body": [
+					"Lietuviškas „daug“ tinka ir žmonėms, ir laikui, o angliškai jam yra trys atitikmenys. Many eina prieš skaičiuojamųjų daiktavardžių daugiskaitą: many people (daug žmonių), many children. Much eina prieš neskaičiuojamuosius daiktavardžius: much time (daug laiko), much money. „Pinigai“ lietuviškai yra daugiskaita, bet money – neskaičiuojamasis, todėl su juo vartojamas much. Kiekio klausiama pastoviomis formomis, kurias lietuviškai abi atitinka „kiek“: How many children have they got? (kiek jie turi vaikų?) ir How much money do you need? (kiek pinigų tau reikia?). Su How much klausiama ir kainos: How much is it? (kiek tai kainuoja?).",
+					"Much ir many vartojami daugiausia klausimuose ir neigiamuosiuose sakiniuose: I don't drink much coffee (geriu nedaug kavos), There aren't many people here (čia nedaug žmonių). Teigiamuosiuose sakiniuose ypač much skamba dirbtinai arba klaidingai; ten sakoma a lot of arba, kiek laisviau, lots of (daug), ir tai tinka tiek prieš daugiskaitą, tiek prieš neskaičiuojamuosius: We've got a lot of time (turime daug laiko), ne We've got much time; She's got lots of friends (ji turi daug draugų). Nepamirškite of: a lot of coffee, ne a lot coffee.",
+					"Be daiktavardžio a lot vartojamas vienas, dažniausiai sakinio gale: I like this song a lot (man labai patinka ši daina). Lietuviško „labai“ čia neverskite vien žodžiu very: I very like it yra klaida, o I like it very much – taisyklinga. Too much ir too many reiškia „per daug“: too much sugar (per daug cukraus), too many sweets (per daug saldainių). Daugiau apie tai bus vėlesnėje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a1-much-many-1",
+						"text": "How many children have they got?",
+						"translation": "Kiek jie turi vaikų?",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-2",
+						"text": "How much money do you need?",
+						"translation": "Kiek pinigų tau reikia?",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-3",
+						"text": "We've got a lot of time.",
+						"translation": "Turime daug laiko.",
+						"focus": "a lot of",
+						"distractors": [
+							"much",
+							"many"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-4",
+						"text": "I don't drink much coffee.",
+						"translation": "Geriu nedaug kavos.",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"a lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-5",
+						"text": "There aren't many people here today.",
+						"translation": "Šiandien čia nedaug žmonių.",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"a lot"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-6",
+						"text": "She's got lots of friends in London.",
+						"translation": "Ji turi daug draugų Londone.",
+						"focus": "lots of",
+						"distractors": [
+							"much",
+							"lot of"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-7",
+						"text": "I like this song a lot.",
+						"translation": "Man labai patinka ši daina.",
+						"focus": "a lot",
+						"distractors": [
+							"much",
+							"very"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-8",
+						"text": "Don't eat too many sweets.",
+						"translation": "Nevalgyk per daug saldainių.",
+						"focus": "too many",
+						"distractors": [
+							"too much",
+							"to many"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"much",
+					"many",
+					"lot"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "I like and I would like",
+			"lesson": {
+				"id": "a1-like-would-like",
+				"level": "a1",
+				"title": "Pomėgiai ir norai: I like swimming, I'd like a coffee",
+				"summary": "Su like, love, hate ir enjoy + -ing pasakoma, ką apskritai mėgstate ar nemėgstate daryti: I like swimming. Su would like, trumpai I'd like, pasakoma, ko norėtumėte dabar: I'd like a coffee, I'd like to go. Would you like...? yra siūlymas, Do you like...? klausia apie pomėgius.",
+				"pattern": [
+					"apskritai: like, love, hate, enjoy + -ing arba daiktavardis: I like swimming. Do you like football?",
+					"noras dabar: would like (I'd like) + daiktavardis arba to + veiksmažodis: I'd like a coffee. I'd like to go.",
+					"siūlymas: Would you like a biscuit?"
+				],
+				"body": [
+					"Su like (mėgti, patikti), love (labai mėgti, mylėti), hate (nekęsti, labai nemėgti) ir enjoy (mėgautis, daryti su malonumu) pasakoma, ką apskritai ir nuolat mėgstate ar nemėgstate daryti. Po jų eina daiktavardis arba veiksmažodis su -ing: I like football (mėgstu futbolą), I like swimming (mėgstu plaukioti), My brother hates getting up early (mano brolis labai nemėgsta anksti keltis). Lietuviškai po „mėgti“ eina bendratis, o po angliško enjoy galima tik -ing: We enjoy cooking (mes mėgstame gaminti), ne enjoy to cook. Po like, love ir hate galimas ir to + veiksmažodis (I like to swim). Dar vienas skirtumas: sakome „man patinka futbolas“, bet angliškai žmogus yra veiksnys, todėl I like football.",
+					"Would like, dažniausiai sutrumpintas iki I'd like, yra mandagus ir reiškia „norėčiau“. Kalbama apie norą dabar, šią akimirką. Po jo eina daiktavardis arba to + veiksmažodis: I'd like a coffee, please (norėčiau kavos), I'd like to go home (norėčiau eiti namo). Todėl kavinėje niekada nesakykite I like a coffee: like kalba apie tai, ką apskritai mėgstate, o ne ko norite dabar. Galima ir I want (noriu), bet tai dažnai skamba per daug tiesmukai.",
+					"Klausimuose šis skirtumas ne mažiau svarbus. Do you like football? (ar mėgsti futbolą?) klausia apie pomėgį, atsakoma Yes, I do arba No, I don't. Would you like a biscuit? (gal norėtum sausainio?) yra siūlymas, atsakoma Yes, please arba No, thank you. Taigi „ar norėtum“ verčiama Would you like, o „ar mėgsti“, „ar tau patinka“ – Do you like. Atsargiai: siūlydami lietuviškai dažnai klausiame tiesiog „Nori kavos?“ Mandagus angliškas siūlymas yra Would you like a coffee?, ne Do you like a coffee?"
+				],
+				"examples": [
+					{
+						"id": "a1-like-would-like-1",
+						"text": "I like swimming in the sea.",
+						"translation": "Mėgstu plaukioti jūroje.",
+						"focus": "swimming",
+						"distractors": [
+							"swim",
+							"to swimming"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-2",
+						"text": "I'd like a coffee, please.",
+						"translation": "Norėčiau kavos.",
+						"focus": "I'd like",
+						"distractors": [
+							"I like",
+							"I'm like"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-3",
+						"text": "I'd like to go home now.",
+						"translation": "Norėčiau dabar eiti namo.",
+						"focus": "to go",
+						"distractors": [
+							"go",
+							"going"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-4",
+						"text": "Would you like a biscuit?",
+						"translation": "Gal norėtum sausainio?",
+						"focus": "Would you like",
+						"distractors": [
+							"Will you like",
+							"Are you like"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-5",
+						"text": "Do you like football?",
+						"translation": "Ar mėgsti futbolą?",
+						"focus": "Do you like",
+						"distractors": [
+							"Are you like",
+							"Like you"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-6",
+						"text": "My brother hates getting up early.",
+						"translation": "Mano brolis labai nemėgsta anksti keltis.",
+						"focus": "getting",
+						"distractors": [
+							"get",
+							"to getting"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-7",
+						"text": "We really enjoy cooking together.",
+						"translation": "Mes tikrai mėgstame kartu gaminti valgį.",
+						"focus": "cooking",
+						"distractors": [
+							"to cook",
+							"cook"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-8",
+						"text": "She loves reading in bed.",
+						"translation": "Ji labai mėgsta skaityti lovoje.",
+						"focus": "reading",
+						"distractors": [
+							"read",
+							"reads"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"like",
+					"love",
+					"hate",
+					"enjoy",
+					"would"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Past of be: was and were",
+			"lesson": {
+				"id": "a1-past-be",
+				"level": "a1",
+				"title": "Veiksmažodžio be būtasis laikas: was ir were",
+				"summary": "Veiksmažodžio be būtasis laikas yra was su I, he, she, it ir were su you, we, they. Neiginys: wasn't, weren't. Klausime was arba were eina pirmas: Were you at home? Yes, I was. Dar išmoksite there was, there were ir Where were you born?",
+				"pattern": [
+					"I, he, she, it was / wasn't; you, we, they were / weren't",
+					"klausimas: Were you at home? Yes, I was. / No, I wasn't.",
+					"there was + vienaskaita, there were + daugiskaita; Where were you born? I was born in Leeds."
+				],
+				"body": [
+					"Veiksmažodis be (būti) past simple, paprastuoju būtuoju laiku, turi dvi formas: was su I, he, she ir it, were su you, we ir they. I was at home (buvau namie), She was ill (ji sirgo), We were tired (buvome pavargę), They were in London. Lietuviškai trečiasis asmuo visada „buvo“ – ir jis, ir jie, o angliškai reikia skirti: he was, bet they were. Was ir were vartojami, kai laikas jau praėjęs, pavyzdžiui, su yesterday (vakar) arba last night (vakar vakare). Neiginys sudaromas su not, kuris šnekant beveik visada sutrumpinamas: wasn't, weren't. The shops weren't open (parduotuvės nedirbo), It wasn't my fault (tai buvo ne mano kaltė).",
+					"Klausime veiksnys ir veiksmažodis susikeičia vietomis, do čia nereikia: Were you at the party? (ar buvai vakarėlyje?), Was it expensive? (ar buvo brangu?). Trumpame atsakyme kartojama was arba were: Yes, I was. No, it wasn't. Kai lietuviškai sakome, kad kažkas kažkur „buvo“, angliškai vartojama there was prieš vienaskaitą ar neskaičiuojamąjį daiktavardį ir there were prieš daugiskaitą: There was a problem (buvo problema), There were twenty people (buvo dvidešimt žmonių). Lietuviškame sakinyje there atitikmens nėra, todėl jį lengva pamiršti, bet angliškai Was a problem yra klaida.",
+					"„Gimti“ angliškai sakoma su be, o kadangi gimimas jau praėjęs, vartojamas būtasis laikas: I was born in Leeds (gimiau Lidse), Where were you born? (kur gimei?). Lietuviškai „gimiau“ yra paprastas veiksmažodis, todėl norisi sakyti I born arba Where did you born?, bet abu variantai klaidingi: did čia netinka. Klaida yra ir esamasis laikas Where are you born?"
+				],
+				"examples": [
+					{
+						"id": "a1-past-be-1",
+						"text": "I was at home yesterday.",
+						"translation": "Vakar buvau namie.",
+						"focus": "was",
+						"distractors": [
+							"were",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-2",
+						"text": "We were very tired after the trip.",
+						"translation": "Po kelionės buvome labai pavargę.",
+						"focus": "were",
+						"distractors": [
+							"was",
+							"been"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-3",
+						"text": "The shops weren't open on Sunday.",
+						"translation": "Sekmadienį parduotuvės nedirbo.",
+						"focus": "weren't",
+						"distractors": [
+							"wasn't",
+							"not were"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-4",
+						"text": "Were you at the party last night? Yes, I was.",
+						"translation": "Ar vakar vakare buvai vakarėlyje? Taip, buvau.",
+						"focus": "Were",
+						"distractors": [
+							"Was",
+							"Did"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-5",
+						"text": "There were twenty people at the meeting.",
+						"translation": "Susirinkime buvo dvidešimt žmonių.",
+						"focus": "There were",
+						"distractors": [
+							"There was",
+							"It were"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-6",
+						"text": "Where were you born?",
+						"translation": "Kur gimei?",
+						"focus": "were you born",
+						"distractors": [
+							"did you born",
+							"are you born"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-7",
+						"text": "It wasn't my fault.",
+						"translation": "Tai buvo ne mano kaltė.",
+						"focus": "wasn't",
+						"distractors": [
+							"weren't",
+							"didn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"born",
+					"there"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Past simple: I worked",
+			"lesson": {
+				"id": "a1-past-simple-regular",
+				"level": "a1",
+				"title": "Taisyklingųjų veiksmažodžių past simple: I worked",
+				"summary": "Taisyklingųjų veiksmažodžių past simple visiems asmenims baigiasi -ed: I worked, she lived, we stopped, they studied. Jis vartojamas, kai laikas praeityje pasibaigęs (yesterday, last week, in 2010, two days ago), ir yra įprastas pasakojimo laikas, kaip lietuvių kalbos būtasis kartinis.",
+				"pattern": [
+					"veiksmažodis + -ed visiems asmenims: I worked, she worked, they worked",
+					"rašyba: live → lived, stop → stopped, study → studied, play → played",
+					"su yesterday, last week, in 2010, two days ago: I worked late yesterday."
+				],
+				"body": [
+					"Past simple (paprastasis būtasis laikas) yra įprastas anglų kalbos laikas praeičiai reikšti. Prie taisyklingųjų veiksmažodžių pridedama -ed, ir forma visiems asmenims vienoda: I worked (dirbau), she worked (ji dirbo), they worked (jie dirbo). Kadangi galūnė asmens neparodo, veiksnio praleisti negalima. Galūnės -s su he, she, it, kaip esamajame laike, čia nėra. Rašybai galioja kelios taisyklės. Jei veiksmažodis baigiasi -e, pridedama tik -d: live (gyventi) virsta lived, move (persikelti) – moved. Jei veiksmažodis baigiasi vienu kirčiuotu balsiu ir vienu priebalsiu (ne w, x ar y), priebalsis dvigubinamas: stop (sustoti) virsta stopped, plan (planuoti) – planned. Britų anglų kalboje l dvigubinama ir po nekirčiuoto balsio: travel (keliauti) virsta travelled, amerikietiškai traveled. Po priebalsio einanti -y virsta -ied: study (studijuoti) – studied. Po balsio -y lieka: play (žaisti) – played.",
+					"Past simple vartojamas, kai veiksmas įvyko pasibaigusiu praeities laiku. Būdingi žodžiai yra yesterday (vakar), last week (praėjusią savaitę), last night (vakar vakare), in 2010 (2010 metais) ir ago (prieš): two days ago (prieš dvi dienas), a year ago (prieš metus). Atkreipkite dėmesį į ago vietą: jis eina po laiko nuorodos, o ne prieš ją, kaip lietuviškas „prieš“.",
+					"Anglų kalba turi dar vieną laiką, present perfect (I have worked), ir čia dažnai klystama. Lietuviškai būtuoju kartiniu laiku pasakome ir „vakar dirbau“, ir „jau pavalgiau“, todėl angliškų laikų skirtumo iš lietuviško sakinio dažnai nematyti. Present perfect negali eiti su pasibaigusio laiko nuoroda. Su yesterday, last week ar ago vartojamas ne present perfect, o past simple: I worked late yesterday, ne I have worked late yesterday. Pasakojant istoriją, past simple taip pat vartojamas sakinys po sakinio: I phoned my mum and we talked for an hour (paskambinau mamai, ir mes valandą kalbėjomės). Kada tinka present perfect, sužinosite vėlesnėje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a1-past-simple-regular-1",
+						"text": "I worked late yesterday.",
+						"translation": "Vakar dirbau iki vėlumos.",
+						"focus": "worked",
+						"distractors": [
+							"work",
+							"have worked"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-2",
+						"text": "We lived in Manchester for five years.",
+						"translation": "Penkerius metus gyvenome Mančesteryje.",
+						"focus": "lived",
+						"distractors": [
+							"liveed",
+							"livd"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-3",
+						"text": "The bus stopped outside the station.",
+						"translation": "Autobusas sustojo prie stoties.",
+						"focus": "stopped",
+						"distractors": [
+							"stoped",
+							"stopt"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-4",
+						"text": "She studied French at university.",
+						"translation": "Universitete ji studijavo prancūzų kalbą.",
+						"focus": "studied",
+						"distractors": [
+							"studyed",
+							"studed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-5",
+						"text": "The children played in the garden all afternoon.",
+						"translation": "Vaikai visą popietę žaidė sode.",
+						"focus": "played",
+						"distractors": [
+							"plaied",
+							"plaid"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-6",
+						"text": "My grandparents moved to Spain two years ago.",
+						"translation": "Mano seneliai prieš dvejus metus persikėlė į Ispaniją.",
+						"focus": "moved",
+						"distractors": [
+							"have moved",
+							"move"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-7",
+						"text": "I phoned my mum last night and we talked for an hour.",
+						"translation": "Vakar vakare paskambinau mamai, ir mes valandą kalbėjomės.",
+						"focus": "talked",
+						"distractors": [
+							"have talked",
+							"talk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"work",
+					"live",
+					"stop",
+					"study",
+					"play",
+					"ago",
+					"yesterday"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Past simple: went, saw, did",
+			"lesson": {
+				"id": "a1-past-simple-irregular",
+				"level": "a1",
+				"title": "Netaisyklingųjų veiksmažodžių past simple: went, saw, did",
+				"summary": "Daug dažnų veiksmažodžių turi netaisyklingą būtąjį laiką: go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought. Klausimuose ir neiginiuose vartojama did arba didn't su bendratimi: Did you go? I didn't see her.",
+				"pattern": [
+					"netaisyklingieji: go → went, see → saw, buy → bought, take → took, say → said",
+					"klausimas: Did + veiksnys + bendratis be to: Did you buy any bread? Yes, I did.",
+					"neiginys: didn't + bendratis be to: I didn't see her (ne I didn't saw her)."
+				],
+				"body": [
+					"Dauguma veiksmažodžių past simple sudaro su -ed, bet kaip tik patys dažniausi yra netaisyklingi ir juos reikia išmokti, panašiai kaip lietuviškai mokomasi pagrindinių formų „eiti, eina, ėjo“. Svarbiausi: go (eiti, važiuoti) – went, have (turėti) – had, see (matyti) – saw, do (daryti) – did, make (gaminti, daryti) – made, get (gauti) – got, come (ateiti) – came, take (imti) – took, say (sakyti) – said ir buy (pirkti) – bought. Šios formos taip pat visiems asmenims vienodos: I went, she went, they went. We went to the beach on Saturday (šeštadienį važiavome į paplūdimį). Kaip ir su taisyklingaisiais, su pasibaigusio laiko nuoroda vartojamas past simple, o ne present perfect: we have gone to the beach on Saturday yra klaida.",
+					"Klausimai ir neiginiai sudaromi su did (veiksmažodžio do būtuoju laiku) ir bendratimi be to. Būtąjį laiką jau rodo did, todėl pagrindinis veiksmažodis nesikeičia: Did you buy any bread? (ar nupirkai duonos?), ne Did you bought. I didn't see her (aš jos nemačiau), ne I didn't saw her. Lietuviškai klausime ir neiginyje lieka būtojo laiko forma („ar nupirkai“, „nemačiau“), todėl taip suklysti labai lengva. Tas pats galioja ir taisyklingiesiems veiksmažodžiams: Did you work? I didn't work. Dvigubas būtasis laikas yra dažniausia šios temos klaida; po did ir didn't visada pasitikrinkite, ar vartojate bendratį.",
+					"Trumpame atsakyme kartojama tik did arba didn't: Did you have a nice weekend? Yes, I did (ar gerai praleidai savaitgalį? Taip). No, I didn't. Galima atsakyti ir vien Yes, bet tai skamba šykščiai; Yes, I had čia yra klaida."
+				],
+				"examples": [
+					{
+						"id": "a1-past-simple-irregular-1",
+						"text": "We went to the beach on Saturday.",
+						"translation": "Šeštadienį važiavome į paplūdimį.",
+						"focus": "went",
+						"distractors": [
+							"goed",
+							"have gone"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-2",
+						"text": "I saw your sister in town yesterday.",
+						"translation": "Vakar mieste mačiau tavo seserį.",
+						"focus": "saw",
+						"distractors": [
+							"seed",
+							"seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-3",
+						"text": "Did you buy any bread?",
+						"translation": "Ar nupirkai duonos?",
+						"focus": "buy",
+						"distractors": [
+							"bought",
+							"buyed"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-4",
+						"text": "I didn't see her at the party.",
+						"translation": "Vakarėlyje jos nemačiau.",
+						"focus": "see",
+						"distractors": [
+							"saw",
+							"seen"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-5",
+						"text": "He made a cake for her birthday.",
+						"translation": "Jis iškepė tortą jos gimtadieniui.",
+						"focus": "made",
+						"distractors": [
+							"maked",
+							"make"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-6",
+						"text": "She took the train to Glasgow.",
+						"translation": "Ji nuvažiavo į Glazgą traukiniu.",
+						"focus": "took",
+						"distractors": [
+							"taked",
+							"take"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-7",
+						"text": "Did you have a nice weekend? Yes, I did.",
+						"translation": "Ar gerai praleidai savaitgalį? Taip.",
+						"focus": "did",
+						"distractors": [
+							"had",
+							"do"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-8",
+						"text": "They came home late and said nothing.",
+						"translation": "Jie grįžo namo vėlai ir nieko nesakė.",
+						"focus": "said",
+						"distractors": [
+							"sayed",
+							"sayd"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"see",
+					"buy",
+					"do",
+					"make",
+					"take",
+					"have",
+					"get",
+					"come",
+					"say"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Word order: subject, verb, object",
+			"lesson": {
+				"id": "a1-word-order",
+				"level": "a1",
+				"title": "Žodžių tvarka: veiksnys, tarinys, papildinys",
+				"summary": "Angliškame sakinyje tvarka pastovi: veiksnys, tarinys, papildinys: The dog bit the man. Veiksnys lieka prieš veiksmažodį ir po laiko nuorodos (Yesterday I went home), ir šalutiniame sakinyje (because I was tired). Būdo, vietos ir laiko aplinkybės dažniausiai eina gale.",
+				"pattern": [
+					"veiksnys + veiksmažodis + papildinys: She speaks English very well.",
+					"laikas pradžioje, tvarka nesikeičia: Yesterday I went home early.",
+					"šalutinis sakinys kaip pagrindinis: because I was tired; that he lives in Cardiff"
+				],
+				"body": [
+					"Lietuviškai linksniai parodo, kas ką daro, todėl žodžius galima sukeisti: „Vyrui įkando šuo.“ Anglų kalbos daiktavardžiai tokių galūnių neturi, todėl prasmę lemia žodžių tvarka: The dog bit the man (šuo įkando vyrui) ir The man bit the dog (vyras įkando šuniui) reiškia skirtingus dalykus. Pagrindinė tvarka pastovi: veiksnys (subject), veiksmažodis (verb), papildinys (object). Tarp veiksmažodžio ir papildinio neįterpiami tokie žodžiai kaip very well ar very much: She speaks English very well (ji labai gerai kalba angliškai), ne She speaks very well English; I like football very much (man labai patinka futbolas), ne I like very much football.",
+					"Lietuviškai sakinį pradėję laiko nuoroda, veiksnį galime nukelti už veiksmažodžio arba visai praleisti: „Vakar grįžau namo.“ Angliškai veiksnys būtinas ir lieka prieš veiksmažodį: Yesterday I went home early (vakar anksti grįžau namo), ne Yesterday went I home ir ne Yesterday went home. Tas pats ir po on Saturday, then (tada) ar in the evening: On Saturday we visited my aunt (šeštadienį aplankėme mano tetą). Veiksnys ir veiksmažodis vietomis keičiasi daugiausia klausimuose.",
+					"Būdo, vietos ir laiko aplinkybės dažniausiai eina sakinio gale tokia tvarka: She sings well at home every day (ji kasdien namie gražiai dainuoja). Laiko nuoroda gali eiti ir pačioje pradžioje. Šalutiniame sakinyje, pavyzdžiui, po because (nes) ar that (kad), tvarka tokia pati kaip pagrindiniame: I didn't go out because I was tired (niekur nėjau, nes buvau pavargęs), I know that he lives in Cardiff (žinau, kad jis gyvena Kardife). Lietuviškai galima sakyti ir „nes pavargęs buvau“, ir „kad jis Kardife gyvena“, o angliškai because I tired was ar that he in Cardiff lives yra klaidos."
+				],
+				"examples": [
+					{
+						"id": "a1-word-order-1",
+						"text": "Yesterday I went home early.",
+						"translation": "Vakar anksti grįžau namo.",
+						"focus": "I went",
+						"distractors": [
+							"went I",
+							"I gone"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-2",
+						"text": "She speaks English very well.",
+						"translation": "Ji labai gerai kalba angliškai.",
+						"focus": "English very well",
+						"distractors": [
+							"very well English",
+							"well English very"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-3",
+						"text": "I like football very much.",
+						"translation": "Man labai patinka futbolas.",
+						"focus": "football very much",
+						"distractors": [
+							"very much football",
+							"very football much"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-4",
+						"text": "I didn't go out because I was tired.",
+						"translation": "Niekur nėjau, nes buvau pavargęs.",
+						"focus": "because I was tired",
+						"distractors": [
+							"because I tired was",
+							"because tired I was"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-5",
+						"text": "We play tennis in the park every Sunday.",
+						"translation": "Kiekvieną sekmadienį parke žaidžiame tenisą.",
+						"focus": "We play tennis",
+						"distractors": [
+							"Tennis play we",
+							"We tennis play"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-6",
+						"text": "On Saturday we visited my aunt.",
+						"translation": "Šeštadienį aplankėme mano tetą.",
+						"focus": "we visited",
+						"distractors": [
+							"visited we",
+							"did we visit"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-7",
+						"text": "I know that he lives in Cardiff.",
+						"translation": "Žinau, kad jis gyvena Kardife.",
+						"focus": "he lives in Cardiff",
+						"distractors": [
+							"he in Cardiff lives",
+							"lives he in Cardiff"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"because",
+					"well"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "and, but, or, because, so",
+			"lesson": {
+				"id": "a1-and-but-because",
+				"level": "a1",
+				"title": "Sakinių jungimas: and, but, or, because, so",
+				"summary": "Su and, but, or ir so sujungiami du sakiniai; so nurodo pasekmę, because – priežastį: I was hungry, so I made a sandwich. I made a sandwich because I was hungry. Also eina prieš pagrindinį veiksmažodį, too – sakinio gale.",
+				"pattern": [
+					"sakinys + and / but / or / so + sakinys: It's cold today, but it's sunny.",
+					"pasekmė: I was hungry, so I made a sandwich. Priežastis: I made a sandwich because I was hungry.",
+					"also prieš pagrindinį veiksmažodį, too gale: She also speaks Italian. I like coffee too."
+				],
+				"body": [
+					"Su and (ir), but (bet) ir or (ar, arba) du sakiniai ar žodžiai jungiami kaip lietuviškai: She opened the door and said hello (ji atidarė duris ir pasisveikino), It's cold today, but it's sunny (šiandien šalta, bet saulėta), Would you like tea or coffee? (norėtum arbatos ar kavos?). So (todėl, taigi) nurodo pasekmę, because (nes, todėl kad) – priežastį. Tą pačią situaciją galima nusakyti abiem būdais: I was hungry, so I made a sandwich (buvau išalkęs, todėl pasidariau sumuštinį) ir I made a sandwich because I was hungry (pasidariau sumuštinį, nes buvau išalkęs). Nesupainiokite „todėl“ ir „todėl kad“: pirmasis yra so, antrasis – because. Po so ir because žodžių tvarka lieka įprasta: pirma veiksnys, paskui veiksmažodis.",
+					"Kablelių anglų kalboje mažiau nei lietuvių. Prieš but ir so kablelis dažniausiai rašomas, prieš and ir or trumpuose sakiniuose jis neprivalomas, o prieš because paprastai nerašomas, nors lietuviškai prieš „nes“ jis būtinas: I made a sandwich because I was hungry. Because prijungia visą sakinį su veiksniu ir veiksmažodžiu. Prieš vieną daiktavardį vartojama because of (dėl): We stayed at home because of the rain (dėl lietaus likome namie). Daugiau apie tai bus vėliau.",
+					"Lietuviški „taip pat“ ir „irgi“ turi du dažnus atitikmenis. Too eina sakinio gale: I like tea, and I like coffee too (mėgstu arbatą, ir kavą taip pat mėgstu). Also eina prieš pagrindinį veiksmažodį, bet po be: She also speaks Italian (ji taip pat kalba itališkai), She is also a teacher. Lietuviškai „taip pat“ sakinyje galima kilnoti laisviau, todėl dažna klaida yra She speaks also Italian. Nepainiokite ir reikšmių: also reiškia „taip pat“, o ne „taigi“; „taigi“ angliškai yra so."
+				],
+				"examples": [
+					{
+						"id": "a1-and-but-because-1",
+						"text": "I was hungry, so I made a sandwich.",
+						"translation": "Buvau išalkęs, todėl pasidariau sumuštinį.",
+						"focus": "so",
+						"distractors": [
+							"because",
+							"also"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-2",
+						"text": "I made a sandwich because I was hungry.",
+						"translation": "Pasidariau sumuštinį, nes buvau išalkęs.",
+						"focus": "because",
+						"distractors": [
+							"so",
+							"because of"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-3",
+						"text": "It's cold today, but it's sunny.",
+						"translation": "Šiandien šalta, bet saulėta.",
+						"focus": "but",
+						"distractors": [
+							"so",
+							"or"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-4",
+						"text": "Would you like tea or coffee?",
+						"translation": "Norėtum arbatos ar kavos?",
+						"focus": "or",
+						"distractors": [
+							"but",
+							"so"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-5",
+						"text": "She opened the door and said hello.",
+						"translation": "Ji atidarė duris ir pasisveikino.",
+						"focus": "and",
+						"distractors": [
+							"so",
+							"because"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-6",
+						"text": "We stayed at home because of the rain.",
+						"translation": "Dėl lietaus likome namie.",
+						"focus": "because of",
+						"distractors": [
+							"because",
+							"so"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-7",
+						"text": "I like tea, and I like coffee too.",
+						"translation": "Mėgstu arbatą, ir kavą taip pat mėgstu.",
+						"focus": "too",
+						"distractors": [
+							"either",
+							"neither"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-8",
+						"text": "She also speaks Italian.",
+						"translation": "Ji taip pat kalba itališkai.",
+						"focus": "also speaks",
+						"distractors": [
+							"speaks also",
+							"speaks too"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"and",
+					"but",
+					"or",
+					"because",
+					"so",
+					"also",
+					"too"
+				]
+			}
+		}
+	]
+}

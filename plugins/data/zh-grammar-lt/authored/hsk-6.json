@@ -1,0 +1,4862 @@
+{
+	"level": {
+		"id": "hsk-6"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "类前缀 (超-, 多-, 反-, 无-, 亚-, 准-)",
+			"lesson": {
+				"id": "hsk6-class-prefixes",
+				"level": "hsk-6",
+				"title": "Darieji priešdėliai 超- 多- 反- 无- 亚- 准-: nauji žodžiai, daromi iš priekio",
+				"summary": "Šeši darūs priešdėliai, su kuriais sudaromi nauji žodžiai: 超 „virš, super-“, 多 „daugia-“, 反 „prieš-, anti-“, 无 „be-“, 亚 „sub-, po-“ ir 准 „kvazi-“ arba „būsimasis“.",
+				"pattern": [
+					"超 / 多 / 反 / 无 / 亚 / 准 + daiktavardis arba būdvardis",
+					"超高速, 多功能, 反作用, 无条件, 亚健康, 准妈妈"
+				],
+				"body": [
+					"Toks priešdėlis yra nesavarankiškas dėmuo: jis dedamas prieš daugelį skirtingų žodžių ir visiems suteikia tą pačią papildomą reikšmę. 超 (chāo) reiškia „virš“ arba „super-“: 超高速, 超大型, 超低价. 多 (duō) reiškia „daugia-“: 多功能, 多媒体. 反 (fǎn) reiškia „prieš-“ arba „anti-“: 反作用, 反科学. 无 (wú) reiškia „be-“, „ne-“: 无条件, 无线. 亚 (yà) reiškia „sub-“, „žemesnis už“: 亚健康, 亚热带. 准 (zhǔn) reiškia „kvazi-“ arba „netrukus tapsiantis“: 准妈妈, 准新娘, 准大学生.",
+					"Naujasis žodis elgiasi kaip įprastas daiktavardis ar būdvardis: 一列超高速列车, 处于亚健康状态, 起反作用. Šia reikšme priešdėlis vienas nevartojamas, todėl mokykitės jo kaip žodžio dalies.",
+					"Gretinamajame pavyzdyje vartojama priesaga 化 (城市化). Priesaga dedama žodžio gale, o šie šeši dėmenys – priekyje. Dažna klaida – vartoti 无 kaip veiksmažodį 没有 ir dėti jį prieš visą žodžių junginį: šnekamojoje kalboje sakykite 无条件 arba 没有任何条件, o ne 无任何的条件."
+				],
+				"examples": [
+					{
+						"id": "hsk6-class-prefixes-1",
+						"text": "这是一列超高速列车。",
+						"reading": "zhè shì yí liè chāo gāosù lièchē.",
+						"translation": "Tai itin greitas traukinys.",
+						"focus": "超",
+						"distractors": [
+							"反",
+							"无",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-prefixes-2",
+						"text": "这款手机是多功能的。",
+						"reading": "zhè kuǎn shǒujī shì duōgōngnéng de.",
+						"translation": "Šis telefonas daugiafunkcis.",
+						"focus": "多",
+						"distractors": [
+							"反",
+							"准",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-prefixes-3",
+						"text": "我们无条件支持你的决定。",
+						"reading": "wǒmen wútiáojiàn zhīchí nǐ de juédìng.",
+						"translation": "Mes besąlygiškai palaikome tavo sprendimą.",
+						"focus": "无",
+						"distractors": [
+							"多",
+							"准",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-prefixes-4",
+						"text": "太多的批评可能会起反作用。",
+						"reading": "tài duō de pīpíng kěnéng huì qǐ fǎnzuòyòng.",
+						"translation": "Per didelė kritika gali turėti priešingą poveikį.",
+						"focus": "反",
+						"distractors": [
+							"超",
+							"亚",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-prefixes-5",
+						"text": "很多年轻人处于亚健康状态。",
+						"reading": "hěn duō niánqīngrén chǔyú yàjiànkāng zhuàngtài.",
+						"translation": "Daugelio jaunų žmonių sveikata yra ties negalavimo riba (dar ne liga, bet jau ir ne visiška sveikata).",
+						"focus": "亚",
+						"distractors": [
+							"反",
+							"准",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-prefixes-6",
+						"text": "她是一位准妈妈，下个月就要生孩子了。",
+						"reading": "tā shì yí wèi zhǔn māma, xià ge yuè jiù yào shēng háizi le.",
+						"translation": "Ji – būsimoji mama, kitą mėnesį jau gimdys.",
+						"focus": "准",
+						"distractors": [
+							"亚",
+							"反",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-prefixes-7",
+						"text": "这个国家的城市化程度很高。",
+						"reading": "zhège guójiā de chéngshìhuà chéngdù hěn gāo.",
+						"translation": "Šios šalies urbanizacijos lygis labai aukštas.",
+						"focus": "化",
+						"distractors": [
+							"了",
+							"们",
+							"超"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "类后缀 (-化, -式, -型, -性)",
+			"lesson": {
+				"id": "hsk6-class-suffixes",
+				"level": "hsk-6",
+				"title": "Dariosios priesagos -化 -式 -型 -性: vyksmas, stilius, tipas ir savybė",
+				"summary": "Keturios darios priesagos dedamos žodžio gale: 化 paverčia jį vyksmu, 式 nurodo stilių, 型 – tipą ar modelį, o 性 – savybę.",
+				"pattern": [
+					"daiktavardis / būdvardis + 化 / 式 / 型 / 性",
+					"现代化, 中式, 新型, 代表性"
+				],
+				"body": [
+					"化 (huà) panaši į lietuvių „-izuoti“, „-izacija“: 现代化, 自动化, 城市化, 国际化. Sakinio gale su 了 ji gali rodyti būsenos pasikeitimą (越来越现代化了). 式 (shì) reiškia stilių ar formą: 中式, 西式, 开放式. 型 (xíng) reiškia tipą ar modelį: 新型, 大型, 外向型. 性 (xìng) reiškia savybę, dažnai kaip lietuvių „-umas“: 代表性, 知识性, 重要性, 可能性.",
+					"Su 式 ir 型 sudaromi žodžiai, apibūdinantys daiktavardį (开放式厨房, 新型汽车); su 性 – abstraktusis daiktavardis, kuris dažnai eina po 有 arba su 很强 (很有代表性, 知识性很强).",
+					"Gretinamajame pavyzdyje žodis 超大型 turi priešdėlį 超: tas pats žodis gali turėti ir priešdėlį priekyje, ir priesagą gale. Dažna klaida – painioti panašiai skambančias 型 ir 性: reikia sakyti 重要性 (svarba), o ne 重要型."
+				],
+				"examples": [
+					{
+						"id": "hsk6-class-suffixes-1",
+						"text": "这个城市越来越现代化了。",
+						"reading": "zhège chéngshì yuèláiyuè xiàndàihuà le.",
+						"translation": "Šis miestas darosi vis modernesnis.",
+						"focus": "化",
+						"distractors": [
+							"性",
+							"式",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-2",
+						"text": "这家工厂已经实现了自动化。",
+						"reading": "zhè jiā gōngchǎng yǐjīng shíxiàn le zìdònghuà.",
+						"translation": "Ši gamykla jau automatizuota.",
+						"focus": "化",
+						"distractors": [
+							"型",
+							"性",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-3",
+						"text": "很多人喜欢开放式厨房。",
+						"reading": "hěn duō rén xǐhuan kāifàngshì chúfáng.",
+						"translation": "Daug kam patinka atviro tipo virtuvės.",
+						"focus": "式",
+						"distractors": [
+							"化",
+							"们",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-4",
+						"text": "他买了一辆新型汽车。",
+						"reading": "tā mǎi le yí liàng xīnxíng qìchē.",
+						"translation": "Jis nusipirko naujo modelio automobilį.",
+						"focus": "型",
+						"distractors": [
+							"性",
+							"化",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-5",
+						"text": "她是个外向型的人。",
+						"reading": "tā shì ge wàixiàngxíng de rén.",
+						"translation": "Ji yra ekstravertiško tipo žmogus.",
+						"focus": "型",
+						"distractors": [
+							"化",
+							"式",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-6",
+						"text": "这个例子很有代表性。",
+						"reading": "zhège lìzi hěn yǒu dàibiǎoxìng.",
+						"translation": "Šis pavyzdys labai tipiškas.",
+						"focus": "性",
+						"distractors": [
+							"型",
+							"化",
+							"式"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-7",
+						"text": "这本书的知识性很强。",
+						"reading": "zhè běn shū de zhīshixìng hěn qiáng.",
+						"translation": "Ši knyga labai informatyvi.",
+						"focus": "性",
+						"distractors": [
+							"型",
+							"化",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-class-suffixes-8",
+						"text": "这是一座超大型商场。",
+						"reading": "zhè shì yí zuò chāo dàxíng shāngchǎng.",
+						"translation": "Tai milžiniškas prekybos centras.",
+						"focus": "超",
+						"distractors": [
+							"亚",
+							"反",
+							"了"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "人称代词 (人家)",
+			"lesson": {
+				"id": "hsk6-renjia",
+				"level": "hsk-6",
+				"title": "人家: kiti, jau minėtas žmogus arba koketiškas „aš“",
+				"summary": "人家 yra įvardis, galintis reikšti kitus žmones, konkretų žmogų, į kurį nurodoma, arba, kalbant koketiškai ar priekaištaujant, pačią kalbėtoją.",
+				"pattern": [
+					"人家 + V (kiti)",
+					"人家 + vardas / 他 (tas žmogus)",
+					"人家 + V (aš, koketiškai)"
+				],
+				"body": [
+					"人家 (rénjia, antrasis skiemuo tariamas neutraliu tonu) vartojamas trejopai. Jis gali reikšti kitus žmones, kaip 别人: 人家都不怕. Jis gali nurodyti konkretų žmogų, dažniausiai rodant jį kaip pavyzdį arba jį ginant; tada iškart po jo dažnai eina vardas ar įvardis: 人家小王, 人家他. Kalbėdama koketiškai ar priekaištaudama, kalbėtoja 人家 gali vadinti pati save: 人家等了你半天.",
+					"Iš šių žodžių tik 人家 gali eiti kaip priedėlis tiesiai prieš vardą ar 他; 别人小王 ir 大家他 yra klaidingi. Tarkite 人家 kirčiuodami rén, o jia – trumpai ir lengvai; rénjiā su pilnu tonu yra daiktavardis „namų ūkis, šeima“ (那户人家).",
+					"Gretinamajame pavyzdyje vartojamas sangrąžinis 自己: 你得自己想办法 reiškia, kad išeitį turi rasti tu pats. 人家 rodo į kitą žmogų, 自己 grąžina prie veiksnio. Dažna klaida – sukeisti rašmenis: 家人 reiškia šeimos narius, o ne kitus."
+				],
+				"examples": [
+					{
+						"id": "hsk6-renjia-1",
+						"text": "人家小王每天都来得很早，你呢？",
+						"reading": "rénjia Xiǎo Wáng měi tiān dōu lái de hěn zǎo, nǐ ne?",
+						"translation": "Va Siao Vangas kasdien ateina labai anksti, o tu?",
+						"focus": "人家",
+						"distractors": [
+							"别人",
+							"大家",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-renjia-2",
+						"text": "你看人家孩子，多懂事！",
+						"reading": "nǐ kàn rénjia háizi, duō dǒngshì!",
+						"translation": "Pažiūrėk į kitų vaikus, kokie jie supratingi!",
+						"focus": "人家",
+						"distractors": [
+							"大家",
+							"所",
+							"吧"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-renjia-3",
+						"text": "人家等了你半天，你怎么才来？",
+						"reading": "rénjia děng le nǐ bàntiān, nǐ zěnme cái lái?",
+						"translation": "Aš tavęs taip ilgai laukiau, kodėl tik dabar ateini? (kalbėtoja koketiškai priekaištauja)",
+						"focus": "人家",
+						"distractors": [
+							"所",
+							"着",
+							"吧"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-renjia-4",
+						"text": "人家他都不着急，你着急什么？",
+						"reading": "rénjia tā dōu bù zháojí, nǐ zháojí shénme?",
+						"translation": "Jis pats dėl to nesijaudina, tai ko tu jaudiniesi?",
+						"focus": "人家",
+						"distractors": [
+							"别人",
+							"大家",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-renjia-6",
+						"text": "人家都下班了，你怎么还在加班？",
+						"reading": "rénjia dōu xiàbān le, nǐ zěnme hái zài jiābān?",
+						"translation": "Kiti jau baigė darbą, kodėl tu dar dirbi viršvalandžius?",
+						"focus": "人家",
+						"distractors": [
+							"所",
+							"着",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-renjia-7",
+						"text": "人家李老师六十多岁了，还天天学英语。",
+						"reading": "rénjia Lǐ lǎoshī liùshí duō suì le, hái tiāntiān xué Yīngyǔ.",
+						"translation": "Va mokytojui Li jau per šešiasdešimt, o jis vis tiek kasdien mokosi anglų kalbos.",
+						"focus": "人家",
+						"distractors": [
+							"别人",
+							"大家",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-renjia-5",
+						"text": "这个问题你得自己想办法。",
+						"reading": "zhège wèntí nǐ děi zìjǐ xiǎng bànfǎ.",
+						"translation": "Šios problemos sprendimą turi rasti tu pats.",
+						"focus": "自己",
+						"distractors": [
+							"人家",
+							"大家",
+							"所"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"人家"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "专用名量词 (串, 滴, 枝, 扇, 卷)",
+			"lesson": {
+				"id": "hsk6-measure-words-specific",
+				"level": "hsk-6",
+				"title": "Specialieji skaičiuojamieji žodžiai 串 滴 枝 扇 卷: kekės, lašai, šakelės, durys ir ritinėliai",
+				"summary": "Kai kurie daiktavardžiai turi savo skaičiuojamąjį žodį: 串 – ryšuliams ir kekėms, 滴 – lašams, 枝 – šakelėms, 扇 – durims ir langams, 卷 juǎn – ritinėliams, 卷 juàn – tomams.",
+				"pattern": [
+					"一 + 串 / 滴 / 枝 / 扇 / 卷 + daiktavardis",
+					"数词 (skaitvardis) + 卷 (juàn) knygos tomams"
+				],
+				"body": [
+					"串 (chuàn) skaičiuojami ant virvelės suverti ar į kekę susitelkę daiktai: 一串钥匙, 一串葡萄. 滴 (dī) skaičiuojami lašai: 几滴水, 一滴眼泪. 枝 (zhī) skaičiuojamos gėlės su koteliu ir šakelės: 一枝玫瑰; su gėlėmis pasitaiko ir 支. 扇 (shàn) skaičiuojamos durys ir langai: 一扇门, 那扇窗户.",
+					"卷 skaitomas dvejopai. Tariamas juǎn, jis skaičiuoja susuktus daiktus: 两卷卫生纸, 一卷胶带. Tariamas juàn, jis skaičiuoja didelio veikalo tomus: 这部小说有三卷, 第一卷.",
+					"Gretinamajame pavyzdyje vartojamas 把 – skaičiuojamasis žodis daiktams, kurie laikomi už rankenos (一把伞). Dažna klaida – viskam vartoti 个 arba 张: sakykite 一扇门, ne 一张门, o apie visą ryšulį – 一串钥匙, ne 一个钥匙. Žodis „durys“ lietuviškai turi tik daugiskaitą, o kiniškai vienos durys yra 一扇门."
+				],
+				"examples": [
+					{
+						"id": "hsk6-measure-words-specific-1",
+						"text": "他手里拿着一串钥匙。",
+						"reading": "tā shǒu li ná zhe yí chuàn yàoshi.",
+						"translation": "Rankoje jis laiko raktų ryšulį.",
+						"focus": "串",
+						"distractors": [
+							"滴",
+							"扇",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-measure-words-specific-2",
+						"text": "桌子上有几滴水。",
+						"reading": "zhuōzi shang yǒu jǐ dī shuǐ.",
+						"translation": "Ant stalo yra keli lašai vandens.",
+						"focus": "滴",
+						"distractors": [
+							"串",
+							"扇",
+							"本"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-measure-words-specific-3",
+						"text": "他送给她一枝红玫瑰。",
+						"reading": "tā sòng gěi tā yì zhī hóng méigui.",
+						"translation": "Jis padovanojo jai raudoną rožę.",
+						"focus": "枝",
+						"distractors": [
+							"扇",
+							"滴",
+							"本"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-measure-words-specific-4",
+						"text": "请把那扇窗户关上。",
+						"reading": "qǐng bǎ nà shàn chuānghu guānshang.",
+						"translation": "Prašom uždaryti aną langą.",
+						"focus": "扇",
+						"distractors": [
+							"枝",
+							"滴",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-measure-words-specific-5",
+						"text": "我去超市买了两卷卫生纸。",
+						"reading": "wǒ qù chāoshì mǎi le liǎng juǎn wèishēngzhǐ.",
+						"translation": "Nuėjau į prekybos centrą ir nupirkau du ritinėlius tualetinio popieriaus.",
+						"focus": "卷",
+						"distractors": [
+							"扇",
+							"滴",
+							"枝"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-measure-words-specific-6",
+						"text": "这部小说一共有三卷。",
+						"reading": "zhè bù xiǎoshuō yígòng yǒu sān juàn.",
+						"translation": "Šį romaną iš viso sudaro trys tomai.",
+						"focus": "卷",
+						"distractors": [
+							"扇",
+							"滴",
+							"串"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-measure-words-specific-7",
+						"text": "我借了朋友一把伞。",
+						"reading": "wǒ jiè le péngyou yì bǎ sǎn.",
+						"translation": "Pasiskolinau iš draugo skėtį.",
+						"focus": "把",
+						"distractors": [
+							"扇",
+							"滴",
+							"枝"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "动量词 (番)",
+			"lesson": {
+				"id": "hsk6-fan",
+				"level": "hsk-6",
+				"title": "番: vienas pastangų kupinas kartas, pvz., 打扫了一番 ir 一番努力",
+				"summary": "番 skaičiuoja nuodugniai atliktą veiksmą, dažniausiai kaip 一番 po veiksmažodžio arba prieš tokius daiktavardžius kaip 努力 ar 话.",
+				"pattern": [
+					"V + 了 + (O +) 一番",
+					"经过 / 做了 + 一番 + N"
+				],
+				"body": [
+					"番 (fān) yra veiksmo skaičiuojamasis žodis: jis žymi vieną kartą atliktą veiksmą, reikalaujantį pastangų ar laiko: 打扫了一番, 讨论了一番, 打量了我一番. Beveik visada vartojama forma 一番; ji skamba kiek oficialiai ir rodo nuodugnumą. 一番 eina ir prieš abstrakčiuosius daiktavardžius: 一番努力, 一番话, 一番心意.",
+					"Kai papildinys yra įvardis, tvarka tokia: V + 了 + įvardis + 一番 (打量了我一番); su 把 papildinys keliamas į priekį (把房间打扫了一番).",
+					"Gretinamajame pavyzdyje vartojamas 遍, kuris skaičiuoja veiksmo kartus nuo pradžios iki galo ir dera su bet kokiu skaičiumi: 读了好几遍, 看了三遍. 番 pakartojimų taip neskaičiuoja, todėl 看了三番 yra klaidinga; skaičius lieka tik sustabarėjusiuose posakiuose, kaip 三番五次 (vėl ir vėl), ir junginyje 几番. Dažna klaida – vartoti 番 trumpam vienkartiniam veiksmui, pavyzdžiui, 看一番, kai norima pasakyti „žvilgtelėti“; tam tinka 看一眼."
+				],
+				"examples": [
+					{
+						"id": "hsk6-fan-1",
+						"text": "他把房间认真打扫了一番。",
+						"reading": "tā bǎ fángjiān rènzhēn dǎsǎo le yì fān.",
+						"translation": "Jis kruopščiai išsitvarkė kambarį.",
+						"focus": "番",
+						"distractors": [
+							"本",
+							"张",
+							"枝"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fan-2",
+						"text": "经过一番努力，他终于考上了大学。",
+						"reading": "jīngguò yì fān nǔlì, tā zhōngyú kǎoshang le dàxué.",
+						"translation": "Įdėjęs daug pastangų, jis pagaliau įstojo į universitetą.",
+						"focus": "番",
+						"distractors": [
+							"本",
+							"扇",
+							"滴"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-fan-3",
+						"text": "她上下打量了我一番。",
+						"reading": "tā shàngxià dǎliang le wǒ yì fān.",
+						"translation": "Ji nužvelgė mane nuo galvos iki kojų.",
+						"focus": "番",
+						"distractors": [
+							"串",
+							"本",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fan-4",
+						"text": "大家坐下来好好讨论了一番。",
+						"reading": "dàjiā zuò xiàlái hǎohǎo tǎolùn le yì fān.",
+						"translation": "Visi susėdo ir viską kaip reikiant aptarė.",
+						"focus": "番",
+						"distractors": [
+							"本",
+							"扇",
+							"个"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fan-5",
+						"text": "老师把他表扬了一番。",
+						"reading": "lǎoshī bǎ tā biǎoyáng le yì fān.",
+						"translation": "Mokytojas jį kaip reikiant pagyrė.",
+						"focus": "番",
+						"distractors": [
+							"本",
+							"滴",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fan-6",
+						"text": "他把这封信读了好几遍。",
+						"reading": "tā bǎ zhè fēng xìn dú le hǎo jǐ biàn.",
+						"translation": "Jis perskaitė šį laišką kelis kartus.",
+						"focus": "遍",
+						"distractors": [
+							"番",
+							"张",
+							"滴"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"番"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "程度副词 (特, 异常, 较为)",
+			"lesson": {
+				"id": "hsk6-degree-te-yichang-jiaowei",
+				"level": "hsk-6",
+				"title": "Laipsnio prieveiksmiai 特, 异常 ir 较为: labai, neįprastai ir palyginti",
+				"summary": "特 yra šnekamosios kalbos „labai“, 异常 reiškia „neįprastai, nepaprastai“, o 较为 – „palyginti“ oficialiajame stiliuje.",
+				"pattern": [
+					"特 + būdvardis (šnekamoji kalba)",
+					"异常 / 较为 + būdvardis (oficialioji kalba)"
+				],
+				"body": [
+					"特 (tè) yra šnekamojoje kalboje vartojama trumpoji 特别 forma, „labai“: 特好吃, 特高兴. 异常 (yìcháng) reiškia „neįprastai, daugiau nei normalu“ ir yra oficialus: 异常寒冷, 异常安静. 较为 (jiàowéi) reiškia „palyginti, gana“, jis taip pat oficialus ir mėgsta dviskiemenius būdvardžius: 较为简单, 较为方便.",
+					"Visi trys eina tiesiai prieš būdvardį ir nejungiami su kitu laipsnio žodžiu: 较为很简单 yra klaidinga. 异常 gali būti ir būdvardis „nenormalus“ (情况异常).",
+					"Gretinamajame pavyzdyje vartojamas 特地 „specialiai“: jis turi tą patį rašmenį 特, bet yra būdo prieveiksmis ir eina prieš veiksmažodį: 他特地来机场接我. Dažna klaida – norint pasakyti „labai skanu“ rašyti 特地好吃; laipsnį žymi 特."
+				],
+				"examples": [
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-1",
+						"text": "这家店的饺子特好吃。",
+						"reading": "zhè jiā diàn de jiǎozi tè hǎochī.",
+						"translation": "Šios užeigos koldūnai labai skanūs.",
+						"focus": "特",
+						"distractors": [
+							"特地",
+							"特意",
+							"得"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-2",
+						"text": "今年冬天异常寒冷。",
+						"reading": "jīnnián dōngtiān yìcháng hánlěng.",
+						"translation": "Šių metų žiema neįprastai šalta.",
+						"focus": "异常",
+						"distractors": [
+							"特地",
+							"异议",
+							"得"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-3",
+						"text": "这个方法较为简单。",
+						"reading": "zhège fāngfǎ jiàowéi jiǎndān.",
+						"translation": "Šis būdas palyginti paprastas.",
+						"focus": "较为",
+						"distractors": [
+							"较量",
+							"特地",
+							"得"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-4",
+						"text": "考场里异常安静。",
+						"reading": "kǎochǎng li yìcháng ānjìng.",
+						"translation": "Egzamino salėje nepaprastai tylu.",
+						"focus": "异常",
+						"distractors": [
+							"特意",
+							"了",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-5",
+						"text": "他儿子特聪明。",
+						"reading": "tā érzi tè cōngming.",
+						"translation": "Jo sūnus labai protingas.",
+						"focus": "特",
+						"distractors": [
+							"特地",
+							"着",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-6",
+						"text": "这一带的交通较为方便。",
+						"reading": "zhè yídài de jiāotōng jiàowéi fāngbiàn.",
+						"translation": "Susisiekimas šioje vietovėje gana patogus.",
+						"focus": "较为",
+						"distractors": [
+							"较量",
+							"特意",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-degree-te-yichang-jiaowei-7",
+						"text": "他特地来机场接我。",
+						"reading": "tā tèdì lái jīchǎng jiē wǒ.",
+						"translation": "Jis specialiai atvažiavo į oro uostą manęs pasitikti.",
+						"focus": "特地",
+						"distractors": [
+							"异常",
+							"较为",
+							"得"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"特",
+					"异常",
+					"较为"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "范围副词 (净, 一同, 大都)",
+			"lesson": {
+				"id": "hsk6-scope-jing-yitong-dadou",
+				"level": "hsk-6",
+				"title": "Apimties prieveiksmiai 净, 一同 ir 大都: vien tik, kartu ir dažniausiai",
+				"summary": "净 reiškia „vien tik“, dažnai su priekaištu; 一同 reiškia „kartu“; 大都 – „daugiausia, didžioji dalis“.",
+				"pattern": [
+					"净 + V / 是 + N",
+					"A (和 B) + 一同 + V",
+					"daugiskaitinis veiksnys + 大都 + V / būdvardis"
+				],
+				"body": [
+					"净 (jìng) vartojamas šnekamojoje kalboje ir sako, kad viskas yra vienos rūšies; dažnai tai kalbėtojui nepatinka: 他净说些没用的话, 地上净是树叶. 一同 (yìtóng) reiškia „kartu“ ir yra oficialesnis už 一起: 我们一同去, 他和朋友一同参加了比赛. 大都 (dàdōu) reiškia „daugiausia, didžioji dalis“: 来的大都是年轻人, 这里的房子大都很旧.",
+					"大都 reikia daugiskaitinio arba grupę žyminčio veiksnio, nes kalbama apie daugumą grupės narių. 一同 reikia bent dviejų žmonių, darančių tą patį.",
+					"Gretinamajame pavyzdyje vartojamas 只, kuris riboja kiekį (只有十块钱). 净 kiekio neriboja: jis sako, kad visur pilna vien to paties. Lietuvių „tik“ kartais tinka abiem atvejais, todėl žiūrėkite, ar kalbama apie mažą kiekį. Dažna klaida – skaityti 大都 kaip dàdū, daiktavardį „didmiestis“; prieveiksmis tariamas dàdōu."
+				],
+				"examples": [
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-1",
+						"text": "他净说些没用的话。",
+						"reading": "tā jìng shuō xiē méiyòng de huà.",
+						"translation": "Jis šneka vien niekus.",
+						"focus": "净",
+						"distractors": [
+							"一同",
+							"很",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-2",
+						"text": "地上净是树叶。",
+						"reading": "dì shang jìng shì shùyè.",
+						"translation": "Žemė nuklota vien lapais.",
+						"focus": "净",
+						"distractors": [
+							"一同",
+							"非常",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-3",
+						"text": "我们一同去机场接他吧。",
+						"reading": "wǒmen yìtóng qù jīchǎng jiē tā ba.",
+						"translation": "Važiuokime į oro uostą jo pasitikti kartu.",
+						"focus": "一同",
+						"distractors": [
+							"同一",
+							"很",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-4",
+						"text": "李老师带着学生一同参观了博物馆。",
+						"reading": "Lǐ lǎoshī dài zhe xuésheng yìtóng cānguān le bówùguǎn.",
+						"translation": "Mokytojas Li kartu su mokiniais apsilankė muziejuje.",
+						"focus": "一同",
+						"distractors": [
+							"同一",
+							"非常",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-5",
+						"text": "来参加会议的大都是年轻人。",
+						"reading": "lái cānjiā huìyì de dàdōu shì niánqīngrén.",
+						"translation": "Dauguma susirinkimo dalyvių – jauni žmonės.",
+						"focus": "大都",
+						"distractors": [
+							"一同",
+							"很",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-6",
+						"text": "这里的房子大都很旧。",
+						"reading": "zhèli de fángzi dàdōu hěn jiù.",
+						"translation": "Dauguma čia esančių namų labai seni.",
+						"focus": "大都",
+						"distractors": [
+							"一同",
+							"了",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-scope-jing-yitong-dadou-7",
+						"text": "我身上只有十块钱。",
+						"reading": "wǒ shēn shang zhǐ yǒu shí kuài qián.",
+						"translation": "Su savimi turiu tik dešimt juanių.",
+						"focus": "只",
+						"distractors": [
+							"净",
+							"一同",
+							"了"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"净",
+					"一同",
+					"大都"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "时间副词 (一时, 不时, 仍旧, 依旧, 一向)",
+			"lesson": {
+				"id": "hsk6-time-adverbs",
+				"level": "hsk-6",
+				"title": "Laiko prieveiksmiai 一时, 不时, 仍旧, 依旧, 一向: akimirką, retkarčiais, tebe-, visada",
+				"summary": "一时 reiškia „tą akimirką, trumpam“, 不时 – „retkarčiais“, 仍旧 ir 依旧 – „vis dar, kaip ir anksčiau“, o 一向 – „visada, nuo seno“.",
+				"pattern": [
+					"一时 + V不 + papildomasis komponentas",
+					"不时 + V",
+					"仍旧 / 依旧 / 一向 + V / būdvardis"
+				],
+				"body": [
+					"一时 (yìshí) reiškia „tą akimirką“ arba „trumpą laiką“ ir dažnai vartojamas, kai kas nors nepavyksta: 一时想不起来, 一时不知道怎么回答. 不时 (bùshí) reiškia „retkarčiais, vis“: 不时看看手表. 仍旧 (réngjiù) ir 依旧 (yījiù) abu reiškia „vis dar, kaip ir anksčiau“ ir yra oficialūs sinonimai: 这里仍旧没有变化, 他依旧每天跑步. Lietuviškai tą pačią mintį dažnai perteikia priešdėlis „tebe-“.",
+					"一向 (yíxiàng) reiškia „visada, nuolat, nuo seniau iki dabar“ ir apibūdina įpročius ar būdą: 他一向很准时. Vienam atskiram įvykiui jis nevartojamas.",
+					"Gretinamajame pavyzdyje vartojamas 已经 „jau“, kuris rodo, kad kas nors įvyko (会议已经结束了). Šios pamokos prieveiksmiai nusako, kiek ilgai ar kaip dažnai, o ne baigtumą. Dažna klaida – 他一向去了北京: 一向 nedera su vienkartiniu baigtu veiksmu; sakykite 他已经去了北京."
+				],
+				"examples": [
+					{
+						"id": "hsk6-time-adverbs-1",
+						"text": "他问得太突然，我一时不知道怎么回答。",
+						"reading": "tā wèn de tài tūrán, wǒ yìshí bù zhīdào zěnme huídá.",
+						"translation": "Jis paklausė taip netikėtai, kad akimirką nežinojau, ką atsakyti.",
+						"focus": "一时",
+						"distractors": [
+							"不时",
+							"很",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-time-adverbs-2",
+						"text": "她不时看看手表。",
+						"reading": "tā bùshí kànkan shǒubiǎo.",
+						"translation": "Ji retkarčiais žvilgteli į laikrodį.",
+						"focus": "不时",
+						"distractors": [
+							"一时",
+							"一向",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-time-adverbs-3",
+						"text": "十年过去了，这里仍旧没有什么变化。",
+						"reading": "shí nián guòqù le, zhèli réngjiù méiyǒu shénme biànhuà.",
+						"translation": "Praėjo dešimt metų, o čia vis dar beveik niekas nepasikeitė.",
+						"focus": "仍旧",
+						"distractors": [
+							"不时",
+							"很",
+							"一同"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-time-adverbs-4",
+						"text": "我爷爷八十岁了，依旧每天跑步。",
+						"reading": "wǒ yéye bāshí suì le, yījiù měi tiān pǎobù.",
+						"translation": "Mano seneliui aštuoniasdešimt, o jis vis dar kasdien bėgioja.",
+						"focus": "依旧",
+						"distractors": [
+							"一时",
+							"不时",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-time-adverbs-5",
+						"text": "他一向很准时。",
+						"reading": "tā yíxiàng hěn zhǔnshí.",
+						"translation": "Jis visada būna labai punktualus.",
+						"focus": "一向",
+						"distractors": [
+							"一时",
+							"不时",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-time-adverbs-6",
+						"text": "我到的时候，会议已经结束了。",
+						"reading": "wǒ dào de shíhou, huìyì yǐjīng jiéshù le.",
+						"translation": "Kai atvykau, susirinkimas jau buvo pasibaigęs.",
+						"focus": "已经",
+						"distractors": [
+							"一向",
+							"不时",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"一时",
+					"不时",
+					"仍旧",
+					"依旧",
+					"一向"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "频率副词 (一再, 再三)",
+			"lesson": {
+				"id": "hsk6-yizai-zaisan",
+				"level": "hsk-6",
+				"title": "Dažnumo prieveiksmiai 一再 ir 再三: vėl ir vėl",
+				"summary": "一再 ir 再三 abu reiškia „vėl ir vėl, ne kartą“; 再三 gali eiti ir po veiksmažodžio, pvz., 考虑再三.",
+				"pattern": [
+					"一再 / 再三 + V",
+					"V + 再三"
+				],
+				"body": [
+					"一再 (yízài) ir 再三 (zàisān) reiškia „pakartotinai, ne kartą“. Prieš veiksmažodį juos dažnai galima sukeisti: 一再提醒, 再三考虑. 一再 dažnas ir tada, kai vis kartojasi kas nors nepageidaujama: 他一再迟到.",
+					"Po veiksmažodžio gali eiti tik 再三, dažniausiai po mąstymą reiškiančių veiksmažodžių: 考虑再三, 犹豫再三. 考虑一再 yra klaidinga.",
+					"Gretinamajame pavyzdyje vartojamas 又, kuris sako, kad kas nors praeityje įvyko dar kartą (她又穿了那件红裙子). 一再 ir 再三 pabrėžia daug pakartojimų, 又 – dar vieną. Dažna klaida – praeities pakartojimui vartoti 再: 他昨天再迟到了 yra klaidinga, čia reikia 又. Lietuviškai abiem atvejais tinka „vėl“, todėl klysti lengva."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yizai-zaisan-1",
+						"text": "我一再提醒他，他还是忘了。",
+						"reading": "wǒ yízài tíxǐng tā, tā háishi wàng le.",
+						"translation": "Aš jam vis priminiau ir priminiau, o jis vis tiek pamiršo.",
+						"focus": "一再",
+						"distractors": [
+							"一时",
+							"很",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yizai-zaisan-2",
+						"text": "他再三考虑，最后同意了。",
+						"reading": "tā zàisān kǎolǜ, zuìhòu tóngyì le.",
+						"translation": "Jis ne kartą viską apsvarstė ir galiausiai sutiko.",
+						"focus": "再三",
+						"distractors": [
+							"一时",
+							"很",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yizai-zaisan-3",
+						"text": "他一再迟到，老板很生气。",
+						"reading": "tā yízài chídào, lǎobǎn hěn shēngqì.",
+						"translation": "Jis nuolat vėluoja, ir viršininkas labai pyksta.",
+						"focus": "一再",
+						"distractors": [
+							"一时",
+							"非常",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yizai-zaisan-4",
+						"text": "妈妈再三让我注意安全。",
+						"reading": "māma zàisān ràng wǒ zhùyì ānquán.",
+						"translation": "Mama vėl ir vėl prašė manęs saugotis.",
+						"focus": "再三",
+						"distractors": [
+							"一时",
+							"很",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yizai-zaisan-5",
+						"text": "我考虑再三，决定不去了。",
+						"reading": "wǒ kǎolǜ zàisān, juédìng bú qù le.",
+						"translation": "Ilgai svarstęs ir persvarstęs, nusprendžiau neiti.",
+						"focus": "再三",
+						"distractors": [
+							"一再",
+							"一时",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yizai-zaisan-6",
+						"text": "她又穿了那件红裙子。",
+						"reading": "tā yòu chuān le nà jiàn hóng qúnzi.",
+						"translation": "Ji vėl apsivilko tą raudoną suknelę.",
+						"focus": "又",
+						"distractors": [
+							"再",
+							"很",
+							"把"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"一再",
+					"再三"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "方式副词 (不禁, 赶忙, 特地, 特意, 偷偷)",
+			"lesson": {
+				"id": "hsk6-manner-adverbs",
+				"level": "hsk-6",
+				"title": "Būdo prieveiksmiai 不禁, 赶忙, 特地, 特意, 偷偷: nevalingai, skubiai, specialiai, slapta",
+				"summary": "不禁 reiškia „nesusilaikyti nuo ko nors“, 赶忙 – „paskubomis“, 特地 ir 特意 – „specialiai, tyčia tam“, o 偷偷 – „slapta“.",
+				"pattern": [
+					"不禁 + V (jausmas)",
+					"赶忙 / 特地 / 特意 + V",
+					"偷偷 (地) + V"
+				],
+				"body": [
+					"不禁 (bùjīn) sako, kad žmogus negali susilaikyti; taip nusakoma emocinė reakcija: 不禁哭了起来, 不禁笑了. 赶忙 (gǎnmáng) reiškia „paskubomis, tuoj pat“, reaguojant į ką nors: 赶忙坐好. 特地 (tèdì) ir 特意 (tèyì) reiškia „specialiai, būtent tam“ ir gali pakeisti vienas kitą: 特地赶来, 特意为你准备的. 偷偷 (tōutōu) reiškia „slapta, kad niekas nematytų“, dažnai su 地: 偷偷地吃了一块糖.",
+					"不禁 ir 赶忙 nusako praeities reakcijas ir dažniausiai eina antrajame sakinio dėmenyje, po priežasties (听到这个消息, 看到老师进来). 特地 ir 特意 reikia žmogaus, turinčio ketinimą.",
+					"Gretinamajame pavyzdyje vartojamas 忽然 „staiga“, nusakantis įvykį, už kurio nėra jokio ketinimo (天忽然下起了大雨); dangus nieko negali daryti 特地. Dažna klaida – vartoti 不禁 apgalvotam veiksmui: 他不禁买了一本书 yra klaidinga, nebent pirkti paskatino nenugalimas noras."
+				],
+				"examples": [
+					{
+						"id": "hsk6-manner-adverbs-1",
+						"text": "看着孩子的照片，她不禁笑了。",
+						"reading": "kàn zhe háizi de zhàopiàn, tā bùjīn xiào le.",
+						"translation": "Žiūrėdama į vaiko nuotrauką, ji nejučia nusišypsojo.",
+						"focus": "不禁",
+						"distractors": [
+							"不必",
+							"一向",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-manner-adverbs-2",
+						"text": "看到老师进来，学生们赶忙坐好。",
+						"reading": "kàndào lǎoshī jìnlái, xuéshengmen gǎnmáng zuòhǎo.",
+						"translation": "Pamatę įeinantį mokytoją, mokiniai paskubomis tvarkingai susėdo.",
+						"focus": "赶忙",
+						"distractors": [
+							"不禁",
+							"一向",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-manner-adverbs-3",
+						"text": "他特地赶来参加我的婚礼。",
+						"reading": "tā tèdì gǎnlái cānjiā wǒ de hūnlǐ.",
+						"translation": "Jis specialiai atvyko į mano vestuves.",
+						"focus": "特地",
+						"distractors": [
+							"不禁",
+							"异常",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-manner-adverbs-4",
+						"text": "这些菜是妈妈特意做的。",
+						"reading": "zhèxiē cài shì māma tèyì zuò de.",
+						"translation": "Šiuos patiekalus mama pagamino specialiai.",
+						"focus": "特意",
+						"distractors": [
+							"不禁",
+							"异常",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-manner-adverbs-5",
+						"text": "孩子偷偷地吃了一块糖。",
+						"reading": "háizi tōutōu de chī le yí kuài táng.",
+						"translation": "Vaikas slapta suvalgė saldainį.",
+						"focus": "偷偷",
+						"distractors": [
+							"不禁",
+							"一向",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-manner-adverbs-6",
+						"text": "天忽然下起了大雨。",
+						"reading": "tiān hūrán xià qǐ le dàyǔ.",
+						"translation": "Staiga pradėjo smarkiai lyti.",
+						"focus": "忽然",
+						"distractors": [
+							"特地",
+							"特意",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"不禁",
+					"赶忙",
+					"特地",
+					"特意",
+					"偷偷"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "否定副词 (未必)",
+			"lesson": {
+				"id": "hsk6-weibi",
+				"level": "hsk-6",
+				"title": "未必: nebūtinai",
+				"summary": "未必 reiškia „nebūtinai“; jis sušvelnina neigiamą vertinimą ir eina prieš veiksmažodį, būdvardį arba 是, 会 ir 能.",
+				"pattern": [
+					"A + 未必 + V / būdvardis",
+					"未必 + 是 / 会 / 能 + ..."
+				],
+				"body": [
+					"未必 (wèibì) reiškia „nebūtinai, vargu ar“: 贵的东西未必都好, 他说的话未必是真的. Tai spėjimas apie tikimybę, švelnesnis už tiesų 不, todėl juo dažnai mandagiai nesutinkama.",
+					"未必 eina prieš veiksmažodį ar būdvardį ir prieš modalinius veiksmažodžius: 未必会下雨, 未必能找到. Reikšme jis artimas 不一定.",
+					"Gretinamajame pavyzdyje vartojamas 不必 „nereikia, nebūtina“, kuris kalba apie būtinybę, o ne apie tikimybę: 你不必亲自去. 未必亲自去 būtų spėjimas, ką jūs darysite, o patarimui tai netinka. Dažna klaida – juos painioti, nes abu prasideda neiginiu; lietuviškai „nebūtinai“ ir „nebūtina“ taip pat panašūs. 不必 negali eiti prieš 会 ar 能, o 未必 patarimo nereiškia."
+				],
+				"examples": [
+					{
+						"id": "hsk6-weibi-1",
+						"text": "贵的东西未必都好。",
+						"reading": "guì de dōngxi wèibì dōu hǎo.",
+						"translation": "Brangūs daiktai nebūtinai visi geri.",
+						"focus": "未必",
+						"distractors": [
+							"未来",
+							"没",
+							"别"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-weibi-2",
+						"text": "他说的话未必是真的。",
+						"reading": "tā shuō de huà wèibì shì zhēn de.",
+						"translation": "Tai, ką jis sako, nebūtinai tiesa.",
+						"focus": "未必",
+						"distractors": [
+							"未来",
+							"别",
+							"没"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-weibi-3",
+						"text": "这个办法未必行得通。",
+						"reading": "zhège bànfǎ wèibì xíng de tōng.",
+						"translation": "Šis būdas nebūtinai pasiteisins.",
+						"focus": "未必",
+						"distractors": [
+							"未来",
+							"别",
+							"没有"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-weibi-4",
+						"text": "明天未必会下雨。",
+						"reading": "míngtiān wèibì huì xiàyǔ.",
+						"translation": "Rytoj nebūtinai lis.",
+						"focus": "未必",
+						"distractors": [
+							"不必",
+							"别",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-weibi-5",
+						"text": "你去了也未必能找到他。",
+						"reading": "nǐ qù le yě wèibì néng zhǎodào tā.",
+						"translation": "Net jei nueisi, nebūtinai jį rasi.",
+						"focus": "未必",
+						"distractors": [
+							"不必",
+							"别",
+							"未来"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-weibi-6",
+						"text": "这点小事，你不必亲自去。",
+						"reading": "zhè diǎn xiǎoshì, nǐ búbì qīnzì qù.",
+						"translation": "Dėl tokio menkniekio tau nereikia eiti pačiam.",
+						"focus": "不必",
+						"distractors": [
+							"未免",
+							"未来",
+							"了"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"未必"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "语气副词 (恰好, 倒是, 干脆, 明明, 总算)",
+			"lesson": {
+				"id": "hsk6-modal-adverbs",
+				"level": "hsk-6",
+				"title": "Modaliniai prieveiksmiai 恰好, 倒是, 干脆, 明明, 总算: kaip tik, šiaip jau, verčiau, juk aišku, pagaliau",
+				"summary": "恰好 reiškia „kaip tik laiku“, 倒是 rodo nuolaidą ar priešpriešą, 干脆 – „verčiau imti ir“, 明明 – „akivaizdžiai“, o 总算 – „pagaliau, šiaip ne taip“.",
+				"pattern": [
+					"恰好 / 总算 + V",
+					"A + 倒是 + būdvardis, 就是 / 可是 B",
+					"明明 + V, 却 / 可 ...; 干脆 + V"
+				],
+				"body": [
+					"恰好 (qiàhǎo) reiškia „kaip tik, laimingo atsitiktinumo dėka“; jis eina prieš veiksmažodį arba po 得: 恰好碰到他, 你来得恰好. 总算 (zǒngsuàn) reiškia „pagaliau“ – po ilgo laukimo ar vargo: 他总算来了. 干脆 (gāncuì) reiškia „verčiau imti ir, trumpai tariant“; dažnai juo siūlomas greitas sprendimas: 干脆别去了.",
+					"明明 (míngmíng) reiškia „akivaizdžiai, juk aišku“, po jo eina tam prieštaraujantis dėmuo: 他明明知道, 却说不知道. 倒是 (dàoshì) prieš „bet“ pripažįsta vieną gerą dalyką (样子倒是不错, 就是太贵了) arba sako, kad lengviau pasakyti negu padaryti (你说得倒是容易).",
+					"Gretinamajame pavyzdyje vartojamas 果然 „kaip ir tikėtasi“ (他果然很喜欢). 果然 patvirtina spėjimą; 恰好 kalba apie laiko sutapimą, o 总算 – apie palengvėjimą sulaukus. Dažna klaida – vartoti 明明 be priešpriešos: vien 他明明知道 skamba nebaigtai."
+				],
+				"examples": [
+					{
+						"id": "hsk6-modal-adverbs-1",
+						"text": "你来得恰好，我正要找你。",
+						"reading": "nǐ lái de qiàhǎo, wǒ zhèng yào zhǎo nǐ.",
+						"translation": "Atėjai kaip tik laiku, aš kaip tik ruošiausi tavęs ieškoti.",
+						"focus": "恰好",
+						"distractors": [
+							"干脆",
+							"明明",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-modal-adverbs-2",
+						"text": "他明明知道，却说不知道。",
+						"reading": "tā míngmíng zhīdào, què shuō bù zhīdào.",
+						"translation": "Jis akivaizdžiai žino, bet sako nežinąs.",
+						"focus": "明明",
+						"distractors": [
+							"干脆",
+							"一同",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-modal-adverbs-3",
+						"text": "等了三个小时，他总算来了。",
+						"reading": "děng le sān ge xiǎoshí, tā zǒngsuàn lái le.",
+						"translation": "Po trijų valandų laukimo jis pagaliau atėjo.",
+						"focus": "总算",
+						"distractors": [
+							"明明",
+							"一向",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-modal-adverbs-4",
+						"text": "这么麻烦，干脆别去了。",
+						"reading": "zhème máfan, gāncuì bié qù le.",
+						"translation": "Tiek vargo, verčiau imkime ir neikime.",
+						"focus": "干脆",
+						"distractors": [
+							"明明",
+							"恰好",
+							"总算"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-modal-adverbs-5",
+						"text": "这件衣服样子倒是不错，就是太贵了。",
+						"reading": "zhè jiàn yīfu yàngzi dàoshì búcuò, jiùshì tài guì le.",
+						"translation": "Šio drabužio fasonas šiaip jau neblogas, tik per brangus.",
+						"focus": "倒是",
+						"distractors": [
+							"干脆",
+							"恰好",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-modal-adverbs-6",
+						"text": "你说得倒是容易，你来试试！",
+						"reading": "nǐ shuō de dàoshì róngyì, nǐ lái shìshi!",
+						"translation": "Tau tai lengva kalbėti, pats pabandyk!",
+						"focus": "倒是",
+						"distractors": [
+							"干脆",
+							"明明",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-modal-adverbs-7",
+						"text": "我猜他会喜欢这个礼物，他果然很喜欢。",
+						"reading": "wǒ cāi tā huì xǐhuan zhège lǐwù, tā guǒrán hěn xǐhuan.",
+						"translation": "Spėjau, kad jam ši dovana patiks, ir ji jam iš tiesų labai patiko.",
+						"focus": "果然",
+						"distractors": [
+							"干脆",
+							"一同",
+							"把"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"恰好",
+					"倒是",
+					"干脆",
+					"明明",
+					"总算"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "介词: 时间、处所 (于)",
+			"lesson": {
+				"id": "hsk6-yu",
+				"level": "hsk-6",
+				"title": "于: oficialus laiko ir vietos prielinksnis",
+				"summary": "于 yra oficialus laiko ir vietos prielinksnis; jis eina po tokių veiksmažodžių kaip 生, 位, 建 ir 毕业 arba prieš laiko žodį.",
+				"pattern": [
+					"V (生 / 位 / 建 / 毕业) + 于 + laikas / vieta",
+					"(将) 于 + laikas + V"
+				],
+				"body": [
+					"于 (yú) yra rašomosios, oficialiosios kalbos 在 atitikmuo laikui ir vietai nurodyti. Jis dažnai susilieja su priekyje einančiu vienskiemeniu veiksmažodžiu: 生于上海 (gimęs Šanchajuje), 位于市中心 (esantis miesto centre), 建于上个世纪 (pastatytas praėjusiame amžiuje), 毕业于北京大学 (baigęs Pekino universitetą). Skelbimuose jis gali įvesti ir laiką prieš veiksmažodį: 会议将于明天上午九点开始. Lietuviškai čia dažnai pakanka vien linksnio galūnės, todėl prielinksnį lengva praleisti.",
+					"Junginys trumpas ir nekintamas: veiksmažodis, 于 ir laikas ar vieta, o 了 tarp jų neįterpiama.",
+					"Gretinamajame pavyzdyje vartojamas 从 „iš“, žymintis pradžios tašką (我是从北京来的). Su atvykimą reiškiančiu veiksmažodžiu 于 nereiškia „iš“: 于北京来 yra klaidinga. Dažna klaida – vartoti 于 kasdienėje kalboje, pavyzdžiui, 我于家吃饭; pokalbyje sakykite 我在家吃饭."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yu-1",
+						"text": "我爷爷生于一个小山村。",
+						"reading": "wǒ yéye shēng yú yí ge xiǎo shāncūn.",
+						"translation": "Mano senelis gimė mažame kalnų kaimelyje.",
+						"focus": "于",
+						"distractors": [
+							"从",
+							"对",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yu-2",
+						"text": "这家公司位于市中心。",
+						"reading": "zhè jiā gōngsī wèiyú shì zhōngxīn.",
+						"translation": "Ši įmonė įsikūrusi miesto centre.",
+						"focus": "于",
+						"distractors": [
+							"从",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yu-3",
+						"text": "会议将于明天上午九点开始。",
+						"reading": "huìyì jiāng yú míngtiān shàngwǔ jiǔ diǎn kāishǐ.",
+						"translation": "Susirinkimas prasidės rytoj devintą valandą ryto.",
+						"focus": "于",
+						"distractors": [
+							"对",
+							"把",
+							"给"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yu-4",
+						"text": "这座桥建于上个世纪。",
+						"reading": "zhè zuò qiáo jiàn yú shàng ge shìjì.",
+						"translation": "Šis tiltas pastatytas praėjusiame amžiuje.",
+						"focus": "于",
+						"distractors": [
+							"从",
+							"对",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yu-5",
+						"text": "他毕业于北京大学。",
+						"reading": "tā bìyè yú Běijīng Dàxué.",
+						"translation": "Jis yra baigęs Pekino universitetą.",
+						"focus": "于",
+						"distractors": [
+							"从",
+							"对",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yu-6",
+						"text": "我是从北京来的。",
+						"reading": "wǒ shì cóng Běijīng lái de.",
+						"translation": "Aš atvykau iš Pekino.",
+						"focus": "从",
+						"distractors": [
+							"于",
+							"对",
+							"把"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"于"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "介词: 引出对象 (至于)",
+			"lesson": {
+				"id": "hsk6-zhiyu",
+				"level": "hsk-6",
+				"title": "至于: o dėl..., pereinant prie naujos temos",
+				"summary": "至于 dėmens pradžioje įveda naują, susijusią temą ir reiškia „o dėl, kas dėl“.",
+				"pattern": [
+					"A ..., 至于 B, ..."
+				],
+				"body": [
+					"至于 (zhìyú) pradeda dėmenį ir nukreipia kalbą į antrą temą, susijusią su pirmąja: 我先去报名, 至于住哪儿, 以后再说. Tema po 至于 gali būti daiktavardinė (至于第二个, 至于小王) arba klausiamoji (至于住哪儿, 至于钱多钱少). Paprastai pirmoji tema jau būna aptarta, todėl 至于 retai pradeda pokalbį.",
+					"Veiksmažodinis junginys 不至于 reiškia „iki to neprieis, ne tiek jau“, pavyzdžiui, 他不至于不来吧. Tai tie patys rašmenys, pavartoti kitaip.",
+					"Gretinamajame pavyzdyje vartojamas 关于 „apie“, sudarantis junginį prieš daiktavardį (一个关于环境保护的会). 关于 pasako, apie ką kas nors yra; 至于 keičia temą tarp dėmenų, todėl 一个至于环境保护的会 yra klaidinga. Dažna klaida – painioti 至于 su panašiai atrodančiais 由于 (dėl, kadangi) arba 终于 (pagaliau)."
+				],
+				"examples": [
+					{
+						"id": "hsk6-zhiyu-1",
+						"text": "我先去报名，至于住哪儿，以后再说。",
+						"reading": "wǒ xiān qù bàomíng, zhìyú zhù nǎr, yǐhòu zài shuō.",
+						"translation": "Pirmiausia užsiregistruosiu, o dėl to, kur gyvensiu, – pažiūrėsim vėliau.",
+						"focus": "至于",
+						"distractors": [
+							"终于",
+							"由于",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-zhiyu-2",
+						"text": "第一个问题我同意，至于第二个，我还要想想。",
+						"reading": "dì-yī ge wèntí wǒ tóngyì, zhìyú dì-èr ge, wǒ hái yào xiǎngxiang.",
+						"translation": "Dėl pirmojo klausimo sutinku, o dėl antrojo man dar reikia pagalvoti.",
+						"focus": "至于",
+						"distractors": [
+							"终于",
+							"以便",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-zhiyu-3",
+						"text": "他只关心工作，至于钱多钱少，他不在乎。",
+						"reading": "tā zhǐ guānxīn gōngzuò, zhìyú qián duō qián shǎo, tā bú zàihu.",
+						"translation": "Jam rūpi tik darbas, o kas dėl pinigų, daug jų ar mažai, jam nesvarbu.",
+						"focus": "至于",
+						"distractors": [
+							"由于",
+							"终于",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-zhiyu-4",
+						"text": "大家都同意了，至于小王，我明天再问他。",
+						"reading": "dàjiā dōu tóngyì le, zhìyú Xiǎo Wáng, wǒ míngtiān zài wèn tā.",
+						"translation": "Visi jau sutiko, o dėl Siao Vango – jo paklausiu rytoj.",
+						"focus": "至于",
+						"distractors": [
+							"由于",
+							"终于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-zhiyu-5",
+						"text": "我们开了一个关于环境保护的会。",
+						"reading": "wǒmen kāi le yí ge guānyú huánjìng bǎohù de huì.",
+						"translation": "Surengėme susirinkimą apie aplinkos apsaugą.",
+						"focus": "关于",
+						"distractors": [
+							"至于",
+							"由于",
+							"终于"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"至于"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "介词: 原因 (因)",
+			"lesson": {
+				"id": "hsk6-yin",
+				"level": "hsk-6",
+				"title": "因: oficialus „dėl“ ir 因……而",
+				"summary": "因 yra oficialus vienskiemenis prielinksnis „dėl“; jis eina prieš priežastį, o po jos eina veiksmažodis, kartais su 而.",
+				"pattern": [
+					"A + 因 + priežastis + V",
+					"A + 因 + B + 而 + V / būdvardis"
+				],
+				"body": [
+					"因 (yīn) yra rašomosios kalbos glausta 因为 forma, vartojama kaip prielinksnis: 比赛因下雨推迟了, 他因病没来上班. Priežastis po 因 dažnai trumpa – daiktavardis arba veiksmažodinis junginys, o visas sakinys turi vieną veiksnį. Oficialiuose tekstuose 因 jungiamas su 而: 我们都因你而骄傲 (mes visi tavimi didžiuojamės).",
+					"Įprasti pastovūs junginiai yra 因病 (dėl ligos), 因故 (dėl tam tikros priežasties), 因事 (dėl reikalų). Šnekamojoje kalboje vien 因 nepradeda viso dėmens su savo veiksniu; ten vartojamas 因为.",
+					"Gretinamajame pavyzdyje vartojamas 因此 „todėl“, kuris eina pasekmės dėmens pradžioje (他身体不好，因此很少出门). 因 eina prieš priežastį, 因此 – prieš pasekmę. Dažna klaida – viename trumpame dėmenyje jungti 因 su 所以, pvz., 他因病所以没来."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yin-1",
+						"text": "比赛因下雨推迟了。",
+						"reading": "bǐsài yīn xiàyǔ tuīchí le.",
+						"translation": "Varžybos dėl lietaus atidėtos.",
+						"focus": "因",
+						"distractors": [
+							"所以",
+							"因此",
+							"于"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yin-2",
+						"text": "他因病没来上班。",
+						"reading": "tā yīn bìng méi lái shàngbān.",
+						"translation": "Dėl ligos jis neatėjo į darbą.",
+						"focus": "因",
+						"distractors": [
+							"所以",
+							"把",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yin-3",
+						"text": "这家商店因经营不善关门了。",
+						"reading": "zhè jiā shāngdiàn yīn jīngyíng búshàn guānmén le.",
+						"translation": "Ši parduotuvė užsidarė dėl prasto valdymo.",
+						"focus": "因",
+						"distractors": [
+							"所以",
+							"把",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yin-4",
+						"text": "我们都因你而骄傲。",
+						"reading": "wǒmen dōu yīn nǐ ér jiāo'ào.",
+						"translation": "Mes visi tavimi didžiuojamės. (tu esi mūsų pasididžiavimo priežastis)",
+						"focus": "因",
+						"distractors": [
+							"对",
+							"所以",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yin-5",
+						"text": "小王因工作努力被评为优秀员工。",
+						"reading": "Xiǎo Wáng yīn gōngzuò nǔlì bèi píngwéi yōuxiù yuángōng.",
+						"translation": "Siao Vangas už stropų darbą buvo pripažintas puikiu darbuotoju.",
+						"focus": "因",
+						"distractors": [
+							"所以",
+							"把",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yin-6",
+						"text": "他身体不好，因此很少出门。",
+						"reading": "tā shēntǐ bù hǎo, yīncǐ hěn shǎo chū mén.",
+						"translation": "Jo sveikata prasta, todėl jis retai išeina iš namų.",
+						"focus": "因此",
+						"distractors": [
+							"因",
+							"为了",
+							"把"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"因"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "介词: 排除 (除)",
+			"lesson": {
+				"id": "hsk6-chu",
+				"level": "hsk-6",
+				"title": "除……外: oficialus „išskyrus, be“",
+				"summary": "除 yra oficialus atskyrimo prielinksnis; su 外 arba 以外 jis reiškia „išskyrus“ (su 都) arba „be, neskaitant“ (su 还 arba 也).",
+				"pattern": [
+					"除 + N / V + (以) 外, 都 ...",
+					"除 + N / V + (以) 外, 还 / 也 ...",
+					"除此之外"
+				],
+				"body": [
+					"除 (chú) yra oficiali trumpoji 除了 forma. Paprastai junginio gale jį papildo 外 arba 以外: 除他以外, 除星期一外. Kai toliau sakinyje yra 都 arba neiginys, jis atskiria: 除他以外, 大家都到了 (visi, išskyrus jį). Su 还 arba 也 jis prideda: 除卖书外, 还卖咖啡 (be knygų, dar ir kava). Lietuvių prielinksnis „be“ taip pat gali reikšti ir viena, ir kita, o kiniškai reikšmę parodo 都 arba 还.",
+					"Pastovus junginys 除此之外 reiškia „be to“ ir pradeda dėmenį. 除 oficialesnis už 除了, o šnekamojoje kalboje 除 be 外 ar 以外 retas.",
+					"Gretinamajame pavyzdyje vartojamas 除非 „nebent, tik jei“ (除非你去，我才去). 除 išskiria ką nors iš grupės, 除非 nustato sąlygą. Dažna klaida – praleisti 都 arba 还: 除他以外大家到了 skamba nebaigtai."
+				],
+				"examples": [
+					{
+						"id": "hsk6-chu-1",
+						"text": "除他以外，大家都到了。",
+						"reading": "chú tā yǐwài, dàjiā dōu dào le.",
+						"translation": "Visi atvyko, išskyrus jį.",
+						"focus": "除",
+						"distractors": [
+							"除非",
+							"对",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-chu-2",
+						"text": "除星期一外，每天都有航班。",
+						"reading": "chú xīngqīyī wài, měi tiān dōu yǒu hángbān.",
+						"translation": "Skrydžiai vyksta kasdien, išskyrus pirmadienį.",
+						"focus": "除",
+						"distractors": [
+							"除非",
+							"从",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chu-3",
+						"text": "这家店除卖书外，还卖咖啡。",
+						"reading": "zhè jiā diàn chú mài shū wài, hái mài kāfēi.",
+						"translation": "Ši parduotuvė, be knygų, dar parduoda ir kavą.",
+						"focus": "除",
+						"distractors": [
+							"除非",
+							"把",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-chu-4",
+						"text": "除此之外，还有一个问题。",
+						"reading": "chú cǐ zhī wài, hái yǒu yí ge wèntí.",
+						"translation": "Be to, yra dar viena problema.",
+						"focus": "除",
+						"distractors": [
+							"除非",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chu-5",
+						"text": "除小李外，没有人会说日语。",
+						"reading": "chú Xiǎo Lǐ wài, méiyǒu rén huì shuō Rìyǔ.",
+						"translation": "Išskyrus Siao Li, niekas nemoka japoniškai.",
+						"focus": "除",
+						"distractors": [
+							"除非",
+							"把",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chu-6",
+						"text": "除非你去，我才去。",
+						"reading": "chúfēi nǐ qù, wǒ cái qù.",
+						"translation": "Eisiu tik tuo atveju, jei eisi tu.",
+						"focus": "除非",
+						"distractors": [
+							"除",
+							"因",
+							"把"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"除"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "连词 (不料)",
+			"lesson": {
+				"id": "hsk6-buliao",
+				"level": "hsk-6",
+				"title": "不料: netikėtai, savo nuostabai",
+				"summary": "不料 pradeda antrąjį dėmenį ir sako, kad įvyko ne tai, ko kalbėtojas tikėjosi.",
+				"pattern": [
+					"A (本想 / 以为 ...), 不料 B"
+				],
+				"body": [
+					"不料 (búliào) reiškia „netikėtai, kas galėjo pamanyti“. Jis pradeda antrąjį dėmenį po pirmojo, kuriame pasakytas planas ar lūkestis, dažnai su 本想, 本来, 以为 arba 刚: 我本想早点回家, 不料路上堵车了. Antrojo dėmens veiksnys eina po 不料: 不料他笑了.",
+					"Netikėtumas dažnai, bet ne visada nemalonus. 不料 būdingas rašomajai kalbai ir pasakojimui; šnekamojoje kalboje įprastas 没想到.",
+					"Gretinamajame pavyzdyje vartojamas 却 „o, tačiau“ – prieveiksmis, einantis po veiksnio (他却不高兴). 不料 eina savo dėmens pradžioje, todėl 他不料不高兴 yra klaidinga. Dažna klaida – vartoti 不料 pirmajame dėmenyje arba tada, kai prieš tai nepasakytas joks lūkestis."
+				],
+				"examples": [
+					{
+						"id": "hsk6-buliao-1",
+						"text": "我本想早点回家，不料路上堵车了。",
+						"reading": "wǒ běn xiǎng zǎo diǎn huí jiā, búliào lù shang dǔchē le.",
+						"translation": "Norėjau anksčiau grįžti namo, bet netikėtai patekau į spūstį.",
+						"focus": "不料",
+						"distractors": [
+							"不禁",
+							"不必",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-buliao-2",
+						"text": "他以为考试很容易，不料一道题也不会做。",
+						"reading": "tā yǐwéi kǎoshì hěn róngyì, búliào yí dào tí yě bú huì zuò.",
+						"translation": "Jis manė, kad egzaminas bus lengvas, bet savo nuostabai neišsprendė nė vienos užduoties.",
+						"focus": "不料",
+						"distractors": [
+							"不禁",
+							"不必",
+							"于"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-buliao-3",
+						"text": "我们刚出门，不料下起了大雨。",
+						"reading": "wǒmen gāng chū mén, búliào xià qǐ le dàyǔ.",
+						"translation": "Vos išėjome iš namų, kai netikėtai prapliupo lyti.",
+						"focus": "不料",
+						"distractors": [
+							"不禁",
+							"不必",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-buliao-4",
+						"text": "本来以为他会生气，不料他笑了。",
+						"reading": "běnlái yǐwéi tā huì shēngqì, búliào tā xiào le.",
+						"translation": "Maniau, kad jis supyks, o jis netikėtai nusijuokė.",
+						"focus": "不料",
+						"distractors": [
+							"不禁",
+							"不必",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-buliao-5",
+						"text": "我好心提醒他，他却不高兴。",
+						"reading": "wǒ hǎoxīn tíxǐng tā, tā què bù gāoxìng.",
+						"translation": "Geranoriškai jam priminiau, o jis tuo buvo nepatenkintas.",
+						"focus": "却",
+						"distractors": [
+							"不料",
+							"所以",
+							"把"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"不料"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "结构助词 (所)",
+			"lesson": {
+				"id": "hsk6-suo",
+				"level": "hsk-6",
+				"title": "所: 所 + V prieš daiktavardį ir neveikiamoji konstrukcija 为……所",
+				"summary": "所 yra oficiali dalelytė, dedama prieš veiksmažodį pažymėti tam, kas daroma ar žinoma, pvz., 我所知道的, ir rašomosios kalbos neveikiamojoje konstrukcijoje 为 A 所 V.",
+				"pattern": [
+					"A + 所 + V + 的 (+ N)",
+					"B + 为 + A + 所 + V"
+				],
+				"body": [
+					"所 (suǒ) įterpiama tarp veiksnio ir tranzityvinio veiksmažodžio junginyje su 的 ir rodo į dalyką, į kurį nukreiptas veiksmas: 我所知道的情况 (padėtis, kiek ją žinau), 大家所说的 (tai, ką visi sako), 我们所做的一切 (viskas, ką darome). Sakinys taisyklingas ir be 所, bet su 所 jis oficialesnis ir aiškesnis.",
+					"Rašomojoje kalboje 为 + veikėjas + 所 + veiksmažodis sudaro neveikiamąją konstrukciją: 他的意见为大家所接受 (jo nuomonei visi pritarė), 她为这首歌所感动. Veiksmažodis čia paprastai dviskiemenis ir be 了.",
+					"Gretinamajame pavyzdyje vartojamas 被 – įprastas neveikiamosios konstrukcijos žymiklis (那封信被风吹走了). 被 gali eiti su 了 ir vartojamas savarankiškai; neveikiamojoje konstrukcijoje 所 vienos neužtenka, reikia 为 (knyginėje kalboje pasitaiko ir 被). Dažna klaida – dėti 所 prieš būdvardį ar intranzityvinį veiksmažodį: 我所高兴的 yra klaidinga."
+				],
+				"examples": [
+					{
+						"id": "hsk6-suo-1",
+						"text": "这就是我所知道的情况。",
+						"reading": "zhè jiù shì wǒ suǒ zhīdào de qíngkuàng.",
+						"translation": "Tokia yra padėtis, kiek aš ją žinau.",
+						"focus": "所",
+						"distractors": [
+							"被",
+							"地",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-suo-2",
+						"text": "大家所说的都是真话。",
+						"reading": "dàjiā suǒ shuō de dōu shì zhēnhuà.",
+						"translation": "Viskas, ką visi sako, yra tiesa.",
+						"focus": "所",
+						"distractors": [
+							"被",
+							"得",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-suo-3",
+						"text": "他的意见为大家所接受。",
+						"reading": "tā de yìjiàn wéi dàjiā suǒ jiēshòu.",
+						"translation": "Jo nuomonė buvo visų priimta.",
+						"focus": "所",
+						"distractors": [
+							"被",
+							"把",
+							"地"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-suo-4",
+						"text": "我们所做的一切都是为了孩子。",
+						"reading": "wǒmen suǒ zuò de yíqiè dōu shì wèile háizi.",
+						"translation": "Viskas, ką darome, yra dėl vaikų.",
+						"focus": "所",
+						"distractors": [
+							"被",
+							"得",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-suo-5",
+						"text": "她深深地为这首歌所感动。",
+						"reading": "tā shēnshēn de wéi zhè shǒu gē suǒ gǎndòng.",
+						"translation": "Ji buvo giliai sujaudinta šios dainos.",
+						"focus": "所",
+						"distractors": [
+							"被",
+							"把",
+							"得"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-suo-6",
+						"text": "那封信被风吹走了。",
+						"reading": "nà fēng xìn bèi fēng chuīzǒu le.",
+						"translation": "Tą laišką nupūtė vėjas.",
+						"focus": "被",
+						"distractors": [
+							"所",
+							"把",
+							"地"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"所"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "语气助词 (啦, 嘛)",
+			"lesson": {
+				"id": "hsk6-la-ma",
+				"level": "hsk-6",
+				"title": "Modalinės dalelytės 啦 ir 嘛: gyvas 了 ir „juk“ arba įkalbinėjantis 嘛",
+				"summary": "啦 yra gyvas 了 ir 啊 samplaikos variantas sakinio gale; 嘛 rodo, kad kas nors savaime aišku, arba sušvelnina prašymą.",
+				"pattern": [
+					"... 了 + 啊 → 啦",
+					"... (priežastis) + 嘛",
+					"V + 嘛 (prašymas)"
+				],
+				"body": [
+					"啦 (la) yra į vieną skiemenį suliejamos 了 ir 啊. Ji žymi pasikeitimą ar pabaigą su džiugesiu ar šiluma: 你回来啦, 我们终于到家啦. Vartokite ją ten, kur sakinio gale tiktų 了.",
+					"嘛 (ma) atlieka du vaidmenis. Po priežasties ji sako, kad tai savaime aišku ir su tuo reikėtų sutikti, panašiai kaip lietuvių „juk“: 他还是个孩子嘛, 别生他的气. Po prašymo ji įkalbinėja ar spaudžia, panašiai kaip „na“ ar „gi“: 有话就说嘛, 你就帮帮我嘛. Klausiamoji dalelytė ji niekada nebūna.",
+					"Gretinamajame pavyzdyje vartojama 吗, kuri teiginį paverčia klausimu, į kurį atsakoma „taip“ arba „ne“ (你周末有空吗？). 嘛 skamba taip pat, bet nieko neklausia, todėl 你周末有空嘛？ kaip klausimas yra klaida. Dažna klaida – klausimuose vietoj 吗 rašyti 嘛 arba vartoti 啦 ten, kur 了 netiktų."
+				],
+				"examples": [
+					{
+						"id": "hsk6-la-ma-1",
+						"text": "你回来啦！",
+						"reading": "nǐ huílái la!",
+						"translation": "O, tu jau grįžai!",
+						"focus": "啦",
+						"distractors": [
+							"呢",
+							"着",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-la-ma-2",
+						"text": "我们终于到家啦！",
+						"reading": "wǒmen zhōngyú dào jiā la!",
+						"translation": "Pagaliau mes namie!",
+						"focus": "啦",
+						"distractors": [
+							"呢",
+							"着",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-la-ma-3",
+						"text": "他还是个孩子嘛，别生他的气。",
+						"reading": "tā hái shì ge háizi ma, bié shēng tā de qì.",
+						"translation": "Jis juk dar vaikas, nepyk ant jo.",
+						"focus": "嘛",
+						"distractors": [
+							"着",
+							"所",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-la-ma-4",
+						"text": "有话就说嘛，别不好意思。",
+						"reading": "yǒu huà jiù shuō ma, bié bù hǎoyìsi.",
+						"translation": "Jei turi ką pasakyti, tai ir sakyk, nesivaržyk.",
+						"focus": "嘛",
+						"distractors": [
+							"吗",
+							"着",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-la-ma-5",
+						"text": "你就帮帮我嘛！",
+						"reading": "nǐ jiù bāngbang wǒ ma!",
+						"translation": "Na, padėk gi man!",
+						"focus": "嘛",
+						"distractors": [
+							"吗",
+							"过",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-la-ma-6",
+						"text": "你周末有空吗？",
+						"reading": "nǐ zhōumò yǒu kòng ma?",
+						"translation": "Ar savaitgalį turi laiko?",
+						"focus": "吗",
+						"distractors": [
+							"嘛",
+							"过",
+							"所"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"啦",
+					"嘛"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "其他助词 (也好)",
+			"lesson": {
+				"id": "hsk6-yehao",
+				"level": "hsk-6",
+				"title": "也好: tai ir gerai, ir A也好，B也好 „ar A, ar B“",
+				"summary": "也好 po dėmens reiškia „tai ir gerai, gal ir į gera“; pakartotas po dviejų dalykų, A也好, B也好, reiškia „ar A, ar B“, o toliau eina 都.",
+				"pattern": [
+					"dėmuo + 也好",
+					"A 也好, B 也好 (也罢), 都 ..."
+				],
+				"body": [
+					"Po dėmens 也好 (yě hǎo) rodo, kad su padėtimi susitaikoma, nes ji ne tokia jau bloga: 下雨了，在家休息休息也好 (lyja, tad pailsėti namie visai neblogai). Dažnai prieš tai minimas ne itin malonus įvykis ir ieškoma jo gerosios pusės.",
+					"Pakartotas po dviejų dalykų, 也好 išvardija atvejus, o kitas dėmuo, paprastai su 都, sako, kad rezultatas visais atvejais toks pat: 你去也好，不去也好，都告诉我一声. Antrasis gali būti 也罢: 大人也好，孩子也罢.",
+					"Gretinamajame pavyzdyje vartojamas paprastas prieveiksmis 也 „irgi, taip pat“ (我妹妹也是老师), einantis prieš veiksmažodį. 也好 eina po žodžio ar dėmens ir jį užbaigia. Dažna klaida – po poros praleisti 都, pvz., 春天也好，秋天也好，这里很美, – tai skamba nebaigtai."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yehao-1",
+						"text": "下雨了，在家休息休息也好。",
+						"reading": "xiàyǔ le, zài jiā xiūxi xiūxi yě hǎo.",
+						"translation": "Lyja, tad pailsėti namie visai neblogai.",
+						"focus": "也好",
+						"distractors": [
+							"也是",
+							"着",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yehao-2",
+						"text": "让他吃点苦也好，下次就记住了。",
+						"reading": "ràng tā chī diǎn kǔ yě hǎo, xià cì jiù jìzhù le.",
+						"translation": "Tegul truputį pavargsta, tai jam tik į gera – kitą kartą prisimins.",
+						"focus": "也好",
+						"distractors": [
+							"也是",
+							"过",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yehao-3",
+						"text": "大人也好，孩子也罢，都喜欢这部电影。",
+						"reading": "dàrén yě hǎo, háizi yě bà, dōu xǐhuan zhè bù diànyǐng.",
+						"translation": "Ir suaugusiesiems, ir vaikams – visiems patinka šis filmas.",
+						"focus": "也好",
+						"distractors": [
+							"也是",
+							"着",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yehao-4",
+						"text": "你去也好，不去也好，都告诉我一声。",
+						"reading": "nǐ qù yě hǎo, bú qù yě hǎo, dōu gàosu wǒ yì shēng.",
+						"translation": "Ar eisi, ar neisi, vis tiek man pranešk.",
+						"focus": "都",
+						"distractors": [
+							"才",
+							"却",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yehao-5",
+						"text": "春天也好，秋天也好，这里都很美。",
+						"reading": "chūntiān yě hǎo, qiūtiān yě hǎo, zhèli dōu hěn měi.",
+						"translation": "Ar pavasaris, ar ruduo, čia visada labai gražu.",
+						"focus": "都",
+						"distractors": [
+							"才",
+							"却",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yehao-6",
+						"text": "我妹妹也是老师。",
+						"reading": "wǒ mèimei yě shì lǎoshī.",
+						"translation": "Mano jaunesnioji sesuo irgi mokytoja.",
+						"focus": "也",
+						"distractors": [
+							"也好",
+							"所",
+							"着"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"也好"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "四字格 (A这A那, 左A右B)",
+			"lesson": {
+				"id": "hsk6-four-char-zhe-na-zuo-you",
+				"level": "hsk-6",
+				"title": "Keturių rašmenų modeliai A这A那 ir 左A右B: tą ir aną, vėl ir vėl",
+				"summary": "A这A那 reiškia daryti A su įvairiausiais dalykais, o 左A右B – kartoti tą patį veiksmą vėl ir vėl, iš visų pusių.",
+				"pattern": [
+					"V + 这 + V + 那",
+					"左 + V1 + 右 + V2 (V1, V2 vienodi ar panašūs)"
+				],
+				"body": [
+					"Modelyje A这A那 tas pats veiksmažodis kartojamas su 这 ir paskui su 那: 买这买那 (pirkti tą ir aną), 怕这怕那 (visko bijoti), 问这问那 (klausinėti visko). Dažnai jaučiamas nekantrumas. 这 visada eina pirma.",
+					"Modelyje 左A右B abu veiksmažodžiai vienodi arba artimos reikšmės; jis sako, kad veiksmas kartotas daug kartų, dažnai be rezultato: 左想右想 (galvoti ir šiaip, ir taip), 左看右看, 左挑右选. 左 visada eina pirma. Pažodžiui tai „kairė“ ir „dešinė“.",
+					"Gretinamajame pavyzdyje 左右 eina po skaičiaus ir reiškia „maždaug“ (三十岁左右). Tas 左右 yra vienas apytikslį kiekį žymintis žodis, o ne modelis su veiksmažodžiu. Dažna klaida – sukeisti tvarką: 买那买这 ir 右看左看 yra klaidingi."
+				],
+				"examples": [
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-1",
+						"text": "她一进商场就买这买那。",
+						"reading": "tā yí jìn shāngchǎng jiù mǎi zhè mǎi nà.",
+						"translation": "Vos įėjusi į prekybos centrą, ji ima pirkti tai šį, tai tą.",
+						"focus": "那",
+						"distractors": [
+							"哪",
+							"些",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-2",
+						"text": "他做事总是怕这怕那。",
+						"reading": "tā zuò shì zǒngshì pà zhè pà nà.",
+						"translation": "Kad ir ką darytų, jis vis bijo tai šio, tai to.",
+						"focus": "这",
+						"distractors": [
+							"那",
+							"哪",
+							"些"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-3",
+						"text": "别问这问那了，快去做饭吧！",
+						"reading": "bié wèn zhè wèn nà le, kuài qù zuò fàn ba!",
+						"translation": "Neklausinėk tai šio, tai to, greičiau eik gaminti valgyti!",
+						"focus": "那",
+						"distractors": [
+							"这",
+							"哪",
+							"个"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-4",
+						"text": "我左想右想，还是不明白。",
+						"reading": "wǒ zuǒ xiǎng yòu xiǎng, háishi bù míngbai.",
+						"translation": "Galvojau ir šiaip, ir taip, bet vis tiek nesuprantu.",
+						"focus": "右",
+						"distractors": [
+							"左",
+							"上",
+							"前"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-5",
+						"text": "他左看右看，也没找到钥匙。",
+						"reading": "tā zuǒ kàn yòu kàn, yě méi zhǎodào yàoshi.",
+						"translation": "Jis dairėsi ir šen, ir ten, bet raktų nerado.",
+						"focus": "左",
+						"distractors": [
+							"右",
+							"下",
+							"后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-6",
+						"text": "她左挑右选，最后买了一件红的。",
+						"reading": "tā zuǒ tiāo yòu xuǎn, zuìhòu mǎi le yí jiàn hóng de.",
+						"translation": "Ji ilgai rinkosi ir galiausiai nusipirko raudoną.",
+						"focus": "右",
+						"distractors": [
+							"左",
+							"前",
+							"下"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-four-char-zhe-na-zuo-you-7",
+						"text": "他看上去三十岁左右。",
+						"reading": "tā kàn shàngqu sānshí suì zuǒyòu.",
+						"translation": "Jis atrodo maždaug trisdešimties.",
+						"focus": "左右",
+						"distractors": [
+							"左边",
+							"这那",
+							"所"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "固定短语 (好(不)容易, 那倒(也)是, 算了, 得了)",
+			"lesson": {
+				"id": "hsk6-fixed-phrases",
+				"level": "hsk-6",
+				"title": "Pastovūs posakiai 好(不)容易, 那倒(也)是, 算了 ir 得了",
+				"summary": "好容易 ir 好不容易 abu reiškia „vargais negalais“; 那倒(也)是 pripažįsta pašnekovo tiesą; 算了 reiškia „tiek to“; 得了 – „gana jau“.",
+				"pattern": [
+					"好 (不) 容易 + 才 + V",
+					"那倒 (也) 是, ...",
+					"算了 / 得了, ..."
+				],
+				"body": [
+					"好容易 ir 好不容易 (hǎo bù róngyì) reiškia tą patį, „vargais negalais, šiaip ne taip“, nors viename yra 不. Jie eina prieš veiksmažodį ir paprastai vartojami su 才: 我好不容易才买到这张票, 他好容易才找到一份工作.",
+					"那倒是 ir 那倒也是 (nà dào yě shì) pripažįsta pašnekovo tiesą: „tai jau taip, ko gero“. 算了 (suàn le) užbaigia reikalą: „tiek to, palikim“; dėmens gale 就算了 reiškia „tada nereikia“. 得了 (dé le) ką nors sustabdo: „gana, užteks“.",
+					"Gretinamajame pavyzdyje vartojamas 不过 „tačiau“, kuriuo po teiginio pridedama išlyga (菜不错，不过服务一般). Šie posakiai reaguoja į visą padėtį, o 不过 sieja du dėmenis. Dažna klaida – šiame modelyje suprasti 好容易 kaip „labai lengva“; su 才 jis visada reiškia, kad buvo sunku."
+				],
+				"examples": [
+					{
+						"id": "hsk6-fixed-phrases-1",
+						"text": "我好不容易才买到这张票。",
+						"reading": "wǒ hǎo bù róngyì cái mǎidào zhè zhāng piào.",
+						"translation": "Šį bilietą gavau tik vargais negalais.",
+						"focus": "好不容易",
+						"distractors": [
+							"不好容易",
+							"太容易",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-2",
+						"text": "他好容易才找到一份工作。",
+						"reading": "tā hǎo róngyì cái zhǎodào yí fèn gōngzuò.",
+						"translation": "Jis šiaip ne taip susirado darbą.",
+						"focus": "好容易",
+						"distractors": [
+							"不好容易",
+							"很容易",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-3",
+						"text": "那倒也是，这么晚了，我们打车吧。",
+						"reading": "nà dào yě shì, zhème wǎn le, wǒmen dǎchē ba.",
+						"translation": "Tai jau taip, jau taip vėlu, važiuokime taksi.",
+						"focus": "倒",
+						"distractors": [
+							"到",
+							"道",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-4",
+						"text": "那倒是，他确实比我有经验。",
+						"reading": "nà dào shì, tā quèshí bǐ wǒ yǒu jīngyàn.",
+						"translation": "Tai jau tiesa, jis tikrai labiau patyręs už mane.",
+						"focus": "倒是",
+						"distractors": [
+							"倒也",
+							"干脆",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-5",
+						"text": "算了，别跟他吵了。",
+						"reading": "suàn le, bié gēn tā chǎo le.",
+						"translation": "Tiek to, nesiginčyk su juo.",
+						"focus": "算了",
+						"distractors": [
+							"算着",
+							"算过",
+							"算是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-6",
+						"text": "得了，你就别再说了。",
+						"reading": "dé le, nǐ jiù bié zài shuō le.",
+						"translation": "Gana jau, nebekalbėk.",
+						"focus": "得了",
+						"distractors": [
+							"得到",
+							"得着",
+							"得过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-7",
+						"text": "你要是不想去，就算了。",
+						"reading": "nǐ yàoshi bù xiǎng qù, jiù suàn le.",
+						"translation": "Jei nenori eiti, tai tiek to.",
+						"focus": "算了",
+						"distractors": [
+							"算过",
+							"得到",
+							"算着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fixed-phrases-8",
+						"text": "这家饭馆的菜不错，不过服务一般。",
+						"reading": "zhè jiā fànguǎn de cài búcuò, búguò fúwù yìbān.",
+						"translation": "Šio restorano maistas neblogas, tačiau aptarnavimas vidutiniškas.",
+						"focus": "不过",
+						"distractors": [
+							"算了",
+							"得了",
+							"因为"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"好容易",
+					"算了",
+					"得了"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "固定格式: A一+量词，B一+量词; 东一A，西一A",
+			"lesson": {
+				"id": "hsk6-format-scattered",
+				"level": "hsk-6",
+				"title": "Išbarstyta šen bei ten: A一+skaič. žodis, B一+skaič. žodis ir 东一A，西一A",
+				"summary": "Du vietos ar laiko žodžiai, po kurių eina 一 ir skaičiuojamasis žodis, vaizduoja išbarstytus ar nuolat besikeičiančius dalykus; 东一A，西一A yra pastovus modelis su „rytais“ ir „vakarais“.",
+				"pattern": [
+					"A + 一 + skaičiuojamasis žodis, B + 一 + skaičiuojamasis žodis",
+					"东 + 一 + skaičiuojamasis žodis / V, 西 + 一 + skaičiuojamasis žodis / V"
+				],
+				"body": [
+					"Modelyje A一+skaičiuojamasis žodis, B一+skaičiuojamasis žodis A ir B yra vietos arba laikas, ir prie kiekvieno nurodomas vienas dalykas: 这儿一棵，那儿一棵 (vienas medis čia, kitas ten), 桌上一张，地上一张. Taip vaizduojami be tvarkos išmėtyti daiktai, o su laiko žodžiais – vis besikeičiančios mintys: 今天一个主意，明天一个主意.",
+					"东一A，西一A yra pastovus variantas su 东 ir 西. Jis reiškia „šen bei ten, padrikai, be plano“: 东一句，西一句 (žodis apie šį, žodis apie tą), 东一件，西一件, 东一下，西一下. 东 visada eina pirma.",
+					"Gretinamajame pavyzdyje vartojamas 到处 „visur“ (教室里到处都是书). 到处 tiesiog sako, kad visur pilna; šie modeliai vaizduoja išbarstytus daiktus po vieną. Dažna klaida – sukeisti 东 ir 西, pvz., 西一句，东一句."
+				],
+				"examples": [
+					{
+						"id": "hsk6-format-scattered-1",
+						"text": "他东一句，西一句，说得我都糊涂了。",
+						"reading": "tā dōng yí jù, xī yí jù, shuō de wǒ dōu hútu le.",
+						"translation": "Jis kalbėjo padrikai, tai apie šį, tai apie tą, kol visai mane supainiojo.",
+						"focus": "西",
+						"distractors": [
+							"东",
+							"上",
+							"前"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-scattered-2",
+						"text": "房间里东一件，西一件，到处是衣服。",
+						"reading": "fángjiān li dōng yí jiàn, xī yí jiàn, dàochù shì yīfu.",
+						"translation": "Kambaryje visur mėtosi drabužiai: vienas šen, kitas ten.",
+						"focus": "东",
+						"distractors": [
+							"西",
+							"下",
+							"后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-scattered-3",
+						"text": "他做事总是东一下，西一下，没有计划。",
+						"reading": "tā zuò shì zǒngshì dōng yí xià, xī yí xià, méiyǒu jìhuà.",
+						"translation": "Jis viską daro padrikai, griebiasi tai šio, tai to, be jokio plano.",
+						"focus": "西",
+						"distractors": [
+							"东",
+							"左",
+							"里"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-scattered-4",
+						"text": "院子里这儿一棵，那儿一棵，种了不少果树。",
+						"reading": "yuànzi li zhèr yì kē, nàr yì kē, zhòng le bù shǎo guǒshù.",
+						"translation": "Kieme pasodinta nemažai vaismedžių: vienas čia, kitas ten.",
+						"focus": "那儿",
+						"distractors": [
+							"这儿",
+							"哪儿",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-scattered-5",
+						"text": "他今天一个主意，明天一个主意，谁也不知道他想干什么。",
+						"reading": "tā jīntiān yí ge zhǔyi, míngtiān yí ge zhǔyi, shéi yě bù zhīdào tā xiǎng gàn shénme.",
+						"translation": "Šiandien jam viena mintis, rytoj kita, niekas nežino, ko jis nori.",
+						"focus": "明天",
+						"distractors": [
+							"今天",
+							"所",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-scattered-6",
+						"text": "桌上一张，地上一张，全是他画的画。",
+						"reading": "zhuō shang yì zhāng, dì shang yì zhāng, quán shì tā huà de huà.",
+						"translation": "Vienas ant stalo, kitas ant žemės – visa tai jo piešiniai.",
+						"focus": "地上",
+						"distractors": [
+							"桌上",
+							"哪上",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-scattered-7",
+						"text": "教室里到处都是书。",
+						"reading": "jiàoshì li dàochù dōu shì shū.",
+						"translation": "Klasėje visur pilna knygų.",
+						"focus": "到处",
+						"distractors": [
+							"一边",
+							"着",
+							"所"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "固定格式: 到……为止; 早(也)不X，晚(也)不X; 不X不……，一X……",
+			"lesson": {
+				"id": "hsk6-format-time-limits",
+				"level": "hsk-6",
+				"title": "Laikas ir lūžio taškai: 到……为止, 早不X晚不X ir 不X不……，一X……",
+				"summary": "到……为止 žymi pabaigos tašką; 早(也)不X，晚(也)不X skundžiasi, kad kas nors įvyko pačiu blogiausiu metu; 不X不……，一X…… sako, kad sužinoma tik pabandžius.",
+				"pattern": [
+					"到 + laikas / vieta + 为止",
+					"早 (也) 不 V, 晚 (也) 不 V, 偏偏 ...",
+					"不 V 不知道, 一 V + rezultatas"
+				],
+				"body": [
+					"到……为止 (dào ... wéizhǐ) reiškia „iki“ ir žymi pabaigos tašką: 到目前为止 (iki šiol), 今天就到这儿为止 (šiandien tiek).",
+					"早(也)不X，晚(也)不X sako, kad kas nors įvyko nei anksčiau, nei vėliau, o būtent šią labai netinkamą akimirką; toliau paprastai eina 偏偏: 早不来，晚不来，他偏偏这时候来了. Galima pridėti 也: 早也不坏，晚也不坏.",
+					"不X不知道，一X…… sako, kad nežinai, kol nepabandai, o pabandęs nustembi: 不看不知道，一看吓一跳. Gretinamajame pavyzdyje vartojamas 从……起 „nuo“, žymintis pradžios tašką (从下个月起). 为止 žymi, kur kas nors baigiasi, 起 – kur prasideda, todėl 从下个月为止 yra klaidinga. Dažna klaida – praleisti 偏偏 arba antrąją šių modelių dalį; tada sakinys lieka kaboti."
+				],
+				"examples": [
+					{
+						"id": "hsk6-format-time-limits-1",
+						"text": "到目前为止，报名的已经有五十人了。",
+						"reading": "dào mùqián wéizhǐ, bàomíng de yǐjīng yǒu wǔshí rén le.",
+						"translation": "Iki šiol užsiregistravo jau penkiasdešimt žmonių.",
+						"focus": "为止",
+						"distractors": [
+							"以后",
+							"以来",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-time-limits-2",
+						"text": "今天的课就到这儿为止吧。",
+						"reading": "jīntiān de kè jiù dào zhèr wéizhǐ ba.",
+						"translation": "Šiandienos pamoką čia ir baikime.",
+						"focus": "到",
+						"distractors": [
+							"从",
+							"在",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-time-limits-3",
+						"text": "早不来，晚不来，他偏偏这时候来了。",
+						"reading": "zǎo bù lái, wǎn bù lái, tā piānpiān zhè shíhou lái le.",
+						"translation": "Nei anksčiau, nei vėliau – jam reikėjo ateiti būtent dabar.",
+						"focus": "晚",
+						"distractors": [
+							"早",
+							"快",
+							"后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-time-limits-4",
+						"text": "电脑早也不坏，晚也不坏，偏偏考试前坏了。",
+						"reading": "diànnǎo zǎo yě bú huài, wǎn yě bú huài, piānpiān kǎoshì qián huài le.",
+						"translation": "Nei anksčiau, nei vėliau – kompiuteris sugedo būtent prieš egzaminą.",
+						"focus": "早",
+						"distractors": [
+							"晚",
+							"快",
+							"前"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-time-limits-5",
+						"text": "不看不知道，一看吓一跳。",
+						"reading": "bú kàn bù zhīdào, yí kàn xià yí tiào.",
+						"translation": "Kol nepažiūri, nežinai, o pažiūrėjęs apstulbsti.",
+						"focus": "不看",
+						"distractors": [
+							"一看",
+							"别看",
+							"看了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-time-limits-6",
+						"text": "这道菜不吃不知道，一吃就忘不了。",
+						"reading": "zhè dào cài bù chī bù zhīdào, yì chī jiù wàng bu liǎo.",
+						"translation": "Šio patiekalo neparagavęs nežinosi, koks jis, o vos paragavęs nebepamirši.",
+						"focus": "一吃",
+						"distractors": [
+							"没吃",
+							"不吃",
+							"吃着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-time-limits-7",
+						"text": "从下个月起，每周只工作四天。",
+						"reading": "cóng xià ge yuè qǐ, měi zhōu zhǐ gōngzuò sì tiān.",
+						"translation": "Nuo kito mėnesio dirbsime tik keturias dienas per savaitę.",
+						"focus": "起",
+						"distractors": [
+							"为止",
+							"以来",
+							"所"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"到",
+					"为止",
+					"不",
+					"一"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "固定格式: 好你个X; 看/瞧+把+宾语+X得; 看你X的/瞧他X的; X到Y头上来了",
+			"lesson": {
+				"id": "hsk6-format-exclamations",
+				"level": "hsk-6",
+				"title": "Šūksniai apie žmones: 好你个X, 看把他X得, 瞧你X的 ir X到Y头上来了",
+				"summary": "Šiais šnekamosios kalbos modeliais reaguojama į žmogų: 好你个X bara ar erzina, 看把他X得 ir 瞧你X的 stebisi, kaip kas atrodo ar jaučiasi, o X到Y头上来了 piktinasi, kad skriauda pasiekė net Y.",
+				"pattern": [
+					"好你个 + vardas / N",
+					"看 / 瞧 + 把 + asmuo + būdvardis / V + 得",
+					"看 / 瞧 + 你 / 他 + būdvardis + 的; V + 到 + Y + 头上来了"
+				],
+				"body": [
+					"好你个X (hǎo nǐ ge) yra tariamai arba iš tikrųjų piktas kreipinys, panašus į „ak tu, ...!“: 好你个小王，竟敢骗我. Paprastai toliau pasakoma, ką tas žmogus padarė.",
+					"看 arba 瞧 + 把 + asmuo + būdvardis ar veiksmažodis + 得 reiškia „žiūrėk, kaip jį tai paveikė“: 看把孩子高兴得 (žiūrėk, kaip vaikas džiaugiasi). Jaučia tas asmuo, kuris eina po 把, o sakinys dažnai ir baigiasi ties 得. 看你X的 ir 瞧他X的 panašūs, bet neturi 把 ir baigiasi 的: 看你美的 (žiūrėk, koks patenkintas savimi), 瞧他累的. Taip erzinama, užjaučiama ar priekaištaujama.",
+					"X到Y头上来了 sako, kad blogas elgesys jau pasiekė net Y, dažniausiai patį kalbėtoją arba žmogų, kurio neturėtų liesti: 他都欺负到我头上来了. Gretinamajame pavyzdyje vartojamas įprastas laipsnio komponentas su 得 (她汉语说得很流利), kuris konstatuoja faktą; 看把……得 yra šūksnis, ir po 得 būdvardžio nereikia. Dažna klaida – prie 看你美的 pridėti laipsnio žodį, pvz., 看你美得很."
+				],
+				"examples": [
+					{
+						"id": "hsk6-format-exclamations-1",
+						"text": "好你个小王，竟敢骗我！",
+						"reading": "hǎo nǐ ge Xiǎo Wáng, jìng gǎn piàn wǒ!",
+						"translation": "Ak tu, Siao Vangai, kaip drįsti mane apgaudinėti!",
+						"focus": "好",
+						"distractors": [
+							"很",
+							"真",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-2",
+						"text": "好你个小家伙，又把杯子打破了！",
+						"reading": "hǎo nǐ ge xiǎojiāhuo, yòu bǎ bēizi dǎpò le!",
+						"translation": "Ak tu, mažas išdykėli, vėl sudaužei puodelį!",
+						"focus": "个",
+						"distractors": [
+							"本",
+							"的",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-3",
+						"text": "看把孩子高兴得，一直在笑。",
+						"reading": "kàn bǎ háizi gāoxìng de, yìzhí zài xiào.",
+						"translation": "Žiūrėk, kaip vaikas džiaugiasi, vis juokiasi ir juokiasi.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-4",
+						"text": "瞧把你急得，先喝口水吧。",
+						"reading": "qiáo bǎ nǐ jí de, xiān hē kǒu shuǐ ba.",
+						"translation": "Žiūrėk, kaip susinervinai, pirma atsigerk vandens.",
+						"focus": "得",
+						"distractors": [
+							"地",
+							"着",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-5",
+						"text": "看你美的，不就是考了一百分吗？",
+						"reading": "kàn nǐ měi de, bú jiù shì kǎo le yìbǎi fēn ma?",
+						"translation": "Žiūrėk, koks patenkintas savimi! Tik gavai šimtą taškų, didelio čia daikto!",
+						"focus": "的",
+						"distractors": [
+							"地",
+							"过",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-6",
+						"text": "瞧他累的，一回家就睡着了。",
+						"reading": "qiáo tā lèi de, yì huí jiā jiù shuìzháo le.",
+						"translation": "Žiūrėk, koks jis pavargęs: vos grįžęs namo užmigo.",
+						"focus": "瞧",
+						"distractors": [
+							"想",
+							"听",
+							"问"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-7",
+						"text": "他都欺负到我头上来了！",
+						"reading": "tā dōu qīfu dào wǒ tóu shang lái le!",
+						"translation": "Jis jau net iš manęs ėmė tyčiotis!",
+						"focus": "到",
+						"distractors": [
+							"在",
+							"从",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-exclamations-8",
+						"text": "她汉语说得很流利。",
+						"reading": "tā Hànyǔ shuō de hěn liúlì.",
+						"translation": "Ji labai laisvai kalba kiniškai.",
+						"focus": "得",
+						"distractors": [
+							"地",
+							"着",
+							"过"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"得",
+					"的",
+					"到"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "固定格式: 放着X不Y; X了就X了; 这也不X，那也不Y; X归X，Y归Y",
+			"lesson": {
+				"id": "hsk6-format-attitudes",
+				"level": "hsk-6",
+				"title": "Požiūrio modeliai: 放着X不Y, X了就X了, 这也不X那也不Y ir X归X，Y归Y",
+				"summary": "Šie modeliai reiškia požiūrį: 放着X不Y priekaištauja, kad nepasinaudojama tuo, kas po ranka, X了就X了 numoja ranka į netektį, 这也不X，那也不Y skundžiasi išrankumu, o X归X，Y归Y atskiria du dalykus.",
+				"pattern": [
+					"放着 + X + 不 + Y, (偏) ...",
+					"V 了就 V 了, 没 (有) / 有什么 ...",
+					"这也不 V, 那也不 V; X 归 X, Y 归 Y"
+				],
+				"body": [
+					"放着X不Y (fàng zhe ... bù ...) reiškia turėti X čia pat ir juo nesinaudoti; taip priekaištaujama dėl keisto pasirinkimo: 放着电梯不坐，他偏要走楼梯. X了就X了 reiškia „kas padaryta, tas padaryta, nieko baisaus“; toliau eina 没什么 arba retorinis 有什么: 丢了就丢了，没什么大不了的.",
+					"这也不X，那也不Y (arba 那也不X，这也不Y) skundžiasi, kad žmogus viską atmeta: 这也不吃，那也不吃. X归X，Y归Y sako, kad du dalykus reikia skirti; visoje formoje abiejose pusėse žodis kartojamas (工作归工作，生活归生活), o antroji pusė gali būti ir paprastas dėmuo: 朋友归朋友，钱的事要说清楚; 玩归玩，作业还是要做完.",
+					"Gretinamajame pavyzdyje vartojamas 虽然……但是 (虽然工资不高，但是他很喜欢这份工作) – neutralus ryšys „nors ..., bet ...“. X归X irgi pripažįsta viena ir tada primygtinai reikalauja kita, bet yra šnekamosios kalbos ir skamba griežtai. Dažna klaida – pirmajame modelyje po 放 dėti 了: 放了电梯不坐 yra klaidinga; čia reikia būseną žyminčio 着."
+				],
+				"examples": [
+					{
+						"id": "hsk6-format-attitudes-1",
+						"text": "放着电梯不坐，偏要走楼梯！",
+						"reading": "fàng zhe diàntī bú zuò, piān yào zǒu lóutī!",
+						"translation": "Liftas čia pat, o tu būtinai nori lipti laiptais!",
+						"focus": "放着",
+						"distractors": [
+							"放了",
+							"放过",
+							"放在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-attitudes-2",
+						"text": "你放着好好的工作不干，想去干什么？",
+						"reading": "nǐ fàng zhe hǎohǎo de gōngzuò bú gàn, xiǎng qù gàn shénme?",
+						"translation": "Turi puikų darbą ir nenori jo dirbti, tai ką ketini veikti?",
+						"focus": "不",
+						"distractors": [
+							"没",
+							"别",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-attitudes-3",
+						"text": "丢了就丢了，没什么大不了的。",
+						"reading": "diū le jiù diū le, méi shénme dàbuliǎo de.",
+						"translation": "Pametei tai pametei, nieko baisaus.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"再",
+							"却"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-attitudes-4",
+						"text": "输了就输了，有什么可难过的？",
+						"reading": "shū le jiù shū le, yǒu shénme kě nánguò de?",
+						"translation": "Pralaimėjom tai pralaimėjom, ko čia liūdėti?",
+						"focus": "有",
+						"distractors": [
+							"是",
+							"在",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-attitudes-5",
+						"text": "这也不吃，那也不吃，你到底想吃什么？",
+						"reading": "zhè yě bù chī, nà yě bù chī, nǐ dàodǐ xiǎng chī shénme?",
+						"translation": "Nei šito nevalgai, nei ano nevalgai – tai ko pagaliau nori?",
+						"focus": "那",
+						"distractors": [
+							"哪",
+							"这",
+							"都"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-format-attitudes-6",
+						"text": "朋友归朋友，钱的事要说清楚。",
+						"reading": "péngyou guī péngyou, qián de shì yào shuō qīngchu.",
+						"translation": "Draugystė draugyste, bet pinigų reikalus reikia aiškiai aptarti.",
+						"focus": "归",
+						"distractors": [
+							"对",
+							"给",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-attitudes-7",
+						"text": "玩归玩，作业还是要做完。",
+						"reading": "wán guī wán, zuòyè háishi yào zuòwán.",
+						"translation": "Žaidimai žaidimais, bet namų darbus vis tiek reikia baigti.",
+						"focus": "归",
+						"distractors": [
+							"对",
+							"向",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-format-attitudes-8",
+						"text": "虽然工资不高，但是他很喜欢这份工作。",
+						"reading": "suīrán gōngzī bù gāo, dànshì tā hěn xǐhuan zhè fèn gōngzuò.",
+						"translation": "Nors alga nedidelė, bet jam šis darbas labai patinka.",
+						"focus": "但是",
+						"distractors": [
+							"所以",
+							"因为",
+							"而且"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"不",
+					"归"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "程度补语 (V/Adj + 透 + 了)",
+			"lesson": {
+				"id": "hsk6-tou-le",
+				"level": "hsk-6",
+				"title": "Laipsnio komponentas 透了: visiškai, kiaurai",
+				"summary": "透了 po būdvardžio ar veiksmažodžio reiškia „visiškai, kiaurai“; dažnai juo reiškiamas stiprus, paprastai neigiamas jausmas, taip pat fizinis visiškumas, pvz., permirkimas ar prinokimas.",
+				"pattern": [
+					"būdvardis / V + 透 + 了",
+					"把 + O + V + 透 + 了"
+				],
+				"body": [
+					"透 (tòu) reiškia „pereiti kiaurai“. Po būdvardžio 透了 reiškia „be galo“ ir paprastai vartojamas blogiems dalykams: 糟糕透了, 坏透了. Po veiksmažodžio jis reiškia, kad veiksmas perėjo kiaurai ar iki galo: 湿透了 (kiaurai permirkęs), 熟透了 (visiškai prinokęs), 伤透了心 arba 把我的心伤透了 (sudaužyta širdis). Lietuviškai tai dažnai perteikia priešdėlis „per-“ arba žodis „kiaurai“.",
+					"透 eina iškart po žodžio, o po jo – 了; sakinio gale 了 nepraleidžiama. Nei 很, nei 得 nepridedama.",
+					"Gretinamajame pavyzdyje vartojamas 极了, kuris irgi reiškia „be galo“, bet yra neutralus ir dažnas kalbant apie gerus dalykus: 好极了. 透了 linksta į nemalonius jausmus ir visišką permirkimą ar prinokimą. Dažna klaida – pridėti laipsnio prieveiksmį, pvz., 很糟糕透了, arba praleisti 了."
+				],
+				"examples": [
+					{
+						"id": "hsk6-tou-le-1",
+						"text": "这几天的天气糟糕透了。",
+						"reading": "zhè jǐ tiān de tiānqì zāogāo tòu le.",
+						"translation": "Pastarosiomis dienomis oras tiesiog siaubingas.",
+						"focus": "透",
+						"distractors": [
+							"透明",
+							"着",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-tou-le-2",
+						"text": "下了一场大雨，地都湿透了。",
+						"reading": "xià le yì cháng dàyǔ, dì dōu shī tòu le.",
+						"translation": "Po smarkaus lietaus žemė kiaurai permirko.",
+						"focus": "透",
+						"distractors": [
+							"透明",
+							"很",
+							"得"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-tou-le-3",
+						"text": "他把我的心伤透了。",
+						"reading": "tā bǎ wǒ de xīn shāng tòu le.",
+						"translation": "Jis visiškai sudaužė man širdį.",
+						"focus": "透",
+						"distractors": [
+							"很",
+							"在",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-tou-le-4",
+						"text": "这个西瓜已经熟透了。",
+						"reading": "zhège xīguā yǐjīng shú tòu le.",
+						"translation": "Šis arbūzas jau visiškai prinokęs.",
+						"focus": "透",
+						"distractors": [
+							"很",
+							"着",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-tou-le-5",
+						"text": "这个人坏透了。",
+						"reading": "zhège rén huài tòu le.",
+						"translation": "Šis žmogus visiškai sugedęs.",
+						"focus": "透",
+						"distractors": [
+							"很",
+							"在",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-tou-le-6",
+						"text": "山上的空气好极了。",
+						"reading": "shān shang de kōngqì hǎo jí le.",
+						"translation": "Oras kalnuose nuostabus.",
+						"focus": "极",
+						"distractors": [
+							"很",
+							"着",
+							"过"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "\"把\"字句4 (1): 主语为非生物体",
+			"lesson": {
+				"id": "hsk6-ba-nonliving-subject",
+				"level": "hsk-6",
+				"title": "把 su negyvu veiksniu: 大雨把路冲坏了",
+				"summary": "Sakinio su 把 veiksnys gali būti daiktas ar įvykis, pavyzdžiui, lietus, vėjas ar žinia, sukeliantis papildinio pasikeitimą.",
+				"pattern": [
+					"daiktas / įvykis + 把 + O + V + rezultatas",
+					"这个消息 + 把 + 大家 + 吓了一跳"
+				],
+				"body": [
+					"Šio tipo sakiniuose su 把 veiksnys yra ne žmogus, o daiktas, gamtos jėga ar įvykis: 这场大雨把路都冲坏了, 一阵风把门吹开了, 这个消息把大家都吓了一跳. Veiksnys sukelia rezultatą, o papildinys yra tai, kas paveikiama. Lietuviškai irgi natūralu sakyti „vėjas atidarė duris“.",
+					"Kaip ir kituose sakiniuose su 把, po veiksmažodžio turi kas nors eiti: rezultato komponentas (冲坏, 吹开, 难住), 了 arba toks junginys kaip 吓了一跳. Po papildinio dažnai eina 都, pabrėžiantis, kad paveikta viskas.",
+					"Gretinamajame pavyzdyje vartojamas 被 (我的书被雨淋湿了): jame pirma eina tai, kas paveikta, o priežastis – po 被. Su 把 pirma eina priežastis. Dažna klaida – baigti sakinį vien veiksmažodžiu, pvz., 一阵风把门吹; reikia rezultato, pavyzdžiui, 开."
+				],
+				"examples": [
+					{
+						"id": "hsk6-ba-nonliving-subject-1",
+						"text": "这场大雨把路都冲坏了。",
+						"reading": "zhè cháng dàyǔ bǎ lù dōu chōnghuài le.",
+						"translation": "Ši liūtis išplovė visą kelią.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-nonliving-subject-2",
+						"text": "一阵风把门吹开了。",
+						"reading": "yí zhèn fēng bǎ mén chuīkāi le.",
+						"translation": "Vėjo gūsis atpūtė duris.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-nonliving-subject-3",
+						"text": "一个小问题把他难住了。",
+						"reading": "yí ge xiǎo wèntí bǎ tā nánzhù le.",
+						"translation": "Mažas klausimas pastatė jį į keblią padėtį.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"跟",
+							"往"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-nonliving-subject-4",
+						"text": "那场大火把整座楼都烧了。",
+						"reading": "nà cháng dàhuǒ bǎ zhěng zuò lóu dōu shāo le.",
+						"translation": "Tas didelis gaisras sudegino visą pastatą.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-nonliving-subject-5",
+						"text": "这个消息把大家都吓了一跳。",
+						"reading": "zhège xiāoxi bǎ dàjiā dōu xià le yí tiào.",
+						"translation": "Ši žinia visus išgąsdino.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"往"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-nonliving-subject-6",
+						"text": "我的书被雨淋湿了。",
+						"reading": "wǒ de shū bèi yǔ línshī le.",
+						"translation": "Mano knygos buvo sulytos lietaus.",
+						"focus": "被",
+						"distractors": [
+							"把",
+							"对",
+							"向"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"把"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "\"把\"字句4 (2): 宾语为施事",
+			"lesson": {
+				"id": "hsk6-ba-agent-object",
+				"level": "hsk-6",
+				"title": "把, kai papildinys yra veikėjas: 作业把孩子写得手都酸了",
+				"summary": "Šiame sakinyje su 把 veiksmą atlieka tas asmuo, kuris eina po 把; veiksnys yra užduotis ar dalykas, kuris jį nuvargino ar sujaudino.",
+				"pattern": [
+					"užduotis / dalykas + 把 + asmuo + V + 得 + rezultatas",
+					"这么多作业 + 把 + 孩子 + 写得手都酸了"
+				],
+				"body": [
+					"Paprastai 把 papildinys yra tai, į ką nukreiptas veiksmas. Šio tipo sakiniuose asmuo po 把 iš tikrųjų yra veikėjas: sakinyje 这么多作业把孩子写得手都酸了 rašo būtent vaikas. Veiksnys yra užduotis, kelias ar pokštas, dėl kurio tai įvyko, o sakinys pasako, ką tai padarė žmogui.",
+					"Po veiksmažodžio dažnai eina 得 ir žmogų apibūdinantis rezultatas, nors gali eiti ir rezultato komponentas: 笑得肚子都疼了, 走得腿都疼了, 唱哭了, 踢得满身是汗. Šis tipas dažnas kalbant apie nuovargį, juoką ir stiprius jausmus.",
+					"Gretinamajame pavyzdyje vartojamas 被 (孩子们被这个笑话逗笑了): jame pirma eina paveikti žmonės, o pokštas – po 被. Dažna klaida – šio tipo sakiniuose vartoti 被, pvz., 那段山路被我走得腿都疼了; 腿 priklauso žmogui, todėl reikia 把."
+				],
+				"examples": [
+					{
+						"id": "hsk6-ba-agent-object-1",
+						"text": "这个笑话把大家笑得肚子都疼了。",
+						"reading": "zhège xiàohua bǎ dàjiā xiào de dùzi dōu téng le.",
+						"translation": "Šis pokštas visus taip prajuokino, kad net pilvus suskaudo.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-agent-object-2",
+						"text": "这么多作业把孩子写得手都酸了。",
+						"reading": "zhème duō zuòyè bǎ háizi xiě de shǒu dōu suān le.",
+						"translation": "Nuo tokios daugybės namų darbų vaikui rašant net ranką ėmė mausti.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"从",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-agent-object-3",
+						"text": "那段山路把我走得腿都疼了。",
+						"reading": "nà duàn shānlù bǎ wǒ zǒu de tuǐ dōu téng le.",
+						"translation": "Tas kalnų kelio ruožas mane taip nuvargino, kad net kojas suskaudo.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"在",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-agent-object-4",
+						"text": "一首老歌把她唱哭了。",
+						"reading": "yì shǒu lǎo gē bǎ tā chàngkū le.",
+						"translation": "Dainuodama seną dainą, ji pravirko (daina ją pravirkdė).",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"往"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-agent-object-5",
+						"text": "这场比赛把球员们踢得满身是汗。",
+						"reading": "zhè chǎng bǐsài bǎ qiúyuánmen tī de mǎnshēn shì hàn.",
+						"translation": "Šios rungtynės taip nuvarė futbolininkus, kad juos išpylė prakaitas.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"跟",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-ba-agent-object-6",
+						"text": "孩子们被这个笑话逗笑了。",
+						"reading": "háizimen bèi zhège xiàohua dòuxiào le.",
+						"translation": "Vaikai buvo prajuokinti šio pokšto.",
+						"focus": "被",
+						"distractors": [
+							"把",
+							"对",
+							"向"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"把"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "并列复句 (一时……一时……)",
+			"lesson": {
+				"id": "hsk6-yishi-yishi",
+				"level": "hsk-6",
+				"title": "一时……一时……: tai šitaip, tai kitaip",
+				"summary": "一时A一时B sako, kad dvi priešingos būsenos ar veiksmai nuolat keičiasi: tai A, tai B.",
+				"pattern": [
+					"一时 + A + 一时 + B",
+					"一时 + V1, 一时 (又) + V2"
+				],
+				"body": [
+					"一时……一时…… (yìshí ... yìshí ...) nusako tai, kas nenuspėjamai kinta pirmyn ir atgal, kaip lietuvių „tai ..., tai ...“. A ir B paprastai priešingi: 一时冷一时热, 一时好一时坏, 一时哭一时笑, 一时亮一时暗. Su ilgesniais veiksmažodiniais junginiais galima pridėti kablelį ir 又: 一时说要去，一时又改主意了. Dažnai jaučiamas lengvas skundas. Kasdienėje kalboje gerokai dažnesnis 一会儿……一会儿…… (一会儿冷一会儿热); 一时……一时…… skamba knygiškiau.",
+					"Abi dalis paprastai galima sukeisti vietomis nepakeitus reikšmės, bet abu 一时 turi sutapti; nejunkite jo su kitu prieveiksmiu.",
+					"Pirmajame gretinamajame pavyzdyje vartojamas 一边……一边…… (一边走路一边打电话): jis kalba apie du vienu metu vykstančius veiksmus, o ne apie besikeičiančias būsenas. Antrajame gretinamajame pavyzdyje vartojamas vienas 一时 „akimirką“ (一时没听清楚) – prieveiksmis iš laiko prieveiksmių pamokos. Dažna klaida – besikeičiančioms būsenoms vartoti 一边……一边……: 天气一边冷一边热 yra klaidinga."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yishi-yishi-1",
+						"text": "最近气温一时高一时低，出门得多带件衣服。",
+						"reading": "zuìjìn qìwēn yìshí gāo yìshí dī, chū mén děi duō dài jiàn yīfu.",
+						"translation": "Pastaruoju metu temperatūra tai aukšta, tai žema, išeinant reikia pasiimti papildomą drabužį.",
+						"focus": "一时低",
+						"distractors": [
+							"一向低",
+							"不时低",
+							"一同低"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yishi-yishi-2",
+						"text": "他一时说要去，一时又改主意了。",
+						"reading": "tā yìshí shuō yào qù, yìshí yòu gǎi zhǔyi le.",
+						"translation": "Jis tai sako eisiąs, tai vėl persigalvoja.",
+						"focus": "一时又",
+						"distractors": [
+							"一向又",
+							"一同又",
+							"所以又"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yishi-yishi-3",
+						"text": "她的心情一时好一时坏。",
+						"reading": "tā de xīnqíng yìshí hǎo yìshí huài.",
+						"translation": "Jos nuotaika tai gera, tai bloga.",
+						"focus": "一时坏",
+						"distractors": [
+							"一向坏",
+							"一同坏",
+							"已经坏"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yishi-yishi-4",
+						"text": "孩子一时哭一时笑，真让人没办法。",
+						"reading": "háizi yìshí kū yìshí xiào, zhēn ràng rén méi bànfǎ.",
+						"translation": "Vaikas tai verkia, tai juokiasi, tiesiog nežinai, ką daryti.",
+						"focus": "一时哭",
+						"distractors": [
+							"一向哭",
+							"一同哭",
+							"不时哭"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yishi-yishi-5",
+						"text": "房间里的灯一时亮一时暗，可能坏了。",
+						"reading": "fángjiān li de dēng yìshí liàng yìshí àn, kěnéng huài le.",
+						"translation": "Kambario šviesa tai ryškėja, tai blanksta, gal lempa sugedo.",
+						"focus": "一时暗",
+						"distractors": [
+							"一同暗",
+							"一向暗",
+							"已经暗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yishi-yishi-6",
+						"text": "她一边走路一边打电话。",
+						"reading": "tā yìbiān zǒulù yìbiān dǎ diànhuà.",
+						"translation": "Ji eina ir kartu kalba telefonu.",
+						"focus": "一边打",
+						"distractors": [
+							"一时打",
+							"一同打",
+							"一向打"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yishi-yishi-7",
+						"text": "我一时没听清楚，请再说一遍。",
+						"reading": "wǒ yìshí méi tīng qīngchu, qǐng zài shuō yí biàn.",
+						"translation": "Tą akimirką gerai neišgirdau, prašom pakartoti.",
+						"focus": "一时",
+						"distractors": [
+							"一同",
+							"所",
+							"着"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"一时"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "选择复句 (要么……，要么……)",
+			"lesson": {
+				"id": "hsk6-yaome",
+				"level": "hsk-6",
+				"title": "要么……，要么……: arba ..., arba ...",
+				"summary": "要么A，要么B pateikia du pasirinkimus ir sako, kad vieną iš jų būtina rinktis.",
+				"pattern": [
+					"要么 + A, 要么 + B",
+					"S + 要么 + V1, 要么 + V2"
+				],
+				"body": [
+					"要么……要么…… (yàome ... yàome ...) pateikia dvi galimybes ir leidžia suprasti, kad trečios nėra: 要么你去，要么我去. Kiekvienas 要么 pradeda savo dėmenį, o veiksnys gali eiti prieš pirmąjį 要么 (周末我要么在家看书，要么去爬山) arba po kiekvieno (要么你去，要么我去). Antrojoje dalyje dažnai būna 就: 要么就别去了.",
+					"Modelis skamba ryžtingai ir vartojamas teiginiuose bei siūlymuose, bet ne klausimuose.",
+					"Gretinamajame pavyzdyje vartojamas 还是 alternatyviajame klausime (我们坐地铁去还是打车去？). 还是 prašo pasirinkti, o 要么……要么…… pasirinkimus tik išdėsto, todėl 我们坐地铁去要么打车去？ yra klaidinga. Lietuvių „ar“ ir „arba“ skiriasi panašiai: klausdami renkamės „ar“. Dažna klaida – pavartoti tik vieną 要么 ir baigti 还是 arba 或者: 要么你去，还是我去 yra klaidinga."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yaome-1",
+						"text": "要么你去，要么我去，总得有人去。",
+						"reading": "yàome nǐ qù, yàome wǒ qù, zǒng děi yǒu rén qù.",
+						"translation": "Arba eini tu, arba einu aš – kas nors juk turi eiti.",
+						"focus": "要么我去",
+						"distractors": [
+							"还是我去",
+							"就是我去",
+							"所以我去"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yaome-2",
+						"text": "周末我要么在家看书，要么去爬山。",
+						"reading": "zhōumò wǒ yàome zài jiā kàn shū, yàome qù pá shān.",
+						"translation": "Savaitgaliais arba skaitau namie, arba einu į kalnus.",
+						"focus": "要么去",
+						"distractors": [
+							"还是去",
+							"而且去",
+							"就去"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yaome-3",
+						"text": "要么现在出发，要么就别去了。",
+						"reading": "yàome xiànzài chūfā, yàome jiù bié qù le.",
+						"translation": "Arba išvykstame dabar, arba jau nebevykstame.",
+						"focus": "要么就",
+						"distractors": [
+							"还是就",
+							"而且就",
+							"所以就"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yaome-4",
+						"text": "这台电脑要么修一修，要么干脆换台新的。",
+						"reading": "zhè tái diànnǎo yàome xiū yi xiū, yàome gāncuì huàn tái xīn de.",
+						"translation": "Šį kompiuterį arba pataisykime, arba verčiau pakeiskime nauju.",
+						"focus": "要么干脆",
+						"distractors": [
+							"还是干脆",
+							"而且干脆",
+							"所以干脆"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yaome-5",
+						"text": "要么坐飞机，要么坐高铁，开车太累了。",
+						"reading": "yàome zuò fēijī, yàome zuò gāotiě, kāichē tài lèi le.",
+						"translation": "Arba skrendame lėktuvu, arba važiuojame greituoju traukiniu – vairuoti per daug vargina.",
+						"focus": "要么坐飞机",
+						"distractors": [
+							"还是坐飞机",
+							"而且坐飞机",
+							"所以坐飞机"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-yaome-6",
+						"text": "我们坐地铁去还是打车去？",
+						"reading": "wǒmen zuò dìtiě qù háishi dǎchē qù?",
+						"translation": "Važiuosime metro ar taksi?",
+						"focus": "还是",
+						"distractors": [
+							"要么",
+							"而且",
+							"所以"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"要么"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "转折复句 (虽……，但/可/却/也……)",
+			"lesson": {
+				"id": "hsk6-sui-dan",
+				"level": "hsk-6",
+				"title": "虽……，但/可/却/也……: nors ..., bet ...",
+				"summary": "虽 yra vieno rašmens oficiali 虽然 forma; ji eina po veiksnio, o antrajame dėmenyje posūkį žymi 但, 可, 却 arba 也.",
+				"pattern": [
+					"S + 虽 + A, 但 / 可 + B",
+					"S + 虽 + A, (S) 却 / 也 + B"
+				],
+				"body": [
+					"虽 (suī) reiškia „nors“, kaip ir 虽然, bet yra oficialesnis ir paprastai eina po veiksnio, o ne pačioje pradžioje: 他虽年轻, 房间虽不大. Lietuvių „nors“ dažniausiai stovi dėmens pradžioje, todėl atkreipkite dėmesį į tvarką. Posūkį antrajame dėmenyje žymi 但 arba 可 dėmens pradžioje (但经验丰富, 可菜做得很好) arba prieveiksmiai 却 ir 也 prieš veiksmažodį ar būdvardį (却很干净, 也不能马虎).",
+					"虽 mėgsta trumpus, rašomojo stiliaus dėmenis: 虽小, 虽不大, 虽是老板. 也 po 虽 reiškia „vis tiek, net ir taip“: 事情虽小，也不能马虎.",
+					"Gretinamajame pavyzdyje vartojamas 即使……也…… (即使再贵，也值得买), kuris nuolaidžiauja prielaidai, o ne faktui. 虽 pripažįsta tai, kas tikra. Dažna klaida – neutraliojo stiliaus sakinio pradžioje dėti 虽 prieš veiksnį, pvz., 虽他年轻; rašykite 他虽年轻 arba 虽然他年轻."
+				],
+				"examples": [
+					{
+						"id": "hsk6-sui-dan-1",
+						"text": "他虽年轻，但经验丰富。",
+						"reading": "tā suī niánqīng, dàn jīngyàn fēngfù.",
+						"translation": "Nors jis jaunas, bet labai patyręs.",
+						"focus": "虽",
+						"distractors": [
+							"即使",
+							"因",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-sui-dan-2",
+						"text": "这家饭馆虽小，可菜做得很好。",
+						"reading": "zhè jiā fànguǎn suī xiǎo, kě cài zuò de hěn hǎo.",
+						"translation": "Nors ši užeiga maža, bet maistas joje labai geras.",
+						"focus": "可",
+						"distractors": [
+							"所以",
+							"而且",
+							"就"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-sui-dan-3",
+						"text": "房间虽不大，却很干净。",
+						"reading": "fángjiān suī bú dà, què hěn gānjìng.",
+						"translation": "Kambarys nors ir nedidelis, bet labai švarus.",
+						"focus": "却",
+						"distractors": [
+							"所以",
+							"而且",
+							"因此"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-sui-dan-4",
+						"text": "事情虽小，也不能马虎。",
+						"reading": "shìqing suī xiǎo, yě bù néng mǎhu.",
+						"translation": "Nors reikalas ir mažas, vis tiek negalima į jį žiūrėti atmestinai.",
+						"focus": "也",
+						"distractors": [
+							"所以",
+							"就",
+							"因此"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-sui-dan-5",
+						"text": "他虽是老板，但从不迟到。",
+						"reading": "tā suī shì lǎobǎn, dàn cóng bù chídào.",
+						"translation": "Nors jis ir viršininkas, bet niekada nevėluoja.",
+						"focus": "但",
+						"distractors": [
+							"所以",
+							"因此",
+							"而且"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-sui-dan-6",
+						"text": "即使再贵，也值得买。",
+						"reading": "jíshǐ zài guì, yě zhíde mǎi.",
+						"translation": "Net jei būtų dar brangiau, vis tiek verta pirkti.",
+						"focus": "即使",
+						"distractors": [
+							"因",
+							"所以",
+							"除非"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"虽",
+					"但",
+					"可",
+					"却",
+					"也"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "条件复句: 凡是……，都……",
+			"lesson": {
+				"id": "hsk6-fanshi-dou",
+				"level": "hsk-6",
+				"title": "凡是……，都……: visi be išimties, kas ...",
+				"summary": "凡是 pradeda daiktavardinį junginį, apimantį visus vienos rūšies narius, o 都 pagrindiniame dėmenyje sako, kad visiems tinka tas pats rezultatas.",
+				"pattern": [
+					"凡是 + (V +) N, (S) 都 + V",
+					"凡是 + dėmuo + 的 + N, 都 ..."
+				],
+				"body": [
+					"凡是 (fánshì) reiškia „kiekvienas, visi be išimties“ ir eina sakinio pradžioje prieš daiktavardį arba junginį su 的: 凡是去过那里的人, 凡是他答应的事, 凡是学生. Pagrindiniame dėmenyje paprastai yra 都 (rečiau 一律 arba 没有不): 都说那里很美, 他都会做到.",
+					"Tai veikia kaip sąlyga: jei kas nors priklauso šiai grupei, rezultatas jam galioja. Junginys po 凡是 gali būti ilgas, todėl po jo dažnai rašomas kablelis.",
+					"Gretinamajame pavyzdyje vartojamas 所有 „visi“ – pažyminys, paprastai einantis su 的 (所有的同学都来了). Po 凡是 iškart 的 nededama, todėl 凡是的同学 yra klaidinga; be to, 凡是 labiau skamba kaip taisyklė be išimčių. Dažna klaida – praleisti 都: 凡是学生可以免费参观 skamba nebaigtai."
+				],
+				"examples": [
+					{
+						"id": "hsk6-fanshi-dou-1",
+						"text": "凡是去过那里的人，都说那里很美。",
+						"reading": "fánshì qù guo nàli de rén, dōu shuō nàli hěn měi.",
+						"translation": "Visi, kas tik ten buvo, sako, kad ten labai gražu.",
+						"focus": "凡是",
+						"distractors": [
+							"除非",
+							"虽",
+							"以便"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fanshi-dou-2",
+						"text": "凡是他答应的事，他都会做到。",
+						"reading": "fánshì tā dāying de shì, tā dōu huì zuòdào.",
+						"translation": "Ką tik jis pažada, viską ir padaro.",
+						"focus": "都",
+						"distractors": [
+							"才",
+							"却",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fanshi-dou-3",
+						"text": "凡是学生都可以免费参观。",
+						"reading": "fánshì xuésheng dōu kěyǐ miǎnfèi cānguān.",
+						"translation": "Visi studentai be išimties gali lankytis nemokamai.",
+						"focus": "凡是",
+						"distractors": [
+							"除非",
+							"即使",
+							"以便"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fanshi-dou-4",
+						"text": "凡是不懂的地方，你都可以问我。",
+						"reading": "fánshì bù dǒng de dìfang, nǐ dōu kěyǐ wèn wǒ.",
+						"translation": "Visko, ko tik nesupranti, gali manęs klausti.",
+						"focus": "都",
+						"distractors": [
+							"才",
+							"却",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk6-fanshi-dou-5",
+						"text": "凡是参加比赛的人都能得到一份礼物。",
+						"reading": "fánshì cānjiā bǐsài de rén dōu néng dédào yí fèn lǐwù.",
+						"translation": "Visi, kas tik dalyvauja varžybose, gauna po dovaną.",
+						"focus": "都",
+						"distractors": [
+							"才",
+							"却",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-fanshi-dou-6",
+						"text": "所有的同学都来了。",
+						"reading": "suǒyǒu de tóngxué dōu lái le.",
+						"translation": "Atėjo visi bendraklasiai.",
+						"focus": "所有",
+						"distractors": [
+							"凡是",
+							"每",
+							"所"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"凡是",
+					"都"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "条件复句: 除非……，才……; 除非……，否则/不然……",
+			"lesson": {
+				"id": "hsk6-chufei",
+				"level": "hsk-6",
+				"title": "除非……才 ir 除非……否则/不然: tik jei ir nebent",
+				"summary": "除非 nustato vienintelę lemiamą sąlygą: 除非A，才B reiškia „B įvyks tik jei A“, o 除非A，否则/不然B – „jei ne A, tai B“.",
+				"pattern": [
+					"除非 + A, (S) 才 + B",
+					"除非 + A, 否则 / 不然 + B",
+					"B, 除非 + A"
+				],
+				"body": [
+					"除非 (chúfēi) įveda vienintelę sąlygą. Kai pagrindiniame dėmenyje yra 才, jis reiškia „tik jei“: 除非你亲自去请他，他才会来 (jis ateis tik jei pats nueisi jo pakviesti). Su 否则 arba 不然 jis reiškia „nebent, kitaip“: 除非下大雨，否则比赛照常进行 (varžybos vyks, nebent smarkiai lytų). 否则 oficialesnis už 不然.",
+					"Dėmuo su 除非 gali eiti ir po neigiamo pagrindinio dėmens: 我不去，除非你也去 (neisiu, nebent eisi ir tu). Tokia tvarka artima lietuvių „nebent“.",
+					"Gretinamajame pavyzdyje vartojamas 只要……就…… (只要天气好，我们就去爬山), nurodantis pakankamą sąlygą: jei A, tai tikrai B. 除非 nurodo vienintelę galimą sąlygą ir dera su 才, o ne su 就. Dažna klaida – sumaišyti modelius, pvz., 除非你去，就……; vartokite 才 arba 否则 ir 不然."
+				],
+				"examples": [
+					{
+						"id": "hsk6-chufei-1",
+						"text": "除非你亲自去请他，他才会来。",
+						"reading": "chúfēi nǐ qīnzì qù qǐng tā, tā cái huì lái.",
+						"translation": "Jis ateis tik tuo atveju, jei pats nueisi jo pakviesti.",
+						"focus": "才",
+						"distractors": [
+							"都",
+							"却",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chufei-2",
+						"text": "除非下大雨，否则比赛照常进行。",
+						"reading": "chúfēi xià dàyǔ, fǒuzé bǐsài zhàocháng jìnxíng.",
+						"translation": "Turi smarkiai lyti, kitaip varžybos vyks kaip numatyta.",
+						"focus": "否则",
+						"distractors": [
+							"所以",
+							"才",
+							"而且"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chufei-3",
+						"text": "除非你好好复习，不然这次考试过不了。",
+						"reading": "chúfēi nǐ hǎohǎo fùxí, bùrán zhè cì kǎoshì guò bu liǎo.",
+						"translation": "Turi gerai pasikartoti, kitaip šio egzamino neišlaikysi.",
+						"focus": "不然",
+						"distractors": [
+							"所以",
+							"而且",
+							"才"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chufei-4",
+						"text": "除非有特殊情况，他才会请假。",
+						"reading": "chúfēi yǒu tèshū qíngkuàng, tā cái huì qǐngjià.",
+						"translation": "Jis prašo laisvos dienos tik tada, kai yra ypatingų aplinkybių.",
+						"focus": "除非",
+						"distractors": [
+							"除",
+							"只要",
+							"凡是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chufei-5",
+						"text": "我不去，除非你也去。",
+						"reading": "wǒ bú qù, chúfēi nǐ yě qù.",
+						"translation": "Aš neisiu, nebent eisi ir tu.",
+						"focus": "除非",
+						"distractors": [
+							"除",
+							"只要",
+							"虽"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-chufei-6",
+						"text": "只要天气好，我们就去爬山。",
+						"reading": "zhǐyào tiānqì hǎo, wǒmen jiù qù pá shān.",
+						"translation": "Jei tik oras bus geras, eisime į kalnus.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"否则",
+							"却"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"除非",
+					"才",
+					"否则",
+					"不然"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "让步复句 (就算……，也……)",
+			"lesson": {
+				"id": "hsk6-jiusuan-ye",
+				"level": "hsk-6",
+				"title": "就算……，也……: net jei",
+				"summary": "就算A，也B yra šnekamosios kalbos „net jei“: kad ir kokia būtų prielaida A, rezultatas B lieka tas pats.",
+				"pattern": [
+					"就算 + A, (S) 也 + B"
+				],
+				"body": [
+					"就算 (jiùsuàn) reiškia „net jei“ ir dažnas šnekamojoje kalboje: 就算明天下大雪，我也要去上班. Pagrindiniame dėmenyje prieš veiksmažodį eina 也. Prielaida gali būti reali galimybė (就算你不说), kraštutinumas (就算再忙) arba asmuo (就算是校长来了，也没用).",
+					"就算 dažnai eina sakinio pradžioje; antrojo dėmens veiksnys tada eina prieš 也: 我也要去, 我也知道.",
+					"Gretinamajame pavyzdyje vartojamas 虽然……但是…… (虽然天气不好，但是比赛照常进行), kuris pripažįsta faktą. 就算 nuolaidžiauja prielaidai ar kraštutinumui ir dera su 也, o ne su 但是. Dažna klaida – jungti 就算 su 但是 arba praleisti 也: 就算你不说，我知道 skamba klaidingai."
+				],
+				"examples": [
+					{
+						"id": "hsk6-jiusuan-ye-1",
+						"text": "就算明天下大雪，我也要去上班。",
+						"reading": "jiùsuàn míngtiān xià dàxuě, wǒ yě yào qù shàngbān.",
+						"translation": "Net jei rytoj smarkiai snigs, aš vis tiek eisiu į darbą.",
+						"focus": "就算",
+						"distractors": [
+							"因为",
+							"凡是",
+							"除非"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-jiusuan-ye-2",
+						"text": "就算你不告诉我，我也能猜到。",
+						"reading": "jiùsuàn nǐ bú gàosu wǒ, wǒ yě néng cāidào.",
+						"translation": "Net jei man nepasakysi, vis tiek galiu atspėti.",
+						"focus": "也",
+						"distractors": [
+							"才",
+							"却",
+							"所"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-jiusuan-ye-3",
+						"text": "就算再忙，也要给家里打个电话。",
+						"reading": "jiùsuàn zài máng, yě yào gěi jiā li dǎ ge diànhuà.",
+						"translation": "Kad ir koks užimtas būtum, vis tiek reikia paskambinti namo.",
+						"focus": "就算",
+						"distractors": [
+							"因为",
+							"只要",
+							"凡是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-jiusuan-ye-4",
+						"text": "就算这次失败了，也能学到不少东西。",
+						"reading": "jiùsuàn zhè cì shībài le, yě néng xuédào bù shǎo dōngxi.",
+						"translation": "Net jei šį kartą nepavyks, vis tiek galima daug ko išmokti.",
+						"focus": "也",
+						"distractors": [
+							"才",
+							"却",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-jiusuan-ye-5",
+						"text": "就算是校长来了，也没用。",
+						"reading": "jiùsuàn shì xiàozhǎng lái le, yě méi yòng.",
+						"translation": "Net jei ateitų pats mokyklos direktorius, vis tiek nepadėtų.",
+						"focus": "就算",
+						"distractors": [
+							"因为",
+							"除非",
+							"以便"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-jiusuan-ye-6",
+						"text": "虽然天气不好，但是比赛照常进行。",
+						"reading": "suīrán tiānqì bù hǎo, dànshì bǐsài zhàocháng jìnxíng.",
+						"translation": "Nors oras blogas, bet varžybos vyksta kaip numatyta.",
+						"focus": "虽然",
+						"distractors": [
+							"就算",
+							"因为",
+							"以便"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"就算",
+					"也"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "目的复句 (……，以便……)",
+			"lesson": {
+				"id": "hsk6-yibian",
+				"level": "hsk-6",
+				"title": "以便: tam, kad; kad būtų lengviau",
+				"summary": "以便 pradeda antrąjį dėmenį ir nurodo tikslą, kurį turi palengvinti pirmasis veiksmas.",
+				"pattern": [
+					"A (veiksmas), 以便 + B (tikslas)"
+				],
+				"body": [
+					"以便 (yǐbiàn) reiškia „kad, kad būtų lengviau“. Jis visada pradeda antrąjį dėmenį, po veiksmo: 请留下您的电话号码，以便我们联系您. Tikslo dėmuo gali turėti savo veiksnį (以便我们联系您, 以便大家早点回家) arba jo neturėti (以便随时查看).",
+					"以便 yra oficialus ir dažnas skelbimuose, nurodymuose ir raštiškuose prašymuose.",
+					"Gretinamajame pavyzdyje vartojamas 以免 „kad ne-“ (开车要慢一点，以免发生事故). 以便 veda prie to, ko norima, 以免 – prie to, ko reikia išvengti. Lietuviškai abiem atvejais tinka „kad“, tik antruoju pridedame neiginį; kiniškai jis jau slypi žodyje 以免. Dažna klaida – dėti 以便 pirmajame dėmenyje, pvz., 以便联系，请留下电话; dėmuo su 以便 eina antras."
+				],
+				"examples": [
+					{
+						"id": "hsk6-yibian-1",
+						"text": "请留下您的电话号码，以便我们联系您。",
+						"reading": "qǐng liúxià nín de diànhuà hàomǎ, yǐbiàn wǒmen liánxì nín.",
+						"translation": "Prašom palikti savo telefono numerį, kad galėtume su jumis susisiekti.",
+						"focus": "以便",
+						"distractors": [
+							"以免",
+							"虽",
+							"除非"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yibian-2",
+						"text": "他把闹钟定在六点，以便有时间锻炼。",
+						"reading": "tā bǎ nàozhōng dìng zài liù diǎn, yǐbiàn yǒu shíjiān duànliàn.",
+						"translation": "Jis nustato žadintuvą šeštai valandai, kad turėtų laiko pasportuoti.",
+						"focus": "以便",
+						"distractors": [
+							"以免",
+							"就算",
+							"除非"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yibian-3",
+						"text": "我们把会议提前了，以便大家早点回家。",
+						"reading": "wǒmen bǎ huìyì tíqián le, yǐbiàn dàjiā zǎo diǎn huí jiā.",
+						"translation": "Paankstinome susirinkimą, kad visi galėtų anksčiau grįžti namo.",
+						"focus": "以便",
+						"distractors": [
+							"以来",
+							"就算",
+							"凡是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yibian-4",
+						"text": "请把地址写清楚，以便快递员找到。",
+						"reading": "qǐng bǎ dìzhǐ xiě qīngchu, yǐbiàn kuàidìyuán zhǎodào.",
+						"translation": "Prašom aiškiai užrašyti adresą, kad kurjeris galėtų jį rasti.",
+						"focus": "以便",
+						"distractors": [
+							"以免",
+							"虽",
+							"就算"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yibian-5",
+						"text": "她把重要的事记在本子上，以便随时查看。",
+						"reading": "tā bǎ zhòngyào de shì jì zài běnzi shang, yǐbiàn suíshí chákàn.",
+						"translation": "Svarbius dalykus ji užsirašo į sąsiuvinį, kad bet kada galėtų pasižiūrėti.",
+						"focus": "以便",
+						"distractors": [
+							"以免",
+							"除非",
+							"凡是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk6-yibian-6",
+						"text": "开车要慢一点，以免发生事故。",
+						"reading": "kāichē yào màn yìdiǎn, yǐmiǎn fāshēng shìgù.",
+						"translation": "Vairuoti reikia lėčiau, kad neįvyktų avarija.",
+						"focus": "以免",
+						"distractors": [
+							"以便",
+							"就算",
+							"凡是"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"以便"
+				]
+			}
+		}
+	]
+}

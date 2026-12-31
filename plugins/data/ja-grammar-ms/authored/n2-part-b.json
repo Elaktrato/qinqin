@@ -60,7 +60,7 @@
 						"id": "n2-te-tamaranai-3",
 						"text": "彼の言葉が嘘のように思えてならない。",
 						"reading": "かれのことばがうそのようにおもえてならない。",
-						"translation": "Entah mengapa, saya tetap merasakan kata-katanya seperti bohong.",
+						"translation": "Saya tidak dapat menghilangkan perasaan bahawa kata-katanya itu bohong.",
 						"focus": "ならない",
 						"distractors": [
 							"なる",
@@ -1310,7 +1310,7 @@
 						"id": "n2-ni-kakete-wa-2",
 						"text": "足の速さにかけては、クラスで一番だ。",
 						"reading": "あしのはやさにかけては、クラスでいちばんだ。",
-						"translation": "Dalam hal kepantasan berlari, saya nombor satu di dalam kelas.",
+						"translation": "Dalam hal kepantasan berlari, saya nombor satu dalam kelas.",
 						"focus": "かけては",
 						"distractors": [
 							"かけるは",
@@ -2298,8 +2298,8 @@
 			"lesson": {
 				"id": "n2-hanmen",
 				"level": "n2",
-				"title": "反面: A, tetapi di sebaliknya B",
-				"summary": "反面 menunjukkan dua sisi yang bertentangan bagi perkara yang sama: ada kebaikan A, tetapi di sebaliknya ada kelemahan B (atau sebaliknya).",
+				"title": "反面: A, tetapi pada masa yang sama B",
+				"summary": "反面 menunjukkan dua sisi yang bertentangan bagi perkara yang sama: ada kebaikan A, tetapi pada masa yang sama ada kelemahan B (atau urutannya terbalik).",
 				"pattern": [
 					"bentuk biasa (Na な / である, N である) + 反面、B"
 				],
@@ -2313,7 +2313,7 @@
 						"id": "n2-hanmen-1",
 						"text": "都会の生活は便利な反面、ストレスも多い。",
 						"reading": "とかいのせいかつはべんりなはんめん、ストレスもおおい。",
-						"translation": "Kehidupan di bandar memang mudah, tetapi di sebaliknya banyak juga tekanannya.",
+						"translation": "Kehidupan di bandar memang mudah, tetapi pada masa yang sama banyak juga tekanannya.",
 						"focus": "反面",
 						"distractors": [
 							"次第",
@@ -2330,7 +2330,7 @@
 						"id": "n2-hanmen-2",
 						"text": "この仕事は給料がいい反面、休みが少ない。",
 						"reading": "このしごとはきゅうりょうがいいはんめん、やすみがすくない。",
-						"translation": "Kerja ini gajinya bagus, tetapi di sebaliknya cutinya sedikit.",
+						"translation": "Kerja ini gajinya bagus, tetapi pada masa yang sama cutinya sedikit.",
 						"focus": "いい",
 						"distractors": [
 							"よく",
@@ -2347,7 +2347,7 @@
 						"id": "n2-hanmen-3",
 						"text": "彼は厳しい反面、優しいところもある。",
 						"reading": "かれはきびしいはんめん、やさしいところもある。",
-						"translation": "Dia tegas, tetapi di sebaliknya ada juga sifat lembutnya.",
+						"translation": "Dia tegas, tetapi pada masa yang sama ada juga sifat lembutnya.",
 						"focus": "反面",
 						"distractors": [
 							"反して",
@@ -2364,7 +2364,7 @@
 						"id": "n2-hanmen-4",
 						"text": "フリーランスは自由である反面、収入が安定しない。",
 						"reading": "フリーランスはじゆうであるはんめん、しゅうにゅうがあんていしない。",
-						"translation": "Bekerja bebas memberikan kebebasan, tetapi di sebaliknya pendapatan tidak stabil.",
+						"translation": "Bekerja bebas memberikan kebebasan, tetapi pada masa yang sama pendapatan tidak stabil.",
 						"focus": "である",
 						"distractors": [
 							"だ",
@@ -2723,7 +2723,7 @@
 						"id": "n2-mono-nara-2",
 						"text": "行けるものなら、今すぐにでも会いに行きたい。",
 						"reading": "いけるものなら、いますぐにでもあいにいきたい。",
-						"translation": "Kalaulah boleh pergi, sekarang juga saya mahu pergi berjumpa denganmu.",
+						"translation": "Kalaulah boleh pergi, sekarang juga saya mahu pergi berjumpa dengan awak.",
 						"focus": "行ける",
 						"distractors": [
 							"行って",
@@ -2866,7 +2866,7 @@
 						"id": "n2-wake-ni-wa-ikanai-3",
 						"text": "上司に頼まれたら、断るわけにもいかない。",
 						"reading": "じょうしにたのまれたら、ことわるわけにもいかない。",
-						"translation": "Kalau ketua saya yang meminta, saya tidak boleh menolak juga.",
+						"translation": "Kalau ketua saya yang meminta, hendak menolak pun tidak boleh.",
 						"focus": "わけにも",
 						"distractors": [
 							"わけをも",
@@ -3115,7 +3115,7 @@
 						"id": "n2-o-hajime-3",
 						"text": "駅を中心に、新しい店が増えている。",
 						"reading": "えきをちゅうしんに、あたらしいみせがふえている。",
-						"translation": "Kedai baharu semakin bertambah di sekitar stesen sebagai pusatnya.",
+						"translation": "Kedai baharu semakin bertambah, berpusatkan kawasan stesen.",
 						"focus": "を中心に",
 						"distractors": [
 							"をもとに",

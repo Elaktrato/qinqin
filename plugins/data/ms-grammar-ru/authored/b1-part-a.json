@@ -1,0 +1,1627 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "memper-, memper-...-kan and memper-...-i",
+			"lesson": {
+				"id": "b1-memper",
+				"level": "b1",
+				"title": "memper-, memper-...-kan и memper-...-i",
+				"summary": "Memper- с прилагательным значит «сделать более каким-либо» (memperbesar, memperluas). С -kan и -i эта приставка образует частые глаголы: memperkenalkan, mempelajari, memperbaiki, mempersoalkan. Их пассив начинается с diper-.",
+				"pattern": [
+					"memper- + прилагательное: memperbesar, memperluas = увеличить, расширить",
+					"memper-...-kan / memper-...-i: memperkenalkan, mempersoalkan, memperbaiki, mempelajari",
+					"пассив: diperbesar, diperkenalkan, diperbaiki, dipelajari"
+				],
+				"body": [
+					"Memper- — это активная форма старой приставки per-. Первый звук корня после неё никогда не меняется, в отличие от корня после meN-: per + besar (большой) даёт memperbesar, per + luas (обширный) даёт memperluas. С прилагательным memper- означает, что признак становится сильнее, чем был: memperbesar (увеличить), memperluas (расширить), memperkukuh (укрепить), mempercepat (ускорить). Эти глаголы часто встречаются в новостях и в официальном малайском: Kerajaan akan memperluas program itu ke seluruh negara (Правительство распространит эту программу на всю страну). О расширении дороги малайзийцы говорят melebarkan jalan, от lebar (широкий, о ширине); luas — это «обширный», о площади или охвате. Русское «расширить» подходит в обоих случаях, поэтому следите за выбором.",
+					"Memper- сочетается также с -kan и -i, и такие глаголы лучше учить целиком. Memperkenalkan (представить, познакомить) происходит от kenal (знать человека): Izinkan saya memperkenalkan isteri saya (Позвольте представить мою жену). Mempersoalkan (поставить под сомнение, оспаривать) — от soal (вопрос, дело). Memperbaiki (улучшить) — от baik (хороший): memperbaiki prestasi (улучшить результаты). О починке сломанного малайзийцы обычно говорят membaiki или baik pulih: kedai membaiki telefon (мастерская по ремонту телефонов); memperbaiki в значении «чинить» — обычное индонезийское слово, а в Малайзии оно встречается в основном в официальных текстах. Mempelajari (изучать что-либо глубоко) происходит от ajar (учить, преподавать); обратите внимание: перед ajar приставка per- превращается в pel-, как в pelajar (учащийся), отсюда pelajari. Сравните: belajar (учиться, учить) часто стоит без дополнения или со свободно присоединённым дополнением (Saya belajar bahasa Melayu, Я учу малайский), а mempelajari более официально и означает основательное изучение предмета: Dia mempelajari sejarah Melaka (Она изучает историю Малакки). Разница похожа на русскую пару «учить» и «изучать».",
+					"В пассиве mem- заменяется на di-: diperbesar (увеличен), diperluas (расширен), diperkenalkan (представлен), diperbaiki (улучшен), dipelajari (изучен). Mutu perkhidmatan akan diperbaiki (Качество обслуживания будет улучшено). Не путайте суффиксы: правильно memperbaiki, а не memperbaikkan, и memperkenalkan, а не memperkenali.",
+					"Чем memperbesar отличается от membesarkan? Оба глагола могут значить «увеличить», и во многих предложениях подходит любой. Memper- подчёркивает, что предмет становится больше, чем был, например фотография или магазин. У membesarkan есть и значения, которых нет у memperbesar, прежде всего «вырастить ребёнка»: Dia membesarkan tiga orang anak (Она вырастила троих детей). Сказать memperbesar anak нельзя. Если сомневаетесь, помните: форма meN-...-kan более общая, а форма memper- указывает на степень."
+				],
+				"examples": [
+					{
+						"id": "b1-memper-1",
+						"text": "Syarikat itu akan memperluas perniagaannya ke Sabah tahun depan.",
+						"translation": "В следующем году эта компания расширит свой бизнес на Сабах.",
+						"focus": "memperluas",
+						"distractors": [
+							"meluas",
+							"keluasan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-memper-2",
+						"text": "Dia berusaha keras untuk memperbaiki prestasinya di sekolah.",
+						"translation": "Она изо всех сил старается улучшить свои результаты в школе.",
+						"focus": "memperbaiki",
+						"distractors": [
+							"memperbaikkan",
+							"membaik"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-memper-3",
+						"text": "Izinkan saya memperkenalkan isteri saya, Aminah.",
+						"translation": "Позвольте представить мою жену, Амину.",
+						"focus": "memperkenalkan",
+						"distractors": [
+							"memperkenali",
+							"berkenalan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-memper-4",
+						"text": "Dia mempelajari sejarah Melaka selama tiga tahun.",
+						"translation": "Она три года изучала историю Малакки.",
+						"focus": "mempelajari",
+						"distractors": [
+							"mempelajar",
+							"memperajari"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-memper-5",
+						"text": "Ramai orang mempersoalkan keputusan itu.",
+						"translation": "Многие поставили это решение под сомнение.",
+						"focus": "mempersoalkan",
+						"distractors": [
+							"mempersoali",
+							"bersoal"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-memper-6",
+						"text": "Mutu perkhidmatan bas akan diperbaiki tahun ini.",
+						"translation": "В этом году качество автобусного обслуживания будет улучшено.",
+						"focus": "diperbaiki",
+						"distractors": [
+							"memperbaiki",
+							"diperbaikkan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-memper-7",
+						"text": "Dia membesarkan tiga orang anak seorang diri.",
+						"translation": "Она одна вырастила троих детей.",
+						"focus": "membesarkan",
+						"distractors": [
+							"memperbesar",
+							"diperbesar"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"besar",
+					"luas",
+					"baik",
+					"kenal",
+					"ajar",
+					"soal",
+					"kukuh",
+					"cepat"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The passive in news and writing",
+			"lesson": {
+				"id": "b1-oleh-passive",
+				"level": "b1",
+				"title": "Пассив в новостях и на письме: di- ... oleh",
+				"summary": "В малайских новостях пассив с di- очень част: di- + глагол, а деятель стоит после oleh или не назван. Суффиксы -kan и -i сохраняются (diberikan, ditemui), впереди ставятся telah и akan, а в заголовках пассивы идут цепочкой.",
+				"pattern": [
+					"X + di-глагол + (oleh + деятель): Jambatan itu dirasmikan oleh Perdana Menteri.",
+					"telah / akan + di-: telah ditutup, akan diumumkan",
+					"заголовок: Dua lelaki ditahan, dadah dirampas"
+				],
+				"body": [
+					"Пассив с di- (с подлежащим что-то делают) — основа малайзийских новостей и официальных текстов. Он образуется заменой meN- на di-: membina (строить) превращается в dibina (построен), menutup (закрывать) — в ditutup (закрыт), mengumumkan (объявлять) — в diumumkan (объявлен). Суффиксы -kan и -i остаются: memberikan (давать) — diberikan, menemui (находить, встречать) — ditemui. Деятель, если он назван, стоит после oleh; по-русски ему соответствует творительный падеж: Jambatan itu dirasmikan oleh Perdana Menteri (Мост был торжественно открыт премьер-министром). Если деятель следует сразу за глаголом, oleh можно опустить, в том числе на письме: dirasmikan Perdana Menteri.",
+					"Очень часто деятель вообще не назван, потому что он неизвестен, очевиден или неважен: Beg itu ditemui di dalam teksi (Сумку нашли в такси), Jalan itu ditutup (Дорога закрыта). По-русски здесь часто удобнее неопределённо-личное предложение: «нашли», «объявят». В малайском нет окончаний времени, поэтому время показывают слова перед глаголом: telah и sudah — прошедшее, akan — будущее, sedang — действие в процессе. Keputusan akan diumumkan minggu depan (Результаты объявят на следующей неделе), Jalan itu telah ditutup sejak pagi (Дорога закрыта с утра).",
+					"В заголовках слова часто опускают, а пассивы ставят в ряд: Dua lelaki ditahan, dadah dirampas (Задержаны двое мужчин, изъяты наркотики). Читайте каждую часть как «подлежащее + di-глагол»: двое мужчин были задержаны, наркотики были изъяты. Малайский выбирает пассив, когда тема высказывания — предмет, на который направлено действие. По-русски в таком случае часто достаточно изменить порядок слов: Rumah itu dibina oleh datuk saya — естественный способ сказать «Этот дом построил мой дедушка», когда речь идёт о доме. Если тема — деятель, берите активный глагол с meN-: Polis sedang menyiasat kes itu (Полиция расследует это дело).",
+					"Если деятель — местоимение первого или второго лица, например saya, kami, kita, awak или kamu, пассив строится иначе, без di- (Buku itu saya beli); этой форме посвящён отдельный урок. Здесь мы говорим только о di- с деятелем третьего лица или без названного деятеля — о форме, которая встречается в каждой газете."
+				],
+				"examples": [
+					{
+						"id": "b1-oleh-passive-1",
+						"text": "Keputusan peperiksaan akan diumumkan minggu depan.",
+						"translation": "Результаты экзаменов будут объявлены на следующей неделе.",
+						"focus": "diumumkan",
+						"distractors": [
+							"mengumumkan",
+							"diumumi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-2",
+						"text": "Jambatan baharu itu dirasmikan oleh Perdana Menteri semalam.",
+						"translation": "Новый мост был вчера торжественно открыт премьер-министром.",
+						"focus": "oleh",
+						"distractors": [
+							"dengan",
+							"kepada"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-3",
+						"text": "Beg tangan yang hilang itu ditemui di dalam teksi.",
+						"translation": "Пропавшая сумочка была найдена в такси.",
+						"focus": "ditemui",
+						"distractors": [
+							"menemui",
+							"ditemu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-4",
+						"text": "Sebuah komputer riba diberikan kepada setiap pelajar.",
+						"translation": "Каждому учащемуся был выдан ноутбук.",
+						"focus": "diberikan",
+						"distractors": [
+							"memberikan",
+							"memberi"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-5",
+						"text": "Jalan itu telah ditutup sejak pagi tadi.",
+						"translation": "Эта дорога закрыта с сегодняшнего утра.",
+						"focus": "ditutup",
+						"distractors": [
+							"menutup",
+							"penutup"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-6",
+						"text": "Dua lelaki ditahan, dadah bernilai RM1 juta dirampas",
+						"translation": "Задержаны двое мужчин, изъяты наркотики на 1 миллион ринггитов",
+						"focus": "dirampas",
+						"distractors": [
+							"merampas",
+							"rampasan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-7",
+						"text": "Rumah itu dibina oleh datuk saya pada tahun 1960.",
+						"translation": "Этот дом был построен моим дедушкой в 1960 году.",
+						"focus": "dibina",
+						"distractors": [
+							"membina",
+							"terbina"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-oleh-passive-8",
+						"text": "Polis sedang menyiasat kes itu.",
+						"translation": "Полиция расследует это дело.",
+						"focus": "menyiasat",
+						"distractors": [
+							"disiasat",
+							"siasatan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"oleh",
+					"umum",
+					"temu",
+					"beri",
+					"tutup",
+					"bina",
+					"tahan",
+					"telah",
+					"akan"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "ter- or di-?",
+			"lesson": {
+				"id": "b1-ter-passive",
+				"level": "b1",
+				"title": "ter- или di-? Случайность, результат и возможность",
+				"summary": "Ter- обозначает то, что произошло без умысла, или возникшее состояние (terlanggar, tertinggal, terpaksa); di- — намеренное действие. После отрицания ter- значит «можно, мочь» (tak terkata). Некоторые слова с ter- устойчивы: tersebut, terutama.",
+				"pattern": [
+					"ter- = случайно или как результат: terlanggar, tertinggal, terpaksa",
+					"di- = сделано намеренно: Surat itu sengaja dibuka.",
+					"tidak / tak + ter- = невозможно: tak terkata, tidak terlupakan"
+				],
+				"body": [
+					"И ter-, и di- могут образовать пассив, но говорят они о разном. Di- описывает чьё-то намеренное действие: Surat itu dibuka oleh kerani (Письмо было вскрыто служащим). Ter- описывает то, что случилось без чьего-либо намерения, или возникшее состояние: Kereta saya terlanggar tiang (Моя машина случайно врезалась в столб), Payung saya tertinggal di dalam bas (Мой зонт остался в автобусе). По-русски можно сказать и «я забыл зонт», но малайский предпочитает tertinggal, потому что вы оставили его не нарочно. Другие обиходные примеры: terjatuh (случайно упасть), terminum (нечаянно выпить) и terpijak (нечаянно наступить).",
+					"Terpaksa (быть вынужденным, приходиться) — одно из самых частых слов с ter-. Оно означает, что выбора не оставляют обстоятельства, а не человек: Kami terpaksa membatalkan percutian (Нам пришлось отменить отпуск). Dipaksa (кто-то заставил) указывает на человека, который принуждает. Наречие sengaja (нарочно) сочетается с намеренными глаголами с di- или meN- и никогда — со случайным ter-, а tidak sengaja (не нарочно, нечаянно) естественно подходит к ter-: Saya tidak sengaja terpijak kakinya (Я нечаянно наступил ему на ногу).",
+					"После tidak или tak (не) приставка ter- часто значит «можно, быть в состоянии»: tidak terkata (невыразимый, не высказать словами), tidak terkira (бессчётный, не сосчитать), tidak tertanggung (невыносимый). Ter- может присоединять и -kan: tidak terlupakan (незабываемый, нельзя забыть), от lupa (забыть). Такие слова часты на письме и в речах: Jasa guru itu tidak akan terlupakan (Заслуги этого учителя никогда не забудутся). Сравните русские прилагательные «невыносимый», «незабываемый»: отрицание там тоже соединяется со значением возможности.",
+					"Некоторые слова с ter- надо просто выучить. Tersebut (данный, вышеупомянутый, от sebut, упоминать) указывает на уже названное, в основном на письме: syarikat tersebut (данная компания). Terutama (особенно, прежде всего, от utama, главный) вводит главный пример: terutama durian (особенно дуриан). Сюда же относится terkenal (знаменитый). Не путайте всё это с ter- при прилагательном в значении «самый» (terbesar, самый большой): это уже степени сравнения."
+				],
+				"examples": [
+					{
+						"id": "b1-ter-passive-1",
+						"text": "Kereta saya terlanggar tiang lampu di simpang itu.",
+						"translation": "Моя машина случайно врезалась в фонарный столб на том перекрёстке.",
+						"focus": "terlanggar",
+						"distractors": [
+							"dilanggar",
+							"melanggarkan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-2",
+						"text": "Payung saya tertinggal di dalam bas.",
+						"translation": "Мой зонт случайно остался в автобусе.",
+						"focus": "tertinggal",
+						"distractors": [
+							"meninggal",
+							"tinggalan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-3",
+						"text": "Kami terpaksa membatalkan percutian kerana banjir.",
+						"translation": "Из-за наводнения нам пришлось отменить отпуск.",
+						"focus": "terpaksa",
+						"distractors": [
+							"memaksa",
+							"paksaan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-4",
+						"text": "Surat itu sengaja dibuka oleh kerani.",
+						"translation": "Письмо было намеренно вскрыто служащим.",
+						"focus": "dibuka",
+						"distractors": [
+							"terbuka",
+							"membuka"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-5",
+						"text": "Kegembiraan mereka tidak terkata.",
+						"translation": "Их радость была невыразима.",
+						"focus": "terkata",
+						"distractors": [
+							"dikata",
+							"berkata"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-6",
+						"text": "Jasa guru itu tidak akan terlupakan.",
+						"translation": "Заслуги этого учителя никогда не забудутся.",
+						"focus": "terlupakan",
+						"distractors": [
+							"melupakan",
+							"lupaan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-7",
+						"text": "Syarikat tersebut ditubuhkan pada tahun 1995.",
+						"translation": "Данная компания была основана в 1995 году.",
+						"focus": "tersebut",
+						"distractors": [
+							"disebut",
+							"menyebut"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ter-passive-8",
+						"text": "Saya suka buah-buahan, terutama durian.",
+						"translation": "Я люблю фрукты, особенно дуриан.",
+						"focus": "terutama",
+						"distractors": [
+							"diutama",
+							"keutamaan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"langgar",
+					"tinggal",
+					"paksa",
+					"sengaja",
+					"lupa",
+					"sebut",
+					"utama",
+					"kata"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "ber-...-kan and ber-...-an",
+			"lesson": {
+				"id": "b1-ber-kan-an",
+				"level": "b1",
+				"title": "ber-...-kan и ber-...-an",
+				"summary": "Ber-...-kan значит «иметь что-либо в качестве чего-либо»: berdasarkan (основанный на), bertemakan (с темой), beratapkan (крытый чем-либо). Ber-...-an — действие многих сразу или взаимное действие: berlarian, berguguran, bersalaman, berdekatan.",
+				"pattern": [
+					"ber- + существительное + -kan + существительное: pondok beratapkan daun nipah",
+					"ber- + корень + -an: многие сразу (berlarian, berguguran)",
+					"ber- + корень + -an: друг друга, друг с другом (bersalaman, berdekatan)"
+				],
+				"body": [
+					"Ber-...-kan с существительным означает, что этим существительным служит то, что названо дальше. Pondok beratapkan daun nipah — это хижина, крышей которой служат листья пальмы нипа; atap значит «крыша». Bertemakan (с темой, на тему) происходит от tema (тема): majlis bertemakan warna putih (торжество, тема которого — белый цвет). Самое частое слово — berdasarkan (основанный на, на основе), от dasar (основа): Filem itu berdasarkan kisah benar (Этот фильм основан на реальной истории). После ber-...-kan всегда стоит существительное, которое раскрывает первое, и нужны оба: остановиться после beratapkan нельзя.",
+					"Сравните простое ber-, которое значит только «иметь»: berbumbung (с крышей), bertema (с темой, тематический). Ber-...-kan добавляет материал или содержание. Такие формы встречаются в основном на письме и в описаниях, но berdasarkan обычно и в повседневной речи.",
+					"У ber-...-an две функции. С глаголами движения и изменения эта форма показывает, что много людей или предметов делают что-то одновременно, в разных направлениях: berlarian (бегать туда-сюда, о многих), от lari (бежать), и berguguran (осыпаться, о листьях или лепестках), от gugur (опадать). Kanak-kanak berlarian di padang (Дети бегали по полю). С другими корнями она показывает, что двое или несколько участников делают что-то по отношению друг к другу: bersalaman (пожимать друг другу руки), от salam (приветствие), berpelukan (обниматься), berpandangan (смотреть друг на друга; сегодня чаще «придерживаться мнения»). Взаимное значение по-русски часто передаёт -ся: «обниматься».",
+					"Berdekatan (близко друг к другу, рядом) происходит от dekat (близко) и очень часто говорится о местах: Rumah kami berdekatan dengan masjid (Наш дом находится рядом с мечетью). Магазин, о котором сказано berdekatan, — это ближайший, расположенный рядом магазин. Не каждое слово с ber-...-an следует этим моделям, поэтому частые слова учите как лексику; два описанных значения помогут угадывать новые слова при чтении."
+				],
+				"examples": [
+					{
+						"id": "b1-ber-kan-an-1",
+						"text": "Filem itu berdasarkan kisah benar.",
+						"translation": "Этот фильм основан на реальной истории.",
+						"focus": "berdasarkan",
+						"distractors": [
+							"berdasaran",
+							"mendasar"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ber-kan-an-2",
+						"text": "Majlis makan malam itu bertemakan warna putih.",
+						"translation": "Темой того званого ужина был белый цвет.",
+						"focus": "bertemakan",
+						"distractors": [
+							"bertemaan",
+							"ditema"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ber-kan-an-3",
+						"text": "Mereka tinggal di sebuah pondok beratapkan daun nipah.",
+						"translation": "Они живут в хижине, крытой листьями нипы.",
+						"focus": "beratapkan",
+						"distractors": [
+							"beratapan",
+							"mengatapkan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ber-kan-an-4",
+						"text": "Kanak-kanak berlarian di padang selepas sekolah.",
+						"translation": "После школы дети бегали по полю кто куда.",
+						"focus": "berlarian",
+						"distractors": [
+							"berlarikan",
+							"melarikan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ber-kan-an-5",
+						"text": "Daun-daun berguguran apabila angin bertiup kencang.",
+						"translation": "Листья дружно осыпаются, когда дует сильный ветер.",
+						"focus": "berguguran",
+						"distractors": [
+							"bergugurkan",
+							"menggugurkan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ber-kan-an-6",
+						"text": "Rumah kami berdekatan dengan masjid.",
+						"translation": "Наш дом находится рядом с мечетью.",
+						"focus": "berdekatan",
+						"distractors": [
+							"berdekatkan",
+							"mendekati"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ber-kan-an-7",
+						"text": "Kedua-dua pemain bersalaman selepas perlawanan.",
+						"translation": "После матча оба игрока пожали друг другу руки.",
+						"focus": "bersalaman",
+						"distractors": [
+							"bersalamkan",
+							"menyalam"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dasar",
+					"tema",
+					"atap",
+					"lari",
+					"gugur",
+					"dekat",
+					"salam",
+					"peluk"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Abstract nouns: kebersihan, pendidikan, perkahwinan",
+			"lesson": {
+				"id": "b1-abstract-nouns",
+				"level": "b1",
+				"title": "Отвлечённые существительные: kebersihan, pendidikan, perkahwinan",
+				"summary": "Малайский образует существительные от корней: ke-...-an — качества (kebersihan), peN-...-an — процессы от глаголов с meN- (pembangunan), per-...-an — от глаголов с ber- (perkahwinan), -an — результаты (tulisan), peN- — деятель (penulis).",
+				"pattern": [
+					"ke-...-an + прилагательное: kebersihan, kebaikan, kecantikan",
+					"глагол с meN- > peN-...-an: pendidikan, pembangunan; глагол с ber- > per-...-an: perkahwinan",
+					"-an = результат или предмет: tulisan, minuman; peN- = деятель: penulis, pemandu"
+				],
+				"body": [
+					"Чтобы назвать качество, окружите прилагательное элементами ke-...-an: bersih (чистый) — kebersihan (чистота), baik (хороший, добрый) — kebaikan (добро, доброта), cantik (красивый) — kecantikan (красота), sihat (здоровый) — kesihatan (здоровье), selamat (безопасный) — keselamatan (безопасность). Модель продуктивна: её можно применить к большинству прилагательных, и вас поймут. По-русски для этого служат разные суффиксы («чистота», «безопасность», «здоровье»), а в малайском здесь одна модель.",
+					"Чтобы назвать процесс или деятельность, посмотрите на глагол. Если глагол принимает meN-, существительное обычно получает peN-...-an с тем же изменением звука: membangun (развивать, развиваться) — pembangunan (развитие), mendidik (воспитывать, обучать) — pendidikan (образование), membina (строить) — pembinaan (строительство). Если глагол принимает ber-, существительное обычно получает per-...-an: berkahwin (вступать в брак) — perkahwinan (брак, свадьба), berbincang (обсуждать) — perbincangan (обсуждение), bertemu (встречаться) — pertemuan (встреча), berjalan (идти, ехать) — perjalanan (поездка, путь). Значит, глагол подсказывает существительное; pengahwinan в значении «брак» или pembincangan — ошибки.",
+					"Простое -an называет результат или предмет: tulisan (почерк, написанный текст) от tulis (писать), minuman (напиток) от minum, makanan (еда) от makan, bacaan (чтение, то, что читают) от baca. Одно peN- называет человека или орудие действия: penulis (писатель, автор), pemandu (водитель), pembaca (читатель), pemadam (ластик). Различайте их: penulis — человек, penulisan — сам процесс написания, tulisan — то, что написано.",
+					"Многие из этих существительных получили устойчивые значения, которые надо учить как слова: kerajaan (правительство, буквально «царство, королевство»), keputusan (решение, результат), pelajaran (урок, образование), perumahan (жилищный фонд, жильё). При чтении считайте модель сильной подсказкой, а точное значение проверяйте по словарю."
+				],
+				"examples": [
+					{
+						"id": "b1-abstract-nouns-1",
+						"text": "Kebersihan tandas awam di sini sangat baik.",
+						"translation": "Чистота общественных туалетов здесь на очень хорошем уровне.",
+						"focus": "Kebersihan",
+						"distractors": [
+							"Bersihan",
+							"Perbersihan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-2",
+						"text": "Pendidikan percuma penting untuk semua kanak-kanak.",
+						"translation": "Бесплатное образование важно для всех детей.",
+						"focus": "Pendidikan",
+						"distractors": [
+							"Kedidikan",
+							"Pedidikan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-3",
+						"text": "Majlis perkahwinan mereka diadakan di Ipoh.",
+						"translation": "Их свадьба состоялась в Ипохе.",
+						"focus": "perkahwinan",
+						"distractors": [
+							"pengahwinan",
+							"kekahwinan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-4",
+						"text": "Pembangunan bandar itu berlaku dengan pesat.",
+						"translation": "Развитие этого города шло быстрыми темпами.",
+						"focus": "Pembangunan",
+						"distractors": [
+							"Bangunan",
+							"Perbangunan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-5",
+						"text": "Terima kasih atas kebaikan hati awak.",
+						"translation": "Спасибо тебе за доброту.",
+						"focus": "kebaikan",
+						"distractors": [
+							"pembaikan",
+							"perbaikan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-6",
+						"text": "Penulis buku itu berasal dari Kelantan.",
+						"translation": "Автор этой книги родом из Келантана.",
+						"focus": "Penulis",
+						"distractors": [
+							"Penulisan",
+							"Tulisan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-7",
+						"text": "Tulisan adik saya sangat kemas.",
+						"translation": "Почерк моего младшего брата очень аккуратный.",
+						"focus": "Tulisan",
+						"distractors": [
+							"Ketulisan",
+							"Pertulisan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-abstract-nouns-8",
+						"text": "Perbincangan itu mengambil masa dua jam.",
+						"translation": "Обсуждение заняло два часа.",
+						"focus": "Perbincangan",
+						"distractors": [
+							"Pembincangan",
+							"Kebincangan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bersih",
+					"baik",
+					"cantik",
+					"didik",
+					"bangun",
+					"kahwin",
+					"bincang",
+					"tulis",
+					"sihat"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "The old infixes -el-, -em-, -er-",
+			"lesson": {
+				"id": "b1-infixes",
+				"level": "b1",
+				"title": "Старые инфиксы -el-, -em-, -er-",
+				"summary": "В некоторых малайских словах есть старый инфикс -el-, -em- или -er- после первого согласного корня: gelembung, gemuruh, gerigi, telunjuk, seruling, jelajah. Инфиксы больше не продуктивны; учите сами слова, а при чтении угадывайте значение по корню.",
+				"pattern": [
+					"t + el + unjuk = telunjuk (от tunjuk); g + em + uruh = gemuruh (от guruh)",
+					"g + er + igi = gerigi (от gigi); s + er + uling = seruling (от suling)",
+					"готовые слова: их узнают, но новых не образуют"
+				],
+				"body": [
+					"Кроме приставок и суффиксов в малайском есть три инфикса, то есть части, которые вставляются внутрь корня после его первого согласного: -el-, -em- и -er-. Telunjuk (указательный палец) — это tunjuk (указывать) с -el-: палец, которым указывают. Gemuruh (рокот, грохот) — это guruh (гром) с -em-. Gerigi (зубчики, зазубренный край) — это gigi (зуб) с -er-; чаще всего встречается bergerigi (зубчатый, зазубренный). Seruling (флейта) связано с suling (флейта, дудка), а gelembung (пузырь) обычно возводят к gembung (вздутый) с -el-.",
+					"Эти инфиксы давно перестали быть продуктивными. Нельзя добавить -el- к корню и получить новое слово, и сами малайзийцы больше не ощущают их как отдельные части. Каждое такое слово — просто лексика со своим значением, часто с оттенком повторения, силы или сходства с корнем: gerigi — множество мелких зубчиков, gemuruh — долгий раскатистый звук.",
+					"Jelajah (странствовать, исследовать) происходит от jajah (объезжать; сегодня в основном «колонизировать») с -el-. Слово принимает обычные приставки: menjelajah (исследовать, путешествовать), penjelajah (исследователь, путешественник). Будьте внимательны, потому что значение корня сместилось: menjajah значит «колонизировать», а menjelajah — «исследовать». Mereka menjelajah hutan (Они исследовали лес) — правильно; menjajah hutan значило бы, что лес колонизируют.",
+					"Зачем их вообще учить? Они встречаются при чтении, в песнях и описаниях, и узнанный корень помогает догадаться о значении: увидев gemetar (дрожать), вы можете связать его с getar (вибрировать, трепетать), а gemilang (блестящий, славный) — с gilang (сияющий). Tepukan gemuruh (бурные, буквально «громовые», аплодисменты) — устойчивое сочетание, которое можно услышать, когда говорят об удачном концерте."
+				],
+				"examples": [
+					{
+						"id": "b1-infixes-1",
+						"text": "Kanak-kanak itu suka meniup gelembung sabun.",
+						"translation": "Этот ребёнок любит пускать мыльные пузыри.",
+						"focus": "gelembung",
+						"distractors": [
+							"gemelbung",
+							"gerembung"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infixes-2",
+						"text": "Tepukan gemuruh kedengaran selepas persembahan itu.",
+						"translation": "После выступления раздались бурные аплодисменты.",
+						"focus": "gemuruh",
+						"distractors": [
+							"guruhan",
+							"guruh"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infixes-3",
+						"text": "Dia menunjuk ke arah peta dengan jari telunjuk.",
+						"translation": "Она показала на карту указательным пальцем.",
+						"focus": "telunjuk",
+						"distractors": [
+							"tenunjuk",
+							"terunjuk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infixes-4",
+						"text": "Pak cik saya pandai bermain seruling.",
+						"translation": "Мой дядя хорошо играет на флейте.",
+						"focus": "seruling",
+						"distractors": [
+							"seluling",
+							"semuling"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infixes-5",
+						"text": "Mereka menjelajah hutan Taman Negara selama seminggu.",
+						"translation": "Они неделю исследовали лес Таман-Негара.",
+						"focus": "menjelajah",
+						"distractors": [
+							"menjajah",
+							"mengelajah"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infixes-6",
+						"text": "Tepi daun pokok itu bergerigi.",
+						"translation": "Края листьев этого дерева зубчатые.",
+						"focus": "bergerigi",
+						"distractors": [
+							"bergegigi",
+							"bergelegi"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gemuruh",
+					"gerigi",
+					"telunjuk",
+					"seruling",
+					"jelajah",
+					"tunjuk",
+					"guruh",
+					"gigi"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Reporting what someone said: bahawa, kata, menurut",
+			"lesson": {
+				"id": "b1-reported",
+				"level": "b1",
+				"title": "Передача чужих слов: bahawa, kata, menurut",
+				"summary": "Утверждение передают с berkata (bahawa) или kata, вопрос — с bertanya sama ada или вопросительным словом, источник — с menurut. У memberitahu слушатель — прямое дополнение. Время глагола не сдвигается: в малайском его нет.",
+				"pattern": [
+					"X berkata bahawa ... / X memberitahu Y bahawa ...",
+					"X bertanya sama ada ... / X bertanya di mana ...",
+					"Menurut X, ... / «...,» kata X."
+				],
+				"body": [
+					"Чтобы передать утверждение, возьмите berkata (говорить, сказать), а за ним bahawa (что): Menteri itu berkata bahawa harga minyak tidak akan naik (Министр сказал, что цены на топливо не вырастут). Bahawa — нормативный союз письменной речи; в разговоре говорят kata или cakap (говорить) и часто опускают bahawa: Dia kata dia penat (Она сказала, что устала). В непринуждённой речи на месте bahawa бывает и yang (Dia cakap yang dia penat); такое yang только разговорное, поэтому пишите bahawa. При прямой речи глагол стоит после цитаты: «Saya penat,» kata Siti («Я устала», — сказала Сити).",
+					"Memberitahu (сообщить) принимает того, кому сообщают, как прямое дополнение, без предлога, хотя по-русски здесь дательный падеж: Dia memberitahu saya bahawa dia akan berpindah (Он сообщил мне, что переедет). Berkata так присоединить слушателя не может; при berkata он стоит после kepada: berkata kepada saya (сказать мне). Чтобы назвать источник, начните с menurut (согласно, по словам): Menurut ramalan cuaca, esok akan hujan (По прогнозу погоды, завтра будет дождь). В Малайзии в том же значении употребляют и mengikut (согласно).",
+					"Общий вопрос, на который отвечают «да» или «нет», передают с bertanya (спрашивать) и sama ada (ли): Ibu bertanya sama ada saya sudah makan (Мама спросила, поел ли я). В отличие от русской частицы «ли», sama ada стоит в начале придаточного. Если в вопросе есть вопросительное слово, оно сохраняется, а порядок слов обычный повествовательный: Cikgu bertanya di mana saya tinggal (Учитель спросил, где я живу). Bahawa с вопросами не употребляется.",
+					"Сдвига времён, как в английском, здесь нет, и русскоязычным это привычно: «сказал, что переедет». У малайских глаголов нет времени, поэтому сдвигать нечего: akan (показатель будущего) из исходной фразы остаётся akan, а tinggal (жить) остаётся tinggal. Меняются, как и по-русски, местоимения и слова времени: saya (я) превращается в dia (он, она), а esok (завтра) в рассказе — в keesokan harinya (на следующий день)."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-1",
+						"text": "Menteri itu berkata bahawa harga minyak tidak akan naik.",
+						"translation": "Министр сказал, что цены на топливо не вырастут.",
+						"focus": "bahawa",
+						"distractors": [
+							"sama ada",
+							"supaya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-2",
+						"text": "Menurut ramalan cuaca, esok akan hujan.",
+						"translation": "Согласно прогнозу погоды, завтра будет дождь.",
+						"focus": "Menurut",
+						"distractors": [
+							"Bahawa",
+							"Berkata"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-3",
+						"text": "Ibu bertanya sama ada saya sudah makan.",
+						"translation": "Мама спросила, поел ли я уже.",
+						"focus": "sama ada",
+						"distractors": [
+							"bahawa",
+							"supaya"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-4",
+						"text": "Dia memberitahu saya bahawa dia akan berpindah ke Johor.",
+						"translation": "Он сообщил мне, что переедет в Джохор.",
+						"focus": "memberitahu",
+						"distractors": [
+							"berkata",
+							"bertanya"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-5",
+						"text": "Cikgu bertanya di mana saya tinggal.",
+						"translation": "Учитель спросил, где я живу.",
+						"focus": "di mana",
+						"distractors": [
+							"supaya",
+							"bahawa"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-6",
+						"text": "\"Saya penat,\" kata Siti.",
+						"translation": "«Я устала», — сказала Сити.",
+						"focus": "kata",
+						"distractors": [
+							"bahawa",
+							"sama ada"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kata",
+					"bahawa",
+					"menurut",
+					"tanya",
+					"beritahu",
+					"sama"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "For, so that: untuk, supaya, agar, bagi",
+			"lesson": {
+				"id": "b1-purpose",
+				"level": "b1",
+				"title": "Для, чтобы: untuk, supaya, agar, bagi",
+				"summary": "Untuk и bagi стоят перед глаголом или существительным (для, чтобы); supaya и agar вводят целое придаточное (чтобы). Demi значит «ради», bagi pihak — «от имени». Kerana называет причину, а не цель.",
+				"pattern": [
+					"untuk / bagi + глагол или существительное: Kami menyimpan wang untuk membeli rumah.",
+					"supaya / agar + придаточное: Saya bangun awal supaya tidak terlepas bas.",
+					"demi keluarga = ради семьи; bagi pihak syarikat = от имени компании"
+				],
+				"body": [
+					"Untuk (для, чтобы) — обиходное слово для цели перед глаголом или существительным: Kami menyimpan wang untuk membeli rumah (Мы копим деньги, чтобы купить дом), Hadiah ini untuk awak (Этот подарок для тебя). Bagi (для, чтобы) делает то же в более официальном малайском: bagi memastikan keselamatan (чтобы обеспечить безопасность). Bagi + человек означает также «что касается этого человека, на его взгляд»: Bagi saya, filem itu membosankan (По мне, фильм был скучный).",
+					"Supaya (чтобы) и agar (чтобы, немного официальнее) вводят целое придаточное, которое называет цель: Saya bangun awal supaya tidak terlepas bas (Я встал рано, чтобы не опоздать на автобус), Sila bercakap dengan kuat agar semua orang dapat mendengar (Пожалуйста, говорите громко, чтобы все могли слышать). Они взаимозаменяемы; в речи чаще supaya. Русское «чтобы» покрывает и untuk, и supaya, поэтому смотрите, что идёт дальше: только глагол или целое придаточное.",
+					"Demi (ради) добавляет вес и чувство: Dia bekerja keras demi keluarganya (Он много работает ради своей семьи). Bagi pihak (от имени) — устойчивое сочетание: Bagi pihak syarikat, saya ingin mengucapkan terima kasih (От имени компании я хотел бы выразить благодарность).",
+					"Не путайте цель с причиной. Kerana (потому что) смотрит назад, на причину: Ali tidak datang kerana dia demam (Али не пришёл, потому что у него была температура). Supaya смотрит вперёд, на цель. Спросите себя: это то, почему что-то произошло (kerana), или то, чего хотят достичь (untuk, supaya)?"
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-1",
+						"text": "Saya bangun awal supaya tidak terlepas bas.",
+						"translation": "Я встал рано, чтобы не опоздать на автобус.",
+						"focus": "supaya",
+						"distractors": [
+							"kerana",
+							"walaupun"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-2",
+						"text": "Dia bekerja keras demi keluarganya.",
+						"translation": "Он много работает ради своей семьи.",
+						"focus": "demi",
+						"distractors": [
+							"supaya",
+							"agar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-3",
+						"text": "Ali tidak datang kerana dia demam.",
+						"translation": "Али не пришёл, потому что у него была температура.",
+						"focus": "kerana",
+						"distractors": [
+							"supaya",
+							"untuk"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-4",
+						"text": "Kami menyimpan wang untuk membeli rumah.",
+						"translation": "Мы копим деньги, чтобы купить дом.",
+						"focus": "untuk",
+						"distractors": [
+							"bahawa",
+							"sama ada"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-5",
+						"text": "Bagi pihak syarikat, saya ingin mengucapkan terima kasih.",
+						"translation": "От имени компании я хотел бы выразить благодарность.",
+						"focus": "pihak",
+						"distractors": [
+							"untuk",
+							"demi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-6",
+						"text": "Sila bercakap dengan kuat agar semua orang dapat mendengar.",
+						"translation": "Пожалуйста, говорите громко, чтобы все могли слышать.",
+						"focus": "agar",
+						"distractors": [
+							"kerana",
+							"bagi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-7",
+						"text": "Bagi saya, filem itu agak membosankan.",
+						"translation": "По мне, этот фильм был скучноват.",
+						"focus": "Bagi",
+						"distractors": [
+							"Supaya",
+							"Agar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"untuk",
+					"bagi",
+					"supaya",
+					"agar",
+					"demi",
+					"pihak",
+					"kerana"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Although: walaupun, meskipun, biarpun",
+			"lesson": {
+				"id": "b1-although",
+				"level": "b1",
+				"title": "Хотя: walaupun, meskipun, biarpun",
+				"summary": "Walaupun, meskipun, biarpun и sungguhpun значат «хотя» и вводят придаточное до или после главного. Walau bagaimanapun и namun значат «однако» и обычно начинают новое предложение. Sekalipun чаще стоит после слова: mahal sekalipun, даже если это дорого.",
+				"pattern": [
+					"Walaupun / Meskipun + придаточное, главное предложение (или наоборот)",
+					"Предложение. Walau bagaimanapun, ... / Namun, ...",
+					"прилагательное или существительное + sekalipun = даже если, даже"
+				],
+				"body": [
+					"Walaupun (хотя) — обиходное слово: Walaupun hujan lebat, dia tetap datang (Хотя шёл сильный дождь, он всё равно пришёл). Meskipun значит то же, но в Малайзии относится в основном к письменной речи (в индонезийском оно гораздо чаще); biarpun (хотя, пусть и) и sungguhpun (хотя) более книжные. Придаточное с «хотя» может стоять в начале, тогда после него запятая, или после главного: Dia tetap ceria meskipun sedang sakit (Она остаётся весёлой, хотя болеет). В главном предложении часто стоит tetap (всё равно, всё так же), которое подчёркивает противопоставление.",
+					"В нормативном малайском после walaupun в главное предложение не добавляют tetapi (но). По-русски «хотя …, но …» встречается, поэтому следите, чтобы не перенести эту привычку. В речи вы услышите Walaupun ..., tetapi ..., но на письме этого избегайте.",
+					"Walau bagaimanapun (однако, тем не менее) и namun (однако, и всё же) выполняют другую работу: они связывают высказывание с целым предыдущим предложением и обычно стоят в начале нового, с запятой. Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya (Дом стоит дорого. Однако мы всё равно хотим его купить). Namun короче и тоже очень употребительно: Saya sudah berusaha. Namun, saya masih gagal (Я старался. И всё же у меня не получилось). Namun может также соединять две части после запятой (Dia kaya, namun dia tidak sombong; Он богат, однако не высокомерен), а walaupun так связать высказывание с целым предыдущим предложением не может никогда.",
+					"Sekalipun (даже если, даже) обычно стоит после слова, к которому относится, тогда как русское «даже» стоит перед ним: Mahal sekalipun, dia tetap akan membelinya (Даже если это дорого, он всё равно это купит), Menteri sekalipun mesti mematuhi undang-undang (Даже министр обязан соблюдать закон). Оно может и открывать придаточное, как walaupun, в основном на письме: Sekalipun dia kaya, dia hidup sederhana (Хотя он богат, он живёт скромно)."
+				],
+				"examples": [
+					{
+						"id": "b1-although-1",
+						"text": "Walaupun hujan lebat, dia tetap datang.",
+						"translation": "Хотя шёл сильный дождь, он всё равно пришёл.",
+						"focus": "Walaupun",
+						"distractors": [
+							"Kerana",
+							"Supaya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-although-2",
+						"text": "Dia tetap ceria meskipun sedang sakit.",
+						"translation": "Она остаётся весёлой, хотя болеет.",
+						"focus": "meskipun",
+						"distractors": [
+							"kerana",
+							"agar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-although-3",
+						"text": "Harga rumah itu mahal. Walau bagaimanapun, kami tetap mahu membelinya.",
+						"translation": "Дом стоит дорого. Однако мы всё равно хотим его купить.",
+						"focus": "Walau bagaimanapun",
+						"distractors": [
+							"Walaupun",
+							"Meskipun"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-although-4",
+						"text": "Biarpun miskin, keluarga itu sangat bahagia.",
+						"translation": "Хотя эта семья бедна, она очень счастлива.",
+						"focus": "Biarpun",
+						"distractors": [
+							"Bahawa",
+							"Supaya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-although-5",
+						"text": "Sungguhpun penat, dia menyiapkan kerja rumahnya.",
+						"translation": "Хотя она и устала, она доделала домашнее задание.",
+						"focus": "Sungguhpun",
+						"distractors": [
+							"Supaya",
+							"Agar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-although-6",
+						"text": "Saya sudah berusaha. Namun, saya masih gagal.",
+						"translation": "Я старался. И всё же у меня не получилось.",
+						"focus": "Namun",
+						"distractors": [
+							"Walaupun",
+							"Meskipun"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-although-7",
+						"text": "Mahal sekalipun, dia tetap akan membelinya.",
+						"translation": "Даже если это дорого, он всё равно это купит.",
+						"focus": "sekalipun",
+						"distractors": [
+							"sahaja",
+							"kerana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"walaupun",
+					"meskipun",
+					"namun",
+					"sekalipun",
+					"tetap"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Linking ideas: malah, bahkan, sebaliknya, selain itu",
+			"lesson": {
+				"id": "b1-connectors",
+				"level": "b1",
+				"title": "Связь мыслей: malah, bahkan, sebaliknya, selain itu",
+				"summary": "Malah и bahkan добавляют более сильный довод (более того, даже); selain itu и tambahan pula — ещё один довод; sebaliknya — противоположное; sementara itu — «тем временем»; padahal — «хотя на самом деле»; justeru в Малайзии — «поэтому».",
+				"pattern": [
+					"bukan sahaja ..., malah / bahkan ... = не только ..., но и ...",
+					"Selain itu, / Tambahan pula, ... = кроме того, к тому же",
+					"sebaliknya = наоборот; padahal = хотя на самом деле; justeru = поэтому"
+				],
+				"body": [
+					"Malah (более того, даже, но и) добавляет к сказанному более сильный довод: Dia bukan sahaja pandai, malah sangat rajin (Она не только умная, но и очень старательная). Bahkan (даже, более того) близко по смыслу и чуть официальнее: Ramai orang datang, bahkan menteri pun (даже) hadir (Пришло много людей, присутствовал даже министр). Malah может и поправлять неверное ожидание, примерно как «напротив».",
+					"Чтобы добавить равный по весу довод, начните новое предложение с Selain itu (кроме того, помимо этого) или Tambahan pula (к тому же, вдобавок): Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah (Дом находится рядом со станцией LRT. Кроме того, аренда недорогая). Sebaliknya (наоборот, напротив) вводит противоположное тому, чего ожидали или что отрицали: Dia tidak marah; sebaliknya, dia ketawa (Он не рассердился; наоборот, он засмеялся). Namun (однако) выражает простое противопоставление, как в уроке о «хотя».",
+					"Sementara itu (тем временем) переходит к тому, что происходит одновременно: Ibu memasak di dapur. Sementara itu, ayah membasuh kereta (Мама готовила на кухне. Тем временем папа мыл машину). Padahal (хотя на самом деле, тогда как) — написание по словарю Kamus Dewan, встречается и раздельное pada hal; это слово показывает, что правда противоречит сказанному или ожидаемому: Dia kata dia sibuk, padahal dia sedang menonton televisyen (Он сказал, что занят, хотя на самом деле смотрел телевизор).",
+					"Justeru в малайском языке Малайзии значит «поэтому, следовательно» и очень часто встречается в официальных текстах и речах: Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu (Загрязнение усиливается. Поэтому правительство вводит новые законы). Более старое значение «именно, как раз», которое ещё приводит Kamus Dewan, в повседневной речи Малайзии редко; в индонезийском justru значит «именно» или «наоборот», поэтому не переносите это значение в малайский язык Малайзии."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-1",
+						"text": "Dia bukan sahaja pandai, malah sangat rajin.",
+						"translation": "Она не только умная, но и очень старательная.",
+						"focus": "malah",
+						"distractors": [
+							"sebaliknya",
+							"padahal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-2",
+						"text": "Rumah itu dekat dengan stesen LRT. Selain itu, sewanya murah.",
+						"translation": "Дом находится рядом со станцией LRT. Кроме того, аренда недорогая.",
+						"focus": "Selain itu",
+						"distractors": [
+							"Sebaliknya",
+							"Sementara itu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-3",
+						"text": "Dia tidak marah; sebaliknya, dia ketawa.",
+						"translation": "Он не рассердился; наоборот, он засмеялся.",
+						"focus": "sebaliknya",
+						"distractors": [
+							"selain itu",
+							"tambahan pula"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-4",
+						"text": "Ibu memasak di dapur. Sementara itu, ayah membasuh kereta.",
+						"translation": "Мама готовила на кухне. Тем временем папа мыл машину.",
+						"focus": "Sementara itu",
+						"distractors": [
+							"Malah",
+							"Justeru"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-5",
+						"text": "Dia kata dia sibuk, padahal dia sedang menonton televisyen.",
+						"translation": "Он сказал, что занят, хотя на самом деле смотрел телевизор.",
+						"focus": "padahal",
+						"distractors": [
+							"tambahan pula",
+							"selain itu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-6",
+						"text": "Pencemaran semakin teruk. Justeru, kerajaan memperkenalkan undang-undang baharu.",
+						"translation": "Загрязнение усиливается. Поэтому правительство вводит новые законы.",
+						"focus": "Justeru",
+						"distractors": [
+							"Padahal",
+							"Sebaliknya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-7",
+						"text": "Ramai orang datang ke majlis itu, bahkan menteri pun hadir.",
+						"translation": "На мероприятие пришло много людей, присутствовал даже министр.",
+						"focus": "bahkan",
+						"distractors": [
+							"sebaliknya",
+							"padahal"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"malah",
+					"bahkan",
+					"sebaliknya",
+					"selain",
+					"tambahan",
+					"namun",
+					"sementara",
+					"padahal"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "More on yang: whose, with whom",
+			"lesson": {
+				"id": "b1-yang-more",
+				"level": "b1",
+				"title": "Ещё о yang: «чей», «с которым», титулы и «тот, который»",
+				"summary": "«Чей, у которого» по-малайски — yang + существительное + -nya (orang yang rumahnya besar), а «с которым» обычно передают через yang ... dengan. Место присоединяет tempat. С yang начинаются титулы монарха и официальных лиц и именные группы: yang penting, yang merah.",
+				"pattern": [
+					"orang yang rumahnya besar = человек, у которого большой дом",
+					"wanita yang bercakap dengan saya; kedai tempat saya bekerja",
+					"Yang di-Pertuan Agong, Yang Berhormat; yang penting, yang biru"
+				],
+				"body": [
+					"В малайском нет особого союзного слова со значением «чей», а yang не склоняется, как русское «который». Вместо этого берут yang (который) и отмечают предмет обладания элементом -nya (его, её): orang yang rumahnya besar (человек, у которого большой дом, буквально «человек, что дом его большой»). Lelaki yang keretanya dicuri itu sudah membuat laporan polis (Мужчина, чью машину украли, уже подал заявление в полицию). Без -nya предложение разваливается, поэтому запомните пару yang ... -nya.",
+					"Для «с которым» есть дословное соответствие dengan siapa, которое может встретиться в переводных текстах, но нормативная грамматика считает его калькой с английского, и для большинства малайзийцев оно звучит чужеродно. Естественнее сделать человека подлежащим при yang: Wanita yang bercakap dengan saya tadi ialah pengurus baharu (Женщина, которая только что разговаривала со мной, — новый менеджер). Для мест связкой служит tempat (место): kedai tempat saya bekerja (магазин, где я работаю). Yang при названии места возможно, только если это место — подлежащее или дополнение глагола: tempat yang saya lawati (место, которое я посетил). Чтобы сказать, что там происходит, берите tempat или вернитесь к месту с помощью di situ (там) в отдельном предложении: Itulah kampung saya; di situlah saya dibesarkan (Это моя деревня; там я и вырос). Не используйте здесь как союзное слово di mana, хотя по-русски стоит «где»: вы его услышите, но это перевод английского where, и в нормативном малайском его не одобряют.",
+					"С yang начинаются и многие титулы монарха и официальных лиц, где оно значит примерно «тот, кто»: Yang di-Pertuan Agong (король Малайзии; обратите внимание на малайзийское написание Agong), Yang Berhormat или YB (достопочтенный, о членах парламента и законодательных собраний штатов), Yang Amat Berhormat (о премьер-министре и главных министрах штатов), Yang Berbahagia (об обладателях почётных званий). Индонезийское Yang Terhormat — не малайзийская форма.",
+					"Наконец, yang с прилагательным или глаголом без существительного работает как «тот, который» или «то, что»: yang merah (красный, тот, что красный), yang biru (синий, тот, что синий), yang penting (то, что важно; главное). По-русски часто достаточно одного прилагательного, а в малайском нужно yang. Yang penting, kamu selamat (Главное, что ты в безопасности) — очень частое начало предложения."
+				],
+				"examples": [
+					{
+						"id": "b1-yang-more-1",
+						"text": "Saya kenal seorang pelajar yang bapanya seorang doktor.",
+						"translation": "Я знаю одного ученика, отец которого — врач.",
+						"focus": "bapanya",
+						"distractors": [
+							"bapa",
+							"dia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-2",
+						"text": "Lelaki yang keretanya dicuri itu sudah membuat laporan polis.",
+						"translation": "Мужчина, чью машину украли, уже подал заявление в полицию.",
+						"focus": "yang",
+						"distractors": [
+							"siapa",
+							"di mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-3",
+						"text": "Inilah kedai tempat saya bekerja dulu.",
+						"translation": "Вот магазин, где я раньше работал.",
+						"focus": "tempat",
+						"distractors": [
+							"siapa",
+							"di mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-4",
+						"text": "Wanita yang bercakap dengan saya tadi ialah pengurus baharu.",
+						"translation": "Женщина, которая только что разговаривала со мной, — новый менеджер.",
+						"focus": "yang",
+						"distractors": [
+							"siapa",
+							"dengan siapa"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-5",
+						"text": "Yang di-Pertuan Agong akan berangkat ke Sabah esok.",
+						"translation": "Король Малайзии завтра отправится в Сабах.",
+						"focus": "Yang",
+						"distractors": [
+							"Tuan",
+							"Sang"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-6",
+						"text": "Yang Berhormat Menteri akan merasmikan majlis itu.",
+						"translation": "Достопочтенный министр торжественно откроет это мероприятие.",
+						"focus": "Berhormat",
+						"distractors": [
+							"Berhormati",
+							"Terhormat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-7",
+						"text": "Yang penting, kamu selamat.",
+						"translation": "Главное, что ты в безопасности.",
+						"focus": "Yang",
+						"distractors": [
+							"Siapa",
+							"Apa"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-yang-more-8",
+						"text": "Saya mahu baju yang merah, bukan yang biru.",
+						"translation": "Я хочу красную рубашку, а не синюю.",
+						"focus": "yang biru",
+						"distractors": [
+							"itu biru",
+							"apa biru"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"yang",
+					"tempat",
+					"hormat",
+					"penting",
+					"siapa"
+				]
+			}
+		}
+	]
+}

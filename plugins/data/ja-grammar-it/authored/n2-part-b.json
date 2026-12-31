@@ -776,7 +776,7 @@
 						"id": "n2-nai-koto-ni-wa-1",
 						"text": "実際に会ってみないことには、どんな人か分からない。",
 						"reading": "じっさいにあってみないことには、どんなひとかわからない。",
-						"translation": "Se non la si incontra di persona, non si può sapere che tipo di persona sia.",
+						"translation": "Se non si incontra qualcuno di persona, non si può capire che tipo sia.",
 						"focus": "ないことには",
 						"distractors": [
 							"ないことは",
@@ -1028,7 +1028,7 @@
 						"id": "n2-ni-ojite-1",
 						"text": "予算に応じて、プランを選べます。",
 						"reading": "よさんにおうじて、プランをえらべます。",
-						"translation": "Puoi scegliere il piano in base al tuo budget.",
+						"translation": "Si può scegliere il piano in base al proprio budget.",
 						"focus": "に応じて",
 						"distractors": [
 							"に反して",
@@ -1692,7 +1692,7 @@
 						"id": "n2-ni-hoka-naranai-1",
 						"text": "成功したのは、皆さんの協力のおかげにほかならない。",
 						"reading": "せいこうしたのは、みなさんのきょうりょくのおかげにほかならない。",
-						"translation": "Se abbiamo avuto successo, non è che grazie alla collaborazione di tutti voi.",
+						"translation": "Se abbiamo avuto successo, non lo dobbiamo ad altro che alla collaborazione di tutti voi.",
 						"focus": "にほかならない",
 						"distractors": [
 							"にほかない",
@@ -2824,7 +2824,7 @@
 				],
 				"body": [
 					"Uniscilo alla forma del dizionario per qualcosa che non è lecito fare: 休むわけにはいかない (non posso assentarmi, è una riunione importante). Uniscilo alla forma in ない per qualcosa che non si può evitare di fare: 助けないわけにはいかない (devo aiutare). わけにもいかない aggiunge che anche questa possibilità è chiusa. Il motivo di solito viene prima.",
-					"Un errore comune è usarlo per un'incapacità fisica; per quella usa la forma potenziale (泳げない). L'italiano «non posso» copre entrambi i casi, il giapponese li distingue: わけにはいかない riguarda l'obbligo.",
+					"Un errore comune è usarlo per un'incapacità fisica; per quella usa la forma potenziale (泳げない). L'italiano «non posso» può esprimere sia un impedimento fisico sia un dovere (per un'abilità si dice «non so»: non so nuotare); il giapponese distingue i casi: わけにはいかない riguarda l'obbligo.",
 					"L'esempio di contrasto usa わけがない (負けるわけがない), che giudica qualcosa impossibile: non c'è modo che perdiamo. わけにはいかない riguarda ciò che si ha il permesso o l'obbligo di fare."
 				],
 				"examples": [

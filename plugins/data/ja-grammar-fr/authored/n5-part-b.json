@@ -521,7 +521,7 @@
 				"body": [
 					"Formez la forme en て et ajoutez います : 降っています, しています, 働いています, 住んでいます. Avec les verbes d’action, le sens est « être en train de » : 雨が降っています, 電話をしています. La forme décrit aussi une situation durable : 銀行で働いています veut dire « travaille dans une banque ». Le français se contente souvent du présent (« il pleut », « il travaille »), si bien qu’on oublie facilement ている.",
 					"Avec les verbes de changement, elle décrit le résultat toujours valable : 住んでいます, c’est « habiter » (on s’y est installé et on y est toujours), 結婚しています, c’est « être marié ». 結婚しました rapporte seulement l’événement : « s’est marié ».",
-					"L’exemple de contraste emploie le simple ます pour une action unique à venir : 明日、友だちの家へ行きます. ます présente une action entière, souvent future ; ている regarde une action en cours ou un état qui demeure. Une erreur fréquente consiste à ajouter いる à la forme du dictionnaire ou à la base en ます, comme dans するています ; il suit toujours la forme en て."
+					"L’exemple de contraste emploie le simple ます pour une action unique à venir : 明日、友だちの家へ行きます. ます présente une action entière, souvent future ; ている envisage une action en cours ou un état qui demeure. Une erreur fréquente consiste à ajouter いる à la forme du dictionnaire ou à la base en ます, comme dans するています ; il suit toujours la forme en て."
 				],
 				"examples": [
 					{
@@ -763,7 +763,7 @@
 			"lesson": {
 				"id": "n5-naide",
 				"level": "n5",
-				"title": "La forme en ない et ないでください : demander de ne pas faire",
+				"title": "La forme en ない et ないでください : demander de ne pas faire quelque chose",
 				"summary": "La forme en ない est la négation neutre du verbe ; ajoutez-y でください pour demander à quelqu’un de ne pas faire quelque chose.",
 				"pattern": [
 					"V-ない",
@@ -1019,7 +1019,7 @@
 				"body": [
 					"Prenez la forme neutre du passé en た et ajoutez ことがあります : 登ったことがあります, « j’en ai déjà fait l’ascension ». La question 食べたことがありますか demande « en avez-vous déjà mangé ? ». La négation ことがありません, souvent accompagnée de 一度も, veut dire « ne… jamais ».",
 					"La tournure parle d’une expérience de vie, pas d’un événement daté. Elle ne se combine pas avec un moment précis comme 昨日 ; dans ce cas, employez le simple passé poli en ました. En français, le passé composé sert dans les deux cas et c’est souvent « déjà » ou « jamais » qui signale l’expérience.",
-					"L’exemple de contraste est 昨日、映画を見ました, un simple passé avec une date. Une erreur fréquente consiste à employer la forme du dictionnaire, comme dans 見ることがあります ; cela veut dire « il arrive que je regarde », c’est une autre tournure. L’expérience demande toujours la forme en た."
+					"L’exemple de contraste est 昨日、映画を見ました, un simple passé avec une date. Une erreur fréquente consiste à employer la forme du dictionnaire, comme dans 見ることがあります ; cela veut dire « il m’arrive de regarder », c’est une autre tournure. L’expérience demande toujours la forme en た."
 				],
 				"examples": [
 					{
@@ -1134,7 +1134,7 @@
 				"id": "n5-tari",
 				"level": "n5",
 				"title": "たり〜たりする : faire des choses comme A et B",
-				"summary": "V-たり、V-たりします cite quelques actions en exemple, sans ordre fixe ; la liste se termine par する, qui porte le temps.",
+				"summary": "V-たり、V-たりします cite quelques actions à titre d’exemples, sans ordre fixe ; la liste se termine par する, qui porte le temps.",
 				"pattern": [
 					"V1-たり、V2-たり + します / しました",
 					"V-たり + します (un seul exemple)"
@@ -1167,7 +1167,7 @@
 						"id": "n5-tari-2",
 						"text": "休みの日は本を読んだり、映画を見たりします。",
 						"reading": "やすみのひはほんをよんだり、えいがをみたりします。",
-						"translation": "Mes jours de repos, je lis des livres, je regarde des films, etc.",
+						"translation": "Pendant mes jours de repos, je lis des livres, je regarde des films, etc.",
 						"focus": "読んだり",
 						"distractors": [
 							"読みたり",
@@ -1838,7 +1838,7 @@
 						"id": "n5-ichiban-2",
 						"text": "果物の中で何がいちばん好きですか。",
 						"reading": "くだもののなかでなにがいちばんすきですか。",
-						"translation": "Parmi les fruits, lequel aimez-vous le plus ?",
+						"translation": "Parmi les fruits, qu’est-ce que vous aimez le plus ?",
 						"focus": "何",
 						"distractors": [
 							"どちら",
@@ -1937,7 +1937,7 @@
 					"まだ + V-ています / です"
 				],
 				"body": [
-					"もう avec un verbe au passé veut dire « déjà » : もう食べましたか, « avez-vous déjà mangé ? ». Avec une négation, il veut dire « ne… plus ». まだ avec une forme affirmative veut dire « encore » au sens de « toujours » (et non de « une nouvelle fois ») : まだ寝ています. まだ avec une négation veut dire « pas encore », et le verbe se met en général à ていません : まだ食べていません. La réponse courte est いいえ、まだです.",
+					"もう avec un verbe au passé veut dire « déjà » : もう食べましたか, « avez-vous déjà mangé ? ». Avec une négation, il veut dire « ne… plus ». まだ avec une forme affirmative veut dire « encore » au sens de « toujours » (et non de « une nouvelle fois ») : まだ寝ています. まだ avec une négation veut dire « pas encore », et le verbe prend en général la forme ていません : まだ食べていません. La réponse courte est いいえ、まだです.",
 					"La paire apparaît souvent sous forme de question et de réponse : もう〜ましたか, はい、もう〜ました ou いいえ、まだ〜ていません.",
 					"L’exemple de contraste emploie le passé négatif poli ませんでした pour une période terminée : 昨日は朝ご飯を食べませんでした. ませんでした dit que cela n’a pas eu lieu à ce moment-là ; まだ〜ていません dit que cela n’a pas encore eu lieu mais reste possible. Le français emploie le passé composé dans les deux cas (« je n’ai pas mangé », « je n’ai pas encore mangé »), d’où une erreur fréquente : répondre まだ食べませんでした à une question avec もう ; pour « pas encore », dites まだ食べていません."
 				],
@@ -2110,7 +2110,7 @@
 						"id": "n5-ne-yo-3",
 						"text": "あ、電車が来ましたよ。",
 						"reading": "あ、でんしゃがきましたよ。",
-						"translation": "Ah, le train arrive, regardez !",
+						"translation": "Ah, le train est là, regardez !",
 						"focus": "よ",
 						"distractors": [
 							"ねよ",
@@ -2195,7 +2195,7 @@
 					"moment fixe + に + V ; 昨日 / 明日 / 毎朝 + V (sans に)"
 				],
 				"body": [
-					"Les heures se disent avec un nombre + 時 : 三時 さんじ, 七時 しちじ, 九時 くじ, et quatre heures よじ. Les minutes se disent avec un nombre + 分, lu ふん ou ぷん : 十五分 じゅうごふん, 十分 じゅっぷん. 半 veut dire « et demie ». Les jours vont de 月曜日 (lundi) à 日曜日 (dimanche), et 何曜日 demande quel jour on est.",
+					"Les heures se disent avec un nombre + 時 : 三時 さんじ, 七時 しちじ, 九時 くじ, et quatre heures よじ. Les minutes se disent avec un nombre + 分, lu ふん ou ぷん : 十五分 じゅうごふん, 十分 じゅっぷん. 半 veut dire « et demie ». Les jours vont de 月曜日 (lundi) à 日曜日 (dimanche), et 何曜日 sert à demander le jour de la semaine.",
 					"Une heure, un jour de la semaine ou une date prend に pour dire quand quelque chose a lieu : 七時に起きます, 土曜日に買い物に行きます. Le français dit « à sept heures », mais « samedi » sans préposition ; pensez donc à に avec les jours. Les mots relatifs au moment présent, comme 今日, 明日, 昨日 et 来週, et des mots comme 毎朝 ne prennent pas に : 昨日、友だちが来ました.",
 					"L’exemple de contraste emploie から et まで pour une durée délimitée : 十二時から一時まで. に marque un point dans le temps ; から et まで marquent le début et la fin d’une période. Une erreur fréquente consiste à ajouter に aux mots de temps relatifs, comme dans 昨日に ; ne le mettez pas."
 				],

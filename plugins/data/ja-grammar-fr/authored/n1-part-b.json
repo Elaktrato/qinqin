@@ -18,7 +18,7 @@
 				"body": [
 					"ところを suit une proposition à la forme neutre ou N の. Il indique la situation où se trouve une personne, et le verbe qui suit agit sur elle à ce moment-là : on la surprend (見つかる), on la sauve (助ける), on l’interrompt ou, dans les formules de politesse お忙しいところを et お休みのところを, on la dérange malgré sa situation, ce qui ouvre une excuse ou un remerciement. Un emploi soutenu fréquent est べきところを : ce qu’on aurait dû faire, avant d’avouer qu’on se contente de moins (je devrais vous rendre visite, mais je vous écris).",
 					"Le registre est poli et écrit ; dans la langue des affaires, を tombe souvent (お忙しいところ、ありがとうございます). La proposition décrit la situation de l’autre personne : l’action qui suit apparaît donc comme un dérangement ou comme une intervention heureuse.",
-					"L’exemple de contraste emploie ところに : quelque chose arrive ou se produit au moment d’une situation (出かけようとしたところに電話がかかってきた) ; ところへ s’emploie de la même façon. Avec un simple événement comme un appel téléphonique, ところを paraît faux à la plupart des Japonais, car rien n’agit sur la personne ; ところを convient quand le verbe qui suit signifie surprendre, aider, déranger ou interrompre quelqu’un. Le français dit « au moment où » dans les deux cas, d’où une erreur fréquente : ところを avec un tel événement (出かけようとしたところを電話がかかってきた)."
+					"L’exemple de contraste emploie ところに : quelque chose arrive ou se produit au moment d’une situation (出かけようとしたところに電話がかかってきた) ; ところへ s’emploie de la même façon. Avec un simple événement comme un appel téléphonique, ところを paraît faux à la plupart des Japonais, car rien n’agit sur la personne ; ところを convient quand le verbe qui suit signifie surprendre, aider, déranger ou interrompre quelqu’un. Le français peut dire « au moment où » avec un tel événement comme avec « surprendre », d’où une erreur fréquente : ところを avec un tel événement (出かけようとしたところを電話がかかってきた)."
 				],
 				"examples": [
 					{
@@ -93,7 +93,7 @@
 						"id": "n1-tokoro-wo-5",
 						"text": "本来なら直接伺うべきところを、メールで失礼いたします。",
 						"reading": "ほんらいならちょくせつうかがうべきところを、メールでしつれいいたします。",
-						"translation": "J’aurais dû normalement venir vous voir en personne ; veuillez m’excuser de le faire par courriel.",
+						"translation": "J’aurais dû normalement venir vous voir en personne ; veuillez m’excuser de me contenter d’un courriel.",
 						"focus": "ところを",
 						"distractors": [
 							"ばかりに",
@@ -2257,7 +2257,7 @@
 						"id": "n1-no-itari-6",
 						"text": "驚きのあまり、声も出なかった。",
 						"reading": "おどろきのあまり、こえもでなかった。",
-						"translation": "J’étais tellement surpris que je n’ai pas pu prononcer un son.",
+						"translation": "J’étais tellement surpris que je n’ai pas pu émettre un son.",
 						"focus": "のあまり",
 						"distractors": [
 							"の至り",
@@ -2790,7 +2790,7 @@
 				],
 				"body": [
 					"までもない suit la forme du dictionnaire : l’action n’est pas nécessaire, car la chose est claire ou sans gravité (病院に行くまでもない). 言うまでもない et 言うまでもなく (cela va sans dire) sont les formes les plus courantes ; までもなく relie à la proposition suivante.",
-					"までだ après la forme du dictionnaire marque la résolution : si rien d’autre ne marche, je ferai simplement cela (一から挑戦するまでだ), souvent après ても ou なら. Après la forme en た, il minimise sa propre action : je n’ai fait que cela, rien de plus (事実を述べたまでです). Les deux sont de registre neutre à soutenu.",
+					"までだ après la forme du dictionnaire marque la résolution : si rien d’autre ne marche, je ferai simplement cela (一から挑戦するまでだ), souvent après ても ou なら. Après la forme en た, il sert à minimiser ce que l’on a fait soi-même : je n’ai fait que cela, rien de plus (事実を述べたまでです). Les deux sont de registre neutre à soutenu.",
 					"L’exemple de contraste emploie しかない (歩いて帰るしかない) : il n’y a pas d’autre choix, dit avec résignation. までだ a un sens voisin, mais y ajoute une détermination calme. Une erreur fréquente consiste à mettre la forme en ない devant までもない (言わないまでもない) : elle appartient à ないまでも, une autre structure."
 				],
 				"examples": [

@@ -237,7 +237,7 @@
 						"id": "n1-ikan-6",
 						"text": "天候次第では、試合が中止になることもある。",
 						"reading": "てんこうしだいでは、しあいがちゅうしになることもある。",
-						"translation": "Selon le temps qu’il fera, il arrive que le match soit annulé.",
+						"translation": "Selon le temps qu’il fera, il se peut que le match soit annulé.",
 						"focus": "次第では",
 						"distractors": [
 							"次第によらず",
@@ -260,7 +260,7 @@
 			"lesson": {
 				"id": "n1-ouga-maiga",
 				"level": "n1",
-				"title": "(よ)うが〜まいが : que l’on fasse ou non",
+				"title": "(よ)うが〜まいが : qu’on le fasse ou non",
 				"summary": "V-volitif が V まいが dit que le résultat est le même, que l’action ait lieu ou non ; avec un mot interrogatif, V-volitif が seul signifie « quoi que, où que, peu importe ».",
 				"pattern": [
 					"V-volitif が V-dictionnaire まいが",
@@ -1129,7 +1129,7 @@
 				"id": "n1-gotoki-gotoku",
 				"level": "n1",
 				"title": "ごとき et ごとく : tel, comme (littéraire)",
-				"summary": "N のごとき N et N / V のごとく V sont les formes littéraires de のような et のように ; 私ごとき est humble ou méprisant : « quelqu’un comme moi ».",
+				"summary": "N のごとき N et N / V のごとく V sont les formes littéraires de のような et のように ; 私ごとき (« quelqu’un comme moi ») est humble ; à propos d’autrui, N ごとき est méprisant.",
 				"pattern": [
 					"N のごとき + N",
 					"N のごとく + V / A",
@@ -1265,7 +1265,7 @@
 					"A-な な / N の こととて"
 				],
 				"body": [
-					"こととて suit un verbe ou un adjectif à la forme neutre (慣れないこととて, 知らぬこととて), un adjectif en な avec な (急なこととて) ou un nom avec の (休日のこととて). La raison explique une situation que l’on ne pouvait pas éviter, et la proposition principale est souvent une excuse ou une demande d’indulgence : ご迷惑をおかけしました, 大目に見てやってください.",
+					"こととて suit un verbe ou un adjectif à la forme neutre (慣れないこととて, 知らぬこととて), un adjectif en な avec な (急なこととて) ou un nom avec の (休日のこととて). La raison explique une situation que l’on ne pouvait pas éviter, et la proposition principale présente souvent des excuses ou une demande d’indulgence : ご迷惑をおかけしました, 大目に見てやってください.",
 					"On le trouve souvent avec d’anciennes formes négatives comme 慣れぬ et 知らぬ. Le registre est celui des lettres officielles, des discours et de la littérature.",
 					"L’exemple contrastif emploie ので, le « parce que » ordinaire, qui peut introduire n’importe quelle raison, y compris celle d’un projet (明日は早いので、もう寝ます) ; こととて ne le peut pas. Une erreur fréquente consiste à employer こととて pour un projet ou un ordre."
 				],
@@ -1342,7 +1342,7 @@
 						"id": "n1-kototote-5",
 						"text": "明日は早いので、もう寝ます。",
 						"reading": "あしたははやいので、もうねます。",
-						"translation": "Je me lève tôt demain, donc je vais déjà me coucher.",
+						"translation": "Je me lève tôt demain, donc je vais me coucher maintenant.",
 						"focus": "ので",
 						"distractors": [
 							"こととて",
@@ -1776,7 +1776,7 @@
 						"id": "n1-zuniha-okanai-5",
 						"text": "今度こそ、真相を明らかにせずにはおかない。",
 						"reading": "こんどこそ、しんそうをあきらかにせずにはおかない。",
-						"translation": "Cette fois, je suis bien résolu à faire toute la lumière sur la vérité.",
+						"translation": "Cette fois, je suis bien résolu à faire éclater la vérité.",
 						"focus": "せず",
 						"distractors": [
 							"しず",
@@ -2258,7 +2258,7 @@
 						"id": "n1-tatokorode-6",
 						"text": "先生に相談したところ、快く引き受けてくださった。",
 						"reading": "せんせいにそうだんしたところ、こころよくひきうけてくださった。",
-						"translation": "Quand j’ai consulté mon professeur, elle a gentiment accepté de m’aider.",
+						"translation": "Quand j’ai consulté mon professeur, il a gentiment accepté de m’aider.",
 						"focus": "ところ",
 						"distractors": [
 							"ところに",
@@ -2364,7 +2364,7 @@
 						"id": "n1-taritomo-5",
 						"text": "会場には一人も来なかった。",
 						"reading": "かいじょうにはひとりもこなかった。",
-						"translation": "Personne n’est venu dans la salle, pas une seule personne.",
+						"translation": "Pas une seule personne n’est venue dans la salle.",
 						"focus": "も",
 						"distractors": [
 							"ずくめ",
@@ -2612,7 +2612,7 @@
 					"たとえ N であろうと"
 				],
 				"body": [
-					"Les deux suivent un nom ou un mot interrogatif : 何であれ, どんな仕事であれ, 社長であろうと. Répété, il donne « que ce soit A ou B » : 大人であれ子どもであれ. La proposition principale dit ce qui vaut dans tous les cas : 許されない, 守るべきだ, 指摘すべきだ.",
+					"Les deux suivent un nom ou un mot interrogatif : 何であれ, どんな仕事であれ, 社長であろうと. Répétés, ils donnent « que ce soit A ou B » : 大人であれ子どもであれ. La proposition principale dit ce qui vaut dans tous les cas : 許されない, 守るべきだ, 指摘すべきだ.",
 					"であれ est l’impératif de である, et であろうと est son volitif suivi de と ; les deux appartiennent à l’écrit et au style soutenu, et sont proches de でも et de にしても. Le français emploie ici le subjonctif : « que ce soit », « quel que soit ».",
 					"L’exemple contrastif emploie くても après un adjectif en い (どんなに忙しくても). であれ et であろうと s’attachent surtout à des noms ; les adjectifs en い et les verbes prennent plutôt ても ou (よ)うと. Une erreur fréquente consiste à employer であれ après un adjectif en い ou un verbe."
 				],
@@ -2691,7 +2691,7 @@
 						"id": "n1-deare-5",
 						"text": "どんなに寒くても、毎朝走る。",
 						"reading": "どんなにさむくても、まいあさはしる。",
-						"translation": "Même s’il fait très froid, je cours tous les matins.",
+						"translation": "Si froid qu’il fasse, je cours tous les matins.",
 						"focus": "くても",
 						"distractors": [
 							"くであれ",

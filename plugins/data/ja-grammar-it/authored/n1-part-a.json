@@ -18,7 +18,7 @@
 				"body": [
 					"あっての unisce direttamente due nomi: お客様あっての商売, 健康あっての仕事. Il primo nome è la condizione indispensabile, il secondo è ciò che ne dipende. L'espressione di solito termina con だ o である e spesso contiene un insegnamento o un richiamo (non dimenticare che...). È tipica della lingua scritta o formale.",
 					"Il significato è vicino a quello di があってこそ, che introduce una frase: 家族の支えがあってこそ、今の私がある. L'esempio di contrasto usa proprio la forma con こそ; dopo あっての ci vuole un nome, mentre dopo があってこそ viene una frase intera.",
-					"Un errore comune è mettere の prima di あっての (健康のあっての è sbagliato), forse perché in italiano diciamo «grazie a»: qui il primo nome si attacca da solo, senza particella. Nel parlato si sente anche があっての, ma la forma standard è quella con il solo nome."
+					"Un errore comune è mettere の prima di あっての (健康のあっての è sbagliato): il primo nome si attacca da solo, senza particella. Nel parlato si sente anche があっての, ma la forma standard è quella con il solo nome."
 				],
 				"examples": [
 					{
@@ -1017,7 +1017,7 @@
 						"id": "n1-kiwamaru-1",
 						"text": "夜中に大声で騒ぐなんて、迷惑極まりない。",
 						"reading": "よなかにおおごえでさわぐなんて、めいわくきわまりない。",
-						"translation": "Fare baccano ad alta voce nel cuore della notte è una cosa estremamente molesta.",
+						"translation": "Fare baccano urlando nel cuore della notte è una cosa estremamente molesta.",
 						"focus": "極まりない",
 						"distractors": [
 							"極まらない",
@@ -1138,7 +1138,7 @@
 				"body": [
 					"ごとし è la parola classica per ようだ. Le sue forme sono ごとき prima di un nome (山のごとき波) e ごとく prima di un verbo o di un aggettivo (風のごとく走り去った). Dopo un verbo o una frase, ごとく è spesso preceduto da かの: 何もなかったかのごとく (come se non fosse successo nulla). Tra le espressioni fisse ci sono 前述のごとく (come detto sopra) e 以下のごとく.",
 					"N ごとき senza の, come in 私ごとき o 君ごとき, significa «uno come»: è umile se parli di te, sprezzante se parli di altri. Lo stile è letterario: romanzi, discorsi, relazioni formali.",
-					"L'esempio di contrasto usa まるで〜ようだ, il modo quotidiano di dire «come se». Un errore comune è mescolare le forme, anche perché in italiano «come» non cambia: ごとき va seguito da un nome, ごとく da un verbo o da un aggettivo, proprio come ような e ように."
+					"L'esempio di contrasto usa まるで〜ようだ, il modo quotidiano di dire «come se». Un errore comune è mescolare le forme, anche perché in italiano «come» non cambia: nel senso di «come», ごとき va seguito da un nome, ごとく da un verbo o da un aggettivo, proprio come ような e ように."
 				],
 				"examples": [
 					{
@@ -1693,7 +1693,7 @@
 				"id": "n1-zuniha-okanai",
 				"level": "n1",
 				"title": "ずにはおかない e ずにはすまない: di sicuro, non si può evitare di",
-				"summary": "V base in ない + ずにはおかない dice che qualcosa provocherà inevitabilmente una reazione, o che qualcuno è deciso a farlo; ずにはすまない dice che le circostanze non permettono di evitarlo.",
+				"summary": "V base in ない + ずにはおかない dice che qualcosa provocherà inevitabilmente una reazione, o che qualcuno è deciso a fare qualcosa; ずにはすまない dice che le circostanze non permettono di evitare di farlo.",
 				"pattern": [
 					"V base in ない + ずにはおかない",
 					"V base in ない + ずにはすまない"
@@ -3185,7 +3185,7 @@
 						"id": "n1-toiedomo-2",
 						"text": "専門家といえども、すべてを知っているわけではない。",
 						"reading": "せんもんかといえども、すべてをしっているわけではない。",
-						"translation": "Perfino gli esperti non sanno tutto.",
+						"translation": "Nemmeno gli esperti sanno tutto.",
 						"focus": "といえども",
 						"distractors": [
 							"ならでは",

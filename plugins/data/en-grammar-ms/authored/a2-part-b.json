@@ -1,0 +1,1594 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 11,
+			"label": "Adverbs: quickly, well, hard",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "Adverba: quickly, well, hard – cara sesuatu dilakukan",
+				"summary": "Adverba menyatakan cara sesuatu dilakukan. Biasanya -ly ditambah pada kata adjektif (slow, slowly); good menjadi well, manakala fast, hard dan late tidak berubah. Selepas look, sound, feel, taste, smell dan seem pula, gunakan kata adjektif: You look tired.",
+				"pattern": [
+					"kata adjektif + -ly: slow → slowly, careful → carefully, easy → easily",
+					"good → well; fast, hard, late tidak berubah (hardly = hampir tidak, lately = kebelakangan ini)",
+					"look, sound, feel, taste, smell, seem + kata adjektif: You look tired."
+				],
+				"body": [
+					"Kata adjektif menerangkan kata nama: a slow train (kereta api yang perlahan). Adverba menerangkan kata kerja, iaitu cara seseorang melakukan sesuatu: The train moved slowly (Kereta api itu bergerak perlahan). Dalam bahasa Melayu, perkataan yang sama sering boleh dipakai untuk kedua-duanya, seperti perlahan, atau kita menambah dengan: dengan cermat. Dalam bahasa Inggeris, adverba biasanya berakhir dengan -ly: slow, slowly; quick, quickly (dengan cepat); careful, carefully (dengan berhati-hati, dengan teliti); quiet, quietly (dengan senyap). Jika kata adjektif berakhir dengan konsonan + y, y itu biasanya menjadi i: easy, easily (dengan mudah); happy, happily (dengan gembira). Akhiran -le menjadi -ly: gentle, gently (dengan lembut). Kesilapan yang biasa ialah memakai kata adjektif di tempat adverba: He drives careful, sedangkan yang betul ialah He drives carefully (Dia memandu dengan berhati-hati). Adverba ini biasanya terletak selepas kata kerja dan selepas objek, bukan di antara kedua-duanya: She speaks English very well (Dia bertutur dalam bahasa Inggeris dengan sangat baik), bukan She speaks very well English.",
+					"Beberapa adverba tidak mengikut pola ini. Adverba bagi good (baik, bagus) ialah well: She's a good singer, she sings well (Dia penyanyi yang bagus, dia menyanyi dengan baik). She sings good kadang-kadang kedengaran dalam percakapan tidak formal, tetapi elakkan bentuk ini dalam bahasa Inggeris anda kerana dianggap salah. Fast (laju), hard (keras, kuat, tekun) dan late (lewat) mempunyai bentuk yang sama sebagai adverba dan sebagai kata adjektif: a fast car (kereta yang laju), he drives fast (dia memandu laju); a hard job (kerja yang berat), she works hard (dia bekerja keras); a late train (kereta api yang lewat), the train arrived late (kereta api itu tiba lewat). Perkataan fastly tidak wujud. Berhati-hati dengan hardly dan lately: kedua-duanya perkataan tersendiri dengan makna yang berbeza. Hardly bermaksud hampir tidak (I hardly know him, saya hampir tidak mengenalinya), manakala lately bermaksud kebelakangan ini (Have you seen her lately? Adakah anda berjumpa dengannya kebelakangan ini?). Oleh itu, She hardly works tidak bermaksud dia rajin, malah hampir sebaliknya: Dia hampir tidak bekerja.",
+					"Selepas beberapa kata kerja, kita memakai kata adjektif dan bukan adverba, kerana perkataan itu menerangkan subjek, bukan perbuatan: look (kelihatan), sound (kedengaran), feel (berasa), taste (rasanya), smell (baunya) dan seem (nampaknya), sama seperti selepas be. You look tired (Anda nampak letih), bukan You look tiredly. That sounds great (Bunyinya hebat), This soup tastes good (Sup ini sedap), I feel bad about it (Saya berasa bersalah tentang hal itu). Bentuk kata dalam bahasa Melayu tidak selalu membantu di sini, jadi tanya diri anda: Adakah perkataan itu menerangkan keadaan seseorang atau sesuatu? Gunakan kata adjektif. Adakah perkataan itu menerangkan cara seseorang melakukan sesuatu? Gunakan adverba. Bandingkan: She looked angry (Dia kelihatan marah) dan She looked at me angrily (Dia memandang saya dengan marah). Satu hal yang khusus: I'm well (Saya sihat) merujuk kepada kesihatan; di sini well ialah kata adjektif."
+				],
+				"words": [
+					"slowly",
+					"well",
+					"hard",
+					"carefully",
+					"easily",
+					"hardly",
+					"lately",
+					"look",
+					"taste"
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "Could you speak more slowly, please?",
+						"translation": "Bolehkah anda bercakap dengan lebih perlahan?",
+						"focus": "slowly",
+						"distractors": [
+							"slow",
+							"slowlier",
+							"slowed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "She sings really well.",
+						"translation": "Dia menyanyi dengan sangat baik.",
+						"focus": "well",
+						"distractors": [
+							"good",
+							"goodly",
+							"nice"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "He works hard and he never complains.",
+						"translation": "Dia bekerja keras dan tidak pernah merungut.",
+						"focus": "hard",
+						"distractors": [
+							"hardly",
+							"heavy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "You look tired. Did you sleep badly?",
+						"translation": "Awak nampak letih. Awak tidak tidur lenakah?",
+						"focus": "tired",
+						"distractors": [
+							"tiredly",
+							"tiring"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Please drive carefully. The roads are icy.",
+						"translation": "Tolong pandu dengan berhati-hati. Jalan raya licin berais.",
+						"focus": "carefully",
+						"distractors": [
+							"careful",
+							"carefuly",
+							"care"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "The soup tastes good.",
+						"translation": "Sup itu sedap.",
+						"focus": "good",
+						"distractors": [
+							"well",
+							"goodly"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "I haven't seen Tom lately. Is he all right?",
+						"translation": "Saya tidak berjumpa dengan Tom kebelakangan ini. Dia sihatkah?",
+						"focus": "lately",
+						"distractors": [
+							"late",
+							"latest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "She answered all the questions easily.",
+						"translation": "Dia menjawab semua soalan dengan mudah.",
+						"focus": "easily",
+						"distractors": [
+							"easy",
+							"easyly"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "must, have to and don't have to",
+			"lesson": {
+				"id": "a2-must-have-to",
+				"level": "a2",
+				"title": "must, have to dan don't have to: mesti dan tidak perlu",
+				"summary": "Must dan have to bermaksud mesti: must apabila anda sendiri menganggap sesuatu itu perlu, have to untuk peraturan dan kewajipan dari luar. Mustn't bermaksud tidak boleh; tidak perlu ialah don't have to atau needn't. Masa lampau dan masa depan: had to, will have to.",
+				"pattern": [
+					"must / have to + bentuk dasar: I must go. I have to work on Saturdays.",
+					"Masa lampau: had to; masa depan: will have to",
+					"mustn't = tidak boleh, jangan; don't have to, don't need to, needn't = tidak perlu"
+				],
+				"body": [
+					"Must dan have to menyatakan kewajipan, iaitu mesti atau perlu. Kedua-duanya diikuti bentuk dasar kata kerja; selepas must tiada to: I must go (Saya mesti pergi), I have to go. Must tidak menerima akhiran (she must, bukan she musts), dan ayat tanya serta ayat nafinya dibentuk tanpa do. Have to ialah kata kerja biasa: she has to, does she have to?, she doesn't have to. Dalam bahasa Inggeris British sering terdapat sedikit perbezaan. Gunakan must apabila anda sendiri menganggap sesuatu itu penting: I must call my mum, it's her birthday (Saya mesti menelefon ibu saya, hari ini hari jadinya); You must try this cake (Anda mesti cuba kek ini). Gunakan have to apabila kewajipan itu datang dari luar, daripada peraturan, undang-undang atau ketua: I have to wear a uniform at work (Saya perlu memakai pakaian seragam di tempat kerja); You have to show your passport (Anda perlu menunjukkan pasport). Namun begitu, must juga dipakai dalam peraturan bertulis: Passengers must wear seat belts (Penumpang mesti memakai tali pinggang keledar). Dalam perbualan, have to jauh lebih kerap kedengaran, dan sering juga have got to: I've got to go (Saya kena pergi).",
+					"Must tidak mempunyai bentuk masa lampau atau masa depan. Untuk masa lampau, gunakan had to: I had to wait for an hour (Saya terpaksa menunggu selama sejam), bukan I musted. Untuk masa depan, gunakan will have to: You'll have to book a table (Anda perlu menempah meja nanti). Selepas kata kerja lain pun anda memerlukan have to: I don't want to have to ask again (Saya tidak mahu terpaksa bertanya lagi).",
+					"Perangkap yang paling penting ialah bentuk nafinya. Mustn't (must not) tidak bermaksud tidak perlu, tetapi tidak boleh atau jangan: hal itu dilarang. You mustn't smoke here (Anda tidak boleh merokok di sini); You mustn't tell anyone (Jangan beritahu sesiapa). Tidak perlu dalam bahasa Inggeris ialah don't have to: You don't have to come (Anda tidak perlu datang; tidak wajib, tetapi anda dialu-alukan). Jadi, orang yang berkata You mustn't come sebenarnya melarang orang lain datang. Ingat: mustn't = tidak boleh, don't have to = tidak perlu. Untuk tidak perlu pada masa lampau, gunakan didn't have to: We didn't have to pay (Kami tidak perlu membayar).",
+					"Need to (perlu) ialah kata kerja biasa seperti have to dan menyatakan bahawa sesuatu itu diperlukan: I need to buy some milk (Saya perlu membeli susu). Bentuk nafinya, don't need to, sama maksudnya dengan don't have to: You don't need to bring anything (Anda tidak perlu membawa apa-apa). Dalam bahasa Inggeris British ada juga needn't, yang diikuti bentuk dasar tanpa to: You needn't worry (Anda tidak perlu risau). Needn't kedengaran sedikit lebih formal, tetapi kerap didengar; dalam bahasa Inggeris Amerika bentuk ini jarang dipakai."
+				],
+				"words": [
+					"must",
+					"have",
+					"need"
+				],
+				"examples": [
+					{
+						"id": "a2-must-have-to-1",
+						"text": "You mustn't park here. It's for ambulances only.",
+						"translation": "Anda tidak boleh meletakkan kereta di sini. Tempat ini untuk ambulans sahaja.",
+						"focus": "mustn't",
+						"distractors": [
+							"don't have to",
+							"needn't",
+							"don't need to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-2",
+						"text": "It's Sunday tomorrow, so I don't have to get up early.",
+						"translation": "Esok hari Ahad, jadi saya tidak perlu bangun awal.",
+						"focus": "don't have to",
+						"distractors": [
+							"mustn't",
+							"haven't to",
+							"don't must"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-3",
+						"text": "Last night I had to take a taxi home.",
+						"translation": "Malam tadi saya terpaksa menaiki teksi untuk pulang.",
+						"focus": "had to",
+						"distractors": [
+							"must",
+							"musted",
+							"have to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-4",
+						"text": "At this school, students have to wear a uniform.",
+						"translation": "Di sekolah ini, murid-murid perlu memakai pakaian seragam.",
+						"focus": "have to",
+						"distractors": [
+							"has to",
+							"must to",
+							"have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-5",
+						"text": "She has to work on Saturdays.",
+						"translation": "Dia perlu bekerja pada hari Sabtu.",
+						"focus": "has to",
+						"distractors": [
+							"have to",
+							"must to",
+							"musts"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-6",
+						"text": "The bank is closed now, so you will have to come back tomorrow.",
+						"translation": "Bank sudah tutup sekarang, jadi anda perlu datang semula esok.",
+						"focus": "will have to",
+						"distractors": [
+							"will must",
+							"must have to",
+							"musted"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-7",
+						"text": "You needn't bring anything. We've got plenty of food.",
+						"translation": "Awak tidak perlu bawa apa-apa. Kami ada banyak makanan.",
+						"focus": "needn't",
+						"distractors": [
+							"mustn't",
+							"needn't to",
+							"don't need"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-8",
+						"text": "I must call my sister. It's her birthday today.",
+						"translation": "Saya mesti menelefon kakak saya. Hari ini hari jadinya.",
+						"focus": "must",
+						"distractors": [
+							"must to",
+							"musts",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "should: advice",
+			"lesson": {
+				"id": "a2-should",
+				"level": "a2",
+				"title": "should: memberikan nasihat (You should see a doctor)",
+				"summary": "Dengan should dan shouldn't + bentuk dasar, anda memberikan nasihat dan menyatakan apa yang betul: You should see a doctor. Untuk meminta nasihat: What should I do? Ought to sama maksudnya, tetapi lebih formal. I don't think you should lebih lazim daripada I think you shouldn't.",
+				"pattern": [
+					"should / shouldn't + bentuk dasar: You should rest. You shouldn't work so hard.",
+					"Ayat tanya: Should I...? What should I do?",
+					"I don't think you should go. (lebih lazim daripada: I think you shouldn't go)"
+				],
+				"body": [
+					"Should sepadan dengan patut atau sepatutnya: You should see a doctor (Anda patut berjumpa doktor). Dengan should, anda memberikan nasihat atau menyatakan apa yang betul atau wajar: We should leave now, it's getting late (Kita patut bertolak sekarang, hari sudah lewat); People should be kind to animals (Kita patut berlaku baik terhadap haiwan). Bentuk should sama untuk semua orang (he should, bukan he shoulds), dan diikuti bentuk dasar tanpa to: You should go, bukan You should to go. Bentuk nafinya ialah shouldn't (should not): You shouldn't drink so much coffee (Anda tidak patut minum kopi sebanyak itu). Should lebih lemah daripada must: must menyatakan bahawa sesuatu itu perlu, manakala should hanya menyatakan bahawa sesuatu itu elok dilakukan.",
+					"Apabila meminta nasihat, letakkan should di hadapan subjek, tanpa do: Should I call him? (Patutkah saya menelefonnya?), What should I do? (Apakah yang patut saya lakukan?), Where should we park? (Di manakah kita patut meletakkan kereta?). Berhati-hati: soalan dengan should meminta nasihat. Jika anda menawarkan bantuan, misalnya Mahukah anda saya bukakan tingkap?, dalam bahasa Inggeris British biasanya orang berkata Shall I open the window? (anda akan mempelajarinya dalam pelajaran tentang tawaran).",
+					"Ought to (patut) sama maksudnya dengan should, tetapi kedengaran sedikit lebih formal dan lebih jarang dipakai: You ought to apologise (Anda patut meminta maaf). Di sini to diperlukan: ought to go, bukan ought go. Bentuk nafi oughtn't to jarang sekali kedengaran; gunakan shouldn't. Dalam bahasa Inggeris, nasihat sering dilembutkan dengan I think (saya rasa, pada pendapat saya): I think you should take a break (Saya rasa anda patut berehat sebentar). Bagi nasihat yang negatif pula, orang lebih suka menafikan I think daripada menafikan should: I don't think you should drive (Saya rasa anda tidak patut memandu). I think you shouldn't drive, yang mengikut susunan bahasa Melayu itu, tidak salah tetapi kedengaran kurang lazim. Begitu juga, orang berkata I don't think it will rain (Saya rasa hari tidak akan hujan)."
+				],
+				"words": [
+					"should",
+					"advice",
+					"think"
+				],
+				"examples": [
+					{
+						"id": "a2-should-1",
+						"text": "You've got a bad cough. You should see a doctor.",
+						"translation": "Batuk awak teruk. Awak patut berjumpa doktor.",
+						"focus": "should",
+						"distractors": [
+							"should to",
+							"shoulds",
+							"must to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-2",
+						"text": "You shouldn't eat so many sweets.",
+						"translation": "Awak tidak patut makan gula-gula sebanyak itu.",
+						"focus": "shouldn't",
+						"distractors": [
+							"don't should",
+							"shouldn't to",
+							"not should"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-3",
+						"text": "I've lost my passport. What should I do?",
+						"translation": "Pasport saya hilang. Apakah yang patut saya lakukan?",
+						"focus": "should I",
+						"distractors": [
+							"I should",
+							"do I should",
+							"should I to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-4",
+						"text": "You ought to apologise to her.",
+						"translation": "Awak patut meminta maaf kepadanya.",
+						"focus": "ought to",
+						"distractors": [
+							"ought",
+							"should to",
+							"must to"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-5",
+						"text": "I don't think you should go out in this weather.",
+						"translation": "Saya rasa awak tidak patut keluar dalam cuaca begini.",
+						"focus": "don't think",
+						"distractors": [
+							"not think",
+							"think not",
+							"doesn't think"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-6",
+						"text": "Should we take an umbrella?",
+						"translation": "Patutkah kita membawa payung?",
+						"focus": "Should",
+						"distractors": [
+							"Shoulds",
+							"Ought to",
+							"Does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-7",
+						"text": "It's a great film. You should watch it.",
+						"translation": "Filem itu hebat. Awak patut menontonnya.",
+						"focus": "should",
+						"distractors": [
+							"should to",
+							"ought",
+							"shoulds"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Asking politely: could, may, would",
+			"lesson": {
+				"id": "a2-requests",
+				"level": "a2",
+				"title": "Meminta dengan sopan: Could you...?, May I...?, Would you mind...?",
+				"summary": "Could you...? dipakai untuk meminta orang melakukan sesuatu, lebih sopan daripada Can you...? Untuk meminta izin, gunakan Can I, Could I atau, secara formal, May I...? Would you mind + -ing sangat sopan; jawapan Not at all bermaksud: boleh, tiada masalah.",
+				"pattern": [
+					"Permintaan: Can you / Could you / Would you + bentuk dasar...?",
+					"Izin: Can I / Could I / May I + bentuk dasar...?",
+					"Would you mind + -ing...? Jawapan: No, not at all. (= boleh, tiada masalah)"
+				],
+				"body": [
+					"Dalam bahasa Inggeris, permintaan secara langsung mudah kedengaran kurang sopan, maka permintaan itu biasanya dijadikan soalan. Can you...? (Boleh awak...?) sesuai sesama kawan: Can you pass the salt? (Boleh awak hulurkan garam?). Yang lebih sopan ialah Could you...? (Bolehkah anda...?): Could you help me with this bag? (Bolehkah anda membantu saya dengan beg ini?). Would you...? (Sudikah anda...?) hampir sama sopannya: Would you close the door, please? (Boleh tolong tutup pintu?). Selepas can, could dan would, gunakan bentuk dasar tanpa to. Please (tolong, sila) hampir selalu disertakan, pada akhir ayat atau selepas subjek: Could you please wait here? Dalam bahasa Melayu, kata tolong sudah cukup untuk melembutkan ayat perintah, tetapi Give me the bill, please sering kedengaran terlalu langsung; orang British berkata Could I have the bill, please? (Boleh saya dapatkan bil?).",
+					"Apabila meminta izin, tanyalah dengan I: Can I open the window? (Boleh saya buka tingkap?), Could I use your phone? (Bolehkah saya menggunakan telefon anda?), May I come in? (Bolehkah saya masuk?). May bersifat formal dan sopan; anda akan mendengarnya dengan orang yang tidak dikenali, di kedai atau di sekolah, manakala sesama kawan can sudah memadai. Boleh dalam bahasa Melayu sepadan dengan ketiga-tiganya, jadi pilihlah mengikut tahap kesopanan. Berhati-hati: permintaan May you...? tidak wujud; dalam soalan meminta izin, gunakan may dengan I atau we sahaja. Jawapan kepada Could I...? ialah Yes, of course (Ya, sudah tentu) atau Sure, bukan Yes, you could: di sini could hanyalah cara bertanya yang sopan, bukan kala lampau.",
+					"Would you mind + -ing (Adakah anda keberatan untuk...?) sangat sopan: Would you mind opening the window? (Adakah anda keberatan untuk membuka tingkap?). Dalam permintaan ini, mind diikuti bentuk -ing, bukan to: Would you mind waiting a moment?, bukan Would you mind to wait. Berhati-hati dengan jawapannya: mind bermaksud keberatan. Jadi, orang yang sudi membantu menjawab No, not at all (Tidak, tidak keberatan langsung, iaitu boleh) atau Of course not (Sudah tentu tidak). Yes pula akan bermaksud: Ya, saya keberatan, iaitu satu penolakan. Yang lebih berhati-hati lagi ialah I was wondering if you could... (Saya ingin bertanya kalau-kalau anda boleh...): I was wondering if you could lend me your car. Buat masa ini anda hanya perlu memahami bentuk ini; orang British sering memakainya apabila meminta sesuatu yang lebih besar."
+				],
+				"words": [
+					"could",
+					"may",
+					"would",
+					"mind",
+					"please",
+					"wonder"
+				],
+				"examples": [
+					{
+						"id": "a2-requests-1",
+						"text": "Could you tell me the way to the station, please?",
+						"translation": "Bolehkah encik beritahu saya jalan ke stesen?",
+						"focus": "Could",
+						"distractors": [
+							"May",
+							"Shall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-2",
+						"text": "May I use your bathroom, please?",
+						"translation": "Bolehkah saya menggunakan bilik air anda? (meminta izin secara formal)",
+						"focus": "May",
+						"distractors": [
+							"Would",
+							"Will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-3",
+						"text": "Would you mind opening the window?",
+						"translation": "Adakah anda keberatan untuk membuka tingkap?",
+						"focus": "opening",
+						"distractors": [
+							"to open",
+							"open",
+							"opened"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-4",
+						"text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+						"translation": "“Awak keberatankah kalau tolong tutup pintu?” – “Tidak sama sekali, saya tutup sekarang.”",
+						"focus": "Not at all",
+						"distractors": [
+							"Yes, I mind",
+							"Yes, a lot",
+							"Yes, please"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-5",
+						"text": "Could I have the bill, please?",
+						"translation": "Boleh saya dapatkan bil?",
+						"focus": "have",
+						"distractors": [
+							"to have",
+							"having",
+							"had"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-6",
+						"text": "Would you help me carry these boxes?",
+						"translation": "Boleh awak tolong saya mengangkat kotak-kotak ini?",
+						"focus": "help",
+						"distractors": [
+							"to help",
+							"helping",
+							"helped"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-7",
+						"text": "I was wondering if you could lend me twenty pounds.",
+						"translation": "Saya ingin bertanya kalau-kalau awak boleh meminjamkan saya dua puluh paun.",
+						"focus": "if",
+						"distractors": [
+							"that",
+							"what",
+							"because"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Give me the book, give it to me",
+			"lesson": {
+				"id": "a2-two-objects",
+				"level": "a2",
+				"title": "Dua objek: give me the book, give it to me",
+				"summary": "Kata kerja seperti give, send, show, tell, buy, bring dan lend sering mempunyai dua objek: She gave me a present atau She gave a present to me. Jika bendanya kata ganti nama: give it to me. Explain, describe dan say memerlukan to di hadapan orang: Explain it to me.",
+				"pattern": [
+					"kata kerja + orang + benda: She gave me a present.",
+					"kata kerja + benda + to / for + orang: She gave a present to me. Give it to me.",
+					"explain, describe, say + benda + to + orang: Explain it to me. (bukan: Explain me)"
+				],
+				"body": [
+					"Sesetengah kata kerja mempunyai dua objek, seperti memberi dalam bahasa Melayu: orang yang menerima sesuatu dan bendanya. Bahasa Inggeris mempunyai dua susunan. Sama ada orang dahulu, tanpa kata sendi nama: She gave me a present (Dia memberi saya hadiah). Atau benda dahulu, kemudian orang dengan to: She gave a present to me (Dia memberikan hadiah kepada saya). Begitulah penggunaan give (memberi), send (menghantar), show (menunjukkan), tell (menceritakan, memberitahu), bring (membawa), lend (meminjamkan), pay (membayar), offer (menawarkan) dan write (menulis): Can you lend me your pen? atau Can you lend your pen to me? (Boleh awak pinjamkan saya pen awak?). Dengan buy (membeli), get (mendapatkan), make (membuat) dan cook (memasak), gunakan for dan bukan to: He bought me a coffee atau He bought a coffee for me (Dia membelikan saya kopi). Bezanya mirip kepada dan untuk. Susunan kata atau to menunjukkan siapa yang menerima. Susunan kedua dipakai terutamanya apabila orang itu ditekankan atau frasanya panjang: I sent the photos to everyone in the family (Saya menghantar gambar-gambar itu kepada semua ahli keluarga).",
+					"Jika bendanya kata ganti nama, iaitu it atau them, dalam bahasa Inggeris British yang diajarkan di sekolah kata itu terletak terus selepas kata kerja, diikuti orang dengan to (dengan for bagi buy, get, make dan cook: Buy it for me): Give it to me (Berikannya kepada saya), I'll send them to you tomorrow (Saya akan menghantarnya kepada awak esok). Give me it kedengaran di sesetengah kawasan di England, tetapi dalam bahasa standard dan dalam peperiksaan gunakan give it to me. Bandingkan: Can you give me the keys? (Boleh awak beri saya kunci itu?), tetapi Can you give them to me? (Boleh awak berikannya kepada saya?). Berhati-hati juga dengan pinjam, yang dalam percakapan sering dipakai untuk kedua-dua arah: lend bermaksud meminjamkan sesuatu kepada orang (Can you lend me your umbrella?), borrow bermaksud meminjam sesuatu daripada orang (Can I borrow your umbrella?).",
+					"Beberapa kata kerja hanya membenarkan susunan dengan to: explain (menerangkan), describe (menggambarkan), say (mengatakan) dan suggest (mencadangkan). Can you explain the rule to me? (Boleh awak terangkan peraturan itu kepada saya?), bukan Can you explain me the rule; Explain it to me, bukan Explain me it. Ingat menerangkan sesuatu kepada seseorang: susunan bahasa Melayu itu membantu anda di sini. Perbezaan antara tell dengan say juga penting. Tell mengambil orang terus sebagai objek, seperti memberitahu: She told me the news (Dia memberitahu saya berita itu), Tell me your name (Beritahu saya nama awak). Say mengambil apa yang dikatakan sebagai objek, dan orang, jika disebut, didahului to: She said hello to me (Dia mengucapkan helo kepada saya), What did he say? (Apakah yang dia kata?). Jadi, bukan She said me, tetapi She told me atau She said to me."
+				],
+				"words": [
+					"give",
+					"send",
+					"show",
+					"tell",
+					"lend",
+					"explain",
+					"describe",
+					"say"
+				],
+				"examples": [
+					{
+						"id": "a2-two-objects-1",
+						"text": "My grandmother gave me a lovely scarf for my birthday.",
+						"translation": "Nenek saya memberi saya selendang yang cantik untuk hari jadi saya.",
+						"focus": "me",
+						"distractors": [
+							"to me",
+							"for me",
+							"I"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-2",
+						"text": "Those are my keys. Can you give them to me, please?",
+						"translation": "Itu kunci-kunci saya. Boleh tolong berikannya kepada saya?",
+						"focus": "them to me",
+						"distractors": [
+							"to me them",
+							"they to me",
+							"them at me"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-3",
+						"text": "Could you explain this word to me?",
+						"translation": "Boleh awak terangkan perkataan ini kepada saya?",
+						"focus": "to me",
+						"distractors": [
+							"me",
+							"at me",
+							"with me"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-4",
+						"text": "She told me a funny story about her dog.",
+						"translation": "Dia menceritakan kepada saya kisah lucu tentang anjingnya.",
+						"focus": "told",
+						"distractors": [
+							"said",
+							"explained",
+							"described"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-5",
+						"text": "He said goodbye to everyone and left.",
+						"translation": "Dia mengucapkan selamat tinggal kepada semua orang lalu pergi.",
+						"focus": "said",
+						"distractors": [
+							"told",
+							"spoke",
+							"talked"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-6",
+						"text": "I'll send you the photos tonight.",
+						"translation": "Saya akan menghantar gambar-gambar itu kepada awak malam ini.",
+						"focus": "you",
+						"distractors": [
+							"to you",
+							"for you",
+							"your"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-7",
+						"text": "Dad bought a new bike for my brother.",
+						"translation": "Ayah membeli basikal baharu untuk adik lelaki saya.",
+						"focus": "for",
+						"distractors": [
+							"to",
+							"at"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-8",
+						"text": "Can you lend me your umbrella?",
+						"translation": "Boleh awak pinjamkan saya payung awak?",
+						"focus": "lend",
+						"distractors": [
+							"borrow",
+							"explain",
+							"describe"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Verbs with -ing or to: enjoy doing, want to do",
+			"lesson": {
+				"id": "a2-ing-or-to",
+				"level": "a2",
+				"title": "Kata kerja dengan -ing atau to: enjoy doing, want to do",
+				"summary": "Sesetengah kata kerja diikuti bentuk -ing (enjoy, finish, mind, stop, suggest, avoid, keep), yang lain to + bentuk dasar (want, decide, hope, plan, need, learn, agree, promise, refuse). Like dan love menerima kedua-duanya. Untuk tujuan: to; selepas kata sendi nama: -ing.",
+				"pattern": [
+					"enjoy, finish, mind, stop, suggest, avoid, keep + -ing: I enjoy cooking.",
+					"want, decide, hope, plan, need, learn, agree, promise, refuse + to: I want to go.",
+					"Tujuan: to (I came to learn); selepas kata sendi nama: -ing (interested in learning)"
+				],
+				"body": [
+					"Apabila satu kata kerja diikuti kata kerja kedua, kata kerja pertama menentukan bentuk kata kerja kedua. Dalam bahasa Melayu, kata kerja kedua sering mengikut terus tanpa berubah bentuk: suka memasak, mahu memasak, berhenti merokok. Dalam bahasa Inggeris, sesetengah kata kerja diikuti to + bentuk dasar dan yang lain diikuti bentuk -ing, jadi sebaik-baiknya hafal bentuk itu bersama-sama kata kerjanya. Yang diikuti -ing ialah enjoy (menikmati, suka), finish (selesai), mind (keberatan), stop (berhenti), suggest (mencadangkan), avoid (mengelakkan) dan keep (asyik, terus): I enjoy cooking (Saya suka memasak), Have you finished eating? (Sudahkah awak selesai makan?), He keeps calling me (Dia asyik menelefon saya), She suggested going by train (Dia mencadangkan supaya pergi dengan kereta api). Kesilapan yang biasa ialah I enjoy to cook dan She suggested to go. Stop + to mempunyai makna lain: berhenti untuk melakukan sesuatu (We stopped to buy petrol, Kami berhenti untuk membeli petrol).",
+					"Yang diikuti to + bentuk dasar ialah want (mahu), decide (membuat keputusan), hope (berharap), plan (merancang), need (perlu), learn (belajar), agree (bersetuju), promise (berjanji) dan refuse (enggan): We decided to stay at home (Kami membuat keputusan untuk tinggal di rumah), I'm learning to drive (Saya sedang belajar memandu), He refused to pay (Dia enggan membayar), She promised to call (Dia berjanji akan menelefon). Like (suka) dan love (sangat suka) menerima kedua-dua bentuk dalam bahasa Inggeris British, hampir tanpa perbezaan: I like swimming dan I like to swim kedua-duanya bermaksud Saya suka berenang. Namun, would like (ingin) memerlukan to: I'd like to book a table (Saya ingin menempah meja).",
+					"Dua peraturan lagi. Untuk menyatakan tujuan anda melakukan sesuatu, gunakan to sahaja, seperti untuk dalam bahasa Melayu: I came to London to learn English (Saya datang ke London untuk belajar bahasa Inggeris). Bukan for to learn dan bukan for learning; untuk menyatakan tujuan begini, for hanya dipakai di hadapan kata nama: I came here for a holiday (Saya datang ke sini untuk bercuti). Selepas kata sendi nama seperti in, at, of, about, for, without, before atau after, kata kerja mengambil bentuk -ing: I'm interested in learning Spanish (Saya berminat untuk belajar bahasa Sepanyol), She's good at drawing (Dia pandai melukis), Thanks for helping (Terima kasih kerana membantu), He left without saying goodbye (Dia pergi tanpa mengucapkan selamat tinggal)."
+				],
+				"words": [
+					"enjoy",
+					"finish",
+					"avoid",
+					"keep",
+					"suggest",
+					"want",
+					"decide",
+					"hope",
+					"promise",
+					"refuse"
+				],
+				"examples": [
+					{
+						"id": "a2-ing-or-to-1",
+						"text": "I really enjoy walking in the countryside.",
+						"translation": "Saya sangat suka berjalan-jalan di kawasan luar bandar.",
+						"focus": "walking",
+						"distractors": [
+							"to walk",
+							"walk",
+							"walked"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-2",
+						"text": "We've decided to sell our car.",
+						"translation": "Kami telah membuat keputusan untuk menjual kereta kami.",
+						"focus": "to sell",
+						"distractors": [
+							"selling",
+							"sell",
+							"for selling"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-3",
+						"text": "Have you finished cleaning the kitchen?",
+						"translation": "Sudahkah awak selesai membersihkan dapur?",
+						"focus": "cleaning",
+						"distractors": [
+							"to clean",
+							"clean",
+							"cleaned"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-4",
+						"text": "I came to Britain to improve my English.",
+						"translation": "Saya datang ke Britain untuk memperbaik bahasa Inggeris saya.",
+						"focus": "to improve",
+						"distractors": [
+							"for improve",
+							"for to improve",
+							"for improving"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-5",
+						"text": "She's interested in learning Japanese.",
+						"translation": "Dia berminat untuk belajar bahasa Jepun.",
+						"focus": "learning",
+						"distractors": [
+							"to learn",
+							"learn",
+							"learned"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-6",
+						"text": "He promised to phone me after the meeting.",
+						"translation": "Dia berjanji akan menelefon saya selepas mesyuarat itu.",
+						"focus": "to phone",
+						"distractors": [
+							"phoning",
+							"phone",
+							"for phoning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-7",
+						"text": "She keeps forgetting her keys.",
+						"translation": "Dia asyik terlupa akan kuncinya.",
+						"focus": "forgetting",
+						"distractors": [
+							"to forget",
+							"forget",
+							"forgot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-8",
+						"text": "Try to avoid driving in the rush hour.",
+						"translation": "Cuba elakkan memandu pada waktu sesak.",
+						"focus": "driving",
+						"distractors": [
+							"to drive",
+							"drive",
+							"drove"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "something, anybody, nobody",
+			"lesson": {
+				"id": "a2-somebody-nobody",
+				"level": "a2",
+				"title": "something, anybody, nobody: perkataan dengan some-, any-, no- dan every-",
+				"summary": "Some-, any-, no- dan every- bergabung dengan -body atau -one (orang), -thing (benda) dan -where (tempat). Satu ayat hanya ada satu penafian: I didn't see anybody atau I saw nobody. Everybody mengambil kata kerja tunggal, dan kata adjektif terletak selepasnya: something nice.",
+				"pattern": [
+					"some- / any- / no- / every- + body, one, thing, where",
+					"I didn't see anybody. = I saw nobody. (bukan: I didn't see nobody)",
+					"Everybody is here. Something nice."
+				],
+				"body": [
+					"Perkataan ini terdiri daripada dua bahagian. Bahagian pertama ialah some (sesuatu yang tidak tentu), any (juga tidak tentu, dalam ayat tanya dan ayat nafi), no (tiada) atau every (setiap, semua); bahagian kedua ialah -body atau -one untuk orang, -thing untuk benda dan -where untuk tempat. Somebody dan someone kedua-duanya bermaksud seseorang, anything bermaksud apa-apa, nowhere bermaksud tidak di mana-mana, everything segala-galanya, everywhere di merata-rata tempat. -body dan -one sama maksudnya. Peraturannya seperti some dan any: some- dalam ayat penyata biasa (There's somebody at the door, Ada orang di pintu), any- dalam ayat tanya dan selepas not (Is anybody there? Ada sesiapa di sana?; I can't find my glasses anywhere, Saya tidak dapat mencari cermin mata saya di mana-mana). Dalam tawaran dan permintaan, biasanya some- dipakai: Would you like something to drink? (Awak mahu minum apa-apa?).",
+					"Ayat bahasa Inggeris standard hanya mempunyai satu penafian. Sama ada anda menafikan kata kerja dengan not dan memakai any-: I didn't see anybody (Saya tidak nampak sesiapa). Atau anda mengekalkan kata kerja dalam bentuk positif dan memakai no-: I saw nobody. Kedua-duanya sama maksudnya; bentuk dengan not dan any- lebih kerap dalam perbualan. I didn't see nobody salah, walaupun anda mendengarnya dalam lagu dan dialek. Pola tidak ... sesiapa dalam bahasa Melayu mirip dengan not ... anybody, jadi pola ini biasanya mudah bagi anda. Yang lebih sukar: selepas not biasanya any- dipakai, bukan some-: I didn't see anybody. Jika perkataan yang dinafikan itu ialah subjek pada awal ayat, gunakan no-: Nobody called (Tiada sesiapa yang menelefon), bukan Anybody didn't call.",
+					"Everybody dan everyone (semua orang, setiap orang) mengambil kata kerja tunggal, walaupun maksudnya ramai orang: Everybody is here (Semua orang ada di sini), Everyone knows that (Semua orang tahu hal itu). Bukan Everybody are here. Begitu juga dengan somebody, nobody dan everything: Everything is ready (Semuanya sudah siap), Nobody likes him (Tiada sesiapa yang menyukainya). Kata adjektif terletak selepas perkataan ini, bukan di hadapannya: something nice (sesuatu yang bagus), somewhere warm (suatu tempat yang panas), nothing new (tiada apa-apa yang baharu). Susunan ini sama seperti dalam bahasa Melayu, tetapi yang tidak diterjemahkan: something nice, tanpa perkataan tambahan di tengah-tengah. Begitu juga dengan else (lain, lagi): somebody else (orang lain), nothing else (tiada apa-apa lagi)."
+				],
+				"words": [
+					"something",
+					"anybody",
+					"nobody",
+					"everybody",
+					"somewhere",
+					"everywhere",
+					"nothing",
+					"anything"
+				],
+				"examples": [
+					{
+						"id": "a2-somebody-nobody-1",
+						"text": "I knocked, but nobody opened the door.",
+						"translation": "Saya mengetuk pintu, tetapi tiada sesiapa yang membukanya.",
+						"focus": "nobody",
+						"distractors": [
+							"anybody",
+							"not anybody"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-2",
+						"text": "I didn't see anybody at the party.",
+						"translation": "Saya tidak nampak sesiapa di majlis itu.",
+						"focus": "anybody",
+						"distractors": [
+							"nobody",
+							"no one"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-3",
+						"text": "Everybody is waiting for you.",
+						"translation": "Semua orang sedang menunggu awak.",
+						"focus": "is",
+						"distractors": [
+							"are",
+							"were",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-4",
+						"text": "Let's go somewhere warm for our holiday this year.",
+						"translation": "Mari kita pergi bercuti ke suatu tempat yang panas tahun ini.",
+						"focus": "somewhere warm",
+						"distractors": [
+							"warm somewhere",
+							"somewhere warmly",
+							"warm anywhere"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-5",
+						"text": "I'm hungry. I'd like something to eat.",
+						"translation": "Saya lapar. Saya mahu makan sesuatu.",
+						"focus": "something",
+						"distractors": [
+							"anything",
+							"nothing",
+							"somewhere"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-6",
+						"text": "I've looked everywhere, but I can't find my phone.",
+						"translation": "Saya sudah mencari di merata-rata tempat, tetapi saya tidak menjumpai telefon saya.",
+						"focus": "everywhere",
+						"distractors": [
+							"anywhere",
+							"everything",
+							"nowhere"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-7",
+						"text": "There's nothing interesting on TV tonight.",
+						"translation": "Tiada apa-apa yang menarik di televisyen malam ini.",
+						"focus": "nothing interesting",
+						"distractors": [
+							"interesting nothing",
+							"nothing interested",
+							"anything interesting"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "myself, yourself and each other",
+			"lesson": {
+				"id": "a2-reflexive",
+				"level": "a2",
+				"title": "myself, yourself dan each other: kata ganti nama refleksif",
+				"summary": "Myself, yourself, himself dan sebagainya dipakai apabila subjek dan objek ialah orang yang sama (I cut myself), atau sebagai penegasan (I did it myself); by myself bermaksud seorang diri. Each other bermaksud satu sama lain. Relax, meet, remember dan hurry biasanya tidak memerlukannya.",
+				"pattern": [
+					"myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+					"I cut myself. I did it myself. I live by myself (= seorang diri). They love each other.",
+					"tanpa kata ganti nama refleksif: relax, feel, meet, remember, hurry, sit down, get dressed"
+				],
+				"body": [
+					"Kata ganti nama refleksif berakhir dengan -self (tunggal) atau -selves (jamak): myself, yourself (seorang), himself, herself, itself, ourselves, yourselves (lebih daripada seorang), themselves. Dalam bahasa Melayu, diri atau diri sendiri boleh dipakai untuk semua orang; bahasa Inggeris mempunyai bentuk yang berbeza mengikut orangnya. Anda memerlukannya apabila objek ialah orang yang sama dengan subjek: I cut myself (Saya terluka, iaitu melukai diri sendiri), She taught herself Italian (Dia belajar bahasa Itali sendiri), Help yourselves! (Jemput ambil sendiri!), Enjoy yourself! (Berseronoklah!). Perhatikan bahawa terjemahan Melayunya sering tidak mempunyai kata diri, jadi kata ganti nama ini mudah tertinggal. Hisself dan theirselves bukan bentuk standard; yang betul ialah himself dan themselves.",
+					"Selain itu, kata ganti nama ini menegaskan bahawa seseorang melakukan sesuatu sendiri, tanpa bantuan: I painted the kitchen myself (Saya mengecat dapur itu sendiri), Did you make this cake yourself? (Awak buat kek ini sendirikah?). By myself, by yourself dan sebagainya bermaksud seorang diri: She lives by herself (Dia tinggal seorang diri), I don't like eating by myself (Saya tidak suka makan seorang diri). Each other bermaksud satu sama lain atau saling, apabila dua orang atau lebih melakukan sesuatu terhadap satu sama lain: They love each other (Mereka saling menyayangi), We write to each other every week (Kami saling menulis surat setiap minggu). Bandingkan: They looked at themselves in the mirror (Mereka melihat diri mereka di dalam cermin, masing-masing melihat diri sendiri) dan They looked at each other (Mereka saling memandang). Perbezaannya sama seperti antara diri sendiri dengan saling.",
+					"Perangkap yang besar: jangan menambah kata ganti nama refleksif pada setiap perbuatan yang melibatkan diri sendiri. Banyak kata kerja bahasa Inggeris biasanya dipakai tanpanya, antaranya relax (berehat), feel (berasa), meet (berjumpa), remember (ingat), hurry (cepat, bergegas), sit down (duduk), get dressed (memakai baju), change (menukar pakaian), worry (risau) dan concentrate (menumpukan perhatian). Jadi, I feel tired (Saya berasa letih), bukan I feel myself tired; Let's meet at six (Mari kita berjumpa pada pukul enam), bukan Let's meet us; Hurry up! (Cepat!); Do you remember me? (Awak ingat sayakah?). Untuk membersihkan diri dan bercukur pun, biasanya cukup dengan wash dan shave: I washed and got dressed (Saya membersihkan diri dan memakai baju). Kata ganti nama refleksif pada kata kerja ini kedengaran salah atau sekurang-kurangnya terlalu ditekankan."
+				],
+				"words": [
+					"myself",
+					"yourself",
+					"himself",
+					"ourselves",
+					"themselves",
+					"relax",
+					"meet",
+					"remember",
+					"hurry"
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-1",
+						"text": "Be careful with that knife. Don't cut yourself!",
+						"translation": "Hati-hati dengan pisau itu. Jangan sampai melukai diri sendiri!",
+						"focus": "yourself",
+						"distractors": [
+							"you",
+							"your",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-2",
+						"text": "My son is only five, but he can get dressed by himself.",
+						"translation": "Anak lelaki saya baru lima tahun, tetapi dia sudah boleh memakai baju sendiri.",
+						"focus": "himself",
+						"distractors": [
+							"hisself",
+							"him",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-3",
+						"text": "Let's meet outside the cinema at eight.",
+						"translation": "Mari kita berjumpa di luar pawagam pada pukul lapan.",
+						"focus": "meet",
+						"distractors": [
+							"meet us",
+							"meet ourselves"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-4",
+						"text": "Anna and Tom phone each other every evening.",
+						"translation": "Anna dan Tom saling menelefon setiap malam.",
+						"focus": "each other",
+						"distractors": [
+							"themselves",
+							"theirselves"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-5",
+						"text": "Did you make this cake yourself? It's delicious!",
+						"translation": "Awak buat kek ini sendirikah? Sedapnya!",
+						"focus": "yourself",
+						"distractors": [
+							"you",
+							"by you",
+							"your"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-6",
+						"text": "We really enjoyed ourselves at the wedding.",
+						"translation": "Kami sungguh berseronok di majlis perkahwinan itu.",
+						"focus": "ourselves",
+						"distractors": [
+							"us",
+							"ourself",
+							"ourselfs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-7",
+						"text": "Hurry up, or we'll miss the train!",
+						"translation": "Cepat, nanti kita terlepas kereta api!",
+						"focus": "Hurry up",
+						"distractors": [
+							"Hurry you up",
+							"Hurry yourself up"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-8",
+						"text": "I can't remember his name.",
+						"translation": "Saya tidak ingat namanya.",
+						"focus": "remember",
+						"distractors": [
+							"remember me",
+							"remember myself",
+							"remind"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Who called you? Who did you call?",
+			"lesson": {
+				"id": "a2-subject-questions",
+				"level": "a2",
+				"title": "Who called you? Who did you call? Bertanya tentang subjek dan objek",
+				"summary": "Jika who atau what menanyakan subjek, tiada do, dan kata kerja mengekalkan bentuknya: Who lives here? What happened? Jika menanyakan objek, anda memerlukan do, does atau did: Who do you know here? Which dan how many mengikut peraturan yang sama.",
+				"pattern": [
+					"Subjek: Who / What + kata kerja...? Who lives here? What happened?",
+					"Objek: Who / What + do / does / did + subjek + bentuk dasar? Who did you call?",
+					"Which / How many juga begitu: How many people came? How many people did you invite?"
+				],
+				"body": [
+					"Biasanya, ayat tanya bahasa Inggeris dalam present simple dan past simple memerlukan do, does atau did: What do you want? (Apakah yang awak mahu?), Where did she go? (Ke manakah dia pergi?). Ada satu pengecualian yang penting: jika who (siapa) atau what (apa) itu sendiri subjek, iaitu menanyakan pihak yang melakukan sesuatu atau perkara yang berlaku, tiada do. Susunan katanya sama seperti ayat penyata, dan kata kerja mengambil bentuk biasa: Who lives here? (Siapakah yang tinggal di sini?) – Sarah lives here. What happened? (Apakah yang berlaku?) – Something terrible happened. Who wants a cup of tea? (Siapa mahu secawan teh?). Selepas who dan what sebagai subjek, kata kerja biasanya tunggal, iaitu dengan -s dalam present simple: Who knows the answer?, bukan Who know. Who does live here? dan What did happen? salah, kecuali jika does atau did itu sengaja ditekankan.",
+					"Jika who atau what menanyakan objek, iaitu orang atau benda yang dikenai perbuatan, anda memerlukan do, does atau did seperti biasa: Who did you call? (Siapakah yang awak telefon?) – I called my brother. What did you see? (Apakah yang awak nampak?), Who do you know here? (Siapakah yang awak kenal di sini?). Bandingkan: Who called you? (Siapakah yang menelefon awak?) – Anna called me; Who did you call? (Siapakah yang awak telefon?) – I called Anna. Dalam bahasa Melayu, kedua-duanya bermula dengan siapakah yang, dan susunan selepasnya menunjukkan perbezaannya; dalam bahasa Inggeris kedua-duanya bermula dengan who, dan did serta susunan kata menunjukkan maksudnya. Bahasa Melayu tidak mempunyai kata seperti did ini, jadi mudah tertinggal. Bentuk formal whom (siapa, sebagai objek) jarang kedengaran dalam percakapan harian.",
+					"Which (yang mana) + kata nama dan how many (berapa banyak, berapa ramai) + kata nama mengikut peraturan yang sama. Sebagai subjek, tanpa do: Which bus goes to the airport? (Bas yang manakah pergi ke lapangan terbang?), How many people came to the party? (Berapa ramaikah orang yang datang ke majlis itu?). Sebagai objek, dengan do: Which bus do you take? (Bas yang manakah awak naiki?), How many people did you invite? (Berapa ramaikah orang yang awak jemput?). Jadi, tanya diri anda setiap kali: Adakah kata tanya itu merujuk kepada pihak yang melakukan perbuatan? Kalau ya, jangan gunakan do."
+				],
+				"words": [
+					"who",
+					"what",
+					"which",
+					"happen",
+					"live",
+					"call"
+				],
+				"examples": [
+					{
+						"id": "a2-subject-questions-1",
+						"text": "Who lives in that big house on the corner?",
+						"translation": "Siapakah yang tinggal di rumah besar di selekoh itu?",
+						"focus": "lives",
+						"distractors": [
+							"does live",
+							"live",
+							"living"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-2",
+						"text": "What happened to your arm?",
+						"translation": "Apakah yang telah terjadi pada lengan awak?",
+						"focus": "happened",
+						"distractors": [
+							"did happen",
+							"did it happen",
+							"happen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-3",
+						"text": "Who did you invite to your party?",
+						"translation": "Siapakah yang awak jemput ke majlis awak? (jemputan sudah dibuat)",
+						"focus": "did you invite",
+						"distractors": [
+							"you invited",
+							"did you invited",
+							"you did invite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-4",
+						"text": "Who told you about the new restaurant?",
+						"translation": "Siapakah yang memberitahu awak tentang restoran baharu itu?",
+						"focus": "told",
+						"distractors": [
+							"did tell",
+							"did you tell",
+							"tell"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-5",
+						"text": "Which train goes to Manchester?",
+						"translation": "Kereta api yang manakah pergi ke Manchester?",
+						"focus": "goes",
+						"distractors": [
+							"does go",
+							"go",
+							"does it go"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-6",
+						"text": "How many people came to the meeting?",
+						"translation": "Berapa ramaikah orang yang telah datang ke mesyuarat itu?",
+						"focus": "came",
+						"distractors": [
+							"did come",
+							"did they come",
+							"comes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-7",
+						"text": "What do you usually have for breakfast?",
+						"translation": "Apakah yang biasanya awak makan untuk sarapan?",
+						"focus": "do",
+						"distractors": [
+							"does",
+							"are",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-8",
+						"text": "Who knows the answer?",
+						"translation": "Siapakah yang tahu jawapannya?",
+						"focus": "knows",
+						"distractors": [
+							"know",
+							"does know",
+							"do know"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "too, enough and very",
+			"lesson": {
+				"id": "a2-too-enough",
+				"level": "a2",
+				"title": "too, enough dan very: terlalu, cukup dan sangat",
+				"summary": "Too bermaksud terlalu dan menunjukkan masalah (too expensive), very hanya bermaksud sangat. Enough terletak selepas kata adjektif (old enough), tetapi sebelum kata nama (enough money). Too much dan too many: sebelum kata nama. Selepas too dan enough boleh ada for + orang atau to + bentuk dasar.",
+				"pattern": [
+					"too + kata adjektif: too hot (ada masalah); very + kata adjektif: very hot (sangat sahaja)",
+					"kata adjektif + enough: old enough; enough + kata nama: enough money",
+					"too much + tak boleh dibilang, too many + jamak; too heavy for me to carry"
+				],
+				"body": [
+					"Too bermaksud terlalu, iaitu melebihi had yang baik. Kata ini hampir selalu menunjukkan masalah: This coffee is too hot (Kopi ini terlalu panas), jadi saya tidak dapat meminumnya. Very bermaksud sangat dan hanya menyatakan darjah yang tinggi, tanpa masalah: This coffee is very hot (Kopi ini sangat panas), mungkin memang elok begitu. Jangan kelirukan kedua-duanya, terutamanya ketika memuji: It was very nice (Sangat bagus), bukan It was too nice, kerana itu bermaksud terlalu bagus dan kedengaran janggal. Too pada akhir ayat ialah perkataan lain yang bermaksud juga: I'm tired too (Saya pun letih juga).",
+					"Enough (cukup) terletak selepas kata adjektif atau adverba, tetapi sebelum kata nama. Di sini bahasa Melayu berbeza: cukup terletak di hadapan dalam cukup tua dan juga dalam cukup wang. Dalam bahasa Inggeris, enough yang menerangkan kata adjektif terletak di belakangnya: She isn't old enough to drive (Dia belum cukup umur untuk memandu), bukan enough old. You aren't speaking loudly enough (Suara awak tidak cukup kuat). Sebelum kata nama: We haven't got enough money (Kami tidak cukup wang), Are there enough chairs? (Cukupkah kerusi?). Not enough sering menjadi cara yang lebih lembut daripada too: The room isn't big enough (Bilik itu tidak cukup besar) sebagai ganti The room is too small (Bilik itu terlalu kecil).",
+					"Di hadapan kata nama, terlalu banyak ialah too much atau too many, seperti much dan many: too much sugar (terlalu banyak gula), too much noise (terlalu bising), tetapi too many people (terlalu ramai orang), too many mistakes (terlalu banyak kesilapan). Tanpa kata nama: You eat too much (Awak makan terlalu banyak). Selepas too dan enough, anda boleh menyatakan bagi siapa sesuatu itu menjadi masalah, dan apa yang dapat atau tidak dapat dilakukan: for + orang dan to + bentuk dasar. The box is too heavy to carry (Kotak itu terlalu berat untuk diangkat), This bag is too heavy for me to carry (Beg ini terlalu berat untuk saya angkat), The water is warm enough to swim in (Air itu cukup hangat untuk berenang). Subjek tidak diulang sebagai it pada akhir ayat: The tea is too hot to drink, bukan too hot to drink it."
+				],
+				"words": [
+					"too",
+					"enough",
+					"very",
+					"much",
+					"many"
+				],
+				"examples": [
+					{
+						"id": "a2-too-enough-1",
+						"text": "I can't drink this tea. It's too hot.",
+						"translation": "Saya tidak dapat minum teh ini. Teh ini terlalu panas.",
+						"focus": "too",
+						"distractors": [
+							"too much",
+							"enough",
+							"much"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-2",
+						"text": "Thank you for dinner. It was very good.",
+						"translation": "Terima kasih atas makan malam ini. Makanannya sangat sedap.",
+						"focus": "very",
+						"distractors": [
+							"too",
+							"enough",
+							"too much"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-3",
+						"text": "My little brother isn't old enough to go to school.",
+						"translation": "Adik lelaki saya belum cukup umur untuk bersekolah.",
+						"focus": "old enough",
+						"distractors": [
+							"enough old",
+							"old too",
+							"very old"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-4",
+						"text": "We haven't got enough chairs for everyone.",
+						"translation": "Kami tidak mempunyai kerusi yang cukup untuk semua orang.",
+						"focus": "enough chairs",
+						"distractors": [
+							"chairs enough",
+							"too chairs",
+							"very chairs"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-5",
+						"text": "There were too many people on the bus.",
+						"translation": "Terlalu ramai orang di dalam bas itu.",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"more",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-6",
+						"text": "Don't put too much salt in the soup.",
+						"translation": "Jangan masukkan terlalu banyak garam ke dalam sup itu.",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"lot",
+							"more"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-7",
+						"text": "This suitcase is too heavy for me to carry.",
+						"translation": "Beg pakaian ini terlalu berat untuk saya angkat.",
+						"focus": "for me",
+						"distractors": [
+							"me",
+							"to me",
+							"for I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

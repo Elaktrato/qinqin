@@ -1,0 +1,2060 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Someone, something: kažkas, kas nors, bet kas",
+			"lesson": {
+				"id": "b1-indefinite",
+				"level": "b1",
+				"title": "Кто-то, что-то: kažkas, kas nors, bet kas",
+				"summary": "kažkas — конкретный человек или предмет, который вы не можете или не хотите назвать; kas nors — кто-нибудь, что-нибудь, в вопросах, просьбах и планах; bet kas — кто угодно, что угодно. Такие же три ряда образуют kur, kada и koks.",
+				"pattern": [
+					"kažkas, kažkur, kažkada = кто-то, где-то, когда-то: конкретное, но не названное",
+					"kas nors, kur nors, kada nors = кто-нибудь, где-нибудь, когда-нибудь: в вопросах, просьбах, планах",
+					"bet kas, bet kur, bet kada = кто угодно, где угодно, когда угодно"
+				],
+				"body": [
+					"kažkas (кто-то, что-то) указывает на реального человека или предмет, который существует, но которого вы не можете или не хотите назвать: Kažkas skambina į duris (кто-то звонит в дверь), Girdžiu kažką virtuvėje (я слышу что-то на кухне). Та же приставка даёт kažkur (где-то, куда-то), kažkada (когда-то), kažkoks (какой-то) и kažkodėl (почему-то): Kažkur palikau raktus (я где-то оставил ключи). Говорящий знает, что нечто произошло или есть; неизвестно только, кто это или что это. Поэтому kažkas естественно звучит в утверждениях о прошлом и настоящем. Обратите внимание: kas — это и кто, и что, так что kažkas значит и кто-то, и что-то.",
+					"kas nors (кто-нибудь, что-нибудь) добавляет к вопросительному слову nors и значит любой, никто в частности, а может быть, и вообще никто. Его место в вопросах, просьбах, пожеланиях, условиях и планах: Ar kas nors skambino? (кто-нибудь звонил?), Paklausk ko nors (спроси кого-нибудь), Gal nori ko nors išgerti? (может, хочешь чего-нибудь выпить?), Kada nors nuvažiuosiu į Japoniją (когда-нибудь я поеду в Японию). Сравните: Kažkas skambino (кто-то звонил: я видел пропущенный вызов) и Ar kas nors skambino? (кто-нибудь звонил?). Различие здесь примерно то же, что между русскими -то и -нибудь. После ar (частица общего вопроса, как ли) ту же роль часто играет простое вопросительное слово: Ar kas skambino? тоже значит кто-нибудь звонил? В этот же ряд входят kur nors (где-нибудь, куда-нибудь), kada nors (когда-нибудь) и koks nors (какой-нибудь).",
+					"bet kas (кто угодно, что угодно) означает свободный выбор: неважно, кто или что, подойдёт любой. Šitą darbą gali padaryti bet kas (эту работу может сделать кто угодно), Skambink bet kada (звони в любое время), Galime sėsti bet kur (мы можем сесть где угодно), Duok man bet kokią knygą (дай мне любую книгу). Часто рядом стоит galėti (мочь) или повелительное наклонение. Для вопроса это слово не подходит: Ar kas nors žino? спрашивает, знает ли кто-нибудь, а Tai žino bet kas утверждает, что это знает кто угодно.",
+					"По падежам изменяется только вопросительное слово, а kažk-, nors и bet остаются без изменений: kažkas, kažko, kažkam, kažką; kas nors, ko nors, kam nors, ką nors; bet kas, bet ko, bet kam, bet ką. Падеж тот, которого требует глагол, поэтому после norėti (хотеть) говорят ko nors, в родительном падеже. kažkas, kažkur и kažkada пишутся в одно слово, а nors и bet — отдельно; дефиса, как в русских кто-то и кто-нибудь, здесь нет. Словам никто и ничто, то есть niekas, посвящён отдельный урок."
+				],
+				"examples": [
+					{
+						"id": "b1-indefinite-1",
+						"text": "Kažkas skambina į duris.",
+						"translation": "Кто-то звонит в дверь.",
+						"focus": "Kažkas",
+						"distractors": [
+							"Kas nors",
+							"Kažką",
+							"Niekas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-2",
+						"text": "Ar kas nors matė mano telefoną?",
+						"translation": "Кто-нибудь видел мой телефон?",
+						"focus": "kas nors",
+						"distractors": [
+							"bet kas",
+							"ko nors",
+							"kam nors"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-3",
+						"text": "Gal nori ko nors išgerti?",
+						"translation": "Может, хочешь чего-нибудь выпить?",
+						"focus": "ko nors",
+						"distractors": [
+							"kuo nors",
+							"kam nors",
+							"bet kas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-4",
+						"text": "Kada nors nuvažiuosiu į Japoniją.",
+						"translation": "Когда-нибудь я поеду в Японию.",
+						"focus": "Kada nors",
+						"distractors": [
+							"Bet kas",
+							"Niekada",
+							"Kažkam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-5",
+						"text": "Kažkur palikau raktus.",
+						"translation": "Я где-то оставил ключи.",
+						"focus": "Kažkur",
+						"distractors": [
+							"Kažkas",
+							"Kažką",
+							"Niekur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-6",
+						"text": "Šitą darbą gali padaryti bet kas.",
+						"translation": "Эту работу может сделать кто угодно.",
+						"focus": "bet kas",
+						"distractors": [
+							"bet ką",
+							"bet kieno",
+							"niekas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-7",
+						"text": "Skambink man bet kada.",
+						"translation": "Звони мне в любое время.",
+						"focus": "bet kada",
+						"distractors": [
+							"bet kam",
+							"niekada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-8",
+						"text": "Ar man šiandien kas skambino?",
+						"translation": "Мне сегодня кто-нибудь звонил?",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kam",
+							"kažkam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kažkas",
+					"kažkur",
+					"kažkada",
+					"kažkoks"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Nobody, nothing: niekas + ne",
+			"lesson": {
+				"id": "b1-negative-pronouns",
+				"level": "b1",
+				"title": "Никто, ничто: niekas, nieko, niekur, niekada + ne",
+				"summary": "niekas (никто, ничто), niekur (нигде, никуда), niekada (никогда) и joks (никакой) всегда требуют глагола с отрицанием: Niekas neatėjo, Nieko nemačiau. Два отрицания в литовском друг друга не отменяют, а пропуск ne — ошибка.",
+				"pattern": [
+					"niekas / niekur / niekada / joks + глагол с ne-",
+					"Niekas neatėjo. Nieko nemačiau. Niekur nevažiuoju.",
+					"Niekada nebuvau Rygoje. Neturiu jokių problemų."
+				],
+				"body": [
+					"niekas значит и никто, и ничто. Как и в русском, глагол при нём тоже получает отрицание: Niekas neatėjo (никто не пришёл), Niekas nežino (никто не знает). Обязательны оба отрицания: Niekas atėjo — просто ошибка. То же самое с niekur (нигде, никуда), niekada или niekuomet (никогда) и nė vienas (ни один): Niekur nevažiuoju (я никуда не еду), Niekada nebuvau Rygoje (я никогда не был в Риге), Nė vienas neatsakė (ни один не ответил). Только пишется ne с глаголом слитно, а не раздельно, как русское не.",
+					"niekas склоняется как kas: niekas, nieko, niekam, nieką, niekuo. Поскольку глагол стоит с отрицанием, прямое дополнение ставится в родительный падеж, как после любого глагола с отрицанием, поэтому форма дополнения — nieko: Nieko nemačiau (я ничего не видел, я никого не видел), Nieko nenoriu (я ничего не хочу). Остальные падежи, как обычно, зависят от глагола или предлога: Niekam nesakyk (никому не говори), Niekuo nepasitikiu (я никому не доверяю; pasitikėti требует творительного падежа), Apie nieką negalvoju (я ни о чём не думаю; apie сохраняет свой винительный). В русском предлог разрывает слово (ни о чём), а в литовском он стоит перед целым словом: apie nieką. При nėra (нет) тоже нужен родительный: Čia nieko nėra (здесь ничего нет).",
+					"joks, jokia (никакой, никакая) — прилагательное этой группы, оно согласуется со своим существительным: Neturiu jokių problemų (у меня нет никаких проблем), Nėra jokio skirtumo (нет никакой разницы), Jokios žinios negavau (я не получил никакого известия). Отрицательных слов может быть сколько угодно, а глагол с ne- по-прежнему один: Niekas niekada niekam nieko nesakė (никто никогда никому ничего не говорил). Каждое слово усиливает отрицание, и ни одно не отменяет другое.",
+					"В кратком ответе нет глагола, к которому можно присоединить отрицание, поэтому отрицательное слово стоит само по себе: Kas skambino? Niekas. (кто звонил? никто), Ką veiki? Nieko. (что делаешь? ничего), Kada? Niekada. (когда? никогда). А вот в вопросе используйте kas nors: Ar kas nors atėjo? Ne, niekas neatėjo (кто-нибудь пришёл? нет, никто не пришёл). bet kas (кто угодно) — не отрицательное слово и никогда не заменяет niekas."
+				],
+				"examples": [
+					{
+						"id": "b1-negative-pronouns-1",
+						"text": "Niekas neatėjo į susirinkimą.",
+						"translation": "Никто не пришёл на собрание.",
+						"focus": "neatėjo",
+						"distractors": [
+							"atėjo",
+							"ateis",
+							"ateina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-2",
+						"text": "Vakar nieko nemačiau.",
+						"translation": "Вчера я ничего не видел.",
+						"focus": "nieko",
+						"distractors": [
+							"niekas",
+							"nieką",
+							"niekam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-3",
+						"text": "Niekada nebuvau Rygoje.",
+						"translation": "Я никогда не был в Риге.",
+						"focus": "nebuvau",
+						"distractors": [
+							"buvau",
+							"būsiu",
+							"nebūdamas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-4",
+						"text": "Niekam apie tai nesakyk.",
+						"translation": "Никому об этом не говори.",
+						"focus": "Niekam",
+						"distractors": [
+							"Niekas",
+							"Nieką",
+							"Niekuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-5",
+						"text": "Šiandien niekur neisiu.",
+						"translation": "Сегодня я никуда не пойду.",
+						"focus": "niekur",
+						"distractors": [
+							"niekas",
+							"niekam",
+							"niekada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-6",
+						"text": "Neturiu jokių problemų.",
+						"translation": "У меня нет никаких проблем.",
+						"focus": "jokių",
+						"distractors": [
+							"jokias",
+							"jokie",
+							"joks"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-7",
+						"text": "Čia nieko nėra.",
+						"translation": "Здесь ничего нет.",
+						"focus": "nėra",
+						"distractors": [
+							"yra",
+							"esu",
+							"nesu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-8",
+						"text": "Kas skambino? Niekas.",
+						"translation": "Кто звонил? Никто.",
+						"focus": "Niekas",
+						"distractors": [
+							"Nieką",
+							"Niekam",
+							"Niekuo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"niekas",
+					"niekur",
+					"niekada",
+					"joks"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Oneself: save, sau, savimi",
+			"lesson": {
+				"id": "b1-save",
+				"level": "b1",
+				"title": "Себя: save, sau, savimi, savęs",
+				"summary": "save — возвратное местоимение, как русское себя: оно всегда относится к подлежащему своего предложения. Именительного падежа у него нет, а набор форм один для всех лиц: savęs, sau, save, savimi, savyje.",
+				"pattern": [
+					"savęs, sau, save, savimi, savyje = себя, себе, собой (то же лицо, что и подлежащее)",
+					"Jis žiūri į save. Nusipirkau sau batus.",
+					"Многие действия над собой выражает глагол на -si: Jis prausiasi."
+				],
+				"body": [
+					"save (себя) отсылает к подлежащему, кем бы оно ни было: Aš žiūriu į save veidrodyje (я смотрю на себя в зеркало), Tu žiūri į save (ты смотришь на себя), Jie žiūri į save (они смотрят на себя). Как и русское себя, это одно слово для всех лиц и обоих чисел. Оно образует пару с savo (свой), которому посвящён отдельный урок: как savo заменяет mano, tavo, jo, когда владелец — подлежащее, так save заменяет mane, tave, jį, когда дополнение — то же лицо, что и подлежащее. Jis žiūri į save значит, что он смотрит на себя; Jis žiūri į jį — что он смотрит на другого мужчину.",
+					"У save нет именительного падежа, ведь оно не может быть подлежащим. Его формы: родительный savęs, дательный sau, винительный save, творительный savimi и местный savyje; падеж выбирают по глаголу или предлогу. В русском себя — и родительный, и винительный, а в литовском это две разные формы, savęs и save, и путать их нельзя. В Nusipirkau sau batus (я купил себе ботинки) стоит дательный: он называет того, для кого что-то делают; в Ji nepasitiki savimi (она не уверена в себе) — творительный после pasitikėti (доверять); в Jis kalba tik apie save (он говорит только о себе) — винительный после apie (о); в Pasiimk skėtį su savimi (возьми с собой зонт) — творительный после su (с). Родительный savęs нужен после глаголов, которые требуют родительного, и, как обычно, после глагола с отрицанием: Jis savęs negaili (он себя не щадит, gailėti требует родительного), Ji savęs nemyli (она себя не любит).",
+					"В первом и втором лице литературный литовский тоже предпочитает save личному местоимению: Nusipirkau sau batus, а не Nusipirkau man batus; Pažiūrėk į save (посмотри на себя), а не į tave. При jis, ji, jie от выбора меняется смысл, как показано выше, поэтому там это ещё важнее. sau часто встречается в устойчивых выражениях: Gyvena sau ramiai (живёт себе спокойно), Pasilik sau (оставь себе).",
+					"Многие повседневные действия над собой выражаются возвратным глаголом на -si, а не словом save: Jis prausiasi (он умывается, от praustis), Ji rengiasi (она одевается), Aš šukuojuosi (я причёсываюсь). Это похоже на русские глаголы на -ся. Jis prausia save литовец так не скажет. save нужно, когда на нём стоит ударение или есть противопоставление, после предлога или при глаголах, у которых нет формы на -si: Pažink save (познай себя), Jis myli tik save (он любит только себя)."
+				],
+				"examples": [
+					{
+						"id": "b1-save-1",
+						"text": "Jis ilgai žiūrėjo į save veidrodyje.",
+						"translation": "Он долго смотрел на себя в зеркало.",
+						"focus": "save",
+						"distractors": [
+							"savęs",
+							"sau",
+							"savo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-2",
+						"text": "Nusipirkau sau naujus batus.",
+						"translation": "Я купил себе новые ботинки.",
+						"focus": "sau",
+						"distractors": [
+							"save",
+							"savęs",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-3",
+						"text": "Ji visai nepasitiki savimi.",
+						"translation": "Она совсем не уверена в себе.",
+						"focus": "savimi",
+						"distractors": [
+							"save",
+							"sau",
+							"savyje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-4",
+						"text": "Jis kalba tik apie save.",
+						"translation": "Он говорит только о себе.",
+						"focus": "save",
+						"distractors": [
+							"savęs",
+							"sau",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-5",
+						"text": "Pasiimk skėtį su savimi.",
+						"translation": "Возьми с собой зонт.",
+						"focus": "savimi",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-6",
+						"text": "Jis savęs visai negaili.",
+						"translation": "Он себя совсем не щадит.",
+						"focus": "savęs",
+						"distractors": [
+							"save",
+							"savyje",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-7",
+						"text": "Jonas prausiasi vonioje.",
+						"translation": "Йонас умывается в ванной.",
+						"focus": "prausiasi",
+						"distractors": [
+							"prausia",
+							"prausiuosi",
+							"praustis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"savęs"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Each other: vienas kitą",
+			"lesson": {
+				"id": "b1-each-other",
+				"level": "b1",
+				"title": "Друг друга: vienas kitą, viena kitai, vieni kitus",
+				"summary": "Друг друга по-литовски — vienas kitą: vienas согласуется с теми, о ком речь, и стоит в именительном падеже, а kitas принимает падеж, которого требует глагол или предлог: Jie myli vienas kitą; Jos padeda viena kitai; Kaimynai padeda vieni kitiems.",
+				"pattern": [
+					"vienas (именительный, согласуется) + kitas (падеж по глаголу)",
+					"Jie myli vienas kitą. Seserys padeda viena kitai.",
+					"Предлог в середине: vienas su kitu, vienas apie kitą"
+				],
+				"body": [
+					"Друг друга в литовском выражают два слова, vienas (один) и kitas (другой): Jie myli vienas kitą (они любят друг друга), буквально один любит другого. vienas стоит в именительном падеже, потому что относится к подлежащему. kitas — дополнение, поэтому принимает падеж, которого требует глагол: винительный после mylėti (любить) и matyti (видеть), дательный после padėti (помогать) и skambinti (звонить): Jie padeda vienas kitam (они помогают друг другу), Mes skambiname vienas kitam kiekvieną vakarą (мы звоним друг другу каждый вечер).",
+					"Русское друг друга не различает ни рода, ни числа, а в литовском оба слова согласуются в роде и числе с теми, о ком речь. О мужчинах или о мужчине и женщине говорят vienas kitą, о женщинах — viena kitą, viena kitai: Seserys labai myli viena kitą (сёстры очень любят друг друга). О группе часто говорят во множественном числе: vieni kitus о мужчинах или смешанной группе и vienos kitas о женщинах: Kaimynai padeda vieni kitiems (соседи помогают друг другу), Mergaitės žiūrėjo vienos į kitas (девочки смотрели друг на друга). Формы слова kitas: мужской род kitą, kitam, kito, kitu, kitame; женский род kitą, kitai, kitos, kita, kitoje; множественное число kitus, kitiems, kitų и kitas, kitoms, kitų.",
+					"Предлог ставится между двумя словами, перед kitas, так же как в русском друг с другом: Mes daug kalbėjome vienas su kitu (мы много говорили друг с другом), Jie galvoja vienas apie kitą (они думают друг о друге), Jos gyvena viena šalia kitos (они живут рядом друг с другом). После глагола с отрицанием kitas ставится в родительный падеж, как любое прямое дополнение: Jie seniai nematė vienas kito (они давно не видели друг друга).",
+					"Многие взаимные действия выражаются возвратным глаголом на -si: susitikti (встретиться), sveikintis (здороваться), bučiuotis (целоваться), bartis (ссориться), kalbėtis (разговаривать): Mes susitikome prie teatro (мы встретились у театра), Jie dažnai barasi (они часто ссорятся). В этих глаголах значение друг друга уже есть, поэтому vienas kitą им не нужно."
+				],
+				"examples": [
+					{
+						"id": "b1-each-other-1",
+						"text": "Jie labai myli vienas kitą.",
+						"translation": "Они очень любят друг друга.",
+						"focus": "kitą",
+						"distractors": [
+							"kitam",
+							"kitas",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-2",
+						"text": "Seserys dažnai padeda viena kitai.",
+						"translation": "Сёстры часто помогают друг другу.",
+						"focus": "kitai",
+						"distractors": [
+							"kitą",
+							"kitos",
+							"kitam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-3",
+						"text": "Mes skambiname vienas kitam kiekvieną vakarą.",
+						"translation": "Мы звоним друг другу каждый вечер.",
+						"focus": "kitam",
+						"distractors": [
+							"kitą",
+							"kitas",
+							"kitu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-4",
+						"text": "Jie seniai nematė vienas kito.",
+						"translation": "Они давно не видели друг друга.",
+						"focus": "kito",
+						"distractors": [
+							"kitam",
+							"kitas",
+							"kitu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-5",
+						"text": "Jos gyvena viena šalia kitos.",
+						"translation": "Они живут рядом друг с другом. (о женщинах)",
+						"focus": "kitos",
+						"distractors": [
+							"kitą",
+							"kitai",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-6",
+						"text": "Kaimynai visada padeda vieni kitiems.",
+						"translation": "Соседи всегда помогают друг другу.",
+						"focus": "kitiems",
+						"distractors": [
+							"kitus",
+							"kitų",
+							"kitam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-7",
+						"text": "Mes daug kalbėjome vienas su kitu.",
+						"translation": "Мы много говорили друг с другом.",
+						"focus": "kitu",
+						"distractors": [
+							"kitą",
+							"kitam",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-8",
+						"text": "Mes susitikome prie teatro.",
+						"translation": "Мы встретились у театра.",
+						"focus": "susitikome",
+						"distractors": [
+							"susitikau",
+							"susitiko",
+							"susitikti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vienas",
+					"kitas"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Collective numbers: dveji, treji",
+			"lesson": {
+				"id": "b1-collective",
+				"level": "b1",
+				"title": "Собирательные числительные: dveji metai, dvejos durys",
+				"summary": "Существительные, у которых есть только множественное число (durys, metai, marškiniai), считают собирательными числительными: dveji, treji ... devyneri (женский род dvejos, trejos ...). После 10–19 и круглых десятков — родительный множественного, но dvidešimt penkeri metai. dvejetas — двойка, пара.",
+				"pattern": [
+					"dveji, treji, ketveri, penkeri (м. р.) / dvejos, trejos, ketverios (ж. р.) + сущ. только мн. числа",
+					"dveji marškiniai, trejos durys, penkeri metai",
+					"dešimt metų; penketas vaikų"
+				],
+				"body": [
+					"Некоторые существительные имеют только множественное число: durys (дверь), metai (год), marškiniai (рубашка), akiniai (очки), kelnės (брюки), žirklės (ножницы). С русским список совпадает лишь отчасти: дверь, год и рубашка у нас обычные слова с единственным числом. Считают такие слова не с du, dvi, trys, keturi, а с собирательными числительными: мужской род dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri; женский род dvejos, trejos, ketverios, penkerios и так далее. Форму определяет род существительного: metai и marškiniai мужского рода, поэтому dveji metai (два года), treji marškiniai (три рубашки); durys и kelnės женского рода, поэтому dvejos durys (две двери), trejos kelnės (трое брюк). Для одного берут множественное число от vienas, то есть vieni metai, vienos durys, или собирательное vieneri, vienerios.",
+					"Собирательные числительные склоняются как прилагательные во множественном числе и согласуются с существительным в падеже, а не требуют родительного, как русские двое, трое: Gyvenau Kaune trejus metus (я жил в Каунасе три года, винительный времени), Po penkerių metų jis grįžo (через пять лет он вернулся, родительный после po), Mūsų name yra dvejos durys (в нашем доме две двери). Ряд заканчивается на девяти. С dešimt (десять), с числами от одиннадцати до девятнадцати и с круглыми десятками при любом существительном стоит обычное числительное и родительный падеж множественного числа: dešimt metų (десять лет), vienuolika durų (одиннадцать дверей), dvidešimt metų (двадцать лет). В составном числе, которое оканчивается на один — девять, последнее слово снова собирательное: dvidešimt penkeri metai (двадцать пять лет).",
+					"Возраст считают словом metai, поэтому возраст от двух до девяти лет называют собирательным числительным: Mano dukrai jau ketveri metai (моей дочери уже четыре года), Sūnui treji (сыну три). В разговорной речи вы услышите и du metai, trys metai, и со словом metai многие носители это допускают, но собирательные формы всегда правильны, их и надо учить: dveji metai. С существительным, у которого есть единственное число, собирательное числительное считает пары или комплекты: dvejos pirštinės (две пары перчаток), но dvi pirštinės (две перчатки).",
+					"Существительные dvejetas, trejetas, ketvertas, penketas (группа из двух, трёх, четырёх, пяти) ведут себя как другие слова со значением количества и требуют родительного множественного: Prie stalo sėdėjo penketas vaikų (за столом сидело пятеро детей), Atėjo trejetas draugų (пришли трое друзей, группа из трёх человек). dvejetas значит ещё и пара, а в школе — двойка, плохая оценка."
+				],
+				"examples": [
+					{
+						"id": "b1-collective-1",
+						"text": "Mūsų name yra dvejos durys.",
+						"translation": "В нашем доме две двери.",
+						"focus": "dvejos",
+						"distractors": [
+							"dvi",
+							"dveji",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-2",
+						"text": "Gyvenau Kaune trejus metus.",
+						"translation": "Я жил в Каунасе три года.",
+						"focus": "trejus",
+						"distractors": [
+							"trys",
+							"treji",
+							"trejų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-3",
+						"text": "Nusipirkau dvejus marškinius.",
+						"translation": "Я купил две рубашки.",
+						"focus": "dvejus",
+						"distractors": [
+							"du",
+							"dveji",
+							"dvejų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-4",
+						"text": "Mano dukrai jau ketveri metai.",
+						"translation": "Моей дочери уже четыре года.",
+						"focus": "ketveri",
+						"distractors": [
+							"keturių",
+							"ketverius",
+							"ketverios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-5",
+						"text": "Po penkerių metų jis grįžo į Lietuvą.",
+						"translation": "Через пять лет он вернулся в Литву.",
+						"focus": "penkerių",
+						"distractors": [
+							"penki",
+							"penkeri",
+							"penkerius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-6",
+						"text": "Prie stalo sėdėjo penketas vaikų.",
+						"translation": "За столом сидело пятеро детей.",
+						"focus": "penketas",
+						"distractors": [
+							"penkeri",
+							"penkerios",
+							"penkis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-7",
+						"text": "Jis dirbo ten dešimt metų.",
+						"translation": "Он работал там десять лет.",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus",
+							"metais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dveji",
+					"treji",
+					"ketveri",
+					"penkeri",
+					"dvejetas",
+					"penketas"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Time clauses: kai, kol, kai tik, prieš tai, kai",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "Придаточные времени: kai, kol, kai tik, po to, kai",
+				"summary": "kai (когда) требует будущего времени, если действие ещё впереди: Kai grįšiu, paskambinsiu. kol — пока, а также пока не: Palauk, kol ateisiu. kai tik — как только; po to, kai — после того как; prieš tai, kai — перед тем как. Части разделяет запятая.",
+				"pattern": [
+					"Kai + будущее, будущее: Kai grįšiu, paskambinsiu.",
+					"kol = пока / пока не: Kol tu ilsiesi, ... ; Palauk, kol ateisiu.",
+					"kai tik = как только; po to, kai = после того как; prieš tai, kai = перед тем как"
+				],
+				"body": [
+					"kai (когда) присоединяет придаточное времени к главному предложению, между ними ставится запятая: Kai buvau mažas, gyvenau kaime (когда я был маленьким, я жил в деревне). Если действие ещё впереди, в обеих частях стоит будущее время, как и в русском: Kai grįšiu namo, tau paskambinsiu (когда вернусь домой, я тебе позвоню), Kai baigsi darbą, pasakyk (когда закончишь работу, скажи). Kai grįžtu, paskambinu с настоящим временем значит другое: каждый раз, когда возвращаюсь, я звоню, это привычка. По-русски и вопрос, и союз — одно слово когда, а в литовском вопросительное слово — kada (когда?), а обычный союз в утверждении — kai: Kada grįši? Kai baigsiu darbą. Вы услышите и kada в роли союза, Kada grįšiu, paskambinsiu; это тоже правильно, но kai употребляется чаще и звучит нейтральнее.",
+					"У kol два значения. Для одновременных действий это пока, в то время как: Kol tu ilsiesi, aš paruošiu vakarienę (пока ты отдыхаешь, я приготовлю ужин), Kol esu jaunas, noriu keliauti (пока я молод, я хочу путешествовать). Если назван конечный момент, это пока не, до тех пор пока: Palauk, kol ateisiu (подожди, пока я не приду), Sėdėsime čia, kol baigsis lietus (мы будем сидеть здесь, пока не кончится дождь). В этом втором значении при глаголе встречается и ne-, особенно после главного предложения с отрицанием: Neišeisiu, kol nebaigsiu (я не уйду, пока не закончу). Это ne-, как и русское не после пока, не меняет смысл на противоположный: по-литовски можно сказать и Palauk, kol ateisiu, и Palauk, kol neateisiu, но форма без ne- проще, её и используйте. Переносить сюда русское не необязательно.",
+					"kai tik (как только) показывает, что второе действие последует сразу: Kai tik sužinosiu, tau parašysiu (как только узнаю, я тебе напишу). po to, kai (после того как) и prieš tai, kai (перед тем как) задают порядок двух событий: Po to, kai baigė universitetą, jis išvažiavo į Londoną (после того как он окончил университет, он уехал в Лондон), Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai (до того как я приехал в Литву, я не говорил по-литовски). Запятая может стоять и перед всем сочетанием, po to kai, prieš tai kai, если эти два слова не выделяются ударением; оба варианта правильны.",
+					"О прошлых событиях придаточное времени говорит в прошедшем: Kai atėjau, jis jau miegojo (когда я пришёл, он уже спал). Придаточное может стоять первым или вторым, запятая нужна в обоих случаях: Paskambinsiu, kai grįšiu. Помните о будущем времени после kai и kai tik, а также после kol в значении пока не, если событие ещё впереди; русское когда вернусь, как только узнаю, пока не приду подсказывает здесь верную форму. Только kol в значении одновременности часто сохраняет настоящее время, как в Kol tu ilsiesi."
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Kai grįšiu namo, tau paskambinsiu.",
+						"translation": "Когда вернусь домой, я тебе позвоню.",
+						"focus": "grįšiu",
+						"distractors": [
+							"grįžtu",
+							"grįžau",
+							"grįžęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Palauk, kol ateisiu.",
+						"translation": "Подожди, пока я не приду.",
+						"focus": "kol",
+						"distractors": [
+							"kai",
+							"kuris",
+							"kad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Kol tu ilsiesi, aš paruošiu vakarienę.",
+						"translation": "Пока ты отдыхаешь, я приготовлю ужин.",
+						"focus": "Kol",
+						"distractors": [
+							"Ar",
+							"Nes",
+							"Bei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Kai tik sužinosiu, tau parašysiu.",
+						"translation": "Как только узнаю, я тебе напишу.",
+						"focus": "Kai tik",
+						"distractors": [
+							"Kol tik",
+							"Nors tik",
+							"Nes tik"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Po to, kai baigė universitetą, jis išvažiavo į Londoną.",
+						"translation": "После того как он окончил университет, он уехал в Лондон.",
+						"focus": "baigė",
+						"distractors": [
+							"baigs",
+							"baigia",
+							"baigti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Kai atėjau, jis jau miegojo.",
+						"translation": "Когда я пришёл, он уже спал.",
+						"focus": "atėjau",
+						"distractors": [
+							"ateisiu",
+							"ateinu",
+							"ateiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Sėdėsime čia, kol baigsis lietus.",
+						"translation": "Мы будем сидеть здесь, пока не кончится дождь.",
+						"focus": "baigsis",
+						"distractors": [
+							"baigėsi",
+							"baigtis",
+							"baigsiu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Kada grįši? Kai baigsiu darbą.",
+						"translation": "Когда ты вернёшься? Когда закончу работу.",
+						"focus": "Kada",
+						"distractors": [
+							"Kai",
+							"Kol",
+							"Kas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kai",
+					"kol"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Because and although: kadangi, nors",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "Причина и уступка: kadangi, nes, nors, tačiau, vis dėlto",
+				"summary": "nes и kadangi вводят причину: nes стоит после главного предложения, kadangi может стоять и в начале (Kadangi lijo, likome namie). todėl, kad подчёркивает причину. nors — хотя; tačiau — но, однако; vis dėlto — всё-таки, всё же.",
+				"pattern": [
+					"..., nes ... / Kadangi ..., ... / todėl, kad ...",
+					"Nors ..., ... (bet ...)",
+					"..., tačiau ... ; ..., bet vis dėlto ..."
+				],
+				"body": [
+					"nes (потому что) присоединяет причину после главного предложения: Likau namie, nes sirgau (я остался дома, потому что болел). В начало сложного предложения его не ставят. kadangi (так как, поскольку) немного книжнее и может стоять и в начале: Kadangi lijo, likome namie (так как шёл дождь, мы остались дома) или Likome namie, kadangi lijo. todėl, kad и dėl to, kad (потому, что; из-за того, что) выделяют причину, часто в ответе на kodėl? (почему?): Pavėlavau todėl, kad sugedo autobusas (я опоздал потому, что сломался автобус). Не путайте их с одиночным todėl (поэтому), которое вводит следствие: Sugedo autobusas, todėl pavėlavau (автобус сломался, поэтому я опоздал).",
+					"nors (хотя) вводит факт, который, казалось бы, должен помешать главному действию: Nors buvo šalta, vaikai žaidė lauke (хотя было холодно, дети играли на улице), Ėjau į darbą, nors sirgau (я ходил на работу, хотя болел). После придаточного с nors главное предложение может начинаться с bet (но), как иногда и в русском после хотя: Nors buvo vėlu, bet niekas nėjo miegoti (хотя было поздно, но никто не шёл спать). Правильно и с bet, и без него.",
+					"tačiau (но, однако) — более книжный вариант bet. Оно соединяет два предложения, перед ним ставится запятая, или открывает новое предложение: Norėjau ateiti, tačiau neturėjau laiko (я хотел прийти, но у меня не было времени). vis dėlto (всё-таки, всё же, тем не менее) показывает, что нечто верно вопреки всему: Buvo sunku, bet vis dėlto baigėme darbą laiku (было трудно, но мы всё-таки закончили работу вовремя), Vis dėlto tu teisus (всё-таки ты прав). Пишется в два слова и, как и русское всё-таки, запятыми не выделяется. В разговорной речи в том же смысле часто говорят vis tiek (всё равно).",
+					"Правило запятой простое: запятая ставится перед nes, kadangi, nors, tačiau и kad, а также после придаточного, которое стоит первым: Kadangi lijo, ... ; Nors buvo šalta, ... . По смыслу слова делятся так: причина — nes, kadangi, todėl, kad; следствие — todėl; неожиданность вопреки чему-то — nors и vis dėlto; простое противопоставление — bet или tačiau."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Likau namie, nes sirgau.",
+						"translation": "Я остался дома, потому что болел.",
+						"focus": "nes",
+						"distractors": [
+							"nors",
+							"todėl",
+							"tačiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Kadangi lijo, likome namie.",
+						"translation": "Так как шёл дождь, мы остались дома.",
+						"focus": "Kadangi",
+						"distractors": [
+							"Nes",
+							"Nors",
+							"Todėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Nors buvo šalta, vaikai žaidė lauke.",
+						"translation": "Хотя было холодно, дети играли на улице.",
+						"focus": "Nors",
+						"distractors": [
+							"Nes",
+							"Todėl",
+							"Tačiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Norėjau ateiti, tačiau neturėjau laiko.",
+						"translation": "Я хотел прийти, но у меня не было времени.",
+						"focus": "tačiau",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"todėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Buvo sunku, bet vis dėlto baigėme darbą laiku.",
+						"translation": "Было трудно, но мы всё-таки закончили работу вовремя.",
+						"focus": "vis dėlto",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"kol"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Pavėlavau todėl, kad sugedo autobusas.",
+						"translation": "Я опоздал потому, что сломался автобус.",
+						"focus": "todėl",
+						"distractors": [
+							"nors",
+							"tačiau",
+							"vis dėlto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Ėjau į darbą, nors sirgau.",
+						"translation": "Я ходил на работу, хотя болел.",
+						"focus": "nors",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"kad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-8",
+						"text": "Sugedo autobusas, todėl pavėlavau.",
+						"translation": "Автобус сломался, поэтому я опоздал.",
+						"focus": "todėl",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"nors"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kadangi",
+					"nes",
+					"nors",
+					"tačiau"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The more…, the more: kuo… tuo…",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "Чем..., тем...: kuo… tuo…; vis geriau",
+				"summary": "kuo + сравнительная степень ..., tuo + сравнительная степень ... = чем ..., тем ...: Kuo daugiau skaitai, tuo daugiau žinai. vis + сравнительная степень = всё более: vis geriau. Одно kuo со сравнительной степенью = как можно: kuo greičiau.",
+				"pattern": [
+					"Kuo + сравнительная степень ..., tuo + сравнительная степень ...",
+					"vis + сравнительная степень = всё более: vis šalčiau",
+					"kuo + сравнительная степень = как можно более: kuo greičiau"
+				],
+				"body": [
+					"Чтобы сказать чем ..., тем ..., в литовском ставят kuo перед первой сравнительной степенью и tuo перед второй, а между двумя частями — запятую: Kuo daugiau skaitai, tuo daugiau žinai (чем больше читаешь, тем больше знаешь), Kuo anksčiau atsikelsi, tuo daugiau padarysi (чем раньше встанешь, тем больше сделаешь). kuo и tuo — творительный падеж от kas и tas, точно как русские чем и тем, и в этой конструкции они не меняются. Самые нужные сравнительные степени: daugiau (больше), mažiau (меньше), geriau (лучше), greičiau (быстрее) и anksčiau (раньше).",
+					"Сравнительная степень может быть наречием, как выше, или прилагательным, которое согласуется со своим существительным: Kuo vyresnis, tuo protingesnis (чем старше, тем умнее), Kuo didesnis miestas, tuo brangesni butai (чем больше город, тем дороже квартиры). Русские формы старше, умнее, дороже не изменяются, а литовское прилагательное и в сравнительной степени имеет род, число и падеж. В коротких изречениях глагола вообще нет: Kuo daugiau, tuo geriau (чем больше, тем лучше), Kuo toliau, tuo blogiau (чем дальше, тем хуже). Здесь возможна только сравнительная степень: Kuo daugiau, tuo gerai — ошибка.",
+					"vis со сравнительной степенью соответствует русскому всё: Darosi vis šalčiau (становится всё холоднее), Tu kalbi lietuviškai vis geriau (ты говоришь по-литовски всё лучше), Darbo vis daugiau (работы всё больше). Рядом часто стоит darytis (становиться): Darosi vis tamsiau (становится всё темнее).",
+					"kuo со сравнительной степенью, но без tuo значит как можно: Ateik kuo greičiau (приходи как можно скорее), Parašyk kuo trumpiau (напиши как можно короче), Rinkis kuo pigesnį bilietą (выбирай билет как можно дешевле). Не путайте это с парой kuo ... tuo: одно kuo — это как можно, а kuo, за которым следует tuo, — это чем ..., тем ...."
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Kuo daugiau skaitai, tuo daugiau žinai.",
+						"translation": "Чем больше читаешь, тем больше знаешь.",
+						"focus": "tuo",
+						"distractors": [
+							"kuo",
+							"to",
+							"tas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "Kuo anksčiau atsikelsi, tuo daugiau padarysi.",
+						"translation": "Чем раньше встанешь, тем больше сделаешь.",
+						"focus": "anksčiau",
+						"distractors": [
+							"anksti",
+							"ankstesnis",
+							"anksčiausiai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Kuo vyresnis, tuo protingesnis.",
+						"translation": "Чем старше, тем умнее.",
+						"focus": "protingesnis",
+						"distractors": [
+							"protingas",
+							"protingiausias",
+							"protingai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "Kuo daugiau, tuo geriau.",
+						"translation": "Чем больше, тем лучше.",
+						"focus": "geriau",
+						"distractors": [
+							"gerai",
+							"geras",
+							"geriausias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Darosi vis šalčiau.",
+						"translation": "Становится всё холоднее.",
+						"focus": "šalčiau",
+						"distractors": [
+							"šalta",
+							"šaltai",
+							"šaltas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Tu kalbi lietuviškai vis geriau.",
+						"translation": "Ты говоришь по-литовски всё лучше.",
+						"focus": "vis",
+						"distractors": [
+							"tas",
+							"kas",
+							"tą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-7",
+						"text": "Ateik kuo greičiau.",
+						"translation": "Приходи как можно скорее.",
+						"focus": "kuo",
+						"distractors": [
+							"tuo",
+							"kas",
+							"tas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Impersonal sentences: lyja, sninga, man skauda",
+			"lesson": {
+				"id": "b1-impersonal",
+				"level": "b1",
+				"title": "Безличные предложения: lyja, sninga, man skauda, man sekasi",
+				"summary": "У глаголов погоды подлежащего нет: Lyja, Sninga, Temsta. При некоторых состояниях человек стоит в дательном падеже: Man skauda galvą (у меня болит голова), Man sekasi (у меня всё идёт хорошо). Глагол остаётся в третьем лице.",
+				"pattern": [
+					"Lyja. Sninga. Temsta. Šąla. (подлежащего нет)",
+					"Man skauda galvą: человек в дательном + skauda + часть тела в винительном",
+					"Kaip tau sekasi? Man sekasi gerai. Man nesiseka."
+				],
+				"body": [
+					"Литовские глаголы погоды употребляются сами по себе, без подлежащего, как русские темнеет и светает: Lyja (идёт дождь), Sninga (идёт снег), Šąla (морозит), Temsta (темнеет), Aušta (светает), Griaudžia (гремит гром). Там, где по-русски дождь или снег идёт, в литовском достаточно одного глагола. По временам они изменяются как любой глагол в третьем лице: Vakar lijo (вчера шёл дождь), Rytoj snigs (завтра будет снег), Jau sutemo (уже стемнело), и, как обычно, принимают ne-: Nelyja (дождя нет). Добавлять впереди jis или tai — ошибка, говорите просто Lyja. Словарные формы: lyti (lyja, lijo), snigti (sninga, snigo), temti (temsta, temo) и šalti (šąla, šalo).",
+					"О боли говорят с глаголом skaudėti (болеть): тот, кому больно, стоит в дательном падеже, глагол skauda — в третьем лице, а часть тела — в винительном: Man skauda galvą (у меня болит голова), Jam skauda gerklę (у него болит горло), Vaikui skauda pilvą (у ребёнка болит живот). По-русски иначе: у меня и именительный падеж голова, поэтому следите за обоими падежами. Учите часть тела сразу в винительном, galvą; в разговорной речи вы услышите и именительный, Man galva skauda, но винительный — надёжный выбор. Прошедшее время: Vakar man skaudėjo dantį (вчера у меня болел зуб). Врач спрашивает Kur skauda? (где болит?).",
+					"sektis (удаваться, идти хорошо) строится так же, человек стоит в дательном падеже: Kaip tau sekasi? (как у тебя дела?), Man sekasi gerai (у меня всё идёт хорошо), Jam nesiseka (ему не везёт, у него не ладится). При ne- частица -si переходит в положение перед корнем: nesiseka, а не nesekasi; русское -ся, напротив, всегда остаётся на конце. То, что удаётся, может быть выражено инфинитивом: Jai gerai sekasi mokytis (учёба у неё идёт хорошо). От того же корня существительное sėkmė (удача, успех): Sėkmės! (удачи!).",
+					"Ещё несколько частых моделей без подлежащего: Atrodo, kad lis (кажется, будет дождь), Man norisi miegoti (мне хочется спать), Užteks! (хватит!). Похожим образом строятся Man reikia, man patinka и Man šalta, у них есть свои уроки. А вот у многих слов о природе подлежащее есть: Šviečia saulė (светит солнце), Pučia vėjas (дует ветер), и saulė и vėjas стоят в именительном падеже."
+				],
+				"examples": [
+					{
+						"id": "b1-impersonal-1",
+						"text": "Lauke lyja jau trečią dieną.",
+						"translation": "На улице уже третий день идёт дождь.",
+						"focus": "lyja",
+						"distractors": [
+							"lija",
+							"lyti",
+							"lyjame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-2",
+						"text": "Vakar visą dieną snigo.",
+						"translation": "Вчера весь день шёл снег.",
+						"focus": "snigo",
+						"distractors": [
+							"sninga",
+							"snigs",
+							"snigti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-3",
+						"text": "Žiemą anksti temsta.",
+						"translation": "Зимой рано темнеет.",
+						"focus": "temsta",
+						"distractors": [
+							"temti",
+							"temstu",
+							"temsti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-4",
+						"text": "Man labai skauda galvą.",
+						"translation": "У меня сильно болит голова.",
+						"focus": "galvą",
+						"distractors": [
+							"galvų",
+							"galvos",
+							"galvai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-5",
+						"text": "Vaikui skauda pilvą.",
+						"translation": "У ребёнка болит живот.",
+						"focus": "Vaikui",
+						"distractors": [
+							"Vaikas",
+							"Vaiką",
+							"Vaiko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-6",
+						"text": "Kaip tau sekasi naujame darbe?",
+						"translation": "Как у тебя дела на новой работе?",
+						"focus": "tau",
+						"distractors": [
+							"tu",
+							"tave",
+							"tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-7",
+						"text": "Šiandien man nesiseka.",
+						"translation": "Сегодня мне не везёт.",
+						"focus": "nesiseka",
+						"distractors": [
+							"nesekasi",
+							"seka",
+							"nesiseku"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-8",
+						"text": "Lijo, bet dabar šviečia saulė.",
+						"translation": "Шёл дождь, но теперь светит солнце.",
+						"focus": "saulė",
+						"distractors": [
+							"saulę",
+							"saulės",
+							"saulei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lyti",
+					"snigti",
+					"temti",
+					"skaudėti",
+					"sektis"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Little words: gi, juk, net, tik, dar, jau",
+			"lesson": {
+				"id": "b1-particles",
+				"level": "b1",
+				"title": "Маленькие слова: gi, juk, net, tik, dar, jau",
+				"summary": "Частицы выражают отношение и выделяют слово. juk (ведь) напоминает об известном; gi (же) придаёт настойчивость; net (даже) и tik (только) стоят перед словом, которое выделяют; dar (ещё) и jau (уже) относятся ко времени.",
+				"pattern": [
+					"Juk sakiau! Ateik gi! Kur gi tu buvai?",
+					"net / tik перед выделяемым словом: Net vaikai žino. Liko tik dvi minutės.",
+					"dar ne- = ещё не; jau nebe- = уже не, больше не"
+				],
+				"body": [
+					"juk (ведь) напоминает собеседнику о том, что он знает или должен знать, и обычно стоит в начале: Juk sakiau! (я же говорил!), Juk šiandien sekmadienis (ведь сегодня воскресенье), Juk tu žinai, kad aš negaliu (ты ведь знаешь, что я не могу). gi (же) придаёт настойчивость или нетерпение и стоит после слова, которое подчёркивает: Ateik gi! (приходи же!), Kur gi tu buvai? (где же ты был?). Несколько слов с gi пишутся в одно слово: argi, negi, nejaugi (разве? неужели?): Argi tu nežinojai? (разве ты не знал?).",
+					"net (даже) и tik (только) стоят прямо перед словом, которое выделяют, поэтому при перестановке меняется смысл: Net vaikai tai žino (это знают даже дети), Jis net nepaskambino (он даже не позвонил), Tik Jonas atėjo laiku (только Йонас пришёл вовремя), Liko tik dvi minutės (осталось только две минуты). Если нужно только что, то есть мгновение назад, говорите ką tik: Jonas ką tik atėjo (Йонас только что пришёл).",
+					"dar, как и русское ещё, указывает и на то, что действие продолжается, и на добавление: Jis dar miega (он ещё спит), Dar kavos? (ещё кофе?), dar kartą (ещё раз). С ne- получается ещё не: Dar nebaigiau (я ещё не закончил). jau значит уже: Jau baigiau (я уже закончил). Для уже не, больше не в литовском есть приставка глагола nebe-, обычно вместе с jau: Aš ten jau nebedirbu (я там уже не работаю). Итак, dar ne- и jau nebe- противоположны. По-русски и ещё не, и уже не содержат одно и то же не, поэтому о приставке nebe- легко забыть.",
+					"Частицы juk, gi, net, tik, dar и jau запятыми не выделяются: Juk sakiau, без запятой после Juk. Исключение — na (ну), после которого запятая обычно ставится: Na, gerai (ну, хорошо). Эти слова короткие и чаще безударные, на слух их легко пропустить, но именно они передают отношение говорящего. Часто вы услышите и другие: gal (может быть), vos (едва), lyg (будто, словно) и na (ну)."
+				],
+				"examples": [
+					{
+						"id": "b1-particles-1",
+						"text": "Juk sakiau, kad lis!",
+						"translation": "Ведь я говорил, что будет дождь!",
+						"focus": "Juk",
+						"distractors": [
+							"Bei",
+							"Nė",
+							"Nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-2",
+						"text": "Ateik gi pas mus!",
+						"translation": "Приходи же к нам!",
+						"focus": "gi",
+						"distractors": [
+							"juk",
+							"net",
+							"nei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-3",
+						"text": "Net vaikai tai žino.",
+						"translation": "Это знают даже дети.",
+						"focus": "Net",
+						"distractors": [
+							"Bei",
+							"Nė",
+							"Nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-4",
+						"text": "Liko tik dvi minutės.",
+						"translation": "Осталось только две минуты.",
+						"focus": "tik",
+						"distractors": [
+							"nė",
+							"nei",
+							"bei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-5",
+						"text": "Dar nebaigiau rašyti laiško.",
+						"translation": "Я ещё не закончил писать письмо.",
+						"focus": "nebaigiau",
+						"distractors": [
+							"baigiau",
+							"baigsiu",
+							"nebaigdamas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-6",
+						"text": "Aš ten jau nebedirbu.",
+						"translation": "Я там уже не работаю.",
+						"focus": "nebedirbu",
+						"distractors": [
+							"bedirbu",
+							"nebedirbti",
+							"nebedirba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-7",
+						"text": "Jis net nepaskambino.",
+						"translation": "Он даже не позвонил.",
+						"focus": "nepaskambino",
+						"distractors": [
+							"nepaskambinti",
+							"nepaskambinau",
+							"paskambinti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-8",
+						"text": "Argi tu nežinojai?",
+						"translation": "Разве ты не знал?",
+						"focus": "Argi",
+						"distractors": [
+							"Ar gi",
+							"Nors",
+							"Bei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gi",
+					"juk",
+					"net",
+					"tik",
+					"dar",
+					"jau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "More on prefixes: per-, pra-, už-, ap-",
+			"lesson": {
+				"id": "b1-prefix-meanings",
+				"level": "b1",
+				"title": "Ещё о приставках: per-, pra-, už-, ap-",
+				"summary": "Приставки передают не только направление. per- — через, сквозь, заново или слишком; pra- — мимо, а также пропуск или начало; už- — закрыть, накрыть, записать, зайти ненадолго или начало состояния; ap- — вокруг или по всей поверхности.",
+				"pattern": [
+					"per-: pereiti (перейти), perskaityti (прочитать), perdaryti (переделать)",
+					"pra-: praeiti (пройти мимо), pramiegoti (проспать); už-: uždaryti (закрыть), užeiti (зайти)",
+					"ap-: apeiti (обойти), apsirengti (одеться), aprašyti (описать)"
+				],
+				"body": [
+					"per- (через, сквозь) — это прежде всего движение через что-то: pereiti gatvę (перейти улицу), perplaukti upę (переплыть реку). Из значения сквозь вырастает действие от начала до конца: perskaityti knygą (прочитать книгу), а также действие заново или по-другому: perdaryti (переделать), perrašyti (переписать), persigalvoti (передумать). Может per- означать и слишком: pervargti (переутомиться), persivalgyti (объесться). Часто per- совпадает с русской пере-, но не всегда: perskaityti — это прочитать, а не перечитать.",
+					"pra- (мимо) — движение мимо какой-то точки: praeiti pro namą (пройти мимо дома), pravažiuoti stotelę (проехать свою остановку). В переносном смысле: Laikas greitai praeina (время проходит быстро), Skausmas praėjo (боль прошла). Часто pra- означает, что что-то пропустили или потеряли: pramiegoti (проспать), praleisti (пропустить, а также провести время: praleisti atostogas prie jūros, провести отпуск у моря), prarasti (потерять). У некоторых глаголов она отмечает внезапное начало: pravirkti (расплакаться), prabilti (заговорить). Не путайте praeiti pro (пройти мимо) и pereiti per (перейти через).",
+					"už- (за, наверх, закрытие) — это закрыть и накрыть: uždaryti (закрыть), užrakinti (запереть), užkloti (укрыть одеялом), а также записать: užrašyti telefono numerį (записать номер телефона). Она означает движение вверх или за что-то: užlipti į kalną (подняться на гору), и короткий визит по пути: užeiti pas draugą (зайти к другу). У глаголов состояния она отмечает начало: užmigti (заснуть), užsidegti (загореться). Сюда же относятся užsakyti (заказать) и užmiršti (забыть). Во многих из этих слов ей соответствует русская за-.",
+					"ap- (вокруг, со всех сторон) — движение вокруг чего-то: apeiti namą (обойти дом), apvažiuoti ežerą (объехать озеро), и охват всей поверхности или всего человека: apsirengti (одеться), apšviesti (осветить). В переносном смысле: aprašyti (описать), apgalvoti (обдумать), apgauti (обмануть). Русское соответствие — о-, об-. Перед b и p она принимает вид api-: apibėgti (обежать), apibūdinti (охарактеризовать). Кроме того, глагол с приставкой обычно показывает, что действие завершено, как объясняет урок о завершённых действиях."
+				],
+				"examples": [
+					{
+						"id": "b1-prefix-meanings-1",
+						"text": "Perskaičiau visą knygą per savaitgalį.",
+						"translation": "Я прочитал всю книгу за выходные.",
+						"focus": "Perskaičiau",
+						"distractors": [
+							"Praskaičiau",
+							"Užskaičiau",
+							"Apskaičiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-2",
+						"text": "Užmigau ir pravažiavau savo stotelę.",
+						"translation": "Я заснул и проехал свою остановку.",
+						"focus": "pravažiavau",
+						"distractors": [
+							"pravažiuoti",
+							"užvažiavau",
+							"apvažiavau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-3",
+						"text": "Užrašyk mano telefono numerį.",
+						"translation": "Запиши мой номер телефона.",
+						"focus": "Užrašyk",
+						"distractors": [
+							"Aprašyk",
+							"Prarašyk",
+							"Užrašytas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-4",
+						"text": "Vakare užeisiu pas tave.",
+						"translation": "Вечером я зайду к тебе.",
+						"focus": "užeisiu",
+						"distractors": [
+							"praeisiu",
+							"apeisiu",
+							"užeiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-5",
+						"text": "Laikas greitai praeina.",
+						"translation": "Время проходит быстро.",
+						"focus": "praeina",
+						"distractors": [
+							"pereina",
+							"užeina",
+							"apeina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-6",
+						"text": "Durys buvo užrakintos, todėl apėjome namą.",
+						"translation": "Дверь была заперта, поэтому мы обошли дом.",
+						"focus": "apėjome",
+						"distractors": [
+							"perėjome",
+							"užėjome",
+							"apeiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-7",
+						"text": "Šiandien pramiegojau ir pavėlavau į darbą.",
+						"translation": "Сегодня я проспал и опоздал на работу.",
+						"focus": "pramiegojau",
+						"distractors": [
+							"pramiegoti",
+							"užmiegojau",
+							"apmiegojau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-8",
+						"text": "Vaikas staiga pravirko.",
+						"translation": "Ребёнок вдруг расплакался.",
+						"focus": "pravirko",
+						"distractors": [
+							"pervirko",
+							"užvirko",
+							"apvirko"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"perskaityti",
+					"praeiti",
+					"užrašyti",
+					"apeiti",
+					"užeiti",
+					"pramiegoti"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Relative words: tas, kas; tai, ką; kur",
+			"lesson": {
+				"id": "b1-ka-kas",
+				"level": "b1",
+				"title": "Относительные слова: tas, kas; tai, ką; kur",
+				"summary": "После tai и viskas относительное слово — kas в падеже, нужном его собственному предложению; после tas тоже обычно kas: Tas, kas dirba, valgo; Tai, ką sakei, tiesa; viskas, ko reikia. После названия места kur значит то же, что kuriame. После обычного существительного нужно kuris.",
+				"pattern": [
+					"Tas, kas ...: Tas, kas daug skaito, daug žino.",
+					"Tai, ką / ko / kas ...: Tai, ką sakei, tiesa.",
+					"Место + kur: Miestas, kur gyvenu = Miestas, kuriame gyvenu."
+				],
+				"body": [
+					"Придаточное после tai (то), viskas (всё) или niekas (никто, ничто) начинается с kas (кто, что), а не с kuris. После tas (тот) обычное слово тоже kas, если имеется в виду любой человек, хотя tas, kuris тоже правильно: Tas, kas dirba, valgo (тот, кто работает, ест), Tai, ką sakei, tiesa (то, что ты сказал, правда), Viskas, ko reikia, yra čia (всё, что нужно, здесь). Эта пара устроена как русские тот, кто и то, что, только кто и что в литовском — одно слово kas. В пословицах kas стоит первым, а tas вторым: Kas nedirba, tas nevalgo (кто не работает, тот не ест).",
+					"kas принимает падеж, которого требует его собственное предложение, а не падеж слов tas или tai: Tai, ką sakei (sakyti, говорить, требует винительного ką), Tai, ko nežinau (то, чего я не знаю, родительный ko после глагола с отрицанием), Tai, kas atsitiko (то, что случилось; kas — подлежащее при atsitiko), Tas, kam reikia pagalbos (тот, кому нужна помощь, дательный при reikia), Tai, apie ką kalbame (то, о чём мы говорим). В свою очередь, tas и tai принимают падеж, нужный главному предложению: Padėk tam, kas prašo pagalbos (помоги тому, кто просит о помощи), Galvoju apie tai, ką vakar sakei (я думаю о том, что ты сказал вчера). Придаточное выделяется запятыми: одна перед kas и ещё одна после придаточного, если предложение продолжается.",
+					"После обычного существительного относительное слово — kuris, kuri (который, которая), как показал один из предыдущих уроков: Tai žmogus, kuris man padėjo (это человек, который мне помог). kas после существительного, называющего человека, как в žmogus, kas..., не соответствует литературной норме. После существительного со значением места kur (где) может заменить kuriame или kurioje: Tai miestas, kur gimiau (это город, где я родился) — то же, что Tai miestas, kuriame gimiau. После существительного со значением времени так же ведёт себя kai (когда): Prisimenu dieną, kai susipažinome (я помню день, когда мы познакомились).",
+					"Если смысл ясен, tas или tai часто опускают: Daryk, ką nori (делай что хочешь), Imk, ką nori (бери что хочешь). В литовском запятая перед ką здесь ставится. Устойчивые выражения, которые вы услышите: Kas bus, tas bus (будь что будет), viskas, ką turiu (всё, что у меня есть). Помните, что tas, kas говорит о любом человеке вообще; если речь о конкретном, уже названном человеке, обычно выбирают существительное и kuris."
+				],
+				"examples": [
+					{
+						"id": "b1-ka-kas-1",
+						"text": "Tai, ką sakei, tiesa.",
+						"translation": "То, что ты сказал, правда.",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"ko",
+							"kuris"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-2",
+						"text": "Tas, kas daug skaito, daug žino.",
+						"translation": "Тот, кто много читает, много знает.",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kam",
+							"ko"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-3",
+						"text": "Čia yra viskas, ko reikia kelionei.",
+						"translation": "Здесь всё, что нужно для поездки.",
+						"focus": "ko",
+						"distractors": [
+							"kurio",
+							"kam",
+							"kuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-4",
+						"text": "Padėk tam, kas prašo pagalbos.",
+						"translation": "Помоги тому, кто просит о помощи.",
+						"focus": "tam",
+						"distractors": [
+							"tas",
+							"tą",
+							"to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-5",
+						"text": "Galvoju apie tai, ką vakar sakei.",
+						"translation": "Я думаю о том, что ты сказал вчера.",
+						"focus": "tai",
+						"distractors": [
+							"to",
+							"tam",
+							"tas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-6",
+						"text": "Tai miestas, kur gimiau.",
+						"translation": "Это город, где я родился.",
+						"focus": "kur",
+						"distractors": [
+							"kas",
+							"kuris",
+							"ką"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-7",
+						"text": "Tai žmogus, kuris man padėjo.",
+						"translation": "Это человек, который мне помог.",
+						"focus": "kuris",
+						"distractors": [
+							"kas",
+							"kurį",
+							"ką"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Word order and emphasis",
+			"lesson": {
+				"id": "b1-word-order",
+				"level": "b1",
+				"title": "Порядок слов и выделение: Knygą perskaičiau vakar",
+				"summary": "Кто что делает, показывают окончания, а не место, поэтому порядок слов свободный. Нейтрально: подлежащее, сказуемое, дополнение; известное идёт первым, новое и важное — последним. Краткие местоимения-дополнения обычно стоят перед глаголом: Aš jį mačiau.",
+				"pattern": [
+					"Сначала известное, в конце новое.",
+					"Vakar perskaičiau knygą (что я сделал) / Knygą perskaičiau vakar (когда)",
+					"Местоимения-дополнения перед глаголом: Aš jį mačiau. Ji man padėjo."
+				],
+				"body": [
+					"Роль каждого слова показывают падежные окончания, поэтому в литовском, как и в русском, слова можно переставлять, и всё равно ясно, кто что с кем сделал: Šuo kando katę и Katę kando šuo значат, что собака укусила кошку, потому что šuo (собака) стоит в именительном падеже, а katę (кошку) — в винительном. Нейтральный порядок тот же, что в русском: подлежащее, сказуемое, дополнение: Jonas skaito knygą (Йонас читает книгу). Но порядок не случаен: он показывает, о чём предложение и что в нём нового.",
+					"Главное правило: уже известное, тема, стоит в начале, а новая, важная информация — в конце. Vakar perskaičiau knygą (вчера я прочитал книгу) отвечает на вопрос, что ты делал вчера. Knygą perskaičiau vakar (книгу я прочитал вчера) отвечает на вопрос, когда ты прочитал книгу, и о книге уже шла речь. Точно так же Į Vilnių atvažiavo prezidentas (в Вильнюс приехал президент) сообщает, кто приехал, а Prezidentas atvažiavo į Vilnių (президент приехал в Вильнюс) — куда приехал президент. По-русски вы делаете то же самое, так что здесь можно довериться привычке.",
+					"Безударные местоимения-дополнения (mane, tave, jį, ją, man, tau, jam и так далее) обычно стоят перед глаголом: Aš jį mačiau (я его видел), Ji man labai padėjo (она мне очень помогла), Aš tave myliu (я тебя люблю). Поставить местоимение после глагола тоже правильно, но тогда оно выделяется: Aš mačiau jį, ne ją (я видел его, а не её). Слова времени и места часто открывают предложение и задают обстановку: Vakar, Šiandien, Lietuvoje.",
+					"Есть и твёрдые места. Прилагательные, притяжательные слова и существительные в родительном падеже стоят перед своим существительным: gražus senas miestas (красивый старый город), mano brolis (мой брат), brolio namas (дом брата); после существительного они звучат поэтично или необычно. Особенно следите за родительным: по-русски дом брата, а по-литовски сначала brolio, потом namas. Предлоги стоят перед существительным, ne — прямо перед словом, которое отрицает, а вопросительные слова и ar обычно идут первыми: Kur tu gyveni? (где ты живёшь?). В непринуждённой речи известная тема часто выходит вперёд вопросительного слова: Tu kur gyveni? (ты где живёшь?). В придаточном с kad, kuris или nes это слово стоит первым, а остальное свободно."
+				],
+				"examples": [
+					{
+						"id": "b1-word-order-1",
+						"text": "Katę kando šuo.",
+						"translation": "Кошку укусила собака.",
+						"focus": "šuo",
+						"distractors": [
+							"šunį",
+							"šuns",
+							"šuniu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-2",
+						"text": "Knygą perskaičiau vakar.",
+						"translation": "Книгу я прочитал вчера.",
+						"focus": "Knygą",
+						"distractors": [
+							"Knyga",
+							"Knygos",
+							"Knygai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-3",
+						"text": "Vakar sutikau seną draugą.",
+						"translation": "Вчера я встретил старого друга.",
+						"focus": "draugą",
+						"distractors": [
+							"draugas",
+							"draugo",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-4",
+						"text": "Aš jį mačiau parduotuvėje.",
+						"translation": "Я его видел в магазине.",
+						"focus": "jį",
+						"distractors": [
+							"jis",
+							"jo",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-5",
+						"text": "Ji man labai padėjo.",
+						"translation": "Она мне очень помогла.",
+						"focus": "man",
+						"distractors": [
+							"mane",
+							"aš",
+							"manęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-6",
+						"text": "Į Vilnių atvažiavo prezidentas.",
+						"translation": "В Вильнюс приехал президент.",
+						"focus": "prezidentas",
+						"distractors": [
+							"prezidentą",
+							"prezidento",
+							"prezidentui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-7",
+						"text": "Aš mačiau jį, ne ją.",
+						"translation": "Я видел его, а не её.",
+						"focus": "jį",
+						"distractors": [
+							"jis",
+							"jo",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-8",
+						"text": "Tai gražus senas miestas.",
+						"translation": "Это красивый старый город.",
+						"focus": "gražus",
+						"distractors": [
+							"graži",
+							"gražų",
+							"gražiai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -389,13 +389,13 @@
 				"id": "n3-zuni-naide",
 				"level": "n3",
 				"title": "ずに e ないで: senza fare",
-				"summary": "V-ない senza ない + ずに e V-ない + で significano entrambi «senza fare»; ずに è un po' più scritto, e solo ないで serve per le richieste.",
+				"summary": "V-ない senza ない + ずに e V-ない + で significano entrambi «senza fare»; ずに è un po' più tipico dello scritto, e solo ないで serve per le richieste.",
 				"pattern": [
 					"V-ない senza ない + ずに (する → せずに)",
 					"V-ない + で"
 				],
 				"body": [
-					"Prendi la forma in ない, togli ない e aggiungi ずに: 食べない → 食べずに, 使わない → 使わずに. L'unica eccezione è する, che diventa せずに. ないで è la forma in ない più で: 持たないで. Entrambi dicono che si compie l'azione principale senza fare la prima: 朝ご飯を食べずに家を出た. ずに suona leggermente più scritto o formale; ないで è della lingua di tutti i giorni. Solo ないで può formare una richiesta: 吸わないでください.",
+					"Prendi la forma in ない, togli ない e aggiungi ずに: 食べない → 食べずに, 使わない → 使わずに. L'unica eccezione è する, che diventa せずに. ないで è la forma in ない più で: 持たないで. Entrambi dicono che si compie l'azione principale senza fare la prima: 朝ご飯を食べずに家を出た. ずに suona leggermente più formale o da lingua scritta; ないで è della lingua di tutti i giorni. Solo ないで può formare una richiesta: 吸わないでください.",
 					"L'esempio di contrasto usa なくて, che indica una causa o uno stato che ne deriva e si unisce anche agli aggettivi: 難しくなくて、安心した. ずに e ないで non si possono unire a un aggettivo, e significano «senza fare», non «perché non era così».",
 					"Un errore comune è しずに per する. La forma corretta è せずに: 宿題をせずに寝た."
 				],
@@ -1026,7 +1026,7 @@
 					"N って 〜 (tema)"
 				],
 				"body": [
-					"Come segno di citazione, って segue una frase in forma piana e sta per と o per と言っていた: 明日は雨が降るって言ってたよ. Alla fine della frase riferisce ciò che ha detto qualcuno: 山口さん、今日は休むって. Come marca del tema, って segue un nome e significa «quanto a» o «che cos'è»: 日本の夏って、本当に暑いね, 「ハンコ」って何ですか. In 中島さんって人 significa «una persona che si chiama Nakajima».",
+					"Come particella di citazione, って segue una frase in forma piana e sta per と o per と言っていた: 明日は雨が降るって言ってたよ. Alla fine della frase riferisce ciò che ha detto qualcuno: 山口さん、今日は休むって. Come marca del tema, って segue un nome e significa «quanto a» o «che cos'è»: 日本の夏って、本当に暑いね, 「ハンコ」って何ですか. In 中島さんって人 significa «una persona che si chiama Nakajima».",
 					"L'esempio di contrasto usa と, la particella di citazione neutra della lingua scritta e cortese: 部長は明日来ると言いました. って ha lo stesso significato ma è informale, perciò si evita nei testi formali.",
 					"Un errore comune è usare って in una relazione o in un saggio formale. Lì usa と o というのは."
 				],
@@ -1325,7 +1325,7 @@
 						"id": "n3-wari-ni-3",
 						"text": "よく勉強したわりに、点数が悪かった。",
 						"reading": "よくべんきょうしたわりに、てんすうがわるかった。",
-						"translation": "Per quanto avevo studiato, il voto è stato basso.",
+						"translation": "Considerato quanto avevo studiato, il voto è stato basso.",
 						"focus": "わりに",
 						"distractors": [
 							"代わりに",
@@ -1398,7 +1398,7 @@
 			"lesson": {
 				"id": "n3-ippou-da",
 				"level": "n3",
-				"title": "一方だ: continuare ad aumentare, sempre di più",
+				"title": "一方だ: continuare a, sempre di più",
 				"summary": "V forma del dizionario + 一方だ dice che un cambiamento va avanti in una sola direzione e non si ferma, di solito in peggio.",
 				"pattern": [
 					"V forma del dizionario 一方だ",
@@ -1805,7 +1805,7 @@
 						"id": "n3-beki-da-2",
 						"text": "困ったときは、先生に相談すべきだ。",
 						"reading": "こまったときは、せんせいにそうだんすべきだ。",
-						"translation": "Quando si è in difficoltà, si deve parlarne con l'insegnante.",
+						"translation": "Quando si è in difficoltà, bisognerebbe parlarne con l'insegnante.",
 						"focus": "すべき",
 						"distractors": [
 							"しべき",
@@ -1905,7 +1905,7 @@
 				"body": [
 					"Usa la forma volitiva (食べよう, 話そう, しよう) più とする. Se c'è uno sforzo, significa «cercare di» (寝ようとしたが、眠れなかった); con ときに o とした瞬間 significa «essere sul punto di» (家を出ようとしたとき、電話が鳴った). ようとして descrive un tentativo che porta a qualcosa (持ち上げようとして、腰を痛めた). ようとしない descrive il rifiuto di un'altra persona: 弟は野菜を食べようとしない.",
 					"L'esempio di contrasto usa てみる (provare qualcosa per vedere com'è): 新しいパン屋のパンを食べてみた. L'italiano «provare» può tradurre entrambi, quindi fai attenzione: con てみる si fa un'esperienza; con ようとする c'è un tentativo che può fallire o un'azione che sta per cominciare.",
-					"Un errore comune è sbagliare la forma volitiva dei verbi in う: 話よう e 話しよう sono sbagliati; la forma è 話そう."
+					"Un errore comune è sbagliare la forma volitiva dei verbi godan (i verbi del gruppo う): 話よう e 話しよう sono sbagliati; la forma è 話そう."
 				],
 				"examples": [
 					{
@@ -2021,7 +2021,7 @@
 				"id": "n3-kakeru",
 				"level": "n3",
 				"title": "かける / かけの: a metà, stare per",
-				"summary": "V base in ます + かける significa cominciare qualcosa senza finirla, o esserci andati vicino; かけの + N è una cosa lasciata a metà.",
+				"summary": "V base in ます + かける significa cominciare qualcosa senza finirla, o arrivare quasi a farla; かけの + N è una cosa lasciata a metà.",
 				"pattern": [
 					"V base in ます + かける",
 					"V base in ます + かけの N / かけた N"
@@ -2420,7 +2420,7 @@
 				],
 				"body": [
 					"とたん segue sempre la forma in た: 立ち上がったとたん, 窓を開けたとたんに. に è facoltativo. La seconda parte è qualcosa che è successo subito e senza essere previsto, spesso una sorpresa: バスを降りたとたん、財布がないことに気づいた. Poiché il secondo fatto è una sorpresa, non dipende dall'intenzione di chi parla, e di norma la frase è al passato.",
-					"L'esempio di contrasto usa たら + すぐ per qualcosa che farai apposta subito dopo un'altra azione: 家に帰ったら、すぐお風呂に入りなさい. Ordini, richieste e progetti vogliono たら o てすぐ; con loro とたん non si può usare. L'italiano «appena» va bene in entrambi i casi, il giapponese no.",
+					"L'esempio di contrasto usa たら + すぐ per qualcosa che farai apposta subito dopo un'altra azione: 家に帰ったら、すぐお風呂に入りなさい. Ordini, richieste e progetti vogliono たら o てすぐ; con loro とたん non si può usare. L'italiano «appena» va bene in entrambi i casi, とたん no.",
 					"Un errore comune è la forma del dizionario: 開けるとたん è sbagliato; di' 開けたとたん."
 				],
 				"examples": [
@@ -2496,7 +2496,7 @@
 						"id": "n3-totan-ni-5",
 						"text": "有名になったとたん、友達が増えた。",
 						"reading": "ゆうめいになったとたん、ともだちがふえた。",
-						"translation": "Non appena è diventato famoso, gli amici sono aumentati.",
+						"translation": "Non appena è diventato famoso, si è ritrovato con molti più amici.",
 						"focus": "なった",
 						"distractors": [
 							"なる",
@@ -3040,9 +3040,9 @@
 					"V forma del dizionario / V-た ほど 〜ない"
 				],
 				"body": [
-					"ほど segue il termine di paragone (去年ほど, 父ほど) o una frase (思ったほど, 店の人が言うほど), e il predicato deve essere negativo: 暑くない, 難しくなかった, 見ない. Il significato è che A è meno di B. 思ったほど〜ない è un modo molto comune per dire che qualcosa non era così come ti aspettavi.",
+					"ほど segue il termine di paragone (去年ほど, 父ほど) o una frase (思ったほど, 店の人が言うほど), e il predicato deve essere negativo: 暑くない, 難しくなかった, 見ない. Il significato è che A è meno di B. 思ったほど〜ない è un modo molto comune per dire che qualcosa non era così … come ti aspettavi.",
 					"L'esempio di contrasto usa より con un predicato affermativo: 今日は昨日より寒い. より confronta in entrambe le direzioni; ほど in questa costruzione vuole il negativo.",
-					"Un errore comune è usare ほど con un aggettivo positivo per dire «più di»: 昨日ほど寒い non significa «più freddo di ieri». Per quello usa より."
+					"Un errore comune è usare ほど con un aggettivo in forma affermativa per dire «più di»: 昨日ほど寒い non significa «più freddo di ieri». Per quello usa より."
 				],
 				"examples": [
 					{

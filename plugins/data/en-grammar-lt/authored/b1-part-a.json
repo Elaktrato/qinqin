@@ -1,0 +1,1502 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "I have been waiting for an hour",
+			"lesson": {
+				"id": "b1-perfect-continuous",
+				"level": "b1",
+				"title": "Present perfect continuous: I have been waiting",
+				"summary": "have/has been + -ing reiškia veiksmą, kuris prasidėjo praeityje ir trunka iki dabar arba ką tik baigėsi ir paliko pėdsakų. Su for, since ir How long...? ši forma vartojama ten, kur lietuviškai sakome esamąjį laiką: laukiu jau valandą, laukiu nuo dešimtos.",
+				"pattern": [
+					"have/has + been + veiksmažodis su -ing: I've been waiting, she's been working",
+					"for + trukmė (for an hour), since + pradžios momentas (since ten o'clock); How long have you been...?",
+					"kiek padaryta: I've written ten emails; kiek laiko: I've been writing emails all morning"
+				],
+				"body": [
+					"Present perfect continuous (tęstinė present perfect forma) sudaromas iš have arba has, žodžio been ir veiksmažodžio su -ing: I have been waiting, trumpai I've been waiting (aš jau kurį laiką laukiu, aš laukiau); she has been working, trumpai she's been working (ji jau kurį laiką dirba). Ši forma vartojama veiksmui, kuris prasidėjo praeityje ir trunka iki dabar. Čia lietuviai klysta dažniausiai: lietuviškai sakome Laukiu nuo dešimtos valandos esamuoju laiku, o angliškai taip negalima. I'm waiting since ten o'clock arba I wait since ten o'clock yra klaida; teisingai I've been waiting since ten o'clock. Kai laiko tarpas tęsiasi iki dabar, anglų kalboje reikia perfect formos.",
+					"Trukmė ir pradžia žymimos skirtingais žodžiais. for eina prieš trukmę: for twenty minutes, for two years, for ages (labai seniai, visą amžinybę). Lietuviškai čia dažniausiai pakanka galininko be prielinksnio (dvejus metus, jau dvidešimt minučių), todėl for lengva pamiršti. since (nuo) eina prieš momentą, kada viskas prasidėjo: since ten o'clock, since 2019, since Monday, since I was a child (nuo vaikystės). Taigi We've been living in Bristol for two years (gyvename Bristolyje jau dvejus metus), ne since two years ir ne from two years. Atitinkamas klausimas yra How long...? (kiek laiko, nuo kada): How long have you been learning English? (kiek laiko jau mokaisi anglų kalbos?). Ne How long do you learn English?, nes tai pažodinis vertimas iš lietuvių kalbos.",
+					"Ši forma tinka ir tada, kai veiksmas ką tik baigėsi, bet jo padariniai dar matomi ar jaučiami: I'm hot. I've been running. (man karšta, aš bėgiojau), My hands are dirty because I've been working in the garden (mano rankos purvinos, nes dirbau sode). Čia svarbus pats veiksmas, o ne galutinis rezultatas. Jeigu norite pasakyti, kiek padarėte arba kiek kartų, vartokite paprastąjį present perfect: I've written ten emails this morning (šįryt parašiau dešimt elektroninių laiškų), bet I've been writing emails all morning (visą rytą rašau elektroninius laiškus). Skirtumas panašus į lietuviškų veiksmažodžių parašyti ir rašyti skirtumą. Taigi su skaičiumi ar kiekiu vartojama have + dalyvis, o su trukme (all morning, for hours) – tęstinė forma.",
+					"Būsenos veiksmažodžiai (stative verbs), pavyzdžiui, know (pažinti, žinoti), like (mėgti), belong (priklausyti), believe (tikėti), own (turėti nuosavybėje) ir understand (suprasti), tęstinės formos paprastai neturi, taigi ir čia. Sakoma I've known Sarah for ten years (pažįstu Sarą jau dešimt metų), ne I've been knowing Sarah ir juo labiau ne I know Sarah since ten years."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-continuous-1",
+						"text": "I've been waiting for the bus since ten o'clock.",
+						"translation": "Laukiu autobuso nuo dešimtos valandos.",
+						"focus": "I've been waiting",
+						"distractors": [
+							"I'm waiting",
+							"I wait",
+							"I was waiting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-2",
+						"text": "How long have you been learning English?",
+						"translation": "Kiek laiko jau mokaisi anglų kalbos?",
+						"focus": "have you been learning",
+						"distractors": [
+							"do you learn",
+							"you have been learning",
+							"have you learning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-3",
+						"text": "We've been living in Bristol for two years.",
+						"translation": "Gyvename Bristolyje jau dvejus metus.",
+						"focus": "for",
+						"distractors": [
+							"since",
+							"from",
+							"during"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-4",
+						"text": "She's been working at the hospital since 2019.",
+						"translation": "Ji dirba ligoninėje nuo 2019 metų.",
+						"focus": "since",
+						"distractors": [
+							"for",
+							"from",
+							"in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-5",
+						"text": "It's been raining since lunchtime, so the grass is wet.",
+						"translation": "Nuo pietų lyja, todėl žolė šlapia.",
+						"focus": "It's been raining",
+						"distractors": [
+							"It's raining",
+							"It rains",
+							"It was raining"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-6",
+						"text": "I've written ten emails this morning.",
+						"translation": "Šįryt parašiau dešimt elektroninių laiškų.",
+						"focus": "written",
+						"distractors": [
+							"been writing",
+							"wrote",
+							"writing"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-7",
+						"text": "How many cups of coffee have you drunk today?",
+						"translation": "Kiek puodelių kavos šiandien išgėrei?",
+						"focus": "have you drunk",
+						"distractors": [
+							"have you been drinking",
+							"do you drink",
+							"have you drank"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-continuous-8",
+						"text": "I've known Sarah for ten years.",
+						"translation": "Pažįstu Sarą jau dešimt metų.",
+						"focus": "I've known",
+						"distractors": [
+							"I know",
+							"I've been knowing",
+							"I'm knowing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wait",
+					"since",
+					"for",
+					"how",
+					"long",
+					"rain",
+					"know"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Past perfect: I had already left",
+			"lesson": {
+				"id": "b1-past-perfect",
+				"level": "b1",
+				"title": "Past perfect: I had already left",
+				"summary": "had + būtojo laiko dalyvis rodo, kad kažkas įvyko anksčiau už kitą praeities momentą: When we arrived, the film had started (filmas jau buvo prasidėjęs). Kai veiksmai pasakojami iš eilės, pakanka past simple.",
+				"pattern": [
+					"had + būtojo laiko dalyvis: I had left, she had already eaten, they hadn't seen it",
+					"When we arrived, the film had already started. By the time..., before, after, already",
+					"had been + -ing (tik atpažinti): She was tired because she had been working all day."
+				],
+				"body": [
+					"Past perfect sudaromas iš had ir būtojo laiko dalyvio (past participle, trečiosios veiksmažodžio formos): I had left (aš buvau išėjęs), she had eaten (ji buvo pavalgiusi), trumpai I'd left, she'd eaten; neiginys hadn't, klausimas Had you...? Forma had visiems asmenims vienoda. Tai maždaug atitinka lietuvišką sudurtinį laiką buvau pavalgęs, buvau išėjęs. Jo reikia, kai jau pasakojate apie praeitį ir grįžtate prie to, kas įvyko dar anksčiau: When we got to the cinema, the film had already started (kai atėjome į kino teatrą, filmas jau buvo prasidėjęs). Pirma prasidėjo filmas, paskui atėjome mes. Atkreipkite dėmesį, kad lietuviškai čia vartojame būti, o angliškai visada reikia had, ne was: Had you ever been to London before you moved there? (ar buvai kada nors buvęs Londone, prieš ten persikraustydamas?). Be to, lietuviškai dažnai pakanka būtojo kartinio laiko (filmas jau prasidėjo), todėl angliškai had lengva pamiršti.",
+					"Palyginkite: When we got to the cinema, the film started (kai atėjome, filmas prasidėjo, taigi kaip tik tą akimirką) ir the film had started (jis jau buvo prasidėjęs). Dažni palydovai yra already (jau), by the time (iki to laiko, kai; kol), before (prieš, prieš tai, kai) ir after (po to, kai): By the time the police arrived, the thieves had escaped (kol atvyko policija, vagys jau buvo pabėgę); I didn't recognise him because he had grown a beard (aš jo neatpažinau, nes jis buvo užsiauginęs barzdą).",
+					"Jeigu veiksmus tiesiog pasakojate ta tvarka, kuria jie vyko, past perfect nereikia, pakanka past simple: I got up, had a shower and left the house (atsikėliau, nusiprausiau po dušu ir išėjau iš namų). Past perfect taip pat nėra forma, kuria kas nors nukeliama į tolimesnę praeitį. Lietuviškai galima pasakyti praėjusią vasarą buvau nuvažiavęs į Ispaniją, todėl kartais išsprūsta I had gone to Spain last summer; tačiau be kito, vėlesnio praeities momento angliškai sakoma tiesiog I went to Spain last summer.",
+					"Dar yra past perfect continuous, had been + -ing, veiksmui, kuris truko iki tam tikro praeities momento: She was tired because she had been working all day (ji buvo pavargusi, nes visą dieną dirbo); I had been waiting for an hour when the bus finally came (laukiau jau valandą, kai pagaliau atvažiavo autobusas). Pakanka, kad šią formą atpažintumėte ir suprastumėte."
+				],
+				"examples": [
+					{
+						"id": "b1-past-perfect-1",
+						"text": "When we got to the cinema, the film had already started.",
+						"translation": "Kai atėjome į kino teatrą, filmas jau buvo prasidėjęs.",
+						"focus": "had",
+						"distractors": [
+							"has",
+							"have",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-2",
+						"text": "I got up, had a shower and left the house.",
+						"translation": "Atsikėliau, nusiprausiau po dušu ir išėjau iš namų.",
+						"focus": "left",
+						"distractors": [
+							"had left",
+							"have left",
+							"leave"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-3",
+						"text": "By the time the police arrived, the thieves had escaped.",
+						"translation": "Kol atvyko policija, vagys jau buvo pabėgę.",
+						"focus": "had escaped",
+						"distractors": [
+							"have escaped",
+							"has escaped",
+							"escape"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-4",
+						"text": "I didn't recognise him because he had grown a beard.",
+						"translation": "Aš jo neatpažinau, nes jis buvo užsiauginęs barzdą.",
+						"focus": "had grown",
+						"distractors": [
+							"had grew",
+							"have grown",
+							"grows"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-5",
+						"text": "I wasn't hungry because I had already eaten.",
+						"translation": "Nebuvau alkanas, nes jau buvau pavalgęs.",
+						"focus": "eaten",
+						"distractors": [
+							"ate",
+							"eat",
+							"eating"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-6",
+						"text": "Had you ever been to London before you moved there?",
+						"translation": "Ar buvai kada nors buvęs Londone, prieš ten persikraustydamas?",
+						"focus": "Had",
+						"distractors": [
+							"Have",
+							"Did",
+							"Were"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-7",
+						"text": "She was tired because she had been working all day.",
+						"translation": "Ji buvo pavargusi, nes visą dieną dirbo.",
+						"focus": "had been working",
+						"distractors": [
+							"has been working",
+							"have been working",
+							"is working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-perfect-8",
+						"text": "I went to Spain last summer.",
+						"translation": "Praėjusią vasarą važiavau į Ispaniją.",
+						"focus": "went",
+						"distractors": [
+							"had gone",
+							"have gone",
+							"had been"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"already",
+					"before",
+					"after",
+					"time",
+					"arrive",
+					"start",
+					"escape"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "will be doing and will have done",
+			"lesson": {
+				"id": "b1-future-forms",
+				"level": "b1",
+				"title": "Future continuous ir future perfect: I'll be flying, I'll have finished",
+				"summary": "will be + -ing (future continuous) nusako, kas tam tikru ateities momentu kaip tik vyks, ir padeda mandagiai klausti apie planus. will have + dalyvis (future perfect) sako, kas iki tam tikro ateities momento bus baigta, dažniausiai su by.",
+				"pattern": [
+					"will be + veiksmažodis su -ing: This time tomorrow I'll be flying. Will you be using the car?",
+					"will have + būtojo laiko dalyvis: By June I'll have finished my course.",
+					"by + momentas (ne vėliau kaip iki) ir until + momentas (iki, visą tą laiką)"
+				],
+				"body": [
+					"Future continuous sudaromas iš will be ir veiksmažodžio su -ing: I'll be flying (aš tuo metu skrisiu), we'll be having dinner (mes tuo metu vakarieniausime). Jis nusako veiksmą, kuris tam tikru ateities momentu kaip tik vyks: This time tomorrow I'll be lying on a beach (rytoj šiuo metu gulėsiu paplūdimyje); Don't phone at eight, we'll be having dinner (neskambink aštuntą, mes tada vakarieniausime). Lietuviškai čia pakanka paprasto būsimojo laiko, kartais su žodžiais tuo metu ar kaip tik; angliškai reikia tęstinės formos su will. Ji tinka ir ilgesniems laikotarpiams: In ten years' time we'll be living in the countryside (po dešimties metų gyvensime kaime).",
+					"Labai dažnai future continuous vartojamas mandagiai klausiant apie planus: Will you be using the car this evening? (ar šįvakar naudosiesi automobiliu?). Klausimas skamba neutraliai, nes juo tik norima sužinoti, kas ir taip suplanuota. O Will you use the car? gali nuskambėti kaip prašymas ar raginimas. Taip klausia ir pardavėjai bei padavėjai: Will you be paying by card? (ar mokėsite kortele?).",
+					"Future perfect sudaromas iš will have ir būtojo laiko dalyvio: I'll have finished (aš būsiu baigęs). Jis sako, kad kažkas bus baigta prieš tam tikrą ateities momentą arba ne vėliau kaip tuo momentu: By June I'll have finished my course (iki birželio būsiu baigęs kursą); The film will have started by the time we get there (kol mes ten nuvyksime, filmas jau bus prasidėjęs). Lietuviškas atitikmuo yra būsiu baigęs, bus prasidėjęs, tik pagalbinis veiksmažodis angliškai yra have, ne be. Beveik visada kartu eina by + momentas (ne vėliau kaip iki): by Friday, by the end of the year, by the time we get there.",
+					"Būkite atidūs su iki: lietuviškai yra vienas žodis, o angliškai du. by reiškia ne vėliau kaip iki, taigi kada kas nors bus baigta: I'll have saved enough money by the end of the year. until (arba till) reiškia iki ta prasme, kiek laiko kas nors truks: I'll be working until six (dirbsiu iki šešių). I'll have saved enough money until the end of the year yra tipiška klaida, kai iki verčiama nepagalvojus."
+				],
+				"examples": [
+					{
+						"id": "b1-future-forms-1",
+						"text": "This time tomorrow I'll be lying on a beach.",
+						"translation": "Rytoj šiuo metu gulėsiu paplūdimyje.",
+						"focus": "I'll be lying",
+						"distractors": [
+							"I lie",
+							"I'll lying",
+							"I'll be lie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-2",
+						"text": "Don't phone at eight – we'll be having dinner.",
+						"translation": "Neskambink aštuntą – mes tada kaip tik vakarieniausime.",
+						"focus": "be having",
+						"distractors": [
+							"having",
+							"be have",
+							"been having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-3",
+						"text": "Will you be using the car this evening?",
+						"translation": "Ar šįvakar naudosiesi automobiliu?",
+						"focus": "Will you be using",
+						"distractors": [
+							"Will you using",
+							"Do you use",
+							"Will you be use"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-4",
+						"text": "By June I'll have finished my course.",
+						"translation": "Iki birželio būsiu baigęs kursą.",
+						"focus": "have finished",
+						"distractors": [
+							"has finished",
+							"finished",
+							"have finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-5",
+						"text": "The film will have started by the time we get there.",
+						"translation": "Kol mes ten nuvyksime, filmas jau bus prasidėjęs.",
+						"focus": "will have started",
+						"distractors": [
+							"has started",
+							"had started",
+							"will has started"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-6",
+						"text": "I'll have saved enough money by the end of the year.",
+						"translation": "Iki metų pabaigos būsiu sutaupęs pakankamai pinigų.",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-7",
+						"text": "I'll be working until six, so let's meet at seven.",
+						"translation": "Dirbsiu iki šešių, tad susitikime septintą.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"since"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-forms-8",
+						"text": "In ten years' time, we'll be living in the countryside.",
+						"translation": "Po dešimties metų gyvensime kaime.",
+						"focus": "we'll be living",
+						"distractors": [
+							"we live",
+							"we'll living",
+							"we're living"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tomorrow",
+					"by",
+					"until",
+					"finish",
+					"use"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "If I had more time, I would...",
+			"lesson": {
+				"id": "b1-second-conditional",
+				"level": "b1",
+				"title": "Second conditional: If I had more time, I would...",
+				"summary": "if + past simple, tada would + bendratis be to: taip kalbama apie tai, kas dabar netiesa arba mažai tikėtina. If I won the lottery, I'd travel. Šalutiniame sakinyje su if would nevartojamas; patariant sakoma If I were you...",
+				"pattern": [
+					"If + past simple, would + bendratis be to: If I had more time, I would learn the piano.",
+					"If I were you, I'd... (tavo vietoje aš...); could/might vietoj would",
+					"tikėtina: If it rains, we'll stay. mažai tikėtina: If I won, I'd buy..."
+				],
+				"body": [
+					"Second conditional (antrojo tipo sąlygos sakinys) kalba apie tai, kas dabar netiesa arba kas ateityje mažai tikėtina. Jis turi dvi dalis: šalutinį sakinį su if (jeigu, jei) ir past simple bei pagrindinį sakinį su would ir bendratimi be to: If I won the lottery, I'd buy a house by the sea (jeigu laimėčiau loterijoje, nusipirkčiau namą prie jūros). I'd yra trumpoji I would forma. Nors veiksmažodis po if atrodo kaip būtasis laikas (won, had, knew), kalbama apie dabartį arba ateitį: If she had more time, she would learn to play the piano (jeigu ji turėtų daugiau laiko, išmoktų skambinti pianinu; bet laiko ji neturi).",
+					"Tipiška lietuvių klaida yra would po if, nes lietuviškai abiejose dalyse vartojama ta pati tariamoji nuosaka: jeigu turėčiau, mokyčiausi. Angliškai If I would have more time yra klaida. Taisyklė griežta: sąlygos sakiniuose would priklauso pagrindiniam sakiniui, o ne daliai po if; ten jis vartojamas tik mandagiuose posakiuose, pavyzdžiui, if you would like (jei norėtum). Taigi I'd help you if I knew the answer (padėčiau tau, jeigu žinočiau atsakymą), ne if I would know. Dalių tvarka laisva; kai sakinys su if eina pirmas, po jo paprastai dedamas kablelis, o kai antras, prieš if kablelio, kitaip nei lietuviškai, paprastai nėra. Vietoj would pagrindiniame sakinyje gali būti ir could (galėtų) arba might (galbūt): If we lived nearer, we could visit you more often (jeigu gyventume arčiau, galėtume jus dažniau aplankyti).",
+					"Patariant sakoma If I were you, I'd... (tavo vietoje aš...): If I were you, I'd take the job (tavo vietoje aš priimčiau tą darbą). Čia were vartojamas visiems asmenims, taip pat po I, he, she ir it; šnekamojoje kalboje išgirsite ir If I was you, bet mokykitės were. Kaip pasirinkti tarp first conditional ir second conditional? Pagal tikimybę. If it rains tomorrow, we'll stay at home (jeigu rytoj lis, liksime namie) yra visai įmanoma, taigi if + esamasis laikas ir will. If I won the lottery, I'd travel vargu ar įvyks, taigi if + past simple ir would."
+				],
+				"examples": [
+					{
+						"id": "b1-second-conditional-1",
+						"text": "If I won the lottery, I'd buy a house by the sea.",
+						"translation": "Jeigu laimėčiau loterijoje, nusipirkčiau namą prie jūros.",
+						"focus": "won",
+						"distractors": [
+							"would win",
+							"win",
+							"will win"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-2",
+						"text": "If I were you, I'd take the job.",
+						"translation": "Tavo vietoje aš priimčiau tą darbą.",
+						"focus": "were",
+						"distractors": [
+							"am",
+							"would be",
+							"will be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-3",
+						"text": "If she had more time, she would learn to play the piano.",
+						"translation": "Jeigu ji turėtų daugiau laiko, išmoktų skambinti pianinu.",
+						"focus": "had",
+						"distractors": [
+							"would have",
+							"has",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-4",
+						"text": "If we lived nearer, we could visit you more often.",
+						"translation": "Jeigu gyventume arčiau, galėtume jus dažniau aplankyti.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-5",
+						"text": "What would you do if you lost your job?",
+						"translation": "Ką darytum, jeigu netektum darbo?",
+						"focus": "would you do",
+						"distractors": [
+							"will you do",
+							"do you do",
+							"you would do"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-6",
+						"text": "I'd help you if I knew the answer.",
+						"translation": "Padėčiau tau, jeigu žinočiau atsakymą.",
+						"focus": "knew",
+						"distractors": [
+							"would know",
+							"know",
+							"will know"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-7",
+						"text": "They'd be happier if they didn't work so much.",
+						"translation": "Jie būtų laimingesni, jeigu tiek daug nedirbtų.",
+						"focus": "didn't work",
+						"distractors": [
+							"wouldn't work",
+							"don't work",
+							"won't work"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-second-conditional-8",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Jeigu rytoj lis, liksime namie.",
+						"focus": "we'll stay",
+						"distractors": [
+							"we'd stay",
+							"we stayed",
+							"we would have stayed"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"could",
+					"might",
+					"lottery",
+					"win"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "If I had known, I would have come",
+			"lesson": {
+				"id": "b1-third-conditional",
+				"level": "b1",
+				"title": "Third conditional: If I had known, I would have come",
+				"summary": "if + past perfect, tada would have + dalyvis: taip kalbama apie praeitį, kuri galėjo susiklostyti kitaip, dažnai su apgailestavimu. If I had left earlier, I wouldn't have missed the train. Dalyje po if would have nevartojama.",
+				"pattern": [
+					"If + had + dalyvis, would have + dalyvis: If I had known, I would have come.",
+					"could have / might have vietoj would have: She might have passed if she had studied.",
+					"šnekamojoje kalboje: If I'd known, I'd have come (I'd = I had po if, I would pagrindiniame sakinyje)"
+				],
+				"body": [
+					"Third conditional (trečiojo tipo sąlygos sakinys) kalba apie praeitį, tiksliau, apie tai, kas neįvyko: įsivaizduojama, kad viskas susiklostė kitaip. Todėl juo dažnai reiškiamas apgailestavimas arba priekaištas. Po if vartojamas past perfect (had + būtojo laiko dalyvis), pagrindiniame sakinyje would have + būtojo laiko dalyvis: If I had left earlier, I wouldn't have missed the train (jeigu būčiau išėjęs anksčiau, nebūčiau pavėlavęs į traukinį). Iš tikrųjų išėjau per vėlai ir į traukinį pavėlavau. Lietuviškai abiejose dalyse sakome būčiau su dalyviu, o angliškai formos skiriasi: po if had, pagrindiniame sakinyje would have. Pagalbinis veiksmažodis yra have, ne be, net ir su judėjimo veiksmažodžiais: would have gone (būtų išėjęs) lygiai taip pat kaip would have helped (būtų padėjęs).",
+					"Kaip ir second conditional, čia would nepriklauso daliai po if. Lietuviškas sakinys jeigu jis nebūtų man paskambinęs vilioja sakyti If he wouldn't have called me, bet tai klaida. Teisingai If he hadn't called me, I would have forgotten (jeigu jis nebūtų man paskambinęs, būčiau pamiršęs). Pagrindiniame sakinyje vietoj would have gali būti ir could have (būtų galėjęs) arba might have (galbūt būtų): We could have gone to the beach if it hadn't rained (būtume galėję nueiti į paplūdimį, jeigu nebūtų liję); She might have passed the exam if she had studied harder (ji galbūt būtų išlaikiusi egzaminą, jeigu būtų daugiau mokiusis).",
+					"Šnekamojoje anglų kalboje beveik viskas sutraukiama: If I'd known you were coming, I'd have baked a cake (jeigu būčiau žinojęs, kad ateisi, būčiau iškepęs pyragą). Pirmasis I'd yra I had, antrasis – I would; ar tai had, ar would, čia parodo tolesnis žodis: po I had eina dalyvis (known), po I would eina have. Palyginkite su second conditional, kuris kalba apie dabartį: If I had more money, I would travel more (jeigu turėčiau daugiau pinigų, daugiau keliaučiau; bet jų neturiu) ir If I had had more money, I would have travelled more (jeigu tada būčiau turėjęs daugiau pinigų, būčiau daugiau keliavęs)."
+				],
+				"examples": [
+					{
+						"id": "b1-third-conditional-1",
+						"text": "If I had left earlier, I wouldn't have missed the train.",
+						"translation": "Jeigu būčiau išėjęs anksčiau, nebūčiau pavėlavęs į traukinį.",
+						"focus": "had left",
+						"distractors": [
+							"would have left",
+							"have left",
+							"left"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-2",
+						"text": "If you'd told me, I would have helped you.",
+						"translation": "Jeigu būtum man pasakęs, būčiau tau padėjęs.",
+						"focus": "would have helped",
+						"distractors": [
+							"will have helped",
+							"had helped",
+							"would helped"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-3",
+						"text": "We could have gone to the beach if it hadn't rained.",
+						"translation": "Būtume galėję nueiti į paplūdimį, jeigu nebūtų liję.",
+						"focus": "hadn't rained",
+						"distractors": [
+							"wouldn't have rained",
+							"didn't rain",
+							"hasn't rained"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-4",
+						"text": "If I'd known you were coming, I'd have baked a cake.",
+						"translation": "Jeigu būčiau žinojęs, kad ateisi, būčiau iškepęs pyragą.",
+						"focus": "I'd known",
+						"distractors": [
+							"I would have known",
+							"I'd know",
+							"I've known"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-5",
+						"text": "She might have passed the exam if she had studied harder.",
+						"translation": "Ji galbūt būtų išlaikiusi egzaminą, jeigu būtų daugiau mokiusis.",
+						"focus": "might have passed",
+						"distractors": [
+							"might had passed",
+							"might passed",
+							"may passed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-6",
+						"text": "If he hadn't called me, I would have forgotten.",
+						"translation": "Jeigu jis nebūtų man paskambinęs, būčiau pamiršęs.",
+						"focus": "hadn't",
+						"distractors": [
+							"wouldn't have",
+							"didn't",
+							"hasn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-7",
+						"text": "What would you have done if you had lost your passport?",
+						"translation": "Ką būtum daręs, jeigu būtum pametęs pasą?",
+						"focus": "would you have done",
+						"distractors": [
+							"will you have done",
+							"did you do",
+							"had you done"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-third-conditional-8",
+						"text": "If I had more money, I would travel more.",
+						"translation": "Jeigu turėčiau daugiau pinigų, daugiau keliaučiau.",
+						"focus": "would travel",
+						"distractors": [
+							"will travel",
+							"travel",
+							"would travelled"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"would",
+					"could",
+					"might",
+					"know",
+					"miss"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "unless, in case and the zero conditional",
+			"lesson": {
+				"id": "b1-zero-conditional-unless",
+				"level": "b1",
+				"title": "Zero conditional, unless ir in case",
+				"summary": "if + esamasis laikas, esamasis laikas (zero conditional) reiškia bendras tiesas: If you heat ice, it melts. unless reiškia nebent, jeigu ne; in case – jei kartais, dėl viso pikto (atsargumo priemonė); as long as ir provided that – su sąlyga, kad.",
+				"pattern": [
+					"If/When + esamasis laikas, esamasis laikas: If you heat ice, it melts.",
+					"unless = if not: I won't go unless you come. in case = dėl viso pikto: in case it rains",
+					"as long as / provided (that) = su sąlyga, kad: as long as you bring it back"
+				],
+				"body": [
+					"Zero conditional (nulinio tipo sąlygos sakinys) nusako bendras tiesas, gamtos dėsnius ir tai, kas visada vyksta taip pat: jeigu įvyksta viena, po to seka kita. Abiejose sakinio dalyse vartojamas esamasis laikas: If you heat ice, it melts (jeigu ledą kaitini, jis tirpsta). Vietoj if čia galima sakyti ir when (kai, kaskart kai), reikšmė nepasikeičia: When you mix red and yellow, you get orange (kai sumaišai raudoną ir geltoną spalvas, gauni oranžinę). Lietuviškai čia taip pat tinka esamasis laikas, tik kartais bendrą tiesą sakome ir būsimuoju (sumaišysi – gausi); angliškai laikykitės esamojo. Nuo first conditional šis tipas skiriasi tuo, kad kalbama ne apie vieną konkretų atvejį, o apie tai, kas galioja visada.",
+					"unless reiškia if not (jeigu ne, nebent): I won't go unless you come with me (neisiu, jeigu tu neisi kartu). Po unless veiksmažodis yra teigiamas, nes neiginys jau slypi pačiame unless, kaip ir lietuviškame nebent: You can't come in unless you have a ticket (negali įeiti, jeigu neturi bilieto). Kaip ir po if, po unless kalbant apie ateitį vartojamas esamasis laikas, ne will, nors lietuviškai čia sakome būsimąjį: nebent tu eisi kartu.",
+					"in case (jei kartais, tam atvejui, jeigu) nėra if sinonimas, nors lietuviškai abu kartais verčiame jeigu. in case nurodo atsargumo priemonę: kažkas daroma dabar, kad būtume pasiruošę, jeigu kas nors nutiks. Take an umbrella in case it rains (pasiimk skėtį, jei kartais lytų) reiškia: bet kuriuo atveju pasiimk jį jau dabar. O if reiškia: tik tada, kai tai įvyks. I'll call you if I hear anything (paskambinsiu tau, jeigu ką nors išgirsiu) reiškia: paskambinsiu tik tuo atveju. Atkreipkite dėmesį ir į formą: in case + sakinys (in case it rains), bet in case of + daiktavardis (in case of fire, kilus gaisrui), niekada in case of it rains.",
+					"as long as ir provided (that) reiškia su sąlyga, kad; jeigu tik: nurodote sąlygą, kuri turi būti įvykdyta. You can borrow my bike as long as you bring it back tomorrow (gali pasiskolinti mano dviratį, jeigu tik rytoj jį grąžinsi); We'll do the walk provided that the weather is good (eisime į žygį su sąlyga, kad oras bus geras). provided that skamba kiek oficialiau, o as long as kasdienėje kalboje dažnesnis. Po jų kalbant apie ateitį taip pat vartojamas esamasis laikas, ne will."
+				],
+				"examples": [
+					{
+						"id": "b1-zero-conditional-unless-1",
+						"text": "If you heat ice, it melts.",
+						"translation": "Jeigu ledą kaitini, jis tirpsta.",
+						"focus": "melts",
+						"distractors": [
+							"melted",
+							"would melt",
+							"melting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-2",
+						"text": "When you mix red and yellow, you get orange.",
+						"translation": "Kai sumaišai raudoną ir geltoną spalvas, gauni oranžinę.",
+						"focus": "get",
+						"distractors": [
+							"got",
+							"would get",
+							"getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-3",
+						"text": "I won't go unless you come with me.",
+						"translation": "Neisiu, nebent tu eisi kartu su manimi.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-4",
+						"text": "You can't come in unless you have a ticket.",
+						"translation": "Negali įeiti, nebent turi bilietą.",
+						"focus": "unless",
+						"distractors": [
+							"without",
+							"except",
+							"in case"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-5",
+						"text": "Take an umbrella in case it rains.",
+						"translation": "Pasiimk skėtį, jei kartais lytų.",
+						"focus": "in case",
+						"distractors": [
+							"in case of",
+							"unless",
+							"so that"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-6",
+						"text": "I'll call you if I hear anything.",
+						"translation": "Paskambinsiu tau, jeigu ką nors išgirsiu.",
+						"focus": "if",
+						"distractors": [
+							"in case",
+							"in case of",
+							"as long"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-7",
+						"text": "You can borrow my bike as long as you bring it back tomorrow.",
+						"translation": "Gali pasiskolinti mano dviratį, jeigu tik rytoj jį grąžinsi.",
+						"focus": "as long as",
+						"distractors": [
+							"unless",
+							"in case",
+							"as soon"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-zero-conditional-unless-8",
+						"text": "We'll do the walk provided that the weather is good.",
+						"translation": "Eisime į žygį su sąlyga, kad oras bus geras.",
+						"focus": "provided that",
+						"distractors": [
+							"unless",
+							"in case",
+							"in case of"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"unless",
+					"case",
+					"provided",
+					"long",
+					"heat",
+					"melt",
+					"umbrella"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "The passive: It was built in 1900",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Neveikiamoji rūšis: It was built in 1900",
+				"summary": "Neveikiamoji rūšis sudaroma iš be + būtojo laiko dalyvio: English is spoken here, The bridge was built in 1900. Ji vartojama, kai veikėjas nežinomas, aiškus arba nesvarbus; su by jis nurodomas tik tada, kai tai svarbu.",
+				"pattern": [
+					"am/is/are + dalyvis: English is spoken here. was/were + dalyvis: It was built in 1900.",
+					"by + veikėjas, tik kai svarbu: This picture was painted by my grandmother.",
+					"Klausimai: Where was it made? Are these vegetables grown locally?"
+				],
+				"body": [
+					"Neveikiamoji rūšis (the passive) sudaroma iš be formos ir būtojo laiko dalyvio (past participle): English is spoken here (čia kalbama angliškai), The bridge was built in 1900 (tiltas buvo pastatytas 1900 metais). Lietuviškai būti dažnai praleidžiame (tiltas pastatytas 1900 metais), o angliškai be būtinas: The bridge built in 1900 dar nėra sakinys. Laiką rodo be: esamajame laike am, is arba are, būtajame was arba were. Veikiamąja rūšimi sakoma People speak English here (present simple), neveikiamąja – English is spoken here, taip pat present simple; iš They built the bridge in 1900 (past simple) gaunama The bridge was built in 1900. Dalyvis visada lieka toks pat: jis nederinamas nei gimine, nei skaičiumi, ir nėra tokio skirtumo kaip tarp statomas ir pastatytas.",
+					"Kada vartoti neveikiamąją rūšį? Kai svarbiau, kas vyksta, o ne kas tai daro: nes veikėjas nežinomas (My car was stolen last night, praėjusią naktį pavogė mano automobilį), nes jis aiškus (Breakfast is served from seven to ten, pusryčiai patiekiami nuo septynių iki dešimties, žinoma, viešbučio) arba nes jis nesvarbus. Lietuviškai tokiais atvejais dažnai sakome veiksmažodį be veiksnio (pavogė, pastatė), angliškai šią vietą užima neveikiamoji rūšis. Jeigu veikėją vis dėlto norite nurodyti, vartokite by: This picture was painted by my grandmother (šis paveikslas nutapytas mano močiutės). Lietuviškai čia pakanka kilmininko, o angliškai prielinksnis būtinas, ir tai by, ne from ar of. Jeigu dėmesio centre yra veikėjas, natūralesnė veikiamoji rūšis: My grandmother painted this picture.",
+					"Klausiant be forma keliama prieš veiksnį, be do: Where was your jacket made? (kur pagaminta tavo striukė?), Are these vegetables grown locally? (ar šios daržovės auginamos čia, apylinkėse?). Neiginyje po be rašomas not: It wasn't built in 1900. Neveikiamoji rūšis su kitais laikais ir modaliniais veiksmažodžiais aptariama kitoje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "English is spoken all over the world.",
+						"translation": "Angliškai kalbama visame pasaulyje.",
+						"focus": "is spoken",
+						"distractors": [
+							"speaks",
+							"is speaking",
+							"spoke"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "The bridge was built in 1900.",
+						"translation": "Tiltas buvo pastatytas 1900 metais.",
+						"focus": "was built",
+						"distractors": [
+							"built",
+							"is built",
+							"was build"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Where was your jacket made?",
+						"translation": "Kur buvo pagaminta tavo striukė?",
+						"focus": "was",
+						"distractors": [
+							"did",
+							"has",
+							"were"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "This picture was painted by my grandmother.",
+						"translation": "Šis paveikslas buvo nutapytas mano močiutės.",
+						"focus": "by",
+						"distractors": [
+							"from",
+							"of",
+							"through"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "My grandmother painted this picture.",
+						"translation": "Šį paveikslą nutapė mano močiutė.",
+						"focus": "painted",
+						"distractors": [
+							"was painted",
+							"is painted",
+							"painting"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "My car was stolen last night.",
+						"translation": "Praėjusią naktį mano automobilis buvo pavogtas.",
+						"focus": "was stolen",
+						"distractors": [
+							"stole",
+							"was stealing",
+							"is stolen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Breakfast is served from seven to ten.",
+						"translation": "Pusryčiai patiekiami nuo septynių iki dešimties.",
+						"focus": "is served",
+						"distractors": [
+							"serves",
+							"is serving",
+							"was serve"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Are these vegetables grown locally?",
+						"translation": "Ar šios daržovės auginamos čia, apylinkėse?",
+						"focus": "grown",
+						"distractors": [
+							"grow",
+							"growed",
+							"grew"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"build",
+					"speak",
+					"by",
+					"make",
+					"steal",
+					"serve"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The passive with other tenses and modals",
+			"lesson": {
+				"id": "b1-passive-forms",
+				"level": "b1",
+				"title": "Neveikiamoji rūšis su kitais laikais ir modaliniais veiksmažodžiais",
+				"summary": "Neveikiamoji rūšis galima įvairiais laikais: has been sold, is being repaired, will be finished, must be done, can be seen. Kai yra du papildiniai, veiksniu dažniausiai tampa asmuo: I was given a prize. Šnekamojoje kalboje ir get: got stolen. Ir dar: I was born, niekada I am born.",
+				"pattern": [
+					"has been sold, is being repaired, will be finished, must be done, can be seen",
+					"du papildiniai: They gave me a prize. virsta I was given a prize.",
+					"šnekamojoje kalboje: My bike got stolen. Gimimas: I was born in 1990."
+				],
+				"body": [
+					"Neveikiamojoje rūšyje laiką visada rodo be, o po jo eina būtojo laiko dalyvis. Taip sudaromi ir kiti laikai: present perfect has/have been + dalyvis (Our house has been sold, mūsų namas parduotas), present continuous am/is/are being + dalyvis (My car is being repaired, mano automobilis šiuo metu taisomas), ateitis will be + dalyvis (The work will be finished by Friday, darbas bus baigtas iki penktadienio). Po modalinių veiksmažodžių vartojama bendratis be: must be signed (turi būti pasirašyta), can be seen (galima matyti, matyti), should be done (turėtų būti padaryta). Atkreipkite dėmesį į panašias formas: is being repaired su being, has been sold su been; is been repaired ar has being sold nėra. Lietuviškai vyksmą ir rezultatą skiria dalyvis (taisomas, sutaisytas), o angliškai dalyvis tas pats, skiriasi tik be forma: is being repaired, has been repaired.",
+					"Veiksmažodžiai su dviem papildiniais, pavyzdžiui, give (duoti), send (siųsti), offer (siūlyti), show (rodyti) ir tell (sakyti, pasakoti), anglų kalboje turi ypatybę: neveikiamojo sakinio veiksniu dažniausiai tampa asmuo. Iš They gave me a prize gaunama I was given a prize (man buvo įteiktas prizas, gavau prizą). Lietuviškai taip negalima, asmuo lieka naudininku: man buvo įteiktas; angliškai I was given... yra visiškai įprasta, kaip ir She was offered the job (jai buvo pasiūlytas darbas). A prize was given to me įmanoma, bet skamba oficialiau.",
+					"Šnekamojoje anglų kalboje vietoj be dažnai išgirsite get, ypač kalbant apie netikėtus ar nemalonius dalykus: My bike got stolen (mano dviratį pavogė), He got hurt (jis susižeidė). Rašytiniuose tekstuose geriau vartokite be. Ir dar viena forma, kurioje lengva suklysti: apie savo ar kito žmogaus gimimą angliškai kalbama neveikiamąja rūšimi ir būtuoju laiku, I was born in 1990 (gimiau 1990 metais). Lietuviškas gimiau yra veikiamosios rūšies, todėl angliškai was lengva praleisti, bet I born yra klaida. I am born čia taip pat netinka, nes gimimas yra praeities įvykis. Taigi ir klausiama Where were you born? (kur gimei?)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-forms-1",
+						"text": "Our house has been sold.",
+						"translation": "Mūsų namas jau parduotas.",
+						"focus": "has been sold",
+						"distractors": [
+							"is been sold",
+							"has being sold",
+							"have been sold"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-2",
+						"text": "My car is being repaired at the moment.",
+						"translation": "Mano automobilis šiuo metu taisomas.",
+						"focus": "is being repaired",
+						"distractors": [
+							"is repairing",
+							"is been repaired",
+							"being repaired"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-3",
+						"text": "The work will be finished by Friday.",
+						"translation": "Darbas bus baigtas iki penktadienio.",
+						"focus": "will be finished",
+						"distractors": [
+							"will finished",
+							"will being finished",
+							"will be finish"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-4",
+						"text": "This form must be signed by both parents.",
+						"translation": "Šią formą turi pasirašyti abu tėvai. (Pažodžiui: forma turi būti abiejų tėvų pasirašyta.)",
+						"focus": "must be signed",
+						"distractors": [
+							"must signed",
+							"must sign",
+							"must be sign"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-5",
+						"text": "The castle can be seen from the motorway.",
+						"translation": "Pilį galima matyti nuo automagistralės.",
+						"focus": "can be seen",
+						"distractors": [
+							"can see",
+							"can be see",
+							"can seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-6",
+						"text": "I was given a prize for my essay.",
+						"translation": "Už rašinį man buvo įteiktas prizas.",
+						"focus": "was given",
+						"distractors": [
+							"was gave",
+							"was give",
+							"is given"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-7",
+						"text": "My bike got stolen outside the station.",
+						"translation": "Prie stoties pavogė mano dviratį.",
+						"focus": "got stolen",
+						"distractors": [
+							"got stole",
+							"got stealing",
+							"was steal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-forms-8",
+						"text": "I was born in 1990.",
+						"translation": "Gimiau 1990 metais.",
+						"focus": "was born",
+						"distractors": [
+							"am born",
+							"have been born",
+							"born"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sell",
+					"repair",
+					"give",
+					"born",
+					"get",
+					"must"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Reported speech: She said she was tired",
+			"lesson": {
+				"id": "b1-reported-statements",
+				"level": "b1",
+				"title": "Netiesioginė kalba: She said she was tired",
+				"summary": "Netiesioginėje kalboje po būtojo laiko veiksmažodžio laikas pasislenka vienu žingsniu atgal: am virsta was, will virsta would, have done virsta had done, can virsta could. say vartojamas be asmens, tell su asmeniu: She said that..., She told me that...",
+				"pattern": [
+					"She said (that) she was tired. She told me (that) she was tired.",
+					"am/is virsta was, will virsta would, can virsta could, have done/did virsta had done",
+					"today virsta that day, tomorrow virsta the next day, here virsta there, this virsta that"
+				],
+				"body": [
+					"Netiesiogine kalba (reported speech) perteikiama, ką kas nors pasakė. Du svarbiausi veiksmažodžiai yra say ir tell; abu reiškia sakyti, bet vartojami skirtingai. say eina be asmens: She said (that) she was tired (ji sakė, kad yra pavargusi). Su tell čia visada reikia asmens, kuriam sakoma: She told me (that) she was tired (ji man sakė, kad yra pavargusi). She said me ir She told that yra klaidos, nors lietuviškai ji man sakė skamba visai įprastai. Jeigu asmenį prie say vis dėlto norite nurodyti, reikia to: She said to me..., bet taip sakoma rečiau. Jungtuką that (kad) po say ir tell galima praleisti, ir šnekant dažniausiai taip ir daroma; lietuviškai kad paprastai lieka, o prieš jį dedamas kablelis, kurio angliškai čia nėra.",
+					"Lietuviškai netiesioginėje kalboje paliekamas tas laikas, kurį pavartojo kalbėtojas (ji sakė, kad yra pavargusi), arba vartojamas dalyvis (ji sakė esanti pavargusi). Angliškai laikas pasislenka: jeigu sakymo veiksmažodis yra būtojo laiko (said, told), pasakytų žodžių laikas pasitraukia vienu žingsniu į praeitį (backshift). Iš I'm tired gaunama she said she was tired, iš I will call you – she said she would call me, iš I can't come – he said he couldn't come, iš I have lost my keys ir I lost my keys – he said he had lost his keys (jis sakė, kad pametė raktus). Jeigu tai, kas pasakyta, vis dar tiesa, laiko galima nekeisti, ypač kalbant apie bendras tiesas: The teacher told us that the Earth goes round the Sun (mokytoja mums sakė, kad Žemė sukasi aplink Saulę).",
+					"Kadangi laikas ir vieta pasikeitė, keičiasi ir juos nusakantys žodžiai, panašiai kaip lietuviškai: today (šiandien) virsta that day (tą dieną), tomorrow (rytoj) virsta the next day arba the following day (kitą dieną), next week virsta the following week (kitą savaitę po to), yesterday virsta the day before (dieną prieš tai), here (čia) virsta there (ten), this (šis) virsta that (tas), now (dabar) virsta then (tada). Taigi Jacko sakinys I'm starting a new job next week po mėnesio perpasakojamas taip: Jack said he was starting a new job the following week."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-statements-1",
+						"text": "She said that she was tired.",
+						"translation": "Ji sakė, kad yra pavargusi.",
+						"focus": "said",
+						"distractors": [
+							"told",
+							"say",
+							"said me"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-2",
+						"text": "He told me he was leaving the next morning.",
+						"translation": "Jis man pasakė, kad kitą rytą išvyksta.",
+						"focus": "was",
+						"distractors": [
+							"is",
+							"were",
+							"has"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-3",
+						"text": "Anna said she would call me, but she never did.",
+						"translation": "Anna sakė, kad man paskambins, bet taip ir nepaskambino.",
+						"focus": "would",
+						"distractors": [
+							"will",
+							"shall",
+							"can"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-4",
+						"text": "Tom said he had lost his keys the day before.",
+						"translation": "Tomas sakė, kad dieną prieš tai pametė raktus.",
+						"focus": "had lost",
+						"distractors": [
+							"has lost",
+							"have lost",
+							"loses"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-5",
+						"text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+						"translation": "Praėjusią savaitę Markas man sakė, kad negali ateiti į vakarėlį, bet galiausiai atėjo.",
+						"focus": "couldn't",
+						"distractors": [
+							"can't",
+							"won't",
+							"doesn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-6",
+						"text": "The teacher told us that the Earth goes round the Sun.",
+						"translation": "Mokytoja mums sakė, kad Žemė sukasi aplink Saulę.",
+						"focus": "goes",
+						"distractors": [
+							"go",
+							"going",
+							"gone"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-7",
+						"text": "Last year Jack said he was starting a new job the following week.",
+						"translation": "Pernai Jackas sakė, kad kitą savaitę po to pradeda naują darbą.",
+						"focus": "the following week",
+						"distractors": [
+							"next week",
+							"last week"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-statements-8",
+						"text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+						"translation": "Vakar Lucy man pasakė, kad kraustosi į Edinburgą.",
+						"focus": "told me",
+						"distractors": [
+							"said me",
+							"told to me"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"say",
+					"tell",
+					"that",
+					"next",
+					"following"
+				]
+			}
+		}
+	]
+}

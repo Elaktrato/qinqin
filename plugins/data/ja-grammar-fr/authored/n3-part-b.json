@@ -269,7 +269,7 @@
 					"A-い まま / A-な な まま"
 				],
 				"body": [
-					"まま se place après la forme en た (開けたまま), la forme en ない (言わないまま), un nom suivi de の (生のまま) ou un adjectif (熱いまま, きれいなまま). Il décrit un état qu’on laisse tel quel pendant l’action principale, souvent alors que c’est inhabituel ou inattendu : 窓を開けたまま寝てしまった. ままにする signifie « laisser dans tel état ».",
+					"まま se place après la forme en た (開けたまま), la forme en ない (言わないまま), un nom suivi de の (生のまま) ou un adjectif (熱いまま, きれいなまま). Il décrit un état qu’on laisse tel quel pendant l’action principale, souvent alors que c’est inhabituel ou inattendu : 窓を開けたまま寝てしまった. ままにする signifie « laisser quelque chose dans cet état ».",
 					"L’exemple de contraste emploie ながら, qui relie deux actions faites en même temps par la même personne (歌を歌いながら料理をする), comme le gérondif français « en chantant ». まま parle d’un état qui se maintient, pas d’une seconde action, et ne se construit pas avec la base en ます.",
 					"Une erreur fréquente consiste à employer la forme en て ou la forme du dictionnaire : 靴をはいてまま et 靴をはくまま sont incorrects ; dites 靴をはいたまま."
 				],
@@ -943,7 +943,7 @@
 						"id": "n3-kke-3",
 						"text": "山口さんも来るんでしたっけ？",
 						"reading": "やまぐちさんもくるんでしたっけ？",
-						"translation": "Yamaguchi vient aussi, déjà ? Je ne sais plus.",
+						"translation": "Yamaguchi vient aussi, c’est bien ça ? Je ne sais plus.",
 						"focus": "っけ",
 						"distractors": [
 							"ぞ",
@@ -1019,7 +1019,7 @@
 			"lesson": {
 				"id": "n3-tte",
 				"level": "n3",
-				"title": "って : il paraît que, et « quant à »",
+				"title": "って : il dit que, il paraît que ; quant à",
 				"summary": "Dans la langue familière, って remplace と pour citer (休むって = il dit qu’il prend sa journée) et は ou というのは pour poser un thème.",
 				"pattern": [
 					"forme neutre + って (言っていた)",
@@ -1325,7 +1325,7 @@
 						"id": "n3-wari-ni-3",
 						"text": "よく勉強したわりに、点数が悪かった。",
 						"reading": "よくべんきょうしたわりに、てんすうがわるかった。",
-						"translation": "Pour quelqu’un qui avait bien travaillé, j’ai eu une mauvaise note.",
+						"translation": "J’ai eu une mauvaise note, compte tenu de tout le travail que j’avais fourni.",
 						"focus": "わりに",
 						"distractors": [
 							"代わりに",
@@ -2021,7 +2021,7 @@
 				"id": "n3-kakeru",
 				"level": "n3",
 				"title": "かける / かけの : à moitié fait, sur le point de",
-				"summary": "Base en ます + かける signifie commencer quelque chose sans le finir, ou manquer de le faire ; かけの + N désigne une chose à moitié faite.",
+				"summary": "Base en ます + かける signifie commencer quelque chose sans le finir, ou faillir le faire ; かけの + N désigne une chose à moitié faite.",
 				"pattern": [
 					"base de V-ます + かける",
 					"base de V-ます + かけの N / かけた N"
@@ -2908,7 +2908,7 @@
 				"id": "n3-kuse-ni",
 				"level": "n3",
 				"title": "くせに : alors que (avec reproche)",
-				"summary": "Forme neutre + くせに signifie « alors que », tout en reprochant à la personne le décalage entre A et B ou en la regardant de haut.",
+				"summary": "Forme neutre + くせに signifie « alors que », avec un reproche ou du mépris envers la personne pour le décalage entre A et B.",
 				"pattern": [
 					"forme neutre + くせに",
 					"N の くせに / A-な な くせに"
@@ -3497,7 +3497,7 @@
 						"id": "n3-marude-you-da-5",
 						"text": "まるで子どものように、はしゃいでいた。",
 						"reading": "まるでこどものように、はしゃいでいた。",
-						"translation": "Il s’amusait comme un fou, tout à fait comme un enfant.",
+						"translation": "Il s’amusait et s’agitait, tout à fait comme un enfant.",
 						"focus": "まるで",
 						"distractors": [
 							"決して",

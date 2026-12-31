@@ -1,0 +1,1990 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Word order: subject, verb, object",
+			"lesson": {
+				"id": "a1-word-order",
+				"level": "a1",
+				"title": "Порядок слов: подлежащее, сказуемое, дополнение, без глагола «быть»",
+				"summary": "Малайское предложение строится так: подлежащее, глагол, дополнение: Saya minum kopi. Перед прилагательным или местом глагол «быть» не нужен (Dia penat, Saya di rumah), определение стоит после существительного, а слова времени ставят в начало или в конец.",
+				"pattern": [
+					"подлежащее + глагол + дополнение: Saya minum kopi.",
+					"подлежащее + прилагательное или место, без «быть»: Dia penat. Saya di rumah.",
+					"слово времени в начале или в конце: Esok saya bekerja. Saya bekerja esok."
+				],
+				"body": [
+					"Обычный порядок слов в малайском такой: сначала подлежащее, затем глагол, затем дополнение. Saya minum kopi (я пью кофе), Ali membaca buku (Али читает книгу), Mereka suka nasi lemak (они любят наси лемак, рис на кокосовом молоке). Глагол не меняется ни по лицам, ни по временам: minum (пить) звучит одинаково для «я», «ты» и «они», для вчера, сегодня и завтра. По-русски слова можно переставлять, потому что роль слова видна по падежу. В малайском падежей нет, поэтому порядок слов и несколько вспомогательных слов, с которыми вы познакомитесь позже, и есть главные средства грамматики.",
+					"В предложениях, которые описывают кого-то или говорят, где что-то находится, глагола «быть» нет. Для говорящих по-русски это привычно: описание просто ставится рядом с подлежащим. Dia penat (он устал, буквально «он усталый»), Kopi ini panas (этот кофе горячий), Saya di rumah (я дома), Ibu di pejabat (мама в офисе). Вставлять сюда слово-связку — одна из самых частых ошибок начинающих: Dia ialah penat неправильно. Перед местом можно услышать и ada (буквально «имеется»): Ibu ada di pejabat (мама в офисе). Это правильно, но не обязательно, а перед прилагательным ada не ставится никогда. Есть два слова-связки, ialah и adalah, но их место между двумя существительными или в официальной письменной речи, и им посвящён отдельный урок.",
+					"Внутри именной группы порядок обратный привычному: определение стоит после существительного. Rumah besar (большой дом, буквально «дом большой»), kopi panas (горячий кофе). Владелец тоже стоит после предмета: kereta saya (моя машина, буквально «машина я»), beg Siti (сумка Сити). Обе темы позже получат свои уроки. Слова времени, такие как esok (завтра), semalam (вчера), sekarang (сейчас) и hari ini (сегодня), довольно подвижны: обычно они стоят в самом начале или в самом конце предложения, поэтому правильно и Esok saya bekerja, и Saya bekerja esok (завтра я работаю; bekerja — работать). Ставьте их туда, а не между глаголом и дополнением, хотя по-русски так сказать можно."
+				],
+				"examples": [
+					{
+						"id": "a1-word-order-1",
+						"text": "Saya minum kopi setiap pagi.",
+						"translation": "Я пью кофе каждое утро.",
+						"focus": "minum kopi",
+						"distractors": [
+							"kopi minum",
+							"adalah minum kopi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-2",
+						"text": "Dia penat hari ini.",
+						"translation": "Он сегодня устал.",
+						"focus": "Dia penat",
+						"distractors": [
+							"Dia ialah penat",
+							"Dia ada penat"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-3",
+						"text": "Saya di rumah sekarang.",
+						"translation": "Я сейчас дома.",
+						"focus": "Saya di rumah",
+						"distractors": [
+							"Saya ialah di rumah",
+							"Saya rumah di"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-4",
+						"text": "Ali membaca buku di perpustakaan.",
+						"translation": "Али читает книгу в библиотеке.",
+						"focus": "membaca buku",
+						"distractors": [
+							"buku membaca",
+							"ialah membaca buku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-5",
+						"text": "Mereka ada rumah besar.",
+						"translation": "У них большой дом.",
+						"focus": "rumah besar",
+						"distractors": [
+							"besar rumah",
+							"rumah ialah besar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-6",
+						"text": "Adik saya suka kucing.",
+						"translation": "Мой младший брат любит кошек.",
+						"focus": "suka kucing",
+						"distractors": [
+							"kucing suka",
+							"ialah suka kucing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-7",
+						"text": "Kopi ini panas.",
+						"translation": "Этот кофе горячий.",
+						"focus": "panas",
+						"distractors": [
+							"ialah panas",
+							"ada panas"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"minum",
+					"penat",
+					"rumah",
+					"besar",
+					"esok",
+					"sekarang"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Personal pronouns: saya, awak, dia, kami, kita, mereka",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Личные местоимения: saya, awak, dia, kami, kita, mereka",
+				"summary": "Малайские местоимения показывают вежливость, а не род: dia — это и «он», и «она». Saya — надёжное слово для «я». Слов для «мы» два: kami (без вас) и kita (вместе с вами). Для «ты» и «вы» есть несколько слов, от вежливого anda до фамильярного engkau.",
+				"pattern": [
+					"я: saya (вежливо, надёжно), aku (близкие друзья, семья)",
+					"ты, вы: awak, kamu, anda (реклама, бланки), engkau или kau (фамильярно); он, она: dia, beliau",
+					"мы: kami (без вас), kita (и вы тоже); они: mereka"
+				],
+				"body": [
+					"Малайские местоимения не склоняются: saya значит «я», «меня», «мне», а после существительного — «мой» (buku saya, моя книга). Saya говорите всем, кого вы не очень хорошо знаете: это слово никогда не будет ошибкой. Aku — тоже «я», но только между близкими друзьями, с младшими членами семьи, а также в песнях и молитвах. В паре с aku идёт engkau, обычно сокращённое до kau (ты): Aku tunggu kau (я подожду тебя). Говорить aku или kau незнакомому или старшему человеку грубо.",
+					"Для «ты» и «вы» в малайском несколько слов, и ни одно из них не нейтрально во всех ситуациях. Русская пара «ты» и «вы» на них точно не накладывается. Awak — повседневное обращение между людьми примерно одного возраста, коллегами и друзьями. Kamu похоже на него, но чаще так взрослые обращаются к детям, а ещё это слово чаще слышно в Восточной Малайзии. Anda вежливо, но безлично: вы увидите его в рекламе, бланках, на табличках и в инструкциях (Sila tulis nama anda, пожалуйста, напишите ваше имя) и услышите по телевизору, но в личном разговоре его употребляют редко. Обращаясь к старшим и к тем, кому следует выказать уважение, малайзийцы избегают всех этих слов и заменяют их титулом или словом родства. Об этом следующий урок.",
+					"Dia значит и «он», и «она»; рода у малайских местоимений нет вообще, и о ком речь, подсказывает контекст. Beliau — почтительное «он» или «она» о важном или пожилом человеке, которого нет рядом: о министре, учителе, известном писателе (Beliau sedang menunggu, он ждёт). Ia говорят о предметах и животных в письменной речи; в старых или официальных текстах оно может значить и «он» или «она», но в повседневном малайском о людях говорите dia. Mereka — «они», о людях.",
+					"В малайском два слова для «мы», и русскому «мы» приходится каждый раз искать пару. Kami — «мы, но не вы»: говорящий и другие, без слушателя. Продавец говорит Maaf, kami sudah tutup (извините, мы уже закрыты), потому что покупатель к магазину не относится. Kita — «мы вместе с вами», почти как русское «мы с тобой» или «мы с вами»: Jom kita makan (пойдём поедим; jom — разговорное слово) приглашает и слушателя. В непринуждённой малайзийской речи kita иногда говорят вместо kami, но выучите разницу и соблюдайте её: тогда ваша речь звучит грамотно и ясно."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Jom kita makan dulu.",
+						"translation": "Давай сначала поедим.",
+						"focus": "kita",
+						"distractors": [
+							"kami",
+							"mereka"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "Maaf, kami sudah tutup.",
+						"translation": "Извините, мы уже закрыты.",
+						"focus": "kami",
+						"distractors": [
+							"kita",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Ini Aminah. Dia kawan saya.",
+						"translation": "Это Аминах. Она моя подруга.",
+						"focus": "Dia",
+						"distractors": [
+							"Mereka",
+							"Kami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "Aku tunggu kau di kedai.",
+						"translation": "Я подожду тебя у магазина.",
+						"focus": "kau",
+						"distractors": [
+							"anda",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Ali dan Siti pelajar. Mereka tinggal di Pulau Pinang.",
+						"translation": "Али и Сити — студенты. Они живут на Пинанге.",
+						"focus": "Mereka",
+						"distractors": [
+							"Dia",
+							"Beliau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Datuk Hashim sudah tiba. Beliau sedang menunggu di bilik mesyuarat.",
+						"translation": "Датук Хашим уже прибыл. Он ждёт в переговорной. (почтительно)",
+						"focus": "Beliau",
+						"distractors": [
+							"Aku",
+							"Mereka"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Sila tulis nama anda di sini.",
+						"translation": "Пожалуйста, напишите здесь ваше имя. (надпись на бланке)",
+						"focus": "anda",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saya",
+					"aku",
+					"awak",
+					"kamu",
+					"anda",
+					"engkau",
+					"dia",
+					"ia",
+					"beliau",
+					"kami",
+					"kita",
+					"mereka"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Saying \"you\": names, titles and family words",
+			"lesson": {
+				"id": "a1-address",
+				"level": "a1",
+				"title": "Как сказать «ты» и «вы»: имена, титулы и слова родства",
+				"summary": "Малайзийцы часто избегают слов со значением «ты» и «вы». Вместо них говорят титул, например encik или puan, слово родства, например abang или mak cik, или имя человека. Так вежливо разговаривают со старшими и с незнакомыми.",
+				"pattern": [
+					"титул или слово родства вместо «вы»: Encik nak minum apa? Mak cik apa khabar?",
+					"то же слово вместо «я»: Kakak pergi dulu (ну, я пошла; говорит старшая сестра)",
+					"anda: реклама, бланки и таблички, не в личном разговоре"
+				],
+				"body": [
+					"По-русски незнакомому человеку достаточно сказать «вы». В малайском awak и kamu звучат слишком фамильярно для старшего, клиента или незнакомого, а engkau звучит грубо. Поэтому малайзийцы называют человека титулом, словом родства или именем и дальше повторяют это слово там, где по-русски стоит «вы»: Encik nak minum apa? (что вы будете пить? буквально «что господин хочет пить?»; nak — разговорная форма от hendak, хотеть), Puan Lim, ini dokumen puan (госпожа Лим, вот ваши документы).",
+					"Прежде всего вам понадобятся такие титулы: encik (господин) для мужчины, puan (госпожа) для замужней или старшей женщины, cik для молодой или незамужней женщины и tuan (господин) для мужчины с высоким положением или в очень официальном обслуживании. Они стоят перед именем (Encik Ahmad, Puan Lim, Cik Aina) или употребляются отдельно как вежливое «вы». Слова родства работают так же, но звучат теплее: abang (старший брат) для молодого мужчины чуть старше вас, kakak или kak (старшая сестра) для молодой женщины, adik (младший брат или сестра) для ребёнка или того, кто явно моложе, pak cik (дядя) и mak cik (тётя) для мужчин и женщин возраста ваших родителей. На рынке фраза Mak cik, berapa harga pisang ini? (тётушка, сколько стоят эти бананы?) звучит и вежливо, и дружелюбно; она не значит, что вы родственники.",
+					"Этими словами или собственным именем говорящие называют и самих себя там, где по-русски стоит «я». Старшая сестра говорит младшему брату: Adik nak ikut kakak? (хочешь пойти со мной?), где adik — это «ты», а kakak — «я». Русские взрослые так говорят с малышами («мама сейчас придёт»), а в малайском это обычно и между взрослыми. Среди друзей «ты» можно заменить именем: Siti nak pergi mana? (Сити, ты куда идёшь?). Наконец, anda — вежливое «вы» рекламы, бланков, табличек и объявлений, обращённое сразу ко всем: Dapatkan telefon bimbit anda hari ini (приобретите свой мобильный телефон сегодня). В разговоре выбирайте титул или слово родства."
+				],
+				"examples": [
+					{
+						"id": "a1-address-1",
+						"text": "Encik nak minum apa?",
+						"translation": "Что вы будете пить? (вежливо, мужчине)",
+						"focus": "Encik",
+						"distractors": [
+							"Kau",
+							"Aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-2",
+						"text": "Mak cik, berapa harga pisang ini?",
+						"translation": "Тётушка, сколько стоят эти бананы?",
+						"focus": "Mak cik",
+						"distractors": [
+							"Awak",
+							"Engkau"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-3",
+						"text": "Puan Lim, ini dokumen puan.",
+						"translation": "Госпожа Лим, вот ваши документы.",
+						"focus": "puan",
+						"distractors": [
+							"kamu",
+							"engkau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-4",
+						"text": "Adik nak ikut kakak ke pasar?",
+						"translation": "Хочешь пойти со мной на рынок? (старшая сестра младшему брату или сестре)",
+						"focus": "kakak",
+						"distractors": [
+							"adik",
+							"kamu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-5",
+						"text": "Ini baki cik, ya.",
+						"translation": "Вот ваша сдача, девушка.",
+						"focus": "cik",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-6",
+						"text": "Abang, satu teh tarik, ya.",
+						"translation": "Один тех тарик, пожалуйста. (молодому мужчине за прилавком)",
+						"focus": "Abang",
+						"distractors": [
+							"Engkau",
+							"Aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-7",
+						"text": "Dapatkan telefon bimbit baharu anda hari ini!",
+						"translation": "Приобретите свой новый мобильный телефон сегодня! (реклама)",
+						"focus": "anda",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"encik",
+					"puan",
+					"cik",
+					"tuan",
+					"abang",
+					"kakak",
+					"adik",
+					"pak cik",
+					"mak cik",
+					"anda"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Linking nouns: ialah and adalah",
+			"lesson": {
+				"id": "a1-ialah-adalah",
+				"level": "a1",
+				"title": "Слова-связки: ialah и adalah",
+				"summary": "Ialah связывает подлежащее с именной группой (Kuala Lumpur ialah ibu negara Malaysia); adalah делает то же в официальных текстах перед прилагательными и пояснениями. В повседневной речи оба слова обычно опускают: Dia guru.",
+				"pattern": [
+					"подлежащее + ialah + именная группа: Ini ialah buku saya. (официально)",
+					"подлежащее + adalah + прилагательное или пояснение: Keputusannya adalah baik. (официально, на письме)",
+					"в речи без связки: Dia guru. Rumah itu besar."
+				],
+				"body": [
+					"Вы уже видели, что глагол «быть» малайскому не нужен: Dia penat (он устал), Saya di rumah (я дома). Когда описание выражено существительным, как в «он учитель», повседневный малайский тоже просто ставит обе части рядом: Dia guru (он учитель), Ini kereta saya (это моя машина). Однако в тщательной речи и на письме между двумя существительными часто стоит связка ialah. Kuala Lumpur ialah ibu negara Malaysia (Куала-Лумпур — столица Малайзии), Encik Rahman ialah pengurus syarikat ini (господин Рахман — директор этой компании). Там, где по-русски пишут тире или «является», малайский текст нередко ставит ialah. С ним предложение звучит чётко, как определение в учебнике или сообщение в новостях.",
+					"Adalah — официальный напарник ialah. Школьная грамматика ставит ialah перед именной группой, а adalah — перед прилагательным или сочетанием с предлогом, прежде всего на письме: Keputusan peperiksaan itu adalah baik (результаты экзамена хорошие), Hadiah ini adalah untuk ibu saya (этот подарок для моей мамы). В реальных текстах вы встретите adalah и перед существительными; это распространено, но ialah там надёжнее.",
+					"Никогда не ставьте ialah перед прилагательным: Rumah itu ialah besar неправильно. Ни то, ни другое слово не ставится перед глаголом, в том числе перед глаголом с tidak: Saya adalah suka kopi и Dia adalah tidak datang — ошибки. А в устной речи перед прилагательным опускайте оба слова: говорите Kawan saya baik sangat (мой друг очень хороший), а не Kawan saya adalah baik sangat, что звучит как плохо переведённое письмо. Простое правило для начинающих: в разговоре не употребляйте ни того, ни другого; на письме ставьте ialah между двумя существительными, а adalah оставьте для официальных высказываний."
+				],
+				"examples": [
+					{
+						"id": "a1-ialah-adalah-1",
+						"text": "Kuala Lumpur ialah ibu negara Malaysia.",
+						"translation": "Куала-Лумпур — столица Малайзии.",
+						"focus": "ialah",
+						"distractors": [
+							"ada",
+							"sangat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-2",
+						"text": "Keputusan peperiksaan itu adalah baik.",
+						"translation": "Результаты экзамена хорошие. (официально, на письме)",
+						"focus": "adalah",
+						"distractors": [
+							"ialah",
+							"ada"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-3",
+						"text": "Encik Rahman ialah pengurus syarikat ini.",
+						"translation": "Господин Рахман — директор этой компании.",
+						"focus": "ialah",
+						"distractors": [
+							"sangat",
+							"di"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-4",
+						"text": "Kawan saya baik sangat.",
+						"translation": "Мой друг очень хороший.",
+						"focus": "baik sangat",
+						"distractors": [
+							"ialah baik sangat",
+							"ada baik sangat"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-5",
+						"text": "Hadiah ini adalah untuk ibu saya.",
+						"translation": "Этот подарок для моей мамы. (официально, на письме)",
+						"focus": "adalah",
+						"distractors": [
+							"ialah",
+							"sangat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-6",
+						"text": "Bahasa Melayu ialah bahasa rasmi Malaysia.",
+						"translation": "Малайский язык — официальный язык Малайзии.",
+						"focus": "ialah",
+						"distractors": [
+							"sangat",
+							"dengan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ialah",
+					"adalah",
+					"guru",
+					"ibu negara"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Saying no: tidak and bukan",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Отрицание: tidak и bukan",
+				"summary": "Русскому «не» в малайском соответствуют два слова. Tidak (в речи tak) ставят перед глаголами и прилагательными: Saya tidak suka durian. Bukan — перед существительными и местоимениями: Itu bukan kereta saya. Bukan служит и для противопоставления, и для вопроса «..., bukan?».",
+				"pattern": [
+					"tidak (tak) + глагол или прилагательное: Saya tidak suka. Hari ini tak panas.",
+					"bukan + существительное или местоимение: Itu bukan kereta saya. Bukan saya!",
+					"bukan X, tetapi Y; «не так ли?»: Awak orang Malaysia, bukan?"
+				],
+				"body": [
+					"Чтобы отрицать глагол или прилагательное, поставьте перед ним tidak: Saya tidak suka durian (я не люблю дуриан), Hari ini tidak panas (сегодня не жарко), Dia tidak datang (он не пришёл). В повседневной речи tidak почти всегда сокращают до tak: Dia tak datang semalam (он вчера не пришёл), Saya tak tahu (я не знаю). Tak уместно в разговоре и сообщениях, но в официальном тексте пишите tidak.",
+					"Чтобы отрицать существительное или местоимение, берите bukan: Itu bukan kereta saya (это не моя машина), Saya bukan guru (я не учитель), Bukan saya! (это не я!). По-русски в обоих случаях стоит одно и то же «не», поэтому спрашивайте себя, что идёт дальше: действие или качество требует tidak, предмет или человек требует bukan. Сказать tidak kereta или просто bukan suka — типичная ошибка начинающих.",
+					"Bukan служит и для поправки: «не это, а то». Схема такая: bukan ... tetapi ... (не ..., а ...), в речи tapi: Saya bukan guru, tetapi pelajar (я не учитель, а студент). Здесь bukan может стоять даже перед прилагательным или глаголом, потому что оно исправляет слово, а не просто отрицает его: Dia bukan malas, tetapi penat (он не ленивый, а уставший). Наконец, bukan в конце предложения превращает его в вопрос с ожиданием согласия, как русское «не так ли?» или «да?»: Awak orang Malaysia, bukan? (ты из Малайзии, не так ли?). В речи его сокращают до kan: Esok cuti, kan? (завтра выходной, да?)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Saya tidak suka durian.",
+						"translation": "Я не люблю дуриан.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Itu bukan kereta saya.",
+						"translation": "Это не моя машина.",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"tak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Dia tak datang semalam.",
+						"translation": "Он вчера не пришёл.",
+						"focus": "tak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Hari ini tidak panas.",
+						"translation": "Сегодня не жарко.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Saya bukan guru, tetapi pelajar.",
+						"translation": "Я не учитель, а студент.",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"tak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Dia bukan malas, tetapi penat.",
+						"translation": "Он не ленивый, а уставший.",
+						"focus": "bukan",
+						"distractors": [
+							"jangan",
+							"belum"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Awak orang Malaysia, bukan?",
+						"translation": "Ты из Малайзии, не так ли?",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"belum"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tidak",
+					"tak",
+					"bukan",
+					"tetapi",
+					"tapi",
+					"kan"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Yes-no questions",
+			"lesson": {
+				"id": "a1-yes-no",
+				"level": "a1",
+				"title": "Вопросы «да или нет»: повышение голоса, adakah и -kah",
+				"summary": "В речи такой вопрос часто выглядит как утверждение с повышением голоса: Awak dah makan? Официальный малайский начинает его с adakah или добавляет -kah к слову, о котором спрашивают. Отвечают ya, tidak, bukan, sudah или belum.",
+				"pattern": [
+					"речь: утверждение + повышение голоса: Awak dah makan?",
+					"официально: Adakah + утверждение? или слово вопроса + -kah: Diakah yang datang?",
+					"ответы: ya, tidak (tak), bukan (существительные), sudah, belum (ещё нет)"
+				],
+				"body": [
+					"Самый простой способ задать вопрос «да или нет» — произнести утверждение, повысив голос в конце: Awak sudah makan? (ты уже поел?), Ini bas ke KLCC? (это автобус до KLCC?). Порядок слов остаётся таким же, как в утверждении. Русский тоже обходится одной интонацией, но у нас голос поднимается на том слове, о котором спрашивают, а в малайском — к концу фразы. В повседневном разговоре вы чаще всего услышите именно такие вопросы.",
+					"В тщательной речи и на письме вопрос «да или нет» начинается с adakah (буквально «есть ли»): Adakah awak sudah makan? Adakah kedai itu buka pada hari Ahad? (тот магазин открыт по воскресеньям?). Не говорите здесь apakah: apakah — это официальное «что», и малайзийская школьная грамматика считает вопрос «да или нет» с apakah ошибкой, хотя вы встретите его в индонезийском и в текстах песен. Adakah — это ada (есть, имеется) плюс вопросительная частица -kah. Её можно присоединить и прямо к слову, о котором спрашивают, и тогда оно переходит в начало, как в русском вопросе с «ли»: Diakah yang menelefon saya semalam? (это он звонил мне вчера?), Mahalkah harga rumah di sini? (дорого ли здесь стоят дома?). Эта частица -kah пишется слитно со словом и принадлежит официальному или литературному стилю.",
+					"Для ответа «нет» в малайском нет одного общего слова. Ya значит «да». Чтобы ответить «нет» на вопрос о действии или качестве, говорят tidak или tak; на вопрос о существительном — bukan: Dia orang Jepun? Bukan, dia orang Korea (она японка? Нет, она кореянка). На вопросы с sudah (уже; в речи dah) отвечают sudah (да, уже) или belum (ещё нет), но не tidak: Awak sudah makan? Belum (ты уже поел? Ещё нет). Малайзийцы, как и мы, часто отвечают, повторяя главное слово: Ada? Ada (есть? Есть). Утверждение, после которого стоит bukan, а в речи kan, ждёт согласия: Esok cuti, kan? (завтра выходной, да?)."
+				],
+				"examples": [
+					{
+						"id": "a1-yes-no-1",
+						"text": "Adakah awak sudah makan?",
+						"translation": "Ты уже поел?",
+						"focus": "Adakah",
+						"distractors": [
+							"Apakah",
+							"Siapakah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-2",
+						"text": "Awak sudah makan? Belum, sekejap lagi.",
+						"translation": "Ты уже поел? Ещё нет, чуть позже.",
+						"focus": "Belum",
+						"distractors": [
+							"Bukan",
+							"Ya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-3",
+						"text": "Dia orang Jepun? Bukan, dia orang Korea.",
+						"translation": "Она японка? Нет, она кореянка.",
+						"focus": "Bukan",
+						"distractors": [
+							"Belum",
+							"Sudah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-4",
+						"text": "Diakah yang menelefon saya semalam?",
+						"translation": "Это он звонил мне вчера?",
+						"focus": "Diakah",
+						"distractors": [
+							"Bilakah",
+							"Apakah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-5",
+						"text": "Mahalkah harga rumah di sini?",
+						"translation": "Дорого ли здесь стоят дома?",
+						"focus": "Mahalkah",
+						"distractors": [
+							"Mahal-kah",
+							"Kahmahal"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-6",
+						"text": "Awak sudah siap? Sudah, jom pergi.",
+						"translation": "Ты уже готов? Да, уже, пошли.",
+						"focus": "Sudah",
+						"distractors": [
+							"Belum",
+							"Bukan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-7",
+						"text": "Adakah ini bas ke KLCC? Ya, naiklah.",
+						"translation": "Это автобус до KLCC? Да, садитесь.",
+						"focus": "Ya",
+						"distractors": [
+							"Belum",
+							"Bukan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-8",
+						"text": "Esok cuti, kan?",
+						"translation": "Завтра выходной, да?",
+						"focus": "kan",
+						"distractors": [
+							"kah",
+							"lah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"adakah",
+					"ya",
+					"tidak",
+					"bukan",
+					"sudah",
+					"dah",
+					"belum",
+					"kan"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Question words: apa, siapa, bila, kenapa, bagaimana, berapa",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Вопросительные слова: apa, siapa, bila, kenapa, bagaimana, berapa",
+				"summary": "Малайские вопросительные слова: apa (что), siapa (кто), bila (когда), kenapa или mengapa (почему), bagaimana или разговорное macam mana (как), berapa (сколько) и yang mana (который). Они могут стоять в начале вопроса или там, где был бы ответ.",
+				"pattern": [
+					"apa, siapa, bila, kenapa (mengapa), bagaimana (macam mana), berapa, yang mana",
+					"в начале: Bila awak balik? или на месте ответа: Awak balik bila?",
+					"berapa + существительное: berapa harga, berapa orang"
+				],
+				"body": [
+					"Apa значит «что»: Apa ini? (что это?), Awak nak makan apa? (что ты хочешь поесть?). Siapa значит «кто» и употребляется о людях: Siapa lelaki itu? (кто этот мужчина?). Об имени малайзийцы спрашивают и Apa nama awak?, и Siapa nama awak?; школьная грамматика предпочитает siapa, потому что имя принадлежит человеку. Bila спрашивает о времени, «когда»: Bila awak balik ke kampung? (когда ты поедешь домой, в свою деревню?). Kenapa спрашивает «почему» в повседневной речи; mengapa — то же самое, но в более официальном стиле: Kenapa awak lambat? (почему ты опоздал?).",
+					"Bagaimana значит «как», о способе или состоянии: Bagaimana keadaan ibu awak? (как твоя мама?). В речи обычно говорят macam mana: Macam mana nak pergi ke stesen? (как добраться до станции?). Berapa спрашивает «сколько» и стоит перед существительным: Berapa harga baju ini? (сколько стоит эта рубашка?), Awak ada berapa orang anak? (сколько у тебя детей?), где orang — счётное слово для людей. Yang mana значит «который», «какой из них», когда выбирают из того, что перед глазами: Kereta awak yang mana? (которая машина твоя?).",
+					"Малайское вопросительное слово не обязано стоять первым. Оно может открывать вопрос, как обычно на письме, или стоять там, где будет ответ, что очень часто бывает в речи: Bila awak balik? и Awak balik bila? одинаково значат «когда ты вернёшься?», а Apa nama awak? и Nama awak apa? одинаково спрашивают об имени. В конце вопроса с вопросительным словом голос понижается, в отличие от вопроса «да или нет». В официальных текстах к вопросительному слову часто добавляют -kah: Siapakah, Apakah, Bilakah; вы увидите это на табличках и в учебниках."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Apa nama awak?",
+						"translation": "Как тебя зовут?",
+						"focus": "Apa",
+						"distractors": [
+							"Bila",
+							"Berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Siapa lelaki itu?",
+						"translation": "Кто этот мужчина?",
+						"focus": "Siapa",
+						"distractors": [
+							"Apa",
+							"Bila"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Bila awak balik ke kampung?",
+						"translation": "Когда ты поедешь домой, в свою деревню?",
+						"focus": "Bila",
+						"distractors": [
+							"Berapa",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Kenapa awak lambat?",
+						"translation": "Почему ты опоздал?",
+						"focus": "Kenapa",
+						"distractors": [
+							"Siapa",
+							"Berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Berapa harga baju ini?",
+						"translation": "Сколько стоит эта рубашка?",
+						"focus": "Berapa",
+						"distractors": [
+							"Bila",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Awak ada berapa orang anak?",
+						"translation": "Сколько у тебя детей?",
+						"focus": "berapa",
+						"distractors": [
+							"bila",
+							"siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Bagaimana keadaan ibu awak?",
+						"translation": "Как твоя мама?",
+						"focus": "Bagaimana",
+						"distractors": [
+							"Berapa",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Kereta awak yang mana?",
+						"translation": "Которая машина твоя?",
+						"focus": "yang mana",
+						"distractors": [
+							"siapa",
+							"bila"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"apa",
+					"siapa",
+					"bila",
+					"kenapa",
+					"mengapa",
+					"bagaimana",
+					"macam mana",
+					"berapa",
+					"yang mana"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Where: di mana, ke mana, dari mana",
+			"lesson": {
+				"id": "a1-where",
+				"level": "a1",
+				"title": "Где, куда, откуда: di mana, ke mana, dari mana",
+				"summary": "Mana спрашивает о месте и берёт те же короткие слова, что и само место: di mana (где), ke mana (куда), dari mana (откуда). В речи вместо di mana часто говорят kat mana. Вопрос Awak dari mana? спрашивает, откуда человек родом.",
+				"pattern": [
+					"di mana: где что-то находится; ke mana: куда; dari mana: откуда",
+					"речь: kat mana (= di mana), pergi mana (= pergi ke mana)",
+					"Awak dari mana? Saya dari Ipoh."
+				],
+				"body": [
+					"Русский различает «где», «куда» и «откуда», и малайский делает то же самое, поэтому выбор вам уже знаком. Только вместо трёх разных слов малайский берёт mana и то же короткое слово, которое будет в ответе. Di значит «в» или «на», поэтому di mana спрашивает, где: Awak tinggal di mana? (где ты живёшь?), Saya tinggal di Ipoh (я живу в Ипохе). Ke указывает направление, поэтому ke mana спрашивает, куда: Awak nak pergi ke mana? (куда ты идёшь? nak, разговорная форма от hendak, значит «хотеть» или «собираться»), Saya nak pergi ke pasar (я иду на рынок). Dari значит «из», «с» или «от», поэтому dari mana спрашивает, откуда: Bas ini datang dari mana? (откуда идёт этот автобус?).",
+					"Самая частая ошибка — di mana с глаголом движения. С глаголами pergi (идти, ехать), datang (приходить), balik (возвращаться домой) и подобными выбирайте ke mana или dari mana: Ke mana mereka pergi semalam? (куда они ходили вчера?), а не Di mana mereka pergi. Проверяйте себя русским вопросом: «куда» — это ke mana, «откуда» — dari mana. Как и другие вопросительные слова, это сочетание может стоять в начале или в конце: Di mana tandas? и Tandas di mana? (где туалет?) одинаково хороши.",
+					"Awak dari mana? (ты откуда?) — обычный вопрос о родном городе или стране; отвечают Saya dari Melaka или Saya dari England. Тот же вопрос может значить и «где ты только что был?», так что решает ситуация. Более официальное berasal dari mana (berasal — происходить, быть родом) спрашивает только о происхождении: Awak berasal dari mana? В повседневной малайзийской речи di часто заменяют на kat: Kau kat mana sekarang? (ты сейчас где?), а ke после pergi часто опускают: Nak pergi mana? (куда идёшь?). Говорите так с друзьями, а пишите di mana и ke mana."
+				],
+				"examples": [
+					{
+						"id": "a1-where-1",
+						"text": "Awak tinggal di mana?",
+						"translation": "Где ты живёшь?",
+						"focus": "di mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-2",
+						"text": "Awak nak pergi ke mana?",
+						"translation": "Куда ты идёшь?",
+						"focus": "ke mana",
+						"distractors": [
+							"di mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-3",
+						"text": "Awak berasal dari mana?",
+						"translation": "Откуда ты родом?",
+						"focus": "dari mana",
+						"distractors": [
+							"ke mana",
+							"di mana"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-4",
+						"text": "Tandas di mana?",
+						"translation": "Где туалет?",
+						"focus": "di mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-5",
+						"text": "Rumah awak kat mana?",
+						"translation": "Где твой дом? (разговорно)",
+						"focus": "kat mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-6",
+						"text": "Bas ini datang dari mana?",
+						"translation": "Откуда идёт этот автобус?",
+						"focus": "dari mana",
+						"distractors": [
+							"di mana",
+							"ke mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-7",
+						"text": "Ke mana mereka pergi semalam?",
+						"translation": "Куда они ходили вчера?",
+						"focus": "Ke mana",
+						"distractors": [
+							"Di mana",
+							"Dari mana"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mana",
+					"di",
+					"ke",
+					"dari",
+					"kat",
+					"pergi",
+					"datang"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "No plural ending: how Malay counts and says \"many\"",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Без окончания множественного числа: как сказать «один» или «много»",
+				"summary": "У малайских существительных нет окончания множественного числа: buku — «книга» или «книги». На количество указывают числительные, banyak, semua, beberapa и para. Удвоение (buku-buku) тоже выражает множественное число, но только если на него не указывает другое слово: не после числа или semua.",
+				"pattern": [
+					"одно существительное: buku = книга или книги; решает контекст",
+					"dua, banyak, semua, beberapa, para + существительное без удвоения: semua pelajar",
+					"удвоение, если больше ничто не указывает на множество: buku-buku itu (те книги)"
+				],
+				"body": [
+					"Малайское существительное не меняется, идёт ли речь об одном предмете или о многих: buku может значить «книга» или «книги». По-русски число приходится выбирать всегда, а малайцы редко чувствуют необходимость его уточнять, и обычно всё ясно из ситуации: Saya beli buku (я купил книгу или книги). Когда количество важно, перед существительным ставят число или слово количества: dua anak (двое детей), banyak kereta (много машин), semua pelajar (все студенты), beberapa kawan (несколько друзей). Само существительное и после них не меняется. Para ставят перед существительными, обозначающими группы людей, в официальной речи: para pelajar (студенты), para hadirin (публика, гости).",
+					"Другой способ выразить множественное число — удвоить существительное и написать его через дефис: buku-buku, kucing-kucing. Делайте так, когда хотите подчеркнуть, что предметов несколько, а другое слово этого не показывает: Buku-buku itu di atas meja (те книги на столе). Не удваивайте существительное, перед которым уже стоит число или слово количества: dua anak, а не dua anak-anak; semua pelajar, а не semua pelajar-pelajar. Иначе множественное число выражено дважды, и учителя малайского считают это ошибкой, хотя иногда вы такое услышите.",
+					"Удвоение встречается реже, чем ожидают те, кто привык к множественному числу. В повседневной речи большинство существительных просто остаётся без удвоения, а удвоенное слово может иметь своё особое значение: kanak-kanak (дети) и rama-rama (бабочка) существуют только в удвоенной форме, а некоторые удвоенные слова обозначают вид предмета или разнообразие. Пока запомните простое правило: одно слово для одного и многих, число или слово количества, когда это важно, и удвоение, только когда больше ничто не указывает на множественное число."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Dia ada dua orang anak.",
+						"translation": "У неё двое детей.",
+						"focus": "anak",
+						"distractors": [
+							"anak-anak",
+							"anaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Semua pelajar sudah datang.",
+						"translation": "Все студенты уже пришли.",
+						"focus": "pelajar",
+						"distractors": [
+							"pelajar-pelajar",
+							"pelajars"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Banyak kereta di jalan hari ini.",
+						"translation": "Сегодня на дороге много машин.",
+						"focus": "kereta",
+						"distractors": [
+							"kereta-kereta",
+							"keretas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Beberapa kawan saya tinggal di Johor.",
+						"translation": "Несколько моих друзей живут в Джохоре.",
+						"focus": "kawan",
+						"distractors": [
+							"kawan-kawan",
+							"kawans"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Para pelajar diminta berkumpul di dewan.",
+						"translation": "Студентов просят собраться в зале. (официально)",
+						"focus": "Para",
+						"distractors": [
+							"Seorang",
+							"Sebuah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Buku-buku itu di atas meja.",
+						"translation": "Те книги на столе.",
+						"focus": "Buku-buku",
+						"distractors": [
+							"Dua buku-buku",
+							"Banyak buku-buku"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"banyak",
+					"semua",
+					"beberapa",
+					"para",
+					"buku",
+					"pelajar"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Numbers: satu, dua, tiga and se-",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Числа: satu, dua, tiga, belas, puluh и se-",
+				"summary": "Малайские числа собираются как конструктор: от satu до sembilan, затем belas (-надцать), puluh (десятки), ratus (сотни), ribu (тысячи) и juta (миллионы). В числах «десять», «сто» и «тысяча» вместо satu стоит se-: sepuluh, seratus, seribu.",
+				"pattern": [
+					"0 kosong, 1 satu, 2 dua, 3 tiga, 4 empat, 5 lima, 6 enam, 7 tujuh, 8 lapan, 9 sembilan, 10 sepuluh",
+					"11 sebelas, 13 tiga belas, 20 dua puluh, 25 dua puluh lima, 100 seratus, 300 tiga ratus",
+					"1000 seribu, 2000 dua ribu, 1 000 000 sejuta; RM2.50 dua ringgit lima puluh sen"
+				],
+				"body": [
+					"Числа от одного до девяти: satu, dua, tiga, empat, lima, enam, tujuh, lapan и sembilan. Lapan (восемь) — малайзийская форма, по-индонезийски говорят delapan. Ноль в повседневной речи — kosong (буквально «пустой»), а в математике и официальных случаях — sifar. Номера телефонов читают по одной цифре, обычно небольшими группами, и 0 произносят kosong: kosong satu dua, tiga empat lima (012-345). Привычка читать номер двузначными и трёхзначными числами здесь не подходит.",
+					"Большие числа строятся из нескольких слов. Belas образует числа второго десятка, как русское «-надцать»: sebelas (11), dua belas (12), tiga belas (13). Puluh обозначает десятки: dua puluh (20), tiga puluh (30), а единицы идут следом: dua puluh lima (25), sembilan puluh sembilan (99). Ratus — сотня, ribu — тысяча, juta — миллион, и множитель всегда стоит впереди: tiga ratus (300), lima ribu (5000), dua juta (2 миллиона). Эти слова не склоняются и не меняются после числа. Длинное число читают в том же порядке, что и по-русски: seribu dua ratus tiga puluh (1230).",
+					"Когда множитель равен одному, вместо satu стоит приставка se-, которая пишется слитно: sepuluh (10), sebelas (11), seratus (100), seribu (1000), sejuta (миллион). Поэтому сто — это seratus, а не satu ratus, а тысяча — seribu, а не satu ribu. Цены в Малайзии указывают в ринггитах (пишется RM) и сенах, в одном ринггите 100 сенов: RM2.50 — это dua ringgit lima puluh sen, а RM10 — sepuluh ringgit. Дробную часть отделяют точкой, а не запятой. В магазинах слово sen часто опускают: dua ringgit lima puluh (2.50)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Saya ada sepuluh ringgit.",
+						"translation": "У меня есть десять ринггитов.",
+						"focus": "sepuluh",
+						"distractors": [
+							"satu puluh",
+							"puluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Harga buku ini dua puluh lima ringgit.",
+						"translation": "Эта книга стоит двадцать пять ринггитов.",
+						"focus": "dua puluh lima",
+						"distractors": [
+							"dua lima puluh",
+							"puluh dua lima"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ada seratus orang di dewan.",
+						"translation": "В зале сто человек.",
+						"focus": "seratus",
+						"distractors": [
+							"satu ratus",
+							"ratus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Umur saya tiga belas tahun.",
+						"translation": "Мне тринадцать лет.",
+						"focus": "tiga belas",
+						"distractors": [
+							"belas tiga",
+							"sepuluh tiga"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Harga air ini dua ringgit lima puluh sen.",
+						"translation": "Этот напиток стоит два ринггита пятьдесят сенов.",
+						"focus": "lima puluh sen",
+						"distractors": [
+							"puluh lima sen",
+							"sen lima puluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Nombor saya kosong satu dua, tiga empat lima, enam tujuh lapan sembilan.",
+						"translation": "Мой номер — 012-345 6789.",
+						"focus": "kosong",
+						"distractors": [
+							"tiada",
+							"sepuluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Harga telefon ini seribu dua ratus ringgit.",
+						"translation": "Этот телефон стоит тысячу двести ринггитов.",
+						"focus": "seribu dua ratus",
+						"distractors": [
+							"satu ribu dua ratus",
+							"ribu dua ratus"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"satu",
+					"belas",
+					"puluh",
+					"ratus",
+					"ribu",
+					"juta",
+					"kosong",
+					"ringgit",
+					"sen",
+					"lapan"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Counting words: orang, ekor, buah, biji",
+			"lesson": {
+				"id": "a1-classifiers",
+				"level": "a1",
+				"title": "Счётные слова: orang, ekor, buah, biji, helai",
+				"summary": "Когда в малайском что-то считают, между числом и существительным ставят счётное слово: dua orang pelajar, tiga ekor kucing. Его выбор зависит от того, что считают. С приставкой se- оно значит «один», «какой-то»: sebuah rumah, seorang guru.",
+				"pattern": [
+					"число + счётное слово + существительное: dua orang pelajar, tiga ekor kucing",
+					"orang (люди), ekor (животные), buah (большинство предметов), biji (мелкое, круглое), helai (плоское, тонкое)",
+					"se- + счётное слово = один, какой-то: seorang, seekor, sebuah, sebiji, sehelai"
+				],
+				"body": [
+					"В русском тоже есть нечто похожее: «пять человек рабочих», «два листа бумаги», «десять голов скота», «три штуки». Но в малайском счётные слова встречаются гораздо чаще. Схема такая: число, счётное слово, существительное: dua orang pelajar (два студента, буквально «два человек студент»), tiga ekor kucing (три кошки, буквально «три хвост кошка»). Счётное слово выбирают по тому, что считают, а не по числу.",
+					"Пяти счётных слов хватает почти на всю повседневную жизнь. Orang (человек) — для людей: seorang guru (учитель), lima orang pekerja (пять рабочих). Ekor (хвост) — для животных, даже для рыб и птиц: dua ekor ayam (две курицы). Buah (плод) — общее слово для большинства предметов, крупных вещей, зданий и транспорта: sebuah rumah (дом), dua buah kereta (две машины), sebuah buku (книга). Biji (семя, зёрнышко) — для мелких и круглых вещей, таких как яйца, фрукты и чашки: sebiji telur (яйцо), tiga biji oren (три апельсина). Helai — для тонких и плоских вещей, таких как бумага, одежда, а также для волос: sehelai kertas (лист бумаги), dua helai baju (две рубашки).",
+					"С числом «один» счётное слово получает приставку se-. Так малайский вводит новый, ещё не названный предмет или человека, где по-русски можно сказать «один», «какой-то» или ничего не добавлять: Seorang lelaki sedang menunggu di luar (на улице ждёт какой-то мужчина), Mereka tinggal di sebuah rumah besar (они живут в большом доме). На письме и в тщательной речи счётные слова нужны. В непринуждённом разговоре после чисел их часто опускают, поэтому Dia ada dua kereta (у него две машины) — нормальная речь, а дольше всего держится orang для людей. Чего делать не следует никогда, так это удваивать существительное после числа: dua kereta, а не dua kereta-kereta."
+				],
+				"examples": [
+					{
+						"id": "a1-classifiers-1",
+						"text": "Ada dua orang pelajar di dalam kelas.",
+						"translation": "В классе два студента.",
+						"focus": "orang",
+						"distractors": [
+							"ekor",
+							"buah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-2",
+						"text": "Saya ada tiga ekor kucing.",
+						"translation": "У меня три кошки.",
+						"focus": "ekor",
+						"distractors": [
+							"orang",
+							"biji"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-3",
+						"text": "Mereka tinggal di sebuah rumah besar.",
+						"translation": "Они живут в большом доме.",
+						"focus": "sebuah",
+						"distractors": [
+							"seekor",
+							"seorang"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-4",
+						"text": "Saya makan dua biji telur pagi tadi.",
+						"translation": "Сегодня утром я съел два яйца.",
+						"focus": "biji",
+						"distractors": [
+							"ekor",
+							"orang"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-5",
+						"text": "Boleh beri saya sehelai kertas?",
+						"translation": "Можете дать мне лист бумаги?",
+						"focus": "sehelai",
+						"distractors": [
+							"seekor",
+							"seorang"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-6",
+						"text": "Seorang lelaki sedang menunggu di luar.",
+						"translation": "На улице ждёт какой-то мужчина.",
+						"focus": "Seorang",
+						"distractors": [
+							"Sebuah",
+							"Seekor"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-7",
+						"text": "Dia ada dua kereta.",
+						"translation": "У него две машины.",
+						"focus": "dua kereta",
+						"distractors": [
+							"dua kereta-kereta",
+							"kereta dua ekor"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"orang",
+					"ekor",
+					"buah",
+					"biji",
+					"helai"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Possession: buku saya, bukunya",
+			"lesson": {
+				"id": "a1-possession",
+				"level": "a1",
+				"title": "Принадлежность: rumah saya, kereta Ali, bukunya",
+				"summary": "В малайском владелец стоит после предмета: rumah saya (мой дом), kereta Ali (машина Али). Окончания -ku, -mu и -nya — краткие формы от aku, kamu и dia. В речи вы услышите и saya punya; kepunyaan значит «принадлежащий кому-либо».",
+				"pattern": [
+					"предмет + владелец: rumah saya, kereta Ali, beg kawan saya",
+					"-ku (мой), -mu (твой), -nya (его, её, их): rumahku, ibumu, bukunya",
+					"существительное + прилагательное + владелец: kereta baharu saya; в речи: saya punya (мой)"
+				],
+				"body": [
+					"В малайском нет отдельных слов для «мой», «твой», «его» и нет родительного падежа. Владельца просто ставят после предмета: rumah saya (мой дом, буквально «дом я»), kereta Ali (машина Али), beg kawan saya (сумка моего друга). С именами порядок такой же, как по-русски, а вот с местоимениями следите за собой: «мой дом» превращается в «дом я». Местоимение не меняется: saya — это «я» и «мой», dia — «он», «она», «его» и «её», mereka — «они» и «их».",
+					"У трёх местоимений есть краткая форма, которая пишется слитно с существительным. -ku происходит от aku и значит «мой», в фамильярном или литературном стиле: rumahku (мой дом). -mu происходит от kamu или engkau и значит «твой»: ibumu (твоя мама). -nya происходит от dia и значит «его» или «её», а нередко и «их» или просто указывает на уже известный предмет: bukunya (его книга, её книга, эта самая книга). -nya очень часто встречается и в речи, и на письме, а -ku и -mu звучат интимно или поэтично; с незнакомыми говорите rumah saya, а вместо «ваш» употребляйте титул, как в rumah encik (ваш дом, при обращении к мужчине).",
+					"Если у существительного есть и прилагательное, и владелец, прилагательное стоит первым, сразу после существительного, а владелец — последним: kereta baharu saya (моя новая машина; baharu — нормативная письменная форма слова «новый», а в речи большинство говорит baru), rumah besar Ali (большой дом Али). В повседневной малайзийской речи вы услышите и punya: оно отмечает владельца, стоящего перед предметом или отдельно: saya punya kereta (моя машина), Ini saya punya (это моё). Это разговорный, неофициальный оборот; пишите kereta saya. Kepunyaan (собственность, принадлежность) — официальное слово, главным образом для вопросов и высказываний о том, кому что принадлежит: Beg ini kepunyaan siapa? (чья это сумка?)."
+				],
+				"examples": [
+					{
+						"id": "a1-possession-1",
+						"text": "Ini rumah saya.",
+						"translation": "Это мой дом.",
+						"focus": "rumah saya",
+						"distractors": [
+							"saya rumah",
+							"rumah ialah saya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-2",
+						"text": "Kereta Ali rosak.",
+						"translation": "Машина Али сломалась.",
+						"focus": "Kereta Ali",
+						"distractors": [
+							"Ali kereta",
+							"Kereta ialah Ali"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-3",
+						"text": "Bukunya di atas meja.",
+						"translation": "Его книга на столе.",
+						"focus": "Bukunya",
+						"distractors": [
+							"Nyabuku",
+							"Dia buku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-4",
+						"text": "Rumahku dekat dengan sekolah.",
+						"translation": "Мой дом недалеко от школы.",
+						"focus": "Rumahku",
+						"distractors": [
+							"Kurumah",
+							"Aku rumah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-5",
+						"text": "Kereta baharu saya berwarna merah.",
+						"translation": "Моя новая машина красная.",
+						"focus": "Kereta baharu saya",
+						"distractors": [
+							"Kereta saya baharu",
+							"Saya kereta baharu"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-6",
+						"text": "Ini saya punya.",
+						"translation": "Это моё. (разговорно)",
+						"focus": "saya punya",
+						"distractors": [
+							"saya ada",
+							"ada saya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-7",
+						"text": "Beg ini kepunyaan siapa?",
+						"translation": "Кому принадлежит эта сумка?",
+						"focus": "kepunyaan",
+						"distractors": [
+							"ada",
+							"ialah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"punya",
+					"kepunyaan",
+					"aku",
+					"kamu",
+					"dia",
+					"saya"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Adjectives after the noun",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Прилагательные после существительного: rumah besar",
+				"summary": "Малайское прилагательное стоит после существительного: rumah besar (большой дом), air sejuk (холодная вода). После законченного подлежащего оно само служит сказуемым: Rumah itu besar. Yang перед прилагательным выделяет один предмет (yang merah, тот, что красный) или подчёркивает качество.",
+				"pattern": [
+					"существительное + прилагательное: rumah besar, kopi panas, kucing hitam",
+					"подлежащее + прилагательное = сказуемое: Rumah itu besar. Kopi ini panas dan manis.",
+					"yang + прилагательное: yang merah (красный, тот, что красный); kucing kecil yang comel"
+				],
+				"body": [
+					"В малайском прилагательное стоит после существительного, которое описывает, а в русском обычно перед ним: rumah besar (большой дом), air sejuk (холодная вода, холодный напиток), baju merah (красная рубашка). Форма малайского прилагательного не меняется: ни числа, ни рода, ни падежа, ничего не нужно согласовывать. Поставить прилагательное первым, как в besar rumah, — самая типичная ошибка тех, кто переводит с русского слово за словом; по-малайски так не говорят.",
+					"Когда прилагательное стоит после законченного подлежащего, например rumah itu (тот дом), оно становится сказуемым: Rumah itu besar (тот дом большой). Сравните с rumah besar itu (тот большой дом): это только именная группа, а не предложение. Как и в русском, связка перед прилагательным в таком предложении не нужна, ни ialah, ни adalah. Два прилагательных соединяют словом dan (и): Kopi ini panas dan manis (этот кофе горячий и сладкий).",
+					"Yang (который, тот, что) перед прилагательным выполняет две задачи. Без существительного оно значит «тот, который ...»: Saya mahu yang merah, bukan yang biru (я хочу красный, а не синий). После существительного оно выделяет один предмет среди других или добавляет второе определение: kucing kecil yang comel (милая маленькая кошка, буквально «кошка маленький который милый»), baju putih yang cantik (красивая белая рубашка). Короткое простое прилагательное, например kecil (маленький) или putih (белый), обычно стоит сразу после существительного, а второе следует за ним с yang. Другие случаи употребления yang вы изучите позже."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Saya suka baju merah itu.",
+						"translation": "Мне нравится та красная рубашка.",
+						"focus": "baju merah",
+						"distractors": [
+							"merah baju",
+							"baju ialah merah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Rumah itu besar.",
+						"translation": "Тот дом большой.",
+						"focus": "besar",
+						"distractors": [
+							"ialah besar",
+							"ada besar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Saya mahu yang merah, bukan yang biru.",
+						"translation": "Я хочу красный, а не синий.",
+						"focus": "yang merah",
+						"distractors": [
+							"merah yang",
+							"itu merah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Kopi ini panas dan manis.",
+						"translation": "Этот кофе горячий и сладкий.",
+						"focus": "panas dan manis",
+						"distractors": [
+							"panas manis dan",
+							"dan panas manis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "Dia ada kucing kecil yang comel.",
+						"translation": "У неё есть милая маленькая кошка.",
+						"focus": "kucing kecil yang comel",
+						"distractors": [
+							"kecil kucing yang comel",
+							"comel kecil kucing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Saya mahu air sejuk.",
+						"translation": "Мне, пожалуйста, холодной воды.",
+						"focus": "air sejuk",
+						"distractors": [
+							"sejuk air",
+							"air ialah sejuk"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"besar",
+					"kecil",
+					"merah",
+					"panas",
+					"sejuk",
+					"yang"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "This and that: ini and itu",
+			"lesson": {
+				"id": "a1-ini-itu",
+				"level": "a1",
+				"title": "Этот и тот: ini и itu, sini, situ, sana",
+				"summary": "Ini (этот) и itu (тот) стоят после существительного: buku ini, rumah itu. В начале предложения они значат «это» и «то»: Ini buku saya. Itu указывает и на то, что уже известно. Sini, situ и sana значат «здесь», «там, у вас» и «вон там».",
+				"pattern": [
+					"существительное + ini / itu: buku ini (эта книга), rumah itu (тот дом)",
+					"Ini / Itu + существительное = это ..., то ...: Ini buku saya.",
+					"sini (здесь), situ (там, рядом с вами), sana (вон там): di sini, ke sana"
+				],
+				"body": [
+					"Ini значит «этот», itu — «тот». Как и прилагательные, они стоят после существительного: buku ini (эта книга), rumah itu (тот дом), kereta baharu itu (та новая машина). По родам и числам они не меняются: buku ini может значить «эта книга» и «эти книги». Сказать ini buku в значении «эта книга» — частая ошибка, потому что такой порядок значит нечто другое.",
+					"В начале предложения перед существительным ini и itu значат «это» и «то», и никаких дополнительных слов не нужно: Ini buku saya (это моя книга), Itu rumah kawan saya (то дом моего друга). Значит, порядок меняет смысл: buku ini — «эта книга», а Ini buku — «это книга». По-русски разницу показывают формы «эта» и «это», а по-малайски — только место слова. Кроме того, itu часто указывает на то, что обоим собеседникам уже известно; по-русски в таком случае говорят «эта» или вообще ничего не добавляют: Saya beli kereta semalam. Kereta itu berwarna biru (вчера я купил машину. Машина синяя).",
+					"Для места в малайском три слова: sini (здесь, рядом со мной), situ (там, рядом с вами, или в только что названном месте) и sana (вон там, далеко от нас обоих). Русское «там» покрывает и situ, и sana, поэтому думайте, где находится собеседник. Эти слова стоят после di, ke и dari: Mari duduk di sini (садись сюда), Kunci awak ada di situ (твои ключи там, рядом с тобой), Pejabat saya di sana (мой офис вон там), Dia datang dari sana (он пришёл вон оттуда). В повседневной речи ini и itu часто сокращают до ni и tu, как в buku ni и rumah tu; на письме употребляйте полные формы."
+				],
+				"examples": [
+					{
+						"id": "a1-ini-itu-1",
+						"text": "Saya suka rumah itu.",
+						"translation": "Мне нравится тот дом.",
+						"focus": "rumah itu",
+						"distractors": [
+							"itu rumah",
+							"situ rumah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-2",
+						"text": "Ini buku saya.",
+						"translation": "Это моя книга.",
+						"focus": "Ini",
+						"distractors": [
+							"Sini",
+							"Situ"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-3",
+						"text": "Kedai itu tutup pada hari Ahad.",
+						"translation": "Тот магазин по воскресеньям закрыт.",
+						"focus": "Kedai itu",
+						"distractors": [
+							"Itu kedai",
+							"Situ kedai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-4",
+						"text": "Saya beli kereta semalam. Kereta itu berwarna biru.",
+						"translation": "Вчера я купил машину. Машина синяя.",
+						"focus": "Kereta itu",
+						"distractors": [
+							"Itu kereta",
+							"Situ kereta"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-5",
+						"text": "Mari duduk di sini.",
+						"translation": "Садись сюда, посидим здесь.",
+						"focus": "sini",
+						"distractors": [
+							"ini",
+							"itu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-6",
+						"text": "Kunci awak ada di situ, di atas meja.",
+						"translation": "Твои ключи там, рядом с тобой, на столе.",
+						"focus": "situ",
+						"distractors": [
+							"itu",
+							"ini"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-7",
+						"text": "Pejabat saya di sana, dekat stesen LRT.",
+						"translation": "Мой офис вон там, около станции LRT.",
+						"focus": "sana",
+						"distractors": [
+							"itu",
+							"ini"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ini",
+					"itu",
+					"sini",
+					"situ",
+					"sana"
+				]
+			}
+		}
+	]
+}

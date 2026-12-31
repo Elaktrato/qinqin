@@ -1139,7 +1139,7 @@
 				"id": "n2-ni-kakawarazu",
 				"level": "n2",
 				"title": "にかかわらず / を問わず : quel que soit, sans distinction de",
-				"summary": "にかかわらず et を問わず disent qu’une différence d’âge, de temps ou d’expérience, par exemple, n’a pas d’effet sur le résultat.",
+				"summary": "にかかわらず et を問わず disent qu’une différence d’âge, de météo ou d’expérience, par exemple, n’a pas d’effet sur le résultat.",
 				"pattern": [
 					"N / V-dict V-ない / A-い A-くない + にかかわらず",
 					"N + を問わず"
@@ -2099,7 +2099,7 @@
 						"id": "n2-bakarika-3",
 						"text": "このパソコンは軽いばかりか、電池も長持ちする。",
 						"reading": "このパソコンはかるいばかりか、でんちもながもちする。",
-						"translation": "Non seulement cet ordinateur est léger, mais sa batterie aussi tient longtemps.",
+						"translation": "Non seulement cet ordinateur est léger, mais en plus, sa batterie tient longtemps.",
 						"focus": "も",
 						"distractors": [
 							"しか",
@@ -2225,7 +2225,7 @@
 						"id": "n2-wa-tomokaku-3",
 						"text": "値段はともかく、デザインが気に入らない。",
 						"reading": "ねだんはともかく、デザインがきにいらない。",
-						"translation": "Sans même parler du prix, c’est le design qui ne me plaît pas.",
+						"translation": "Le prix mis à part, c’est le design qui ne me plaît pas.",
 						"focus": "値段は",
 						"distractors": [
 							"値段に",
@@ -2943,7 +2943,7 @@
 				"id": "n2-o-kikkake-ni",
 				"level": "n2",
 				"title": "をきっかけに : à la suite de, A ayant servi de déclic",
-				"summary": "をきっかけに nomme un événement qui a provoqué un changement ou un nouveau départ : après A et grâce ou à cause de A, quelque chose a commencé.",
+				"summary": "をきっかけに nomme un événement qui a provoqué un changement ou un nouveau départ : après A, et grâce à A ou à cause de A, quelque chose a commencé.",
 				"pattern": [
 					"N + をきっかけに / をきっかけとして",
 					"N + がきっかけで"
@@ -3009,7 +3009,7 @@
 						"id": "n2-o-kikkake-ni-4",
 						"text": "結婚をきっかけに、地元に戻った。",
 						"reading": "けっこんをきっかけに、じもとにもどった。",
-						"translation": "À l’occasion de mon mariage, je suis retourné vivre dans ma région d’origine.",
+						"translation": "C’est mon mariage qui m’a amené à retourner vivre dans ma région d’origine.",
 						"focus": "結婚を",
 						"distractors": [
 							"結婚は",

@@ -1,0 +1,1448 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 10,
+			"label": "Reported questions and commands",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Melaporkan pertanyaan dan suruhan: She asked where I lived",
+				"summary": "Pertanyaan yang dilaporkan mengikut susunan kata ayat penyata, tanpa do untuk bertanya: She asked where I lived. Soalan ya/tidak dimulakan dengan if atau whether. Permintaan dan suruhan dilaporkan dengan asked/told somebody (not) to + kata kerja.",
+				"pattern": [
+					"asked + kata tanya + subjek + kata kerja: She asked where I lived.",
+					"asked + if/whether + subjek + kata kerja: He asked if I was coming.",
+					"told/asked + orang + (not) to + kata kerja: She told me not to be late."
+				],
+				"body": [
+					"Apabila anda melaporkan pertanyaan seseorang, ayat tanya itu menjadi ayat penyata. Pertanyaan langsung Where do you live? (Awak tinggal di mana?) menjadi She asked me where I lived (Dia bertanya kepada saya di mana saya tinggal). Tiga perkara berubah: subjek kembali ke hadapan kata kerja, kata kerja bantu do, does atau did yang membentuk soalan digugurkan, dan tiada tanda soal pada akhir ayat. Selain itu, ada anjakan kala (backshift) yang sudah anda kenal daripada penyata yang dilaporkan: selepas asked (bertanya), kala biasanya berundur setapak, iaitu live menjadi lived, have seen menjadi had seen, will menjadi would. Kata kerja bahasa Melayu tidak berubah mengikut kala, jadi anjakan ini mudah terlupa. Perangkap yang satu lagi ialah susunan kata: setelah bersusah payah mempelajari ayat tanya dengan do, pelajar membawanya ke dalam ayat laporan. She asked me where did I live salah, walaupun kadang-kadang kedengaran dalam pertuturan tidak formal. Dalam klausa ini, gunakan sahaja susunan biasa: subjek, kata kerja, objek.",
+					"Dalam soalan dengan kata tanya (what, where, when, why, how, who), kata tanya itu dikekalkan: They asked us what time the train left (Mereka bertanya kepada kami pukul berapa kereta api itu bertolak). Soalan ya/tidak tidak mempunyai kata tanya, maka anda perlu menggunakan if atau whether; kedua-duanya bermaksud sama ada: Are you coming to the party? menjadi He asked if I was coming to the party atau He asked whether I was coming. Whether kedengaran sedikit lebih teliti. That (bahawa) tidak sesuai di sini, kerana that memperkenalkan pernyataan, bukan pertanyaan.",
+					"Permintaan dan suruhan tidak dilaporkan dengan that, tetapi dengan told (menyuruh, memberitahu) atau asked (meminta) + orang + to + bentuk dasar: Please close the window menjadi She asked me to close the window (Dia meminta saya menutup tingkap), Rest for a few days menjadi The doctor told me to rest for a few days. Bentuk nafinya ialah not to: Don't be late menjadi My mum told me not to be late. Awas: say tidak boleh diikuti orang + to + kata kerja; She said me to close the window salah. Beberapa kata kerja lain juga merumuskan kata-kata seseorang dan diikuti to + bentuk dasar: offer (menawarkan diri: He offered to carry my bag), promise (berjanji: She promised to call), refuse (enggan: They refused to pay). Advise (menasihati) memerlukan orang, sama seperti tell: He advised me to wait."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "She asked me where I lived.",
+						"translation": "Dia bertanya kepada saya di mana saya tinggal.",
+						"focus": "where I lived",
+						"distractors": [
+							"where did I live",
+							"where I did live",
+							"where do I live"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "He asked if I was coming to the party.",
+						"translation": "Dia bertanya sama ada saya akan datang ke parti itu.",
+						"focus": "if",
+						"distractors": [
+							"that",
+							"what",
+							"do"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "They asked us what time the train left.",
+						"translation": "Mereka bertanya kepada kami pukul berapa kereta api itu bertolak.",
+						"focus": "the train left",
+						"distractors": [
+							"did the train leave",
+							"left the train"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "I asked her whether she had seen the film.",
+						"translation": "Saya bertanya kepadanya sama ada dia sudah menonton filem itu.",
+						"focus": "she had seen",
+						"distractors": [
+							"had she seen",
+							"did she see"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "The doctor told me to rest for a few days.",
+						"translation": "Doktor menyuruh saya berehat selama beberapa hari.",
+						"focus": "to rest",
+						"distractors": [
+							"rest",
+							"resting",
+							"that I rest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "My mum told me not to be late.",
+						"translation": "Emak berpesan supaya saya jangan lewat.",
+						"focus": "not to be",
+						"distractors": [
+							"don't be",
+							"not be",
+							"to be not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "She asked me to close the window.",
+						"translation": "Dia meminta saya menutup tingkap.",
+						"focus": "asked",
+						"distractors": [
+							"said",
+							"suggested"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "He offered to carry my bag.",
+						"translation": "Dia menawarkan diri untuk membawa beg saya.",
+						"focus": "to carry",
+						"distractors": [
+							"carrying",
+							"that he carries",
+							"carry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ask",
+					"tell",
+					"whether",
+					"if",
+					"offer",
+					"promise",
+					"refuse",
+					"advise"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Could you tell me where the station is?",
+			"lesson": {
+				"id": "b1-indirect-questions",
+				"level": "b1",
+				"title": "Soalan tak langsung yang sopan: Could you tell me where the station is?",
+				"summary": "Dengan Could you tell me...?, Do you know...? atau I wonder..., pertanyaan menjadi lebih sopan. Selepas itu, gunakan susunan kata ayat penyata, tanpa do untuk bertanya: Do you know what time it is? Soalan ya/tidak dimulakan dengan if atau whether.",
+				"pattern": [
+					"Could you tell me / Do you know + kata tanya + subjek + kata kerja?",
+					"Do you know + if/whether + subjek + kata kerja?",
+					"I wonder / I'd like to know + ... + noktah, bukan tanda soal"
+				],
+				"body": [
+					"Pertanyaan langsung seperti Where is the station? (Di mana stesen?) memang betul, tetapi kedengaran agak ringkas dan mendadak kepada orang yang tidak dikenali. Oleh itu, orang British suka membungkus pertanyaan dengan kata pembuka: Could you tell me...? (Bolehkah encik beritahu saya...?), Do you know...? (Adakah anda tahu...?), Have you any idea...? (Ada idea tak...?) atau Do you happen to know...? (Adakah anda kebetulan tahu...?). Inilah yang dinamakan soalan tak langsung (indirect question). Pertanyaan sebenar menjadi klausa di dalam ayat, dan klausa itu mengikut susunan kata ayat penyata: subjek sebelum kata kerja, tanpa do, does atau did untuk bertanya. Where is the station? menjadi Could you tell me where the station is?, dan How much does this jacket cost? menjadi Can you tell me how much this jacket costs? (Bolehkah anda beritahu saya berapa harga jaket ini?). Maka kata kerja mendapat semula akhiran -s atau bentuk lampaunya, kerana kata kerja bantu sudah tiada.",
+					"Di sinilah berlakunya kesalahan yang paling kerap: Do you know what time is it? atau Can you tell me where does she live? Unsur pertanyaan sudah ada dalam Do you know atau Can you tell me; susunan kata tidak diterbalikkan sekali lagi. Yang betul ialah Do you know what time it is? (Awak tahu sekarang pukul berapa?). Dalam bahasa Melayu, di mana stesen itu boleh muncul dalam soalan langsung dan juga selepas awak tahu, tanpa perubahan; dalam bahasa Inggeris, kedua-duanya berbeza: where is the station berdiri sendiri, tetapi where the station is selepas kata pembuka. Soalan ya/tidak tidak mempunyai kata tanya, maka gunakan if atau whether (sama ada): Is the bank open on Saturdays? menjadi Do you know if the bank is open on Saturdays?",
+					"Tanda soal digunakan hanya apabila keseluruhan ayat itu merupakan pertanyaan. Do you know where she lives? ialah pertanyaan; I don't know where she lives (Saya tidak tahu di mana dia tinggal) dan I wonder if she's coming (Saya tertanya-tanya sama ada dia akan datang) ialah penyata dan berakhir dengan noktah. Begitu juga I'd like to know why the flight was cancelled (Saya ingin tahu mengapa penerbangan itu dibatalkan). Ayat dengan I wonder atau I'd like to know sering merupakan pertanyaan yang terselindung dan kedengaran sangat sopan, kerana tiada sesiapa didesak untuk menjawab."
+				],
+				"examples": [
+					{
+						"id": "b1-indirect-questions-1",
+						"text": "Could you tell me where the station is?",
+						"translation": "Bolehkah encik beritahu saya di mana stesen itu?",
+						"focus": "the station is",
+						"distractors": [
+							"is the station",
+							"does the station"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-2",
+						"text": "Do you know what time it is?",
+						"translation": "Awak tahu sekarang pukul berapa?",
+						"focus": "it is",
+						"distractors": [
+							"is it",
+							"it does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-3",
+						"text": "I wonder if she's coming tonight.",
+						"translation": "Saya tertanya-tanya sama ada dia akan datang malam ini.",
+						"focus": "if",
+						"distractors": [
+							"what",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-4",
+						"text": "Can you tell me how much this jacket costs?",
+						"translation": "Bolehkah anda beritahu saya berapa harga jaket ini?",
+						"focus": "this jacket costs",
+						"distractors": [
+							"does this jacket cost",
+							"costs this jacket"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-5",
+						"text": "Do you know if the bank is open on Saturdays?",
+						"translation": "Adakah anda tahu sama ada bank itu buka pada hari Sabtu?",
+						"focus": "the bank is",
+						"distractors": [
+							"is the bank",
+							"does the bank"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-6",
+						"text": "I'd like to know why the flight was cancelled.",
+						"translation": "Saya ingin tahu mengapa penerbangan itu dibatalkan.",
+						"focus": "the flight was",
+						"distractors": [
+							"was the flight",
+							"did the flight"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-7",
+						"text": "Where does Tom live? – Sorry, I don't know where he lives.",
+						"translation": "Tom tinggal di mana? – Maaf, saya tidak tahu di mana dia tinggal.",
+						"focus": "he lives",
+						"distractors": [
+							"does he live",
+							"lives he"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-8",
+						"text": "I wonder where I left my keys.",
+						"translation": "Saya tertanya-tanya di mana saya tertinggal kunci saya.",
+						"focus": "I left",
+						"distractors": [
+							"did I leave",
+							"left I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wonder",
+					"know",
+					"idea",
+					"whether",
+					"if",
+					"tell"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Question tags: It's cold, isn't it?",
+			"lesson": {
+				"id": "b1-question-tags",
+				"level": "b1",
+				"title": "Question tag (ekor soalan): It's cold, isn't it?",
+				"summary": "Question tag ialah kan? atau bukan? yang pendek pada akhir ayat. Ayat positif biasanya diikuti tag nafi, ayat nafi diikuti tag positif. Tag mengulang kata kerja bantu ayat itu atau memakai do/does/did: You're coming, aren't you? She doesn't eat meat, does she?",
+				"pattern": [
+					"ayat positif + tag nafi: It's cold, isn't it? You've got a car, haven't you?",
+					"ayat nafi + tag positif: She doesn't eat meat, does she?",
+					"Kes khas: I'm late, aren't I? Let's go, shall we?"
+				],
+				"body": [
+					"Apabila orang Melayu hanya menambah kan? atau bukan?, bahasa Inggeris menggunakan question tag (ekor soalan), dan ini sangat kerap, terutamanya dalam bahasa Inggeris British. Tag bukan ungkapan tetap, tetapi dibina semula setiap kali daripada ayatnya: ambil kata kerja bantu ayat itu (be, have, can, will, should...) dan kata ganti nama yang sesuai. Jika ayatnya positif, tag menjadi nafi: You're coming tomorrow, aren't you? (Awak datang esok, kan?), You can swim, can't you? (Awak pandai berenang, kan?), You've got a car, haven't you? (Awak ada kereta, kan?). Jika ayatnya nafi, tag menjadi positif: She doesn't eat meat, does she? (Dia tidak makan daging, kan?), Tom isn't here yet, is he? Oleh sebab kan? sesuai untuk semua ayat, kesalahan lazim penutur bahasa Melayu ialah satu tag yang sama seperti isn't it? atau no? untuk semuanya; dalam bahasa Inggeris British baku, itu salah.",
+					"Jika ayat itu tidak mempunyai kata kerja bantu, iaitu dengan kata kerja biasa dalam present simple dan past simple, gunakan do, does atau did: You live near here, don't you? They went to Spain last summer, didn't they? (Mereka pergi ke Sepanyol musim panas lalu, kan?). Dua kes khas perlu dihafal. Pasangan bagi I am ialah aren't I, bukan am not I: I'm late, aren't I? (Saya lewat, kan?). Selepas Let's (mari kita) pula, gunakan shall we: Let's go for a walk, shall we? (Mari kita berjalan-jalan, nak?).",
+					"Intonasi menentukan maksud anda. Dengan nada menurun, anda mengharapkan persetujuan; ini sebenarnya bukan pertanyaan, tetapi pelawaan untuk berbual: It's cold today, isn't it? (Sejuk hari ini, kan?) Dengan ayat ini, orang British suka memulakan perbualan tentang cuaca, dan jawapan yang diharapkan ialah Yes, it's freezing. Dengan nada menaik, anda benar-benar bertanya kerana tidak pasti: You've got a car, haven't you? dengan nada menaik bermaksud lebih kurang Awak ada kereta, kan, atau saya silap? Jawab tag dengan jawapan pendek: Yes, I have atau No, I haven't."
+				],
+				"examples": [
+					{
+						"id": "b1-question-tags-1",
+						"text": "It's cold today, isn't it?",
+						"translation": "Sejuk hari ini, kan?",
+						"focus": "isn't it",
+						"distractors": [
+							"doesn't it",
+							"isn't this",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-2",
+						"text": "You're coming tomorrow, aren't you?",
+						"translation": "Awak datang esok, kan?",
+						"focus": "aren't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-3",
+						"text": "She doesn't eat meat, does she?",
+						"translation": "Dia tidak makan daging, kan?",
+						"focus": "does she",
+						"distractors": [
+							"doesn't she",
+							"is she",
+							"isn't it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-4",
+						"text": "I'm late, aren't I?",
+						"translation": "Saya lewat, kan?",
+						"focus": "aren't I",
+						"distractors": [
+							"am not I",
+							"isn't I",
+							"don't I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-5",
+						"text": "Let's go for a walk, shall we?",
+						"translation": "Mari kita berjalan-jalan, nak?",
+						"focus": "shall we",
+						"distractors": [
+							"will we",
+							"do we",
+							"don't we"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-6",
+						"text": "You've got a car, haven't you?",
+						"translation": "Awak ada kereta, kan?",
+						"focus": "haven't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-7",
+						"text": "They went to Spain last summer, didn't they?",
+						"translation": "Mereka pergi ke Sepanyol musim panas lalu, kan?",
+						"focus": "didn't they",
+						"distractors": [
+							"weren't they",
+							"haven't they",
+							"don't they"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-8",
+						"text": "You can swim, can't you?",
+						"translation": "Awak pandai berenang, kan?",
+						"focus": "can't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tag",
+					"do",
+					"be",
+					"have",
+					"shall"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "So do I, neither can she",
+			"lesson": {
+				"id": "b1-so-neither",
+				"level": "b1",
+				"title": "Bersetuju dengan So do I dan Neither have I",
+				"summary": "Untuk mengatakan saya pun, gunakan so + kata kerja bantu + subjek (So do I, So was she); untuk saya pun tidak, neither atau nor + kata kerja bantu + subjek (Neither have I). Kata kerja bantu mengikut ayat pertama. Dalam pertuturan, Me too dan Me neither juga digunakan.",
+				"pattern": [
+					"positif: so + kata kerja bantu + subjek: I'm tired. – So am I.",
+					"nafi: neither/nor + kata kerja bantu + subjek: I haven't. – Neither have I.",
+					"tidak sama: Oh, I am. / Oh, I don't."
+				],
+				"body": [
+					"Apabila anda bersetuju dengan sesuatu ayat dan ingin mengatakan bahawa hal itu benar juga bagi anda atau orang lain, dalam bahasa Melayu cukup dengan saya pun atau saya juga. Dalam bahasa Inggeris, anda membina ayat kecil dengan susunan terbalik: so + kata kerja bantu + subjek. I'm really tired. – So am I (Saya letih betul. – Saya pun). We were at the concert last night. – So was I. Jika ayat pertama tidak mempunyai kata kerja bantu, gunakan do, does atau did: I love Italian food. – So do I (Saya suka sangat makanan Itali. – Saya pun). My parents live in the country. – So does my sister (Ibu bapa saya tinggal di luar bandar. – Kakak saya pun). Jadi kata kerja bantu mesti sepadan dengan ayat pertama dan juga dengan subjek yang baharu: So does my sister, tetapi So do I. Susunan katanya terbalik, subjek berada di akhir: So am I, bukan So I am (yang lain maksudnya, iaitu rasa terkejut: eh, betullah).",
+					"Untuk saya pun tidak, gunakan neither (sebutan ˈnaɪðə atau ˈniːðə) atau nor yang sedikit lebih formal, sekali lagi dengan kata kerja bantu dan subjek: I haven't seen that film. – Neither have I (Saya belum menonton filem itu. – Saya pun belum). She can't drive, and neither can her sister. Kata kerja selepasnya berbentuk positif, kerana neither sudah mengandungi makna nafi; dalam bahasa Melayu kata tidak atau belum tetap disebut selepas pun, tetapi Neither haven't I ialah penafian berganda dan salah. Satu lagi kesalahan yang kerap ialah So have I selepas ayat nafi; bentuk itu hanya sesuai selepas ayat positif.",
+					"Dalam pertuturan, anda sering mendengar bentuk pendek Me too (saya pun) dan Me neither (saya pun tidak): I don't like coffee. – Me neither. Me too selepas ayat nafi salah, dan Me also tidak digunakan sebagai jawapan. Dalam bahasa Inggeris Amerika tidak formal, Me either juga kedengaran. Jika hal itu tidak benar bagi anda, jawab dengan subjek + kata kerja bantu, biasanya dengan Oh di hadapan dan tekanan suara pada kata kerja bantu: I'm not hungry. – Oh, I am (Saya tidak lapar. – Oh, saya lapar). I love horror films. – Oh, I don't. Pada akhir ayat, kata kerja bantu positif tidak boleh dipendekkan: Oh, I am, bukan Oh, I'm."
+				],
+				"examples": [
+					{
+						"id": "b1-so-neither-1",
+						"text": "I love Italian food. – So do I.",
+						"translation": "Saya suka sangat makanan Itali. – Saya pun.",
+						"focus": "do",
+						"distractors": [
+							"am",
+							"love",
+							"does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-2",
+						"text": "I'm really tired. – So am I.",
+						"translation": "Saya letih betul. – Saya pun.",
+						"focus": "am",
+						"distractors": [
+							"do",
+							"have",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-3",
+						"text": "I haven't seen that film. – Neither have I.",
+						"translation": "Saya belum menonton filem itu. – Saya pun belum.",
+						"focus": "Neither have I",
+						"distractors": [
+							"So have I",
+							"Neither I have",
+							"Neither do I"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-4",
+						"text": "She can't drive, and neither can her sister.",
+						"translation": "Dia tidak pandai memandu, dan kakaknya pun tidak.",
+						"focus": "neither can her sister",
+						"distractors": [
+							"neither her sister can",
+							"so can her sister",
+							"neither does her sister"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-5",
+						"text": "We were at the concert last night. – So was I.",
+						"translation": "Kami berada di konsert itu malam tadi. – Saya pun.",
+						"focus": "was",
+						"distractors": [
+							"were",
+							"did",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-6",
+						"text": "I don't like coffee. – Me neither.",
+						"translation": "Saya tidak suka kopi. – Saya pun tidak.",
+						"focus": "neither",
+						"distractors": [
+							"too",
+							"also"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-7",
+						"text": "I'm not hungry. – Oh, I am. I'm starving.",
+						"translation": "Saya tidak lapar. – Oh, saya lapar. Saya lapar sangat.",
+						"focus": "I am",
+						"distractors": [
+							"I'm",
+							"so am I",
+							"neither am I"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-8",
+						"text": "My parents live in the country. – So does my sister.",
+						"translation": "Ibu bapa saya tinggal di luar bandar. – Kakak saya pun.",
+						"focus": "does",
+						"distractors": [
+							"do",
+							"lives",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"so",
+					"neither",
+					"nor",
+					"too"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Non-defining relative clauses: my brother, who lives in Leeds",
+			"lesson": {
+				"id": "b1-relative-non-defining",
+				"level": "b1",
+				"title": "Klausa relatif tambahan: my brother, who lives in Leeds",
+				"summary": "Non-defining relative clause menambah maklumat sampingan dan dipisahkan dengan koma. Klausa ini bermula dengan who, which, whose, where atau when, bukan that, dan kata relatifnya tidak boleh digugurkan. Which boleh merujuk kepada keseluruhan ayat.",
+				"pattern": [
+					"kata nama + , who/which/whose/where/when + tambahan + , ...: My brother, who lives in Leeds, is a nurse.",
+					"ayat + , which + ...: He passed, which surprised everybody.",
+					"formal: kata sendi nama + whom/which: the manager, to whom I spoke"
+				],
+				"body": [
+					"Ada dua jenis klausa relatif dalam bahasa Inggeris. Jenis yang perlu (defining relative clauses) sudah anda kenal: klausa ini menyatakan siapa atau apa yang anda maksudkan, seperti dalam the man who lives next door. Jenis tambahan (non-defining relative clauses) pula hanya memberikan maklumat sampingan tentang seseorang atau sesuatu yang sudah jelas: My brother, who lives in Leeds, is a nurse (Abang saya, yang tinggal di Leeds, ialah seorang jururawat). Jika klausa relatif itu dibuang, ayatnya tetap lengkap dan dapat difahami. Klausa ini dipisahkan dengan koma (satu sahaja jika di akhir ayat), dan dalam pertuturan anda berhenti sejenak. Hanya jenis ini yang mendapat koma, dan koma mengubah makna. My sister who lives in Spain tanpa koma bermaksud anda mempunyai beberapa orang kakak atau adik perempuan dan merujuk kepada yang tinggal di Sepanyol; My sister, who lives in Spain, dengan koma bermaksud anda mempunyai seorang sahaja, dan tempat tinggalnya disebut sambil lalu.",
+					"Bahasa Melayu lazimnya memakai satu kata, yang, untuk orang dan benda; bahasa Inggeris memilih kata mengikut fungsinya: who untuk orang, which untuk benda dan haiwan, whose (yang ...-nya) untuk pemilikan, where (tempat) untuk tempat dan when (ketika, apabila) untuk masa: We stayed at the Grand Hotel, which was right by the sea. Anna, whose husband is a chef, runs a small café. We went back to York, where we first met. I'll see you on Friday, when I'm back from Paris. Dua peraturan membezakan klausa ini daripada klausa relatif yang perlu: that tidak boleh digunakan di sini, dan kata relatif tidak boleh digugurkan, walaupun berfungsi sebagai objek: Mr Hall, who I met yesterday, teaches maths. Jangan keliru antara whose dengan who's (who is), yang sama bunyinya.",
+					"Which juga boleh merujuk kepada keseluruhan ayat sebelumnya, seperti dan hal itu atau sesuatu yang dalam bahasa Melayu: He passed his driving test, which surprised everybody (Dia lulus ujian memandu, dan hal itu mengejutkan semua orang). Jangan gunakan what atau that di sini; kedua-duanya salah. Dalam bahasa Inggeris formal, whom menggantikan who bagi orang yang menjadi objek, terutamanya sejurus selepas kata sendi nama: The manager, to whom I spoke on Monday, was very helpful. Dalam bahasa sehari-hari, kata sendi nama lebih kerap diletakkan di akhir klausa dan who digunakan: The manager, who I spoke to on Monday, was very helpful. Selepas kata sendi nama, hanya whom atau which yang boleh digunakan (atau whose + kata nama: in whose house), bukan who atau that."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-non-defining-1",
+						"text": "My brother, who lives in Leeds, is a nurse.",
+						"translation": "Abang saya, yang tinggal di Leeds, ialah seorang jururawat.",
+						"focus": "who",
+						"distractors": [
+							"that",
+							"which",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-2",
+						"text": "We stayed at the Grand Hotel, which was right by the sea.",
+						"translation": "Kami menginap di Grand Hotel, yang terletak betul-betul di tepi laut.",
+						"focus": "which",
+						"distractors": [
+							"that",
+							"what",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-3",
+						"text": "He passed his driving test, which surprised everybody.",
+						"translation": "Dia lulus ujian memandu, dan hal itu mengejutkan semua orang.",
+						"focus": "which",
+						"distractors": [
+							"what",
+							"that",
+							"it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-4",
+						"text": "Anna, whose husband is a chef, runs a small café.",
+						"translation": "Anna, yang suaminya seorang cef, mengusahakan sebuah kafe kecil.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"her"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-5",
+						"text": "We went back to York, where we first met.",
+						"translation": "Kami kembali ke York, tempat kami mula-mula bertemu.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"that",
+							"when"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-6",
+						"text": "I'll see you on Friday, when I'm back from Paris.",
+						"translation": "Kita jumpa pada hari Jumaat, apabila saya sudah pulang dari Paris.",
+						"focus": "when",
+						"distractors": [
+							"that",
+							"which",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-7",
+						"text": "Mr Hall, who I met yesterday, teaches maths.",
+						"translation": "Encik Hall, yang saya temui semalam, mengajar matematik.",
+						"focus": "who",
+						"distractors": [
+							"that",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-8",
+						"text": "The manager, to whom I spoke on Monday, was very helpful.",
+						"translation": "Pengurus itu, yang bercakap dengan saya pada hari Isnin, sangat membantu. (gaya formal)",
+						"focus": "whom",
+						"distractors": [
+							"who",
+							"that",
+							"which"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"whose",
+					"where",
+					"when",
+					"whom"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "must be, might be, can't be",
+			"lesson": {
+				"id": "b1-deduction-present",
+				"level": "b1",
+				"title": "Membuat dugaan tentang masa kini: must be, might be, can't be",
+				"summary": "Must menyatakan bahawa anda yakin sesuatu itu benar; can't, bahawa anda yakin sesuatu itu tidak benar (bukan mustn't). Might, may dan could bermaksud mungkin. Selepasnya, gunakan bentuk dasar, selalunya be atau be + -ing: He must be working.",
+				"pattern": [
+					"must + bentuk dasar: pasti benar: You must be tired.",
+					"can't + bentuk dasar: pasti tidak benar: That can't be Tom.",
+					"might/may/could + bentuk dasar, juga be + -ing: He might be at the gym. He must be working."
+				],
+				"body": [
+					"Kata kerja modal (modal verbs) must, can't, might, may dan could bukan sahaja menyatakan kewajipan atau kebolehan, tetapi juga sejauh mana anda yakin akan sesuatu dugaan. Must bermaksud: berdasarkan keadaan, saya membuat kesimpulan bahawa begitulah halnya. You've been travelling all day. You must be tired (Awak dalam perjalanan sepanjang hari. Awak mesti letih). He's got a huge house. He must earn a lot of money (Pendapatannya mesti besar). Ini sepadan dengan mesti dalam bahasa Melayu, yang juga boleh menyatakan kewajipan atau dugaan yang kuat. Might, may dan could pula bermaksud mungkin: Someone's at the door. It might be the postman (Mungkin itu posmen). She could be in the garden. Dalam makna ini, can tidak digunakan: It can be the postman salah.",
+					"Lawan bagi must di sini bukan mustn't, tetapi can't (tidak mungkin): That can't be Tom. He's in Australia this week (Itu tidak mungkin Tom. Dia berada di Australia minggu ini). She can't be hungry. She's just had lunch. Di sinilah pelajar mudah tersilap: mustn't bermaksud tidak boleh atau dilarang, jadi tidak sesuai untuk dugaan, dan can't di sini pula tidak bermaksud tidak dapat atau tidak dibenarkan, tetapi tidak mungkin. Jika anda yakin bahawa sesuatu itu tidak benar, gunakan can't. Jika anda hanya tidak pasti, gunakan might not atau may not (mungkin tidak): He might not be at home.",
+					"Selepas kata kerja modal, gunakan bentuk dasar, selalunya be. Be ini mudah tertinggal, kerana dalam bahasa Melayu kita berkata awak mesti letih tanpa kata kerja; You must tired salah. Untuk sesuatu yang sedang berlaku, gunakan be + -ing: Don't phone him now. He must be working (Jangan telefon dia sekarang. Dia mesti sedang bekerja). He must work di sini pula akan difahami sebagai kewajipan (dia wajib bekerja). Begitu juga: She might be sleeping, They can't be waiting for us. Bentuk dasar biasa sesuai untuk dugaan tentang keadaan dan tabiat: He must earn a lot of money. Dugaan tentang masa lampau (must have been) diajarkan dalam pelajaran tersendiri."
+				],
+				"examples": [
+					{
+						"id": "b1-deduction-present-1",
+						"text": "You've been travelling all day. You must be tired.",
+						"translation": "Awak dalam perjalanan sepanjang hari. Awak mesti letih.",
+						"focus": "must",
+						"distractors": [
+							"mustn't",
+							"can't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-2",
+						"text": "That can't be Tom. He's in Australia this week.",
+						"translation": "Itu tidak mungkin Tom. Dia berada di Australia minggu ini.",
+						"focus": "can't",
+						"distractors": [
+							"mustn't",
+							"must",
+							"doesn't have to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-3",
+						"text": "Someone's at the door. I'm not sure, but it might be the postman.",
+						"translation": "Ada orang di pintu. Saya tidak pasti, tetapi mungkin itu posmen.",
+						"focus": "might",
+						"distractors": [
+							"must",
+							"can",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-4",
+						"text": "Don't phone him now. He must be working.",
+						"translation": "Jangan telefon dia sekarang. Dia mesti sedang bekerja.",
+						"focus": "be working",
+						"distractors": [
+							"be work",
+							"working",
+							"is working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-5",
+						"text": "I don't know where Lisa is. She could be in the garden.",
+						"translation": "Saya tidak tahu Lisa di mana. Mungkin dia berada di taman.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-6",
+						"text": "He's got a huge house and three cars. He must earn a lot of money.",
+						"translation": "Dia ada rumah yang sangat besar dan tiga buah kereta. Pendapatannya mesti besar.",
+						"focus": "must",
+						"distractors": [
+							"can't",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-7",
+						"text": "She can't be hungry. She's just had lunch.",
+						"translation": "Dia tidak mungkin lapar. Dia baru sahaja makan tengah hari.",
+						"focus": "can't",
+						"distractors": [
+							"mustn't",
+							"must not to",
+							"doesn't must"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"must",
+					"might",
+					"may",
+					"could",
+					"can"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "must have, should have, could have",
+			"lesson": {
+				"id": "b1-modals-past",
+				"level": "b1",
+				"title": "Kata kerja modal untuk masa lampau: must have, should have, could have",
+				"summary": "Modal + have + past participle memandang ke belakang: must have, can't have, might have, could have untuk dugaan (She must have forgotten); should have, shouldn't have untuk kritikan dan kesalan (You should have told me); could have juga untuk hal yang boleh berlaku tetapi tidak berlaku.",
+				"pattern": [
+					"must/can't/might/could have + past participle: dugaan tentang masa lampau",
+					"should/shouldn't have + past participle: kritikan atau kesalan",
+					"could have + past participle: boleh tetapi tidak berlaku; lisan could've, should've, bukan could of, should of"
+				],
+				"body": [
+					"Kata kerja modal tidak mempunyai bentuk lampau tersendiri untuk dugaan. Untuk bercakap tentang masa lampau, letakkan have dan past participle (bentuk ketiga kata kerja, seperti gone, seen, forgotten) selepas modal. Tahap keyakinannya sama seperti pada masa kini. Must have bermaksud: saya yakin begitulah yang berlaku. Emma isn't here yet. She must have got lost (Emma belum sampai. Dia mesti sudah tersesat). Can't have bermaksud: hal itu tidak mungkin berlaku. He can't have seen us. He didn't even say hello (Dia tidak mungkin nampak kita tadi). Might have, may have dan could have bermaksud: mungkin hal itu sudah berlaku. They might have missed the train (Mungkin mereka sudah terlepas kereta api). Seperti pada masa kini, mustn't have tidak sesuai di sini; lawan bagi must have ialah can't have.",
+					"Should have + past participle menyatakan bahawa sesuatu itu sepatutnya dilakukan, tetapi tidak dilakukan. Ini kritikan terhadap orang lain atau kesalan terhadap diri sendiri: You should have told me you were ill (Awak sepatutnya memberitahu saya yang awak sakit). I shouldn't have eaten so much cake (Saya tidak sepatutnya makan kek sebanyak itu). Dalam bahasa Melayu, sepatutnya boleh merujuk kepada masa kini atau masa lampau, dan kata kerjanya tidak berubah; dalam bahasa Inggeris, should eat dan should have eaten berbeza. Past participle amat penting di sini: should have eaten, bukan should have eat atau should have ate.",
+					"Could have + past participle juga boleh menyatakan bahawa sesuatu itu boleh dilakukan, tetapi tidak berlaku: We could have walked, but we took a taxi (Kami sebenarnya boleh berjalan kaki, tetapi kami naik teksi). Dalam pertuturan, have hampir sentiasa dipendekkan: should've, could've, must've, dengan sebutan lebih kurang ˈʃʊdəv, ˈkʊdəv, ˈmʌstəv. Oleh sebab bunyinya seperti should of, penutur jati pun kadang-kadang menulis should of; namun tulisan itu tetap salah. Tulislah should have atau should've."
+				],
+				"examples": [
+					{
+						"id": "b1-modals-past-1",
+						"text": "Emma isn't here yet. She must have got lost.",
+						"translation": "Emma belum sampai. Dia mesti sudah tersesat.",
+						"focus": "must have got",
+						"distractors": [
+							"must got",
+							"must have get",
+							"must be got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-2",
+						"text": "You should have told me you were ill.",
+						"translation": "Awak sepatutnya memberitahu saya yang awak sakit.",
+						"focus": "should have",
+						"distractors": [
+							"should of",
+							"should had",
+							"had should"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-3",
+						"text": "He can't have seen us. He didn't even say hello.",
+						"translation": "Dia tidak mungkin nampak kita tadi. Dia langsung tidak menegur kita.",
+						"focus": "can't have seen",
+						"distractors": [
+							"can't saw",
+							"can't seen",
+							"can't had seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-4",
+						"text": "We could have walked, but we took a taxi.",
+						"translation": "Kami sebenarnya boleh berjalan kaki, tetapi kami naik teksi.",
+						"focus": "could have walked",
+						"distractors": [
+							"could walked",
+							"can have walked",
+							"could has walked"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-5",
+						"text": "I shouldn't have eaten so much cake.",
+						"translation": "Saya tidak sepatutnya makan kek sebanyak itu.",
+						"focus": "shouldn't have eaten",
+						"distractors": [
+							"shouldn't have ate",
+							"shouldn't had eaten",
+							"mustn't have eaten"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-6",
+						"text": "They might have missed the train. Let's wait a bit longer.",
+						"translation": "Mungkin mereka sudah terlepas kereta api. Mari kita tunggu sekejap lagi.",
+						"focus": "might have missed",
+						"distractors": [
+							"might missed",
+							"might have miss",
+							"may missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-7",
+						"text": "The lights are on. Somebody must have forgotten to switch them off.",
+						"translation": "Lampu terpasang. Mesti ada orang yang terlupa menutupnya.",
+						"focus": "must have",
+						"distractors": [
+							"must",
+							"can have",
+							"must has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"must",
+					"should",
+					"could",
+					"might",
+					"have"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "I wish I had more time",
+			"lesson": {
+				"id": "b1-wish",
+				"level": "b1",
+				"title": "Angan-angan dan kesalan: I wish I had more time",
+				"summary": "Selepas I wish atau If only, kala berundur setapak: past simple untuk masa kini (I wish I knew), past perfect untuk kesalan tentang masa lampau (I wish I hadn't said that), would untuk rasa jengkel (I wish you would stop). I wish I could... bermaksud alangkah baiknya kalau saya boleh.",
+				"pattern": [
+					"Masa kini: I wish / If only + past simple: I wish I knew. I wish I could swim.",
+					"Masa lampau: I wish / If only + past perfect: I wish I hadn't said that.",
+					"Jengkel terhadap orang lain: I wish + orang + would: I wish you would stop."
+				],
+				"body": [
+					"Dengan I wish (alangkah baiknya kalau) atau If only (kalaulah) yang lebih kuat, anda menyatakan bahawa kenyataan sepatutnya berbeza. Dalam bahasa Melayu, kata seperti alangkah baiknya dan kalaulah sudah cukup, dan kata kerja tidak berubah. Dalam bahasa Inggeris, kala mesti berundur setapak. Untuk masa kini, gunakan past simple: I wish I knew the answer (Alangkah baiknya kalau saya tahu jawapannya). If only we had more time! (Kalaulah kita ada lebih banyak masa!). Bentuknya lampau, tetapi maksudnya sekarang. Untuk kebolehan, gunakan could: I wish I could speak Japanese (Alangkah baiknya kalau saya boleh bertutur dalam bahasa Jepun). Kesalahan lazim ialah bentuk kala kini, seperti dalam I wish I know; untuk angan-angan tentang masa sekarang, wish diikuti bentuk lampau. Selepas I dan he/she/it, bahasa Inggeris yang teliti memakai were: I wish I were taller (Alangkah baiknya kalau saya lebih tinggi). Dalam pertuturan sehari-hari, was sama kerapnya: I wish I was taller.",
+					"Jika anda menyesali sesuatu yang sudah berlaku, kala berundur lebih jauh lagi, kepada past perfect (had + past participle): I wish I hadn't said that (Alangkah baiknya kalau saya tidak berkata begitu tadi). If only I had listened to my mother! (Kalaulah dahulu saya mendengar nasihat emak!). Bahasa Melayu menunjukkan masa lampau dengan kata seperti tadi atau dahulu; bahasa Inggeris menunjukkannya dengan had, bukan would have. I wish I would have listened memang kedengaran, tetapi dianggap salah.",
+					"I wish + orang + would digunakan apabila kelakuan orang lain mengganggu anda dan anda mahu mereka berubah: I wish you would stop interrupting me (Tolonglah berhenti memotong cakap saya). Ayat begini sering kedengaran jelas jengkel. Bentuk ini juga boleh digunakan untuk cuaca: I wish it would stop raining. Dengan I sendiri sebagai subjek, would tidak sesuai, kerana kelakuan sendiri boleh anda ubah; katakan I wish I could. Sebaliknya, untuk harapan baik kepada seseorang bagi masa depan, gunakan hope: I hope you have a good time (Semoga awak seronok), bukan I wish you have a good time."
+				],
+				"examples": [
+					{
+						"id": "b1-wish-1",
+						"text": "I wish I knew the answer.",
+						"translation": "Alangkah baiknya kalau saya tahu jawapannya.",
+						"focus": "knew",
+						"distractors": [
+							"know",
+							"would know",
+							"will know"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-2",
+						"text": "I wish I hadn't said that.",
+						"translation": "Alangkah baiknya kalau saya tidak berkata begitu tadi.",
+						"focus": "hadn't said",
+						"distractors": [
+							"didn't say",
+							"wouldn't say",
+							"haven't said"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-3",
+						"text": "I wish you would stop interrupting me.",
+						"translation": "Alangkah baiknya kalau awak berhenti memotong cakap saya. (nada jengkel)",
+						"focus": "would stop",
+						"distractors": [
+							"will stop",
+							"stop",
+							"are stopping"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-4",
+						"text": "If only we had more time!",
+						"translation": "Kalaulah kita ada lebih banyak masa!",
+						"focus": "had",
+						"distractors": [
+							"have",
+							"would have",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-5",
+						"text": "I wish I could speak Japanese.",
+						"translation": "Alangkah baiknya kalau saya boleh bertutur dalam bahasa Jepun.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"would can",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-6",
+						"text": "I wish I were taller.",
+						"translation": "Alangkah baiknya kalau saya lebih tinggi.",
+						"focus": "were",
+						"distractors": [
+							"am",
+							"will be",
+							"would be"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-7",
+						"text": "If only I had listened to my mother!",
+						"translation": "Kalaulah dahulu saya mendengar nasihat emak!",
+						"focus": "had listened",
+						"distractors": [
+							"have listened",
+							"would have listened",
+							"will listen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-8",
+						"text": "I wish it wasn't raining.",
+						"translation": "Alangkah baiknya kalau hujan tidak turun sekarang.",
+						"focus": "wasn't raining",
+						"distractors": [
+							"isn't raining",
+							"won't rain",
+							"doesn't rain"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wish",
+					"if",
+					"only",
+					"would",
+					"could"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "I want you to come",
+			"lesson": {
+				"id": "b1-verb-object-to",
+				"level": "b1",
+				"title": "Kata kerja + objek + to: I want you to come",
+				"summary": "Selepas want, ask, tell, expect, would like, allow, advise dan remind, gunakan objek + to + bentuk dasar: I want you to help me, bukan I want that you help me. Make dan let diikuti bentuk dasar tanpa to (She made me laugh); help boleh dengan atau tanpa to.",
+				"pattern": [
+					"want/ask/tell/expect/allow/advise/remind/would like + objek + to + bentuk dasar",
+					"make/let + objek + bentuk dasar: She made me laugh. They let us go.",
+					"help + objek + (to) + bentuk dasar; be allowed to + bentuk dasar"
+				],
+				"body": [
+					"Apabila anda mahu orang lain melakukan sesuatu, dalam bahasa Melayu anda berkata saya mahu awak menolong saya atau saya mahu supaya awak menolong saya. Dalam bahasa Inggeris, klausa dengan that tidak digunakan di sini, tetapi binaan yang pendek: want + orang + to + bentuk dasar. I want you to help me (Saya mahu awak menolong saya). Would you like me to open the window? (Nak saya buka tingkap?, secara harfiah: Adakah awak mahu saya membuka tingkap?). Dua kesalahan perlu dielakkan: I want that you help me, yang terus kedengaran salah kepada orang British, dan I want you help me tanpa to, yang mudah terjadi jika anda mengikut susunan bahasa Melayu. Orang itu berfungsi sebagai objek, jadi gunakan me, him, her, us, them, bukan I atau he.",
+					"Banyak kata kerja yang menggerakkan seseorang untuk melakukan sesuatu berfungsi dengan cara yang sama: ask (meminta: She asked me to lock the door), tell (menyuruh: He told us to wait), expect (mengharapkan: We expect you to be on time), allow (membenarkan: They don't allow people to smoke here), advise (menasihati: The doctor advised me to drink more water) dan remind (mengingatkan: Can you remind me to buy some milk?, Boleh awak ingatkan saya supaya membeli susu?). Dalam ayat pasif, dibenarkan ialah be allowed to: We aren't allowed to use our mobiles in class (Kami tidak dibenarkan menggunakan telefon bimbit di dalam kelas). Inilah padanan yang lazim bagi boleh atau dibenarkan apabila maksudnya kebenaran.",
+					"Dua kata kerja penting tidak memakai to: make (menyebabkan atau memaksa seseorang melakukan sesuatu) dan let (membiarkan, membenarkan). The film made me cry (Filem itu membuat saya menangis). My parents didn't let me stay out late (Ibu bapa saya tidak membenarkan saya berada di luar hingga lewat malam). Made me to cry dan let me to stay salah. Selepas help, to boleh dipakai atau digugurkan; dalam bahasa sehari-hari, bentuk tanpa to lebih kerap: Could you help me carry these bags? atau help me to carry. Perhatikan: let bermaksud membenarkan; untuk meminta orang lain membuat sesuatu bagi anda, misalnya di kedai gunting rambut, ada binaan tersendiri dengan have, yang diajarkan dalam pelajaran lain."
+				],
+				"examples": [
+					{
+						"id": "b1-verb-object-to-1",
+						"text": "I want you to help me.",
+						"translation": "Saya mahu awak menolong saya.",
+						"focus": "you to help",
+						"distractors": [
+							"that you help",
+							"you help",
+							"you helping"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-2",
+						"text": "My parents didn't let me stay out late.",
+						"translation": "Ibu bapa saya tidak membenarkan saya berada di luar hingga lewat malam.",
+						"focus": "let me stay",
+						"distractors": [
+							"let me to stay",
+							"let me staying",
+							"let that I stay"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-3",
+						"text": "The film made me cry.",
+						"translation": "Filem itu membuat saya menangis.",
+						"focus": "made me cry",
+						"distractors": [
+							"made me to cry",
+							"made me crying",
+							"made that I cry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-4",
+						"text": "She asked me to lock the door.",
+						"translation": "Dia meminta saya mengunci pintu.",
+						"focus": "to lock",
+						"distractors": [
+							"lock",
+							"that I lock",
+							"locking"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-5",
+						"text": "Can you remind me to buy some milk?",
+						"translation": "Boleh awak ingatkan saya supaya membeli susu?",
+						"focus": "to buy",
+						"distractors": [
+							"buy",
+							"buying",
+							"that I buy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-6",
+						"text": "Would you like me to open the window?",
+						"translation": "Nak saya buka tingkap?",
+						"focus": "me to open",
+						"distractors": [
+							"that I open",
+							"me open",
+							"I open"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-7",
+						"text": "We aren't allowed to use our mobiles in class.",
+						"translation": "Kami tidak dibenarkan menggunakan telefon bimbit di dalam kelas.",
+						"focus": "allowed to use",
+						"distractors": [
+							"allowed use",
+							"allowed using",
+							"let to use"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-8",
+						"text": "Could you help me carry these bags?",
+						"translation": "Boleh awak tolong saya membawa beg-beg ini?",
+						"focus": "carry",
+						"distractors": [
+							"carrying",
+							"carried",
+							"for carry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"want",
+					"ask",
+					"tell",
+					"expect",
+					"allow",
+					"advise",
+					"remind",
+					"make",
+					"let",
+					"help"
+				]
+			}
+		}
+	]
+}

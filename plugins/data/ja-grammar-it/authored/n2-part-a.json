@@ -181,7 +181,7 @@
 						"id": "n2-ijou-karaniwa-3",
 						"text": "学生である以上、校則には従うべきだ。",
 						"reading": "がくせいであるいじょう、こうそくにはしたがうべきだ。",
-						"translation": "Finché si è studenti, si devono rispettare le regole della scuola.",
+						"translation": "Dal momento che si è studenti, si devono rispettare le regole della scuola.",
 						"focus": "である",
 						"distractors": [
 							"な",
@@ -1365,7 +1365,7 @@
 						"id": "n2-gimi-gachi-7",
 						"text": "彼は忘れっぽい性格だ。",
 						"reading": "かれはわすれっぽいせいかくだ。",
-						"translation": "È di indole smemorata.",
+						"translation": "Lui è un tipo smemorato.",
 						"focus": "っぽい",
 						"distractors": [
 							"気味な",
@@ -2270,7 +2270,7 @@
 					"N + 次第で / 次第では + risultato"
 				],
 				"body": [
-					"Qui 次第 si unisce direttamente a un nome: 君の努力次第だ, 天気次第で, やる気次第では. 次第だ chiude la frase («dipende da N»); 次第で introduce un risultato che cambia con N; 次第では mette in evidenza uno dei risultati possibili («a seconda di N, potrebbe perfino...»). Il soggetto è spesso una domanda introdotta da かどうかは o un tema come 料理の味は.",
+					"Qui 次第 si unisce direttamente a un nome: 君の努力次第だ, 天気次第で, やる気次第では. 次第だ chiude la frase («dipende da N»); 次第で introduce un risultato che cambia con N; 次第では mette in evidenza uno dei risultati possibili («a seconda di N, potrebbe perfino...»). Il soggetto è spesso una domanda indiretta chiusa da かどうかは o un tema come 料理の味は.",
 					"L'esempio di contrasto usa l'avverbio 次第に, «a poco a poco» (空が次第に明るくなってきた), che non ha niente a che fare con la dipendenza. Nella lezione precedente, base in ます del V + 次第 significa «non appena». Un errore comune è mettere の tra il nome e 次第 (天気の次第で)."
 				],
 				"examples": [
@@ -2346,7 +2346,7 @@
 						"id": "n2-shidaida-5",
 						"text": "値段は交渉次第で、安くなることもある。",
 						"reading": "ねだんはこうしょうしだいで、やすくなることもある。",
-						"translation": "A seconda di come si tratta, il prezzo può anche scendere.",
+						"translation": "A seconda di come si contratta, il prezzo può anche scendere.",
 						"focus": "交渉次第",
 						"distractors": [
 							"交渉の次第",
@@ -2760,7 +2760,7 @@
 				"summary": "Forma piana + だけあって loda un risultato che corrisponde alle aspettative; だけに dice che, proprio a causa di A, B vale ancora di più, nel bene o nel male.",
 				"pattern": [
 					"forma piana + だけあって (com'era da aspettarsi)",
-					"forma piana + だけに (tanto più perché)",
+					"forma piana + だけに (tanto più che)",
 					"N / な-A (な) + だけあって / だけに"
 				],
 				"body": [
@@ -2858,7 +2858,7 @@
 						"id": "n2-dakeatte-dakeni-6",
 						"text": "このホテルは高いわりに、サービスがよくない。",
 						"reading": "このホテルはたかいわりに、サービスがよくない。",
-						"translation": "Per quello che costa, questo hotel non ha un buon servizio.",
+						"translation": "Per essere così caro, questo hotel non ha un buon servizio.",
 						"focus": "わりに",
 						"distractors": [
 							"だけあって",
@@ -3013,7 +3013,7 @@
 				],
 				"body": [
 					"っこない si unisce alla base in ます e si usa soprattutto con i verbi potenziali e con pochi altri: 解けっこない, 覚えられっこない, 勝てっこない, 分かりっこない, できっこない. È molto soggettivo e informale, perciò compare nella conversazione con よ o さ, non nello scritto formale né quando si parla con cortesia a un superiore.",
-					"L'esempio di contrasto usa わけがない (彼がそんなことを言うわけがない), che esprime la stessa idea, «è impossibile che», ma si unisce alla forma piana e si adatta a più registri. Un errore comune è unire っこない alla forma del dizionario (分かるっこない) o usarlo in una relazione formale."
+					"L'esempio di contrasto usa わけがない (彼がそんなことを言うわけがない), che esprime la stessa idea, «è impossibile che», ma si unisce alla forma piana e si adatta a più registri. Un errore comune è unire っこない alla forma del dizionario (分かるっこない) o usarlo in un resoconto scritto formale."
 				],
 				"examples": [
 					{
@@ -3290,7 +3290,7 @@
 						"id": "n2-teirai-1",
 						"text": "日本に来て以来、ずっとこの町に住んでいる。",
 						"reading": "にほんにきていらい、ずっとこのまちにすんでいる。",
-						"translation": "Da quando sono venuto in Giappone, abito sempre in questa città.",
+						"translation": "Da quando sono venuto in Giappone, ho sempre abitato in questa città.",
 						"focus": "以来",
 						"distractors": [
 							"以上",

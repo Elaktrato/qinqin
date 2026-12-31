@@ -746,9 +746,9 @@
 				"id": "n4-koto-ni-suru-naru",
 				"level": "n4",
 				"title": "ことにする e ことになる: decidir e ficar decidido",
-				"summary": "V-dic + ことにする diz que sou eu que decido fazer algo; V-dic + ことになる diz que ficou decidido, por outros ou pelas circunstâncias.",
+				"summary": "V-dic + ことにする diz que é o próprio sujeito que decide fazer algo; V-dic + ことになる diz que ficou decidido, por outros ou pelas circunstâncias.",
 				"pattern": [
-					"V-dic / V-ない + ことにする (eu decido)",
+					"V-dic / V-ない + ことにする (decisão própria)",
 					"V-dic / V-ない + ことになる (fica decidido)"
 				],
 				"body": [
@@ -1592,8 +1592,8 @@
 					"V-た + ら、B (passado): quando fiz A, descobri B"
 				],
 				"body": [
-					"Todas estas palavras têm uma forma たら, porque é apenas o passado simples mais ら: 降った → 降ったら, 暑かった → 暑かったら, 休みだった → 休みだったら. Não se junta たら à forma de dicionário: 降るたら está errado.",
-					"たら é o condicional de uso mais amplo. Serve para uma hipótese (もし百万円あったら), para algo que vai certamente acontecer primeiro (家に帰ったら、すぐ手を洗います: assim que chego a casa) e antes de pedidos e desejos (暑かったら、窓を開けてください). Com a oração principal no passado, relata uma descoberta: 箱を開けたら、ケーキが入っていました. Em português, corresponde ora a «se», ora a «quando».",
+					"Verbos, adjetivos e nomes têm todos uma forma たら, porque esta é apenas a forma simples do passado mais ら: 降った → 降ったら, 暑かった → 暑かったら, 休みだった → 休みだったら. Não se junta たら à forma de dicionário: 降るたら está errado.",
+					"たら é a forma condicional de uso mais amplo. Serve para uma hipótese (もし百万円あったら), para algo que vai certamente acontecer primeiro (家に帰ったら、すぐ手を洗います: assim que chego a casa) e antes de pedidos e desejos (暑かったら、窓を開けてください). Com a oração principal no passado, relata uma descoberta: 箱を開けたら、ケーキが入っていました. Em português, corresponde ora a «se», ora a «quando».",
 					"O exemplo de contraste usa ば: もっと練習すれば, que realça a condição (basta praticar mais). Um erro frequente com nomes é 休みかったら; os nomes e os adjetivos em な levam だったら."
 				],
 				"examples": [
@@ -1842,7 +1842,7 @@
 			"lesson": {
 				"id": "n4-temo",
 				"level": "n4",
-				"title": "ても / でも: mesmo que, mesmo se",
+				"title": "ても / でも: mesmo que, apesar de",
 				"summary": "Junta-se も à forma て: 降っても, 高くても, 日曜日でも. A ても B significa que B acontece ou se mantém mesmo que A seja verdade.",
 				"pattern": [
 					"V-て + も (降っても, 飲んでも)",
@@ -2013,7 +2013,7 @@
 						"id": "n4-te-shimau-3",
 						"text": "大切なカップを割ってしまった。",
 						"reading": "たいせつなカップをわってしまった。",
-						"translation": "Parti a minha chávena preferida, que pena.",
+						"translation": "Parti a minha chávena de estimação, que pena.",
 						"focus": "割って",
 						"distractors": [
 							"割りて",
@@ -2439,11 +2439,11 @@
 				"title": "ていく e てくる: direção e mudança",
 				"summary": "V-て + いく / くる acrescenta uma direção: afastar-se de quem fala ou aproximar-se dele; com verbos de mudança, てくる é uma mudança até agora e ていく uma mudança de agora em diante.",
 				"pattern": [
-					"V-て + いく (ir a fazer, levando ou afastando-se; mudança de agora em diante)",
-					"V-て + くる (vir a fazer; ir e voltar; mudança até agora)"
+					"V-て + いく (afastar-se a fazer algo; mudança de agora em diante)",
+					"V-て + くる (aproximar-se a fazer algo; ir fazer e voltar; mudança até agora)"
 				],
 				"body": [
-					"いく ou くる juntam-se à forma て: 持っていきました, 走ってきた, 行ってきます. Como verbos auxiliares, escrevem-se em kana. 買ってきます é ir comprar e voltar; 持っていく é levar algo consigo.",
+					"いく ou くる juntam-se à forma て: 持っていきました, 走ってきた, 行ってきます. Como verbos auxiliares, escrevem-se geralmente em kana. 買ってきます é ir comprar e voltar; 持っていく é levar algo consigo.",
 					"Com verbos de mudança, a direção é no tempo. てきました é uma mudança que tem vindo a acontecer até agora: 暖かくなってきました. ていくでしょう é uma mudança que vai continuar no futuro: 増えていくでしょう.",
 					"O exemplo de contraste usa ています para uma ação em curso (勉強しています), sem ideia de direção. Um erro frequente é usar o radical da forma ます: 買いきます está errado; diz-se 買ってきます."
 				],
@@ -2963,7 +2963,7 @@
 						"id": "n4-noni-3",
 						"text": "日曜日なのに、父は会社へ行きました。",
 						"reading": "にちようびなのに、ちちはかいしゃへいきました。",
-						"translation": "Apesar de ser domingo, o meu pai foi para a empresa.",
+						"translation": "Apesar de ser domingo, o meu pai foi trabalhar.",
 						"focus": "なのに",
 						"distractors": [
 							"のに",

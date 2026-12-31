@@ -2017,7 +2017,7 @@
 				],
 				"body": [
 					"I verbi in う spostano la u finale alla riga della a e aggiungono れる: 書く → 書かれる, 踏む → 踏まれる, 読む → 読まれる, 歌う → 歌われる (う diventa わ). I verbi in る aggiungono られる: ほめる → ほめられる, 建てる → 建てられる. する diventa される e 来る diventa 来られる. Il passivo è un verbo in る: られます, られました, られて.",
-					"Nel passivo diretto il soggetto è la persona o la cosa che subisce l'azione, e chi la compie prende に: 弟は先生にほめられました. Il giapponese ha anche un passivo con complemento oggetto, per ciò che succede al tuo corpo o alle tue cose: 足を踏まれました, 母に日記を読まれました. Un terzo tipo, il passivo di danno, funziona anche con i verbi intransitivi e mostra che chi parla ne ha avuto un disagio: 雨に降られました (mi ha sorpreso la pioggia). Questi due tipi non si possono rendere in italiano con un passivo parola per parola: di solito si dice «mi hanno pestato un piede», «mia madre mi ha letto il diario». Edifici e opere stanno spesso al passivo senza dire chi li ha fatti: この寺は六百年前に建てられました.",
+					"Nel passivo diretto il soggetto è la persona o la cosa che subisce l'azione, e chi la compie prende di norma に: 弟は先生にほめられました. Il giapponese ha anche un passivo con complemento oggetto, per ciò che succede al tuo corpo o alle tue cose: 足を踏まれました, 母に日記を読まれました. Un terzo tipo, il passivo di danno, funziona anche con i verbi intransitivi e mostra che chi parla ne ha avuto un disagio: 雨に降られました (mi ha sorpreso la pioggia). Questi due tipi non si possono rendere in italiano con un passivo parola per parola: di solito si dice «mi hanno pestato un piede», «mia madre ha letto il mio diario». Edifici e opere stanno spesso al passivo senza dire chi li ha fatti: この寺は六百年前に建てられました.",
 					"L'esempio di contrasto usa la forma potenziale 食べられる (poter mangiare), che nei verbi in る è uguale al passivo. Con il potenziale l'oggetto prende di solito が (si sente anche を) e il soggetto è chi è in grado di fare l'azione; è il significato a distinguerli.",
 					"Un errore frequente è segnare chi compie l'azione con が o で (×先生がほめられました per «è stato lodato dall'insegnante»); nel passivo il «da» italiano corrisponde di norma a に."
 				],
@@ -2094,7 +2094,7 @@
 						"id": "n4-passive-5",
 						"text": "母に日記を読まれました。",
 						"reading": "ははににっきをよまれました。",
-						"translation": "Mia madre mi ha letto il diario. (e mi è dispiaciuto)",
+						"translation": "Mia madre ha letto il mio diario. (e mi è dispiaciuto)",
 						"focus": "読まれ",
 						"distractors": [
 							"読めれ",
@@ -2159,7 +2159,7 @@
 				],
 				"body": [
 					"I verbi in う spostano la u finale alla riga della a e aggiungono せる: 待つ → 待たせる, 立つ → 立たせる, 行く → 行かせる. I verbi in る aggiungono させる: 食べる → 食べさせる. する diventa させる e 来る diventa 来させる. Il causativo è un verbo in る: させます, させました, させて.",
-					"Chi provoca l'azione è il tema o il soggetto. Se il verbo non ha un oggetto, la persona che deve agire prende を (si usa anche に, spesso nel senso di «lasciare»): 先生は学生を立たせました. Se il verbo ha già un oggetto con を, la persona prende に, così を non compare due volte: 母は弟に野菜を食べさせました. L'italiano fa qualcosa di simile: «ha fatto alzare lo studente», ma «ha fatto mangiare le verdure a mio fratello». Se il senso è «far fare» o «lasciar fare» dipende dal contesto: 子どもには好きなことをさせたい (voglio lasciar fare a mio figlio quello che gli piace). 待たせる (far aspettare qualcuno) è molto comune: お待たせしました.",
+					"Chi provoca l'azione è il tema o il soggetto. Se il verbo non ha un oggetto, la persona che deve agire prende を (si usa anche に, spesso nel senso di «lasciare»): 先生は学生を立たせました. Se il verbo ha già un oggetto con を, la persona prende に, così を non compare due volte: 母は弟に野菜を食べさせました. L'italiano fa qualcosa di simile: «ha fatto alzare lo studente», ma «ha fatto mangiare le verdure a mio fratello». Che il senso sia «far fare» o «lasciar fare» dipende dal contesto: 子どもには好きなことをさせたい (voglio lasciar fare a mio figlio quello che gli piace). 待たせる (far aspettare qualcuno) è molto comune: お待たせしました.",
 					"L'esempio di contrasto usa il passivo 笑われる (essere deriso), che ha una forma simile ma la direzione opposta: il soggetto subisce l'azione. Causativo せる, passivo れる.",
 					"Un errore frequente è usare を due volte (×娘を犬の散歩をさせる); quando c'è già un oggetto, la persona prende に."
 				],
@@ -2405,7 +2405,7 @@
 			"lesson": {
 				"id": "n4-aida-ni",
 				"level": "n4",
-				"title": "間 e 間に: per tutto il tempo, in un momento durante",
+				"title": "間 e 間に: per tutto il periodo, a un certo punto del periodo",
 				"summary": "Xの間 / V-ている間 dice che qualcosa continua per tutto il periodo; 間に dice che qualcosa succede in un certo momento al suo interno.",
 				"pattern": [
 					"N の 間 / V-ている 間 + azione che continua",

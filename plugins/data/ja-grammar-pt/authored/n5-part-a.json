@@ -17,7 +17,7 @@
 				],
 				"body": [
 					"です vem depois de um nome e forma uma afirmação cortês: 私は学生です, «sou estudante». は (lê-se wa) marca A, o tópico: aquilo de que a frase fala. Ao contrário de «sou, és, é, somos», です não muda com a pessoa nem com o número: a mesma forma serve para eu, tu, ele, nós e eles. Na linguagem simples do dia a dia, です passa a だ: 明日はテストだ.",
-					"Usa-se です com pessoas que não se conhecem bem, no trabalho e nas aulas; だ usa-se com a família e os amigos próximos. As perguntas juntam か depois de です (学生ですか), o que se explica numa lição posterior.",
+					"Usa-se です com pessoas com quem não se tem confiança, no trabalho e nas aulas; だ usa-se com a família e os amigos próximos. As perguntas juntam か depois de です (学生ですか), o que se explica numa lição posterior.",
 					"O exemplo de contraste usa ます, que termina um verbo (食べます) e não um nome. Um erro frequente é pôr です depois de um verbo (食べです) ou ます depois de um nome (学生ます): os nomes levam です, os verbos levam ます."
 				],
 				"examples": [
@@ -722,7 +722,7 @@
 						"id": "n5-kore-kono-4",
 						"text": "どの人が山口さんですか。",
 						"reading": "どのひとがやまぐちさんですか。",
-						"translation": "Que pessoa é o Sr. Yamaguchi?",
+						"translation": "Qual das pessoas é o Sr. Yamaguchi?",
 						"focus": "どの",
 						"distractors": [
 							"どれ",
@@ -934,7 +934,7 @@
 					"N が ありません / いません"
 				],
 				"body": [
-					"O japonês tem dois verbos de existência, onde o português usa «haver» para tudo. あります serve para objetos, plantas e acontecimentos: 牛乳があります. います serve para pessoas e animais, seres que se movem por si: 犬がいます. O que existe é marcado com が. Ambos exprimem também a ideia de «ter»: 時間がありますか, «tem tempo?»; 弟が一人います, «tenho um irmão mais novo».",
+					"O japonês tem dois verbos de existência, onde o português pode dizer «há» tanto para coisas como para pessoas e animais. あります serve para objetos, plantas e acontecimentos: 牛乳があります. います serve para pessoas e animais, seres que se movem por si: 犬がいます. O que existe é marcado com が. Ambos exprimem também a ideia de «ter»: 時間がありますか, «tem tempo?»; 弟が一人います, «tenho um irmão mais novo».",
 					"As negativas são ありません e いません. As perguntas juntam か: ありますか, いますか.",
 					"O exemplo de contraste usa です, que diz o que uma coisa é (あれは私の猫です), e não que ela está lá. Um erro frequente é usar あります para uma pessoa ou um animal de estimação, como em 犬があります."
 				],
@@ -1185,7 +1185,7 @@
 				],
 				"body": [
 					"Os verbos corteses formam-se a partir do radical de ます. Os verbos do grupo 1 mudam o som final u para i: 飲む passa a 飲みます, 働く passa a 働きます. Os verbos do grupo 2 perdem る: 見る passa a 見ます, 食べる passa a 食べます. Os dois verbos irregulares são する (します) e 来る (来ます).",
-					"ます serve para os hábitos (毎朝コーヒーを飲みます) e para o futuro (明日友だちが来ます), tal como o presente português em «amanhã vem um amigo». A negativa substitui ます por ません. É o estilo normal para falar com pessoas que não se conhecem bem.",
+					"ます serve para os hábitos (毎朝コーヒーを飲みます) e para o futuro (明日友だちが来ます), tal como o presente português em «amanhã vem um amigo». A negativa substitui ます por ません. É o estilo normal para falar com pessoas com quem não se tem confiança.",
 					"O exemplo de contraste usa です depois de um adjetivo (おもしろいです). Os adjetivos e os nomes terminam com です, os verbos com ます. Um erro frequente é juntar ます à forma do dicionário, como em 見るます ou 来るます."
 				],
 				"examples": [
@@ -2661,7 +2661,7 @@
 						"id": "n5-wa-ga-4",
 						"text": "夜、雨が降りました。",
 						"reading": "よる、あめがふりました。",
-						"translation": "De noite caiu chuva.",
+						"translation": "De noite choveu.",
 						"focus": "が",
 						"distractors": [
 							"を",

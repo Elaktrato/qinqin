@@ -1,0 +1,1477 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 10,
+			"label": "Emphasis: I do like it",
+			"lesson": {
+				"id": "b2-emphasis",
+				"level": "b2",
+				"title": "Penegasan dalam bahasa Inggeris: I do like it, the very same day, the manager himself",
+				"summary": "Dengan do, does atau did yang ditekankan sebelum bentuk dasar, anda menegaskan ayat positif: I do like it. Selain itu ada the very (tepat, betul-betul), kata ganti -self (the manager himself), ever dalam soalan (Why ever...?) dan at all atau whatsoever selepas penafian.",
+				"pattern": [
+					"do / does / did (ditekankan) + bentuk dasar: I do like it. She did call.",
+					"the very + kata nama; kata nama + himself, herself...: the very same day, the manager himself",
+					"Why ever...? – not ... at all – no + kata nama + whatsoever"
+				],
+				"body": [
+					"Dalam bahasa Melayu, ayat ditegaskan dengan kata seperti memang, sungguh atau betul-betul: Saya memang suka rumah awak. Bahasa Inggeris ada cara tersendiri, iaitu emphatic do (do penegas). Dalam ayat positif present simple atau past simple, letakkan do, does atau did sebelum bentuk dasar kata kerja dan beri tekanan suara padanya: I do like your new flat (saya memang suka pangsapuri baharu awak), He does work hard (dia memang bekerja keras), She did call (dia memang ada menelefon). Kata kerja utama selepasnya sentiasa dalam bentuk dasar, sama seperti dalam soalan dan ayat nafi: She did call, bukan she did called; he does work, bukan he does works. Emphatic do lazim digunakan apabila anda membantah kata-kata seseorang, meyakinkan orang atau membuat pengecualian: I don't eat much meat, but I do like chicken (saya tidak banyak makan daging, tetapi ayam memang saya suka).",
+					"Jika ayat itu sudah ada kata kerja bantu, do tidak diperlukan: anda hanya menekankan kata kerja bantu itu, dan kata itu tidak disingkatkan. Apabila orang berkata You haven't finished yet (awak belum siap lagi), anda menjawab I have finished (saya sudah siap), dengan tekanan pada have; begitu juga I can swim (saya memang boleh berenang) atau It is true (memang betul). Dalam tulisan, penegasan ini tidak kelihatan; kadang-kadang kata kerja bantu itu dicetak condong.",
+					"Cara lain: the very sebelum kata nama bermaksud tepat atau betul-betul: on the very day we moved house (betul-betul pada hari kami berpindah rumah), the very same day (pada hari itu juga). Kata ganti -self terus selepas kata nama atau di hujung ayat bermaksud sendiri: The manager himself came to apologise (pengurus itu sendiri datang untuk meminta maaf), I made it myself (saya membuatnya sendiri). Kata sendiri dalam bahasa Melayu tidak berubah, tetapi kata ganti Inggeris ini mengikut orangnya: himself, herself, itself, themselves. Ever selepas kata tanya menyatakan rasa hairan atau marah, lebih kurang seperti kenapalah: Why ever did you tell her? (kenapalah awak beritahu dia?). Selepas penafian, penegasnya ialah at all (langsung, sama sekali) dan, dengan nada yang lebih kuat dan agak formal, whatsoever (langsung, sebarang): I didn't enjoy it at all (saya langsung tidak menikmatinya), There is no reason whatsoever to worry (langsung tiada sebab untuk risau). Whatsoever terletak selepas no atau any + kata nama (no reason whatsoever, not any reason whatsoever) atau selepas nothing, none."
+				],
+				"examples": [
+					{
+						"id": "b2-emphasis-1",
+						"text": "I do like your new flat.",
+						"translation": "Saya memang suka pangsapuri baharu awak.",
+						"focus": "do like",
+						"distractors": [
+							"does like",
+							"am like",
+							"like do"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-2",
+						"text": "She did call – she left a message.",
+						"translation": "Dia memang ada menelefon – dia meninggalkan pesanan.",
+						"focus": "did call",
+						"distractors": [
+							"did called",
+							"does called",
+							"has call"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-3",
+						"text": "A: You haven't finished yet. B: I have finished – look!",
+						"translation": "A: Awak belum siap lagi. B: Saya sudah siap – tengoklah!",
+						"focus": "have finished",
+						"distractors": [
+							"do finished",
+							"did finished",
+							"do finish"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-4",
+						"text": "I don't eat much meat, but I do like chicken.",
+						"translation": "Saya tidak banyak makan daging, tetapi ayam memang saya suka.",
+						"focus": "do like",
+						"distractors": [
+							"like do",
+							"am liking",
+							"do likes"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-5",
+						"text": "It happened on the very day we moved house.",
+						"translation": "Hal itu berlaku betul-betul pada hari kami berpindah rumah.",
+						"focus": "very",
+						"distractors": [
+							"much",
+							"most",
+							"too"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-6",
+						"text": "The manager himself came to apologise.",
+						"translation": "Pengurus itu sendiri datang untuk meminta maaf.",
+						"focus": "himself",
+						"distractors": [
+							"him",
+							"his",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-7",
+						"text": "Why ever did you tell her?",
+						"translation": "Kenapalah awak beritahu dia?",
+						"focus": "ever",
+						"distractors": [
+							"never",
+							"always",
+							"once"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-8",
+						"text": "There is no reason whatsoever to worry.",
+						"translation": "Langsung tiada sebab untuk risau.",
+						"focus": "whatsoever",
+						"distractors": [
+							"something",
+							"somewhat",
+							"whoever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"do",
+					"very",
+					"himself",
+					"myself",
+					"ever",
+					"whatsoever"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "The tiger, the rich: generic articles",
+			"lesson": {
+				"id": "b2-articles-generic",
+				"level": "b2",
+				"title": "Artikel dalam makna umum: the tiger, the rich, history, twice a day",
+				"summary": "Pernyataan umum biasanya memakai jamak tanpa artikel (Tigers are...), atau lebih formal the + tunggal (The tiger is...). The + kata adjektif merujuk kumpulan orang, dengan kata kerja jamak (the rich are). Kata nama abstrak tanpa artikel, kecuali jika tertentu. A/an bermaksud setiap: twice a day.",
+				"pattern": [
+					"Jamak tanpa artikel atau the + tunggal: Tigers are in danger. The tiger is in danger.",
+					"the + kata adjektif (kumpulan) + kata kerja jamak: The rich are getting richer.",
+					"history (umum), the history of Croatia (tertentu); twice a day, 70 miles an hour"
+				],
+				"body": [
+					"Bahasa Melayu tidak mempunyai artikel seperti a dan the, jadi Harimau diancam kepupusan sudah cukup untuk bercakap tentang seluruh spesies. Dalam bahasa Inggeris, untuk seluruh jenis atau spesies anda biasanya memakai bentuk jamak tanpa artikel: Tigers are beautiful animals (harimau ialah haiwan yang cantik). Dengan nada lebih formal, misalnya dalam teks ilmiah, the + kata nama tunggal mewakili seluruh spesies: The tiger is in danger of extinction (harimau diancam kepupusan). Begitu juga dengan ciptaan dan alat muzik: Who invented the telephone? (siapakah yang mencipta telefon?), She plays the piano (dia bermain piano). Berhati-hati dengan alat muzik: bahasa Melayu menyebut bermain piano sahaja, tetapi bahasa Inggeris British play the piano (dalam bahasa Inggeris Amerika anda juga mendengar play piano). Kesilapan yang lazim ialah kata nama tunggal tanpa sebarang artikel: Tiger is in danger tidak betul, kerana kata nama boleh dikira dalam bentuk tunggal memerlukan penentu (a, the, my...), kecuali dalam ungkapan tetap seperti by car atau go to bed.",
+					"The + kata adjektif merujuk sekumpulan orang: the rich (orang kaya), the poor (orang miskin), the unemployed (para penganggur), the elderly (warga emas). Kata adjektif itu tidak mendapat -s jamak, tetapi kata kerjanya jamak: The rich are getting richer (orang kaya semakin kaya). Untuk seorang sahaja, anda memerlukan kata nama: an unemployed man, bukan an unemployed. Banyak nama bangsa yang berakhir dengan -sh, -ch dan -ese berfungsi dengan cara yang sama: the British (orang British), the French, the Japanese, jadi The British drink a lot of tea.",
+					"Konsep abstrak dan mata pelajaran dalam makna umum tidak memakai artikel: History was my favourite subject (Sejarah ialah mata pelajaran kegemaran saya), Life is short (hidup ini singkat), nature (alam semula jadi). Jika konsep itu ditentukan oleh keterangan, selalunya dengan of, the ditambah: the history of Croatia (sejarah Croatia), the life of Mozart. Bahasa Melayu tidak menandakan perbezaan ini, jadi the mudah tertinggal. Benda yang hanya ada satu dan bentuk superlatif memakai the: the sun, the world, the highest mountain (gunung yang tertinggi). A/an ada dua tugas khas. Pertama, merujuk satu karya seorang seniman: a Picasso (sebuah lukisan Picasso). Kedua, bermaksud setiap atau per: twice a day (dua kali sehari), three times a week, seventy miles an hour (tujuh puluh batu sejam; di Britain kelajuan dinyatakan dalam batu, disingkatkan mph). Sebelum hour gunakan an, kerana h itu tidak dibunyikan. Di sini bahasa Melayu membantu: a day sepadan dengan se- dalam sehari. Jangan menyebut the day; yang betul ialah a day."
+				],
+				"examples": [
+					{
+						"id": "b2-articles-generic-1",
+						"text": "The tiger is in danger of extinction.",
+						"translation": "Harimau diancam kepupusan. (seluruh spesies, gaya formal)",
+						"focus": "The tiger",
+						"distractors": [
+							"Tiger",
+							"A tigers",
+							"The tigers"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-2",
+						"text": "Who invented the telephone?",
+						"translation": "Siapakah yang mencipta telefon?",
+						"focus": "the telephone",
+						"distractors": [
+							"telephone",
+							"a telephones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-3",
+						"text": "The rich are getting richer.",
+						"translation": "Orang kaya semakin kaya.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"gets"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-4",
+						"text": "The British drink a lot of tea.",
+						"translation": "Orang British banyak minum teh.",
+						"focus": "The British",
+						"distractors": [
+							"British",
+							"The Britishes",
+							"The Briton"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-5",
+						"text": "History was my favourite subject at school.",
+						"translation": "Sejarah ialah mata pelajaran kegemaran saya di sekolah.",
+						"focus": "History",
+						"distractors": [
+							"The history",
+							"A history"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-6",
+						"text": "She is writing a book about the history of Croatia.",
+						"translation": "Dia sedang menulis buku tentang sejarah Croatia.",
+						"focus": "the history",
+						"distractors": [
+							"history",
+							"the histories"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-7",
+						"text": "Take one tablet three times a day.",
+						"translation": "Ambil sebiji tablet tiga kali sehari.",
+						"focus": "a day",
+						"distractors": [
+							"the day",
+							"in day",
+							"per the day"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-8",
+						"text": "Mount Everest is the highest mountain in the world.",
+						"translation": "Gunung Everest ialah gunung yang tertinggi di dunia.",
+						"focus": "the highest",
+						"distractors": [
+							"highest",
+							"a highest",
+							"the most high"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tiger",
+					"telephone",
+					"piano",
+					"rich",
+					"unemployed",
+					"British",
+					"history",
+					"day",
+					"hour"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "whatever, whoever, wherever",
+			"lesson": {
+				"id": "b2-whatever",
+				"level": "b2",
+				"title": "Walau apa, siapa, di mana pun: whatever, whoever, wherever, however",
+				"summary": "Whatever, whoever, whichever, wherever dan whenever bermaksud tidak kira apa, siapa, yang mana, di mana, bila. However + kata adjektif bermaksud walau bagaimana pun: However hard I try... Sama maksud: no matter what/who/how. Soalan biasa memakai what, who, where; whatever? menyatakan rasa hairan.",
+				"pattern": [
+					"Whatever / Whoever / Wherever / Whenever / Whichever + klausa, klausa utama: Whatever you do, don't panic.",
+					"However + kata adjektif/kata keterangan + klausa: However hard I try, I can't...",
+					"No matter what / who / how + klausa: No matter what happens, I'll be there."
+				],
+				"body": [
+					"Apabila -ever ditambah pada kata tanya, maksudnya menjadi tidak kira apa, tidak kira siapa: whatever (apa-apa pun, walau apa pun), whoever (sesiapa pun), whichever (yang mana-mana pun), wherever (di mana-mana pun), whenever (bila-bila pun, setiap kali). Klausa seperti ini sering terletak di depan dan dipisahkan daripada klausa utama dengan koma: Whatever you do, don't panic (walau apa pun yang awak buat, jangan panik), Whoever wins, we'll celebrate (tidak kira siapa yang menang, kita akan meraikannya). Klausa itu juga boleh menjadi objek: Take whichever you like (ambillah yang mana-mana awak suka). Whichever digunakan apabila pilihannya terhad, whatever apabila pilihannya terbuka. Whenever juga bermaksud setiap kali: Whenever I visit my gran, she makes a cake (setiap kali saya melawat nenek, dia membuat kek).",
+					"However (walau bagaimana pun) terletak terus sebelum kata adjektif atau kata keterangan: However hard I try, I can't remember his name (walau sekuat mana pun saya mencuba, saya tidak dapat mengingati namanya); However tired you are, ... (walau sepenat mana pun awak). Jangan kelirukannya dengan however di awal ayat yang diikuti koma, yang bermaksud namun begitu. Sebagai ganti kata -ever, anda boleh menggunakan no matter (tidak kira) + kata tanya: No matter what happens, I'll be there (tidak kira apa yang berlaku, saya akan ada di sana), no matter who, no matter how hard. Selepas no matter hanya ada kata tanya biasa, bukan bentuk -ever: no matter what, bukan no matter whatever.",
+					"Soalan biasa memakai kata tanya biasa: What time does the film start? (pukul berapa filem itu bermula?), Who told you? Soalan dengan Whatever, Whoever, Wherever atau However berbunyi hairan, risau atau tidak sabar, lebih kurang seperti menambah agaknya atau -lah dalam bahasa Melayu: Whatever is that noise? (bunyi apalah itu?), Wherever have you been? (ke manalah awak pergi?). Soalan begini bersifat tidak formal dan biasanya dapat dikenali daripada situasinya. Untuk soalan neutral, jangan gunakan -ever. Satu kesilapan yang perlu dielakkan ialah menterjemahkan apa dalam walau apa pun secara terus dengan what: What you do, don't panic adalah salah, yang betul ialah Whatever you do."
+				],
+				"examples": [
+					{
+						"id": "b2-whatever-1",
+						"text": "Whatever you do, don't panic.",
+						"translation": "Walau apa pun yang awak buat, jangan panik.",
+						"focus": "Whatever",
+						"distractors": [
+							"What",
+							"Which",
+							"However"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-2",
+						"text": "Take whichever you like – they're all the same price.",
+						"translation": "Ambillah yang mana-mana awak suka – semuanya sama harga.",
+						"focus": "whichever",
+						"distractors": [
+							"however",
+							"whoever",
+							"wherever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-3",
+						"text": "Whenever I visit my gran, she makes a cake.",
+						"translation": "Setiap kali saya melawat nenek, dia membuat kek.",
+						"focus": "Whenever",
+						"distractors": [
+							"Whatever",
+							"Whoever",
+							"Whichever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-4",
+						"text": "However hard I try, I can't remember his name.",
+						"translation": "Walau sekuat mana pun saya mencuba, saya tidak dapat mengingati namanya.",
+						"focus": "However",
+						"distractors": [
+							"Whatever",
+							"How",
+							"No matter"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-5",
+						"text": "Whoever wins, we'll celebrate tonight.",
+						"translation": "Tidak kira siapa yang menang, kita akan meraikannya malam ini.",
+						"focus": "Whoever",
+						"distractors": [
+							"Who",
+							"Whom",
+							"Wherever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-6",
+						"text": "No matter what happens, I'll be there.",
+						"translation": "Tidak kira apa yang berlaku, saya akan ada di sana.",
+						"focus": "what",
+						"distractors": [
+							"whatever",
+							"that",
+							"which"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-7",
+						"text": "We can sit wherever you like.",
+						"translation": "Kita boleh duduk di mana-mana yang awak suka.",
+						"focus": "wherever",
+						"distractors": [
+							"whatever",
+							"whoever",
+							"whichever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-8",
+						"text": "What time does the film start?",
+						"translation": "Pukul berapa filem itu bermula?",
+						"focus": "What",
+						"distractors": [
+							"Whenever",
+							"Whichever"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"whatever",
+					"whoever",
+					"whichever",
+					"wherever",
+					"whenever",
+					"however",
+					"matter"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "I suggest that he should go",
+			"lesson": {
+				"id": "b2-subjunctive",
+				"level": "b2",
+				"title": "Selepas suggest dan insist: I suggest that he should go",
+				"summary": "Selepas suggest, recommend, insist, demand dan it's essential/important that, bahasa Inggeris British biasanya memakai should + bentuk dasar, atau secara formal bentuk dasar sahaja (that he go). Suggest juga diikuti -ing atau klausa that, tetapi bukan suggest somebody to do.",
+				"pattern": [
+					"suggest / recommend / insist / demand + that + subjek + should + bentuk dasar",
+					"formal, terutamanya Amerika: that + subjek + bentuk dasar: that he go, that it be paid",
+					"suggest + -ing: She suggested going. Bukan: She suggested me to go."
+				],
+				"body": [
+					"Apabila anda mencadangkan, mengesyorkan, menuntut atau berkeras supaya seseorang melakukan sesuatu, bahasa Inggeris memakai klausa that dengan bentuk kata kerja yang khas. Hal ini berlaku selepas suggest (mencadangkan), recommend (mengesyorkan), insist (berkeras), demand (menuntut) dan selepas it's essential/important/vital that (amat perlu, penting supaya). Dalam bahasa Inggeris British, should + bentuk dasar paling lazim: I suggest that he should see a doctor (saya cadangkan supaya dia berjumpa doktor), They insisted that I should stay for dinner (mereka berkeras supaya saya tunggu makan malam). Should di sini tidak bermaksud sepatutnya; kata itu hanya menandakan kehendak atau tuntutan, seperti supaya dalam bahasa Melayu. Dalam pertuturan, that boleh digugurkan.",
+					"Yang lebih formal ialah bentuk dasar sahaja tanpa should, yang dipanggil subjunctive (subjunktif). Bentuk ini biasa dalam bahasa Inggeris Amerika dan kerap dalam teks formal British: She suggested that we take a taxi, The landlord demands that the rent be paid on time (tuan rumah menuntut supaya sewa dibayar tepat pada masanya). Bentuk dasar itu sama untuk semua orang, termasuk he, she, it: that he go, bukan that he goes; dan be untuk setiap orang: that it be paid. Dalam bahasa Inggeris British harian anda juga mendengar present simple biasa (I suggest that he sees a doctor); dalam pelajaran ini anda berlatih bentuk dengan should dan bentuk dasar. Dalam teks yang sangat formal atau lama anda mungkin menemui lest (supaya jangan): lest we forget (supaya kita jangan lupa); anda sendiri tidak perlu menggunakannya.",
+					"Kesilapan yang lazim berlaku pada suggest. Dalam bahasa Melayu, orang ada menyebut dia mencadangkan saya memohon, tetapi suggest tidak menerima orang + to-infinitive: He suggested me to apply adalah salah. Yang betul ialah klausa that, He suggested that I apply / should apply for the job, atau, selalunya apabila semua orang turut serta, suggest + -ing: My sister suggested going to the cinema (kakak saya mencadangkan pergi ke pawagam). Suggest to go juga tidak wujud. Recommend berfungsi seperti suggest; namun dengan recommend anda juga mendengar recommend somebody to do. Insist mempunyai on + -ing sebagai pilihan lain: He insisted on paying (dia berkeras mahu membayar)."
+				],
+				"examples": [
+					{
+						"id": "b2-subjunctive-1",
+						"text": "I suggest that he should see a doctor.",
+						"translation": "Saya cadangkan supaya dia berjumpa doktor.",
+						"focus": "should see",
+						"distractors": [
+							"to see",
+							"should to see",
+							"should sees"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-2",
+						"text": "The doctor recommended that she should rest for a week.",
+						"translation": "Doktor mengesyorkan supaya dia berehat selama seminggu.",
+						"focus": "should rest",
+						"distractors": [
+							"to rest",
+							"should rests",
+							"should resting"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-3",
+						"text": "My sister suggested going to the cinema.",
+						"translation": "Kakak saya mencadangkan pergi ke pawagam.",
+						"focus": "going",
+						"distractors": [
+							"to go",
+							"go"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-4",
+						"text": "She suggested that we take a taxi.",
+						"translation": "Dia mencadangkan supaya kami menaiki teksi.",
+						"focus": "take",
+						"distractors": [
+							"to take",
+							"taking",
+							"takes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-5",
+						"text": "It's essential that everyone should arrive on time.",
+						"translation": "Amat penting supaya semua orang tiba tepat pada masanya.",
+						"focus": "should arrive",
+						"distractors": [
+							"should arrives",
+							"to arrive",
+							"arriving"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-6",
+						"text": "They insisted that I should stay for dinner.",
+						"translation": "Mereka berkeras supaya saya tunggu makan malam.",
+						"focus": "should stay",
+						"distractors": [
+							"to stay",
+							"should staying",
+							"staying"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-7",
+						"text": "He suggested that I apply for the job.",
+						"translation": "Dia mencadangkan supaya saya memohon jawatan itu.",
+						"focus": "that I apply",
+						"distractors": [
+							"me to apply",
+							"me apply",
+							"to me apply"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-8",
+						"text": "The landlord demands that the rent be paid on the first of the month.",
+						"translation": "Tuan rumah menuntut supaya sewa dibayar pada hari pertama setiap bulan.",
+						"focus": "be paid",
+						"distractors": [
+							"to be paid",
+							"been paid",
+							"being paid"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"suggest",
+					"recommend",
+					"insist",
+					"demand",
+					"essential",
+					"important",
+					"should"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "I think so, I hope not: substitution and ellipsis",
+			"lesson": {
+				"id": "b2-substitution",
+				"level": "b2",
+				"title": "Jawapan ringkas: I think so, I hope not, so can I, I'd love to",
+				"summary": "Tanpa mengulang ayat, sebut I think so, I hope so (ya) atau I hope not, I'm afraid not (tidak); dengan think biasanya I don't think so. Selepas kata kerja bantu, bahagian yang berulang digugurkan (so can I; but I will), dan daripada infinitive hanya to yang tinggal (I'd love to).",
+				"pattern": [
+					"think, hope, expect, suppose, be afraid + so / not: I hope so. I hope not. I'm afraid not.",
+					"Kata kerja bantu tanpa ulangan: She can swim and so can I. I haven't finished, but I will.",
+					"to menggantikan seluruh infinitive: Would you like to come? – I'd love to."
+				],
+				"body": [
+					"Bahasa Inggeris cenderung mengelakkan ulangan. Untuk menjawab soalan selepas think (fikir, rasa), hope (harap), expect (jangka), suppose (agak) dan be afraid (takut, bimbang; di sini I'm afraid bermaksud malangnya), gunakan so untuk menggantikan seluruh ayat positif: Is the shop still open? – I think so (saya rasa ya). Untuk makna nafi, gunakan not: Will it rain tomorrow? – I hope not (harap-harap tidak); Have you passed? – I'm afraid not (malangnya tidak). Dengan think, dalam perbualan harian kata kerjanya yang hampir selalu dinafikan: I don't think so (saya rasa tidak); I think not berbunyi formal atau tegas. Dengan expect dan suppose, kedua-duanya lazim: I don't suppose so atau I suppose not. Dengan hope dan be afraid hanya not yang betul: I hope not, bukan I don't hope so. Terjemahan terus daripada saya rasa ya atau harap tidak boleh menghasilkan I think yes, I hope no atau I think it; yang betul ialah so atau not.",
+					"Selepas kata kerja bantu juga, anda menggugurkan apa yang sudah disebut. So + kata kerja bantu + subjek bermaksud saya pun (dengan susunan kata terbalik): She can swim and so can I (dia boleh berenang, saya pun boleh); I'm tired. – So am I. Jika kata kerja itu tiada kata kerja bantu, gunakan do: She likes jazz and so do I. Begitu juga, di hujung ayat hanya kata kerja bantu yang tinggal: I haven't finished yet, but I will soon (saya belum siap lagi, tetapi tidak lama lagi akan siap); dalam bahasa Inggeris British anda juga mendengar but I will do soon. Do so (berbuat demikian) menggantikan seluruh perbuatan, terutamanya dalam tulisan: He asked me to close the window, and I did so at once (dan saya segera berbuat demikian).",
+					"Infinitive yang sudah disebut dipendekkan menjadi to: Would you like to come with us? – I'd love to (tentu sekali, saya suka). Begitu juga I don't want to, I'm trying to, You don't have to. To itu tidak boleh ditinggalkan: I'd love sahaja adalah salah. Jawapan Melayu seperti saya mahu atau saya suka tidak memerlukan kata tambahan, sebab itulah to mudah terlupa. Jangan mengejanya too (juga). Pemendekan ini bukan tanda kecuaian, malah bahasa Inggeris yang biasa dan baik, termasuk dalam bahasa formal."
+				],
+				"examples": [
+					{
+						"id": "b2-substitution-1",
+						"text": "A: Will it rain tomorrow? B: I hope not.",
+						"translation": "A: Adakah esok akan hujan? B: Harap-harap tidak.",
+						"focus": "not",
+						"distractors": [
+							"no",
+							"don't",
+							"so not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-2",
+						"text": "A: Is the shop still open? B: I think so.",
+						"translation": "A: Adakah kedai itu masih buka? B: Saya rasa ya.",
+						"focus": "so",
+						"distractors": [
+							"it",
+							"yes",
+							"that"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-3",
+						"text": "A: Is Mark coming tonight? B: I don't think so.",
+						"translation": "A: Mark datang malam ini? B: Saya rasa tidak.",
+						"focus": "don't think so",
+						"distractors": [
+							"think not so",
+							"don't think it",
+							"don't think"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-4",
+						"text": "A: Have you passed? B: I'm afraid not.",
+						"translation": "A: Awak lulus? B: Malangnya tidak.",
+						"focus": "afraid not",
+						"distractors": [
+							"afraid no",
+							"afraid don't",
+							"afraid not so"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-5",
+						"text": "She can swim and so can I.",
+						"translation": "Dia boleh berenang, dan saya pun boleh.",
+						"focus": "so can I",
+						"distractors": [
+							"so do I",
+							"also can I",
+							"so I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-6",
+						"text": "I haven't finished yet, but I will soon.",
+						"translation": "Saya belum siap lagi, tetapi tidak lama lagi akan siap.",
+						"focus": "will",
+						"distractors": [
+							"do",
+							"have",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-7",
+						"text": "A: Would you like to come with us? B: I'd love to.",
+						"translation": "A: Awak hendak ikut kami? B: Tentu sekali, saya suka.",
+						"focus": "love to",
+						"distractors": [
+							"love so",
+							"love do",
+							"love too"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-8",
+						"text": "He asked me to close the window, and I did so at once.",
+						"translation": "Dia meminta saya menutup tingkap, dan saya segera berbuat demikian.",
+						"focus": "did so",
+						"distractors": [
+							"did it so",
+							"made so",
+							"did that so"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"think",
+					"hope",
+					"expect",
+					"suppose",
+					"afraid",
+					"so",
+					"not"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "provided that, nevertheless, whereas",
+			"lesson": {
+				"id": "b2-linkers-formal",
+				"level": "b2",
+				"title": "Kata penghubung formal: provided that, nevertheless, whereas, owing to",
+				"summary": "Penghubung formal mengaitkan idea: syarat (provided that, as long as, otherwise), pertentangan (nevertheless, whereas, while), tambahan (moreover, furthermore, besides), sebab atau akibat (owing to, due to, consequently, hence). Perhatikan binaannya: owing to + kata nama, whereas + klausa.",
+				"pattern": [
+					"Klausa + provided that / as long as / whereas + klausa: You can go provided that...",
+					"Ayat. Nevertheless / Moreover / Consequently, + ayat.",
+					"owing to / due to / besides + kata nama atau -ing: owing to bad weather"
+				],
+				"body": [
+					"Linkers (kata penghubung) menjadikan teks bertaut; yang lebih formal terdapat terutamanya dalam surat, laporan dan esei. Untuk syarat ada provided that atau providing that (dengan syarat), as long as (selagi, asalkan) dan on condition that yang sangat formal (dengan syarat bahawa): You can borrow my car provided that you bring it back by six (awak boleh pinjam kereta saya dengan syarat awak memulangkannya sebelum pukul enam). Seperti selepas if, gunakan present simple untuk masa depan, bukan will. Otherwise (kalau tidak) memperkenalkan akibat jika sesuatu tidak berlaku: Hurry up, otherwise we'll miss the train (cepat, kalau tidak kita akan terlepas kereta api).",
+					"Untuk pertentangan, nevertheless dan nonetheless (namun begitu, walau bagaimanapun) biasanya berada di awal ayat baharu dan diikuti koma, jarang di tengah atau di hujung ayat (We enjoyed our stay nevertheless): The hotel was expensive. Nevertheless, we enjoyed our stay (namun begitu, kami seronok menginap di situ). Kata ini tidak menyambung dua klausa seperti although (walaupun). Whereas dan while (manakala, sedangkan) membandingkan dua perkara dalam satu ayat: My brother loves football, whereas I prefer tennis. On the other hand (sebaliknya) memberikan sisi lain sesuatu hujah. Untuk tambahan ada moreover, furthermore dan in addition (tambahan pula, selain itu), biasanya di awal ayat dengan koma: Moreover, it's far from the station. Besides (selain) terletak sebelum kata nama atau bentuk -ing: Besides being cheap, the café is very friendly. Di awal ayat dengan koma, Besides juga bermaksud lagipun, dan agak tidak formal: Besides, it's too late. Jangan kelirukannya dengan beside (di sebelah).",
+					"Untuk sebab dan akibat: owing to dan due to (disebabkan oleh, akibat) ialah kata sendi nama dan terletak sebelum kata nama, bukan sebelum klausa: The flight was cancelled owing to bad weather (penerbangan itu dibatalkan akibat cuaca buruk). Sebelum klausa penuh anda memerlukan because. Kata kerana dalam bahasa Melayu sering dipakai untuk kedua-duanya (kerana cuaca buruk, kerana hujan turun), jadi berhati-hatilah: because bad weather adalah salah. Consequently dan as a result (akibatnya, oleh itu) memperkenalkan akibat, sering selepas koma bertitik atau noktah; hence (oleh sebab itu) sangat formal dan sering terletak sebelum kata nama: hence the name (itulah asal namanya). Tentang tanda baca: selepas kata seperti nevertheless, moreover atau consequently di awal ayat biasanya ada koma. Untuk menyambung dua ayat penuh dengan nevertheless, moreover atau consequently, gunakan noktah atau koma bertitik, bukan koma sahaja. Dalam perbualan harian kata-kata ini berbunyi kaku; lebih baik sebut but, also, so atau still."
+				],
+				"examples": [
+					{
+						"id": "b2-linkers-formal-1",
+						"text": "You can borrow my car provided that you bring it back by six.",
+						"translation": "Awak boleh pinjam kereta saya dengan syarat awak memulangkannya sebelum pukul enam.",
+						"focus": "provided that",
+						"distractors": [
+							"despite",
+							"owing to",
+							"whereas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-2",
+						"text": "Hurry up, otherwise we'll miss the train.",
+						"translation": "Cepat, kalau tidak kita akan terlepas kereta api.",
+						"focus": "otherwise",
+						"distractors": [
+							"provided",
+							"whereas",
+							"nevertheless"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-3",
+						"text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+						"translation": "Hotel itu mahal. Namun begitu, kami seronok menginap di situ.",
+						"focus": "Nevertheless",
+						"distractors": [
+							"Although",
+							"Despite",
+							"Whereas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-4",
+						"text": "My brother loves football, whereas I prefer tennis.",
+						"translation": "Abang saya sangat suka bola sepak, manakala saya lebih suka tenis.",
+						"focus": "whereas",
+						"distractors": [
+							"moreover",
+							"despite",
+							"therefore"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-5",
+						"text": "The flat is too small. Moreover, it's far from the station.",
+						"translation": "Pangsapuri itu terlalu kecil. Tambahan pula, tempatnya jauh dari stesen.",
+						"focus": "Moreover",
+						"distractors": [
+							"Whereas",
+							"Otherwise",
+							"Despite"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-6",
+						"text": "The flight was cancelled owing to bad weather.",
+						"translation": "Penerbangan itu dibatalkan akibat cuaca buruk.",
+						"focus": "owing to",
+						"distractors": [
+							"because",
+							"although",
+							"owing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-7",
+						"text": "The roads were icy; consequently, many schools were closed.",
+						"translation": "Jalan raya dilitupi ais; akibatnya, banyak sekolah ditutup.",
+						"focus": "consequently",
+						"distractors": [
+							"despite",
+							"whereas",
+							"although"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-8",
+						"text": "Besides being cheap, the café is very friendly.",
+						"translation": "Selain murah, kafe itu sangat mesra.",
+						"focus": "Besides",
+						"distractors": [
+							"Beside",
+							"Except",
+							"Moreover"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"provided",
+					"otherwise",
+					"nevertheless",
+					"whereas",
+					"moreover",
+					"furthermore",
+					"besides",
+					"owing",
+					"consequently",
+					"hence"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "She is being silly: stative verbs with a dynamic meaning",
+			"lesson": {
+				"id": "b2-stative-dynamic",
+				"level": "b2",
+				"title": "Keadaan atau perbuatan: I think / I'm thinking, she is being silly",
+				"summary": "Ada kata kerja yang menyatakan keadaan dalam satu makna (tanpa bentuk -ing) dan perbuatan dalam makna lain: think (berpendapat / memikirkan), have (memiliki / makan, mengalami), see (faham / berjumpa), taste, smell, be (She's being silly = dia sedang buat perangai mengarut).",
+				"pattern": [
+					"Keadaan, bentuk simple sahaja: I think you're right. They have a house. I see what you mean.",
+					"Perbuatan, boleh juga continuous: I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+					"be + being + kata adjektif = sedang berkelakuan begitu: Why is Tom being so rude?"
+				],
+				"body": [
+					"Stative verbs (kata kerja keadaan) menyatakan keadaan, pendapat atau pemilikan dan biasanya tidak dipakai dalam bentuk continuous: I think you're right (saya rasa awak betul), bukan I'm thinking you're right. Namun sebahagian kata kerja ini ada makna kedua yang menyatakan perbuatan, dan dalam makna itu bentuk continuous boleh digunakan. Jadi bentuknya menunjukkan makna yang dimaksudkan. Think dalam bentuk simple biasanya bermaksud rasa, berpendapat, dan dalam bentuk continuous memikirkan, menimbangkan: I'm thinking about what to do (saya sedang memikirkan apa yang patut saya buat). Untuk sesuatu yang anda lakukan berulang kali, think about (memikirkan, teringat akan) juga dipakai dalam bentuk simple: I often think about my childhood (saya sering teringat akan zaman kanak-kanak saya). Have bermaksud memiliki, ada, dan dalam makna ini hanya bentuk simple dipakai: They have a lovely house (mereka ada rumah yang cantik). Dalam ungkapan tetap untuk makan, minum atau mengalami sesuatu, have ialah kata kerja perbuatan: We're having lunch (kami sedang makan tengah hari), I'm having a shower (saya sedang mandi), Are you having a good time? (awak seronok?)",
+					"See bermaksud melihat atau faham, dan dalam makna ini kekal dalam bentuk simple: I see what you mean (saya faham maksud awak). Dalam bentuk continuous maknanya berjumpa, ada janji temu, selalunya untuk rancangan: I'm seeing Anna tonight (saya akan berjumpa Anna malam ini). Taste dan smell dalam bentuk simple menerangkan sifat sesuatu: This soup tastes wonderful (sup ini sedap sekali). Dalam bentuk continuous maksudnya merasa makanan dan menghidu sesuatu, iaitu perbuatan yang disengajakan: The chef is tasting the sauce (chef itu sedang merasa sos itu). Look pun serupa: You look tired (awak nampak letih) berbanding I'm looking at the photos (saya sedang melihat gambar-gambar itu). Dengan feel (berasa), kedua-dua bentuk hampir sama maknanya: I feel ill dan I'm feeling ill (saya berasa tidak sihat), dan kedua-duanya betul.",
+					"Be biasanya kata kerja keadaan: She is silly bermaksud dia memang orangnya suka mengarut. Dengan being + kata adjektif, anda menyatakan bahawa seseorang sedang berkelakuan begitu, selalunya buat sementara atau dengan sengaja: She's being silly (dia sedang buat perangai mengarut), Why is Tom being so rude today? (kenapa Tom bersikap biadab sangat hari ini?). Ini hanya boleh dengan sifat yang dapat dikawal (rude, silly, careful, nice), bukan dengan tall atau ill. Kata sedang dalam bahasa Melayu boleh membantu, tetapi kata itu sering ditinggalkan, jadi tanya diri sendiri: adakah ini pendapat atau keadaan, atau sesuatu yang sedang dilakukan?"
+				],
+				"examples": [
+					{
+						"id": "b2-stative-dynamic-1",
+						"text": "I think you're right.",
+						"translation": "Saya rasa awak betul.",
+						"focus": "think",
+						"distractors": [
+							"am thinking",
+							"thinking"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-2",
+						"text": "I'm thinking about what to do, so please be quiet.",
+						"translation": "Saya sedang memikirkan apa yang patut saya buat, jadi tolong diam.",
+						"focus": "I'm thinking",
+						"distractors": [
+							"I think",
+							"I thinking"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-3",
+						"text": "We're having lunch at the moment – can I call you back?",
+						"translation": "Kami sedang makan tengah hari sekarang – boleh saya telefon awak semula?",
+						"focus": "We're having",
+						"distractors": [
+							"We have",
+							"We're have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-4",
+						"text": "They have a lovely house in the country.",
+						"translation": "Mereka ada rumah yang cantik di luar bandar.",
+						"focus": "have",
+						"distractors": [
+							"are having",
+							"having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-5",
+						"text": "I'm seeing Anna tonight.",
+						"translation": "Saya akan berjumpa Anna malam ini. (sudah dirancang)",
+						"focus": "I'm seeing",
+						"distractors": [
+							"I see",
+							"I'm see"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-6",
+						"text": "I see what you mean.",
+						"translation": "Saya faham maksud awak.",
+						"focus": "see",
+						"distractors": [
+							"am seeing",
+							"seeing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-7",
+						"text": "Why is Tom being so rude today?",
+						"translation": "Kenapa Tom bersikap biadab sangat hari ini?",
+						"focus": "being",
+						"distractors": [
+							"be",
+							"been"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-8",
+						"text": "This soup tastes wonderful.",
+						"translation": "Sup ini sedap sekali.",
+						"focus": "tastes",
+						"distractors": [
+							"is tasting",
+							"taste"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"think",
+					"have",
+					"see",
+					"taste",
+					"smell",
+					"look",
+					"feel",
+					"be"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "none of, each of, a number of",
+			"lesson": {
+				"id": "b2-quantifiers",
+				"level": "b2",
+				"title": "Kata kuantiti: none of, each of, a number of, most people",
+				"summary": "Each of dan every + tunggal memakai kata kerja tunggal. A number of (beberapa) memakai kata kerja jamak, the number of (bilangan) kata kerja tunggal. Most people tanpa the dan tanpa of; the whole day, bukan all the day; not any atau no, tetapi bukan kedua-duanya sekali.",
+				"pattern": [
+					"each of / every + kata kerja tunggal; neither of + dua, none of + tiga atau lebih",
+					"a number of + jamak + kata kerja jamak; the number of + jamak + kata kerja tunggal",
+					"most people (bukan the most people); the whole day; There isn't any... = There's no..."
+				],
+				"body": [
+					"Each, every one, neither, either, none dan all memakai of sebelum kata nama yang ada artikel atau penentu milik, atau sebelum kata ganti nama: each of the rooms (setiap bilik itu), none of my friends (tiada seorang pun kawan saya), all of us (kami semua). Dengan all, of sebelum kata nama boleh juga digugurkan: all the rooms, all my friends. Tanpa penentu, of tidak dipakai: each room, every student. Each of dan every one of memakai kata kerja tunggal: Each of the rooms has its own bathroom (setiap bilik itu ada bilik mandi sendiri). Dengan none of, neither of dan either of + jamak, kata kerja jamak juga lazim dalam perbualan harian (None of us are ready; lebih formal None of us is ready); kedua-duanya betul. Neither (kedua-duanya tidak) dan either (salah satu daripada dua) merujuk tepat dua, none (tiada satu pun) tiga atau lebih. Every dan each kedua-duanya bermaksud setiap; each menekankan setiap satu, every seluruh kumpulan, dan every tidak berdiri sendiri atau bersama of: each of them atau every one of them, tetapi bukan every of them. Selepas every kata nama itu tunggal: every student, bukan every students; tetapi untuk selang masa atau jarak, nombor dengan jamak boleh mengikutinya: every two weeks (setiap dua minggu).",
+					"A number of people (beberapa orang, sejumlah orang) merujuk orangnya, maka kata kerjanya jamak: A number of people have complained. The number of tourists (bilangan pelancong) merujuk angkanya, maka tunggal: The number of tourists has doubled. Kata kerja Melayu tidak berubah mengikut bilangan, jadi perhatikan a dan the di sini. Most (kebanyakan) dipakai tanpa the apabila anda bercakap secara umum: Most people enjoy a day at the seaside (kebanyakan orang). Jangan menyebut the most people untuk makna ini; the most hanya bentuk superlatif (paling banyak, paling). Most of hanya diperlukan sebelum penentu atau kata ganti nama: most of my friends, most of them. Half of juga begitu: half of the class, tetapi boleh juga dipendekkan menjadi half the class.",
+					"Whole (seluruh, sepanjang) terletak antara artikel dengan kata nama: the whole day (sepanjang hari), my whole life. Dengan all, susunan katanya berbeza: all day (sepanjang hari), all the time (sepanjang masa); all the day adalah salah. Untuk makna tiada ada dua cara: no + kata nama dengan kata kerja positif (There's no milk left) atau not any (There isn't any milk left). Jika kedua-duanya digabungkan, terjadilah penafian berganda, yang salah dalam bahasa Inggeris standard: There isn't no milk."
+				],
+				"examples": [
+					{
+						"id": "b2-quantifiers-1",
+						"text": "Each of the rooms has its own bathroom.",
+						"translation": "Setiap bilik itu ada bilik mandi sendiri.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-2",
+						"text": "A number of people have complained.",
+						"translation": "Beberapa orang telah membuat aduan.",
+						"focus": "have",
+						"distractors": [
+							"has",
+							"is"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-3",
+						"text": "The number of tourists has doubled.",
+						"translation": "Bilangan pelancong telah meningkat dua kali ganda.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-4",
+						"text": "Every student gets a certificate.",
+						"translation": "Setiap pelajar mendapat sijil.",
+						"focus": "Every student",
+						"distractors": [
+							"Every students",
+							"Each students",
+							"All student"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-5",
+						"text": "Most people enjoy a day at the seaside.",
+						"translation": "Kebanyakan orang suka menghabiskan sehari di tepi laut.",
+						"focus": "Most people",
+						"distractors": [
+							"The most people",
+							"Most of people",
+							"The most of people"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-6",
+						"text": "Neither of my parents speaks French.",
+						"translation": "Kedua-dua ibu bapa saya tidak bertutur bahasa Perancis.",
+						"focus": "Neither of",
+						"distractors": [
+							"Neither",
+							"Not of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-7",
+						"text": "I spent the whole day in the garden.",
+						"translation": "Saya menghabiskan sepanjang hari di taman.",
+						"focus": "the whole day",
+						"distractors": [
+							"the all day",
+							"whole the day",
+							"all the whole day"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-8",
+						"text": "There isn't any milk left.",
+						"translation": "Sudah tiada susu lagi.",
+						"focus": "isn't any",
+						"distractors": [
+							"isn't no",
+							"is any"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"none",
+					"neither",
+					"either",
+					"each",
+					"every",
+					"number",
+					"most",
+					"whole",
+					"half"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "The team are or the team is?",
+			"lesson": {
+				"id": "b2-collective-nouns",
+				"level": "b2",
+				"title": "Kata nama kumpulan: the team are atau the team is?",
+				"summary": "Dalam bahasa Inggeris British, kata seperti team, family, government dan staff boleh memakai kata kerja jamak jika ahlinya yang dimaksudkan, dan tunggal untuk kumpulan sebagai satu unit. Police dan people (orang) sentiasa jamak. Bahasa Inggeris Amerika biasanya memakai tunggal.",
+				"pattern": [
+					"Kumpulan sebagai unit: The company was founded in 1950. Every family has its own traditions.",
+					"Ahli dimaksudkan (British): The team are in the changing room. They're getting changed.",
+					"sentiasa jamak: The police are... People are... Seorang: a police officer"
+				],
+				"body": [
+					"Collective nouns (kata nama kumpulan) merujuk sekumpulan orang: team (pasukan), family (keluarga), government (kerajaan), staff (kakitangan), company (syarikat), committee (jawatankuasa). Dalam bahasa Melayu kata kerjanya tidak berubah: Pasukan itu bermain dengan baik. Dalam bahasa Inggeris British, anda perlu memilih. Jika anda memikirkan kumpulan itu sebagai satu unit, gunakan tunggal dan it: The company was founded in 1950 (syarikat itu diasaskan pada tahun 1950), Every family has its own traditions (setiap keluarga ada tradisinya sendiri). Jika anda memikirkan orang-orang yang melakukan sesuatu, selalunya gunakan jamak dan they: The team are in the changing room. They're getting changed (pasukan itu ada di bilik persalinan; mereka sedang menyalin pakaian), My family are all coming for Christmas. Yang penting, kekalkan satu bentuk sahaja dalam satu ayat.",
+					"Bahasa Inggeris Amerika hampir selalu memakai tunggal (The team is winning), dan dalam bahasa Inggeris British pun bentuk tunggal tidak salah jika kumpulan itu dimaksudkan sebagai satu keseluruhan. Namun dalam sukan, penutur British biasanya memakai jamak, termasuk dengan nama negara dan kelab, kerana para pemain yang dimaksudkan: England are winning (England sedang mendahului), Arsenal have scored. Jangan keliru dengan hal ini: England is a country memang biasa.",
+					"Police (polis) dan people (orang) sentiasa jamak: The police are looking for the driver (polis sedang mencari pemandu itu), People are very friendly here. Kata polis dalam bahasa Melayu boleh merujuk pasukan dan juga seorang anggota, maka orang mudah menyebut the police is atau a police; kedua-duanya salah. Untuk seorang sahaja, sebut a police officer (seorang anggota polis), bukan a police; a person, bukan a people. Begitu juga staff: seorang kakitangan ialah a member of staff, bukan a staff, dan staffs tidak dipakai dalam makna ini. Data (data) dan media (media) asalnya bentuk jamak Latin; kini kedua-duanya biasanya dipakai dengan tunggal (The data shows...), dan dalam gaya ilmiah juga dengan jamak. Kedua-duanya betul."
+				],
+				"examples": [
+					{
+						"id": "b2-collective-nouns-1",
+						"text": "The police are looking for the driver.",
+						"translation": "Polis sedang mencari pemandu itu.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"was"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-2",
+						"text": "People are very friendly here.",
+						"translation": "Orang di sini sangat mesra.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"does"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-3",
+						"text": "A police officer stopped me on the motorway.",
+						"translation": "Seorang anggota polis menahan saya di lebuh raya.",
+						"focus": "police officer",
+						"distractors": [
+							"police",
+							"polices"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-4",
+						"text": "The team are in the changing room. They're getting changed.",
+						"translation": "Pasukan itu ada di bilik persalinan. Mereka sedang menyalin pakaian.",
+						"focus": "They're",
+						"distractors": [
+							"It's",
+							"He's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-5",
+						"text": "The company was founded in 1950 by two brothers.",
+						"translation": "Syarikat itu diasaskan pada tahun 1950 oleh dua orang adik-beradik lelaki.",
+						"focus": "was",
+						"distractors": [
+							"are",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-6",
+						"text": "Every family has its own traditions.",
+						"translation": "Setiap keluarga ada tradisinya sendiri.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-7",
+						"text": "Two members of staff are off sick today.",
+						"translation": "Dua orang kakitangan bercuti sakit hari ini.",
+						"focus": "members of staff",
+						"distractors": [
+							"staffs",
+							"staff's",
+							"stuffs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"team",
+					"family",
+					"government",
+					"staff",
+					"company",
+					"police",
+					"people",
+					"data",
+					"media"
+				]
+			}
+		}
+	]
+}

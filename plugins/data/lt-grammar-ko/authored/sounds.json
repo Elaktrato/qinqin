@@ -1,0 +1,317 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading Lithuanian: letters and sounds",
+			"lesson": {
+				"id": "sounds-letters",
+				"level": "sounds",
+				"title": "리투아니아어 읽기: 글자와 소리",
+				"summary": "리투아니아어는 거의 적힌 대로 읽어요. 추가 글자(ą ę į ų ė y ū č š ž), 두 글자로 적는 ch, dz, dž, ts로 읽는 c, 그리고 ačiū에서처럼 앞 자음을 연음으로 만들기만 하는 i를 익혀 보세요.",
+				"pattern": [
+					"č ≈ ‘차’의 ㅊ, š ≈ ‘쉬’의 첫소리, ž = š에 목청 울림을 더한 소리, c ≈ ‘츠’의 첫소리",
+					"ą ę į ų ū y ė는 긴 모음, į와 y는 같은 소리",
+					"자음 + i + 다른 모음: i는 자음을 연음으로 만들기만 해요 (ačiū, šiuo, kiaušinis)"
+				],
+				"body": [
+					"리투아니아어는 로마자에 몇 글자를 더해서 써요. 철자가 아주 규칙적이어서 글자마다 어떤 소리가 나는지 알면 거의 모든 단어를 소리 내어 읽을 수 있어요. 자음은 대부분 로마자를 보고 짐작하는 소리와 비슷해요. 새로 익힐 것은 č, š, ž예요. č는 ‘차’의 ㅊ과 비슷하고(čia, ‘여기’), š는 ‘쉬’의 첫소리와 비슷해요(šuo, ‘개’). ž는 š를 발음하면서 목청을 울리는 소리예요(žmona, ‘아내’). 한국어에는 ž에 꼭 맞는 소리가 없어서 ㅈ으로 바꿔 말하기 쉬운데, 혀끝을 입천장에 붙이지 않고 공기를 계속 내보내야 해요. 글자 c는 혼자 쓰이면 ㅋ이나 ㅅ 소리가 아니라 언제나 ts 소리예요(centras, ‘중심, 시내’). ‘츠’의 첫소리와 비슷하지만 혀끝을 윗니 바로 뒤에 대고 내요. 두 글자가 한 소리를 나타내기도 해요. ch는 목 안쪽에서 거칠게 내는 ㅎ 같은 소리이고(choras, ‘합창단’), dz는 d와 z를 한 번에 내는 소리이며(dzūkas, ‘주키야(Dzūkija) 지방 남자’), dž는 ‘아주’의 ㅈ처럼 목청을 울리는 소리예요(džiaugsmas, ‘기쁨’).",
+					"리투아니아어에는 짧은 모음과 긴 모음이 있고, 길이만으로 두 단어가 구별되기도 하니까 모음을 하나하나 주의해서 읽으세요. 요즘 한국어에서는 모음의 길이를 거의 구별하지 않아서 놓치기 쉬운 부분이에요. 아래에 작은 갈고리가 달린 ą, ę, į, ų는 옛날에는 콧소리 모음이었지만, 지금은 그냥 긴 a, 긴 e, 긴 i, 긴 u예요. knygą(‘책을’, 목적어)의 ą는 콧소리가 전혀 없는 긴 a예요. 글자 y도 긴 i라서 gyventi(‘살다’)의 y와 įdomus(‘재미있는’)의 į는 같은 소리예요. ū는 ačiū(‘고맙습니다’)와 sūnus(‘아들’)에서처럼 긴 u이고, 그냥 u는 짧은 ‘우’에 가까워요. ė는 입을 조금만 벌리고 길게 내는 ‘에’예요(upė, ‘강’). 그냥 e는 입을 크게 벌리는 소리로, ‘애’보다 더 벌려서 ‘아’ 쪽에 가깝게 낼 때가 많아요(medis, ‘나무’). o는 보통 길게 ‘오’처럼 읽되 입을 조금 더 벌려요(namo, ‘집으로’).",
+					"자음은 거의 모두 경음(단단한 소리)과 연음(부드러운 소리)의 두 가지로 발음돼요. 여기서 경음은 한국어의 된소리와는 다른 말이에요. i, y, į, e, ę, ė 앞에서 자음은 연음이 돼요. 연음은 혀의 가운데를 입천장 쪽으로 올려서 내는 소리로, ‘뉴’의 ㄴ과 조금 비슷해요. 모음을 따라 자연스럽게 연음이 되기 때문에 따로 애쓸 일은 많지 않아요. 주의할 것은 철자예요. a, o, u, ū 앞의 자음을 연음으로 만들 때 리투아니아어에서는 i를 쓰는데, 이 i는 독립된 모음이 아니에요. ačiū(‘고맙습니다’)의 i는 č를 연음으로 만들기만 해요. 그래서 a-či-ū가 아니라 a-čū처럼 두 음절로 읽어요. 이렇게 연음을 나타내는 i는 šiuo(‘이것으로’), 대략 ‘캬우-시-니스’처럼 세 음절로 읽는 kiaušinis(‘달걀’), 그리고 broliai(‘형제들’)나 tikiu(‘나는 믿는다’) 같은 많은 어미에도 나와요.",
+					"연음을 나타내는 이 i 말고는 소리 나지 않는 글자가 없으니까 보이는 글자를 모두 읽으세요. laikraštis(‘신문’)는 세 음절이고 자음을 하나도 빠뜨리지 않고 발음해요. 이때 한국어 습관대로 자음 사이에 ‘으’를 넣으면 음절이 늘어나니까 자음끼리 바로 이어서 말하세요. 두 모음을 한 음절로 읽는 경우도 있어요. ai는 ‘아이’(laikas, ‘시간’), ei는 ‘에이’(eiti, ‘가다’), au는 ‘아우’(autobusas, ‘버스’)를 한 음절로 붙여 읽는 소리와 비슷해요. ie는 ‘이’에서 시작해 ‘에’로 미끄러지고(pienas, ‘우유’), uo는 ‘우’에서 시작해 ‘오’로 미끄러져요(duona, ‘빵’). 어느 음절에 강세가 있는지는 글자에 나타나지 않아요. 강세는 따로 한 과에서 다뤄요."
+				],
+				"examples": [
+					{
+						"id": "sounds-letters-1",
+						"text": "Ačiū, labai skanu.",
+						"translation": "고맙습니다, 아주 맛있어요.",
+						"focus": "Ačiū",
+						"distractors": [
+							"Aciu",
+							"Ačių",
+							"Aču"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-2",
+						"text": "Čia mano šuo.",
+						"translation": "얘는 제 개예요.",
+						"focus": "šuo",
+						"distractors": [
+							"suo",
+							"šiuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-3",
+						"text": "Kiaušinis yra šaldytuve.",
+						"translation": "달걀은 냉장고에 있어요.",
+						"focus": "Kiaušinis",
+						"distractors": [
+							"Kaušinis",
+							"Kiausinis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-4",
+						"text": "Mano draugas gyvena Vilniuje.",
+						"translation": "제 친구는 빌뉴스에 살아요.",
+						"focus": "gyvena",
+						"distractors": [
+							"givena",
+							"gyvęna"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-5",
+						"text": "Mano žmona geria arbatą.",
+						"translation": "제 아내가 차를 마시고 있어요.",
+						"focus": "žmona",
+						"distractors": [
+							"zmona",
+							"šmona"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-6",
+						"text": "Vaikai žaidžia kieme.",
+						"translation": "아이들이 마당에서 놀고 있어요.",
+						"focus": "žaidžia",
+						"distractors": [
+							"žaidzia",
+							"žaidčia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-7",
+						"text": "Centras yra netoli.",
+						"translation": "시내 중심은 멀지 않아요.",
+						"focus": "Centras",
+						"distractors": [
+							"Tsentras",
+							"Čentras",
+							"Kentras"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-8",
+						"text": "Choras dainuoja bažnyčioje.",
+						"translation": "합창단이 교회에서 노래하고 있어요.",
+						"focus": "Choras",
+						"distractors": [
+							"Koras",
+							"Horas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"tags": [
+					"pronunciation"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Stress and the accent marks",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"title": "강세와 강세 부호",
+				"summary": "리투아니아어의 강세는 자유로워요. 어느 음절에나 올 수 있고, 한 단어의 여러 형태 사이에서 자리를 옮기기도 해요. 사전과 이 앱은 강세를 양음 부호, 억음 부호, 물결 부호의 세 가지로 표시하지만, 보통 글에서는 쓰지 않아요.",
+				"pattern": [
+					"강세는 자유로워요: 단어의 어느 음절에나 올 수 있어요",
+					"한 단어의 여러 형태 사이에서 자리를 옮길 수 있어요",
+					"강세 부호는 사전과 이 앱에만 있고, 보통 글에는 절대 쓰지 않아요"
+				],
+				"body": [
+					"두 음절 이상인 리투아니아어 단어에는 다른 음절보다 더 세게 말하는 강세 음절이 하나 있는데, 보통 철자로는 그것이 어느 음절인지 알 수 없어요. 한국어 표준어에는 단어의 뜻을 구별하는 강세가 없어서 모든 음절을 고르게 말하기 쉬우니 특히 신경 쓰세요. 강세는 자유로워서 vyras(‘남자’)처럼 첫음절에 올 수도 있고, ranka(‘손’)처럼 끝음절에 올 수도 있고, 더 긴 단어에서는 가운데에 올 수도 있어요. 또 강세는 움직여요. 한 단어라도 형태가 바뀌면 강세 자리가 달라질 수 있다는 뜻이에요. vaikas(‘아이’)는 첫음절에 강세가 있지만, 복수형 vaikai(‘아이들’)는 끝음절에 강세가 있어요. 이런 명사와 동사가 많아서, 한 형태의 강세를 안다고 다른 형태의 강세까지 알 수는 없어요.",
+					"보통 글에는 이런 정보가 전혀 나타나지 않기 때문에 사전, 교재, 그리고 이 앱은 세 가지 부호로 강세를 표시해요. 양음 부호(ˊ)는 강세가 있는 긴 모음이나 이중 모음에 붙어요: výras(‘남자’). 억음 부호(ˋ)는 강세가 있는 짧은 모음에 붙어요: rankà(‘손’), knygà(‘책’), žmogùs(‘사람’). 물결 부호(˜)도 강세가 있는 긴 음절을 나타내요: vaĩkas(‘아이’), namõ(‘집으로’). 같은 음절 안에서 모음 뒤에 l, m, n, r 중 하나가 오면 물결 부호가 그 자음 위에 붙기도 해요: vil̃kas(‘늑대’). vaĩkas의 강세는 복수형에서 끝으로 옮겨 가요: vaikaĩ(‘아이들’).",
+					"양음 부호와 물결 부호는 둘 다 그 음절에 강세를 두고 길게 말하라는 표시예요. 둘의 차이는 음의 높낮이예요. 양음 부호에서는 목소리가 높게 시작해서 내려가고, 물결 부호에서는 올라가요. 언어학자에게는 중요한 차이이고 어미가 달라지는 몇몇 현상도 이것으로 설명되지만, 학습자는 이 차이를 지키지 않아도 말이 충분히 잘 통해요. 중요한 것은 맞는 음절에 강세를 두고, 긴 모음은 길게, 짧은 모음은 짧게 말하는 거예요. 새 단어를 배울 때는 부호가 어디에 있는지 보고, 그 자리에 강세를 두어 몇 번 소리 내어 말해 보세요.",
+					"보통 리투아니아어 글에서는 이 부호를 절대 쓰지 않아요. 책, 신문, 표지판, 메시지 어디에도 없으니까 글을 쓸 때 붙이지 마세요. 이 앱에서도 문장은 보통 방식대로 적혀 있고, 앱이 사전에서 가져온 강세 부호를 단어 위에 그려 줘요. 읽기를 돕는 표시로만 쓰고, 철자의 일부로 생각하지 마세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Tas vyras yra mano tėvas.",
+						"translation": "그 남자는 제 아버지예요.",
+						"focus": "vyras",
+						"distractors": [
+							"vyrą",
+							"vyro"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Mano ranka šalta.",
+						"translation": "제 손이 차가워요.",
+						"focus": "ranka",
+						"distractors": [
+							"ranką",
+							"rankos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Vaikas miega.",
+						"translation": "아이가 자고 있어요.",
+						"focus": "Vaikas",
+						"distractors": [
+							"Vaiką",
+							"Vaiko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "Vaikai jau miega.",
+						"translation": "아이들이 벌써 자고 있어요.",
+						"focus": "Vaikai",
+						"distractors": [
+							"Vaikų",
+							"Vaikus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Miške gyvena vilkas.",
+						"translation": "숲에 늑대가 한 마리 살아요.",
+						"focus": "vilkas",
+						"distractors": [
+							"vilką",
+							"vilko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Vakare einu namo.",
+						"translation": "저는 저녁에 집으로 가요.",
+						"focus": "namo",
+						"distractors": [
+							"namuose",
+							"namas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Ši knyga labai įdomi.",
+						"translation": "이 책은 아주 재미있어요.",
+						"focus": "knyga",
+						"distractors": [
+							"knygą",
+							"knygos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Jis geras žmogus.",
+						"translation": "그는 좋은 사람이에요.",
+						"focus": "žmogus",
+						"distractors": [
+							"žmogų",
+							"žmonės"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"tags": [
+					"pronunciation"
+				]
+			}
+		}
+	]
+}

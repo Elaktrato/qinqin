@@ -1,0 +1,2085 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The conditional: norėčiau, dirbčiau",
+			"lesson": {
+				"id": "b1-conditional",
+				"level": "b1",
+				"title": "Сослагательное наклонение: norėčiau, dirbčiau",
+				"summary": "Сослагательное наклонение образуется от инфинитива: отбросьте -ti и добавьте -čiau, -tum, -tų, -tume, -tumėte. Оно соответствует русским формам с «бы» и делает просьбу вежливой: Norėčiau kavos (Я бы хотел кофе), Ar galėtumėte padėti? (Не могли бы вы помочь?)",
+				"pattern": [
+					"инфинитив без -ti + čiau, tum, tų, tume, tumėte, tų: dirbčiau, dirbtum, dirbtų",
+					"вежливость: Norėčiau kavos. Ar galėtumėte man padėti?",
+					"совет: Tu turėtum daugiau ilsėtis."
+				],
+				"body": [
+					"Литовское сослагательное наклонение передаёт то, что по-русски выражают прошедшее время и частица «бы». Отдельной частицы в литовском нет: всё значение заключено в окончании, и оно показывает лицо, а не род. Образовать эту форму очень легко, потому что она строится прямо от инфинитива: отбросьте -ti и добавьте личные окончания. От dirbti (работать): aš dirbčiau (я бы работал, я бы работала), tu dirbtum, jis, ji, jie и jos dirbtų, mes dirbtume, jūs dirbtumėte. Так ведут себя все глаголы, как бы ни выглядело их настоящее время: norėti (хотеть) даёт norėčiau, galėti (мочь) даёт galėčiau, būti (быть) даёт būčiau, važiuoti (ехать) даёт važiuotume, skaityti (читать) даёт skaitytų. Как и в других временах, в третьем лице одна форма для «он», «она» и «они». Для «мы» грамматики приводят и более длинную форму, dirbtumėme; она правильна, но чаще всего вы услышите dirbtume. Отрицание, как обычно, пишется слитно: nedirbčiau (я бы не работал).",
+					"Первое повседневное применение этой формы: вежливость. Noriu (я хочу) вполне подходит в разговоре с друзьями, но в магазине, в кафе или с незнакомыми литовцы смягчают его до norėčiau (я бы хотел): Norėčiau kavos (Я бы хотел кофе). Обратите внимание на родительный падеж kavos: norėti (хотеть) требует родительного падежа того, чего хотят, как вы уже видели в Noriu kavos. Так же становятся вежливыми вопросы: Ar galėtumėte man padėti? (Не могли бы вы мне помочь?) Ar galėtum atidaryti langą? (Не мог бы ты открыть окно?) Ką jūs man patartumėte? (Что бы вы мне посоветовали?) По-русски такая просьба обычно содержит «не», а по-литовски здесь стоит просто ar без отрицания. Форма jūs на -tumėte служит вежливым обращением и к одному человеку, с которым вы мало знакомы.",
+					"Сослагательное наклонение глагола turėti (иметь) означает «следовало бы, стоило бы»: Tu turėtum daugiau ilsėtis (Тебе следовало бы больше отдыхать). Так же употребляется reikėtų (надо бы), но с дательным падежом: Tau reikėtų pailsėti (Тебе надо бы отдохнуть). Это мягче, чем turi (ты должен) и reikia (надо). Сослагательное наклонение употребляется и само по себе, когда речь идёт о том, что произошло бы при других обстоятельствах: Jie niekada taip nepasakytų (Они бы никогда так не сказали). Būtų gerai (Было бы хорошо): эта фраза будет нужна вам постоянно. Условиям с jei (если) посвящены отдельные уроки.",
+					"Ещё одна ловушка: русские формы с «бы» содержат прошедшее время, но литовское сослагательное наклонение само по себе о прошлом не говорит. Для действий, которые регулярно повторялись в прошлом, оно не используется. Там, где по-русски стоит простое «играл» или «бывало, играл», литовский берёт многократное прошедшее время на -davo, которому посвящён отдельный урок: Kai buvau mažas, dažnai žaisdavau kieme (Когда я был маленьким, я часто играл во дворе)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditional-1",
+						"text": "Aš norėčiau puodelio kavos su pienu.",
+						"translation": "Я бы хотел чашку кофе с молоком.",
+						"focus": "norėčiau",
+						"distractors": [
+							"norėtų",
+							"norėtum",
+							"norėtumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-2",
+						"text": "Atsiprašau, ar jūs galėtumėte man padėti?",
+						"translation": "Извините, не могли бы вы мне помочь?",
+						"focus": "galėtumėte",
+						"distractors": [
+							"galėtume",
+							"galėčiau",
+							"galėtum"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-3",
+						"text": "Mes mielai važiuotume prie jūros.",
+						"translation": "Мы бы с удовольствием поехали к морю.",
+						"focus": "važiuotume",
+						"distractors": [
+							"važiuočiau",
+							"važiuotų",
+							"važiuotumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-4",
+						"text": "Tu turėtum daugiau ilsėtis.",
+						"translation": "Тебе следовало бы больше отдыхать.",
+						"focus": "turėtum",
+						"distractors": [
+							"turėčiau",
+							"turėtų",
+							"turėtumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-5",
+						"text": "Jie niekada taip nepasakytų.",
+						"translation": "Они бы никогда так не сказали.",
+						"focus": "nepasakytų",
+						"distractors": [
+							"nepasakyčiau",
+							"nepasakytume",
+							"pasakytų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-6",
+						"text": "Kokią knygą jūs man patartumėte?",
+						"translation": "Какую книгу вы бы мне посоветовали?",
+						"focus": "patartumėte",
+						"distractors": [
+							"patartume",
+							"patarčiau",
+							"patartų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-7",
+						"text": "Kai buvau mažas, dažnai žaisdavau kieme.",
+						"translation": "Когда я был маленьким, я часто играл во дворе.",
+						"focus": "žaisdavau",
+						"distractors": [
+							"žaisčiau",
+							"žaistų",
+							"žaistum"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"norėti",
+					"galėti",
+					"turėti",
+					"būti"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Real conditions: jei, jeigu",
+			"lesson": {
+				"id": "b1-if-real",
+				"level": "b1",
+				"title": "Реальные условия: jei, jeigu",
+				"summary": "Jei и jeigu (если) вводят условие, которое действительно может выполниться. Если условие относится к будущему, после jei стоит будущее время, как и в русском: Jei lis, liksime namie (Если пойдёт дождь, мы останемся дома). Для общих истин берут настоящее время.",
+				"pattern": [
+					"Jei / Jeigu + будущее, будущее: Jei lis, liksime namie.",
+					"Jei + настоящее, настоящее: Jei lyja, mes važiuojame autobusu.",
+					"Jei + настоящее или прошедшее, повелительное: Jei pavargai, pailsėk."
+				],
+				"body": [
+					"Jei и jeigu оба значат «если» и взаимозаменяемы: jei короче и немного чаще встречается на письме, jeigu так же хорошо звучит в речи. Они вводят реальное условие, то есть такое, которое вполне может выполниться. Придаточное с jei может стоять и в начале, и в конце, и от главного предложения его всегда отделяет запятая: Jei lis, liksime namie (Если пойдёт дождь, мы останемся дома) или Liksime namie, jei lis.",
+					"С временами вам повезло: логика здесь та же, что в русском. Если условие относится к будущему, после jei стоит будущее время, и следствие обычно тоже в будущем. Jei rytoj lis, liksime namie (Если завтра пойдёт дождь, мы останемся дома): lis это будущее время от lyti (идти, о дожде), liksime это будущее от likti (остаться). Jeigu tu vakare turėsi laiko, paskambink man (Если у тебя вечером будет время, позвони мне): turėsi буквально значит «ты будешь иметь». Jei rytoj lyja с настоящим временем поймут, и в непринуждённой речи такое можно услышать, но нормой служит будущее время, его и употребляйте.",
+					"Настоящее время нужно, когда условие относится к текущему моменту или к тому, что бывает вообще. Если речь о привычке или общей истине, в обеих частях стоит настоящее время: Jei lyja, mes visada važiuojame autobusu (Если идёт дождь, мы всегда ездим на автобусе). Если условие верно в данный момент, следствием часто бывает повелительное наклонение или предложение что-то сделать: Jei nori, galime eiti kartu (Если хочешь, можем пойти вместе). Возможно и прошедшее время, когда речь о том, что, может быть, уже произошло: Jei pavargai, pailsėk (Если ты устал, отдохни). В речи главное предложение иногда начинается с tai (то): Jei nenori, tai neik (Если не хочешь, то не ходи).",
+					"Не путайте jei с косвенным вопросом. Там, где по-русски стоит частица «ли», литовский ставит ar, а не jei. Nežinau, ar jis ateis (Я не знаю, придёт ли он) содержит вопрос, придёт он или нет; Jei jis ateis, pasakyk man (Если он придёт, скажи мне) ставит условие. Косвенным вопросам посвящён отдельный урок, как и нереальным условиям с сослагательным наклонением."
+				],
+				"examples": [
+					{
+						"id": "b1-if-real-1",
+						"text": "Jei rytoj lis, liksime namie.",
+						"translation": "Если завтра пойдёт дождь, мы останемся дома.",
+						"focus": "lis",
+						"distractors": [
+							"lyti",
+							"lijo",
+							"lytų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-2",
+						"text": "Jeigu tu vakare turėsi laiko, paskambink man.",
+						"translation": "Если у тебя вечером будет время, позвони мне.",
+						"focus": "turėsi",
+						"distractors": [
+							"turėsiu",
+							"turės",
+							"turėsite"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-3",
+						"text": "Jei lyja, mes visada važiuojame autobusu.",
+						"translation": "Если идёт дождь, мы всегда ездим на автобусе.",
+						"focus": "važiuojame",
+						"distractors": [
+							"važiuojate",
+							"važiuoja",
+							"važiuoti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-4",
+						"text": "Jei pavargai, pailsėk.",
+						"translation": "Если ты устал, отдохни.",
+						"focus": "pailsėk",
+						"distractors": [
+							"pailsėti",
+							"pailsėjo",
+							"pailsėjau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-5",
+						"text": "Jeigu per pamoką ko nors nesuprasite, paklauskite mokytojo.",
+						"translation": "Если на уроке вы чего-нибудь не поймёте, спросите учителя.",
+						"focus": "Jeigu",
+						"distractors": [
+							"Ar",
+							"Bei",
+							"Nors"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-6",
+						"text": "Jei bus šilta, mes eisime maudytis.",
+						"translation": "Если будет тепло, мы пойдём купаться.",
+						"focus": "eisime",
+						"distractors": [
+							"eiti",
+							"ėjome",
+							"eisite"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-7",
+						"text": "Nežinau, ar jis ateis.",
+						"translation": "Я не знаю, придёт ли он.",
+						"focus": "ar",
+						"distractors": [
+							"jei",
+							"jeigu",
+							"kai"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jei",
+					"jeigu"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Unreal conditions: jei + conditional",
+			"lesson": {
+				"id": "b1-if-unreal",
+				"level": "b1",
+				"title": "Нереальные условия: jei + сослагательное наклонение",
+				"summary": "Если условие не выполнено или маловероятно, в обеих частях стоит сослагательное наклонение: Jei turėčiau laiko, važiuočiau (Если бы у меня было время, я бы поехал). Для прошлого добавляется действительное причастие прошедшего времени: būčiau žinojęs (я бы знал).",
+				"pattern": [
+					"Jei + сослагательное, сослагательное: Jei turėčiau laiko, važiuočiau.",
+					"о прошлом: Jei būčiau žinojęs, būčiau atėjęs.",
+					"для сравнения, реальное условие: Jei turėsiu laiko, važiuosiu."
+				],
+				"body": [
+					"Когда условие воображаемое, то есть сейчас не выполнено или вряд ли выполнится, литовский ставит сослагательное наклонение в обеих частях. Это похоже на русское «если бы…, … бы», только частицы нет: jei остаётся без изменений, а «бы» спрятано в глагольном окончании. Jei turėčiau laiko, važiuočiau į kalnus (Если бы у меня было время, я бы поехал в горы). И turėčiau (я бы имел), и važiuočiau (я бы поехал) стоят в сослагательном наклонении. Так же и в других лицах: Jeigu tu mokėtum vairuoti, galėtum mane pavežti (Если бы ты умел водить, ты мог бы меня подвезти). Jei būtų šilčiau, mes sėdėtume lauke (Если бы было теплее, мы бы сидели на улице). Не смешивайте эти формы с будущим или настоящим временем: Jei turėčiau laiko, važiuosiu неправильно.",
+					"Порядок частей свободный, между ними стоит запятая: Ką tu darytum, jei laimėtum milijoną? (Что бы ты делал, если бы выиграл миллион?) Русскому «на твоём месте» соответствует Jei aš būčiau tavo vietoje (буквально «если бы я был на твоём месте») или просто Aš tavo vietoje: Jei aš būčiau tavo vietoje, nesutikčiau (На твоём месте я бы не согласился). Такое же построение следует за Būtų gerai (Было бы хорошо) и похожими фразами: Būtų gerai, jei visi ateitų laiku (Было бы хорошо, если бы все пришли вовремя).",
+					"Русское «если бы я знал, я бы пришёл» годится и для настоящего, и для прошлого. В литовском для условия в прошлом, которое не выполнилось, есть особая форма: сослагательное наклонение глагола būti (быть) и действительное причастие прошедшего времени. Этому причастию посвящён отдельный урок; оно согласуется с подлежащим в роде и числе: мужчина скажет Jei būčiau žinojęs, būčiau atėjęs anksčiau, а женщина Jei būčiau žinojusi, būčiau atėjusi anksčiau (Если бы я знала, я бы пришла раньше). В повседневной речи многие и о прошлом говорят с простым сослагательным наклонением, а время ясно из контекста: Jei žinočiau, ateičiau.",
+					"Сравните реальное условие, при котором остаётся изъявительное наклонение: Jei rytoj turėsiu laiko, užeisiu pas tave (Если завтра у меня будет время, я зайду к тебе). Говорящий считает, что это вполне возможно. С сослагательным наклонением, Jei rytoj turėčiau laiko, užeičiau pas tave, он в этом сомневается. Выбор зависит от того, насколько вероятным вам кажется условие, как и в русском «если будет» и «если бы было»."
+				],
+				"examples": [
+					{
+						"id": "b1-if-unreal-1",
+						"text": "Jei turėčiau daugiau laiko, važiuočiau į kalnus.",
+						"translation": "Если бы у меня было больше времени, я бы поехал в горы.",
+						"focus": "važiuočiau",
+						"distractors": [
+							"važiuosiu",
+							"važiuoti",
+							"važiuoju"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-2",
+						"text": "Jei būtų šilčiau, mes sėdėtume lauke.",
+						"translation": "Если бы было теплее, мы бы сидели на улице.",
+						"focus": "būtų",
+						"distractors": [
+							"būti",
+							"esame",
+							"būtume"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-3",
+						"text": "Jeigu tu mokėtum vairuoti, galėtum mane pavežti.",
+						"translation": "Если бы ты умел водить машину, ты мог бы меня подвезти.",
+						"focus": "mokėtum",
+						"distractors": [
+							"mokėčiau",
+							"mokėtų",
+							"mokėtumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-4",
+						"text": "Ką tu darytum, jei laimėtum milijoną?",
+						"translation": "Что бы ты делал, если бы выиграл миллион?",
+						"focus": "darytum",
+						"distractors": [
+							"darysi",
+							"daryčiau",
+							"darytų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-5",
+						"text": "Jei aš būčiau tavo vietoje, nesutikčiau.",
+						"translation": "Если бы я был на твоём месте, я бы не согласился.",
+						"focus": "nesutikčiau",
+						"distractors": [
+							"nesutinku",
+							"nesutikti",
+							"nesutiksiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-6",
+						"text": "Jei būčiau žinojusi, būčiau atėjusi anksčiau.",
+						"translation": "Если бы я знала, я бы пришла раньше.",
+						"focus": "atėjusi",
+						"distractors": [
+							"atėjęs",
+							"atėjo",
+							"ateiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-7",
+						"text": "Būtų gerai, jei visi ateitų laiku.",
+						"translation": "Было бы хорошо, если бы все пришли вовремя.",
+						"focus": "ateitų",
+						"distractors": [
+							"ateidami",
+							"ateiti",
+							"ateitum"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-8",
+						"text": "Jei rytoj turėsiu laiko, užeisiu pas tave.",
+						"translation": "Если завтра у меня будет время, я зайду к тебе.",
+						"focus": "turėsiu",
+						"distractors": [
+							"turėčiau",
+							"turėjau",
+							"turėjo"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jei",
+					"jeigu"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Wishes and purpose: kad + conditional",
+			"lesson": {
+				"id": "b1-kad",
+				"level": "b1",
+				"title": "Желание и цель: kad + сослагательное наклонение",
+				"summary": "Когда вы хотите или просите, чтобы что-то сделал другой, или когда называете цель, после kad (чтобы) стоит сослагательное наклонение: Noriu, kad tu ateitum (Я хочу, чтобы ты пришёл); Atėjau, kad padėčiau (Я пришёл, чтобы помочь).",
+				"pattern": [
+					"Noriu, kad tu ateitum. Prašau, kad atsakytumėte.",
+					"цель: Atėjau, kad padėčiau. Kalbėk lėčiau, kad visi suprastų.",
+					"то же подлежащее: Noriu ateiti."
+				],
+				"body": [
+					"Русское «я хочу, чтобы ты пришёл» строится по-литовски почти так же: нужно придаточное с kad, а глагол в нём стоит в сослагательном наклонении: Noriu, kad tu ateitum į mano gimtadienį (Я хочу, чтобы ты пришёл на мой день рождения). Ateitum это сослагательное наклонение от ateiti (прийти), «ты бы пришёл»; прошедшее время, как в русском после «чтобы», здесь не ставят. По этому образцу строятся предложения со всеми глаголами желания, просьбы и необходимости: prašyti (просить): Mama prašo, kad vaikai grįžtų namo iki devynių (Мама просит, чтобы дети вернулись домой до девяти); reikia (нужно) и svarbu (важно): Svarbu, kad visi suprastų (Важно, чтобы все поняли). Перед kad всегда стоит запятая.",
+					"Сослагательное наклонение после kad передаёт и чужую просьбу или приказ. Pasakyk jam, kad man paskambintų (Скажи ему, чтобы он мне позвонил) пересказывает распоряжение Paskambink man! (Позвони мне!). Сравните Pasakyk jam, kad aš paskambinau (Скажи ему, что я позвонил): это простое сообщение с прошедшим временем. Получается, что kad соответствует и «что», и «чтобы», а разницу показывает форма глагола. Самостоятельное пожелание может начинаться с kad tik (лишь бы, только бы): Kad tik rytoj nelytų! (Лишь бы завтра не было дождя!)",
+					"Kad с сослагательным наклонением выражает и цель, «чтобы, для того чтобы»: Kalbėk lėčiau, kad visi suprastų (Говори медленнее, чтобы все поняли). Это правильно и тогда, когда подлежащее одно и то же: Atėjau, kad padėčiau tau (Я пришёл, чтобы помочь тебе). По-русски после «чтобы» здесь стоит инфинитив, а по-литовски после kad нужна личная форма: padėčiau, а не padėti. После глаголов движения цель выражают и простым инфинитивом без kad, это короче и очень употребительно: Atėjau tau padėti. Einu pirkti duonos (Иду купить хлеба).",
+					"Когда хочет и действует один и тот же человек, kad не нужно вовсе, достаточно инфинитива, как в русском: Jis nori išmokti vairuoti (Он хочет научиться водить машину). Придаточное с kad требуется, только если действовать должен кто-то другой: Jis nori, kad sūnus išmoktų vairuoti (Он хочет, чтобы сын научился водить машину). А после глаголов речи и знания kad значит просто «что», и за ним следуют обычные времена: Žinau, kad tu ateisi (Я знаю, что ты придёшь). Косвенной речи посвящён отдельный урок."
+				],
+				"examples": [
+					{
+						"id": "b1-kad-1",
+						"text": "Noriu, kad tu ateitum į mano gimtadienį.",
+						"translation": "Я хочу, чтобы ты пришёл на мой день рождения.",
+						"focus": "ateitum",
+						"distractors": [
+							"ateisi",
+							"ateiti",
+							"ateini"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-2",
+						"text": "Atėjau, kad padėčiau tau.",
+						"translation": "Я пришёл, чтобы помочь тебе.",
+						"focus": "padėčiau",
+						"distractors": [
+							"padėsiu",
+							"padėjau",
+							"padedu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-3",
+						"text": "Mama prašo, kad vaikai grįžtų namo iki devynių.",
+						"translation": "Мама просит, чтобы дети вернулись домой до девяти.",
+						"focus": "grįžtų",
+						"distractors": [
+							"grįžta",
+							"grįš",
+							"grįžtume"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-4",
+						"text": "Pasakyk jam, kad man paskambintų.",
+						"translation": "Скажи ему, чтобы он мне позвонил.",
+						"focus": "paskambintų",
+						"distractors": [
+							"paskambinti",
+							"paskambinčiau",
+							"paskambinus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-5",
+						"text": "Kalbėk lėčiau, kad visi suprastų.",
+						"translation": "Говори медленнее, чтобы все поняли.",
+						"focus": "suprastų",
+						"distractors": [
+							"supranta",
+							"suprasti",
+							"suprasiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-6",
+						"text": "Kad tik rytoj nelytų!",
+						"translation": "Лишь бы завтра не было дождя!",
+						"focus": "nelytų",
+						"distractors": [
+							"nelyti",
+							"nelyjant",
+							"nelijo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-7",
+						"text": "Jis nori išmokti vairuoti.",
+						"translation": "Он хочет научиться водить машину.",
+						"focus": "išmokti",
+						"distractors": [
+							"išmoktų",
+							"išmoks",
+							"išmoko"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kad"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Reported speech with kad",
+			"lesson": {
+				"id": "b1-reported",
+				"level": "b1",
+				"title": "Косвенная речь с kad",
+				"summary": "Чужие слова передают после kad или книжного jog (что). Время остаётся тем, какое употребил говорящий, как и в русском: Jis sakė, kad serga значит «Он сказал, что болеет» (его слова: я болею).",
+				"pattern": [
+					"Jis sakė: „Sergu.“ → Jis sakė, kad serga.",
+					"Ji parašė, kad atvažiuos rytoj.",
+					"kad = jog: Jis pasakė, jog vėluos."
+				],
+				"body": [
+					"Чтобы передать чужие слова, литовский использует глагол речи, запятую и kad (что): sakyti или pasakyti (говорить, сказать), rašyti (писать), atsakyti (ответить), pranešti (сообщить). На письме вам встретится и jog, которое значит то же, что kad, и звучит чуть более официально: Jis pasakė, jog vėluos dešimt minučių (Он сказал, что опоздает на десять минут). В нейтральной речи kad не опускают, а запятая перед ним обязательна, как в русском перед «что».",
+					"Главное правило: литовский сохраняет время исходных слов. Для вас это привычно, ведь и в русском время не сдвигается. Меняется только лицо: Jonas sakė: „Sergu.“ (Йонас сказал: «Я болею».) превращается в Jonas sakė, kad serga (Йонас сказал, что болеет). Serga стоит в настоящем времени, потому что в момент разговора Йонас болел. Точно так же будущее остаётся будущим: Ji parašė, kad atvažiuos rytoj (Она написала, что приедет завтра), а прошедшее остаётся прошедшим, если событие уже произошло: Jis sakė, kad vakar sirgo (Он сказал, что вчера болел).",
+					"Поэтому время глагола после kad важно для смысла. «Он сказал, что живёт в Каунасе» будет Jis sakė, kad gyvena Kaune, с настоящим gyvena, если он ещё жил там, когда это говорил. Jis sakė, kad gyveno Kaune значит, что он жил там раньше. То же и в новостях: Per radiją pranešė, kad rytoj snigs (По радио сообщили, что завтра пойдёт снег), с будущим временем. Местоимения и лицо меняются, как в русском: Aš nieko nežinau (Я ничего не знаю) превращается в Jis man atsakė, kad nieko nežino (Он ответил мне, что ничего не знает).",
+					"Прямая речь пишется после двоеточия в литовских кавычках: открывающие стоят внизу, закрывающие вверху; русские «ёлочки» здесь не ставят. Mokytoja pasakė: „Egzaminas bus sunkus.“ (Учительница сказала: «Экзамен будет трудным».) Чужие распоряжения передают через kad с сослагательным наклонением (Pasakyk jam, kad paskambintų, Скажи ему, чтобы он позвонил), об этом говорится в уроке о желаниях; в косвенных вопросах стоят ar и вопросительные слова, им посвящён отдельный урок."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-1",
+						"text": "Jonas sakė, kad serga.",
+						"translation": "Йонас сказал, что болеет.",
+						"focus": "serga",
+						"distractors": [
+							"sirgti",
+							"sergančio",
+							"sergant"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-2",
+						"text": "Ji parašė, kad atvažiuos rytoj.",
+						"translation": "Она написала, что приедет завтра.",
+						"focus": "atvažiuos",
+						"distractors": [
+							"atvažiuoti",
+							"atvažiavo",
+							"atvažiuodama"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-3",
+						"text": "Mokytoja pasakė, kad egzaminas bus sunkus.",
+						"translation": "Учительница сказала, что экзамен будет трудным.",
+						"focus": "bus",
+						"distractors": [
+							"būsiu",
+							"būti",
+							"būsime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-4",
+						"text": "Jis man atsakė, kad nieko nežino.",
+						"translation": "Он ответил мне, что ничего не знает.",
+						"focus": "nežino",
+						"distractors": [
+							"žino",
+							"nežinoti",
+							"nežinodamas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-5",
+						"text": "Per radiją pranešė, kad rytoj snigs.",
+						"translation": "По радио сообщили, что завтра пойдёт снег.",
+						"focus": "snigs",
+						"distractors": [
+							"snigo",
+							"sningant",
+							"snigti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-6",
+						"text": "Jis pasakė, jog vėluos dešimt minučių.",
+						"translation": "Он сказал, что опоздает на десять минут.",
+						"focus": "vėluos",
+						"distractors": [
+							"vėluodamas",
+							"vėluoti",
+							"vėluojant"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-7",
+						"text": "Jis sakė, kad gyvena Kaune.",
+						"translation": "Он сказал, что живёт в Каунасе.",
+						"focus": "gyvena",
+						"distractors": [
+							"gyventi",
+							"gyvenant",
+							"gyvendamas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kad",
+					"jog"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Indirect questions: ar, kas, kur",
+			"lesson": {
+				"id": "b1-indirect-questions",
+				"level": "b1",
+				"title": "Косвенные вопросы: ar, kas, kur",
+				"summary": "Косвенный вопрос, на который отвечают «да» или «нет», начинается с ar (ли), а не с jei. В остальных косвенных вопросах остаётся вопросительное слово: kas, ką, kur, kada, kiek. Порядок слов и время такие же, как в обычном предложении, перед вопросом стоит запятая.",
+				"pattern": [
+					"Nežinau, ar jis ateis.",
+					"Paklausk, kur jis gyvena. Ar žinai, kiek kainuoja bilietas?",
+					"с инфинитивом: Nežinau, ką jam padovanoti."
+				],
+				"body": [
+					"Косвенный вопрос это вопрос внутри другого предложения: «Я не знаю, придёт ли он», «Спроси, где он живёт». В литовском вопрос, на который отвечают «да» или «нет», превращается в придаточное с ar, тем же словом, с которого начинается прямой вопрос: Ar jis ateis? (Он придёт?) превращается в Nežinau, ar jis ateis (Я не знаю, придёт ли он). Русское «ли» стоит после первого слова придаточного, а ar стоит в самом начале, сразу после запятой. Jei (если) сюда не подходит: оно вводит только условие. Перед косвенным вопросом часто стоят žinoti (знать), klausti и paklausti (спрашивать, спросить), nesuprasti (не понимать), pasakyti (сказать), įdomu (интересно).",
+					"В остальных вопросах сохраняется вопросительное слово: kas (кто, что), kur (где, куда), kada (когда), kodėl (почему), kaip (как), kiek (сколько), kuris (который). Paklausk, kur jis gyvena (Спроси, где он живёт). Jis paklausė, kada prasideda filmas (Он спросил, когда начинается фильм). Русское «когда» здесь двоится: в вопросе нужно kada, а не kai; kai вводит придаточное времени (Kai grįšiu, paskambinsiu, Когда вернусь, позвоню). Kas меняет падеж в зависимости от роли в своём придаточном: Nesuprantu, ką tu nori pasakyti (Я не понимаю, что ты хочешь сказать), с винительным ką, потому что это дополнение к pasakyti (сказать). У русского «что» именительный и винительный совпадают, поэтому следите за выбором между kas и ką.",
+					"Три вещи вам уже знакомы по русскому. Время не сдвигается: Jis paklausė, kada prasideda filmas значит «Он спросил, когда начинается фильм», с настоящим временем prasideda, как в уроке о косвенной речи. Порядок слов тот же, что в прямом вопросе или утверждении, и слова не нужно переставлять; глагол не приходится выносить вперёд, как перед русским «ли». И сразу после вопросительного слова может стоять инфинитив: Nežinau, ką jam padovanoti (Я не знаю, что ему подарить), Nežinau, kur eiti (Я не знаю, куда идти).",
+					"Косвенный вопрос всегда отделяется от главного предложения запятой. В конце стоит точка, если только само главное предложение не вопрос: Ar žinai, kiek kainuoja bilietas? (Ты знаешь, сколько стоит билет?) Сравните условие, где как раз нужно jei: Jei jis paskambins, pasakyk, kad manęs nėra (Если он позвонит, скажи, что меня нет)."
+				],
+				"examples": [
+					{
+						"id": "b1-indirect-questions-1",
+						"text": "Nežinau, ar jis ateis.",
+						"translation": "Я не знаю, придёт ли он.",
+						"focus": "ar",
+						"distractors": [
+							"jei",
+							"jeigu",
+							"kai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-2",
+						"text": "Paklausk, kur jis gyvena.",
+						"translation": "Спроси, где он живёт.",
+						"focus": "kur",
+						"distractors": [
+							"kas",
+							"ką",
+							"kuris"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-3",
+						"text": "Ar žinai, kiek kainuoja bilietas?",
+						"translation": "Ты знаешь, сколько стоит билет?",
+						"focus": "kiek",
+						"distractors": [
+							"kaip",
+							"kas",
+							"kurį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-4",
+						"text": "Nesuprantu, ką tu nori pasakyti.",
+						"translation": "Я не понимаю, что ты хочешь сказать.",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"kieno",
+							"kuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-5",
+						"text": "Jis paklausė, kada prasideda filmas.",
+						"translation": "Он спросил, когда начинается фильм.",
+						"focus": "kada",
+						"distractors": [
+							"kai",
+							"ką",
+							"kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-6",
+						"text": "Nežinau, ką jam padovanoti.",
+						"translation": "Я не знаю, что ему подарить.",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"kam",
+							"kuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-7",
+						"text": "Jei jis paskambins, pasakyk, kad manęs nėra.",
+						"translation": "Если он позвонит, скажи, что меня нет.",
+						"focus": "Jei",
+						"distractors": [
+							"Ar",
+							"Kur",
+							"Kas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ar"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Definite adjectives: naujasis, baltoji",
+			"lesson": {
+				"id": "b1-definite-adj",
+				"level": "b1",
+				"title": "Определённые прилагательные: naujasis, baltoji",
+				"summary": "У прилагательных есть длинная, определённая форма: naujas → naujasis, nauja → naujoji. Она выделяет известный предмет, называет устойчивый вид или входит в имя собственное: Naujieji metai (Новый год), baltasis vynas (белое вино), juodoji duona (чёрный хлеб).",
+				"pattern": [
+					"naujas → naujasis, nauja → naujoji; мн. ч. naujieji, naujosios",
+					"названия и виды: Naujieji metai, baltasis vynas, Didžioji Britanija",
+					"после būti, когда говорят, какой предмет, простая форма: Namas senas."
+				],
+				"body": [
+					"Артикля в литовском нет, как и в русском, зато у прилагательных есть второй, более длинный ряд форм. Их называют определёнными или местоименными, потому что к окончанию приросло древнее местоимение. В именительном падеже naujas (новый) превращается в naujasis, nauja в naujoji, а во множественном числе получаются naujieji и naujosios. Geras (хороший) даёт gerasis и geroji; gražus (красивый) даёт gražusis и gražioji. Длинные формы склоняются по всем падежам, и местоименная часть тоже меняется: naujojo, naujajam, naująjį, naujuoju, naujajame в мужском роде, naujosios, naujajai, naująją, naująja, naujojoje в женском; Naujųjų metų это родительный падеж множественного числа.",
+					"Обычной служит простая форма: Nusipirkau naują telefoną (Я купил новый телефон). Русские полные прилагательные (новый, белый) когда-то возникли так же, как литовские длинные, но сегодня по употреблению им чаще соответствует простая форма, поэтому не переводите каждое «новый» как naujasis. Определённая форма называет устойчивый вид или категорию: baltasis vynas (белое вино как сорт вина), juodoji duona (чёрный ржаной хлеб, как его пекут в Литве), Naujieji metai (Новый год, праздник; по-литовски во множественном числе). Она входит во многие названия: Didžioji Britanija (Великобритания), Juodoji jūra (Чёрное море), книга Mažasis princas («Маленький принц»). В таких названиях длинная форма обязательна: в Laimingų Naujųjų metų! (С Новым годом!) нужен родительный падеж множественного числа от naujieji.",
+					"Определённая форма указывает и на конкретный предмет, известный обоим собеседникам, часто чтобы выделить его среди других, как русское «тот самый» или «тот, который»: Kurią suknelę pirksi, mėlynąją ar raudonąją? (Какое платье ты купишь, синее или красное?) Здесь прилагательные стоят одни, а существительное подразумевается. Так же называют группы людей: jaunieji (молодые, молодожёны). Порядковые числительные стоят в длинной форме в датах и титулах: pirmasis (первый), gruodžio dvidešimt trečioji (двадцать третье декабря).",
+					"Два ограничения. После būti (быть), когда вы говорите, какой предмет, употребляется только простая форма: Šis namas labai senas (Этот дом очень старый), но не senasis. И не ставьте длинную форму только потому, что предмет уже известен из разговора: в большинстве случаев литовский обходится простым прилагательным, а длинная форма добавляет мысль об устойчивом виде или об известном противопоставлении."
+				],
+				"examples": [
+					{
+						"id": "b1-definite-adj-1",
+						"text": "Laimingų Naujųjų metų!",
+						"translation": "С Новым годом!",
+						"focus": "Naujųjų",
+						"distractors": [
+							"Naujajam",
+							"Naujieji",
+							"Naujuosius"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-2",
+						"text": "Prie žuvies tinka baltasis vynas.",
+						"translation": "К рыбе подходит белое вино.",
+						"focus": "baltasis",
+						"distractors": [
+							"baltoji",
+							"baltojo",
+							"baltieji"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-3",
+						"text": "Lietuviai labai mėgsta juodąją duoną.",
+						"translation": "Литовцы очень любят чёрный ржаной хлеб.",
+						"focus": "juodąją",
+						"distractors": [
+							"juodoji",
+							"juodąjį",
+							"juodosios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-4",
+						"text": "Mano sesuo gyvena Didžiojoje Britanijoje.",
+						"translation": "Моя сестра живёт в Великобритании.",
+						"focus": "Didžiojoje",
+						"distractors": [
+							"Didžioji",
+							"Didžiąją",
+							"Didelėje"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-5",
+						"text": "Ar jau skaitei „Mažąjį princą“?",
+						"translation": "Ты уже читал «Маленького принца»?",
+						"focus": "Mažąjį",
+						"distractors": [
+							"Mažasis",
+							"Mažąją",
+							"Mažojo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-6",
+						"text": "Kurią suknelę pirksi, mėlynąją ar raudonąją?",
+						"translation": "Какое платье ты купишь, синее или красное?",
+						"focus": "raudonąją",
+						"distractors": [
+							"raudonąjį",
+							"raudonoji",
+							"raudonosios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-7",
+						"text": "Šis namas labai senas.",
+						"translation": "Этот дом очень старый.",
+						"focus": "senas",
+						"distractors": [
+							"senasis",
+							"senoji",
+							"seno"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Active participles: dirbantis, dirbęs",
+			"lesson": {
+				"id": "b1-active-participles",
+				"level": "b1",
+				"title": "Действительные причастия: dirbantis, dirbęs",
+				"summary": "Действительные причастия описывают человека или предмет по тому, что он делает или сделал: dirbantis žmogus (работающий человек), pavargusi mama (уставшая мама). Настоящее время: -antis, -intis; прошедшее: -ęs, -usi. Они согласуются, как прилагательные.",
+				"pattern": [
+					"настоящее от 3-го лица: dirba → dirbantis, dirbanti; tiki → tikintis",
+					"прошедшее от 3-го лица прош. времени: dirbo → dirbęs, dirbusi; skaitė → skaitęs, skaičiusi",
+					"Studentai, gyvenantys bendrabutyje, moka mažiau."
+				],
+				"body": [
+					"Действительное причастие это глагол в роли прилагательного: «работающий человек», «уставшая женщина». Сами формы вам знакомы: -antis, -intis соответствуют русским -ущий, -ащий, а -ęs, -usi русским -вший, -ший. Причастия в литовском очень употребительны, особенно на письме, и на этом уровне главное их узнавать. Причастие настоящего времени образуется от третьего лица настоящего времени. Глаголы, у которых третье лицо оканчивается на -a или -o, получают -antis (мужской род) и -anti (женский): dirba (работает) → dirbantis, dirbanti; skaito (читает) → skaitantis, skaitanti; gyvena (живёт) → gyvenantis. Глаголы на -i получают -intis, -inti: tiki (верит) → tikintis, myli (любит) → mylintis. Множественное число: dirbantys (м. р.) и dirbančios (ж. р.).",
+					"Действительное причастие прошедшего времени образуется от третьего лица прошедшего времени: dirbo (работал) → dirbęs (м. р.), dirbusi (ж. р.); множественное число dirbę, dirbusios. Если прошедшее время оканчивается на -ė, в женском роде сохраняется мягкий согласный: skaitė (читал) → skaitęs, skaičiusi; если на -o, такого изменения нет: laimėjo (выиграл) → laimėjęs, laimėjusi. Pavargęs, pavargusi (усталый, усталая) происходит от pavargo (устал) и употребляется как обычное прилагательное. Эти формы согласуются с существительным в роде, числе и падеже, почти как прилагательные: Pažįstu merginą, dirbančią bibliotekoje (Я знаю девушку, работающую в библиотеке), где винительный dirbančią следует за винительным merginą.",
+					"Причастие может стоять перед существительным: Dirbantis žmogus neturi daug laisvo laiko (У работающего человека не так много свободного времени). Может оно стоять и после него вместе с зависимыми словами, тогда оборот, как и в русском, выделяется запятыми: Studentai, gyvenantys bendrabutyje, moka mažiau (Студенты, живущие в общежитии, платят меньше). Причастный оборот значит то же, что придаточное с kuris (который): studentai, kurie gyvena bendrabutyje. В речи чаще встречается придаточное с kuris, на письме причастие. В возвратных глаголах вставляются be- и -si-: besimokantys studentai (учащиеся студенты); русское «-ся» стоит в конце, а литовское -si- здесь внутри слова.",
+					"С глаголом būti (быть) действительное причастие прошедшего времени образует и сложные времена, чаще всего перфект. Он сообщает, что нечто когда-то уже происходило: Ar esi buvęs Lietuvoje? (Ты когда-нибудь бывал в Литве?, мужчине; женщине buvusi). Такого времени в русском литературном языке нет, его передают обычным прошедшим. Те же причастия входят в нереальные условия в прошлом (būčiau atėjęs) и в косвенное наклонение, которым посвящены отдельные уроки."
+				],
+				"examples": [
+					{
+						"id": "b1-active-participles-1",
+						"text": "Dirbantis žmogus neturi daug laisvo laiko.",
+						"translation": "У работающего человека не так много свободного времени.",
+						"focus": "Dirbantis",
+						"distractors": [
+							"Dirbanti",
+							"Dirbančio",
+							"Dirbantys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-2",
+						"text": "Studentai, gyvenantys bendrabutyje, moka mažiau.",
+						"translation": "Студенты, живущие в общежитии, платят меньше.",
+						"focus": "gyvenantys",
+						"distractors": [
+							"gyvenantis",
+							"gyvenančios",
+							"gyvena"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-3",
+						"text": "Pažįstu merginą, dirbančią bibliotekoje.",
+						"translation": "Я знаю девушку, работающую в библиотеке.",
+						"focus": "dirbančią",
+						"distractors": [
+							"dirbanti",
+							"dirbantį",
+							"dirbančios"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-4",
+						"text": "Ar esi buvęs Lietuvoje?",
+						"translation": "Ты когда-нибудь бывал в Литве? (вопрос мужчине)",
+						"focus": "buvęs",
+						"distractors": [
+							"buvo",
+							"būti",
+							"buvę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-5",
+						"text": "Pavargusi mama atsisėdo ant suolo.",
+						"translation": "Уставшая мама села на скамейку.",
+						"focus": "Pavargusi",
+						"distractors": [
+							"Pavargęs",
+							"Pavargusios",
+							"Pavargusią"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-6",
+						"text": "Laimėjusi komanda gavo taurę.",
+						"translation": "Победившая команда получила кубок.",
+						"focus": "Laimėjusi",
+						"distractors": [
+							"Laimėjęs",
+							"Laimėjusią",
+							"Laimėjusios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-7",
+						"text": "Mačiau mergaitę, skaitančią knygą.",
+						"translation": "Я видел девочку, читающую книгу.",
+						"focus": "skaitančią",
+						"distractors": [
+							"skaitinčią",
+							"skaitanti",
+							"skaitantį"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-8",
+						"text": "Jis yra tikintis žmogus.",
+						"translation": "Он верующий человек.",
+						"focus": "tikintis",
+						"distractors": [
+							"tikantis",
+							"tikėjęs",
+							"tikinti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Passive participles: daromas, padarytas",
+			"lesson": {
+				"id": "b1-passive-participles",
+				"level": "b1",
+				"title": "Страдательные причастия: daromas, padarytas",
+				"summary": "Страдательные причастия говорят, что делают с предметом. Настоящее время -mas, -ma (от 3-го лица: daro → daromas): предмет сейчас делают или его можно делать; прошедшее -tas, -ta (от инфинитива: padaryti → padarytas): уже сделано.",
+				"pattern": [
+					"настоящее: daro → daromas, daroma; myli → mylimas",
+					"прошедшее: padaryti → padarytas, padaryta; virti → virtas",
+					"Parduodamas namas. Virtos bulvės. Pamesta piniginė."
+				],
+				"body": [
+					"Страдательные причастия это отглагольные прилагательные, которые говорят, что делают с предметом. Причастие настоящего времени образуется от третьего лица настоящего времени с помощью -mas (м. р.) и -ma (ж. р.): daro (делает) → daromas, daroma; parduoda (продаёт) → parduodamas; skaito (читает) → skaitomas. Глаголы на -i получают -imas: myli (любит) → mylimas. Сравните русское «любимый»; но русские формы на -мый часто книжные, а литовские на -mas вполне обычны. Они означают, что действие происходит сейчас или совершается регулярно: Parduodamas namas su sodu (Продаётся дом с садом, буквально «продаваемый дом»), так пишут на бесчисленных вывесках и в объявлениях. Šis tiltas dar statomas (Этот мост ещё строится). По-русски здесь обычно стоит глагол на -ся.",
+					"Часто такое причастие значит «то, что можно делать» или «то, что люди делают», как некоторые русские слова на -мый и -бный: valgomas (съедобный, от valgo, ест): Ar šie grybai valgomi? (Эти грибы съедобные?); mėgstamas (популярный, любимый, от mėgsta, любит, нравится): Tai labai mėgstamas lietuvių patiekalas (Это очень популярное литовское блюдо); mylimas (любимый): mano mylimas mokytojas (мой любимый учитель).",
+					"Страдательное причастие прошедшего времени образуется от инфинитива: замените -ti на -tas (м. р.) и -ta (ж. р.). Padaryti (сделать) → padarytas, padaryta; parašyti (написать) → parašytas; virti (варить) → virtas; pamesti (потерять) → pamestas. Русские суффиксы -нн-, -енн- и -т- (сделанный, сваренный, забытый) приходится выбирать, а в литовском всегда -t-. Такое причастие означает, что действие завершено: virtos bulvės (варёная картошка), pamesta piniginė (потерянный кошелёк), ranka rašytas laiškas (письмо, написанное от руки). Следите за множественным числом мужского рода: оно оканчивается на -ti и поэтому выглядит точно как инфинитив: parašyti laiškai (написанные письма).",
+					"Оба причастия согласуются с существительным в роде, числе и падеже, как обычные прилагательные на -as и -a: Radau gatvėje pamestą piniginę (Я нашёл на улице потерянный кошелёк), с винительным pamestą. Pietums valgėme virtas bulves (На обед мы ели варёную картошку). С глаголом būti (быть) они образуют страдательный залог, а без подлежащего формы среднего рода на -ma и -ta дают безличные предложения; тому и другому посвящены отдельные уроки."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-participles-1",
+						"text": "Parduodamas namas su sodu.",
+						"translation": "Продаётся дом с садом.",
+						"focus": "Parduodamas",
+						"distractors": [
+							"Parduodama",
+							"Parduodantis",
+							"Parduodami"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-2",
+						"text": "Radau gatvėje pamestą piniginę.",
+						"translation": "Я нашёл на улице потерянный кошелёк.",
+						"focus": "pamestą",
+						"distractors": [
+							"pamesta",
+							"pamestas",
+							"pamestos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-3",
+						"text": "Tai labai mėgstamas lietuvių patiekalas.",
+						"translation": "Это очень популярное литовское блюдо.",
+						"focus": "mėgstamas",
+						"distractors": [
+							"mėgstama",
+							"mėgstantis",
+							"mėgstamą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-4",
+						"text": "Ar šie grybai valgomi?",
+						"translation": "Эти грибы съедобные?",
+						"focus": "valgomi",
+						"distractors": [
+							"valgomas",
+							"valgomos",
+							"valgantys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-5",
+						"text": "Pietums valgėme virtas bulves su grietine.",
+						"translation": "На обед мы ели варёную картошку со сметаной.",
+						"focus": "virtas",
+						"distractors": [
+							"virtos",
+							"virtus",
+							"virti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-6",
+						"text": "Šis tiltas dar statomas.",
+						"translation": "Этот мост ещё строится.",
+						"focus": "statomas",
+						"distractors": [
+							"statoma",
+							"statantis",
+							"statomi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-7",
+						"text": "Jis buvo visų mylimas mokytojas.",
+						"translation": "Он был учителем, которого все любили.",
+						"focus": "mylimas",
+						"distractors": [
+							"mylamas",
+							"mylintis",
+							"mylima"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "The passive voice: yra parašytas",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Страдательный залог: yra parašytas",
+				"summary": "Страдательный залог это būti (быть) + страдательное причастие, согласованное с подлежащим: Laiškas parašytas, knyga parašyta. Деятель стоит в родительном падеже без предлога, а не в творительном, как в русском: Knyga parašyta žinomo rašytojo.",
+				"pattern": [
+					"būti + страдательное причастие прошедшего времени: Tiltas buvo pastatytas. Parduotuvė bus uždaryta.",
+					"деятель в родительном падеже: Knyga parašyta žinomo rašytojo.",
+					"действие в процессе: Kelias yra remontuojamas."
+				],
+				"body": [
+					"Страдательный залог образуют глагол būti (быть) и страдательное причастие, которое согласуется с подлежащим в роде и числе: Laiškas parašytas (Письмо написано), Knyga parašyta (Книга написана), Laiškai parašyti, Knygos parašytos. Время показывает būti: Tiltas buvo pastatytas prieš šimtą metų (Мост был построен сто лет назад), Parduotuvė bus uždaryta iki pirmadienio (Магазин будет закрыт до понедельника). В настоящем времени yra (есть) обычно опускают, особенно в новостях и на вывесках: Visi bilietai jau parduoti (Все билеты уже проданы). Особой краткой формы, как русское «написан» рядом с «написанный», у причастия нет: parašytas служит и тем и другим.",
+					"Тот, кто совершает действие, то есть деятель, стоит в родительном падеже без всякого предлога. По-русски здесь творительный («известным писателем»), и его легко перенести в литовский по ошибке; правильно žinomo rašytojo: Ši knyga parašyta žinomo rašytojo (Эта книга написана известным писателем). Šis paveikslas buvo nutapytas mano senelio (Эта картина была написана моим дедушкой). Деятель в родительном падеже часто стоит прямо перед причастием, как определение: žinomo rašytojo parašyta knyga (книга, написанная известным писателем).",
+					"Страдательное причастие прошедшего времени (-tas, -ta) показывает завершённое действие или его результат. Страдательное причастие настоящего времени (-mas, -ma) показывает действие в процессе или повторяющееся: Kelias dabar yra remontuojamas (Дорогу сейчас ремонтируют). Русское «дорога ремонтируется» не переводите возвратным глаголом на -si: здесь нужно причастие. Сравните Kelias jau suremontuotas (Дорога уже отремонтирована). Самим причастиям посвящён отдельный урок; формам среднего рода без подлежащего, как в Čia nerūkoma (Здесь не курят), ещё один.",
+					"В повседневной речи литовцы предпочитают действительный залог: Šią knygą parašė žinomas rašytojas (Эту книгу написал известный писатель), где писатель служит подлежащим в именительном падеже, а книга дополнением в винительном. Страдательный залог типичен для новостей, официальных текстов и описаний, а также для предложений, в которых деятель неизвестен или неважен: Laiškai jau išsiųsti (Письма уже отправлены)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Ši knyga parašyta žinomo rašytojo.",
+						"translation": "Эта книга написана известным писателем.",
+						"focus": "žinomo rašytojo",
+						"distractors": [
+							"žinomas rašytojas",
+							"žinomame rašytojuje",
+							"žinomą rašytoją"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Laiškai jau išsiųsti.",
+						"translation": "Письма уже отправлены.",
+						"focus": "išsiųsti",
+						"distractors": [
+							"išsiųstas",
+							"išsiųstos",
+							"išsiuntė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Parduotuvė bus uždaryta iki pirmadienio.",
+						"translation": "Магазин будет закрыт до понедельника.",
+						"focus": "uždaryta",
+						"distractors": [
+							"uždarytas",
+							"uždaryti",
+							"uždariusi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Tiltas buvo pastatytas prieš šimtą metų.",
+						"translation": "Мост был построен сто лет назад.",
+						"focus": "pastatytas",
+						"distractors": [
+							"pastatyta",
+							"pastatęs",
+							"pastatytą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Visi bilietai jau parduoti.",
+						"translation": "Все билеты уже проданы.",
+						"focus": "parduoti",
+						"distractors": [
+							"parduota",
+							"parduotos",
+							"pardavė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Šis paveikslas buvo nutapytas mano senelio.",
+						"translation": "Эта картина была написана моим дедушкой.",
+						"focus": "nutapytas",
+						"distractors": [
+							"nutapyta",
+							"nutapęs",
+							"nutapytos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Kelias dabar yra remontuojamas.",
+						"translation": "Дорога сейчас ремонтируется.",
+						"focus": "remontuojamas",
+						"distractors": [
+							"remontuojama",
+							"remontuojantis",
+							"remontuoti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Šią knygą parašė žinomas rašytojas.",
+						"translation": "Эту книгу написал известный писатель.",
+						"focus": "žinomas rašytojas",
+						"distractors": [
+							"žinomo rašytojo",
+							"žinomą rašytoją",
+							"žinomame rašytojuje"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Neuter participles: Čia nerūkoma, Kalbama, kad...",
+			"lesson": {
+				"id": "b1-impersonal-passive",
+				"level": "b1",
+				"title": "Причастия среднего рода: Čia nerūkoma, Kalbama, kad...",
+				"summary": "Без подлежащего страдательные причастия принимают форму среднего рода на -ma, -ta и образуют безличные предложения: Čia nerūkoma (Здесь не курят), Kalbama, kad... (Говорят, что...), Buvo nuspręsta (Было решено).",
+				"pattern": [
+					"настоящее -ma: Čia nerūkoma. Kalbama, kad... Kaip tai daroma?",
+					"прошедшее -ta: Buvo nuspręsta. Apie tai daug rašyta.",
+					"при подлежащем причастие согласуется: Kur parduodami bilietai?"
+				],
+				"body": [
+					"У страдательных причастий есть форма среднего рода, которая нужна, когда подлежащего нет вовсе. Она выглядит как именительный падеж женского рода: в настоящем времени -ma, в прошедшем -ta. Такое предложение сообщает, что нечто делается, но не говорит кем. По-русски в этом случае обычно стоит глагол в третьем лице множественного числа без подлежащего: «не курят», «говорят». Čia nerūkoma (Здесь не курят) происходит от rūkyti (курить). Prašoma neliesti eksponatų (Просьба не трогать экспонаты, буквально «просится»). Всё это типично для табличек, объявлений и извещений.",
+					"Kalbama, kad... (Говорят, что...) передаёт слухи: Kalbama, kad jis išvažiuoja į Ameriką (Говорят, что он уезжает в Америку). Средний род причастия прошедшего времени, часто с buvo (было), сообщает о решениях и событиях: Buvo nuspręsta mokyklą uždaryti (Было решено закрыть школу), от nuspręsti (решить). Apie tai jau daug rašyta (Об этом уже много писали). Так можно описывать и занятия вообще: Vakarėlyje buvo daug šokta ir dainuota (На вечеринке много танцевали и пели). Русские «решено» и «написано» помогут запомнить эту форму, но литовская образуется и от таких глаголов, как šokti (танцевать), от которых по-русски так не скажешь.",
+					"Средний род употребляется и с такими местоимениями, как tai (это) и viskas (всё): Kaip tai daroma? (Как это делается?) Viskas padaryta (Всё сделано). Но если подлежащим служит настоящее существительное, причастие согласуется с ним, как в страдательном залоге: Kur parduodami bilietai į koncertą? (Где продаются билеты на концерт?), с формой множественного числа мужского рода parduodami. При существительном женского рода разницы не видно, потому что средний и женский род выглядят одинаково: в Kur parduodama duona? (Где продаётся хлеб?) форма parduodama согласуется с duona (хлеб), а это слово в литовском женского рода.",
+					"Причастия среднего рода в литовском употребительны, особенно часто они встречаются в новостях. Деятеля можно добавить в родительном падеже, как в страдательном залоге: Čia vaikų žaista (Здесь, видно, играли дети); такая фраза намекает, что вывод сделан по оставшимся следам. В повседневной речи не хуже подойдёт действительный залог с неопределённым «они», как в русском: Sako, kad... (Говорят, что...)."
+				],
+				"examples": [
+					{
+						"id": "b1-impersonal-passive-1",
+						"text": "Čia nerūkoma.",
+						"translation": "Здесь не курят.",
+						"focus": "nerūkoma",
+						"distractors": [
+							"nerūkomą",
+							"nerūkomo",
+							"nerūkantis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-2",
+						"text": "Kalbama, kad jis išvažiuoja į Ameriką.",
+						"translation": "Говорят, что он уезжает в Америку.",
+						"focus": "Kalbama",
+						"distractors": [
+							"Kalbamas",
+							"Kalbantis",
+							"Kalbami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-3",
+						"text": "Buvo nuspręsta mokyklą uždaryti.",
+						"translation": "Было решено закрыть школу.",
+						"focus": "nuspręsta",
+						"distractors": [
+							"nuspręstas",
+							"nuspręsti",
+							"nusprendė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-4",
+						"text": "Kaip tai daroma?",
+						"translation": "Как это делается?",
+						"focus": "daroma",
+						"distractors": [
+							"daromas",
+							"daromi",
+							"darantis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-5",
+						"text": "Vakarėlyje buvo daug šokta ir dainuota.",
+						"translation": "На вечеринке много танцевали и пели.",
+						"focus": "šokta",
+						"distractors": [
+							"šoktas",
+							"šokti",
+							"šoko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-6",
+						"text": "Apie tai jau daug rašyta.",
+						"translation": "Об этом уже много писали.",
+						"focus": "rašyta",
+						"distractors": [
+							"rašytas",
+							"rašyti",
+							"rašytos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-7",
+						"text": "Prašoma neliesti eksponatų.",
+						"translation": "Просьба не трогать экспонаты.",
+						"focus": "Prašoma",
+						"distractors": [
+							"Prašomą",
+							"Prašantis",
+							"Prašomo"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-8",
+						"text": "Kur parduodami bilietai į koncertą?",
+						"translation": "Где продаются билеты на концерт?",
+						"focus": "parduodami",
+						"distractors": [
+							"parduodama",
+							"parduodamas",
+							"parduodamos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "While and when: eidamas and saulei tekant",
+			"lesson": {
+				"id": "b1-padalyvis",
+				"level": "b1",
+				"title": "«Делая» и «когда»: eidamas и saulei tekant",
+				"summary": "Eidamas (идя) употребляют, когда подлежащее то же, что у главного глагола, и согласуют с ним. Tekant, grįžus употребляют, когда действует кто-то другой, и этот деятель стоит в дательном падеже: saulei tekant (когда восходит солнце).",
+				"pattern": [
+					"то же подлежащее: Eidamas namo, Petras sutiko draugą. Mama dainuodama gamino.",
+					"другой деятель в дательном падеже: Saulei tekant... Man grįžus namo...",
+					"настоящее -ant, -int (teka → tekant); прошедшее -us (grįžo → grįžus)"
+				],
+				"body": [
+					"В литовском есть две краткие формы для «делая что-то» и «когда, после того как», и выбор зависит от того, кто действует. Если действует подлежащее главного глагола, нужен pusdalyvis (полупричастие). Он образуется от инфинитива с помощью -damas (м. р.), -dama (ж. р.), -dami, -damos (мн. ч.): eiti (идти) → eidamas, dainuoti (петь) → dainuodama, skaityti (читать) → skaitydamas. По смыслу это русское деепричастие «идя, читая», но, в отличие от него, форма согласуется с подлежащим в роде и числе: Eidamas namo, Petras sutiko draugą (Идя домой, Петрас встретил друга); Mama gamino vakarienę dainuodama (Мама готовила ужин, напевая). Эта форма всегда обозначает одновременное действие.",
+					"Если у действия другой деятель, берут padalyvis (литовское деепричастие), а деятеля ставят в дательный падеж. По-русски деепричастие здесь невозможно, нужно придаточное с «когда» или «пока». Padalyvis настоящего времени образуется от третьего лица настоящего времени: глаголы на -a и -o получают -ant, глаголы на -i получают -int: teka (восходит, течёт) → tekant, skaito → skaitant, tiki → tikint. Saulei tekant, mes jau buvome kelyje (Когда всходило солнце, мы уже были в пути), где saulei это дательный падеж от saulė (солнце). Глаголам погоды деятель вообще не нужен: Lyjant geriau likti namie (Когда идёт дождь, лучше остаться дома).",
+					"Padalyvis прошедшего времени образуется от третьего лица прошедшего времени с помощью -us и означает «после того как, когда что-то уже произошло»: grįžo (вернулся) → grįžus, pasibaigė (закончился) → pasibaigus. Man grįžus namo, vaikai jau miegojo (Когда я вернулся домой, дети уже спали): man это дательный падеж от aš (я), потому что в главном предложении другое подлежащее, vaikai (дети). Pasibaigus pamokai, visi išėjo į kiemą (Когда урок закончился, все вышли во двор). Padalyvis стоит и после глаголов зрения и слуха: Mačiau jį ateinant (Я видел, как он идёт сюда).",
+					"В нескольких устойчивых выражениях padalyvis употребляется вообще без деятеля, как русское «откровенно говоря»: atvirai kalbant (откровенно говоря), kitaip tariant (иначе говоря). Не путайте две формы: Einant namo, когда подлежащее главного предложения Petras, это распространённая ошибка; Петрас шёл сам, поэтому нужно eidamas. Такие обороты часто выделяют запятыми, особенно длинные."
+				],
+				"examples": [
+					{
+						"id": "b1-padalyvis-1",
+						"text": "Eidamas namo, Petras sutiko draugą.",
+						"translation": "Идя домой, Петрас встретил друга.",
+						"focus": "Eidamas",
+						"distractors": [
+							"Eidama",
+							"Einant",
+							"Eidami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-2",
+						"text": "Mama gamino vakarienę dainuodama.",
+						"translation": "Мама готовила ужин, напевая.",
+						"focus": "dainuodama",
+						"distractors": [
+							"dainuodamas",
+							"dainuojant",
+							"dainuodami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-3",
+						"text": "Saulei tekant, mes jau buvome kelyje.",
+						"translation": "Когда всходило солнце, мы уже были в пути.",
+						"focus": "tekant",
+						"distractors": [
+							"tekėdama",
+							"teka",
+							"tekanti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-4",
+						"text": "Lyjant geriau likti namie.",
+						"translation": "Когда идёт дождь, лучше остаться дома.",
+						"focus": "Lyjant",
+						"distractors": [
+							"Lydamas",
+							"Lyja",
+							"Lijo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-5",
+						"text": "Man grįžus namo, vaikai jau miegojo.",
+						"translation": "Когда я вернулся домой, дети уже спали.",
+						"focus": "grįžus",
+						"distractors": [
+							"grįždamas",
+							"grįžau",
+							"grįžęs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-6",
+						"text": "Pasibaigus pamokai, visi išėjo į kiemą.",
+						"translation": "Когда урок закончился, все вышли во двор.",
+						"focus": "Pasibaigus",
+						"distractors": [
+							"Pasibaigdama",
+							"Pasibaigė",
+							"Pasibaigusi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-7",
+						"text": "Mačiau jį ateinant.",
+						"translation": "Я видел, как он идёт сюда.",
+						"focus": "ateinant",
+						"distractors": [
+							"ateina",
+							"ateinančio",
+							"ateiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-8",
+						"text": "Atvirai kalbant, man tai nepatinka.",
+						"translation": "Откровенно говоря, мне это не нравится.",
+						"focus": "kalbant",
+						"distractors": [
+							"kalbantis",
+							"kalbanti",
+							"kalbantį"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Reported mood: jis esąs, jie dirbą (to recognise)",
+			"lesson": {
+				"id": "b1-reported-mood",
+				"level": "b1",
+				"title": "Косвенное наклонение: jis esąs, jie dirbą (для узнавания)",
+				"summary": "Передавая то, за что говорящий не ручается, литовский может заменить глагол действительным причастием: Pasak kaimynų, jis esąs turtingas (По словам соседей, он будто бы богат). Так пишут в новостях, сказках и старых текстах; учитесь узнавать эти формы.",
+				"pattern": [
+					"настоящее: jis esąs, ji esanti, jie dirbą; прошедшее: jis važiavęs, ji važiavusi",
+					"Pasak liudininkų, vairuotojas važiavęs per greitai.",
+					"говорящий ручается, изъявительное: Žinau, kad jis yra turtingas."
+				],
+				"body": [
+					"В литовском есть особый способ сказать «по слухам, как говорят»: косвенное наклонение (netiesioginė nuosaka). Вместо обычного глагола в предложении стоит действительное причастие в именительном падеже, согласованное с подлежащим, без вспомогательного глагола. По-русски то же передают словами «якобы», «будто бы», «мол», «говорят». Сравните Jis yra turtingas (Он богат), факт, который утверждает сам говорящий, и Pasak kaimynų, jis esąs labai turtingas (По словам соседей, он будто бы очень богат). Esąs это краткое причастие настоящего времени от būti (быть); pasak (по словам) требует родительного падежа. Эти формы встретятся вам в новостях, юридических текстах, народных сказках и старой литературе, в разговоре редко, поэтому здесь задача только узнавать их.",
+					"Формы настоящего времени это краткие причастия настоящего времени: мужской род единственного числа dirbąs, esąs; женский род единственного числа dirbanti, esanti; мужской род множественного числа dirbą; женский род множественного числа dirbančios. Поэтому Pasak direktoriaus, darbininkai dirbą be poilsio значит «По словам директора, рабочие работают без отдыха» (так говорит он). Формы прошедшего времени это уже знакомые вам действительные причастия прошедшего времени: važiavęs, važiavusi, važiavę. В новостях они встречаются постоянно: Pasak liudininkų, vairuotojas važiavęs per greitai (По словам свидетелей, водитель ехал слишком быстро). В будущем времени добавляется -siąs: Pasak sinoptikų, rytoj būsią šilta (По словам синоптиков, завтра будет тепло), со средним родом būsią, потому что подлежащего нет.",
+					"В этом наклонении часто рассказывают народные сказки, ведь рассказчик передаёт то, что слышал: Gyvenę kartą senelis ir senelė (Жили-были старик со старухой). Обычное прошедшее время, Gyveno kartą, встречается в начале сказки не реже. Множественное число gyvenę согласуется с обоими подлежащими вместе. Со всем этим связано и словечко esą (якобы, будто бы), форма среднего рода в роли частицы: Jis, esą, sirgo (Он якобы болел).",
+					"Когда вы говорите о том, что знаете или за что ручаетесь, употребляйте обычное изъявительное наклонение: Aš žinau, kad jis yra turtingas (Я знаю, что он богат). Косвенное наклонение противоречило бы здесь словам «я знаю». В собственной речи Sako, kad... (Говорят, что...) или Girdėjau, kad... (Я слышал, что...) с обычным глаголом всегда правильно и звучит естественнее."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-mood-1",
+						"text": "Pasak kaimynų, jis esąs labai turtingas.",
+						"translation": "По словам соседей, он будто бы очень богат.",
+						"focus": "esąs",
+						"distractors": [
+							"esanti",
+							"esame",
+							"esantys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-2",
+						"text": "Pasak liudininkų, vairuotojas važiavęs per greitai.",
+						"translation": "По словам свидетелей, водитель ехал слишком быстро.",
+						"focus": "važiavęs",
+						"distractors": [
+							"važiavusi",
+							"važiavę",
+							"važiavusios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-3",
+						"text": "Pasak direktoriaus, darbininkai dirbą be poilsio.",
+						"translation": "По словам директора, рабочие работают без отдыха.",
+						"focus": "dirbą",
+						"distractors": [
+							"dirbąs",
+							"dirbanti",
+							"dirbančios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-4",
+						"text": "Pasak sinoptikų, rytoj būsią šilta.",
+						"translation": "По словам синоптиков, завтра будет тепло.",
+						"focus": "būsią",
+						"distractors": [
+							"būsiąs",
+							"būsianti",
+							"būsiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-5",
+						"text": "Gyvenę kartą senelis ir senelė.",
+						"translation": "Жили-были старик со старухой.",
+						"focus": "Gyvenę",
+						"distractors": [
+							"Gyvenusius",
+							"Gyvenusi",
+							"Gyvenusios"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-6",
+						"text": "Ji, sako, jau gyvenanti Londone.",
+						"translation": "Она, говорят, уже живёт в Лондоне.",
+						"focus": "gyvenanti",
+						"distractors": [
+							"gyvenąs",
+							"gyvenantys",
+							"gyvenusios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-7",
+						"text": "Aš žinau, kad jis yra turtingas.",
+						"translation": "Я знаю, что он богат.",
+						"focus": "yra",
+						"distractors": [
+							"esąs",
+							"esanti",
+							"esame"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"esą",
+					"pasak"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Bėgte bėgo: the -te form (to recognise)",
+			"lesson": {
+				"id": "b1-budinys",
+				"level": "b1",
+				"title": "Bėgte bėgo: форма на -te (для узнавания)",
+				"summary": "Būdinys, форма на -te от инфинитива, стоит перед тем же глаголом и усиливает его: bėgte bėgo (бежал со всех ног), lyte lijo (дождь лил как из ведра). Она свойственна рассказам и народному стилю; учитесь её узнавать.",
+				"pattern": [
+					"инфинитив -ti → -te, перед тем же глаголом: bėgti → bėgte bėgo",
+					"lyte lijo, verkte verkė, laukte laukė, tylėte tylėjo",
+					"форма на -te обычно без приставки: lėkte nulėkė"
+				],
+				"body": [
+					"В литовском есть редкая глагольная форма, которая называется būdinys. Она образуется заменой -ti в инфинитиве на -te: bėgti (бежать) → bėgte, lyti (идти, о дожде) → lyte, verkti (плакать) → verkte, laukti (ждать) → laukte, tylėti (молчать) → tylėte. Она не изменяется и употребляется почти только в одной конструкции: перед формой того же глагола, чтобы показать, что действие сильнее, дольше или полнее. Vaikai bėgte bėgo namo значит «Дети со всех ног бежали домой». Visą dieną lyte lijo (Весь день дождь лил как из ведра).",
+					"В русском есть похожие сочетания, но их всего несколько: «лить ливмя», «реветь ревмя», «кишмя кишеть». Обычно būdinys лучше переводить повтором («ждали-ждали») или усилительным выражением: «навзрыд», «со всех ног», «как из ведра». Mergaitė verkte verkė, kai pametė lėlę (Девочка плакала навзрыд, когда потеряла куклу). Jis tylėte tylėjo ir nieko neatsakė (Он упорно молчал и ничего не ответил). Mes laukte laukėme pavasario (Мы ждали-ждали весны).",
+					"Если у личной формы глагола есть приставка, būdinys обычно стоит без неё: Šuo lėkte nulėkė į mišką (Собака стрелой умчалась в лес), от lėkti (лететь, мчаться) и nulėkti (умчаться). В народных песнях и сказках встречаются и уменьшительные формы, например bėgtute, которые звучат ласково и шутливо.",
+					"Būdinys свойствен рассказам, народным сказкам, песням и живой речи; в нейтральном повседневном языке скажут просто labai greitai bėgo (очень быстро бежал). Самим употреблять его не обязательно, но он встретится вам в литературе и в хороших устных рассказах, и полезно знать, что bėgte это не ошибка вместо bėgti."
+				],
+				"examples": [
+					{
+						"id": "b1-budinys-1",
+						"text": "Vaikai bėgte bėgo namo.",
+						"translation": "Дети со всех ног бежали домой.",
+						"focus": "bėgte",
+						"distractors": [
+							"bėgti",
+							"bėgdami",
+							"bėgę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-2",
+						"text": "Visą dieną lyte lijo.",
+						"translation": "Весь день дождь лил как из ведра.",
+						"focus": "lyte",
+						"distractors": [
+							"lyti",
+							"lyja",
+							"lijus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-3",
+						"text": "Mergaitė verkte verkė, kai pametė lėlę.",
+						"translation": "Девочка плакала навзрыд, когда потеряла куклу.",
+						"focus": "verkte",
+						"distractors": [
+							"verkti",
+							"verkia",
+							"verkiant"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-4",
+						"text": "Jis tylėte tylėjo ir nieko neatsakė.",
+						"translation": "Он упорно молчал и ничего не ответил.",
+						"focus": "tylėte",
+						"distractors": [
+							"tylėti",
+							"tyli",
+							"tylus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-5",
+						"text": "Mes laukte laukėme pavasario.",
+						"translation": "Мы ждали-ждали весны.",
+						"focus": "laukte",
+						"distractors": [
+							"laukti",
+							"laukiame",
+							"lauktas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-6",
+						"text": "Šuo lėkte nulėkė į mišką.",
+						"translation": "Собака стрелой умчалась в лес.",
+						"focus": "lėkte",
+						"distractors": [
+							"nulėkti",
+							"lėkti",
+							"lekia"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

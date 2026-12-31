@@ -1,0 +1,2217 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Object pronouns: o, a, os, as",
+			"lesson": {
+				"id": "a2-direct-pronouns",
+				"level": "a2",
+				"title": "Papildinio įvardžiai: o, a, os, as (taip pat lo, no)",
+				"summary": "Tiesioginio papildinio įvardžiai pakeičia asmenį ar daiktą, į kurį nukreiptas veiksmas: me, te, o, a, nos, vos, os, as. Paprastame teiginyje jie eina po veiksmažodžio su brūkšneliu, o o, a, os, as po kai kurių galūnių virsta lo, la, los, las arba no, na, nos, nas.",
+				"pattern": [
+					"me, te, o / a, nos, vos, os / as",
+					"veiksmažodis + brūkšnelis + įvardis: Conheço-o. Vejo-as amanhã.",
+					"comprar + o = comprá-lo; comemos + o = comemo-lo; compram + o = compram-no"
+				],
+				"body": [
+					"Tiesioginis papildinys yra asmuo ar daiktas, į kurį nukreiptas veiksmas: sakinyje Vejo a Ana (matau Aną) tiesioginis papildinys yra a Ana. Kad jo nekartotumėte, vartojate įvardį: Vejo-a (matau ją). Formos yra šios: me (mane), te (tave, kai kreipiamasi tu), o (jį, taip pat jus, kai kreipiamasi o senhor ar você), a (ją, taip pat jus, kai kreipiamasi a senhora ar você), nos (mus), vos (jus, daugiskaita: Portugalijoje tai įprasta vocês papildinio forma: Vejo-vos amanhã, pasimatysiu su jumis rytoj; braziliškai sakoma Vejo vocês), os (juos, vyriškoji arba mišri grupė, taip pat jus, kai kreipiamasi os senhores ir, oficialiau, vocês) ir as (jas, taip pat jus, kai kreipiamasi as senhoras ir, oficialiau, vocês). Kalbant apie daiktus, įvardį lemia portugališko daiktavardžio giminė, o ne lietuviško: o livro (knyga) virsta o, a mala (lagaminas) virsta a. Paprastame teiginyje įvardis eina po veiksmažodžio ir jungiamas brūkšneliu: Conheço-o (pažįstu jį), Vejo-as amanhã (pamatysiu jas rytoj).",
+					"Įvardžiai o, a, os, as po kai kurių galūnių keičia formą. Kai veiksmažodis baigiasi -r, -s arba -z, ta raidė iškrinta, o įvardis virsta lo, la, los, las: iš comprar + o gauname comprá-lo (Vou comprá-lo, nupirksiu jį). Viena išimtis: quer + o paprastai yra quere-o (jis ar ji jo nori). Diakritinį ženklą lemia viena taisyklė: jei veiksmažodis dabar baigiasi kirčiuotu a, e arba o, rašomas ženklas, akūtas ant a, cirkumfleksas ant e ir o: comprá-lo, vendê-lo, fazê-lo, pô-lo, taip pat trumposiose formose faz → fá-lo, traz → trá-lo, fez → fê-lo. Kirčiuotas galinis i ženklo negauna: abri-lo, pedi-lo, diz → di-lo, fiz → fi-lo. Tik -air ir -uir veiksmažodžiuose, kur i eina po kito balsio, rašoma í: construí-lo, traí-lo. Nekirčiuota galūnė ženklo taip pat negauna: comemos + o = comemo-lo, compras + o = compra-lo (iš tu compras; comprá-lo yra iš bendraties comprar). Kai veiksmažodis baigiasi nosiniu garsu (-am, -em, -ão, -õe), įvardis virsta no, na, nos, nas: Compram-no (jie jį perka), Dão-na (jie ją duoda). Atkreipkite dėmesį: šie no, na, nos, nas tėra kita o, a, os, as forma, todėl Compram-nos gali reikšti ir jie juos perka, ir jie mus perka; reikšmę parodo kontekstas. Me, te, nos ir vos niekada nesikeičia, bet prieš nos veiksmažodis su galūne -mos netenka -s: Vemo-nos amanhã (pasimatysime rytoj), o ne Vemos-nos.",
+					"Labai dažnos dvi klaidos. Pirmoji: paliekamas -r ir rašoma comprar-o. Po bendraties o virsta lo, o veiksmažodis netenka -r, todėl rašome Vou comprá-lo. Antroji: ele ar ela vartojami kaip tiesioginis papildinys. Brazilijoje šnekamojoje kalboje dažnai sakoma Eu vi ele, bet Portugalijoje tai tiesiog klaida: sakoma Conheço-a (pažįstu ją), niekada Conheço ela. Lietuviškai jis ir jį skiriasi, todėl prisiminkite, kad ir portugališkai papildiniui reikia kitos formos. Be to, linksniai ne visada sutampa: lietuviškai laukiame ko nors (kilmininkas), o portugališkai esperar gali turėti tiesioginį papildinį: Espero-te."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-pronouns-1",
+						"text": "O Tiago espera-te à porta.",
+						"translation": "Tiago laukia tavęs prie durų.",
+						"focus": "espera-te",
+						"distractors": [
+							"espera-tu",
+							"espera-ti",
+							"espera-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-2",
+						"text": "As tuas amigas? Vejo-as amanhã.",
+						"translation": "Tavo draugės? Pamatysiu jas rytoj.",
+						"focus": "Vejo-as",
+						"distractors": [
+							"Vejo-os",
+							"Vejo-a",
+							"Vejo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-3",
+						"text": "Este bolo parece ótimo. Vou comprá-lo.",
+						"translation": "Šis pyragas atrodo puikiai. Nupirksiu jį.",
+						"focus": "comprá-lo",
+						"distractors": [
+							"comprar-o",
+							"comprá-o",
+							"comprar-lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-4",
+						"text": "O peixe? Comemo-lo amanhã ao jantar.",
+						"translation": "Žuvis? Valgysime ją rytoj per vakarienę. (Portugališkai o peixe yra vyriškosios giminės.)",
+						"focus": "Comemo-lo",
+						"distractors": [
+							"Comemos-o",
+							"Comemos-lo",
+							"Comemo-la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-5",
+						"text": "O jornal? Os meus pais compram-no todos os dias.",
+						"translation": "Laikraštis? Mano tėvai jį perka kasdien.",
+						"focus": "compram-no",
+						"distractors": [
+							"compram-o",
+							"compram-lo",
+							"compram-na"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-6",
+						"text": "A Inês? Eu conheço-a da escola.",
+						"translation": "Inês? Aš ją pažįstu iš mokyklos.",
+						"focus": "conheço-a",
+						"distractors": [
+							"conheço ela",
+							"conheço-o",
+							"conheço-la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Indirect objects: lhe, lhes",
+			"lesson": {
+				"id": "a2-indirect-pronouns",
+				"level": "a2",
+				"title": "Netiesioginis papildinys: lhe, lhes (jam, jai, jums)",
+				"summary": "Netiesioginio papildinio įvardžiai pasako, kam kas nors daroma: me, te, lhe, nos, vos, lhes. Lhe reiškia jam, jai arba mandagų jums (o senhor, a senhora, você). Paprastame teiginyje jis eina po veiksmažodžio su brūkšneliu.",
+				"pattern": [
+					"me, te, lhe, nos, vos, lhes",
+					"Dou o livro à Ana. → Dou-lhe o livro. (Duodu jai knygą.)",
+					"dar, dizer, perguntar, mostrar, escrever, telefonar + a alguém"
+				],
+				"body": [
+					"Netiesioginis papildinys yra asmuo, kuris ką nors gauna arba kuriam kas nors sakoma: sakinyje Dou o livro à Ana (duodu knygą Anai) netiesioginis papildinys yra à Ana. Lietuviškai čia dažniausiai vartojamas naudininkas. Įvardis yra lhe: Dou-lhe o livro (duodu jai knygą). Formos yra šios: me (man), te (tau, kai kreipiamasi tu), lhe (jam, jai, mandagiai jums), nos (mums), vos (jums, daugiskaita: Portugalijoje tai įprasta vocês forma: Mostro-vos a casa, aprodysiu jums namą) ir lhes (jiems, joms arba jums, kai kreipiamasi os senhores / as senhoras). Lhe ir lhes giminės neturi, o lhe yra ir mandagusis jums vienam asmeniui: O senhor está perdido? Eu mostro-lhe o caminho (Ar pasiklydote? Parodysiu jums kelią). Kaip ir tiesioginio papildinio įvardžiai, paprastame teiginyje jie eina po veiksmažodžio su brūkšneliu.",
+					"Daug kasdienių veiksmažodžių su asmeniu jungiami prielinksniu a: dar (duoti), dizer (sakyti, pasakyti), perguntar (klausti, ko nors paklausti), mostrar (rodyti), escrever (rašyti) ir telefonar (skambinti). Telefonar lietuviams lengvas: skambiname kam, o portugališkai yra telefonar a alguém (arba ligar a alguém, kasdienis sinonimas), taigi įvardis yra lhe: Telefono-lhe amanhã (paskambinsiu jai rytoj). Labiau saugokitės perguntar: lietuviškai klausiame ko (jo, jos), o portugališkai sakoma perguntar a alguém, taigi irgi lhe. Lhe ir lhes niekada nekeičia veiksmažodžio: -r ir -s lieka, pavyzdžiui, Vou dar-lhe o livro (duosiu jam knygą) ir Telefonamos-lhes (skambiname jiems), kitaip nei comprá-lo ir comemo-lo. Kadangi lhe gali reikšti jam, jai arba jums, aiškumo dėlei ar pabrėžiant galima pridėti a ele arba a ela, o lhe lieka: Dou-lhe o livro a ele, não a ela. Kai kreipiamasi o senhor ar a senhora, vartojama arba lhe, arba ao senhor / à senhora, bet ne abu kartu: Dou-lhe o livro arba Dou o livro ao senhor.",
+					"Veiksmažodžiui gostar prieš asmenį ar daiktą, kuris patinka, reikia prielinksnio de, todėl su juo nevartojamas nei tiesioginio papildinio įvardis (o, a), nei lhe. Sakoma Gosto dele (jis man patinka) ir Gosto dela (ji man patinka); dele ir dela yra de + ele ir de + ela. Sakinio sandara kita nei su lietuvišku patikti: veiksnys yra tas, kuriam patinka. Gosto-o, Gosto-lhe ir Gosto ele yra klaidos. Taip pat prisiminkite, kad lhe paprastai vartojamas su veiksmažodžiais, kurie su asmeniu jungiami prielinksniu a. Veiksmažodžiai ajudar, ver, conhecer ir convidar turi tiesioginį papildinį, todėl net kreipiantis o senhor ar a senhora vartojama o arba a. Ypač lengva suklysti su ajudar, nes lietuviškai padedame kam (naudininkas): Posso ajudá-lo? / Posso ajudá-la? (Ar galiu jums padėti?), o ne Posso ajudar-lhe?"
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-pronouns-7",
+						"text": "A Sofia está em Paris. Escrevo-lhe uma carta.",
+						"translation": "Sofia yra Paryžiuje. Parašysiu jai laišką.",
+						"focus": "Escrevo-lhe",
+						"distractors": [
+							"Escrevo-a",
+							"Escrevo-la",
+							"Escrevo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-2",
+						"text": "O senhor está perdido? Eu mostro-lhe o caminho.",
+						"translation": "Ar pasiklydote, pone? Parodysiu jums kelią.",
+						"focus": "mostro-lhe",
+						"distractors": [
+							"mostro-o",
+							"mostro-lhes",
+							"mostro-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-3",
+						"text": "Os avós? Telefonamos-lhes ao domingo.",
+						"translation": "Seneliai? Skambiname jiems sekmadieniais.",
+						"focus": "Telefonamos-lhes",
+						"distractors": [
+							"Telefonamo-lhes",
+							"Telefonamos-os",
+							"Telefonamos-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-4",
+						"text": "A minha mãe? Telefono-lhe amanhã.",
+						"translation": "Mama? Paskambinsiu jai rytoj.",
+						"focus": "Telefono-lhe",
+						"distractors": [
+							"Telefono-a",
+							"Telefono-la",
+							"Telefono-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-5",
+						"text": "Dou-lhe o livro a ele, não a ela.",
+						"translation": "Duodu knygą jam, ne jai.",
+						"focus": "a ele",
+						"distractors": [
+							"lhe",
+							"ele",
+							"a lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-6",
+						"text": "O Rui é simpático. Gosto muito dele.",
+						"translation": "Rui malonus. Jis man labai patinka.",
+						"focus": "dele",
+						"distractors": [
+							"lhe",
+							"o",
+							"ele"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Before or after the verb: where the pronoun goes",
+			"lesson": {
+				"id": "a2-clitic-placement",
+				"level": "a2",
+				"title": "Prieš veiksmažodį ar po jo: įvardžio vieta",
+				"summary": "Europos portugalų kalboje papildinio įvardis paprastai eina po veiksmažodžio su brūkšneliu (Chamo-me Rui). Kai kurie žodžiai nukelia jį prieš veiksmažodį: não ir kiti neiginiai, klausiamieji žodžiai, tokie prieveiksmiai kaip já ir também, taip pat que, quando, se (jei, ar), porque.",
+				"pattern": [
+					"Paprastas teiginys: Chamo-me Rui. O João conhece-me. Du veiksmažodžiai: Quero ver-te / Quero-te ver.",
+					"Neiginiai ir klausiamieji žodžiai: não, nunca, nada, ninguém, quem, onde, como + įvardis + veiksmažodis",
+					"Taip pat: já, também, ainda, sempre, só, alguém, todos, tudo, que, quando, se (jei, ar), porque + įvardis + veiksmažodis"
+				],
+				"body": [
+					"Pagrindinė Portugalijos taisyklė paprasta: įprastame teiginyje įvardis eina po veiksmažodžio ir su juo jungiamas brūkšneliu. Nesvarbu, ar prieš veiksmažodį yra įprastas veiksnys (vardas, daiktavardis, eu, tu, ele ir pan.), ar jo nėra: Chamo-me Beatriz, O João conhece-me (João mane pažįsta), Eu dou-te o livro. Tik keli veiksniai, pavyzdžiui, alguém, todos ir tudo, elgiasi kitaip (žr. toliau). Taip pat yra klausimuose, į kuriuos atsakoma taip arba ne: Ajudas-me? (Ar man padėsi?).",
+					"Tačiau kai kurie žodžiai nukelia įvardį prieš veiksmažodį, ir tada brūkšnelio nėra. Tai neigiamieji žodžiai (não, nunca, ninguém, nada: Não o conheço, jo nepažįstu), klausiamieji žodžiai (quem, onde, como, quando, o que: Quem te ajuda?, kas tau padeda?), kai kurie prieveiksmiai prieš veiksmažodį (já, também, ainda, sempre, só: Já te digo, tuoj tau pasakysiu; Também me lembro, aš irgi prisimenu), veiksniai alguém, todos, tudo ir panašūs (Alguém me ajuda?, ar kas nors man padės?; Todos o conhecem, visi jį pažįsta) ir žodžiai, kuriais prasideda šalutinis sakinys (que, quando, se, reiškiantis jei arba ar, porque: Acho que se chama Rui, manau, kad jis vardu Rui). Tada įvardis stovi tiesiai prieš veiksmažodį. Paskutiniame pavyzdyje įvardį nukelia que; se prieš chama yra veiksmažodžio chamar-se įvardis. Panašiai juda ir lietuviška sangrąžos dalelytė: keliuosi, bet nesikeliu.",
+					"Kai yra du veiksmažodžiai, pavyzdžiui, querer, poder ar ir su bendratimi, galite rinktis: įvardis šliejasi prie bendraties arba prie pirmojo veiksmažodžio. Quero ver-te ir Quero-te ver reiškia tą patį: noriu tave pamatyti. Jei priekyje yra toks žodis kaip não, jis nukelia įvardį prieš pirmąjį veiksmažodį arba įvardis lieka prie bendraties: Não te quero ver arba Não quero ver-te. Atkreipkite dėmesį į brūkšnelį: Quero-te ver. Quero te ver, kai įvardis laisvai stovi tarp dviejų veiksmažodžių, yra braziliškas modelis.",
+					"Besimokantieji dažnai pamiršta, kad não pakeičia įvardžio vietą, ir sako Não conheço-o; taisyklinga forma yra Não o conheço. Lietuviškai po neiginio galininkas virsta kilmininku (pažįstu jį, bet nepažįstu jo), o portugališkai įvardis lieka tas pats, keičiasi tik jo vieta. Kai įvardis nukeliamas prieš veiksmažodį, jis visada yra paprastas o, a, os, as: Vou comprá-lo, bet Não o compro ir Não o vou comprar. Kitą klaidą lemia Brazilijos portugalų kalba, kurioje įvardis beveik visur eina prieš veiksmažodį: Brazilijoje sakoma Me chamo Ana ar Ele me conhece. Portugalijoje sakinys niekada neprasideda papildinio įvardžiu, o paprastame teiginyje jis lieka po veiksmažodžio, todėl sakoma Chamo-me Beatriz ir Ele conhece-me, su brūkšneliu."
+				],
+				"examples": [
+					{
+						"id": "a2-clitic-placement-1",
+						"text": "Chamo-me Beatriz e sou de Braga.",
+						"translation": "Mano vardas Beatriz, aš iš Bragos.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Chamo-mim"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-2",
+						"text": "O Pedro? Não o conheço.",
+						"translation": "Pedro? Aš jo nepažįstu.",
+						"focus": "o conheço",
+						"distractors": [
+							"conheço-o",
+							"conheço o",
+							"lhe conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-8",
+						"text": "Quem te ensina português?",
+						"translation": "Kas tave moko portugalų kalbos?",
+						"focus": "te ensina",
+						"distractors": [
+							"ensina-te",
+							"ti ensina",
+							"te ensinas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-4",
+						"text": "Já te digo.",
+						"translation": "Tuoj tau pasakysiu.",
+						"focus": "te digo",
+						"distractors": [
+							"digo-te",
+							"tu digo",
+							"ti digo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-5",
+						"text": "Acho que se chama Rui.",
+						"translation": "Manau, kad jis vardu Rui.",
+						"focus": "se chama",
+						"distractors": [
+							"chama-se",
+							"chama-me",
+							"se chamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-6",
+						"text": "Ninguém me telefona ao domingo.",
+						"translation": "Sekmadieniais man niekas neskambina.",
+						"focus": "me telefona",
+						"distractors": [
+							"telefona-me",
+							"mim telefona",
+							"me telefonas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-7",
+						"text": "Sofia, não te quero ver triste.",
+						"translation": "Sofia, nenoriu matyti tavęs liūdnos.",
+						"focus": "te quero",
+						"distractors": [
+							"quero-te",
+							"ti quero",
+							"lhe quero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Pronouns after prepositions: mim, ti, comigo",
+			"lesson": {
+				"id": "a2-prepositional-pronouns",
+				"level": "a2",
+				"title": "Įvardžiai po prielinksnių: mim, ti, comigo, connosco",
+				"summary": "Po prielinksnio eu ir tu virsta mim ir ti, o mandagusis jūs (o senhor, a senhora) yra si; kitų asmenų formos lieka tokios kaip veiksnio (para ele, para nós). Su com: comigo, contigo, consigo, connosco, convosco, bet com ele, com ela, com eles, com elas.",
+				"pattern": [
+					"para mim, para ti, para si (mandagiai jums), para ele / ela, para nós, para vocês, para eles / elas",
+					"com: comigo, contigo, connosco, convosco, consigo (mandagiai su jumis; su savimi), com ele / ela / eles / elas",
+					"de + ele = dele, em + ela = nela"
+				],
+				"body": [
+					"Po tokių prielinksnių kaip para (skirta kam), de (iš, apie; juo reiškiama ir priklausomybė), sem (be), a (rodo, kam ar kur) ar por (per, dėl, už) įvardžiai eu ir tu turi ypatingas formas: mim ir ti. Isto é para ti (tai tau), Gosto muito de ti (tu man labai patinki), Não saio sem ti (be tavęs neisiu). Mandagiai kreipiantis (o senhor, a senhora, você), Portugalijoje vartojama si: Isto é para si (tai jums). Para você įprasta Brazilijoje; Portugalijoje taip irgi pasakoma, bet gali skambėti šiurkštokai, todėl mandagioje kalboje geriau para si. Galima ir pakartoti o senhor ar a senhora: para o senhor. Visų kitų asmenų forma ta pati kaip veiksnio: para ele, sem ela, a nós (atkreipkite dėmesį į ženklą: po prielinksnio yra nós, o ne nos, papildinio įvardis iš Ela vê-nos, ji mus mato), para vocês, por eles. Viena išimtis: po menos, exceto ir salvo (išskyrus) vartojama eu ir tu: Foram todos menos eu (nuėjo visi, išskyrus mane). Nepamirškite, kad de ir em susilieja su ele, ela, eles, elas: dele, dela, nele, nela.",
+					"Prielinksnis com (su) su kai kuriais įvardžiais susilieja į vieną žodį: comigo (su manimi), contigo (su tavimi), connosco (su mumis), convosco (su jumis, daugiskaita; Portugalijoje šnekamojoje kalboje dažnas ir com vocês). Portugalijoje connosco rašoma su dviem n; Brazilijoje rašoma conosco. Consigo vartojamas dvejopai: jis reiškia su jumis, kai kreipiamasi o senhor, a senhora ar você (Posso ir consigo? Ar galiu eiti su jumis?), ir su savimi (O Rui traz o livro consigo, Rui atsineša knygą su savimi). Kai kalbama apie kitus asmenis, su juo, su ja, su jais, su jomis, tiesiog sakoma com ele, com ela, com eles, com elas. Nepainiokite šio consigo su veiksmažodžio conseguir forma consigo (pajėgiu, man pavyksta): Não consigo abrir a porta (negaliu atidaryti durų).",
+					"Besimokantieji dažnai sako para me arba vartoja veiksnio formą ir sako para eu. Po prielinksnio pirmojo asmens forma yra mim: Este presente é para mim? (Ar ši dovana man?), o ne para me ar para eu. (Para eu taisyklinga tik tada, kai eu yra po jo einančios bendraties veiksnys: Dá-me o livro para eu ler, duok man knygą, kad paskaityčiau. To mokysitės vėliau.) Lietuviškai linksnis priklauso nuo prielinksnio (be manęs, į mane, su manimi), o portugališkai mim tinka po beveik visų prielinksnių. Tik su com visada sakoma comigo (o antrasis asmuo yra contigo): Vens comigo? (Ar eini su manimi?), niekada com mim ar com eu."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositional-pronouns-1",
+						"text": "Este presente é para mim?",
+						"translation": "Ar ši dovana man?",
+						"focus": "mim",
+						"distractors": [
+							"eu",
+							"me",
+							"migo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-2",
+						"text": "Vens ao cinema comigo?",
+						"translation": "Ar eisi su manimi į kiną?",
+						"focus": "comigo",
+						"distractors": [
+							"com mim",
+							"com eu",
+							"contigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-3",
+						"text": "A Rita vai ao Porto connosco.",
+						"translation": "Rita važiuoja į Portą su mumis.",
+						"focus": "connosco",
+						"distractors": [
+							"com nos",
+							"com nós",
+							"connós"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-4",
+						"text": "Gosto muito de ti.",
+						"translation": "Tu man labai patinki.",
+						"focus": "ti",
+						"distractors": [
+							"tu",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-5",
+						"text": "Não vou sem ela.",
+						"translation": "Be jos aš neisiu.",
+						"focus": "ela",
+						"distractors": [
+							"lhe",
+							"a",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-6",
+						"text": "Senhor Costa, posso ir consigo?",
+						"translation": "Pone Costa, ar galiu eiti su jumis?",
+						"focus": "consigo",
+						"distractors": [
+							"com si",
+							"com se",
+							"comigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-7",
+						"text": "Dona Teresa, este café é para si.",
+						"translation": "Ponia Teresa, ši kava jums.",
+						"focus": "si",
+						"distractors": [
+							"se",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Past tense: pretérito perfeito, regular verbs",
+			"lesson": {
+				"id": "a2-perfeito-regular",
+				"level": "a2",
+				"title": "Pretérito perfeito: falei, comi, parti",
+				"summary": "Pretérito perfeito (paprastasis perfektas) pasako, kas įvyko ir jau baigta: Ontem comi peixe (vakar valgiau žuvį). Taisyklingieji -ar veiksmažodžiai turi vieną galūnių rinkinį, o -er ir -ir veiksmažodžiai – po savo.",
+				"pattern": [
+					"falar: falei, falaste, falou, falámos, falaram",
+					"comer: comi, comeste, comeu, comemos, comeram",
+					"partir: parti, partiste, partiu, partimos, partiram"
+				],
+				"body": [
+					"Pretérito perfeito (paprastasis perfektas) vartojamas kalbant apie tai, kas įvyko ir yra baigta. Jis sudaromas taip: nuo bendraties atmetama -ar, -er arba -ir ir pridedamos galūnės. Falar: falei, falaste, falou, falámos, falaram. Comer: comi, comeste, comeu, comemos, comeram. Partir: parti, partiste, partiu, partimos, partiram. Su ele, ela, o senhor, a senhora ir você vartojama vienaskaitos trečiojo asmens forma (falou, comeu, partiu), o su eles, elas ir vocês – falaram, comeram, partiram. Kitaip nei lietuvių kalboje, trečiojo asmens vienaskaita ir daugiskaita skiriasi. Eu forma visada kirčiuojama paskutiniame skiemenyje: falei, comi, parti.",
+					"Visų veiksmažodžių, kurie baigiasi -car, -gar ir -çar, eu formos rašyba keičiasi, kad priebalsis prieš -ei išlaikytų savo garsą: chegar virsta cheguei, pagar – paguei (g → gu), ficar – fiquei, tocar – toquei (c → qu), começar – comecei, almoçar – almocei (ç → c). Visi kiti asmenys taisyklingi: chegaste, ficou, pagámos, começaram. Pretérito perfeito vartokite su tokiais laiko žodžiais kaip ontem (vakar), ontem à noite (vakar vakare), no sábado (šeštadienį), na semana passada (praėjusią savaitę) ir em 2019. Jis dažnai atitinka lietuvių kalbos būtąjį kartinį laiką (kalbėjau, valgiau). Jis tinka ir tada, kai veiksmas ką tik baigtas ir svarbus dabar: Já almocei (jau papietavau). Lietuviškos sudurtinės formos esu valgęs neverskite tenho comido: ši forma reiškia ką kita, ir apie ją sužinosite vėliau.",
+					"Atkreipkite dėmesį į -ar veiksmažodžių nós formą. Europos portugalų kalboje falamos be ženklo yra presente (esamasis laikas), tariamas su uždaru a: /fɐˈlɐmuʃ/ (kalbame). Falámos su ženklu yra pretérito perfeito, tariamas su atviru a: /fɐˈlamuʃ/ (kalbėjome). Todėl Ontem nós falámos com o professor rašoma su ženklu: tokia yra Portugalijos norma, ir to tikimasi per egzaminus. Brazilijoje falamos abiem laikais tariama vienodai, todėl abiem atvejais rašoma be ženklo (pagal 1990 m. susitarimą šis ženklas neprivalomas; Portugalija jį išlaiko, ir be jo žodis skaitomas kaip esamasis laikas). -er ir -ir veiksmažodžiai tokio skirtumo neturi: comemos ir partimos esamojo laiko ir pretérito perfeito formos sutampa, o kuris laikas turimas galvoje, parodo tokie žodžiai kaip ontem."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-regular-1",
+						"text": "Eu falei com a Rita ontem à noite.",
+						"translation": "Vakar vakare kalbėjau su Rita.",
+						"focus": "falei",
+						"distractors": [
+							"falou",
+							"falaste",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-2",
+						"text": "Ontem o João comeu peixe ao almoço.",
+						"translation": "Vakar João per pietus valgė žuvį.",
+						"focus": "comeu",
+						"distractors": [
+							"comi",
+							"comeram",
+							"comeste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-3",
+						"text": "Os meus amigos partiram para o Porto no sábado.",
+						"translation": "Mano draugai šeštadienį išvyko į Portą.",
+						"focus": "partiram",
+						"distractors": [
+							"partiu",
+							"partimos",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-4",
+						"text": "Ontem eu cheguei a casa muito tarde.",
+						"translation": "Vakar grįžau namo labai vėlai.",
+						"focus": "cheguei",
+						"distractors": [
+							"chegei",
+							"chegou",
+							"chego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-5",
+						"text": "Tu compraste os bilhetes para o comboio?",
+						"translation": "Ar nupirkai traukinio bilietus?",
+						"focus": "compraste",
+						"distractors": [
+							"comprou",
+							"comprei",
+							"compraram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-6",
+						"text": "Ontem nós falámos com o professor.",
+						"reading": "/ˈõtɐ̃j̃ ˈnɔʃ fɐˈlamuʃ kõ u pɾufɨˈsoɾ/",
+						"translation": "Vakar kalbėjome su mokytoju.",
+						"focus": "falámos",
+						"distractors": [
+							"falamos",
+							"falaram",
+							"falei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Past tense: irregular pretérito perfeito",
+			"lesson": {
+				"id": "a2-perfeito-irregular",
+				"level": "a2",
+				"title": "Netaisyklingasis pretérito perfeito: fui, tive, fiz, disse",
+				"summary": "Daugelio kasdienių veiksmažodžių pretérito perfeito yra netaisyklingas: fui, tive, estive, fiz, disse, vim, vi. Ser ir ir formos sutampa, todėl fui reiškia ir buvau, ir ėjau ar važiavau.",
+				"pattern": [
+					"ser ir ir: fui, foste, foi, fomos, foram",
+					"ter: tive, tiveste, teve, tivemos, tiveram; estar: estive, estiveste, esteve",
+					"fazer: fiz, fez; dizer: disse; poder: pude, pôde; vir: vim, veio, vieram; ver: vi, viu, viram"
+				],
+				"body": [
+					"Daug dažniausių veiksmažodžių pretérito perfeito (paprastajame perfekte) yra netaisyklingi, todėl verta juos išmokti kaip sąrašą. Ser (būti) ir ir (eiti, važiuoti) formos visiškai sutampa: fui, foste, foi, fomos, foram. Fui ao Porto reiškia nuvažiavau į Portą, o Fui professor – buvau mokytojas; kuris tai veiksmažodis, parodo likusi sakinio dalis. Dauguma kitų netaisyklingųjų veiksmažodžių turi ypatingą kamieną. Kitaip nei falei ar comi, eu forma kirčiuojama kamiene, o ne galūnėje (tive /ˈtivɨ/, pude /ˈpudɨ/), o ele formos balsis dažnai kitoks: tive, ele teve (ter); estive, ele esteve (estar); fiz, ele fez (fazer); pude, ele pôde (poder); pus, ele pôs (pôr); vim, ele veio (vir).",
+					"Kai kurių veiksmažodžių eu ir ele formos sutampa: disse (dizer), quis (querer), soube (saber), trouxe (trazer). Trouxe tariama /ˈtɾosɨ/, su garsu s. Kiti asmenys prie kamieno prideda -este, -emos ir -eram: tiveste, tivemos, tiveram; fizeste, fizemos, fizeram; disseste, dissemos, disseram. Portugalijoje šių galūnių e yra atviras: fizeram /fiˈzɛɾɐ̃w̃/, tiveste /tiˈvɛʃtɨ/, kitaip nei taisyklingojo comeram /kuˈmeɾɐ̃w̃/. Vir laikosi tos pačios taisyklės: vim, vieste, veio, viemos, vieram. Nepainiokite jo su ver, kurio formos trumpos: vi, viste, viu, vimos, viram. Taigi vieram reiškia jie atėjo, o viram – jie pamatė. Dar turi eu formą dei, o kitų asmenų galūnės yra kaip -er veiksmažodžių: deste, deu, demos, deram. Houve (buvo) yra veiksmažodžio há (yra) būtasis laikas. Besimokantieji dažnai per klaidą sudaro taisyklingas formas (fazi, dizeu, trazeu): jų nėra. Kalbėdami apie vietas taip pat skirkite estive ir fui: Estive no Porto (buvau Porte, praleidau ten laiko), bet Fui ao Porto (nuvažiavau į Portą).",
+					"Poder turi dvi beveik vienodas formas. Pôde su cirkumfleksu yra pretérito perfeito: ele pôde /ˈpodɨ/ (jis galėjo, jam tąkart pavyko). Pode be ženklo yra presente (esamasis laikas): ele pode /ˈpɔdɨ/ (jis gali). Ženklas rodo uždarą būtojo laiko o. Sakinyje Ontem o Pedro não pôde vir à festa žodis ontem reikalauja būtojo laiko, todėl rašoma pôde; pode reikštų jis gali, o pude yra eu forma (aš galėjau)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-irregular-1",
+						"text": "No sábado, a Rita foi ao cinema.",
+						"translation": "Šeštadienį Rita nuėjo į kiną.",
+						"focus": "foi",
+						"distractors": [
+							"fui",
+							"foram",
+							"foste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-2",
+						"text": "Ontem eu fiz o jantar para os meus pais.",
+						"translation": "Vakar pagaminau vakarienę savo tėvams.",
+						"focus": "fiz",
+						"distractors": [
+							"fez",
+							"fazi",
+							"faço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-3",
+						"text": "O João não disse nada.",
+						"translation": "João nieko nepasakė.",
+						"focus": "disse",
+						"distractors": [
+							"dizeu",
+							"dissemos",
+							"disseram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-4",
+						"text": "Nós estivemos em Coimbra no fim de semana passado.",
+						"translation": "Praėjusį savaitgalį buvome Koimbroje.",
+						"focus": "estivemos",
+						"distractors": [
+							"esteve",
+							"estiveram",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-5",
+						"text": "Os meus tios vieram de Braga de comboio.",
+						"translation": "Mano dėdė ir teta atvažiavo iš Bragos traukiniu.",
+						"focus": "vieram",
+						"distractors": [
+							"veio",
+							"viemos",
+							"viram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-6",
+						"text": "A Inês trouxe um bolo de chocolate.",
+						"reading": "/ɐ iˈneʃ ˈtɾosɨ ũ ˈbolu dɨ ʃukuˈlatɨ/",
+						"translation": "Inês atnešė šokoladinį pyragą.",
+						"focus": "trouxe",
+						"distractors": [
+							"trazeu",
+							"trouxeram",
+							"trouxemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-7",
+						"text": "Ontem o Pedro não pôde vir à festa.",
+						"reading": "/ˈõtɐ̃j̃ u ˈpedɾu ˈnɐ̃w̃ ˈpodɨ ˈviɾ a ˈfɛʃtɐ/",
+						"translation": "Vakar Pedro negalėjo ateiti į šventę.",
+						"focus": "pôde",
+						"distractors": [
+							"pode",
+							"pude",
+							"podeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Past tense: pretérito imperfeito",
+			"lesson": {
+				"id": "a2-imperfeito",
+				"level": "a2",
+				"title": "Pretérito imperfeito: falava, comia, era",
+				"summary": "Pretérito imperfeito (imperfektas) apibūdina praeitį: įpročius (ką darydavote), žmones ir vietas, amžių ir valandą, taip pat tai, kas tuo metu vyko. Quando era criança, ia à praia todos os dias (vaikystėje kasdien eidavau į paplūdimį).",
+				"pattern": [
+					"-ar: falava, falavas, falava, falávamos, falavam",
+					"-er ir -ir: comia, comias, comia, comíamos, comiam",
+					"netaisyklingi: ser era, ter tinha, pôr punha, vir vinha"
+				],
+				"body": [
+					"Pretérito imperfeito (imperfektas) yra lengviausiai sudaromas būtasis laikas. Nuo -ar veiksmažodžių atmeskite -ar ir pridėkite -ava: falava, falavas, falava, falávamos, falavam. Nuo -er ir -ir veiksmažodžių atmeskite -er arba -ir ir pridėkite -ia: comia, comias, comia, comíamos, comiam; partia, partias, partia, partíamos, partiam. Nós forma turi ženklą: falávamos, comíamos. Eu ir ele formos sutampa (eu falava, ele falava), todėl, kai neaišku, pridėkite veiksnį. Ir čia taisyklingas: ia, ias, ia, íamos, iam. Netaisyklingi tik keturi veiksmažodžiai ir jų vediniai (manter → mantinha): ser (era, eras, era, éramos, eram), ter (tinha, tinhas, tinha, tínhamos, tinham), pôr (punha, punhas, punha, púnhamos, punham) ir vir (vinha, vinhas, vinha, vínhamos, vinham).",
+					"Pretérito imperfeito vartokite tada, kai praeitį apibūdinate, o ne pasakojate, kas įvyko. Juo reiškiami įpročiai: Quando era pequena, ia à praia todos os dias (kai buvau maža, kasdien eidavau į paplūdimį; vyras sako pequeno). Juo apibūdinami žmonės, vietos ir orai: A casa era grande (namas buvo didelis), Estava frio (buvo šalta). Juo nurodomas amžius ir valanda: Tinha dez anos (man buvo dešimt metų), Eram cinco horas (buvo penkta valanda). O su estar a + bendratis jis pasako, kas tuo metu vyko: Estava a ler (skaičiau). Lietuvių kalbos būtasis dažninis laikas (eidavau, skaitydavau) dažniausiai verčiamas pretérito imperfeito, bet šis laikas platesnis: jis tinka ir ten, kur lietuviškai vartojamas būtasis kartinis (buvo, turėjo, skaitė). Brazilijoje (ir kai kuriose Pietų Portugalijos bei Azorų tarmėse) sakoma estava lendo; bendrinėje Europos portugalų kalboje vartojama estava a ler.",
+					"Nurodant valandą, ser derinamas su valandų skaičiumi, visai kaip esamuoju laiku. Eram cinco horas (buvo penkta valanda) yra daugiskaita, nes valandos penkios, nors lietuviškai penkta valanda yra vienaskaita; vienaskaita vartojama tik su uma (viena), meio-dia (vidurdienis) ir meia-noite (vidurnaktis): Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite. Todėl sakinyje Eram cinco horas quando o Rui chegou forma era būtų klaida. Atkreipkite dėmesį ir į tai, kaip du būtieji laikai pasidalija darbą: valanda yra fonas, todėl jai vartojamas pretérito imperfeito (eram), o įvykiui – pretérito perfeito (chegou)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfeito-1",
+						"text": "Quando era pequena, a Sofia brincava na rua todos os dias.",
+						"translation": "Kai buvo maža, Sofia kasdien žaisdavo gatvėje.",
+						"focus": "brincava",
+						"distractors": [
+							"brincavam",
+							"brinca",
+							"brincávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-2",
+						"text": "Antigamente nós morávamos no Porto.",
+						"translation": "Anksčiau mes gyvenome Porte.",
+						"focus": "morávamos",
+						"distractors": [
+							"moravamos",
+							"moramos",
+							"moravam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-3",
+						"text": "A casa dos meus avós era muito grande.",
+						"translation": "Mano senelių namas buvo labai didelis.",
+						"focus": "era",
+						"distractors": [
+							"eram",
+							"éramos",
+							"eras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-4",
+						"text": "Em 2015, o Tiago tinha vinte anos.",
+						"translation": "2015 metais Tiagui buvo dvidešimt metų. (Portugališkai o Tiago yra veiksnys.)",
+						"focus": "tinha",
+						"distractors": [
+							"tinham",
+							"tinhas",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-5",
+						"text": "O Miguel estava a ler quando a Ana ligou.",
+						"translation": "Miguelis skaitė, kai paskambino Ana.",
+						"focus": "estava a ler",
+						"distractors": [
+							"está a ler",
+							"estavam a ler",
+							"era a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-6",
+						"text": "Os meus pais vinham sempre a Lisboa no verão.",
+						"translation": "Mano tėvai vasarą visada atvažiuodavo į Lisaboną.",
+						"focus": "vinham",
+						"distractors": [
+							"vinha",
+							"vínhamos",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-7",
+						"text": "Eram cinco horas quando o Rui chegou.",
+						"translation": "Buvo penkta valanda, kai atvyko Rui.",
+						"focus": "Eram",
+						"distractors": [
+							"Era",
+							"Foram",
+							"Estavam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Perfeito or imperfeito?",
+			"lesson": {
+				"id": "a2-perfeito-imperfeito",
+				"level": "a2",
+				"title": "Perfeito ar imperfeito? Įvykiai ir fonas",
+				"summary": "Baigtam įvykiui vartokite pretérito perfeito: Ontem jantei fora (vakar vakarieniavau ne namie). Fonui, t. y. įpročiams, apibūdinimams ir tam, kas tuo metu vyko, vartokite pretérito imperfeito: Estava a ler quando o telefone tocou (skaičiau, kai suskambo telefonas).",
+				"pattern": [
+					"įvykis (perfeito): Ontem fui ao cinema.",
+					"įprotis (imperfeito): Antigamente ia ao cinema todos os sábados.",
+					"fonas + įvykis: Estava a ler quando o telefone tocou."
+				],
+				"body": [
+					"Pasakojant apie praeitį reikia abiejų laikų. Pretérito perfeito (paprastasis perfektas) nurodo įvykius: tai, kas įvyko, baigėsi ir stumia pasakojimą pirmyn. Pretérito imperfeito (imperfektas) kuria foną: kaip viskas atrodė, ką žmonės darydavo ir kas vyko tuo metu, kai kas nors nutiko. Estava a ler quando o telefone tocou (skaičiau, kai suskambo telefonas): estava a ler yra fonas, tocou – įvykis, kuris jį nutraukia. Ontem jantei fora (vakar vakarieniavau ne namie) yra vienas įvykis; Antigamente jantava fora todos os sábados (anksčiau kiekvieną šeštadienį vakarieniaudavau ne namie) yra įprotis.",
+					"Kai kurie laiko žodžiai linkę prie vieno iš laikų. Ontem (vakar), no ano passado (pernai), em 2019, uma vez (kartą) ir de repente (staiga) paprastai vartojami su pretérito perfeito. Antigamente (anksčiau, senais laikais), todos os dias (kasdien), sempre (visada), normalmente (paprastai) ir quando era pequeno (kai buvau mažas) paprastai vartojami su pretérito imperfeito. Jie padeda, bet lemia reikšmė: Ontem estava cansado (vakar buvau pavargęs) apibūdina būseną, todėl čia paprastai vartojamas pretérito imperfeito, o Sempre vivi em Lisboa (visą laiką gyvenu Lisabonoje) apima visą laikotarpį iki dabar kaip vieną visumą, todėl vartojamas pretérito perfeito, nors ten tebegyvenate. Lietuvių kalbos būtasis kartinis laikas šio skirtumo dažnai neparodo. Gyvenau Porte gali būti Morava no Porto (fonas: toks tada buvo mano gyvenimas) arba, jei kalbame apie trejus metus, Morei três anos no Porto (baigtas laikotarpis, matomas kaip visuma). Būtasis dažninis laikas (gyvendavau, eidavau) dažniausiai rodo, kad reikia pretérito imperfeito.",
+					"Kelių veiksmažodžių reikšmė priklauso nuo laiko. Conheci a Ana em 2020 reiškia susipažinau su Ana 2020 metais: pirmas susitikimas yra įvykis. Conhecia a Ana reiškia pažinojau Aną: tai būsena, kuri jau truko. Lietuviškai tam turime du veiksmažodžius, susipažinti ir pažinoti, o portugališkai skiriasi tik laikas. Todėl sakinyje Eu conheci a Ana numa festa em 2020 reikia conheci, o sakinyje Quando cheguei a Lisboa, eu já conhecia a Ana reikia conhecia, nes ją pažinojote dar prieš atvykdami. Taip pat yra su saber: Soube a notícia ontem (naujieną sužinojau vakar), bet Já sabia (jau žinojau)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-imperfeito-1",
+						"text": "O Pedro estava a ler quando o telefone tocou.",
+						"translation": "Pedro skaitė, kai suskambo telefonas.",
+						"focus": "estava a ler",
+						"distractors": [
+							"esteve a ler",
+							"está a ler",
+							"estiveram a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-2",
+						"text": "Ontem a Inês jantou num restaurante italiano e depois foi ao cinema.",
+						"translation": "Vakar Inês pavakarieniavo italų restorane, o paskui nuėjo į kiną.",
+						"focus": "jantou",
+						"distractors": [
+							"jantava",
+							"janta",
+							"jantei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-3",
+						"text": "Antigamente, o meu avô ia sempre a pé para o trabalho.",
+						"translation": "Anksčiau mano senelis į darbą visada eidavo pėsčiomis.",
+						"focus": "ia",
+						"distractors": [
+							"vai",
+							"iam",
+							"fui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-4",
+						"text": "De repente, começou a chover.",
+						"translation": "Staiga pradėjo lyti.",
+						"focus": "começou",
+						"distractors": [
+							"começava",
+							"comecei",
+							"começaram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-5",
+						"text": "Eu conheci a Ana numa festa em 2020.",
+						"translation": "Su Ana susipažinau 2020 metais viename vakarėlyje.",
+						"focus": "conheci",
+						"distractors": [
+							"conhecia",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-6",
+						"text": "Quando cheguei a Lisboa, eu já conhecia a Ana.",
+						"translation": "Kai atvykau į Lisaboną, Aną jau pažinojau.",
+						"focus": "conhecia",
+						"distractors": [
+							"conheci",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Tenho feito: the pretérito perfeito composto",
+			"lesson": {
+				"id": "a2-perfeito-composto",
+				"level": "a2",
+				"title": "Tenho feito: pretérito perfeito composto (kas vyksta pastaruoju metu)",
+				"summary": "Ter esamuoju laiku ir dalyvis (tenho trabalhado) pasako, kas nuo tam tikro laiko iki dabar vis kartojasi arba tęsiasi. Tai ne lietuvių kalbos esu dirbęs: vienam baigtam įvykiui vartojamas pretérito perfeito simples (comi, estive).",
+				"pattern": [
+					"ter (presente) + dalyvis: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado",
+					"dalyvis niekada nesikeičia: a Rita tem estudado, os meus pais têm viajado",
+					"ultimamente, nos últimos dias, esta semana, este mês + tenho ...ado / ...ido"
+				],
+				"body": [
+					"Pretérito perfeito composto (sudurtinis perfektas) sudaromas iš ter formos presente (esamuoju laiku) ir veiksmažodžio dalyvio: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado. Asmenimis kaitomas tik ter. Dalyvis visada baigiasi -o ir niekada nesikeičia, kad ir koks būtų veiksnys: a Rita tem estudado, os meus pais têm viajado (lietuviškai dalyvis derinamas: ji yra dirbusi, jie yra dirbę). Portugalijoje tem ir têm tariami skirtingai: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/ (nosinis garsas pasakomas dukart). Taisyklingieji -ar veiksmažodžių dalyviai baigiasi -ado (trabalhado), o -er ir -ir veiksmažodžių – -ido (comido). Kai prieš pat -ido yra balsio garsas, i gauna ženklą, kad būtų tariamas kaip atskiras kirčiuotas skiemuo: sair → saído (sa-í-do), cair → caído, construir → construído. Žodyje seguido ženklo nėra, nes junginio gu raidė u netariama. Kai kurių dažnų veiksmažodžių dalyviai netaisyklingi, pavyzdžiui, feito (padaryta, iš fazer) ir visto (matyta, iš ver): tenho feito, tenho visto. Jų sąrašą rasite kitoje pamokoje.",
+					"Europos portugalų kalboje šis laikas reiškia tai, kas nuo tam tikro praeities momento iki dabar vis kartojasi arba tęsiasi ir tikriausiai dar nesibaigė: Tenho trabalhado muito (pastaruoju metu daug dirbu). Tem chovido todos os dias (kasdien lyja). Lietuviškai čia dažniausiai tinka esamasis laikas su žodžiais pastaruoju metu. Todėl jis puikiai dera su laiko žodžiais, kurie siekia dabartį: ultimamente (pastaruoju metu), nos últimos dias (pastarosiomis dienomis), esta semana (šią savaitę), este mês (šį mėnesį). Vartokite jį pastarojo laikotarpio įpročiui ar padėčiai, niekada vienam vieninteliam įvykiui.",
+					"Lietuvius klaidina sudurtinės formos esu valgęs, nesu buvęs. Kai kalbate apie vieną baigtą veiksmą arba gyvenimo patirtį, portugališkai vartojamas paprastasis pretérito perfeito, net su žodžiais jau, kada nors ar niekada: Já comeste? Sim, já comi. (Ar jau valgei? Taip, jau valgiau.) Nunca estive em Paris. (Niekada nesu buvęs Paryžiuje.) Já tenho comido ar nunca tenho estado em Paris čia yra klaida: tenho comido reiškia pastaruoju metu vis valgau, kaip sakinyje Tenho comido muita fruta. Taigi klauskite savęs: ar tai vienas įvykis, ar kas nors, kas kartojasi iki dabar? Tik antruoju atveju tinka tenho + dalyvis. Dar vienas dalykas: norint pasakyti, kiek laiko kas nors trunka iki dabar, portugališkai vartojamas presente su há, o ne tenho + dalyvis: Moro em Lisboa há dois anos (dvejus metus gyvenu Lisabonoje). Lietuviškai čia irgi tinka esamasis laikas."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-composto-1",
+						"text": "Tenho trabalhado muito ultimamente.",
+						"translation": "Pastaruoju metu daug dirbu.",
+						"focus": "trabalhado",
+						"distractors": [
+							"trabalhada",
+							"trabalhar",
+							"trabalhando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-2",
+						"text": "Tem chovido muito este mês.",
+						"translation": "Šį mėnesį daug lyja.",
+						"focus": "Tem chovido",
+						"distractors": [
+							"Tem chovida",
+							"Têm chovido",
+							"Tenho chovido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-3",
+						"text": "A Rita tem estudado todas as noites.",
+						"translation": "Pastaruoju metu Rita mokosi kiekvieną vakarą.",
+						"focus": "tem estudado",
+						"distractors": [
+							"têm estudado",
+							"tenho estudado",
+							"tem estudada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-4",
+						"text": "Nos últimos dias, temos saído pouco.",
+						"translation": "Pastarosiomis dienomis mažai kur išeiname.",
+						"focus": "temos saído",
+						"distractors": [
+							"temos saídos",
+							"temos sair",
+							"temos saindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-5",
+						"text": "Os meus pais têm viajado muito.",
+						"reading": "/uʒ ˈmewʃ ˈpajʃ ˈtɐ̃j̃ɐ̃j̃ viɐˈʒadu ˈmũj̃tu/",
+						"translation": "Mano tėvai pastaruoju metu daug keliauja.",
+						"focus": "têm viajado",
+						"distractors": [
+							"tem viajado",
+							"têm viajados",
+							"temos viajado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-6",
+						"text": "Já comeste? Sim, já comi.",
+						"translation": "Ar jau valgei? Taip, jau valgiau.",
+						"focus": "comi",
+						"distractors": [
+							"tenho comido",
+							"comeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-7",
+						"text": "Eu nunca estive em Paris.",
+						"translation": "Aš niekada nebuvau Paryžiuje.",
+						"focus": "estive",
+						"distractors": [
+							"tenho estado",
+							"esteve",
+							"estiveste"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Past participles",
+			"lesson": {
+				"id": "a2-participles",
+				"level": "a2",
+				"title": "Dalyviai: falado, comido, feito, aberto",
+				"summary": "Dalyvis yra veiksmažodžio forma su -ado arba -ido (falado, comido); kai kurių dažnų veiksmažodžių dalyviai netaisyklingi (feito, visto, aberto). Po estar jis reiškia rezultatą ir derinamas su daiktavardžiu; iškart po ter jis niekada nesikeičia.",
+				"pattern": [
+					"-ar → -ado (falado), -er ir -ir → -ido (comido, partido)",
+					"netaisyklingi: feito, dito, escrito, visto, posto, aberto, vindo, ganho, gasto, pago",
+					"estar + dalyvis derinamas: a porta está aberta; iškart po ter nesikeičia: a Inês tem escrito muitas cartas"
+				],
+				"body": [
+					"Dalyvis (particípio passado) yra veiksmažodžio forma, dažnai atitinkanti lietuviškus dalyvius padarytas, suvalgytas, atidarytas. Taisyklingieji veiksmažodžiai lengvi: -ar veiksmažodžiai gauna -ado (falar → falado, fechar → fechado), -er ir -ir veiksmažodžiai gauna -ido (comer → comido, partir → partido). Nedidelė dažnų veiksmažodžių grupė turi netaisyklingą dalyvį, ir geriausia šias formas išmokti kaip žodžius: fazer → feito (padarytas), dizer → dito (pasakytas), escrever → escrito (parašytas), ver → visto (matytas), pôr → posto (padėtas), abrir → aberto (atidarytas, atviras), vir → vindo (atėjęs), ganhar → ganho (laimėtas, uždirbtas), gastar → gasto (išleistas), pagar → pago (sumokėtas, apmokėtas). Būkite atidūs su vindo: veiksmažodžio vir dalyvis ir gerundijus yra tas pats žodis vindo. Po ter tai dalyvis: Tenho vindo cá muitas vezes (pastaruoju metu dažnai čia ateinu).",
+					"Su estar dalyvis reiškia būseną, veiksmo rezultatą: A porta está aberta (durys atidarytos). As janelas estão fechadas (langai uždaryti). A cama está feita (lova paklota). Čia dalyvis elgiasi kaip būdvardis, todėl gimine ir skaičiumi derinamas su daiktavardžiu: aberto, aberta, abertos, abertas; pago, paga, pagos, pagas. Taip yra ir lietuviškai, tik žiūrėkite į portugališko daiktavardžio giminę ir skaičių: durys yra daugiskaita, o a porta – vienaskaita; langas yra vyriškosios giminės, o a janela – moteriškosios. Su ter, praėjusios pamokos laiku pretérito perfeito composto (sudurtiniu perfektu), dalyvis niekada nesikeičia: tenho feito, temos visto, têm gasto. Portugalijoje ganho, gasto ir pago yra įprastos formos ir po ter.",
+					"Besimokantieji dažnai painioja šiuos du modelius. Po estar dalyvį derinkite: as cartas estão escritas, niekada as cartas estão escrito. Iškart po ter palikite formą su -o, net jei papildinys yra moteriškosios giminės ar daugiskaitos: A Inês tem escrito muitas cartas (Inês pastaruoju metu rašo daug laiškų), niekada tem escritas. Išgirsite ir ter su daiktavardžiu prieš dalyvį, pavyzdžiui, Já tenho as malas feitas (mano lagaminai jau sukrauti, pažodžiui: jau turiu lagaminus sukrautus). Tai kita konstrukcija: ji nusako turimą rezultatą, todėl dalyvis derinamas su daiktavardžiu, kaip po estar. Taip pat saugokitės netaisyklingųjų veiksmažodžių: besimokantieji dažnai sako fazido ar escrevido, bet yra tik feito ir escrito."
+				],
+				"examples": [
+					{
+						"id": "a2-participles-1",
+						"text": "A porta está aberta.",
+						"translation": "Durys atidarytos. (Portugališkai a porta yra vienaskaita.)",
+						"focus": "aberta",
+						"distractors": [
+							"aberto",
+							"abrida",
+							"abertas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-2",
+						"text": "As janelas estão fechadas.",
+						"translation": "Langai uždaryti. (Portugališkai a janela yra moteriškosios giminės.)",
+						"focus": "fechadas",
+						"distractors": [
+							"fechado",
+							"fechada",
+							"fechados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-3",
+						"text": "A cama está feita.",
+						"translation": "Lova paklota.",
+						"focus": "feita",
+						"distractors": [
+							"fazido",
+							"feito",
+							"feitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-4",
+						"text": "Os bilhetes estão pagos.",
+						"translation": "Bilietai apmokėti.",
+						"focus": "pagos",
+						"distractors": [
+							"pago",
+							"pagados",
+							"pagas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-5",
+						"text": "Tenho visto o Pedro no café.",
+						"translation": "Pastaruoju metu vis matau Pedro kavinėje.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-6",
+						"text": "Eles têm gasto muito dinheiro.",
+						"translation": "Pastaruoju metu jie išleidžia daug pinigų.",
+						"focus": "gasto",
+						"distractors": [
+							"gastos",
+							"gastido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-7",
+						"text": "A Inês tem escrito muitas cartas.",
+						"translation": "Pastaruoju metu Inês rašo daug laiškų.",
+						"focus": "escrito",
+						"distractors": [
+							"escritas",
+							"escrevido"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Já, ainda, ainda não, já não",
+			"lesson": {
+				"id": "a2-ja-ainda",
+				"level": "a2",
+				"title": "Já, ainda, ainda não, já não: jau, dar, dar ne, jau nebe",
+				"summary": "Já reiškia jau (klausimuose ir kada nors, o Já vou – tuoj), ainda reiškia dar, tebe-; ainda não reiškia dar ne, já não – jau nebe-. Paprastai jie eina prieš veiksmažodį, bet tinka ir kaip trumpi atsakymai: Já. Ainda não.",
+				"pattern": [
+					"já + veiksmažodis = jau (klausimuose ir kada nors); ainda + veiksmažodis = dar, tebe-",
+					"ainda não + veiksmažodis = dar ne; já não + veiksmažodis = jau nebe-",
+					"Já comeste? Já. / Ainda não. — Esse filme? Já o vi."
+				],
+				"body": [
+					"Já ir ainda yra du maži žodžiai, kuriuos girdėsite nuolat. Já reiškia jau: Já almocei (jau papietavau). Klausimuose su pretérito perfeito (paprastuoju perfektu) jis reiškia kada nors arba jau: Já estiveste no Porto? (Ar kada nors buvai Porte?) Já jantaste? (Ar jau vakarieniavai?) Ainda reiškia dar arba tebe-: Ainda moro em Braga (dar gyvenu Bragoje). Abu paprastai eina prieš veiksmažodį.",
+					"Pridėjus não, gaunamos dvi skirtingos reikšmės. Ainda não reiškia dar ne, t. y. tikimasi, kad tai įvyks vėliau: Ainda não jantei (dar nevakarieniavau). Já não reiškia jau nebe-, t. y. taip buvo, bet liovėsi: Já não moro em Lisboa (Lisabonoje jau nebegyvenu). Šie žodžiai yra ir trumpiausi atsakymai: Já jantaste? Já. arba Ainda não. Ainda vives em Faro? Ainda vivo. arba Já não. O kai jus kas nors šaukia, Já vou! reiškia Jau einu! (tuoj pat).",
+					"Klystama dviejose vietose. Pirmoji – dar ne ir jau nebe-: ainda não žvelgia į priekį (to dar nebuvo, bet bus), já não – atgal (taip buvo ir liovėsi): O Pedro fumava, mas já não fuma (Pedro anksčiau rūkė, bet jau neberūko). Kai šie žodžiai stovi greta, tvarka yra ainda não ir já não, não eina antras, kaip ir lietuviškuose dar ne, jau ne: não ainda ir não já čia yra klaida. (Ainda gali eiti ir po veiksmažodžio, pavyzdžiui, Não jantei ainda, bet Portugalijoje įprasta tvarka yra ainda não jantei.) Reikšme aš neberūkau galite išgirsti ir Não fumo mais: tai daugiausia braziliškas pasakymas. Portugalijoje sakykite Já não fumo. Antroji vieta – papildinio įvardis. Paprastame teiginyje įvardis eina po veiksmažodžio (Vi-o ontem), bet já nukelia jį prieš veiksmažodį: Esse filme? Já o vi. (Tas filmas? Jau jį mačiau.) Já vi-o yra tipiška klaida. Ainda veikia taip pat, su não ar be jo, kaip ir já não: Ainda me lembro dele (dar jį prisimenu). Ainda não o vi (dar jo nemačiau). Já não a vejo (jos jau nebematau)."
+				],
+				"examples": [
+					{
+						"id": "a2-ja-ainda-1",
+						"text": "Já jantaste? Ainda não, vou jantar agora.",
+						"translation": "Ar jau vakarieniavai? Dar ne, vakarieniausiu dabar.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda",
+							"Já"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-2",
+						"text": "O Pedro fumava, mas já não fuma.",
+						"translation": "Pedro anksčiau rūkė, bet jau neberūko.",
+						"focus": "já não",
+						"distractors": [
+							"ainda não",
+							"não já"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-3",
+						"text": "A minha avó tem noventa anos, mas ainda trabalha.",
+						"translation": "Mano močiutei devyniasdešimt metų, bet ji dar dirba.",
+						"focus": "ainda",
+						"distractors": [
+							"ainda não",
+							"não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-4",
+						"text": "Ainda vives em Faro? Já não, agora moro em Lisboa.",
+						"translation": "Ar dar gyveni Fare? Jau nebe, dabar gyvenu Lisabonoje.",
+						"focus": "Já não",
+						"distractors": [
+							"Ainda não",
+							"Ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-5",
+						"text": "— O jantar está pronto, Rui! — Já vou!",
+						"translation": "– Vakarienė paruošta, Rui! – Jau einu!",
+						"focus": "Já vou",
+						"distractors": [
+							"Ainda vou",
+							"Não já vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-6",
+						"text": "Esse filme? Já o vi.",
+						"translation": "Tas filmas? Jau jį mačiau.",
+						"focus": "o vi",
+						"distractors": [
+							"vi-o",
+							"a vi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já",
+					"ainda"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "The future: futuro simples",
+			"lesson": {
+				"id": "a2-futuro",
+				"level": "a2",
+				"title": "Būsimasis laikas: futuro simples (falarei, farei, estará)",
+				"summary": "Futuro simples prie bendraties prideda -ei, -ás, -á, -emos, -ão (falarei, falará). Jis vartojamas raštuose, žiniose, orų prognozėse ir spėjant apie dabartį (Onde estará o Rui?); pokalbyje įprastesnis ir + bendratis.",
+				"pattern": [
+					"bendratis + -ei, -ás, -á, -emos, -ão: falarei, falarás, falará, falaremos, falarão",
+					"netaisyklingi: fazer → farei, dizer → direi, trazer → trarei",
+					"Onde estará o Rui? = Įdomu, kur dabar Rui"
+				],
+				"body": [
+					"Futuro simples (paprastasis būsimasis laikas) yra vienas lengviausiai sudaromų laikų: imkite visą bendratį ir pridėkite -ei, -ás, -á, -emos, -ão. Galūnės vienodos -ar, -er ir -ir veiksmažodžiams: falarei, comerás, partirá, abriremos, ficarão. Tik fazer, dizer ir trazer (ir jų vediniai, pavyzdžiui, desfazer → desfarei) keičia kamieną: fazer → farei, dizer → direi, trazer → trarei. Visi kiti, net ser, ter ir ir, taisyklingi: serei, terá, iremos. Pôr tik netenka ženklo: porei, porá. Kirčiuojama galūnė, todėl falarão /fɐlɐˈɾɐ̃w̃/ (jie kalbės) skamba kitaip nei būtojo laiko falaram /fɐˈlaɾɐ̃w̃/ (jie kalbėjo).",
+					"Kasdieniame pokalbyje Portugalijoje šis laikas planams reikšti vartojamas retai: sakoma Vou jantar fora (vakarieniausiu ne namie) su ir + bendratis arba tiesiog vartojamas presente (Amanhã trabalho). Lietuviškai čia įprasta sakyti dirbsiu, vakarieniausiu, todėl saugokitės futuro simples vartoti per dažnai. Futuro simples sutiksite raštuose, žiniose, skelbimuose ir oficialioje kalboje: Amanhã choverá no norte (rytoj šiaurėje lis). O comboio partirá às dez (traukinys išvyks dešimtą). Papildinio įvardis oficialiuose raštuose įterpiamas į veiksmažodžio vidurį (dir-lhe-ei, pasakysiu jam, jai arba jums); po não ir kitų žodžių, kurie nukelia įvardį į priekį, jis eina prieš veiksmažodį: não lhe direi. Kol kas tai tereikia atpažinti; šnekamojoje kalboje sakytumėte vou dizer-lhe arba vou-lhe dizer.",
+					"Pokalbyje futuro simples turi dar vieną labai dažną paskirtį: juo spėjama arba svarstoma apie dabartį. Onde estará o Rui agora? čia klausia ne kur Rui bus, o reiškia Įdomu, kur dabar Rui. Taip pat Que horas serão? reiškia Įdomu, kelinta dabar valanda. Taigi, išgirdę būsimąjį laiką klausime apie šią akimirką, galvokite įdomu arba kažin, o ne bus. Ta pačia reikšme nuolat girdėsite ir Será que…?: Será que o Rui está em casa? (Kažin ar Rui namie?)"
+				],
+				"examples": [
+					{
+						"id": "a2-futuro-1",
+						"text": "Amanhã choverá no norte do país.",
+						"translation": "Rytoj šalies šiaurėje lis.",
+						"focus": "choverá",
+						"distractors": [
+							"choverão",
+							"choverei",
+							"chovará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-2",
+						"text": "O comboio para o Porto partirá às dez.",
+						"translation": "Traukinys į Portą išvyks dešimtą valandą.",
+						"focus": "partirá",
+						"distractors": [
+							"partirão",
+							"partirei",
+							"partará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-3",
+						"text": "O ministro fará uma visita ao Porto.",
+						"translation": "Ministras apsilankys Porte.",
+						"focus": "fará",
+						"distractors": [
+							"fazerá",
+							"farão",
+							"farei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-8",
+						"text": "O festival trará muitos turistas a Lisboa.",
+						"translation": "Festivalis pritrauks į Lisaboną daug turistų.",
+						"focus": "trará",
+						"distractors": [
+							"trazerá",
+							"trarão",
+							"trarei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-5",
+						"text": "Os alunos falarão com o diretor.",
+						"reading": "/uz‿ɐˈlunuʃ fɐlɐˈɾɐ̃w̃ kõ u diɾɛˈtoɾ/",
+						"translation": "Mokiniai kalbėsis su direktoriumi.",
+						"focus": "falarão",
+						"distractors": [
+							"falarem",
+							"falará",
+							"falarei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-6",
+						"text": "Onde estará o Rui agora?",
+						"translation": "Įdomu, kur dabar Rui.",
+						"focus": "estará",
+						"distractors": [
+							"estarão",
+							"estarei",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-7",
+						"text": "Que horas serão?",
+						"translation": "Įdomu, kelinta dabar valanda.",
+						"focus": "serão",
+						"distractors": [
+							"seremos",
+							"serei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Polite requests: queria, podia, gostava",
+			"lesson": {
+				"id": "a2-polite-requests",
+				"level": "a2",
+				"title": "Mandagūs prašymai: queria, podia, gostava",
+				"summary": "Norint Portugalijoje ko nors mandagiai paprašyti, vartojamas querer, poder ir gostar pretérito imperfeito: Queria um café, Podia ajudar-me?, Gostava de reservar uma mesa. Pridėkite por favor arba se faz favor, o padavėją pakvieskite žodžiais Faz favor.",
+				"pattern": [
+					"Queria + daiktavardis arba bendratis: Queria um café, por favor.",
+					"Podia + bendratis: Podia ajudar-me?",
+					"Gostava de + bendratis: Gostava de reservar uma mesa."
+				],
+				"body": [
+					"Kavinėje ar parduotuvėje Portugalijoje paprastai sakoma Queria (norėčiau), o ne Quero (noriu). Queria yra querer forma pretérito imperfeito (imperfekto). Čia ji nekalba apie praeitį. Ji sušvelnina prašymą, kaip lietuviškai tariamoji nuosaka: „norėčiau“, „ar galėtumėte“. Taip pat vartojami poder ir gostar: Podia ajudar-me? (Ar galėtumėte man padėti?), Gostava de reservar uma mesa (norėčiau rezervuoti staliuką). Eu ir o senhor, a senhora ar você forma ta pati: queria, podia, gostava. Su tu pridedama -s: Podias abrir a porta? (Ar galėtum atidaryti duris?). Quero nėra klaida, bet prašyme gali skambėti šiurkštokai.",
+					"Po queria eina daiktavardis arba bendratis (Queria um galão, kava su pienu aukštoje stiklinėje; Queria pagar). Po podia eina bendratis. Po gostava de eina bendratis (Gostava de reservar uma mesa). Prašydami daikto, vartokite Queria arba, kai užsakote dviem ar daugiau žmonių, Queríamos: Queríamos uma mesa perto da janela, se faz favor. Pridėkite por favor arba se faz favor (abu reiškia „prašau“), paprastai pabaigoje, bet galima ir pradžioje: Por favor, queria a conta. Poder forma presente taip pat mandagi ir labai dažna: Pode ajudar-me? Kavinėje girdėsite ir Era um galão, se faz favor, kur era yra ser imperfeito. Norėdami pakviesti padavėją arba atkreipti dėmesį prie prekystalio, sakykite Faz favor! Nepažįstamą žmogų kalbinkite žodžiu Desculpe (atsiprašau): Desculpe, sabe onde é a farmácia? Girdėsite ir condicional (sąlyginę nuosaką): gostaria, poderia. Ji taisyklinga ir mandagi, bet Portugalijoje skamba oficialiau ar knygiškiau, o Brazilijoje yra daug dažnesnė. Kasdienėje Europos portugalų kalboje įprasta rinktis queria, podia ir gostava.",
+					"Tai tikros imperfeito formos, todėl jos gali turėti ir įprastą būtojo laiko reikšmę. Quando era pequena, a Rita queria ser médica reiškia „Kai buvo maža, Rita norėjo būti gydytoja.“ Čia queria pasako, ko kas nors norėjo tam tikru praeities laikotarpiu. Tai nėra mandagus prašymas. Taip pat vartojama gostava: Quando era pequeno, o Rui gostava de futebol reiškia „Kai buvo mažas, Rui mėgo futbolą.“ Kuri reikšmė turima galvoje, parodo kontekstas. Būtojo laiko aplinkybė, pavyzdžiui, quando era pequena ar ontem, rodo praeitį. Prašymas priešais jus esančiam žmogui, dažnai su por favor, yra mandagioji vartosena."
+				],
+				"examples": [
+					{
+						"id": "a2-polite-requests-1",
+						"text": "Queria um café, por favor.",
+						"translation": "Norėčiau espreso kavos, prašau.",
+						"focus": "Queria",
+						"distractors": [
+							"Querer",
+							"Quis",
+							"Querendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-2",
+						"text": "Podia ajudar-me, se faz favor?",
+						"translation": "Ar galėtumėte man padėti, prašau?",
+						"focus": "Podia",
+						"distractors": [
+							"Poder",
+							"Pude",
+							"Podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-3",
+						"text": "Gostava de reservar uma mesa para quatro.",
+						"translation": "Norėčiau rezervuoti staliuką keturiems.",
+						"focus": "Gostava de",
+						"distractors": [
+							"Gostava a",
+							"Gostava em",
+							"Gostar de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-4",
+						"text": "Faz favor, podia trazer-me a conta?",
+						"translation": "Atsiprašau, ar galėtumėte atnešti man sąskaitą?",
+						"focus": "podia",
+						"distractors": [
+							"poder",
+							"pude",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-5",
+						"text": "Rita, podias emprestar-me o teu livro?",
+						"translation": "Rita, ar galėtum paskolinti man savo knygą?",
+						"focus": "podias",
+						"distractors": [
+							"podia",
+							"poder",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-6",
+						"text": "Quando era pequena, a Rita queria ser médica.",
+						"translation": "Kai buvo maža, Rita norėjo būti gydytoja.",
+						"focus": "queria",
+						"distractors": [
+							"quer",
+							"querer",
+							"queres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"querer",
+					"poder",
+					"gostar"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "The conditional: faria, diria",
+			"lesson": {
+				"id": "a2-condicional",
+				"level": "a2",
+				"title": "Sąlyginė nuosaka: falaria, faria, diria",
+				"summary": "Condicional dažnai atitinka lietuvių tariamąją nuosaką: bendratis + -ia (falaria, comeria), o faria, diria ir traria yra netaisyklingi. Jis vartojamas įsivaizduojamoms situacijoms, patarimams ir ateičiai, matomai iš praeities (Disse que viria).",
+				"pattern": [
+					"bendratis + -ia: falaria, comeria, partiria",
+					"eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam",
+					"fazer → faria, dizer → diria, trazer → traria"
+				],
+				"body": [
+					"Condicional (sąlyginė nuosaka) dažnai atitinka lietuvių kalbos tariamąją nuosaką: falaria (kalbėčiau, jis kalbėtų). Imkite visą bendratį ir pridėkite -ia, -ias, -ia, -íamos, -iam: eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam. Taip pat sudaromi comeria ir partiria. Kirčiuojamas galūnės i: falaria /fɐlɐˈɾiɐ/. Netaisyklingi tik trys dažni veiksmažodžiai. Kaip ir futuro (būsimajame laike), jie netenka bendraties -ze-: fazer → faria, dizer → diria, trazer → traria (palyginkite farei, direi, trarei). Pôr irgi laikosi taisyklės, tik netenka ženklo: poria, porias, poríamos. Eu ir ele forma ta pati, todėl, kai reikšmė neaiški, pridėkite veiksnį ar vardą.",
+					"Ši nuosaka vartojama kalbant apie tai, kas įsivaizduojama, o ne tikra. Ji pasako, ką darytumėte (No lugar dela, eu faria o mesmo) arba kas įvyktų kitomis sąlygomis (Com mais tempo, a Sofia aprenderia alemão). Visame sąlygos sakinyje condicional lieka pagrindiniame dėmenyje, o dėmeniui su se reikia kitos formos, conjuntivo (subjunktyvo), kurios mokysitės vėliau: Se eu tivesse tempo, aprenderia alemão. Lietuviškai abiejuose dėmenyse vartojama tariamoji nuosaka (jei turėčiau laiko, mokyčiausi), todėl čia lengva suklysti. Kol kas vartokite tokius pasakymus kaip com mais tempo, no teu lugar ar no lugar dela. Condicional taip pat patariama: Eu, no teu lugar, falaria com ele (tavo vietoje su juo pasikalbėčiau). Su diria que juo sušvelninama nuomonė: Eu diria que o Pedro tem razão (sakyčiau, kad Pedro teisus). Juo galima reikšti iš praeities matomą ateitį, dažnai po disse que, pensava que ar sabia que; lietuviškai čia paprastai vartojamas būsimasis laikas: O Tiago disse que viria à festa (Tiago sakė, kad ateis į šventę). Prašymas su juo tampa labai mandagus ir oficialus: Gostaria de falar com o diretor.",
+					"Papildinio įvardžio niekada nedėkite condicional gale: ne falaria-lhe ir ne diria-lhe. Jei prieš veiksmažodį nėra žodžio, kuris nukelia įvardį į priekį, rūpestingoje rašto kalboje jis įterpiamas į veiksmažodžio vidų, tarp bendraties (arba trumposios formos far-, dir-, trar-) ir galūnės: falar-lhe-ia, dir-lhe-ia (kalbėčiau su juo, pasakyčiau jam). Tai skamba labai oficialiai, todėl šnekamojoje kalboje vietoj to vartojamas imperfeito, kaip paaiškinta kitoje pastraipoje: Eu falava-lhe. Po não, po que ir po tokių žodžių kaip também, já ar nunca įvardis eina priekyje: Eu não lhe diria nada. O Tiago disse que me telefonaria.",
+					"Kasdienėje Portugalijos kalboje condicional labai dažnai pakeičia pretérito imperfeito (imperfektas): Eu, no teu lugar, ia ao médico (tavo vietoje eičiau pas gydytoją), Ela disse que vinha. Abu variantai taisyklingi. Condicional skamba rūpestingiau ir paprastai renkamasi rašant. Tačiau atvirkščiai keisti negalima: praeities įpročiui, kuriam lietuviškai tinka būtasis dažninis laikas (žaisdavo), portugališkai condicional netinka, vartojamas tik imperfeito: Em criança, o Rui jogava à bola todos os dias. Jogaria reikštų įsivaizduojamą žaidimą (žaistų), todėl čia būtų klaida."
+				],
+				"examples": [
+					{
+						"id": "a2-condicional-1",
+						"text": "Eu, no teu lugar, falaria com ele.",
+						"reading": "/ˈew nu ˈtew luˈɡaɾ fɐlɐˈɾiɐ kõ ˈelɨ/",
+						"translation": "Tavo vietoje aš su juo pasikalbėčiau.",
+						"focus": "falaria",
+						"distractors": [
+							"falarias",
+							"falaste",
+							"falar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-2",
+						"text": "No lugar dela, eu faria o mesmo.",
+						"translation": "Jos vietoje aš daryčiau tą patį.",
+						"focus": "faria",
+						"distractors": [
+							"fazeria",
+							"farias",
+							"faríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-3",
+						"text": "Com mais tempo, a Sofia aprenderia alemão.",
+						"translation": "Jei turėtų daugiau laiko, Sofia mokytųsi vokiečių kalbos.",
+						"focus": "aprenderia",
+						"distractors": [
+							"aprenderiam",
+							"aprender",
+							"aprenderias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-4",
+						"text": "O Tiago disse que viria à festa.",
+						"translation": "Tiago sakė, kad ateis į šventę.",
+						"focus": "viria",
+						"distractors": [
+							"vieria",
+							"vir",
+							"vindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-5",
+						"text": "A Inês disse que traria o bolo.",
+						"translation": "Inês sakė, kad atneš pyragą.",
+						"focus": "traria",
+						"distractors": [
+							"trazeria",
+							"trazer",
+							"trazendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-6",
+						"text": "Eu diria que o Pedro tem razão.",
+						"translation": "Sakyčiau, kad Pedro teisus.",
+						"focus": "diria",
+						"distractors": [
+							"dizeria",
+							"diriam",
+							"dirias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-7",
+						"text": "Eu, no teu lugar, ia ao médico.",
+						"translation": "Tavo vietoje aš eičiau pas gydytoją.",
+						"focus": "ia",
+						"distractors": [
+							"vais",
+							"foste",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-8",
+						"text": "Em criança, o Rui jogava à bola todos os dias.",
+						"translation": "Vaikystėje Rui kasdien žaisdavo futbolą.",
+						"focus": "jogava",
+						"distractors": [
+							"jogaria",
+							"joga",
+							"jogar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Commands with tu",
+			"lesson": {
+				"id": "a2-imperative-tu",
+				"level": "a2",
+				"title": "Liepimas kreipiantis tu: fala, come, abre",
+				"summary": "Liepdami ką nors daryti žmogui, į kurį kreipiatės tu, vartokite presente ele formą, o įvardį dėkite po brūkšnelio: Fala!, Abre!, Senta-te! Neigiamam liepimui reikia kitos formos, o įvardis eina priekyje: Não fales, Não te sentes.",
+				"pattern": [
+					"fala, come, abre = presente ele forma",
+					"faz, diz, traz, vai, vem, tem, põe, dá, vê; bet ser → sê",
+					"Fala!, bet Não fales! Senta-te!, bet Não te sentes!"
+				],
+				"body": [
+					"Liepiant ką nors daryti draugui, vaikui ar kitam, į kurį kreipiatės tu, vartojamas imperativo (liepiamoji nuosaka). Teigiama tu forma sutampa su presente (esamojo laiko) ele forma: falar → fala, comer → come, abrir → abre. Fala mais devagar! reiškia „Kalbėk lėčiau!“. Kad tai liepimas, o ne teiginys, parodo situacija ir tonas. Dauguma netaisyklingųjų veiksmažodžių taip pat tiesiog vartoja savo ele formą: faz, diz, traz, vai, vem, tem, põe, dá, vê. Vienintelė tikra išimtis yra ser, kurio liepiamoji forma yra sê (būk): Sê simpático!",
+					"Papildinio ir sangrąžiniai įvardžiai eina po liepiamosios formos ir jungiami brūkšneliu, kaip ir paprastuose teiginiuose: Diz-me (pasakyk man), Dá-me isso (duok man tai), Ajuda-me (padėk man), Senta-te (sėskis), Levanta-te (kelkis). Įvardžiai o, a, os ir as po kai kurių formų keičiasi. Po z raidė z iškrinta, o įvardis o virsta lo: faz + o → fá-lo, diz + o → di-lo, traz + o → trá-lo. Po nosinio garso o virsta no: põe + o → põe-no. Po burninio balsio niekas nesikeičia: Compra-o, Abre-a, Dá-o. Portugalijoje teigiamas liepimas niekada neprasideda įvardžiu: Me diz ir Te senta yra braziliški. Tu sangrąžinis įvardis yra te, todėl sakoma Senta-te, niekada Senta-se: pastaroji forma reiškia „jis ar ji sėdasi“ (arba „jūs sėdatės“, kai tai teiginys kreipiantis o senhor ar você). Lietuviška sangrąža visiems asmenims turi tą patį -s(i), o portugališkai įvardis priklauso nuo asmens. Plikas liepimas gali skambėti įsakmiai. Pridėkite por favor arba klauskite su podes ar podias: Podes fechar a porta?",
+					"Neigiamam liepimui ele forma nevartojama. Po não reikia kitos formos, conjuntivo (subjunktyvo), kurios mokysitės vėliau. Kol kas išmokite modelį: -ar veiksmažodžiai baigiasi -es, o -er ir -ir veiksmažodžiai -as. Taigi sakoma fala, bet não fales, come, bet não comas, abre, bet não abras. Forma sudaroma iš presente eu formos: faço → não faças, digo → não digas, ponho → não ponhas, venho → não venhas, tenho → não tenhas. Kai kurių veiksmažodžių rašyba keičiasi, kad išliktų garsas: ficar → não fiques, pagar → não pagues, chegar → não chegues, começar → não comeces. Kelias formas reikia tiesiog išmokti: não vás, não sejas, não estejas, não dês. Po não įvardis taip pat persikelia prieš veiksmažodį: Levanta-te!, bet Não te levantes! Pavyzdžiui: Não te preocupes, eu ajudo-te (nesijaudink, aš tau padėsiu). Lietuviškai tereikia pridėti ne- (kalbėk, nekalbėk), todėl formos keitimą lengva pamiršti. Não fala tão alto girdima brazilų šnekamojoje kalboje, bet Portugalijoje kaip liepimas netinka. Draugui sakoma Não fales tão alto."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-1",
+						"text": "Fala mais devagar, por favor.",
+						"translation": "Kalbėk lėčiau, prašau.",
+						"focus": "Fala",
+						"distractors": [
+							"Falo",
+							"Falei",
+							"Falaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-2",
+						"text": "Rita, abre a janela, por favor.",
+						"translation": "Rita, atidaryk langą, prašau.",
+						"focus": "abre",
+						"distractors": [
+							"abriu",
+							"abrir",
+							"abriste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-3",
+						"text": "Diz-me o teu número de telemóvel.",
+						"translation": "Pasakyk man savo mobiliojo telefono numerį.",
+						"focus": "Diz-me",
+						"distractors": [
+							"Me diz",
+							"Diz-te",
+							"Dizer-me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-4",
+						"text": "Pedro, senta-te aqui ao pé da tua irmã.",
+						"translation": "Pedro, sėskis čia, šalia savo sesers.",
+						"focus": "senta-te",
+						"distractors": [
+							"te senta",
+							"senta-se",
+							"sentar-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-5",
+						"text": "Põe o casaco, está frio lá fora.",
+						"translation": "Apsivilk paltą, lauke šalta.",
+						"focus": "Põe",
+						"distractors": [
+							"Pôr",
+							"Ponhe",
+							"Pondo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-6",
+						"text": "Tiago, sê simpático com a tua irmã.",
+						"translation": "Tiago, būk malonus su savo seserimi.",
+						"focus": "sê",
+						"distractors": [
+							"sejas",
+							"ser",
+							"sês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-7",
+						"text": "Não fales tão alto, o bebé está a dormir.",
+						"translation": "Nekalbėk taip garsiai, kūdikis miega.",
+						"focus": "fales",
+						"distractors": [
+							"fala",
+							"falares",
+							"falando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-8",
+						"text": "Não te preocupes, eu ajudo-te.",
+						"translation": "Nesijaudink, aš tau padėsiu.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocupa-te",
+							"preocupes-te",
+							"te preocupar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Commands for o senhor, você and vocês",
+			"lesson": {
+				"id": "a2-imperative-polite",
+				"level": "a2",
+				"title": "Liepimas kreipiantis o senhor, você ir vocês: fale, coma, abra",
+				"summary": "Kreipiantis o senhor, a senhora, você ir vocês, liepiamojoje formoje pasikeičia balsis (fale, coma, abra; falem, comam, abram), o daug formų kilusios iš eu formos: faço → faça. Įvardis eina po veiksmažodžio (Sente-se), bet po não – prieš jį (Não se preocupe).",
+				"pattern": [
+					"fale, coma, abra (o senhor, a senhora, você); falem, comam, abram (vocês)",
+					"faço → faça, digo → diga, venho → venha, tenho → tenha, ponho → ponha",
+					"vá, seja, esteja, dê; Sente-se!, bet Não se preocupe!"
+				],
+				"body": [
+					"Kai į ką nors kreipiatės o senhor, a senhora ar você arba į kelis žmones vocês, liepiamosios formos yra kitokios: fale, coma, abra vienam asmeniui ir falem, comam, abram keliems. Lietuviškai abiem atvejais tinka ta pati forma (kalbėkite), o portugališkai reikia skirti, ar kreipiatės į vieną, ar į kelis. Gudrybė paprasta – sukeisti balsį: -ar veiksmažodžiai gauna e, o -er ir -ir veiksmažodžiai – a. Dauguma formų kilusios iš presente (esamojo laiko) eu formos: falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja. Kai kurių veiksmažodžių rašyba keičiasi, kad išliktų garsas: ficar → fique, pagar → pague, chegar → chegue, começar → comece. Kelias formas reikia tiesiog išmokti: ir → vá (vão), ser → seja, estar → esteja, dar → dê (deem). Tai conjuntivo (subjunktyvo) formos, su kuriomis susipažinsite vėliau. Čia jos eina kaip imperativo (liepiamoji nuosaka).",
+					"Šias formas vartokite parduotuvėje, pas gydytoją, rodydami kelią ir pateikdami nurodymus. Portugalijoje vocês yra įprastas daugiskaitos jūs ir draugams, ir nepažįstamiems: Meninos, abram os livros. Oficialiose situacijose, pavyzdžiui, parduotuvėse ir įstaigose, girdėsite ir os senhores ar as senhoras su ta pačia veiksmažodžio forma: Os senhores façam favor de entrar. Kreipdamiesi į vieną asmenį, žmonės Portugalijoje paprastai você praleidžia ir vartoja tik veiksmažodžio formą arba sako o senhor ar a senhora. Você nepažįstamam žmogui gali skambėti nemandagiai. Įvardžiai eina po veiksmažodžio su brūkšneliu: Sente-se (sėskitės), Diga-me (pasakykite man). Po não jie eina prieš veiksmažodį: Não se preocupe (nesijaudinkite), Não me diga! (Negali būti!). Kitaip nei tu, veiksmažodžio forma su não nesikeičia: Fale! ir Não fale! Visur girdėsite Faça favor. Tai reiškia „Prašom“ (kviečiant ar ką nors paduodant), o Faça favor de entrar – „Prašom užeiti“. Faça favor jums dažnai sako padavėjas ar pardavėjas. Nepainiokite to su Faz favor ar Se faz favor, kuriuos sakote jūs, kviesdami padavėją arba prašydami, reikšme „prašau“. Čia faz yra você presente (se faz favor pažodžiui „jei darote paslaugą“), o ne tu liepiamoji forma, todėl tai sustabarėjęs mandagumo posakis, tinkamas kreipiantis į bet ką. Prie prekystalio arba kam nors atsiliepus telefonu girdėsite ir Diga! (Klausau, kuo galiu padėti?).",
+					"Besimokantieji dažnai palieka bendraties balsį. Fala mais devagar tinka draugui, bet liepiant nepažįstamam reikia fale. (Jei norite paprašyti, o ne liepti, vartokite poder: Pode falar mais devagar, por favor?) Desculpe pats yra tokia forma, todėl abi dera: Desculpe, fale mais devagar, por favor. Taip pat mandagus „Sėskitės“ yra Sente-se, o ne Senta-se. Senta-se yra presente: „jis ar ji sėdasi“ arba teiginys „jūs sėdatės“, o ne liepimas. Atidžiai: sente-se yra ir sentir-se (jaustis) presente: Ele sente-se cansado (jis jaučiasi pavargęs). Kuri forma turima galvoje, parodo kontekstas. Įsiminkite: -ar veiksmažodžiai gauna e, o -er ir -ir veiksmažodžiai – a."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-polite-1",
+						"text": "Desculpe, fale mais devagar, por favor.",
+						"translation": "Atsiprašau, kalbėkite lėčiau, prašau.",
+						"focus": "fale",
+						"distractors": [
+							"fala",
+							"falas",
+							"falou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-2",
+						"text": "Meninos, abram os livros na página dez.",
+						"translation": "Vaikai, atsiverskite knygas dešimtame puslapyje.",
+						"focus": "abram",
+						"distractors": [
+							"abriu",
+							"abre",
+							"abras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-3",
+						"text": "Diga-me o seu nome, por favor.",
+						"translation": "Pasakykite man savo vardą, prašau.",
+						"focus": "Diga-me",
+						"distractors": [
+							"Me diga",
+							"Digas-me",
+							"Diga-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-4",
+						"text": "Vá sempre em frente e vire à esquerda.",
+						"translation": "Eikite vis tiesiai ir pasukite į kairę.",
+						"focus": "Vá",
+						"distractors": [
+							"Vais",
+							"Vás",
+							"Ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-5",
+						"text": "Não se preocupe, está tudo bem.",
+						"translation": "Nesijaudinkite, viskas gerai.",
+						"focus": "se preocupe",
+						"distractors": [
+							"preocupe-se",
+							"preocupa-se",
+							"lhe preocupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-6",
+						"text": "Faça favor de entrar.",
+						"translation": "Prašom užeiti.",
+						"focus": "Faça",
+						"distractors": [
+							"Fazer",
+							"Fiz",
+							"Faço"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-7",
+						"text": "Esteja à vontade, a casa é sua.",
+						"translation": "Jauskitės kaip namie.",
+						"focus": "Esteja",
+						"distractors": [
+							"Esteje",
+							"Seja",
+							"Estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-8",
+						"text": "Sente-se, por favor, o médico já vem.",
+						"translation": "Sėskitės, prašau, gydytojas tuoj ateis.",
+						"focus": "Sente-se",
+						"distractors": [
+							"Senta-se",
+							"Se sente",
+							"Sente-te"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -17,7 +17,7 @@
 					"つまり … わけだ (riformulare)"
 				],
 				"body": [
-					"わけだ segue la forma piana dei verbi e degli aggettivi in い (いたわけだ, 寒いわけだ); gli aggettivi in な e i nomi prendono な (上手なわけだ, 休みなわけだ). La forma cortese è わけです. Chi parla ha in mano un fatto e ne trae la conclusione che spiega tutto: ecco perché, per forza. Con つまり si ridice in altre parole quello che ha detto qualcun altro.",
+					"わけだ segue la forma piana dei verbi e degli aggettivi in い (いたわけだ, 寒いわけだ); gli aggettivi in な e i nomi prendono な (上手なわけだ, 休みなわけだ). La forma cortese è わけです. Chi parla ha in mano un fatto e trae la conclusione che quel fatto spiega: ecco perché, per forza. Con つまり si ridice in altre parole quello che ha detto qualcun altro.",
 					"L'esempio di contrasto usa はずだ. はずだ è un'aspettativa che chi parla non ha ancora verificato (a quest'ora dovrebbe essere arrivato); わけだ accetta un risultato come conseguenza naturale di fatti già noti (ha vissuto lì dieci anni, quindi è ovvio che parli bene l'inglese).",
 					"Un errore comune è usare わけだ per una semplice supposizione. Se il risultato non è ancora noto, usa はずだ o だろう, non わけだ."
 				],
@@ -77,7 +77,7 @@
 						"id": "n3-wake-da-4",
 						"text": "つまり、来月から給料が上がるわけですね。",
 						"reading": "つまり、らいげつからきゅうりょうがあがるわけですね。",
-						"translation": "In altre parole, dal mese prossimo le aumentano lo stipendio, giusto?",
+						"translation": "In altre parole, dal mese prossimo Le aumentano lo stipendio, giusto?",
 						"focus": "わけ",
 						"distractors": [
 							"まま",
@@ -134,7 +134,7 @@
 				"id": "n3-wake-dewa-nai",
 				"level": "n3",
 				"title": "わけではない: non è che, non necessariamente",
-				"summary": "わけではない nega una conclusione che chi ascolta potrebbe trarre: non è che…, non vuol dire che…, non tutti….",
+				"summary": "わけではない nega una conclusione che chi ascolta potrebbe trarre: non è che…, non vuol dire che…, non tutti…",
 				"pattern": [
 					"forma piana + わけではない",
 					"N / な-A + な + わけではない",

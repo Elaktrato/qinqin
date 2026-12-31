@@ -1,0 +1,1594 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 11,
+			"label": "Adverbs: quickly, well, hard",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "Prieveiksmiai: quickly, well, hard – kaip kas nors daroma",
+				"summary": "Prieveiksmis pasako, kaip kas nors daroma. Dažniausiai prie būdvardžio pridedama -ly (slow, slowly); good virsta well, o fast, hard ir late nesikeičia. Tačiau po look, sound, feel, taste, smell ir seem eina būdvardis: You look tired.",
+				"pattern": [
+					"Būdvardis + -ly: slow → slowly, careful → carefully, easy → easily",
+					"good → well; fast, hard, late nesikeičia (hardly = vos, beveik ne; lately = pastaruoju metu)",
+					"look, sound, feel, taste, smell, seem + būdvardis: You look tired."
+				],
+				"body": [
+					"Būdvardis apibūdina daiktavardį: a slow train (lėtas traukinys). Prieveiksmis apibūdina veiksmažodį, tai yra kaip kas nors daroma: The train moved slowly (Traukinys važiavo lėtai). Lietuviškai skirtumą rodo galūnė (lėtas, lėtai), o angliškas prieveiksmis paprastai turi galūnę -ly: slow, slowly; quick, quickly (greitai); careful, carefully (atsargiai, rūpestingai); quiet, quietly (tyliai). Jei būdvardis baigiasi priebalsiu + y, y virsta i: easy, easily (lengvai); happy, happily (laimingai, linksmai). Galūnė -le virsta -ly: gentle, gently (švelniai). Tipiška klaida – pavartoti būdvardį ten, kur reikia prieveiksmio: He drives careful, o taisyklingai He drives carefully (Jis vairuoja atsargiai). Prieveiksmis dažniausiai eina po veiksmažodžio ir po papildinio, o ne tarp jų: She speaks English very well (Ji labai gerai kalba angliškai), ne She speaks very well English.",
+					"Kai kurie prieveiksmiai netaisyklingi. Būdvardžio good (geras) prieveiksmis yra well: She's a good singer, she sings well (Ji gera dainininkė, ji gerai dainuoja). She sings good kartais išgirsite šnekamojoje kalboje, bet patys taip nesakykite: tai laikoma klaida. Fast (greitas), hard (sunkus, kietas) ir late (vėlus) kaip prieveiksmiai turi tą pačią formą kaip ir būdvardžiai: a fast car (greitas automobilis), he drives fast (jis važiuoja greitai); a hard job (sunkus darbas), she works hard (ji sunkiai, daug dirba); a late train (vėlyvas traukinys), the train arrived late (traukinys atvyko vėlai). Žodžio fastly nėra. Atsargiai su hardly ir lately: tai atskiri žodžiai, turintys kitą reikšmę. Hardly reiškia vos, beveik ne (I hardly know him, aš jo beveik nepažįstu), lately – pastaruoju metu (Have you seen her lately? Ar pastaruoju metu ją matei?). Taigi She hardly works reiškia ne tai, kad ji darbšti, o beveik priešingai: ji beveik nedirba.",
+					"Po kai kurių veiksmažodžių eina ne prieveiksmis, o būdvardis, nes jis apibūdina veiksnį, o ne veiksmą: look (atrodyti), sound (skambėti), feel (jaustis), taste (būti kokio nors skonio), smell (kvepėti) ir seem (atrodyti, regėtis), visai kaip po be (būti). You look tired (Atrodai pavargęs), ne You look tiredly. That sounds great (Skamba puikiai), This soup tastes good (Ši sriuba skani), I feel bad about it (Dėl to jaučiuosi blogai, mane graužia sąžinė). Lietuvių kalba čia gali suklaidinti, nes dažnai sakome prieveiksmį: skamba puikiai, jaučiuosi blogai. Paklauskite savęs: ar žodis apibūdina, koks kas nors yra? Tada būdvardis. Ar jis apibūdina, kaip kas nors ką nors daro? Tada prieveiksmis. Palyginkite: She looked angry (Ji atrodė pikta) ir She looked at me angrily (Ji piktai į mane pažiūrėjo). Ypatingas atvejis: I'm well (Jaučiuosi gerai, esu sveikas) kalba apie sveikatą; čia well yra būdvardis."
+				],
+				"words": [
+					"slowly",
+					"well",
+					"hard",
+					"carefully",
+					"easily",
+					"hardly",
+					"lately",
+					"look",
+					"taste"
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "Could you speak more slowly, please?",
+						"translation": "Ar galėtumėte kalbėti lėčiau?",
+						"focus": "slowly",
+						"distractors": [
+							"slow",
+							"slowlier",
+							"slowed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "She sings really well.",
+						"translation": "Ji tikrai gerai dainuoja.",
+						"focus": "well",
+						"distractors": [
+							"good",
+							"goodly",
+							"nice"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "He works hard and he never complains.",
+						"translation": "Jis sunkiai dirba ir niekada nesiskundžia.",
+						"focus": "hard",
+						"distractors": [
+							"hardly",
+							"heavy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "You look tired. Did you sleep badly?",
+						"translation": "Atrodai pavargęs. Ar blogai miegojai?",
+						"focus": "tired",
+						"distractors": [
+							"tiredly",
+							"tiring"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Please drive carefully. The roads are icy.",
+						"translation": "Prašau, vairuok atsargiai. Keliai apledėję.",
+						"focus": "carefully",
+						"distractors": [
+							"careful",
+							"carefuly",
+							"care"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "The soup tastes good.",
+						"translation": "Sriuba skani.",
+						"focus": "good",
+						"distractors": [
+							"well",
+							"goodly"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "I haven't seen Tom lately. Is he all right?",
+						"translation": "Pastaruoju metu nemačiau Tomo. Ar jam viskas gerai?",
+						"focus": "lately",
+						"distractors": [
+							"late",
+							"latest"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "She answered all the questions easily.",
+						"translation": "Ji lengvai atsakė į visus klausimus.",
+						"focus": "easily",
+						"distractors": [
+							"easy",
+							"easyly"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "must, have to and don't have to",
+			"lesson": {
+				"id": "a2-must-have-to",
+				"level": "a2",
+				"title": "Must, have to ir don't have to: privalėti, turėti ir neprivalėti",
+				"summary": "Ir must, ir have to reiškia turėti, privalėti: must – kai pats kalbėtojas mano, kad tai būtina, have to – kai to reikalauja taisyklės ar kiti. Mustn't reiškia draudimą (negalima), o nebūtina yra don't have to arba needn't. Praeitis ir ateitis: had to, will have to.",
+				"pattern": [
+					"must / have to + bendratis: I must go. I have to work on Saturdays.",
+					"Praeitis: had to; ateitis: will have to",
+					"mustn't = negalima; don't have to, don't need to, needn't = nebūtina, nereikia"
+				],
+				"body": [
+					"Must ir have to reiškia būtinybę ar pareigą: turėti, privalėti. Po abiejų eina bendratis, po must – be to: I must go (Turiu eiti), I have to go. Must neturi galūnės (she must, ne she musts), o klausimai ir neiginiai sudaromi be do. Have to yra įprastas veiksmažodis: she has to, does she have to?, she doesn't have to. Britų anglų kalboje tarp jų dažnai yra nedidelis skirtumas. Must vartojamas, kai pats kalbėtojas ką nors laiko svarbiu: I must call my mum, it's her birthday (Turiu paskambinti mamai, jos gimtadienis); You must try this cake (Būtinai paragauk šio pyrago). Have to vartojamas, kai pareiga ateina iš šalies: iš taisyklės, įstatymo ar viršininko: I have to wear a uniform at work (Darbe turiu vilkėti uniformą); You have to show your passport (Reikia parodyti pasą). Tačiau must rašomas ir taisyklėse: Passengers must wear seat belts (Keleiviai privalo segėti saugos diržus). Pokalbyje daug dažniau išgirsite have to, dažnai ir have got to: I've got to go (Man reikia eiti).",
+					"Must neturi nei būtojo, nei būsimojo laiko formos. Apie praeitį sakoma had to: I had to wait for an hour (Turėjau laukti valandą), ne I musted. Apie ateitį sakoma will have to: You'll have to book a table (Turėsi rezervuoti staliuką). Have to reikia ir po kitų veiksmažodžių: I don't want to have to ask again (Nenoriu, kad vėl tektų klausti).",
+					"Svarbiausi spąstai yra neiginys. Mustn't (must not) reiškia ne nebūtina, o negalima: tai draudimas. You mustn't smoke here (Čia rūkyti negalima); You mustn't tell anyone (Niekam negalima to sakyti). Lietuviški žodžiai nebūtina, neprivalai, nereikia angliškai yra don't have to: You don't have to come (Tau nebūtina ateiti; to nereikia, bet jei nori, gali). Vadinasi, pasakę You mustn't come, žmogui ateiti uždraustumėte. Lietuviškas neturi gali būti suprastas dvejopai, todėl pirmiausia nuspręskite, ar norite pasakyti negalima, ar nebūtina. Įsiminkite: mustn't = negalima, don't have to = nebūtina. Apie tai, ko nereikėjo praeityje, sakoma didn't have to: We didn't have to pay (Mums nereikėjo mokėti).",
+					"Need to (reikėti) yra įprastas veiksmažodis kaip ir have to ir sako, kad kas nors reikalinga: I need to buy some milk (Man reikia nupirkti pieno). Neiginys don't need to reiškia tą patį kaip don't have to: You don't need to bring anything (Tau nieko nereikia atsinešti). Britų anglų kalboje tam dar yra needn't su bendratimi be to: You needn't worry (Tau nereikia jaudintis). Needn't skamba kiek oficialiau, bet jį dažnai išgirsite; amerikiečių anglų kalboje jis retas."
+				],
+				"words": [
+					"must",
+					"have",
+					"need"
+				],
+				"examples": [
+					{
+						"id": "a2-must-have-to-1",
+						"text": "You mustn't park here. It's for ambulances only.",
+						"translation": "Čia statyti automobilio negalima. Ši vieta skirta tik greitosios pagalbos automobiliams.",
+						"focus": "mustn't",
+						"distractors": [
+							"don't have to",
+							"needn't",
+							"don't need to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-2",
+						"text": "It's Sunday tomorrow, so I don't have to get up early.",
+						"translation": "Rytoj sekmadienis, todėl man nereikia anksti keltis.",
+						"focus": "don't have to",
+						"distractors": [
+							"mustn't",
+							"haven't to",
+							"don't must"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-3",
+						"text": "Last night I had to take a taxi home.",
+						"translation": "Vakar vakare turėjau važiuoti namo taksi.",
+						"focus": "had to",
+						"distractors": [
+							"must",
+							"musted",
+							"have to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-4",
+						"text": "At this school, students have to wear a uniform.",
+						"translation": "Šioje mokykloje mokiniai turi vilkėti uniformą.",
+						"focus": "have to",
+						"distractors": [
+							"has to",
+							"must to",
+							"have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-5",
+						"text": "She has to work on Saturdays.",
+						"translation": "Šeštadieniais ji turi dirbti.",
+						"focus": "has to",
+						"distractors": [
+							"have to",
+							"must to",
+							"musts"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-6",
+						"text": "The bank is closed now, so you will have to come back tomorrow.",
+						"translation": "Bankas dabar uždarytas, todėl turėsite grįžti rytoj.",
+						"focus": "will have to",
+						"distractors": [
+							"will must",
+							"must have to",
+							"musted"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-7",
+						"text": "You needn't bring anything. We've got plenty of food.",
+						"translation": "Tau nereikia nieko atsinešti. Maisto turime daug.",
+						"focus": "needn't",
+						"distractors": [
+							"mustn't",
+							"needn't to",
+							"don't need"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-have-to-8",
+						"text": "I must call my sister. It's her birthday today.",
+						"translation": "Turiu paskambinti seseriai. Šiandien jos gimtadienis.",
+						"focus": "must",
+						"distractors": [
+							"must to",
+							"musts",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "should: advice",
+			"lesson": {
+				"id": "a2-should",
+				"level": "a2",
+				"title": "Should: kaip duoti patarimą (You should see a doctor)",
+				"summary": "Su should ir shouldn't + bendratimi be to patariama ir pasakoma, kas teisinga: You should see a doctor. Patarimo klausiama What should I do? Ought to reiškia tą patį, bet yra oficialesnis. Užuot sakius I think you shouldn't, dažniau sakoma I don't think you should.",
+				"pattern": [
+					"should / shouldn't + bendratis be to: You should rest. You shouldn't work so hard.",
+					"Klausimas: Should I...? What should I do?",
+					"I don't think you should go. (natūraliau nei I think you shouldn't go)"
+				],
+				"body": [
+					"Should atitinka lietuviškus turėtum, turėtų, reikėtų: You should see a doctor (Turėtum nueiti pas gydytoją). Su should duodamas patarimas arba pasakoma, kas teisinga ar protinga: We should leave now, it's getting late (Mums jau reikėtų eiti, darosi vėlu); People should be kind to animals (Su gyvūnais reikėtų elgtis gerai). Should visiems asmenims turi tą pačią formą (he should, ne he shoulds), o po jo eina bendratis be to: You should go, ne You should to go. Neiginys yra shouldn't (should not): You shouldn't drink so much coffee (Neturėtum gerti tiek daug kavos). Should silpnesnis už must: must sako, kad kas nors būtina, o should – tik kad tai būtų gera mintis.",
+					"Klausiant patarimo, should eina prieš veiksnį, be do: Should I call him? (Ar man jam paskambinti?), What should I do? (Ką man daryti?), Where should we park? (Kur mums statyti automobilį?). Atkreipkite dėmesį: lietuviškas klausimas su naudininku ir bendratimi (Ar man...?) turi kelias reikšmes. Jeigu prašote patarimo, sakykite should. O jeigu siūlotės ką nors padaryti, pavyzdžiui, Ar man atidaryti langą?, britai dažniausiai sako Shall I open the window? (to mokysitės pamokoje apie pasiūlymus).",
+					"Ought to (turėtum, derėtų) reiškia tą patį kaip should, bet skamba kiek oficialiau ir vartojamas rečiau: You ought to apologise (Tau derėtų atsiprašyti). Čia to reikia: ought to go, ne ought go. Neiginio oughtn't to beveik neišgirsite; vietoj jo sakykite shouldn't. Anglai patarimą mėgsta sušvelninti žodžiais I think (manau, man atrodo): I think you should take a break (Manau, tau reikėtų padaryti pertrauką). Tačiau kai patariama ko nors nedaryti, dažniau neigiamas I think, o ne should: I don't think you should drive (Nemanau, kad tau reikėtų vairuoti). I think you shouldn't drive, pažodinis sakinio Manau, kad tau nereikėtų vairuoti vertimas, nėra klaida, bet skamba ne taip natūraliai. Taip pat sakoma I don't think it will rain (Nemanau, kad lis)."
+				],
+				"words": [
+					"should",
+					"advice",
+					"think"
+				],
+				"examples": [
+					{
+						"id": "a2-should-1",
+						"text": "You've got a bad cough. You should see a doctor.",
+						"translation": "Tu smarkiai kosti. Turėtum nueiti pas gydytoją.",
+						"focus": "should",
+						"distractors": [
+							"should to",
+							"shoulds",
+							"must to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-2",
+						"text": "You shouldn't eat so many sweets.",
+						"translation": "Neturėtum valgyti tiek daug saldumynų.",
+						"focus": "shouldn't",
+						"distractors": [
+							"don't should",
+							"shouldn't to",
+							"not should"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-3",
+						"text": "I've lost my passport. What should I do?",
+						"translation": "Pamečiau pasą. Ką man daryti?",
+						"focus": "should I",
+						"distractors": [
+							"I should",
+							"do I should",
+							"should I to"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-4",
+						"text": "You ought to apologise to her.",
+						"translation": "Tau derėtų jos atsiprašyti.",
+						"focus": "ought to",
+						"distractors": [
+							"ought",
+							"should to",
+							"must to"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-5",
+						"text": "I don't think you should go out in this weather.",
+						"translation": "Nemanau, kad tau reikėtų eiti laukan tokiu oru.",
+						"focus": "don't think",
+						"distractors": [
+							"not think",
+							"think not",
+							"doesn't think"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-6",
+						"text": "Should we take an umbrella?",
+						"translation": "Ar mums reikėtų pasiimti skėtį?",
+						"focus": "Should",
+						"distractors": [
+							"Shoulds",
+							"Ought to",
+							"Does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-should-7",
+						"text": "It's a great film. You should watch it.",
+						"translation": "Tai puikus filmas. Turėtum jį pažiūrėti.",
+						"focus": "should",
+						"distractors": [
+							"should to",
+							"ought",
+							"shoulds"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Asking politely: could, may, would",
+			"lesson": {
+				"id": "a2-requests",
+				"level": "a2",
+				"title": "Mandagūs prašymai: Could you...?, May I...?, Would you mind...?",
+				"summary": "Su Could you...? ko nors prašoma mandagiau nei su Can you...? Leidimo prašoma su Can I, Could I arba oficialiau May I...? Would you mind + -ing yra labai mandagus prašymas; atsakymas Not at all reiškia: mielai, jokių problemų.",
+				"pattern": [
+					"Prašymas: Can you / Could you / Would you + bendratis be to...?",
+					"Leidimas: Can I / Could I / May I + bendratis be to...?",
+					"Would you mind + -ing...? Atsakymas: No, not at all. (= mielai)"
+				],
+				"body": [
+					"Angliškai tiesioginis prašymas greitai nuskamba nemandagiai, todėl jis beveik visada paverčiamas klausimu. Can you...? (Ar gali...?) tinka tarp draugų: Can you pass the salt? (Ar gali paduoti druską?). Mandagiau yra Could you...? (Ar galėtum, ar galėtumėte...?): Could you help me with this bag? (Ar galėtumėte man padėti su šiuo krepšiu?). Would you...? (Gal galėtum, gal galėtumėte...?) panašiai mandagus: Would you close the door, please? (Gal galėtum uždaryti duris?). Po can, could ir would eina bendratis be to. Beveik visada pridedama please (prašau) – sakinio gale arba po veiksnio: Could you please wait here? Lietuviškas sakinys Duokite man, prašau, sąskaitą, išverstas pažodžiui, Give me the bill, please, dažnai skamba per daug tiesmukai; britai sako Could I have the bill, please? (Ar galėčiau gauti sąskaitą?).",
+					"Prašant leidimo, klausiama su I: Can I open the window? (Ar galiu atidaryti langą?), Could I use your phone? (Ar galėčiau pasinaudoti tavo telefonu?), May I come in? (Ar galiu užeiti?). May yra oficialus ir mandagus, jį išgirsite kalbant su nepažįstamais žmonėmis, parduotuvėje ar mokykloje; tarp draugų pakanka can. Atsargiai: May you...? taip nevartojama; klausiant leidimo may paprastai eina su I arba we. Į Could I...? atsakoma Yes, of course (Taip, žinoma) arba Sure, o ne Yes, you could: could čia yra tik mandagus klausimas, o ne būtasis laikas.",
+					"Labai mandagus yra Would you mind + -ing (Ar jums nebūtų sunku...?): Would you mind opening the window? (Ar jums nebūtų sunku atidaryti langą?). Po mind veiksmažodis eina -ing forma, o ne su to, nors lietuviškai čia bendratis: Would you mind waiting a moment?, ne Would you mind to wait. Atidžiai atsakykite: mind reiškia prieštarauti, turėti ką nors prieš. Todėl kas mielai padės, sako No, not at all (Ne, visai ne, tai yra mielai) arba Of course not (Žinoma, ne). Yes reikštų: taip, aš prieštarauju, ir būtų atsisakymas. Dar atsargiau skamba I was wondering if you could... (Norėjau paklausti, ar negalėtum...): I was wondering if you could lend me your car. Šią formą kol kas turite tik suprasti; britai ją dažnai vartoja prašydami didesnės paslaugos."
+				],
+				"words": [
+					"could",
+					"may",
+					"would",
+					"mind",
+					"please",
+					"wonder"
+				],
+				"examples": [
+					{
+						"id": "a2-requests-1",
+						"text": "Could you tell me the way to the station, please?",
+						"translation": "Ar galėtumėte man pasakyti, kaip nueiti į stotį?",
+						"focus": "Could",
+						"distractors": [
+							"May",
+							"Shall"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-2",
+						"text": "May I use your bathroom, please?",
+						"translation": "Ar galiu pasinaudoti jūsų vonios kambariu?",
+						"focus": "May",
+						"distractors": [
+							"Would",
+							"Will"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-3",
+						"text": "Would you mind opening the window?",
+						"translation": "Ar jums nebūtų sunku atidaryti langą?",
+						"focus": "opening",
+						"distractors": [
+							"to open",
+							"open",
+							"opened"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-4",
+						"text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+						"translation": "„Ar tau nebūtų sunku uždaryti duris?“ – „Visai ne, tuoj uždarysiu.“",
+						"focus": "Not at all",
+						"distractors": [
+							"Yes, I mind",
+							"Yes, a lot",
+							"Yes, please"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-5",
+						"text": "Could I have the bill, please?",
+						"translation": "Ar galėčiau gauti sąskaitą?",
+						"focus": "have",
+						"distractors": [
+							"to have",
+							"having",
+							"had"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-6",
+						"text": "Would you help me carry these boxes?",
+						"translation": "Gal galėtum padėti man nešti šias dėžes?",
+						"focus": "help",
+						"distractors": [
+							"to help",
+							"helping",
+							"helped"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-requests-7",
+						"text": "I was wondering if you could lend me twenty pounds.",
+						"translation": "Norėjau paklausti, ar negalėtum man paskolinti dvidešimties svarų.",
+						"focus": "if",
+						"distractors": [
+							"that",
+							"what",
+							"because"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Give me the book, give it to me",
+			"lesson": {
+				"id": "a2-two-objects",
+				"level": "a2",
+				"title": "Du papildiniai: give me the book, give it to me",
+				"summary": "Tokie veiksmažodžiai kaip give, send, show, tell, buy, bring ir lend dažnai turi du papildinius: She gave me a present arba She gave a present to me. Jei daiktas pasakomas įvardžiu, sakoma give it to me. Po explain, describe ir say prieš asmenį visada reikia to: Explain it to me.",
+				"pattern": [
+					"Veiksmažodis + asmuo + daiktas: She gave me a present.",
+					"Veiksmažodis + daiktas + to / for + asmuo: She gave a present to me. Give it to me.",
+					"explain, describe, say + daiktas + to + asmuo: Explain it to me. (ne Explain me)"
+				],
+				"body": [
+					"Kai kurie veiksmažodžiai turi du papildinius, kaip lietuviškai duoti, siųsti ar rodyti: asmenį, kuris ką nors gauna, ir daiktą. Angliškai galimos dvi eilės tvarkos. Arba pirmiau asmuo, be prielinksnio: She gave me a present (Ji man padovanojo dovaną). Arba pirmiau daiktas, o asmuo su to: She gave a present to me. Taip vartojami give (duoti), send (siųsti), show (rodyti), tell (pasakoti, sakyti), bring (atnešti), lend (paskolinti), pay (mokėti), offer (siūlyti) ir write (rašyti): Can you lend me your pen? arba Can you lend your pen to me? (Ar gali man paskolinti savo rašiklį?). Su buy (pirkti), get (gauti, parūpinti), make (gaminti) ir cook (virti, gaminti valgį) vietoj to vartojamas for: He bought me a coffee arba He bought a coffee for me (Jis man nupirko kavos). Anglų kalboje nėra naudininko: kas ką nors gauna, rodo žodžių tvarka arba to. Antroji tvarka vartojama daugiausia tada, kai asmuo pabrėžiamas arba pasakomas ilgu junginiu: I sent the photos to everyone in the family (Nusiunčiau nuotraukas visai šeimai).",
+					"Jei daiktas pasakomas įvardžiu, tai yra it arba them, mokyklinėje britų anglų kalboje jis eina iškart po veiksmažodžio, o asmuo – po jo su to (su buy, get, make ir cook – su for: Buy it for me): Give it to me (Duok jį man), I'll send them to you tomorrow (Atsiųsiu jas tau rytoj). Give me it išgirsite kai kuriose Anglijos vietose, bet bendrinėje kalboje ir per egzaminus sakykite give it to me. Palyginkite: Can you give me the keys? (Ar gali man duoti raktus?), bet Can you give them to me? (Ar gali man juos duoti?). Nesupainiokite dviejų veiksmažodžių: lend reiškia paskolinti kam nors (Can you lend me your umbrella?), o borrow – pasiskolinti iš ko nors (Can I borrow your umbrella?). Lietuviškai juos skiria tik sangrąžos dalelytė -si-, o angliškai tai du skirtingi žodžiai.",
+					"Kai kurie veiksmažodžiai leidžia tik tvarką su to, nors lietuviškai po jų, kaip ir po duoti, eina naudininkas: explain (paaiškinti), describe (apibūdinti), say (sakyti) ir suggest (pasiūlyti). Can you explain the rule to me? (Ar gali man paaiškinti taisyklę?), ne Can you explain me the rule; Explain it to me, ne Explain me it. Lietuviams tai lengva suklysti, nes paaiškink man skamba taip pat kaip duok man. Svarbus ir skirtumas tarp tell ir say, kurie abu gali reikšti sakyti. Po tell asmuo eina tiesiogiai kaip papildinys: She told me the news (Ji man papasakojo naujieną), Tell me your name (Pasakyk man savo vardą). Po say eina tai, kas pasakyta, o asmuo, jei jis minimas, – su to: She said hello to me (Ji su manimi pasisveikino), What did he say? (Ką jis pasakė?). Taigi ne She said me, o She told me arba She said to me."
+				],
+				"words": [
+					"give",
+					"send",
+					"show",
+					"tell",
+					"lend",
+					"explain",
+					"describe",
+					"say"
+				],
+				"examples": [
+					{
+						"id": "a2-two-objects-1",
+						"text": "My grandmother gave me a lovely scarf for my birthday.",
+						"translation": "Gimtadienio proga močiutė man padovanojo gražų šaliką.",
+						"focus": "me",
+						"distractors": [
+							"to me",
+							"for me",
+							"I"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-2",
+						"text": "Those are my keys. Can you give them to me, please?",
+						"translation": "Tai mano raktai. Ar gali man juos duoti?",
+						"focus": "them to me",
+						"distractors": [
+							"to me them",
+							"they to me",
+							"them at me"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-3",
+						"text": "Could you explain this word to me?",
+						"translation": "Ar galėtum man paaiškinti šį žodį?",
+						"focus": "to me",
+						"distractors": [
+							"me",
+							"at me",
+							"with me"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-4",
+						"text": "She told me a funny story about her dog.",
+						"translation": "Ji man papasakojo juokingą istoriją apie savo šunį.",
+						"focus": "told",
+						"distractors": [
+							"said",
+							"explained",
+							"described"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-5",
+						"text": "He said goodbye to everyone and left.",
+						"translation": "Jis su visais atsisveikino ir išėjo.",
+						"focus": "said",
+						"distractors": [
+							"told",
+							"spoke",
+							"talked"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-6",
+						"text": "I'll send you the photos tonight.",
+						"translation": "Šįvakar atsiųsiu tau nuotraukas.",
+						"focus": "you",
+						"distractors": [
+							"to you",
+							"for you",
+							"your"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-7",
+						"text": "Dad bought a new bike for my brother.",
+						"translation": "Tėtis nupirko mano broliui naują dviratį.",
+						"focus": "for",
+						"distractors": [
+							"to",
+							"at"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-objects-8",
+						"text": "Can you lend me your umbrella?",
+						"translation": "Ar gali man paskolinti savo skėtį?",
+						"focus": "lend",
+						"distractors": [
+							"borrow",
+							"explain",
+							"describe"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Verbs with -ing or to: enjoy doing, want to do",
+			"lesson": {
+				"id": "a2-ing-or-to",
+				"level": "a2",
+				"title": "Veiksmažodžiai su -ing arba to: enjoy doing, want to do",
+				"summary": "Po vienų veiksmažodžių eina -ing forma (enjoy, finish, mind, stop, suggest, avoid, keep), po kitų – to + bendratis (want, decide, hope, plan, need, learn, agree, promise, refuse). Like ir love tinka abi. Tikslas sakomas su to, o po prielinksnių eina -ing.",
+				"pattern": [
+					"enjoy, finish, mind, stop, suggest, avoid, keep + -ing: I enjoy cooking.",
+					"want, decide, hope, plan, need, learn, agree, promise, refuse + to: I want to go.",
+					"Tikslas: to (I came to learn); po prielinksnių: -ing (interested in learning)"
+				],
+				"body": [
+					"Kai po vieno veiksmažodžio eina kitas, antrojo formą lemia pirmasis. Lietuviškai tokiais atvejais dažniausiai vartojama bendratis (nusprendžiau pasilikti, mečiau rūkyti, noriu miegoti), todėl mums sunku įprasti, kad angliškai reikia rinktis. Po vienų veiksmažodžių eina to + bendratis, po kitų – -ing forma, ir geriausia ją išmokti kartu su veiksmažodžiu. Su -ing vartojami enjoy (mėgautis, mėgti), finish (baigti), mind (prieštarauti, turėti ką nors prieš), stop (liautis, mesti), suggest (siūlyti), avoid (vengti) ir keep (vis ką nors daryti, daryti toliau): I enjoy cooking (Man patinka gaminti valgį), Have you finished eating? (Ar baigei valgyti?), He keeps calling me (Jis man vis skambina), She suggested going by train (Ji pasiūlė važiuoti traukiniu). Tipiškos klaidos yra I enjoy to cook ir She suggested to go. Stop + to reiškia ką kita: sustoti, kad būtų galima ką nors padaryti (We stopped to buy petrol, Sustojome nusipirkti benzino).",
+					"Su to + bendratimi vartojami want (norėti), decide (nuspręsti), hope (tikėtis), plan (planuoti), need (reikėti), learn (mokytis), agree (sutikti), promise (pažadėti) ir refuse (atsisakyti): We decided to stay at home (Nusprendėme likti namie), I'm learning to drive (Mokausi vairuoti), He refused to pay (Jis atsisakė mokėti), She promised to call (Ji pažadėjo paskambinti). Like (mėgti) ir love (labai mėgti) britų anglų kalboje vartojami su abiem formomis, beveik be skirtumo: ir I like swimming, ir I like to swim reiškia Man patinka plaukioti. Tačiau would like (norėčiau) visada eina su to: I'd like to book a table (Norėčiau rezervuoti staliuką).",
+					"Dar dvi taisyklės. Sakant, kokiu tikslu kas nors daroma, vartojamas tiesiog to; lietuviškai čia sakome bendratį arba kad: I came to London to learn English (Atvykau į Londoną mokytis anglų kalbos). Ne for to learn ir ne for learning; sakant tikslą, for eina tik prieš daiktavardį: I came here for a holiday (Atvykau čia atostogauti). Po prielinksnio, pavyzdžiui, in, at, of, about, for, without, before ar after, veiksmažodis visada turi -ing formą: I'm interested in learning Spanish (Man įdomu mokytis ispanų kalbos), She's good at drawing (Ji gerai piešia), Thanks for helping (Ačiū, kad padėjai), He left without saying goodbye (Jis išėjo neatsisveikinęs)."
+				],
+				"words": [
+					"enjoy",
+					"finish",
+					"avoid",
+					"keep",
+					"suggest",
+					"want",
+					"decide",
+					"hope",
+					"promise",
+					"refuse"
+				],
+				"examples": [
+					{
+						"id": "a2-ing-or-to-1",
+						"text": "I really enjoy walking in the countryside.",
+						"translation": "Man labai patinka vaikščioti po užmiestį.",
+						"focus": "walking",
+						"distractors": [
+							"to walk",
+							"walk",
+							"walked"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-2",
+						"text": "We've decided to sell our car.",
+						"translation": "Nusprendėme parduoti savo automobilį.",
+						"focus": "to sell",
+						"distractors": [
+							"selling",
+							"sell",
+							"for selling"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-3",
+						"text": "Have you finished cleaning the kitchen?",
+						"translation": "Ar baigei tvarkyti virtuvę?",
+						"focus": "cleaning",
+						"distractors": [
+							"to clean",
+							"clean",
+							"cleaned"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-4",
+						"text": "I came to Britain to improve my English.",
+						"translation": "Atvykau į Didžiąją Britaniją patobulinti savo anglų kalbos.",
+						"focus": "to improve",
+						"distractors": [
+							"for improve",
+							"for to improve",
+							"for improving"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-5",
+						"text": "She's interested in learning Japanese.",
+						"translation": "Jai įdomu mokytis japonų kalbos.",
+						"focus": "learning",
+						"distractors": [
+							"to learn",
+							"learn",
+							"learned"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-6",
+						"text": "He promised to phone me after the meeting.",
+						"translation": "Jis pažadėjo man paskambinti po susitikimo.",
+						"focus": "to phone",
+						"distractors": [
+							"phoning",
+							"phone",
+							"for phoning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-7",
+						"text": "She keeps forgetting her keys.",
+						"translation": "Ji nuolat pamiršta raktus.",
+						"focus": "forgetting",
+						"distractors": [
+							"to forget",
+							"forget",
+							"forgot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ing-or-to-8",
+						"text": "Try to avoid driving in the rush hour.",
+						"translation": "Stenkis nevažinėti automobiliu piko metu.",
+						"focus": "driving",
+						"distractors": [
+							"to drive",
+							"drive",
+							"drove"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "something, anybody, nobody",
+			"lesson": {
+				"id": "a2-somebody-nobody",
+				"level": "a2",
+				"title": "Something, anybody, nobody: žodžiai su some-, any-, no- ir every-",
+				"summary": "Some-, any-, no- ir every- jungiami su -body arba -one (asmenys), -thing (daiktai) ir -where (vietos). Sakinyje tik vienas neiginys: I didn't see anybody arba I saw nobody. Po everybody veiksmažodis yra vienaskaitos, o būdvardis eina po tokio žodžio: something nice.",
+				"pattern": [
+					"some- / any- / no- / every- + body, one, thing, where",
+					"I didn't see anybody. = I saw nobody. (ne I didn't see nobody)",
+					"Everybody is here. Something nice."
+				],
+				"body": [
+					"Šie žodžiai sudaryti iš dviejų dalių. Pirmoji yra some (kaž-, kas nors), any (kas nors; klausimuose ir neigiamuose sakiniuose), no (joks, nie-) arba every (kiekvienas, visi); antroji – -body arba -one asmenims, -thing daiktams ir -where vietoms. Ir somebody, ir someone reiškia kažkas, kas nors (apie žmogų), anything – kas nors, ką nors, o po not – nieko, nowhere – niekur, everything – viskas, everywhere – visur. -body ir -one reiškia tą patį. Galioja ta pati taisyklė kaip some ir any: some- vartojamas įprastuose teiginiuose (There's somebody at the door, Kažkas yra prie durų), any- – klausimuose ir po not (Is anybody there? Ar ten kas nors yra?; I can't find my glasses anywhere, Niekur nerandu savo akinių). Siūlant ir prašant dažniausiai vartojamas some-: Would you like something to drink? (Ar norėtum ko nors atsigerti?).",
+					"Angliškame sakinyje būna tik vienas neiginys. Arba veiksmažodis neigiamas su not ir vartojamas any-: I didn't see anybody (Nieko nemačiau). Arba veiksmažodis lieka teigiamas ir vartojamas no-: I saw nobody. Abu sakiniai reiškia tą patį; pokalbyje dažnesnis variantas su not ir any-. Lietuviams tai viena sunkiausių vietų, nes lietuviškai neigiame dukart: niekas nepaskambino, nieko nemačiau. Pažodinis vertimas I didn't see nobody yra klaida, nors jį išgirsite dainose ir tarmėse. Taigi po not paprastai eina any-, o ne no- ar some-: I didn't see anybody. O jei neigiamas žodis yra veiksnys sakinio pradžioje, visada vartojamas no-, ir veiksmažodis lieka teigiamas: Nobody called (Niekas nepaskambino), ne Anybody didn't call ir ne Nobody didn't call. Dar vienas skirtumas: lietuviškas niekas gali reikšti ir žmogų, ir daiktą, o angliškai reikia rinktis nobody arba nothing.",
+					"Po everybody ir everyone (visi, kiekvienas) veiksmažodis yra vienaskaitos: Everybody is here (Visi yra čia), Everyone knows that (Visi tai žino). Lietuviškas visi yra daugiskaita, todėl lengva suklysti, bet Everybody are here sakyti negalima. Tas pats galioja somebody, nobody ir everything: Everything is ready (Viskas paruošta), Nobody likes him (Jo niekas nemėgsta). Būdvardis eina po šių žodžių, o ne prieš juos: something nice (kas nors gražaus), somewhere warm (kur nors, kur šilta), nothing new (nieko naujo). Tvarka tokia pati kaip lietuviškuose kas nors gražaus, nieko naujo, tik angliškas būdvardis nesikeičia. Taip pat vartojamas else (kitas, daugiau): somebody else (kas nors kitas), nothing else (daugiau nieko)."
+				],
+				"words": [
+					"something",
+					"anybody",
+					"nobody",
+					"everybody",
+					"somewhere",
+					"everywhere",
+					"nothing",
+					"anything"
+				],
+				"examples": [
+					{
+						"id": "a2-somebody-nobody-1",
+						"text": "I knocked, but nobody opened the door.",
+						"translation": "Pabeldžiau, bet niekas neatidarė durų.",
+						"focus": "nobody",
+						"distractors": [
+							"anybody",
+							"not anybody"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-2",
+						"text": "I didn't see anybody at the party.",
+						"translation": "Vakarėlyje nieko nemačiau. (jokio žmogaus)",
+						"focus": "anybody",
+						"distractors": [
+							"nobody",
+							"no one"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-3",
+						"text": "Everybody is waiting for you.",
+						"translation": "Visi tavęs laukia.",
+						"focus": "is",
+						"distractors": [
+							"are",
+							"were",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-4",
+						"text": "Let's go somewhere warm for our holiday this year.",
+						"translation": "Šiemet atostogauti važiuokime kur nors, kur šilta.",
+						"focus": "somewhere warm",
+						"distractors": [
+							"warm somewhere",
+							"somewhere warmly",
+							"warm anywhere"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-5",
+						"text": "I'm hungry. I'd like something to eat.",
+						"translation": "Aš alkanas. Norėčiau ko nors užvalgyti.",
+						"focus": "something",
+						"distractors": [
+							"anything",
+							"nothing",
+							"somewhere"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-6",
+						"text": "I've looked everywhere, but I can't find my phone.",
+						"translation": "Visur ieškojau, bet nerandu savo telefono.",
+						"focus": "everywhere",
+						"distractors": [
+							"anywhere",
+							"everything",
+							"nowhere"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-somebody-nobody-7",
+						"text": "There's nothing interesting on TV tonight.",
+						"translation": "Šįvakar per televizorių nėra nieko įdomaus.",
+						"focus": "nothing interesting",
+						"distractors": [
+							"interesting nothing",
+							"nothing interested",
+							"anything interesting"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "myself, yourself and each other",
+			"lesson": {
+				"id": "a2-reflexive",
+				"level": "a2",
+				"title": "Myself, yourself ir each other: sangrąžiniai įvardžiai",
+				"summary": "Myself, yourself ir kt. vartojami, kai veiksnys ir papildinys yra tas pats asmuo (I cut myself), arba pabrėžiant (I did it myself); by myself – vienas. Each other reiškia vienas kitą. Daug lietuviškų sangrąžinių veiksmažodžių angliškai įvardžio neturi: relax, meet, remember. Jo nereikia ir su hurry.",
+				"pattern": [
+					"myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+					"I cut myself. I did it myself. I live by myself (= vienas). They love each other.",
+					"be įvardžio: relax, feel, meet, remember, hurry, sit down, get dressed"
+				],
+				"body": [
+					"Sangrąžiniai įvardžiai baigiasi -self (vienaskaita) arba -selves (daugiskaita): myself, yourself (kreipiantis į vieną žmogų), himself, herself, itself, ourselves, yourselves (kreipiantis į kelis), themselves. Lietuviškai visiems asmenims tinka tas pats save arba sangrąžos dalelytė -si, o angliškai kiekvienas asmuo turi savo žodį. Jų reikia, kai papildinys yra tas pats asmuo kaip veiksnys: I cut myself (Įsipjoviau), She taught herself Italian (Ji pati išmoko italų kalbos), Help yourselves! (Vaišinkitės!), Enjoy yourself! (Smagiai praleisk laiką!). Žodžių hisself ir theirselves bendrinėje kalboje nėra; taisyklingai sakoma himself ir themselves.",
+					"Be to, šie įvardžiai pabrėžia, kad kas nors ką nors daro pats, be pagalbos: I painted the kitchen myself (Pats išdažiau virtuvę), Did you make this cake yourself? (Ar pati iškepei šį pyragą?). By myself, by yourself ir t. t. reiškia vienas, viena: She lives by herself (Ji gyvena viena), I don't like eating by myself (Nemėgstu valgyti vienas). Each other reiškia vienas kitą, vienas kitam, kai du ar daugiau žmonių ką nors daro vienas kito atžvilgiu: They love each other (Jie myli vienas kitą), We write to each other every week (Kas savaitę rašome vienas kitam). Palyginkite: They looked at themselves in the mirror (Jie žiūrėjo į save veidrodyje, kiekvienas į save) ir They looked at each other (Jie pažiūrėjo vienas į kitą). Lietuviška dalelytė -si gali reikšti ir viena, ir kita (jie prausiasi, jie bučiuojasi), todėl angliškai pagalvokite, ką norite pasakyti: save ar vienas kitą.",
+					"Didžiausi spąstai: daug veiksmažodžių, kurie lietuviškai sangrąžiniai, angliškai įvardžio neturi. Tai, pavyzdžiui, relax (ilsėtis, atsipalaiduoti), feel (jaustis), meet (susitikti), remember (prisiminti), sit down (atsisėsti), get dressed (apsirengti), change (persirengti), worry (jaudintis) ir concentrate (susikaupti, koncentruotis). Įvardžio nereikia ir su hurry (skubėti). Taigi I feel tired (Jaučiuosi pavargęs), ne I feel myself tired; Let's meet at six (Susitikime šeštą), ne Let's meet us; Hurry up! (Paskubėk!); Do you remember me? (Ar mane prisimeni?). Praustis ir skustis taip pat dažniausiai yra tiesiog wash ir shave: I washed and got dressed (Nusiprausiau ir apsirengiau). Su šiais veiksmažodžiais sangrąžinis įvardis skamba klaidingai arba bent jau labai pabrėžtinai."
+				],
+				"words": [
+					"myself",
+					"yourself",
+					"himself",
+					"ourselves",
+					"themselves",
+					"relax",
+					"meet",
+					"remember",
+					"hurry"
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-1",
+						"text": "Be careful with that knife. Don't cut yourself!",
+						"translation": "Atsargiai su tuo peiliu. Neįsipjauk!",
+						"focus": "yourself",
+						"distractors": [
+							"you",
+							"your",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-2",
+						"text": "My son is only five, but he can get dressed by himself.",
+						"translation": "Mano sūnui tik penkeri, bet jis jau moka apsirengti pats.",
+						"focus": "himself",
+						"distractors": [
+							"hisself",
+							"him",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-3",
+						"text": "Let's meet outside the cinema at eight.",
+						"translation": "Susitikime prie kino teatro aštuntą.",
+						"focus": "meet",
+						"distractors": [
+							"meet us",
+							"meet ourselves"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-4",
+						"text": "Anna and Tom phone each other every evening.",
+						"translation": "Ana ir Tomas kas vakarą skambina vienas kitam.",
+						"focus": "each other",
+						"distractors": [
+							"themselves",
+							"theirselves"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-5",
+						"text": "Did you make this cake yourself? It's delicious!",
+						"translation": "Ar pati iškepei šį pyragą? Jis labai skanus!",
+						"focus": "yourself",
+						"distractors": [
+							"you",
+							"by you",
+							"your"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-6",
+						"text": "We really enjoyed ourselves at the wedding.",
+						"translation": "Vestuvėse labai smagiai praleidome laiką.",
+						"focus": "ourselves",
+						"distractors": [
+							"us",
+							"ourself",
+							"ourselfs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-7",
+						"text": "Hurry up, or we'll miss the train!",
+						"translation": "Paskubėk, kitaip pavėluosime į traukinį!",
+						"focus": "Hurry up",
+						"distractors": [
+							"Hurry you up",
+							"Hurry yourself up"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-8",
+						"text": "I can't remember his name.",
+						"translation": "Negaliu prisiminti jo vardo.",
+						"focus": "remember",
+						"distractors": [
+							"remember me",
+							"remember myself",
+							"remind"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Who called you? Who did you call?",
+			"lesson": {
+				"id": "a2-subject-questions",
+				"level": "a2",
+				"title": "Who called you? Who did you call? Klausimai apie veiksnį ir papildinį",
+				"summary": "Kai who ar what klausia apie veiksnį, do nereikia ir veiksmažodis išlaiko savo formą: Who lives here? What happened? Kai klausiama apie papildinį, reikia do, does arba did: Who do you know here? Taip pat vartojami which ir how many.",
+				"pattern": [
+					"Veiksnys: Who / What + veiksmažodis...? Who lives here? What happened?",
+					"Papildinys: Who / What + do / does / did + veiksnys + bendratis be to? Who did you call?",
+					"Which / How many taip pat: How many people came? How many people did you invite?"
+				],
+				"body": [
+					"Paprastai angliškame klausime present simple ir past simple laikais reikia do, does arba did: What do you want? (Ko nori?), Where did she go? (Kur ji nuėjo?). Yra viena svarbi išimtis: kai who (kas, apie žmogų) arba what (kas, apie daiktą ar įvykį) pats yra veiksnys, tai yra klausia, kas ką nors daro arba kas nutinka, do nereikia. Tada žodžių tvarka lieka kaip teiginyje, o veiksmažodis turi įprastą formą: Who lives here? (Kas čia gyvena?) – Sarah lives here. What happened? (Kas atsitiko?) – Something terrible happened. Who wants a cup of tea? (Kas nori puodelio arbatos?). Po who ir what, kai jie yra veiksnys, veiksmažodis paprastai būna vienaskaitos, taigi present simple laiku su -s: Who knows the answer?, ne Who know. Who does live here? ir What did happen? yra klaida, nebent does ar did ypač pabrėžiami.",
+					"Kai who ar what klausia apie papildinį, tai yra apie asmenį ar daiktą, į kurį nukreiptas veiksmas, kaip įprasta reikia do, does arba did: Who did you call? (Kam skambinai?) – I called my brother. What did you see? (Ką matei?), Who do you know here? (Ką čia pažįsti?). Palyginkite: Who called you? (Kas tau skambino?) – Anna called me; Who did you call? (Kam skambinai?) – I called Anna. Lietuviškai skirtumą rodo linksnis: kas, kam, ką; angliškai abiem atvejais sakoma who, ir tik did bei žodžių tvarka rodo, kas turima omenyje. Oficialaus whom (ką, kam) kasdienėje kalboje beveik neišgirsite.",
+					"Which (kuris, koks) + daiktavardis ir how many (kiek) + daiktavardis vartojami taip pat. Kai tai veiksnys, be do: Which bus goes to the airport? (Kuris autobusas važiuoja į oro uostą?), How many people came to the party? (Kiek žmonių atėjo į vakarėlį?). Kai tai papildinys, su do: Which bus do you take? (Kuriuo autobusu važiuoji?), How many people did you invite? (Kiek žmonių pakvietei?). Taigi visada savęs paklauskite: ar klausiamasis žodis yra tas, kuris ką nors daro? Tada do nereikia."
+				],
+				"words": [
+					"who",
+					"what",
+					"which",
+					"happen",
+					"live",
+					"call"
+				],
+				"examples": [
+					{
+						"id": "a2-subject-questions-1",
+						"text": "Who lives in that big house on the corner?",
+						"translation": "Kas gyvena tame dideliame name ant kampo?",
+						"focus": "lives",
+						"distractors": [
+							"does live",
+							"live",
+							"living"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-2",
+						"text": "What happened to your arm?",
+						"translation": "Kas nutiko tavo rankai?",
+						"focus": "happened",
+						"distractors": [
+							"did happen",
+							"did it happen",
+							"happen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-3",
+						"text": "Who did you invite to your party?",
+						"translation": "Ką pakvietei į savo vakarėlį?",
+						"focus": "did you invite",
+						"distractors": [
+							"you invited",
+							"did you invited",
+							"you did invite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-4",
+						"text": "Who told you about the new restaurant?",
+						"translation": "Kas tau papasakojo apie naująjį restoraną?",
+						"focus": "told",
+						"distractors": [
+							"did tell",
+							"did you tell",
+							"tell"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-5",
+						"text": "Which train goes to Manchester?",
+						"translation": "Kuris traukinys važiuoja į Mančesterį?",
+						"focus": "goes",
+						"distractors": [
+							"does go",
+							"go",
+							"does it go"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-6",
+						"text": "How many people came to the meeting?",
+						"translation": "Kiek žmonių atėjo į susirinkimą?",
+						"focus": "came",
+						"distractors": [
+							"did come",
+							"did they come",
+							"comes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-7",
+						"text": "What do you usually have for breakfast?",
+						"translation": "Ką paprastai valgai pusryčiams?",
+						"focus": "do",
+						"distractors": [
+							"does",
+							"are",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-subject-questions-8",
+						"text": "Who knows the answer?",
+						"translation": "Kas žino atsakymą?",
+						"focus": "knows",
+						"distractors": [
+							"know",
+							"does know",
+							"do know"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "too, enough and very",
+			"lesson": {
+				"id": "a2-too-enough",
+				"level": "a2",
+				"title": "Too, enough ir very: per, pakankamai ir labai",
+				"summary": "Too reiškia per ir rodo problemą (too expensive), very – tik labai. Enough eina po būdvardžio (old enough), bet prieš daiktavardį (enough money). Too much ir too many eina prieš daiktavardį. Po too ir enough gali eiti for + asmuo arba to + bendratis.",
+				"pattern": [
+					"too + būdvardis: too hot (problema); very + būdvardis: very hot (tik labai)",
+					"būdvardis + enough: old enough; enough + daiktavardis: enough money",
+					"too much + neskaičiuojamasis, too many + daugiskaita; too heavy for me to carry"
+				],
+				"body": [
+					"Too reiškia per, tai yra daugiau, negu gerai. Šis žodis beveik visada rodo problemą: This coffee is too hot (Ši kava per karšta), negaliu jos gerti. Very reiškia labai ir tik pasako, kad ypatybė stipri, be jokios problemos: This coffee is very hot (Ši kava labai karšta), galbūt kaip tik tokia, kokios reikia. Nesupainiokite jų, ypač girdami: It was very nice (Buvo labai gražu), ne It was too nice, nes tai reikštų, kad buvo per gražu, ir skambėtų keistai. Too sakinio gale yra kitas žodis ir reiškia taip pat, irgi: I'm tired too (Aš irgi pavargęs).",
+					"Enough (pakankamai, gana) eina po būdvardžio ar prieveiksmio, bet prieš daiktavardį. Lietuviškai pakankamai paprastai sakome prieš būdvardį (pakankamai senas), todėl lengva suklysti, bet angliškai enough prieš būdvardį neina: She isn't old enough to drive (Ji dar nepakankamai suaugusi, kad vairuotų), ne enough old. You aren't speaking loudly enough (Kalbi nepakankamai garsiai). Prieš daiktavardį: We haven't got enough money (Neturime pakankamai pinigų), Are there enough chairs? (Ar pakanka kėdžių?). Not enough dažnai skamba švelniau nei too: The room isn't big enough (Kambarys nepakankamai didelis) vietoj The room is too small (Kambarys per mažas).",
+					"Prieš daiktavardį per daug yra too much arba too many, kaip ir much bei many: too much sugar (per daug cukraus), too much noise (per daug triukšmo), bet too many people (per daug žmonių), too many mistakes (per daug klaidų). Lietuviškai abiem atvejais sakome per daug, todėl pagalvokite, ar daiktavardis skaičiuojamasis. Be daiktavardžio: You eat too much (Per daug valgai). Po too ir enough galima pasakyti, kam tai yra problema ir ką galima ar ko negalima daryti: for + asmuo ir to + bendratis. The box is too heavy to carry (Dėžė per sunki nešti), This bag is too heavy for me to carry (Šis krepšys man per sunkus nešti), The water is warm enough to swim in (Vanduo pakankamai šiltas maudytis). Sakinio gale veiksnys nekartojamas žodžiu it: The tea is too hot to drink, ne too hot to drink it."
+				],
+				"words": [
+					"too",
+					"enough",
+					"very",
+					"much",
+					"many"
+				],
+				"examples": [
+					{
+						"id": "a2-too-enough-1",
+						"text": "I can't drink this tea. It's too hot.",
+						"translation": "Negaliu gerti šios arbatos. Ji per karšta.",
+						"focus": "too",
+						"distractors": [
+							"too much",
+							"enough",
+							"much"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-2",
+						"text": "Thank you for dinner. It was very good.",
+						"translation": "Ačiū už vakarienę. Buvo labai skanu.",
+						"focus": "very",
+						"distractors": [
+							"too",
+							"enough",
+							"too much"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-3",
+						"text": "My little brother isn't old enough to go to school.",
+						"translation": "Mano mažasis brolis dar nepakankamai didelis, kad eitų į mokyklą.",
+						"focus": "old enough",
+						"distractors": [
+							"enough old",
+							"old too",
+							"very old"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-4",
+						"text": "We haven't got enough chairs for everyone.",
+						"translation": "Neturime pakankamai kėdžių visiems.",
+						"focus": "enough chairs",
+						"distractors": [
+							"chairs enough",
+							"too chairs",
+							"very chairs"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-5",
+						"text": "There were too many people on the bus.",
+						"translation": "Autobuse buvo per daug žmonių.",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"more",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-6",
+						"text": "Don't put too much salt in the soup.",
+						"translation": "Nedėk į sriubą per daug druskos.",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"lot",
+							"more"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-too-enough-7",
+						"text": "This suitcase is too heavy for me to carry.",
+						"translation": "Šis lagaminas man per sunkus nešti.",
+						"focus": "for me",
+						"distractors": [
+							"me",
+							"to me",
+							"for I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

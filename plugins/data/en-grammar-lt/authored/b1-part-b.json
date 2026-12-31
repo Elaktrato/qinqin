@@ -1,0 +1,1448 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 10,
+			"label": "Reported questions and commands",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Kaip perteikti klausimus ir prašymus: She asked where I lived",
+				"summary": "Perteikto klausimo žodžių tvarka tokia kaip teiginio, be do: She asked where I lived. Klausimai, į kuriuos atsakoma „taip“ arba „ne“, prijungiami su if arba whether. Prašymai ir paliepimai perteikiami su asked/told somebody (not) to + veiksmažodis.",
+				"pattern": [
+					"asked + klausiamasis žodis + veiksnys + veiksmažodis: She asked where I lived.",
+					"asked + if/whether + veiksnys + veiksmažodis: He asked if I was coming.",
+					"told/asked + asmuo + (not) to + veiksmažodis: She told me not to be late."
+				],
+				"body": [
+					"Kai perteikiate klausimą, jis virsta teiginiu. Tiesioginis klausimas Where do you live? (Kur tu gyveni?) tampa She asked me where I lived (Ji manęs paklausė, kur gyvenu). Keičiasi trys dalykai: veiksnys vėl stovi prieš veiksmažodį, pagalbinis veiksmažodis do, does arba did dingsta, o gale nerašomas klaustukas. Prie to prisideda laikų slinktis (backshift), kurią pažįstate iš perteiktų teiginių: po asked (paklausė) laikas paprastai pasislenka vienu žingsniu atgal, taigi live virsta lived, have seen – had seen, will – would. Lietuviškai laikas nesislenka: sakome „paklausė, kur gyvenu“, nors angliškai yra lived, todėl slinktį lengva pamiršti. Kita dažna klaida – žodžių tvarka: She asked me where did I live yra neteisinga, nors šnekamojoje kalboje kartais taip pasakoma. Anglų kalbos šalutiniame sakinyje galioja įprasta tvarka: veiksnys, veiksmažodis, papildinys. Prieš where, if ar whether tokiame sakinyje kablelis nerašomas, nors lietuviškai jis būtinas.",
+					"Jei klausime yra klausiamasis žodis (what, where, when, why, how, who), jis lieka: They asked us what time the train left (Jie mūsų paklausė, kada išvyko traukinys). Klausimuose, į kuriuos atsakoma „taip“ arba „ne“, klausiamojo žodžio nėra, todėl įterpiamas if arba whether, abu reiškia „ar“: Are you coming to the party? virsta He asked if I was coming to the party arba He asked whether I was coming. Whether skamba kiek rūpestingiau. That (kad) čia niekada netinka, nes juo prijungiami teiginiai, o ne klausimai.",
+					"Prašymai ir paliepimai perteikiami ne su that, o su told (liepė, pasakė) arba asked (paprašė) + asmuo + to + bendratis: Please close the window virsta She asked me to close the window (Ji paprašė manęs uždaryti langą), Rest for a few days – The doctor told me to rest for a few days. Lietuviškai čia irgi vartojama bendratis, tik nepamirškite to. Neiginys yra not to: Don't be late virsta My mum told me not to be late. Atsargiai: lietuviškai galima pasakyti „ji man sakė uždaryti langą“, bet po say asmuo su to nevartojamas; She said me to close the window yra klaida. Ir kiti veiksmažodžiai trumpai nusako, ką kas nors pasakė, ir vartojami su to + bendratis: offer (pasisiūlyti: He offered to carry my bag), promise (pažadėti: She promised to call), refuse (atsisakyti: They refused to pay). Advise (patarti), kaip ir tell, reikia asmens: He advised me to wait."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "She asked me where I lived.",
+						"translation": "Ji manęs paklausė, kur gyvenu.",
+						"focus": "where I lived",
+						"distractors": [
+							"where did I live",
+							"where I did live",
+							"where do I live"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "He asked if I was coming to the party.",
+						"translation": "Jis paklausė, ar ateisiu į vakarėlį.",
+						"focus": "if",
+						"distractors": [
+							"that",
+							"what",
+							"do"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "They asked us what time the train left.",
+						"translation": "Jie mūsų paklausė, kada išvyko traukinys.",
+						"focus": "the train left",
+						"distractors": [
+							"did the train leave",
+							"left the train"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "I asked her whether she had seen the film.",
+						"translation": "Paklausiau jos, ar ji yra mačiusi tą filmą.",
+						"focus": "she had seen",
+						"distractors": [
+							"had she seen",
+							"did she see"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "The doctor told me to rest for a few days.",
+						"translation": "Gydytojas liepė man kelias dienas pailsėti.",
+						"focus": "to rest",
+						"distractors": [
+							"rest",
+							"resting",
+							"that I rest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "My mum told me not to be late.",
+						"translation": "Mama man liepė nevėluoti.",
+						"focus": "not to be",
+						"distractors": [
+							"don't be",
+							"not be",
+							"to be not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "She asked me to close the window.",
+						"translation": "Ji paprašė manęs uždaryti langą.",
+						"focus": "asked",
+						"distractors": [
+							"said",
+							"suggested"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "He offered to carry my bag.",
+						"translation": "Jis pasisiūlė panešti mano krepšį.",
+						"focus": "to carry",
+						"distractors": [
+							"carrying",
+							"that he carries",
+							"carry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ask",
+					"tell",
+					"whether",
+					"if",
+					"offer",
+					"promise",
+					"refuse",
+					"advise"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Could you tell me where the station is?",
+			"lesson": {
+				"id": "b1-indirect-questions",
+				"level": "b1",
+				"title": "Mandagūs netiesioginiai klausimai: Could you tell me where the station is?",
+				"summary": "Su Could you tell me...?, Do you know...? arba I wonder... klausimas tampa mandagesnis. Toliau eina teiginio žodžių tvarka be do: Do you know what time it is? Klausimai, į kuriuos atsakoma „taip“ arba „ne“, prijungiami su if arba whether.",
+				"pattern": [
+					"Could you tell me / Do you know + klausiamasis žodis + veiksnys + veiksmažodis?",
+					"Do you know + if/whether + veiksnys + veiksmažodis?",
+					"I wonder / I'd like to know + ... + taškas vietoj klaustuko"
+				],
+				"body": [
+					"Tiesioginis klausimas, pavyzdžiui, Where is the station? (Kur stotis?), yra taisyklingas, bet kreipiantis į nepažįstamą žmogų skamba gana sausai. Todėl britai klausimą mielai pradeda įžanga: Could you tell me...? (Ar galėtumėte pasakyti...?), Do you know...? (Ar žinote...?), Have you any idea...? (Ar nutuokiate...?) arba Do you happen to know...? (Gal kartais žinote...?). Tai vadinama netiesioginiu klausimu (indirect question). Pats klausimas tampa šalutiniu sakiniu, o šalutiniame sakinyje galioja teiginio žodžių tvarka: veiksnys prieš veiksmažodį, jokio do, does ar did. Where is the station? virsta Could you tell me where the station is?, o How much does this jacket cost? – Can you tell me how much this jacket costs? (Ar galite pasakyti, kiek kainuoja ši striukė?). Taigi veiksmažodis vėl gauna -s arba būtojo laiko formą, nes pagalbinio veiksmažodžio nebėra.",
+					"Čia daroma dažniausia klaida: Do you know what time is it? arba Can you tell me where does she live? Klausimas jau yra žodžiuose Do you know arba Can you tell me, antrą kartą žodžiai nekeičiami vietomis. Taisyklinga yra Do you know what time it is? (Ar žinai, kiek valandų?). Lietuviškai žodžių tvarka laisvesnė, galima sakyti ir „kur yra stotis“, ir „kur stotis yra“, o angliškai tokiame sakinyje tinka tik where the station is: pirma veiksnys, po jo iš karto veiksmažodis. Klausimuose, į kuriuos atsakoma „taip“ arba „ne“, klausiamojo žodžio nėra, tada įterpiamas if arba whether (ar): Is the bank open on Saturdays? virsta Do you know if the bank is open on Saturdays?",
+					"Klaustukas rašomas tik tada, kai visas sakinys yra klausimas. Do you know where she lives? yra klausimas, o I don't know where she lives (Nežinau, kur ji gyvena) ir I wonder if she's coming (Įdomu, ar ji ateis) yra teiginiai ir baigiasi tašku. Taip pat I'd like to know why the flight was cancelled (Norėčiau žinoti, kodėl skrydis buvo atšauktas). Tokie sakiniai su I wonder arba I'd like to know dažnai yra paslėpti klausimai ir skamba ypač mandagiai, nes nieko tiesiogiai neverčia atsakyti."
+				],
+				"examples": [
+					{
+						"id": "b1-indirect-questions-1",
+						"text": "Could you tell me where the station is?",
+						"translation": "Ar galėtumėte pasakyti, kur yra stotis?",
+						"focus": "the station is",
+						"distractors": [
+							"is the station",
+							"does the station"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-2",
+						"text": "Do you know what time it is?",
+						"translation": "Ar žinai, kiek dabar valandų?",
+						"focus": "it is",
+						"distractors": [
+							"is it",
+							"it does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-3",
+						"text": "I wonder if she's coming tonight.",
+						"translation": "Įdomu, ar ji šįvakar ateis.",
+						"focus": "if",
+						"distractors": [
+							"what",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-4",
+						"text": "Can you tell me how much this jacket costs?",
+						"translation": "Ar galite pasakyti, kiek kainuoja ši striukė?",
+						"focus": "this jacket costs",
+						"distractors": [
+							"does this jacket cost",
+							"costs this jacket"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-5",
+						"text": "Do you know if the bank is open on Saturdays?",
+						"translation": "Ar žinote, ar bankas dirba šeštadieniais?",
+						"focus": "the bank is",
+						"distractors": [
+							"is the bank",
+							"does the bank"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-6",
+						"text": "I'd like to know why the flight was cancelled.",
+						"translation": "Norėčiau žinoti, kodėl skrydis buvo atšauktas.",
+						"focus": "the flight was",
+						"distractors": [
+							"was the flight",
+							"did the flight"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-7",
+						"text": "Where does Tom live? – Sorry, I don't know where he lives.",
+						"translation": "Kur gyvena Tomas? – Atsiprašau, nežinau, kur jis gyvena.",
+						"focus": "he lives",
+						"distractors": [
+							"does he live",
+							"lives he"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-8",
+						"text": "I wonder where I left my keys.",
+						"translation": "Įdomu, kur aš palikau savo raktus.",
+						"focus": "I left",
+						"distractors": [
+							"did I leave",
+							"left I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wonder",
+					"know",
+					"idea",
+					"whether",
+					"if",
+					"tell"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Question tags: It's cold, isn't it?",
+			"lesson": {
+				"id": "b1-question-tags",
+				"level": "b1",
+				"title": "Klausiamieji priedėliai: It's cold, isn't it?",
+				"summary": "Question tag – trumpas „ar ne?“ sakinio gale. Po teigiamo sakinio eina neigiamas priedėlis, po neigiamo – teigiamas; jame kartojamas sakinio pagalbinis veiksmažodis arba vartojamas do/does/did: You're coming, aren't you? She doesn't eat meat, does she?",
+				"pattern": [
+					"teigiamas sakinys + neigiamas priedėlis: It's cold, isn't it? You've got a car, haven't you?",
+					"neigiamas sakinys + teigiamas priedėlis: She doesn't eat meat, does she?",
+					"Ypatingi atvejai: I'm late, aren't I? Let's go, shall we?"
+				],
+				"body": [
+					"Ten, kur lietuviškai tiesiog pridedame „ar ne?“, „tiesa?“ arba „ane?“, anglų kalboje vartojamas question tag (klausiamasis priedėlis), ir labai dažnai, ypač britų anglų kalboje. Tai ne pastovus posakis, jis kaskart sudaromas iš sakinio: imamas sakinio pagalbinis veiksmažodis (be, have, can, will, should...) ir tinkamas įvardis. Jei sakinys teigiamas, priedėlis neigiamas: You're coming tomorrow, aren't you? (Tu rytoj ateisi, ar ne?), You can swim, can't you? (Tu moki plaukti, tiesa?), You've got a car, haven't you? (Tu turi automobilį, ar ne?). Jei sakinys neigiamas, priedėlis teigiamas: She doesn't eat meat, does she? (Ji nevalgo mėsos, tiesa?), Tom isn't here yet, is he? Lietuviškas „ar ne?“ nesikeičia, todėl tipiška klaida – vienas priedėlis visiems atvejams, pavyzdžiui, isn't it? arba no?; angliškai tai skamba neteisingai.",
+					"Jei sakinyje pagalbinio veiksmažodžio nėra, tai yra su paprastais veiksmažodžiais present simple ir past simple laikais, vartojamas do, does arba did: You live near here, don't you? They went to Spain last summer, didn't they? (Praėjusią vasarą jie buvo Ispanijoje, ar ne?). Du ypatingus atvejus reikia įsiminti. Su I am vartojama aren't I, ne am not I: I'm late, aren't I? (Aš vėluoju, ar ne?). O po Let's (kviečiant ką nors daryti kartu) eina shall we: Let's go for a walk, shall we? (Eime pasivaikščioti, gerai?).",
+					"Ką norite pasakyti, lemia intonacija. Jei balsas krinta, laukiate pritarimo; tai iš tikrųjų ne klausimas, o kvietimas pasikalbėti: It's cold today, isn't it? (Šalta šiandien, ar ne?) Tokiu sakiniu britai mėgsta pradėti pokalbį apie orą, o laukiamas atsakymas yra Yes, it's freezing. Jei balsas kyla, klausiate iš tikrųjų, nes nesate tikri: You've got a car, haven't you? kylančia intonacija reiškia maždaug „Tu juk turi automobilį, ar aš klystu?“ Į tokį klausimą atsakykite trumpai: Yes, I have arba No, I haven't."
+				],
+				"examples": [
+					{
+						"id": "b1-question-tags-1",
+						"text": "It's cold today, isn't it?",
+						"translation": "Šalta šiandien, ar ne?",
+						"focus": "isn't it",
+						"distractors": [
+							"doesn't it",
+							"isn't this",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-2",
+						"text": "You're coming tomorrow, aren't you?",
+						"translation": "Tu rytoj ateisi, ar ne?",
+						"focus": "aren't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-3",
+						"text": "She doesn't eat meat, does she?",
+						"translation": "Ji nevalgo mėsos, tiesa?",
+						"focus": "does she",
+						"distractors": [
+							"doesn't she",
+							"is she",
+							"isn't it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-4",
+						"text": "I'm late, aren't I?",
+						"translation": "Aš vėluoju, ar ne?",
+						"focus": "aren't I",
+						"distractors": [
+							"am not I",
+							"isn't I",
+							"don't I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-5",
+						"text": "Let's go for a walk, shall we?",
+						"translation": "Eime pasivaikščioti, gerai?",
+						"focus": "shall we",
+						"distractors": [
+							"will we",
+							"do we",
+							"don't we"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-6",
+						"text": "You've got a car, haven't you?",
+						"translation": "Tu turi automobilį, ar ne?",
+						"focus": "haven't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-7",
+						"text": "They went to Spain last summer, didn't they?",
+						"translation": "Praėjusią vasarą jie buvo nuvykę į Ispaniją, ar ne?",
+						"focus": "didn't they",
+						"distractors": [
+							"weren't they",
+							"haven't they",
+							"don't they"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-question-tags-8",
+						"text": "You can swim, can't you?",
+						"translation": "Tu moki plaukti, tiesa?",
+						"focus": "can't you",
+						"distractors": [
+							"don't you",
+							"isn't it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tag",
+					"do",
+					"be",
+					"have",
+					"shall"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "So do I, neither can she",
+			"lesson": {
+				"id": "b1-so-neither",
+				"level": "b1",
+				"title": "Kaip pritarti: So do I ir Neither have I",
+				"summary": "„Aš irgi“ pasakoma so + pagalbinis veiksmažodis + veiksnys (So do I, So was she), „aš irgi ne“ – neither arba nor + pagalbinis veiksmažodis + veiksnys (Neither have I). Pagalbinį veiksmažodį lemia pirmasis sakinys. Šnekamojoje kalboje tinka ir Me too bei Me neither.",
+				"pattern": [
+					"teigiamai: so + pagalbinis veiksmažodis + veiksnys: I'm tired. – So am I.",
+					"neigiamai: neither/nor + pagalbinis veiksmažodis + veiksnys: I haven't. – Neither have I.",
+					"prieštaraujant: Oh, I am. / Oh, I don't."
+				],
+				"body": [
+					"Kai norite pritarti ir pasakyti, kad tas pats tinka jums ar kam nors kitam, lietuviškai užtenka „aš irgi“ arba „aš taip pat“. Angliškai tam sudaroma trumpa konstrukcija su atvirkštine žodžių tvarka: so + pagalbinis veiksmažodis + veiksnys. I'm really tired. – So am I (Aš labai pavargęs. – Aš irgi). We were at the concert last night. – So was I. Jei pirmajame sakinyje pagalbinio veiksmažodžio nėra, vartojamas do, does arba did: I love Italian food. – So do I (Dievinu itališką maistą. – Aš irgi). My parents live in the country. – So does my sister (Mano tėvai gyvena kaime. – Mano sesuo irgi). Taigi pagalbinis veiksmažodis turi derėti ir su pirmuoju sakiniu, ir su naujuoju veiksniu: So does my sister, bet So do I. Žodžių tvarka atvirkštinė, veiksnys stovi gale: So am I, ne So I am (tai reiškia ką kita, nuostabą: „Iš tiesų, taip ir yra“).",
+					"„Aš irgi ne“ pasakoma su neither (tariama ˈnaɪðə arba ˈniːðə) arba kiek oficialesniu nor, vėl su pagalbiniu veiksmažodžiu ir veiksniu: I haven't seen that film. – Neither have I (Aš nemačiau to filmo. – Aš irgi ne). She can't drive, and neither can her sister. Veiksmažodis po jo yra teigiamas, nes neigimas jau slypi žodyje neither. Lietuviškai dvigubas neigimas įprastas (niekas nežino), bet Neither haven't I yra klaida. Kita dažna klaida – So have I po neigiamo sakinio; ši forma tinka tik po teigiamo.",
+					"Šnekamojoje kalboje dažnai išgirsite trumpas formas Me too (aš irgi) ir Me neither (aš irgi ne): I don't like coffee. – Me neither. Me too po neigiamo sakinio yra klaida, o Me also kaip atsakymas nevartojamas. Amerikiečių šnekamojoje kalboje pasitaiko ir Me either. Jei nepritariate, prieštaraukite veiksniu + pagalbiniu veiksmažodžiu, dažniausiai su Oh priekyje ir kirčiuotu pagalbiniu veiksmažodžiu: I'm not hungry. – Oh, I am (Aš nealkanas. – O aš alkanas). I love horror films. – Oh, I don't. Sakinio gale teigiamas pagalbinis veiksmažodis netrumpinamas: Oh, I am, niekada Oh, I'm."
+				],
+				"examples": [
+					{
+						"id": "b1-so-neither-1",
+						"text": "I love Italian food. – So do I.",
+						"translation": "Dievinu itališką maistą. – Aš irgi.",
+						"focus": "do",
+						"distractors": [
+							"am",
+							"love",
+							"does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-2",
+						"text": "I'm really tired. – So am I.",
+						"translation": "Aš labai pavargęs. – Aš irgi.",
+						"focus": "am",
+						"distractors": [
+							"do",
+							"have",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-3",
+						"text": "I haven't seen that film. – Neither have I.",
+						"translation": "Aš nemačiau to filmo. – Aš irgi ne.",
+						"focus": "Neither have I",
+						"distractors": [
+							"So have I",
+							"Neither I have",
+							"Neither do I"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-4",
+						"text": "She can't drive, and neither can her sister.",
+						"translation": "Ji nemoka vairuoti, ir jos sesuo taip pat ne.",
+						"focus": "neither can her sister",
+						"distractors": [
+							"neither her sister can",
+							"so can her sister",
+							"neither does her sister"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-5",
+						"text": "We were at the concert last night. – So was I.",
+						"translation": "Vakar vakare buvome koncerte. – Aš irgi.",
+						"focus": "was",
+						"distractors": [
+							"were",
+							"did",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-6",
+						"text": "I don't like coffee. – Me neither.",
+						"translation": "Nemėgstu kavos. – Aš irgi ne.",
+						"focus": "neither",
+						"distractors": [
+							"too",
+							"also"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-7",
+						"text": "I'm not hungry. – Oh, I am. I'm starving.",
+						"translation": "Aš nealkanas. – O aš alkanas. Tiesiog mirštu iš bado.",
+						"focus": "I am",
+						"distractors": [
+							"I'm",
+							"so am I",
+							"neither am I"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-neither-8",
+						"text": "My parents live in the country. – So does my sister.",
+						"translation": "Mano tėvai gyvena kaime. – Mano sesuo irgi.",
+						"focus": "does",
+						"distractors": [
+							"do",
+							"lives",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"so",
+					"neither",
+					"nor",
+					"too"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Non-defining relative clauses: my brother, who lives in Leeds",
+			"lesson": {
+				"id": "b1-relative-non-defining",
+				"level": "b1",
+				"title": "Papildomi šalutiniai sakiniai: my brother, who lives in Leeds",
+				"summary": "Non-defining relative clause prideda papildomą informaciją ir išskiriamas kableliais. Jis prasideda who, which, whose, where arba when, niekada that, o santykinio žodžio praleisti negalima. Which gali būti siejamas su visu sakiniu.",
+				"pattern": [
+					"daiktavardis + , who/which/whose/where/when + priedas + , ...: My brother, who lives in Leeds, is a nurse.",
+					"sakinys + , which + ...: He passed, which surprised everybody.",
+					"oficialiai: prielinksnis + whom/which: the manager, to whom I spoke"
+				],
+				"body": [
+					"Anglų kalboje yra dvi šalutinių pažyminio sakinių rūšys. Būtinuosius (defining relative clauses) jau pažįstate: jie pasako, kurį žmogų ar daiktą turite omenyje, pavyzdžiui, the man who lives next door. Papildomi (non-defining relative clauses) tik prideda informacijos apie ką nors, kas jau aišku: My brother, who lives in Leeds, is a nurse (Mano brolis, kuris gyvena Lidse, yra slaugytojas). Jei šalutinį sakinį išbrauksite, likęs sakinys bus baigtas ir suprantamas. Tokie sakiniai visada išskiriami kableliais (sakinio gale užtenka vieno), o kalbant daromos trumpos pauzės. Lietuviškai kableliais skiriame kiekvieną tokį šalutinį sakinį, o angliškai – tik šią rūšį, ir kableliai keičia reikšmę. My sister who lives in Spain be kablelių reiškia, kad turite kelias seseris ir kalbate apie tą, kuri gyvena Ispanijoje; My sister, who lives in Spain, su kableliais reiškia, kad turite vieną seserį ir tarp kitko paminite, kur ji gyvena.",
+					"Santykiniai žodžiai yra who žmonėms, which daiktams ir gyvūnams, whose (kurio, kurios, kurių) priklausymui, where (kur) vietai ir when (kai, kada) laikui: We stayed at the Grand Hotel, which was right by the sea. Anna, whose husband is a chef, runs a small café. We went back to York, where we first met. I'll see you on Friday, when I'm back from Paris. Lietuviškas „kuris“ tinka ir žmonėms, ir daiktams, o angliškai reikia rinktis who arba which. Nuo būtinųjų šalutinių sakinių šiuos skiria dvi taisyklės: that čia niekada negalimas ir santykinio žodžio niekada negalima praleisti, net jei jis yra papildinys: Mr Hall, who I met yesterday, teaches maths. Nepainiokite whose su who's (who is), kuris tariamas taip pat.",
+					"Which gali būti siejamas ir su visu ankstesniu sakiniu, ten, kur lietuviškai sakome „o tai“: He passed his driving test, which surprised everybody (Jis išlaikė vairavimo egzaminą, o tai visus nustebino). What čia yra klaida, nors šnekamojoje lietuvių kalboje tokioje vietoje kartais pasakoma „kas“. Oficialioje anglų kalboje, kai žmogus yra papildinys, vietoj who vartojamas whom, ypač iškart po prielinksnio: The manager, to whom I spoke on Monday, was very helpful. Kasdienėje kalboje prielinksnis dažniau nukeliamas į galą ir vartojamas who: The manager, who I spoke to on Monday, was very helpful. Lietuviškai prielinksnio į galą nukelti negalima, tad prie šios tvarkos reikia priprasti. Po prielinksnio tinka tik whom arba which (arba whose + daiktavardis: in whose house), niekada who ar that."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-non-defining-1",
+						"text": "My brother, who lives in Leeds, is a nurse.",
+						"translation": "Mano brolis, kuris gyvena Lidse, yra slaugytojas.",
+						"focus": "who",
+						"distractors": [
+							"that",
+							"which",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-2",
+						"text": "We stayed at the Grand Hotel, which was right by the sea.",
+						"translation": "Apsistojome viešbutyje „Grand Hotel“, kuris buvo prie pat jūros.",
+						"focus": "which",
+						"distractors": [
+							"that",
+							"what",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-3",
+						"text": "He passed his driving test, which surprised everybody.",
+						"translation": "Jis išlaikė vairavimo egzaminą, o tai visus nustebino.",
+						"focus": "which",
+						"distractors": [
+							"what",
+							"that",
+							"it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-4",
+						"text": "Anna, whose husband is a chef, runs a small café.",
+						"translation": "Ana, kurios vyras yra virėjas, turi nedidelę kavinę.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"her"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-5",
+						"text": "We went back to York, where we first met.",
+						"translation": "Grįžome į Jorką, kur pirmą kartą susitikome.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"that",
+							"when"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-6",
+						"text": "I'll see you on Friday, when I'm back from Paris.",
+						"translation": "Pasimatysime penktadienį, kai būsiu grįžęs iš Paryžiaus.",
+						"focus": "when",
+						"distractors": [
+							"that",
+							"which",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-7",
+						"text": "Mr Hall, who I met yesterday, teaches maths.",
+						"translation": "Ponas Holas, su kuriuo vakar susipažinau, moko matematikos.",
+						"focus": "who",
+						"distractors": [
+							"that",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-non-defining-8",
+						"text": "The manager, to whom I spoke on Monday, was very helpful.",
+						"translation": "Vadovas, su kuriuo kalbėjau pirmadienį, buvo labai paslaugus.",
+						"focus": "whom",
+						"distractors": [
+							"who",
+							"that",
+							"which"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"whose",
+					"where",
+					"when",
+					"whom"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "must be, might be, can't be",
+			"lesson": {
+				"id": "b1-deduction-present",
+				"level": "b1",
+				"title": "Spėjimai apie dabartį: must be, might be, can't be",
+				"summary": "Must sakote, kai esate tikri, kad kas nors yra tiesa, can't – kai esate tikri, kad tai netiesa (ne mustn't). Might, may ir could reiškia „galbūt“. Po jų eina bendratis be to, dažnai be arba be + -ing: He must be working.",
+				"pattern": [
+					"must + bendratis be to: tikrai tiesa: You must be tired.",
+					"can't + bendratis be to: tikrai netiesa: That can't be Tom.",
+					"might/may/could + bendratis be to, taip pat be + -ing: He might be at the gym. He must be working."
+				],
+				"body": [
+					"Modaliniai veiksmažodžiai (modal verbs) must, can't, might, may ir could reiškia ne tik pareigą ar gebėjimą, bet ir tai, kiek esate tikri dėl savo spėjimo. Must reiškia: iš aplinkybių darau išvadą, kad taip yra. You've been travelling all day. You must be tired (Visą dieną buvai kelyje. Tikriausiai esi pavargęs). He's got a huge house. He must earn a lot of money (Jis tikriausiai uždirba daug pinigų). Lietuviškai tokią išvadą dažniausiai reiškiame žodžiais „tikriausiai“, „turbūt“, „matyt“, bet must skamba gana užtikrintai. Might, may ir could reiškia „galbūt“, „gali būti, kad“: Someone's at the door. It might be the postman (Gal tai paštininkas). She could be in the garden. Can šia reikšme netinka: lietuviškai sakome „tai gali būti paštininkas“, bet It can be the postman yra klaida.",
+					"Must priešingybė čia yra ne mustn't, o can't (negali būti): That can't be Tom. He's in Australia this week (Čia negali būti Tomas. Šią savaitę jis Australijoje). She can't be hungry. She's just had lunch. Čia lengva suklysti: iš must norisi pasidaryti neigiamą mustn't, bet mustn't reiškia „negalima“, tai draudimas, ir spėjimui netinka. Netinka ir doesn't have to (nebūtina). Jei esate tikri, kad kas nors netiesa, tiesiog sakykite can't, kaip lietuviškai sakote „negali būti“. Jei tik abejojate, vartokite might not arba may not (galbūt ne): He might not be at home.",
+					"Po modalinio veiksmažodžio eina bendratis be to, dažniausiai be. Kalbant apie tai, kas vyksta kaip tik dabar, vartojama be + -ing: Don't phone him now. He must be working (Neskambink jam dabar. Jis tikriausiai dirba). He must work čia būtų suprasta kaip pareiga (jis turi dirbti). Taip pat: She might be sleeping, They can't be waiting for us. Paprasta bendratis be to tinka spėjant apie būsenas ir įpročius: He must earn a lot of money. Spėjimai apie praeitį (must have been) aiškinami atskiroje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "b1-deduction-present-1",
+						"text": "You've been travelling all day. You must be tired.",
+						"translation": "Visą dieną buvai kelyje. Tikriausiai esi pavargęs.",
+						"focus": "must",
+						"distractors": [
+							"mustn't",
+							"can't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-2",
+						"text": "That can't be Tom. He's in Australia this week.",
+						"translation": "Čia negali būti Tomas. Šią savaitę jis Australijoje.",
+						"focus": "can't",
+						"distractors": [
+							"mustn't",
+							"must",
+							"doesn't have to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-3",
+						"text": "Someone's at the door. I'm not sure, but it might be the postman.",
+						"translation": "Kažkas yra prie durų. Nesu tikras, bet gal tai paštininkas.",
+						"focus": "might",
+						"distractors": [
+							"must",
+							"can",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-4",
+						"text": "Don't phone him now. He must be working.",
+						"translation": "Neskambink jam dabar. Jis tikriausiai dirba.",
+						"focus": "be working",
+						"distractors": [
+							"be work",
+							"working",
+							"is working"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-5",
+						"text": "I don't know where Lisa is. She could be in the garden.",
+						"translation": "Nežinau, kur Liza. Galbūt ji sode.",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-6",
+						"text": "He's got a huge house and three cars. He must earn a lot of money.",
+						"translation": "Jis turi didžiulį namą ir tris automobilius. Jis tikriausiai uždirba daug pinigų.",
+						"focus": "must",
+						"distractors": [
+							"can't",
+							"mustn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-deduction-present-7",
+						"text": "She can't be hungry. She's just had lunch.",
+						"translation": "Negali būti, kad ji alkana. Ji ką tik papietavo.",
+						"focus": "can't",
+						"distractors": [
+							"mustn't",
+							"must not to",
+							"doesn't must"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"must",
+					"might",
+					"may",
+					"could",
+					"can"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "must have, should have, could have",
+			"lesson": {
+				"id": "b1-modals-past",
+				"level": "b1",
+				"title": "Modaliniai veiksmažodžiai apie praeitį: must have, should have, could have",
+				"summary": "Modalinis veiksmažodis + have + past participle žvelgia atgal: must have, can't have, might have ir could have – spėjimai (She must have forgotten), should have ir shouldn't have – priekaištas ar apgailestavimas (You should have told me), could have – ir tai, kas buvo įmanoma, bet neįvyko.",
+				"pattern": [
+					"must/can't/might/could have + past participle: spėjimas apie praeitį",
+					"should/shouldn't have + past participle: priekaištas arba apgailestavimas",
+					"could have + past participle: galėjo, bet neįvyko; tariama could've, should've, niekada could of, should of"
+				],
+				"body": [
+					"Modaliniai veiksmažodžiai neturi atskiros būtojo laiko formos spėjimams. Norėdami kalbėti apie praeitį, po modalinio veiksmažodžio dėkite have ir past participle (būtojo laiko dalyvį, trečiąją formą, pavyzdžiui, gone, seen, forgotten). Spėjimų tikrumo laipsniai tokie pat kaip dabartyje. Must have reiškia: esu tikras, kad taip buvo. Emma isn't here yet. She must have got lost (Emos dar nėra. Ji tikriausiai pasiklydo). Can't have reiškia: negali būti, kad taip įvyko. He can't have seen us. He didn't even say hello (Negali būti, kad jis mus matė). Might have, may have ir could have reiškia: galbūt taip įvyko. They might have missed the train (Galbūt jie pavėlavo į traukinį). Kaip ir kalbant apie dabartį, mustn't have čia netinka; must have priešingybė yra can't have.",
+					"Should have + past participle reiškia, kad kas nors būtų buvę teisinga, bet neįvyko. Tai priekaištas kitiems arba apgailestavimas dėl savęs: You should have told me you were ill (Turėjai man pasakyti, kad sergi). I shouldn't have eaten so much cake (Nereikėjo man valgyti tiek daug torto). Lietuviškai čia tinka „turėjai“ arba „reikėjo“ su bendratimi, todėl kyla pagunda sakyti You had to tell me, bet had to reiškia, kad buvo būtina, o ne priekaištą. Angliškoje formoje svarbiausia trečioji forma: should have eaten, ne should have eat ar should have ate.",
+					"Could have + past participle gali reikšti ir tai, kad kas nors buvo įmanoma, bet neįvyko: We could have walked, but we took a taxi (Galėjome eiti pėsčiomis, bet važiavome taksi). Lietuviškai užtenka „galėjome“ ir bendraties, o angliškai būtina have + past participle. Kalbant have beveik visada trumpinamas: should've, could've, must've, tariama maždaug ˈʃʊdəv, ˈkʊdəv, ˈmʌstəv. Kadangi tai skamba kaip should of, net gimtakalbiai kartais rašo should of, bet tai visada klaida. Rašoma should have arba should've."
+				],
+				"examples": [
+					{
+						"id": "b1-modals-past-1",
+						"text": "Emma isn't here yet. She must have got lost.",
+						"translation": "Emos dar nėra. Ji tikriausiai pasiklydo.",
+						"focus": "must have got",
+						"distractors": [
+							"must got",
+							"must have get",
+							"must be got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-2",
+						"text": "You should have told me you were ill.",
+						"translation": "Turėjai man pasakyti, kad sergi.",
+						"focus": "should have",
+						"distractors": [
+							"should of",
+							"should had",
+							"had should"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-3",
+						"text": "He can't have seen us. He didn't even say hello.",
+						"translation": "Negali būti, kad jis mus matė. Jis net nepasisveikino.",
+						"focus": "can't have seen",
+						"distractors": [
+							"can't saw",
+							"can't seen",
+							"can't had seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-4",
+						"text": "We could have walked, but we took a taxi.",
+						"translation": "Galėjome eiti pėsčiomis, bet važiavome taksi.",
+						"focus": "could have walked",
+						"distractors": [
+							"could walked",
+							"can have walked",
+							"could has walked"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-5",
+						"text": "I shouldn't have eaten so much cake.",
+						"translation": "Nereikėjo man valgyti tiek daug torto.",
+						"focus": "shouldn't have eaten",
+						"distractors": [
+							"shouldn't have ate",
+							"shouldn't had eaten",
+							"mustn't have eaten"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-6",
+						"text": "They might have missed the train. Let's wait a bit longer.",
+						"translation": "Galbūt jie pavėlavo į traukinį. Palaukime dar truputį.",
+						"focus": "might have missed",
+						"distractors": [
+							"might missed",
+							"might have miss",
+							"may missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-modals-past-7",
+						"text": "The lights are on. Somebody must have forgotten to switch them off.",
+						"translation": "Šviesa dega. Kažkas tikriausiai pamiršo ją išjungti.",
+						"focus": "must have",
+						"distractors": [
+							"must",
+							"can have",
+							"must has"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"must",
+					"should",
+					"could",
+					"might",
+					"have"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "I wish I had more time",
+			"lesson": {
+				"id": "b1-wish",
+				"level": "b1",
+				"title": "Norai ir apgailestavimas: I wish I had more time",
+				"summary": "Po I wish arba If only laikas slenka atgal: past simple – norai apie dabartį (I wish I knew), past perfect – apgailestavimas dėl praeities (I wish I hadn't said that), would – susierzinimas dėl kitų (I wish you would stop). I wish I could... reiškia „kad aš galėčiau, mokėčiau...“.",
+				"pattern": [
+					"Dabartis: I wish / If only + past simple: I wish I knew. I wish I could swim.",
+					"Praeitis: I wish / If only + past perfect: I wish I hadn't said that.",
+					"Susierzinimas dėl kitų: I wish + asmuo + would: I wish you would stop."
+				],
+				"body": [
+					"Su I wish (norėčiau, kad; kad...) arba stipresniu If only (kad tik) pasakoma, kad tikrovė turėtų būti kitokia. Lietuviškai čia vartojame tariamąją nuosaką (kad žinočiau), o angliškai laikas pasislenka vienu žingsniu atgal. Kalbant apie dabartį, vartojamas past simple: I wish I knew the answer (Kad žinočiau atsakymą!). If only we had more time! (Kad tik turėtume daugiau laiko!). Gebėjimams vartojamas could: I wish I could speak Japanese (Kad mokėčiau kalbėti japoniškai!). Tą pačią mintį lietuviškai dažnai reiškiame ir „gaila, kad nežinau“, tada veiksmažodis yra esamojo laiko ir su neiginiu, o angliškai atvirkščiai: I wish I knew. Tipiška klaida – esamojo laiko forma, kaip I wish I know; po wish, kai norai yra apie dabartį, visada eina būtojo laiko forma. Po I ir he/she/it rūpestingoje anglų kalboje vartojama were: I wish I were taller (Kad būčiau aukštesnis!). Kasdienėje kalboje taip pat dažnai išgirsite was: I wish I was taller.",
+					"Jei apgailestaujate dėl to, kas jau įvyko, laikas pasislenka dar toliau, į past perfect (had + past participle): I wish I hadn't said that (Kad nebūčiau to pasakęs!). If only I had listened to my mother! (Kad būčiau paklausęs mamos!). Lietuviškai čia yra „būčiau“ su dalyviu, bet angliškai vartojama had, o ne would have. I wish I would have listened kartais išgirsite, tačiau tai laikoma klaida.",
+					"I wish + asmuo + would vartojama, kai jus erzina kitų elgesys ir norite, kad jie pasikeistų: I wish you would stop interrupting me (Kaip norėčiau, kad liautumeisi mane pertraukinėti). Tai dažnai skamba aiškiai suirzusiai. Tinka ir kalbant apie orą: I wish it would stop raining. Su pačiu I kaip veiksniu would netinka, nes savo elgesį juk galite pakeisti patys; tada sakoma I wish I could. Kai kam nors ko nors linkite ateičiai, vartojamas hope: I hope you have a good time (Linkiu gerai praleisti laiką), ne I wish you have a good time."
+				],
+				"examples": [
+					{
+						"id": "b1-wish-1",
+						"text": "I wish I knew the answer.",
+						"translation": "Kad žinočiau atsakymą!",
+						"focus": "knew",
+						"distractors": [
+							"know",
+							"would know",
+							"will know"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-2",
+						"text": "I wish I hadn't said that.",
+						"translation": "Kad nebūčiau to pasakęs!",
+						"focus": "hadn't said",
+						"distractors": [
+							"didn't say",
+							"wouldn't say",
+							"haven't said"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-3",
+						"text": "I wish you would stop interrupting me.",
+						"translation": "Kaip norėčiau, kad liautumeisi mane pertraukinėti.",
+						"focus": "would stop",
+						"distractors": [
+							"will stop",
+							"stop",
+							"are stopping"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-4",
+						"text": "If only we had more time!",
+						"translation": "Kad tik turėtume daugiau laiko!",
+						"focus": "had",
+						"distractors": [
+							"have",
+							"would have",
+							"will have"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-5",
+						"text": "I wish I could speak Japanese.",
+						"translation": "Kad mokėčiau kalbėti japoniškai!",
+						"focus": "could",
+						"distractors": [
+							"can",
+							"would can",
+							"will"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-6",
+						"text": "I wish I were taller.",
+						"translation": "Kad būčiau aukštesnis!",
+						"focus": "were",
+						"distractors": [
+							"am",
+							"will be",
+							"would be"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-7",
+						"text": "If only I had listened to my mother!",
+						"translation": "Kad tik būčiau paklausęs mamos!",
+						"focus": "had listened",
+						"distractors": [
+							"have listened",
+							"would have listened",
+							"will listen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-wish-8",
+						"text": "I wish it wasn't raining.",
+						"translation": "Kad dabar nelytų!",
+						"focus": "wasn't raining",
+						"distractors": [
+							"isn't raining",
+							"won't rain",
+							"doesn't rain"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wish",
+					"if",
+					"only",
+					"would",
+					"could"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "I want you to come",
+			"lesson": {
+				"id": "b1-verb-object-to",
+				"level": "b1",
+				"title": "Veiksmažodis + papildinys + to: I want you to come",
+				"summary": "Po want, ask, tell, expect, would like, allow, advise ir remind eina papildinys + to + bendratis: I want you to help me, ne I want that you help me. Po make ir let vartojama bendratis be to (She made me laugh), po help – su to arba be jo.",
+				"pattern": [
+					"want/ask/tell/expect/allow/advise/remind/would like + papildinys + to + bendratis",
+					"make/let + papildinys + bendratis be to: She made me laugh. They let us go.",
+					"help + papildinys + (to) + bendratis; be allowed to + bendratis"
+				],
+				"body": [
+					"Kai norite, kad ką nors darytų kitas žmogus, lietuviškai sakote „noriu, kad tu man padėtum“. Angliškai tam vartojamas ne sakinys su that, o trumpa konstrukcija: want + asmuo + to + bendratis. I want you to help me (Noriu, kad tu man padėtum). Would you like me to open the window? (Gal norėtum, kad atidaryčiau langą?). I want that you help me yra dažna klaida, atsirandanti verčiant „kad“ pažodžiui, ir britams iš karto skamba neteisingai. Asmuo čia yra papildinys, todėl sakoma me, him, her, us, them, ne I ar he.",
+					"Taip pat vartojama daug veiksmažodžių, kuriais ką nors paskatiname veikti: ask (paprašyti: She asked me to lock the door), tell (liepti, pasakyti: He told us to wait), expect (tikėtis: We expect you to be on time), allow (leisti: They don't allow people to smoke here), advise (patarti: The doctor advised me to drink more water) ir remind (priminti: Can you remind me to buy some milk?, Ar gali man priminti nupirkti pieno?). Su šiais veiksmažodžiais lietuviškai dažnai irgi vartojama bendratis (liepė palaukti, patarė gerti), tik angliškai prieš ją būtina to. Neveikiamojoje rūšyje „leisti“ yra be allowed to: We aren't allowed to use our mobiles in class (Per pamokas mums neleidžiama naudotis telefonais). Taip įprastai pasakoma „man leidžiama“, „man galima“, kai kalbama apie leidimą.",
+					"Du svarbūs veiksmažodžiai vartojami be to: make (priversti, sukelti kokį nors veiksmą) ir let (leisti). The film made me cry (Filmas mane pravirkdė). My parents didn't let me stay out late (Tėvai neleido man būti ne namie iki vėlumos). Made me to cry ir let me to stay yra klaidos. Lietuviškai „pravirkdyti“, „prajuokinti“ yra vienas žodis, o angliškai reikia dviejų veiksmažodžių: make somebody cry, make somebody laugh. Po help galite to vartoti arba praleisti; kasdienėje kalboje dažniau be to: Could you help me carry these bags? arba help me to carry. Atkreipkite dėmesį: let reiškia „leisti“; kai ką nors jums padaro kitas, pavyzdžiui, kirpėjas, vartojama atskira konstrukcija su have, ji aiškinama kitoje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "b1-verb-object-to-1",
+						"text": "I want you to help me.",
+						"translation": "Noriu, kad tu man padėtum.",
+						"focus": "you to help",
+						"distractors": [
+							"that you help",
+							"you help",
+							"you helping"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-2",
+						"text": "My parents didn't let me stay out late.",
+						"translation": "Tėvai neleido man būti ne namie iki vėlumos.",
+						"focus": "let me stay",
+						"distractors": [
+							"let me to stay",
+							"let me staying",
+							"let that I stay"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-3",
+						"text": "The film made me cry.",
+						"translation": "Filmas mane pravirkdė.",
+						"focus": "made me cry",
+						"distractors": [
+							"made me to cry",
+							"made me crying",
+							"made that I cry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-4",
+						"text": "She asked me to lock the door.",
+						"translation": "Ji paprašė manęs užrakinti duris.",
+						"focus": "to lock",
+						"distractors": [
+							"lock",
+							"that I lock",
+							"locking"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-5",
+						"text": "Can you remind me to buy some milk?",
+						"translation": "Ar gali man priminti nupirkti pieno?",
+						"focus": "to buy",
+						"distractors": [
+							"buy",
+							"buying",
+							"that I buy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-6",
+						"text": "Would you like me to open the window?",
+						"translation": "Gal norėtum, kad atidaryčiau langą?",
+						"focus": "me to open",
+						"distractors": [
+							"that I open",
+							"me open",
+							"I open"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-7",
+						"text": "We aren't allowed to use our mobiles in class.",
+						"translation": "Per pamokas mums neleidžiama naudotis telefonais.",
+						"focus": "allowed to use",
+						"distractors": [
+							"allowed use",
+							"allowed using",
+							"let to use"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-object-to-8",
+						"text": "Could you help me carry these bags?",
+						"translation": "Ar galėtum man padėti nešti šiuos krepšius?",
+						"focus": "carry",
+						"distractors": [
+							"carrying",
+							"carried",
+							"for carry"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"want",
+					"ask",
+					"tell",
+					"expect",
+					"allow",
+					"advise",
+					"remind",
+					"make",
+					"let",
+					"help"
+				]
+			}
+		}
+	]
+}

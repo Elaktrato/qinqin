@@ -745,7 +745,7 @@
 			"lesson": {
 				"id": "n4-koto-ni-suru-naru",
 				"level": "n4",
-				"title": "ことにする e ことになる: decidere ed essere deciso",
+				"title": "ことにする e ことになる: «ho deciso» e «è stato deciso»",
 				"summary": "V-dizionario + ことにする dice che sono io a decidere di fare qualcosa; V-dizionario + ことになる dice che la cosa è stata decisa, da altri o dalle circostanze.",
 				"pattern": [
 					"V-dizionario / V-ない + ことにする (decido io)",
@@ -777,7 +777,7 @@
 						"id": "n4-koto-ni-suru-naru-2",
 						"text": "今日は家で勉強することにします。",
 						"reading": "きょうはいえでべんきょうすることにします。",
-						"translation": "Oggi decido di studiare a casa. (lo annuncio adesso)",
+						"translation": "Ho deciso: oggi studio a casa. (lo annuncio adesso)",
 						"focus": "する",
 						"distractors": [
 							"し",
@@ -1225,7 +1225,7 @@
 					"N + のために (per N)"
 				],
 				"body": [
-					"Con un verbo, ために segue la forma del dizionario: 買うために, 合格するために. Il verbo deve indicare qualcosa che il soggetto fa di proposito, e il soggetto delle due frasi è la stessa persona, come con il nostro «per» + infinito. Dopo un nome usa の: 健康のために, 家族のために.",
+					"Con un verbo, ために segue la forma del dizionario: 買うために, 合格するために. Il verbo deve indicare qualcosa che il soggetto fa di proposito, e il soggetto delle due frasi è la stessa persona, come accade di solito con il nostro «per» + infinito. Dopo un nome usa の: 健康のために, 家族のために.",
 					"N のために significa «a beneficio di N»: 家族のために料理を作りました. Con una frase che indica lo scopo, ために suona chiaro e un po' formale; spesso spiega perché fai qualcosa di impegnativo.",
 					"L'esempio di contrasto usa ように con un verbo potenziale (走れるように). Un potenziale o una forma in ない descrive uno stato, non un atto volontario, quindi di solito prende ように e non ために. Un errore frequente è dimenticare の dopo un nome: 家族ために è sbagliato; si dice 家族のために."
 				],
@@ -1474,7 +1474,7 @@
 					"どう + すれば いいですか"
 				],
 				"body": [
-					"Forma il ば a partire dalla forma del dizionario: 飲む → 飲めば, ある → あれば, する → すれば, 来る → 来れば. Gli aggettivi in い sostituiscono い con ければ: 安い → 安ければ, ない → なければ. Non mettere mai ば dopo la forma del dizionario: 飲むば è sbagliato.",
+					"La forma in ば si costruisce a partire dalla forma del dizionario: 飲む → 飲めば, ある → あれば, する → すれば, 来る → 来れば. Gli aggettivi in い sostituiscono い con ければ: 安い → 安ければ, ない → なければ. Non mettere mai ば dopo la forma del dizionario: 飲むば è sbagliato.",
 					"ば mette al centro la condizione stessa: se vale questo, succederà quello. どうすればいいですか (che cosa devo fare?) è un'espressione fissa molto comune. Quando A è un'azione, B di norma non è una richiesta o un desiderio; quando A è uno stato, come あれば o 安ければ, una richiesta o un desiderio va bene.",
 					"L'esempio di contrasto usa なら: パソコンを買うなら riprende ciò che l'interlocutore sta per fare e dà un consiglio al riguardo. Un errore frequente è mettere ば direttamente sulla forma in ない: 降らないば è sbagliato; si dice 降らなければ."
 				],
@@ -1940,7 +1940,7 @@
 						"id": "n4-temo-6",
 						"text": "何回も練習したのに、上手にできませんでした。",
 						"reading": "なんかいもれんしゅうしたのに、じょうずにできませんでした。",
-						"translation": "Nonostante mi sia esercitato tante volte, non ci sono riuscito bene.",
+						"translation": "Nonostante mi sia esercitato tante volte, non sono riuscito a farlo bene.",
 						"focus": "のに",
 						"distractors": [
 							"なのに",
@@ -2635,7 +2635,7 @@
 						"id": "n4-nagara-5",
 						"text": "お茶を飲みながら、話しましょう。",
 						"reading": "おちゃをのみながら、はなしましょう。",
-						"translation": "Parliamone bevendo un tè.",
+						"translation": "Parliamo bevendo un tè.",
 						"focus": "飲みながら",
 						"distractors": [
 							"飲むながら",
@@ -2692,7 +2692,7 @@
 						"id": "n4-shi-1",
 						"text": "今日は天気もいいし、散歩に行きませんか。",
 						"reading": "きょうはてんきもいいし、さんぽにいきませんか。",
-						"translation": "Oggi il tempo è anche bello: perché non andiamo a fare una passeggiata?",
+						"translation": "Oggi c'è anche bel tempo: perché non andiamo a fare una passeggiata?",
 						"focus": "いいし",
 						"distractors": [
 							"よいだし",
@@ -2802,7 +2802,7 @@
 				],
 				"body": [
 					"ので segue una forma piana: 痛いので, 混んでいたので, ひいたので. I nomi e gli aggettivi in な usano な, non だ: 明日はテストなので, 静かなので. Nel parlato cortese si trovano anche ですので e ますので.",
-					"ので presenta il motivo come un dato di fatto, perciò suona più morbido e più cortese di から. È la scelta abituale per scusarsi e per fare richieste a un superiore: 頭が痛いので、早く帰ってもいいですか. Come «siccome», sta in genere prima della conseguenza, ma si mette alla fine della frase che dà il motivo.",
+					"ので presenta il motivo come un dato di fatto, perciò suona più morbido e più cortese di から. È la scelta abituale per giustificarsi e per fare richieste a un superiore: 頭が痛いので、早く帰ってもいいですか. Come «siccome», sta in genere prima della conseguenza, ma si mette alla fine della frase che dà il motivo.",
 					"L'esempio di contrasto usa から: 危ないから、触らないで è un avvertimento diretto e informale, in cui から è la scelta naturale. Un errore frequente è だので; con i nomi e gli aggettivi in な si dice なので."
 				],
 				"examples": [

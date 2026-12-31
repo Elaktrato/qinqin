@@ -1,0 +1,2147 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Noun gender: masculine and feminine endings",
+			"lesson": {
+				"id": "a1-gender",
+				"level": "a1",
+				"title": "名詞の性：男性名詞と女性名詞の語尾",
+				"summary": "リトアニア語の名詞はすべて男性名詞か女性名詞で、たいていは語尾で見分けられます。-as、-is、-ys、-usは男性、-aと-ėは女性です。中性名詞はありません。dėdėやnaktisのように、この型から外れる名詞も少しあります。",
+				"pattern": [
+					"男性：-as、-is、-ys、-us（namas、brolis、arklys、sūnus）",
+					"女性：-a、-ė（knyga、upė）",
+					"例外：dėdėは男性、naktisとpilisは女性"
+				],
+				"body": [
+					"リトアニア語の名詞には、男性と女性という二つの性があります。日本語の名詞にはない区別です。性は意味よりも文法上の問題で、stalas（机、テーブル）は男性名詞、knyga（本）は女性名詞です。形容詞や代名詞など多くの語が名詞に合わせて形を変えるので、新しい名詞を覚えるときは必ず性も知っておく必要があります。ドイツ語やロシア語と違って、リトアニア語に中性名詞はありません。あとで形容詞の中性形が出てきますが、中性の名詞は一つもありません。",
+					"うれしいことに、辞書に載っている形（単数主格）の語尾を見れば、ほとんどの場合に性がわかります。男性名詞の語尾は、-as（namas「家」、draugas「友だち」）、-is（brolis「兄、弟」、peilis「ナイフ」）、-ys（arklys「馬」、obuolys「りんご」）、-us（sūnus「息子」、turgus「市場」）です。女性名詞の語尾は、-a（knyga「本」、mama「お母さん」）と-ė（upė「川」、gatvė「通り」）です。代名詞も名詞の性に従います。人でも物でも、男性名詞ならjis（彼、それ）、女性名詞ならji（彼女、それ）で受けます。物だけを指す「それ」に当たる別の代名詞はないので、「それ」と言いたいときも、まず名詞の性を考えてください。",
+					"この型から外れる名詞も少しあり、出会ったときに一つずつ覚えるとよいでしょう。-isで終わる名詞の中には女性名詞があります：naktis（夜）、pilis（城）、širdis（心、心臓）、akis（目）。-ėで終わっていても、男の人を表すために男性名詞になる語も少しあり、最初に必要になるのはdėdė（おじ）です。また、-uoで終わる小さなグループもあります。šuo（犬）とvanduo（水）は男性名詞ですが、sesuo（姉、妹）は女性名詞です。-isのように語尾だけではどちらとも決められないときは、辞書で性を確かめましょう。例文では、物を指す場合でもjisとjiが名詞の性に従っていることに注目してください。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-1",
+						"text": "Čia mano namas. Jis labai senas.",
+						"translation": "これは私の家です。（この家は）とても古いです。",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-2",
+						"text": "Kur tavo knyga? Ji ant stalo.",
+						"translation": "君の本はどこ？（本は）机の上だよ。",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-3",
+						"text": "Tai mano brolis. Jis gyvena Kaune.",
+						"translation": "こちらは私の兄です。彼はカウナスに住んでいます。",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-4",
+						"text": "Ten teka upė. Ji labai švari.",
+						"translation": "あそこに川が流れています。（その川は）とてもきれいです。",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-5",
+						"text": "Mano sūnus? Jis dabar mokykloje.",
+						"translation": "うちの息子ですか。彼は今、学校にいます。",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-6",
+						"text": "Ten mano dėdė. Jis gydytojas.",
+						"translation": "あそこにいるのは私のおじです。彼は医者です。",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-7",
+						"text": "Ar matai tą pilį? Ji labai sena.",
+						"translation": "あの城が見える？（あの城は）とても古いんだよ。",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jie"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Būti: esu, esi, yra",
+			"lesson": {
+				"id": "a1-buti",
+				"level": "a1",
+				"title": "動詞būti（～である、いる、ある）：esu、esi、yra",
+				"summary": "būti（～である、いる、ある）は不規則動詞で、esu、esi、yra、esame、esate、yraと変化します。yraはjis、ji、jie、josのどれにも使い、「～がある、いる」の意味にもなります。būtiのあとの名詞は主格のままです：Aš esu studentas.",
+				"pattern": [
+					"aš esu、tu esi、jis, ji yra",
+					"mes esame、jūs esate、jie, jos yra",
+					"yraは「ある、いる」の意味にもなる：Čia yra kavinė."
+				],
+				"body": [
+					"būti（～である、いる、ある）は、リトアニア語でいちばん不規則で、しかもいちばん役に立つ動詞です。現在形は、aš esu（私は～です）、tu esi（君は～だ）、jisまたはji yra（彼は、彼女は～です）、mes esame（私たちは～です）、jūs esate（君たちは、あなたは、あなたがたは～です）、jieまたはjos yra（彼らは、彼女たちは～です）です。日本語の「です」は主語が誰でも同じ形ですが、būtiは人称によって形が変わります。ただし、リトアニア語のどの動詞でも三人称は単数と複数が同じ形なので、jis yraもjie yraも同じyraです。日常会話ではesame、esateの代わりに短い形のesam、esatも耳にします。会話では問題ありませんが、書くときは元の長い形を使いましょう。",
+					"būtiのあとで主語を説明する名詞や形容詞は、主格、つまり辞書形のままです：Aš esu studentas（私は学生です。男性が言う場合）、Aš esu studentė（同じ文を女性が言う場合）、Jis yra gydytojas（彼は医者です）。日本語と同じくリトアニア語にも冠詞はなく、studentasが「ある学生」なのか「その学生」なのかは場面によって決まります。「～は…である」の言い方には、別の格を使うものがもう一つあり、あとで独立した課で学びます。",
+					"yraにはもう一つ、「～がある、～がいる」という働きがあります。日本語の「ある」と「いる」のような使い分けはありません。ふつう場所を先に、存在するものを最後に言います：Čia yra kavinė（ここにカフェがあります）、Mieste yra du parkai（町には公園が二つあります）。Ar čia yra bankas?（ここに銀行はありますか）は、旅行者なら誰でも必要になる質問です。",
+					"この動詞は省略できるのでしょうか。三人称について述べる短い文では、話し言葉や新聞などの見出しでyraがよく省かれます：Jis mokytojas（彼は教師です）、Oras šiltas（暖かい天気です）。esuとesiはふつう省きませんが、くだけた会話では省かれることもあります。省略しない形はいつでも正しいので、学習中は省略せずに使いましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-buti-1",
+						"text": "Aš esu studentas.",
+						"translation": "私は学生です。",
+						"focus": "esu",
+						"distractors": [
+							"esi",
+							"yra",
+							"esame"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-2",
+						"text": "Tu esi labai geras draugas.",
+						"translation": "君はとてもいい友だちだよ。",
+						"focus": "esi",
+						"distractors": [
+							"esu",
+							"yra"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-3",
+						"text": "Mes esame iš Lietuvos.",
+						"translation": "私たちはリトアニアから来ました。（出身を言う文）",
+						"focus": "esame",
+						"distractors": [
+							"esate",
+							"esu",
+							"yra"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-4",
+						"text": "Ar jūs esate mokytoja?",
+						"translation": "あなたは先生ですか。（女性一人に丁寧に）",
+						"focus": "esate",
+						"distractors": [
+							"esame",
+							"esi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-5",
+						"text": "Jie yra broliai.",
+						"translation": "彼らは兄弟です。",
+						"focus": "yra",
+						"distractors": [
+							"esame",
+							"esate"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-6",
+						"text": "Ji yra gydytoja.",
+						"translation": "彼女は医者です。",
+						"focus": "yra",
+						"distractors": [
+							"esi",
+							"esu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-7",
+						"text": "Čia yra gera kavinė.",
+						"translation": "ここにはいいカフェがあります。",
+						"focus": "yra",
+						"distractors": [
+							"esu",
+							"esi"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-8",
+						"text": "Mano tėvai yra namie.",
+						"translation": "私の両親は家にいます。",
+						"focus": "yra",
+						"distractors": [
+							"esame",
+							"esate"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"būti"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Personal pronouns: aš, tu, jis, ji, mes, jūs, jie, jos; tu and Jūs",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "人称代名詞：aš、tu、jis、ji、mes、jūs、jie、jos、そしてtuとJūsの使い分け",
+				"summary": "主語になる人称代名詞はaš、tu、jis、ji、mes、jūs、jie、josです。三人称複数には二つの形があり、男性だけ、または男女混合ならjie、女性だけならjosです。親しい相手にはtu、丁寧に話すときはJūsを使います。",
+				"pattern": [
+					"aš、tu、jis、ji：私、君、彼、彼女",
+					"mes、jūs、jie、jos：私たち、君たち・あなた（がた）、彼ら（男性・男女混合）、彼女たち",
+					"tu＝親しい相手、Jūs＝丁寧な言い方（動詞は複数形）"
+				],
+				"body": [
+					"主語の格である主格の人称代名詞は、aš（私）、tu（君。よく知っている一人の相手）、jis（彼）、ji（彼女）、mes（私たち）、jūs（君たち、あなたがた。または丁寧に言うときの一人の相手）、jie（彼ら。男性だけ、または男女混合）、jos（彼女たち。女性だけ）です。ašは、文の途中では小文字で書きます。名詞にはすべて性があるので、jisとjiは物も指します。namas（家）はjis、gatvė（通り）はjiです。",
+					"三人称の複数では、二つの形を使い分けます。jieは、男性だけのグループや男性名詞、そして男女が混ざったグループに使います。josを使うのは、全員が女性の場合、または全部が女性名詞の場合だけです。Jonas ir Rūta（ヨナスとルータ）はjie、Rūta ir Ona（ルータとオナ）はjosです。女性のグループに男性が一人入るだけで、jieになります。",
+					"tuは、家族、友だち、子ども、そして気楽な場での同年代の人に使います。Jūsは、初対面の人、年上の人、あまり親しくない同僚、店員、役所の人などに使います。丁寧なJūsは、相手が一人でも動詞は複数形です：Ar Jūs esate iš Vilniaus?（ヴィリニュスのご出身ですか）。手紙、メール、メッセージで一人の相手に丁寧に書くときは、敬意のしるしとしてJūsとその変化形を大文字で書き始めます。複数の人を指すjūsは小文字です。リトアニア人はtuで話したくなったら、たいていそう言ってくれます。それまではJūsを使っておけば安心です。日本語では相手を「あなた」と呼ばずに済ませることが多いですが、リトアニア語では代名詞を省いても、動詞の形でtuかJūsかが表れます。",
+					"動詞の語尾で人称がわかるので、リトアニア人はaš、tu、mes、jūsをよく省きます：Dirbu banke（銀行で働いています）、Kur gyveni?（どこに住んでるの？）。代名詞を付けても間違いではなく、少し強調が加わります：Aš dirbu, o jis ne（私は働いているが、彼は働いていない）。jis、ji、jie、josのほうは、省かずに残すことが多くなります。dirba（働いている）のような形だけでは、誰のことかわからないからです。"
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Marija ir Ona dirba mokykloje. Jos mokytojos.",
+						"translation": "マリヤとオナは学校で働いています。彼女たちは教師です。",
+						"focus": "Jos",
+						"distractors": [
+							"Jie",
+							"Ji"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "Ten Jonas ir Rūta. Jie mano draugai.",
+						"translation": "あそこにいるのはヨナスとルータです。彼らは私の友だちです。",
+						"focus": "Jie",
+						"distractors": [
+							"Jos",
+							"Ji"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Petras? Jis dabar darbe.",
+						"translation": "ペトラスですか。彼は今、仕事中です。",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "Mes gyvename Kaune.",
+						"translation": "私たちはカウナスに住んでいます。",
+						"focus": "Mes",
+						"distractors": [
+							"Jūs",
+							"Aš"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Ar Jūs kalbate angliškai?",
+						"translation": "あなたは英語を話しますか。（丁寧に）",
+						"focus": "Jūs",
+						"distractors": [
+							"Tu",
+							"Jis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Tu labai gerai dainuoji.",
+						"translation": "君は歌がとても上手だね。",
+						"focus": "Tu",
+						"distractors": [
+							"Jūs",
+							"Aš"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Kur mano rankinė? Ji ant kėdės.",
+						"translation": "私のハンドバッグはどこ？（バッグは）椅子の上だよ。",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jie"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-8",
+						"text": "Aš dirbu banke.",
+						"translation": "私は銀行で働いています。",
+						"focus": "Aš",
+						"distractors": [
+							"Tu",
+							"Jis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Questions: ar and question words",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "疑問文：arと疑問詞",
+				"summary": "「はい」か「いいえ」で答える疑問文はarで始めます：Ar tu kalbi lietuviškai? そのほかの疑問文はkas、kur、kada、kodėl、kaip、kiek、koks、kurisなどの疑問詞で始め、残りは平叙文と同じ語順です。",
+				"pattern": [
+					"Ar＋平叙文？　Ar tu dirbi?",
+					"疑問詞＋残りの部分：Kur tu gyveni? Kiek kainuoja?",
+					"koks, kokia（どんな）、kuris, kuri（どの）は名詞に合わせる"
+				],
+				"body": [
+					"平叙文を「はい」か「いいえ」で答える疑問文にするには、文の前にarを置き、文末で声を上げます。Tu kalbi lietuviškai（君はリトアニア語を話す）は、Ar tu kalbi lietuviškai?（君はリトアニア語を話しますか）になります。arは疑問文のしるしで、働きは日本語の「か」に似ていますが、文末ではなく文頭に置きます。ほかは何も変わらず、主語と動詞の順番も入れ替わりません。くだけた会話ではarをよく省き、上がり調子だけで疑問を表します：Kalbi lietuviškai? 答えはtaip（はい）またはne（いいえ）です。",
+					"そのほかの疑問文は疑問詞で始めます：kas（誰、何）、kur（どこ）、kada（いつ）、kodėl（なぜ）、kaip（どのように）、kiek（いくら、いくつ）。日本語では「どこ」や「いつ」を文の途中に置けますが、リトアニア語ではふつう文の先頭に出します。kasは「誰」と「何」の両方を表します：Kas tai?（あれは誰ですか、またはこれは何ですか）、Kas čia gyvena?（ここには誰が住んでいますか）。疑問詞のあとはふだんの語順のままで、代名詞はよく省かれます：Kur tu gyveni? またはKur gyveni?（どこに住んでいますか）。すぐに覚えたい決まり文句が二つあります。Kiek kainuoja?（いくらですか）とKaip sekasi?（調子はどうですか）です。",
+					"形容詞のように変化して、たずねる名詞に合わせる疑問詞が二つあります。koks（どんな、何の）は、性質や、それが何であるかをたずねます：Koks tavo vardas?（君の名前は何ですか）、Kokia šiandien diena?（今日は何曜日ですか）。複数形はkokieとkokiosです。kuris（どの、どれ）は、いくつかの中から一つを選ぶときに使います：Kuris autobusas važiuoja į centrą?（どのバスが中心街へ行きますか）、Kuri tavo kuprinė?（君のリュックはどれですか）。男性名詞にはkoksとkuris、女性名詞にはkokiaとkuriを使います。"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Ar tu kalbi lietuviškai?",
+						"translation": "君はリトアニア語を話しますか。",
+						"focus": "Ar",
+						"distractors": [
+							"Kas",
+							"Koks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Kur tu gyveni? Vilniuje.",
+						"translation": "どこに住んでるの？ヴィリニュスだよ。",
+						"focus": "Kur",
+						"distractors": [
+							"Kada",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Kada prasideda pamoka? Rytoj rytą.",
+						"translation": "授業はいつ始まりますか。明日の朝です。",
+						"focus": "Kada",
+						"distractors": [
+							"Kur",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Kodėl tu nevalgai? Aš nealkanas.",
+						"translation": "どうして食べないの？おなかがすいていないんだ。",
+						"focus": "Kodėl",
+						"distractors": [
+							"Kiek",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Kaip sekasi? Ačiū, gerai.",
+						"translation": "調子はどう？ありがとう、元気だよ。",
+						"focus": "Kaip",
+						"distractors": [
+							"Kas",
+							"Kur"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Kiek kainuoja kava? Du eurus.",
+						"translation": "コーヒーはいくらですか。2ユーロです。",
+						"focus": "Kiek",
+						"distractors": [
+							"Kas",
+							"Koks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Kokia šiandien diena? Pirmadienis.",
+						"translation": "今日は何曜日ですか。月曜日です。",
+						"focus": "Kokia",
+						"distractors": [
+							"Koks",
+							"Kokie"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Kuris autobusas važiuoja į centrą?",
+						"translation": "どのバスが中心街へ行きますか。",
+						"focus": "Kuris",
+						"distractors": [
+							"Kuri",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ar",
+					"kas",
+					"kur",
+					"kada",
+					"kodėl",
+					"kaip",
+					"kiek",
+					"koks",
+					"kuris"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Saying no: ne joined to the verb, nėra",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "否定：動詞に付けて書くneとnėra",
+				"summary": "動詞を否定するには、前にneを付けて一語で書きます：dirbu、nedirbu；esu、nesu。neとyraは合体してnėraになります。代名詞、manoやčiaなどの前と、対比ではneを離します：ne aš、ne čia、ne mano。形容詞と副詞にはたいてい付けて書きます：nealkanas、netoli。",
+				"pattern": [
+					"ne＋動詞は一語で書く：nedirbu、nežinau、nesu",
+					"ne＋yra＝nėra：Jis nėra gydytojas.",
+					"代名詞の前と対比ではneを離す：ne aš、ne mano。形容詞には付ける：nealkanas"
+				],
+				"body": [
+					"リトアニア語では、否定のneを動詞の前に付けて一語で書きます。dirbu（働いている）はnedirbu（働いていない）、žinau（知っている）はnežinau（知らない）、kalbame（私たちは話す）はnekalbame（私たちは話さない）になります。日本語では「働かない」のように動詞の終わりのほうが変わりますが、リトアニア語の否定形は、肯定形の前にne-を付けるだけで、語尾は変わりません。これは、これから学ぶどの時制でも同じです。",
+					"būtiも同じ規則に従います：nesu（私は～ではない）、nesi（君は～ではない）、nesame（私たちは～ではない）、nesate（あなたがたは～ではない）。特別なのは三人称だけで、neとyraが合体してnėraになります：Jis nėra gydytojas（彼は医者ではありません）。ne yraとは書きません。nėraは「ある、いる」の意味のyraの否定にもなります：Čia nėra kavinės（ここにカフェはありません）。この使い方では、「ない」ものを表す名詞が属格という別の格になります。これは独立した課で学びます。",
+					"代名詞、所有を表す語、そしてčia（ここ）やšiandien（今日）のような語の前では、neを離して書きます：ne aš（私ではない）、ne čia（ここではない）、ne mano（私のではない）、ne šiandien（今日ではない）。形容詞と副詞は違います。neが単に反対の意味を作るときは、動詞と同じように付けて一語で書きます：nealkanas（空腹でない）、negerai（よくない、悪く）、netoli（遠くない、近くに）。離して書くのは対比のときだけです：ne geras, o puikus（よいのではなく、すばらしい）。一部分を訂正するときも、この対比の形を使います：Kaune gyvena ne aš, o mano brolis（カウナスに住んでいるのは私ではなく、兄です）。ne一語だけなら、「いいえ」という返事です：Ar tu dirbi? Ne, nedirbu（働いていますか。いいえ、働いていません）。「いいえ」のneのあとにはコンマが付くことに注意しましょう。また、niekas（誰も）のような語があっても、動詞のne-は残ります：Niekas nežino（誰も知らない）。日本語の「誰も～ない」と同じ考え方なので、わかりやすいでしょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Aš šiandien nedirbu.",
+						"translation": "私は今日、仕事をしません。",
+						"focus": "nedirbu",
+						"distractors": [
+							"ne dirbu",
+							"nedirba",
+							"nedirbi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Aš nesu studentas.",
+						"translation": "私は学生ではありません。",
+						"focus": "nesu",
+						"distractors": [
+							"ne esu",
+							"nėra",
+							"nesi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Jis nėra gydytojas.",
+						"translation": "彼は医者ではありません。",
+						"focus": "nėra",
+						"distractors": [
+							"ne yra",
+							"nera",
+							"nesu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Mes nekalbame vokiškai.",
+						"translation": "私たちはドイツ語を話しません。",
+						"focus": "nekalbame",
+						"distractors": [
+							"ne kalbame",
+							"nekalbate"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Kaune gyvena ne aš, o mano brolis.",
+						"translation": "カウナスに住んでいるのは私ではなく、兄です。",
+						"focus": "ne aš",
+						"distractors": [
+							"neaš",
+							"nesu aš"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Ar tu žinai? Ne, nežinau.",
+						"translation": "知ってる？ううん、知らない。",
+						"focus": "nežinau",
+						"distractors": [
+							"ne žinau",
+							"nežinoti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Čia ne mano knyga.",
+						"translation": "これは私の本ではありません。",
+						"focus": "ne mano",
+						"distractors": [
+							"nemano",
+							"nesu mano"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Jie nerūko.",
+						"translation": "彼らはたばこを吸いません。",
+						"focus": "nerūko",
+						"distractors": [
+							"ne rūko",
+							"nerūkai"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"nėra"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Nominative plural of nouns",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "名詞の複数主格",
+				"summary": "主語になる複数形は、単数形の語尾で決まります。-asは-ai、-ysと大部分の-isは-iai、-usは-ūs、-aは-os、-ėは-ėsになります。žmogus、žmonėsのように不規則な名詞も少しあります。",
+				"pattern": [
+					"男性：vaikas, vaikai；brolis, broliai；arklys, arkliai；sūnus, sūnūs",
+					"女性：knyga, knygos；upė, upės；naktis, naktys",
+					"-iaiの前のtとdはčとdžになる：medis, medžiai"
+				],
+				"body": [
+					"複数主格は、複数のものが主語になるときの形です。日本語では一冊でも何冊でも「本」と言えますが、リトアニア語では複数なら語尾を変えなければなりません。単数形の語尾ごとに複数形の語尾が決まっているので、組にして覚えましょう。-asの男性名詞は-aiになります：vaikas（子ども）、vaikai；namas（家）、namai。-isと-ysの名詞は-iaiになります。このiは前の子音を軟らかくするだけです：brolis（兄、弟）、broliai；arklys（馬）、arkliai。-usの名詞は長い-ūsになります：sūnus（息子）、sūnūs；turgus（市場）、turgūs。ただし、-iusで終わる名詞はふつう-iaiになります。",
+					"-aの女性名詞は-osになります：knyga（本）、knygos；mama（お母さん）、mamos。-ėの名詞は-ėsになります：upė（川）、upės；gatvė（通り）、gatvės。性の課で出てきた-isの女性名詞は-ysになります：naktis（夜）、naktys；akis（目）、akys。dantis（歯）、dantysのように、-isの男性名詞にも-ysになるものが少しあります。",
+					"語尾-iaiが付くと、つづりが二か所で変わります。tはčに、dはdžになります。このような語尾では、a、o、uの前にtiやdiと書かないからです。そのため、medis（木）の複数形はmedžiai、paukštis（鳥）の複数形はpaukščiaiです。よく使う名詞の中には不規則なものも少しあります。žmogus（人）の複数形はžmonės（人々）です。-uoの名詞は語幹が長くなります：šuo（犬）、šunys；sesuo（姉、妹）、seserys。",
+					"動詞の三人称は単数も複数も同じ形だということを思い出しましょう。Vaikai žaidžia（子どもたちが遊んでいる）で、複数だと示しているのは名詞だけです。一方、形容詞と代名詞には複数形があり、名詞に合わせなければなりません：Mano vaikai jau dideli（うちの子どもたちはもう大きい）。また、durys（ドア）やmarškiniai（シャツ）のように、複数形しかない語もあります。出会ったときに覚えていきましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Mano vaikai jau dideli.",
+						"translation": "うちの子どもたちはもう大きいです。",
+						"focus": "vaikai",
+						"distractors": [
+							"vaikas",
+							"vaikos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Abu mano broliai gyvena Klaipėdoje.",
+						"translation": "私の兄弟は二人ともクライペダに住んでいます。",
+						"focus": "broliai",
+						"distractors": [
+							"brolis",
+							"brolai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Šios knygos labai įdomios.",
+						"translation": "これらの本はとても面白いです。",
+						"focus": "knygos",
+						"distractors": [
+							"knyga",
+							"knygai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Upės čia labai švarios.",
+						"translation": "この辺りの川は、どれもとてもきれいです。",
+						"focus": "Upės",
+						"distractors": [
+							"Upė",
+							"Upos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Jo sūnūs jau suaugę.",
+						"translation": "彼の息子たちはもう大人です。",
+						"focus": "sūnūs",
+						"distractors": [
+							"sūnus",
+							"sūnai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Žmonės čia labai draugiški.",
+						"translation": "ここの人たちはとても親切です。",
+						"focus": "Žmonės",
+						"distractors": [
+							"Žmogai",
+							"Žmogūs"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Naktys žiemą labai ilgos.",
+						"translation": "冬は夜がとても長いです。（夜は複数形）",
+						"focus": "Naktys",
+						"distractors": [
+							"Naktiai",
+							"Naktis",
+							"Naktos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-8",
+						"text": "Medžiai parke jau žali.",
+						"translation": "公園の木々はもう緑になっています。",
+						"focus": "Medžiai",
+						"distractors": [
+							"Mediai",
+							"Medis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adjectives in the nominative: geras, gera",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "形容詞の主格：geras、gera",
+				"summary": "形容詞は名詞の性と数に合わせます：geras draugas、gera knyga、geri draugai、geros knygos。-usの型はgražus、graži、gražūs、gražiosと変化します。形容詞はふつう名詞の前に置きます。",
+				"pattern": [
+					"geras（男性）、gera（女性）；複数geri、geros",
+					"gražus（男性）、graži（女性）；複数gražūs、gražios",
+					"形容詞は名詞の前：geras draugas、graži gatvė"
+				],
+				"body": [
+					"リトアニア語の形容詞は、説明する名詞の性と数に合わせて語尾が変わります。日本語の「よい」は「よい友だち」でも「よい本」でも同じ形なので、慣れるまでは名詞の性を意識しましょう。いちばん多い型は、男性名詞に付くと-as、女性名詞に付くと-aで終わります：geras draugas（よい友だち）、gera knyga（よい本）、naujas namas（新しい家）、nauja mašina（新しい車）。複数では-asが-iに、-aが-osになります：geri draugai（よい友だちたち）、geros knygos（何冊かのよい本）。形容詞の男性複数の語尾は、名詞のような-aiではなく-iであることに注意してください。",
+					"二つ目の型は、男性が-us、女性が-iで終わります：gražus miestas（美しい町）、graži gatvė（美しい通り）。複数形は、ūが長いgražūsと、gražiosです：gražūs miestai、gražios gatvės。同じ型の日常的な形容詞には、saldus（甘い）、brangus（値段が高い）、skanus（おいしい）、įdomus（面白い）などがあります。三つ目はもっと小さな型で、didelis、didelė（大きい）のように-isと-ėで終わり、複数形はdideliとdidelėsです。",
+					"名詞を直接説明する形容詞は、日本語と同じように名詞の前に置きます：geras vyras（よい男の人）。また、主語のあとに置いて「～は…だ」と言うこともできます。būtiがあってもなくても、形容詞はやはり主語に合わせます：Kava karšta（コーヒーは熱い）、Gėlės gražios（花は美しい）、Jonas yra aukštas（ヨナスは背が高い）。形容詞も名詞と同じように格によって変化しますが、その形はあとで学びます。今は、ここで学んだ主格の形を、主語とbūtiのあとで使いましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Jonas yra geras draugas.",
+						"translation": "ヨナスはよい友だちです。",
+						"focus": "geras",
+						"distractors": [
+							"gera",
+							"geri"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Tai labai gera knyga.",
+						"translation": "これはとてもよい本です。",
+						"focus": "gera",
+						"distractors": [
+							"geras",
+							"geros"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Vilnius yra gražus miestas.",
+						"translation": "ヴィリニュスは美しい町です。",
+						"focus": "gražus",
+						"distractors": [
+							"graži",
+							"gražūs",
+							"gražas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Mano sesuo labai graži.",
+						"translation": "私の姉はとてもきれいです。",
+						"focus": "graži",
+						"distractors": [
+							"gražus",
+							"gražia"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "Čia gyvena geri žmonės.",
+						"translation": "ここにはよい人たちが住んでいます。",
+						"focus": "geri",
+						"distractors": [
+							"geros",
+							"geras"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Tavo gėlės labai gražios.",
+						"translation": "あなたの花はどれもとてもきれいですね。",
+						"focus": "gražios",
+						"distractors": [
+							"gražūs",
+							"graži"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Mūsų namas didelis.",
+						"translation": "私たちの家は大きいです。",
+						"focus": "didelis",
+						"distractors": [
+							"didelė",
+							"didelas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Kava šiandien karšta.",
+						"translation": "今日はコーヒーが熱いです。",
+						"focus": "karšta",
+						"distractors": [
+							"karštas",
+							"karšti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Possessives: mano, tavo, jo, jos, mūsų, jūsų, jų",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "所有を表す語：mano、tavo、jo、jos、mūsų、jūsų、jų",
+				"summary": "「私の」「君の」「彼の」などは、mano、tavo、jo、jos、mūsų、jūsų、jųです。名詞の性、数、格が何であっても、形は変わりません：mano brolis、mano sesuo、mano draugai。",
+				"pattern": [
+					"mano、tavo、jo、jos：私の、君の、彼の、彼女の",
+					"mūsų、jūsų、jų：私たちの、あなた（がた）の、彼らの・彼女たちの",
+					"形は変わらない：mano brolis、mano sesuo、mano knygos"
+				],
+				"body": [
+					"「～の」と持ち主を表す語は、mano（私の）、tavo（君の。tuで話す相手）、jo（彼の、その）、jos（彼女の、その）、mūsų（私たちの）、jūsų（君たちの、あなたがたの。または丁寧に「あなたの」）、jų（彼らの、彼女たちの、それらの）です。名詞の前に置きます：mano brolis（私の兄）、tavo telefonas（君の電話）、mūsų butas（私たちのアパートの部屋）。",
+					"ありがたいことに、これらの語は形が変わりません。形容詞は名詞に合わせなければなりませんが、manoは、男性名詞でも女性名詞でも、単数でも複数でも、どの格でもmanoのままです：mano brolis（私の兄）、mano sesuo（私の姉）、mano draugai（私の友人たち）、mano knygos（私の本。複数）。日本語の「私の」がいつも同じ形なのと似ています。変わらないのは、もともと人称代名詞の属格、つまり「～の」を表す格だからです。manoは文字どおり「私＋の」、joは「彼＋の」、jųは「彼ら＋の」に当たります。",
+					"joとjosは、持ち物ではなく持ち主によって選びます：Petras ir jo žmona（ペトラスと彼の妻）、Rūta ir jos vyras（ルータと彼女の夫）。物の場合も同じです。namas（家）はjisなので、その屋根はjo stogasです。jų（彼らの、彼女たちの）は、jieにもjosにも使います。「彼女の」のjosと「彼女たちは」のjosを混同しないようにしましょう。どちらなのかは文を見ればわかります。",
+					"一つ注意があります。「私は自分の本を読んでいる」のように、持ち主が同じ文の主語である場合、リトアニア語ではふつうmanoやjoではなく、savo（自分の）という別の語を使います。savoは独立した課で学びます。この課の例文は、持ち主が主語ではない文か、taiやbūtiを使う文なので、manoとその仲間で正しいのです。"
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Tai mano brolis.",
+						"translation": "こちらは私の兄です。",
+						"focus": "mano",
+						"distractors": [
+							"mane",
+							"manęs"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Kur tavo telefonas?",
+						"translation": "君の電話はどこ？",
+						"focus": "tavo",
+						"distractors": [
+							"tave",
+							"tu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Petras ir jo žmona gyvena Kaune.",
+						"translation": "ペトラスと彼の妻はカウナスに住んでいます。",
+						"focus": "jo",
+						"distractors": [
+							"jis",
+							"jį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Tai Rūta, o čia jos vyras.",
+						"translation": "こちらはルータで、こちらは彼女の夫です。",
+						"focus": "jos",
+						"distractors": [
+							"ji",
+							"jai"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "Mūsų butas mažas, bet jaukus.",
+						"translation": "私たちの部屋は小さいけれど、居心地がいいです。",
+						"focus": "Mūsų",
+						"distractors": [
+							"Mes",
+							"Mūsas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Ar tai jūsų automobilis?",
+						"translation": "これはあなたの車ですか。",
+						"focus": "jūsų",
+						"distractors": [
+							"jūs",
+							"jus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Tai mūsų kaimynai, o čia jų namas.",
+						"translation": "こちらは私たちの隣人で、ここが彼らの家です。",
+						"focus": "jų",
+						"distractors": [
+							"jie",
+							"juos"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Čia mano sesuo.",
+						"translation": "こちらは私の姉です。",
+						"focus": "mano",
+						"distractors": [
+							"mana",
+							"manos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mano",
+					"tavo",
+					"mūsų",
+					"jūsų"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "This and that: šis, tas, toks",
+			"lesson": {
+				"id": "a1-this-that",
+				"level": "a1",
+				"title": "「この」と「あの」：šis、tas、toks",
+				"summary": "šis（この）とtas（その、あの）は名詞に合わせます：šis namas、ši knyga、šie namai、šios knygos；tas、ta、tie、tos。toksは「そのような」です。何かを紹介するときは、形の変わらないtaiを使います：Tai mano namas.",
+				"pattern": [
+					"šis、ši；複数šie、šios：この、これらの",
+					"tas、ta；複数tie、tos：その・あの、それらの・あれらの；toks、tokia：そのような",
+					"taiは形が変わらない：Tai mano namas. Tai mano draugai."
+				],
+				"body": [
+					"šisは「この」、tasは「その、あの」です。日本語は「この、その、あの」の三つを区別しますが、ここで学ぶのはšisとtasの二つです。どちらも形容詞のように名詞に合わせます：šis namas（この家）、ši knyga（この本）、šie namai（これらの家）、šios knygos（これらの本）；tas vyras（あの男の人）、ta moteris（あの女の人）、tie vyrai（あの男の人たち）、tos moterys（あの女の人たち）。日常会話ではšitas、šitaもよく耳にしますが、šis、šiと同じ意味です。",
+					"toks（そのような、そんな）も同じように変化します：toks namas（そのような家）、tokia diena（そのような日）、tokie žmonės（そのような人たち）、tokios gėlės（そのような花。複数）。koks?（どんな）という質問への自然な答えになります。形容詞と一緒に使うことも多く、その場合は「こんなに、そんなに」という意味です：toks gražus miestas（こんなに美しい町）。",
+					"「これは～です」「あれは～です」と何かを紹介したり、何であるかを言ったりするときは、形の変わらないtaiを使います：Tai mano namas（これは私の家です）、Tai mano sesuo（こちらは私の姉です）、Tai mano tėvai（こちらは私の両親です）。taiは何にも合わせないので、女性名詞や複数名詞の前でもtaiのままです。Tai mano namas（これは私の家です）と、Šis namas yra mano（この家は私のです）を比べてみましょう。後の文のšisは主語の一部です。「これは」ならtai、「この～は」ならšis、と考えるとわかりやすいでしょう。taiは単独で「それ、そのこと」の意味にもなります：Tai gerai（それはよいことです）。"
+				],
+				"examples": [
+					{
+						"id": "a1-this-that-1",
+						"text": "Šis namas labai senas.",
+						"translation": "この家はとても古いです。",
+						"focus": "Šis",
+						"distractors": [
+							"Ši",
+							"Šie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-2",
+						"text": "Ši knyga labai įdomi.",
+						"translation": "この本はとても面白いです。",
+						"focus": "Ši",
+						"distractors": [
+							"Šis",
+							"Šios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-3",
+						"text": "Tas vyras yra mano dėdė.",
+						"translation": "あの男の人は私のおじです。",
+						"focus": "Tas",
+						"distractors": [
+							"Ta",
+							"Tie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-4",
+						"text": "Tos gėlės labai gražios.",
+						"translation": "あれらの花はとてもきれいです。",
+						"focus": "Tos",
+						"distractors": [
+							"Tie",
+							"Ta"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-5",
+						"text": "Šie obuoliai labai saldūs.",
+						"translation": "これらのりんごはとても甘いです。",
+						"focus": "Šie",
+						"distractors": [
+							"Šios",
+							"Šis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-6",
+						"text": "Tai mano tėvai.",
+						"translation": "こちらは私の両親です。",
+						"focus": "Tai",
+						"distractors": [
+							"Tas",
+							"Šis"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-7",
+						"text": "Toks namas labai brangus.",
+						"translation": "そのような家はとても高いです。",
+						"focus": "Toks",
+						"distractors": [
+							"Tokia",
+							"Tokie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-8",
+						"text": "Tokios gėlės auga tik kalnuose.",
+						"translation": "このような花は山にしか咲きません。",
+						"focus": "Tokios",
+						"distractors": [
+							"Tokie",
+							"Toks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šis",
+					"tas",
+					"toks",
+					"tai"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Present tense: verbs with -a (dirbti: dirba)",
+			"lesson": {
+				"id": "a1-present-a",
+				"level": "a1",
+				"title": "現在形：-aの動詞（dirbti：dirba）",
+				"summary": "dirbti（働く）のように三人称が-aで終わる動詞は、dirbu、dirbi、dirba、dirbame、dirbate、dirbaと変化します。三人称は、jis、ji、jie、josのどれにも同じ形を使います。",
+				"pattern": [
+					"aš dirbu、tu dirbi、jis, ji dirba",
+					"mes dirbame、jūs dirbate、jie, jos dirba",
+					"軟化のiが入る動詞：gerti：geriu、geri、geria"
+				],
+				"body": [
+					"リトアニア語の動詞は、現在形では三つのグループに分かれ、三人称の母音によって-a、-i、-oの動詞と呼ばれます。この課では、いちばん大きいグループの-aの動詞を学びます。たとえばdirbti（働く）の三人称はdirba（働いている）です。-aを取ると、現在語幹dirb-が残ります。そこに語尾を付けます：aš dirbu（私は働く）、tu dirbi（君は働く）、jisまたはji dirba（彼は、彼女は働く）、mes dirbame（私たちは働く）、jūs dirbate（あなたがたは働く）、jieまたはjos dirba（彼らは、彼女たちは働く）。日本語の動詞は主語が変わっても同じ形ですが、リトアニア語では人称ごとに語尾が変わります。",
+					"三人称は単数も複数も同じ形です：jis dirba、jie dirba。誰のことかは、主語や文脈でわかります：Mama dirba（お母さんは働いている）、Tėvai dirba（両親は働いている）。会話ではdirbame、dirbateをdirbam、dirbatと短く言うことがよくあります。話すときは問題ありませんが、書くときは元の長い形を使いましょう。現在形は「働く」と「働いている」の両方を表します。Dabar dirbuは「今、働いています」という意味です。",
+					"よく使う動詞の多くがこのグループに入ります：gyventi（住む、暮らす：gyvenu、gyveni、gyvena）、kalbėti（話す：kalbu、kalbi、kalba）、eiti（行く：einu、eini、eina）。語尾の前に軟化のiが入る動詞もあり、このiはtuの形を除くすべての形に現れます：gerti（飲む：geriu、geri、geria、geriame、geriate）、žaisti（遊ぶ、競技をする：žaidžiu、žaidi、žaidžia）。不定詞を見ただけでは、どのグループかわかりません。kalbėtiは次の課の-iの動詞のように見えますが、現在形はkalbaです。そのため、辞書にはどの動詞にも三人称の形が載っています。これについては、動詞の三つの基本形の課で説明します。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-a-1",
+						"text": "Aš dirbu banke.",
+						"translation": "私は銀行で働いています。",
+						"focus": "dirbu",
+						"distractors": [
+							"dirba",
+							"dirbi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-2",
+						"text": "Tu labai gerai kalbi lietuviškai.",
+						"translation": "君はリトアニア語を話すのがとても上手だね。",
+						"focus": "kalbi",
+						"distractors": [
+							"kalbu",
+							"kalba"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-3",
+						"text": "Mano mama dirba ligoninėje.",
+						"translation": "私の母は病院で働いています。",
+						"focus": "dirba",
+						"distractors": [
+							"dirbu",
+							"dirbame"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-4",
+						"text": "Mes gyvename Kaune.",
+						"translation": "私たちはカウナスに住んでいます。",
+						"focus": "gyvename",
+						"distractors": [
+							"gyvenate",
+							"gyvena"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-5",
+						"text": "Ar jūs geriate kavą?",
+						"translation": "あなたはコーヒーを飲みますか。",
+						"focus": "geriate",
+						"distractors": [
+							"geriame",
+							"gerate"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-6",
+						"text": "Jie dirba kartu.",
+						"translation": "彼らは一緒に働いています。",
+						"focus": "dirba",
+						"distractors": [
+							"dirbate",
+							"dirbu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-7",
+						"text": "Aš einu namo.",
+						"translation": "私は家に帰るところです。",
+						"focus": "einu",
+						"distractors": [
+							"eina",
+							"eini"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-8",
+						"text": "Ar tu dažnai žaidi futbolą?",
+						"translation": "君はよくサッカーをするの？",
+						"focus": "žaidi",
+						"distractors": [
+							"žaidžia",
+							"žaidžiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dirbti",
+					"gyventi",
+					"kalbėti",
+					"gerti"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Present tense: verbs with -i (tikėti: tiki)",
+			"lesson": {
+				"id": "a1-present-i",
+				"level": "a1",
+				"title": "現在形：-iの動詞（tikėti：tiki）",
+				"summary": "tikėti（信じる）のように三人称が-iで終わる動詞は、tikiu、tiki、tiki、tikime、tikite、tikiと変化します。このグループでは、tuとjisの形が同じです：tu tiki、jis tiki。",
+				"pattern": [
+					"aš tikiu、tu tiki、jis, ji tiki",
+					"mes tikime、jūs tikite、jie, jos tiki",
+					"主に-ėtiの動詞：norėti, nori；mylėti, myli；žiūrėti, žiūri"
+				],
+				"body": [
+					"二つ目のグループは、三人称が-iで終わります：tikėti（信じる）、tiki（信じている）。-aの動詞でaが入る語尾に、このグループではiが入ります：aš tikiu（私は信じる）、tu tiki（君は信じる）、jisまたはji tiki（彼は、彼女は信じる）、mes tikime（私たちは信じる）、jūs tikite（あなたがたは信じる）、jieまたはjos tiki（彼らは、彼女たちは信じる）。ašの形は-iuで終わりますが、このiはuの前の子音を軟らかくするだけです：tikiu、noriu（私は欲しい、～したい）。",
+					"このグループではtuとjisの形が同じです：tu tikiとjis tiki、tu nori（君は欲しい）とji nori（彼女は欲しがっている）。誰のことかは、主語や文脈でわかります。どのグループでもそうであるように、三人称は複数にも使います：jis tiki、jie tiki。つまり、tikiという一つの形が、tu、jis、ji、jie、josのすべてに使えるのです。",
+					"このグループの動詞の大部分は、不定詞が-ėtiで終わります：norėti（欲しい、～したい：noriu、nori）、turėti（持っている：turiu、turi）、mylėti（愛する：myliu、myli）、žiūrėti（見る、眺める：žiūriu、žiūri）、girdėti（聞こえる：girdžiu、girdi）、sėdėti（座っている：sėdžiu、sėdi）。girdžiuとsėdžiuでは、軟化のiの前でdがdžになります。medis、medžiai（木の単数形と複数形）と同じ変化です。ただし、-ėtiは手がかりにすぎません。kalbėti（話す）はkalbaとなって-aの動詞に入り、mokėti（やり方を知っている、できる）はmokaとなります。必ず辞書で三人称を確かめましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-i-1",
+						"text": "Aš tikiu, kad viskas bus gerai.",
+						"translation": "私は、すべてうまくいくと信じています。",
+						"focus": "tikiu",
+						"distractors": [
+							"tiki",
+							"tikau",
+							"tikime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-2",
+						"text": "Ar tu mane myli?",
+						"translation": "君は私を愛してる？",
+						"focus": "myli",
+						"distractors": [
+							"myliu",
+							"mylai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-3",
+						"text": "Mes norime kavos.",
+						"translation": "私たちはコーヒーが欲しいです。",
+						"focus": "norime",
+						"distractors": [
+							"norame",
+							"norite",
+							"noriu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-4",
+						"text": "Ką jūs žiūrite?",
+						"translation": "あなたたちは何を見ているのですか。",
+						"focus": "žiūrite",
+						"distractors": [
+							"žiūrate",
+							"žiūrime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-5",
+						"text": "Ji sėdi prie lango.",
+						"translation": "彼女は窓のそばに座っています。",
+						"focus": "sėdi",
+						"distractors": [
+							"sėdime",
+							"sėdžia",
+							"sėdu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-6",
+						"text": "Kaimynai girdi muziką.",
+						"translation": "隣の人たちには音楽が聞こえています。",
+						"focus": "girdi",
+						"distractors": [
+							"girdite",
+							"girdžia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-7",
+						"text": "Mes kalbame lietuviškai.",
+						"translation": "私たちはリトアニア語を話します。",
+						"focus": "kalbame",
+						"distractors": [
+							"kalbime",
+							"kalbate"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-8",
+						"text": "Tu visada tyli.",
+						"translation": "君はいつも黙っているね。",
+						"focus": "tyli",
+						"distractors": [
+							"tylai",
+							"tyliu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tikėti",
+					"norėti",
+					"mylėti",
+					"žiūrėti"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Present tense: verbs with -o (skaityti: skaito)",
+			"lesson": {
+				"id": "a1-present-o",
+				"level": "a1",
+				"title": "現在形：-oの動詞（skaityti：skaito）",
+				"summary": "skaityti（読む）のように三人称が-oで終わる動詞は、skaitau、skaitai、skaito、skaitome、skaitote、skaitoと変化します。-ytiや-otiで終わる動詞の多くがこのグループです。",
+				"pattern": [
+					"aš skaitau、tu skaitai、jis, ji skaito",
+					"mes skaitome、jūs skaitote、jie, jos skaito",
+					"-ytiと-otiの動詞の多く：rašyti, rašo；žinoti, žino"
+				],
+				"body": [
+					"三つ目のグループは、三人称が-oで終わります：skaityti（読む）、skaito（読んでいる）。変化は、aš skaitau（私は読む）、tu skaitai（君は読む）、jisまたはji skaito（彼は、彼女は読む）、mes skaitome（私たちは読む）、jūs skaitote（あなたがたは読む）、jieまたはjos skaito（彼らは、彼女たちは読む）です。ašとtuの形は、ほかの二つのグループのような-uと-iではなく、-auと-aiで終わります。そのため、このグループは簡単に見分けられます。",
+					"このグループの動詞の大部分は、不定詞が-ytiか-otiで終わります：rašyti（書く：rašau、rašai、rašo）、valgyti（食べる：valgau、valgo）、daryti（する、作る：darau、daro）、matyti（見える、見る：matau、mato）、žinoti（知っている：žinau、žino）、klausyti（聴く：klausau、klauso）。Ką tu darai?（何をしているの？）は、最初のころによく耳にする質問の一つです。",
+					"-uotiと-autiで終わる動詞には注意しましょう。形は似ていますが、-aのグループに入ります。dainuoti（歌う）はdainuoju、dainuoji、dainuoja、keliauti（旅行する）はkeliauju、keliaujaです。いつもどおり、グループを決めるのは三人称の母音です。rašoさえ知っていれば、rašauやrašomeもわかります。会話では、ここでもmesとjūsの形がよく短くなります：skaitom、skaitot。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-o-1",
+						"text": "Aš skaitau laikraštį.",
+						"translation": "私は新聞を読んでいます。",
+						"focus": "skaitau",
+						"distractors": [
+							"skaitu",
+							"skaito",
+							"skaitai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-2",
+						"text": "Ką tu darai?",
+						"translation": "何をしているの？",
+						"focus": "darai",
+						"distractors": [
+							"dari",
+							"darau",
+							"daro"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-3",
+						"text": "Jis rašo laišką.",
+						"translation": "彼は手紙を書いています。",
+						"focus": "rašo",
+						"distractors": [
+							"raša",
+							"rašau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-4",
+						"text": "Mes valgome pietus.",
+						"translation": "私たちは昼食を食べています。",
+						"focus": "valgome",
+						"distractors": [
+							"valgame",
+							"valgote"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-5",
+						"text": "Ar jūs žinote, kur stotis?",
+						"translation": "あなたは駅がどこか知っていますか。",
+						"focus": "žinote",
+						"distractors": [
+							"žinate",
+							"žinome"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-6",
+						"text": "Jie klauso muzikos.",
+						"translation": "彼らは音楽を聴いています。",
+						"focus": "klauso",
+						"distractors": [
+							"klausote",
+							"klausa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-7",
+						"text": "Mano sesuo gražiai dainuoja.",
+						"translation": "私の姉は歌がとても上手です。",
+						"focus": "dainuoja",
+						"distractors": [
+							"dainuo",
+							"dainuoji"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-8",
+						"text": "Ar tu matai tą namą?",
+						"translation": "君にはあの家が見える？",
+						"focus": "matai",
+						"distractors": [
+							"mati",
+							"matau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"skaityti",
+					"rašyti",
+					"žinoti",
+					"daryti"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "The three main forms of a verb",
+			"lesson": {
+				"id": "a1-three-forms",
+				"level": "a1",
+				"title": "動詞の三つの基本形",
+				"summary": "辞書では、動詞を不定詞、現在形三人称、過去形三人称の三つの形で示します：dirbti、dirba、dirbo；eiti、eina、ėjoなど。ほかの形は、基本的にこの三つから作れます。",
+				"pattern": [
+					"不定詞、現在形三人称、過去形三人称",
+					"dirbti, dirba, dirbo；tikėti, tiki, tikėjo；skaityti, skaito, skaitė",
+					"eiti, eina, ėjo：不規則なものは三つ組で覚える"
+				],
+				"body": [
+					"リトアニア語の辞書や単語リストでは、動詞を三つの形で示します。不定詞（dirbti「働く」）、現在形の三人称（dirba「働いている」）、過去形の三人称（dirbo「働いた」）です。新しい動詞は、必ずこの三つを一組にして覚えましょう。英語の動詞をgo、went、goneと覚えたのと同じやり方です。三つがそろえば、その動詞の変化はほとんどわかります。",
+					"三つの形は、それぞれ動詞の変化の一部を知る鍵になります。-tiで終わる不定詞は、noriu（私は～したい）のような動詞のあとで使う形です：Noriu dirbti（私は働きたい）。あとで学ぶ未来形と命令形のもとにもなります。現在形の三人称からは、これまでの三つの課で見たように、現在形のグループがわかります。dirbaは-aの動詞、tiki（信じている）は-iの動詞、skaito（読んでいる）は-oの動詞です。母音を取って、そのグループの語尾を付けます。過去形の三人称は-oか-ėで終わり、同じように、この母音が過去形の語尾を決めます。過去形は独立した課で学びます。",
+					"三つの形の語幹が同じ動詞もたくさんあります：dirbti、dirba、dirbo；gyventi、gyvena、gyveno（住む、暮らす）；rašyti、rašo、rašė（書く）。語幹が変わる動詞もあり、推測できないのはまさにこうした動詞です：eiti、eina、ėjo（行く）；gerti、geria、gėrė（飲む）；tikėti、tiki、tikėjo（信じる）。また、現在形のグループと過去形のグループは互いに関係がないことにも注意しましょう。skaityti、skaito、skaitė（読む）は、現在形では-oの動詞ですが、過去形では-ėになります。",
+					"文章の中で動詞に出会ったら、逆にたどって辞書形を見つけましょう。ėjoは過去形で、辞書ではeitiの項目にあります。gėrėはgertiの項目にあります。辞書の見出し語は不定詞なので、不定詞を見つけることが、新しい動詞を理解する第一歩です。"
+				],
+				"examples": [
+					{
+						"id": "a1-three-forms-1",
+						"text": "Vakar jis dirbo iki devynių.",
+						"translation": "昨日、彼は9時まで働きました。",
+						"focus": "dirbo",
+						"distractors": [
+							"dirba",
+							"dirbti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-2",
+						"text": "Dabar ji eina į darbą.",
+						"translation": "今、彼女は仕事に向かっています。",
+						"focus": "eina",
+						"distractors": [
+							"ėina",
+							"eiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-3",
+						"text": "Vakar vaikai ėjo į kiną.",
+						"translation": "昨日、子どもたちは映画館へ行きました。",
+						"focus": "ėjo",
+						"distractors": [
+							"eina",
+							"eiti",
+							"ėja"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-4",
+						"text": "Aš noriu skaityti šią knygą.",
+						"translation": "私はこの本を読みたいです。",
+						"focus": "skaityti",
+						"distractors": [
+							"skaito",
+							"skaitė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-5",
+						"text": "Jonas dabar geria arbatą.",
+						"translation": "ヨナスは今、お茶を飲んでいます。",
+						"focus": "geria",
+						"distractors": [
+							"gėria",
+							"gerti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-6",
+						"text": "Vakar Rūta rašė laišką mamai.",
+						"translation": "昨日、ルータはお母さんに手紙を書いていました。",
+						"focus": "rašė",
+						"distractors": [
+							"rašo",
+							"rašyti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-7",
+						"text": "Anksčiau jie gyveno Kaune.",
+						"translation": "以前、彼らはカウナスに住んでいました。",
+						"focus": "gyveno",
+						"distractors": [
+							"gyvena",
+							"gyventi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dirbti",
+					"eiti",
+					"tikėti",
+					"skaityti"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "The direct object: accusative",
+			"lesson": {
+				"id": "a1-accusative",
+				"level": "a1",
+				"title": "直接目的語：対格",
+				"summary": "動詞の直接目的語は対格になります：Skaitau knygą. 単数の語尾は簡単です。-asと-aの名詞は-ą、-isと-ysの名詞は-į、-usの名詞は-ų、-ėの名詞は-ęになります。",
+				"pattern": [
+					"-asと-a：-ą（vaikas, vaiką；knyga, knygą）",
+					"-isと-ys：-į（brolis, brolį；obuolys, obuolį）",
+					"-us：-ų（sūnus, sūnų）；-ė：-ę（upė, upę）"
+				],
+				"body": [
+					"リトアニア語の名詞は、文の中での役割を示すために語尾が変わります。この形を格と呼び、全部で七つある格については独立した課があります。主格の次に覚えたいのが対格です。対格は直接目的語、つまり動作を受ける人や物を表します。日本語なら多くの場合「を」を付けるところを、リトアニア語では語尾を変えて示すのです。Skaitau knygą（私は本を読んでいる）では、knyga（本）が目的語なので、対格の語尾-ąが付きます。語尾が目的語であることを示すので、語順は自由です。Knygą skaitauも「私は本を読んでいる」という意味で、「本」が少し強調されます。",
+					"単数の語尾は簡単で規則的です。-asの名詞も-aの名詞も-ąになります：vaikas（子ども）はvaiką、knygaはknygą。-isと-ysの名詞は-įになります：brolis（兄、弟）はbrolį、obuolys（りんご）はobuolį。-isの女性名詞も同じで、naktis（夜）はnaktįです。-usの名詞は-ųになります：sūnus（息子）はsūnų。-ėの名詞は-ęになります：upė（川）はupę。読み方の課で見たように、下にかぎの付いた文字は長い母音です。ですから、knygąの最後のąは、knygaの最後のaより長く発音します。この語ではアクセントの位置も変わります。アプリのアクセント記号で確かめてください。",
+					"形容詞や、šisとtasにも同じ種類の語尾が付きます：Perku naują knygą（私は新しい本を買う）、Matau tą namą（あの家が見える）。あとで学ぶことが二つあります。まず、否定の動詞のあとでは、目的語は属格という別の格になります：Skaitau knygąに対して、Neskaitau knygos（私は本を読んでいない）。この規則は独立した課で学びます。また、複数には複数の対格の形があり、これはほかの複数の格と一緒に学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-accusative-1",
+						"text": "Aš skaitau knygą.",
+						"translation": "私は本を読んでいます。",
+						"focus": "knygą",
+						"distractors": [
+							"knyga",
+							"knygos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-2",
+						"text": "Ji augina vaiką viena.",
+						"translation": "彼女は一人で子どもを育てています。",
+						"focus": "vaiką",
+						"distractors": [
+							"vaikas",
+							"vaikui"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-3",
+						"text": "Aš dažnai lankau brolį.",
+						"translation": "私はよく兄を訪ねます。",
+						"focus": "brolį",
+						"distractors": [
+							"brolis",
+							"brolą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-4",
+						"text": "Jie turi sūnų ir dukterį.",
+						"translation": "彼らには息子と娘が一人ずついます。",
+						"focus": "sūnų",
+						"distractors": [
+							"sūną",
+							"sūnį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-5",
+						"text": "Ar tu geri kavą?",
+						"translation": "君はコーヒーを飲む？",
+						"focus": "kavą",
+						"distractors": [
+							"kava",
+							"kavę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-6",
+						"text": "Iš lango matome upę.",
+						"translation": "窓から川が見えます。",
+						"focus": "upę",
+						"distractors": [
+							"upė",
+							"upą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-7",
+						"text": "Aš perku obuolį.",
+						"translation": "私はりんごを買います。",
+						"focus": "obuolį",
+						"distractors": [
+							"obuolys",
+							"obuolą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-8",
+						"text": "Aš nematau autobuso.",
+						"translation": "私にはバスが見えません。",
+						"focus": "autobuso",
+						"distractors": [
+							"autobusą",
+							"autobusas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

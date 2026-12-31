@@ -1,0 +1,1709 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 12,
+			"label": "Nouns from verbs and adjectives with -nya and ke-",
+			"lesson": {
+				"id": "b1-nya-nominal",
+				"level": "b1",
+				"title": "Существительные с -nya и ke-...-an: tingginya, Cantiknya!, kedatangan",
+				"summary": "Показатель -nya превращает прилагательное или глагол в существительное: tingginya (его высота), adanya (наличие). То же -nya образует восклицания (Cantiknya!). Ke-...-an даёт устойчивое словарное существительное: kedatangan (прибытие).",
+				"pattern": [
+					"прилагательное + -nya: tingginya, dalamnya, mahalnya (его высота, глубина, дороговизна)",
+					"Восклицание: Cantiknya! Sedapnya nasi lemak ini!",
+					"глагол + -nya: dengan adanya (при наличии), но ke-...-an: kedatangan, kenaikan"
+				],
+				"body": [
+					"Вы уже знаете -nya в значении «его, её»: keretanya (его машина). У -nya есть и вторая роль: после прилагательного или глагола оно образует существительное, примерно как русские суффиксы в словах «высота», «глубина», «наличие». Tinggi (высокий) превращается в tingginya (его высота): Berapa tingginya menara itu? (Какой высоты та башня?). Dalam (глубокий) даёт dalamnya (его глубина): Kolam itu dalamnya tiga meter (Глубина того бассейна три метра, дословно: тот бассейн, его глубина три метра). Такая модель «сначала предмет, потом его мера» очень часто встречается, когда говорят о размере, цене и расстоянии: Jambatan itu panjangnya dua kilometer (Длина того моста два километра), от panjang (длинный).",
+					"Та же форма, сказанная с чувством, служит обычным восклицанием: Cantiknya! (Как красиво!), Sedapnya! (Как вкусно!), Mahalnya! (Как дорого!). То, чем вы восхищаетесь или возмущаетесь, ставьте после неё: Sedapnya nasi lemak ini! (Какой вкусный этот наси-лемак! Это рис, сваренный в кокосовом молоке), Panasnya hari ini! (Как сегодня жарко!), где panas (жаркий) и hari ini (сегодня). В Малайзии вы услышите такое на каждом шагу, и на письме это тоже уместно, например в сообщении или рассказе. В литературном языке впереди может стоять alangkah (как, сколь): Alangkah indahnya (Как прекрасно), от indah (прекрасный), но в речи обходятся одним -nya. Отдельного слова «как» или «какой» здесь не нужно.",
+					"После глагола -nya называет само событие, сам факт: datangnya (его приход, приход кого-либо), hilangnya (исчезновение, утрата) от hilang (пропавший, пропасть). Чаще всего встречается adanya от ada (есть, иметься): Dengan adanya internet (С появлением интернета, дословно: с наличием интернета). Такие формы обычны в новостях и в письменной речи после dengan (с), sejak (с тех пор как) и setelah (после): Dengan tibanya musim hujan (С наступлением сезона дождей), от tiba (прибывать).",
+					"У многих из этих глаголов и прилагательных есть и существительное с ke-...-an: kedatangan (прибытие, визит), kepulangan (возвращение домой), kenaikan (рост, повышение), kehilangan (потеря), ketinggian (высота). Слово с ke-...-an — словарное существительное: при нём может стоять обладатель или указательное слово, например itu (тот), и оно подходит для заголовков, официальных объявлений и отчётов: Kedatangan tetamu disambut dengan kompang (Прибытие гостей встретили игрой на барабанах компанг), Kenaikan harga minyak diumumkan semalam (О повышении цен на топливо объявили вчера). Форма с -nya живее и привязана к одному событию или предмету. Восклицание образует только -nya, поэтому говорите Cantiknya!, но никогда Kecantikan!"
+				],
+				"examples": [
+					{
+						"id": "b1-nya-nominal-1",
+						"text": "Berapa tingginya menara itu?",
+						"translation": "Какой высоты та башня?",
+						"focus": "tingginya",
+						"distractors": [
+							"tinggian",
+							"bertinggi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-2",
+						"text": "Kolam itu dalamnya tiga meter.",
+						"translation": "Глубина того бассейна три метра.",
+						"focus": "dalamnya",
+						"distractors": [
+							"kedalaman",
+							"berdalam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-3",
+						"text": "Cantiknya pemandangan di Cameron Highlands!",
+						"translation": "Какие красивые виды на нагорье Камерон!",
+						"focus": "Cantiknya",
+						"distractors": [
+							"Kecantikan",
+							"Bercantik"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-4",
+						"text": "Sedapnya nasi lemak ini!",
+						"translation": "Какой вкусный этот наси-лемак!",
+						"focus": "Sedapnya",
+						"distractors": [
+							"Kesedapan",
+							"Bersedap"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-5",
+						"text": "Mahalnya harga durian tahun ini!",
+						"translation": "Как дорого стоит дуриан в этом году!",
+						"focus": "Mahalnya",
+						"distractors": [
+							"Kemahalan",
+							"Termahal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-6",
+						"text": "Dengan adanya MRT, perjalanan ke pejabat lebih cepat.",
+						"translation": "С появлением метро MRT дорога на работу занимает меньше времени.",
+						"focus": "adanya",
+						"distractors": [
+							"berada",
+							"keadaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-7",
+						"text": "Kedatangan tetamu disambut dengan kompang.",
+						"translation": "Прибытие гостей встретили игрой на барабанах компанг.",
+						"focus": "Kedatangan",
+						"distractors": [
+							"Datangan",
+							"Pendatang"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nya-nominal-8",
+						"text": "Kenaikan harga minyak diumumkan semalam.",
+						"translation": "О повышении цен на топливо объявили вчера.",
+						"focus": "Kenaikan",
+						"distractors": [
+							"Naikan",
+							"Bernaik"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tinggi",
+					"dalam",
+					"cantik",
+					"sedap",
+					"mahal",
+					"ada",
+					"datang",
+					"pulang",
+					"naik",
+					"hilang"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Putting the important word first",
+			"lesson": {
+				"id": "b1-fronting",
+				"level": "b1",
+				"title": "Главное слово вперёд: Besar rumahnya, Dialah yang ..., Yang penting ...",
+				"summary": "Самое важное в малайском часто ставят в начало. Можно вынести вперёд сказуемое (Pandai betul budak itu), выделить слово с помощью -lah и yang (Dialah yang menang), начать с оборота с yang (Yang saya perlukan ialah rehat) или сначала назвать тему, а потом сказать о ней.",
+				"pattern": [
+					"Сначала сказуемое: Besar sungguh rumahnya. Pandai betul budak itu.",
+					"Выделение: Dialah yang menang. / Yang penting, kita selamat.",
+					"Тема, затем сообщение о ней (разг.): Ali tu, rumahnya besar."
+				],
+				"body": [
+					"Нейтральный порядок слов в малайском: подлежащее, затем сказуемое: Rumahnya besar (Его дом большой), Budak itu pandai (Тот ребёнок умный). Если вы хотите подчеркнуть именно качество, поставьте его вперёд: Besar sungguh rumahnya! (Ну и большой же у него дом!), Pandai betul budak itu! (До чего же умный этот ребёнок!), где sungguh и betul (действительно, очень). Это очень обычно в речи и в живом письменном рассказе, и чаще всего при этом есть усилительное слово или эмоция в голосе. Русский язык тоже позволяет так переставить слова, поэтому приём покажется вам знакомым. В рассказах так же выносят вперёд глагол с -lah: Pergilah dia (И отправился он).",
+					"Чтобы выделить одного человека или один предмет («именно он»), добавьте к слову -lah и продолжите с yang (который): Dialah yang memecahkan pinggan itu (Это он разбил ту тарелку), Sayalah yang salah (Это я виноват), от salah (неправильный, виноватый). Так отвечают на вопросы вроде Siapa yang datang? (Кто пришёл?): Alilah yang datang (Это Али пришёл). С ini (этот) и itu (тот) такая форма указывает на предмет: Inilah rumah saya (Вот мой дом). В непринуждённой речи -lah часто опускают: Ali yang datang.",
+					"Оборот с yang может стоять в начале и как подлежащее, подобно русскому «то, что...»: Yang saya perlukan sekarang ialah rehat (Что мне сейчас нужно, так это отдых), от perlu (нуждаться) и rehat (отдых). Устойчивое начало Yang penting (главное) встречается повсюду: Yang penting, semua orang selamat (Главное, что все целы). В пояснениях нормативная грамматика связывает подлежащее и сказуемое словом ialah перед именной группой и словом adalah перед прилагательным или оборотом с предлогом, например untuk: Tujuan program ini adalah untuk membantu pelajar (Цель этой программы — помочь учащимся), где tujuan (цель) и untuk (для, чтобы). Там, где по-русски обычно стоит тире, здесь появляется слово-связка. Вы часто услышите Apa yang saya perlukan ..., но это калька с английского what; в хорошем письменном тексте начинают просто с Yang.",
+					"В разговоре малайзийцы часто сначала называют тему, делают паузу и потом что-то о ней сообщают: Kereta itu, dah rosak (Та машина, она сломалась), Buku tu, saya dah baca (Та книга, я её уже прочитал), где dah (уже, разговорная форма sudah) и tu (разговорная форма itu). Дальше в предложении на тему может указывать -nya: Ali tu, rumahnya besar (Али, у него дом большой). Это разговорный стиль; на письме скажите Rumah Ali besar."
+				],
+				"examples": [
+					{
+						"id": "b1-fronting-1",
+						"text": "Besar sungguh rumahnya.",
+						"translation": "Ну и большой же у него дом.",
+						"focus": "Besar",
+						"distractors": [
+							"Kebesaran",
+							"Berbesar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-2",
+						"text": "Pandai betul budak itu.",
+						"translation": "До чего же умный тот ребёнок.",
+						"focus": "Pandai",
+						"distractors": [
+							"Kepandaian",
+							"Berpandai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-3",
+						"text": "Dialah yang memecahkan pinggan itu.",
+						"translation": "Это он разбил ту тарелку.",
+						"focus": "Dialah",
+						"distractors": [
+							"Dianya",
+							"Diakah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-4",
+						"text": "Inilah rumah saya.",
+						"translation": "Вот мой дом.",
+						"focus": "Inilah",
+						"distractors": [
+							"Ininya",
+							"Ini yang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-5",
+						"text": "Yang saya perlukan sekarang ialah rehat.",
+						"translation": "Что мне сейчас нужно, так это отдых.",
+						"focus": "Yang",
+						"distractors": [
+							"Apa",
+							"Bila",
+							"Dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-6",
+						"text": "Yang penting, semua orang selamat.",
+						"translation": "Главное, что все целы.",
+						"focus": "Yang penting",
+						"distractors": [
+							"Penting",
+							"Kepentingan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-7",
+						"text": "Tujuan program ini adalah untuk membantu pelajar.",
+						"translation": "Цель этой программы — помочь учащимся.",
+						"focus": "adalah",
+						"distractors": [
+							"ada",
+							"berada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fronting-8",
+						"text": "Ali tu, rumahnya besar.",
+						"translation": "Али, у него дом большой. (разг.)",
+						"focus": "rumahnya",
+						"distractors": [
+							"rumahlah",
+							"rumahkah"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"besar",
+					"pandai",
+					"penting",
+					"yang",
+					"ialah",
+					"adalah",
+					"lah"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Questions in formal writing",
+			"lesson": {
+				"id": "b1-formal-questions",
+				"level": "b1",
+				"title": "Вопросы в официальном стиле: Apakah, Siapakah, Adakah, Bukankah",
+				"summary": "В официальном малайском вопрос отмечает -kah при первом слове: Apakah, Siapakah, Bilakah, Bagaimanakah. Общий вопрос начинается с Adakah, а Bukankah ждёт согласия. В речи -kah обычно опускают, а вопросительное слово часто стоит там, где был бы ответ.",
+				"pattern": [
+					"Apakah / Siapakah / Bilakah / Bagaimanakah / Mengapakah + вопрос?",
+					"Да или нет: Adakah anda sudah makan? Ожидается «да»: Bukankah ...?",
+					"Разг.: Awak nak pergi mana? Официально: Ke manakah anda hendak pergi?"
+				],
+				"body": [
+					"В официальном малайском частица -kah присоединяется к слову, которое открывает вопрос. Чаще всего это само вопросительное слово: Apakah maksud perkataan ini? (Что означает это слово?), Siapakah (кто), Bilakah (когда), Mengapakah или Kenapakah (почему), Bagaimanakah (как), Berapakah (сколько). После предлога -kah ставится при mana (где): Di manakah (где), Ke manakah (куда), Dari manakah (откуда). Такие формы вы встретите в экзаменационных заданиях, новостях, объявлениях и речах. Частицу -kah можно присоединить и к другому слову, если вы вынесли его вперёд, чтобы спросить именно о нём: Benarkah dia sudah berhenti? (Правда ли, что он уволился?), от benar (верный). Здесь она похожа на русское «ли», но, в отличие от него, свободно сочетается и с вопросительными словами.",
+					"Общий вопрос (с ответом «да» или «нет») в официальном малайском начинается с Adakah (ada + -kah): Adakah anda sudah makan? (Вы уже поели?), Adakah dia pelajar di sini? (Она здесь учится?). В речи тот же вопрос звучит как Awak dah makan? с повышением голоса или с ke в конце: Dah makan ke? Будьте внимательны: в индонезийском Apakah служит и для общих вопросов, а в малайском Малайзии Apakah спрашивает «что», и общий вопрос требует Adakah.",
+					"Bukankah (разве не) вводит вопрос, на который ждут ответа «да»: Bukankah saya sudah memberitahu anda semalam? (Разве я не сказал вам вчера?), от bukan (не) и memberitahu (сообщать). Tidakkah так же употребляется с глаголами и прилагательными: Tidakkah anda malu? (Разве вам не стыдно?). Кроме того, -kah встречается в риторических вопросах, которые не требуют ответа: Siapakah yang tidak mahu hidup senang? (Кто же не хочет лёгкой жизни?), где mahu (хотеть) и senang (лёгкий, благополучный).",
+					"Порядок слов зависит от стиля. В повседневной речи -kah нет, а вопросительное слово часто остаётся там, где стоял бы ответ: Awak nak pergi mana? (Ты куда идёшь?), Dia datang bila? (Когда он придёт?), где nak (разговорная форма hendak, хотеть, собираться). В официальном тексте вопросительное слово стоит первым и принимает -kah, а если вопрос относится к подлежащему, за ним часто следует yang: Ke manakah anda hendak pergi? (Куда вы направляетесь?), Siapakah yang menulis surat ini? (Кто написал это письмо?)."
+				],
+				"examples": [
+					{
+						"id": "b1-formal-questions-1",
+						"text": "Apakah maksud perkataan ini?",
+						"translation": "Что означает это слово?",
+						"focus": "Apakah",
+						"distractors": [
+							"Adakah",
+							"Siapakah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-2",
+						"text": "Siapakah yang menulis surat ini?",
+						"translation": "Кто написал это письмо?",
+						"focus": "Siapakah",
+						"distractors": [
+							"Adakah",
+							"Bilakah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-3",
+						"text": "Adakah anda sudah makan?",
+						"translation": "Вы уже поели?",
+						"focus": "Adakah",
+						"distractors": [
+							"Apakah",
+							"Siapakah"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-4",
+						"text": "Bilakah mesyuarat itu akan diadakan?",
+						"translation": "Когда состоится то собрание?",
+						"focus": "Bilakah",
+						"distractors": [
+							"Siapakah",
+							"Berapakah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-5",
+						"text": "Bagaimanakah cara menggunakan mesin ini?",
+						"translation": "Как пользоваться этой машиной?",
+						"focus": "Bagaimanakah",
+						"distractors": [
+							"Bilakah",
+							"Siapakah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-6",
+						"text": "Bukankah saya sudah memberitahu anda semalam?",
+						"translation": "Разве я не сказал вам вчера?",
+						"focus": "Bukankah",
+						"distractors": [
+							"Bukanlah",
+							"Siapakah"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-7",
+						"text": "Mengapakah harga barang terus naik?",
+						"translation": "Почему цены на товары продолжают расти?",
+						"focus": "Mengapakah",
+						"distractors": [
+							"Siapakah",
+							"Berapakah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-questions-8",
+						"text": "Awak nak pergi mana?",
+						"translation": "Ты куда идёшь? (разг.)",
+						"focus": "mana",
+						"distractors": [
+							"apa",
+							"siapa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"apa",
+					"siapa",
+					"bila",
+					"bagaimana",
+					"mengapa",
+					"mana",
+					"adakah",
+					"bukan",
+					"-kah"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Standard and everyday Malay: baku, pasar, rojak",
+			"lesson": {
+				"id": "b1-register",
+				"level": "b1",
+				"title": "Литературный и повседневный малайский: bahasa baku, bahasa pasar и bahasa rojak",
+				"summary": "Малайзийцы переходят от bahasa baku (литературного языка школы, новостей и писем) к непринуждённой речи: разговорному малайскому, bahasa pasar и bahasa rojak с примесью английского. Важно знать, что где уместно; письма незнакомым людям пишите на литературном языке.",
+				"pattern": [
+					"Baku: Saya tidak tahu. Разговорный: Saya tak tahu. Rojak: Saya busy, nanti I call.",
+					"Письмо: Tuan/Puan, ... Dengan hormatnya ... Sekian, terima kasih. Yang benar,",
+					"beliau (он, она, уважительно), anda (вы, к публике), tuan, puan (господин, госпожа)"
+				],
+				"body": [
+					"Bahasa baku (литературный, нормативный малайский) — это язык школы, экзаменов, новостей, официальных писем и речей: полные формы слов, такие как tidak (не), sudah (уже), hendak (хотеть) и sahaja (только), нормативная грамматика и нормативная лексика. С 1988 года в школах учили ещё и sebutan baku (нормативному произношению), при котором каждое слово читали так, как оно пишется, и saya заканчивалось чётким a; в 2000 году от этого отказались. Сегодня большинство жителей центра и юга полуострова произносят конечное a как краткий нейтральный гласный, похожий на последний звук в русском слове «комната», а дикторы новостей просто говорят тщательно.",
+					"Повседневный разговорный малайский сокращает слова и добавляет частицы: tak (не), dah (уже), nak (хотеть), je (только), tu и ni (тот, этот), kat (в, на), а также lah, kan и ke в конце: Tak tahulah (Да не знаю я). Bahasa pasar (базарный малайский) — упрощённый язык, который сложился в общении разных общин в лавках и на рынках, с формами вроде Saya punya kereta вместо kereta saya (моя машина) и Ini berapa? (Сколько это стоит?). Bahasa rojak (смешанный язык, назван по салату из разных продуктов) перескакивает с малайского на английский и обратно, часто с I и you вместо saya и awak: Jom lunch sama-sama, I belanja (Пошли вместе пообедаем, я угощаю), где jom (пошли, давай) и belanja (угощать). Среди друзей в городах это обычное дело, но официально так говорить не рекомендуют, и в официальном тексте этому не место.",
+					"В официальном малайском есть особые слова для людей. Beliau — уважительное «он» или «она»: о старших, о руководителях и обо всех, о ком вы пишете с почтением. Anda (вы) обращено к публике в объявлениях, рекламе и бланках. В письмах и в сфере обслуживания клиентов и должностных лиц называют tuan (господин) и puan (госпожа), и это слово ставят вместо «вы»: Kereta tuan sudah siap (Ваша машина готова, дословно: машина господина готова).",
+					"Официальное письмо в Малайзии начинается с Tuan/Puan, (Господин/Госпожа) или Tuan, затем идёт строка с темой заглавными буквами, а первое предложение часто открывает Dengan hormatnya (с уважением), за которым следует saya merujuk perkara di atas (обращаюсь по указанному выше вопросу). В конце пишут Sekian, terima kasih (На этом всё, спасибо), затем Yang benar, (примерно «С уважением», дословно «истинный») и подпись; Yang ikhlas, (Искренне ваш) подходит для более тёплых писем. Рабочее электронное письмо проще, но язык остаётся литературным: Salam sejahtera Encik Ali, (Здравствуйте, господин Али) и Terima kasih в конце. Всем, кого вы мало знаете, пишите на baku; с друзьями и родными говорите на разговорном малайском, а к pasar или rojak прибегайте, только если так говорят вокруг вас."
+				],
+				"examples": [
+					{
+						"id": "b1-register-1",
+						"text": "Sekian, terima kasih.",
+						"translation": "На этом всё, спасибо. (в конце официального письма)",
+						"focus": "Sekian",
+						"distractors": [
+							"Sekali",
+							"Semua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-2",
+						"text": "Dengan hormatnya, saya merujuk perkara di atas.",
+						"translation": "С уважением обращаюсь к вам по указанному выше вопросу.",
+						"focus": "hormatnya",
+						"distractors": [
+							"menghormati",
+							"kehormatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-3",
+						"text": "Yang benar, Siti Aminah binti Yusof",
+						"translation": "С уважением, Сити Амина бинти Юсоф (подпись в официальном письме)",
+						"focus": "benar",
+						"distractors": [
+							"betul",
+							"bagus"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-4",
+						"text": "Kereta tuan sudah siap dibaiki.",
+						"translation": "Ваша машина уже отремонтирована. (вежливо, клиенту-мужчине)",
+						"focus": "tuan",
+						"distractors": [
+							"kau",
+							"aku"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-5",
+						"text": "Saya tidak dapat hadir kerana demam.",
+						"translation": "Я не смогу присутствовать, так как у меня температура. (официальное письмо)",
+						"focus": "tidak",
+						"distractors": [
+							"tak",
+							"bukan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-6",
+						"text": "Tak tahulah, nanti saya tanya dia.",
+						"translation": "Да не знаю я, потом у него спрошу. (разг.)",
+						"focus": "Tak",
+						"distractors": [
+							"Bukan",
+							"Jangan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-7",
+						"text": "Jom lunch sama-sama, I belanja.",
+						"translation": "Пошли вместе пообедаем, я угощаю. (bahasa rojak)",
+						"focus": "belanja",
+						"distractors": [
+							"bayaran",
+							"dibelanja"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baku",
+					"pasar",
+					"rojak",
+					"tidak",
+					"tak",
+					"beliau",
+					"anda",
+					"tuan",
+					"puan",
+					"hormat",
+					"benar"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Titles and respect",
+			"lesson": {
+				"id": "b1-honorifics",
+				"level": "b1",
+				"title": "Титулы и уважение: Datuk, Tan Sri, Yang Berhormat, Tuan Haji, Cikgu",
+				"summary": "К титулам в Малайзии относятся серьёзно. С наградами дают титулы Tan Sri, Datuk, Dato' Seri (жёны: Puan Sri, Datin, Datin Seri); депутаты — Yang Berhormat, паломники — Haji и Hajah, учителя — Cikgu. Beliau говорят об уважаемом человеке, а для монархов есть особые слова.",
+				"pattern": [
+					"Tun, Tan Sri, Datuk, Dato' Seri + имя; жёны: Toh Puan, Puan Sri, Datin, Datin Seri",
+					"Yang Berhormat (YB) для депутатов; Tuan Haji, Puan Hajah; Cikgu Rahman",
+					"Слова о монархах: santap (есть), beradu (спать), bersemayam (пребывать), patik (я, в речи к монарху)"
+				],
+				"body": [
+					"Федеральные награды и награды штатов дают титулы, которые употребляют с именем и в обращении. Самые высокие — Tun (жена: Toh Puan) и Tan Sri (жена: Puan Sri). Чаще всего встречается Datuk, который в наградах большинства штатов пишется Dato' (апостроф обозначает гортанную смычку в конце); жена обладателя титула Datuk или Dato' — Datin. Dato' Seri выше рангом, и его жена — Datin Seri. Женщина, которая сама получила награду, обычно тоже носит титул Datuk или Dato'. Титул произносят с именем, Datuk Ahmad Zaki, или отдельно, когда обращаются к самому человеку: Terima kasih, Datuk (Спасибо, датук).",
+					"Депутаты парламента и законодательных собраний штатов — Yang Berhormat (достопочтенный), сокращённо YB: Yang Berhormat Menteri akan berucap (Выступит достопочтенный министр), где menteri (министр) и berucap (выступать с речью). Мусульманин, совершивший паломничество в Мекку, — Haji, мусульманка — Hajah, часто с Tuan или Puan впереди: Tuan Haji Ismail, Puan Hajah Aminah. К учителям обращаются Cikgu (учитель), без имени или с именем: Cikgu, saya tak faham (Учитель, я не понимаю), Cikgu Rahman. Там, где русский школьник назовёт учителя по имени и отчеству, малайзийский скажет Cikgu. К прочим взрослым обращаются Encik (господин), Puan (госпожа, о замужней и вообще вежливо о взрослой женщине) и Cik (о незамужней).",
+					"Когда вы говорите или пишете об уважаемом человеке, в малайском есть почтительное местоимение beliau (он, она). Употребляйте его о старших, учителях, руководителях и обо всех, у кого есть титул: Beliau dilahirkan di Alor Setar (Он родился в Алор-Сетаре). Dia (он, она) нейтрально и годится для разговора, но в речи или статье о министре, о дедушке или бабушке ожидают beliau. В русском особого местоимения для этого нет, поэтому о beliau легко забыть. Никогда не говорите beliau о себе, о детях и о вещах.",
+					"Для монархов есть особая лексика, bahasa istana (дворцовый язык); вы встретите её в новостях и на придворных церемониях. Правители едят (santap, bersantap), спят (beradu), пребывают или восседают на троне (bersemayam), отправляются в путь (berangkat) и умирают (mangkat). К правителю обращаются Tuanku (Ваше Величество, Ваше Высочество), а говорят о нём baginda (он, она, о монархе). Простой человек в разговоре с правителем называет себя patik (я, ваш покорный слуга) и начинает словами Ampun Tuanku (Простите, Ваше Величество). Говорить так вам вряд ли придётся, но узнавать эти слова нужно."
+				],
+				"examples": [
+					{
+						"id": "b1-honorifics-1",
+						"text": "Datuk Lim hadir bersama isterinya, Datin Mary.",
+						"translation": "Датук Лим пришёл со своей женой, датин Мэри.",
+						"focus": "Datin",
+						"distractors": [
+							"Puan Sri",
+							"Toh Puan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-honorifics-2",
+						"text": "Tan Sri Rahman datang bersama isterinya, Puan Sri Aminah.",
+						"translation": "Тан-сри Рахман пришёл со своей женой, пуан-сри Аминой.",
+						"focus": "Puan Sri",
+						"distractors": [
+							"Datin",
+							"Toh Puan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-honorifics-3",
+						"text": "Yang Berhormat Menteri akan berucap sebentar lagi.",
+						"translation": "Достопочтенный министр скоро выступит с речью.",
+						"focus": "Berhormat",
+						"distractors": [
+							"Terhormat",
+							"Berhormati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-honorifics-4",
+						"text": "Tuan Haji Ismail baru pulang dari Mekah.",
+						"translation": "Туан-хаджи Исмаил только что вернулся из Мекки.",
+						"focus": "Haji",
+						"distractors": [
+							"Hajah",
+							"Datin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-honorifics-5",
+						"text": "Cikgu, saya tak faham soalan ini.",
+						"translation": "Учитель, я не понимаю этот вопрос. (обращение ученика)",
+						"focus": "Cikgu",
+						"distractors": [
+							"Guru",
+							"Pengajar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-honorifics-6",
+						"text": "Beliau dilahirkan di Alor Setar pada tahun 1925.",
+						"translation": "Он родился в Алор-Сетаре в 1925 году. (с уважением)",
+						"focus": "Beliau",
+						"distractors": [
+							"Ianya",
+							"Beliaunya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-honorifics-7",
+						"text": "Ampun Tuanku, patik ingin bertanya.",
+						"translation": "Простите, Ваше Величество, я хотел бы задать вопрос.",
+						"focus": "patik",
+						"distractors": [
+							"aku",
+							"beliau"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"datuk",
+					"haji",
+					"cikgu",
+					"beliau",
+					"santap",
+					"beradu",
+					"mangkat",
+					"patik",
+					"tuanku",
+					"baginda"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Big numbers, decimals and percentages",
+			"lesson": {
+				"id": "b1-big-numbers",
+				"level": "b1",
+				"title": "Большие числа, десятичные дроби и проценты: juta, bilion, perpuluhan, peratus",
+				"summary": "После тысячи (ribu) идут juta (миллион), bilion (миллиард) и trilion (триллион). Десятичные дроби пишут с точкой и читают со словом perpuluhan; процент — peratus; дроби — satu per tiga, separuh и suku. Это язык новостей, цен и статистики.",
+				"pattern": [
+					"seribu, sejuta, satu bilion (= 1,000 juta), satu trilion (= 1,000 bilion)",
+					"2.5 = dua perpuluhan lima; 15% = lima belas peratus; RM3.50 = tiga ringgit lima puluh sen",
+					"satu per tiga (1/3), dua per lima (2/5), separuh (половина), suku (четверть), tiga suku (3/4)"
+				],
+				"body": [
+					"Большие числа строятся из ribu (тысяча), juta (миллион), bilion (миллиард) и trilion (триллион). Обратите внимание: bilion — это наш миллиард, то есть тысяча juta, и RM1 bilion — то же самое, что RM1,000 juta. Для одной тысячи берут se- (один): seribu; для одного миллиона обычны и sejuta, и satu juta; с bilion и trilion чаще говорят satu: satu bilion. Разряды называют от большего к меньшему: 2,500 — это dua ribu lima ratus, 1,250,000 — satu juta dua ratus lima puluh ribu (или sejuta ...). Сами слова при этом не меняются, тогда как по-русски «тысяча, тысячи, тысяч». Удвоенные формы значат «тысячи», «миллионы»: beribu-ribu orang (тысячи людей), berjuta-juta ringgit (миллионы ринггитов).",
+					"В Малайзии числа пишут на английский манер: запятая отделяет тысячи, а точка — десятичную часть (1,500.75). По-русски десятичную часть, наоборот, отделяет запятая, поэтому не прочтите 1,500 как полтора. Точка называется titik, а в тщательной речи и в новостях десятичную дробь читают со словом perpuluhan (десятичный знак), и цифры после него называют по одной: 3.75 — это tiga perpuluhan tujuh lima, RM2.5 bilion — dua perpuluhan lima bilion ringgit. В непринуждённой речи вы услышите и tiga titik tujuh lima. В индонезийском пишут запятую и говорят koma; здесь так не говорите. Процент — peratus: lima belas peratus (15 процентов); существительное «процентная доля» — peratusan. Persen — индонезийское слово.",
+					"Дроби (pecahan) читают со словом per: satu per tiga (одна треть), dua per lima (две пятых). Половина чего-либо — separuh: separuh daripada pelajar itu (половина тех учащихся), где daripada (из, от); о времени и мерах говорят также setengah: sejam setengah (полтора часа). Четверть — suku, три четверти — tiga suku: suku tahun pertama (первый квартал года).",
+					"В денежных суммах единицу называют после числа: RM50 — это lima puluh ringgit, RM3.50 — tiga ringgit lima puluh sen. Годы в литературном малайском читают как полные числа: 1957 — seribu sembilan ratus lima puluh tujuh, 2025 — dua ribu dua puluh lima. Следите за порядком величины в заголовках: RM1.2 bilion — это RM1,200 juta (1,2 миллиарда ринггитов); не путайте bilion с juta."
+				],
+				"examples": [
+					{
+						"id": "b1-big-numbers-1",
+						"text": "Harga minyak naik lima peratus.",
+						"translation": "Цена на топливо выросла на пять процентов.",
+						"focus": "peratus",
+						"distractors": [
+							"persen",
+							"perpuluhan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-2",
+						"text": "Angka 3.75 dibaca tiga perpuluhan tujuh lima.",
+						"translation": "Число 3.75 читается так: три, десятичный знак, семь, пять.",
+						"focus": "perpuluhan",
+						"distractors": [
+							"koma",
+							"peratus"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-3",
+						"text": "Separuh daripada pelajar itu datang dari Sabah.",
+						"translation": "Половина тех учащихся приехала из Сабаха.",
+						"focus": "Separuh",
+						"distractors": [
+							"Separa",
+							"Sesuku"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-4",
+						"text": "Satu per tiga daripada kek itu sudah habis dimakan.",
+						"translation": "Одну треть того торта уже съели.",
+						"focus": "per",
+						"distractors": [
+							"dari",
+							"bagi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-5",
+						"text": "Kerajaan memperuntukkan RM1.2 bilion untuk projek itu.",
+						"translation": "Правительство выделило на тот проект 1,2 миллиарда ринггитов.",
+						"focus": "bilion",
+						"distractors": [
+							"bilionan",
+							"berbilion"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-6",
+						"text": "Kira-kira tiga suku rakyat Malaysia tinggal di bandar.",
+						"translation": "Около трёх четвертей жителей Малайзии живёт в городах.",
+						"focus": "suku",
+						"distractors": [
+							"separa",
+							"sukuan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-7",
+						"text": "Harga kopi itu tiga ringgit lima puluh sen.",
+						"translation": "Тот кофе стоит три ринггита пятьдесят сенов.",
+						"focus": "sen",
+						"distractors": [
+							"peratus",
+							"perpuluhan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-big-numbers-8",
+						"text": "Kemerdekaan dicapai pada tahun seribu sembilan ratus lima puluh tujuh.",
+						"translation": "Независимость была достигнута в тысяча девятьсот пятьдесят седьмом году.",
+						"focus": "seribu",
+						"distractors": [
+							"beribu",
+							"sejuta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ribu",
+					"juta",
+					"bilion",
+					"trilion",
+					"perpuluhan",
+					"peratus",
+					"pecahan",
+					"separuh",
+					"suku",
+					"titik"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Telling a story: lalu, kemudian, akhirnya",
+			"lesson": {
+				"id": "b1-sequence",
+				"level": "b1",
+				"title": "Как рассказать историю: mula-mula, kemudian, lalu, tiba-tiba, akhirnya",
+				"summary": "Рассказ и инструкцию ведут слова порядка: pada suatu hari, mula-mula, kemudian, lalu, selepas itu, sejurus kemudian, tiba-tiba и akhirnya. В письменном рассказе добавляются telah для прошедшего и pun, которое двигает действие вперёд: Dia pun pergi.",
+				"pattern": [
+					"Pada suatu hari ... Mula-mula ... Kemudian ... Akhirnya ...",
+					"Dia membuka pintu lalu keluar. Sejurus kemudian, tiba-tiba ...",
+					"Dia pun pergi. (вот он и ушёл) / Ali telah pergi ke pasar."
+				],
+				"body": [
+					"Рассказ часто начинается со слов Pada suatu hari (Однажды), где suatu (некий, один). Pada mulanya (поначалу) описывает исходное положение и обычно намекает, что потом всё изменилось: Pada mulanya saya tidak suka durian, tetapi sekarang saya sangat menggemarinya (Поначалу я не любил дуриан, а теперь обожаю его). Mula-mula (сначала, прежде всего) — первый шаг в ряду действий, и в рассказах, и в инструкциях: Mula-mula, basuh beras itu (Сначала промойте рис). Различайте их: русское «сначала» может соответствовать и тому, и другому.",
+					"Чтобы перейти дальше, скажите kemudian (затем, потом) или selepas itu (после этого): Mula-mula, basuh beras itu, kemudian masukkan ke dalam periuk (Сначала промойте рис, затем положите его в кастрюлю). Lalu (и, и тут же) соединяет внутри одного предложения два действия одного и того же лица, которые идут сразу друг за другом; это типично для письменной речи: Dia membuka pintu lalu keluar (Она открыла дверь и вышла). От sejurus (мгновение) образовано sejurus kemudian (мгновение спустя). Tiba-tiba (вдруг) вводит неожиданное: Ketika kami sedang makan malam, tiba-tiba lampu padam (Когда мы ужинали, вдруг погас свет). Завершает рассказ akhirnya (наконец, в конце концов), часто вместе с juga (всё-таки): Akhirnya mereka sampai juga (В конце концов они всё-таки добрались).",
+					"Два маленьких слова задают ритм повествования. Telah отмечает на письме завершённое действие в прошлом: Ali telah pergi ke pasar (Али пошёл на рынок). Когда уже ясно, что речь о прошлом, пишущие опускают его и берут глаголы без показателей, поэтому не ставьте telah при каждом глаголе, хотя по-русски каждый глагол и стоит в прошедшем времени. Pun после подлежащего означает «и вот, тогда, вследствие» того, что было раньше: Mendengar berita itu, dia pun menangis (Услышав эту новость, она расплакалась), Mereka pun bertolak (И вот они отправились в путь). Здесь pun не значит «тоже»: оно подталкивает рассказ к следующему шагу. В старинных сказаниях так же употребляется maka (и вот, тогда): Maka pergilah dia (И вот отправился он)."
+				],
+				"examples": [
+					{
+						"id": "b1-sequence-1",
+						"text": "Pada suatu hari, seekor kancil berjalan di tepi sungai.",
+						"translation": "Однажды оленёк канчиль шёл по берегу реки.",
+						"focus": "suatu",
+						"distractors": [
+							"sesuatu",
+							"suatunya"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-2",
+						"text": "Mula-mula, basuh beras itu, kemudian masukkan ke dalam periuk.",
+						"translation": "Сначала промойте рис, затем положите его в кастрюлю.",
+						"focus": "kemudian",
+						"distractors": [
+							"tiba-tiba",
+							"pada mulanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-3",
+						"text": "Dia membuka pintu lalu keluar.",
+						"translation": "Она открыла дверь и вышла.",
+						"focus": "lalu",
+						"distractors": [
+							"pada mulanya",
+							"tiba-tiba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-4",
+						"text": "Sejurus kemudian, hujan pun turun.",
+						"translation": "Мгновение спустя пошёл дождь.",
+						"focus": "Sejurus",
+						"distractors": [
+							"Sejuta",
+							"Selalu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-5",
+						"text": "Ketika kami sedang makan malam, tiba-tiba lampu padam.",
+						"translation": "Когда мы ужинали, вдруг погас свет.",
+						"focus": "tiba-tiba",
+						"distractors": [
+							"pada mulanya",
+							"mula-mula"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-6",
+						"text": "Selepas berjalan selama tiga jam, akhirnya mereka sampai juga di puncak.",
+						"translation": "После трёх часов ходьбы они наконец добрались до вершины.",
+						"focus": "akhirnya",
+						"distractors": [
+							"mula-mula",
+							"pada mulanya"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-7",
+						"text": "Mendengar berita itu, dia pun menangis.",
+						"translation": "Услышав эту новость, она расплакалась.",
+						"focus": "pun",
+						"distractors": [
+							"punya",
+							"tapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sequence-8",
+						"text": "Pada mulanya saya tidak suka durian, tetapi sekarang saya sangat menggemarinya.",
+						"translation": "Поначалу я не любил дуриан, а теперь обожаю его.",
+						"focus": "Pada mulanya",
+						"distractors": [
+							"Akhirnya",
+							"Tiba-tiba"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"suatu",
+					"mula",
+					"kemudian",
+					"lalu",
+					"selepas",
+					"tiba-tiba",
+					"akhirnya",
+					"telah",
+					"pun",
+					"maka"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Malaysian and Indonesian grammar side by side",
+			"lesson": {
+				"id": "b1-ms-id",
+				"level": "b1",
+				"title": "Грамматика малайского в Малайзии и индонезийского: сравнение",
+				"summary": "Эти языки близки, но кое-что в грамматике различается: daripada и dari, boleh и bisa, tengah и lagi, -kan и джакартское -in, местоимения и словечки вроде pun. Индонезийский встретится вам в фильмах и в сети; узнавайте его, но говорите и пишите так, как принято в Малайзии.",
+				"pattern": [
+					"Малайзия: surat daripada ibu, pulang dari Ipoh, lebih besar daripada",
+					"Малайзия: boleh, tengah makan, ambilkan, Saya pun. Индонезия: bisa, lagi makan, ambilin",
+					"Малайзия: awak, kau, saya; Индонезия: kamu; Джакарта: lu, gue"
+				],
+				"body": [
+					"Daripada и dari оба значат «от, из, с», и это различие учащиеся замечают первым. В литературном малайском Малайзии dari относится к месту и времени: pulang dari Kota Bharu (вернуться из Кота-Бару), dari pagi (с утра). Daripada относится к людям и источникам, к сравнению и к материалу: surat daripada ibu (письмо от мамы), lebih besar daripada (больше, чем), dibuat daripada kayu (сделано из дерева). Русские предлоги тут помогают лишь отчасти: «из» соответствует dari, когда речь о городе, но daripada, когда речь о материале. В индонезийском, особенно в повседневном, в большинстве этих случаев стоит dari (surat dari ibu, lebih besar dari), поэтому вы увидите его в индонезийских текстах, но учитель в Малайзии отметит это как ошибку.",
+					"Некоторые частые слова меняют грамматику. В Малайзии boleh значит и «уметь, мочь», и «можно»: Adik saya boleh berenang (Мой младший брат умеет плавать). В индонезийском «мочь, уметь» — bisa, а boleh остаётся для разрешения; в Малайзии же bisa значит «яд». О действии, которое идёт сейчас, в Малайзии на письме говорят sedang, а в речи tengah: Saya tengah makan (Я сейчас ем). В индонезийской речи употребляют lagi (Aku lagi makan), но в Малайзии lagi значит «ещё, больше, снова» или «всё ещё» (makan lagi, поесть ещё). В значении «я тоже» в малайзийской речи часто звучит pun: Saya pun или Saya pun sama, наряду с Saya juga, что в Малайзии тоже правильно; в индонезийской речи почти всегда говорят juga (Aku juga).",
+					"Местоимения различаются оттенком. В Малайзии awak (ты) говорят друзьям и равным, kau или engkau — близким друзьям, а kamu — в основном детям и младшим, а также в песнях и старых текстах. В Индонезии kamu — обычное непринуждённое «ты», а в Джакарте говорят gue (я) и lu или elo (ты). В джакартском сленге -kan и -i заменяет -in: bikinin (сделать для кого-то), ambilin (принести кому-то). В Малайзии сохраняется -kan: Tolong ambilkan buku itu (Подай мне, пожалуйста, ту книгу). Разговорные слова тоже различны: в Малайзии tak и dah, в Индонезии nggak и udah. Глаголы с ber-...-an о многих действующих лицах сразу, например berdatangan (приходить один за другим), есть в обоих языках (см. урок о ber-...-an), но в индонезийских текстах эта модель охватывает больше глаголов; учите те, что есть в малайзийских словарях, а не придумывайте новые. Спрашивая «который?», в малайзийской речи часто добавляют satu: Yang mana satu? (Который из них?), а индонезийцы говорят Yang mana?",
+					"Всё это не значит, что индонезийский неправилен: это самостоятельный литературный язык. Но когда вы пишете малайзийцам или говорите с ними, выбирайте малайзийскую форму: другая звучит чужеродно, а на экзамене считается ошибкой."
+				],
+				"examples": [
+					{
+						"id": "b1-ms-id-1",
+						"text": "Saya menerima surat daripada ibu saya.",
+						"translation": "Я получил письмо от своей мамы.",
+						"focus": "daripada",
+						"distractors": [
+							"dari",
+							"oleh"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ms-id-2",
+						"text": "Dia baru pulang dari Kota Bharu.",
+						"translation": "Он только что вернулся из Кота-Бару.",
+						"focus": "dari",
+						"distractors": [
+							"daripada",
+							"oleh"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ms-id-3",
+						"text": "Adik saya boleh berenang.",
+						"translation": "Мой младший брат умеет плавать.",
+						"focus": "boleh",
+						"distractors": [
+							"bisa",
+							"mampukan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ms-id-4",
+						"text": "Saya tengah makan, nanti saya telefon awak.",
+						"translation": "Я сейчас ем, потом тебе позвоню. (разг.)",
+						"focus": "tengah",
+						"distractors": [
+							"lagi",
+							"sambil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ms-id-5",
+						"text": "Awak dah siap ke?",
+						"translation": "Ты уже готов? (разг.)",
+						"focus": "dah",
+						"distractors": [
+							"udah",
+							"nggak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ms-id-6",
+						"text": "Tolong ambilkan buku itu.",
+						"translation": "Подай мне, пожалуйста, ту книгу.",
+						"focus": "ambilkan",
+						"distractors": [
+							"ambilin",
+							"mengambilin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ms-id-7",
+						"text": "Kasut ini lebih mahal daripada kasut itu.",
+						"translation": "Эти туфли дороже, чем те.",
+						"focus": "daripada",
+						"distractors": [
+							"dari",
+							"dengan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"daripada",
+					"dari",
+					"boleh",
+					"bisa",
+					"tengah",
+					"lagi",
+					"awak",
+					"kamu",
+					"pun",
+					"sedang"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Doubling with affixes",
+			"lesson": {
+				"id": "b1-affixed-doubling",
+				"level": "b1",
+				"title": "Удвоение с аффиксами: bermain-main, kemerah-merahan, tolong-menolong, sebesar-besarnya",
+				"summary": "Удвоение вместе с аффиксами даёт новые значения: ber- или meN- с удвоенным корнем — действие без цели или повторное (berjalan-jalan), ke-...-an — «-оватый» (kemerah-merahan), корень плюс meN- с корнем — «друг друга» (tolong-menolong), se-...-nya — «как можно больше» и т. п.",
+				"pattern": [
+					"ber-X-X: berjalan-jalan, bermain-main, berlari-lari (без цели, для удовольствия, снова и снова)",
+					"ke-X-X-an: kemerah-merahan, kebarat-baratan (-оватый, вроде, на манер)",
+					"X-meN-X: tolong-menolong, surat-menyurat (друг друга); se-X-X-nya: sebesar-besarnya"
+				],
+				"body": [
+					"С ber- или meN- удвоенный корень описывает действие непринуждённое, без определённой цели или повторяющееся: berjalan-jalan (гулять, прогуливаться) от jalan (идти), bermain-main (баловаться, вести себя несерьёзно) от main (играть), berlari-lari (бегать туда-сюда) от lari (бежать), melompat-lompat (подпрыгивать, скакать). Префикс стоит только при первой половине: ber + lari-lari даёт berlari-lari. Сравните berjalan (идти, ехать) и berjalan-jalan (гулять для удовольствия): Kami berjalan-jalan di Melaka (Мы гуляли по Малакке). Jangan bermain-main! значит «Хватит баловаться!».",
+					"Ke-...-an вокруг удвоенного прилагательного или существительного означает «с оттенком», «вроде», «на манер». С цветами оно близко к русскому суффиксу -оват-: kemerah-merahan (красноватый) от merah (красный), kebiru-biruan (синеватый), keputih-putihan (беловатый). С существительными это часто значит «вести себя как», иногда с неодобрением: kebarat-baratan (на западный манер) от barat (запад), kebudak-budakan (ребячливый) от budak (ребёнок). Langit kemerah-merahan значит, что небо красноватое, а не совсем красное.",
+					"В модели «корень плюс meN- с корнем» двое или несколько людей делают что-то друг для друга или друг с другом: tolong-menolong (помогать друг другу) от tolong (помогать), hormat-menghormati (уважать друг друга), kunjung-mengunjungi (навещать друг друга). Префикс получает только вторая половина, а носовой звук подчиняется обычным правилам (tolong даёт menolong; hormat даёт menghormat-, к которому здесь добавляется ещё и -i: menghormati). Некоторые такие слова стали существительными и называют занятие: surat-menyurat (переписка) от surat (письмо).",
+					"Se- плюс удвоенное прилагательное плюс -nya означает «как можно более», «в высшей степени»: sebesar-besarnya (как можно больше, в полной мере) от besar (большой), secepat-cepatnya (как можно быстрее), sebaik-baiknya (как можно лучше). Некоторые из этих слов стали устойчивыми и часто встречаются в инструкциях и объявлениях: selewat-lewatnya (не позднее) от lewat (поздний), sekurang-kurangnya (по меньшей мере), selama-lamanya (навсегда). Sila hantar borang ini selewat-lewatnya pada hari Jumaat значит «Пожалуйста, отправьте этот бланк не позднее пятницы»."
+				],
+				"examples": [
+					{
+						"id": "b1-affixed-doubling-1",
+						"text": "Kanak-kanak itu berlari-lari di padang.",
+						"translation": "Дети бегали туда-сюда по полю.",
+						"focus": "berlari-lari",
+						"distractors": [
+							"lari-berlari",
+							"berlarian-lari"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-2",
+						"text": "Jangan bermain-main semasa guru sedang bercakap.",
+						"translation": "Не балуйтесь, когда говорит учитель.",
+						"focus": "bermain-main",
+						"distractors": [
+							"main-bermain",
+							"bermain-mainan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-3",
+						"text": "Langit kelihatan kemerah-merahan ketika matahari terbenam.",
+						"translation": "Небо кажется красноватым, когда садится солнце.",
+						"focus": "kemerah-merahan",
+						"distractors": [
+							"merah-kemerahan",
+							"memerah-merah"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-4",
+						"text": "Penduduk kampung itu suka tolong-menolong.",
+						"translation": "Жители той деревни любят помогать друг другу.",
+						"focus": "tolong-menolong",
+						"distractors": [
+							"menolong-tolong",
+							"bertolong-tolong"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-5",
+						"text": "Gaya hidupnya agak kebarat-baratan.",
+						"translation": "Он живёт скорее на западный манер.",
+						"focus": "kebarat-baratan",
+						"distractors": [
+							"barat-membarat",
+							"berbarat-barat"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-6",
+						"text": "Sila hantar borang ini selewat-lewatnya pada hari Jumaat.",
+						"translation": "Пожалуйста, отправьте этот бланк не позднее пятницы.",
+						"focus": "selewat-lewatnya",
+						"distractors": [
+							"lewat-melewat",
+							"kelewat-lewatan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-7",
+						"text": "Kami masih berhubung melalui surat-menyurat.",
+						"translation": "Мы всё ещё поддерживаем связь по переписке.",
+						"focus": "surat-menyurat",
+						"distractors": [
+							"menyurat-surat",
+							"bersurat-surat"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-affixed-doubling-8",
+						"text": "Kami berjalan-jalan di Melaka pada hujung minggu.",
+						"translation": "В выходные мы гуляли по Малакке.",
+						"focus": "berjalan-jalan",
+						"distractors": [
+							"jalan-berjalan",
+							"berjalan-jalanan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"main",
+					"lari",
+					"jalan",
+					"merah",
+					"barat",
+					"tolong",
+					"hormat",
+					"surat",
+					"besar",
+					"lewat"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Proverbs and fixed expressions",
+			"lesson": {
+				"id": "b1-peribahasa",
+				"level": "b1",
+				"title": "Пословицы и устойчивые выражения: peribahasa и simpulan bahasa",
+				"summary": "Peribahasa (пословицы и поговорки) и simpulan bahasa (короткие идиомы) — часть повседневного малайского в Малайзии, от школьных сочинений до речей и болтовни. Их смысл не складывается из значений слов, а состав неизменен: учите каждое выражение целиком.",
+				"pattern": [
+					"Peribahasa: bagai aur dengan tebing; seperti katak di bawah tempurung",
+					"Peribahasa: sambil menyelam minum air (убить двух зайцев одним выстрелом)",
+					"Simpulan bahasa: buah tangan, panjang tangan, kaki bangku, besar kepala"
+				],
+				"body": [
+					"Peribahasa (пословица, поговорка) — это традиционные изречения, которые малайзийцы учат в школе и употребляют в речах, сочинениях и разговоре. Многие из них — сравнения с bagai или seperti (как, словно): bagai aur dengan tebing (как бамбук и берег реки), от aur (вид бамбука) и tebing (берег реки), говорят о двух людях или группах, которые зависят друг от друга и помогают друг другу: бамбук удерживает берег, а берег держит бамбук. Seperti katak di bawah tempurung (как лягушка под скорлупой кокоса), от katak (лягушка) и tempurung (скорлупа кокоса), описывает человека ограниченного, который мало знает о мире. Sambil menyelam minum air (ныряя, попить воды), от sambil (одновременно, при этом), menyelam (нырять) и minum (пить), соответствует русскому «убить двух зайцев одним выстрелом»: сделать два дела за один раз.",
+					"Simpulan bahasa (идиома, дословно «языковой узел») — короткие устойчивые сочетания, часто из двух слов, о смысле которых по частям не догадаться. Buah tangan (дословно «плод руки») — гостинец, который приносят в гости, или сувенир из поездки. Panjang tangan (длинная рука) значит «нечист на руку», склонен к воровству; не путайте с русским «у него длинные руки» о влиятельном человеке. Kaki bangku (ножка скамьи) — тот, кто совсем не умеет играть в футбол. Besar kepala (большая голова) значит «упрямый, не слушает советов»; не путайте с besar hati (большое сердце), что значит «довольный и гордый». Ещё вы услышите: ringan tulang (лёгкие кости: трудолюбивый, готовый помочь), mulut murai (сорочий рот: болтун), kaki ayam (куриные ноги: босиком).",
+					"И те и другие выражения неизменны: заменить слово нельзя, поэтому там всегда tempurung, а не какой-то другой сосуд. Simpulan bahasa употребляется в предложении как обычное слово: Dia memang panjang tangan (Он и правда нечист на руку). Peribahasa часто вводят словами seperti kata peribahasa (как гласит пословица) или ibarat (словно) либо просто ставят в конце предложения как комментарий. В речи удачно выбранная пословица звучит тепло и остроумно; в сочинениях и на экзаменах от малайзийских учеников их ждут, но одной или двух на текст вполне достаточно."
+				],
+				"examples": [
+					{
+						"id": "b1-peribahasa-1",
+						"text": "Hubungan dua beradik itu bagai aur dengan tebing.",
+						"translation": "Те брат и сестра держатся друг за друга, как бамбук и берег реки.",
+						"focus": "tebing",
+						"distractors": [
+							"sungai",
+							"pokok"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-peribahasa-2",
+						"text": "Jangan jadi seperti katak di bawah tempurung; keluarlah melihat dunia.",
+						"translation": "Не будь как лягушка под скорлупой кокоса, выйди и посмотри мир.",
+						"focus": "tempurung",
+						"distractors": [
+							"tempayan",
+							"daun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-peribahasa-3",
+						"text": "Dia ke Pulau Pinang untuk bermesyuarat dan melawat neneknya, sambil menyelam minum air.",
+						"translation": "Он поехал на Пинанг на совещание и навестить бабушку: убил двух зайцев одним выстрелом. (дословно: ныряя, попить воды)",
+						"focus": "minum",
+						"distractors": [
+							"makan",
+							"mandi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-peribahasa-4",
+						"text": "Jangan lupa bawa buah tangan apabila melawat rumah nenek.",
+						"translation": "Не забудь принести гостинец, когда пойдёшь к бабушке.",
+						"focus": "buah tangan",
+						"distractors": [
+							"buah kaki",
+							"buah kepala"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-peribahasa-5",
+						"text": "Hati-hati dengan budak itu, dia panjang tangan.",
+						"translation": "Осторожнее с тем мальчишкой, он нечист на руку.",
+						"focus": "tangan",
+						"distractors": [
+							"kaki",
+							"kepala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-peribahasa-6",
+						"text": "Saya kaki bangku, jadi saya jaga gol sahaja.",
+						"translation": "Я совсем не умею играть в футбол, поэтому просто стою на воротах.",
+						"focus": "bangku",
+						"distractors": [
+							"kerusi",
+							"meja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-peribahasa-7",
+						"text": "Budak itu besar kepala, tidak mahu mendengar nasihat.",
+						"translation": "Тот мальчишка упрямый, не хочет слушать советов.",
+						"focus": "kepala",
+						"distractors": [
+							"tangan",
+							"hati"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"peribahasa",
+					"aur",
+					"tebing",
+					"katak",
+					"tempurung",
+					"selam",
+					"buah",
+					"tangan",
+					"bangku",
+					"kepala"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Formal third person: ia, beliau and ianya",
+			"lesson": {
+				"id": "b1-ia-beliau",
+				"level": "b1",
+				"title": "Третье лицо в официальном стиле: ia, beliau, mereka и почему не ianya",
+				"summary": "На письме ia значит «он, она, оно» о предмете (а в официальном стиле и о человеке) и бывает только подлежащим; beliau — уважительное «он» или «она»; mereka — «они», только о людях. Ianya встречается часто, но это не литературная форма: пишите ia.",
+				"pattern": [
+					"ia (только подлежащее): Ia penting. Projek ini penting kerana ia ...",
+					"beliau: он, она (уважительно); mereka: они (о людях); -nya: его, её, ему, ей",
+					"Избегайте ianya: пишите Ia mudah, а не Ianya mudah"
+				],
+				"body": [
+					"В речи dia (он, она) говорят о людях и часто о животных, а название предмета малайзийцы обычно повторяют или опускают. На письме нужно местоимение и для предметов, и это ia: Projek ini penting kerana ia akan membuka banyak peluang pekerjaan (Этот проект важен, потому что он создаст много рабочих мест). Рода у ia нет: оно соответствует и «он», и «она», и «оно». В официальных или старых текстах ia может обозначать и человека, но современные авторы предпочитают для людей dia или beliau. Запомните одно правило: ia бывает только подлежащим. Для дополнения и обладателя берут -nya (или dia о людях): Saya mencari dompet saya tetapi tidak menjumpainya (Я искал свой кошелёк, но не нашёл его), а не menjumpai ia.",
+					"Beliau (он, она) — уважительное третье лицо: о старших, учителях, руководителях, обо всех, у кого есть титул, и об уважаемых людях, которых уже нет в живых. Оно бывает подлежащим, дополнением и обладателем: Beliau ialah bekas Perdana Menteri (Он бывший премьер-министр), gaji beliau (его зарплата). Dia не грубо, но в новостях, речах и текстах о таких людях ожидают beliau. Никогда не говорите так о себе, о детях, животных и вещах.",
+					"Ianya (ia плюс -nya) встречается в малайзийских текстах и речи повсюду, часто там, где по-английски стоит it is: Ianya mudah. Нормативная грамматика, которой учат в школе и которой придерживается Dewan Bahasa dan Pustaka (государственный институт языка), эту форму не признаёт: пишите Ia mudah (Это легко) или перестройте фразу. На экзаменах ianya отмечают как ошибку.",
+					"Mereka (они) говорят только о людях: Mereka sudah sampai (Они уже приехали). Русское «они» годится и для предметов, а mereka — нет: если предметов несколько, повторите существительное или возьмите semuanya (все они) или ia: Buku-buku ini mahal, tetapi semuanya berguna (Эти книги дорогие, но все они полезны). Принадлежность человеку можно выразить и с помощью -nya, и полным местоимением (keretanya или, в речи, kereta dia, его машина), а kereta mereka — это «их машина»."
+				],
+				"examples": [
+					{
+						"id": "b1-ia-beliau-1",
+						"text": "Projek ini penting kerana ia akan membuka banyak peluang pekerjaan.",
+						"translation": "Этот проект важен, потому что он создаст много рабочих мест.",
+						"focus": "ia",
+						"distractors": [
+							"ianya",
+							"beliau"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ia-beliau-2",
+						"text": "Menara Kuala Lumpur dibuka pada tahun 1996. Ia setinggi 421 meter.",
+						"translation": "Телебашня Куала-Лумпура открылась в 1996 году. Её высота 421 метр.",
+						"focus": "Ia",
+						"distractors": [
+							"Ianya",
+							"Mereka"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ia-beliau-3",
+						"text": "Beliau ialah bekas Perdana Menteri Malaysia.",
+						"translation": "Он бывший премьер-министр Малайзии. (с уважением)",
+						"focus": "Beliau",
+						"distractors": [
+							"Ianya",
+							"Beliaunya"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ia-beliau-4",
+						"text": "Mereka sudah sampai di lapangan terbang.",
+						"translation": "Они уже прибыли в аэропорт.",
+						"focus": "Mereka",
+						"distractors": [
+							"Ianya",
+							"Ia-ia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ia-beliau-5",
+						"text": "Saya mencari dompet saya tetapi tidak menjumpainya.",
+						"translation": "Я искал свой кошелёк, но не нашёл его.",
+						"focus": "menjumpainya",
+						"distractors": [
+							"menjumpai ia",
+							"menjumpai ianya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ia-beliau-6",
+						"text": "Datuk Ismail menderma sebahagian daripada gaji beliau kepada rumah anak yatim.",
+						"translation": "Датук Исмаил жертвует часть своей зарплаты детскому дому.",
+						"focus": "beliau",
+						"distractors": [
+							"ia",
+							"ianya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ia-beliau-7",
+						"text": "Buku-buku ini mahal, tetapi semuanya berguna.",
+						"translation": "Эти книги дорогие, но все они полезны.",
+						"focus": "semuanya",
+						"distractors": [
+							"mereka",
+							"beliau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ia",
+					"beliau",
+					"mereka",
+					"dia",
+					"nya",
+					"semua"
+				]
+			}
+		}
+	]
+}

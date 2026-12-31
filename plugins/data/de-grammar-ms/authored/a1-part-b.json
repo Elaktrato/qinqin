@@ -268,7 +268,7 @@
 				],
 				"body": [
 					"Bentuk perintah (Imperativ) digunakan untuk arahan, permintaan, nasihat dan suruhan. Kata kerja berada di hadapan sekali, dan ayat sering berakhir dengan tanda seru. Perkataan bitte (tolong, sila) menjadikan permintaan lebih mesra: Nehmen Sie bitte Platz! (Sila duduk.) Dalam bahasa Melayu, “Datang!” boleh ditujukan kepada seorang atau ramai orang tanpa perubahan bentuk. Bahasa Jerman mempunyai tiga bentuk: satu untuk seorang yang anda panggil du, satu untuk beberapa orang yang anda panggil du (ihr), dan satu untuk Sie yang sopan.",
-					"Untuk du, ambil bentuk kala kini, buang du dan buang akhiran -st (hanya -t jika dasar kata berakhir dengan -s, -ß atau -z: du liest, Lies!): du kommst menjadi Komm!, du machst menjadi Mach! Kata kerja yang menukar e kepada i atau ie mengekalkan perubahan itu: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! Kata kerja yang menukar a kepada ä kehilangan perubahan itu dalam bentuk perintah: du fährst, tetapi Fahr! Untuk ihr, bentuk perintah sama dengan kala kini, cuma tanpa ihr: ihr kommt, Kommt! Untuk Sie, ambil bentuk kala kini dan letakkan Sie selepas kata kerja: Kommen Sie! Jika dasar kata berakhir dengan -t atau -d, bentuk du ditambah -e: Warte! Arbeite! Dengan kata kerja boleh pisah, awalan pergi ke akhir ayat: Steh auf! Kata kerja sein tidak teratur: Sei leise!, Seid leise!, Seien Sie leise!",
+					"Untuk du, ambil bentuk kala kini, buang du dan buang akhiran -st (hanya -t jika dasar kata berakhir dengan -s, -ß atau -z: du liest, Lies!): du kommst menjadi Komm!, du machst menjadi Mach! Kata kerja yang menukar e kepada i atau ie mengekalkan perubahan itu: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! Kata kerja yang menukar a kepada ä kehilangan perubahan itu dalam bentuk perintah: du fährst, tetapi Fahr! Untuk ihr, bentuk perintah sama dengan kala kini, cuma tanpa ihr: ihr kommt, Kommt! Untuk Sie, ambil bentuk kala kini dan letakkan Sie selepas kata kerja: Kommen Sie! Jika dasar kata berakhir dengan -t atau -d, bentuk du biasanya ditambah -e: Warte! Arbeite! Dengan kata kerja boleh pisah, awalan pergi ke akhir ayat: Steh auf! Kata kerja sein tidak teratur: Sei leise!, Seid leise!, Seien Sie leise!",
 					"Kesalahan yang lazim ialah Les! dan bukannya Lies!, kerana perubahan daripada e kepada ie tertinggal, dan Kommst! dan bukannya Komm!, kerana akhiran -st tidak dibuang. Dalam bentuk Sie, ingat bahawa Sie mesti kekal dalam ayat. Contoh kontras ialah soalan: Kommst du heute mit? Di sini juga kata kerja berada di hadapan sekali, tetapi ada akhiran -st dan kata ganti nama du, kerana ayat itu soalan, bukan perintah."
 				],
 				"examples": [
@@ -1631,7 +1631,7 @@
 					{
 						"id": "a1-dative-pronouns-2",
 						"text": "Mir geht es gut, danke.",
-						"translation": "Saya khabar baik, terima kasih.",
+						"translation": "Khabar saya baik, terima kasih.",
 						"focus": "Mir",
 						"distractors": [
 							"Ich",

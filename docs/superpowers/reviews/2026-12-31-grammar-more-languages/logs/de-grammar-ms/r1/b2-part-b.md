@@ -1,0 +1,24 @@
+FIXES: 21 BLOCKING: 0
+- b2-funktionsverben: “almost loses” instead of “loses most of”: hampir kehilangan makna asalnya → kehilangan sebahagian besar makna asalnya
+- b2-modal-particles: unquoted Malay word reads as part of the sentence: seperti sajalah atau memang begitulah keadaannya; → seperti “sajalah” atau “memang begitulah keadaannya”;
+- b2-modal-particles: unquoted Malay word reads as part of the sentence: seperti agaknya atau mungkin: → seperti “agaknya” atau “mungkin”:
+- b2-modal-particles: unquoted Malay word reads as part of the sentence: seperti sebenarnya atau pula dalam soalan → seperti “sebenarnya” atau “pula” dalam soalan
+- b2-wer-was-relative: colloquial bare verb in a neutral sentence: (Sesiapa yang datang lewat mesti tunggu di luar) → (Sesiapa yang datang lewat mesti menunggu di luar)
+- b2-wer-was-relative: colloquial bare verb in a neutral sentence: E 1 Sesiapa yang datang lewat mesti tunggu di luar. → E 1 Sesiapa yang datang lewat mesti menunggu di luar.
+- b2-wer-was-relative: unquoted Malay word reads as part of the sentence: Tidak seperti siapa, yang bentuknya → Tidak seperti “siapa” yang bentuknya
+- b2-wer-was-relative: unquoted Malay word reads as part of the sentence: kerana yang digunakan dalam semua hal ini → kerana “yang” digunakan dalam semua hal ini
+- b2-double-infinitive: unquoted Malay word reads as part of the sentence: kata seperti mesti dan boleh tidak berubah → kata seperti “mesti” dan “boleh” tidak berubah
+- b2-concessive: gloss of wenn auch said “although only” (wenn auch nur): menambah batasan (walaupun hanya); → menambah batasan (walaupun);
+- b2-concessive: unquoted Malay word reads as part of the sentence: kerana walaupun dalam bahasa Melayu boleh → kerana “walaupun” dalam bahasa Melayu boleh
+- b2-concessive: unquoted Malay word reads as part of the sentence: seperti tetapi dalam bukan ... tetapi. Kata tetapi boleh → seperti “tetapi” dalam “bukan ... tetapi”. Kata “tetapi” boleh
+- b2-causal-connectors: unquoted Malay word reads as part of the sentence: selepas oleh itu atau akibatnya, subjek → selepas “oleh itu” atau “akibatnya”, subjek
+- b2-causal-connectors: soalnya in this sense is Indonesian: Nämlich (sebenarnya, soalnya) → Nämlich (sebenarnya, sebabnya)
+- b2-causal-connectors: unquoted Malay word reads as part of the sentence: walaupun sebenarnya boleh berada → walaupun kata “sebenarnya” boleh berada
+- b2-haben-zu: ungrammatical terlupa with zu as subject; unquoted Malay word reads as part of the sentence: zu mudah terlupa kerana selepas mesti atau perlu, kata → zu mudah tertinggal kerana selepas “mesti” atau “perlu”, kata
+- b2-je-nachdem: pilihan mana pun is Indonesian wording: S Je nachdem, ob/wie ... bermaksud bergantung pada sama ada / bagaimana ... Ob ... oder (nicht) menyatakan bahawa pilihan mana pun yang benar, hasilnya sama → S Je nachdem, ob/wie ... bermaksud bergantung pada sama ada / bagaimana ... Ob ... oder (nicht) menyatakan bahawa tidak kira pilihan mana yang benar, hasilnya sama
+- b2-je-nachdem: pilihan mana pun is Indonesian wording: B Ob ... oder (nicht) menyatakan bahawa pilihan mana pun yang benar, hasilnya sama, seperti sama ada ... atau tidak dalam → B Ob ... oder (nicht) menyatakan bahawa tidak kira pilihan mana yang benar, hasilnya sama, seperti “sama ada ... atau tidak” dalam
+- b2-je-nachdem: unquoted Malay word reads as part of the sentence: boleh berkata sama ada, gunakan → boleh berkata “sama ada”, gunakan
+- b2-je-nachdem: unquoted Malay word reads as part of the sentence: kata hubung waktu selepas daripada B1 → kata hubung waktu “selepas” daripada B1
+- b2-adjective-prepositions: unquoted Malay word reads as part of the sentence: tetapi dengan yang sama menyesatkan → tetapi kata “dengan” yang sama menyesatkan
+## Source issues
+- none

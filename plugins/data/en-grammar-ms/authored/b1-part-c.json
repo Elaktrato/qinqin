@@ -1,0 +1,1430 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 19,
+			"label": "stop doing or stop to do?",
+			"lesson": {
+				"id": "b1-ing-or-to-meaning",
+				"level": "b1",
+				"title": "Kata kerja dengan -ing atau to: stop doing atau stop to do?",
+				"summary": "Selepas remember, forget, stop, try, regret dan go on, maknanya berubah mengikut -ing atau to: remember doing ialah kenangan, remember to do ialah tugas; stop doing bermaksud berhenti melakukan sesuatu, stop to do bermaksud berhenti sebentar untuk melakukan sesuatu.",
+				"pattern": [
+					"remember/forget doing (kenangan) · remember/forget to do (tugas yang perlu diingat)",
+					"stop doing (tidak buat lagi) · stop to do (singgah untuk) · try doing (cuba-cuba) · try to do (berusaha)",
+					"regret doing (menyesal) · regret to say (dukacita memaklumkan) · like doing · would like to do"
+				],
+				"body": [
+					"Kebanyakan kata kerja memerlukan sama ada -ing atau to + bentuk dasar; dengan beberapa kata kerja (begin, bermula; start, mula) kedua-duanya boleh digunakan tanpa perbezaan makna. Namun dengan beberapa kata kerja penting, bentuk itu mengubah maksud. Panduan mudahnya: -ing memandang kepada sesuatu yang sudah berlaku atau sedang berlaku; to memandang ke hadapan, kepada sesuatu yang masih perlu dilakukan. I remember locking the door (saya ingat bahawa saya sudah mengunci pintu) ialah kenangan tentang masa lampau. Remember to lock the door (ingat, kunci pintu) ialah tugas yang belum dilakukan. Dalam bahasa Melayu, “ingat” dipakai untuk kedua-duanya, jadi perhatikan bentuk kata kerja selepasnya. Begitu juga dengan forget: I'll never forget seeing the sea for the first time (saya tidak akan lupa saat saya melihat laut buat kali pertama) berbanding dengan I forgot to buy milk (saya terlupa membeli susu). Forget doing hampir selalu muncul bersama never sahaja; dalam kehidupan harian, anda biasanya memerlukan forget to do.",
+					"Dengan stop, perbezaannya amat besar. Stop doing bermaksud tidak melakukan sesuatu lagi: My dad stopped smoking (ayah saya sudah berhenti merokok). Stop to do bermaksud berhenti sebentar untuk melakukan perkara lain; to di sini bermaksud untuk: We stopped to have lunch (kami singgah untuk makan tengah hari). Penutur bahasa Melayu mudah tersilap kerana “berhenti” dipakai dalam kedua-dua ayat. Jika anda berkata stopped to smoke sedangkan maksud anda berhenti merokok, pendengar faham bahawa orang itu berehat sebentar untuk menghisap rokok. Try juga mempunyai dua makna. Try to do (berusaha, cuba) dipakai untuk sesuatu yang sukar dan mungkin tidak berjaya: I tried to open the window, but it was stuck (saya cuba membuka tingkap, tetapi tingkap itu tersekat). Try doing pula bermaksud mencuba sesuatu sebagai percubaan, untuk melihat sama ada cara itu membantu: Try turning it off and on again (cuba matikan, kemudian hidupkan semula).",
+					"Regret doing bermaksud menyesali sesuatu yang telah dilakukan: I regret not studying harder (saya menyesal kerana tidak belajar dengan lebih tekun). Regret to say, regret to tell atau regret to inform ialah ungkapan formal untuk berita buruk: We regret to inform you that your flight has been cancelled (dukacita dimaklumkan bahawa penerbangan anda telah dibatalkan). Go on doing bermaksud meneruskan sesuatu (She went on talking, dia terus bercakap), manakala go on to do bermaksud melakukan sesuatu yang baharu selepas itu (He went on to become a doctor, kemudian dia menjadi doktor). Akhir sekali, I like cooking (saya suka memasak) menyatakan kegemaran anda secara umum, tetapi I'd like to book a table (saya ingin menempah meja) ialah permintaan yang sopan. Jika kata kerja mengikuti would like, kata kerja itu sentiasa memakai to."
+				],
+				"examples": [
+					{
+						"id": "b1-ing-or-to-meaning-1",
+						"text": "I clearly remember locking the door when we left.",
+						"translation": "Saya ingat dengan jelas bahawa saya sudah mengunci pintu semasa kami keluar.",
+						"focus": "locking",
+						"distractors": [
+							"to lock",
+							"lock"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-2",
+						"text": "Please remember to post this letter on your way to work.",
+						"translation": "Tolong ingat untuk mengepos surat ini dalam perjalanan ke tempat kerja.",
+						"focus": "to post",
+						"distractors": [
+							"posting",
+							"post"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-3",
+						"text": "We were hungry, so we stopped to have lunch at a pub.",
+						"translation": "Kami lapar, jadi kami singgah di sebuah pub untuk makan tengah hari.",
+						"focus": "to have",
+						"distractors": [
+							"having",
+							"have"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-4",
+						"text": "My dad stopped smoking ten years ago.",
+						"translation": "Ayah saya berhenti merokok sepuluh tahun yang lalu (sekarang dia tidak merokok lagi).",
+						"focus": "smoking",
+						"distractors": [
+							"to smoke",
+							"smoke"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-5",
+						"text": "I tried to open the window, but it was stuck.",
+						"translation": "Saya cuba membuka tingkap, tetapi tingkap itu tersekat.",
+						"focus": "to open",
+						"distractors": [
+							"to opening",
+							"open"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-6",
+						"text": "We regret to inform you that your flight has been cancelled.",
+						"translation": "Dukacita dimaklumkan bahawa penerbangan anda telah dibatalkan.",
+						"focus": "to inform",
+						"distractors": [
+							"informing",
+							"inform"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-7",
+						"text": "I regret not studying harder at school.",
+						"translation": "Saya menyesal kerana tidak belajar dengan lebih tekun semasa di sekolah.",
+						"focus": "studying",
+						"distractors": [
+							"to study",
+							"study"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ing-or-to-meaning-8",
+						"text": "I'd like to book a table for four, please.",
+						"translation": "Saya ingin menempah meja untuk empat orang.",
+						"focus": "to book",
+						"distractors": [
+							"booking",
+							"book"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"remember",
+					"forget",
+					"stop",
+					"try",
+					"regret",
+					"like"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Articles: life, the life, a life",
+			"lesson": {
+				"id": "b1-articles",
+				"level": "b1",
+				"title": "Artikel: life, the life, a life – bilakah artikel tidak digunakan?",
+				"summary": "Apabila bercakap secara umum, bahasa Inggeris tidak memakai artikel: Life is short, Dogs are loyal, I like music. The hanya untuk sesuatu yang tertentu. Go to bed, have breakfast, play tennis dan banyak nama tempat seperti Britain atau Mount Everest juga tanpa artikel.",
+				"pattern": [
+					"umum: tanpa artikel: Life is short. Dogs need exercise. I like music.",
+					"tertentu: the: the music in this film, the dogs next door",
+					"go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, tetapi Britain"
+				],
+				"body": [
+					"Bahasa Melayu tidak mempunyai artikel, jadi anda perlu belajar bila the diperlukan dan bila tidak. Setelah biasa dengan the, ramai pelajar meletakkannya di merata-rata tempat. Hidup ini singkat ialah Life is short, bukan The life is short. Saya suka muzik ialah I like music. Peraturannya: jika anda bercakap secara umum tentang kata nama tak boleh bilang (life, kehidupan; music, muzik; love, cinta; money, wang) atau tentang seluruh kumpulan dalam bentuk jamak (dogs, anjing; children, kanak-kanak), tiada artikel: Dogs need a lot of exercise (anjing memerlukan banyak senaman). The hanya digunakan apabila anda memaksudkan sesuatu yang tertentu, yang jelas daripada ayat atau keadaan: The music in this film is wonderful (muzik dalam filem ini sungguh indah), the dogs next door (anjing-anjing jiran sebelah). Jadi, tanya diri sendiri: adakah saya maksudkan benda itu secara umum, atau yang satu ini sahaja?",
+					"Dengan sesetengah tempat, tujuan anda berada di situ yang menentukan. School (sekolah), university (universiti), hospital (hospital), prison (penjara), church (gereja), bed (katil) dan work (tempat kerja) tidak memakai the apabila yang dimaksudkan ialah tujuan utamanya: go to school (pergi ke sekolah sebagai murid), go to bed (masuk tidur), go to work (pergi kerja), be in hospital (dirawat di hospital sebagai pesakit). Jika anda ke situ atas sebab lain, misalnya sebagai pelawat atau tukang, gunakan the: I went to the school to talk to his teacher (saya pergi ke sekolah itu untuk bercakap dengan gurunya). Dalam bahasa Inggeris Amerika, orang menyebut in the hospital; dalam bahasa Inggeris British, in hospital. Waktu makan dan sukan juga tidak memakai artikel: have breakfast (bersarapan), have lunch, have dinner, play tennis (bermain tenis), play football. Artikel muncul terutamanya apabila ada kata adjektif di hadapannya: We had a big breakfast (kami bersarapan dengan banyak).",
+					"Untuk nama tempat, ada pembahagian yang mudah. Yang tidak memakai artikel ialah kebanyakan negara, bandar, benua, gunung tunggal dan tasik: Britain, England, France, London, Europe, Mount Everest, Lake Geneva (Tasik Geneva). Yang memakai the ialah negara yang namanya mengandungi Kingdom, States atau Republic dan negara dengan nama jamak (the UK, the United States, the Netherlands), sungai (the Thames), laut dan lautan (the Atlantic) serta banjaran gunung (the Alps, the Pyrenees). Dalam bahasa Melayu semua nama ini tanpa artikel, jadi the mudah tertinggal pada the UK, the Thames atau the Alps. Sebaliknya, jangan pula menambah the pada semua nama: the Mount Everest, the Lake Geneva dan the Switzerland salah. Yang betul ialah Mount Everest, Lake Geneva dan Switzerland, tetapi the Alps (Banjaran Alps)."
+				],
+				"examples": [
+					{
+						"id": "b1-articles-1",
+						"text": "Life is too short to worry about small things.",
+						"translation": "Hidup ini terlalu singkat untuk merisaukan perkara kecil.",
+						"focus": "Life",
+						"distractors": [
+							"The life",
+							"A life"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-2",
+						"text": "The music in this film is wonderful.",
+						"translation": "Muzik dalam filem ini sungguh indah.",
+						"focus": "The music",
+						"distractors": [
+							"Music",
+							"A music"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-3",
+						"text": "In general, dogs need more exercise than cats.",
+						"translation": "Secara umum, anjing memerlukan lebih banyak senaman daripada kucing.",
+						"focus": "dogs",
+						"distractors": [
+							"the dogs",
+							"a dog"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-4",
+						"text": "It's late, so I'm going to bed.",
+						"translation": "Hari sudah lewat, jadi saya hendak masuk tidur.",
+						"focus": "to bed",
+						"distractors": [
+							"to the bed",
+							"in bed"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-5",
+						"text": "We usually have breakfast at about seven.",
+						"translation": "Kami biasanya bersarapan pada kira-kira pukul tujuh.",
+						"focus": "breakfast",
+						"distractors": [
+							"the breakfast",
+							"a breakfast"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-6",
+						"text": "My sister plays tennis every Saturday.",
+						"translation": "Kakak saya bermain tenis setiap hari Sabtu.",
+						"focus": "tennis",
+						"distractors": [
+							"the tennis",
+							"a tennis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-7",
+						"text": "We spent a week walking in the Alps.",
+						"translation": "Kami menghabiskan seminggu berjalan kaki di Banjaran Alps.",
+						"focus": "the Alps",
+						"distractors": [
+							"Alps",
+							"an Alps"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-articles-8",
+						"text": "Mount Everest is the highest mountain in the world.",
+						"translation": "Gunung Everest ialah gunung yang tertinggi di dunia.",
+						"focus": "Mount Everest",
+						"distractors": [
+							"The Mount Everest",
+							"A Mount Everest"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"life",
+					"music",
+					"dog",
+					"school",
+					"hospital",
+					"bed",
+					"breakfast",
+					"tennis"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "although, however, despite",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "Menyatakan pertentangan: although, however, despite",
+				"summary": "Although dan even though memulakan klausa bawahan, despite dan in spite of berada sebelum kata nama atau bentuk -ing, dan however menghubungkan dua ayat. Penting: selepas although, jangan gunakan but dalam klausa utama.",
+				"pattern": [
+					"although / even though + klausa: Although it was raining, we went out.",
+					"despite / in spite of + kata nama atau -ing: Despite the rain... · despite feeling ill",
+					"Ayat. However, ayat. · but, yet · whereas, while (perbandingan) · bukan although ... but"
+				],
+				"body": [
+					"Although (walaupun) dan even though (walaupun, sungguhpun; sedikit lebih kuat) memulakan klausa bawahan yang mempunyai subjek dan kata kerja: Although it was raining, we went for a walk (walaupun hari hujan, kami pergi bersiar-siar). Klausa bawahan itu boleh juga berada di belakang: We went for a walk although it was raining. Despite dan in spite of (walaupun, meskipun) membawa makna yang sama, tetapi selepasnya bukan klausa, sebaliknya kata nama atau bentuk -ing: Despite the rain (walaupun hujan), She went to work despite feeling ill (dia pergi kerja walaupun berasa tidak sihat). Perhatikan bentuknya: despite tanpa of, tetapi in spite of dengan of. Bentuk despite of tidak wujud.",
+					"However (namun, walau bagaimanapun) menghubungkan dua ayat yang berdiri sendiri. Biasanya however berada pada awal ayat kedua, selepas noktah atau koma bertitik, dan diikuti koma: The hotel was lovely. However, it was very expensive (hotel itu cantik; namun, harganya sangat mahal). Dalam perbualan, orang lebih mudah menggunakan but (tetapi): It was a cold day, but the sun was shining (hari itu sejuk, tetapi matahari bersinar). Yet (namun begitu) kedengaran sedikit lebih formal dan menekankan rasa hairan: He's very rich, yet he's never happy (dia sangat kaya, namun tidak pernah bahagia). Whereas dan while (manakala, sedangkan) membandingkan dua perkara yang sekadar berbeza: My brother loves football, whereas I prefer swimming (abang saya sangat suka bola sepak, manakala saya lebih suka berenang).",
+					"Satu kesilapan yang kerap ialah menggabungkan although dengan but, kerana dalam pertuturan bahasa Melayu pun orang sering menyebut walaupun ..., tetapi ... Dalam bahasa Inggeris, satu kata hubung sudah cukup untuk pertentangan itu: Although the flat is small, it's very comfortable (walaupun flat itu kecil, flat itu sangat selesa), atau: The flat is small, but it's very comfortable. Although bersama but adalah salah. Jangan juga keliru antara despite dengan although. Dalam bahasa Melayu, “walaupun” boleh dipakai untuk kedua-duanya, tetapi dalam bahasa Inggeris klausa lengkap dengan kata kerja memerlukan although (although it rained), manakala kata nama memerlukan despite (despite the rain). Jika anda tetap mahu menggunakan klausa selepas despite, gunakan despite the fact that (walaupun hakikatnya): despite the fact that it rained."
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Although it was raining, we went for a walk.",
+						"translation": "Walaupun hari sedang hujan, kami pergi bersiar-siar.",
+						"focus": "Although",
+						"distractors": [
+							"Despite",
+							"However"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Despite the rain, we went for a walk.",
+						"translation": "Meskipun hujan, kami pergi bersiar-siar. (Dalam ayat Inggeris, hujan ialah kata nama: the rain.)",
+						"focus": "Despite",
+						"distractors": [
+							"Although",
+							"Even though"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "She went to work despite feeling ill.",
+						"translation": "Dia pergi kerja walaupun berasa tidak sihat.",
+						"focus": "despite",
+						"distractors": [
+							"despite of",
+							"in spite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "The hotel was lovely. However, it was very expensive.",
+						"translation": "Hotel itu cantik. Namun, harganya sangat mahal.",
+						"focus": "However",
+						"distractors": [
+							"Even though",
+							"Despite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Even though he's lived here for years, he still gets lost.",
+						"translation": "Walaupun dia sudah bertahun-tahun tinggal di sini, dia masih tersesat.",
+						"focus": "Even though",
+						"distractors": [
+							"Even",
+							"Despite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Although the flat is small, it's very comfortable.",
+						"translation": "Walaupun flat itu kecil, flat itu sangat selesa.",
+						"focus": "it's",
+						"distractors": [
+							"but it's",
+							"however it's"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "My brother loves football, whereas I prefer swimming.",
+						"translation": "Abang saya sangat suka bola sepak, manakala saya lebih suka berenang.",
+						"focus": "whereas",
+						"distractors": [
+							"despite",
+							"in spite of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "It was a cold day, but the sun was shining.",
+						"translation": "Hari itu sejuk, tetapi matahari bersinar.",
+						"focus": "but",
+						"distractors": [
+							"despite",
+							"in spite of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"although",
+					"however",
+					"despite",
+					"spite",
+					"whereas",
+					"yet"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "so that, in order to, so...that",
+			"lesson": {
+				"id": "b1-purpose-result",
+				"level": "b1",
+				"title": "Tujuan dan akibat: to, in order to, so that dan so ... that",
+				"summary": "Tujuan (untuk apa?) dinyatakan dengan to, in order to, so as to atau so that, tetapi bukan for + to. Sebelum kata nama gunakan for: for a coffee. Akibat dinyatakan dengan so + kata adjektif + that, such a + kata adjektif + kata nama + that, so atau as a result.",
+				"pattern": [
+					"Tujuan: to / in order to / so as to + bentuk dasar · so that + can/could/will/would · for + kata nama",
+					"Akibat: so + kata adjektif + that · such (a) + kata adjektif + kata nama + that",
+					"Akibat antara ayat: so · therefore · as a result"
+				],
+				"body": [
+					"Untuk menyatakan tujuan sesuatu perbuatan, to + bentuk dasar biasanya sudah cukup dalam bahasa Inggeris, sedangkan bahasa Melayu memakai “untuk”: I went to the shop to buy some bread (saya pergi ke kedai untuk membeli roti). In order to dan so as to (untuk, supaya) membawa maksud yang sama tetapi lebih formal. Bentuk nafinya ialah in order not to dan so as not to: We spoke quietly in order not to wake the baby (kami bercakap perlahan-lahan supaya bayi itu tidak terjaga). “Untuk” boleh bermaksud to dan juga for, jadi pelajar mudah berkata for to buy atau for buying. Itu salah. Bagi tujuan sesuatu perbuatan, for hanya berada sebelum kata nama: Let's stop for a coffee (mari kita singgah minum kopi), tetapi I stopped to buy a coffee. For + -ing hanya menerangkan kegunaan sesuatu benda: a knife for cutting bread (pisau untuk memotong roti).",
+					"So that (supaya, agar) diperlukan terutamanya apabila orang lain yang melakukan perbuatan dalam tujuan itu atau apabila kata kerja modal diperlukan. Selepasnya ada klausa lengkap, biasanya dengan can atau will untuk masa kini dan could atau would untuk masa lampau: I left early so that I could catch the train (saya bertolak awal supaya sempat menaiki kereta api). I'll write it down so that I don't forget (saya akan mencatatnya supaya tidak lupa). Dalam perbualan, that sering digugurkan: I left early so I could catch the train.",
+					"Untuk akibat (sehingga, begitu ... sehingga) ada dua pola tetap. So berada sebelum kata adjektif atau kata keterangan sahaja: It was so cold that the lake froze (cuaca begitu sejuk sehingga tasik itu membeku). Such berada sebelum kata nama, dengan a jika kata nama itu boleh bilang dan tunggal: It was such a nice day that we had lunch in the garden (hari itu begitu indah sehingga kami makan tengah hari di taman). Antara dua klausa, akibat dinyatakan dengan so (jadi, oleh itu): The road was closed, so we had to take the motorway (jalan itu ditutup, jadi kami terpaksa menggunakan lebuh raya). Yang lebih formal ialah therefore (oleh itu) dan as a result (akibatnya): The trains were cancelled. As a result, many people were late for work."
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-result-1",
+						"text": "I went to the shop to buy some bread.",
+						"translation": "Saya pergi ke kedai untuk membeli roti.",
+						"focus": "to buy",
+						"distractors": [
+							"for buying",
+							"for to buy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-2",
+						"text": "I left early so that I could catch the train.",
+						"translation": "Saya bertolak awal supaya saya sempat menaiki kereta api itu.",
+						"focus": "so that",
+						"distractors": [
+							"for",
+							"in order to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-3",
+						"text": "Let's stop for a coffee.",
+						"translation": "Mari kita singgah minum kopi.",
+						"focus": "for",
+						"distractors": [
+							"to",
+							"for to"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-4",
+						"text": "We spoke quietly in order not to wake the baby.",
+						"translation": "Kami bercakap perlahan-lahan supaya tidak mengejutkan bayi itu.",
+						"focus": "in order not to",
+						"distractors": [
+							"for not to",
+							"so that not to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-5",
+						"text": "It was so cold that the lake froze.",
+						"translation": "Cuaca begitu sejuk sehingga tasik itu membeku.",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-6",
+						"text": "It was such a nice day that we had lunch in the garden.",
+						"translation": "Hari itu begitu indah sehingga kami makan tengah hari di taman.",
+						"focus": "such a",
+						"distractors": [
+							"so",
+							"such"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-7",
+						"text": "The trains were cancelled. As a result, many people were late for work.",
+						"translation": "Perkhidmatan kereta api dibatalkan. Akibatnya, ramai orang lewat ke tempat kerja.",
+						"focus": "As a result",
+						"distractors": [
+							"So that",
+							"In order to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-result-8",
+						"text": "The road was closed, so we had to take the motorway.",
+						"translation": "Jalan itu ditutup, jadi kami terpaksa menggunakan lebuh raya.",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"in order"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"order",
+					"so",
+					"such",
+					"therefore",
+					"result",
+					"for"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "be used to and get used to",
+			"lesson": {
+				"id": "b1-be-used-to",
+				"level": "b1",
+				"title": "be used to dan get used to: sudah biasa dengan sesuatu",
+				"summary": "I'm used to getting up early bermaksud saya sudah biasa bangun awal; get used to bermaksud membiasakan diri. Selepasnya ada kata nama atau bentuk -ing. Lain sekali maknanya used to + bentuk dasar untuk kebiasaan dahulu: I used to smoke.",
+				"pattern": [
+					"be used to + kata nama / -ing: I'm used to the noise. I'm used to getting up early.",
+					"get used to + kata nama / -ing: You'll soon get used to it.",
+					"dahulu: used to + bentuk dasar (kebiasaan dan keadaan) · would + bentuk dasar (perbuatan sahaja)"
+				],
+				"body": [
+					"Be used to (sudah biasa dengan sesuatu) menyatakan bahawa sesuatu itu tidak asing dan tidak sukar lagi bagi anda: I'm used to getting up early (saya sudah biasa bangun awal). She isn't used to the British weather yet (dia belum biasa dengan cuaca British). Get used to (membiasakan diri dengan sesuatu) menyatakan prosesnya, iaitu perubahan daripada belum biasa kepada biasa: It took me months to get used to driving on the left (saya mengambil masa berbulan-bulan untuk membiasakan diri memandu di sebelah kiri). You'll soon get used to it (tidak lama lagi awak akan biasa). Kedua-dua ungkapan ini boleh dipakai dalam semua kala, kerana be dan get berubah bentuk seperti biasa: I was used to, I've got used to, I'll get used to.",
+					"To dalam be used to dan get used to ialah kata sendi nama, bukan sebahagian daripada infinitif. Oleh itu, selepasnya ada kata nama, kata ganti nama atau bentuk -ing, tetapi bukan bentuk dasar: I'm used to getting up early, bukan I'm used to get up early. Di sinilah pelajar kerap tersilap, kerana to begitu sering berada sebelum bentuk dasar, dan dalam bahasa Melayu kita hanya menyebut biasa bangun, tanpa bentuk khas. Ada satu ujian yang membantu: jika anda boleh menggantikan kata kerja itu dengan it (I'm used to it), to ialah kata sendi nama dan kata kerja memerlukan -ing. Dalam ayat tanya pun sama: Are you used to working at night? (adakah awak sudah biasa bekerja pada waktu malam?)",
+					"Used to + bentuk dasar tanpa be (dahulu, dulu selalu) lain sekali maknanya. Ungkapan ini menceritakan kebiasaan dan keadaan pada masa lampau yang sudah tiada sekarang: We used to live in Manchester, but now we live in Leeds (dulu kami tinggal di Manchester, tetapi sekarang kami tinggal di Leeds). I used to have long hair (dulu rambut saya panjang). Untuk perbuatan yang berulang dalam cerita dan kenangan, anda boleh juga memakai would: Every summer we would go to the seaside (setiap musim panas kami pergi ke tepi laut). Namun would hanya sesuai untuk perbuatan, bukan untuk keadaan seperti have, live, be atau like. Jadi, I used to have long hair tidak boleh diganti dengan I would have long hair."
+				],
+				"examples": [
+					{
+						"id": "b1-be-used-to-1",
+						"text": "I'm used to getting up early.",
+						"translation": "Saya sudah biasa bangun awal.",
+						"focus": "getting",
+						"distractors": [
+							"get",
+							"got"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-2",
+						"text": "It took me months to get used to driving on the left.",
+						"translation": "Saya mengambil masa berbulan-bulan untuk membiasakan diri memandu di sebelah kiri.",
+						"focus": "get used to",
+						"distractors": [
+							"be used to",
+							"use to"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-3",
+						"text": "We used to live in Manchester, but now we live in Leeds.",
+						"translation": "Dulu kami tinggal di Manchester, tetapi sekarang kami tinggal di Leeds.",
+						"focus": "used to live",
+						"distractors": [
+							"are used to living",
+							"use to live"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-4",
+						"text": "She isn't used to the British weather yet.",
+						"translation": "Dia belum biasa dengan cuaca British.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"using to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-5",
+						"text": "Don't worry, you'll soon get used to it.",
+						"translation": "Jangan risau, tidak lama lagi awak akan biasa.",
+						"focus": "get used",
+						"distractors": [
+							"get use",
+							"used",
+							"use"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-6",
+						"text": "Every summer we would go to the seaside with our grandparents.",
+						"translation": "Dulu, setiap musim panas kami pergi ke tepi laut bersama-sama datuk dan nenek kami.",
+						"focus": "would go",
+						"distractors": [
+							"are used to go",
+							"would going"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-7",
+						"text": "I used to have long hair when I was a student.",
+						"translation": "Dulu rambut saya panjang semasa saya masih pelajar universiti.",
+						"focus": "used to",
+						"distractors": [
+							"would",
+							"was used to"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-be-used-to-8",
+						"text": "Are you used to working at night?",
+						"translation": "Adakah awak sudah biasa bekerja pada waktu malam?",
+						"focus": "working",
+						"distractors": [
+							"work",
+							"worked"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"used",
+					"get",
+					"would"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "I had my hair cut",
+			"lesson": {
+				"id": "b1-have-done",
+				"level": "b1",
+				"title": "Meminta orang lain membuat sesuatu: I had my hair cut",
+				"summary": "Perkara yang dibuat oleh orang lain untuk anda dinyatakan dengan have atau get + objek + past participle: I had my hair cut (saya menggunting rambut di kedai). Pola yang sama dipakai untuk kejadian buruk: He had his phone stolen. Jangan gunakan let.",
+				"pattern": [
+					"have / get + objek + past participle: I had my hair cut. We're having the kitchen painted.",
+					"Kejadian buruk: He had his phone stolen.",
+					"membuat seseorang melakukan sesuatu: get somebody to do · have somebody do"
+				],
+				"body": [
+					"Apabila anda tidak membuat sesuatu sendiri, tetapi menyerahkannya kepada pendandan rambut, bengkel atau tukang, bahasa Inggeris memakai have + objek + past participle (bentuk ketiga kata kerja): I had my hair cut yesterday (semalam saya menggunting rambut di kedai). Dalam perbualan, get sama lazimnya: She got her car repaired (dia menghantar keretanya untuk dibaiki). Have boleh dipakai dalam semua kala, termasuk bentuk -ing untuk rancangan yang sudah diatur: We're having the kitchen painted next week (minggu depan kami akan mengupah orang mengecat dapur). Ayat tanya dan ayat nafi dibentuk dengan do, did atau kata kerja bantu bagi kala itu: How often do you have your car serviced? (berapa kerapkah awak menghantar kereta untuk diservis?)",
+					"Dalam bahasa Melayu, kita biasa berkata saya gunting rambut walaupun tukang gunting yang melakukannya, dan pendengar faham. Dalam bahasa Inggeris, I cut my hair biasanya bermaksud anda mengguntingnya sendiri, jadi pola have ini penting. Jangan pula berkata I let cut my hair atau I let my hair cut: let bermaksud membenarkan, membiarkan, dan tidak sesuai di sini. Perhatikan juga susunan kata: objek berada antara have dengan past participle. I had cut my hair ialah past perfect dan bermaksud anda sendiri yang telah menggunting rambut itu. Perbandingan ini menunjukkan bezanya: I painted the flat myself (saya mengecat flat itu sendiri) berbanding dengan I had it painted (saya mengupah orang mengecatnya). Satu lagi ayat yang kerap didengar: You should get your eyes tested (awak patut pergi memeriksa mata).",
+					"Pola yang sama juga dipakai untuk kejadian buruk yang menimpa anda tanpa anda ingini: He had his phone stolen on the bus (telefonnya dicuri di dalam bas). She had her bag searched at the airport (begnya digeledah di lapangan terbang). Selain itu, ada dua pola yang berkaitan apabila anda membuat seseorang melakukan sesuatu: get somebody to do something (meminta atau memujuk seseorang melakukan sesuatu) dengan to, contohnya I got my brother to help me (saya meminta abang saya menolong saya, dan dia menolong), dan have somebody do something tanpa to, yang terutamanya anda dengar di hotel dan kedai: I'll have someone bring your bags up (saya akan meminta orang membawa beg tuan ke atas)."
+				],
+				"examples": [
+					{
+						"id": "b1-have-done-1",
+						"text": "I had my hair cut yesterday.",
+						"translation": "Semalam saya menggunting rambut di kedai (tukang gunting yang mengguntingnya).",
+						"focus": "had",
+						"distractors": [
+							"let",
+							"made"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-2",
+						"text": "We're having the kitchen painted next week.",
+						"translation": "Minggu depan kami akan mengupah orang untuk mengecat dapur.",
+						"focus": "painted",
+						"distractors": [
+							"paint",
+							"to paint"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-3",
+						"text": "She's getting her car repaired at the garage.",
+						"translation": "Dia menghantar keretanya ke bengkel untuk dibaiki.",
+						"focus": "repaired",
+						"distractors": [
+							"repair",
+							"to repair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-4",
+						"text": "He had his phone stolen on the bus.",
+						"translation": "Telefonnya dicuri di dalam bas.",
+						"focus": "stolen",
+						"distractors": [
+							"stole",
+							"steal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-5",
+						"text": "I didn't paint the flat myself. I had it painted.",
+						"translation": "Saya tidak mengecat flat itu sendiri. Saya mengupah orang untuk mengecatnya.",
+						"focus": "had it painted",
+						"distractors": [
+							"let it paint",
+							"had painted it"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-6",
+						"text": "You should get your eyes tested.",
+						"translation": "Awak patut pergi memeriksa mata (pakar yang memeriksanya).",
+						"focus": "tested",
+						"distractors": [
+							"test",
+							"testing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-7",
+						"text": "I got my brother to help me move house.",
+						"translation": "Saya berjaya meminta abang saya menolong saya berpindah rumah.",
+						"focus": "to help",
+						"distractors": [
+							"help",
+							"helped"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-have-done-8",
+						"text": "How often do you have your car serviced?",
+						"translation": "Berapa kerapkah awak menghantar kereta awak untuk diservis?",
+						"focus": "serviced",
+						"distractors": [
+							"service",
+							"to service"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"get",
+					"cut",
+					"repair",
+					"steal",
+					"service"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "More phrasal verbs: look forward to, get on with",
+			"lesson": {
+				"id": "b1-phrasal-verbs",
+				"level": "b1",
+				"title": "Phrasal verb tiga bahagian: look forward to, get on with",
+				"summary": "Sesetengah phrasal verb ada tiga bahagian: look forward to, get on with, run out of, put up with, come up with. Objeknya bukan di tengah, tetapi di hujung, sama seperti look after atau deal with. Selepas look forward to gunakan bentuk -ing: I look forward to hearing from you.",
+				"pattern": [
+					"kata kerja + partikel + kata sendi nama + objek: run out of milk, put up with the noise",
+					"look forward to + -ing: I look forward to hearing from you.",
+					"tidak boleh dipisahkan: look after the children (bukan look the children after)"
+				],
+				"body": [
+					"Phrasal verb ialah kata kerja dengan partikel kecil seperti up, out atau on, yang bersama-sama membawa makna baharu. Ada yang mempunyai tiga bahagian: kata kerja, partikel dan kata sendi nama. Yang paling kerap ialah look forward to (menantikan sesuatu dengan gembira), get on with (berbaik-baik, serasi dengan seseorang), run out of (kehabisan sesuatu), put up with (menahan, bersabar dengan sesuatu) dan come up with (mendapat, menemukan idea). Maknanya jarang dapat diteka daripada bahagian-bahagiannya, jadi pelajarilah sebagai satu unit: We've run out of milk (kami sudah kehabisan susu). I can't put up with this noise any longer (saya tidak tahan lagi dengan bunyi bising ini). She came up with a brilliant idea (dia mendapat idea yang bernas).",
+					"Dengan phrasal verb tiga bahagian ini, objek tidak berada di antara bahagian-bahagiannya, tetapi sentiasa di hujung; hanya kata keterangan seperti well boleh berada di tengah (get on well with): Do you get on with your neighbours? (adakah awak berbaik-baik dengan jiran awak?) Hal yang sama berlaku pada kata kerja dengan satu kata sendi nama sahaja seperti look after (menjaga) dan deal with (menguruskan, bertanggungjawab atas): Could you look after the children on Saturday? (bolehkah awak menjaga anak-anak pada hari Sabtu?), bukan look the children after. Jangan gugurkan mana-mana bahagian: dalam bahasa Melayu satu kata seperti kehabisan sudah cukup, tetapi run out milk atau put up this noise salah, dan put up sahaja bermaksud menggantung atau mendirikan sesuatu.",
+					"Yang paling mengelirukan ialah look forward to. To di sini ialah kata sendi nama, jadi selepasnya ada kata nama atau bentuk -ing: I look forward to hearing from you (saya menantikan khabar daripada anda); begitulah banyak surat dan e-mel formal diakhiri. Ramai pelajar menulis look forward to hear, kerana to biasanya berada sebelum bentuk dasar. Tentang gaya bahasa: phrasal verb amat biasa dalam bahasa Inggeris lisan dan sering lebih wajar daripada satu kata kerja tunggal. Dalam teks formal, kata kerja yang berasal daripada bahasa Latin lebih disukai: find out (mendapat tahu) dalam perbualan, discover dalam laporan; put up with berbanding dengan tolerate. Dalam percakapan harian, I've just found out (saya baru mendapat tahu) kedengaran lebih wajar daripada I've just discovered."
+				],
+				"examples": [
+					{
+						"id": "b1-phrasal-verbs-1",
+						"text": "I look forward to hearing from you.",
+						"translation": "Saya menantikan khabar daripada anda.",
+						"focus": "hearing",
+						"distractors": [
+							"hear",
+							"to hear"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-2",
+						"text": "Do you get on with your neighbours?",
+						"translation": "Adakah awak berbaik-baik dengan jiran awak?",
+						"focus": "get on with",
+						"distractors": [
+							"get on",
+							"get with"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-3",
+						"text": "We've run out of milk.",
+						"translation": "Kami sudah kehabisan susu.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"of"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-4",
+						"text": "I can't put up with this noise any longer.",
+						"translation": "Saya tidak tahan lagi dengan bunyi bising ini.",
+						"focus": "put up with",
+						"distractors": [
+							"put with",
+							"put up"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-5",
+						"text": "She came up with a brilliant idea.",
+						"translation": "Dia mendapat idea yang bernas.",
+						"focus": "came up with",
+						"distractors": [
+							"came up of",
+							"came up"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-6",
+						"text": "Could you look after the children on Saturday?",
+						"translation": "Bolehkah awak menjaga anak-anak pada hari Sabtu?",
+						"focus": "look after the children",
+						"distractors": [
+							"look the children after",
+							"look after of the children"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-7",
+						"text": "Who deals with complaints in your company?",
+						"translation": "Siapakah yang menguruskan aduan di syarikat awak?",
+						"focus": "deals with",
+						"distractors": [
+							"deals",
+							"deals of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-phrasal-verbs-8",
+						"text": "I've just found out that the shop closes at six.",
+						"translation": "Saya baru mendapat tahu bahawa kedai itu tutup pada pukul enam.",
+						"focus": "found out",
+						"distractors": [
+							"discovered out",
+							"found up"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"look",
+					"forward",
+					"run",
+					"put",
+					"come",
+					"deal",
+					"find"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "so, such and such a",
+			"lesson": {
+				"id": "b1-so-such",
+				"level": "b1",
+				"title": "so, such dan such a: begitu sejuk, hari yang begitu panjang",
+				"summary": "So berada sebelum kata adjektif atau kata keterangan tanpa kata nama (so cold, so quickly). Such berada sebelum kata nama jamak atau tak boleh bilang (such nice people), such a sebelum kata nama boleh bilang yang tunggal (such a long day). Dalam bahasa Melayu, semuanya boleh menjadi “begitu”.",
+				"pattern": [
+					"so + kata adjektif / kata keterangan: so cold, so well · so much / so many + kata nama",
+					"such + (kata adjektif +) jamak atau tak boleh bilang: such nice people, such good weather",
+					"such a + (kata adjektif +) tunggal: such a long day, such a mess"
+				],
+				"body": [
+					"So dan such kedua-duanya bermaksud begitu atau sungguh, tetapi tempatnya berbeza. So berada sebelum kata adjektif atau kata keterangan yang tidak diikuti kata nama: It's so cold today! (sejuknya hari ini!) You speak English so well (awak bertutur dalam bahasa Inggeris dengan begitu baik). Don't drive so fast! (jangan memandu begitu laju!) Jika ada kata nama selepasnya, anda memerlukan such, walaupun ada kata adjektif di antaranya: They're such nice people (mereka orang yang sungguh baik). We've had such good weather this week (cuaca minggu ini begitu baik). Dengan kata nama jamak dan kata nama tak boleh bilang seperti weather (cuaca), advice (nasihat) atau music, such digunakan tanpa a.",
+					"Dengan kata nama boleh bilang yang tunggal, anda memerlukan such a, dan a itu berada selepas such: It was such a long day (hari itu hari yang begitu panjang). I've never seen such a mess! (saya tidak pernah melihat keadaan yang begitu berselerak!) Di sinilah pelajar kerap tersilap. Oleh sebab “begitu” sesuai di semua tempat, orang mudah berkata a so long day atau so a day, dan oleh sebab bahasa Melayu tiada artikel, a mudah tertinggal. Semua itu salah. Ingat susunannya: such a + kata adjektif + kata nama.",
+					"Sebelum kata nama ada juga so much dan so many (begitu banyak, begitu ramai): so much work (begitu banyak kerja) dengan kata nama tak boleh bilang, so many people (begitu ramai orang) dengan kata nama jamak: There were so many people at the party (begitu ramai orang di majlis itu). Dalam bahasa Inggeris lisan, so dan such terutamanya menjadi kata penguat untuk menyatakan rasa teruja atau marah, sering dengan tanda seru. Dengan that di belakangnya, kedua-duanya menyatakan akibat (so tired that, such a nice day that); hal itu dipelajari bersama-sama tujuan dan akibat."
+				],
+				"examples": [
+					{
+						"id": "b1-so-such-1",
+						"text": "It's so cold today!",
+						"translation": "Sejuknya hari ini!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-2",
+						"text": "They're such nice people.",
+						"translation": "Mereka orang yang sungguh baik.",
+						"focus": "such",
+						"distractors": [
+							"so",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-3",
+						"text": "It was such a long day.",
+						"translation": "Hari itu hari yang begitu panjang.",
+						"focus": "such a",
+						"distractors": [
+							"so",
+							"a so"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-4",
+						"text": "We've had such good weather this week.",
+						"translation": "Cuaca minggu ini begitu baik.",
+						"focus": "such",
+						"distractors": [
+							"such a",
+							"so"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-5",
+						"text": "You speak English so well!",
+						"translation": "Awak bertutur dalam bahasa Inggeris dengan begitu baik!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"such a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-6",
+						"text": "There were so many people at the party.",
+						"translation": "Begitu ramai orang di majlis itu.",
+						"focus": "so many",
+						"distractors": [
+							"so much",
+							"such many"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-7",
+						"text": "I've never seen such a mess!",
+						"translation": "Saya tidak pernah melihat keadaan yang begitu berselerak!",
+						"focus": "such a",
+						"distractors": [
+							"so a",
+							"so"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-so-such-8",
+						"text": "Don't drive so fast!",
+						"translation": "Jangan memandu begitu laju!",
+						"focus": "so",
+						"distractors": [
+							"such",
+							"so much"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"so",
+					"such",
+					"much",
+					"many"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Swimming is good for you: -ing as a noun",
+			"lesson": {
+				"id": "b1-gerund-subject",
+				"level": "b1",
+				"title": "Bentuk -ing sebagai kata nama: Swimming is good for you",
+				"summary": "Bentuk -ing boleh berfungsi seperti kata nama: sebagai subjek (Swimming is good for you), selepas kata sendi nama (before leaving, good at cooking, by reading) dan selepas ungkapan tetap seperti It's no use, It's worth, There's no point in dan I can't help.",
+				"pattern": [
+					"-ing sebagai subjek: Swimming is good for you. Smoking is bad for you.",
+					"Kata sendi nama + -ing: before leaving, without saying, good at cooking, instead of waiting, by reading",
+					"It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+				],
+				"body": [
+					"Bentuk -ing sesuatu kata kerja (gerund) boleh digunakan seperti kata nama dalam bahasa Inggeris. Bentuk ini boleh menjadi subjek ayat: Swimming is good for your back (berenang baik untuk belakang badan). Smoking is bad for you (merokok memudaratkan kesihatan). Dalam bahasa Melayu, berenang atau merokok boleh terus menjadi subjek tanpa perubahan bentuk, tetapi dalam bahasa Inggeris bentuk dasar tidak boleh digunakan di sini; Swim is good salah. Tiada artikel di hadapannya apabila anda bercakap secara umum: bukan The swimming is good, tetapi Swimming is good. Bentuk -ing juga boleh menjadi objek: I love cooking (saya suka memasak).",
+					"Kata kerja selepas kata sendi nama biasanya memakai bentuk -ing, bukan bentuk dasar dan bukan to: before leaving (sebelum pergi), after eating (selepas makan), without saying goodbye (tanpa mengucapkan selamat tinggal), instead of waiting (daripada menunggu sahaja), good at cooking (pandai memasak), interested in learning (berminat untuk belajar). Dalam bahasa Melayu, kata kerja selepas tanpa atau sebelum tidak mendapat bentuk khas, jadi orang mudah menulis without say atau without to say. Yang betul ialah He left without saying goodbye (dia pergi tanpa mengucapkan selamat tinggal). Cara untuk mencapai sesuatu dinyatakan dengan by + -ing, sedangkan bahasa Melayu memakai “dengan”: You can improve your English by reading a lot (anda boleh memperbaik bahasa Inggeris anda dengan banyak membaca). Jangan gunakan with di sini, walaupun with sering diterjemahkan sebagai “dengan”.",
+					"Beberapa ungkapan tetap juga memerlukan bentuk -ing. It's no use crying (tidak ada gunanya menangis). It's worth seeing (berbaloi untuk dilihat); juga The museum is worth seeing (muzium itu berbaloi untuk dilawati). There's no point in waiting (tidak ada gunanya menunggu). I can't help laughing (saya tidak dapat menahan ketawa). Pelajarilah ungkapan ini sebagai satu unit, kerana bahasa Melayu hanya memakai kata kerja biasa atau untuk + kata kerja di sini, dan pola itu mudah terbawa-bawa ke dalam bahasa Inggeris."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-subject-1",
+						"text": "Swimming is good for your back.",
+						"translation": "Berenang baik untuk belakang badan.",
+						"focus": "Swimming",
+						"distractors": [
+							"Swim",
+							"Swims"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-2",
+						"text": "Before leaving, please turn off the lights.",
+						"translation": "Sebelum keluar, tolong tutup lampu.",
+						"focus": "leaving",
+						"distractors": [
+							"leave",
+							"to leave"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-3",
+						"text": "He left without saying goodbye.",
+						"translation": "Dia pergi tanpa mengucapkan selamat tinggal.",
+						"focus": "saying",
+						"distractors": [
+							"say",
+							"to say"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-4",
+						"text": "I'm not very good at cooking.",
+						"translation": "Saya tidak begitu pandai memasak.",
+						"focus": "cooking",
+						"distractors": [
+							"cook",
+							"to cook"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-5",
+						"text": "It's no use crying about it now.",
+						"translation": "Tidak ada gunanya menangis tentang hal itu sekarang.",
+						"focus": "crying",
+						"distractors": [
+							"cry",
+							"cried"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-6",
+						"text": "The museum is really worth seeing.",
+						"translation": "Muzium itu memang berbaloi untuk dilawati.",
+						"focus": "seeing",
+						"distractors": [
+							"to see",
+							"see"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-7",
+						"text": "There's no point in waiting any longer.",
+						"translation": "Tidak ada gunanya menunggu lebih lama lagi.",
+						"focus": "waiting",
+						"distractors": [
+							"to wait",
+							"wait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-subject-8",
+						"text": "You can improve your English by reading a lot.",
+						"translation": "Anda boleh memperbaik bahasa Inggeris anda dengan banyak membaca.",
+						"focus": "by reading",
+						"distractors": [
+							"with reading",
+							"by read"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"swim",
+					"smoke",
+					"without",
+					"instead",
+					"worth",
+					"point",
+					"use",
+					"help"
+				]
+			}
+		}
+	]
+}

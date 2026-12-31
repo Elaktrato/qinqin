@@ -378,7 +378,7 @@
 					{
 						"id": "a2-dative-accusative-6",
 						"text": "Der Kellner bringt uns die Rechnung.",
-						"translation": "Pelayan itu membawakan bil kepada kami.",
+						"translation": "Pelayan itu membawa bil kepada kami.",
 						"focus": "uns",
 						"distractors": [
 							"wir",
@@ -415,8 +415,8 @@
 					"für den / einen / meinen Vater · für die Mutter · für das Kind"
 				],
 				"body": [
-					"Lima kata sendi nama yang biasa sentiasa memerlukan akusatif: für (untuk), ohne (tanpa), durch (melalui), gegen (menentang; juga apabila sesuatu melanggar sesuatu) dan um (mengelilingi; um acht Uhr, pada pukul lapan). Kelimanya mudah diingat sebagai satu kumpulan, contohnya dengan kata rekaan FUDGO: für, um, durch, gegen, ohne.",
-					"Dalam akusatif, hanya maskulin yang jelas berubah: der Vater menjadi den Vater, ein Freund menjadi einen Freund, mein Bruder menjadi meinen Bruder. Feminin, neuter dan jamak kekal sama seperti dalam nominatif: für die Mutter, für das Kind, für die Kinder. Jadi pada maskulinlah akhiran paling kerap terlupa, lebih-lebih lagi kerana dalam bahasa Melayu tiada kata yang berubah selepas untuk atau tanpa: für mein Vater salah, für meinen Vater betul.",
+					"Lima kata sendi nama yang biasa sentiasa memerlukan akusatif: für (untuk), ohne (tanpa), durch (melalui), gegen (menentang; juga apabila sesuatu melanggar sesuatu) dan um (mengelilingi; um acht Uhr, pada pukul lapan). Kelima-limanya mudah diingat sebagai satu kumpulan, contohnya dengan kata rekaan FUDGO: für, um, durch, gegen, ohne.",
+					"Dalam akusatif, hanya maskulin yang jelas berubah: der Vater menjadi den Vater, ein Freund menjadi einen Freund, mein Bruder menjadi meinen Bruder. Feminin, neuter dan jamak kekal sama seperti dalam nominatif: für die Mutter, für das Kind, für die Kinder. Jadi pada maskulinlah akhiran paling kerap dilupakan, lebih-lebih lagi kerana dalam bahasa Melayu tiada kata yang berubah selepas untuk atau tanpa: für mein Vater salah, für meinen Vater betul.",
 					"Beberapa perkara tentang makna. Ohne sering digunakan tanpa artikel: Kaffee ohne Zucker. Um juga bermaksud mengelilingi sesuatu dalam ruang: Die Kinder laufen um das Haus. Gegen bermaksud menentang, tetapi juga digunakan apabila sesuatu dilanggar: gegen einen Baum fahren (melanggar pokok dengan kenderaan).",
 					"Contoh kontras menggunakan mit, yang memerlukan datif: mit ihrem Bruder. Bandingkan pasangan berlawanan mit dan ohne: mit meinem Freund (datif), ohne meinen Freund (akusatif). Maknanya berlawanan dan kasusnya berbeza, jadi pelajarinya secara berasingan."
 				],
@@ -746,7 +746,7 @@
 					{
 						"id": "a2-two-way-prepositions-5",
 						"text": "Hängst du das Bild an die Wand?",
-						"translation": "Awak akan gantung gambar itu pada dinding? (perbuatan menggantung)",
+						"translation": "Adakah awak akan menggantung gambar itu pada dinding? (perbuatan menggantung)",
 						"focus": "die",
 						"distractors": [
 							"der",
@@ -821,7 +821,7 @@
 					"Bahasa Jerman menyatakan bagaimana sesuatu itu berkedudukan: menegak (stehen), mendatar (liegen), duduk (sitzen) atau tergantung (hängen). Bahasa Melayu selalunya cukup dengan “meletakkan” dan “ada” atau “berada”, tetapi bahasa Jerman memilih kata kerja mengikut kedudukan. Botol di dalam peti sejuk berdiri (steht), telefon di atas meja terbaring (liegt), gambar pada dinding tergantung (hängt).",
 					"Setiap kedudukan mempunyai dua makna: perbuatan dan keadaan. Kata kerja perbuatan menyatakan bahawa seseorang mengalihkan sesuatu: stellen (meletakkan secara menegak), legen (meletakkan secara mendatar, membaringkan), setzen (mendudukkan), hängen (menggantung). Kata kerja ini digunakan dengan wohin? dan akusatif: Ich stelle die Flasche in den Kühlschrank. Kata kerja keadaan menyatakan di mana sesuatu sudah berada: stehen, liegen, sitzen, hängen. Kata kerja ini digunakan dengan wo? dan datif: Die Flasche steht im Kühlschrank. Kata kerja perbuatan beraturan (stellte, gestellt), kata kerja keadaan tidak beraturan (stand, gestanden). Untuk orang, gunakan sich setzen: Ana setzt sich auf den Stuhl, kemudian Ana sitzt auf dem Stuhl.",
 					"Dalam bahasa Melayu, “duduk” boleh bermaksud perbuatan dan juga keadaan, jadi setzen dan sitzen mudah tertukar. Satu lagi kesalahan biasa ialah Ich liege das Handy auf den Tisch dan bukannya Ich lege das Handy auf den Tisch. Peraturan yang membantu: kata kerja perbuatan (legen, setzen, stellen) mempunyai objek akusatif dan memerlukan akusatif selepas kata sendi nama (wohin?); kata kerja keadaan (liegen, sitzen, stehen) tidak mempunyai objek dan memerlukan datif (wo?). Selain itu, liegen dan sitzen mempunyai huruf i, manakala legen dan setzen mempunyai huruf e.",
-					"Dalam contoh kontras Ich hänge die Lampe über den Tisch, bentuk kala kini hängen sama untuk perbuatan dan keadaan. Perbezaannya terlihat pada objek dan kasus: über den Tisch (akusatif, ke mana saya menggantungnya?) dan an der Wand (datif, di mana benda itu tergantung?). Dalam Perfekt bentuknya berbeza: ich habe gehängt (perbuatan) dan es hat gehangen (keadaan)."
+					"Dalam contoh kontras Ich hänge die Lampe über den Tisch, bentuk kala kini hängen sama untuk perbuatan dan keadaan. Perbezaannya dapat dilihat pada objek dan kasus: über den Tisch (akusatif, ke mana saya menggantungnya?) dan an der Wand (datif, di mana benda itu tergantung?). Dalam Perfekt bentuknya berbeza: ich habe gehängt (perbuatan) dan es hat gehangen (keadaan)."
 				],
 				"examples": [
 					{
@@ -1055,7 +1055,7 @@
 					{
 						"id": "a2-reflexive-6",
 						"text": "Setz dich bitte!",
-						"translation": "Duduklah! (kepada seorang yang dipanggil du)",
+						"translation": "Sila duduk! (kepada seseorang yang dipanggil du)",
 						"focus": "dich",
 						"distractors": [
 							"dir",
@@ -1102,7 +1102,7 @@
 				"id": "a2-reflexive-dative",
 				"level": "a2",
 				"title": "Kata ganti nama refleksif dalam datif: Ich wasche mir die Hände",
-				"summary": "Apabila kata kerja refleksif mempunyai satu lagi objek dalam akusatif, kata ganti nama refleksifnya bertukar kepada datif: ich wasche mich, tetapi ich wasche mir die Hände. Perbezaannya terlihat hanya pada ich (mir) dan du (dir).",
+				"summary": "Apabila kata kerja refleksif mempunyai satu lagi objek dalam akusatif, kata ganti nama refleksifnya bertukar kepada datif: ich wasche mich, tetapi ich wasche mir die Hände. Perbezaannya hanya kelihatan pada ich (mir) dan du (dir).",
 				"pattern": [
 					"ich wasche mich → ich wasche mir die Hände",
 					"datif: mir, dir, sich, uns, euch, sich"
@@ -1110,7 +1110,7 @@
 				"body": [
 					"Apabila saya membersihkan diri, kata ganti namanya dalam akusatif: Ich wasche mich. Apabila saya mencuci satu bahagian badan, atau melakukan sesuatu untuk diri sendiri, bahagian badan atau benda itu (die Hände, eine Jacke) menjadi objek akusatif, dan kata ganti nama refleksif bertukar kepada datif: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. Kata kerja ini tidak boleh mempunyai dua objek akusatif, jadi “diri saya” menjadi datif (kepada atau untuk diri saya).",
 					"Kata ganti nama refleksif datif ialah mir, dir, sich, uns, euch, sich. Bentuknya berbeza daripada akusatif hanya untuk ich (mich dan mir) dan du (dich dan dir). Untuk er, sie, es, wir, ihr, sie dan Sie bentuknya sama, jadi anda tidak perlu risau. Ungkapan yang biasa: sich die Zähne putzen (memberus gigi), sich die Haare kämmen (menyikat rambut), sich etwas kaufen (membeli sesuatu untuk diri sendiri), sich etwas wünschen (menginginkan sesuatu), sich etwas ansehen (melihat atau menonton sesuatu).",
-					"Perhatikan bahagian badan. Bahasa Melayu berkata “Saya mencuci tangan”, tanpa menyebut tangan siapa, atau “mencuci tangan saya”. Bahasa Jerman biasanya menyatakannya dengan kata ganti nama datif dan artikel takrif: Ich wasche mir die Hände. Ich wasche meine Hände tidak salah, tetapi kurang lazim. Apabila bahasa Melayu boleh berkata “untuk diri saya” (“Saya membeli jaket untuk diri saya”), bahasa Jerman menggunakan datif: Ich kaufe mir eine Jacke.",
+					"Perhatikan bahagian badan. Dalam bahasa Melayu kita berkata “Saya mencuci tangan”, tanpa menyebut tangan siapa, atau “mencuci tangan saya”. Bahasa Jerman biasanya menyatakannya dengan kata ganti nama datif dan artikel takrif: Ich wasche mir die Hände. Ich wasche meine Hände tidak salah, tetapi kurang lazim. Apabila dalam bahasa Melayu kita boleh berkata “untuk diri saya” (“Saya membeli jaket untuk diri saya”), bahasa Jerman menggunakan datif: Ich kaufe mir eine Jacke.",
 					"Dalam contoh kontras Ich wasche mich jeden Abend, tiada objek lain, jadi kata ganti nama refleksifnya akusatif (mich). Bandingkan Ich wasche mich (Saya membersihkan diri) dengan Ich wasche mir die Hände (Saya mencuci tangan)."
 				],
 				"examples": [
@@ -1363,7 +1363,7 @@
 				"body": [
 					"Dass sepadan dengan “bahawa” dalam ayat seperti “Saya percaya bahawa dia akan datang”. Kata ini digunakan selepas kata kerja seperti glauben (percaya, rasa), denken (fikir), wissen (tahu), sagen (berkata), hoffen (berharap) dan finden (berpendapat), dan selepas ungkapan seperti Es ist schön, dass ... atau Es ist wichtig, dass ... Seperti dengan weil, ada koma sebelum dass dan kata kerja berkonjugasi terletak di hujung: Ich glaube, dass Luka heute kommt. Kesalahan biasa ialah mengekalkan susunan kata klausa utama, seperti dalam bahasa Melayu selepas “bahawa”: dass du hast recht. Tempat kata kerja ialah di hujung: dass du recht hast.",
 					"Dalam bahasa Melayu, “bahawa” sering boleh digugurkan (“Saya rasa dia akan datang”). Selepas kata kerja seperti glauben, bahasa Jerman juga boleh menggugurkan dass, tetapi klausa itu kemudiannya mengekalkan susunan kata klausa utama: Ich glaube, Luka kommt heute. Dengan dass, kata kerja di hujung; tanpa dass, kata kerja di tempat kedua. Jangan campurkan kedua-duanya.",
-					"Dengan “mahu”, bahasa Melayu boleh berkata “Saya mahu awak datang”. Dengan möchten dan wollen, susunan ini tidak boleh ditiru: bahasa Jerman menggunakan dass apabila subjeknya berlainan: Ich möchte, dass du kommst. Apabila subjeknya sama, bahasa Jerman menggunakan infinitif: Ich möchte kommen (“Saya mahu datang”), bukan Ich möchte, dass ich komme.",
+					"Dengan “mahu”, dalam bahasa Melayu kita boleh berkata “Saya mahu awak datang”. Dengan möchten dan wollen, susunan ini tidak boleh ditiru: bahasa Jerman menggunakan dass apabila subjeknya berlainan: Ich möchte, dass du kommst. Apabila subjeknya sama, bahasa Jerman menggunakan infinitif: Ich möchte kommen (“Saya mahu datang”), bukan Ich möchte, dass ich komme.",
 					"Dalam contoh kontras Ich weiß das nicht, das mempunyai satu s: kata ini ialah kata ganti nama (itu, ini) atau artikel, bukan kata hubung. Dass dengan dua s hanyalah kata hubung, dan sentiasa diikuti oleh klausa subordinat yang lengkap. Satu ujian: jika kata itu boleh digantikan dengan dieses atau welches, tulis das. Bandingkan Ich weiß das (Saya tahu itu) dengan Ich weiß, dass er kommt (Saya tahu bahawa dia akan datang)."
 				],
 				"examples": [

@@ -1,0 +1,1528 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "If it rains, we will stay at home",
+			"lesson": {
+				"id": "a2-first-conditional",
+				"level": "a2",
+				"title": "First Conditional: If it rains, we'll stay at home",
+				"summary": "Apie tikras ateities galimybes: if + Present Simple, kitoje sakinio dalyje will + bendratis be to. If dalyje will nevartojamas. Unless reiškia nebent, jeigu ne. When vartojamas, kai kas nors tikrai įvyks, if – kai tai tik įmanoma.",
+				"pattern": [
+					"If + Present Simple, will + bendratis be to: If it rains, we'll stay at home.",
+					"will + bendratis be to + if + Present Simple: We'll stay at home if it rains.",
+					"unless = if not: You won't pass unless you study."
+				],
+				"body": [
+					"First Conditional (pirmuoju sąlygos sakinių tipu) kalbama apie tai, kas ateityje tikrai gali įvykti, ir apie to pasekmę: If it rains tomorrow, we'll stay at home (Jei rytoj lis, liksime namie). Sakinį sudaro dvi dalys. If dalyje, tai yra sąlygoje, vartojamas Present Simple, esamasis paprastasis laikas: if it rains, if I see him, if you don't hurry. Pagrindiniame sakinyje, tai yra pasekmėje, vartojama will + bendratis be to, dažniausiai sutraukta į 'll: we'll stay, I'll tell him (aš jam pasakysiu), you'll miss the bus (pavėluosi į autobusą). Neiginys yra won't: If you don't hurry, you won't catch the train (Jei nepaskubėsi, nespėsi į traukinį).",
+					"Svarbiausia klaida: if dalyje will nevartojamas, nors sąlyga ir susijusi su ateitimi. Sakoma If I see Tom, I'll tell him (Jei pamatysiu Tomą, jam pasakysiu), ne If I will see Tom. Lietuviams tai ypač sunku, nes mes abiejose dalyse paprastai vartojame būsimąjį laiką: jei pamatysiu, pasakysiu. Angliškai ateitį rodo tik pagrindinis sakinys, todėl jame will būtinas: I'll tell him. Would šiame sakinyje irgi netinka; would vartojamas mažai tikėtinoms arba įsivaizduojamoms situacijoms, apie jas bus vėlesnėje pamokoje.",
+					"Abi dalys gali eiti bet kuria tvarka. Jei if dalis yra sakinio pradžioje, po jos dedamas kablelis: If the shop is closed, I'll go to the supermarket (Jei parduotuvė bus uždaryta, eisiu į prekybos centrą). Jei ji yra gale, kablelio paprastai nebūna: I'll go to the supermarket if the shop is closed. Lietuviškai prieš jei kablelį čia rašytume, o angliškai ne. Galimi ir klausimai: What will you do if the shop is closed? (Ką darysi, jei parduotuvė bus uždaryta?)",
+					"Unless reiškia if not, tai yra nebent arba jeigu ne: You won't pass the exam unless you study harder (Neišlaikysi egzamino, nebent mokysiesi stropiau). Po unless sakinys paprastai teigiamas, kaip ir po nebent: unless you study, ne unless you don't study. If ir when skiriasi panašiai kaip jei ir kai. If vartojamas, kai kas nors tik įmanoma: If I have time, I'll come (Jei turėsiu laiko, ateisiu). When vartojamas, kai tai tikrai įvyks ir neaišku tik kada: When I get home, I'll call you (Kai grįšiu namo, tau paskambinsiu). Ir po tokio when will nevartojamas, nors lietuviškai sakome kai grįšiu."
+				],
+				"examples": [
+					{
+						"id": "a2-first-conditional-1",
+						"text": "If it rains tomorrow, we'll stay at home.",
+						"translation": "Jei rytoj lis, liksime namie.",
+						"focus": "rains",
+						"distractors": [
+							"will rain",
+							"rained",
+							"rain"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-2",
+						"text": "If I see Tom, I'll tell him.",
+						"translation": "Jei pamatysiu Tomą, jam pasakysiu.",
+						"focus": "see",
+						"distractors": [
+							"will see",
+							"saw",
+							"sees"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-3",
+						"text": "If you don't hurry, you'll miss the bus.",
+						"translation": "Jei nepaskubėsi, pavėluosi į autobusą.",
+						"focus": "you'll miss",
+						"distractors": [
+							"you would miss",
+							"you missed",
+							"you will missed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-4",
+						"text": "You won't pass the exam unless you study harder.",
+						"translation": "Neišlaikysi egzamino, nebent mokysiesi stropiau.",
+						"focus": "unless",
+						"distractors": [
+							"except",
+							"without",
+							"if not"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-5",
+						"text": "What will you do if the shop is closed?",
+						"translation": "Ką darysi, jei parduotuvė bus uždaryta?",
+						"focus": "is",
+						"distractors": [
+							"will be",
+							"would be",
+							"be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-6",
+						"text": "She'll be really happy if you send her a card.",
+						"translation": "Ji labai apsidžiaugs, jei nusiųsi jai atviruką.",
+						"focus": "send",
+						"distractors": [
+							"will send",
+							"sent",
+							"sends"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-first-conditional-7",
+						"text": "I'll call you when I get home.",
+						"translation": "Paskambinsiu tau, kai grįšiu namo.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"gets"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"if",
+					"unless",
+					"will",
+					"rain"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The man who lives next door",
+			"lesson": {
+				"id": "a2-relative-clauses",
+				"level": "a2",
+				"title": "Šalutiniai pažyminio sakiniai: the man who lives next door, the book I bought",
+				"summary": "Būtinieji pažyminio sakiniai nurodo, apie ką kalbama: who – žmonėms, which – daiktams, that – abiem, where – vietoms, whose – priklausymui. Jei įvardis yra papildinys, jį galima praleisti (the book I bought). Kablelio ir papildomo įvardžio nereikia.",
+				"pattern": [
+					"Žmogus + who / that: the man who lives next door; daiktas + which / that: the bus that goes to the station",
+					"Vieta + where: the café where we met; priklausymas + whose: a friend whose sister is a pilot",
+					"Papildinys: the book (that) I bought, ne the book I bought it"
+				],
+				"body": [
+					"Šalutinis pažyminio sakinys patikslina daiktavardį. Šioje pamokoje kalbama apie būtinuosius pažyminio sakinius (defining relative clauses): jie nurodo, kuris žmogus ar daiktas turimas omenyje, ir be jų sakinys būtų neaiškus. The man who lives next door is a doctor (Vyras, kuris gyvena kaimynystėje, yra gydytojas). Lietuviškai kuris keičiasi pagal giminę, skaičių ir linksnį: kuris, kuri, kurie, kurio, kuriam, kurį. Angliškai daug paprasčiau: who vartojamas žmonėms, which – daiktams ir gyvūnams, o that tinka abiem ir šnekamojoje kalboje labai dažnas: the bus that goes to the station (autobusas, kuris važiuoja į stotį). Where vartojamas vietoms: the café where we first met (kavinė, kurioje susipažinome). Whose (kurio, kurios, kurių) rodo priklausymą: a friend whose sister is a pilot (draugas, kurio sesuo pilotė). Nesupainiokite whose su who's – sutrauktąja who is forma.",
+					"Tipiška klaida – what vietoj who, which ar that. Ją padaryti lengva, nes lietuviškas kas gali reikšti ir who, ir what. The film what we saw angliškai yra klaida; taisyklinga the film that we saw arba the film which we saw. What vartojamas tik tada, kai prieš jį nėra žodžio, kurį jis paaiškintų, ir reiškia tai, kas arba tai, ką: What you said is true (Tai, ką pasakei, yra tiesa).",
+					"Jei santykinis įvardis yra šalutinio sakinio veiksnys, jis būtinas: Do you know anyone who speaks Japanese? (Ar pažįsti ką nors, kas kalba japoniškai?) Jei jis yra papildinys, tai yra po jo eina atskiras veiksnys, pavyzdžiui, I ar we, jį galima praleisti, ir britai kalbėdami tai daro labai dažnai: the book I bought yesterday (knyga, kurią vakar nusipirkau), the film we saw (filmas, kurį matėme). Lietuviškai kurią ar kurį čia praleisti negalima, todėl prie tokių sakinių reikia priprasti. Svarbu: santykinis įvardis pakeičia papildinį, todėl jo negalima dar kartą pakartoti žodžiais it ar him. Sakoma the man who I met, ne the man who I met him; the film we saw, ne the film we saw it.",
+					"Būtinieji pažyminio sakiniai angliškai rašomi be kablelio: The woman who lives upstairs is a nurse (Moteris, kuri gyvena viršuje, yra slaugytoja). Lietuviškai tokį šalutinį sakinį skiriame kableliais; angliškai kablelis reikštų, kad sakinys tėra papildoma informacija, ir tada that nebetinka. Taigi tokiuose sakiniuose kablelio tiesiog nerašykite."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-clauses-1",
+						"text": "The man who lives next door is a doctor.",
+						"translation": "Vyras, kuris gyvena kaimynystėje, yra gydytojas.",
+						"focus": "who",
+						"distractors": [
+							"which",
+							"what",
+							"whose"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-2",
+						"text": "Is this the bus that goes to the station?",
+						"translation": "Ar čia tas autobusas, kuris važiuoja į stotį?",
+						"focus": "that",
+						"distractors": [
+							"what",
+							"who",
+							"where"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-3",
+						"text": "That's the café where we first met.",
+						"translation": "Tai kavinė, kurioje mes susipažinome.",
+						"focus": "where",
+						"distractors": [
+							"which",
+							"who",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-4",
+						"text": "I've got a friend whose sister is a pilot.",
+						"translation": "Turiu draugą, kurio sesuo pilotė.",
+						"focus": "whose",
+						"distractors": [
+							"who's",
+							"who",
+							"which"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-5",
+						"text": "The film we saw last night was brilliant.",
+						"translation": "Filmas, kurį matėme vakar vakare, buvo nuostabus.",
+						"focus": "we saw",
+						"distractors": [
+							"we saw it",
+							"what we saw",
+							"which we saw it"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-6",
+						"text": "Do you know anyone who speaks Japanese?",
+						"translation": "Ar pažįsti ką nors, kas kalba japoniškai?",
+						"focus": "who speaks",
+						"distractors": [
+							"speaks",
+							"who speak",
+							"which speaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-clauses-7",
+						"text": "Here's the key which opens the back door.",
+						"translation": "Štai raktas, kuris atrakina galines duris.",
+						"focus": "which",
+						"distractors": [
+							"who",
+							"where",
+							"what"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"who",
+					"which",
+					"that",
+					"where",
+					"whose"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "used to: I used to play football",
+			"lesson": {
+				"id": "a2-used-to",
+				"level": "a2",
+				"title": "used to: I used to play football (anksčiau žaisdavau)",
+				"summary": "Used to + bendratis nusako praeities įpročius ir būsenas, kurių dabar nebėra: I used to smoke. Klausimas ir neiginys sudaromi su did: Did you use to...? I didn't use to... Dabarčiai used to netinka; tam vartojamas Present Simple, dažnai su usually.",
+				"pattern": [
+					"used to + bendratis: I used to smoke. There used to be a cinema here.",
+					"Klausimas ir neiginys: Did you use to live here? We didn't use to have a car.",
+					"Dabartis: I usually get up at seven (ne I use to)"
+				],
+				"body": [
+					"Used to + bendratis sako, kad kas nors anksčiau buvo įprasta, o dabar nebėra: I used to smoke, but I stopped five years ago (Anksčiau rūkiau, bet prieš penkerius metus mečiau). Used to tinka pasikartojantiems veiksmams, kuriems lietuviškai dažnai vartojame būtąjį dažninį laiką: I used to play football (anksčiau žaisdavau futbolą). Jis tinka ir būsenoms, kurias lietuviškai dažniau nusakome žodžiu anksčiau ir būtuoju kartiniu laiku: She used to be very shy (anksčiau ji buvo labai drovi). Su there: There used to be a cinema in our street (Anksčiau mūsų gatvėje buvo kino teatras). Žodžio anksčiau angliškai pridėti nebūtina, nes ši reikšmė jau slypi pačiame used to. Tariama /ˈjuːs tə/, su dusliuoju s, o ne su z kaip veiksmažodis use.",
+					"Klausimas ir neiginys sudaromi su did, o kadangi did jau rodo praeitį, po jo rašoma use be d: Did you use to live in Manchester? (Ar anksčiau gyvenai Mančesteryje?), We didn't use to have a car (Anksčiau neturėjome automobilio). Dažnai galima pamatyti parašyta Did you used to, bet per pamokas ir taisyklingoje rašto kalboje laikomasi formos use. Visuose šiuose sakiniuose galima vartoti ir Past Simple, būtąjį paprastąjį laiką: I played football when I was young. Used to tik labiau pabrėžia, kad tai buvo įprotis, kurio nebėra.",
+					"Used to vartojamas tik kalbant apie praeitį. Dabarties įpročiams tinka Present Simple, dažnai su usually (paprastai): These days I usually get up at seven (Dabar paprastai keliuosi septintą). I use to get up at seven yra klaida. Taip pat nesupainiokite used to su be used to + -ing (būti prie ko nors pripratusiam, I'm used to getting up early); tai kita konstrukcija, apie ją bus vėlesnėje pamokoje. Todėl I was used to smoke yra dviguba klaida."
+				],
+				"examples": [
+					{
+						"id": "a2-used-to-1",
+						"text": "I used to smoke, but I stopped five years ago.",
+						"translation": "Anksčiau rūkiau, bet prieš penkerius metus mečiau.",
+						"focus": "used to",
+						"distractors": [
+							"use to",
+							"was used to",
+							"usually"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-2",
+						"text": "Did you use to live in Manchester?",
+						"translation": "Ar anksčiau gyvenai Mančesteryje?",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"using",
+							"uses"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-3",
+						"text": "We didn't use to have a car.",
+						"translation": "Anksčiau neturėjome automobilio.",
+						"focus": "use",
+						"distractors": [
+							"used",
+							"uses",
+							"using"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-4",
+						"text": "There used to be a cinema in our street.",
+						"translation": "Anksčiau mūsų gatvėje buvo kino teatras.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"used to being"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-5",
+						"text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+						"translation": "Vaikystėje kiekvieną vasarą praleisdavau senelių ūkyje.",
+						"focus": "used to spend",
+						"distractors": [
+							"use to spend",
+							"was used to spend",
+							"used to spending"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-6",
+						"text": "These days I usually get up at seven.",
+						"translation": "Dabar paprastai keliuosi septintą.",
+						"focus": "usually",
+						"distractors": [
+							"use to",
+							"used to",
+							"am used to"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-used-to-7",
+						"text": "She used to be very shy, but now she loves parties.",
+						"translation": "Anksčiau ji buvo labai drovi, o dabar dievina vakarėlius.",
+						"focus": "used to be",
+						"distractors": [
+							"was used to be",
+							"use to be",
+							"is used to be"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"use",
+					"usually",
+					"smoke"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Phrasal verbs: get up, turn on",
+			"lesson": {
+				"id": "a2-phrasal-verbs",
+				"level": "a2",
+				"title": "Phrasal verbs: get up, turn on, look after",
+				"summary": "Phrasal verb – tai veiksmažodis su dalelyte up, on, off ir pan., kartu įgyjantis naują reikšmę: get up, look for, give up. Su daugeliu jų daiktavardis gali eiti prieš dalelytę arba po jos, o įvardis – tik per vidurį: turn it on. Kai kurie neišskiriami: look after the children.",
+				"pattern": [
+					"veiksmažodis + dalelytė: get up, give up, find out, look for, look after",
+					"išskiriamieji: turn the light on / turn on the light, bet tik turn it on",
+					"neišskiriamieji: look after the children, look for them"
+				],
+				"body": [
+					"Phrasal verb sudaro veiksmažodis ir trumpa dalelytė, pavyzdžiui, up, down, on, off, out ar for. Kartu jie dažnai turi reikšmę, kurios iš atskirų žodžių neatspėsi: give up (mesti, liautis ką nors darius), find out (sužinoti), look after (rūpintis, prižiūrėti), pick up (paimti, atvažiuoti ko nors pasiimti). Kasdienėje britų kalboje phrasal verbs girdimi visur, daug dažniau nei oficialesni pavieniai žodžiai: sakoma He gave up smoking (Jis metė rūkyti) ir Can you find out when the train leaves? (Ar gali sužinoti, kada išvyksta traukinys?). Mokykitės jų kaip naujų žodžių, visada su pavyzdiniu sakiniu. Dalelytės vaidmuo kiek primena lietuviškus priešdėlius, kurie irgi keičia veiksmažodžio reikšmę: get up (atsikelti), turn on (įjungti), put on (apsivilkti), take off (nusivilkti). Tik angliška dalelytė yra atskiras žodis ir eina po veiksmažodžio.",
+					"Daugelis phrasal verbs, turinčių papildinį, yra išskiriamieji: daiktavardis gali eiti prieš dalelytę arba po jos. Turn the light on ir turn on the light (Įjunk šviesą) yra vienodai taisyklinga, kaip ir Take your shoes off bei Take off your shoes (Nusiauk batus). Tačiau jei papildinys yra įvardis, pavyzdžiui, it, them, him ar you, jis turi stovėti tarp veiksmažodžio ir dalelytės: Turn it on, ne turn on it; Put it on (Apsivilk jį), ne put on it; I'll pick you up (Atvažiuosiu tavęs paimti), ne I'll pick up you. Tai dažniausia phrasal verbs klaida.",
+					"Kai kurie phrasal verbs neišskiriami: papildinys, net ir įvardis, visada eina po dalelytės. Tokie yra look after (rūpintis, prižiūrėti) ir look for (ieškoti): My grandmother looks after the children (Mano močiutė prižiūri vaikus), I'm looking for my glasses (Ieškau savo akinių), Can you help me look for them? Čia dalelytė iš tikrųjų yra prielinksnis. Ar veiksmažodis išskiriamas, parodo žodynas; dauguma junginių su for, after ir into neišskiriami. Kai kurie phrasal verbs dažniausiai vartojami be papildinio: get up (atsikelti), wake up (pabusti), go out (eiti pasilinksminti, išeiti iš namų)."
+				],
+				"examples": [
+					{
+						"id": "a2-phrasal-verbs-1",
+						"text": "The TV is too loud. Can you turn it down?",
+						"translation": "Televizorius per garsus. Ar gali jį patildyti?",
+						"focus": "turn it down",
+						"distractors": [
+							"turn down it",
+							"it turn down",
+							"turn it under"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-2",
+						"text": "I've lost my glasses. Can you help me look for them?",
+						"translation": "Pamečiau akinius. Ar gali padėti man jų paieškoti?",
+						"focus": "for",
+						"distractors": [
+							"up",
+							"out",
+							"on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-3",
+						"text": "Here's your coat. Put it on, it's freezing outside.",
+						"translation": "Štai tavo paltas. Apsivilk jį, lauke baisiai šalta.",
+						"focus": "Put it on",
+						"distractors": [
+							"Put on it",
+							"Puts it on",
+							"On put it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-4",
+						"text": "My grandmother looks after the children on Fridays.",
+						"translation": "Penktadieniais vaikus prižiūri mano močiutė.",
+						"focus": "looks after the children",
+						"distractors": [
+							"looks the children after",
+							"looks after of the children"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-5",
+						"text": "He gave up smoking last year.",
+						"translation": "Pernai jis metė rūkyti.",
+						"focus": "gave up",
+						"distractors": [
+							"gave off",
+							"gave out",
+							"gave in"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-6",
+						"text": "Can you find out when the next train leaves?",
+						"translation": "Ar gali sužinoti, kada išvyksta kitas traukinys?",
+						"focus": "find out",
+						"distractors": [
+							"find up",
+							"found out",
+							"find off"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-7",
+						"text": "I'll pick you up at the station at eight.",
+						"translation": "Aštuntą paimsiu tave iš stoties.",
+						"focus": "pick you up",
+						"distractors": [
+							"pick up you",
+							"you pick up",
+							"pick you on"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-phrasal-verbs-8",
+						"text": "Take your shoes off before you come in, please.",
+						"translation": "Prieš įeidamas nusiauk batus, prašau.",
+						"focus": "off",
+						"distractors": [
+							"of",
+							"out",
+							"down"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"get",
+					"turn",
+					"put",
+					"look",
+					"give",
+					"find",
+					"pick",
+					"take"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "into, out of, across: movement",
+			"lesson": {
+				"id": "a2-prepositions-movement",
+				"level": "a2",
+				"title": "Judėjimo prielinksniai: into, out of, across, through, past",
+				"summary": "Judėjimo prielinksniai rodo kryptį: to, into, out of, onto, across, through, along, past, up, down, over, towards. Go home ir come home vartojami be to. Arrive in – su miestais ir šalimis, arrive at – su pastatais ir vietomis, niekada arrive to.",
+				"pattern": [
+					"to (į, pas, prie), into (į vidų), out of (iš), onto (ant, užlipant ar užšokant)",
+					"across (per, skersai), through (per, kiaurai), along (palei), past (pro), towards (link)",
+					"go home (be to); arrive in London, arrive at the hotel; get on / off the bus, get in / out of the car"
+				],
+				"body": [
+					"Judėjimo prielinksniai pasako, kur arba kokiu keliu kas nors juda. To reiškia į, pas ar prie: go to school (eiti į mokyklą), fly to Spain (skristi į Ispaniją). Into reiškia į ko nors vidų: He jumped into the pool (Jis įšoko į baseiną). Out of yra priešingybė – iš vidaus: She took her phone out of her bag (Ji išsiėmė telefoną iš rankinės). Onto reiškia judėjimą ant ko nors: The cat jumped onto the sofa (Katė užšoko ant sofos). Across reiškia nuo vienos pusės iki kitos, per arba skersai: walk across the bridge (eiti per tiltą). Through reiškia kiaurai per ką nors: The train goes through a tunnel (Traukinys važiuoja per tunelį). Lietuviškas per tinka abiem atvejais, o angliškai juos reikia skirti. Along reiškia palei: walk along the river (eiti palei upę). Past reiškia pro: go past the church (praeiti pro bažnyčią); nerašykite passed – tai veiksmažodžio pass būtasis laikas. Dar yra up (aukštyn), down (žemyn), over (per viršų, virš) ir towards (link).",
+					"Lietuviškai vietą dažnai rodo vietininkas, o kryptį – prielinksnis į su galininku: virtuvėje (vieta) ir į virtuvę (kryptis). Anglų kalba tam turi atskirus žodžius: in ir on vietai, into ir onto judėjimui. Tačiau po kai kurių veiksmažodžių, pavyzdžiui, get, put ar jump, kasdienėje kalboje judėjimui vartojami ir in ar on: get in the car (sėsti į automobilį), put it in the fridge (įdėk į šaldytuvą). Home yra ypatingas žodis: po go, come ir get jis vartojamas be prielinksnio, visai kaip lietuviškas namo. I'm going home (Einu namo), What time did you get home? (Kada grįžai namo?). I'm going to home arba at home krypčiai nusakyti yra klaida; at home reiškia namie, tai yra kur esate.",
+					"Arrive (atvykti) niekada nevartojamas su to, nors lietuviškai sakome atvykti į, o su go vartojame go to. Su miestais ir šalimis sakoma arrive in: What time did you arrive in London? (Kada atvykai į Londoną?) Su pastatais, stotimis, oro uostais ir kitomis vietomis sakoma arrive at: We arrived at the hotel just before midnight (Į viešbutį atvykome prieš pat vidurnaktį). Su transporto priemonėmis svarbu, ar viduje galima stovėti ir vaikščioti arba ar sėdima ant viršaus: autobusams, traukiniams, lėktuvams, laivams, taip pat dviračiams tinka get on ir get off (įlipti, išlipti; kalbant apie dviratį – užlipti, nulipti): Get off the bus at the next stop (Išlipk iš autobuso kitoje stotelėje). Automobilyje ar taksi sėdima viduje, todėl vartojama get in ir get out of: Get in the car, we're late! (Sėsk į automobilį, mes vėluojame!)"
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-movement-1",
+						"text": "He jumped into the pool.",
+						"translation": "Jis įšoko į baseiną.",
+						"focus": "into",
+						"distractors": [
+							"onto",
+							"to",
+							"in to"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-2",
+						"text": "She took her phone out of her bag.",
+						"translation": "Ji išsiėmė telefoną iš rankinės.",
+						"focus": "out of",
+						"distractors": [
+							"out",
+							"off",
+							"from out"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-3",
+						"text": "I'm tired. I'm going home.",
+						"translation": "Aš pavargęs. Einu namo.",
+						"focus": "going home",
+						"distractors": [
+							"going to home",
+							"going at home",
+							"going in home"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-4",
+						"text": "What time did you arrive in London?",
+						"translation": "Kada atvykai į Londoną?",
+						"focus": "in",
+						"distractors": [
+							"to",
+							"on",
+							"onto"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-5",
+						"text": "We arrived at the hotel just before midnight.",
+						"translation": "Į viešbutį atvykome prieš pat vidurnaktį.",
+						"focus": "at",
+						"distractors": [
+							"to",
+							"on",
+							"into"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-6",
+						"text": "Get off the bus at the next stop.",
+						"translation": "Išlipk iš autobuso kitoje stotelėje.",
+						"focus": "off",
+						"distractors": [
+							"out",
+							"down",
+							"away"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-7",
+						"text": "Get in the car, we're late!",
+						"translation": "Sėsk į automobilį, mes vėluojame!",
+						"focus": "in",
+						"distractors": [
+							"on",
+							"onto",
+							"up"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-movement-8",
+						"text": "Walk across the bridge and go past the church.",
+						"translation": "Pereik per tiltą ir praeik pro bažnyčią.",
+						"focus": "past",
+						"distractors": [
+							"passed",
+							"pass",
+							"over"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"into",
+					"across",
+					"through",
+					"along",
+					"past",
+					"arrive",
+					"home"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "all, every, each and both",
+			"lesson": {
+				"id": "a2-all-every-each",
+				"level": "a2",
+				"title": "all, every, each ir both: visi, kiekvienas, abu",
+				"summary": "Every eina su vienaskaita (every day, every child), all – su daugiskaita arba neskaičiuojamaisiais (all children, all day = visą dieną). Each išskiria atskirus narius (each of them). Both reiškia abu. All ir both eina po be ir prieš pagrindinį veiksmažodį: They are all here, We both like jazz.",
+				"pattern": [
+					"every / each + vienaskaita: every child, each room has; all + daugiskaita: all the shops are",
+					"each of / both of / all of + the, my, them: each of the students, both of them",
+					"Vieta sakinyje: They are all here. We both like jazz."
+				],
+				"body": [
+					"Every (kiekvienas) ir all (visi, visas) kalba apie visą grupę, bet vartojami su skirtingomis formomis. Every eina su vienaskaitos daiktavardžiu ir vienaskaitos veiksmažodžiu (tik su skaičiais, kaip every two weeks, kas dvi savaites, eina daugiskaita): Every child in the class has got a tablet (Kiekvienas klasės vaikas turi planšetę). All eina su daugiskaitos daiktavardžiu arba su neskaičiuojamuoju daiktavardžiu: All the shops are closed on Sunday (Sekmadienį visos parduotuvės uždarytos). Every children ar all child nesakoma. Atsargiai su laiko nuorodomis: every day reiškia kiekvieną dieną, all day – visą dieną: Yesterday I was in bed all day with a cold (Vakar visą dieną peršalęs gulėjau lovoje). Taip pat all morning (visą rytą), all week (visą savaitę).",
+					"Each (kiekvienas atskirai) panašus į every, bet pabrėžia atskirus grupės, dažnai nedidelės, narius: Each room has its own bathroom (Kiekvienas kambarys turi savo vonios kambarį). Each irgi eina su vienaskaita. Prieš the, my, these ar įvardį reikia of: each of the students, each of them (kiekvienas iš jų). Every taip vartoti negalima. Lietuviškai ir every, ir each dažnai verčiame tuo pačiu žodžiu kiekvienas, todėl lengva suklysti: every of them yra klaida, sakoma every one of them arba tiesiog each of them.",
+					"Both reiškia abu, abi ir visada nurodo lygiai du: I've got two sisters, and both of them live in Leeds (Turiu dvi seseris, ir jos abi gyvena Lidse). Both of vartojamas prieš them, us, the ir my, o prieš the ir my of galima ir praleisti: both my sisters. Prieš them ir us of būtinas, nors lietuviškai sakome tiesiog abi jos. Kai yra daugiau nei du, vartojamas all. All ir both gali eiti ir po veiksnio. Tada jie stovi po be ir po pagalbinių veiksmažodžių, bet prieš pagrindinį veiksmažodį: They are all here (Jie visi čia), We both like jazz (Mes abu mėgstame džiazą). Lietuviškai žodžių tvarka laisvesnė, o angliškai We like both jazz ir Both we like jazz yra klaidos: both čia stovi tarp we ir like."
+				],
+				"examples": [
+					{
+						"id": "a2-all-every-each-1",
+						"text": "Every child in the class has got a tablet.",
+						"translation": "Kiekvienas klasės vaikas turi planšetę.",
+						"focus": "Every child",
+						"distractors": [
+							"All child",
+							"Every children",
+							"All the child"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-2",
+						"text": "All the shops are closed on Sunday.",
+						"translation": "Sekmadienį visos parduotuvės uždarytos.",
+						"focus": "All",
+						"distractors": [
+							"Every",
+							"Each"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-3",
+						"text": "Yesterday I was in bed all day with a cold.",
+						"translation": "Vakar visą dieną peršalęs gulėjau lovoje.",
+						"focus": "all day",
+						"distractors": [
+							"every day",
+							"all the days",
+							"whole day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-4",
+						"text": "The teacher spoke to each of the students.",
+						"translation": "Mokytoja kalbėjosi su kiekvienu iš mokinių.",
+						"focus": "each of",
+						"distractors": [
+							"every of",
+							"each",
+							"every"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-5",
+						"text": "We both like jazz.",
+						"translation": "Mes abu mėgstame džiazą.",
+						"focus": "We both like",
+						"distractors": [
+							"Both we like",
+							"We like both"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-6",
+						"text": "They are all here now, so we can start.",
+						"translation": "Dabar jau visi čia, tad galime pradėti.",
+						"focus": "all",
+						"distractors": [
+							"every",
+							"each of",
+							"whole"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-7",
+						"text": "I've got two sisters, and both of them live in Leeds.",
+						"translation": "Turiu dvi seseris, ir jos abi gyvena Lidse.",
+						"focus": "both of them",
+						"distractors": [
+							"both them",
+							"all of them",
+							"them both of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-all-every-each-8",
+						"text": "Each room has its own bathroom.",
+						"translation": "Kiekvienas kambarys turi savo vonios kambarį.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"all",
+					"every",
+					"each",
+					"both"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "before, after, when, until, while",
+			"lesson": {
+				"id": "a2-time-clauses",
+				"level": "a2",
+				"title": "Laiko sakiniai: before, after, when, until, while, as soon as",
+				"summary": "Po before, after, when, while, until ir as soon as ateičiai vartojamas Present Simple, ne will: after I finish. Until reiškia iki (visą laiką), by – ne vėliau kaip iki. During eina su daiktavardžiu, while – su sakiniu.",
+				"pattern": [
+					"when / before / after / until / as soon as + Present Simple, will pagrindiniame sakinyje",
+					"until five (visą laiką iki penkių) / by five (ne vėliau kaip penktą)",
+					"during + daiktavardis: during the film; while + sakinys: while you were out"
+				],
+				"body": [
+					"Šalutiniai laiko sakiniai prasideda žodžiais before (prieš, prieš tai, kai), after (po to, kai), when (kai), while (kol, tuo metu, kai), until arba till (kol, iki) ir as soon as (kai tik). Kalbant apie ateitį, laiko sakinyje vartojamas Present Simple, ne will, lygiai kaip po if: I'll call you as soon as I get to the airport (Paskambinsiu tau, kai tik atvyksiu į oro uostą), After we finish dinner, we'll watch a film (Kai baigsime vakarieniauti, žiūrėsime filmą), Brush your teeth before you go to bed (Prieš eidamas miegoti išsivalyk dantis). Lietuviškai čia dažnai vartojame būsimąjį laiką (kai tik atvyksiu), todėl will labai knieti pridėti, bet jis eina tik pagrindiniame sakinyje. Kaip ir su if, laiko sakinys gali būti pradžioje arba gale; pradžioje po jo dedamas kablelis.",
+					"Until ir by lietuviškai dažnai verčiami tuo pačiu iki, bet reiškia skirtingus dalykus. Until (arba till) sako, kad kas nors tęsiasi visą laiką iki tam tikro momento: I'll be here until five (Būsiu čia iki penkių), Wait here until I come back (Lauk čia, kol grįšiu). By reiškia ne vėliau kaip: Please send me the report by Friday (Prašau atsiųsti man ataskaitą iki penktadienio). Jei lietuviškai galėtumėte pasakyti ne vėliau kaip, tinka by. Send it until Friday yra tipiška klaida.",
+					"During ir while abu nusako, kas vyksta tuo pačiu metu, bet during yra prielinksnis ir eina su daiktavardžiu, kaip lietuviškas per: I fell asleep during the film (Per filmą užmigau). While yra jungtukas ir pradeda visą sakinį su veiksniu ir tariniu: Somebody called while you were out (Kažkas skambino, kol tavęs nebuvo). Taigi while the film ir during you were out yra klaidos. Atkreipkite dėmesį, kad lietuviškas kol gali atitikti ir while (kol tavęs nebuvo), ir until (kol grįšiu)."
+				],
+				"examples": [
+					{
+						"id": "a2-time-clauses-1",
+						"text": "I'll call you as soon as I get to the airport.",
+						"translation": "Paskambinsiu tau, kai tik atvyksiu į oro uostą.",
+						"focus": "get",
+						"distractors": [
+							"will get",
+							"got",
+							"am getting"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-2",
+						"text": "Wait here until I come back.",
+						"translation": "Lauk čia, kol grįšiu.",
+						"focus": "until",
+						"distractors": [
+							"by",
+							"during",
+							"while"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-3",
+						"text": "Please send me the report by Friday.",
+						"translation": "Prašau atsiųsti man ataskaitą iki penktadienio. (ne vėliau kaip penktadienį)",
+						"focus": "by",
+						"distractors": [
+							"until",
+							"till",
+							"during"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-4",
+						"text": "I fell asleep during the film.",
+						"translation": "Per filmą užmigau.",
+						"focus": "during",
+						"distractors": [
+							"while",
+							"for",
+							"when"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-5",
+						"text": "Somebody called while you were out.",
+						"translation": "Kažkas skambino, kol tavęs nebuvo.",
+						"focus": "while",
+						"distractors": [
+							"during",
+							"until",
+							"by"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-6",
+						"text": "Brush your teeth before you go to bed.",
+						"translation": "Prieš eidamas miegoti išsivalyk dantis.",
+						"focus": "go",
+						"distractors": [
+							"will go",
+							"went",
+							"goes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-clauses-7",
+						"text": "After we finish dinner, we'll watch a film.",
+						"translation": "Kai baigsime vakarieniauti, žiūrėsime filmą.",
+						"focus": "finish",
+						"distractors": [
+							"will finish",
+							"finished",
+							"finishes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"before",
+					"after",
+					"until",
+					"while",
+					"during",
+					"soon"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "a few, a little, few, little",
+			"lesson": {
+				"id": "a2-few-little",
+				"level": "a2",
+				"title": "a few, a little, few, little: keli, truputis, mažai",
+				"summary": "A few eina su daugiskaita, a little – su neskaičiuojamaisiais; jie reiškia keli, šiek tiek ir skamba teigiamai. Be a žodžiai few ir little reiškia mažai, nepakankamai ir skamba neigiamai. Kalbant dažnai sakoma a bit of. Quite a few reiškia gana daug.",
+				"pattern": [
+					"a few + daugiskaita (keli): a few questions; a little + neskaičiuojamasis (truputis): a little milk",
+					"few / little be a = mažai, per mažai: very few people, very little time",
+					"a bit of + neskaičiuojamasis (šnekamojoje kalboje): a bit of Spanish; quite a few = gana daug"
+				],
+				"body": [
+					"Few ir little abu reiškia mažą kiekį. Few eina su skaičiuojamaisiais daiktavardžiais daugiskaitoje, little – su neskaičiuojamaisiais: a few questions (keli klausimai), a few minutes (kelios minutės), bet a little milk (truputis pieno), a little time (šiek tiek laiko). Skirtumas toks pat kaip tarp many ir much. Padeda ir lietuvių kalba: kur sakytumėte keli ar keletas, dažniausiai tinka a few, o kur truputis ar šiek tiek – a little.",
+					"Mažasis artikelis a keičia reikšmę. A few ir a little teigiami: kažko yra, nedaug, bet vis dėlto yra. Don't worry, we've still got a few minutes (Nesijaudink, dar turime kelias minutes). Few ir little be a neigiami: beveik nieko, nepakankamai, kaip lietuviškas mažai. Very few people came to the party (Į vakarėlį atėjo labai mažai žmonių), We've got very little time, so let's hurry (Turime labai mažai laiko, tad paskubėkime). Lietuviškai mažai tinka ir žmonėms, ir laikui, o angliškai reikia rinktis: few people, bet little time. Vieni few ir little skamba kiek oficialiai; kalbant jie dažniausiai vartojami su very arba sakoma not many ir not much.",
+					"Šnekamojoje kalboje britai vietoj a little labai dažnai sako a bit of: I speak a bit of Spanish (Šiek tiek kalbu ispaniškai), Can I have a bit of cake? (Ar galiu gauti truputį torto?) Of čia būtinas, a bit Spanish yra klaida. Quite a few, priešingai nei galima pamanyti, reiškia gana daug, nemažai: There are quite a few good restaurants near here (Čia netoliese yra nemažai gerų restoranų)."
+				],
+				"examples": [
+					{
+						"id": "a2-few-little-1",
+						"text": "Can I ask you a few questions?",
+						"translation": "Ar galiu tau užduoti kelis klausimus?",
+						"focus": "a few",
+						"distractors": [
+							"a little",
+							"few",
+							"a bit"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-2",
+						"text": "Would you like a little milk in your tea?",
+						"translation": "Ar norėtum į arbatą truputį pieno?",
+						"focus": "a little",
+						"distractors": [
+							"a few",
+							"little",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-3",
+						"text": "Very few people came to the party.",
+						"translation": "Į vakarėlį atėjo labai mažai žmonių.",
+						"focus": "few",
+						"distractors": [
+							"little",
+							"a few",
+							"less"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-4",
+						"text": "We've got very little time, so let's hurry.",
+						"translation": "Turime labai mažai laiko, tad paskubėkime.",
+						"focus": "little",
+						"distractors": [
+							"few",
+							"a little",
+							"less"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-5",
+						"text": "I speak a bit of Spanish.",
+						"translation": "Šiek tiek kalbu ispaniškai.",
+						"focus": "a bit of",
+						"distractors": [
+							"a bit",
+							"a few",
+							"few"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-6",
+						"text": "There are quite a few good restaurants near here.",
+						"translation": "Čia netoliese yra nemažai gerų restoranų.",
+						"focus": "quite a few",
+						"distractors": [
+							"quite a little",
+							"quite few",
+							"quite little"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-few-little-7",
+						"text": "Don't worry, we've still got a few minutes before the train leaves.",
+						"translation": "Nesijaudink, iki traukinio išvykimo dar turime kelias minutes.",
+						"focus": "a few",
+						"distractors": [
+							"few",
+							"a little",
+							"little"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"few",
+					"little",
+					"bit",
+					"quite"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "the red one, the new ones",
+			"lesson": {
+				"id": "a2-one-ones",
+				"level": "a2",
+				"title": "one ir ones: the red one, the brown ones",
+				"summary": "One ir ones pakeičia skaičiuojamąjį daiktavardį, kad jo nereikėtų kartoti, ypač po būdvardžio arba po this, that, which: I prefer the brown ones. Su neskaičiuojamaisiais daiktavardžiais one nevartojamas: I like white wine more than red.",
+				"pattern": [
+					"the / a + būdvardis + one (vienaskaita) / ones (daugiskaita): a new one, the brown ones",
+					"this one, that one, which one: Which one is yours?",
+					"neskaičiuojamieji be one: white wine or red, ne red one"
+				],
+				"body": [
+					"Lietuviškai būdvardį galima palikti vieną: Juodi batai man nepatinka, man labiau patinka rudi. Angliškai su skaičiuojamaisiais daiktavardžiais to daryti dažniausiai negalima; po the, a ar this paprastas būdvardis vienas stovėti negali. Kad nereikėtų kartoti daiktavardžio, įterpiamas one (vienaskaita) arba ones (daugiskaita): I don't like the black shoes. I prefer the brown ones (Man nepatinka juodi batai. Man labiau patinka rudi). My old phone was slow, so I bought a new one (Mano senas telefonas buvo lėtas, todėl nusipirkau naują). Taigi naujas (telefonas) yra a new one, ne a new. Lietuviams tai tipiška klaida, nes giminę, skaičių ir linksnį mums parodo būdvardžio galūnė, o angliškas būdvardis tokių galūnių neturi.",
+					"One vartojamas ir po this, that bei which: Do you want this cake or that one? (Ar nori šito pyragaičio, ar ano?), There are three bags here. Which one is yours? (Čia trys krepšiai. Kuris tavo?). Daugiskaitoje dažniausiai sakoma these ir those be ones, bet which ones yra įprasta. Po a one eina su būdvardžiu (a clean one, švarus); be būdvardžio sakoma tiesiog one: Have you got a pen? Yes, I've got one (Ar turi rašiklį? Taip, turiu).",
+					"One pakeičia tik skaičiuojamuosius daiktavardžius. Su neskaičiuojamaisiais, pavyzdžiui, wine, milk, bread ar music, būdvardis paliekamas vienas: I like white wine more than red (Baltasis vynas man patinka labiau nei raudonasis). Red one čia būtų klaida, nes vynas neskaičiuojamas. Po skaičių be būdvardžio one irgi dažniausiai nevartojamas: I've got two (turiu du). Vietoj my one dažniausiai sakoma tiesiog mine: It's mine (Tai mano)."
+				],
+				"examples": [
+					{
+						"id": "a2-one-ones-1",
+						"text": "I don't like the black shoes. I prefer the brown ones.",
+						"translation": "Man nepatinka juodi batai. Man labiau patinka rudi.",
+						"focus": "brown ones",
+						"distractors": [
+							"brown",
+							"brown one",
+							"brown them"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-2",
+						"text": "These cups are dirty. Can you get me a clean one?",
+						"translation": "Šitie puodeliai nešvarūs. Ar gali man atnešti švarų?",
+						"focus": "a clean one",
+						"distractors": [
+							"a clean",
+							"clean one",
+							"a clean it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-3",
+						"text": "There are three bags here. Which one is yours?",
+						"translation": "Čia trys krepšiai. Kuris tavo?",
+						"focus": "one",
+						"distractors": [
+							"ones",
+							"it",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-4",
+						"text": "I like white wine more than red.",
+						"translation": "Baltasis vynas man patinka labiau nei raudonasis.",
+						"focus": "than red",
+						"distractors": [
+							"than red one",
+							"than red ones"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-5",
+						"text": "My old phone was slow, so I bought a new one.",
+						"translation": "Mano senas telefonas buvo lėtas, todėl nusipirkau naują.",
+						"focus": "a new one",
+						"distractors": [
+							"a new",
+							"new one",
+							"a new ones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-6",
+						"text": "Do you want this cake or that one?",
+						"translation": "Ar nori šito pyragaičio, ar ano?",
+						"focus": "that one",
+						"distractors": [
+							"that ones",
+							"those one",
+							"that it"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-one-ones-7",
+						"text": "These apples are nice, but the green ones are sweeter.",
+						"translation": "Šitie obuoliai skanūs, bet žalieji saldesni.",
+						"focus": "green ones",
+						"distractors": [
+							"green",
+							"green one",
+							"green apple"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"one"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "bored or boring?",
+			"lesson": {
+				"id": "a2-adjectives-ed-ing",
+				"level": "a2",
+				"title": "Būdvardžiai su -ed ir -ing: bored ar boring?",
+				"summary": "Būdvardžiai su -ed sako, kaip kas nors jaučiasi (I'm bored, man nuobodu), o būdvardžiai su -ing – kas tą jausmą sukelia (The film is boring). Keli būdvardžiai eina nustatyta tvarka: nuomonė, dydis, amžius, spalva, medžiaga.",
+				"pattern": [
+					"-ed: kaip kas nors jaučiasi: bored, interested, tired, excited, surprised",
+					"-ing: kas sukelia jausmą: boring, interesting, tiring, exciting, surprising",
+					"Tvarka: nuomonė, dydis, amžius, spalva, medžiaga: a nice little old wooden box"
+				],
+				"body": [
+					"Daugelis jausmus reiškiančių veiksmažodžių turi du būdvardžius. Būdvardis su -ed apibūdina, kaip žmogus jaučiasi: I'm bored (man nuobodu), We were very surprised (Mes labai nustebome), The kids are so excited (Vaikai tokie susijaudinę). Būdvardis su -ing apibūdina daiktą arba žmogų, kuris tą jausmą sukelia: The film was boring (Filmas buvo nuobodus), It was a long, tiring journey (Tai buvo ilga, varginanti kelionė). Kitos poros: interested ir interesting (susidomėjęs, įdomus), tired ir tiring (pavargęs, varginantis), excited ir exciting (susijaudinęs, jaudinantis).",
+					"Lietuviškai ne visada turime du būdvardžius: savo jausmą nusakome žodžiais man nuobodu, o filmą – nuobodus. Šie žodžiai labai panašūs, todėl lengva pasakyti I'm boring, kai norima pasakyti I'm bored. Tačiau I'm boring reiškia aš nuobodus, tai yra nuobodus žmogus, o to apie save turbūt sakyti nenorite. Panašiai: Are you interested in history? (Ar domiesi istorija?), ne Are you interesting in history. Paprasta taisyklė: žmogaus jausmui vartokite -ed; jei apie žmogų sakote -ing, apibūdinate, kaip jis veikia kitus.",
+					"Jei prieš daiktavardį yra keli būdvardžiai, angliškai jie eina nustatyta tvarka: pirma nuomonė (nice, beautiful, lovely), paskui dydis (big, little), amžius (old, new), spalva (red, black) ir medžiaga (wooden, glass). Taigi a nice little old wooden box (graži maža sena medinė dėžutė) ir He bought a beautiful old wooden table (Jis nusipirko gražų seną medinį stalą). Gimtakalbiai apie tai negalvoja, bet kitokia tvarka jiems iškart skamba neteisingai. Daugiau nei du ar trys būdvardžiai kasdienėje kalboje vartojami retai."
+				],
+				"examples": [
+					{
+						"id": "a2-adjectives-ed-ing-1",
+						"text": "The film was so boring that I fell asleep.",
+						"translation": "Filmas buvo toks nuobodus, kad užmigau.",
+						"focus": "boring",
+						"distractors": [
+							"bored",
+							"boredom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-2",
+						"text": "I'm so bored. Shall we go for a walk?",
+						"translation": "Man taip nuobodu. Gal einame pasivaikščioti?",
+						"focus": "bored",
+						"distractors": [
+							"boring",
+							"boredom"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-3",
+						"text": "Are you interested in history?",
+						"translation": "Ar domiesi istorija?",
+						"focus": "interested",
+						"distractors": [
+							"interesting",
+							"interest"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-4",
+						"text": "It was a long, tiring journey.",
+						"translation": "Tai buvo ilga, varginanti kelionė.",
+						"focus": "tiring",
+						"distractors": [
+							"tired",
+							"tiredly"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-5",
+						"text": "We were very surprised to see him.",
+						"translation": "Labai nustebome jį pamatę.",
+						"focus": "surprised",
+						"distractors": [
+							"surprising",
+							"surprise"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-6",
+						"text": "The kids are so excited about the holiday.",
+						"translation": "Vaikai taip nekantriai laukia atostogų.",
+						"focus": "excited",
+						"distractors": [
+							"exciting",
+							"excite"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adjectives-ed-ing-7",
+						"text": "He bought a beautiful old wooden table.",
+						"translation": "Jis nusipirko gražų seną medinį stalą.",
+						"focus": "beautiful old wooden",
+						"distractors": [
+							"wooden old beautiful",
+							"old beautiful wooden",
+							"beautiful wooden old"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bored",
+					"boring",
+					"interested",
+					"interesting",
+					"tired",
+					"excited",
+					"surprised"
+				]
+			}
+		}
+	]
+}
