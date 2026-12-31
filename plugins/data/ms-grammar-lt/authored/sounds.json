@@ -1,0 +1,1013 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading Malay: letters and their sounds",
+			"lesson": {
+				"id": "sounds-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Skaitome malajiškai: raidės ir jų garsai",
+				"summary": "Malajų kalba lotyniškomis raidėmis (Rumi) rašoma beveik taip, kaip tariama. Išmokite kelias raides, kurios skaitomos kitaip nei lietuviškai, pavyzdžiui, c, j, y ir sy, sužinokite, kaip šioje programėlėje skaityti IPA tarimą ir kodėl malajų kalboje nėra nei tonų, nei ilgųjų balsių.",
+				"pattern": [
+					"c → /t͡ʃ/: cari, kucing; j → /d͡ʒ/: jalan, baju; y → /j/: saya, ayam; sy → /ʃ/: syukur",
+					"ng → /ŋ/: bunga; ny → /ɲ/: banyak; k žodžio gale → /ʔ/: anak; ai, au → /aj/, /aw/: pantai, pulau",
+					"nėra tonų ir ilgųjų balsių; -a žodžio gale dažnai tariama /ə/: saya /ˈsajə/; ˈ žymi kirčiuotą skiemenį"
+				],
+				"body": [
+					"Malajų kalba rašoma dviem raštais: Rumi, tai kasdien vartojama lotyniška abėcėlė, ir Jawi, tai arabų rašto pagrindu sukurtas raštas, kurį pamatysite iškabose ir religiniuose tekstuose. Ši programėlė vartoja Rumi. Rumi rašyba labai dėsninga: žinodami, kokį garsą žymi kiekviena raidė, galėsite perskaityti beveik bet kurį žodį ir užrašyti beveik bet kurį išgirstą žodį. Dviejų dalykų čia tiesiog nėra. Malajų kalba neturi tonų, todėl balso aukštis niekada nekeičia žodžio reikšmės, kitaip nei kinų ar tajų kalbose. Be to, kitaip nei lietuvių kalboje, nėra ilgųjų balsių: penki balsiai a, e, i, o ir u yra trumpi ir gryni, o dvi balsės iš eilės niekada nežymi vieno ilgojo balsio.",
+					"Dauguma priebalsių tariami panašiai kaip lietuviškai, bet kelios raidės klaidina, nes lietuviškai jos skaitomos kitaip. Raidė c visada tariama kaip lietuviška č: cari (ieškoti) /ˈt͡ʃari/, kucing (katė) /ˈkut͡ʃiŋ/; ji niekada netariama kaip lietuviška c, k ar s. Raidė j tariama kaip dž: jalan (kelias, gatvė; eiti) /ˈd͡ʒalan/, baju (marškiniai) /ˈbad͡ʒu/. Raidė y visada yra priebalsis, toks kaip lietuviška j, o ne ilgasis i: saya (aš) /ˈsajə/, ayam (višta, vištiena) /ˈajam/. Raidžių pora sy tariama kaip š: syukur (dėkingumas) /ˈʃukur/. Raidė g visada tariama kaip g žodyje „gulbė“: guru (mokytojas) /ˈɡuru/. Garsai p, t ir k tariami be stipresnio oro pūstelėjimo, kaip ir lietuviškai, o r yra trumpas liežuvio dūžis arba lengvas virpesys. Poros ai ir au tariamos panašiai kaip dvibalsiai žodžiuose „laikas“ ir „laukas“: pantai (paplūdimys) /ˈpantaj/, pulau (sala) /ˈpulaw/.",
+					"Prie kiekvieno šio lygio pavyzdžio tarp pasvirųjų brūkšnių pateikiamas tarimas pagal IPA, tarptautinę fonetinę abėcėlę. Dauguma ženklų yra įprastos raidės, bet kelis verta išmokti. /t͡ʃ/ ir /d͡ʒ/ yra garsai č ir dž; IPA ženklas /j/ yra lietuviška j, o ne malajų raidė j. /ʃ/ yra š, /ŋ/ yra n garsas, kurį tariame prieš g žodyje „banga“ (rašoma ng), /ɲ/ panašus į minkštąjį n žodyje „niūrus“ (rašoma ny), o /ʔ/ yra trumpas oro užkirtimas gerklėje, kaip tarp balsių, kai neigdami sakome „a-a“; taip skamba k žodžio gale: anak (vaikas) /ˈanaʔ/. /ə/ yra silpnas neaiškus balsis, kurio lietuvių bendrinėje kalboje nėra; jis panašus į pirmąjį anglų kalbos žodžio about garsą. /e/ yra siauresnis už lietuvišką trumpąjį e, panašus į trumpai ištartą ė. Raidė e gali žymėti ir vieną, ir kitą, kaip paaiškinta pamokoje apie du e garsus. Ženkliukas ˈ rašomas prieš pat kirčiuotą skiemenį, bet malajų kirtis lengvas, todėl nepabrėžkite jo taip stipriai kaip lietuviškai.",
+					"Nurodytas Malaizijos tarimas, kokį girdėsite Kvala Lumpūre. Vienas malaizietiškos tarties bruožas pasitaiko nuolat: a pačiame žodžio gale paprastai skamba kaip silpnas /ə/, todėl saya skamba maždaug „sa-jə“, o apa (kas) yra /ˈapə/. Kruopščioje ar oficialioje kalboje, kai kuriuose regionuose ir Indonezijoje išgirsite aiškų /a/; abu variantai suprantami visur. Taip pat išgirsite, kad daug kas i ar u prieš galinį priebalsį taria panašiai kaip e ar o, todėl cantik (gražus) gali skambėti beveik kaip „čantek“, vis tiek su užkirtimu /ʔ/ gale; čia pateiktame tarime paliekama /i/ ir /u/, tinka abu variantai. Tarimą skaitykite kartu su balso mygtuku."
+				],
+				"examples": [
+					{
+						"id": "sounds-letters-1",
+						"text": "Saya cari kunci.",
+						"reading": "/ˈsajə ˈt͡ʃari ˈkunt͡ʃi/",
+						"translation": "Ieškau rakto.",
+						"focus": "cari",
+						"distractors": [
+							"kari",
+							"chari"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-2",
+						"text": "Jalan ini sesak.",
+						"reading": "/ˈd͡ʒalan ˈini səˈsaʔ/",
+						"translation": "Šis kelias užsikimšęs.",
+						"focus": "Jalan",
+						"distractors": [
+							"Yalan",
+							"Djalan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-3",
+						"text": "Kucing saya gemuk.",
+						"reading": "/ˈkut͡ʃiŋ ˈsajə ɡəˈmuʔ/",
+						"translation": "Mano katė stora.",
+						"focus": "Kucing",
+						"distractors": [
+							"Kuching",
+							"Kusing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-4",
+						"text": "Saya suka baju ini.",
+						"reading": "/ˈsajə ˈsukə ˈbad͡ʒu ˈini/",
+						"translation": "Man patinka šie marškiniai.",
+						"focus": "baju",
+						"distractors": [
+							"badju",
+							"bachu"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-5",
+						"text": "Anak saya suka ayam.",
+						"reading": "/ˈanaʔ ˈsajə ˈsukə ˈajam/",
+						"translation": "Mano vaikas mėgsta vištieną.",
+						"focus": "ayam",
+						"distractors": [
+							"ajam",
+							"aiam"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-6",
+						"text": "Kami bersyukur kepada Tuhan.",
+						"reading": "/ˈkami bərˈʃukur kəˈpadə ˈtuhan/",
+						"translation": "Esame dėkingi Dievui.",
+						"focus": "bersyukur",
+						"distractors": [
+							"bershukur",
+							"bersjukur"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-7",
+						"text": "Kami bercuti di sebuah pulau.",
+						"reading": "/ˈkami bərˈt͡ʃuti di səˈbuah ˈpulaw/",
+						"translation": "Atostogaujame saloje.",
+						"focus": "pulau",
+						"distractors": [
+							"pulaw",
+							"pulao"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"cari",
+					"jalan",
+					"kucing",
+					"baju",
+					"saya",
+					"ayam",
+					"syukur",
+					"pulau",
+					"pantai"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The two e sounds: pepet and taling",
+			"lesson": {
+				"id": "sounds-two-e",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Du e garsai: pepet /ə/ ir taling /e/",
+				"summary": "Raidė e žymi du skirtingus garsus: silpnąjį e pepet /ə/, kaip žodyje besar, ir aiškųjį e taling /e/, kaip žodyje meja. Iš rašybos nematyti, kuris garsas žodyje tariamas, bet padės keli patarimai ir nurodytas tarimas.",
+				"pattern": [
+					"e pepet → /ə/, dažnesnis: emak /əˈmaʔ/, besar /bəˈsar/, sebab /səˈbab/; kiekviena priešdėlio e: ber-, me-, se-",
+					"e taling → /e/: enak /ˈenaʔ/, meja /ˈmed͡ʒə/, sewa /ˈsewə/, merah /ˈmerah/",
+					"abu viename žodyje: kereta /kəˈretə/; galinė -e yra taling: sate /ˈsate/, tempe /ˈtempe/ (bet ke /kə/)"
+				],
+				"body": [
+					"Malajų kalboje yra viena raidė e, bet du e garsai, ir tai vieninteliai tikri malajų rašybos spąstai. Pirmasis garsas vadinamas e pepet. Tai trumpas silpnas balsis, tarimo užrašuose žymimas /ə/. Lietuvių bendrinėje kalboje jo nėra, todėl norisi tarti aiškų e arba a; tarkite jį trumpai, atpalaidavę lūpas ir liežuvį, kaip pirmąjį anglų kalbos žodžio about garsą. Jis gerokai dažnesnis už antrąjį: emak (mama) /əˈmaʔ/, besar (didelis) /bəˈsar/, sebab (nes) /səˈbab/. Antrasis garsas vadinamas e taling. Tai aiškus balsis, siauresnis už lietuvišką trumpąjį e, panašus į trumpai ištartą ė, žymimas /e/: enak (skanus; kiek oficialesnis žodis, kasdien sakoma sedap) /ˈenaʔ/, meja (stalas) /ˈmed͡ʒə/, sewa (nuoma, nuomos mokestis) /ˈsewə/. Kai kuriuose besimokančiųjų žodynuose taling žymimas é, bet įprastame rašte abu garsai rašomi paprasta e, todėl besar ir meja puslapyje atrodo vienodai.",
+					"Rašyba nepadeda, todėl e garso mokomasi kartu su kiekvienu žodžiu, panašiai kaip lietuviško žodžio kirčio, kurio įprastas raštas irgi nerodo. Palengvins keli patarimai. Pirma, priešdėlio e visada yra pepet: ber-, me-, mem-, men-, pe-, per-, se-, ke- ir ter- visi tariami su /ə/, todėl bermain (žaisti) ir sebuah (vienas, apie daiktus) prasideda /bə/ ir /sə/. Priešdėliai labai dažni, taigi tai apima didelę dalį visų e, kurias perskaitysite. Antra, sutikę naują žodį spėkite, kad jame pepet: dažniau būsite teisūs, nei suklysite. Trečia, viename žodyje gali būti abu garsai: kereta (automobilis) yra /kəˈretə/, pirmasis pepet, antrasis taling.",
+					"Žodžiai, kurie baigiasi raide e, sudaro mažą ir lengvą grupę: jų e yra taling, o dauguma jų yra skoliniai arba maisto pavadinimai, pavyzdžiui, sate (satė, mėsos iešmeliai) /ˈsate/, tempe (tempė, fermentuotos sojų pupelės) /ˈtempe/ ir kafe (kavinė) /ˈkafe/. Vienintelė dažna išimtis yra žodelis ke (į), tariamas /kə/, su pepet. Nesupainiokite to su žodžių saya ar meja pabaiga: ten rašoma raidė a, o girdimas silpnas /ə/ yra malaizietiškas galinės a tarimas, kaip paaiškinta pamokoje apie malajų kalbos skaitymą.",
+					"Kodėl tai svarbu? Nuo pepet priklauso ir tai, kur krinta lengvasis kirtis: jei pepet yra priešpaskutiniame skiemenyje, kirtis jį praleidžia, todėl besar kirčiuojamas paskutinis skiemuo, /bəˈsar/, o meja, kur yra taling, kirčiuojamas pirmasis, /ˈmed͡ʒə/. Supainioję abu e, dažniausiai vis tiek būsite suprasti, bet taisyklingas jų tarimas yra vienas aiškiausių geros malajų tarties požymių. Jei abejojate, pasižiūrėkite į tarimą arba paklausykite spustelėję balso mygtuką."
+				],
+				"examples": [
+					{
+						"id": "sounds-two-e-1",
+						"text": "Rumah itu besar.",
+						"reading": "/ˈrumah ˈitu bəˈsar/",
+						"translation": "Tas namas didelis.",
+						"focus": "besar",
+						"distractors": [
+							"basar",
+							"bisar"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-2",
+						"text": "Emak saya di dapur.",
+						"reading": "/əˈmaʔ ˈsajə di ˈdapur/",
+						"translation": "Mano mama virtuvėje.",
+						"focus": "Emak",
+						"distractors": [
+							"Amak",
+							"Imak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-3",
+						"text": "Saya lambat sebab hujan.",
+						"reading": "/ˈsajə ˈlambat səˈbab ˈhud͡ʒan/",
+						"translation": "Vėluoju, nes lyja.",
+						"focus": "sebab",
+						"distractors": [
+							"sabab",
+							"sibab"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-4",
+						"text": "Nasi lemak di kedai itu sangat enak.",
+						"reading": "/ˈnasi ləˈmaʔ di kəˈdaj ˈitu ˈsaŋat ˈenaʔ/",
+						"translation": "Toje užkandinėje nasi lemak (ryžiai kokosų piene) labai skanūs.",
+						"focus": "enak",
+						"distractors": [
+							"inak",
+							"einak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-5",
+						"text": "Buku itu di atas meja.",
+						"reading": "/ˈbuku ˈitu di ˈatas ˈmed͡ʒə/",
+						"translation": "Ta knyga yra ant stalo.",
+						"focus": "meja",
+						"distractors": [
+							"mija",
+							"meija"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-6",
+						"text": "Sewa rumah ini mahal.",
+						"reading": "/ˈsewə ˈrumah ˈini ˈmahal/",
+						"translation": "Šio namo nuoma brangi.",
+						"focus": "Sewa",
+						"distractors": [
+							"Sowa",
+							"Seiwa"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-7",
+						"text": "Saya suka sate ayam.",
+						"reading": "/ˈsajə ˈsukə ˈsate ˈajam/",
+						"translation": "Man patinka vištienos satė.",
+						"focus": "sate",
+						"distractors": [
+							"satay",
+							"sati"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-two-e-8",
+						"text": "Kereta saya merah.",
+						"reading": "/kəˈretə ˈsajə ˈmerah/",
+						"translation": "Mano automobilis raudonas.",
+						"focus": "merah",
+						"distractors": [
+							"mirah",
+							"meirah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"emak",
+					"besar",
+					"sebab",
+					"enak",
+					"meja",
+					"sewa",
+					"kereta",
+					"merah",
+					"sate",
+					"tempe"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "ng, ny, kh, gh and sy",
+			"lesson": {
+				"id": "sounds-ng-ny",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ng, ny, kh, gh ir sy: vienas garsas, dvi raidės",
+				"summary": "Kai kurios raidžių poros žymi vieną garsą: ng yra /ŋ/, kaip n žodyje „banga“, bet be g, ny yra /ɲ/, panašus į minkštąjį n, o skoliniuose kh yra /x/, gh – /ɣ/, sy – /ʃ/. Išmokite iš klausos skirti bunga, bungkus ir tangga.",
+				"pattern": [
+					"ng → vien /ŋ/, be g, net tarp balsių: bunga /ˈbuŋə/; ngg → /ŋɡ/, kaip žodyje „banga“: tangga /ˈtaŋɡə/",
+					"ngk → /ŋk/, kaip „ranka“: bungkus /ˈbuŋkus/; ny → /ɲ/, ir žodžio pradžioje: nyanyi /ˈɲaɲi/, banyak /ˈbaɲaʔ/",
+					"kh → /x/: khabar /ˈxabar/; gh → /ɣ/: loghat /ˈloɣat/; sy → /ʃ/: syarikat /ʃaˈrikat/"
+				],
+				"body": [
+					"Raidžių pora ng žymi vieną garsą /ŋ/. Šį garsą lietuviškai tariame tik prieš k ir g, pavyzdžiui, „ranka“, „banga“, todėl norisi pridėti g. Malajiškai ng lieka vienas garsas ir žodžio viduryje, po jo g netariama. Taigi bunga (gėlė) yra /ˈbuŋə/, tariama bu-nga, o ne taip kaip „banga“. Šiuo garsu gali prasidėti net žodis ar skiemuo, ir iš pradžių tai neįprasta: pradėkite tarti „banga“, užlaikykite garsą prieš g ir iš karto pereikite prie a, praleisdami g. Kai malajiškai reikia junginio /ŋɡ/, kaip žodyje „banga“, rašoma ngg: tangga (laiptai) /ˈtaŋɡə/, minggu (savaitė) /ˈmiŋɡu/. Prieš k rašoma ngk ir tariama /ŋk/, kaip žodyje „ranka“, be papildomo g: bungkus (suvynioti; supakuoti išsinešti) /ˈbuŋkus/. Taigi bunga, bungkus ir tangga rodo tris atvejus: vien ng, ng su k ir ng su g.",
+					"Pora ny taip pat žymi vieną garsą /ɲ/, panašų į minkštąjį n žodyje „niūrus“ arba į ispanų ñ. Tai vienas garsas, tariamas viduriniąja liežuvio dalimi prie gomurio, o ne n ir po jo j. Jis dažnas žodžio viduryje, pavyzdžiui, banyak (daug) /ˈbaɲaʔ/ ir tanya (klausti) /ˈtaɲə/, juo gali ir prasidėti žodis, pavyzdžiui, nyanyi (dainuoti) /ˈɲaɲi/ ir nyamuk (uodas) /ˈɲamuʔ/. Jis dažnai atsiranda pridėjus priešdėlį meN-, nes pirmoji s virsta ny: sapu (šluoti) → menyapu /məˈɲapu/; jei šaknis jau prasideda ny, pridedama tiesiog me-: menyanyi (dainuoti) /məˈɲaɲi/.",
+					"Dar trys poros pasitaiko daugiausia iš arabų kalbos pasiskolintuose žodžiuose. Pora kh yra /x/, kaip ch žodyje „choras“: khabar (žinia, naujiena) /ˈxabar/, pavyzdžiui, pasisveikinime Apa khabar? (kaip sekasi?), ir akhir (pabaiga) /ˈaxir/. Pora gh yra /ɣ/, tas pats garsas, tik skardus, panašus į lietuvišką h žodyje „humoras“: loghat (tartis, tarmė) /ˈloɣat/, ghaib (dingęs, nematomas) /ˈɣa.ib/. Laisvai kalbėdami daugelis malaiziečių kh taria kaip k arba h, o gh kaip g, ir jus supras bet kuriuo atveju. Indonezietiškai šie žodžiai dažnai rašomi su paprasta k ir g (kabar, logat), todėl rašydami Malaizijos malajų kalba nepraleiskite h. Galiausiai sy yra /ʃ/, lietuviška š: syarikat (įmonė) /ʃaˈrikat/, masyarakat (visuomenė) /maʃaˈrakat/."
+				],
+				"examples": [
+					{
+						"id": "sounds-ng-ny-1",
+						"text": "Bunga ini cantik.",
+						"reading": "/ˈbuŋə ˈini ˈt͡ʃantiʔ/",
+						"translation": "Ši gėlė graži.",
+						"focus": "Bunga",
+						"distractors": [
+							"Bungga",
+							"Buna"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-2",
+						"text": "Hati-hati di tangga.",
+						"reading": "/ˈhati ˈhati di ˈtaŋɡə/",
+						"translation": "Atsargiai ant laiptų.",
+						"focus": "tangga",
+						"distractors": [
+							"tanga",
+							"tangka"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-3",
+						"text": "Tolong bungkus nasi ini.",
+						"reading": "/ˈtoloŋ ˈbuŋkus ˈnasi ˈini/",
+						"translation": "Prašom supakuoti šiuos ryžius išsinešti.",
+						"focus": "bungkus",
+						"distractors": [
+							"bunggus",
+							"bungus"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-4",
+						"text": "Adik saya suka menyanyi.",
+						"reading": "/ˈadiʔ ˈsajə ˈsukə məˈɲaɲi/",
+						"translation": "Mano jaunesnysis brolis mėgsta dainuoti.",
+						"focus": "menyanyi",
+						"distractors": [
+							"meniani",
+							"menyani"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-5",
+						"text": "Ada banyak nyamuk di sini.",
+						"reading": "/ˈadə ˈbaɲaʔ ˈɲamuʔ di ˈsini/",
+						"translation": "Čia daug uodų.",
+						"focus": "nyamuk",
+						"distractors": [
+							"niamuk",
+							"namuk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-6",
+						"text": "Apa khabar, Encik Ali?",
+						"reading": "/ˈapə ˈxabar ənˈt͡ʃiʔ ˈali/",
+						"translation": "Kaip laikotės, pone Ali?",
+						"focus": "khabar",
+						"distractors": [
+							"kabar",
+							"habar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-7",
+						"text": "Abang saya ada syarikat sendiri.",
+						"reading": "/ˈabaŋ ˈsajə ˈadə ʃaˈrikat sənˈdiri/",
+						"translation": "Mano vyresnysis brolis turi savo įmonę.",
+						"focus": "syarikat",
+						"distractors": [
+							"sharikat",
+							"siarikat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ng-ny-8",
+						"text": "Loghat Kelantan susah difahami.",
+						"reading": "/ˈloɣat kəˈlantan ˈsusah difaˈhami/",
+						"translation": "Kelantano tarmę sunku suprasti.",
+						"focus": "Loghat",
+						"distractors": [
+							"Lokhat",
+							"Lohat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bunga",
+					"tangga",
+					"bungkus",
+					"nyanyi",
+					"banyak",
+					"nyamuk",
+					"khabar",
+					"ghaib",
+					"loghat",
+					"syarikat"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Final k, h and r",
+			"lesson": {
+				"id": "sounds-final-k",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Galinės k, h ir r: žodžių pabaigos",
+				"summary": "Galinė k paprastai tariama kaip užkirtimas gerklėje: anak /ˈanaʔ/. Galinė h visada iškvepiama, todėl muda ir mudah skiriasi. Galinė r Malaizijoje tariama silpnai. O dviguba balsė arabiškuose skoliniuose, pavyzdžiui, Jumaat, slepia užkirtimą.",
+				"pattern": [
+					"galinė k → užkirtimas /ʔ/: anak /ˈanaʔ/, budak, tidak; prieš balsį k grįžta: masak /ˈmasaʔ/, masakan",
+					"galinė h iškvepiama, niekada nepraleidžiama: rumah /ˈrumah/, murah; muda (jaunas) ≠ mudah (lengvas)",
+					"galinė r silpna arba netariama: pasar, besar; aa skoliniuose → /aʔa/: Jumaat /d͡ʒuˈmaʔat/, maaf /ˈmaʔaf/"
+				],
+				"body": [
+					"Raidė k žodžio gale paprastai nėra tikras k. Tai gerklų sprogstamasis priebalsis, žymimas /ʔ/: trumpas oro užkirtimas gerklėje, kaip pertrūkis tarp balsių, kai neigdami sakome „a-a“. Taigi anak (vaikas) yra /ˈanaʔ/, budak (vaikas, vaikis) yra /ˈbudaʔ/, o tidak (ne) yra /ˈtidaʔ/. Taip pat tariama k, kuria baigiasi skiemuo žodžio viduryje, pavyzdžiui, rakyat (liaudis) /ˈraʔjat/. Aiškų k, kokį tariame lietuviško žodžio gale, supras, bet jis skambės svetimai. Kai po k eina priesaga, prasidedanti balsiu, k nebėra skiemens gale ir vėl tariama kaip tikras k: masak (virti, gaminti valgį) yra /ˈmasaʔ/, bet masakan (patiekalas, virtuvė) yra /maˈsakan/. Galinės p ir t taip pat švelnios: lūpos ar liežuvis užsidaro, bet oro pūstelėjimo nėra.",
+					"Galinė h visada tariama: tai švelnus oro iškvėpimas po balsio. Lietuviški žodžiai h paprastai nesibaigia, todėl ją lengva pamiršti. Šis garsas duslus, bet švelnesnis už lietuvišką ch. Rumah (namas) yra /ˈrumah/, o murah (pigus) yra /ˈmurah/. Nepraleiskite jo, nes tai gali būti vienintelis dviejų žodžių skirtumas: muda (jaunas) /ˈmudə/ ir mudah (lengvas) /ˈmudah/ arba tua (senas) ir tuah (sėkmė). Atkreipkite dėmesį, kad a prieš galinę h lieka aiškus /a/; į /ə/ silpnėja tik a pačiame žodžio gale.",
+					"Su galine r yra atvirkščiai: kruopščioje kalboje ji tariama lengvu liežuvio dūžiu, bet kasdienėje malaiziečių kalboje dažnai būna labai silpna arba visai išnyksta, o balsis prieš ją gali skambėti kiek ilgiau. Todėl pasar (turgus) dažnai skamba kaip pasa, o besar (didelis) kaip besa. Šios programėlės tarimo užrašuose r paliekama, kaip ir rašyboje, ir galite ją tarti lengvai; tik nenustebkite jos neišgirdę. Rašydami jos niekada nepraleiskite.",
+					"Kai kurie iš arabų kalbos pasiskolinti žodžiai turi dvigubą balsę, pavyzdžiui, Jumaat (penktadienis) /d͡ʒuˈmaʔat/, saat (sekundė) /ˈsaʔat/ ir maaf (atsiprašau) /ˈmaʔaf/. Dviguba balsė nėra ilgasis balsis: ji žymi du trumpus balsius su užkirtimu tarp jų, ma-af. Senesnėje rašyboje šis užkirtimas buvo žymimas apostrofu (ma'af, Juma'at), bet dabartinėje Malaizijos rašyboje rašomos tik dvi balsės. Indonezietiškai kai kurie iš šių žodžių rašomi kitaip, pavyzdžiui, Jumat."
+				],
+				"examples": [
+					{
+						"id": "sounds-final-k-1",
+						"text": "Anak saya tidur.",
+						"reading": "/ˈanaʔ ˈsajə ˈtidur/",
+						"translation": "Mano vaikas miega.",
+						"focus": "Anak",
+						"distractors": [
+							"Ana",
+							"Anag"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-2",
+						"text": "Saya tidak tahu.",
+						"reading": "/ˈsajə ˈtidaʔ ˈtahu/",
+						"translation": "Aš nežinau.",
+						"focus": "tidak",
+						"distractors": [
+							"tida",
+							"tidag"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-3",
+						"text": "Budak itu pandai.",
+						"reading": "/ˈbudaʔ ˈitu ˈpandaj/",
+						"translation": "Tas vaikas protingas.",
+						"focus": "Budak",
+						"distractors": [
+							"Buda",
+							"Budag"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-4",
+						"text": "Rumah ini murah.",
+						"reading": "/ˈrumah ˈini ˈmurah/",
+						"translation": "Šis namas pigus.",
+						"focus": "murah",
+						"distractors": [
+							"mura",
+							"murak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-5",
+						"text": "Soalan ini mudah.",
+						"reading": "/soˈalan ˈini ˈmudah/",
+						"translation": "Šis klausimas lengvas.",
+						"focus": "mudah",
+						"distractors": [
+							"muda",
+							"mudak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-6",
+						"text": "Kami ke pasar setiap pagi.",
+						"reading": "/ˈkami kə ˈpasar səˈtiap ˈpaɡi/",
+						"translation": "Kiekvieną rytą einame į turgų.",
+						"focus": "pasar",
+						"distractors": [
+							"pasa",
+							"pasal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-7",
+						"text": "Kedai itu tutup pada hari Jumaat.",
+						"reading": "/kəˈdaj ˈitu ˈtutup ˈpadə ˈhari d͡ʒuˈmaʔat/",
+						"translation": "Ta parduotuvė penktadieniais uždaryta.",
+						"focus": "Jumaat",
+						"distractors": [
+							"Jumat",
+							"Juma'at"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-k-8",
+						"text": "Maaf, saya lambat.",
+						"reading": "/ˈmaʔaf ˈsajə ˈlambat/",
+						"translation": "Atsiprašau, vėluoju.",
+						"focus": "Maaf",
+						"distractors": [
+							"Ma'af",
+							"Maf"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"anak",
+					"budak",
+					"tidak",
+					"masak",
+					"rumah",
+					"murah",
+					"muda",
+					"mudah",
+					"pasar",
+					"saat",
+					"maaf"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Stress and rhythm",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kirtis ir ritmas: lengvai ir tolygiai",
+				"summary": "Malajų kirtis lengvas ir paprastai krinta į priešpaskutinį skiemenį, o jei šiame yra /ə/, į paskutinį. Kirtis niekada nekeičia reikšmės, priešdėliai niekada nekirčiuojami, o klausimų, į kuriuos atsakoma „taip“ arba „ne“, pabaigoje balsas kyla.",
+				"pattern": [
+					"lengvas kirtis priešpaskutiniame skiemenyje: makan /ˈmakan/, rumah /ˈrumah/, kereta /kəˈretə/",
+					"priešpaskutiniame yra /ə/ → paskutinis: besar /bəˈsar/, sedap /səˈdap/; priešdėliai niekada nekirčiuojami",
+					"priesaga kirtį perkelia: makan /ˈmakan/ → makanan /maˈkanan/; klausimo gale balsas kyla: Awak sudah makan?"
+				],
+				"body": [
+					"Lietuviškai kirčiuotas skiemuo aiškiai išsiskiria, o kirčiuoti a ir e dažnai pailgėja, pavyzdžiui, „ratas“, „medis“. Malajų kalboje taip nėra. Jos kirtis lengvas, visi skiemenys trunka maždaug vienodai ir nė vienas aiškus balsis nenuryjamas, todėl kalbos ritmas tolygus, banguojantis. Jei skiemenis tarsite tolygiai, stipriai nekirčiuosite ir netęsite kirčiuoto balsio, jau skambėsite kur kas natūraliau. Tarimo užrašuose kirčiuotą skiemenį rodo ženklas ˈ, bet laikykite jį lengvu pakylėjimu, o ne smūgiu.",
+					"Įprasta vadovėlių taisyklė paprasta, ir tai veikiau gairė nei dėsnis, nes malajų kirtis toks silpnas, kad net fonetikai jį aprašo skirtingai. Kirtis paprastai krinta į priešpaskutinį skiemenį: makan (valgyti) /ˈmakan/, rumah (namas) /ˈrumah/, kereta (automobilis) /kəˈretə/. Bet jei tame skiemenyje yra silpnasis balsis /ə/, e pepet, kirtis persikelia į paskutinį skiemenį, nes pepet per silpnas jam išlaikyti: besar (didelis) /bəˈsar/, sedap (skanus) /səˈdap/, emak (mama) /əˈmaʔ/. Kirtis niekada nekeičia žodžio reikšmės, todėl nesutiksite dviejų žodžių, kurie skirtųsi tik kirčiu, kaip lietuviškai „kasa“: jis kasa (kirtis pirmame skiemenyje) ir ilga kasa (kirtis antrame). Suklydę skambėsite svetimai, bet susikalbėti tai paprastai netrukdo.",
+					"Tokie priešdėliai kaip me-, ber- ir di- niekada nekirčiuojami; kirtis lieka šaknyje: memasak (virti, gaminti valgį) /məˈmasaʔ/. Priesaga, pavyzdžiui, -an, pailgina žodį vienu skiemeniu, ir kirtis pasislenka kartu, kad vėl būtų priešpaskutiniame skiemenyje: makan (valgyti) /ˈmakan/, bet makanan (maistas) /maˈkanan/. Pati priesaga nekirčiuojama.",
+					"Intonacija svarbesnė už žodžio kirtį. Teiginio pabaigoje balsas švelniai leidžiasi. Kasdienėje kalboje klausimas, į kurį atsakoma „taip“ arba „ne“, dažnai yra tas pats teiginys, tik pabaigoje balsas kyla, o žodelio, atitinkančio lietuvišką „ar“, nereikia: Awak sudah makan? (ar jau pavalgei?) paskutiniame žodyje balsas kyla, o Saya sudah makan. (aš jau pavalgiau) leidžiasi. Oficialioje malajų kalboje vietoj to galima pridėti klausiamąją dalelytę -kah, kaip parodyta pamokoje apie klausimus. Klausimuose su klausiamuoju žodžiu, pavyzdžiui, apa (kas) ar mana (kur), balso kelti paprastai nereikia."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Saya makan nasi.",
+						"reading": "/ˈsajə ˈmakan ˈnasi/",
+						"translation": "Aš valgau ryžius.",
+						"focus": "makan",
+						"distractors": [
+							"makkan",
+							"maakan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Makanan di sini sedap.",
+						"reading": "/maˈkanan di ˈsini səˈdap/",
+						"translation": "Maistas čia skanus.",
+						"focus": "Makanan",
+						"distractors": [
+							"Makkanan",
+							"Makaanan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Kereta itu besar.",
+						"reading": "/kəˈretə ˈitu bəˈsar/",
+						"translation": "Tas automobilis didelis.",
+						"focus": "besar",
+						"distractors": [
+							"bessar",
+							"besaar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Emak sedang memasak.",
+						"reading": "/əˈmaʔ səˈdaŋ məˈmasaʔ/",
+						"translation": "Mama gamina valgį.",
+						"focus": "memasak",
+						"distractors": [
+							"memmasak",
+							"memasaak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Awak sudah makan?",
+						"reading": "/ˈawaʔ ˈsudah ˈmakan/",
+						"translation": "Ar jau pavalgei?",
+						"focus": "sudah",
+						"distractors": [
+							"suddah",
+							"sudaah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Ya, saya sudah makan.",
+						"reading": "/ja ˈsajə ˈsudah ˈmakan/",
+						"translation": "Taip, aš jau pavalgiau.",
+						"focus": "sudah",
+						"distractors": [
+							"suda",
+							"suddah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Ini rumah kami.",
+						"reading": "/ˈini ˈrumah ˈkami/",
+						"translation": "Tai mūsų namas.",
+						"focus": "rumah",
+						"distractors": [
+							"rummah",
+							"rumaah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"makan",
+					"rumah",
+					"kereta",
+					"besar",
+					"sedap",
+					"emak",
+					"masak",
+					"sudah"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Spelling: the 1972 system, loanwords and Malaysian vs Indonesian spelling",
+			"lesson": {
+				"id": "sounds-spelling",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Rašyba: 1972 m. sistema, skoliniai, Malaizijos ir Indonezijos skirtumai",
+				"summary": "Nuo 1972 m. Malaizija ir Indonezija turi bendrą rašybos sistemą, bet kai kurie žodžiai vis dar rašomi skirtingai. Išmokite, kaip perrašomi angliški skoliniai, tokias Malaizijos formas kaip wang ir baharu, didžiąsias raides, brūkšnelį dvigubuose žodžiuose ir kada di rašoma atskirai, o kada kartu.",
+				"pattern": [
+					"1972 m. ejaan baharu, bendra su Indonezija: c, j, y, sy, ny, kh; senųjų ch, sh, dj, tj nebėra",
+					"skoliniai rašomi pagal garsą: teksi, polis, stesen, universiti, kualiti; Malaizijoje wang (ne uang), baharu",
+					"buku-buku su brūkšneliu; di rumah atskirai (namie), dijual kartu (parduodamas); didžiosios: Isnin, Melaka"
+				],
+				"body": [
+					"Malajų ir indoneziečių kalbos rašomos pagal tą pačią sistemą, dėl kurios susitarta 1972 m. ir kuri Malaizijoje vadinama ejaan baharu (naujoji rašyba). Prieš tai Malaizijoje vietoj c buvo rašoma ch, o vietoj sy buvo rašoma sh (chakap, dabar cakap, kalbėti), o Indonezijoje vietoj c, j ir y buvo rašoma tj, dj ir j (tjari, djalan, saja). Senąsias formas dar pamatysite vietovardžiuose ir asmenvardžiuose, pavyzdžiui, Johor Bahru, Kota Bharu ir Kuching, taip pat senose knygose, bet šiandien įprastų žodžių taip niekada nerašykite.",
+					"Angliški skoliniai rašomi malajiškai, pagal garsą: teksi (taksi), polis (policija), bas (autobusas), stesen (stotis), televisyen (televizija). Angliškos galūnės -ty ir -tion paprastai virsta -ti ir -si: universiti (universitetas), kualiti (kokybė), organisasi (organizacija). Čia Malaizijos ir Indonezijos rašyba dažnai išsiskiria, nes indoneziečių kalba daug žodžių perėmė per olandų kalbą: indonezietiškai rašoma taksi, stasiun, televisi, universitas ir kualitas. Būkite atidūs: indonezietiška forma taksi sutampa su lietuviška, bet Malaizijoje rašoma teksi. Angliška -isation abiejose šalyse rašoma -isasi, bet pamatinė žodžio dalis skiriasi: Malaizijoje modenisasi, Indonezijoje modernisasi. Skiriasi ir keli savi žodžiai: Malaizijos wang (pinigai) indonezietiškai yra uang, o oficialiuose Malaizijos tekstuose vartojama baharu (naujas), kur Indonezijoje rašoma baru; Malaizijoje baru yra kasdienis žodis, o oficialiuose tekstuose jis reiškia „ką tik“ arba „neseniai“. Žodžio polisi skirtumas keičia net reikšmę: Indonezijoje tai policija, o Malaizijoje – politika, veiklos nuostatos, policija ten yra polis.",
+					"Didžiąja raide pradedamas sakinys, žmonių vardai ir vietovardžiai, kaip ir lietuviškai, bet malajiškai didžiąja rašomi ir dienų, mėnesių, religijų bei tautų pavadinimai, kuriuos lietuviškai rašome mažąja, taip pat titulai. Tačiau bendrinis žodis prieš pavadinimą rašomas mažąja: hari Isnin (pirmadienis), bulan Mei (gegužė), bahasa Melayu (malajų kalba). Kreipinys ar titulas prie vardo rašomas didžiąja raide: Encik Ali (ponas Ali), Puan Siti (ponia Siti). O saya (aš) sakinio viduryje niekada nerašoma didžiąja, kaip ir lietuviškas „aš“.",
+					"Dvigubi žodžiai visada rašomi su brūkšneliu: buku-buku (knygos), kanak-kanak (vaikai). Skubiose žinutėse galite pamatyti buku2, bet taip rašoma tik neoficialiai. Žodelis di rašomas dvejopai. Kaip prielinksnis, reiškiantis buvimo vietą (lietuviškai čia dažniausiai pakanka vietininko), jis rašomas atskirai: di rumah (namie), di Melaka (Melakoje). Kaip neveikiamosios rūšies priešdėlis jis rašomas kartu su veiksmažodžiu: dijual (parduodamas), dimakan (valgomas, suvalgytas). Greitas patikrinimas: jei toliau eina vieta, rašykite atskirai, jei veiksmažodis, kartu. Taip pat skiriasi prielinksnis ke (į) ir priešdėlis ke-: ke sekolah (į mokyklą), bet kedua (antras)."
+				],
+				"examples": [
+					{
+						"id": "sounds-spelling-1",
+						"text": "Saya naik teksi ke pejabat.",
+						"reading": "/ˈsajə ˈna.iʔ ˈteksi kə pəˈd͡ʒabat/",
+						"translation": "Į biurą važiavau taksi.",
+						"focus": "teksi",
+						"distractors": [
+							"taksi",
+							"taxi"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-2",
+						"text": "Cepat, panggil polis!",
+						"reading": "/t͡ʃəˈpat ˈpaŋɡil ˈpolis/",
+						"translation": "Greičiau, kvieskite policiją!",
+						"focus": "polis",
+						"distractors": [
+							"polisi",
+							"polic"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-3",
+						"text": "Saya tidak ada wang tunai.",
+						"reading": "/ˈsajə ˈtidaʔ ˈadə ˈwaŋ ˈtunaj/",
+						"translation": "Neturiu grynųjų pinigų.",
+						"focus": "wang",
+						"distractors": [
+							"uang",
+							"wan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-4",
+						"text": "Selamat Tahun Baharu!",
+						"reading": "/səˈlamat ˈtahun baˈharu/",
+						"translation": "Laimingų Naujųjų metų!",
+						"focus": "Baharu",
+						"distractors": [
+							"Bahru",
+							"Bharu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-5",
+						"text": "Kanak-kanak bermain di taman.",
+						"reading": "/ˈkanaʔ ˈkanaʔ bərˈma.in di ˈtaman/",
+						"translation": "Vaikai žaidžia parke.",
+						"focus": "Kanak-kanak",
+						"distractors": [
+							"Kanak kanak",
+							"Kanak2"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-6",
+						"text": "Rumah itu dijual.",
+						"reading": "/ˈrumah ˈitu diˈd͡ʒual/",
+						"translation": "Tas namas parduodamas.",
+						"focus": "dijual",
+						"distractors": [
+							"di jual",
+							"di-jual"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-7",
+						"text": "Kakak saya tinggal di Melaka.",
+						"reading": "/ˈkakaʔ ˈsajə ˈtiŋɡal di məˈlakə/",
+						"translation": "Mano vyresnioji sesuo gyvena Melakoje.",
+						"focus": "Melaka",
+						"distractors": [
+							"melaka",
+							"Malacca"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-spelling-8",
+						"text": "Saya belajar bahasa Melayu pada hari Isnin.",
+						"reading": "/ˈsajə bəˈlad͡ʒar baˈhasə məˈlaju ˈpadə ˈhari ˈisnin/",
+						"translation": "Pirmadieniais mokausi malajų kalbos.",
+						"focus": "Isnin",
+						"distractors": [
+							"isnin",
+							"Isnen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"teksi",
+					"polis",
+					"wang",
+					"baharu",
+					"baru",
+					"buku",
+					"kanak-kanak",
+					"jual",
+					"bahasa"
+				]
+			}
+		}
+	]
+}

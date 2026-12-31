@@ -1,0 +1,2590 @@
+{
+	"level": {
+		"id": "n5"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "ませんか / ましょう / ましょうか (invitations and offers)",
+			"lesson": {
+				"id": "n5-mashou",
+				"level": "n5",
+				"title": "ませんか, ましょう, ましょうか : inviter et proposer",
+				"summary": "Remplacez ます par ませんか pour inviter poliment, par ましょう pour entraîner l’autre (« allons-y »), et par ましょうか pour suggérer quelque chose ou proposer votre aide.",
+				"pattern": [
+					"base en ます + ませんか",
+					"base en ます + ましょう",
+					"base en ます + ましょうか"
+				],
+				"body": [
+					"Les trois terminaisons s’ajoutent à la base en ます, c’est-à-dire à ce qui précède ます : 行きます donne 行きませんか, 行きましょう, 行きましょうか. する donne しませんか, しましょう. ませんか est une question négative, mais elle sert d’invitation douce et polie, un peu comme « vous ne voudriez pas… ? » ou « et si on… ? ». ましょう correspond à notre impératif en « nous » (« mangeons », « allons-y ») et s’emploie quand l’autre sera sans doute d’accord. ましょうか veut dire « et si nous… ? » ou, quand seul le locuteur agit, « voulez-vous que je… ? » : 持ちましょうか propose de porter quelque chose.",
+					"Avec un mot interrogatif, employez ましょうか et non ませんか : 何を食べましょうか veut dire « qu’est-ce qu’on pourrait manger ? ». ませんか après 何 sonne faux, car on inviterait l’autre à quelque chose de négatif et de vague.",
+					"L’exemple de contraste emploie le simple ますか, qui pose une question sur un fait ou un projet (« que faites-vous demain ? ») et n’invite personne. Une erreur fréquente consiste à ajouter ましょう à la forme du dictionnaire, comme dans 帰るましょう ; cette terminaison suit toujours la base en ます : 帰りましょう."
+				],
+				"examples": [
+					{
+						"id": "n5-mashou-1",
+						"text": "日曜日に一緒にテニスをしませんか。",
+						"reading": "にちようびにいっしょにテニスをしませんか。",
+						"translation": "Ça vous dirait de jouer au tennis ensemble dimanche ?",
+						"focus": "ませんか",
+						"distractors": [
+							"です",
+							"ませ",
+							"でしょう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mashou-2",
+						"text": "さあ、食べましょう。",
+						"reading": "さあ、たべましょう。",
+						"translation": "Allez, mangeons !",
+						"focus": "ましょう",
+						"distractors": [
+							"ませ",
+							"です",
+							"でしょう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-3",
+						"text": "荷物を持ちましょうか。",
+						"reading": "にもつをもちましょうか。",
+						"translation": "Voulez-vous que je porte vos bagages ?",
+						"focus": "ましょうか",
+						"distractors": [
+							"です",
+							"でしょうか",
+							"ませ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-4",
+						"text": "駅の前で会いましょう。",
+						"reading": "えきのまえであいましょう。",
+						"translation": "Retrouvons-nous devant la gare.",
+						"focus": "会い",
+						"distractors": [
+							"会う",
+							"会って",
+							"会わ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-5",
+						"text": "昼ご飯は何を食べましょうか。",
+						"reading": "ひるごはんはなにをたべましょうか。",
+						"translation": "Qu’est-ce qu’on pourrait manger à midi ?",
+						"focus": "ましょうか",
+						"distractors": [
+							"です",
+							"でしょうか",
+							"るましょうか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-6",
+						"text": "明日は何をしますか。",
+						"reading": "あしたはなにをしますか。",
+						"translation": "Que faites-vous demain ?",
+						"focus": "ますか",
+						"distractors": [
+							"ましたか",
+							"ですか",
+							"でしょうか"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ませんか",
+					"ましょう",
+					"ましょうか"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "たい (want to do)",
+			"lesson": {
+				"id": "n5-tai",
+				"level": "n5",
+				"title": "たい : dire ce que l’on veut faire",
+				"summary": "Ajoutez たい à la base en ます pour dire ce que vous voulez faire ; たい varie comme un adjectif en い : たくない, たかった.",
+				"pattern": [
+					"base en ます + たいです",
+					"base en ます + たくないです / たかったです"
+				],
+				"body": [
+					"Retirez ます et ajoutez たい : 行きます devient 行きたい, 食べます devient 食べたい, します devient したい. Ajoutez です pour être poli. En français, « vouloir » est un verbe ; たい, lui, se comporte comme un adjectif en い : sa négation est たくない et son passé たかった, jamais たいでした. L’objet peut être marqué par を ou par が : 水を飲みたい et 水が飲みたい sont tous deux corrects.",
+					"たい exprime le désir du locuteur lui-même ou, dans une question, interroge l’interlocuteur sur le sien : 何が食べたいですか. Pour dire ce que veut une troisième personne, il faut d’autres formes ; à ce niveau, réservez donc たい à « je » et à « vous » ou « tu ».",
+					"L’exemple de contraste emploie ほしい, qui sert à vouloir une chose et non une action : 新しい靴がほしいです. Le français dit « vouloir » dans les deux cas, d’où la confusion ; たい ne suit jamais un nom. Une erreur fréquente consiste à placer たい après la forme du dictionnaire, comme dans 寝るたい ; il suit toujours la base en ます : 寝たい."
+				],
+				"examples": [
+					{
+						"id": "n5-tai-1",
+						"text": "私は日本へ行きたいです。",
+						"reading": "わたしはにほんへいきたいです。",
+						"translation": "Je veux aller au Japon.",
+						"focus": "たい",
+						"distractors": [
+							"たく",
+							"ない",
+							"て"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-2",
+						"text": "何が食べたいですか。",
+						"reading": "なにがたべたいですか。",
+						"translation": "Qu’est-ce que vous voulez manger ?",
+						"focus": "たい",
+						"distractors": [
+							"たく",
+							"て",
+							"る"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-3",
+						"text": "今日は何もしたくないです。",
+						"reading": "きょうはなにもしたくないです。",
+						"translation": "Aujourd’hui, je ne veux rien faire.",
+						"focus": "たくない",
+						"distractors": [
+							"たいない",
+							"たない",
+							"ませんない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-4",
+						"text": "子どものとき、先生になりたかったです。",
+						"reading": "こどものとき、せんせいになりたかったです。",
+						"translation": "Quand j’étais enfant, je voulais devenir professeur.",
+						"focus": "たかった",
+						"distractors": [
+							"たいでした",
+							"たくて",
+							"たいだった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-5",
+						"text": "週末は家で寝たいです。",
+						"reading": "しゅうまつはいえでねたいです。",
+						"translation": "Ce week-end, je veux dormir à la maison.",
+						"focus": "寝たい",
+						"distractors": [
+							"寝るたい",
+							"寝りたい",
+							"寝て"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-6",
+						"text": "新しい靴がほしいです。",
+						"reading": "あたらしいくつがほしいです。",
+						"translation": "Je veux de nouvelles chaussures.",
+						"focus": "ほしい",
+						"distractors": [
+							"たい",
+							"ほしく",
+							"ほしいな"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"たい"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "てください (requests)",
+			"lesson": {
+				"id": "n5-tekudasai",
+				"level": "n5",
+				"title": "てください : demander poliment de faire quelque chose",
+				"summary": "Placez la forme en て d’un verbe devant ください pour demander poliment à quelqu’un de faire quelque chose.",
+				"pattern": [
+					"V-て + ください",
+					"N を ください (donnez-moi N)"
+				],
+				"body": [
+					"Formez la forme en て et ajoutez ください : 書く devient 書いてください, 待つ devient 待ってください, 読む devient 読んでください, 話す devient 話してください. La forme en て suit les mêmes changements de sons que la forme du passé en た : いて et いで pour く et ぐ, って pour う, つ et る, んで pour ぬ, ぶ et む, して pour す. Les verbes ichidan perdent simplement る : 見てください.",
+					"てください est une demande ou une consigne polie, courante chez les enseignants et les vendeurs ainsi que sur les panneaux. La formule est directe ; avec un inconnu, on l’adoucit donc souvent avec すみませんが ou ちょっと.",
+					"L’exemple de contraste emploie un nom suivi de をください, qui demande une chose : その水をください veut dire « donnez-moi cette eau, s’il vous plaît ». Une erreur fréquente consiste à mettre la base en ます ou la forme du dictionnaire devant ください, comme dans 書きください ou 書くください ; dans cette tournure, le verbe prend la forme en て."
+				],
+				"examples": [
+					{
+						"id": "n5-tekudasai-1",
+						"text": "ここに名前を書いてください。",
+						"reading": "ここになまえをかいてください。",
+						"translation": "Écrivez votre nom ici, s’il vous plaît.",
+						"focus": "書いて",
+						"distractors": [
+							"書き",
+							"書く",
+							"書いた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tekudasai-2",
+						"text": "もう一度言ってください。",
+						"reading": "もういちどいってください。",
+						"translation": "Répétez encore une fois, s’il vous plaît.",
+						"focus": "言って",
+						"distractors": [
+							"言いて",
+							"言て",
+							"言う"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-3",
+						"text": "ゆっくり話してください。",
+						"reading": "ゆっくりはなしてください。",
+						"translation": "Parlez lentement, s’il vous plaît.",
+						"focus": "話して",
+						"distractors": [
+							"話しって",
+							"話す",
+							"話いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-4",
+						"text": "ちょっと待ってください。",
+						"reading": "ちょっとまってください。",
+						"translation": "Attendez un instant, s’il vous plaît.",
+						"focus": "待って",
+						"distractors": [
+							"待ちて",
+							"待て",
+							"待った"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-5",
+						"text": "この本を読んでください。",
+						"reading": "このほんをよんでください。",
+						"translation": "Lisez ce livre, s’il vous plaît.",
+						"focus": "読んで",
+						"distractors": [
+							"読みて",
+							"読んて",
+							"読って"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-6",
+						"text": "その水をください。",
+						"reading": "そのみずをください。",
+						"translation": "Donnez-moi cette eau, s’il vous plaît.",
+						"focus": "を",
+						"distractors": [
+							"が",
+							"で",
+							"に"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "て form linking actions (〜て、〜て、〜)",
+			"lesson": {
+				"id": "n5-te-linking",
+				"level": "n5",
+				"title": "La forme en て : faire une chose, puis une autre",
+				"summary": "La forme en て relie des actions dans l’ordre où elles se produisent ; le dernier verbe porte le temps et la politesse de toute la phrase.",
+				"pattern": [
+					"V1-て、V2-て、V3-ます / ました",
+					"A-くて、A (adjectifs)"
+				],
+				"body": [
+					"Mettez tous les verbes sauf le dernier à la forme en て : 起きて、顔を洗います. Là où le français relie les verbes par « et » ou « puis », c’est ici la forme du verbe qui fait le lien. Seul le verbe final indique le temps et la politesse : 会って、食べました veut dire « j’ai rencontré (quelqu’un), puis j’ai mangé », les deux au passé. Deux ou trois actions, c’est courant ; l’ordre des propositions est celui des événements.",
+					"La forme en て garde les mêmes changements de sons que dans les demandes : 乗る donne 乗って, 帰る donne 帰って (帰る est un verbe godan) ; 行く est irrégulier et donne 行って, pas 行いて.",
+					"L’exemple de contraste relie deux adjectifs en い : 広くて、明るいです. Un adjectif en い perd い et prend くて ; un adjectif en な ou un nom prend で. Une erreur fréquente consiste à écrire la forme en ます ou la forme du dictionnaire avant la virgule, comme dans 起きるて ; employez la simple forme en て et laissez le dernier verbe conclure la phrase."
+				],
+				"examples": [
+					{
+						"id": "n5-te-linking-1",
+						"text": "朝起きて、顔を洗います。",
+						"reading": "あさおきて、かおをあらいます。",
+						"translation": "Le matin, je me lève et je me lave le visage.",
+						"focus": "起きて",
+						"distractors": [
+							"起きって",
+							"起きるて",
+							"起きいて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-2",
+						"text": "昨日は友だちと会って、昼ご飯を食べました。",
+						"reading": "きのうはともだちとあって、ひるごはんをたべました。",
+						"translation": "Hier, j’ai retrouvé un ami et nous avons déjeuné.",
+						"focus": "会って",
+						"distractors": [
+							"会いて",
+							"会て",
+							"会うで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-3",
+						"text": "電車に乗って、会社へ行きます。",
+						"reading": "でんしゃにのって、かいしゃへいきます。",
+						"translation": "Je prends le train et je vais au travail.",
+						"focus": "乗って",
+						"distractors": [
+							"乗りて",
+							"乗て",
+							"乗んで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-4",
+						"text": "家に帰って、シャワーをあびました。",
+						"reading": "いえにかえって、シャワーをあびました。",
+						"translation": "Je suis rentré chez moi et j’ai pris une douche.",
+						"focus": "帰って",
+						"distractors": [
+							"帰て",
+							"帰りて",
+							"帰いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-5",
+						"text": "本を買って、カフェに行って、コーヒーを飲みました。",
+						"reading": "ほんをかって、カフェにいって、コーヒーをのみました。",
+						"translation": "J’ai acheté un livre, je suis allé au café et j’ai bu un café.",
+						"focus": "行って",
+						"distractors": [
+							"行いて",
+							"行きて",
+							"行んで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-6",
+						"text": "この部屋は広くて、明るいです。",
+						"reading": "このへやはひろくて、あかるいです。",
+						"translation": "Cette pièce est spacieuse et lumineuse.",
+						"focus": "くて",
+						"distractors": [
+							"いて",
+							"くで",
+							"かった"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "ている (action in progress, resulting state)",
+			"lesson": {
+				"id": "n5-teiru",
+				"level": "n5",
+				"title": "ている : une action en cours ou un état qui dure",
+				"summary": "V-ている décrit une action en cours, une habitude ou un travail qui se poursuit, ou encore l’état qui résulte d’un changement, comme habiter quelque part ou être marié.",
+				"pattern": [
+					"V-て + います",
+					"V-て + いません"
+				],
+				"body": [
+					"Formez la forme en て et ajoutez います : 降っています, しています, 働いています, 住んでいます. Avec les verbes d’action, le sens est « être en train de » : 雨が降っています, 電話をしています. La forme décrit aussi une situation durable : 銀行で働いています veut dire « travaille dans une banque ». Le français se contente souvent du présent (« il pleut », « il travaille »), si bien qu’on oublie facilement ている.",
+					"Avec les verbes de changement, elle décrit le résultat toujours valable : 住んでいます, c’est « habiter » (on s’y est installé et on y est toujours), 結婚しています, c’est « être marié ». 結婚しました rapporte seulement l’événement : « s’est marié ».",
+					"L’exemple de contraste emploie le simple ます pour une action unique à venir : 明日、友だちの家へ行きます. ます présente une action entière, souvent future ; ている regarde une action en cours ou un état qui demeure. Une erreur fréquente consiste à ajouter いる à la forme du dictionnaire ou à la base en ます, comme dans するています ; il suit toujours la forme en て."
+				],
+				"examples": [
+					{
+						"id": "n5-teiru-1",
+						"text": "今、雨が降っています。",
+						"reading": "いま、あめがふっています。",
+						"translation": "Il pleut en ce moment.",
+						"focus": "降っています",
+						"distractors": [
+							"降りています",
+							"降るています",
+							"降っていです"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-2",
+						"text": "山口さんは電話をしています。",
+						"reading": "やまぐちさんはでんわをしています。",
+						"translation": "M. Yamaguchi est au téléphone.",
+						"focus": "しています",
+						"distractors": [
+							"するています",
+							"していです",
+							"したいます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-3",
+						"text": "姉は銀行で働いています。",
+						"reading": "あねはぎんこうではたらいています。",
+						"translation": "Ma grande sœur travaille dans une banque.",
+						"focus": "働いて",
+						"distractors": [
+							"働きて",
+							"働って",
+							"働くて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-4",
+						"text": "私は東京に住んでいます。",
+						"reading": "わたしはとうきょうにすんでいます。",
+						"translation": "J’habite à Tokyo.",
+						"focus": "住んで",
+						"distractors": [
+							"住みて",
+							"住って",
+							"住むて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-5",
+						"text": "中島さんは結婚しています。",
+						"reading": "なかじまさんはけっこんしています。",
+						"translation": "Mme Nakajima est mariée.",
+						"focus": "しています",
+						"distractors": [
+							"するています",
+							"しっています",
+							"しいます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-6",
+						"text": "明日、友だちの家へ行きます。",
+						"reading": "あした、ともだちのいえへいきます。",
+						"translation": "Demain, je vais chez un ami.",
+						"focus": "行きます",
+						"distractors": [
+							"行きました",
+							"行きています",
+							"行くます"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "てもいい / てはいけない (permission and prohibition)",
+			"lesson": {
+				"id": "n5-temoii",
+				"level": "n5",
+				"title": "てもいい et てはいけない : permettre et interdire",
+				"summary": "V-てもいいです donne ou demande une permission ; V-てはいけません interdit une action.",
+				"pattern": [
+					"V-て + もいいです(か)",
+					"V-て + はいけません"
+				],
+				"body": [
+					"Les deux tournures partent de la forme en て. Ajoutez もいい pour la permission : 撮ってもいいですか, « est-ce que je peux prendre une photo ? » ; 開けてもいいですよ, « vous pouvez ouvrir ». Ajoutez はいけません pour l’interdiction : 食べてはいけません, « il ne faut pas manger ». La particule compte : も pour la permission, は pour l’interdiction.",
+					"てはいけません est fort et sonne comme un règlement ; c’est typique des enseignants, des parents et des panneaux. Pour refuser poliment une permission, on dit souvent すみません、ちょっと plutôt qu’un いけません tout sec.",
+					"L’exemple de contraste emploie てください, qui demande à l’autre de faire quelque chose au lieu de le lui permettre : 静かにしてください, « silence, s’il vous plaît ». Une erreur fréquente consiste à mélanger les particules, comme dans てもいけません ou てはいいです ; retenez てもいい et てはいけない comme des blocs figés."
+				],
+				"examples": [
+					{
+						"id": "n5-temoii-1",
+						"text": "ここで写真を撮ってもいいですか。",
+						"reading": "ここでしゃしんをとってもいいですか。",
+						"translation": "Est-ce que je peux prendre des photos ici ?",
+						"focus": "てもいい",
+						"distractors": [
+							"てがいい",
+							"てをいい",
+							"てにいい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-temoii-2",
+						"text": "窓を開けてもいいですよ。",
+						"reading": "まどをあけてもいいですよ。",
+						"translation": "Vous pouvez ouvrir la fenêtre.",
+						"focus": "も",
+						"distractors": [
+							"が",
+							"を",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-temoii-3",
+						"text": "教室で食べてはいけません。",
+						"reading": "きょうしつでたべてはいけません。",
+						"translation": "Il ne faut pas manger dans la salle de classe.",
+						"focus": "てはいけません",
+						"distractors": [
+							"てがいけません",
+							"てはいいません",
+							"てもいいません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-temoii-4",
+						"text": "ここに車を止めてはいけません。",
+						"reading": "ここにくるまをとめてはいけません。",
+						"translation": "Il est interdit de garer sa voiture ici.",
+						"focus": "は",
+						"distractors": [
+							"が",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-temoii-5",
+						"text": "鉛筆で書いてもいいですか。",
+						"reading": "えんぴつでかいてもいいですか。",
+						"translation": "Est-ce que je peux écrire au crayon ?",
+						"focus": "書いても",
+						"distractors": [
+							"書きても",
+							"書くても",
+							"書いたも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-temoii-6",
+						"text": "静かにしてください。",
+						"reading": "しずかにしてください。",
+						"translation": "Soyez silencieux, s’il vous plaît.",
+						"focus": "てください",
+						"distractors": [
+							"てはください",
+							"てがください",
+							"てもください"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"てもいい"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "ないでください and the ない form",
+			"lesson": {
+				"id": "n5-naide",
+				"level": "n5",
+				"title": "La forme en ない et ないでください : demander de ne pas faire",
+				"summary": "La forme en ない est la négation neutre du verbe ; ajoutez-y でください pour demander à quelqu’un de ne pas faire quelque chose.",
+				"pattern": [
+					"V-ない",
+					"V-ない + でください"
+				],
+				"body": [
+					"Les verbes godan changent le son u final en a et prennent ない : 飲む devient 飲まない, 撮る devient 撮らない (exception : la négation de ある est simplement ない). Un verbe en う prend わ : 吸う devient 吸わない. Les verbes ichidan perdent る : 忘れる devient 忘れない. Les verbes irréguliers sont する, しない, et 来る, 来ない (こない). Employée seule, la forme en ない est la négation neutre, familière : お酒を飲まない.",
+					"Ajoutez でください pour former une demande négative polie : 吸わないでください, « ne fumez pas, s’il vous plaît ». C’est le pendant négatif de てください.",
+					"L’exemple de contraste emploie 閉めてください, la demande positive, pour montrer la paire : てください pour demander de faire, ないでください pour demander de ne pas faire. Une erreur fréquente consiste à former la négation sur la base en ます, comme dans 吸いない ou 飲みない ; pour les verbes godan, la voyelle devient a."
+				],
+				"examples": [
+					{
+						"id": "n5-naide-1",
+						"text": "ここでたばこを吸わないでください。",
+						"reading": "ここでたばこをすわないでください。",
+						"translation": "Ne fumez pas ici, s’il vous plaît.",
+						"focus": "吸わない",
+						"distractors": [
+							"吸いない",
+							"吸あない",
+							"吸うない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-naide-2",
+						"text": "心配しないでください。",
+						"reading": "しんぱいしないでください。",
+						"translation": "Ne vous inquiétez pas.",
+						"focus": "しない",
+						"distractors": [
+							"すない",
+							"しなく",
+							"しません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-3",
+						"text": "写真を撮らないでください。",
+						"reading": "しゃしんをとらないでください。",
+						"translation": "Ne prenez pas de photos, s’il vous plaît.",
+						"focus": "ないで",
+						"distractors": [
+							"なくて",
+							"ないて",
+							"ません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-4",
+						"text": "私はお酒を飲まない。",
+						"reading": "わたしはおさけをのまない。",
+						"translation": "Moi, je ne bois pas d’alcool.",
+						"focus": "飲まない",
+						"distractors": [
+							"飲みない",
+							"飲むない",
+							"飲まなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-5",
+						"text": "宿題を忘れないでください。",
+						"reading": "しゅくだいをわすれないでください。",
+						"translation": "N’oubliez pas vos devoirs, s’il vous plaît.",
+						"focus": "忘れない",
+						"distractors": [
+							"忘れらない",
+							"忘るない",
+							"忘れまない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-6",
+						"text": "窓を閉めてください。",
+						"reading": "まどをしめてください。",
+						"translation": "Fermez la fenêtre, s’il vous plaît.",
+						"focus": "閉めて",
+						"distractors": [
+							"閉めない",
+							"閉めって",
+							"閉める"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Dictionary form + ことができる (can do)",
+			"lesson": {
+				"id": "n5-kotogadekiru",
+				"level": "n5",
+				"title": "ことができる : savoir ou pouvoir faire quelque chose",
+				"summary": "La forme du dictionnaire + ことができます indique que quelqu’un sait ou peut faire quelque chose, ou que quelque chose est possible ou permis.",
+				"pattern": [
+					"V (dictionnaire) + ことができます",
+					"V (dictionnaire) + ことができません"
+				],
+				"body": [
+					"Employez la forme du dictionnaire, celle sous laquelle on cherche le verbe : 書く, 泳ぐ, 借りる, 運転する. Ajoutez ことができます : 漢字を書くことができます. こと transforme l’action en nom, et が la désigne comme la chose possible. La négation est ことができません, la question ことができますか.",
+					"Le français distingue « savoir » (mon frère sait conduire) et « pouvoir » (on peut emprunter dix livres ici) ; cette tournure couvre les deux, la compétence comme la possibilité ou la permission. Elle est un peu formelle ; dans la conversation, on emploie souvent les verbes potentiels, plus courts, que vous verrez plus tard.",
+					"L’exemple de contraste emploie directement un nom avec ができます : 英語ができます veut dire « parler anglais », « être bon en anglais ». Un nom n’a pas besoin de こと. Une erreur fréquente consiste à mettre la base en ます ou la forme en て devant こと, comme dans 書きことができます ; dans cette tournure, こと suit toujours la forme du dictionnaire."
+				],
+				"examples": [
+					{
+						"id": "n5-kotogadekiru-1",
+						"text": "私は漢字を書くことができます。",
+						"reading": "わたしはかんじをかくことができます。",
+						"translation": "Je sais écrire les kanjis.",
+						"focus": "書く",
+						"distractors": [
+							"書き",
+							"書いて",
+							"書きます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-2",
+						"text": "兄は車を運転することができます。",
+						"reading": "あにはくるまをうんてんすることができます。",
+						"translation": "Mon grand frère sait conduire une voiture.",
+						"focus": "こと",
+						"distractors": [
+							"もの",
+							"ところ",
+							"ため"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-3",
+						"text": "この図書館では本を十冊借りることができます。",
+						"reading": "このとしょかんではほんをじゅっさつかりることができます。",
+						"translation": "Dans cette bibliothèque, on peut emprunter dix livres.",
+						"focus": "できます",
+						"distractors": [
+							"します",
+							"います",
+							"なります"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-4",
+						"text": "妹はまだ泳ぐことができません。",
+						"reading": "いもうとはまだおよぐことができません。",
+						"translation": "Ma petite sœur ne sait pas encore nager.",
+						"focus": "泳ぐ",
+						"distractors": [
+							"泳ぎ",
+							"泳いで",
+							"泳げ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-5",
+						"text": "カードで払うことができますか。",
+						"reading": "カードではらうことができますか。",
+						"translation": "Est-ce que je peux payer par carte ?",
+						"focus": "払う",
+						"distractors": [
+							"払い",
+							"払って",
+							"払わ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-6",
+						"text": "山口さんは英語ができます。",
+						"reading": "やまぐちさんはえいごができます。",
+						"translation": "M. Yamaguchi sait parler anglais.",
+						"focus": "できます",
+						"distractors": [
+							"します",
+							"います",
+							"です"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "たことがある (experience)",
+			"lesson": {
+				"id": "n5-takotogaaru",
+				"level": "n5",
+				"title": "たことがある : avoir déjà fait quelque chose",
+				"summary": "V-た + ことがあります indique que vous avez vécu une expérience au moins une fois ; ことがありません, que vous ne l’avez jamais vécue.",
+				"pattern": [
+					"V-た + ことがあります",
+					"V-た + ことがありません"
+				],
+				"body": [
+					"Prenez la forme neutre du passé en た et ajoutez ことがあります : 登ったことがあります, « j’en ai déjà fait l’ascension ». La question 食べたことがありますか demande « en avez-vous déjà mangé ? ». La négation ことがありません, souvent accompagnée de 一度も, veut dire « ne… jamais ».",
+					"La tournure parle d’une expérience de vie, pas d’un événement daté. Elle ne se combine pas avec un moment précis comme 昨日 ; dans ce cas, employez le simple passé poli en ました. En français, le passé composé sert dans les deux cas et c’est souvent « déjà » ou « jamais » qui signale l’expérience.",
+					"L’exemple de contraste est 昨日、映画を見ました, un simple passé avec une date. Une erreur fréquente consiste à employer la forme du dictionnaire, comme dans 見ることがあります ; cela veut dire « il arrive que je regarde », c’est une autre tournure. L’expérience demande toujours la forme en た."
+				],
+				"examples": [
+					{
+						"id": "n5-takotogaaru-1",
+						"text": "私は富士山に登ったことがあります。",
+						"reading": "わたしはふじさんにのぼったことがあります。",
+						"translation": "J’ai déjà fait l’ascension du mont Fuji.",
+						"focus": "登った",
+						"distractors": [
+							"登って",
+							"登り",
+							"登るた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-2",
+						"text": "すしを食べたことがありますか。",
+						"reading": "すしをたべたことがありますか。",
+						"translation": "Avez-vous déjà mangé des sushis ?",
+						"focus": "あります",
+						"distractors": [
+							"います",
+							"できます",
+							"します"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-3",
+						"text": "私は一度も海外へ行ったことがありません。",
+						"reading": "わたしはいちどもかいがいへいったことがありません。",
+						"translation": "Je ne suis jamais allé à l’étranger.",
+						"focus": "ありません",
+						"distractors": [
+							"あります",
+							"いません",
+							"しません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-4",
+						"text": "日本の歌を歌ったことがあります。",
+						"reading": "にほんのうたをうたったことがあります。",
+						"translation": "J’ai déjà chanté une chanson japonaise.",
+						"focus": "歌った",
+						"distractors": [
+							"歌って",
+							"歌いた",
+							"歌うた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-5",
+						"text": "馬に乗ったことがあります。",
+						"reading": "うまにのったことがあります。",
+						"translation": "Je suis déjà monté à cheval.",
+						"focus": "ことが",
+						"distractors": [
+							"ことを",
+							"ことに",
+							"ものを"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-6",
+						"text": "昨日、映画を見ました。",
+						"reading": "きのう、えいがをみました。",
+						"translation": "Hier, j’ai regardé un film.",
+						"focus": "見ました",
+						"distractors": [
+							"見たことがあります",
+							"見ます",
+							"見るました"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "たり〜たりする (listing actions)",
+			"lesson": {
+				"id": "n5-tari",
+				"level": "n5",
+				"title": "たり〜たりする : faire des choses comme A et B",
+				"summary": "V-たり、V-たりします cite quelques actions en exemple, sans ordre fixe ; la liste se termine par する, qui porte le temps.",
+				"pattern": [
+					"V1-たり、V2-たり + します / しました",
+					"V-たり + します (un seul exemple)"
+				],
+				"body": [
+					"Prenez la forme neutre du passé en た et ajoutez り : 読んだり, 見たり, 泳いだり, 行ったり. Mettez les actions côte à côte et terminez par します, しました ou une autre forme de する : 本を読んだり、映画を見たりします. Les actions sont des exemples : la liste laisse entendre qu’il y en a d’autres, comme notre « etc. », et leur ordre n’a pas d’importance.",
+					"Un seul たり est courant aussi : 買い物に行ったりします veut dire « je fais des choses comme aller faire des courses ». Il faut する à la fin ; sans lui, la phrase reste inachevée.",
+					"L’exemple de contraste emploie la forme en て : 朝ご飯を食べて、学校へ行きました. て donne les actions dans l’ordre où elles se produisent ; たり choisit des exemples sans ordre. Une erreur fréquente consiste à former たり sur la base en ます, comme dans 読みたり ; il vient toujours de la forme en た."
+				],
+				"examples": [
+					{
+						"id": "n5-tari-1",
+						"text": "週末は掃除をしたり、洗濯をしたりします。",
+						"reading": "しゅうまつはそうじをしたり、せんたくをしたりします。",
+						"translation": "Le week-end, je fais le ménage, la lessive, etc.",
+						"focus": "したりします",
+						"distractors": [
+							"したります",
+							"するたりします",
+							"したりいます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-2",
+						"text": "休みの日は本を読んだり、映画を見たりします。",
+						"reading": "やすみのひはほんをよんだり、えいがをみたりします。",
+						"translation": "Mes jours de repos, je lis des livres, je regarde des films, etc.",
+						"focus": "読んだり",
+						"distractors": [
+							"読みたり",
+							"読んたり",
+							"読むたり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-3",
+						"text": "昨日は友だちと歌ったり、おどったりしました。",
+						"reading": "きのうはともだちとうたったり、おどったりしました。",
+						"translation": "Hier, avec des amis, nous avons chanté, dansé, etc.",
+						"focus": "おどったり",
+						"distractors": [
+							"おどりたり",
+							"おどいたり",
+							"おどるたり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-4",
+						"text": "夏休みに海で泳いだり、山に登ったりしたいです。",
+						"reading": "なつやすみにうみでおよいだり、やまにのぼったりしたいです。",
+						"translation": "Pendant les vacances d’été, je voudrais nager dans la mer, gravir des montagnes, etc.",
+						"focus": "泳いだり",
+						"distractors": [
+							"泳ぎたり",
+							"泳いたり",
+							"泳ったり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-5",
+						"text": "日曜日は買い物に行ったりします。",
+						"reading": "にちようびはかいものにいったりします。",
+						"translation": "Le dimanche, je fais des choses comme aller faire des courses.",
+						"focus": "たり",
+						"distractors": [
+							"たら",
+							"て",
+							"ます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tari-6",
+						"text": "朝ご飯を食べて、学校へ行きました。",
+						"reading": "あさごはんをたべて、がっこうへいきました。",
+						"translation": "J’ai pris mon petit déjeuner, puis je suis allé à l’école.",
+						"focus": "食べて",
+						"distractors": [
+							"食べたり",
+							"食べって",
+							"食べるて"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"たり"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Counters: つ, 人, 枚, 本, 冊, 回",
+			"lesson": {
+				"id": "n5-counters",
+				"level": "n5",
+				"title": "Les classificateurs : つ, 人, 枚, 本, 冊 et 回",
+				"summary": "Le japonais compte avec un nombre suivi d’un classificateur qui dépend de la chose : つ pour les choses en général, 人 pour les personnes, 枚 pour les objets plats, 本 pour les objets longs, 冊 pour les livres, 回 pour les fois.",
+				"pattern": [
+					"N を + nombre + classificateur + V",
+					"nombre + classificateur + です"
+				],
+				"body": [
+					"つ compte les choses en général jusqu’à dix avec les nombres d’origine japonaise : ひとつ, ふたつ, みっつ (mais dix se dit とお, sans つ). 人 compte les personnes, avec les formes particulières 一人 ひとり, 二人 ふたり, puis よにん pour quatre. 枚 compte les objets plats comme les timbres, les billets et les chemises ; 本 compte les objets longs comme les bouteilles, les stylos et les parapluies, avec des changements de sons comme いっぽん et さんぼん ; 冊 compte les livres et les cahiers ; 回 compte le nombre de fois.",
+					"Le français dit simplement « cinq timbres » ; le japonais a besoin du classificateur. Le nombre et le classificateur suivent en général le nom et sa particule et se placent juste avant le verbe : 切手を五枚買いました. Avec です, le classificateur fait partie du prédicat : 家族は四人です.",
+					"L’exemple de contraste emploie 人 comme un nom ordinaire, あの人, « cette personne », lu ひと. 人 n’est un classificateur qu’après un nombre, et se lit alors にん ou り. Une erreur fréquente consiste à se tromper de classificateur, par exemple à employer 本 pour les livres ; les livres prennent 冊."
+				],
+				"examples": [
+					{
+						"id": "n5-counters-1",
+						"text": "りんごを三つください。",
+						"reading": "りんごをみっつください。",
+						"translation": "Trois pommes, s’il vous plaît.",
+						"focus": "三つ",
+						"distractors": [
+							"三本",
+							"三枚",
+							"三人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-2",
+						"text": "私の家族は四人です。",
+						"reading": "わたしのかぞくはよにんです。",
+						"translation": "Nous sommes quatre dans ma famille.",
+						"focus": "四人",
+						"distractors": [
+							"四つ",
+							"四枚",
+							"四冊"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-3",
+						"text": "切手を五枚買いました。",
+						"reading": "きってをごまいかいました。",
+						"translation": "J’ai acheté cinq timbres.",
+						"focus": "枚",
+						"distractors": [
+							"本",
+							"冊",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-4",
+						"text": "ビールを三本お願いします。",
+						"reading": "ビールをさんぼんおねがいします。",
+						"translation": "Trois bouteilles de bière, s’il vous plaît.",
+						"focus": "本",
+						"distractors": [
+							"枚",
+							"冊",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-5",
+						"text": "毎月、本を三冊読みます。",
+						"reading": "まいつき、ほんをさんさつよみます。",
+						"translation": "Je lis trois livres par mois.",
+						"focus": "冊",
+						"distractors": [
+							"本",
+							"枚",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-6",
+						"text": "この映画は二回見ました。",
+						"reading": "このえいがはにかいみました。",
+						"translation": "J’ai vu ce film deux fois.",
+						"focus": "回",
+						"distractors": [
+							"枚",
+							"本",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-7",
+						"text": "子どもが二人います。",
+						"reading": "こどもがふたりいます。",
+						"translation": "J’ai deux enfants.",
+						"focus": "二人",
+						"distractors": [
+							"二つ",
+							"二枚",
+							"二本"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-8",
+						"text": "あの人は先生です。",
+						"reading": "あのひとはせんせいです。",
+						"translation": "Cette personne, là-bas, est professeur.",
+						"focus": "人",
+						"distractors": [
+							"つ",
+							"枚",
+							"冊"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "から (because)",
+			"lesson": {
+				"id": "n5-kara-because",
+				"level": "n5",
+				"title": "から : parce que, donc",
+				"summary": "Une proposition terminée par から donne la raison de celle qui suit : raison から, résultat.",
+				"pattern": [
+					"raison (ます / です ou forme neutre) + から、résultat",
+					"N / A-な + だから、résultat"
+				],
+				"body": [
+					"から se place à la fin de la proposition de raison, et le résultat suit : 雨ですから、タクシーで行きます. « Parce que » ouvre la raison ; から la ferme. L’ordre est donc plutôt celui de « il pleut, donc… ». Dans le style poli, la raison se termine souvent par です ou ます avant から : 忙しいですから, 痛いですから. Dans le style neutre, les adjectifs en い et les verbes prennent directement から, les noms et les adjectifs en な prennent だから : 静かだから.",
+					"から présente la raison de façon claire et directe. On l’emploie souvent avant une demande ou une suggestion : 寒いですから、窓を閉めてください.",
+					"L’exemple de contraste emploie から après un nom, avec まで : 東京から大阪まで, « de Tokyo à Osaka ». Après un nom seul, から veut dire « de, à partir de » ; après une proposition, « parce que ». Une erreur fréquente consiste à mettre だ après un adjectif en い, comme dans 寒いだから, ou な devant から, comme dans 静かなから ; dites 寒いから et 静かだから."
+				],
+				"examples": [
+					{
+						"id": "n5-kara-because-1",
+						"text": "雨ですから、タクシーで行きます。",
+						"reading": "あめですから、タクシーでいきます。",
+						"translation": "Il pleut, donc j’y vais en taxi.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"ほど",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-2",
+						"text": "今日は忙しいですから、行きません。",
+						"reading": "きょうはいそがしいですから、いきません。",
+						"translation": "Je suis occupé aujourd’hui, donc je n’y vais pas.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"を",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-3",
+						"text": "頭が痛いですから、薬を飲みます。",
+						"reading": "あたまがいたいですから、くすりをのみます。",
+						"translation": "J’ai mal à la tête, donc je vais prendre un médicament.",
+						"focus": "から",
+						"distractors": [
+							"に",
+							"でも",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-4",
+						"text": "寒いですから、窓を閉めてください。",
+						"reading": "さむいですから、まどをしめてください。",
+						"translation": "Il fait froid, alors fermez la fenêtre, s’il vous plaît.",
+						"focus": "ですから",
+						"distractors": [
+							"だから",
+							"でから",
+							"くから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-5",
+						"text": "この町は静かだから、好きです。",
+						"reading": "このまちはしずかだから、すきです。",
+						"translation": "Cette ville est calme, c’est pour ça que je l’aime bien.",
+						"focus": "だから",
+						"distractors": [
+							"なから",
+							"でから",
+							"いから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-6",
+						"text": "東京から大阪まで新幹線で行きます。",
+						"reading": "とうきょうからおおさかまでしんかんせんでいきます。",
+						"translation": "Je vais de Tokyo à Osaka en shinkansen.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"に",
+							"が"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"から"
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "が and けど (but)",
+			"lesson": {
+				"id": "n5-ga-kedo",
+				"level": "n5",
+				"title": "が et けど : mais",
+				"summary": "が ou けど à la fin d’une proposition veut dire « mais » ; が est neutre et poli, けど est plus doux et plus proche de la conversation.",
+				"pattern": [
+					"proposition + が、proposition",
+					"proposition + けど、proposition",
+					"N / A-な + だけど (style neutre)"
+				],
+				"body": [
+					"Placez が ou けど après la première proposition et continuez avec une autre qui s’y oppose : 高いですが、便利です ; 難しいけど、おもしろいです. Notre « mais » ouvre la seconde proposition ; が et けど s’accrochent à la fin de la première, avant la virgule. Les deux suivent des formes polies ou neutres. Dans le style neutre, les noms et les adjectifs en な prennent だけど : 好きだけど.",
+					"が adoucit aussi une entrée en matière avant une demande ou une question : すみませんが、ちょっと手伝ってください. Ici, il ne veut pas dire « mais » ; il introduit simplement la suite avec politesse.",
+					"L’exemple de contraste emploie が comme particule du sujet : 庭に鳥がいます. Après un nom, が marque le sujet ; après une proposition, il veut dire « mais ». Une erreur fréquente consiste à oublier だ après un nom ou un adjectif en な, comme dans 好きけど ; dites 好きだけど ou 好きですけど."
+				],
+				"examples": [
+					{
+						"id": "n5-ga-kedo-1",
+						"text": "このかばんは高いですが、とても便利です。",
+						"reading": "このかばんはたかいですが、とてもべんりです。",
+						"translation": "Ce sac est cher, mais il est très pratique.",
+						"focus": "が",
+						"distractors": [
+							"まで",
+							"を",
+							"と"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-2",
+						"text": "日本語は難しいけど、おもしろいです。",
+						"reading": "にほんごはむずかしいけど、おもしろいです。",
+						"translation": "Le japonais est difficile, mais intéressant.",
+						"focus": "けど",
+						"distractors": [
+							"まで",
+							"より",
+							"を"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-3",
+						"text": "行きたいですが、時間がありません。",
+						"reading": "いきたいですが、じかんがありません。",
+						"translation": "Je veux y aller, mais je n’ai pas le temps.",
+						"focus": "ですが",
+						"distractors": [
+							"ですから",
+							"ですを",
+							"ですまで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-4",
+						"text": "すみませんが、ちょっと手伝ってください。",
+						"reading": "すみませんが、ちょっとてつだってください。",
+						"translation": "Excusez-moi, pourriez-vous m’aider un instant ?",
+						"focus": "が",
+						"distractors": [
+							"から",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-5",
+						"text": "肉は好きだけど、魚は好きじゃないです。",
+						"reading": "にくはすきだけど、さかなはすきじゃないです。",
+						"translation": "J’aime la viande, mais je n’aime pas le poisson.",
+						"focus": "だけど",
+						"distractors": [
+							"なけど",
+							"けど",
+							"だから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-6",
+						"text": "庭に鳥がいます。",
+						"reading": "にわにとりがいます。",
+						"translation": "Il y a un oiseau dans le jardin.",
+						"focus": "が",
+						"distractors": [
+							"を",
+							"で",
+							"へ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"が",
+					"けど"
+				]
+			}
+		},
+		{
+			"row": 34,
+			"label": "より and のほうが (comparison of two)",
+			"lesson": {
+				"id": "n5-yori-nohouga",
+				"level": "n5",
+				"title": "より et のほうが : comparer deux choses",
+				"summary": "A は B より + adjectif indique que A l’est plus que B ; A のほうが désigne celui qui l’emporte ; どちら demande lequel des deux.",
+				"pattern": [
+					"A は B より A(adjectif) です",
+					"A のほうが B より A(adjectif) です",
+					"A と B と、どちらが〜ですか"
+				],
+				"body": [
+					"より correspond au « que » de « plus… que », mais il se place après l’élément auquel on compare : 東京は大阪より大きいです, « Tokyo est plus grande qu’Osaka ». Pour comparer, l’adjectif japonais ne change pas de forme et n’a pas besoin d’un mot comme « plus » ; c’est より qui fait le travail. のほうが marque le côté qui l’emporte : 電車のほうがバスより速いです. Les deux éléments peuvent venir dans un ordre ou dans l’autre : バスより電車のほうが速いです est tout aussi naturel.",
+					"Pour demander lequel des deux, employez A と B と、どちらが〜ですか, et répondez par A のほうが〜です. どちら vaut pour deux éléments ; pour trois ou plus, voyez いちばん.",
+					"L’exemple de contraste emploie ほど avec une négation : 私ほど背が高くないです, « pas aussi grand que moi ». Dans cette comparaison, ほど demande un prédicat négatif, alors que より va avec un prédicat affirmatif. Une erreur fréquente consiste à mettre が après より, comme dans より が ; より ne prend pas が (よりも est correct), et が se place après のほう."
+				],
+				"examples": [
+					{
+						"id": "n5-yori-nohouga-1",
+						"text": "東京は大阪より大きいです。",
+						"reading": "とうきょうはおおさかよりおおきいです。",
+						"translation": "Tokyo est plus grande qu’Osaka.",
+						"focus": "より",
+						"distractors": [
+							"から",
+							"ほう",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-yori-nohouga-2",
+						"text": "電車のほうがバスより速いです。",
+						"reading": "でんしゃのほうがバスよりはやいです。",
+						"translation": "Le train est plus rapide que le bus.",
+						"focus": "のほうが",
+						"distractors": [
+							"のほうを",
+							"よりが",
+							"のほうに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-yori-nohouga-3",
+						"text": "肉と魚と、どちらが好きですか。",
+						"reading": "にくとさかなと、どちらがすきですか。",
+						"translation": "Qu’est-ce que vous préférez, la viande ou le poisson ?",
+						"focus": "どちら",
+						"distractors": [
+							"誰",
+							"どこ",
+							"いつ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-yori-nohouga-4",
+						"text": "魚のほうが好きです。",
+						"reading": "さかなのほうがすきです。",
+						"translation": "Je préfère le poisson.",
+						"focus": "ほう",
+						"distractors": [
+							"より",
+							"ため",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-yori-nohouga-5",
+						"text": "今日は昨日より寒いです。",
+						"reading": "きょうはきのうよりさむいです。",
+						"translation": "Aujourd’hui, il fait plus froid qu’hier.",
+						"focus": "より",
+						"distractors": [
+							"ほど",
+							"と",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-yori-nohouga-6",
+						"text": "弟は私ほど背が高くないです。",
+						"reading": "おとうとはわたしほどせがたかくないです。",
+						"translation": "Mon petit frère n’est pas aussi grand que moi.",
+						"focus": "ほど",
+						"distractors": [
+							"のほう",
+							"から",
+							"まで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"より"
+				]
+			}
+		},
+		{
+			"row": 35,
+			"label": "いちばん and の中で (the most)",
+			"lesson": {
+				"id": "n5-ichiban",
+				"level": "n5",
+				"title": "いちばん et の中で : le plus de tous",
+				"summary": "いちばん devant un adjectif ou un verbe veut dire « le plus » ; le groupe est indiqué par の中で ou で.",
+				"pattern": [
+					"N の中で A がいちばん A(adjectif) です",
+					"lieu で いちばん A(adjectif) N",
+					"N の中で 何 / 誰 / どこ がいちばん〜ですか"
+				],
+				"body": [
+					"いちばん veut dire « numéro un » et joue le rôle de « le plus » : いちばん高い, « le plus haut » ; いちばん好き, « préféré ». Le groupe vient d’abord, avec の中で pour un ensemble de choses ou de personnes (家族の中で, 季節の中で) et avec で pour un nom de lieu ou de groupe (日本で, クラスで).",
+					"Les questions prennent le mot interrogatif qui convient au groupe : 何 pour les choses, 誰 pour les personnes, どこ pour les lieux, いつ pour le temps. どちら ne sert que pour un choix entre deux ; 果物の中で何がいちばん好きですか emploie donc 何.",
+					"L’exemple de contraste emploie より pour comparer deux personnes : 姉は私より料理が上手です. より compare deux éléments ; いちばん en choisit un parmi trois ou plus. En français, « plus » sert dans les deux cas (« plus haut », « le plus haut ») ; en japonais, ce sont deux mots différents. Une erreur fréquente consiste à employer どちら avec un groupe de trois ou plus ; employez 何, 誰 ou どこ."
+				],
+				"examples": [
+					{
+						"id": "n5-ichiban-1",
+						"text": "家族の中で父がいちばん早く起きます。",
+						"reading": "かぞくのなかでちちがいちばんはやくおきます。",
+						"translation": "Dans ma famille, c’est mon père qui se lève le plus tôt.",
+						"focus": "いちばん",
+						"distractors": [
+							"まで",
+							"ほう",
+							"もっと"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-2",
+						"text": "果物の中で何がいちばん好きですか。",
+						"reading": "くだもののなかでなにがいちばんすきですか。",
+						"translation": "Parmi les fruits, lequel aimez-vous le plus ?",
+						"focus": "何",
+						"distractors": [
+							"どちら",
+							"誰",
+							"どこ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-3",
+						"text": "日本でいちばん高い山は富士山です。",
+						"reading": "にほんでいちばんたかいやまはふじさんです。",
+						"translation": "La plus haute montagne du Japon est le mont Fuji.",
+						"focus": "日本で",
+						"distractors": [
+							"日本を",
+							"日本が",
+							"日本へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-4",
+						"text": "季節の中で秋がいちばん好きです。",
+						"reading": "きせつのなかであきがいちばんすきです。",
+						"translation": "De toutes les saisons, c’est l’automne que j’aime le plus.",
+						"focus": "の中で",
+						"distractors": [
+							"の中に",
+							"の中を",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-5",
+						"text": "三人の中で誰がいちばん若いですか。",
+						"reading": "さんにんのなかでだれがいちばんわかいですか。",
+						"translation": "Qui est le plus jeune des trois ?",
+						"focus": "いちばん",
+						"distractors": [
+							"もっと",
+							"ほど",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-6",
+						"text": "姉は私より料理が上手です。",
+						"reading": "あねはわたしよりりょうりがじょうずです。",
+						"translation": "Ma grande sœur cuisine mieux que moi.",
+						"focus": "より",
+						"distractors": [
+							"いちばん",
+							"まで",
+							"ほど"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 36,
+			"label": "もう and まだ (already, yet, still)",
+			"lesson": {
+				"id": "n5-mou-mada",
+				"level": "n5",
+				"title": "もう et まだ : déjà, pas encore, encore",
+				"summary": "もう veut dire « déjà » ou, avec une négation, « ne… plus » ; まだ veut dire « encore, toujours » ou, avec ていません, « pas encore ».",
+				"pattern": [
+					"もう + V-ました",
+					"まだ + V-ていません",
+					"まだ + V-ています / です"
+				],
+				"body": [
+					"もう avec un verbe au passé veut dire « déjà » : もう食べましたか, « avez-vous déjà mangé ? ». Avec une négation, il veut dire « ne… plus ». まだ avec une forme affirmative veut dire « encore » au sens de « toujours » (et non de « une nouvelle fois ») : まだ寝ています. まだ avec une négation veut dire « pas encore », et le verbe se met en général à ていません : まだ食べていません. La réponse courte est いいえ、まだです.",
+					"La paire apparaît souvent sous forme de question et de réponse : もう〜ましたか, はい、もう〜ました ou いいえ、まだ〜ていません.",
+					"L’exemple de contraste emploie le passé négatif poli ませんでした pour une période terminée : 昨日は朝ご飯を食べませんでした. ませんでした dit que cela n’a pas eu lieu à ce moment-là ; まだ〜ていません dit que cela n’a pas encore eu lieu mais reste possible. Le français emploie le passé composé dans les deux cas (« je n’ai pas mangé », « je n’ai pas encore mangé »), d’où une erreur fréquente : répondre まだ食べませんでした à une question avec もう ; pour « pas encore », dites まだ食べていません."
+				],
+				"examples": [
+					{
+						"id": "n5-mou-mada-1",
+						"text": "もう昼ご飯を食べましたか。",
+						"reading": "もうひるごはんをたべましたか。",
+						"translation": "Avez-vous déjà déjeuné ?",
+						"focus": "もう",
+						"distractors": [
+							"まだ",
+							"あまり",
+							"ぜんぜん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mou-mada-2",
+						"text": "いいえ、まだ食べていません。",
+						"reading": "いいえ、まだたべていません。",
+						"translation": "Non, je n’ai pas encore mangé.",
+						"focus": "ていません",
+						"distractors": [
+							"ました",
+							"てありません",
+							"ていです"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mou-mada-3",
+						"text": "宿題はもう終わりました。",
+						"reading": "しゅくだいはもうおわりました。",
+						"translation": "J’ai déjà fini mes devoirs.",
+						"focus": "もう",
+						"distractors": [
+							"まだ",
+							"あまり",
+							"いちばん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mou-mada-4",
+						"text": "父はまだ寝ています。",
+						"reading": "ちちはまだねています。",
+						"translation": "Mon père dort encore.",
+						"focus": "まだ",
+						"distractors": [
+							"あまり",
+							"とても",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mou-mada-5",
+						"text": "いいえ、まだです。",
+						"reading": "いいえ、まだです。",
+						"translation": "Non, pas encore.",
+						"focus": "まだ",
+						"distractors": [
+							"もう",
+							"とても",
+							"いつ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mou-mada-6",
+						"text": "昨日は朝ご飯を食べませんでした。",
+						"reading": "きのうはあさごはんをたべませんでした。",
+						"translation": "Hier, je n’ai pas pris de petit déjeuner.",
+						"focus": "ませんでした",
+						"distractors": [
+							"ません",
+							"ないでした",
+							"ませんだ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"もう",
+					"まだ"
+				]
+			}
+		},
+		{
+			"row": 37,
+			"label": "ね and よ (sentence-final particles)",
+			"lesson": {
+				"id": "n5-ne-yo",
+				"level": "n5",
+				"title": "ね et よ : sentiment partagé et information nouvelle",
+				"summary": "ね en fin de phrase cherche l’accord sur une chose que les deux personnes connaissent ; よ apprend à l’interlocuteur une chose qu’il ne sait peut-être pas.",
+				"pattern": [
+					"phrase + ね",
+					"phrase + よ"
+				],
+				"body": [
+					"ね fonctionne comme « n’est-ce pas ? » ou « hein ? » : 今日は暑いですね, « il fait chaud aujourd’hui, n’est-ce pas ? ». Le locuteur s’attend à ce que l’autre ressente la même chose. ね est bien plus courant que notre « n’est-ce pas » et revient souvent quand on bavarde du temps, de la nourriture ou d’expériences communes.",
+					"よ apporte une information nouvelle ou un léger avertissement, comme « vous savez » ou « je vous assure » : この映画はとてもおもしろいですよ ; あ、電車が来ましたよ. Trop de よ peut paraître insistant ; on l’emploie donc quand l’autre a vraiment besoin de l’information.",
+					"L’exemple de contraste emploie か, la particule interrogative : その本はおもしろいですか. か demande une information, ね demande l’accord et よ donne une information. Une erreur fréquente consiste à employer よ pour un fait que l’autre voit ou ressent tout aussi bien, comme le temps qu’il fait là où vous êtes tous les deux ; c’est ね qui convient."
+				],
+				"examples": [
+					{
+						"id": "n5-ne-yo-1",
+						"text": "今日は暑いですね。",
+						"reading": "きょうはあついですね。",
+						"translation": "Il fait chaud aujourd’hui, n’est-ce pas ?",
+						"focus": "ね",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-2",
+						"text": "この映画はとてもおもしろいですよ。",
+						"reading": "このえいがはとてもおもしろいですよ。",
+						"translation": "Ce film est très intéressant, vous savez.",
+						"focus": "よ",
+						"distractors": [
+							"ねよ",
+							"を",
+							"は"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-3",
+						"text": "あ、電車が来ましたよ。",
+						"reading": "あ、でんしゃがきましたよ。",
+						"translation": "Ah, le train arrive, regardez !",
+						"focus": "よ",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-4",
+						"text": "いい天気ですね。",
+						"reading": "いいてんきですね。",
+						"translation": "Il fait beau, n’est-ce pas ?",
+						"focus": "ね",
+						"distractors": [
+							"ねよ",
+							"へ",
+							"は"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-5",
+						"text": "明日のテストは九時からですよ。",
+						"reading": "あしたのテストはくじからですよ。",
+						"translation": "L’examen de demain commence à neuf heures, vous savez.",
+						"focus": "よ",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-6",
+						"text": "その本はおもしろいですか。",
+						"reading": "そのほんはおもしろいですか。",
+						"translation": "Est-ce que ce livre est intéressant ?",
+						"focus": "か",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ね",
+					"よ"
+				]
+			}
+		},
+		{
+			"row": 38,
+			"label": "Time: 時, 分, 曜日, and when に is used",
+			"lesson": {
+				"id": "n5-time",
+				"level": "n5",
+				"title": "Dire l’heure : 時, 分, 曜日 et la particule に",
+				"summary": "L’heure se dit avec 時 et 分 (半 pour « et demie »), les jours de la semaine se terminent par 曜日 ; les moments fixes prennent に, mais pas des mots comme 明日 et 昨日.",
+				"pattern": [
+					"nombre + 時 + nombre + 分 / 半",
+					"〜曜日",
+					"moment fixe + に + V ; 昨日 / 明日 / 毎朝 + V (sans に)"
+				],
+				"body": [
+					"Les heures se disent avec un nombre + 時 : 三時 さんじ, 七時 しちじ, 九時 くじ, et quatre heures よじ. Les minutes se disent avec un nombre + 分, lu ふん ou ぷん : 十五分 じゅうごふん, 十分 じゅっぷん. 半 veut dire « et demie ». Les jours vont de 月曜日 (lundi) à 日曜日 (dimanche), et 何曜日 demande quel jour on est.",
+					"Une heure, un jour de la semaine ou une date prend に pour dire quand quelque chose a lieu : 七時に起きます, 土曜日に買い物に行きます. Le français dit « à sept heures », mais « samedi » sans préposition ; pensez donc à に avec les jours. Les mots relatifs au moment présent, comme 今日, 明日, 昨日 et 来週, et des mots comme 毎朝 ne prennent pas に : 昨日、友だちが来ました.",
+					"L’exemple de contraste emploie から et まで pour une durée délimitée : 十二時から一時まで. に marque un point dans le temps ; から et まで marquent le début et la fin d’une période. Une erreur fréquente consiste à ajouter に aux mots de temps relatifs, comme dans 昨日に ; ne le mettez pas."
+				],
+				"examples": [
+					{
+						"id": "n5-time-1",
+						"text": "毎朝七時に起きます。",
+						"reading": "まいあさしちじにおきます。",
+						"translation": "Je me lève à sept heures tous les matins.",
+						"focus": "に",
+						"distractors": [
+							"で",
+							"を",
+							"が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-2",
+						"text": "今、三時十分です。",
+						"reading": "いま、さんじじゅっぷんです。",
+						"translation": "Il est trois heures dix.",
+						"focus": "分",
+						"distractors": [
+							"時",
+							"日",
+							"回"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-3",
+						"text": "映画は二時半からです。",
+						"reading": "えいがはにじはんからです。",
+						"translation": "Le film commence à deux heures et demie.",
+						"focus": "半",
+						"distractors": [
+							"分",
+							"回",
+							"枚"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-4",
+						"text": "土曜日に買い物に行きます。",
+						"reading": "どようびにかいものにいきます。",
+						"translation": "Samedi, je vais faire des courses.",
+						"focus": "土曜日に",
+						"distractors": [
+							"土曜日で",
+							"土曜日を",
+							"土曜日が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-5",
+						"text": "昨日、友だちが来ました。",
+						"reading": "きのう、ともだちがきました。",
+						"translation": "Hier, un ami est venu.",
+						"focus": "昨日",
+						"distractors": [
+							"昨日に",
+							"昨日を",
+							"昨日で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-6",
+						"text": "今日は水曜日です。",
+						"reading": "きょうはすいようびです。",
+						"translation": "Aujourd’hui, c’est mercredi.",
+						"focus": "曜日",
+						"distractors": [
+							"時",
+							"回",
+							"枚"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-7",
+						"text": "昼休みは十二時から一時までです。",
+						"reading": "ひるやすみはじゅうにじからいちじまでです。",
+						"translation": "La pause de midi dure de midi à une heure.",
+						"focus": "まで",
+						"distractors": [
+							"に",
+							"で",
+							"を"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 39,
+			"label": "くなる / になる (becoming)",
+			"lesson": {
+				"id": "n5-naru",
+				"level": "n5",
+				"title": "くなる et になる : devenir",
+				"summary": "なる veut dire « devenir » : devant lui, les adjectifs en い changent い en く ; les adjectifs en な et les noms prennent に.",
+				"pattern": [
+					"A(い) → 〜く + なります",
+					"A(な) / N + に + なります"
+				],
+				"body": [
+					"Pour un adjectif en い, retirez い et ajoutez く : 寒い devient 寒くなりました, « il s’est mis à faire froid ». Pour un adjectif en な ou un nom, ajoutez に : きれいになりました, 医者になりました, 春になりました. Le français varie les tournures (« devenir médecin », « le printemps est arrivé ») là où le japonais garde なる. Le passé なりました décrit souvent un changement qui a eu lieu et dont le résultat dure.",
+					"なる se combine souvent avec たい pour parler d’un objectif : 上手になりたいです, « je veux devenir bon ». いい est irrégulier et devient よくなる.",
+					"L’exemple de contraste emploie する, « rendre » : 音を小さくしてください, « baissez le son, s’il vous plaît ». なる est un changement qui se produit ; する est un changement que quelqu’un provoque, et son objet prend を. Une erreur fréquente consiste à traiter きれい comme un adjectif en い, comme dans きれいくなる ; c’est un adjectif en な, dites donc きれいになる."
+				],
+				"examples": [
+					{
+						"id": "n5-naru-1",
+						"text": "春になりました。",
+						"reading": "はるになりました。",
+						"translation": "Le printemps est arrivé.",
+						"focus": "に",
+						"distractors": [
+							"が",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-2",
+						"text": "最近、寒くなりました。",
+						"reading": "さいきん、さむくなりました。",
+						"translation": "Ces derniers temps, il s’est mis à faire froid.",
+						"focus": "寒く",
+						"distractors": [
+							"寒い",
+							"寒いに",
+							"寒に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-3",
+						"text": "弟は医者になりました。",
+						"reading": "おとうとはいしゃになりました。",
+						"translation": "Mon petit frère est devenu médecin.",
+						"focus": "になりました",
+						"distractors": [
+							"くなりました",
+							"がなりました",
+							"をなりました"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-4",
+						"text": "部屋がきれいになりました。",
+						"reading": "へやがきれいになりました。",
+						"translation": "La pièce est devenue propre.",
+						"focus": "きれいに",
+						"distractors": [
+							"きれく",
+							"きれいく",
+							"きれいな"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-5",
+						"text": "日本語が上手になりたいです。",
+						"reading": "にほんごがじょうずになりたいです。",
+						"translation": "Je veux devenir bon en japonais.",
+						"focus": "上手に",
+						"distractors": [
+							"上手な",
+							"上手で",
+							"上手が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-6",
+						"text": "音を小さくしてください。",
+						"reading": "おとをちいさくしてください。",
+						"translation": "Baissez le son, s’il vous plaît.",
+						"focus": "して",
+						"distractors": [
+							"なって",
+							"あって",
+							"いて"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 40,
+			"label": "前に and てから / たあとで (before and after)",
+			"lesson": {
+				"id": "n5-mae-ato",
+				"level": "n5",
+				"title": "前に, てから et たあとで : avant et après",
+				"summary": "V (dictionnaire) + 前に veut dire « avant de faire » ; V-て + から et V-た + あとで, « après avoir fait » ; avec un nom, dites N の前に et N のあとで.",
+				"pattern": [
+					"V (dictionnaire) / N の + 前に",
+					"V-て + から",
+					"V-た / N の + あとで"
+				],
+				"body": [
+					"前に suit la forme du dictionnaire, même quand la phrase est au passé : 寝る前に歯をみがきます. Après un nom, ajoutez の : ご飯の前に. てから relie deux actions et souligne que la première est terminée avant que la seconde commence : 宿題をしてから、テレビを見ます. あとで suit la forme en た ou N の : 映画を見たあとで, 仕事のあとで. Le français fait un peu de même : « avant de voir », mais « après avoir vu ».",
+					"てから et たあとで ont un sens proche ; てから souligne que la première action se fait d’abord, souvent comme une étape avant la seconde ; あとで place simplement un événement après un autre.",
+					"L’exemple de contraste emploie 前に pour le lieu : 家の前に公園があります, « devant chez moi ». Avec un nom de lieu et ある ou いる, 前 veut dire « devant » ; le français a deux mots, « avant » et « devant », le japonais un seul. Une erreur fréquente consiste à employer la forme en た devant 前に, comme dans 寝た前に, ou la forme du dictionnaire devant あとで, comme dans 見るあとで ; il faut 寝る前に et 見たあとで."
+				],
+				"examples": [
+					{
+						"id": "n5-mae-ato-1",
+						"text": "寝る前に歯をみがきます。",
+						"reading": "ねるまえにはをみがきます。",
+						"translation": "Je me brosse les dents avant de me coucher.",
+						"focus": "寝る",
+						"distractors": [
+							"寝た",
+							"寝て",
+							"寝たり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-2",
+						"text": "ご飯の前に手を洗いましょう。",
+						"reading": "ごはんのまえにてをあらいましょう。",
+						"translation": "Lavons-nous les mains avant le repas.",
+						"focus": "の前に",
+						"distractors": [
+							"に前に",
+							"が前に",
+							"で前に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-3",
+						"text": "宿題をしてから、テレビを見ます。",
+						"reading": "しゅくだいをしてから、テレビをみます。",
+						"translation": "Je regarde la télé après avoir fait mes devoirs.",
+						"focus": "してから",
+						"distractors": [
+							"するてから",
+							"したてから",
+							"しまから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-4",
+						"text": "授業が終わってから、友だちと話しました。",
+						"reading": "じゅぎょうがおわってから、ともだちとはなしました。",
+						"translation": "Une fois le cours terminé, j’ai parlé avec des amis.",
+						"focus": "終わって",
+						"distractors": [
+							"終わりて",
+							"終わて",
+							"終わいて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-5",
+						"text": "映画を見たあとで、ご飯を食べました。",
+						"reading": "えいがをみたあとで、ごはんをたべました。",
+						"translation": "Après avoir vu le film, nous avons mangé.",
+						"focus": "見た",
+						"distractors": [
+							"見る",
+							"見て",
+							"見ます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-6",
+						"text": "仕事のあとで、ジムに行きます。",
+						"reading": "しごとのあとで、ジムにいきます。",
+						"translation": "Après le travail, je vais à la salle de sport.",
+						"focus": "のあとで",
+						"distractors": [
+							"のまえで",
+							"にあとで",
+							"があとで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-7",
+						"text": "家の前に公園があります。",
+						"reading": "いえのまえにこうえんがあります。",
+						"translation": "Il y a un parc devant chez moi.",
+						"focus": "前に",
+						"distractors": [
+							"前で",
+							"前を",
+							"前へ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

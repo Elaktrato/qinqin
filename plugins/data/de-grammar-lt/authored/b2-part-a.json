@@ -1,0 +1,1444 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The state passive with sein (Die Tür ist geöffnet.) vs. the process passive with werden",
+			"lesson": {
+				"id": "b2-zustandspassiv",
+				"level": "b2",
+				"title": "Būsenos pasyvas: Die Tür ist geöffnet",
+				"summary": "Būsenos pasyvas (Zustandspassiv) sudaromas su sein ir būtojo laiko dalyviu (Partizip II) ir nusako veiksmo rezultatą. Veiksmo pasyvas su werden nusako patį veiksmą.",
+				"pattern": [
+					"Subjekt + sein + ... + Partizip II",
+					"Die Tür ist geöffnet. / Die Tür wird geöffnet."
+				],
+				"body": [
+					"Vokiečių kalboje yra dvi neveikiamosios rūšies (pasyvo) formos. Veiksmo pasyvas (Vorgangspassiv) sudaromas su werden ir nusako tai, kas vyksta: Die Tür wird geöffnet reiškia, kad duris kas nors kaip tik dabar atidaro („durys atidaromos“). Būsenos pasyvas (Zustandspassiv) sudaromas su sein ir būtojo laiko dalyviu (Partizip II): Die Tür ist geöffnet reiškia, kad durys yra atidarytos, nes kažkas tai padarė anksčiau. Sein forma stovi antroje vietoje, o dalyvis nukeliamas į galą, kaip ir kituose vokiškuose pagrindiniuose sakiniuose su dviejų dalių tariniu.",
+					"Būsenos pasyvas dažniausiai vartojamas dviem laikais: esamuoju (ist geöffnet) ir būtuoju Präteritum (war geöffnet). Prie jo dažnai pasitaiko tokie žodžiai kaip schon, noch arba seit acht Uhr, nes jie apibūdina būseną. Ši forma tinka tik veiksmažodžiams, kurių veiksmas palieka išliekantį rezultatą: öffnen, schließen, reparieren, reservieren, putzen, kochen. Dalyvis čia negauna galūnės, nes yra tarinio dalis, visai kaip būdvardis sakinyje Die Tür ist offen. Lietuviškai sakome „durys atidarytos“, „langas atidarytas“, t. y. dalyvį deriname su veiksniu, o vokiškai geöffnet nesikeičia.",
+					"Lietuvių kalboje abiem reikšmėms tinka veiksmažodis „būti“: „durys buvo atidarytos“ gali reikšti ir būseną, ir įvykį. Be to, esamojo laiko „yra“ dažnai praleidžiame, o vokiškai ist praleisti negalima. Vokiečių kalba būseną ir veiksmą skiria, todėl paklauskite savęs: ar nusakau vyksmą, ar rezultatą? Jei kas nors vyksta kaip tik dabar, vartokite werden. Veikėjas su von beveik visada eina su werden pasyvu, kaip gretinamajame pavyzdyje Die Straße wird von einer Baufirma repariert: darbai dar vyksta.",
+					"Kitame gretinamajame pavyzdyje, Das Auto ist gestern repariert worden, matote werden pasyvą, pavartotą Perfekt forma (tai vokiečių kalbos būtasis laikas, sudaromas su haben arba sein): ist ... repariert worden. Čia ist priklauso Perfekt formai, o worden rodo, kad tai vakar įvykęs veiksmas. Be worden sakinys nusakytų tik būseną. Įsidėmėkite: pasyve rašoma worden, o ne geworden."
+				],
+				"examples": [
+					{
+						"id": "b2-zustandspassiv-1",
+						"text": "Das Geschäft ist seit acht Uhr geöffnet.",
+						"translation": "Parduotuvė atidaryta nuo aštuntos valandos.",
+						"focus": "ist",
+						"distractors": [
+							"sind",
+							"werden",
+							"bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-2",
+						"text": "Die Fenster sind schon geputzt.",
+						"translation": "Langai jau nuvalyti.",
+						"focus": "sind",
+						"distractors": [
+							"haben",
+							"ist",
+							"seid"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-3",
+						"text": "Der Tisch ist für zwei Personen reserviert.",
+						"translation": "Stalas rezervuotas dviem asmenims.",
+						"focus": "reserviert",
+						"distractors": [
+							"reservieren",
+							"reservierte",
+							"reservierst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-4",
+						"text": "Die Straße wird von einer Baufirma repariert.",
+						"translation": "Gatvę remontuoja statybos įmonė. (Darbai vyksta dabar; vokiškai pasyvas.)",
+						"focus": "wird",
+						"distractors": [
+							"werden",
+							"hat",
+							"wirst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-5",
+						"text": "Als wir ankamen, war das Essen schon gekocht.",
+						"translation": "Kai atvykome, maistas jau buvo išvirtas.",
+						"focus": "war",
+						"distractors": [
+							"wart",
+							"waren",
+							"ist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-zustandspassiv-6",
+						"text": "Das Auto ist gestern repariert worden.",
+						"translation": "Automobilis buvo suremontuotas vakar. (Nusakomas veiksmas, ne būsena.)",
+						"focus": "worden",
+						"distractors": [
+							"geworden",
+							"wurde",
+							"werden"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"werden"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Alternatives to the passive: man, sich lassen, -bar, sein + zu",
+			"lesson": {
+				"id": "b2-passive-alternatives",
+				"level": "b2",
+				"title": "Kuo pakeisti pasyvą: man, sich lassen, -bar, sein + zu",
+				"summary": "Vietoj pasyvo su werden vokiečių kalboje dažnai vartojama man, sich lassen + bendratis, būdvardžiai su priesaga -bar arba sein + zu + bendratis.",
+				"pattern": [
+					"man + Verb (vienaskaitos 3 asmuo)",
+					"Subjekt + lässt sich + ... + Infinitiv",
+					"Subjekt + ist + ... + zu + Infinitiv"
+				],
+				"body": [
+					"Pasyvas su werden dažnai skamba oficialiai, todėl ir kalbant, ir rašant vartojami kiti būdai. Paprasčiausias yra man su veikiamosios rūšies veiksmažodžiu: Hier spricht man Deutsch, „čia kalbama vokiškai“. Lietuvių kalboje atskiro tokio įvardžio neturime: tą pačią mintį reiškiame beasmeniu „kalbama“, trečiuoju asmeniu be veiksnio („čia kalba vokiškai“) arba bendrai suprantamu „tu“. Vokiškame sakinyje man praleisti negalima. Man visada yra vardininkas, o veiksmažodis būna vienaskaitos trečiojo asmens.",
+					"Kai norite pasakyti, kad ką nors galima padaryti, turite tris galimybes. Sich lassen + bendratis: Das Fenster lässt sich leicht öffnen, „langą galima lengvai atidaryti“. Būdvardis su priesaga -bar, paprastai daromas iš galininkinių (tranzityvinių) veiksmažodžių: lesbar, trinkbar, machbar (Diese Schrift ist kaum lesbar). Ši priesaga panaši į lietuvišką -omas, -amas, -imas: „įskaitomas“, „geriamas“, „įvykdomas“. Sein + zu + bendratis: Das Problem ist leicht zu lösen, „problemą lengva išspręsti“. Visi trys būdai reiškia maždaug kann ... werden.",
+					"Sein + zu + bendratis turi ir antrą reikšmę: ką nors reikia arba privaloma padaryti. Der Antrag ist bis Freitag abzugeben reiškia, kad prašymą būtina pateikti iki penktadienio. Kuri reikšmė tinka, parodo kontekstas; instrukcijose, taisyklėse ir skelbimuose dažniausiai reiškiama prievolė. Lietuviškai panašiai vartojamas reikiamybės dalyvis: „prašymas pateiktinas iki penktadienio“. Jei veiksmažodis turi atskiriamąjį priešdėlį, zu įterpiamas tarp priešdėlio ir kamieno, ir viskas rašoma kartu: abzugeben, anzumelden. Dažna klaida yra zu abgeben.",
+					"Gretinamajame pavyzdyje Ich lasse das Fahrrad reparieren nėra sich. Čia lassen reiškia, kad darbą atlieka kitas žmogus: duodu dviratį pataisyti, pats jo netaisau. Lässt sich, kai niekas niekam darbo nepaveda, tik pasako, kad kas nors įmanoma: Das Fahrrad lässt sich reparieren, „dviratį galima pataisyti“."
+				],
+				"examples": [
+					{
+						"id": "b2-passive-alternatives-1",
+						"text": "Hier spricht man Deutsch.",
+						"translation": "Čia kalbama vokiškai.",
+						"focus": "man",
+						"distractors": [
+							"es",
+							"sich",
+							"wird"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-2",
+						"text": "Das Fenster lässt sich leicht öffnen.",
+						"translation": "Langą galima lengvai atidaryti.",
+						"focus": "lässt sich",
+						"distractors": [
+							"lässt es",
+							"wird sich",
+							"ist sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-3",
+						"text": "Diese Schrift ist kaum lesbar.",
+						"translation": "Šis raštas sunkiai įskaitomas.",
+						"focus": "lesbar",
+						"distractors": [
+							"lesend",
+							"lesbaren",
+							"lesen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-4",
+						"text": "Der Antrag ist bis Freitag abzugeben.",
+						"translation": "Prašymą būtina pateikti iki penktadienio.",
+						"focus": "abzugeben",
+						"distractors": [
+							"zu abgeben",
+							"abgeben",
+							"abgibt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-5",
+						"text": "Die Rechnung ist sofort zu bezahlen.",
+						"translation": "Sąskaitą reikia apmokėti nedelsiant.",
+						"focus": "zu bezahlen",
+						"distractors": [
+							"bezahlen",
+							"zu bezahlt",
+							"bezahlt zu"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-6",
+						"text": "Ich lasse das Fahrrad reparieren.",
+						"translation": "Atiduodu dviratį pataisyti. (Taisysiu ne aš pats.)",
+						"focus": "lasse",
+						"distractors": [
+							"lässt",
+							"lassen",
+							"lasst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"man",
+					"lassen",
+					"sich",
+					"sein",
+					"zu"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Konjunktiv I in reported speech (Er sagt, er sei krank / habe keine Zeit)",
+			"lesson": {
+				"id": "b2-konjunktiv-i",
+				"level": "b2",
+				"title": "Konjunktiv I netiesioginėje kalboje: er sei, er habe",
+				"summary": "Su Konjunktiv I perteikiate, ką pasakė kitas žmogus, ir neprisiimate atsakomybės už tų žodžių tikrumą. Ši forma būdinga žinioms ir oficialiems tekstams: Er sagt, er sei krank.",
+				"pattern": [
+					"Er sagt, er sei / habe / komme ...",
+					"Er sagt, dass er krank sei.",
+					"Sie sagen, sie hätten ... (kai Konjunktiv I = tiesioginė nuosaka)"
+				],
+				"body": [
+					"Konjunktiv I vartojamas netiesioginėje kalboje (indirekte Rede): taip galite perteikti kito žmogaus žodžius netvirtindami, kad jie teisingi. Šią formą sutiksite žiniose, laikraščiuose ir oficialiuose tekstuose. Er sagt, er sei krank reiškia „jis sako sergąs“: perteikiantis asmuo negarantuoja, kad tai tiesa. Lietuvių kalba turi panašią priemonę, dalyvius: „jis sergąs“, „ji neturinti laiko“. Kasdienėje kalboje dažniau sakome „jis sako, kad serga“ arba pridedame „esą“, „neva“, o vokiškose žiniose Konjunktiv I yra įprastas dalykas.",
+					"Konjunktiv I sudaromas iš bendraties kamieno ir galūnių -e, -est, -e, -en, -et, -en. Praktiškai dažniausiai pasitaiko vienaskaitos trečiasis asmuo: er habe, er komme, er könne, er werde. Sein kaitomas netaisyklingai: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. Jungtuką dass galima praleisti; tada veiksmažodis stovi antroje vietoje (Er sagt, er sei krank). Su dass jis nukeliamas į galą (Er sagt, dass er krank sei).",
+					"Kai Konjunktiv I forma sutampa su įprasta esamojo laiko forma, o daugiskaitoje taip būna dažnai (sie haben, wir kommen), vietoj jos vartojamas Konjunktiv II: Die Nachbarn behaupten, sie hätten nichts gehört. Praeičiai reikšti vartojama sei arba habe su būtojo laiko dalyviu (Partizip II): Der Fahrer sei zu schnell gefahren. Veiksmažodžiai, kurių Perfekt sudaromas su sein, čia gauna sei, o ne habe. Ateičiai reikšti vartojama werde: Die Firma werde neue Stellen schaffen. Įvadinio veiksmažodžio laikas perteikiamų žodžių laiko nekeičia, kaip ir lietuviškame sakinyje „jis sakė, kad serga“: vokiškai er sagte, er sei krank, o ne er war.",
+					"Gretinamajame pavyzdyje pateikta tiesioginė kalba: Er sagte: „Ich bin heute krank.“ Žodžiai cituojami tiksliai, kabutėse, todėl vartojama įprasta forma bin. Konjunktiv I prireikia tik tada, kai sakinį atpasakojate: Er sagte, er sei heute krank. Kasdieniame pokalbyje vokiečiai netiesioginėje kalboje dažnai vartoja įprastą tiesioginę nuosaką arba Konjunktiv II, tačiau rašto kalboje ir žiniose tikimasi Konjunktiv I."
+				],
+				"examples": [
+					{
+						"id": "b2-konjunktiv-i-1",
+						"text": "Er sagt, er sei krank.",
+						"translation": "Jis sako sergąs.",
+						"focus": "sei",
+						"distractors": [
+							"seie",
+							"sein",
+							"seist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-konjunktiv-i-2",
+						"text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+						"translation": "Ministrė pareiškė neturinti laiko interviu.",
+						"focus": "habe",
+						"distractors": [
+							"habest",
+							"habt",
+							"hättest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-konjunktiv-i-3",
+						"text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+						"translation": "Atstovas sakė, kad įmonė netrukus sukursianti naujų darbo vietų.",
+						"focus": "werde",
+						"distractors": [
+							"werden",
+							"wirst",
+							"würden"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-konjunktiv-i-4",
+						"text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+						"translation": "Kaimynai tvirtina nieko negirdėję.",
+						"focus": "hätten",
+						"distractors": [
+							"hättest",
+							"hättet",
+							"habt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-konjunktiv-i-5",
+						"text": "Marko meint, er könne morgen nicht kommen.",
+						"translation": "Marko sako rytoj negalėsiąs ateiti.",
+						"focus": "könne",
+						"distractors": [
+							"können",
+							"könnest",
+							"konnte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-konjunktiv-i-6",
+						"text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+						"translation": "Policija pranešė, kad vairuotojas važiavęs per greitai.",
+						"focus": "sei",
+						"distractors": [
+							"habe",
+							"seien",
+							"sein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-konjunktiv-i-7",
+						"text": "Er sagte: „Ich bin heute krank.“",
+						"translation": "Jis pasakė: „Aš šiandien sergu.“",
+						"focus": "bin",
+						"distractors": [
+							"sei",
+							"ist",
+							"bist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"haben",
+					"werden",
+					"können"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Participles as adjectives (das schlafende Kind, das gekochte Ei)",
+			"lesson": {
+				"id": "b2-participle-adjectives",
+				"level": "b2",
+				"title": "Dalyviai, einantys pažyminiu: das schlafende Kind, das gekochte Ei",
+				"summary": "Esamojo laiko dalyvis (schlafend) turi veikiamąją reikšmę, būtojo laiko dalyvis (gekocht) dažniausiai neveikiamąją. Prieš daiktavardį abu gauna būdvardžio galūnes.",
+				"pattern": [
+					"Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)",
+					"Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"
+				],
+				"body": [
+					"Esamojo laiko dalyvis (Partizip I) paprastai daromas prie bendraties pridedant -d: schlafen, schlafend; lachen, lachend. Jis atitinka lietuvių kalbos veikiamosios rūšies esamojo laiko dalyvį („miegantis“, „besijuokiantis“) ir nusako tai, kas vyksta tuo pačiu metu: das schlafende Kind yra „miegantis vaikas“. Vokiečių kalboje jis elgiasi kaip paprastas būdvardis ir gauna įprastas galūnes.",
+					"Pažyminiu einantis būtojo laiko dalyvis (Partizip II) dažniausiai turi neveikiamąją, užbaigto veiksmo reikšmę: das gekochte Ei yra „virtas kiaušinis“, das gestohlene Fahrrad yra „pavogtas dviratis“. Jei veiksmažodžio Perfekt sudaromas su sein ir jis reiškia būsenos pasikeitimą arba užbaigtą judėjimą, būtojo laiko dalyvio reikšmė yra veikiamoji: der angekommene Zug yra „atvykęs traukinys“. Lietuvių kalboje tam turime dvi skirtingas formas („pavogtas“ ir „atvykęs“), o vokiečių kalboje abiem atvejais vartojamas tas pats Partizip II.",
+					"Prieš daiktavardį stovintis dalyvis gauna galūnes kaip bet kuris būdvardis: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. Lietuviškai dalyvį taip pat deriname su daiktavardžiu, bet vokiška galūnė priklauso dar ir nuo artikelio, todėl dažniausia klaida yra praleista arba netinkama galūnė. Taip pat nepamirškite, kad esamojo laiko dalyvis visada turi d: schlafende, o ne schlafene.",
+					"Gretinamajame pavyzdyje Das Ei ist schon gekocht dalyvis eina po sein ir yra tarinio dalis. Tada jis neturi galūnės, kaip ir būdvardis sakinyje Das Ei ist weich. Lietuviškai galūnę turi ir tarinio dalyvis („kiaušinis išvirtas“, „bulvės išvirtos“), todėl čia lengva suklysti. Galūnę gauna prieš daiktavardį stovintis dalyvis: das gekochte Ei."
+				],
+				"examples": [
+					{
+						"id": "b2-participle-adjectives-1",
+						"text": "Weck das schlafende Kind nicht auf!",
+						"translation": "Nepažadink miegančio vaiko!",
+						"focus": "schlafende",
+						"distractors": [
+							"geschlafene",
+							"schlafenden",
+							"schlafend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-2",
+						"text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+						"translation": "Pusryčiams mielai valgau virtą kiaušinį.",
+						"focus": "gekochtes",
+						"distractors": [
+							"gekochte",
+							"gekochten",
+							"kochen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-3",
+						"text": "Die steigenden Preise machen vielen Familien Sorgen.",
+						"translation": "Kylančios kainos kelia nerimą daugeliui šeimų.",
+						"focus": "steigenden",
+						"distractors": [
+							"gestiegene",
+							"steigende",
+							"steigend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-4",
+						"text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+						"translation": "Pavogtas dviratis buvo rastas parke.",
+						"focus": "gestohlene",
+						"distractors": [
+							"stehlende",
+							"gestohlenen",
+							"gestohlen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-5",
+						"text": "Das Ei ist schon gekocht.",
+						"translation": "Kiaušinis jau išvirtas.",
+						"focus": "gekocht",
+						"distractors": [
+							"gekochte",
+							"gekochtes",
+							"gekochten"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-6",
+						"text": "Wir sprachen mit den streikenden Arbeitern.",
+						"translation": "Kalbėjomės su streikuojančiais darbininkais.",
+						"focus": "streikenden",
+						"distractors": [
+							"gestreikten",
+							"streikende",
+							"streikend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Extended participle phrases (der seit Jahren geplante Bau)",
+			"lesson": {
+				"id": "b2-extended-attribute",
+				"level": "b2",
+				"title": "Išplėstinis dalyvinis pažyminys: der seit Jahren geplante Bau",
+				"summary": "Rašytinėje vokiečių kalboje prieš daiktavardį gali stovėti visa žodžių grupė, kuri baigiasi dalyviu. Lengviausia ją suprasti kaip sutrumpintą šalutinį pažyminio sakinį.",
+				"pattern": [
+					"Artikel + (Ergänzungen) + Partizip + Endung + Nomen",
+					"der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+				],
+				"body": [
+					"Rašytinėje vokiečių kalboje, ypač laikraščiuose ir specialiuosiuose tekstuose, prieš daiktavardį gali stovėti visa jį apibūdinanti žodžių grupė: der seit Jahren geplante Bau. Tai išplėstinis dalyvinis pažyminys (erweitertes Partizipialattribut). Tarp artikelio ir daiktavardžio įterpiamos papildomos aplinkybės, o pačiame gale, prieš pat daiktavardį, stovi dalyvis su būdvardžio galūne. Lietuviškai sakome panašiai: „jau daug metų planuojama statyba“. Skirtumas tas, kad vokiškai priekyje dar stovi artikelis, kuris nuo savo daiktavardžio gali būti gana toli.",
+					"Tokį pasakymą lengviausia suprasti pavertus jį šalutiniu pažyminio sakiniu: der seit Jahren geplante Bau reiškia der Bau, der seit Jahren geplant ist, „statyba, kuri planuojama jau daug metų“. Būtojo laiko dalyvis dažniausiai suteikia neveikiamąją reikšmę (die von der Regierung beschlossenen Maßnahmen, „vyriausybės priimtos priemonės“), esamojo laiko dalyvis veikiamąją (der seit einer Stunde wartende Kunde, „jau valandą laukiantis klientas“). Naudinga skaitymo taisyklė: jei po artikelio eina ne būdvardis ar daiktavardis, o kiti žodžiai (seit Jahren, von der Regierung), toliau ieškokite dalyvio bei daiktavardžio ir pirmiausia susiekite juos su artikeliu.",
+					"Verčiant į lietuvių kalbą dažnai tinka tokia pati žodžių tvarka, o ilgesnę grupę galima iškelti po daiktavardžio arba paversti sakiniu su „kuris“. Veikėją lietuviškai reiškiame kilmininku be prielinksnio („vyriausybės priimtos“), o vokiškai reikia von. Stebėkite dalyvio galūnę: ji priklauso nuo artikelio, linksnio ir skaičiaus, visai kaip būdvardžių: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+					"Gretinamasis pavyzdys tą patį pasako šalutiniu pažyminio sakiniu: Der Bau, der seit Jahren geplant ist, beginnt im Mai. Šalutiniame sakinyje dalyvis eina su sein, yra tarinio dalis ir galūnės neturi. Šnekamojoje kalboje toks šalutinis sakinys daug dažnesnis; išplėstinis dalyvinis pažyminys būdingas rašytinei vokiečių kalbai."
+				],
+				"examples": [
+					{
+						"id": "b2-extended-attribute-1",
+						"text": "Der seit Jahren geplante Bau beginnt im Mai.",
+						"translation": "Jau daug metų planuojama statyba prasideda gegužę.",
+						"focus": "geplante",
+						"distractors": [
+							"planende",
+							"geplanten",
+							"geplant"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-extended-attribute-2",
+						"text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+						"translation": "Vyriausybės priimtos priemonės galioja nuo pirmadienio.",
+						"focus": "beschlossenen",
+						"distractors": [
+							"beschlossene",
+							"beschließenden",
+							"beschlossen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-extended-attribute-3",
+						"text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+						"translation": "Kalbamės su jau valandą laukiančiu klientu.",
+						"focus": "wartenden",
+						"distractors": [
+							"gewarteten",
+							"wartende",
+							"wartend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-extended-attribute-4",
+						"text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+						"translation": "Vakar Bundestage svarstytas įstatymas vertinamas prieštaringai.",
+						"focus": "diskutierte",
+						"distractors": [
+							"diskutierende",
+							"diskutierten",
+							"diskutiert"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-extended-attribute-5",
+						"text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+						"translation": "Vis sparčiau kylančios nuomos kainos yra didelė problema.",
+						"focus": "steigenden",
+						"distractors": [
+							"gestiegene",
+							"steigende",
+							"steigend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-extended-attribute-6",
+						"text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+						"translation": "Statyba, kuri planuojama jau daug metų, prasideda gegužę.",
+						"focus": "geplant",
+						"distractors": [
+							"geplante",
+							"geplanten",
+							"planende"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Nominal style: turning verbs into nouns (bei der Ankunft = als wir ankamen)",
+			"lesson": {
+				"id": "b2-nominalisation",
+				"level": "b2",
+				"title": "Vardažodinis stilius: bei der Ankunft vietoj als wir ankamen",
+				"summary": "Oficialioje ir rašytinėje vokiečių kalboje šalutinis sakinys dažnai virsta daiktavardžiu su prielinksniu: als wir ankamen virsta bei der Ankunft.",
+				"pattern": [
+					"als / wenn ... → bei + Dativ",
+					"nachdem ... → nach + Dativ, während ... → während + Genitiv",
+					"Verb + Subjekt → Nomen + Genitiv (die Ankunft des Zuges)"
+				],
+				"body": [
+					"Oficialioje ir rašytinėje vokiečių kalboje šalutinį sakinį dažnai pakeičia daiktavardis su prielinksniu. Tai vadinama vardažodiniu stiliumi (Nominalstil): Als wir ankamen, war es dunkel virsta Bei der Ankunft war es dunkel. Sakinys tampa trumpesnis, bet tirštesnis, todėl toks stilius būdingas žinioms, oficialiems laiškams ir specialiesiems tekstams. Lietuvių kalboje tokiais atvejais dažnai tinka padalyvis („traukiniui atvykus“) arba veiksmažodinis daiktavardis („atvykimo metu“). Vokiečių kalboje lietuviško padalyvio atitikmens nėra, todėl čia reikia daiktavardžio su prielinksniu arba šalutinio sakinio.",
+					"Daiktavardžiai iš veiksmažodžių daromi keliais būdais. Daiktavardžiu virtusi bendratis visada yra niekatrosios giminės ir rašoma didžiąja raide: das Essen, das Lesen. Su priesaga -ung sudaromi moteriškosios giminės daiktavardžiai: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Lietuviški atitikmenys su -imas, -ymas yra vyriškosios giminės, tad nesupainiokite. Kiti daiktavardžiai sudaromi kitaip, ir juos tiesiog reikia išmokti: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. Veiksmažodžio veiksnys arba papildinys paprastai virsta kilmininku: der Zug kommt an virsta die Ankunft des Zuges, kaip ir lietuviškai „traukinio atvykimas“, tik vokiškai kilmininkas eina po daiktavardžio.",
+					"Jungtukus pakeičia prielinksniai: als ir wenn virsta bei, nachdem virsta nach, bevor virsta vor, während lieka während, bet reikalauja kilmininko, o weil virsta wegen. Atkreipkite dėmesį, kokio linksnio reikalauja kiekvienas prielinksnis: nach dem Essen (naudininkas), während des Studiums (kilmininkas; während dem Studium girdima šnekamojoje kalboje, bet tai nėra bendrinės kalbos norma).",
+					"Gretinamasis pavyzdys Als wir ankamen, war es schon dunkel rodo veiksmažodinį stilių su šalutiniu sakiniu. Als yra jungtukas ir nukelia veiksmažodį į šalutinio sakinio galą, o bei yra prielinksnis, po kurio eina tik daiktavardis. Nesupainiokite jų: negalima nei als der Ankunft, nei bei wir ankamen."
+				],
+				"examples": [
+					{
+						"id": "b2-nominalisation-1",
+						"text": "Bei der Ankunft des Zuges war es schon dunkel.",
+						"translation": "Traukinio atvykimo metu jau buvo tamsu.",
+						"focus": "der Ankunft",
+						"distractors": [
+							"die Ankunft",
+							"dem Ankunft",
+							"der Ankommen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-2",
+						"text": "Nach dem Essen machen wir einen Spaziergang.",
+						"translation": "Po valgio eisime pasivaikščioti.",
+						"focus": "dem Essen",
+						"distractors": [
+							"der Essen",
+							"das Essen",
+							"den Essen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-3",
+						"text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+						"translation": "Dėl kainų padidinimo daug žmonių perka mažiau.",
+						"focus": "Erhöhung",
+						"distractors": [
+							"Erhöhen",
+							"Erhöhte",
+							"Erhöhheit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-4",
+						"text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+						"translation": "Teismo sprendimo laukiama rytoj.",
+						"focus": "Entscheidung",
+						"distractors": [
+							"Entscheiden",
+							"Entschied",
+							"Entscheidungen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-5",
+						"text": "Während des Studiums arbeitete Ivana in einem Café.",
+						"translation": "Studijų metu Ivana dirbo kavinėje.",
+						"focus": "des Studiums",
+						"distractors": [
+							"der Studium",
+							"das Studium",
+							"des Studium"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-nominalisation-6",
+						"text": "Als wir ankamen, war es schon dunkel.",
+						"translation": "Kai atvykome, jau buvo tamsu.",
+						"focus": "Als",
+						"distractors": [
+							"Wann",
+							"Bei",
+							"Nach"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bei",
+					"nach",
+					"Ankunft",
+					"Entscheidung",
+					"Erhöhung"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Futur II and werden for assumptions (Er wird schon angekommen sein.)",
+			"lesson": {
+				"id": "b2-futur-ii",
+				"level": "b2",
+				"title": "Futur II ir werden spėjimams reikšti: Er wird schon angekommen sein",
+				"summary": "Futur II (werden + būtojo laiko dalyvis + haben/sein) dažniausiai reiškia spėjimą apie praeitį, rečiau veiksmą, kuris bus baigtas iki tam tikro ateities momento.",
+				"pattern": [
+					"werden (2 vieta) + ... + Partizip II + haben/sein",
+					"Er wird schon angekommen sein.",
+					"Sie wird wohl zu Hause sein. (Futur I)"
+				],
+				"body": [
+					"Futur II sudaromas iš werden formos, būtojo laiko dalyvio (Partizip II) ir bendraties haben arba sein: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. Werden stovi antroje vietoje, o dalyvis ir haben arba sein nukeliami į galą. Haben ar sein pasirenkama taip pat, kaip sudarant Perfekt: angekommen sein, geschrieben haben.",
+					"Praktiškai Futur II dažniausiai vartojamas spėjimui apie praeitį reikšti: Er wird schon angekommen sein reiškia, kad jis tikriausiai jau atvyko. Prie šios formos dažnai pridedama wohl, schon, sicher arba bestimmt. Lietuviškai panašiai galima pasakyti „jis jau bus atvykęs“. Rečiau Futur II nusako veiksmą, kuris bus baigtas iki tam tikro ateities momento: Bis Freitag werde ich den Bericht geschrieben haben, „iki penktadienio būsiu parašęs ataskaitą“. Kalbėdami vokiečiai dažnai renkasi paprastesnį sakinį Bis Freitag habe ich den Bericht geschrieben.",
+					"Dažna klaida yra netinkamas pagalbinis veiksmažodis gale: angekommen haben vietoj angekommen sein. Pasitikrinkite pagal Perfekt: ist angekommen, taigi angekommen sein; hat gelesen, taigi gelesen haben. Lietuviškose formose „bus atvykęs“ ir „bus perskaitęs“ pagalbinis veiksmažodis yra tas pats „būti“, todėl prie šio pasirinkimo reikia priprasti.",
+					"Gretinamajame pavyzdyje Sie wird jetzt wohl zu Hause sein pavartotas Futur I, kuris taip pat reiškia spėjimą, bet apie dabartį: ji dabar tikriausiai yra namie. Futur I turi tik bendratį (sein), o Futur II turi dalyvį ir bendratį (gewesen sein, gelesen haben). Paklauskite savęs: ar spėju apie dabartį, ar apie tai, kas jau įvyko?"
+				],
+				"examples": [
+					{
+						"id": "b2-futur-ii-1",
+						"text": "Er wird schon angekommen sein.",
+						"translation": "Jis tikriausiai jau bus atvykęs.",
+						"focus": "angekommen sein",
+						"distractors": [
+							"angekommen haben",
+							"ankommen sein",
+							"angekommen werden"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-2",
+						"text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+						"translation": "Iki penktadienio būsiu parašęs ataskaitą.",
+						"focus": "geschrieben haben",
+						"distractors": [
+							"geschrieben sein",
+							"schreiben haben",
+							"geschrieben werden"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-3",
+						"text": "Ana wird den Zug verpasst haben.",
+						"translation": "Ana tikriausiai bus pavėlavusi į traukinį.",
+						"focus": "haben",
+						"distractors": [
+							"sein",
+							"werden",
+							"hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-4",
+						"text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+						"translation": "Po dvejų metų būsime išmokėję visą namo kainą.",
+						"focus": "werden",
+						"distractors": [
+							"werde",
+							"wird",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-5",
+						"text": "Sie wird jetzt wohl zu Hause sein.",
+						"translation": "Ji dabar tikriausiai yra namie.",
+						"focus": "sein",
+						"distractors": [
+							"ist",
+							"seien",
+							"sind"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-futur-ii-6",
+						"text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+						"translation": "Viršininkas el. laišką tikriausiai jau bus perskaitęs.",
+						"focus": "gelesen haben",
+						"distractors": [
+							"gelesen sein",
+							"lesen haben",
+							"gelesen hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"werden",
+					"haben",
+					"sein",
+					"wohl"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Modal verbs for assumptions and claims (Er muss krank sein. Sie soll reich sein.)",
+			"lesson": {
+				"id": "b2-subjective-modals",
+				"level": "b2",
+				"title": "Modaliniai veiksmažodžiai spėjimams ir teiginiams reikšti: Er muss krank sein",
+				"summary": "Modaliniais veiksmažodžiais kalbėtojas gali parodyti, kiek yra tikras (muss, dürfte, kann), arba perteikti kito žmogaus teiginį (soll, will).",
+				"pattern": [
+					"muss / dürfte / kann / könnte + ... + Infinitiv",
+					"soll / will + ... + Infinitiv (teiginys)",
+					"muss + ... + Partizip II + haben/sein (praeitis)"
+				],
+				"body": [
+					"Be pagrindinės reikšmės, modaliniai veiksmažodžiai turi ir antrą, subjektyviąją: kalbėtojas parodo, kiek yra kuo nors tikras, arba perteikia kito žmogaus teiginį. Er muss krank sein reiškia ne tai, kad jis privalo sirgti, o tai, kad jis beveik neabejotinai serga. Pažodinis vertimas „jis turi sirgti“ čia klaidintų; lietuviškai sakome „jis, matyt, serga“, „jis tikriausiai serga“. Sakinio sandara įprasta: modalinis veiksmažodis stovi antroje vietoje, bendratis gale.",
+					"Tikrumo laipsniai yra tokie: muss (esu beveik tikras), dürfte (tikriausiai; tai Konjunktiv II forma), kann (įmanoma), kann nicht (neįmanoma: Das kann nicht stimmen, „tai negali būti tiesa“) ir könnte (galbūt). Sollen ir wollen perteikia teiginius: Sie soll reich sein reiškia „sako, kad ji turtinga“, „ji esanti turtinga“, o Der Minister will nichts gewusst haben reiškia, kad ministras tvirtina nieko nežinojęs, bet kalbėtojas juo ne visai tiki. Su wollen teiginio autorius yra pats veiksnys, su sollen kas nors kitas. Atsargiai: will čia nereiškia „nori“.",
+					"Kai spėjama apie praeitį, po modalinio veiksmažodžio eina būtojo laiko bendratis (Infinitiv Perfekt), t. y. būtojo laiko dalyvis su haben arba sein: Petra muss den Schlüssel verloren haben, „Petra, matyt, pametė raktą“. Modalinis veiksmažodis lieka esamojo laiko, nes spėjama dabar; praeitį išreiškia bendratis.",
+					"Gretinamajame pavyzdyje Ich muss heute länger arbeiten veiksmažodis müssen turi pagrindinę reikšmę: tai prievolė, o ne spėjimas. Kuri reikšmė tinka, parodo kontekstas. Subjektyvioji reikšmė dažnai pasitaiko su sein arba su būtojo laiko bendratimi, pagrindinė su veiksmais, kuriuos kas nors turi, gali ar nori atlikti."
+				],
+				"examples": [
+					{
+						"id": "b2-subjective-modals-1",
+						"text": "Er muss krank sein, er hustet die ganze Zeit.",
+						"translation": "Jis, matyt, serga: visą laiką kosėja.",
+						"focus": "muss",
+						"distractors": [
+							"müsst",
+							"müssen",
+							"sollt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-2",
+						"text": "Sie soll sehr reich sein.",
+						"translation": "Sako, kad ji labai turtinga.",
+						"focus": "soll",
+						"distractors": [
+							"sollt",
+							"sollst",
+							"solltest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-3",
+						"text": "Das kann nicht stimmen.",
+						"translation": "Tai negali būti tiesa.",
+						"focus": "kann",
+						"distractors": [
+							"könnt",
+							"können",
+							"kannst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-4",
+						"text": "Er dürfte etwa vierzig Jahre alt sein.",
+						"translation": "Jam tikriausiai apie keturiasdešimt metų.",
+						"focus": "dürfte",
+						"distractors": [
+							"dürftet",
+							"dürften",
+							"durfte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-5",
+						"text": "Der Minister will vom Skandal nichts gewusst haben.",
+						"translation": "Ministras tvirtina nieko nežinojęs apie skandalą.",
+						"focus": "will",
+						"distractors": [
+							"willst",
+							"wollen",
+							"wollt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-subjective-modals-6",
+						"text": "Petra muss den Schlüssel verloren haben.",
+						"translation": "Petra, matyt, pametė raktą.",
+						"focus": "verloren haben",
+						"distractors": [
+							"verloren sein",
+							"verlieren haben",
+							"verloren hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-7",
+						"text": "Ich muss heute länger arbeiten.",
+						"translation": "Šiandien turiu dirbti ilgiau.",
+						"focus": "muss",
+						"distractors": [
+							"müsst",
+							"müssen",
+							"musst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"müssen",
+					"sollen",
+					"können",
+					"dürfen",
+					"wollen"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "als ob / als wenn with Konjunktiv II",
+			"lesson": {
+				"id": "b2-als-ob",
+				"level": "b2",
+				"title": "als ob ir als wenn su Konjunktiv II: „lyg“, „tarsi“",
+				"summary": "Als ob ir als wenn pradeda nerealų palyginimą: vartojamas Konjunktiv II, o veiksmažodis stovi gale. Trumpojoje formoje su als veiksmažodis eina iškart po als.",
+				"pattern": [
+					"..., als ob / als wenn + ... + Verb (Konjunktiv II, gale)",
+					"..., als + Verb (Konjunktiv II) + Subjekt + ..."
+				],
+				"body": [
+					"Als ob ir als wenn reiškia „lyg“, „tarsi“, „tartum“ ir pradeda nerealų palyginimą: kas nors taip atrodo, bet taip nėra, arba kalbėtojas nežino, ar taip yra. Er tut so, als ob er nichts wüsste reiškia, kad jis apsimeta nieko nežinąs. Veiksmažodis nukeliamas į galą, kaip įprasta šalutiniame sakinyje su jungtuku, ir dažniausiai būna Konjunktiv II formos: wüsste, wäre, hätte, ginge arba würde + bendratis.",
+					"Yra ir trumpesnė forma, tik su als: tada veiksmažodis eina iškart po als, o po jo veiksnys. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen reiškia tą patį, ką ir als ob sie in Berlin aufgewachsen wäre. Apie tai, kas įvyko anksčiau, kalbama būtojo laiko Konjunktiv II forma: als hättest du nicht geschlafen. Pagrindiniame sakinyje dažnai pasitaiko so tun, aussehen, sich fühlen, klingen ir es scheint.",
+					"Lietuviškai po „lyg“ ar „tarsi“ taip pat dažnai vartojame tariamąją nuosaką („lyg nieko nežinotų“, „tarsi būtų užaugusi“), todėl pati mintis jums pažįstama. Šnekamojoje vokiečių kalboje kartais girdima tiesioginė nuosaka, bet bendrinėje kalboje tikimasi Konjunktiv II. Stebėkite žodžių tvarką: su als ob veiksmažodis stovi gale, o su vienu als eina iškart po als. Rašto kalboje galimas ir Konjunktiv I (als ob er nichts wisse).",
+					"Gretinamajame pavyzdyje Er arbeitet so schnell wie sein Kollege palyginimas realus: abu iš tikrųjų dirba greitai. Tada vartojama wie, be šalutinio sakinio ir be Konjunktiv. Als ob vartokite tik tada, kai palyginimas įsivaizduojamas arba nerealus."
+				],
+				"examples": [
+					{
+						"id": "b2-als-ob-1",
+						"text": "Er tut so, als ob er nichts wüsste.",
+						"translation": "Jis elgiasi taip, lyg nieko nežinotų.",
+						"focus": "wüsste",
+						"distractors": [
+							"wüsstest",
+							"wissen",
+							"weißt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-2",
+						"text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+						"translation": "Ji kalba vokiškai taip, tarsi būtų užaugusi Berlyne.",
+						"focus": "wäre",
+						"distractors": [
+							"hätte",
+							"würde",
+							"ist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-3",
+						"text": "Du siehst aus, als hättest du nicht geschlafen.",
+						"translation": "Atrodai taip, lyg nebūtum miegojęs.",
+						"focus": "hättest",
+						"distractors": [
+							"hast",
+							"wärst",
+							"hätte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-4",
+						"text": "Marko lief, als ob es um sein Leben ginge.",
+						"translation": "Marko bėgo taip, lyg nuo to priklausytų jo gyvybė.",
+						"focus": "ginge",
+						"distractors": [
+							"gingen",
+							"gingest",
+							"gegangen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-5",
+						"text": "Es sieht so aus, als würde es gleich regnen.",
+						"translation": "Atrodo, lyg tuoj imtų lyti.",
+						"focus": "würde",
+						"distractors": [
+							"wird",
+							"würden",
+							"wurde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-als-ob-6",
+						"text": "Lena tut so, als wenn sie krank wäre.",
+						"translation": "Lena elgiasi taip, lyg sirgtų.",
+						"focus": "als wenn",
+						"distractors": [
+							"als dass",
+							"ob als",
+							"als wann"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-7",
+						"text": "Er arbeitet so schnell wie sein Kollege.",
+						"translation": "Jis dirba taip pat greitai kaip jo kolega.",
+						"focus": "wie",
+						"distractors": [
+							"als ob",
+							"wenn",
+							"dass"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"als",
+					"ob",
+					"wenn"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "More genitive prepositions (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+			"lesson": {
+				"id": "b2-genitive-prepositions",
+				"level": "b2",
+				"title": "Daugiau prielinksnių su kilmininku: aufgrund, innerhalb, außerhalb, statt",
+				"summary": "Aufgrund, innerhalb, außerhalb, statt, anhand ir bezüglich vartojami su kilmininku ir būdingi rašytinei bei oficialiai vokiečių kalbai.",
+				"pattern": [
+					"aufgrund / innerhalb / außerhalb + Genitiv",
+					"statt / anhand / bezüglich + Genitiv",
+					"außer + Dativ"
+				],
+				"body": [
+					"Be wegen, trotz ir während, yra dar keletas prielinksnių, kurie reikalauja kilmininko ir būdingi rašytinei bei oficialiai vokiečių kalbai. Aufgrund reiškia „dėl“, „remiantis“ (aufgrund des Regens). Innerhalb ir außerhalb reiškia „viduje, per“ ir „už, ne ... metu“ ir tinka tiek vietai, tiek laikui (innerhalb einer Woche, außerhalb der Stadt). Statt arba anstatt reiškia „vietoj“, anhand reiškia „pagal“, „remiantis“ (anhand der Daten), o bezüglich reiškia „dėl“, „kalbant apie“ (bezüglich Ihrer Anfrage).",
+					"Po šių prielinksnių artikelis ir būdvardis būna kilmininko formos: des starken Regens, einer Woche, der Stadt, eines Autos. Dauguma vyriškosios ir niekatrosios giminės daiktavardžių vienaskaitoje gauna -s arba -es: des Regens, eines Autos. Lietuviškai kilmininko taip pat reikalauja „dėl“, „vietoj“ ar „už“ (vietos reikšme): „dėl lietaus“, „vietoj automobilio“, „už miesto“. Tačiau sutampa ne viskas: „per savaitę“ ir „pagal duomenis“ sakome su galininku, o vokiškai innerhalb ir anhand eina su kilmininku.",
+					"Kasdienėje kalboje vokiečiai po kai kurių iš šių prielinksnių, ypač po statt ir wegen, kartais vartoja naudininką, bet rašto kalboje taisyklingas yra kilmininkas. Jei daugiskaitoje kilmininko nesimato, nes nėra nei artikelio, nei būdvardžio, vartokite von su naudininku: innerhalb von zwei Wochen.",
+					"Gretinamajame pavyzdyje Außer meinem Bruder waren alle da matote prielinksnį außer. Jis reiškia „išskyrus“, „be“ ir reikalauja naudininko, nors yra panašus į außerhalb. Außerhalb („už“, „ne viduje“) reikalauja kilmininko: außerhalb der Stadt; außer reikalauja naudininko: außer meinem Bruder. Lietuviškai „be“ eina su kilmininku, „išskyrus“ su galininku, todėl vokiškos formos pažodžiui iš jų neišvesite."
+				],
+				"examples": [
+					{
+						"id": "b2-genitive-prepositions-1",
+						"text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+						"translation": "Dėl stiprios liūties rungtynės buvo atšauktos.",
+						"focus": "des starken Regens",
+						"distractors": [
+							"dem starken Regen",
+							"der starke Regen",
+							"des starken Regen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-2",
+						"text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+						"translation": "Prašom apmokėti sąskaitą per savaitę.",
+						"focus": "einer Woche",
+						"distractors": [
+							"eine Woche",
+							"einem Woche",
+							"einen Woche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-genitive-prepositions-3",
+						"text": "Außerhalb der Stadt sind die Mieten niedriger.",
+						"translation": "Už miesto nuomos kainos mažesnės.",
+						"focus": "der Stadt",
+						"distractors": [
+							"die Stadt",
+							"den Stadt",
+							"dem Stadt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-4",
+						"text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+						"translation": "Vietoj automobilio Luka nusipirko dviratį.",
+						"focus": "eines Autos",
+						"distractors": [
+							"eines Auto",
+							"einen Autos",
+							"ein Autos"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-5",
+						"text": "Anhand der Daten kann man den Trend gut erkennen.",
+						"translation": "Remiantis duomenimis, tendenciją galima aiškiai įžvelgti.",
+						"focus": "der Daten",
+						"distractors": [
+							"den Daten",
+							"die Daten",
+							"dem Daten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-genitive-prepositions-6",
+						"text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+						"translation": "Dėl Jūsų užklausos susisieksime rytoj.",
+						"focus": "Ihrer Anfrage",
+						"distractors": [
+							"Ihre Anfrage",
+							"Ihren Anfrage",
+							"Ihrem Anfrage"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-7",
+						"text": "Außer meinem Bruder waren alle da.",
+						"translation": "Buvo visi, išskyrus mano brolį.",
+						"focus": "meinem Bruder",
+						"distractors": [
+							"meines Bruders",
+							"meinen Bruder",
+							"meines Bruder"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aufgrund",
+					"innerhalb",
+					"außerhalb",
+					"statt",
+					"anhand",
+					"bezüglich",
+					"außer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Conditional and time connectors: falls, sofern, solange, sobald, sooft",
+			"lesson": {
+				"id": "b2-falls-sobald",
+				"level": "b2",
+				"title": "Sąlygos ir laiko jungtukai: falls, sofern, solange, sobald, sooft",
+				"summary": "Falls ir sofern pradeda sąlygos sakinį; sobald („kai tik“), solange („kol“) ir sooft („kaskart, kai“) pradeda laiko sakinį. Visi jie yra prijungiamieji jungtukai, veiksmažodis stovi gale.",
+				"pattern": [
+					"falls / sofern / sobald / solange / sooft + ... + Verb (gale)",
+					"Falls es regnet, bleiben wir zu Hause."
+				],
+				"body": [
+					"Falls ir sofern pradeda sąlygos sakinį, panašiai kaip wenn. Falls pabrėžia, kad sąlyga yra tik galimybė, kaip lietuviškai „jei“, „jeigu kartais“: Falls es regnet, bleiben wir zu Hause, „jei lis, liksime namie“. Sofern yra oficialesnis ir reiškia „jeigu tik“, „su sąlyga, kad“: Sofern das Wetter mitspielt, findet das Konzert draußen statt. Lietuviškai kalbėdami apie ateitį sakome „jei lis“, o vokiškuose pavyzdžiuose vartojamas esamasis laikas: es regnet.",
+					"Sobald, solange ir sooft yra laiko jungtukai. Sobald reiškia „kai tik“: Ruf mich an, sobald du in Zagreb bist. Solange reiškia „kol“, „visą tą laiką, kai“: Solange du Fieber hast, solltest du nicht arbeiten. Atsargiai: lietuviškas „kol“ gali reikšti ir „iki tol, kai“ („palauk, kol grįšiu“), o tada vokiškai reikia bis. Sooft reiškia „kaskart, kai“: Sooft ich in Wien bin, besuche ich meine Tante. Visi jie yra prijungiamieji jungtukai, todėl veiksmažodis nukeliamas į šalutinio sakinio galą, o atskiriamasis priešdėlis neatsiskiria: sofern das Wetter mitspielt.",
+					"Kai šalutinis sakinys eina pirmas, jis užima pirmąją vietą, todėl pagrindinis sakinys prasideda veiksmažodžiu: Falls es regnet, bleiben wir zu Hause. Lietuviškai galime sakyti „jei lis, mes liksime namie“, su veiksniu prieš veiksmažodį, todėl vokiškai per klaidą lengva parašyti wir bleiben. Įsiminkite: šalutinis sakinys, kablelis, veiksmažodis, veiksnys.",
+					"Gretinamajame pavyzdyje Ich rufe dich sofort an pavartotas prieveiksmis sofort („tuoj pat“), o ne jungtukas sobald. Sofort nepradeda šalutinio sakinio ir nenukelia veiksmažodžio į galą, o sobald pradeda šalutinį sakinį, kurio gale stovi veiksmažodis. Panašiai yra su atskirai rašomu so oft: tai prieveiksmis („taip dažnai“), o kartu rašomas sooft yra jungtukas."
+				],
+				"examples": [
+					{
+						"id": "b2-falls-sobald-1",
+						"text": "Falls es regnet, bleiben wir zu Hause.",
+						"translation": "Jei lis, liksime namie.",
+						"focus": "bleiben wir",
+						"distractors": [
+							"wir bleiben",
+							"bleiben uns",
+							"wir bleibt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-2",
+						"text": "Ruf mich an, sobald du in Zagreb bist.",
+						"translation": "Paskambink man, kai tik būsi Zagrebe.",
+						"focus": "du in Zagreb bist",
+						"distractors": [
+							"bist du in Zagreb",
+							"du bist in Zagreb",
+							"in Zagreb du bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-3",
+						"text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+						"translation": "Kol karščiuoji, neturėtum dirbti.",
+						"focus": "solltest du",
+						"distractors": [
+							"du solltest",
+							"du sollst",
+							"sollt du"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-4",
+						"text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+						"translation": "Kaskart, kai būnu Vienoje, aplankau savo tetą.",
+						"focus": "Sooft",
+						"distractors": [
+							"Sofort",
+							"Wie oft",
+							"Oft"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-5",
+						"text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+						"translation": "Jeigu tik oras leis, koncertas vyks lauke.",
+						"focus": "mitspielt",
+						"distractors": [
+							"spielt mit",
+							"mitspielen",
+							"mit spielt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-falls-sobald-6",
+						"text": "Ich rufe dich sofort an.",
+						"translation": "Tuoj pat tau paskambinsiu.",
+						"focus": "sofort",
+						"distractors": [
+							"sobald",
+							"sofern",
+							"falls"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falls",
+					"sofern",
+					"solange",
+					"sobald",
+					"sooft"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2165 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Personal pronouns and sein (ich bin, du bist)",
+			"lesson": {
+				"id": "a1-sein",
+				"level": "a1",
+				"title": "Kata ganti nama diri dan sein: ich bin, du bist",
+				"summary": "Kata ganti nama sebagai subjek (ich, du, er, sie, es, wir, ihr, sie, Sie) dan kata kerja sein (ialah, adalah, berada) dalam kala kini. Bentuk sein langsung tidak mengikut pola biasa, jadi hafalkan setiap bentuknya.",
+				"pattern": [
+					"ich bin / du bist / er, sie, es ist",
+					"wir sind / ihr seid / sie, Sie sind"
+				],
+				"body": [
+					"Kata kerja sein menghubungkan subjek dengan keterangan tentangnya, lebih kurang seperti “ialah” atau “adalah”, dan merupakan antara kata kerja terpenting dalam bahasa Jerman. Bentuknya langsung tidak mengikut pola biasa, jadi hafalkan sahaja: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind dan Sie sind. Selepasnya biasanya ada kata nama atau kata adjektif: Ich bin Lehrerin (Saya guru), Das ist gut (Itu bagus). Bahasa Melayu lazimnya tidak memerlukan kata penghubung di sini (Saya letih), tetapi bahasa Jerman memerlukannya: Ich bin müde, bukan Ich müde. Perhatikan bahawa wir, sie (mereka) dan Sie (anda, sopan) berkongsi bentuk yang sama: sind.",
+					"Bahasa Jerman memerlukan kata ganti nama subjek: Ich bin müde, Saya letih. Kata ganti namanya ialah ich (saya), du (awak, seorang yang anda kenal rapat), er (dia, lelaki), sie (dia, perempuan), es (kata ganti neuter, misalnya untuk benda), wir (kami atau kita), ihr (awak semua, beberapa orang yang anda kenal rapat), sie (mereka) dan Sie (anda, sopan, untuk seorang atau lebih). Bahasa Melayu menggunakan “dia” untuk lelaki dan perempuan, tetapi bahasa Jerman membezakan er dengan sie. Sebaliknya, wir tidak membezakan “kami” dengan “kita”. Sie yang sopan sentiasa ditulis dengan huruf besar S, dan bentuk kata kerjanya sama dengan bentuk untuk sie (mereka): Sind Sie Frau Horvat? Ingat juga bahawa sie boleh bermaksud “dia (perempuan)” atau “mereka”; kata kerja menunjukkan yang mana satu: sie ist (dia), sie sind (mereka).",
+					"Contoh kontras menunjukkan ihr seid. Pelajar mudah keliru antara ihr seid, Sie sind dan sie sind. Ingat: ihr seid digunakan apabila anda bercakap dengan sekumpulan kawan atau ahli keluarga (awak semua sangat menepati masa), Sie sind ialah bentuk sopan untuk “anda”, dan sie sind merujuk kepada “mereka”. Perhatikan juga ejaannya: seid ialah bentuk sein, manakala seit ialah kata sendi nama yang bermaksud “sejak”. Sebutan kedua-duanya sama sahaja."
+				],
+				"examples": [
+					{
+						"id": "a1-sein-1",
+						"text": "Ich bin müde.",
+						"translation": "Saya letih.",
+						"focus": "bin",
+						"distractors": [
+							"bist",
+							"ist",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-2",
+						"text": "Du bist sehr nett.",
+						"translation": "Awak sangat baik hati.",
+						"focus": "bist",
+						"distractors": [
+							"bin",
+							"ist",
+							"seid"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-3",
+						"text": "Marko ist aus Kroatien.",
+						"translation": "Marko berasal dari Croatia.",
+						"focus": "ist",
+						"distractors": [
+							"bist",
+							"sind",
+							"bin"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-4",
+						"text": "Wir sind in Berlin.",
+						"translation": "Kami berada di Berlin.",
+						"focus": "sind",
+						"distractors": [
+							"seid",
+							"ist",
+							"bin"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-5",
+						"text": "Ihr seid sehr pünktlich.",
+						"translation": "Awak semua sangat menepati masa. (kepada beberapa orang kawan)",
+						"focus": "seid",
+						"distractors": [
+							"sind",
+							"bist",
+							"ist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-6",
+						"text": "Sind Sie Frau Horvat?",
+						"translation": "Adakah anda Puan Horvat? (sopan)",
+						"focus": "Sind",
+						"distractors": [
+							"Seid",
+							"Ist",
+							"Bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"ich",
+					"du",
+					"er",
+					"sie",
+					"es",
+					"wir",
+					"ihr"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Present tense of regular verbs (wohnen: ich wohne, du wohnst, er wohnt)",
+			"lesson": {
+				"id": "a1-present-regular",
+				"level": "a1",
+				"title": "Kala kini kata kerja biasa: ich wohne, du wohnst, er wohnt",
+				"summary": "Kata kerja biasa dalam kala kini: buang -en daripada infinitif dan tambah akhiran bagi setiap orang (-e, -st, -t, -en, -t, -en). Kala kini bahasa Jerman merangkumi kebiasaan, perbuatan yang sedang berlaku dan sering juga masa depan yang dekat.",
+				"pattern": [
+					"ich wohn-e / du wohn-st / er, sie, es wohn-t",
+					"wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+					"arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+				],
+				"body": [
+					"Kebanyakan infinitif bahasa Jerman (bentuk kata kerja dalam kamus) berakhir dengan -en: wohnen (tinggal), lernen (belajar), kommen (datang). Buang -en dan anda mendapat pangkal kata (wohn-). Kemudian tambah akhiran yang sepadan dengan subjek: ich wohne, du wohnst, er, sie, es wohnt, wir wohnen, ihr wohnt, sie wohnen, Sie wohnen. Bentuk untuk wir, sie dan Sie sama rupanya dengan infinitif, manakala er dan ihr berkongsi akhiran -t.",
+					"Kata kerja bahasa Melayu tidak berubah mengikut subjek: saya tinggal, awak tinggal, dia tinggal. Dalam bahasa Jerman hampir setiap orang ada akhirannya, dan akhiran itu tidak boleh ditinggalkan: du wohnst, bukan du wohn atau du wohnt. Bahasa Jerman juga hanya ada satu bentuk kala kini: Ich lerne Deutsch boleh bermaksud “Saya belajar bahasa Jerman” atau “Saya sedang belajar bahasa Jerman”. Jangan cari kata khas untuk “sedang” dengan sein; bentuk ich bin lernen tidak wujud. Kala kini juga merujuk kepada masa depan apabila kata keterangan masa menjelaskannya: Morgen arbeite ich (Esok saya bekerja).",
+					"Contoh kontras menggunakan arbeiten. Apabila pangkal kata berakhir dengan -t atau -d (arbeiten, finden, warten), -e- tambahan diselitkan sebelum akhiran supaya perkataan itu dapat disebut: du arbeitest, er arbeitet, ihr arbeitet. Bandingkan er wohnt dengan er arbeitet. Apabila pangkal kata berakhir dengan -s, -ß atau -z (heißen, tanzen), du hanya menambah -t: du heißt, du tanzt."
+				],
+				"examples": [
+					{
+						"id": "a1-present-regular-1",
+						"text": "Ich wohne in Zagreb.",
+						"translation": "Saya tinggal di Zagreb.",
+						"focus": "wohne",
+						"distractors": [
+							"wohnst",
+							"wohnt",
+							"wohnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-2",
+						"text": "Wo wohnst du?",
+						"translation": "Awak tinggal di mana?",
+						"focus": "wohnst",
+						"distractors": [
+							"wohnt",
+							"wohne",
+							"wohnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-3",
+						"text": "Anna lernt Deutsch.",
+						"translation": "Anna sedang belajar bahasa Jerman.",
+						"focus": "lernt",
+						"distractors": [
+							"lernst",
+							"lerne",
+							"lernen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-4",
+						"text": "Wir kommen aus Split.",
+						"translation": "Kami berasal dari Split.",
+						"focus": "kommen",
+						"distractors": [
+							"kommt",
+							"kommst",
+							"komme"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-5",
+						"text": "Ihr spielt gut Fußball.",
+						"translation": "Awak semua pandai bermain bola sepak. (kepada beberapa orang)",
+						"focus": "spielt",
+						"distractors": [
+							"spielen",
+							"spielst",
+							"spiele"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-6",
+						"text": "Die Lehrerin heißt Petra.",
+						"translation": "Nama guru itu Petra.",
+						"focus": "heißt",
+						"distractors": [
+							"heiße",
+							"heißen",
+							"heißst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-7",
+						"text": "Er arbeitet heute lange.",
+						"translation": "Dia bekerja lama hari ini. (seorang lelaki)",
+						"focus": "arbeitet",
+						"distractors": [
+							"arbeitt",
+							"arbeiten",
+							"arbeitest"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wohnen",
+					"lernen",
+					"kommen",
+					"arbeiten",
+					"heißen"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "haben in the present (ich habe, du hast)",
+			"lesson": {
+				"id": "a1-haben",
+				"level": "a1",
+				"title": "haben dalam kala kini: ich habe, du hast",
+				"summary": "Kata kerja haben (ada, mempunyai) tidak mengikut pola biasa dalam dua bentuk: du hast, er hat. Bahasa Jerman juga menggunakannya dalam ungkapan yang dalam bahasa Melayu memakai kata adjektif, misalnya Ich habe Hunger (Saya lapar).",
+				"pattern": [
+					"ich habe / du hast / er, sie, es hat",
+					"wir haben / ihr habt / sie, Sie haben"
+				],
+				"body": [
+					"Kata kerja haben bermaksud “ada” atau “mempunyai”. Kebanyakan bentuknya biasa (ich habe, wir haben, ihr habt, sie haben, Sie haben), tetapi huruf b hilang dalam dua bentuk: du hast, er, sie, es hat. Perkara yang dimiliki disebut selepasnya: Ich habe einen Bruder (Saya ada seorang adik-beradik lelaki). Kata einen ialah bentuk akusatif yang akan anda temui dalam pelajaran lain. Nanti anda juga akan menggunakan haben untuk membentuk kala lampau (Perfekt).",
+					"Berhati-hati dengan ungkapan tetap yang menggunakan haben, sedangkan bahasa Melayu biasanya menggunakan kata adjektif: Ich habe Hunger (Saya lapar, secara harfiah “Saya ada kelaparan”), Ich habe Durst (Saya dahaga), Ich habe Angst (Saya takut). Begitu juga Ich habe heute Geburtstag (Hari ini hari jadi saya). Kesilapan yang lazim ialah mengatakan Ich bin Hunger. Hunger ialah kata nama, jadi anda “mempunyainya”. Untuk rasa sejuk pula, katakan Mir ist kalt; Ich bin kalt akan menggambarkan anda sebagai orang yang dingin.",
+					"Contoh kontras menunjukkan bahawa untuk umur, bahasa Jerman menggunakan sein, bukan haben. Ich bin zwanzig Jahre alt bermaksud “Umur saya dua puluh tahun”. Jadi jangan terpengaruh dengan ungkapan haben di atas lalu berkata Ich habe zwanzig Jahre; ayat itu salah (penutur bahasa Perancis atau Sepanyol, yang “mempunyai” tahun umur mereka, cenderung berkata begitu)."
+				],
+				"examples": [
+					{
+						"id": "a1-haben-1",
+						"text": "Ich habe einen Bruder.",
+						"translation": "Saya ada seorang adik-beradik lelaki.",
+						"focus": "habe",
+						"distractors": [
+							"hast",
+							"hat",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-2",
+						"text": "Hast du heute Zeit?",
+						"translation": "Awak ada masa hari ini?",
+						"focus": "Hast",
+						"distractors": [
+							"Hat",
+							"Habt",
+							"Habe"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-3",
+						"text": "Ivana hat zwei Kinder.",
+						"translation": "Ivana ada dua orang anak.",
+						"focus": "hat",
+						"distractors": [
+							"hast",
+							"habt",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-4",
+						"text": "Wir haben Hunger.",
+						"translation": "Kami lapar.",
+						"focus": "haben",
+						"distractors": [
+							"habt",
+							"hat",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-5",
+						"text": "Habt ihr ein Auto?",
+						"translation": "Awak semua ada kereta? (kepada beberapa orang)",
+						"focus": "Habt",
+						"distractors": [
+							"Haben",
+							"Hat",
+							"Hast"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-6",
+						"text": "Ich bin zwanzig Jahre alt.",
+						"translation": "Umur saya dua puluh tahun.",
+						"focus": "bin",
+						"distractors": [
+							"habe",
+							"hat",
+							"bist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haben"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Word order: the verb in second position in a statement (Heute lerne ich ...)",
+			"lesson": {
+				"id": "a1-v2-statement",
+				"level": "a1",
+				"title": "Susunan kata: kata kerja di kedudukan kedua dalam ayat penyata",
+				"summary": "Dalam ayat penyata bahasa Jerman, kata kerja yang berakhiran orang sentiasa di tempat kedua. Jika ayat bermula dengan unsur selain subjek, seperti heute atau am Montag, subjek berpindah ke tempat sejurus selepas kata kerja: Heute lerne ich Deutsch.",
+				"pattern": [
+					"subjek + kata kerja (kedudukan ke-2) + ...",
+					"masa / tempat + kata kerja (kedudukan ke-2) + subjek + ..."
+				],
+				"body": [
+					"Inilah peraturan terpenting dalam susunan kata bahasa Jerman: dalam ayat penyata, kata kerja terkonjugasi (kata kerja yang akhirannya mengikut subjek) berada di kedudukan kedua. Kedudukan kedua bermaksud bahagian kedua ayat, tidak semestinya perkataan kedua. Kedudukan pertama boleh diisi oleh satu perkataan (Heute, Ich) atau sekumpulan kata yang tergolong bersama: Am Montag, Um acht Uhr, Meine Schwester. Apa-apa pun yang mengisinya, kata kerja datang sejurus selepasnya.",
+					"Jika ayat tidak bermula dengan subjek, subjek berpindah ke belakang kata kerja: Heute lerne ich Deutsch, Morgen fahren wir nach Wien, Um acht Uhr beginnt der Kurs. Bahasa Melayu biasanya mengekalkan subjek di hadapan kata kerja walaupun ada unsur lain di awal ayat: “Hari ini saya belajar bahasa Jerman”. Itulah puncanya penutur bahasa Melayu mudah tersilap: Heute ich lerne Deutsch adalah salah. Sebaik sahaja masa, tempat atau unsur lain mengisi kedudukan pertama, kata kerja mesti menyusul serta-merta, dan subjek datang selepasnya. Secara harfiah, bahasa Jerman berkata “Hari ini belajar saya bahasa Jerman”.",
+					"Dalam contoh kontras, ayat bermula dengan subjek: Ich trinke morgens Kaffee. Kata kerja masih di tempat kedua; cuma subjek yang mengisi kedudukan pertama. Jadi kata kerja tidak berganjak. Hanya subjek yang berpindah: sama ada tepat di hadapan kata kerja atau tepat di belakangnya. Bandingkan Ich trinke morgens Kaffee dengan Morgens trinke ich Kaffee."
+				],
+				"examples": [
+					{
+						"id": "a1-v2-statement-1",
+						"text": "Heute lerne ich Deutsch.",
+						"translation": "Hari ini saya belajar bahasa Jerman.",
+						"focus": "lerne ich",
+						"distractors": [
+							"ich lerne",
+							"ich lernen",
+							"lernst ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-2",
+						"text": "Am Montag arbeitet Petra lange.",
+						"translation": "Pada hari Isnin Petra bekerja lama.",
+						"focus": "arbeitet Petra",
+						"distractors": [
+							"Petra arbeitet",
+							"Petra arbeiten",
+							"arbeite Petra"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-3",
+						"text": "Morgen fahren wir nach Wien.",
+						"translation": "Esok kami pergi ke Vienna.",
+						"focus": "fahren wir",
+						"distractors": [
+							"wir fahren",
+							"wir fahrt",
+							"fahrt wir"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-4",
+						"text": "Jetzt habe ich Zeit.",
+						"translation": "Sekarang saya ada masa.",
+						"focus": "habe ich",
+						"distractors": [
+							"ich habe",
+							"ich hat",
+							"hast ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-5",
+						"text": "Um acht Uhr beginnt der Kurs.",
+						"translation": "Pada pukul lapan kursus itu bermula.",
+						"focus": "beginnt der Kurs",
+						"distractors": [
+							"der Kurs beginnt",
+							"der Kurs beginnen",
+							"beginnen der Kurs"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-6",
+						"text": "Ich trinke morgens Kaffee.",
+						"translation": "Saya minum kopi pada waktu pagi.",
+						"focus": "Ich trinke",
+						"distractors": [
+							"Trinke ich",
+							"Ich trinken",
+							"Ich trinkt"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "W-questions (wer, was, wo, woher, wohin, wann, wie)",
+			"lesson": {
+				"id": "a1-w-questions",
+				"level": "a1",
+				"title": "Soalan W: wer, was, wo, woher, wohin, wann, wie",
+				"summary": "Soalan dengan kata tanya (W-Frage) bermula dengan kata tanya, diikuti kata kerja terkonjugasi, kemudian subjek: Wo wohnst du? Di sini juga kata kerja berada di kedudukan kedua, dan tiada kata bantu tambahan diperlukan.",
+				"pattern": [
+					"kata W + kata kerja + subjek + ...?",
+					"wo? (di mana) / woher? (dari mana) / wohin? (ke mana)"
+				],
+				"body": [
+					"Hampir semua kata tanya bahasa Jerman bermula dengan w, sebab itulah soalan ini dipanggil W-Fragen: wer (siapa), was (apa), wo (di mana), woher (dari mana), wohin (ke mana), wann (bila), wie (bagaimana). Susunan biasanya ialah kata tanya, kata kerja terkonjugasi, subjek, bahagian lain ayat: Wann beginnt der Kurs? Was machst du heute? Dalam bahasa Melayu kata tanya boleh berada di hujung ayat (Awak tinggal di mana?), tetapi dalam soalan biasa bahasa Jerman kata tanya berada di awal dan kata kerja utama terus mengisi kedudukan kedua: Wo wohnst du? Susunannya berbeza apabila kata tanya itu sendiri menjadi subjek, seperti yang sering berlaku dengan wer. Bahagian lain ayat terus mengikut kata kerja: Wer spricht hier Kroatisch?",
+					"Berhati-hati dengan wer: maksudnya “siapa”, bukan “di mana”, walaupun rupanya seperti kata Inggeris where. “Di mana” ialah wo. Was pula bermaksud “apa” dan tiada kaitan dengan was dalam bahasa Inggeris. Untuk tempat, pembahagiannya mudah bagi penutur bahasa Melayu: wo menanyakan lokasi (di mana), wohin menanyakan destinasi (ke mana), dan woher menanyakan asal (dari mana). Wie juga muncul dalam ungkapan tetap yang lazim: Wie heißt du? (Siapa nama awak?), Wie alt bist du? (Berapa umur awak?). Perhatikan bahawa untuk nama, bahasa Jerman bertanya dengan wie, bukan wer.",
+					"Contoh kontras menggunakan wohin, bukan wo. Dengan kata kerja pergerakan seperti gehen dan fahren, anda bertanya wohin apabila ingin tahu destinasinya: Wohin gehst du jetzt? Dalam pertuturan, orang Melayu sering berkata “Pergi mana?” tanpa “ke”, jadi mudah tersilap berkata Wo gehst du? Itu salah dalam bahasa Jerman. Jika tiada pergerakan ke sesuatu tempat, tanyalah wo: Wo wohnst du? Cara mudah untuk mengingatnya: jika bahasa Melayu baku memerlukan “ke mana”, bahasa Jerman memerlukan wohin."
+				],
+				"examples": [
+					{
+						"id": "a1-w-questions-1",
+						"text": "Wo wohnst du?",
+						"translation": "Di manakah awak tinggal?",
+						"focus": "Wo",
+						"distractors": [
+							"Wohin",
+							"Woher",
+							"Wer"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-2",
+						"text": "Woher kommt Ana?",
+						"translation": "Dari manakah asal Ana?",
+						"focus": "Woher",
+						"distractors": [
+							"Wer",
+							"Was",
+							"Wo"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-3",
+						"text": "Wohin gehst du jetzt?",
+						"translation": "Ke manakah awak hendak pergi sekarang?",
+						"focus": "Wohin",
+						"distractors": [
+							"Wo",
+							"Wer",
+							"Was"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-4",
+						"text": "Wer spricht hier Kroatisch?",
+						"translation": "Siapakah yang bertutur bahasa Croatia di sini?",
+						"focus": "Wer",
+						"distractors": [
+							"Wo",
+							"Wie",
+							"Wann"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-5",
+						"text": "Was machst du heute?",
+						"translation": "Apakah yang awak buat hari ini?",
+						"focus": "Was",
+						"distractors": [
+							"Wer",
+							"Wo",
+							"Woher"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-6",
+						"text": "Wann beginnt der Kurs?",
+						"translation": "Bilakah kursus itu bermula?",
+						"focus": "Wann",
+						"distractors": [
+							"Wer",
+							"Woher",
+							"Was"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-7",
+						"text": "Wie heißt du?",
+						"translation": "Siapa nama awak? (secara harfiah: bagaimana awak dipanggil?)",
+						"focus": "Wie",
+						"distractors": [
+							"Was",
+							"Wer",
+							"Wo"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wer",
+					"was",
+					"wo",
+					"woher",
+					"wohin",
+					"wann",
+					"wie"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Yes/no questions: the verb first; answering ja, nein, doch",
+			"lesson": {
+				"id": "a1-yes-no-questions",
+				"level": "a1",
+				"title": "Soalan ya/tidak: kata kerja di hadapan; jawapan ja, nein, doch",
+				"summary": "Dalam soalan yang dijawab dengan ya atau tidak, kata kerja berada di tempat pertama: Kommst du heute? Untuk membantah soalan negatif dan menyatakan yang sebaliknya, jawab dengan doch.",
+				"pattern": [
+					"kata kerja + subjek + ...?",
+					"Hast du keine Zeit? – Doch, ich habe Zeit."
+				],
+				"body": [
+					"Soalan yang menantikan jawapan ja (ya) atau nein (tidak) bermula dengan kata kerja terkonjugasi, dan subjek menyusul sejurus selepasnya: Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? Bahasa Melayu membentuk soalan begini dengan “adakah”, dengan partikel “-kah” atau dengan intonasi sahaja, dan susunan katanya boleh kekal. Bahasa Jerman tiada kata seperti “adakah”: kata kerja utama terus diletakkan di hadapan, apa-apa pun kata kerjanya. Jadi “Adakah Luka tinggal di Graz?” ialah Wohnt Luka in Graz?, secara harfiah “Tinggal Luka di Graz?”.",
+					"Soalan positif yang biasa dijawab dengan ja atau nein: Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. Selepas ja atau nein letakkan koma, kemudian menyusul ayat penyata biasa dengan kata kerja di kedudukan kedua. Dalam bahasa Melayu kita sering menjawab dengan mengulang kata utama soalan (Ada. Boleh.). Bahasa Jerman biasanya tidak menjawab dengan kata kerja sahaja: sebut ja atau nein sahaja, tambah maklumat penting (Ja, zwei), atau berikan ayat penuh.",
+					"Contoh kontras menunjukkan kata doch. Apabila soalan itu negatif (mengandungi nicht atau kein) dan anda ingin membantahnya, jangan jawab ja tetapi doch: Hast du keine Zeit? Doch, ich habe Zeit. Bahasa Melayu tiada satu kata khas untuk jawapan ini; kita berkata “Ada” atau “Eh, ada”. Oleh itu pelajar cenderung berkata Ja, ich habe Zeit, dan ini mengelirukan orang Jerman. Jika anda bersetuju dengan soalan negatif itu, jawab nein, walaupun dalam bahasa Melayu kita mungkin menjawab “Ya, tak ada”: Hast du keine Zeit? Nein, ich habe keine Zeit."
+				],
+				"examples": [
+					{
+						"id": "a1-yes-no-questions-1",
+						"text": "Kommst du heute?",
+						"translation": "Awak datang hari ini?",
+						"focus": "Kommst",
+						"distractors": [
+							"Kommt",
+							"Komme",
+							"Kommen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-2",
+						"text": "Sprechen Sie Deutsch?",
+						"translation": "Adakah anda bertutur bahasa Jerman? (sopan)",
+						"focus": "Sprechen",
+						"distractors": [
+							"Sprichst",
+							"Spricht",
+							"Sprecht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-3",
+						"text": "Ist das dein Auto?",
+						"translation": "Adakah itu kereta awak?",
+						"focus": "Ist",
+						"distractors": [
+							"Bist",
+							"Sind",
+							"Seid"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-4",
+						"text": "Wohnt Luka in Graz?",
+						"translation": "Adakah Luka tinggal di Graz?",
+						"focus": "Wohnt",
+						"distractors": [
+							"Wohnst",
+							"Wohne",
+							"Wohnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-5",
+						"text": "Hat Petra Kinder? Ja, zwei.",
+						"translation": "Petra ada anak? Ya, dua orang.",
+						"focus": "Ja",
+						"distractors": [
+							"Doch",
+							"Nein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-6",
+						"text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+						"translation": "Awak tiada masa? Eh, ada, saya ada masa. (membantah soalan negatif)",
+						"focus": "Doch",
+						"distractors": [
+							"Ja",
+							"Nein"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"ja",
+					"nein",
+					"doch"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Noun gender and the definite article der, die, das (nominative)",
+			"lesson": {
+				"id": "a1-gender-definite",
+				"level": "a1",
+				"title": "Jantina tatabahasa kata nama dan artikel takrif der, die, das (nominatif)",
+				"summary": "Setiap kata nama bahasa Jerman mempunyai jantina tatabahasa: maskulin (der), feminin (die) atau neuter (das). Bahasa Melayu tiada artikel atau jantina tatabahasa, jadi pelajari setiap kata nama bersama-sama artikelnya. Kata nama sentiasa bermula dengan huruf besar.",
+				"pattern": [
+					"der + maskulin: der Tisch, der Mann",
+					"die + feminin: die Lampe, die Frau",
+					"das + neuter: das Buch, das Kind"
+				],
+				"body": [
+					"Artikel ialah kata kecil di hadapan kata nama. Artikel takrif bahasa Jerman ada tiga bentuk, dan pilihannya bergantung pada jantina kata nama: der untuk kata nama maskulin (der Tisch, meja itu), die untuk kata nama feminin (die Lampe, lampu itu) dan das untuk kata nama neuter (das Buch, buku itu). Artikel takrif digunakan apabila jelas benda mana yang dimaksudkan, sering kali seperti “itu” atau “tersebut” dalam bahasa Melayu. Namun kita kerap menggugurkan “itu”, sedangkan bahasa Jerman biasanya memerlukan artikel. Semua kata nama bahasa Jerman ditulis dengan huruf besar, walaupun di tengah-tengah ayat.",
+					"Jantina dalam bahasa Jerman ialah label tatabahasa, bukan soal makna: meja itu maskulin, lampu itu feminin dan buku itu neuter tanpa sebab yang logik. Jadi jangan pelajari kata nama secara bersendirian; pelajari der Tisch, bukan Tisch sahaja. Beberapa akhiran dapat membantu: kata nama dengan akhiran -ung, -heit, -keit dan -ion biasanya feminin (die Zeitung), bentuk kecil (kata untuk sesuatu yang kecil) dengan akhiran -chen dan -lein adalah neuter (das Brötchen; der Kuchen bukan bentuk kecil, jadi kata itu maskulin), manakala hari dan bulan adalah maskulin (der Montag, der Mai). Jantina juga menentukan kata ganti nama. Untuk benda, bahasa Jerman mengikut kata namanya: der Tisch menjadi er, die Lampe menjadi sie, das Buch menjadi es.",
+					"Contoh kontras menunjukkan das Mädchen (budak perempuan). Walaupun orangnya perempuan, kata nama ini neuter kerana berakhir dengan akhiran bentuk kecil -chen, dan akhiran itu sentiasa mengambil das. Memang terasa wajar untuk berkata die di sini, tetapi dengan -chen, akhiranlah yang menentukan jantina tatabahasa, bukan jantina orangnya."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-definite-1",
+						"text": "Der Tisch ist neu.",
+						"translation": "Meja itu baharu.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-2",
+						"text": "Die Lampe ist kaputt.",
+						"translation": "Lampu itu rosak.",
+						"focus": "Die",
+						"distractors": [
+							"Der",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-3",
+						"text": "Das Buch ist interessant.",
+						"translation": "Buku itu menarik.",
+						"focus": "Das",
+						"distractors": [
+							"Der",
+							"Die"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-4",
+						"text": "Wo ist die Zeitung?",
+						"translation": "Di manakah surat khabar itu?",
+						"focus": "die",
+						"distractors": [
+							"der",
+							"das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-5",
+						"text": "Die Stadt ist sehr schön.",
+						"translation": "Bandar itu sangat cantik.",
+						"focus": "Die",
+						"distractors": [
+							"Der",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-6",
+						"text": "Der Kaffee ist heiß.",
+						"translation": "Kopi itu panas.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-7",
+						"text": "Das Mädchen heißt Lena.",
+						"translation": "Nama budak perempuan itu Lena.",
+						"focus": "Das",
+						"distractors": [
+							"Die",
+							"Der"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"der"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The indefinite article ein, eine (nominative)",
+			"lesson": {
+				"id": "a1-indefinite",
+				"level": "a1",
+				"title": "Artikel tak takrif ein, eine (nominatif)",
+				"summary": "Artikel tak takrif ein (maskulin dan neuter) dan eine (feminin) digunakan apabila sesuatu disebut buat kali pertama atau tidak penting yang mana satu, sering kali seperti “sebuah” atau “seorang”. Dalam bentuk jamak tiada artikel tak takrif.",
+				"pattern": [
+					"ein Tisch (m.) / eine Lampe (f.) / ein Buch (n.)",
+					"jamak: Bücher (tanpa artikel)"
+				],
+				"body": [
+					"Artikel tak takrif hampir sama fungsinya dengan “se-” bersama penjodoh bilangan: sebuah, seorang, seekor. Bezanya, bahasa Melayu sering menggugurkannya, manakala bahasa Jerman biasanya tidak; dan bentuknya tidak bergantung pada jenis benda, tetapi pada jantina kata nama. Gunakannya apabila sesuatu itu baharu dalam perbualan atau tidak penting yang mana satu: Das ist ein Tisch (Itu meja), Hier ist eine Apotheke (Di sini ada farmasi).",
+					"Bentuknya bergantung pada jantina kata nama: ein untuk kata nama maskulin dan neuter (ein Tisch, ein Kind), eine untuk kata nama feminin (eine Lampe, eine Familie). Dalam bentuk jamak tiada artikel tak takrif: Das sind Kinder (Itu kanak-kanak). Satu perkara penting: dengan sein dan pekerjaan, bahasa Jerman biasanya menggugurkan artikel, serupa dengan bahasa Melayu. “Saya guru” ialah Ich bin Lehrer. Kewarganegaraan juga begitu, dan bahasa Jerman menggunakan kata nama untuk orangnya: Ana ist Kroatin (Ana orang Croatia). Jadi jangan tambah artikel kerana terpengaruh dengan bahasa Inggeris: Ich bin ein Lehrer tidak salah, tetapi kedengaran luar biasa, seolah-olah anda bermaksud “seorang guru” dari segi bilangan atau sedang menekankan sesuatu.",
+					"Contoh kontras menunjukkan bagaimana artikel berubah apabila sesuatu disebut buat kali kedua: Das ist ein Hund. Der Hund heißt Rex. Pada kali pertama, anjing itu baharu dalam perbualan, jadi ein digunakan. Pada kali kedua, anda sudah tahu anjing mana yang dimaksudkan, jadi artikel takrif der menyusul. Ini serupa dengan “seekor anjing” dan kemudian “anjing itu”; langkah tambahannya hanyalah memilih jantina yang betul."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-1",
+						"text": "Das ist ein Tisch.",
+						"translation": "Itu sebuah meja.",
+						"focus": "ein",
+						"distractors": [
+							"eine",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-2",
+						"text": "Hier ist eine Apotheke.",
+						"translation": "Di sini ada sebuah farmasi.",
+						"focus": "eine",
+						"distractors": [
+							"ein",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-3",
+						"text": "Ein Kind spielt draußen.",
+						"translation": "Seorang kanak-kanak sedang bermain di luar.",
+						"focus": "Ein",
+						"distractors": [
+							"Eine",
+							"Einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-4",
+						"text": "Dort wohnt eine Familie aus Kroatien.",
+						"translation": "Sebuah keluarga dari Croatia tinggal di sana.",
+						"focus": "eine",
+						"distractors": [
+							"ein",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-5",
+						"text": "Dort ist ein Supermarkt.",
+						"translation": "Di sana ada sebuah pasar raya.",
+						"focus": "ein",
+						"distractors": [
+							"eine",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-6",
+						"text": "Wo ist hier eine Bank?",
+						"translation": "Di manakah ada bank di sekitar sini? (mana-mana bank)",
+						"focus": "eine",
+						"distractors": [
+							"ein",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-7",
+						"text": "Das ist ein Hund. Der Hund heißt Rex.",
+						"translation": "Itu seekor anjing. Nama anjing itu Rex.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das",
+							"Eine"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"ein"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Negation with nicht and where it goes",
+			"lesson": {
+				"id": "a1-nicht",
+				"level": "a1",
+				"title": "Penafian dengan nicht dan kedudukannya",
+				"summary": "Nicht menafikan kata kerja, kata adjektif atau seluruh ayat. Tempatnya di hujung ayat atau di hadapan bahagian yang dinafikan, misalnya kata adjektif atau tempat. Kata nama dengan ein atau tanpa artikel pula dinafikan dengan kein.",
+				"pattern": [
+					"subjek + kata kerja + ... + nicht.",
+					"... nicht + kata adjektif / nicht + in, aus, nach ...",
+					"Ich arbeite heute nicht."
+				],
+				"body": [
+					"Bahasa Melayu meletakkan “tidak” di hadapan kata kerja: Saya tidak bekerja hari ini. Dalam ayat utama bahasa Jerman, kata kerja terkonjugasi tidak dinafikan dengan meletakkan nicht di hadapannya. Apabila anda menafikan seluruh ayat, nicht berada di hujung: Ich arbeite heute nicht. Lena kommt heute nicht. Kesilapan biasa ialah meniru bahasa Melayu dan berkata Ich nicht arbeite heute; ayat yang betul ialah Ich arbeite heute nicht. Ich arbeite nicht heute membawa maksud lain: bukan hari ini, tetapi pada hari lain.",
+					"Nicht datang selepas kata kerja, selepas objek takrif dan selepas kata masa seperti heute (Ich kenne den Mann nicht, Er kommt heute nicht). Nicht datang sebelum kata adjektif (Das ist nicht teuer), sebelum tempat atau frasa dengan kata sendi nama (Wir wohnen nicht in München) dan sebelum kata adverba seperti gut (Er spricht nicht gut Deutsch). Apabila ada infinitif di hujung ayat, nicht berada tepat di hadapannya; anda akan melihatnya lagi bersama kata kerja modal. Dalam soalan, peraturannya sama: Warum kommst du nicht?",
+					"Contoh kontras menggunakan kein, bukan nicht. Kata nama yang tanpa penafian mengambil ein atau tiada artikel langsung tidak dinafikan dengan nicht tetapi dengan kein: Das ist ein Problem, tetapi Das ist kein Problem. Das ist nicht ein Problem bukan ayat Jerman yang lazim. Dalam bahasa Melayu pilihannya antara “tidak” dengan “bukan”, tetapi pembahagian itu tidak sepadan dengan nicht dan kein, jadi jangan menterjemah terus: Das ist nicht mein Schlüssel ialah “Itu bukan kunci saya”, dan Das ist kein Problem ialah “Itu bukan masalah”. Ringkasnya: nicht menafikan kata kerja, kata adjektif atau kata nama dengan der, die, das atau artikel milik seperti mein, manakala kein menafikan kata nama yang tanpa penafian mengambil ein atau tiada artikel."
+				],
+				"examples": [
+					{
+						"id": "a1-nicht-1",
+						"text": "Ich arbeite heute nicht.",
+						"translation": "Saya tidak bekerja hari ini.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-2",
+						"text": "Das ist nicht teuer.",
+						"translation": "Itu tidak mahal.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-3",
+						"text": "Wir wohnen nicht in München.",
+						"translation": "Kami tidak tinggal di Munich.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-4",
+						"text": "Ich kenne den Mann nicht.",
+						"translation": "Saya tidak kenal lelaki itu.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-5",
+						"text": "Er spricht nicht gut Deutsch.",
+						"translation": "Dia tidak fasih berbahasa Jerman. (seorang lelaki)",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-6",
+						"text": "Warum kommst du nicht?",
+						"translation": "Kenapa awak tidak datang?",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-7",
+						"text": "Das ist kein Problem.",
+						"translation": "Itu bukan masalah.",
+						"focus": "kein",
+						"distractors": [
+							"nicht",
+							"keine",
+							"nichts"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nicht"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Negation with kein (kein, keine, keinen)",
+			"lesson": {
+				"id": "a1-kein",
+				"level": "a1",
+				"title": "Penafian dengan kein: kein, keine, keinen",
+				"summary": "Kein menafikan kata nama yang tanpa penafian mengambil artikel tak takrif atau tiada artikel: Ich habe kein Auto (Saya tiada kereta). Akhirannya sama dengan ein, dan kein ada bentuk jamak, iaitu keine.",
+				"pattern": [
+					"ein Auto → kein Auto / eine Idee → keine Idee",
+					"akusatif m.: einen Bruder → keinen Bruder",
+					"jamak dan tanpa artikel: Kinder → keine Kinder, Zeit → keine Zeit"
+				],
+				"body": [
+					"Kein ialah artikel negatif. Bergantung pada ayatnya, terjemahannya “tiada”, “tidak ... apa-apa” atau “bukan”: Ich habe kein Auto (Saya tiada kereta), Wir haben keine Zeit (Kami tiada masa). Gunakannya sebagai ganti ein, dan juga dengan kata nama yang biasanya tiada artikel langsung (Zeit, Geld, Hunger, bentuk jamak). Dalam bahasa Melayu penafian melekat pada kata kerja (tidak ada, tidak mempunyai), jadi pelajar sering membina ayat dengan nicht: Ich habe nicht ein Auto atau Ich habe nicht Zeit. Kedua-duanya salah; bahasa Jerman menggunakan kein di sini, dan penafian itu berada di hadapan kata nama.",
+					"Akhiran kein sama dengan akhiran ein: kein untuk kata nama maskulin dan neuter (kein Bruder, kein Auto), keine untuk kata nama feminin (keine Idee). Berbeza daripada ein, kein juga ada bentuk jamak: keine Kinder (tiada anak). Dalam akusatif maskulin, iaitu bentuk untuk objek kata kerja, kein mengambil -en: Er hat keinen Bruder. Semua bentuk akusatif yang lain sama rupanya dengan bentuk asas (akusatif dihuraikan lagi dalam pelajarannya sendiri).",
+					"Contoh kontras menggunakan nicht. Kata nama dengan artikel takrif (den Schlüssel), nama khas atau kata nama dengan artikel milik seperti mein tidak dinafikan dengan kein tetapi dengan nicht: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Bandingkan Ich habe keinen Schlüssel (Saya tiada kunci, tiada sebarang kunci) dengan Ich finde den Schlüssel nicht (Saya tidak jumpa kunci itu, sebatang kunci yang tertentu)."
+				],
+				"examples": [
+					{
+						"id": "a1-kein-1",
+						"text": "Ich habe kein Auto.",
+						"translation": "Saya tiada kereta.",
+						"focus": "kein",
+						"distractors": [
+							"keine",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-2",
+						"text": "Wir haben keine Zeit.",
+						"translation": "Kami tiada masa.",
+						"focus": "keine",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-3",
+						"text": "Er hat keinen Bruder.",
+						"translation": "Dia tiada adik-beradik lelaki. (tentang seorang lelaki)",
+						"focus": "keinen",
+						"distractors": [
+							"kein",
+							"keine",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-4",
+						"text": "Das ist keine gute Idee.",
+						"translation": "Itu bukan idea yang baik.",
+						"focus": "keine",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-5",
+						"text": "Petra hat keine Kinder.",
+						"translation": "Petra tiada anak.",
+						"focus": "keine",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-6",
+						"text": "Heute ist kein Unterricht.",
+						"translation": "Hari ini tiada kelas.",
+						"focus": "kein",
+						"distractors": [
+							"keine",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-7",
+						"text": "Ich finde den Schlüssel nicht.",
+						"translation": "Saya tidak jumpa kunci itu.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"keinen"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kein"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Plural of nouns (die Kinder, die Autos, die Frauen)",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Bentuk jamak kata nama: die Kinder, die Autos, die Frauen",
+				"summary": "Bentuk jamak bahasa Jerman mempunyai beberapa akhiran (-e, -er, -n atau -en, -s, atau tanpa akhiran), sering dengan umlaut (a → ä). Artikel takrif jamak ialah die untuk semua jantina. Pelajari bentuk jamak bersama setiap kata nama.",
+				"pattern": [
+					"der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+					"das Auto → die Autos / der Lehrer → die Lehrer",
+					"umlaut: der Apfel → die Äpfel, das Buch → die Bücher"
+				],
+				"body": [
+					"Dalam bentuk jamak setiap kata nama mengambil artikel die, apa-apa pun jantinanya: der Tisch, die Tische; das Kind, die Kinder; die Frau, die Frauen. Akhiran jamaknya pula berbeza-beza, jadi pelajarinya bersama kata nama dan artikelnya, misalnya das Buch, die Bücher. Kamus biasanya menunjukkan bentuk jamak secara ringkas, misalnya Buch, das, Bücher.",
+					"Bahasa Melayu boleh menggandakan kata (buku-buku) atau membiarkan kata nama tanpa perubahan, terutamanya selepas bilangan: dua buah kereta. Bahasa Jerman biasanya memerlukan bentuk jamak walaupun ada bilangan: zwei Autos, bukan zwei Auto. Beberapa panduan dapat membantu. Kebanyakan kata nama feminin menambah -n atau -en (die Lampen, die Frauen). Banyak kata nama maskulin menambah -e, kadang-kadang dengan umlaut, iaitu dua titik di atas a, o atau u (die Tage, die Hunde, die Stühle). Kata nama neuter yang pendek sering menambah -er, dengan umlaut jika boleh (die Kinder, die Bücher, die Häuser). Kata nama maskulin dan neuter yang berakhir dengan -er, -el dan -en biasanya tidak menambah apa-apa, tetapi sesetengahnya mengambil umlaut (die Lehrer, die Äpfel). Kata pinjaman dan kata nama yang berakhir dengan -a, -i, -o atau -u sering menambah -s (die Autos, die Hotels, die Omas). Kesilapan yang lazim ialah membiarkan kata nama tanpa perubahan, menambah -s di mana-mana seperti dalam bahasa Inggeris, atau mengekalkan artikel tunggal: der Kinder dan das Bücher sebagai subjek adalah salah.",
+					"Contoh kontras menunjukkan die Frau dalam bentuk tunggal. Dengan kata nama feminin, artikel die muncul dalam bentuk tunggal dan jamak, jadi bilangannya hanya dapat dikenal pasti daripada kata nama dan kata kerja: Die Frau arbeitet hier (seorang wanita), Die Frauen arbeiten hier (beberapa orang wanita). Oleh itu, sentiasa periksa akhiran kata kerja."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Die Kinder spielen im Garten.",
+						"translation": "Kanak-kanak itu sedang bermain di taman. (lebih daripada seorang)",
+						"focus": "Kinder",
+						"distractors": [
+							"Kind",
+							"Kinds",
+							"Kindes"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Wir haben zwei Autos.",
+						"translation": "Kami ada dua buah kereta.",
+						"focus": "Autos",
+						"distractors": [
+							"Auto",
+							"Autoe",
+							"Auten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Die Frauen trinken Tee.",
+						"translation": "Wanita-wanita itu sedang minum teh.",
+						"focus": "Frauen",
+						"distractors": [
+							"Frau",
+							"Fraus",
+							"Fräue"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Ich kaufe drei Äpfel.",
+						"translation": "Saya membeli tiga biji epal.",
+						"focus": "Äpfel",
+						"distractors": [
+							"Apfel",
+							"Apfels",
+							"Äpfeln"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Die Bücher sind teuer.",
+						"translation": "Buku-buku itu mahal.",
+						"focus": "Bücher",
+						"distractors": [
+							"Buch",
+							"Buchs",
+							"Büche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Meine Eltern haben zwei Hunde.",
+						"translation": "Ibu bapa saya ada dua ekor anjing.",
+						"focus": "Hunde",
+						"distractors": [
+							"Hund",
+							"Hunds",
+							"Hünde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Die Frau arbeitet hier.",
+						"translation": "Wanita itu bekerja di sini. (seorang sahaja)",
+						"focus": "Frau",
+						"distractors": [
+							"Frauen",
+							"Fraus"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "The accusative: den, einen, keinen (only the masculine changes)",
+			"lesson": {
+				"id": "a1-accusative-articles",
+				"level": "a1",
+				"title": "Kasus akusatif: den, einen, keinen (hanya maskulin berubah)",
+				"summary": "Objek langsung (orang atau benda yang dikenai perbuatan) berada dalam kasus akusatif. Hanya artikel maskulin berubah: der → den, ein → einen, kein → keinen. Feminin, neuter dan jamak kekal seperti dalam nominatif.",
+				"pattern": [
+					"m.: der, ein, kein → den, einen, keinen",
+					"f.: die, eine, keine / n.: das, ein, kein / jamak: die, keine (tidak berubah)",
+					"Ich sehe den Bus. Ich habe einen Bruder."
+				],
+				"body": [
+					"Bahasa Jerman menandai fungsi kata nama dalam ayat dengan bentuk yang berbeza-beza, yang dipanggil kasus. Subjek berada dalam nominatif, bentuk asas yang anda gunakan selama ini. Objek langsung, iaitu orang atau benda yang dikenai perbuatan, berada dalam akusatif. Objek ini menjawab soalan wen? (siapa, sebagai objek) dan was? (apa): Ich sehe den Bus (Saya nampak bas itu), Ich habe einen Bruder (Saya ada seorang adik-beradik lelaki). Banyak kata kerja yang lazim mengambil objek akusatif: haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen.",
+					"Dalam bahasa Melayu kata nama tidak berubah bentuk: “bas itu” tetap sama sebagai subjek atau objek, dan susunan kata banyak membantu menunjukkan fungsinya. Bahasa Jerman menandainya pada artikel, tetapi hanya untuk maskulin: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. Beberapa kata nama maskulin juga mengambil akhiran (der Herr → den Herrn); ini akan anda pelajari kemudian. Feminin (die, eine Jacke), neuter (das, ein Buch) dan jamak (die Kinder) sama sahaja rupanya dalam akusatif dan nominatif. Kesilapan yang lazim ialah terlupa -en: Ich habe ein Bruder adalah salah. Oleh sebab artikel menunjukkan objek, ayat Jerman malah boleh bermula dengan objek: Den Bus sehe ich.",
+					"Contoh kontras menunjukkan nominatif selepas sein: Das ist der Bahnhof. Sein tidak mengenakan perbuatan pada objek; kata kerja ini menyatakan bahawa dua perkara adalah sama, jadi kata nama yang menerangkan subjek kekal dalam nominatif. Oleh itu, untuk menyatakan siapa atau apa subjek itu, jangan letakkan den atau einen selepas ist. Dalam bahasa Melayu ayat begini sering tiada kata kerja langsung: “Itu stesen kereta api”."
+				],
+				"examples": [
+					{
+						"id": "a1-accusative-articles-1",
+						"text": "Ich sehe den Bus.",
+						"translation": "Saya nampak bas itu.",
+						"focus": "den",
+						"distractors": [
+							"der",
+							"dem",
+							"die"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-2",
+						"text": "Ich habe einen Bruder.",
+						"translation": "Saya ada seorang adik-beradik lelaki.",
+						"focus": "einen",
+						"distractors": [
+							"ein",
+							"eine",
+							"einem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-3",
+						"text": "Wir brauchen keinen Tisch.",
+						"translation": "Kami tidak memerlukan meja.",
+						"focus": "keinen",
+						"distractors": [
+							"kein",
+							"keine",
+							"keinem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-4",
+						"text": "Marko kauft eine Jacke.",
+						"translation": "Marko membeli sehelai jaket.",
+						"focus": "eine",
+						"distractors": [
+							"einen",
+							"ein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-5",
+						"text": "Kennst du den Lehrer?",
+						"translation": "Awak kenal guru itu? (guru lelaki)",
+						"focus": "den",
+						"distractors": [
+							"der",
+							"dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-6",
+						"text": "Lena kauft das Buch.",
+						"translation": "Lena membeli buku itu.",
+						"focus": "das",
+						"distractors": [
+							"den",
+							"dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-7",
+						"text": "Das ist der Bahnhof.",
+						"translation": "Itu stesen kereta api.",
+						"focus": "der",
+						"distractors": [
+							"den",
+							"dem"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"der",
+					"ein",
+					"kein"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Accusative personal pronouns (mich, dich, ihn, uns, euch, sie)",
+			"lesson": {
+				"id": "a1-accusative-pronouns",
+				"level": "a1",
+				"title": "Kata ganti nama diri akusatif: mich, dich, ihn, uns, euch, sie",
+				"summary": "Apabila orang atau benda menjadi objek langsung, kata ganti namanya berada dalam akusatif: Ich liebe dich. Ich besuche ihn. Bentuk baharunya ialah mich, dich, ihn, uns dan euch; sie, es dan Sie tidak berubah.",
+				"pattern": [
+					"ich → mich / du → dich / er → ihn / sie → sie / es → es",
+					"wir → uns / ihr → euch / sie → sie / Sie → Sie"
+				],
+				"body": [
+					"Dalam bahasa Melayu, “saya” dan “dia” boleh menjadi subjek dan objek tanpa berubah: Saya nampak dia, Dia nampak saya. Dalam bahasa Jerman kebanyakan kata ganti nama ada bentuk objek tersendiri, iaitu bentuk akusatif mich (saya), dich (awak), ihn (dia, lelaki), uns (kami, kita) dan euch (awak semua): Ich liebe dich (Saya cinta akan awak), Siehst du mich? (Awak nampak saya?). Bentuk sie (dia, perempuan; mereka), es (kata ganti neuter) dan Sie yang sopan sama dengan bentuk nominatif.",
+					"Kata ganti nama akusatif biasanya datang sejurus selepas kata kerja, atau selepas subjek apabila subjek mengikut kata kerja: Ich besuche ihn morgen, Morgen besuche ich ihn. Kata ganti ini juga datang sebelum kata masa seperti morgen (bukan Ich besuche morgen ihn), dan dalam ayat penyata tidak sekali-kali berada di antara subjek dengan kata kerja terkonjugasi (bukan Ich ihn besuche). Ihn tidak hanya merujuk kepada orang. Untuk benda, bahasa Jerman menggunakan kata ganti nama yang sepadan dengan jantina kata namanya, jadi benda maskulin ialah ihn: Wo ist der Schlüssel? Ich finde ihn nicht (Saya tidak menjumpainya). Begitu juga, benda feminin ialah sie dan benda neuter ialah es. Bahasa Melayu sering menggunakan “-nya” sahaja atau menggugurkan objek; dalam bahasa Jerman, sebutkan kata ganti namanya.",
+					"Contoh kontras menunjukkan er dalam nominatif: Kennst du Marko? Ja, er ist nett. Dalam ayat kedua Marko ialah subjek (siapa yang baik?), jadi bentuknya er, bukan ihn. Oleh sebab “dia” tidak menunjukkan perbezaan ini, tanya diri anda sama ada orang itu subjek atau objek: er sieht mich (dia nampak saya), tetapi ich sehe ihn (saya nampak dia)."
+				],
+				"examples": [
+					{
+						"id": "a1-accusative-pronouns-1",
+						"text": "Ich liebe dich.",
+						"translation": "Saya cinta akan awak.",
+						"focus": "dich",
+						"distractors": [
+							"du",
+							"dir",
+							"dein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-2",
+						"text": "Siehst du mich?",
+						"translation": "Awak nampak saya?",
+						"focus": "mich",
+						"distractors": [
+							"ich",
+							"mir",
+							"mein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-3",
+						"text": "Ich besuche ihn morgen.",
+						"translation": "Saya akan melawat dia esok. (seorang lelaki)",
+						"focus": "ihn",
+						"distractors": [
+							"er",
+							"ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-4",
+						"text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+						"translation": "Di manakah kunci itu? Saya tidak menjumpainya.",
+						"focus": "ihn",
+						"distractors": [
+							"er",
+							"ihm",
+							"es"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-accusative-pronouns-5",
+						"text": "Wir besuchen euch am Sonntag.",
+						"translation": "Kami akan melawat awak semua pada hari Ahad. (kepada beberapa orang)",
+						"focus": "euch",
+						"distractors": [
+							"ihr",
+							"euer",
+							"eure"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-6",
+						"text": "Hörst du uns?",
+						"translation": "Awak dengar suara kami?",
+						"focus": "uns",
+						"distractors": [
+							"wir",
+							"unser"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-7",
+						"text": "Ich kenne sie gut.",
+						"translation": "Saya kenal rapat dengan dia. (seorang perempuan)",
+						"focus": "sie",
+						"distractors": [
+							"ihr",
+							"ihnen",
+							"ihre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-8",
+						"text": "Kennst du Marko? Ja, er ist nett.",
+						"translation": "Awak kenal Marko? Ya, dia baik.",
+						"focus": "er",
+						"distractors": [
+							"ihn",
+							"ihm"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ich",
+					"du",
+					"er",
+					"sie",
+					"wir",
+					"ihr"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Possessive articles mein, dein, sein, ihr, unser, euer, Ihr (nominative and accusative)",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Artikel milik mein, dein, sein, ihr, unser, euer, Ihr",
+				"summary": "Artikel milik (saya, awak, dia ... sebagai pemilik) mengambil akhiran yang sama dengan ein: mein Vater, meine Mutter, mein Kind, meine Eltern. Dalam akusatif maskulin tambah -en: Ich besuche meinen Vater.",
+				"pattern": [
+					"ich → mein / du → dein / er, es → sein / sie → ihr",
+					"wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+					"meine Mutter, mein Kind, meinen Vater (akusatif m.)"
+				],
+				"body": [
+					"Artikel milik berada di hadapan kata nama: mein Vater, sedangkan bahasa Melayu berkata “ayah saya”. Pilih katanya mengikut pemilik: mein (saya), dein (awak, seorang yang anda kenal rapat), sein (dia, pemilik lelaki, atau pemilik neuter), ihr (dia, pemilik perempuan), unser (kami, kita), euer (awak semua, beberapa orang yang anda kenal rapat), ihr (mereka) dan Ihr (anda, sopan, sentiasa dengan huruf besar I). “Dia” atau “-nya” dalam bahasa Melayu tidak menunjukkan sama ada pemilik itu lelaki atau perempuan, tetapi bahasa Jerman mesti memilih antara sein dengan ihr. Ingat juga bahawa ihr boleh bermaksud “dia (perempuan)” atau “mereka” sebagai pemilik, dan dengan huruf besar, “anda” yang sopan.",
+					"Kemudian ada satu perkara yang tiada dalam bahasa Melayu: akhirannya bergantung pada kata nama yang mengikutinya, sama seperti ein dan kein: mein Vater, meine Mutter, mein Kind, meine Eltern. Dalam akusatif maskulin tambah -en: Ich besuche meinen Vater. Bagi euer, huruf e yang kedua gugur apabila akhiran ditambah: eure Kinder. Kesilapan yang lazim ialah meninggalkan akhiran: meine Mutter, bukan mein Mutter, kerana Mutter feminin.",
+					"Contoh kontras menunjukkan ihren dengan kata nama maskulin: Petra liebt ihren Hund. Sesetengah pelajar memilih sein di sini kerana der Hund maskulin. Namun kata itu sendiri (ihr atau sein) sentiasa bergantung pada pemilik: pemiliknya Petra, jadi ihr yang dipilih. Kata nama hanya menentukan akhiran: Hund ialah kata nama maskulin dan objek kata kerja, jadi ihr menambah -en."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Das ist mein Vater.",
+						"translation": "Ini ayah saya.",
+						"focus": "mein",
+						"distractors": [
+							"meine",
+							"meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Meine Mutter ist Ärztin.",
+						"translation": "Ibu saya doktor.",
+						"focus": "Meine",
+						"distractors": [
+							"Mein",
+							"Meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Wo ist dein Handy?",
+						"translation": "Di manakah telefon bimbit awak?",
+						"focus": "dein",
+						"distractors": [
+							"deine",
+							"deinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Marko besucht seine Schwester.",
+						"translation": "Marko melawat adik perempuannya.",
+						"focus": "seine",
+						"distractors": [
+							"sein",
+							"seinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "Wir besuchen unsere Großeltern.",
+						"translation": "Kami melawat datuk dan nenek kami.",
+						"focus": "unsere",
+						"distractors": [
+							"unser",
+							"unseren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Ist das euer Auto?",
+						"translation": "Adakah itu kereta awak semua? (kepada beberapa orang)",
+						"focus": "euer",
+						"distractors": [
+							"eure",
+							"euren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Ist das Ihr Koffer, Herr Novak?",
+						"translation": "Adakah ini beg pakaian anda, Encik Novak? (sopan)",
+						"focus": "Ihr",
+						"distractors": [
+							"Ihre",
+							"Ihren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Petra liebt ihren Hund.",
+						"translation": "Petra sayang akan anjingnya. (anjing Petra sendiri)",
+						"focus": "ihren",
+						"distractors": [
+							"ihr",
+							"ihre"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mein",
+					"dein",
+					"sein",
+					"ihr",
+					"unser",
+					"euer"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Present-tense verbs with a vowel change (fahren: fährt; essen: isst; lesen: liest)",
+			"lesson": {
+				"id": "a1-stem-change",
+				"level": "a1",
+				"title": "Kata kerja kala kini dengan perubahan vokal: fährt, isst, liest",
+				"summary": "Sesetengah kata kerja menukar vokalnya dengan du dan er, sie, es: a → ä (du fährst, er fährt), e → i (du isst, er spricht), e → ie (du liest, er sieht). Semua bentuk lain mengikut pola biasa.",
+				"pattern": [
+					"a → ä: fahren → du fährst, er fährt (schlafen, tragen)",
+					"e → i: essen → du isst, er isst (sprechen, nehmen, geben)",
+					"e → ie: lesen → du liest, er liest (sehen)"
+				],
+				"body": [
+					"Beberapa kata kerja yang lazim menukar vokalnya dalam kala kini, tetapi hanya dengan du dan er, sie, es. Ada tiga kumpulan: a menjadi ä (fahren: du fährst, er fährt; juga schlafen, tragen), e menjadi i (essen: du isst, er isst; sprechen: du sprichst; nehmen: du nimmst, er nimmt) dan e menjadi ie (lesen: du liest, er liest; sehen: du siehst). Akhirannya sama dengan akhiran kata kerja biasa.",
+					"Semua bentuk lain kekal mengikut pola biasa: ich fahre, wir fahren, ihr fahrt, sie fahren. Kesilapan yang lazim ialah menukar vokal dengan ich juga: ich fähre dan ich spriche adalah salah; yang betul ialah ich fahre dan ich spreche. Bagi essen dan lesen, pangkal katanya berakhir dengan s, jadi du hanya menambah -t: du isst, du liest. Ejaan nehmen juga berubah (h hilang dan m menjadi dua): du nimmst, er nimmt. Infinitif tidak menunjukkan kata kerja mana yang berubah, jadi pelajarinya bersama bentuk er: fahren, fährt.",
+					"Contoh kontras menunjukkan bentuk ihr: Fahrt ihr morgen nach Zagreb? Vokal tidak berubah dengan ihr, jadi bentuknya ihr fahrt, bukan ihr fährt. Kita mudah tersilap di sini kerana ihr dan er berkongsi akhiran -t, tetapi hanya er mendapat umlaut: er fährt, ihr fahrt."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-change-1",
+						"text": "Er fährt mit dem Bus.",
+						"translation": "Dia pergi dengan bas. (seorang lelaki)",
+						"focus": "fährt",
+						"distractors": [
+							"fahrt",
+							"fährst",
+							"fahren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-2",
+						"text": "Was isst du heute?",
+						"translation": "Awak makan apa hari ini?",
+						"focus": "isst",
+						"distractors": [
+							"esst",
+							"esse",
+							"essen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-3",
+						"text": "Anna liest ein Buch.",
+						"translation": "Anna sedang membaca buku.",
+						"focus": "liest",
+						"distractors": [
+							"lest",
+							"lese",
+							"lesen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-4",
+						"text": "Sprichst du Kroatisch?",
+						"translation": "Awak bertutur bahasa Croatia?",
+						"focus": "Sprichst",
+						"distractors": [
+							"Sprechst",
+							"Spricht",
+							"Sprecht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-5",
+						"text": "Das Baby schläft noch.",
+						"translation": "Bayi itu masih tidur.",
+						"focus": "schläft",
+						"distractors": [
+							"schlaft",
+							"schläfst",
+							"schlafen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-6",
+						"text": "Nimmst du den Zug?",
+						"translation": "Awak naik kereta api itu?",
+						"focus": "Nimmst",
+						"distractors": [
+							"Nehmst",
+							"Nimmt",
+							"Nehmt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-7",
+						"text": "Fahrt ihr morgen nach Zagreb?",
+						"translation": "Awak semua pergi ke Zagreb esok? (kepada beberapa orang)",
+						"focus": "Fahrt",
+						"distractors": [
+							"Fährt",
+							"Fährst",
+							"Fahren"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fahren",
+					"essen",
+					"lesen",
+					"sprechen",
+					"schlafen",
+					"nehmen",
+					"sehen"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Modal verbs können, müssen, wollen and the sentence bracket (infinitive at the end)",
+			"lesson": {
+				"id": "a1-modal-koennen-muessen",
+				"level": "a1",
+				"title": "Kata kerja modal können, müssen, wollen dan kurungan ayat",
+				"summary": "Kata kerja modal mengambil akhiran dan berada di kedudukan kedua, manakala kata kerja utama pergi ke hujung ayat sebagai infinitif: Ich kann gut schwimmen. Kedua-dua kata kerja itu mengapit bahagian lain ayat seperti kurungan (Satzklammer).",
+				"pattern": [
+					"subjek + kata kerja modal (kedudukan ke-2) + ... + infinitif (hujung)",
+					"können: ich kann, du kannst, er kann, wir können, ihr könnt",
+					"müssen: ich muss, du musst / wollen: ich will, du willst"
+				],
+				"body": [
+					"Kata kerja modal menyatakan kebolehan, keperluan atau kemahuan: können (boleh, dapat), müssen (mesti, perlu), wollen (mahu). Dalam bentuk tunggal kata kerja ini tidak mengikut pola biasa dan vokalnya berubah: ich kann, du kannst, er kann; ich muss, du musst, er muss; ich will, du willst, er will. Perhatikan bahawa bentuk ich dan er sama, tanpa akhiran. Bentuk jamaknya mengikut pola biasa: wir können, ihr könnt, sie können; wir müssen, ihr müsst; wir wollen, ihr wollt.",
+					"Perkara utama ialah susunan kata. Kata kerja modal dengan akhirannya berada di kedudukan kedua, dan kata kerja utama pergi ke hujung sekali sebagai infinitif. Kedua-duanya membentuk kurungan (Satzklammer) dan semua yang lain berada di tengah: Ich muss heute lange arbeiten. Dalam bahasa Melayu kedua-dua kata itu biasanya bersebelahan (Saya mesti bekerja lama hari ini), jadi pelajar sering berkata Ich muss arbeiten heute. Itu salah: dalam ayat seperti ini infinitif pergi ke hujung. Dalam soalan ya/tidak kata kerja modal berada di hadapan (dalam soalan W di tempat kedua, selepas kata tanya), dan infinitif tetap di hujung: Kannst du heute kommen? Awas jika anda tahu bahasa Inggeris: ich will bermaksud “saya mahu”, bukan will bahasa Inggeris yang bermaksud “akan”. Ich will ein Auto kaufen bermaksud “Saya mahu membeli kereta”.",
+					"Contoh kontras menunjukkan nicht müssen: Morgen muss ich nicht arbeiten. Maksudnya “Esok saya tidak perlu bekerja”: tiada keperluan. Maksudnya bukan “Saya tidak boleh bekerja” sebagai larangan (untuk itu bahasa Jerman menggunakan nicht dürfen, yang akan anda pelajari kemudian). Jadi jangan terjemahkan muss nicht sebagai “mesti tidak” atau “jangan”; padanannya “tidak perlu” atau “tidak payah”. Lihat juga susunan katanya: ayat bermula dengan Morgen, jadi kata kerja modal kekal di tempat kedua, subjek datang selepasnya, nicht berada sebelum infinitif, dan infinitif masih di hujung."
+				],
+				"examples": [
+					{
+						"id": "a1-modal-koennen-muessen-1",
+						"text": "Ich kann gut schwimmen.",
+						"translation": "Saya pandai berenang.",
+						"focus": "kann",
+						"distractors": [
+							"kannst",
+							"können",
+							"könnt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-2",
+						"text": "Kannst du heute kommen?",
+						"translation": "Bolehkah awak datang hari ini?",
+						"focus": "Kannst",
+						"distractors": [
+							"Kann",
+							"Könnt",
+							"Können"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-3",
+						"text": "Wir müssen jetzt gehen.",
+						"translation": "Kami mesti pergi sekarang.",
+						"focus": "müssen",
+						"distractors": [
+							"muss",
+							"müsst",
+							"musst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-4",
+						"text": "Luka will ein Auto kaufen.",
+						"translation": "Luka mahu membeli kereta.",
+						"focus": "will",
+						"distractors": [
+							"willst",
+							"wollt",
+							"wollen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-5",
+						"text": "Ihr müsst die Hausaufgaben machen.",
+						"translation": "Awak semua mesti membuat kerja rumah. (kepada beberapa orang)",
+						"focus": "müsst",
+						"distractors": [
+							"müssen",
+							"muss",
+							"musst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-6",
+						"text": "Am Samstag wollen wir Fußball spielen.",
+						"translation": "Pada hari Sabtu kami mahu bermain bola sepak.",
+						"focus": "spielen",
+						"distractors": [
+							"spielt",
+							"spielst",
+							"gespielt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-7",
+						"text": "Morgen muss ich nicht arbeiten.",
+						"translation": "Esok saya tidak perlu bekerja.",
+						"focus": "muss",
+						"distractors": [
+							"musst",
+							"müssen",
+							"müsst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"können",
+					"müssen",
+					"wollen"
+				]
+			}
+		}
+	]
+}

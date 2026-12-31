@@ -1,0 +1,2165 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Personal pronouns and sein (ich bin, du bist)",
+			"lesson": {
+				"id": "a1-sein",
+				"level": "a1",
+				"title": "Asmeniniai įvardžiai ir sein: ich bin, du bist",
+				"summary": "Asmeniniai įvardžiai, einantys veiksniu (ich, du, er, sie, es, wir, ihr, sie, Sie), ir veiksmažodžio sein (būti) esamasis laikas. Veiksmažodis sein visiškai netaisyklingas, todėl jo formas reikia išmokti atmintinai.",
+				"pattern": [
+					"ich bin / du bist / er, sie, es ist",
+					"wir sind / ihr seid / sie, Sie sind"
+				],
+				"body": [
+					"Veiksmažodis sein reiškia „būti“ ir yra vienas svarbiausių vokiečių kalbos veiksmažodžių. Jis visiškai netaisyklingas, todėl formas tiesiog išmokite: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind ir Sie sind. Po jo dažniausiai eina daiktavardis arba būdvardis: Ich bin Lehrerin (esu mokytoja), Das ist gut (tai gerai). Atkreipkite dėmesį, kad wir, sie (jie, jos) ir Sie (mandagusis jūs) turi tą pačią formą sind. Lietuviškai yra tinka ir vienaskaitai, ir daugiskaitai, o vokiškai skiriama: er ist (jis yra), sie sind (jie yra). Be to, lietuviškai yra ar esu dažnai praleidžiame, o vokiškame sakinyje sein būtinas.",
+					"Lietuviškai galima pasakyti tiesiog „esu pavargęs“, o vokiškai įvardis, einantis veiksniu, reikalingas: Ich bin müde. Įvardžiai yra šie: ich (aš), du (tu, vienas gerai pažįstamas žmogus), er (jis), sie (ji), es (niekatrosios giminės „jis, ji“ arba „tai“), wir (mes), ihr (jūs, keli gerai pažįstami žmonės), sie (jie, jos) ir Sie (jūs, mandagiai kreipiantis į vieną ar kelis žmones). Lietuviškas jūs vokiškai turi du atitikmenis: ihr ir Sie. Mandagusis Sie visada rašomas didžiąja raide S, o jo veiksmažodžio forma tokia pati kaip sie (jie, jos): Sind Sie Frau Horvat? Įsidėmėkite ir tai, kad vienas sie gali reikšti „ji“ arba „jie, jos“; reikšmę parodo veiksmažodis: sie ist (ji yra), sie sind (jie, jos yra).",
+					"Kontrastinis pavyzdys rodo formą ihr seid. Lietuviškai „jūs esate“ sakome ir draugams, ir mandagiai, todėl lengva supainioti ihr seid, Sie sind ir sie sind. Įsidėmėkite: ihr seid sakoma keliems draugams ar šeimos nariams (jūs visi labai punktualūs), Sie sind yra mandagusis „jūs esate“, o sie sind reiškia „jie yra, jos yra“. Žiūrėkite ir rašybos: seid yra veiksmažodžio sein forma, o seit yra prielinksnis, reiškiantis „nuo (kurio laiko)“. Jie tariami visiškai vienodai."
+				],
+				"examples": [
+					{
+						"id": "a1-sein-1",
+						"text": "Ich bin müde.",
+						"translation": "Aš pavargęs.",
+						"focus": "bin",
+						"distractors": [
+							"bist",
+							"ist",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-2",
+						"text": "Du bist sehr nett.",
+						"translation": "Tu labai malonus.",
+						"focus": "bist",
+						"distractors": [
+							"bin",
+							"ist",
+							"seid"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-3",
+						"text": "Marko ist aus Kroatien.",
+						"translation": "Marko yra iš Kroatijos.",
+						"focus": "ist",
+						"distractors": [
+							"bist",
+							"sind",
+							"bin"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-4",
+						"text": "Wir sind in Berlin.",
+						"translation": "Mes esame Berlyne.",
+						"focus": "sind",
+						"distractors": [
+							"seid",
+							"ist",
+							"bin"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-5",
+						"text": "Ihr seid sehr pünktlich.",
+						"translation": "Jūs labai punktualūs (sakoma keliems draugams).",
+						"focus": "seid",
+						"distractors": [
+							"sind",
+							"bist",
+							"ist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sein-6",
+						"text": "Sind Sie Frau Horvat?",
+						"translation": "Ar jūs ponia Horvat? (mandagiai)",
+						"focus": "Sind",
+						"distractors": [
+							"Seid",
+							"Ist",
+							"Bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"ich",
+					"du",
+					"er",
+					"sie",
+					"es",
+					"wir",
+					"ihr"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Present tense of regular verbs (wohnen: ich wohne, du wohnst, er wohnt)",
+			"lesson": {
+				"id": "a1-present-regular",
+				"level": "a1",
+				"title": "Taisyklingųjų veiksmažodžių esamasis laikas: ich wohne, du wohnst, er wohnt",
+				"summary": "Taisyklingųjų veiksmažodžių esamasis laikas: iš bendraties atmeskite -en ir pridėkite asmens galūnę (-e, -st, -t, -en, -t, -en). Vokiečių kalbos esamasis laikas dažnai vartojamas ir kalbant apie artimą ateitį.",
+				"pattern": [
+					"ich wohn-e / du wohn-st / er, sie, es wohn-t",
+					"wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+					"arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+				],
+				"body": [
+					"Dauguma vokiečių kalbos bendračių (žodyninių veiksmažodžio formų) baigiasi -en: wohnen (gyventi), lernen (mokytis), kommen (ateiti, atvykti). Atmetę -en gausite kamieną (wohn-). Prie jo pridėkite asmenį atitinkančią galūnę: ich wohne, du wohnst, er, sie, es wohnt, wir wohnen, ihr wohnt, sie wohnen, Sie wohnen. Su wir, sie (jie, jos) ir Sie vartojama forma sutampa su bendratimi, o er ir ihr turi tą pačią galūnę -t.",
+					"Galūnės praleisti negalima: du wohnst, o ne du wohn ar du wohnt. Lietuviškai trečiojo asmens forma vienaskaitoje ir daugiskaitoje ta pati (jis gyvena, jie gyvena), o vokiškai skiriasi: er wohnt, sie wohnen. Lietuviškai įvardį dažnai praleidžiame (gyvenu Zagrebe), o vokiškai jį reikia pasakyti: Ich wohne in Zagreb. Esamasis laikas yra tik vienas, kaip ir lietuvių kalboje: Ich lerne Deutsch reiškia ir „mokausi vokiečių kalbos (apskritai)“, ir „dabar mokausi“. Jei mokate anglų kalbą, nebandykite kopijuoti jos -ing formos: ich bin lernen nesakoma. Esamasis laikas gali reikšti ir ateitį, kai tai aišku iš laiko žodžio: Morgen arbeite ich (rytoj dirbu).",
+					"Kontrastiniame pavyzdyje vartojamas arbeiten. Kai kamienas baigiasi -t arba -d (arbeiten, finden, warten), prieš galūnę įterpiamas papildomas -e-, kad žodį būtų galima ištarti: du arbeitest, er arbeitet, ihr arbeitet. Palyginkite er wohnt ir er arbeitet. Kai kamienas baigiasi -s, -ß arba -z (heißen, tanzen), su du pridedama tik -t: du heißt, du tanzt."
+				],
+				"examples": [
+					{
+						"id": "a1-present-regular-1",
+						"text": "Ich wohne in Zagreb.",
+						"translation": "Aš gyvenu Zagrebe.",
+						"focus": "wohne",
+						"distractors": [
+							"wohnst",
+							"wohnt",
+							"wohnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-2",
+						"text": "Wo wohnst du?",
+						"translation": "Kur tu gyveni?",
+						"focus": "wohnst",
+						"distractors": [
+							"wohnt",
+							"wohne",
+							"wohnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-3",
+						"text": "Anna lernt Deutsch.",
+						"translation": "Ana mokosi vokiečių kalbos.",
+						"focus": "lernt",
+						"distractors": [
+							"lernst",
+							"lerne",
+							"lernen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-4",
+						"text": "Wir kommen aus Split.",
+						"translation": "Mes esame iš Splito.",
+						"focus": "kommen",
+						"distractors": [
+							"kommt",
+							"kommst",
+							"komme"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-5",
+						"text": "Ihr spielt gut Fußball.",
+						"translation": "Jūs gerai žaidžiate futbolą (sakoma keliems žmonėms).",
+						"focus": "spielt",
+						"distractors": [
+							"spielen",
+							"spielst",
+							"spiele"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-6",
+						"text": "Die Lehrerin heißt Petra.",
+						"translation": "Mokytojos vardas Petra.",
+						"focus": "heißt",
+						"distractors": [
+							"heiße",
+							"heißen",
+							"heißst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-regular-7",
+						"text": "Er arbeitet heute lange.",
+						"translation": "Šiandien jis dirba ilgai.",
+						"focus": "arbeitet",
+						"distractors": [
+							"arbeitt",
+							"arbeiten",
+							"arbeitest"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wohnen",
+					"lernen",
+					"kommen",
+					"arbeiten",
+					"heißen"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "haben in the present (ich habe, du hast)",
+			"lesson": {
+				"id": "a1-haben",
+				"level": "a1",
+				"title": "Veiksmažodžio haben esamasis laikas: ich habe, du hast",
+				"summary": "Veiksmažodis haben (turėti) turi dvi netaisyklingas formas: du hast, er hat. Jis vartojamas ir posakiuose, kuriuose lietuviškai žodžio „turėti“ paprastai nėra, pavyzdžiui, Ich habe Hunger (esu alkanas).",
+				"pattern": [
+					"ich habe / du hast / er, sie, es hat",
+					"wir haben / ihr habt / sie, Sie haben"
+				],
+				"body": [
+					"Veiksmažodis haben reiškia „turėti“. Dauguma jo formų taisyklingos (ich habe, wir haben, ihr habt, sie haben, Sie haben), bet dviejose dingsta b: du hast, er, sie, es hat. Tai, ką turite, pasakoma po veiksmažodžio: Ich habe einen Bruder (turiu brolį). Einen yra galininko forma, su kuria susipažinsite vėlesnėje pamokoje. Vėliau su haben sudarysite ir būtąjį laiką (Perfekt).",
+					"Įsidėmėkite pastovius posakius, kuriuose vokiškai vartojamas haben, o lietuviškai sakome kitaip: Ich habe Hunger (esu alkanas, pažodžiui „turiu alkį“), Ich habe Durst (esu ištroškęs, noriu gerti), Ich habe Angst (bijau), Ich habe heute Geburtstag (šiandien mano gimtadienis). Dažna klaida yra versti pažodžiui ir sakyti Ich bin Hunger. Hunger yra daiktavardis, todėl alkį „turime“. O kai jums šalta, sakykite Mir ist kalt, panašiai kaip lietuviškai „man šalta“; Ich bin kalt reikštų, kad esate šaltas žmogus.",
+					"Kontrastinis pavyzdys rodo, kad amžiui pasakyti vartojamas sein, o ne haben: Ich bin zwanzig Jahre alt reiškia „man dvidešimt metų“. Lietuviškai čia vartojame naudininką (man), o vokiškai žmogus yra veiksnys: ich bin. Tegul anksčiau minėti posakiai su haben nesuklaidina: Ich habe zwanzig Jahre yra klaida (taip dažnai sako prancūzakalbiai ir ispanakalbiai, kurie savo metus „turi“)."
+				],
+				"examples": [
+					{
+						"id": "a1-haben-1",
+						"text": "Ich habe einen Bruder.",
+						"translation": "Aš turiu brolį.",
+						"focus": "habe",
+						"distractors": [
+							"hast",
+							"hat",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-2",
+						"text": "Hast du heute Zeit?",
+						"translation": "Ar šiandien turi laiko?",
+						"focus": "Hast",
+						"distractors": [
+							"Hat",
+							"Habt",
+							"Habe"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-3",
+						"text": "Ivana hat zwei Kinder.",
+						"translation": "Ivana turi du vaikus.",
+						"focus": "hat",
+						"distractors": [
+							"hast",
+							"habt",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-4",
+						"text": "Wir haben Hunger.",
+						"translation": "Mes alkani (pažodžiui: turime alkį).",
+						"focus": "haben",
+						"distractors": [
+							"habt",
+							"hat",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-5",
+						"text": "Habt ihr ein Auto?",
+						"translation": "Ar jūs turite automobilį? (klausiama kelių žmonių)",
+						"focus": "Habt",
+						"distractors": [
+							"Haben",
+							"Hat",
+							"Hast"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-haben-6",
+						"text": "Ich bin zwanzig Jahre alt.",
+						"translation": "Man dvidešimt metų.",
+						"focus": "bin",
+						"distractors": [
+							"habe",
+							"hat",
+							"bist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haben"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Word order: the verb in second position in a statement (Heute lerne ich ...)",
+			"lesson": {
+				"id": "a1-v2-statement",
+				"level": "a1",
+				"title": "Žodžių tvarka: veiksmažodis antroje vietoje teiginyje",
+				"summary": "Vokiečių kalbos teiginyje asmenuojamasis veiksmažodis visada yra antroje vietoje. Jei sakinį pradedate ne veiksniu, o, pavyzdžiui, heute arba am Montag, veiksnys persikelia iškart po veiksmažodžio: Heute lerne ich Deutsch.",
+				"pattern": [
+					"veiksnys + veiksmažodis (2-oji vieta) + ...",
+					"laikas / vieta + veiksmažodis (2-oji vieta) + veiksnys + ..."
+				],
+				"body": [
+					"Tai svarbiausia vokiečių kalbos žodžių tvarkos taisyklė: teiginyje asmenuojamasis veiksmažodis (veiksmažodis su asmens galūne) stovi antroje vietoje. Antra vieta reiškia antrą sakinio dalį, nebūtinai antrą žodį. Pirmoje vietoje gali būti vienas žodis (Heute, Ich) arba kartu einančių žodžių grupė: Am Montag, Um acht Uhr, Meine Schwester. Kad ir kas užimtų pirmą vietą, veiksmažodis eina iškart po to.",
+					"Jei sakinys prasideda ne veiksniu, veiksnys persikelia už veiksmažodžio: Heute lerne ich Deutsch, Morgen fahren wir nach Wien, Um acht Uhr beginnt der Kurs. Lietuvių kalbos žodžių tvarka laisvesnė: sakome „Šiandien aš mokausi vokiečių kalbos“, ir veiksmažodis lieka trečias. Iš čia ir tipiška klaida: Heute ich lerne Deutsch yra neteisinga. Kai tik pirmą vietą užima laikas, vieta ar kas nors kita, veiksmažodis turi eiti iškart po to, o veiksnys po jo. Pažodžiui vokiškai sakoma „Šiandien mokausi aš vokiečių kalbos“.",
+					"Kontrastiniame pavyzdyje sakinys prasideda veiksniu: Ich trinke morgens Kaffee. Veiksmažodis vis tiek antras, tiesiog pirmą vietą užėmė veiksnys. Taigi veiksmažodis nejuda. Juda tik veiksnys: jis stovi arba prieš pat veiksmažodį, arba iškart po jo. Palyginkite Ich trinke morgens Kaffee ir Morgens trinke ich Kaffee."
+				],
+				"examples": [
+					{
+						"id": "a1-v2-statement-1",
+						"text": "Heute lerne ich Deutsch.",
+						"translation": "Šiandien aš mokausi vokiečių kalbos.",
+						"focus": "lerne ich",
+						"distractors": [
+							"ich lerne",
+							"ich lernen",
+							"lernst ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-2",
+						"text": "Am Montag arbeitet Petra lange.",
+						"translation": "Pirmadienį Petra dirba ilgai.",
+						"focus": "arbeitet Petra",
+						"distractors": [
+							"Petra arbeitet",
+							"Petra arbeiten",
+							"arbeite Petra"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-3",
+						"text": "Morgen fahren wir nach Wien.",
+						"translation": "Rytoj mes važiuojame į Vieną.",
+						"focus": "fahren wir",
+						"distractors": [
+							"wir fahren",
+							"wir fahrt",
+							"fahrt wir"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-4",
+						"text": "Jetzt habe ich Zeit.",
+						"translation": "Dabar aš turiu laiko.",
+						"focus": "habe ich",
+						"distractors": [
+							"ich habe",
+							"ich hat",
+							"hast ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-5",
+						"text": "Um acht Uhr beginnt der Kurs.",
+						"translation": "Aštuntą valandą prasideda kursas.",
+						"focus": "beginnt der Kurs",
+						"distractors": [
+							"der Kurs beginnt",
+							"der Kurs beginnen",
+							"beginnen der Kurs"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-v2-statement-6",
+						"text": "Ich trinke morgens Kaffee.",
+						"translation": "Aš rytais geriu kavą.",
+						"focus": "Ich trinke",
+						"distractors": [
+							"Trinke ich",
+							"Ich trinken",
+							"Ich trinkt"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "W-questions (wer, was, wo, woher, wohin, wann, wie)",
+			"lesson": {
+				"id": "a1-w-questions",
+				"level": "a1",
+				"title": "Klausimai su klausiamaisiais žodžiais: wer, was, wo, woher, wohin, wann, wie",
+				"summary": "Klausimas su klausiamuoju žodžiu (W-Frage) prasideda tuo žodžiu, po jo eina asmenuojamasis veiksmažodis, tada veiksnys: Wo wohnst du? Veiksmažodis ir čia yra antroje vietoje.",
+				"pattern": [
+					"W žodis + veiksmažodis + veiksnys + ...?",
+					"wo? (kur, kurioje vietoje) / woher? (iš kur) / wohin? (kur, į kurią vietą)"
+				],
+				"body": [
+					"Beveik visi vokiečių kalbos klausiamieji žodžiai prasideda raide w, todėl tokie klausimai vadinami W-Fragen: wer (kas, apie žmogų), was (kas, ką, apie daiktą ar veiksmą), wo (kur), woher (iš kur), wohin (kur, į kur), wann (kada), wie (kaip). Tvarka visada ta pati: klausiamasis žodis, asmenuojamasis veiksmažodis, veiksnys, likusi sakinio dalis: Wann beginnt der Kurs? Was machst du heute? Lietuviškai galima klausti „Kur tu gyveni?“, o vokiškai veiksmažodis turi eiti prieš veiksnį: Wo wohnst du? Išimtis yra sakiniai, kuriuose pats wer yra veiksnys: tada likusi sakinio dalis eina iškart po veiksmažodžio: Wer spricht hier Kroatisch?",
+					"Lietuviškas kas tinka ir žmogui, ir daiktui, o vokiškai apie žmogų klausiama wer, apie daiktą was. Jei mokate anglų kalbą, nesusipainiokite: wer reiškia „kas“, o ne „kur“, nors panašus į anglišką „where“; „kur“ yra wo. O was reiškia „kas, ką“ ir neturi nieko bendra su anglišku „was“ (buvo). Lietuviškai kur klausiame ir apie buvimo vietą, ir apie kryptį, o vokiškai tam yra skirtingi žodžiai: wo klausia apie vietą (kur esi?), wohin apie tikslą (kur eini?), o woher apie kilmę (iš kur esi?). Wie vartojamas ir dažnuose pastoviuose klausimuose: Wie heißt du? (kuo tu vardu?), Wie alt bist du? (kiek tau metų?).",
+					"Kontrastiniame pavyzdyje vartojamas wohin, o ne wo. Su judėjimo veiksmažodžiais, tokiais kaip gehen ir fahren, klauskite wohin, nes norite sužinoti tikslą: Wohin gehst du jetzt? Lietuviškai sakome „Kur eini?“, todėl lengva suklysti ir pasakyti Wo gehst du? Vokiškai tai klaida. Jei niekas nejuda, klausiama wo: Wo wohnst du? Paprastas būdas įsiminti: jei lietuviškai atsakytumėte su prielinksniu į (į mokyklą, į Vieną), reikia wohin, o jei vietininku (mokykloje, Vienoje), reikia wo."
+				],
+				"examples": [
+					{
+						"id": "a1-w-questions-1",
+						"text": "Wo wohnst du?",
+						"translation": "Kur tu gyveni?",
+						"focus": "Wo",
+						"distractors": [
+							"Wohin",
+							"Woher",
+							"Wer"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-2",
+						"text": "Woher kommt Ana?",
+						"translation": "Iš kur yra Ana?",
+						"focus": "Woher",
+						"distractors": [
+							"Wer",
+							"Was",
+							"Wo"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-3",
+						"text": "Wohin gehst du jetzt?",
+						"translation": "Kur tu dabar eini?",
+						"focus": "Wohin",
+						"distractors": [
+							"Wo",
+							"Wer",
+							"Was"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-4",
+						"text": "Wer spricht hier Kroatisch?",
+						"translation": "Kas čia kalba kroatiškai?",
+						"focus": "Wer",
+						"distractors": [
+							"Wo",
+							"Wie",
+							"Wann"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-5",
+						"text": "Was machst du heute?",
+						"translation": "Ką tu šiandien veiki?",
+						"focus": "Was",
+						"distractors": [
+							"Wer",
+							"Wo",
+							"Woher"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-6",
+						"text": "Wann beginnt der Kurs?",
+						"translation": "Kada prasideda kursas?",
+						"focus": "Wann",
+						"distractors": [
+							"Wer",
+							"Woher",
+							"Was"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-w-questions-7",
+						"text": "Wie heißt du?",
+						"translation": "Kuo tu vardu?",
+						"focus": "Wie",
+						"distractors": [
+							"Was",
+							"Wer",
+							"Wo"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wer",
+					"was",
+					"wo",
+					"woher",
+					"wohin",
+					"wann",
+					"wie"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Yes/no questions: the verb first; answering ja, nein, doch",
+			"lesson": {
+				"id": "a1-yes-no-questions",
+				"level": "a1",
+				"title": "Klausimai, į kuriuos atsakoma taip arba ne: veiksmažodis pirmas; ja, nein, doch",
+				"summary": "Klausime, į kurį atsakoma „taip“ arba „ne“, veiksmažodis eina pirmas: Kommst du heute? Norėdami teigiamai atsakyti į neigiamą klausimą, sakykite doch.",
+				"pattern": [
+					"veiksmažodis + veiksnys + ...?",
+					"Hast du keine Zeit? – Doch, ich habe Zeit."
+				],
+				"body": [
+					"Klausimas, į kurį laukiama atsakymo ja (taip) arba nein (ne), prasideda asmenuojamuoju veiksmažodžiu, o iškart po jo eina veiksnys: Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? Lietuviškai tokį klausimą dažniausiai pradedame dalelyte ar, o vokiškai tokio žodelio nėra: į pirmą vietą tiesiog keliamas pats veiksmažodis, kad ir koks jis būtų. Taigi „Ar Luka gyvena Grace?“ yra Wohnt Luka in Graz?, pažodžiui „Gyvena Luka Grace?“.",
+					"Į paprastą teigiamą klausimą atsakoma ja arba nein: Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. Po ja arba nein rašomas kablelis, o toliau eina įprastas teiginys, kuriame veiksmažodis yra antroje vietoje. Lietuviškai galima atsakyti vien veiksmažodžiu (Ar Petra turi vaikų? Turi.), o vokiškai taip neatsakoma: sakoma tik ja arba nein, pridedama svarbiausia informacija (Ja, zwei) arba pasakomas visas sakinys.",
+					"Kontrastinis pavyzdys rodo žodį doch. Kai klausimas neigiamas (jame yra nicht arba kein), o jūs norite paprieštarauti ir atsakyti teigiamai, sakykite ne ja, o doch: Hast du keine Zeit? Doch, ich habe Zeit. Lietuviškai čia tiesiog pakartotume veiksmažodį (turiu) arba sakytume „kaipgi, turiu“. Atsakymas Ja, ich habe Zeit vokiečiams skamba painiai. Jei neigiamam klausimui pritariate, atsakykite nein: Hast du keine Zeit? Nein, ich habe keine Zeit."
+				],
+				"examples": [
+					{
+						"id": "a1-yes-no-questions-1",
+						"text": "Kommst du heute?",
+						"translation": "Ar tu šiandien ateini?",
+						"focus": "Kommst",
+						"distractors": [
+							"Kommt",
+							"Komme",
+							"Kommen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-2",
+						"text": "Sprechen Sie Deutsch?",
+						"translation": "Ar jūs kalbate vokiškai? (mandagiai)",
+						"focus": "Sprechen",
+						"distractors": [
+							"Sprichst",
+							"Spricht",
+							"Sprecht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-3",
+						"text": "Ist das dein Auto?",
+						"translation": "Ar čia tavo automobilis?",
+						"focus": "Ist",
+						"distractors": [
+							"Bist",
+							"Sind",
+							"Seid"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-4",
+						"text": "Wohnt Luka in Graz?",
+						"translation": "Ar Luka gyvena Grace?",
+						"focus": "Wohnt",
+						"distractors": [
+							"Wohnst",
+							"Wohne",
+							"Wohnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-5",
+						"text": "Hat Petra Kinder? Ja, zwei.",
+						"translation": "Ar Petra turi vaikų? Taip, du.",
+						"focus": "Ja",
+						"distractors": [
+							"Doch",
+							"Nein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-questions-6",
+						"text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+						"translation": "Ar neturi laiko? Kaipgi, turiu (prieštaraujama neigiamam klausimui).",
+						"focus": "Doch",
+						"distractors": [
+							"Ja",
+							"Nein"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"ja",
+					"nein",
+					"doch"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Noun gender and the definite article der, die, das (nominative)",
+			"lesson": {
+				"id": "a1-gender-definite",
+				"level": "a1",
+				"title": "Daiktavardžių giminė ir žymimasis artikelis der, die, das (vardininkas)",
+				"summary": "Kiekvienas vokiečių kalbos daiktavardis turi giminę: vyriškąją (der), moteriškąją (die) arba niekatrąją (das). Lietuvių kalboje artikelių nėra, todėl kiekvieną daiktavardį mokykitės kartu su artikeliu. Daiktavardžiai visada rašomi didžiąja raide.",
+				"pattern": [
+					"der + vyriškoji giminė: der Tisch, der Mann",
+					"die + moteriškoji giminė: die Lampe, die Frau",
+					"das + niekatroji giminė: das Buch, das Kind"
+				],
+				"body": [
+					"Lietuvių kalboje artikelių nėra, o vokiečių kalboje yra trys žymimieji artikeliai, ir pasirinkimas priklauso nuo daiktavardžio giminės: der vartojamas su vyriškosios giminės daiktavardžiais (der Tisch, stalas), die su moteriškosios (die Lampe, lempa), das su niekatrosios (das Buch, knyga). Žymimasis artikelis vartojamas, kai aišku, apie kurį daiktą kalbama. Visi vokiečių kalbos daiktavardžiai rašomi didžiąja raide, net sakinio viduryje.",
+					"Vokiečių kalbos giminė yra gramatinė žyma, o ne reikšmės dalykas: vokiškai stalas yra vyriškosios, lempa moteriškosios, o knyga niekatrosios giminės be jokios loginės priežasties. Lietuviško žodžio giminė nepadeda: laikraštis yra vyriškosios giminės, o die Zeitung moteriškosios. Todėl niekada nesimokykite vien daiktavardžio: mokykitės der Tisch, o ne tik Tisch. Kai kurios žodžių pabaigos padeda: daiktavardžiai su -ung, -heit, -keit ir -ion beveik visada yra moteriškosios giminės (die Zeitung), mažybiniai žodžiai su -chen ir -lein yra niekatrosios (das Brötchen, bandelė; der Kuchen, pyragas, nėra mažybinis žodis, todėl jis vyriškosios giminės), o savaitės dienos ir mėnesiai yra vyriškosios (der Montag, pirmadienis, der Mai, gegužė). Nuo giminės priklauso ir įvardis: der Tisch tampa er, die Lampe tampa sie, das Buch tampa es.",
+					"Kontrastinis pavyzdys rodo das Mädchen (mergaitė). Nors mergaitė yra moteriškosios lyties, daiktavardis yra niekatrosios giminės, nes baigiasi mažybine priesaga -chen, o su ja visada vartojamas das. Norisi sakyti die, bet žodžiuose su -chen giminę lemia priesaga, o ne asmens lytis."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-definite-1",
+						"text": "Der Tisch ist neu.",
+						"translation": "Stalas naujas.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-2",
+						"text": "Die Lampe ist kaputt.",
+						"translation": "Lempa sugedusi.",
+						"focus": "Die",
+						"distractors": [
+							"Der",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-3",
+						"text": "Das Buch ist interessant.",
+						"translation": "Knyga įdomi.",
+						"focus": "Das",
+						"distractors": [
+							"Der",
+							"Die"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-4",
+						"text": "Wo ist die Zeitung?",
+						"translation": "Kur laikraštis?",
+						"focus": "die",
+						"distractors": [
+							"der",
+							"das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-5",
+						"text": "Die Stadt ist sehr schön.",
+						"translation": "Miestas labai gražus.",
+						"focus": "Die",
+						"distractors": [
+							"Der",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-6",
+						"text": "Der Kaffee ist heiß.",
+						"translation": "Kava karšta.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-definite-7",
+						"text": "Das Mädchen heißt Lena.",
+						"translation": "Mergaitės vardas Lena.",
+						"focus": "Das",
+						"distractors": [
+							"Die",
+							"Der"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"der"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The indefinite article ein, eine (nominative)",
+			"lesson": {
+				"id": "a1-indefinite",
+				"level": "a1",
+				"title": "Nežymimasis artikelis ein, eine (vardininkas)",
+				"summary": "Nežymimasis artikelis ein (vyriškoji ir niekatroji giminė) ir eine (moteriškoji giminė) vartojamas, kai ką nors paminite pirmą kartą arba nesvarbu, apie kurį daiktą kalbate. Daugiskaitoje nežymimojo artikelio nėra.",
+				"pattern": [
+					"ein Tisch (vyr.) / eine Lampe (mot.) / ein Buch (niek.)",
+					"daugiskaita: Bücher (be artikelio)"
+				],
+				"body": [
+					"Lietuvių kalboje nežymimojo artikelio nėra, todėl jį lengva pamiršti. Jis vartojamas, kai daiktas pokalbyje minimas pirmą kartą arba nesvarbu, kurį daiktą turite omenyje: Das ist ein Tisch (tai stalas), Hier ist eine Apotheke (čia yra vaistinė).",
+					"Forma priklauso nuo daiktavardžio giminės: ein vartojamas su vyriškosios ir niekatrosios giminės daiktavardžiais (ein Tisch, ein Kind), eine su moteriškosios (eine Lampe, eine Familie). Daugiskaitoje nežymimojo artikelio nėra: Das sind Kinder (tai vaikai). Svarbi išimtis: su sein ir profesija vokiškai artikelio paprastai nebūna. „Esu mokytojas“ yra Ich bin Lehrer. Taip pat ir su tautybėmis, kurias vokiečiai, kaip ir lietuviai, įvardija daiktavardžiu: Ana ist Kroatin (Ana yra kroatė). Išmokus artikelius, kyla pagunda sakyti Ich bin ein Lehrer; tai nėra klaida, bet skamba neįprastai, lyg sakytumėte „vienas mokytojas“ arba ką nors pabrėžtumėte.",
+					"Kontrastinis pavyzdys rodo, kaip artikelis pasikeičia, kai ką nors paminite antrą kartą: Das ist ein Hund. Der Hund heißt Rex. Pirmą kartą šuo pokalbyje yra naujas, todėl sakoma ein. Antrą kartą jau žinoma, apie kurį šunį kalbama, todėl vartojamas žymimasis artikelis der. Lietuviškai abiem atvejais sakome tiesiog „šuo“, tad vokiškai turite pagalvoti du kartus: ar daiktas jau žinomas ir kokios giminės yra daiktavardis."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-1",
+						"text": "Das ist ein Tisch.",
+						"translation": "Tai stalas.",
+						"focus": "ein",
+						"distractors": [
+							"eine",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-2",
+						"text": "Hier ist eine Apotheke.",
+						"translation": "Čia yra vaistinė.",
+						"focus": "eine",
+						"distractors": [
+							"ein",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-3",
+						"text": "Ein Kind spielt draußen.",
+						"translation": "Lauke žaidžia vaikas (kažkoks, dar neminėtas).",
+						"focus": "Ein",
+						"distractors": [
+							"Eine",
+							"Einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-4",
+						"text": "Dort wohnt eine Familie aus Kroatien.",
+						"translation": "Ten gyvena šeima iš Kroatijos.",
+						"focus": "eine",
+						"distractors": [
+							"ein",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-5",
+						"text": "Dort ist ein Supermarkt.",
+						"translation": "Ten yra didelė maisto prekių parduotuvė.",
+						"focus": "ein",
+						"distractors": [
+							"eine",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-6",
+						"text": "Wo ist hier eine Bank?",
+						"translation": "Kur čia yra bankas?",
+						"focus": "eine",
+						"distractors": [
+							"ein",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-7",
+						"text": "Das ist ein Hund. Der Hund heißt Rex.",
+						"translation": "Tai šuo. Šuns vardas Reksas.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das",
+							"Eine"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"ein"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Negation with nicht and where it goes",
+			"lesson": {
+				"id": "a1-nicht",
+				"level": "a1",
+				"title": "Neigimas su nicht ir jo vieta sakinyje",
+				"summary": "Nicht neigia veiksmažodį, būdvardį arba visą sakinį. Jis stovi sakinio gale arba prieš tą dalį, kurią neigia, pavyzdžiui, prieš būdvardį ar vietą. Daiktavardis su ein arba be artikelio neigiamas žodžiu kein.",
+				"pattern": [
+					"veiksnys + veiksmažodis + ... + nicht.",
+					"... nicht + būdvardis / nicht + in, aus, nach ...",
+					"Ich arbeite heute nicht."
+				],
+				"body": [
+					"Lietuviškai veiksmažodį neigiame priešdėliu ne-: šiandien nedirbu. Vokiškai nicht yra atskiras žodis, ir pagrindiniame sakinyje jis niekada nestovi prieš pat asmenuojamąjį veiksmažodį. Kai neigiate visą sakinį, nicht eina į galą: Ich arbeite heute nicht. Lena kommt heute nicht. Tipiška klaida yra sekti lietuvišku ne- ir sakyti Ich nicht arbeite heute; teisingas sakinys yra Ich arbeite heute nicht. Ich arbeite nicht heute reiškia ką kita: ne šiandien, o kurią nors kitą dieną.",
+					"Nicht stovi po veiksmažodžio, po papildinio su žymimuoju artikeliu ir po laiko žodžių, tokių kaip heute (Ich kenne den Mann nicht, Er kommt heute nicht). Jis stovi prieš būdvardį (Das ist nicht teuer), prieš vietą arba junginį su prielinksniu (Wir wohnen nicht in München) ir prieš tokius prieveiksmius kaip gut (Er spricht nicht gut Deutsch). Kai sakinio gale yra bendratis, nicht eina prieš pat ją; daugiau apie tai sužinosite mokydamiesi modalinių veiksmažodžių. Klausimuose taisyklė ta pati: Warum kommst du nicht?",
+					"Kontrastiniame pavyzdyje vietoj nicht vartojamas kein. Daiktavardis, kuris šiaip turėtų ein arba būtų be artikelio, neigiamas ne žodžiu nicht, o žodžiu kein: Das ist ein Problem, bet Das ist kein Problem. Das ist nicht ein Problem vokiškai įprastai nesakoma, nors lietuviškas „tai ne problema“ gali prie to stumti. Trumpai: nicht neigia veiksmažodį, būdvardį arba daiktavardį su der, die, das ar savybiniu artikeliu, pavyzdžiui, mein, o kein neigia daiktavardį, kuris šiaip turėtų ein arba būtų be artikelio."
+				],
+				"examples": [
+					{
+						"id": "a1-nicht-1",
+						"text": "Ich arbeite heute nicht.",
+						"translation": "Šiandien aš nedirbu.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-2",
+						"text": "Das ist nicht teuer.",
+						"translation": "Tai nebrangu.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-3",
+						"text": "Wir wohnen nicht in München.",
+						"translation": "Mes negyvename Miunchene.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-4",
+						"text": "Ich kenne den Mann nicht.",
+						"translation": "Aš nepažįstu to vyro.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-5",
+						"text": "Er spricht nicht gut Deutsch.",
+						"translation": "Jis nelabai gerai kalba vokiškai.",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-6",
+						"text": "Warum kommst du nicht?",
+						"translation": "Kodėl tu neateini?",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"nein",
+							"keine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-nicht-7",
+						"text": "Das ist kein Problem.",
+						"translation": "Tai ne problema.",
+						"focus": "kein",
+						"distractors": [
+							"nicht",
+							"keine",
+							"nichts"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nicht"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Negation with kein (kein, keine, keinen)",
+			"lesson": {
+				"id": "a1-kein",
+				"level": "a1",
+				"title": "Neigimas su kein: kein, keine, keinen",
+				"summary": "Kein neigia daiktavardį, kuris šiaip turėtų nežymimąjį artikelį arba būtų be artikelio: Ich habe kein Auto. Jo galūnės tokios pat kaip ein, bet jis turi ir daugiskaitos formą keine.",
+				"pattern": [
+					"ein Auto → kein Auto / eine Idee → keine Idee",
+					"vyr. giminės galininkas: einen Bruder → keinen Bruder",
+					"daugiskaita ir be artikelio: Kinder → keine Kinder, Zeit → keine Zeit"
+				],
+				"body": [
+					"Kein yra neigiamasis artikelis. Pažodžiui jis panašus į „joks, jokio“, bet lietuviškai dažniausiai pakanka neigiamojo veiksmažodžio: Ich habe kein Auto (neturiu automobilio), Wir haben keine Zeit (neturime laiko). Kein vartojamas vietoj ein, taip pat su daiktavardžiais, kurie paprastai būna be artikelio (Zeit, Geld, Hunger, daugiskaita). Lietuviškai neigiame veiksmažodį (neturiu), todėl kyla pagunda ir vokiškai sakyti Ich habe nicht ein Auto arba Ich habe nicht Zeit. Abu sakiniai klaidingi, čia vokiškai reikia kein. Veiksmažodis lieka teigiamas, neigimas išreiškiamas prie daiktavardžio.",
+					"Kein galūnės tokios pat kaip ein: kein su vyriškosios ir niekatrosios giminės daiktavardžiais (kein Bruder, kein Auto), keine su moteriškosios (keine Idee). Skirtingai nei ein, kein turi ir daugiskaitą: keine Kinder (jokių vaikų). Vyriškosios giminės galininke, tai yra veiksmažodžio papildinio formoje, pridedama -en: Er hat keinen Bruder. Lietuviškai po neigiamojo veiksmažodžio vartojame kilmininką (neturi brolio), o vokiškai lieka galininkas. Visos kitos galininko formos sutampa su pagrindinėmis (daugiau apie galininką rasite atskiroje pamokoje).",
+					"Kontrastiniame pavyzdyje vartojamas nicht. Daiktavardis su žymimuoju artikeliu (den Schlüssel), vardas arba daiktavardis su savybiniu artikeliu, pavyzdžiui, mein, neigiamas ne žodžiu kein, o žodžiu nicht: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Palyginkite Ich habe keinen Schlüssel (neturiu rakto, jokio rakto) ir Ich finde den Schlüssel nicht (nerandu rakto, to konkretaus)."
+				],
+				"examples": [
+					{
+						"id": "a1-kein-1",
+						"text": "Ich habe kein Auto.",
+						"translation": "Aš neturiu automobilio.",
+						"focus": "kein",
+						"distractors": [
+							"keine",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-2",
+						"text": "Wir haben keine Zeit.",
+						"translation": "Mes neturime laiko.",
+						"focus": "keine",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-3",
+						"text": "Er hat keinen Bruder.",
+						"translation": "Jis neturi brolio.",
+						"focus": "keinen",
+						"distractors": [
+							"kein",
+							"keine",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-4",
+						"text": "Das ist keine gute Idee.",
+						"translation": "Tai nėra gera mintis.",
+						"focus": "keine",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-5",
+						"text": "Petra hat keine Kinder.",
+						"translation": "Petra neturi vaikų.",
+						"focus": "keine",
+						"distractors": [
+							"kein",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-6",
+						"text": "Heute ist kein Unterricht.",
+						"translation": "Šiandien pamokų nėra.",
+						"focus": "kein",
+						"distractors": [
+							"keine",
+							"keinen",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-kein-7",
+						"text": "Ich finde den Schlüssel nicht.",
+						"translation": "Nerandu rakto (to konkretaus).",
+						"focus": "nicht",
+						"distractors": [
+							"kein",
+							"keinen"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kein"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Plural of nouns (die Kinder, die Autos, die Frauen)",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Daiktavardžių daugiskaita: die Kinder, die Autos, die Frauen",
+				"summary": "Vokiečių kalbos daugiskaita turi kelias galūnes (-e, -er, -n arba -en, -s arba jokios), dažnai kartu su umliautu (a → ä). Daugiskaitos vardininko žymimasis artikelis visoms giminėms yra die. Daugiskaitą mokykitės kartu su kiekvienu daiktavardžiu.",
+				"pattern": [
+					"der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+					"das Auto → die Autos / der Lehrer → die Lehrer",
+					"umliautas: der Apfel → die Äpfel, das Buch → die Bücher"
+				],
+				"body": [
+					"Daugiskaitos vardininke kiekvienas daiktavardis gauna artikelį die, kad ir kokia būtų jo giminė: der Tisch, die Tische; das Kind, die Kinder; die Frau, die Frauen. Pati daugiskaitos galūnė įvairuoja, todėl mokykitės jos kartu su daiktavardžiu ir artikeliu, pavyzdžiui, das Buch, die Bücher. Žodynuose daugiskaita paprastai nurodoma sutrumpintai, pavyzdžiui, Buch, das, Bücher.",
+					"Lietuviškai daugiskaitos galūnę dažniausiai galima numanyti iš vienaskaitos galūnės (stalas, stalai; knyga, knygos), o vokiškai tai pavyksta rečiau. Vis dėlto padeda kelios apytikrės taisyklės. Dauguma moteriškosios giminės daiktavardžių gauna -n arba -en (die Lampen, die Frauen). Daug vyriškosios giminės daiktavardžių gauna -e, kartais su umliautu, dviem taškais virš a, o arba u (die Tage, die Hunde, die Stühle). Trumpi niekatrosios giminės daiktavardžiai dažnai gauna -er, o kur įmanoma, ir umliautą (die Kinder, die Bücher, die Häuser). Vyriškosios ir niekatrosios giminės daiktavardžiai, kurie baigiasi -er, -el ir -en, paprastai nieko negauna, nors kai kurie turi umliautą (die Lehrer, die Äpfel). Svetimžodžiai ir daiktavardžiai, kurie baigiasi -a, -i, -o arba -u, dažnai gauna -s (die Autos, die Hotels, die Omas). Tipiškos klaidos yra visur dėti -s, kaip anglų kalboje, arba palikti vienaskaitos artikelį: der Kinder ir das Bücher yra neteisinga.",
+					"Kontrastinis pavyzdys rodo vienaskaitą die Frau. Su moteriškosios giminės daiktavardžiais artikelis die vartojamas ir vienaskaitoje, ir daugiskaitoje, todėl skaičių parodo tik daiktavardis ir veiksmažodis: Die Frau arbeitet hier (viena moteris), Die Frauen arbeiten hier (kelios moterys). Lietuviškai veiksmažodis čia nesikeičia (moteris dirba, moterys dirba), o vokiškai keičiasi, todėl visada pažiūrėkite į veiksmažodžio galūnę."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Die Kinder spielen im Garten.",
+						"translation": "Vaikai žaidžia sode.",
+						"focus": "Kinder",
+						"distractors": [
+							"Kind",
+							"Kinds",
+							"Kindes"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Wir haben zwei Autos.",
+						"translation": "Mes turime du automobilius.",
+						"focus": "Autos",
+						"distractors": [
+							"Auto",
+							"Autoe",
+							"Auten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Die Frauen trinken Tee.",
+						"translation": "Moterys geria arbatą.",
+						"focus": "Frauen",
+						"distractors": [
+							"Frau",
+							"Fraus",
+							"Fräue"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Ich kaufe drei Äpfel.",
+						"translation": "Aš perku tris obuolius.",
+						"focus": "Äpfel",
+						"distractors": [
+							"Apfel",
+							"Apfels",
+							"Äpfeln"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Die Bücher sind teuer.",
+						"translation": "Knygos brangios.",
+						"focus": "Bücher",
+						"distractors": [
+							"Buch",
+							"Buchs",
+							"Büche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Meine Eltern haben zwei Hunde.",
+						"translation": "Mano tėvai turi du šunis.",
+						"focus": "Hunde",
+						"distractors": [
+							"Hund",
+							"Hunds",
+							"Hünde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Die Frau arbeitet hier.",
+						"translation": "Moteris dirba čia (viena moteris).",
+						"focus": "Frau",
+						"distractors": [
+							"Frauen",
+							"Fraus"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "The accusative: den, einen, keinen (only the masculine changes)",
+			"lesson": {
+				"id": "a1-accusative-articles",
+				"level": "a1",
+				"title": "Galininkas: den, einen, keinen (keičiasi tik vyriškoji giminė)",
+				"summary": "Tiesioginis papildinys (asmuo ar daiktas, į kurį nukreiptas veiksmas) vartojamas galininku. Keičiasi tik vyriškosios giminės artikelis: der → den, ein → einen, kein → keinen. Moteriškosios ir niekatrosios giminės bei daugiskaitos artikeliai lieka tokie kaip vardininke.",
+				"pattern": [
+					"vyr.: der, ein, kein → den, einen, keinen",
+					"mot.: die, eine, keine / niek.: das, ein, kein / dgs.: die, keine (nesikeičia)",
+					"Ich sehe den Bus. Ich habe einen Bruder."
+				],
+				"body": [
+					"Vokiečių kalboje, kaip ir lietuvių, daiktavardžio vaidmenį sakinyje rodo linksniai. Veiksnys vartojamas vardininku, tai yra pagrindine forma, kurią vartojote iki šiol. Tiesioginis papildinys, tai yra asmuo ar daiktas, į kurį nukreiptas veiksmas, vartojamas galininku. Jis atsako į klausimus wen? (ką? apie žmogų) ir was? (ką? apie daiktą): Ich sehe den Bus (matau autobusą), Ich habe einen Bruder (turiu brolį). Daug dažnų veiksmažodžių reikalauja galininko: haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen.",
+					"Lietuviškai galininką rodo daiktavardžio galūnė (autobusas, autobusą), o vokiškai dažniausiai artikelis, ir tik vyriškosios giminės: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. Keli vyriškosios giminės daiktavardžiai gauna ir galūnę (der Herr → den Herrn), to mokysitės vėliau. Moteriškosios giminės (die, eine Jacke), niekatrosios (das, ein Buch) ir daugiskaitos (die Kinder) galininkas atrodo lygiai taip pat kaip vardininkas. Tipiška klaida yra pamiršti -en: Ich habe ein Bruder yra neteisinga. Dar vienas skirtumas: po neigiamojo veiksmažodžio lietuviškai vartojame kilmininką (nereikia stalo), o vokiškai lieka galininkas: Wir brauchen keinen Tisch. Kadangi papildinį rodo artikelis, sakinį galima juo net pradėti: Den Bus sehe ich.",
+					"Kontrastinis pavyzdys rodo vardininką po sein: Das ist der Bahnhof. Sein nereiškia veiksmo, nukreipto į papildinį; jis pasako, kad du dalykai yra tas pats, todėl tai, kas eina po jo, lieka vardininku. Taigi, kai sakote, kas tai yra, po ist nevartokite den ar einen. Taip pat ir lietuviškai: „tai stotis“, o ne „tai stotį“."
+				],
+				"examples": [
+					{
+						"id": "a1-accusative-articles-1",
+						"text": "Ich sehe den Bus.",
+						"translation": "Aš matau autobusą.",
+						"focus": "den",
+						"distractors": [
+							"der",
+							"dem",
+							"die"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-2",
+						"text": "Ich habe einen Bruder.",
+						"translation": "Aš turiu brolį.",
+						"focus": "einen",
+						"distractors": [
+							"ein",
+							"eine",
+							"einem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-3",
+						"text": "Wir brauchen keinen Tisch.",
+						"translation": "Mums nereikia stalo.",
+						"focus": "keinen",
+						"distractors": [
+							"kein",
+							"keine",
+							"keinem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-4",
+						"text": "Marko kauft eine Jacke.",
+						"translation": "Marko perka striukę.",
+						"focus": "eine",
+						"distractors": [
+							"einen",
+							"ein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-5",
+						"text": "Kennst du den Lehrer?",
+						"translation": "Ar pažįsti tą mokytoją (vyrą)?",
+						"focus": "den",
+						"distractors": [
+							"der",
+							"dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-6",
+						"text": "Lena kauft das Buch.",
+						"translation": "Lena perka tą knygą.",
+						"focus": "das",
+						"distractors": [
+							"den",
+							"dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-articles-7",
+						"text": "Das ist der Bahnhof.",
+						"translation": "Tai stotis.",
+						"focus": "der",
+						"distractors": [
+							"den",
+							"dem"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"der",
+					"ein",
+					"kein"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Accusative personal pronouns (mich, dich, ihn, uns, euch, sie)",
+			"lesson": {
+				"id": "a1-accusative-pronouns",
+				"level": "a1",
+				"title": "Asmeninių įvardžių galininkas: mich, dich, ihn, uns, euch, sie",
+				"summary": "Kai asmuo ar daiktas yra tiesioginis papildinys, įvardis vartojamas galininku, kaip lietuviškai mane, tave, jį: Ich liebe dich. Ich besuche ihn. Naujos formos yra mich, dich, ihn, uns ir euch; sie, es ir Sie nesikeičia.",
+				"pattern": [
+					"ich → mich / du → dich / er → ihn / sie → sie / es → es",
+					"wir → uns / ihr → euch / sie → sie / Sie → Sie"
+				],
+				"body": [
+					"Lietuviškai įvardžiai taip pat linksniuojami: aš virsta mane, jis virsta jį, mes virsta mus. Vokiškai galininko formos yra mich (mane), dich (tave), ihn (jį), uns (mus) ir euch (jus, kelis žmones): Ich liebe dich (aš tave myliu), Siehst du mich? (ar mane matai?). Formos sie (ją, juos, jas), es (niekatrosios giminės „jį, ją“ arba „tai“) ir mandagusis Sie (jus) sutampa su vardininku.",
+					"Galininko įvardis paprastai eina iškart po veiksmažodžio arba po veiksnio, kai veiksnys stovi už veiksmažodžio: Ich besuche ihn morgen, Morgen besuche ich ihn. Jis taip pat eina prieš laiko žodį, pavyzdžiui, morgen (ne Ich besuche morgen ihn), o pagrindiniame sakinyje niekada nestovi tarp veiksnio ir asmenuojamojo veiksmažodžio (ne Ich ihn besuche). Lietuviškai kaip tik dažnai sakome „aš jį aplankysiu“, todėl čia būkite atidūs. Ihn tinka ne tik žmonėms. Įvardis derinamas su vokiško daiktavardžio gimine, todėl vyriškosios giminės daiktas yra ihn: Wo ist der Schlüssel? Ich finde ihn nicht (nerandu jo). Lietuviškai po neigimo vartojame kilmininką (jo), o vokiškai lieka galininkas. Taip pat moteriškosios giminės daiktas yra sie, o niekatrosios es, pavyzdžiui, das Buch yra es, nors lietuviškai knyga yra „ji“.",
+					"Kontrastinis pavyzdys rodo vardininką er: Kennst du Marko? Ja, er ist nett. Antrame sakinyje Marko yra veiksnys (kas malonus?), todėl reikia er, o ne ihn. Paklauskite savęs, ar asmuo yra veiksnys, ar papildinys, lygiai kaip lietuviškai rinkdamiesi tarp „jis“ ir „jį“: er sieht mich (jis mane mato), bet ich sehe ihn (aš jį matau)."
+				],
+				"examples": [
+					{
+						"id": "a1-accusative-pronouns-1",
+						"text": "Ich liebe dich.",
+						"translation": "Aš tave myliu.",
+						"focus": "dich",
+						"distractors": [
+							"du",
+							"dir",
+							"dein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-2",
+						"text": "Siehst du mich?",
+						"translation": "Ar tu mane matai?",
+						"focus": "mich",
+						"distractors": [
+							"ich",
+							"mir",
+							"mein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-3",
+						"text": "Ich besuche ihn morgen.",
+						"translation": "Rytoj aš jį aplankysiu.",
+						"focus": "ihn",
+						"distractors": [
+							"er",
+							"ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-4",
+						"text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+						"translation": "Kur raktas? Aš jo nerandu.",
+						"focus": "ihn",
+						"distractors": [
+							"er",
+							"ihm",
+							"es"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-accusative-pronouns-5",
+						"text": "Wir besuchen euch am Sonntag.",
+						"translation": "Sekmadienį mes jus aplankysime (sakoma keliems žmonėms).",
+						"focus": "euch",
+						"distractors": [
+							"ihr",
+							"euer",
+							"eure"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-6",
+						"text": "Hörst du uns?",
+						"translation": "Ar tu mus girdi?",
+						"focus": "uns",
+						"distractors": [
+							"wir",
+							"unser"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-7",
+						"text": "Ich kenne sie gut.",
+						"translation": "Aš ją gerai pažįstu.",
+						"focus": "sie",
+						"distractors": [
+							"ihr",
+							"ihnen",
+							"ihre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-pronouns-8",
+						"text": "Kennst du Marko? Ja, er ist nett.",
+						"translation": "Ar pažįsti Marko? Taip, jis malonus.",
+						"focus": "er",
+						"distractors": [
+							"ihn",
+							"ihm"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ich",
+					"du",
+					"er",
+					"sie",
+					"wir",
+					"ihr"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Possessive articles mein, dein, sein, ihr, unser, euer, Ihr (nominative and accusative)",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Savybiniai artikeliai: mein, dein, sein, ihr, unser, euer, Ihr",
+				"summary": "Savybiniai artikeliai (mano, tavo, jo ...) gauna tokias pat galūnes kaip ein: mein Vater, meine Mutter, mein Kind, meine Eltern. Vyriškosios giminės galininke pridedama -en: Ich besuche meinen Vater.",
+				"pattern": [
+					"ich → mein / du → dein / er, es → sein / sie → ihr",
+					"wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+					"meine Mutter, mein Kind, meinen Vater (vyr. giminės galininkas)"
+				],
+				"body": [
+					"Savybinis žodis pasirenkamas pagal savininką: mein (mano), dein (tavo, vieno gerai pažįstamo žmogaus), sein (jo), ihr (jos), unser (mūsų), euer (jūsų, kelių gerai pažįstamų žmonių), ihr (jų) ir Ihr (jūsų, mandagiai, visada didžiąja raide I). Taigi lietuviškas jūsų vokiškai turi du atitikmenis, euer ir Ihr, o ihr gali reikšti „jos“, „jų“ arba, parašytas didžiąja raide, mandagųjį „jūsų“.",
+					"Toliau eina tai, ko lietuviškuose žodžiuose mano, tavo, jo nėra: galūnė priklauso nuo po jo einančio daiktavardžio, lygiai kaip ein ir kein: mein Vater, meine Mutter, mein Kind, meine Eltern. Lietuviškai mano nesikeičia (mano tėvas, mano mama, mano tėvą), o vokiškai vyriškosios giminės galininke pridedama -en: Ich besuche meinen Vater. Žodyje euer, pridėjus galūnę, iškrinta antrasis e: eure Kinder. Tipiška klaida yra praleisti galūnę: reikia meine Mutter, o ne mein Mutter, nes Mutter yra moteriškosios giminės.",
+					"Kontrastinis pavyzdys rodo ihren su vyriškosios giminės daiktavardžiu: Petra liebt ihren Hund. Kai kas čia renkasi sein, nes der Hund yra vyriškosios giminės. Tačiau pats žodis (ihr ar sein) visada priklauso nuo savininko: savininkė yra Petra, todėl reikia ihr (jos). Lietuviškai čia sakome savo, kuris tinka visiems asmenims, o vokiškai tokio bendro žodžio nėra, tad kaskart pagalvokite, kieno tas daiktas. Daiktavardis lemia tik galūnę: Hund yra vyriškosios giminės ir veiksmažodžio papildinys, todėl prie ihr pridedama -en."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Das ist mein Vater.",
+						"translation": "Tai mano tėvas.",
+						"focus": "mein",
+						"distractors": [
+							"meine",
+							"meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Meine Mutter ist Ärztin.",
+						"translation": "Mano mama yra gydytoja.",
+						"focus": "Meine",
+						"distractors": [
+							"Mein",
+							"Meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Wo ist dein Handy?",
+						"translation": "Kur tavo mobilusis telefonas?",
+						"focus": "dein",
+						"distractors": [
+							"deine",
+							"deinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Marko besucht seine Schwester.",
+						"translation": "Marko lanko savo seserį.",
+						"focus": "seine",
+						"distractors": [
+							"sein",
+							"seinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "Wir besuchen unsere Großeltern.",
+						"translation": "Mes lankome savo senelius.",
+						"focus": "unsere",
+						"distractors": [
+							"unser",
+							"unseren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Ist das euer Auto?",
+						"translation": "Ar čia jūsų automobilis? (klausiama kelių žmonių)",
+						"focus": "euer",
+						"distractors": [
+							"eure",
+							"euren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Ist das Ihr Koffer, Herr Novak?",
+						"translation": "Ar čia jūsų lagaminas, pone Novakai? (mandagiai)",
+						"focus": "Ihr",
+						"distractors": [
+							"Ihre",
+							"Ihren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Petra liebt ihren Hund.",
+						"translation": "Petra myli savo šunį.",
+						"focus": "ihren",
+						"distractors": [
+							"ihr",
+							"ihre"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mein",
+					"dein",
+					"sein",
+					"ihr",
+					"unser",
+					"euer"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Present-tense verbs with a vowel change (fahren: fährt; essen: isst; lesen: liest)",
+			"lesson": {
+				"id": "a1-stem-change",
+				"level": "a1",
+				"title": "Esamojo laiko veiksmažodžiai su balsių kaita: fährt, isst, liest",
+				"summary": "Kai kurių veiksmažodžių balsis su du ir er, sie, es pasikeičia: a → ä (du fährst, er fährt), e → i (du isst, er spricht), e → ie (du liest, er sieht). Visos kitos formos taisyklingos.",
+				"pattern": [
+					"a → ä: fahren → du fährst, er fährt (schlafen, tragen)",
+					"e → i: essen → du isst, er isst (sprechen, nehmen, geben)",
+					"e → ie: lesen → du liest, er liest (sehen)"
+				],
+				"body": [
+					"Kai kurių dažnų veiksmažodžių balsis esamajame laike pasikeičia, bet tik su du ir er, sie, es. Yra trys grupės: a virsta ä (fahren: du fährst, er fährt; taip pat schlafen, tragen), e virsta i (essen: du isst, er isst; sprechen: du sprichst; nehmen: du nimmst, er nimmt), e virsta ie (lesen: du liest, er liest; sehen: du siehst). Galūnės tokios pat kaip taisyklingųjų veiksmažodžių.",
+					"Visos kitos formos lieka taisyklingos: ich fahre, wir fahren, ihr fahrt, sie fahren. Dažna klaida yra pakeisti balsį ir su ich: ich fähre ir ich spriche yra neteisinga, reikia ich fahre ir ich spreche. Veiksmažodžių essen ir lesen kamienas baigiasi s, todėl su du pridedama tik -t: du isst, du liest. Nehmen keičia ir rašybą (h dingsta, o m padvigubėja): du nimmst, er nimmt. Iš bendraties nematyti, kurių veiksmažodžių balsis kinta, todėl mokykitės jų kartu su er forma, panašiai kaip lietuviškai mokomasi pagrindinių veiksmažodžio formų: fahren, fährt.",
+					"Kontrastinis pavyzdys rodo ihr formą: Fahrt ihr morgen nach Zagreb? Su ihr balsis nekinta, todėl sakoma ihr fahrt, o ne ihr fährt. Čia lengva suklysti, nes ihr ir er turi tą pačią galūnę -t, bet iš jų dviejų umliautą gauna tik er: er fährt, ihr fahrt."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-change-1",
+						"text": "Er fährt mit dem Bus.",
+						"translation": "Jis važiuoja autobusu.",
+						"focus": "fährt",
+						"distractors": [
+							"fahrt",
+							"fährst",
+							"fahren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-2",
+						"text": "Was isst du heute?",
+						"translation": "Ką tu šiandien valgai?",
+						"focus": "isst",
+						"distractors": [
+							"esst",
+							"esse",
+							"essen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-3",
+						"text": "Anna liest ein Buch.",
+						"translation": "Ana skaito knygą.",
+						"focus": "liest",
+						"distractors": [
+							"lest",
+							"lese",
+							"lesen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-4",
+						"text": "Sprichst du Kroatisch?",
+						"translation": "Ar tu kalbi kroatiškai?",
+						"focus": "Sprichst",
+						"distractors": [
+							"Sprechst",
+							"Spricht",
+							"Sprecht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-5",
+						"text": "Das Baby schläft noch.",
+						"translation": "Kūdikis dar miega.",
+						"focus": "schläft",
+						"distractors": [
+							"schlaft",
+							"schläfst",
+							"schlafen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-6",
+						"text": "Nimmst du den Zug?",
+						"translation": "Ar tu važiuoji traukiniu?",
+						"focus": "Nimmst",
+						"distractors": [
+							"Nehmst",
+							"Nimmt",
+							"Nehmt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-change-7",
+						"text": "Fahrt ihr morgen nach Zagreb?",
+						"translation": "Ar jūs rytoj važiuojate į Zagrebą? (klausiama kelių žmonių)",
+						"focus": "Fahrt",
+						"distractors": [
+							"Fährt",
+							"Fährst",
+							"Fahren"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fahren",
+					"essen",
+					"lesen",
+					"sprechen",
+					"schlafen",
+					"nehmen",
+					"sehen"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Modal verbs können, müssen, wollen and the sentence bracket (infinitive at the end)",
+			"lesson": {
+				"id": "a1-modal-koennen-muessen",
+				"level": "a1",
+				"title": "Modaliniai veiksmažodžiai können, müssen, wollen ir sakinio rėmas",
+				"summary": "Modalinis veiksmažodis gauna asmens formą ir stovi antroje vietoje, o pagrindinio veiksmažodžio bendratis eina į sakinio galą: Ich kann gut schwimmen. Abu veiksmažodžiai lyg rėmas apima likusią sakinio dalį (Satzklammer).",
+				"pattern": [
+					"veiksnys + modalinis veiksmažodis (2-oji vieta) + ... + bendratis (gale)",
+					"können: ich kann, du kannst, er kann, wir können, ihr könnt",
+					"müssen: ich muss, du musst / wollen: ich will, du willst"
+				],
+				"body": [
+					"Modaliniai veiksmažodžiai reiškia gebėjimą, būtinybę arba norą: können (galėti, mokėti), müssen (turėti, privalėti), wollen (norėti). Vienaskaitoje jie netaisyklingi, jų balsis pasikeičia: ich kann, du kannst, er kann; ich muss, du musst, er muss; ich will, du willst, er will. Įsidėmėkite, kad ich ir er forma ta pati ir neturi galūnės. Daugiskaita taisyklinga: wir können, ihr könnt, sie können; wir müssen, ihr müsst; wir wollen, ihr wollt.",
+					"Svarbiausia yra žodžių tvarka. Asmenuojamas modalinis veiksmažodis stovi antroje vietoje, o pagrindinio veiksmažodžio bendratis eina į patį sakinio galą. Abu veiksmažodžiai sudaro rėmą (Satzklammer), o visa kita yra tarp jų: Ich muss heute lange arbeiten. Lietuviškai abu veiksmažodžiai dažnai stovi greta (šiandien turiu dirbti ilgai), todėl norisi sakyti Ich muss arbeiten heute. Tai klaida: bendratis eina į galą. Klausime, į kurį atsakoma „taip“ arba „ne“, modalinis veiksmažodis yra pirmas (klausime su klausiamuoju žodžiu jis antras, po to žodžio), o bendratis vis tiek lieka gale: Kannst du heute kommen? Jei mokate anglų kalbą, saugokitės: ich will reiškia „noriu“, o ne būsimąjį laiką, kaip angliškas „I will“. Ich will ein Auto kaufen reiškia „noriu pirkti automobilį“.",
+					"Kontrastinis pavyzdys rodo nicht müssen: Morgen muss ich nicht arbeiten. Tai reiškia „rytoj man nereikia dirbti“: tai nebūtina. Tai nereiškia „man negalima dirbti“, nes tai būtų draudimas (jam vokiškai vartojamas nicht dürfen, kurio mokysitės vėliau). Čia lengva suklysti, nes lietuviškas „neturi dirbti“ gali būti suprastas ir kaip draudimas, o vokiškas muss nicht reiškia tik tai, kad nėra būtinybės. Atkreipkite dėmesį ir į žodžių tvarką: sakinys prasideda žodžiu Morgen, todėl modalinis veiksmažodis lieka antras, veiksnys eina po jo, nicht stovi prieš bendratį, o bendratis vis tiek yra gale."
+				],
+				"examples": [
+					{
+						"id": "a1-modal-koennen-muessen-1",
+						"text": "Ich kann gut schwimmen.",
+						"translation": "Aš gerai moku plaukti.",
+						"focus": "kann",
+						"distractors": [
+							"kannst",
+							"können",
+							"könnt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-2",
+						"text": "Kannst du heute kommen?",
+						"translation": "Ar gali šiandien ateiti?",
+						"focus": "Kannst",
+						"distractors": [
+							"Kann",
+							"Könnt",
+							"Können"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-3",
+						"text": "Wir müssen jetzt gehen.",
+						"translation": "Mes dabar turime eiti.",
+						"focus": "müssen",
+						"distractors": [
+							"muss",
+							"müsst",
+							"musst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-4",
+						"text": "Luka will ein Auto kaufen.",
+						"translation": "Luka nori pirkti automobilį.",
+						"focus": "will",
+						"distractors": [
+							"willst",
+							"wollt",
+							"wollen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-5",
+						"text": "Ihr müsst die Hausaufgaben machen.",
+						"translation": "Jūs turite padaryti namų darbus (sakoma keliems žmonėms).",
+						"focus": "müsst",
+						"distractors": [
+							"müssen",
+							"muss",
+							"musst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-6",
+						"text": "Am Samstag wollen wir Fußball spielen.",
+						"translation": "Šeštadienį mes norime žaisti futbolą.",
+						"focus": "spielen",
+						"distractors": [
+							"spielt",
+							"spielst",
+							"gespielt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-koennen-muessen-7",
+						"text": "Morgen muss ich nicht arbeiten.",
+						"translation": "Rytoj man nereikia dirbti.",
+						"focus": "muss",
+						"distractors": [
+							"musst",
+							"müssen",
+							"müsst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"können",
+					"müssen",
+					"wollen"
+				]
+			}
+		}
+	]
+}

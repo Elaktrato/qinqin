@@ -1,0 +1,2104 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "Reason and result: kerana, sebab, jadi, oleh itu",
+			"lesson": {
+				"id": "a2-reason-result",
+				"level": "a2",
+				"title": "Priežastis ir pasekmė: kerana, sebab, jadi, oleh itu",
+				"summary": "Kerana ir sebab (nes, todėl, kad) įveda priežastį; disebabkan ir oleh sebab yra oficialesni jų atitikmenys. Jadi (tad, taigi), oleh itu (todėl), maka (tai, taigi) ir akibatnya (dėl to) įveda tai, kas iš jos išplaukia.",
+				"pattern": [
+					"Saya tidak datang kerana / sebab saya demam.",
+					"Jalan sesak, jadi kami lewat. / Hujan lebat. Oleh itu, ...",
+					"Disebabkan hujan, ... / Oleh sebab dia rajin, maka ..."
+				],
+				"body": [
+					"Priežastis įvedama žodžiu kerana (nes, dėl) arba sebab (nes). Kerana yra neutralus žodis, tinkantis ir kalbant, ir rašant; sebab lygiai taip pat taisyklingas ir šnekoje girdimas dažniausiai. Po abiejų gali eiti visas sakinys: Saya tidak datang kerana saya demam (Neatėjau, nes karščiavau), arba tik daiktavardis: kerana hujan (dėl lietaus). Lietuviškai čia reikia skirtingų žodžių („nes“ ir „dėl“), o malajiškai užtenka vieno. Kai priežastis eina pirma, rūpestingai rašant sakinio pradžioje geriau vartoti oleh sebab (kadangi) arba oleh kerana (kadangi): Oleh sebab harga minyak naik, tambang bas pun naik (Kadangi degalai pabrango, pabrango ir autobusų bilietai). Disebabkan (dėl) dar truputį oficialesnis, po jo dažnai eina daiktavardis: Disebabkan kemalangan itu, jalan ditutup (Dėl tos avarijos kelias buvo uždarytas). Šnekoje trumpas atsakymas į klausimą kenapa (kodėl) paprastai prasideda žodžiu sebab: Sebab bas rosak (Nes sugedo autobusas).",
+					"Pasekmę įveda kiti žodžiai, ir jie rodo į priešingą pusę. Jadi (tad, taigi) yra kasdienis žodis, jungiantis du sakinio dėmenis po kablelio: Jalan sesak, jadi kami sampai lewat (Keliuose buvo spūstys, tad atvykome vėlai). Oleh itu (todėl) ir oleh sebab itu (dėl tos priežasties) būdingi rašytinei kalbai, žinioms ir oficialioms kalboms; dažniausiai jie pradeda naują sakinį, o po jų rašomas kablelis. Akibatnya (dėl to, to pasekmė) parodo, kad rezultatas yra padarinys, labai dažnai nemalonus: Dia tidak belajar. Akibatnya, dia gagal (Jis nesimokė. Dėl to neišlaikė). Maka (tai, taigi) yra oficialus, knyginis žodis. Šiandien jį dažniausiai sutiksite oficialiuose tekstuose kaip antrąją poros dalį: Oleh sebab dia rajin, maka dia berjaya (Kadangi jis buvo darbštus, tai jam pasisekė).",
+					"Nesupainiokite krypties: kerana, sebab, oleh sebab ir disebabkan stovi prieš priežastį, o jadi, oleh itu, akibatnya ir maka stovi prieš pasekmę. Priežasties dėmuo gali eiti prieš pagrindinį arba po jo, todėl Saya tidak datang kerana saya demam ir Oleh sebab saya demam, saya tidak datang reiškia tą patį. Nedėkite kerana į vieną sakinio pusę, o jadi į kitą: pakanka vieno jungiamojo žodžio. Lietuviškai įprasta sakyti „kadangi ..., tai ...“, todėl ranka pati tiesiasi prie antro žodžio, bet malajiškai priimtina išimtis yra tik oficiali pora oleh sebab ... maka."
+				],
+				"examples": [
+					{
+						"id": "a2-reason-result-1",
+						"text": "Saya tidak pergi bekerja hari ini kerana saya demam.",
+						"translation": "Šiandien nėjau į darbą, nes karščiuoju.",
+						"focus": "kerana",
+						"distractors": [
+							"jadi",
+							"maka",
+							"oleh itu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-2",
+						"text": "Hujan sangat lebat. Oleh itu, perlawanan bola sepak dibatalkan.",
+						"translation": "Labai smarkiai lijo. Todėl futbolo rungtynės buvo atšauktos.",
+						"focus": "Oleh itu",
+						"distractors": [
+							"Kerana",
+							"Disebabkan",
+							"Oleh sebab"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-3",
+						"text": "Jalan sesak, jadi kami sampai lewat.",
+						"translation": "Keliuose buvo spūstys, tad atvykome vėlai.",
+						"focus": "jadi",
+						"distractors": [
+							"kerana",
+							"sebab",
+							"disebabkan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-4",
+						"text": "Disebabkan kemalangan itu, jalan raya ditutup selama dua jam.",
+						"translation": "Dėl tos avarijos kelias buvo uždarytas dvi valandas.",
+						"focus": "Disebabkan",
+						"distractors": [
+							"Jadi",
+							"Oleh itu",
+							"Akibatnya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-5",
+						"text": "Dia tidak belajar langsung. Akibatnya, dia gagal dalam peperiksaan.",
+						"translation": "Jis visai nesimokė. Dėl to neišlaikė egzamino.",
+						"focus": "Akibatnya",
+						"distractors": [
+							"Kerana",
+							"Disebabkan",
+							"Oleh sebab"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-6",
+						"text": "Oleh sebab harga minyak naik, tambang bas juga dinaikkan.",
+						"translation": "Kadangi degalai pabrango, pabrangintas ir važiavimas autobusu.",
+						"focus": "Oleh sebab",
+						"distractors": [
+							"Oleh itu",
+							"Jadi",
+							"Akibatnya"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-7",
+						"text": "Oleh sebab dia rajin, maka dia berjaya mendapat biasiswa.",
+						"translation": "Kadangi ji buvo darbšti, tai jai pavyko gauti stipendiją.",
+						"focus": "maka",
+						"distractors": [
+							"kerana",
+							"sebab",
+							"disebabkan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reason-result-8",
+						"text": "Kenapa awak lambat? Sebab bas rosak tadi.",
+						"translation": "Kodėl vėluoji? Nes sugedo autobusas.",
+						"focus": "Sebab",
+						"distractors": [
+							"Jadi",
+							"Oleh itu",
+							"Maka"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kerana",
+					"sebab",
+					"jadi",
+					"maka",
+					"oleh",
+					"akibat"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "If: kalau, jika, sekiranya",
+			"lesson": {
+				"id": "a2-if",
+				"level": "a2",
+				"title": "Jei: kalau, jika, sekiranya",
+				"summary": "Kalau yra kasdienis jei, jika – rašytinis jo atitikmuo, o sekiranya ir seandainya žymi prielaidą. Nerealiose sąlygose veiksmažodis nesikeičia. Kalau tidak reiškia kitaip, antraip, o tak kira – nesvarbu.",
+				"pattern": [
+					"Kalau / Jika awak lapar, ada nasi di dapur.",
+					"Sekiranya berlaku kecemasan, ... / Seandainya saya kaya, ...",
+					"Cepat, kalau tidak kita terlepas bas. / Tak kira hujan atau panas, ..."
+				],
+				"body": [
+					"Šnekoje sąlygai reikšti vartojamas kalau (jei, jeigu), jis tinka ir paprastame rašytiniame tekste: Kalau awak lapar, ada nasi di dapur (Jei esi alkanas, virtuvėje yra ryžių). Jika (jei) reiškia tą patį, bet skamba oficialiau; jį rasite skelbimuose, laiškuose, vadovėliuose ir žiniose: Jika anda mempunyai sebarang pertanyaan, sila hubungi kami (Jei turite klausimų, kreipkitės į mus). Sąlygos dėmuo dažniausiai eina pirmas, bet gali eiti ir po pagrindinio: Ada nasi di dapur kalau awak lapar.",
+					"Sekiranya (jei, jeigu kartais, tuo atveju, jei) yra oficialus ir pateikia sąlygą kaip galimybę: Sekiranya berlaku kecemasan, tekan butang merah ini (Susidarius avarinei padėčiai, paspauskite šį raudoną mygtuką). Seandainya (jeigu, o kad) iš visų šių žodžių reiškia didžiausią prielaidą ir tinka norams bei mažai tikėtiniems ar neįmanomiems dalykams: Seandainya saya ada sayap, saya akan terbang pulang (Jei turėčiau sparnus, parskrisčiau namo).",
+					"Lietuviškai nerealiai sąlygai reikia tariamosios nuosakos: „jei turėčiau“, „jei būčiau turėjęs“. Malajiškai nieko panašaus nėra. Veiksmažodis lieka toks pat, o reikšmė suprantama iš konteksto ir iš tokių žodžių kaip akan (būsimojo laiko žodis), tentu (tikrai) ar mungkin (galbūt): Kalau awak datang semalam, awak tentu dapat berjumpa dengan dia (Jei būtum atėjęs vakar, tikrai būtum su ja susitikęs). Kad kalbama apie praeitį, pasako žodis semalam (vakar). Kalau saya kaya gali reikšti ir „jei esu turtingas“, ir „jei būčiau turtingas“; tai paaiškėja iš likusios sakinio dalies.",
+					"Labai naudingi du pastovūs pasakymai. Kalau tidak (kitaip, antraip), šnekoje kalau tak, įveda tai, kas atsitiks, jei kas nors nebus padaryta: Cepat sikit, kalau tidak kita terlepas bas (Paskubėk, antraip pavėluosime į autobusą). Tak kira (nesvarbu, nepaisant), oficialiau tidak kira, pasako, kad aplinkybė nieko nekeičia: Tak kira hujan atau panas, dia tetap berbasikal ke tempat kerja (Nesvarbu, ar lyja, ar kepina saulė, jis vis tiek važiuoja į darbą dviračiu). Po jo dažnai eina dvi galimybės, sujungtos žodžiu atau (ar, arba), arba klausiamasis žodis: tak kira siapa (nesvarbu kas)."
+				],
+				"examples": [
+					{
+						"id": "a2-if-1",
+						"text": "Kalau awak lapar, ada nasi di dapur.",
+						"translation": "Jei esi alkanas, virtuvėje yra ryžių.",
+						"focus": "Kalau",
+						"distractors": [
+							"Oleh itu",
+							"Walaupun",
+							"Supaya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-if-2",
+						"text": "Jika anda mempunyai sebarang pertanyaan, sila hubungi kami.",
+						"translation": "Jei turite kokių nors klausimų, kreipkitės į mus.",
+						"focus": "Jika",
+						"distractors": [
+							"Oleh itu",
+							"Walaupun",
+							"Akibatnya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-if-3",
+						"text": "Sekiranya berlaku kecemasan, tekan butang merah ini.",
+						"translation": "Jei susidarytų avarinė padėtis, paspauskite šį raudoną mygtuką.",
+						"focus": "Sekiranya",
+						"distractors": [
+							"Akibatnya",
+							"Jadi",
+							"Supaya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-if-4",
+						"text": "Seandainya saya ada sayap, saya akan terbang pulang ke kampung.",
+						"translation": "Jei turėčiau sparnus, parskrisčiau namo į kaimą.",
+						"focus": "Seandainya",
+						"distractors": [
+							"Akibatnya",
+							"Oleh itu",
+							"Walaupun"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-if-5",
+						"text": "Kalau awak datang semalam, awak tentu dapat berjumpa dengan dia.",
+						"translation": "Jei būtum atėjęs vakar, tikrai būtum galėjęs su ja susitikti.",
+						"focus": "Kalau",
+						"distractors": [
+							"Jadi",
+							"Oleh itu",
+							"Akibatnya"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-if-6",
+						"text": "Cepat sikit, kalau tidak kita terlepas bas.",
+						"translation": "Paskubėk truputį, antraip pavėluosime į autobusą.",
+						"focus": "kalau tidak",
+						"distractors": [
+							"kerana",
+							"jadi",
+							"kalau"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-if-7",
+						"text": "Tak kira hujan atau panas, dia tetap berbasikal ke tempat kerja.",
+						"translation": "Nesvarbu, ar lyja, ar kepina saulė, jis vis tiek važiuoja į darbą dviračiu.",
+						"focus": "Tak kira",
+						"distractors": [
+							"Supaya",
+							"Kerana",
+							"Jadi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kalau",
+					"jika",
+					"sekiranya",
+					"seandainya",
+					"kira"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "pernah, baru, masih, lagi and belum",
+			"lesson": {
+				"id": "a2-experience",
+				"level": "a2",
+				"title": "Kada nors, ką tik, vis dar, vėl: pernah, baru, masih, lagi ir belum",
+				"summary": "Pernah sako, kad kažką kada nors esate darę, baru – kad ką tik padarėte, masih – kad tai dar tebevyksta. Lagi po žodžio reiškia dar, vėl arba (su neiginiu) dar ne, nebe. Tadi rodo į ankstesnį šios dienos laiką, nanti – į vėlesnį.",
+				"pattern": [
+					"Saya pernah ke Melaka. / Saya belum pernah naik kapal terbang.",
+					"Saya baru sampai. / Dia masih tidur. / Dia belum balik lagi.",
+					"pagi tadi (šįryt, jau praėjo) / petang nanti (šiandien po pietų, dar bus)"
+				],
+				"body": [
+					"Pernah (kada nors, kartą, yra tekę) stovi prieš veiksmažodį ir kalba apie patirtį: Saya pernah tinggal di Pulau Pinang (Kadaise esu gyvenęs Penange), Awak pernah makan durian? (Ar esi kada nors valgęs durianų?). Trumpai atsakoma Pernah (Taip, esu) ir Belum pernah (Dar ne) arba Tidak pernah (Niekada). Tidak pernah (niekada) užbaigia kalbą, o belum pernah (dar niekada) leidžia suprasti, kad tai dar gali įvykti, todėl skamba atviriau: Saya belum pernah naik kapal terbang (Dar niekada neskridau lėktuvu). Lietuviškai patirtį dažnai reiškiame sudėtine forma (esu buvęs, esu valgęs), malajiškai užtenka pernah ir nekintamo veiksmažodžio.",
+					"Baru (ką tik) prieš veiksmažodį reiškia, kad kažkas įvyko prieš akimirką: Saya baru sampai (Ką tik atvykau). Po daiktavardžio tas pats žodis reiškia naujas: kereta baru (naujas automobilis), taigi reikšmę parodo jo vieta. Masih (vis dar, tebe-) sako, kad būsena ar veiksmas tęsiasi: Dia masih tidur (Ji vis dar miega), Saya masih ingat (Aš vis dar prisimenu).",
+					"Lagi eina po žodžio, kuriam priklauso, ir dažniausiai atlieka tris darbus. Su kiekiu jis reiškia dar: satu lagi (dar vienas), Nak lagi? (Nori dar?). Su veiksmu jis reiškia vėl: Datang lagi! (Ateik vėl!), o žodžiais sekali lagi arba šnekoje lagi sekali (dar kartą) prašoma pakartoti. Šnekoje jis gali reikšti ir vis dar, panašiai kaip masih: Dia ada lagi di pejabat (Jis vis dar biure), tad ar tai vėl, ar vis dar, sprendžiama iš konteksto. Neigiamuosiuose sakiniuose jis prideda reikšmę dar (ne) arba daugiau (ne): Dia belum balik lagi (Jis dar negrįžo), Dia sudah tidak bekerja di situ lagi (Ji ten nebedirba). Ši paskutinė konstrukcija, sudah tidak ... lagi, yra įprastas būdas pasakyti tai, ką lietuviškai reiškiame priešdėliu „nebe-“.",
+					"Tadi (anksčiau, ką tik) nurodo ankstesnį šios dienos laiką arba ką tik praėjusią naktį ir eina po laiko žodžio: pagi tadi (šįryt, jau praėjo), malam tadi (praėjusią naktį, vakar vakare). Nanti (vėliau, paskui) rodo į priekį: petang nanti (šiandien po pietų, dar bus), Nanti saya telefon (Paskambinsiu vėliau). Taigi pagi tadi ir petang nanti iš karto parodo, ar laikas jau praėjo, ar dar ateis, o malajiškas veiksmažodis to niekada neparodo."
+				],
+				"examples": [
+					{
+						"id": "a2-experience-1",
+						"text": "Saya belum pernah naik kapal terbang, jadi saya agak takut.",
+						"translation": "Dar niekada nesu skridęs lėktuvu, todėl truputį bijau.",
+						"focus": "pernah",
+						"distractors": [
+							"baru",
+							"masih",
+							"nanti"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-2",
+						"text": "Maaf, saya baru bangun tidur.",
+						"translation": "Atsiprašau, aš ką tik pabudau.",
+						"focus": "baru",
+						"distractors": [
+							"pernah",
+							"nanti",
+							"lagi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-3",
+						"text": "Sudah pukul sepuluh pagi, tetapi dia masih tidur.",
+						"translation": "Jau dešimta valanda ryto, o ji vis dar miega.",
+						"focus": "masih",
+						"distractors": [
+							"pernah",
+							"nanti",
+							"belum pernah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-4",
+						"text": "Ayah belum balik dari pejabat lagi.",
+						"translation": "Tėtis dar negrįžo iš biuro.",
+						"focus": "lagi",
+						"distractors": [
+							"pernah",
+							"masih",
+							"baru"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-5",
+						"text": "Tolong ulang lagi sekali, saya tak dengar.",
+						"translation": "Prašau pakartoti dar kartą, neišgirdau.",
+						"focus": "lagi sekali",
+						"distractors": [
+							"pernah sekali",
+							"baru sekali",
+							"masih sekali"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-6",
+						"text": "Dia sudah tidak bekerja di bank itu lagi.",
+						"translation": "Ji tame banke nebedirba.",
+						"focus": "sudah tidak",
+						"distractors": [
+							"belum pernah",
+							"pernah",
+							"nanti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-7",
+						"text": "Pagi tadi saya terserempak dengan Cikgu Aminah di pasar.",
+						"translation": "Šįryt turguje netikėtai sutikau mokytoją Aminah.",
+						"focus": "tadi",
+						"distractors": [
+							"nanti",
+							"pernah",
+							"baru"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-experience-8",
+						"text": "Saya sibuk sekarang. Nanti saya telefon awak balik.",
+						"translation": "Dabar esu užsiėmęs. Vėliau tau perskambinsiu.",
+						"focus": "Nanti",
+						"distractors": [
+							"Tadi",
+							"Pernah",
+							"Masih"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pernah",
+					"baru",
+					"masih",
+					"lagi",
+					"belum",
+					"tadi",
+					"nanti",
+					"sudah"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Also, only, even: juga, pun, hanya, sahaja",
+			"lesson": {
+				"id": "a2-juga-pun",
+				"level": "a2",
+				"title": "Taip pat, tik, net: juga, pun, hanya, sahaja",
+				"summary": "Juga (taip pat) ir pun (irgi, net) eina po žodžio, kurį prideda. Hanya ir cuma (tik) eina prieš žodį, kurį apriboja, o sahaja – po jo. Daiktavardis su pun neigiamajame sakinyje reiškia nė, net ne.",
+				"pattern": [
+					"Adik saya juga suka badminton. / Saya pun nak ikut.",
+					"Budak kecil pun tahu. / Dia tidak makan sesuap pun.",
+					"hanya / cuma lima ringgit = lima ringgit sahaja (šnekoje saja, je)"
+				],
+				"body": [
+					"Juga (taip pat, irgi) eina iškart po žodžio, kurį prideda: Adik saya juga suka bermain badminton (Mano jaunesnis brolis irgi mėgsta žaisti badmintoną, ne tik kas nors kitas). Perkėlus juga, pasikeičia ir reikšmė: sakinio gale, Saya suka nasi lemak juga, pridedamas paprastai yra nasi lemak (Mėgstu ir nasi lemak, ne tik kitus valgius). Lietuviškas „ir“ stovi prieš pridedamą žodį, todėl prie malajiškos tvarkos reikia priprasti. Po veiksmažodžio juga dar gali reikšti vis dėlto, vis tiek: Dia datang juga (Jis vis dėlto atėjo).",
+					"Pun (irgi, taip pat, net) taip pat eina po savo žodžio, bet yra gyvesnis už juga ir dažnas šnekoje: Saya pun nak ikut (Aš irgi noriu eiti kartu). Antroji jo reikšmė yra net: Budak kecil pun tahu (Net mažas vaikas žino). Neigiamajame sakinyje mažas kiekis su pun reiškia nė: Dia tidak makan sesuap pun (Jis nesuvalgė nė kąsnio), Satu sen pun saya tidak ada (Neturiu nė vieno sen). Pun rašomas atskirai, išskyrus nedidelę grupę jungiamųjų žodžių, kuriuose jis rašomas kartu. Dažniausiai sutiksite walaupun ir meskipun (nors), sekalipun (net jei), ataupun (arba), mahupun (ar, nei), lagipun (be to), bagaimanapun (vis dėlto, tačiau) ir knyginį adapun (o dėl, kas dėl), kurį rasite oficialiuose tekstuose.",
+					"Reikšmei „tik“ malajų kalba turi žodžių abiejose pusėse. Hanya (tik) ir kasdienis jo atitikmuo cuma (tik, vos) eina prieš žodį, kurį apriboja: Harganya cuma lima ringgit (Tai kainuoja tik penkis ringitus). Sahaja (tik, vien) eina po jo: Saya ada sepuluh ringgit sahaja (Turiu tik dešimt ringitų). Šnekoje sahaja trumpėja iki saja, o laisvai kalbantis iki je: Air kosong je (Tik paprasto vandens). Dažnai išgirsite hanya ir sahaja kartu: Hanya dia sahaja yang datang (Atėjo tik jis); šnekoje tai įprasta, bet mokyklinė gramatika ir Dewan Bahasa dan Pustaka (Malaizijos kalbos institucija) tai laiko pertekliumi, todėl rašydami vartokite tik vieną iš jų. Sukeisti jų vietomis negalima: šia reikšme sahaja niekada neina prieš žodį, o hanya – po jo."
+				],
+				"examples": [
+					{
+						"id": "a2-juga-pun-1",
+						"text": "Adik saya juga suka bermain badminton, sama seperti saya.",
+						"translation": "Mano jaunesnis brolis irgi mėgsta žaisti badmintoną, visai kaip aš.",
+						"focus": "juga",
+						"distractors": [
+							"sahaja",
+							"walaupun",
+							"apatah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-juga-pun-2",
+						"text": "Budak kecil pun tahu jawapannya.",
+						"translation": "Net mažas vaikas žino atsakymą.",
+						"focus": "pun",
+						"distractors": [
+							"ataupun",
+							"walaupun",
+							"kerana"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-juga-pun-3",
+						"text": "Dia tidak makan sesuap pun sejak pagi.",
+						"translation": "Jis nuo ryto nesuvalgė nė kąsnio.",
+						"focus": "pun",
+						"distractors": [
+							"juga",
+							"hanya",
+							"cuma"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-juga-pun-4",
+						"text": "Walaupun hujan lebat, mereka tetap bermain bola.",
+						"translation": "Nors smarkiai lijo, jie vis tiek žaidė futbolą.",
+						"focus": "Walaupun",
+						"distractors": [
+							"Juga",
+							"Hanya",
+							"Kerana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-juga-pun-5",
+						"text": "Harga tiket ini cuma lima ringgit.",
+						"translation": "Šis bilietas kainuoja tik penkis ringitus.",
+						"focus": "cuma",
+						"distractors": [
+							"lagipun",
+							"walaupun",
+							"ataupun"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-juga-pun-6",
+						"text": "Saya ada sepuluh ringgit sahaja dalam dompet.",
+						"translation": "Piniginėje turiu tik dešimt ringitų.",
+						"focus": "sahaja",
+						"distractors": [
+							"hanya",
+							"cuma",
+							"walaupun"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-juga-pun-7",
+						"text": "Tak apa, saya minum air kosong je.",
+						"translation": "Nieko tokio, aš išgersiu tik paprasto vandens.",
+						"focus": "je",
+						"distractors": [
+							"cuma",
+							"hanya",
+							"walaupun"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"juga",
+					"pun",
+					"hanya",
+					"cuma",
+					"sahaja",
+					"saja",
+					"walaupun"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "The particles -lah, -kah and -tah",
+			"lesson": {
+				"id": "a2-particles",
+				"level": "a2",
+				"title": "Dalelytės -lah, -kah ir -tah",
+				"summary": "Dalelytės prijungiamos prie žodžio, kurį pabrėžia. -lah sušvelnina liepimą arba iškelia žodį (Dialah yang ...), -kah parodo, ko klausiama oficialiame klausime (Siapakah?), o -tah išliko daugiausia pasakyme apatah lagi (juo labiau).",
+				"pattern": [
+					"Duduklah. / Makanlah dulu. / Dialah yang memecahkan pinggan itu.",
+					"Siapakah nama anda? / Adakah anda faham? / Betulkah begitu?",
+					"apatah lagi (juo labiau); žodis + -nya + -lah: rumahnyalah"
+				],
+				"body": [
+					"Dalelytė -lah rašoma kartu su žodžiu, kurį pabrėžia. Prie veiksmažodžio ji liepimą sušvelnina iki kvietimo: Duduklah (Sėskitės, prašom), Makanlah dulu (Pirma pavalgykite). Prie kito žodžio ji tą žodį iškelia, o po jo labai dažnai eina yang (kuris): Dialah yang memecahkan pinggan itu (Būtent jis sudaužė tą lėkštę). Taip itin dažnai vartojami inilah (štai šis, būtent šis) ir itulah (štai tas, būtent tas): Inilah rumah saya (Štai mano namas), Itulah sebabnya (Štai kodėl). Šnekamasis lah, kuriuo baigiasi daugelis malaiziečių sakinių, OK lah, yra tas pats žodis, vartojamas kaip pokalbio dalelytė; apie jį kalbama kasdienės šnekamosios malajų kalbos pamokoje.",
+					"Dalelytė -kah pažymi klausimo centrą ir prijungiama prie žodžio, apie kurį klausiama; tas žodis paprastai keliamas į sakinio pradžią. Su klausiamaisiais žodžiais susidaro oficialios formos Siapakah (kas), Apakah (kas, koks), Bilakah (kada) ir Di manakah (kur): Siapakah nama penuh anda? (Koks jūsų vardas ir pavardė?). Klausimas, į kurį atsakoma taip arba ne, oficialioje kalboje pradedamas žodžiu adakah (ar): Adakah anda faham? (Ar suprantate?). Arba -kah pridedama prie žodžio, kurį norima patikrinti: Betulkah dia sudah berpindah? (Ar tiesa, kad jis išsikraustė?). Šnekoje -kah dažniausiai praleidžiama arba keičiama šnekamuoju ke, todėl ją sutiksite daugiausia raštuose, anketose ir žiniose.",
+					"Dalelytė -tah yra sena ir knyginė. Senesniuose tekstuose ji klausimui suteikia nuostabos, bet šiandien ją veikiausiai sutiksite tik pasakyme apatah lagi (juo labiau, ką jau kalbėti apie): Dia tidak suka sayur, apatah lagi peria (Jis nemėgsta daržovių, juo labiau karčiųjų agurkų).",
+					"Kiekviena dalelytė jungiama prie žodžio galo, o jei yra -nya, tai po jos: rumahnyalah (būtent jo namas). Prie vieno žodžio dedama tik viena iš dalelyčių -lah, -kah ir -tah, ir visos jos rašomos kartu, niekada su brūkšneliu ar atskirai. Dalelytė dedama prie pabrėžiamo žodžio, o tas žodis dažnai keliamas į sakinio pradžią."
+				],
+				"examples": [
+					{
+						"id": "a2-particles-1",
+						"text": "Dialah yang memecahkan pinggan itu.",
+						"translation": "Būtent jis sudaužė tą lėkštę.",
+						"focus": "Dialah",
+						"distractors": [
+							"Diakah",
+							"Diatah",
+							"Dianya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-particles-2",
+						"text": "Makanlah dulu, nanti sejuk.",
+						"translation": "Pirma pavalgyk, prašom, nes atšals.",
+						"focus": "Makanlah",
+						"distractors": [
+							"Makankah",
+							"Makantah",
+							"Makannya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-particles-3",
+						"text": "Siapakah nama penuh anda?",
+						"translation": "Koks jūsų vardas ir pavardė?",
+						"focus": "Siapakah",
+						"distractors": [
+							"Siapalah",
+							"Siapatah",
+							"Siapanya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-particles-4",
+						"text": "Adakah anda pernah melawat Sabah?",
+						"translation": "Ar esate kada nors lankęsis Sabahe?",
+						"focus": "Adakah",
+						"distractors": [
+							"Adalah",
+							"Adatah",
+							"Adanya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-particles-5",
+						"text": "Inilah rumah tempat saya dibesarkan.",
+						"translation": "Štai namas, kuriame užaugau.",
+						"focus": "Inilah",
+						"distractors": [
+							"Inikah",
+							"Initah",
+							"Ininya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-particles-6",
+						"text": "Betulkah dia sudah berpindah ke Johor?",
+						"translation": "Ar tiesa, kad jis persikraustė į Johorą?",
+						"focus": "Betulkah",
+						"distractors": [
+							"Betullah",
+							"Betultah",
+							"Betulnya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-particles-7",
+						"text": "Dia tidak suka sayur, apatah lagi peria.",
+						"translation": "Jis nemėgsta daržovių, juo labiau karčiųjų agurkų.",
+						"focus": "apatah",
+						"distractors": [
+							"apakah",
+							"apabila",
+							"apanya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-lah",
+					"-kah",
+					"-tah",
+					"apatah"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Everyday spoken Malay: tak, nak, dah, kat, je",
+			"lesson": {
+				"id": "a2-colloquial",
+				"level": "a2",
+				"title": "Kasdienė šnekamoji malajų kalba: tak, nak, dah, kat, je",
+				"summary": "Malaiziečiai kalbasi laisva malajų kalba su trumpomis formomis tak, nak, dah, kat, je, ni, tu, camne ir dalelytėmis, kaip lah ir kan. Išmokite jas suprasti ir vartoti pokalbyje, o rašydami ir kalbėdami oficialiai rinkitės bendrinės kalbos formas.",
+				"pattern": [
+					"tak = tidak, nak = hendak, dah = sudah, kat = di / ke, je = sahaja",
+					"ni = ini, tu = itu, camne = bagaimana / macam mana",
+					"Sedap, kan? / Jomlah! / aku ir kau tarp artimų draugų"
+				],
+				"body": [
+					"Kasdienėje šnekoje daug dažnų žodžių sutrumpėja. Tak yra tidak (ne), nak yra hendak (norėti, ketinti), dah yra sudah (jau), kat yra di (vietoje) arba ke (į), je yra sahaja (tik), ni yra ini (šis), o tu yra itu (tas). Camne, sutrumpintas macam mana (kaip), atitinka bendrinės kalbos bagaimana (kaip). Taigi Saya tidak tahu dia di mana (Nežinau, kur jis yra) tarp draugų virsta Aku tak tahu dia kat mana, o Awak hendak minum apa? (Ko norėtum išgerti?) virsta Awak nak minum apa? Klausimai dažnai baigiasi žodžiu ke vietoj -kah: Buku ni awak punya ke? (Ar ši knyga tavo?).",
+					"Šnekamojoje kalboje vartojamos ir trumpos dalelytės, kurios perteikia veikiau toną negu reikšmę. Lah sušvelnina arba primygtinai ragina: Jomlah! (Nagi, einam!), Tak apalah (Tiek to, nieko tokio). Kan (tiesa, ar ne) prašo pritarimo: Sedap, kan? (Skanu, tiesa?). Pun dažnai tik pažymi kitą pasakojimo žingsnį: Dia pun cakap ... (Tai jis ir sako ...). Draugiškame pokalbyje visa tai įprasta visuose visuomenės sluoksniuose.",
+					"Aku (aš) ir kau (tu) yra artimumą rodantys įvardžiai. Jais tarpusavyje kalbasi artimi maždaug vienodo amžiaus draugai, taip pat kai kurie panašaus amžiaus broliai ir seserys: Kau nak ikut aku? (Nori eiti su manimi?), bet taip kreiptis į vyresnį, nepažįstamą žmogų ar klientą yra nemandagu. Saya (aš) tinka visada. Awak (tu) tinka lygiems ir jaunesniems už jus; į vyresnį ar nepažįstamą žmogų kreipkitės žodžiais encik (ponas), puan (ponia), pak cik (dėdė) arba mak cik (teta). Vietoj lietuviško mandagiojo „jūs“ čia vartojamas pats kreipinys.",
+					"Bendrinės kalbos formas vartokite rašydami, darbe, laiškuose ir žinutėse nepažįstamiems žmonėms, per egzaminus ir kalbėdami oficialiai. Saya tidak dapat hadir (Negaliu dalyvauti) tinka darbo laiške, o Saya tak dapat datang – susirašinėjant su kolega. Malaiziečiai laisvai pereina nuo vieno stiliaus prie kito net tame pačiame pokalbyje, todėl mokykitės atpažinti trumpąsias formas, bet rašykite pilnąsias."
+				],
+				"examples": [
+					{
+						"id": "a2-colloquial-1",
+						"text": "Aku tak tahu dia kat mana.",
+						"translation": "Nežinau, kur jis yra.",
+						"focus": "kat",
+						"distractors": [
+							"camne",
+							"dah",
+							"je"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-2",
+						"text": "Awak nak minum apa?",
+						"translation": "Ko norėtum išgerti?",
+						"focus": "nak",
+						"distractors": [
+							"kat",
+							"je",
+							"camne"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-3",
+						"text": "Saya dah makan tadi.",
+						"translation": "Aš jau valgiau.",
+						"focus": "dah",
+						"distractors": [
+							"kat",
+							"tu",
+							"camne"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-4",
+						"text": "Buku ni awak punya ke?",
+						"translation": "Ar ši knyga tavo?",
+						"focus": "ni",
+						"distractors": [
+							"kat",
+							"dah",
+							"nak"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-5",
+						"text": "Camne nak pergi ke stesen LRT dari sini?",
+						"translation": "Kaip iš čia nuvažiuoti į LRT stotį?",
+						"focus": "Camne",
+						"distractors": [
+							"Je",
+							"Tu",
+							"Kat"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-6",
+						"text": "Nasi lemak ni sedap, kan?",
+						"translation": "Šis nasi lemak skanus, tiesa?",
+						"focus": "kan",
+						"distractors": [
+							"nak",
+							"kat",
+							"je"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-7",
+						"text": "Saya mohon maaf kerana tidak dapat menghadiri mesyuarat esok.",
+						"translation": "Atsiprašau, kad negaliu dalyvauti rytojaus susirinkime. (oficialiame laiške)",
+						"focus": "tidak",
+						"distractors": [
+							"tak",
+							"tu",
+							"kat"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-colloquial-8",
+						"text": "Kau nak ikut aku pergi pasar malam?",
+						"translation": "Nori eiti su manimi į naktinį turgų? (artimam draugui)",
+						"focus": "aku",
+						"distractors": [
+							"kau",
+							"tu",
+							"ni"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tak",
+					"nak",
+					"dah",
+					"kat",
+					"je",
+					"ni",
+					"tu",
+					"camne",
+					"aku",
+					"kau"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Each other: saling and ber-...-an",
+			"lesson": {
+				"id": "a2-reciprocal",
+				"level": "a2",
+				"title": "Vienas kitą: saling ir ber-...-an",
+				"summary": "Reikšmę „vienas kitą“ malajų kalba reiškia trimis būdais: saling prieš veiksmažodį (saling membantu), rėmeliu ber-...-an (bersalaman, berkenalan) ir sudvejintu veiksmažodžiu (tolong-menolong). Vienu metu vartokite tik vieną iš jų.",
+				"pattern": [
+					"saling + veiksmažodis: saling membantu, saling menghormati",
+					"ber- + šaknis + -an: bersalaman, berpelukan, berkenalan",
+					"šaknis + tos pačios šaknies meN- forma: tolong-menolong, kejar-mengejar"
+				],
+				"body": [
+					"Lietuviškai sakome „vienas kitą“, „vienas kitam“ arba vartojame sangrąžinį veiksmažodį (apsikabinti, susipažinti); malajiškai ši mintis įeina į patį veiksmažodžio junginį. Paprasčiausia prieš veiksmažodį, dažniausiai meN- formos, dėti saling (abipusiškai, vienas kitą): Adik-beradik itu saling membantu (Tie broliai ir seserys padeda vieni kitiems), Kita mesti saling menghormati (Turime gerbti vieni kitus). Linksnio rinktis nereikia: saling nekinta. Veiksnys yra daugiskaitinis arba tai du asmenys, sujungti žodžiu dan (ir).",
+					"Nemažai kasdienių veiksmų reiškiama rėmeliu ber- + šaknis + -an. Bersalaman (paspausti vienas kitam ranką) kilęs iš salam (pasisveikinimas), berpelukan (apsikabinti) – iš peluk (apkabinti), o berkenalan (susipažinti) – iš kenal (pažinti). Sutiksite ir berjauhan (būti toli vienas nuo kito) bei bersebelahan (būti greta vienas kito). Kai veiksnys daugiskaitinis, veiksmas yra abipusis: Pasangan itu berpelukan (Ta pora apsikabino). Kai veiksnys vienaskaitinis, kitas asmuo pridedamas su dengan (su): Saya berkenalan dengan Aishah (Susipažinau su Aishah).",
+					"Trečiuoju būdu veiksmažodis sudvejinamas: šaknis, brūkšnelis ir tos pačios šaknies meN- forma. Tolong-menolong (padėti vienas kitam) kilęs iš tolong (padėti), kejar-mengejar (vaikytis vienas kitą) – iš kejar (vytis), o pukul-memukul (muštis tarpusavyje) – iš pukul (mušti). Veiksmažodis su -i ją išlaiko: hormat-menghormati (gerbti vienas kitą). Šios sudvejintos formos nusako įprotį arba vaizdą, Penduduk kampung itu suka tolong-menolong (To kaimo gyventojai mėgsta padėti vieni kitiems), ir pasitaiko daugelyje pastovių pasakymų.",
+					"Kiekvienas iš trijų būdų jau reiškia „vienas kitą“, todėl jų nekraukite vieno ant kito. Ir saling membantu, ir bantu-membantu yra taisyklinga, bet saling bantu-membantu tą patį pasako du kartus, ir malajų kalbos mokytojas tai pažymės kaip perteklių. Išgirsite ir saling berpelukan; rūpestingai rašantys saling praleidžia ir čia."
+				],
+				"examples": [
+					{
+						"id": "a2-reciprocal-1",
+						"text": "Kita mesti saling menghormati walaupun berbeza pendapat.",
+						"translation": "Turime gerbti vieni kitus, nors mūsų nuomonės skiriasi.",
+						"focus": "saling",
+						"distractors": [
+							"sendiri",
+							"paling",
+							"masing-masing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-2",
+						"text": "Kedua-dua pemimpin itu bersalaman di hadapan wartawan.",
+						"translation": "Abu vadovai žurnalistų akivaizdoje paspaudė vienas kitam ranką.",
+						"focus": "bersalaman",
+						"distractors": [
+							"salaman",
+							"menyalam",
+							"disalam"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-3",
+						"text": "Kami berkenalan semasa belajar di universiti.",
+						"translation": "Susipažinome studijuodami universitete.",
+						"focus": "berkenalan",
+						"distractors": [
+							"kenalan",
+							"mengenalkan",
+							"berkenal"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-4",
+						"text": "Penduduk kampung itu suka tolong-menolong.",
+						"translation": "To kaimo gyventojai mėgsta padėti vieni kitiems.",
+						"focus": "tolong-menolong",
+						"distractors": [
+							"pertolongan",
+							"menolong-menolong",
+							"bertolong"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-5",
+						"text": "Dua ekor kucing itu kejar-mengejar di halaman rumah.",
+						"translation": "Dvi katės vaikėsi viena kitą kieme.",
+						"focus": "kejar-mengejar",
+						"distractors": [
+							"mengejar-mengejar",
+							"terkejar",
+							"pengejar"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-6",
+						"text": "Adik-beradik itu saling membantu ketika susah.",
+						"translation": "Tie broliai ir seserys sunkiu metu padeda vieni kitiems.",
+						"focus": "membantu",
+						"distractors": [
+							"bantu-membantu",
+							"dibantu",
+							"pembantu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-7",
+						"text": "Pasangan itu berpelukan di lapangan terbang sebelum berpisah.",
+						"translation": "Prieš išsiskirdama pora oro uoste apsikabino.",
+						"focus": "berpelukan",
+						"distractors": [
+							"pelukan",
+							"memeluk",
+							"terpeluk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reciprocal-8",
+						"text": "Saya berkenalan dengan Aishah di majlis kahwin kawan saya.",
+						"translation": "Su Aishah susipažinau savo draugo vestuvėse.",
+						"focus": "dengan",
+						"distractors": [
+							"kepada",
+							"oleh",
+							"untuk"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saling",
+					"salam",
+					"peluk",
+					"kenal",
+					"tolong",
+					"kejar",
+					"bantu",
+					"hormat"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "How: adverbs with dengan and secara",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "Kaip: būdo prieveiksmiai su dengan ir secara",
+				"summary": "Malajų kalba neturi priesagos, atitinkančios lietuvišką „-ai“. Kaip kas daroma, pasakoma su dengan prieš būdvardį (dengan cepat), secara (būdas: secara rasmi) arba sudvejintu būdvardžiu (perlahan-lahan). Junginys su dengan eina po veiksmažodžio ir papildinio, sudvejinta forma gali eiti ir prieš.",
+				"pattern": [
+					"veiksmažodis (+ papildinys) + dengan + būdvardis: menjawab dengan betul",
+					"secara + būdvardis: secara rasmi, secara langsung, secara percuma",
+					"sudvejinta: perlahan-lahan, cepat-cepat, baik-baik"
+				],
+				"body": [
+					"Būdo prieveiksmis malajiškai sudaromas prieš būdvardį dedant dengan (su): dengan cepat (greitai), dengan baik (gerai), dengan teliti (atidžiai). Šis junginys eina po veiksmažodžio, o jei yra papildinys, po papildinio: Dia menjawab soalan itu dengan betul (Ji į tą klausimą atsakė teisingai), Pelajar itu membaca arahan dengan teliti (Tas mokinys atidžiai perskaitė nurodymus). Lietuviškai prieveiksmis dažnai stovi prieš veiksmažodį, todėl saugokitės šią tvarką perkelti į malajų kalbą. Rašant tai patikimiausias būdas. Daug būdvardžių, ypač šnekoje, po veiksmažodžio gali stovėti ir vieni: Cakap kuat sikit (Kalbėk truputį garsiau), Dia lari laju (Jis greitai bėga).",
+					"Secara (tam tikru būdu) nusako ne veiksmo greitį ar kokybę, o jo būdą arba oficialų pobūdį. Šis žodis dažnas oficialioje kalboje, žiniose ir darbe: secara rasmi (oficialiai), secara langsung (tiesiogiai), secara percuma (nemokamai), secara sukarela (savanoriškai). Pameran itu dibuka secara rasmi oleh menteri (Parodą oficialiai atidarė ministras). Apytikriai galima sakyti, kad dengan atsako, kaip gerai ar kaip greitai, o secara – kokiu būdu ar kokiu keliu.",
+					"Sudvejinus būdvardį gaunamas trečias prieveiksmio tipas, dažnai švelnesnio ar vaizdingesnio atspalvio: perlahan-lahan (lėtai, pamažu), cepat-cepat (skubiai), baik-baik (atsargiai, kaip reikiant), diam-diam (tyliai, slapčia). Jaga diri baik-baik (Gerai savimi rūpinkis). Šios sudvejintos formos gali eiti ir prieš veiksmažodį: Dia cepat-cepat menutup pintu (Ji skubiai uždarė duris), arba, siekiant įspūdžio, sakinio pradžioje: Perlahan-lahan, dia membuka pintu (Pamažu jis atidarė duris). Junginiai su dengan paprastai lieka po veiksmažodžio. Junginiai su secara dažniausiai taip pat, bet žinių tekstuose jie neretai dedami prieš jį: Menteri itu secara rasmi membuka pameran (Ministras oficialiai atidarė parodą)."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "Dia menjawab soalan itu dengan betul.",
+						"translation": "Ji į tą klausimą atsakė teisingai.",
+						"focus": "dengan",
+						"distractors": [
+							"oleh",
+							"kepada",
+							"untuk"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "Pameran itu dibuka secara rasmi oleh menteri.",
+						"translation": "Parodą oficialiai atidarė ministras.",
+						"focus": "secara",
+						"distractors": [
+							"oleh",
+							"sangat",
+							"paling"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "Perlawanan akhir itu disiarkan secara langsung di televisyen.",
+						"translation": "Finalas buvo tiesiogiai transliuojamas per televiziją.",
+						"focus": "langsung",
+						"distractors": [
+							"sedih",
+							"kuat",
+							"melangsungkan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "Tolong pandu perlahan-lahan, jalan ini licin.",
+						"translation": "Prašau vairuoti lėtai, šis kelias slidus.",
+						"focus": "perlahan-lahan",
+						"distractors": [
+							"perlahan-perlahan",
+							"lahan-lahan",
+							"berlahan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Dia cepat-cepat menutup pintu apabila hujan turun.",
+						"translation": "Kai pradėjo lyti, ji skubiai uždarė duris.",
+						"focus": "cepat-cepat",
+						"distractors": [
+							"cepat-cepatan",
+							"dicepatkan",
+							"kecepatan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "Pelajar itu membaca arahan dengan teliti.",
+						"translation": "Tas mokinys atidžiai perskaitė nurodymus.",
+						"focus": "dengan teliti",
+						"distractors": [
+							"teliti dengan",
+							"menteliti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "Cakap kuat sikit, saya tak dengar.",
+						"translation": "Kalbėk truputį garsiau, negirdžiu.",
+						"focus": "kuat",
+						"distractors": [
+							"kekuatan",
+							"menguatkan",
+							"berkuat"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "Jaga diri baik-baik di sana.",
+						"translation": "Gerai ten savimi rūpinkis.",
+						"focus": "baik-baik",
+						"distractors": [
+							"kebaikan",
+							"berbaik",
+							"terbaik"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dengan",
+					"secara",
+					"cepat",
+					"perlahan",
+					"baik",
+					"rasmi",
+					"langsung",
+					"teliti"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Some, every, about: beberapa, setiap, kira-kira",
+			"lesson": {
+				"id": "a2-quantity",
+				"level": "a2",
+				"title": "Keli, kiekvienas, apie: beberapa, setiap, kira-kira",
+				"summary": "Kiekio žodžiai eina prieš daiktavardį, o daiktavardis nedvejinamas: beberapa buku, semua pelajar, setiap hari. Masing-masing reiškia kiekvienas (savo), seluruh – visas, kira-kira ir lebih kurang – apie; dalis reiškia separuh, setengah, suku ir peratus.",
+				"pattern": [
+					"beberapa / banyak / semua + daiktavardis (nesudvejintas): beberapa buku",
+					"setiap hari, masing-masing, seluruh negara",
+					"kira-kira / lebih kurang dua jam; separuh, setengah kilo, suku, 30 peratus"
+				],
+				"body": [
+					"Kiekio žodžiai eina prieš daiktavardį: beberapa (keli, keletas), banyak (daug), sedikit (truputis, nedaug; šnekoje sikit), semua (visi, visas) ir segala (visi, visoks; oficialiau). Kiekio žodis jau pasako, kad daiktų ne vienas, todėl daiktavardis nedvejinamas: beberapa buku (kelios knygos), o ne beberapa buku-buku, ir semua pelajar (visi mokiniai). Tarp jų gali įsiterpti klasifikatorius (skaičiuojamasis žodis): beberapa orang pelajar (keli mokiniai). Semua gali eiti ir po įvardžio: mereka semua (jie visi). Segala tinka oficialiai kalbai ir abstrakčioms sąvokoms: segala usaha (visos pastangos).",
+					"Po setiap (kiekvienas, kas) ir lygiai taip pat bendrinės kalbos žodžio tiap-tiap (kiekvienas, kas) eina nesudvejintas daiktavardis: setiap hari (kiekvieną dieną), tiap-tiap pagi (kiekvieną rytą). Masing-masing (kiekvienas, kiekvienas savo) dažniausiai eina po daiktavardžio arba stovi vienas: Mereka membawa beg masing-masing (Kiekvienas iš jų atsinešė savo krepšį). Seluruh (visas, ištisas) apima vieną dalyką ištisai: seluruh negara (visa šalis), seluruh keluarga (visa šeima).",
+					"Apytiksliam skaičiui vartokite kira-kira (apie, maždaug), lebih kurang (daugmaž, apie; labai dažnas šnekoje) arba oficialesnį sekitar (apie): kira-kira dua jam (apie dvi valandas). Kalbant apie dalis, separuh (pusė) vartojamas grupės ar daikto daliai: separuh daripada pelajar (pusė mokinių). Setengah (pusė) vartojamas matams ir laikrodžio laikui: setengah kilo (pusė kilogramo), pukul dua setengah (pusė trijų). Būkite atidūs: malajiškai pusvalandis pridedamas prie jau praėjusios valandos (dvi ir pusė), o lietuviškai minime ateinančią valandą. Nepainiokite setengah su sesetengah (kai kurie): sesetengah orang (kai kurie žmonės). Suku (ketvirtis) vartojamas junginiuose suku jam (ketvirtis valandos) ir pukul lapan suku (penkiolika minučių po aštuonių). Procentai reiškiami žodžiu peratus (procentas): 30 peratus. Persen yra indoneziečių kalbos žodis."
+				],
+				"examples": [
+					{
+						"id": "a2-quantity-1",
+						"text": "Saya membeli beberapa buku cerita semalam.",
+						"translation": "Vakar nusipirkau kelias pasakojimų knygas.",
+						"focus": "buku",
+						"distractors": [
+							"buku-buku",
+							"bukuan"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-2",
+						"text": "Setiap pagi, ayah berjoging di taman.",
+						"translation": "Kiekvieną rytą tėtis bėgioja parke.",
+						"focus": "Setiap",
+						"distractors": [
+							"Semua",
+							"Masing-masing",
+							"Segala"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-3",
+						"text": "Para pelajar diminta membawa bekal masing-masing.",
+						"translation": "Mokinių paprašyta atsinešti kiekvienam savo maisto.",
+						"focus": "masing-masing",
+						"distractors": [
+							"setiap",
+							"seluruh",
+							"beberapa"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-4",
+						"text": "Berita itu tersebar ke seluruh negara.",
+						"translation": "Žinia pasklido po visą šalį.",
+						"focus": "seluruh",
+						"distractors": [
+							"masing-masing",
+							"sedikit",
+							"kira-kira"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-5",
+						"text": "Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa kira-kira dua jam.",
+						"translation": "Kelionė iš Kvala Lumpūro į Ipohą trunka apie dvi valandas.",
+						"focus": "kira-kira",
+						"distractors": [
+							"kira",
+							"berkira",
+							"sekira-kira"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-6",
+						"text": "Saya nak setengah kilo udang, ya.",
+						"translation": "Norėčiau pusės kilogramo krevečių, gerai?",
+						"focus": "setengah",
+						"distractors": [
+							"peratus",
+							"seluruh",
+							"masing-masing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-7",
+						"text": "Lebih kurang 30 peratus pekerja syarikat itu bekerja dari rumah.",
+						"translation": "Maždaug 30 procentų tos įmonės darbuotojų dirba iš namų.",
+						"focus": "peratus",
+						"distractors": [
+							"persen",
+							"suku",
+							"separuh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-8",
+						"text": "Kelas bermula pada pukul lapan suku.",
+						"translation": "Pamoka prasideda penkiolika minučių po aštuonių.",
+						"focus": "suku",
+						"distractors": [
+							"separuh",
+							"peratus",
+							"sukuan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beberapa",
+					"sedikit",
+					"banyak",
+					"semua",
+					"segala",
+					"setiap",
+					"masing-masing",
+					"seluruh",
+					"separuh",
+					"setengah",
+					"suku",
+					"peratus"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "The prefix se-: one, as ... as, the whole",
+			"lesson": {
+				"id": "a2-se",
+				"level": "a2",
+				"title": "Priešdėlis se-: vienas, toks ... kaip, visas",
+				"summary": "Priešdėlis se- yra sutrumpintas satu (vienas): seorang, sebuah, sehari. Su būdvardžiu jis reiškia „toks ... kaip“ (setinggi ayah). Su daiktavardžiu gali reikšti visas arba tas pats (sekampung, sekelas), o se-...-nya atitinka „kuo“ su aukščiausiuoju laipsniu.",
+				"pattern": [
+					"se- + klasifikatorius arba matas: seorang abang, sebuah kereta, sehari",
+					"se- + būdvardis: setinggi ayah, tidak seberat yang saya sangka",
+					"sekampung, sekelas, serumah; sebaik-baiknya, secepat mungkin"
+				],
+				"body": [
+					"Priešdėlis se- yra sutrumpintas satu (vienas). Jis dedamas prie klasifikatorių (skaičiuojamųjų žodžių) ir prie laiko bei kiekio matų: seorang abang (vienas vyresnis brolis), sebuah kereta (vienas automobilis), sehari (viena diena), seminggu (viena savaitė), sekali (vieną kartą). Taip įprastai pasakoma „vienas“ su klasifikatoriumi; satu orang abang skamba nerangiai. Savarankiškas satu vartojamas skaičiuojant arba pabrėžiant skaičių: satu, dua, tiga.",
+					"Su būdvardžiu se- reiškia „toks ... kaip“, o tai, su kuo lyginama, eina iškart po jo, be jokio papildomo žodžio, atitinkančio lietuvišką „kaip“: Adik saya sudah setinggi ayah (Mano jaunesnis brolis jau tokio pat ūgio kaip tėtis), Beg ini tidak seberat yang saya sangka (Šis krepšys ne toks sunkus, kaip maniau). Tą pačią mintį galima reikšti žodžiais sama (toks pat) ir dengan (su): sama besar dengan (tokio pat dydžio kaip). Vartokite vieną arba kitą būdą; sama sebesar juos sumaišo ir yra klaida.",
+					"Su daiktavardžiu se- gali reikšti visas arba tas pats. Seluruh (visas, ištisas) yra senas tokio tipo žodis: seluruh negara (visa šalis). Orang sekampung (visas kaimas, to paties kaimo žmonės) kilęs iš kampung (kaimas). Dažniau jis reiškia, kad kažkas yra bendra: sekelas (iš vienos klasės), serumah (gyvenantys viename name), sebaya (vienmetis, to paties amžiaus). Kami sekelas dulu (Anksčiau mokėmės vienoje klasėje).",
+					"Se- + sudvejintas būdvardis + -nya atitinka lietuvišką „kuo“ su aukščiausiuoju laipsniu: sebaik-baiknya (kuo geriausiai), secepat-cepatnya (kuo greičiausiai), selewat-lewatnya (vėliausiai, ne vėliau kaip). Kitas dažnas būdas yra se- + būdvardis + mungkin (galbūt, įmanoma): secepat mungkin (kuo greičiau). Abu dažni nurodymuose ir oficialiuose prašymuose."
+				],
+				"examples": [
+					{
+						"id": "a2-se-1",
+						"text": "Saya ada seorang abang dan dua orang kakak.",
+						"translation": "Turiu vieną vyresnį brolį ir dvi vyresnes seseris.",
+						"focus": "seorang",
+						"distractors": [
+							"satu",
+							"seekor",
+							"sebuah"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-2",
+						"text": "Adik saya sudah setinggi ayah.",
+						"translation": "Mano jaunesnis brolis jau tokio pat ūgio kaip tėtis.",
+						"focus": "setinggi",
+						"distractors": [
+							"tinggi",
+							"tertinggi",
+							"ketinggian"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-3",
+						"text": "Beg ini tidak seberat yang saya sangka.",
+						"translation": "Šis krepšys ne toks sunkus, kaip maniau.",
+						"focus": "seberat",
+						"distractors": [
+							"berat",
+							"terberat",
+							"keberatan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-4",
+						"text": "Kami sekelas semasa di sekolah rendah.",
+						"translation": "Pradinėje mokykloje mokėmės vienoje klasėje.",
+						"focus": "sekelas",
+						"distractors": [
+							"kelas",
+							"berkelas",
+							"sekelasnya"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-5",
+						"text": "Orang sekampung datang membantu menyediakan majlis perkahwinan itu.",
+						"translation": "Visas kaimas atėjo padėti rengti tų vestuvių.",
+						"focus": "sekampung",
+						"distractors": [
+							"berkampung",
+							"perkampungan",
+							"pekampung"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-6",
+						"text": "Sila hantar borang ini secepat mungkin.",
+						"translation": "Prašom išsiųsti šią formą kuo greičiau.",
+						"focus": "secepat",
+						"distractors": [
+							"cepat",
+							"tercepat",
+							"kecepatan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-7",
+						"text": "Gunakan masa cuti anda sebaik-baiknya.",
+						"translation": "Kuo geriausiai išnaudokite savo atostogas.",
+						"focus": "sebaik-baiknya",
+						"distractors": [
+							"kebaikan",
+							"baiknya",
+							"sebaiknya-baik"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-8",
+						"text": "Rumah Ali sebesar rumah saya.",
+						"translation": "Ali namas tokio pat dydžio kaip mano.",
+						"focus": "sebesar",
+						"distractors": [
+							"sama sebesar",
+							"besar",
+							"terbesar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"seorang",
+					"sehari",
+					"seluruh",
+					"satu",
+					"sama",
+					"mungkin"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "How long and since when: selama, sejak, sudah ... lama",
+			"lesson": {
+				"id": "a2-duration",
+				"level": "a2",
+				"title": "Kiek laiko ir nuo kada: selama, sejak, sudah ... lama",
+				"summary": "Berapa lama? klausia, kiek laiko. Selama nurodo trukmę (selama dua jam), sejak – pradžios tašką (sejak 2020), o sudah + laikotarpis pasako, kiek laiko kas nors jau trunka. Lagi dua hari reiškia po dviejų dienų, o ... yang lalu – prieš.",
+				"pattern": [
+					"Berapa lama? / selama seminggu / sejak tahun 2020",
+					"Saya sudah lima tahun belajar bahasa Jepun.",
+					"lagi dua hari = dua hari lagi (po dviejų dienų); tiga tahun yang lalu (prieš)"
+				],
+				"body": [
+					"Klausdami, kiek laiko kas trunka, sakykite berapa lama (kiek laiko; pažodžiui kiek ilgai): Berapa lama awak tinggal di Kuching? (Kiek laiko gyvenai Kučinge?). Atsakoma žodžiu selama (per, trukmės žodis) + laikotarpis: selama dua jam (dvi valandas), selama seminggu (savaitę). Lietuviškai trukmei dažniausiai užtenka galininko, o malajų kalba linksnių neturi, tad trukmę čia žymi selama. Jis vienodai tinka praeičiai, dabarčiai ir planams, nes malajiški veiksmažodžiai laiko nerodo.",
+					"Po sejak (nuo) turi eiti laiko taškas, o ne trukmė: sejak tahun 2020 (nuo 2020 metų), sejak kecil (nuo mažens), sejak pagi (nuo ryto). Kartu dažnai vartojamas sudah (jau): Dia sudah bekerja di syarikat itu sejak tahun 2020 (Ji toje įmonėje dirba nuo 2020 metų). Sejak tiga tahun yra klaida, nes treji metai yra trukmė; sakykite selama tiga tahun arba sejak tiga tahun yang lalu.",
+					"Kai kas nors prasidėjo anksčiau ir dar tęsiasi, lietuviškai sakome „jau penkerius metus mokausi“. Malajiškai tam paprastai vartojamas sudah + laikotarpis, kuris eina prieš veiksmažodį arba po jo: Saya sudah lima tahun belajar bahasa Jepun arba Saya sudah belajar bahasa Jepun selama lima tahun (Jau penkerius metus mokausi japonų kalbos). Sudah lama (jau seniai, jau ilgai) tikslios trukmės nenurodo: Saya sudah lama tinggal di sini (Jau seniai čia gyvenu).",
+					"Ateities įvykiui nurodyti vartokite lagi (dar, dar liko) su laikotarpiu; lagi eina prieš jį arba po jo: Lagi dua hari arba Dua hari lagi (Po dviejų dienų). Kalbėdami apie praeitį, po laikotarpio pridėkite yang lalu (prieš): tiga tahun yang lalu (prieš trejus metus). Lietuviškas „prieš“ stovi pirma laikotarpio, o yang lalu – po jo. Šnekoje dažnas lepas (po, praėjęs): dua hari lepas (prieš dvi dienas), o minggu lalu arba minggu lepas reiškia praėjusią savaitę."
+				],
+				"examples": [
+					{
+						"id": "a2-duration-1",
+						"text": "Berapa lama awak tinggal di Kuching?",
+						"translation": "Kiek laiko gyvenai Kučinge?",
+						"focus": "lama",
+						"distractors": [
+							"sejak",
+							"selama",
+							"bila"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-duration-2",
+						"text": "Kami bercuti di Sabah selama seminggu.",
+						"translation": "Savaitę atostogavome Sabahe.",
+						"focus": "selama",
+						"distractors": [
+							"sejak",
+							"semasa",
+							"ketika"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-duration-3",
+						"text": "Dia sudah bekerja di syarikat itu sejak tahun 2020.",
+						"translation": "Ji toje įmonėje dirba nuo 2020 metų.",
+						"focus": "sejak",
+						"distractors": [
+							"lagi",
+							"lama",
+							"berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-duration-4",
+						"text": "Saya sudah lima tahun belajar bahasa Jepun.",
+						"translation": "Jau penkerius metus mokausi japonų kalbos.",
+						"focus": "sudah",
+						"distractors": [
+							"sejak",
+							"berapa",
+							"lalu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-duration-5",
+						"text": "Lagi dua hari, kita akan bercuti ke Pulau Redang.",
+						"translation": "Po dviejų dienų vyksime atostogauti į Redango salą.",
+						"focus": "Lagi",
+						"distractors": [
+							"Sejak",
+							"Lama",
+							"Lalu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-duration-6",
+						"text": "Kami berpindah ke Shah Alam tiga tahun yang lalu.",
+						"translation": "Į Šah Alamą persikraustėme prieš trejus metus.",
+						"focus": "lalu",
+						"distractors": [
+							"lagi",
+							"lama",
+							"sejak"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lama",
+					"selama",
+					"sejak",
+					"sudah",
+					"lagi",
+					"lalu",
+					"lepas",
+					"berapa"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "The many jobs of -nya",
+			"lesson": {
+				"id": "a2-nya",
+				"level": "a2",
+				"title": "Daug -nya vaidmenų",
+				"summary": "Galūnė -nya reiškia jo arba jos (bukunya), nurodo jau žinomą dalyką (Harganya mahal), po veiksmažodžio ar prielinksnio atstoja jį, ją (melihatnya, untuknya) ir sudaro dažnus prieveiksmius: rupanya, nampaknya, sebenarnya, biasanya.",
+				"pattern": [
+					"bukunya (jo / jos knyga) / Harganya mahal. (Kaina didelė.)",
+					"Saya melihatnya. / Hadiah ini untuknya.",
+					"rupanya, nampaknya, sebenarnya, biasanya / Apa namanya?"
+				],
+				"body": [
+					"Galūnė -nya yra prijungiama dia (jis, ji) forma, ir pirmasis jos darbas – reikšti priklausymą: bukunya (jo arba jos knyga), rumahnya (jo arba jos namas). Giminės ji neskiria. Ji vartojama ir kalbant apie daiktus bei gyvūnus: Kucing itu, ekornya panjang (Tos katės uodega ilga). Kieno tai yra, parodo kontekstas; kai norima pasakyti aiškiau, šnekoje lygiai taip pat dažnai sakoma buku dia (jos knyga). Ten, kur daiktas priklauso pačiam veiksniui, lietuviškai verčiame ne „jo“ ar „jos“, o „savo“; malajiškai -nya gali tikti abiem atvejais.",
+					"Antrasis darbas artimas kitų kalbų žymimajam artikeliui, kurio lietuvių kalba neturi. Prie daiktavardžio -nya gali rodyti į tai, apie ką jau kalbama: Baju itu cantik, tetapi harganya mahal (Tie marškiniai gražūs, bet kaina didelė). Klausimuose tai sutinkama nuolat: Berapa harganya? (Kiek tai kainuoja?), Apa namanya? (Kaip tai vadinasi? arba Koks jo vardas?). Šnekoje su būdvardžiu susidaro sušukimas: Comelnya! (Kokia miela!).",
+					"Trečia, -nya eina papildiniu ir reiškia jį, ją ar tai. Ji jungiama prie veiksmažodžio, Saya melihatnya (Aš jį mačiau), arba prie prielinksnio: untuknya (jai, skirta jai), kepadanya (jam), dengannya (su juo). Tai rašytinis pasakymo saya melihat dia atitikmuo; pastarąjį dauguma žmonių sako garsiai kalbėdami. Tiesiai po prielinksnių di (vietoje), ke (į) ir dari (iš) -nya nevartojama; sakoma padanya (pas jį, ant jo), kepadanya (jam), daripadanya (iš jo) arba di dalamnya (jo viduje).",
+					"Galiausiai -nya sudaro grupę visam sakiniui taikomų prieveiksmių, kuriuos girdėsite nuolat: rupanya (pasirodo), nampaknya (atrodo), sebenarnya (iš tikrųjų), biasanya (paprastai), agaknya (turbūt, ko gero). Dažniausiai jie pradeda sakinį: Rupanya, dia orang Korea (Pasirodo, ji korėjietė), Biasanya saya bangun pukul enam (Paprastai keliuosi šeštą)."
+				],
+				"examples": [
+					{
+						"id": "a2-nya-1",
+						"text": "Ali tertinggal begnya di dalam bas.",
+						"translation": "Ali paliko savo krepšį autobuse.",
+						"focus": "begnya",
+						"distractors": [
+							"beg-nya",
+							"nyabeg",
+							"begdia"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-2",
+						"text": "Baju itu cantik, tetapi harganya sangat mahal.",
+						"translation": "Tie marškiniai gražūs, bet jų kaina labai didelė.",
+						"focus": "harganya",
+						"distractors": [
+							"harga-nya",
+							"dia harga",
+							"harganyakah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-3",
+						"text": "Saya sudah lama tidak melihatnya.",
+						"translation": "Jau seniai jo nemačiau.",
+						"focus": "melihatnya",
+						"distractors": [
+							"melihat-nya",
+							"nyamelihat",
+							"melihatdia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-4",
+						"text": "Saya membeli hadiah ini untuknya.",
+						"translation": "Šią dovaną nupirkau jai.",
+						"focus": "untuknya",
+						"distractors": [
+							"untuk-nya",
+							"nya untuk",
+							"untukdia"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-5",
+						"text": "Saya ingatkan dia orang Jepun. Rupanya, dia orang Korea.",
+						"translation": "Maniau, kad ji japonė. Pasirodo, ji korėjietė.",
+						"focus": "Rupanya",
+						"distractors": [
+							"Rupa",
+							"Merupakan",
+							"Berupa"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-6",
+						"text": "Biasanya saya bangun pukul enam pagi.",
+						"translation": "Paprastai keliuosi šeštą valandą ryto.",
+						"focus": "Biasanya",
+						"distractors": [
+							"Membiasakan",
+							"Biasakah",
+							"Dibiasakan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-7",
+						"text": "Nampaknya hujan akan turun petang ini.",
+						"translation": "Atrodo, šiandien po pietų lis.",
+						"focus": "Nampaknya",
+						"distractors": [
+							"Kenampakan",
+							"Dinampak",
+							"Nampakkah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-nya-8",
+						"text": "Comelnya kucing ini! Apa namanya?",
+						"translation": "Kokia miela ši katė! Koks jos vardas?",
+						"focus": "namanya",
+						"distractors": [
+							"nama-nya",
+							"dia nama",
+							"namakah"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-nya",
+					"rupanya",
+					"nampaknya",
+					"sebenarnya",
+					"biasanya",
+					"agaknya"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Asking, inviting, offering: jemput, mari, boleh tak",
+			"lesson": {
+				"id": "a2-want-to-do",
+				"level": "a2",
+				"title": "Prašyti, kviesti, siūlyti: jemput, mari, boleh tak",
+				"summary": "Jemput kviečia (Jemput masuk), mari ir jom ragina ką nors daryti kartu, boleh tak prašo paslaugos, apa kata siūlo planą, o nak tak arba mahu tak siūlo ką nors kitam. Švelniai atsisakoma su tak apa, o kad nereikia, sakoma tak payah arba tak usah.",
+				"pattern": [
+					"Jemput masuk. / Mari kita pergi. / Jom makan!",
+					"Boleh tak awak tolong saya? / Apa kata kita ...? / Awak nak tak ...?",
+					"Tak apa, terima kasih. / Tak payah. / Tak usah."
+				],
+				"body": [
+					"Jemput (kviesti) yra šiltas ir mandagus būdas pasitikti žmogų arba ką nors pasiūlyti: Jemput masuk (Prašom užeiti), Jemput makan (Prašom vaišintis), Jemput datang ke rumah terbuka kami (Kviečiame į mūsų atvirų durų šventę). Mari (ateik, nagi) kviečia ką nors daryti kartu ir tinka bet kokioje aplinkoje: Mari kita mulakan (Pradėkime). Jom (einam, nagi) yra kasdienis šnekamasis jo atitikmuo, girdimas visoje Malaizijoje: Jom makan! (Einam valgyti!). Lietuviškai šią reikšmę turi veiksmažodžio forma (pradėkime, eikime), malajiškai veiksmažodis nesikeičia, o kvietimą perteikia mari arba jom.",
+					"Norėdami ko nors paprašyti, po boleh (galėti) dėkite tak (ne): Boleh tak awak tolong saya? (Ar galėtum man padėti?). Rašytinė forma yra Bolehkah ...? Siūlydami planą, pradėkite žodžiais apa kata (o gal, kaip manai, jei; pažodžiui ką sakai): Apa kata kita tengok wayang malam ini? (O gal šįvakar pažiūrėtume filmą?). Norėdami ką nors pasiūlyti arba paklausti, ko žmogus nori, vartokite nak tak arba mahu tak (ar nori): Awak nak tak teh tarik? (Ar nori teh tarik?), Awak mahu tak saya hantar balik? (Ar nori, kad parvežčiau tave namo?).",
+					"Malaiziečiai iš mandagumo pasiūlymo dažnai vieną kartą atsisako, todėl šeimininkas gali paklausti dar kartą. Švelniausiai atsisakoma sakant tak apa (nieko tokio, nereikia) kartu su terima kasih (ačiū): Tak apa, terima kasih. Saya sudah kenyang (Nereikia, ačiū. Aš jau sotus). Tak payah (nereikia) ir tak usah (nereikia, nesivargink) pasako žmogui, kad jam ko nors daryti nebūtina: Tak payah bawa apa-apa (Nieko nešti nereikia). Oficialioje kalboje sakykite tidak perlu (nebūtina, nereikia). Pridėjus lah, šie pasakymai dar sušvelnėja: Tak payahlah."
+				],
+				"examples": [
+					{
+						"id": "a2-want-to-do-1",
+						"text": "Jemput masuk, jangan malu-malu.",
+						"translation": "Prašom užeiti, nesivaržykite.",
+						"focus": "Jemput",
+						"distractors": [
+							"Mahu",
+							"Kata",
+							"Payah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-2",
+						"text": "Jom kita pergi makan nasi kandar!",
+						"translation": "Einam valgyti nasi kandar!",
+						"focus": "Jom",
+						"distractors": [
+							"Jemput",
+							"Payah",
+							"Kata"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-3",
+						"text": "Boleh tak awak tolong angkat barang-barang ini?",
+						"translation": "Ar galėtum padėti panešti šiuos daiktus?",
+						"focus": "tak",
+						"distractors": [
+							"mari",
+							"jom",
+							"usah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-4",
+						"text": "Apa kata kita tengok wayang malam ini?",
+						"translation": "O gal šįvakar pažiūrėtume filmą?",
+						"focus": "kata",
+						"distractors": [
+							"cakap",
+							"bilang",
+							"sebut"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-5",
+						"text": "Awak mahu tak saya hantar balik?",
+						"translation": "Ar nori, kad parvežčiau tave namo?",
+						"focus": "mahu",
+						"distractors": [
+							"jemput",
+							"payah",
+							"usah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-6",
+						"text": "Tak apa, terima kasih. Saya sudah kenyang.",
+						"translation": "Nereikia, ačiū. Aš jau sotus.",
+						"focus": "Tak apa",
+						"distractors": [
+							"Apa kata",
+							"Jemput",
+							"Jom"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-7",
+						"text": "Tak payah bawa apa-apa, kami dah sediakan semuanya.",
+						"translation": "Nieko nešti nereikia, mes jau viską paruošėme.",
+						"focus": "payah",
+						"distractors": [
+							"kata",
+							"jemput",
+							"mari"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-want-to-do-8",
+						"text": "Mari kita mulakan mesyuarat ini.",
+						"translation": "Pradėkime šį susirinkimą.",
+						"focus": "Mari",
+						"distractors": [
+							"Jemput",
+							"Payah",
+							"Kata"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jemput",
+					"mari",
+					"jom",
+					"boleh",
+					"kata",
+					"mahu",
+					"payah",
+					"usah"
+				]
+			}
+		}
+	]
+}

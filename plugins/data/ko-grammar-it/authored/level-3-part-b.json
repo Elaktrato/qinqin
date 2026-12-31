@@ -1,0 +1,1354 @@
+{
+	"level": {
+		"id": "level-3"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "Casual -자, -아라, -니",
+			"lesson": {
+				"id": "l3-ja-ara",
+				"level": "level-3",
+				"title": "Le forme familiari: -자, -아/어라, -니?",
+				"summary": "Quando si parla o si scrive in modo familiare, -자 propone di fare qualcosa insieme (가자!, andiamo!), -아/어라 è un ordine secco (빨리 와라!, vieni subito!) e -니? o -냐? fa una domanda (뭐 하니?, che fai?).",
+				"pattern": [
+					"proposta: radice + 자: 먹자, 가자; proposta negativa: -지 말자",
+					"ordine: -아/어라: 먹어라, 해라; divieto: -지 마",
+					"domanda: radice + 니? / 냐?: 어디 가니?, 뭐 먹냐?"
+				],
+				"body": [
+					"Queste forme appartengono allo stile piano, che si usa con gli amici e i bambini e nei diari. -자 è la proposta familiare e corrisponde alla nostra prima persona plurale esortativa: 우리 영화 보자! (Guardiamo un film!), 오늘은 일찍 자자 (Stasera andiamo a letto presto). L'ordine in -아/어라 suona severo, come detto da un genitore: 숙제해라 (Fa' i compiti), 조심해라 (Sta' attento). Nel 반말, il modo di parlare confidenziale senza 요, per essere meno bruschi spesso si dice solo 와, 먹어.",
+					"-니? fa una domanda familiare dal tono dolce, tipica degli adulti che parlano ai bambini: 밥 먹었니? (Hai mangiato?). -냐? suona più rude e si usa tra amici stretti. «Non farlo» nel 반말 è -지 마: 가지 마 (Non andare). Queste forme sono anche la base del discorso indiretto (-자고, -(으)라고, -냐고), che vedrai in una lezione successiva."
+				],
+				"examples": [
+					{
+						"id": "l3-ja-ara-1",
+						"text": "우리 영화 보자!",
+						"translation": "Guardiamo un film!",
+						"focus": "보자",
+						"distractors": [
+							"봐자",
+							"보요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ja-ara-2",
+						"text": "오늘은 일찍 자자.",
+						"reading": "오느른 일찍 자자.",
+						"translation": "Stasera andiamo a letto presto.",
+						"focus": "자자",
+						"distractors": [
+							"자라",
+							"자니"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ja-ara-3",
+						"text": "숙제해라.",
+						"reading": "숙쩨해라.",
+						"translation": "Fa' i compiti.",
+						"focus": "숙제해라",
+						"distractors": [
+							"숙제하라요",
+							"숙제하자"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ja-ara-4",
+						"text": "밥 먹었니?",
+						"reading": "밤 머건니?",
+						"translation": "Hai mangiato?",
+						"focus": "먹었니",
+						"distractors": [
+							"먹었니요",
+							"먹었자"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ja-ara-5",
+						"text": "가지 마.",
+						"translation": "Non andare.",
+						"focus": "마",
+						"distractors": [
+							"않아",
+							"못해"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ja-ara-6",
+						"text": "같이 점심 먹자.",
+						"reading": "가치 점심 먹짜.",
+						"translation": "Pranziamo insieme.",
+						"focus": "먹자",
+						"distractors": [
+							"먹어라",
+							"먹니"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "-지요 / -죠",
+			"lesson": {
+				"id": "l3-jiyo",
+				"level": "level-3",
+				"title": "Vero? Cercare conferma: -지요 (-죠)",
+				"summary": "La radice + -지요, che nel parlato diventa di solito -죠, cerca l'accordo di chi ascolta o ammorbidisce un'affermazione: 날씨가 좋죠? (Bel tempo, vero?), 물론이죠 (Certo).",
+				"pattern": [
+					"radice + 지요 / 죠: 맛있죠?, 그렇죠",
+					"N이지요 / N(vocale)지요: 학생이죠?, 친구죠",
+					"passato: -았/었죠: 봤죠?"
+				],
+				"body": [
+					"Con -지요 chi parla dà per scontato che l'altro lo sappia già o sia d'accordo, come quando in italiano aggiungiamo «vero?» o «no?»: 한국 음식 좋아하시죠? (Le piace la cucina coreana, vero?), 이 영화 정말 재미있죠? (Questo film è proprio bello, no?). In coreano però non è una parola aggiunta in fondo alla frase, ma una desinenza del verbo. Si attacca a qualsiasi radice; 이다 dà 이죠 dopo una consonante e 죠 dopo una vocale.",
+					"In un'affermazione -죠 rende la risposta naturale e sicura: 그럼요, 알죠 (Certo che lo so), 제가 하죠 (Allora lo faccio io). Con una parola interrogativa la domanda diventa più gentile: 누구시죠? (Scusi, Lei chi è?), 어디 가시죠? (Dove va, scusi?). Nello scritto trovi -지요; nel parlato quasi sempre -죠."
+				],
+				"examples": [
+					{
+						"id": "l3-jiyo-1",
+						"text": "날씨가 정말 좋죠?",
+						"reading": "날씨가 정말 조쵸?",
+						"translation": "Il tempo è proprio bello, vero?",
+						"focus": "좋죠",
+						"distractors": [
+							"좋아죠",
+							"좋지죠"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-jiyo-2",
+						"text": "한국 음식 좋아하시죠?",
+						"reading": "한국 음식 조아하시죠?",
+						"translation": "Le piace la cucina coreana, vero?",
+						"focus": "좋아하시죠",
+						"distractors": [
+							"좋아해시죠",
+							"좋아하세죠"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-jiyo-3",
+						"text": "그럼요, 알죠.",
+						"reading": "그럼뇨, 알죠.",
+						"translation": "Certo che lo so.",
+						"focus": "알죠",
+						"distractors": [
+							"아죠",
+							"알아죠"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-jiyo-4",
+						"text": "누구시죠?",
+						"translation": "Scusi, Lei chi è?",
+						"focus": "누구시죠",
+						"distractors": [
+							"누구세죠",
+							"누구셔죠"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-jiyo-5",
+						"text": "어제 그 영화 봤죠?",
+						"reading": "어제 그 영화 봗쬬?",
+						"translation": "Ieri ha visto quel film, vero?",
+						"focus": "봤죠",
+						"distractors": [
+							"봐죠",
+							"보죠"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-jiyo-6",
+						"text": "저는 학생이에요.",
+						"reading": "저는 학쌩이에요.",
+						"translation": "Sono uno studente.",
+						"focus": "학생이에요",
+						"distractors": [
+							"학생이죠요",
+							"학생죠"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "-네요 and -군요",
+			"lesson": {
+				"id": "l3-neyo-gunyo",
+				"level": "level-3",
+				"title": "Notare e reagire: -네요 e -군요",
+				"summary": "-네요 reagisce a qualcosa che noti in quel momento: 한국어를 잘하시네요! (Parla bene il coreano!). -군요 (con i verbi: -는군요) mostra che ti sei appena reso conto di qualcosa o l'hai appena saputo: 그렇군요 (Ah, capisco).",
+				"pattern": [
+					"radice + 네요: 맛있네요, 춥네요, 오네요",
+					"aggettivi + 군요, verbi + 는군요: 비싸군요, 가는군요",
+					"N(이)네요 / N이군요: 학생이네요"
+				],
+				"body": [
+					"-네요 esprime sorpresa o ammirazione per qualcosa che vedi, senti o assaggi sul momento: 와, 이 음식 정말 맛있네요! (Wow, questo piatto è davvero buono!), 비가 많이 오네요 (Ma come piove!). In italiano questa sfumatura la danno spesso il tono o parole come «ma» e «che»; in coreano la dà la desinenza. Le radici in ㄹ perdono la ㄹ: 멀다 → 머네요, 알다 → 아네요.",
+					"-군요 reagisce a un'informazione nuova, spesso a ciò che qualcuno ti ha appena detto: 아, 그래서 늦었군요 (Ah, ecco perché ha fatto tardi), 한국에서 오셨군요 (Ah, Lei viene dalla Corea). Al presente i verbi prendono -는군요: 한국어를 공부하는군요. -네요 suona più spontaneo, -군요 più riflessivo."
+				],
+				"examples": [
+					{
+						"id": "l3-neyo-gunyo-1",
+						"text": "와, 이 음식 정말 맛있네요!",
+						"reading": "와, 이 음식 정말 마신네요!",
+						"translation": "Wow, questo piatto è davvero buono!",
+						"focus": "맛있네요",
+						"distractors": [
+							"맛있어네요",
+							"맛있군요요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neyo-gunyo-2",
+						"text": "한국어를 잘하시네요!",
+						"reading": "한구거를 잘하시네요!",
+						"translation": "Parla bene il coreano!",
+						"focus": "잘하시네요",
+						"distractors": [
+							"잘하세네요",
+							"잘해시네요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neyo-gunyo-3",
+						"text": "집이 학교에서 머네요.",
+						"reading": "지비 학꾜에서 머네요.",
+						"translation": "Ma casa Sua è lontana dalla scuola!",
+						"focus": "머네요",
+						"distractors": [
+							"멀네요",
+							"멀으네요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neyo-gunyo-4",
+						"text": "아, 그래서 늦었군요.",
+						"reading": "아, 그래서 느젇꾼뇨.",
+						"translation": "Ah, ecco perché ha fatto tardi.",
+						"focus": "늦었군요",
+						"distractors": [
+							"늦군었요",
+							"늦었네군요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neyo-gunyo-5",
+						"text": "한국어를 공부하는군요.",
+						"reading": "한구거를 공부하는군뇨.",
+						"translation": "Ah, quindi studia il coreano.",
+						"focus": "공부하는군요",
+						"distractors": [
+							"공부하군요",
+							"공부한군요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neyo-gunyo-6",
+						"text": "네, 그렇군요.",
+						"reading": "네, 그러쿤뇨.",
+						"translation": "Sì, capisco. (me ne rendo conto ora)",
+						"focus": "그렇군요",
+						"distractors": [
+							"그래군요",
+							"그런군요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Experience: -(으)ㄴ 적이 있다",
+			"lesson": {
+				"id": "l3-n-jeok",
+				"level": "level-3",
+				"title": "Ti è mai capitato? -(으)ㄴ 적이 있다/없다",
+				"summary": "La radice del verbo + -(으)ㄴ 적이 있어요 significa «aver già fatto qualcosa (almeno una volta)», -(으)ㄴ 적이 없어요 «non aver mai fatto»: 한국에 가 본 적이 있어요? (È mai stato in Corea?).",
+				"pattern": [
+					"radice (vocale) + ㄴ 적이 있다: 간 적이 있어요",
+					"radice (consonante) + 은 적이 있다: 먹은 적이 있어요",
+					"spesso con -아/어 보다: 가 본 적, 먹어 본 적"
+				],
+				"body": [
+					"적 significa «occasione» e la forma determinante passata -(으)ㄴ dice che la cosa è avvenuta: 그 영화를 본 적이 있어요 (Quel film l'ho già visto), 한 번도 비행기를 탄 적이 없어요 (Non ho mai preso l'aereo). In italiano basta il passato prossimo, spesso con «già» o «mai»; il coreano ha invece questa costruzione, alla lettera «c'è / non c'è l'occasione in cui ho fatto». Molto spesso si combina con -아/어 보다 per sottolineare l'idea di provare: 김치를 먹어 본 적이 있어요? (Ha mai assaggiato il kimchi?).",
+					"Non usarla per le azioni abituali che fai ogni giorno: 밥을 먹은 적이 있어요 suona strano. Con 한 번 (una volta), 두 번 (due volte) o 한 번도 + negazione (nemmeno una volta) conta le esperienze. Nel parlato 적이 può ridursi a 적."
+				],
+				"examples": [
+					{
+						"id": "l3-n-jeok-1",
+						"text": "그 영화를 본 적이 있어요.",
+						"reading": "그 영화를 본 저기 이써요.",
+						"translation": "Quel film l'ho già visto.",
+						"focus": "본",
+						"distractors": [
+							"보는",
+							"볼"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-n-jeok-2",
+						"text": "한국에 가 본 적이 있어요?",
+						"reading": "한구게 가 본 저기 이써요?",
+						"translation": "È mai stato in Corea?",
+						"focus": "적이",
+						"distractors": [
+							"것이",
+							"때가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-n-jeok-3",
+						"text": "김치를 먹어 본 적이 없어요.",
+						"reading": "김치를 머거 본 저기 업써요.",
+						"translation": "Non ho mai mangiato il kimchi.",
+						"focus": "없어요",
+						"distractors": [
+							"아니에요",
+							"안 있어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-n-jeok-4",
+						"text": "한 번도 비행기를 탄 적이 없어요.",
+						"reading": "한 번도 비행기를 탄 저기 업써요.",
+						"translation": "Non ho mai preso l'aereo, nemmeno una volta.",
+						"focus": "탄",
+						"distractors": [
+							"타는",
+							"탈"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-n-jeok-5",
+						"text": "저는 매일 아침을 먹어요.",
+						"reading": "저는 매일 아치믈 머거요.",
+						"translation": "Faccio colazione tutti i giorni.",
+						"focus": "먹어요",
+						"distractors": [
+							"먹은 적이 있어요",
+							"먹어 봤어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "-게 되다",
+			"lesson": {
+				"id": "l3-ge-doeda",
+				"level": "level-3",
+				"title": "Finire per, venire a: -게 되다",
+				"summary": "La radice del verbo + -게 되다 dice che qualcosa è successo per le circostanze e non per una tua decisione: 한국에서 일하게 됐어요 (Alla fine è andata così: lavorerò in Corea).",
+				"pattern": [
+					"radice + 게 되다: 가게 되다, 알게 되다",
+					"passato: -게 됐어요 (è andata a finire che, sono arrivato a)",
+					"futuro: -게 될 거예요"
+				],
+				"body": [
+					"-게 되다 descrive un cambiamento o un risultato che ti è capitato: 회사 때문에 부산으로 이사하게 됐어요 (Per lavoro mi tocca trasferirmi a Busan), 그 사람을 좋아하게 됐어요 (Ho finito per affezionarmi a quella persona). È un modo modesto di dare una notizia, perché evita di dire «ho deciso»: 다음 달에 결혼하게 됐어요 (Il mese prossimo mi sposo). Attenzione: il verbo è al passato, 됐어요, perché la cosa è già stabilita, anche se in italiano useresti il presente o il futuro.",
+					"Con 알다 significa «venire a sapere, conoscere»: 친구 덕분에 한국 음식을 알게 됐어요 (Grazie a un amico ho conosciuto la cucina coreana). Confronta con -아/어지다 (prossima lezione), che con gli aggettivi descrive un cambiamento di stato."
+				],
+				"examples": [
+					{
+						"id": "l3-ge-doeda-1",
+						"text": "한국에서 일하게 됐어요.",
+						"reading": "한구게서 일하게 돼써요.",
+						"translation": "Alla fine è andata così: lavorerò in Corea.",
+						"focus": "일하게",
+						"distractors": [
+							"일해게",
+							"일하고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ge-doeda-2",
+						"text": "회사 때문에 부산으로 이사하게 됐어요.",
+						"reading": "회사 때무네 부사느로 이사하게 돼써요.",
+						"translation": "Per lavoro mi tocca trasferirmi a Busan.",
+						"focus": "됐어요",
+						"distractors": [
+							"됬어요",
+							"졌어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ge-doeda-3",
+						"text": "그 사람을 좋아하게 됐어요.",
+						"reading": "그 사라믈 조아하게 돼써요.",
+						"translation": "Ho finito per affezionarmi a quella persona.",
+						"focus": "좋아하게",
+						"distractors": [
+							"좋아해게",
+							"좋아지게"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ge-doeda-4",
+						"text": "친구 덕분에 한국 음식을 알게 됐어요.",
+						"reading": "친구 덕뿌네 한국 음시글 알게 돼써요.",
+						"translation": "Grazie a un amico ho conosciuto la cucina coreana.",
+						"focus": "알게",
+						"distractors": [
+							"아게",
+							"알아게"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ge-doeda-5",
+						"text": "날씨가 따뜻해졌어요.",
+						"reading": "날씨가 따뜨태저써요.",
+						"translation": "Il tempo si è fatto caldo.",
+						"focus": "따뜻해졌어요",
+						"distractors": [
+							"따뜻하게 됐어요요",
+							"따뜻해게"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Becoming: -아/어지다",
+			"lesson": {
+				"id": "l3-a-jida",
+				"level": "level-3",
+				"title": "Diventare: aggettivo + -아/어지다",
+				"summary": "Un aggettivo + -아/어지다 significa «diventare, farsi»: 추워지다 (farsi freddo), 예뻐지다 (diventare carino). 날씨가 따뜻해졌어요 (Il tempo si è fatto caldo).",
+				"pattern": [
+					"forma in -아/어 + 지다: 커지다, 많아지다, 좋아지다",
+					"하다 → 해지다: 건강해지다, 유명해지다",
+					"irregolari in ㅂ, 르, ㅎ: 추워지다, 빨라지다, 빨개지다"
+				],
+				"body": [
+					"Prendi la forma in -아/어 di un aggettivo e aggiungi 지다: 요즘 날씨가 추워졌어요 (Ultimamente si è messo a fare freddo), 한국어 실력이 많이 좋아졌어요 (Il Suo coreano è migliorato molto), 사람이 많아졌어요 (La gente è aumentata). Trasforma uno stato in un cambiamento e si coniuga come un verbo. L'italiano ha spesso un verbo apposta («migliorare», «aumentare», «arrossire»); in coreano basta questa forma.",
+					"-아/어지다 può seguire anche alcuni verbi e dà un significato simile al passivo: 만들어지다 (essere fatto), 지워지다 (essere cancellato). Con gli aggettivi confronta: 좋아요 (è buono), 좋아져요 (sta migliorando), 좋게 됐어요 (è andata a finire bene)."
+				],
+				"examples": [
+					{
+						"id": "l3-a-jida-1",
+						"text": "요즘 날씨가 추워졌어요.",
+						"reading": "요즘 날씨가 추워저써요.",
+						"translation": "Ultimamente si è messo a fare freddo.",
+						"focus": "추워졌어요",
+						"distractors": [
+							"춥어졌어요",
+							"추워졌요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-jida-2",
+						"text": "한국어 실력이 많이 좋아졌어요.",
+						"reading": "한구거 실려기 마니 조아저써요.",
+						"translation": "Il Suo coreano è migliorato molto.",
+						"focus": "좋아졌어요",
+						"distractors": [
+							"좋아했어요",
+							"좋졌어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-jida-3",
+						"text": "사람이 많아졌어요.",
+						"reading": "사라미 마나저써요.",
+						"translation": "La gente è aumentata.",
+						"focus": "많아졌어요",
+						"distractors": [
+							"많졌어요",
+							"많어졌어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-jida-4",
+						"text": "그 가수는 갑자기 유명해졌어요.",
+						"reading": "그 가수는 갑짜기 유명해저써요.",
+						"translation": "Quel cantante è diventato famoso all'improvviso.",
+						"focus": "유명해졌어요",
+						"distractors": [
+							"유명하졌어요",
+							"유명지었어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-jida-5",
+						"text": "얼굴이 빨개졌어요.",
+						"reading": "얼구리 빨개저써요.",
+						"translation": "Il viso è diventato rosso.",
+						"focus": "빨개졌어요",
+						"distractors": [
+							"빨갛아졌어요",
+							"빨개요졌어"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-jida-6",
+						"text": "이 책은 정말 좋아요.",
+						"reading": "이 채근 정말 조아요.",
+						"translation": "Questo libro è davvero bello.",
+						"focus": "좋아요",
+						"distractors": [
+							"좋아져요",
+							"좋아졌어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Because: -기 때문에",
+			"lesson": {
+				"id": "l3-gi-ttaemune",
+				"level": "level-3",
+				"title": "Perché, a causa di: -기 때문에 e N 때문에",
+				"summary": "La radice + -기 때문에 dà una ragione precisa, spesso nello scritto o nel parlato formale: 비가 왔기 때문에 경기가 취소됐어요 (La partita è stata annullata perché ha piovuto). N 때문에 significa «a causa di N».",
+				"pattern": [
+					"radice + 기 때문에: 바쁘기 때문에, 비싸기 때문에",
+					"passato: -았/었기 때문에",
+					"nome + 때문에: 일 때문에, 감기 때문에; N이기 때문에"
+				],
+				"body": [
+					"-기 때문에 mette in risalto la ragione: 시험이 있기 때문에 오늘은 못 나가요 (Oggi non posso uscire perché ho un esame), 늦게 일어났기 때문에 지각했어요 (Sono arrivato in ritardo perché mi sono alzato tardi). In italiano la frase con «perché» segue di solito la principale; in coreano la ragione viene prima. Come -아서/어서, non può precedere un ordine o una proposta.",
+					"Con i nomi usa N 때문에: 일 때문에 바빠요 (Sono occupato per via del lavoro), 너 때문에 (per colpa tua, a causa tua). Nota la differenza tra N 때문에 (a causa di N) e N이기 때문에 (perché è N): 학생이기 때문에 할인을 받아요 (Ho lo sconto perché sono studente). 때문이에요 chiude la frase: 길이 막혔기 때문이에요 (È perché c'era traffico)."
+				],
+				"examples": [
+					{
+						"id": "l3-gi-ttaemune-1",
+						"text": "시험이 있기 때문에 오늘은 못 나가요.",
+						"reading": "시허미 읻끼 때무네 오느른 몬 나가요.",
+						"translation": "Oggi non posso uscire perché ho un esame.",
+						"focus": "있기",
+						"distractors": [
+							"있어",
+							"있는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-gi-ttaemune-2",
+						"text": "늦게 일어났기 때문에 지각했어요.",
+						"reading": "늗께 이러낟끼 때무네 지가캐써요.",
+						"translation": "Sono arrivato in ritardo perché mi sono alzato tardi.",
+						"focus": "일어났기",
+						"distractors": [
+							"일어나서",
+							"일어난"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-gi-ttaemune-3",
+						"text": "일 때문에 바빠요.",
+						"reading": "일 때무네 바빠요.",
+						"translation": "Sono occupato per via del lavoro.",
+						"focus": "때문에",
+						"distractors": [
+							"때문이",
+							"때에"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-gi-ttaemune-4",
+						"text": "학생이기 때문에 할인을 받아요.",
+						"reading": "학쌩이기 때무네 하리늘 바다요.",
+						"translation": "Ho lo sconto perché sono studente.",
+						"focus": "학생이기",
+						"distractors": [
+							"학생",
+							"학생기"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-gi-ttaemune-5",
+						"text": "비가 오니까 우산을 가져가세요.",
+						"reading": "비가 오니까 우사늘 가저가세요.",
+						"translation": "Piove, quindi prenda l'ombrello.",
+						"focus": "오니까",
+						"distractors": [
+							"오기 때문에",
+							"와서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"때문"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "While: -는 동안",
+			"lesson": {
+				"id": "l3-neun-dongan",
+				"level": "level-3",
+				"title": "Mentre, durante: -는 동안, N 동안",
+				"summary": "La radice del verbo + -는 동안 significa «mentre, nel tempo in cui»: 제가 요리하는 동안 기다리세요 (Aspetti mentre cucino). Con un nome di tempo: 3년 동안 (per tre anni), 방학 동안 (durante le vacanze).",
+				"pattern": [
+					"radice + 는 동안: 자는 동안, 없는 동안",
+					"N + 동안: 일주일 동안, 휴가 동안",
+					"confronta con -(으)면서: la stessa persona fa due cose"
+				],
+				"body": [
+					"동안 è un nome che significa «periodo»; -는 동안 indica il tempo in cui avviene un altro fatto: 친구가 샤워하는 동안 저는 책을 읽었어요 (Mentre il mio amico faceva la doccia, io leggevo un libro), 제가 없는 동안 무슨 일이 있었어요? (È successo qualcosa mentre non c'ero?). Le due frasi possono avere soggetti diversi.",
+					"Dopo un nome che indica una durata, 동안 corrisponde a «per»: 2시간 동안 공부했어요 (Ho studiato per due ore); con un periodo come le vacanze corrisponde a «durante»: 여름 방학 동안 아르바이트를 했어요 (Durante le vacanze estive ho fatto un lavoretto). Per una sola persona che fa due azioni insieme si usa di solito -(으)면서 (prossima lezione). L'italiano «mentre» copre entrambi i casi, quindi guarda chi compie le due azioni."
+				],
+				"examples": [
+					{
+						"id": "l3-neun-dongan-1",
+						"text": "제가 요리하는 동안 기다리세요.",
+						"translation": "Aspetti mentre cucino.",
+						"focus": "요리하는",
+						"distractors": [
+							"요리한",
+							"요리해"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-dongan-2",
+						"text": "제가 없는 동안 무슨 일이 있었어요?",
+						"reading": "제가 엄는 동안 무슨 니리 이써써요?",
+						"translation": "È successo qualcosa mentre non c'ero?",
+						"focus": "없는",
+						"distractors": [
+							"없은",
+							"없어"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-dongan-3",
+						"text": "2시간 동안 공부했어요.",
+						"reading": "두 시간 동안 공부해써요.",
+						"translation": "Ho studiato per due ore.",
+						"focus": "동안",
+						"distractors": [
+							"때",
+							"후에"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-dongan-4",
+						"text": "여름 방학 동안 아르바이트를 했어요.",
+						"reading": "여름 방학 동안 아르바이트를 해써요.",
+						"translation": "Durante le vacanze estive ho fatto un lavoretto.",
+						"focus": "방학",
+						"distractors": [
+							"방학에",
+							"방학을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-neun-dongan-5",
+						"text": "음악을 들으면서 운동해요.",
+						"reading": "으마글 드르면서 운동해요.",
+						"translation": "Faccio sport ascoltando la musica.",
+						"focus": "들으면서",
+						"distractors": [
+							"듣으면서",
+							"들어서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "While doing: -(으)면서",
+			"lesson": {
+				"id": "l3-myeonseo",
+				"level": "level-3",
+				"title": "Nello stesso tempo: -(으)면서",
+				"summary": "La radice + -(으)면서 unisce due azioni che la stessa persona compie insieme: 음악을 들으면서 공부해요 (Studio ascoltando la musica). Può significare anche «pur» o «anche se»: 알면서 모르는 척해요 (Pur sapendolo, fa finta di niente).",
+				"pattern": [
+					"radice (vocale/ㄹ) + 면서: 보면서, 만들면서",
+					"radice (consonante) + 으면서: 먹으면서, 웃으면서",
+					"N(이)면서: 학생이면서 회사원이에요"
+				],
+				"body": [
+					"-(으)면서 dice che due cose avvengono nello stesso momento, con un solo soggetto: 밥을 먹으면서 TV를 봐요 (Guardo la TV mentre mangio), 걸으면서 전화하지 마세요 (Non telefoni mentre cammina). In italiano corrisponde spesso al gerundio («ascoltando») o a «mentre». In questo uso il tempo si segna solo sull'ultimo verbo. Con 이다 significa «sia… sia», «e allo stesso tempo»: 그 사람은 가수면서 배우예요 (Quella persona è sia cantante sia attrice).",
+					"A volte mostra un contrasto tra le due azioni: 다 알면서 왜 물어봐요? (Perché lo chiede, se sa già tutto?). Non confonderlo con -는 동안, che ammette due soggetti diversi."
+				],
+				"examples": [
+					{
+						"id": "l3-myeonseo-1",
+						"text": "음악을 들으면서 공부해요.",
+						"reading": "으마글 드르면서 공부해요.",
+						"translation": "Studio ascoltando la musica.",
+						"focus": "들으면서",
+						"distractors": [
+							"듣면서",
+							"들면서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-myeonseo-2",
+						"text": "밥을 먹으면서 TV를 봐요.",
+						"reading": "바블 머그면서 티비를 봐요.",
+						"translation": "Guardo la TV mentre mangio.",
+						"focus": "먹으면서",
+						"distractors": [
+							"먹면서",
+							"먹어면서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-myeonseo-3",
+						"text": "걸으면서 전화하지 마세요.",
+						"reading": "거르면서 전화하지 마세요.",
+						"translation": "Non telefoni mentre cammina.",
+						"focus": "걸으면서",
+						"distractors": [
+							"걷으면서",
+							"걸면서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-myeonseo-4",
+						"text": "그 사람은 가수면서 배우예요.",
+						"reading": "그 사라믄 가수면서 배우예요.",
+						"translation": "Quella persona è sia cantante sia attrice.",
+						"focus": "가수면서",
+						"distractors": [
+							"가수이면서요",
+							"가수고면서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-myeonseo-5",
+						"text": "다 알면서 왜 물어봐요?",
+						"reading": "다 알면서 왜 무러봐요?",
+						"translation": "Perché lo chiede, se sa già tutto?",
+						"focus": "알면서",
+						"distractors": [
+							"알으면서",
+							"아면서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으면서"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Then switching: -다가",
+			"lesson": {
+				"id": "l3-daga",
+				"level": "level-3",
+				"title": "Azioni interrotte: -다가",
+				"summary": "La radice + -다가 dice che un'azione era in corso e poi è successo altro, o sei passato ad altro: 공부하다가 잤어요 (Stavo studiando e mi sono addormentato). Con il passato, -았/었다가 significa «ho fatto e poi ho disfatto».",
+				"pattern": [
+					"radice + 다가: 가다가, 보다가, 먹다가",
+					"-았/었다가: 갔다가 왔어요 (sono andato e tornato)",
+					"forma breve -다: 가다 말았어요"
+				],
+				"body": [
+					"-다가 indica un'azione interrotta da un'altra o che si trasforma in un'altra: 학교에 가다가 친구를 만났어요 (Mentre andavo a scuola ho incontrato un amico), 책을 읽다가 잠이 들었어요 (Mi sono addormentato mentre leggevo un libro). Di solito è la stessa persona a fare entrambe le cose, e il tempo si segna sull'ultimo verbo: dove l'italiano usa l'imperfetto («andavo»), il coreano ha solo 가다가.",
+					"Con -았/었다가 la prima azione è stata completata e poi annullata o seguita da un'altra: 창문을 열었다가 닫았어요 (Ho aperto la finestra e poi l'ho richiusa), 편의점에 갔다가 올게요 (Faccio un salto al minimarket e torno). Nel parlato 가 spesso cade: 가다 넘어졌어요 (Mentre andavo sono caduto)."
+				],
+				"examples": [
+					{
+						"id": "l3-daga-1",
+						"text": "학교에 가다가 친구를 만났어요.",
+						"reading": "학꾜에 가다가 친구를 만나써요.",
+						"translation": "Mentre andavo a scuola ho incontrato un amico.",
+						"focus": "가다가",
+						"distractors": [
+							"가서",
+							"가는다가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-daga-2",
+						"text": "책을 읽다가 잠이 들었어요.",
+						"reading": "채글 익따가 자미 드러써요.",
+						"translation": "Mi sono addormentato mentre leggevo un libro.",
+						"focus": "읽다가",
+						"distractors": [
+							"읽어다가",
+							"읽으다가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-daga-3",
+						"text": "창문을 열었다가 닫았어요.",
+						"reading": "창무늘 여럳따가 다다써요.",
+						"translation": "Ho aperto la finestra e poi l'ho richiusa.",
+						"focus": "열었다가",
+						"distractors": [
+							"열다가",
+							"열어서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-daga-4",
+						"text": "편의점에 갔다가 올게요.",
+						"reading": "펴니저메 갇따가 올께요.",
+						"translation": "Faccio un salto al minimarket e torno.",
+						"focus": "갔다가",
+						"distractors": [
+							"가다가",
+							"가고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-daga-5",
+						"text": "음악을 들으면서 공부해요.",
+						"reading": "으마글 드르면서 공부해요.",
+						"translation": "Studio ascoltando la musica. (le due cose insieme)",
+						"focus": "들으면서",
+						"distractors": [
+							"듣다가",
+							"듣으면서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-다가"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Even if: -아/어도",
+			"lesson": {
+				"id": "l3-ado",
+				"level": "level-3",
+				"title": "Anche se, si può: -아/어도 (되다)",
+				"summary": "La forma in -아/어 + 도 significa «anche se»: 비가 와도 가요 (Ci vado anche se piove). Con 되다 chiede o dà il permesso: 들어가도 돼요? (Posso entrare?).",
+				"pattern": [
+					"-아/어도: 먹어도, 가도, 해도; N이어도/여도",
+					"permesso: -아/어도 돼요? 네, -아/어도 돼요",
+					"non è necessario: 안 -아/어도 돼요; -지 않아도 돼요"
+				],
+				"body": [
+					"-아/어도 esprime una concessione: 아무리 바빠도 아침은 먹어요 (Per quanto sia occupato, la colazione la faccio), 비싸도 사고 싶어요 (Lo voglio comprare anche se è caro). Spesso è preceduto da 아무리 (per quanto).",
+					"Con 되다 (o 괜찮다) esprime il permesso: 여기 앉아도 돼요? (Posso sedermi qui?) – 네, 앉아도 돼요 (Sì, prego). Alla lettera è «va bene anche se mi siedo qui?». Per rispondere di no si usa -(으)면 안 돼요: 여기서 사진을 찍으면 안 돼요 (Qui non si possono fare foto). «Non è necessario» si dice 안 -아/어도 돼요: 내일은 안 와도 돼요 (Domani può anche non venire)."
+				],
+				"examples": [
+					{
+						"id": "l3-ado-1",
+						"text": "비가 와도 가요.",
+						"translation": "Ci vado anche se piove.",
+						"focus": "와도",
+						"distractors": [
+							"오도",
+							"와서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ado-2",
+						"text": "아무리 바빠도 아침은 먹어요.",
+						"reading": "아무리 바빠도 아치믄 머거요.",
+						"translation": "Per quanto sia occupato, la colazione la faccio.",
+						"focus": "바빠도",
+						"distractors": [
+							"바쁘도",
+							"바뻐도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ado-3",
+						"text": "여기 앉아도 돼요?",
+						"reading": "여기 안자도 돼요?",
+						"translation": "Posso sedermi qui?",
+						"focus": "앉아도",
+						"distractors": [
+							"앉어도",
+							"앉으도"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ado-4",
+						"text": "여기서 사진을 찍으면 안 돼요.",
+						"reading": "여기서 사지늘 찌그면 안 돼요.",
+						"translation": "Qui non si possono fare foto. (è vietato)",
+						"focus": "찍으면",
+						"distractors": [
+							"찍어도",
+							"찍어야"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-ado-5",
+						"text": "내일은 안 와도 돼요.",
+						"reading": "내이른 안 와도 돼요.",
+						"translation": "Domani può anche non venire. (non è necessario)",
+						"focus": "와도",
+						"distractors": [
+							"와야",
+							"와서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-어도"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "For someone: -아/어 주다",
+			"lesson": {
+				"id": "l3-a-juda",
+				"level": "level-3",
+				"title": "Fare qualcosa per qualcuno: -아/어 주다, -아/어 드리다",
+				"summary": "La forma in -아/어 + 주다 significa fare qualcosa per qualcuno: 친구를 도와줬어요 (Ho aiutato un amico). Per una persona di riguardo usa 드리다: 할머니께 읽어 드렸어요 (Ho letto per mia nonna). Richieste: -아/어 주세요.",
+				"pattern": [
+					"-아/어 주다: 사 주다, 가르쳐 주다",
+					"per persone di riguardo: -아/어 드리다: 도와드릴게요",
+					"richiesta: -아/어 주세요; più gentile: -아/어 주시겠어요?"
+				],
+				"body": [
+					"주다 (dare) dopo la forma in -아/어 mostra che l'azione va a vantaggio di qualcun altro: 동생에게 책을 사 줬어요 (Ho comprato un libro a mio fratello minore), 친구가 한국어를 가르쳐 줬어요 (Un amico mi ha insegnato il coreano). In italiano spesso basta un pronome come «mi» o «gli»; in coreano è 주다 a dire che si tratta di un favore. Chi riceve il beneficio prende di solito 에게/한테; con 돕다 resta invece oggetto, come in 친구를 도와줬어요.",
+					"Se chi riceve il beneficio è più anziano o di rango più alto, usa il verbo umile 드리다: 제가 도와드릴게요 (La aiuto io), 부모님께 편지를 써 드렸어요 (Ho scritto una lettera ai miei genitori). La richiesta -아/어 주세요 chiede a chi ascolta di fare qualcosa per te; -아/어 주시겠어요? è più gentile: 창문 좀 열어 주시겠어요? (Potrebbe aprire la finestra, per favore?)."
+				],
+				"examples": [
+					{
+						"id": "l3-a-juda-1",
+						"text": "동생에게 책을 사 줬어요.",
+						"reading": "동생에게 채글 사 줘써요.",
+						"translation": "Ho comprato un libro a mio fratello minore.",
+						"focus": "줬어요",
+						"distractors": [
+							"드렸어요",
+							"받았어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-juda-2",
+						"text": "친구가 한국어를 가르쳐 줬어요.",
+						"reading": "친구가 한구거를 가르처 줘써요.",
+						"translation": "Un amico mi ha insegnato il coreano.",
+						"focus": "가르쳐",
+						"distractors": [
+							"가르치",
+							"가르치고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-juda-3",
+						"text": "제가 도와드릴게요.",
+						"reading": "제가 도와드릴께요.",
+						"translation": "La aiuto io.",
+						"focus": "도와드릴게요",
+						"distractors": [
+							"도와줄게요요",
+							"도와드리을게요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-juda-4",
+						"text": "창문 좀 열어 주시겠어요?",
+						"reading": "창문 좀 여러 주시게써요?",
+						"translation": "Potrebbe aprire la finestra, per favore?",
+						"focus": "열어",
+						"distractors": [
+							"열",
+							"열고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l3-a-juda-5",
+						"text": "할머니께 신문을 읽어 드렸어요.",
+						"reading": "할머니께 신무늘 일거 드려써요.",
+						"translation": "Ho letto il giornale a mia nonna.",
+						"focus": "드렸어요",
+						"distractors": [
+							"줬어요",
+							"주셨어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

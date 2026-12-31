@@ -1,0 +1,2220 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Place words: di, ke, dari and di atas, di bawah",
+			"lesson": {
+				"id": "a1-place",
+				"level": "a1",
+				"title": "Vietos žodžiai: di, ke, dari, daripada ir di atas, di bawah",
+				"summary": "Vietą žymi trys trumpi žodžiai: di (kur? – vietininkas), ke (į) ir dari (iš). Daripada reiškia iš žmogaus, taip pat už, negu. Po jų eina padėties žodžiai, pavyzdžiui, atas (viršus) ir bawah (apačia): di atas meja (ant stalo).",
+				"pattern": [
+					"di + vieta: di rumah (namuose) · ke + vieta: ke sekolah (į mokyklą)",
+					"dari + vieta: dari pejabat (iš biuro) · daripada + asmuo: daripada ibu (iš mamos)",
+					"di + atas/bawah/dalam/luar/depan/belakang/sebelah/antara + daiktavardis: di atas meja"
+				],
+				"body": [
+					"Vietai nusakyti malajiečių kalba turi tris trumpus žodžius, ir jie stovi prieš vietos pavadinimą. Linksnių nėra, todėl pats daiktavardis nesikeičia. Di pasako, kur kas nors yra; lietuviškai čia dažniausiai vartojame vietininką: Saya tinggal di Shah Alam (Gyvenu Šah Alame), Dia ada di rumah (Ji namuose). Ke (į, pas) vartojamas judant kur nors: pergi ke pasar (eiti į turgų), datang ke rumah saya (ateiti pas mane į namus). Dari (iš) nurodo pradžios tašką: Dia balik dari pejabat (Jis grįžta iš biuro), Saya dari Kedah (Aš iš Kedaho). Šie žodžiai rašomi atskirai: di rumah, ne dirumah. Laisvoje šnekamojoje kalboje malaiziečiai vietoj di dažnai sako kat: kat rumah (namuose).",
+					"Dari vartojamas su vietomis ir laiku. Kai šaltinis yra žmogus arba daiktas, bendrinė Malaizijos malajiečių kalba vartoja daripada (iš): Saya dapat hadiah daripada ibu (Gavau dovaną iš mamos), surat daripada bank (laiškas iš banko). Lietuviškai abiem atvejais tinka tas pats prielinksnis iš, todėl šį skirtumą reikia įsidėmėti. Daripada reiškia ir už, negu, pavyzdžiui, lebih besar daripada (didesnis už); apie tai kalbama lyginimo pamokoje. Indonezijoje dari yra įprastas žodis ir tada, kai šaltinis yra žmogus (surat dari ibu), o laisvoje malaiziečių šnekoje dari dažnai vartojamas visais šiais atvejais, tačiau rašte ir mokykloje Malaizijos mokytojai reikalauja daripada kalbant apie žmones, duodamus ar siunčiamus daiktus ir lyginant.",
+					"Norėdami tiksliau pasakyti, kur kas nors yra, po di, ke arba dari pridėkite padėties žodį: atas (viršus), bawah (apačia), dalam (vidus), luar (laukas, išorė), depan arba oficialesnis hadapan (priekis), belakang (galas, užpakalis), sebelah (šonas) ir antara (tarpas). Di atas meja reiškia ant stalo, di bawah katil – po lova, di dalam beg – krepšyje, di luar rumah – už namo ribų, lauke, di depan bank – priešais banką, di belakang sekolah – už mokyklos, di sebelah kedai itu – šalia tos parduotuvės, di antara bank dan masjid – tarp banko ir mečetės. Tie patys žodžiai tinka ir judėjimui: masuk ke dalam bilik (įeiti į kambarį), naik ke atas (lipti aukštyn, į viršų). Sebelah vartojamas ir pusėms nurodyti: di sebelah kanan (dešinėje), di sebelah kiri (kairėje)."
+				],
+				"examples": [
+					{
+						"id": "a1-place-1",
+						"text": "Saya tinggal di Shah Alam.",
+						"translation": "Gyvenu Šah Alame.",
+						"focus": "di",
+						"distractors": [
+							"ke",
+							"dari"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-2",
+						"text": "Esok kami pergi ke Pulau Pinang.",
+						"translation": "Rytoj važiuojame į Pinangą.",
+						"focus": "ke",
+						"distractors": [
+							"di",
+							"daripada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-3",
+						"text": "Dia baru balik dari pejabat.",
+						"translation": "Jis ką tik grįžo iš biuro.",
+						"focus": "dari",
+						"distractors": [
+							"daripada",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-4",
+						"text": "Saya dapat surat ini daripada kakak saya.",
+						"translation": "Šį laišką gavau iš savo vyresniosios sesers.",
+						"focus": "daripada",
+						"distractors": [
+							"di",
+							"ke"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-5",
+						"text": "Kunci kereta ada di atas meja.",
+						"translation": "Automobilio rakteliai yra ant stalo.",
+						"focus": "di atas",
+						"distractors": [
+							"ke atas",
+							"dari atas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-6",
+						"text": "Kereta saya di belakang bangunan itu.",
+						"translation": "Mano automobilis stovi už to pastato.",
+						"focus": "di belakang",
+						"distractors": [
+							"ke belakang",
+							"belakang di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-7",
+						"text": "Kedai itu di antara bank dan masjid.",
+						"translation": "Ta parduotuvė yra tarp banko ir mečetės.",
+						"focus": "di antara",
+						"distractors": [
+							"ke antara",
+							"daripada antara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-8",
+						"text": "Kawan saya datang dari Johor.",
+						"translation": "Mano draugas atvyko iš Džohoro.",
+						"focus": "dari",
+						"distractors": [
+							"daripada",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"di",
+					"ke",
+					"dari",
+					"daripada",
+					"atas",
+					"bawah",
+					"dalam",
+					"luar",
+					"depan",
+					"belakang",
+					"sebelah",
+					"antara"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "There is, have: ada",
+			"lesson": {
+				"id": "a1-ada",
+				"level": "a1",
+				"title": "Yra, turėti: ada",
+				"summary": "Ada reiškia ir yra, ir turėti: Ada kedai di situ (Ten yra parduotuvė), Saya ada kereta (Turiu automobilį). Neiginys yra tidak ada arba tiada; šnekamojoje kalboje sakoma tak ada, dažnai tariama takde.",
+				"pattern": [
+					"Ada + daiktavardis (+ vieta): Ada kucing di luar. (Lauke yra katė.)",
+					"Veiksnys + ada + daiktavardis: Saya ada dua orang adik. (Turiu du jaunesnius brolius ar seseris.)",
+					"tidak ada / tiada · Ada air? — Ada. / Tak ada."
+				],
+				"body": [
+					"Vienas trumpas žodis ada atlieka dviejų lietuvių kalbos veiksmažodžių – būti ir turėti – darbą. Sakinio pradžioje jis reiškia yra: Ada kucing di luar (Lauke yra katė), Ada banyak kereta hari ini (Šiandien daug automobilių). Po asmens jis reiškia turėti: Saya ada kereta (Turiu automobilį), Dia ada dua orang anak (Ji turi du vaikus). Po asmens ar daikto, prieš vietą, jis reiškia būti kur nors: Ayah ada di rumah (Tėtis namuose), Ali ada? (Ar Alis yra?). Kaip ir kiti malajiečių kalbos veiksmažodžiai, ada nekaitomas nei asmenimis, nei laikais. Oficialiuose tekstuose reikšme turėti vartojamas ir mempunyai (turėti, valdyti), tačiau šnekamojoje kalboje ir daugumoje rašto tekstų įprastas žodis yra ada.",
+					"Kadangi ada yra veiksmažodis, jis neigiamas žodžiu tidak (ne), o ne bukan, kuris neigia daiktavardžius: Saya tidak ada masa (Neturiu laiko). Tiada (nėra, neturi) yra tie patys du žodžiai, susilieję į vieną; jis dažnas rašte ir užrašuose, pavyzdžiui, Tiada orang di rumah (Namuose nieko nėra). Pokalbyje malaiziečiai sako tak ada, o tai paprastai skamba kaip takde: Tak ada duit (Nėra pinigų).",
+					"Su ada sudaromi ir patys paprasčiausi klausimai. Ada air? reiškia Ar yra vandens? arba Ar turite vandens? – tai priklauso nuo situacijos. Taip natūraliai klausiama parduotuvėje: Ada nasi lemak? (Ar turite nasi lemak?). Trumpame atsakyme žodis pakartojamas: Ada (Taip, yra) arba Tak ada (Ne, nėra). Norėdami paklausti, ar žmogus yra vietoje, pirmiausia pasakykite asmenį: Encik Rahman ada? (Ar ponas Rahmanas yra?).",
+					"Kasdienėje malaiziečių šnekoje ada išgirsite ir prieš kitą veiksmažodį: Dia ada datang semalam (Jis vakar tikrai buvo atėjęs), Saya ada call dia (Aš jai tikrai skambinau). Taip pabrėžiama, kad veiksmas iš tiesų įvyko. Malaizijoje tai girdima nuolat, bet bendrinei malajiečių kalbai nepriklauso, todėl supraskite, bet taip nerašykite; rašte vartokite Dia datang semalam arba Dia sudah datang."
+				],
+				"examples": [
+					{
+						"id": "a1-ada-1",
+						"text": "Ada sebuah kedai runcit di hujung jalan ini.",
+						"translation": "Šios gatvės gale yra maisto prekių parduotuvė.",
+						"focus": "Ada",
+						"distractors": [
+							"Adalah",
+							"Ialah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-2",
+						"text": "Saya ada dua orang adik.",
+						"translation": "Turiu du jaunesnius brolius ar seseris.",
+						"focus": "ada",
+						"distractors": [
+							"ialah",
+							"adalah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-3",
+						"text": "Kami tidak ada masa hari ini.",
+						"translation": "Šiandien neturime laiko.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-4",
+						"text": "Tiada orang di rumah sekarang.",
+						"translation": "Dabar namuose nieko nėra.",
+						"focus": "Tiada",
+						"distractors": [
+							"Bukan",
+							"Tidak"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-5",
+						"text": "Ada air sejuk?",
+						"translation": "Ar yra šalto vandens? / Ar turite šalto vandens?",
+						"focus": "Ada",
+						"distractors": [
+							"Ialah",
+							"Adalah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-6",
+						"text": "Encik Rahman ada di pejabat?",
+						"translation": "Ar ponas Rahmanas yra biure?",
+						"focus": "ada",
+						"distractors": [
+							"ialah",
+							"punya"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-7",
+						"text": "Maaf, kami tak ada saiz besar.",
+						"translation": "Atsiprašome, didelio dydžio neturime. (šnekamoji kalba)",
+						"focus": "tak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ada-8",
+						"text": "Kami ada tiga ekor kucing di rumah.",
+						"translation": "Namuose turime tris kates.",
+						"focus": "ada",
+						"distractors": [
+							"ialah",
+							"adalah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ada",
+					"tiada",
+					"tidak",
+					"tak"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Time without tenses: sudah, sedang, akan, belum",
+			"lesson": {
+				"id": "a1-aspect",
+				"level": "a1",
+				"title": "Laikas be laikų formų: sudah, sedang, akan, belum, masih",
+				"summary": "Malajiečių kalbos veiksmažodžiai laikais nekaitomi. Laiką parodo laiko žodžiai (semalam, esok, tadi) ir žodeliai prieš veiksmažodį: sudah (jau), sedang (kaip tik dabar), akan (būsimasis laikas), belum (dar ne), masih (vis dar).",
+				"pattern": [
+					"Saya makan. / Saya makan semalam. / Saya makan esok. (makan nesikeičia)",
+					"sudah/telah + veiksmažodis · sedang/tengah + veiksmažodis · akan + veiksmažodis",
+					"belum + veiksmažodis (dar ne) · masih + veiksmažodis (vis dar) · šnekamojoje kalboje: dah, tengah"
+				],
+				"body": [
+					"Malajiečių kalbos veiksmažodis neturi atskirų laikų formų. Makan (valgyti) gali reikšti valgau, valgiau, valgydavau ar valgysiu, o kuris laikas turimas omenyje, parodo sakinys. Dažnai užtenka laiko žodžio: semalam (vakar), tadi (šiandien anksčiau, ką tik), sekarang (dabar), nanti (vėliau) ir esok (rytoj). Paprastai jie stovi sakinio pradžioje arba pabaigoje, ir abu variantai taisyklingi: Semalam saya pergi ke pasar arba Saya pergi ke pasar semalam (Vakar ėjau į turgų). Kai laikas aiškus, daugiau nieko žymėti nereikia.",
+					"Kai laiko žodžio nėra arba norite pabrėžti veiksmo eigą, prieš veiksmažodį pridėkite žodelį. Sudah (jau) rodo, kad veiksmas atliktas: Saya sudah makan (Aš jau pavalgiau). Telah reiškia tą patį ir priklauso oficialiai rašto bei žinių kalbai; šnekamojoje kalboje sudah sutrumpėja į dah: Saya dah makan. Sudah makan? (Ar jau valgei?) yra ir draugiškas kasdienis pasisveikinimas. Sedang (kaip tik dabar ką nors daryti) rodo vykstantį veiksmą: Dia sedang mandi (Ji kaip tik maudosi); šnekamojoje kalboje sakoma tengah: Dia tengah mandi. Akan žymi ateitį, daugiausia rūpestingoje kalboje, kalbant apie planus ir rašte: Kami akan bertolak esok (Rytoj išvyksime); pokalbyje jį dažnai pakeičia laiko žodis arba nak (ketinti, norėti).",
+					"Belum (dar ne) yra sudah neiginys. Juo atsakoma į klausimą su sudah: Sudah makan? Belum (Dar ne). Palyginkite su tidak (ne): Saya tidak makan daging reiškia Nevalgau mėsos – tai pastovus dalykas apie mane, o Saya belum makan reiškia Dar nevalgiau, ir tikriausiai valgysiu. Masih (vis dar) sako, kad kas nors trunka ilgiau, nei tikėtasi: Ayah masih tidur (Tėtis vis dar miega). Abu žodžius galima sujungti: Dia masih belum sampai (Ji vis dar neatvyko)."
+				],
+				"examples": [
+					{
+						"id": "a1-aspect-1",
+						"text": "Saya sudah makan tadi.",
+						"translation": "Aš neseniai jau valgiau.",
+						"focus": "sudah",
+						"distractors": [
+							"akan",
+							"sedang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-2",
+						"text": "Esok kami akan bertolak ke Melaka.",
+						"translation": "Rytoj išvyksime į Malaką.",
+						"focus": "akan",
+						"distractors": [
+							"sedang",
+							"telah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-3",
+						"text": "Adik sedang mandi sekarang.",
+						"translation": "Broliukas dabar kaip tik maudosi.",
+						"focus": "sedang",
+						"distractors": [
+							"telah",
+							"semalam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-4",
+						"text": "Kerja rumah saya belum siap lagi.",
+						"translation": "Mano namų darbai dar nebaigti.",
+						"focus": "belum",
+						"distractors": [
+							"bukan",
+							"sudah"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-5",
+						"text": "Ayah masih tidur walaupun sudah pukul sepuluh.",
+						"translation": "Tėtis vis dar miega, nors jau dešimta valanda.",
+						"focus": "masih",
+						"distractors": [
+							"sudah",
+							"akan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-6",
+						"text": "Saya dah sampai.",
+						"translation": "Aš jau atvykau. (šnekamoji kalba)",
+						"focus": "dah",
+						"distractors": [
+							"tengah",
+							"masih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-7",
+						"text": "Mereka tengah tengok televisyen.",
+						"translation": "Jie kaip tik žiūri televizorių. (šnekamoji kalba)",
+						"focus": "tengah",
+						"distractors": [
+							"dah",
+							"belum"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aspect-8",
+						"text": "Saya tidak minum kopi.",
+						"translation": "Aš negeriu kavos.",
+						"focus": "tidak",
+						"distractors": [
+							"belum",
+							"bukan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sudah",
+					"telah",
+					"sedang",
+					"tengah",
+					"akan",
+					"belum",
+					"masih",
+					"dah",
+					"semalam",
+					"esok",
+					"tadi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Telling the time, days and dates",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Laikrodžio laikas, savaitės dienos ir datos",
+				"summary": "Pukul (valanda) stovi prieš skaičių: pukul tiga (trečia valanda). Paros dalį nurodo pagi, petang ir malam. Jam skaičiuoja trukmę valandomis: dua jam (dvi valandos). Prieš savaitės dieną dedama hari (hari Isnin), o datoje skaičius eina pirmas: 1 Januari.",
+				"pattern": [
+					"pukul + skaičius (+ minit): pukul tiga, pukul tiga suku, pukul tiga setengah",
+					"pukul lapan pagi · pukul satu tengah hari · pukul empat petang · pukul sembilan malam",
+					"hari Isnin · 5 Mei = lima hari bulan Mei · dua jam (dvi valandos)"
+				],
+				"body": [
+					"Kiek valandų, klausiama taip: Pukul berapa sekarang? (Kiek dabar valandų?). Atsakyme pukul (valanda, pažodžiui dūžis, smūgis) stovi prieš skaičių: Sekarang pukul tiga (Dabar trečia valanda). Toliau eina minutės su žodžiu minit (minutė): pukul tiga sepuluh minit (3.10), pukul tiga empat puluh lima minit (3.45). Dažnos dvi trupmenos: suku (ketvirtis) ir setengah (pusė): pukul tiga suku (ketvirtis po trijų, 3.15), pukul tiga setengah (pusė keturių, 3.30). Būkite atidūs: lietuviškai pusę skaičiuojame iki kitos valandos, o malajiečiai ją prideda prie jau praėjusios, todėl pukul tiga setengah pažodžiui yra trys su puse. Išgirsite ir kurang (mažiau, be), kai sakoma, kiek trūksta iki valandos: pukul empat kurang suku (be ketvirčio keturios).",
+					"Šnekėdami malaiziečiai prideda paros dalį: pagi (rytas, beveik iki vidurdienio), tengah hari (vidurdienis, maždaug nuo dvylikos iki dviejų), petang (popietė ir ankstyvas vakaras, maždaug nuo dviejų iki sutemų) ir malam (vakaras ir naktis, kai jau tamsu). Taigi pukul tujuh pagi yra septinta ryto, o pukul tujuh malam – septinta vakaro. Atkreipkite dėmesį, kad petang prasideda iškart po pietų, todėl tai nėra tas pats, kas lietuvių vakaras; indoneziečiai šią paros dalį vadina sore.",
+					"Savaitės dienų pavadinimai eina po hari (diena): hari Isnin (pirmadienis), Selasa (antradienis), Rabu (trečiadienis), Khamis (ketvirtadienis), Jumaat (penktadienis), Sabtu (šeštadienis) ir Ahad (sekmadienis); indoneziečiai sekmadienį vadina Minggu. Pirmadienį yra pada hari Isnin. Mėnesių pavadinimai į lietuviškus nepanašūs, bet artimi angliškiems: Januari (sausis), Februari (vasaris), Mac (kovas), April (balandis), Mei (gegužė), Jun (birželis), Julai (liepa), Ogos (rugpjūtis), September (rugsėjis), Oktober (spalis), November (lapkritis), Disember (gruodis). Datoje skaičius eina pirmas: 1 Januari skaitoma satu Januari arba, ypač formose ir rūpestingoje kalboje, satu hari bulan Januari (sausio pirmoji; hari bulan reiškia mėnesio dieną).",
+					"Malaizijoje pukul nurodo laikrodžio laiką, o jam (valanda, taip pat laikrodis) matuoja, kiek kas nors trunka: Saya tunggu dua jam (Laukiau dvi valandas), Perjalanan itu mengambil masa tiga jam (Kelionė trunka tris valandas). Lietuviškai abiem atvejais sakome valanda, todėl šiuos žodžius lengva supainioti. Laisvoje malaiziečių šnekoje, o indoneziečių kalboje įprastai, jam vartojamas ir laikrodžio laikui (jam tiga), tačiau laikui sakyti mokykitės pukul."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Kelas bermula pukul lapan pagi.",
+						"translation": "Pamoka prasideda aštuntą valandą ryto.",
+						"focus": "pukul",
+						"distractors": [
+							"kali",
+							"minit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "Sekarang pukul tiga setengah.",
+						"translation": "Dabar pusė keturių.",
+						"focus": "setengah",
+						"distractors": [
+							"suku",
+							"minit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "Bas itu sampai pukul sepuluh suku.",
+						"translation": "Autobusas atvyksta ketvirtis po dešimtos.",
+						"focus": "suku",
+						"distractors": [
+							"setengah",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Kedai itu tutup pada hari Jumaat.",
+						"translation": "Ta parduotuvė penktadieniais nedirba.",
+						"focus": "hari",
+						"distractors": [
+							"pukul",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "Kami jumpa pukul empat petang.",
+						"translation": "Susitinkame ketvirtą valandą po pietų.",
+						"focus": "petang",
+						"distractors": [
+							"pagi",
+							"malam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "Hari jadi saya sepuluh hari bulan Mac.",
+						"translation": "Mano gimtadienis – kovo dešimtąją.",
+						"focus": "hari bulan",
+						"distractors": [
+							"bulan hari",
+							"hari"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "Perjalanan ke Ipoh mengambil masa tiga jam.",
+						"translation": "Kelionė į Ipohą trunka tris valandas.",
+						"focus": "jam",
+						"distractors": [
+							"pukul",
+							"kali"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pukul",
+					"jam",
+					"setengah",
+					"suku",
+					"minit",
+					"pagi",
+					"petang",
+					"malam",
+					"hari"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Verbs without a prefix",
+			"lesson": {
+				"id": "a1-base-verbs",
+				"level": "a1",
+				"title": "Veiksmažodžiai be priešdėlio: makan, pergi, tidur",
+				"summary": "Daug kasdienių malajiečių kalbos veiksmažodžių yra grynos šaknys be priešdėlio: makan (valgyti), pergi (eiti), tidur (miegoti), suka (mėgti). Asmenimis ir laikais jie nekaitomi. Šnekant be priešdėlio dažnai vartojami ir tie, kurie rašte gauna meN-: Saya baca buku.",
+				"pattern": [
+					"veiksnys + šakninis veiksmažodis (+ papildinys ar vieta): Saya makan nasi. Dia pergi ke pasar.",
+					"makan, minum, pergi, datang, tidur, mandi, duduk, balik, masuk, keluar, tahu, suka",
+					"Šnekamoji kalba: Saya baca buku. · Raštas: Saya membaca buku."
+				],
+				"body": [
+					"Malajiečių kalbos veiksmažodis asmenimis nekaitomas: saya makan (aš valgau), dia makan (ji valgo), mereka makan (jie valgo). Kadangi galūnė asmens neparodo, jį pasako veiksnys. Daug dažniausių veiksmažodžių yra paprastos šaknys, kurioms nieko netrūksta net ir oficialiausiame tekste: makan (valgyti), minum (gerti), pergi (eiti, vykti), datang (ateiti, atvykti), tidur (miegoti), mandi (maudytis, praustis po dušu), duduk (sėdėti, sėstis; šnekamojoje kalboje ir gyventi kur nors), balik (grįžti, grįžti namo), masuk (įeiti), keluar (išeiti), tahu (žinoti) ir suka (mėgti, patikti). Išmokite juos pirmiausia: su jais ir keliais daiktavardžiais jau galėsite labai daug pasakyti.",
+					"Po judėjimo veiksmažodžių pergi, datang, balik, masuk ir keluar prieš vietą paprastai eina ke (į) arba dari (iš): Dia pergi ke pejabat (Jis eina į biurą), Kami keluar dari rumah (Išeiname iš namų). Šnekant ke dažnai praleidžiamas, Saya pergi kedai, o po masuk vieta gali eiti tiesiogiai: masuk bilik (įeiti į kambarį). Balik kampung (grįžti į gimtąsias vietas) yra posakis, kurį žino kiekvienas malaizietis. Po suka (mėgti) eina daiktavardis arba veiksmažodis: Saya suka durian (Mėgstu durianus), Saya suka berenang (Mėgstu plaukioti). Šnekamojoje kalboje tidak (ne) sutrumpėja į tak, o Saya tak tahu (Nežinau) jums prireiks dažnai.",
+					"Daug kitų veiksmažodžių, pavyzdžiui, baca (skaityti), tulis (rašyti), beli (pirkti) ir masak (gaminti valgį), bendrinėje rašomojoje kalboje gauna priešdėlį meN-: membaca, menulis, membeli, memasak. Šios formos aiškinamos pamokoje apie meN- veiksmažodžius. Tačiau kasdieniame pokalbyje malaiziečiai priešdėlį paprastai numeta ir sako Saya baca buku (Skaitau knygą), Dia beli roti (Ji nusipirko duonos). Suprantami abu variantai; šnekučiuodamiesi vartokite formą be priešdėlio, o rašydami ir kalbėdami oficialiai – su priešdėliu."
+				],
+				"examples": [
+					{
+						"id": "a1-base-verbs-1",
+						"text": "Saya minum teh tarik setiap pagi.",
+						"translation": "Kiekvieną rytą geriu teh tarik (putojančią arbatą su pienu).",
+						"focus": "minum",
+						"distractors": [
+							"minuman",
+							"peminum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-2",
+						"text": "Mereka datang ke rumah kami semalam.",
+						"translation": "Vakar jie atėjo pas mus į namus.",
+						"focus": "datang",
+						"distractors": [
+							"mendatang",
+							"kedatangan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-3",
+						"text": "Anak saya sudah tidur.",
+						"translation": "Mano vaikas jau miega.",
+						"focus": "tidur",
+						"distractors": [
+							"bertidur",
+							"menidur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-4",
+						"text": "Kami duduk di belakang.",
+						"translation": "Mes sėdėjome gale.",
+						"focus": "duduk",
+						"distractors": [
+							"berduduk",
+							"menduduk"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-5",
+						"text": "Pukul berapa awak balik?",
+						"translation": "Kelintą valandą grįši namo?",
+						"focus": "balik",
+						"distractors": [
+							"membalik",
+							"pembalikan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-6",
+						"text": "Saya tak tahu jawapannya.",
+						"translation": "Nežinau atsakymo.",
+						"focus": "tahu",
+						"distractors": [
+							"ketahuan",
+							"bertahu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-7",
+						"text": "Dia suka makan durian.",
+						"translation": "Jis mėgsta valgyti durianus.",
+						"focus": "suka",
+						"distractors": [
+							"bersuka",
+							"kesukaan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-base-verbs-8",
+						"text": "Saya baca buku ni setiap malam.",
+						"translation": "Šią knygą skaitau kiekvieną vakarą. (šnekamoji kalba)",
+						"focus": "baca",
+						"distractors": [
+							"bacaan",
+							"pembaca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"makan",
+					"minum",
+					"pergi",
+					"datang",
+					"tidur",
+					"mandi",
+					"duduk",
+					"balik",
+					"masuk",
+					"keluar",
+					"tahu",
+					"suka"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "ber- verbs: doing, having, wearing",
+			"lesson": {
+				"id": "a1-ber",
+				"level": "a1",
+				"title": "Veiksmažodžiai su ber-: veikti, turėti, vilkėti",
+				"summary": "Su priešdėliu ber- sudaromi veiksmažodžiai be papildinio: bekerja (dirbti), berjalan (eiti), bercakap (kalbėti). Prie daiktavardžio jis reiškia ką nors turėti ar vilkėti: berbaju merah (vilkintis raudonai). Prieš r ir žodyje bekerja jis virsta be-, žodyje belajar – bel-.",
+				"pattern": [
+					"ber- + šaknis: jalan → berjalan, main → bermain, cakap → bercakap",
+					"ber- + daiktavardis = turėti ar dėvėti: berbaju merah, beranak dua, berkasut",
+					"be- prieš r ir žodyje bekerja: berenang, berehat, bekerja · bel- žodyje belajar"
+				],
+				"body": [
+					"Priešdėlis ber- yra vienas dažniausių malajiečių kalboje. Dažniausiai su juo sudaromi veiksmažodžiai, kurie reiškia veiklą arba būseną ir neturi tiesioginio papildinio: bekerja (dirbti, iš kerja, darbas), berjalan (eiti pėsčiomis, iš jalan, kelias), bercakap (kalbėti, iš cakap, kalba, šneka), bermain (žaisti, iš main), berenang (plaukti, iš renang), berehat (ilsėtis, iš rehat) ir berhenti (sustoti, iš henti). Ber- veiksmažodžiai vartojami vieni arba su vieta ar pašnekovu, partneriu: Dia bekerja di bank (Ji dirba banke), Saya bercakap dengan Ali (Kalbuosi su Aliu). Po kelių iš jų, pavyzdžiui, bermain bola (žaisti futbolą), eina daiktavardis be jokio prielinksnio. Rašte ir rūpestingoje kalboje ber- išlaikomas; laisvai šnekant jis irgi dažnai numetamas, todėl išgirsite Saya kerja di bank.",
+					"Prie daiktavardžio ber- reiškia ką nors turėti arba dėvėti, ir taip patogu apibūdinti žmones: berbaju merah (vilkintis raudonais marškiniais ar palaidine, iš baju, marškiniai, palaidinė), berkasut (avintis batus, iš kasut), bercermin mata (su akiniais), beranak dua (turintis du vaikus, iš anak, vaikas), berumur dua puluh tahun (dvidešimties metų, iš umur, amžius). Lietuviškai vienus dalykus vilkime, kitus avime, trečius nešiojame, o čia visada užtenka to paties priešdėlio. Tokie junginiai dažnai eina po yang (kuris): lelaki yang berbaju biru itu (tas vyras mėlynais marškiniais).",
+					"Kai kur priešdėlio forma pakinta. Prieš šaknį, kuri prasideda r, jis netenka savojo r, todėl dviejų r nebūna: renang virsta berenang, rehat virsta berehat. Be- yra ir žodyje bekerja, kur pirmasis šaknies skiemuo ker- baigiasi r; taip pat elgiasi keli retesni žodžiai, pavyzdžiui, beternak (auginti gyvulius, iš ternak), bet ne visi: bercermin išlaiko ber-. Belajar (mokytis), iš ajar (mokyti), yra vienintelis kasdienis žodis su bel- (vienintelis kitas, belunjur, ištiesti kojas, yra retas). Ši rašyba nekinta, todėl bekerja, berenang ir belajar mokykitės kaip ištisų žodžių."
+				],
+				"examples": [
+					{
+						"id": "a1-ber-1",
+						"text": "Ayah saya bekerja di hospital.",
+						"translation": "Mano tėvas dirba ligoninėje.",
+						"focus": "bekerja",
+						"distractors": [
+							"berkerja",
+							"belkerja"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-2",
+						"text": "Kami berjalan ke stesen LRT.",
+						"translation": "Į LRT stotį einame pėsčiomis.",
+						"focus": "berjalan",
+						"distractors": [
+							"bejalan",
+							"menjalan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-3",
+						"text": "Dia bercakap dengan pelanggan.",
+						"translation": "Ji kalbasi su klientu.",
+						"focus": "bercakap",
+						"distractors": [
+							"becakap",
+							"mencakap"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-4",
+						"text": "Budak-budak itu bermain di padang.",
+						"translation": "Vaikai žaidžia aikštėje.",
+						"focus": "bermain",
+						"distractors": [
+							"bemain",
+							"memain"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-5",
+						"text": "Saya belajar bahasa Melayu.",
+						"translation": "Mokausi malajiečių kalbos.",
+						"focus": "belajar",
+						"distractors": [
+							"berajar",
+							"berlajar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-6",
+						"text": "Adik suka berenang di kolam.",
+						"translation": "Broliukas mėgsta plaukioti baseine.",
+						"focus": "berenang",
+						"distractors": [
+							"berrenang",
+							"merenang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-7",
+						"text": "Perempuan yang berbaju merah itu kakak saya.",
+						"translation": "Ta moteris raudona palaidine yra mano vyresnioji sesuo.",
+						"focus": "berbaju",
+						"distractors": [
+							"membaju",
+							"kebajuan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ber-8",
+						"text": "Mak cik itu beranak dua.",
+						"translation": "Ta teta turi du vaikus. (mandagiai apie vyresnę moterį)",
+						"focus": "beranak",
+						"distractors": [
+							"menganak",
+							"peranak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kerja",
+					"jalan",
+					"cakap",
+					"main",
+					"renang",
+					"rehat",
+					"baju",
+					"anak",
+					"ajar",
+					"belajar"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "meN- verbs and their sound changes",
+			"lesson": {
+				"id": "a1-men",
+				"level": "a1",
+				"title": "Veiksmažodžiai su meN- ir jų garsų kaita",
+				"summary": "Bendrinėje kalboje priešdėlis meN- žymi veikiamąjį veiksmažodį su papildiniu: membaca buku (skaityti knygą). Paskutinis jo garsas priklauso nuo pirmosios šaknies raidės, o šaknys, prasidedančios p, t, k arba s, tą raidę praranda: tulis → menulis.",
+				"pattern": [
+					"mem- (b, p, f) · men- (d, t, c, j) · meng- (g, k, h, balsiai) · meny- (s) · me- (l, m, n, r, w, y, ny)",
+					"p, t, k, s iškrinta: pukul → memukul, tulis → menulis, kira → mengira, sapu → menyapu",
+					"vienskiemenės šaknys: menge- (cat → mengecat, bom → mengebom)"
+				],
+				"body": [
+					"Bendrinėje malajiečių kalboje veikiamojo sakinio veiksmažodis, turintis papildinį, paprastai gauna priešdėlį meN-: Ali membaca surat khabar (Alis skaito laikraštį), Dia menulis surat (Ji rašo laišką). Pirmas eina veikėjas, tada veiksmažodis, tada papildinys. Tokios formos tikimasi rašte, žiniose, mokykloje ir oficialioje kalboje. Kasdieniame pokalbyje priešdėlis dažnai numetamas (Ali baca surat khabar), kaip aiškinama pamokoje apie veiksmažodžius be priešdėlio, todėl reikia atpažinti abi formas. Keli meN- veiksmažodžiai papildinio neturi, bet kol kas meN- įsivaizduokite kaip veikiamąjį veiksmažodį su papildiniu.",
+					"Raidė N priešdėlyje meN- žymi nosinį garsą, kuris prisitaiko prie pirmosios šaknies raidės, kad žodį būtų lengva ištarti. Prieš b, p ir f yra mem-: membaca (skaityti, iš baca), membeli (pirkti, iš beli), memakai (dėvėti, naudoti, iš pakai). Prieš d, t, c ir j yra men-: mendengar (klausytis, iš dengar), menulis (rašyti, iš tulis), mencari (ieškoti, iš cari), menjual (parduoti, iš jual). Prieš g, k, h ir balsius yra meng-: menggoreng (kepti, iš goreng), mengira (skaičiuoti, iš kira), menghantar (siųsti, iš hantar), mengambil (imti, iš ambil). Prieš s yra meny-: menyapu (šluoti, iš sapu). Prieš l, m, n, r, w, y ir ny lieka tik me-: melihat (matyti, iš lihat), memasak (gaminti valgį, iš masak), memakan (valgyti, suvartoti, iš makan; oficialus žodis: Kerja ini memakan masa, Šis darbas atima laiko).",
+					"Dar kartą pažvelkite į pakai, tulis, kira ir sapu: kai šaknis prasideda p, t, k arba s, ta raidė dingsta ir jos vietą užima nosinis garsas. Taigi iš pukul (mušti) gauname memukul, iš tulis – menulis, iš kira – mengira, iš sapu – menyapu. Raidės b, d, g, c ir j lieka: membeli, mendengar, menggoreng, mencari, menjual. Tai svarbu, kai sutinkate naują žodį: kad žodyne rastumėte menulis, grąžinkite dingusią raidę ir ieškokite tulis. Keli skoliniai savo raidę išlaiko, pavyzdžiui, mengkritik (kritikuoti).",
+					"Vienskiemenės šaknys gauna menge-: iš cat (dažai, dažyti) yra mengecat, iš bom (bomba) – mengebom, iš lap (šluostyti) – mengelap. Išgirsite ir net perskaitysite sutrumpintų formų, tokių kaip mencat, bet mokykloje mokoma menge- (Tatabahasa Dewan)."
+				],
+				"examples": [
+					{
+						"id": "a1-men-1",
+						"text": "Ali membaca surat khabar setiap pagi.",
+						"translation": "Alis kiekvieną rytą skaito laikraštį.",
+						"focus": "membaca",
+						"distractors": [
+							"menbaca",
+							"mengbaca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-2",
+						"text": "Saya menulis e-mel kepada bos saya.",
+						"translation": "Rašau elektroninį laišką savo viršininkui.",
+						"focus": "menulis",
+						"distractors": [
+							"mentulis",
+							"menyulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-3",
+						"text": "Mak sedang menyapu lantai.",
+						"translation": "Mama šluoja grindis.",
+						"focus": "menyapu",
+						"distractors": [
+							"mensapu",
+							"mesapu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-4",
+						"text": "Dia mengambil kunci itu.",
+						"translation": "Jis paėmė tą raktą.",
+						"focus": "mengambil",
+						"distractors": [
+							"menambil",
+							"memambil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-5",
+						"text": "Cikgu itu mengira buku murid.",
+						"translation": "Mokytoja skaičiuoja mokinių knygas.",
+						"focus": "mengira",
+						"distractors": [
+							"mengkira",
+							"menkira"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-6",
+						"text": "Dia memukul gendang.",
+						"translation": "Jis muša būgną.",
+						"focus": "memukul",
+						"distractors": [
+							"mempukul",
+							"menukul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-7",
+						"text": "Ayah mengecat pagar rumah kami.",
+						"translation": "Tėtis dažo mūsų namo tvorą.",
+						"focus": "mengecat",
+						"distractors": [
+							"mengcat",
+							"memcat"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-men-8",
+						"text": "Kakak memasak nasi goreng.",
+						"translation": "Vyresnioji sesuo gamina keptus ryžius.",
+						"focus": "memasak",
+						"distractors": [
+							"menmasak",
+							"memmasak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baca",
+					"tulis",
+					"ambil",
+					"sapu",
+					"pukul",
+					"kira",
+					"makan",
+					"cat",
+					"masak"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Asking and telling: sila, tolong, jangan, -lah",
+			"lesson": {
+				"id": "a1-requests",
+				"level": "a1",
+				"title": "Prašymai ir paliepimai: sila, tolong, jangan, -lah",
+				"summary": "Vien veiksmažodis reiškia paliepimą: Tunggu! (Palauk!). Jį sušvelnina -lah (Duduklah), sila (prašom, kviečiant), tolong (prašau, prašant paslaugos) arba mandagus klausimas su boleh. Jangan draudžia (ne-), cuba reiškia pabandyk, o mari – eikš, kviečiant kartu.",
+				"pattern": [
+					"veiksmažodis(-lah): Masuk. / Masuklah. · sila + veiksmažodis: Sila duduk.",
+					"tolong + veiksmažodis: Tolong tutup pintu. · jangan + veiksmažodis: Jangan lupa.",
+					"Boleh ...?: Boleh encik tolong saya? · cuba + veiksmažodis · mari + veiksmažodis"
+				],
+				"body": [
+					"Paprasčiausias paliepimas yra vien veiksmažodis be priešdėlio: Tunggu! (Palauk!), Masuk! (Užeik!), Diam! (Tylėk!). Jis skamba tiesmukai, tinka tarp draugų arba kai reikia skubėti. Pridėjus -lah, kuris rašomas kartu su veiksmažodžiu, paliepimas tampa švelnesnis ir draugiškesnis, labiau panašus į paraginimą: Duduklah (Sėskis, prašom), Makanlah (Valgyk, nesivaržyk), Masuklah (Na, užeik). Atkreipkite dėmesį, kad liepiant meN- paprastai numetamas: Tunggu, ne Menunggu; jį išlaiko tik keli meN- veiksmažodžiai, kurie neturi papildinio, pavyzdžiui, Menyanyilah (Dainuok). Kai kurie ber- veiksmažodžiai priešdėlį išlaiko: Berhenti! (Sustok!), Berdiri! (Stokis!).",
+					"Lietuvių prašom ir prašau atitinka du skirtingi malajiečių žodžiai. Sila (prašom) kviečia ką nors daryti savo paties labui arba leidžia tai daryti: Sila masuk (Prašom užeiti), Sila duduk (Prašom sėstis). Šis žodis vartojamas ir skelbimuose bei formose: Sila beratur (Prašom stoti į eilę). Tolong (padėti) prašo paslaugos jūsų labui: Tolong tutup tingkap (Prašau uždaryti langą), Tolong ambilkan garam (Prašau paduoti druskos); vienas pats Tolong! reiškia Gelbėkite!",
+					"Jangan draudžia: Jangan lupa (Nepamiršk), Jangan bising (Netriukšmauk); -lah sušvelnina ir jį: Janganlah marah (Nepyk, prašau). Lietuviškai ir neigdami faktą, ir drausdami vartojame tą patį ne-, tačiau čia draudžiant niekada netinka tidak (ne): juo tik konstatuojami faktai. Cuba (pabandyti) paliepimą paverčia švelniu siūlymu: Cuba rasa (Paragauk), Cuba tengok (Pažiūrėk). Mari (eikš) kviečia prisidėti, panašiai kaip lietuviškos formos su -kime: Mari makan (Eikš valgyti), Mari kita pergi (Eikime). Šnekamojoje kalboje malaiziečiai tam vartoja jom: Jom minum! (Einam ko nors išgerti!).",
+					"Kreipiantis į nepažįstamus, vyresnius žmones ar parduotuvėje, mandagiausia dažnai yra klausti su boleh (galėti) ir vartoti mandagų kreipinį vietoj awak (tu), kuris skirtas draugams ir lygiems: Boleh encik tolong saya? (Ar galėtumėte man padėti, pone?), Boleh saya duduk di sini? (Ar galiu čia atsisėsti?). Šnekamojoje kalboje ta pačia reikšme išgirsite Boleh tak ...?"
+				],
+				"examples": [
+					{
+						"id": "a1-requests-1",
+						"text": "Sila masuk, pintu tidak berkunci.",
+						"translation": "Prašom užeiti, durys neužrakintos.",
+						"focus": "Sila",
+						"distractors": [
+							"Tidak",
+							"Bukan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-2",
+						"text": "Tolong tutup tingkap itu.",
+						"translation": "Prašau uždaryti tą langą.",
+						"focus": "Tolong",
+						"distractors": [
+							"Bukan",
+							"Tidak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-3",
+						"text": "Jangan lupa bawa payung.",
+						"translation": "Nepamiršk pasiimti skėčio.",
+						"focus": "Jangan",
+						"distractors": [
+							"Tidak",
+							"Bukan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-4",
+						"text": "Duduklah dulu, saya buatkan air.",
+						"translation": "Pirma prisėsk, paruošiu tau ko nors atsigerti.",
+						"focus": "Duduklah",
+						"distractors": [
+							"Duduknya",
+							"Berduduklah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-5",
+						"text": "Boleh encik tolong saya?",
+						"translation": "Ar galėtumėte man padėti, pone?",
+						"focus": "Boleh",
+						"distractors": [
+							"Sila",
+							"Jangan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-6",
+						"text": "Cuba rasa kuih ini.",
+						"translation": "Paragauk šio kuih (malajiečių užkandis ar saldėsis).",
+						"focus": "Cuba",
+						"distractors": [
+							"Cubaan",
+							"Tidak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-7",
+						"text": "Mari kita makan.",
+						"translation": "Eikš, pavalgykime kartu.",
+						"focus": "Mari",
+						"distractors": [
+							"Sila",
+							"Tolong"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-requests-8",
+						"text": "Tunggu sekejap!",
+						"translation": "Palauk truputį!",
+						"focus": "Tunggu",
+						"distractors": [
+							"Menunggu",
+							"Penunggu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sila",
+					"tolong",
+					"jangan",
+					"cuba",
+					"mari",
+					"boleh",
+					"jom"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Want, can, must: mahu, boleh, perlu, mesti",
+			"lesson": {
+				"id": "a1-modals",
+				"level": "a1",
+				"title": "Norėti, galėti, privalėti: mahu, boleh, perlu, mesti",
+				"summary": "Modaliniai žodžiai eina prieš veiksmažodį ir nesikeičia: Saya mahu pergi (Noriu eiti), Saya boleh berenang (Moku plaukti). Mahu, hendak ir šnekamasis nak reiškia norėti, boleh – galėti, perlu – reikėti, mesti – privalėti, patut – turėtų, derėtų.",
+				"pattern": [
+					"veiksnys + modalinis žodis + veiksmažodis: Saya mahu minum. Dia boleh datang.",
+					"mahu/hendak/nak, ingin · boleh, dapat, pandai/tahu · perlu, mesti, harus, patut",
+					"tidak/tak + modalinis žodis: tak boleh, tak perlu, tak mahu"
+				],
+				"body": [
+					"Žodžiai, reiškiantys norą, galėjimą ar būtinybę, eina tiesiai prieš veiksmažodį, be nieko tarp jų: Saya mahu pergi (Noriu eiti). Norui reikšti yra trys dažni žodžiai. Mahu (norėti) yra neutralus: Saya mahu minum (Noriu gerti); po jo gali eiti ir daiktavardis, Saya mahu kopi (Noriu kavos). Hendak (norėti, ketinti) yra kiek oficialesnis ir mandagesnis. Nak, jo trumpoji forma, šnekamojoje kalboje girdima visur: Awak nak makan apa? (Ką nori valgyti?). Ingin (trokšti, labai norėti) yra švelnesnis ir knygiškesnis: Saya ingin melawat Jepun (Labai norėčiau aplankyti Japoniją). Mau yra indonezietiška mahu rašyba.",
+					"Boleh (galėti, mokėti) reiškia ir gebėjimą, ir leidimą: Saya boleh memandu (Moku vairuoti), Boleh saya duduk di sini? (Ar galiu čia atsisėsti?). Dapat (galėti, pavykti) vartojamas, kai ką nors leidžia arba trukdo aplinkybės: Saya tidak dapat datang esok (Rytoj negaliu ateiti). Apie įgūdžius malaiziečiai dar sako pandai (gabus, gerai mokantis) arba tahu (žinoti, mokėti): Dia pandai memasak (Ji moka gerai gaminti), Saya tahu berenang (Moku plaukti).",
+					"Perlu (reikėti) sako, kad kas nors būtina: Awak perlu berehat (Tau reikia pailsėti). Asmuo čia yra paprastas veiksnys, o ne naudininkas, kaip lietuviškai su reikia. Mesti (privalėti) yra stiprus ir griežtas: Kita mesti sampai sebelum pukul lapan (Privalome atvykti prieš aštuntą). Patut (turėtų, derėtų) duoda patarimą: Awak patut jumpa doktor (Turėtum nueiti pas gydytoją). Harus (privalėti, turėti) Malaizijoje oficialesnis ir knygiškesnis, o indoneziečių kalboje tai kasdienis žodis reikšme privalėti. Malaiziečių šnekoje kasdienis žodis reikšme turėti ką nors daryti yra kena: Saya kena balik sekarang (Dabar turiu grįžti namo).",
+					"Modalinis žodis neigiamas prieš jį dedant tidak, šnekamojoje kalboje tak: tak boleh (negalima, negali), tak perlu (nereikia), tak mahu (nenori), tak patut (neturėtų, nedera). Būkite atidūs su tidak mesti: jis reiškia nebūtinai, o ne draudžiama. Norėdami uždrausti, sakykite tidak boleh arba jangan (ne- liepiamojoje nuosakoje): Awak tidak boleh merokok di sini (Tau čia negalima rūkyti)."
+				],
+				"examples": [
+					{
+						"id": "a1-modals-1",
+						"text": "Saya mahu minum air kelapa.",
+						"translation": "Noriu gerti kokosų vandens.",
+						"focus": "mahu",
+						"distractors": [
+							"pandai",
+							"dapat"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-2",
+						"text": "Boleh saya duduk di sini?",
+						"translation": "Ar galiu čia atsisėsti?",
+						"focus": "Boleh",
+						"distractors": [
+							"Mahu",
+							"Pandai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-3",
+						"text": "Dia pandai memasak rendang.",
+						"translation": "Ji moka gerai gaminti rendangą.",
+						"focus": "pandai",
+						"distractors": [
+							"perlu",
+							"mesti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-4",
+						"text": "Saya tidak dapat datang esok.",
+						"translation": "Rytoj negaliu ateiti. (neleidžia aplinkybės)",
+						"focus": "dapat",
+						"distractors": [
+							"pandai",
+							"patut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-5",
+						"text": "Awak tak perlu bawa apa-apa.",
+						"translation": "Tau nereikia nieko atsinešti.",
+						"focus": "perlu",
+						"distractors": [
+							"pandai",
+							"ingin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-6",
+						"text": "Kita mesti sampai sebelum pukul lapan.",
+						"translation": "Privalome atvykti prieš aštuntą valandą.",
+						"focus": "mesti",
+						"distractors": [
+							"pandai",
+							"tahu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-7",
+						"text": "Awak nak makan apa?",
+						"translation": "Ką nori valgyti? (šnekamoji kalba)",
+						"focus": "nak",
+						"distractors": [
+							"pandai",
+							"tahu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modals-8",
+						"text": "Awak tidak boleh merokok di sini.",
+						"translation": "Tau čia negalima rūkyti.",
+						"focus": "boleh",
+						"distractors": [
+							"mesti",
+							"perlu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mahu",
+					"hendak",
+					"nak",
+					"ingin",
+					"boleh",
+					"dapat",
+					"pandai",
+					"tahu",
+					"perlu",
+					"mesti",
+					"harus",
+					"patut"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "And, or, but, because: dan, atau, tetapi, kerana",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "Ir, arba, bet, nes: dan, atau, tetapi, kerana",
+				"summary": "Žodžius ir sakinius malajiečių kalba jungia panašiai kaip lietuvių: dan (ir), atau (ar, arba), tetapi (bet, šnekamojoje kalboje tapi), kerana arba sebab (nes) ir jadi (todėl). Serta yra oficialus ir, o juga (taip pat) eina po žodžio, prie kurio priklauso.",
+				"pattern": [
+					"A dan B · A atau B · A, tetapi B (šnekamojoje kalboje: tapi)",
+					"... kerana/sebab ... (nes) · ..., jadi ... (todėl)",
+					"serta (ir, kartu su; oficialus) · juga (taip pat, po žodžio, prie kurio priklauso)"
+				],
+				"body": [
+					"Dan (ir) jungia žodžius ir ištisus sakinius: Saya suka nasi lemak dan roti canai (Mėgstu nasi lemak ir roti canai). Atau (ar, arba) siūlo rinktis, labai dažnai klausimuose: Teh atau kopi? (Arbatos ar kavos?). Tetapi (bet) įveda priešpriešą: Rumah itu cantik, tetapi mahal (Tas namas gražus, bet brangus); šnekamojoje kalboje jis trumpinamas į tapi. Laisvai šnekant du žmones gali jungti dengan (su): Ali dengan Ahmad (Alis ir Ahmadas), bet rašte vartokite dan.",
+					"Kerana (nes, kadangi) nurodo priežastį: Dia tidak datang kerana dia sakit (Jis neatėjo, nes sirgo). Priežastis gali eiti ir pirma: Kerana dia sakit, dia tidak datang. Lietuviškai tada nes keičiame į kadangi, o kerana lieka tas pats. Sebab (nes, pažodžiui priežastis) reiškia tą patį ir yra įprastas šnekamosios kalbos žodis, ypač atsakant į Kenapa? (Kodėl?): Sebab jalan sesak (Todėl, kad keliuose buvo spūstys). Karena yra indonezietiška rašyba. Jadi (todėl, taigi) veikia priešingai ir nurodo rezultatą: Hujan lebat, jadi kami tunggu (Smarkiai lijo, todėl laukėme). Lalu (tada, ir tada) stumia pasakojimą į priekį; dažniau jį vartosite pasakodami istorijas.",
+					"Serta (ir, kartu su) yra oficialus ir, dažnas kvietimuose bei skelbimuose: Pelajar serta ibu bapa dijemput hadir (Kviečiami dalyvauti mokiniai ir tėvai). Juga (taip pat, irgi) pats nieko nejungia: jis eina iškart po žodžio, prie kurio priklauso: Saya juga suka (Aš irgi mėgstu), Dia suka kopi juga (Jis mėgsta ir kavą). Lietuviškas ir tokia reikšme stovi prieš žodį, o juga – po jo. Šnekamojoje kalboje tą patį darbą dažnai atlieka pun: Saya pun suka."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "Saya suka nasi lemak dan roti canai.",
+						"translation": "Mėgstu nasi lemak ir roti canai.",
+						"focus": "dan",
+						"distractors": [
+							"tetapi",
+							"kerana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Awak mahu teh atau kopi?",
+						"translation": "Nori arbatos ar kavos?",
+						"focus": "atau",
+						"distractors": [
+							"tetapi",
+							"jadi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Rumah itu cantik, tetapi mahal.",
+						"translation": "Tas namas gražus, bet brangus.",
+						"focus": "tetapi",
+						"distractors": [
+							"kerana",
+							"atau"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Dia tidak datang kerana dia sakit.",
+						"translation": "Jis neatėjo, nes sirgo.",
+						"focus": "kerana",
+						"distractors": [
+							"tetapi",
+							"jadi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Hujan lebat, jadi kami tunggu di dalam kereta.",
+						"translation": "Smarkiai lijo, todėl laukėme automobilyje.",
+						"focus": "jadi",
+						"distractors": [
+							"kerana",
+							"atau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Kenapa awak lambat? Sebab jalan sesak.",
+						"translation": "Kodėl vėluoji? Todėl, kad keliuose spūstys.",
+						"focus": "Sebab",
+						"distractors": [
+							"Jadi",
+							"Tapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "Adik saya juga belajar di universiti itu.",
+						"translation": "Mano jaunesnioji sesuo irgi studijuoja tame universitete.",
+						"focus": "juga",
+						"distractors": [
+							"serta",
+							"dan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-8",
+						"text": "Pelajar serta ibu bapa dijemput ke majlis itu.",
+						"translation": "Į renginį kviečiami mokiniai ir tėvai. (oficialu)",
+						"focus": "serta",
+						"distractors": [
+							"juga",
+							"tetapi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dan",
+					"atau",
+					"tetapi",
+					"tapi",
+					"kerana",
+					"sebab",
+					"jadi",
+					"lalu",
+					"serta",
+					"juga"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Very, too, quite: sangat, sekali, terlalu, agak",
+			"lesson": {
+				"id": "a1-very-too",
+				"level": "a1",
+				"title": "Labai, per, gana: sangat, sekali, terlalu, agak",
+				"summary": "Sangat (labai) stovi prieš būdvardį, sekali – po jo: sangat sedap, sedap sekali. Amat yra oficialus labai, terlalu reiškia per, pernelyg, agak – gana, o kurang – nelabai. Šnekamojoje kalboje betul ir sungguh reiškia tikrai.",
+				"pattern": [
+					"sangat + būdvardis: sangat sedap · būdvardis + sekali: sedap sekali",
+					"amat + būdv. (oficialu) · terlalu + būdv. (per) · agak + būdv. (gana) · kurang + būdv. (nelabai)",
+					"Šnekamoji kalba: sedap betul, cantik sungguh, sedap sangat"
+				],
+				"body": [
+					"Malajiečių kalba turi du kasdienius žodžius reikšme labai, ir jie stovi skirtingose būdvardžio pusėse. Sangat (labai) eina prieš jį: sangat sedap (labai skanus), sangat penat (labai pavargęs). Sekali (labai, nepaprastai) eina po jo: sedap sekali, cantik sekali (labai gražus). Rašte nevartokite abiejų kartu, vieno užtenka. Amat (labai) taip pat eina prieš būdvardį, bet yra oficialesnis, būdingas raštui ir kalboms: amat penting (labai svarbus). Šnekėdami malaiziečiai sangat deda ir po būdvardžio, sedap sangat, bet rašte palikite jį priekyje.",
+					"Terlalu (per, pernelyg) reiškia daugiau, nei reikia, ir paprastai rodo problemą: Kopi ini terlalu panas (Ši kava per karšta), terlalu mahal (per brangus). Agak (gana, šiek tiek) švelnina: agak jauh (gana toli), agak sejuk (gana šalta). Kurang (mažiau) prieš būdvardį reiškia nelabai arba mažiau: kurang sihat (nelabai sveikas, prastai besijaučiantis), o teh kurang manis (arbata su mažiau cukraus) yra užsakymas, kurį žino kiekvienas malaizietis.",
+					"Pokalbyje betul (tiesa, tikrai) ir sungguh (iš tiesų) po būdvardžio reiškia gyvą tikrai: Sedap betul! (Tikrai skanu!), Cantik sungguh! (Tikrai gražu!). Rūpestingesnėje kalboje sungguh gali eiti ir prieš būdvardį: sungguh cantik. Įsidėmėkite, kad sekali reiškia ir vieną kartą – tai matysite pamokoje apie kelintinius skaitvardžius ir kali."
+				],
+				"examples": [
+					{
+						"id": "a1-very-too-1",
+						"text": "Nasi lemak ini sangat sedap.",
+						"translation": "Šis nasi lemak labai skanus.",
+						"focus": "sangat",
+						"distractors": [
+							"sekali",
+							"lebih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-2",
+						"text": "Pemandangan di sini cantik sekali.",
+						"translation": "Vaizdas čia labai gražus.",
+						"focus": "sekali",
+						"distractors": [
+							"amat",
+							"terlalu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-3",
+						"text": "Kopi ini terlalu panas untuk diminum.",
+						"translation": "Ši kava per karšta gerti.",
+						"focus": "terlalu",
+						"distractors": [
+							"kurang",
+							"sekali"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-4",
+						"text": "Rumah dia agak jauh dari sini.",
+						"translation": "Jo namas gana toli nuo čia.",
+						"focus": "agak",
+						"distractors": [
+							"sekali",
+							"kurang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-5",
+						"text": "Saya mahu teh tarik kurang manis.",
+						"translation": "Norėčiau teh tarik su mažiau cukraus.",
+						"focus": "kurang",
+						"distractors": [
+							"sekali",
+							"terlalu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-6",
+						"text": "Filem itu amat menarik.",
+						"translation": "Tas filmas labai įdomus. (oficialu)",
+						"focus": "amat",
+						"distractors": [
+							"sekali",
+							"betul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-very-too-7",
+						"text": "Sedap betul mi goreng ni!",
+						"translation": "Šie kepti makaronai tikrai skanūs! (šnekamoji kalba)",
+						"focus": "betul",
+						"distractors": [
+							"amat",
+							"terlalu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sangat",
+					"sekali",
+					"amat",
+					"terlalu",
+					"agak",
+					"kurang",
+					"betul",
+					"sungguh"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Comparing: lebih, kurang, paling, sama",
+			"lesson": {
+				"id": "a1-comparison",
+				"level": "a1",
+				"title": "Lyginimas: lebih, kurang, paling, sama",
+				"summary": "Lebih (daugiau) stovi prieš būdvardį, o daripada reiškia už, negu: lebih besar daripada (didesnis už). Aukščiausiąjį laipsnį sudaro paling arba priešdėlis ter-: paling murah, termurah. Toks pat kaip reiškiama su sama ... dengan arba se-: sama tinggi dengan, setinggi.",
+				"pattern": [
+					"lebih + būdv. + daripada: Ali lebih tinggi daripada Ahmad.",
+					"kurang + būdv. + daripada · paling + būdv. / ter- + būdv.: paling murah, termurah",
+					"sama + būdv. + dengan · se- + būdv.: sama tinggi dengan saya, setinggi saya"
+				],
+				"body": [
+					"Lietuviškai lygindami keičiame būdvardžio pabaigą (didelis, didesnis, didžiausias), o malajiečių kalbos būdvardžio pabaiga nesikeičia: darbą atlieka trumpas žodis. Lebih (daugiau) eina prieš būdvardį, o daripada (už, negu) – prieš tai, su kuo lyginama: Kuala Lumpur lebih besar daripada Ipoh (Kvala Lumpūras didesnis už Ipohą), Kereta api lebih cepat daripada bas (Traukinys greitesnis už autobusą). Bendrinė Malaizijos malajiečių kalba čia vartoja daripada, o ne dari, kuris skirtas vietoms ir laikui; lyginant dari dažnas laisvoje šnekoje ir indoneziečių kalboje, bet Malaizijos mokyklose laikomas klaida. Kurang (mažiau) vartojamas taip pat: Bas ini kurang selesa daripada kereta api (Šis autobusas ne toks patogus kaip traukinys), nors malaiziečiai dažnai mieliau apverčia sakinį ir vartoja lebih.",
+					"Aukščiausiajam laipsniui prieš būdvardį dėkite paling (labiausiai): paling murah (pigiausias), o su daiktavardžiu paprastai yang paling: kedai yang paling murah (pigiausia parduotuvė). Priešdėlis ter- reiškia tą patį, tik stilius oficialesnis, rašomosios kalbos: termurah, terbesar (didžiausias), tertinggi (aukščiausias): Gunung Kinabalu ialah gunung yang tertinggi di Malaysia (Kinabalu kalnas yra aukščiausias kalnas Malaizijoje).",
+					"Norėdami pasakyti toks pat kaip, vartokite sama (toks pat) + būdvardis + dengan (su): Adik sama tinggi dengan saya (Jaunesnysis brolis tokio pat ūgio kaip aš). Priešdėlis se- tai pasako trumpiau, ir dengan su juo nereikia: Adik setinggi saya, Rumah Ali sebesar rumah kami (Alio namas toks pat didelis kaip mūsų). Taigi įsidėmėkite poras: lebih ir kurang eina su daripada, sama – su dengan, o se- nieko nereikia."
+				],
+				"examples": [
+					{
+						"id": "a1-comparison-1",
+						"text": "Kuala Lumpur lebih besar daripada Ipoh.",
+						"translation": "Kvala Lumpūras didesnis už Ipohą.",
+						"focus": "lebih",
+						"distractors": [
+							"paling",
+							"sama"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-2",
+						"text": "Kereta api lebih cepat daripada bas.",
+						"translation": "Traukinys greitesnis už autobusą.",
+						"focus": "daripada",
+						"distractors": [
+							"dari",
+							"dengan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-3",
+						"text": "Ini kedai yang paling murah di sini.",
+						"translation": "Tai pigiausia parduotuvė čia.",
+						"focus": "paling",
+						"distractors": [
+							"sama",
+							"daripada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-4",
+						"text": "Gunung Kinabalu ialah gunung yang tertinggi di Malaysia.",
+						"translation": "Kinabalu kalnas yra aukščiausias kalnas Malaizijoje.",
+						"focus": "tertinggi",
+						"distractors": [
+							"setinggi",
+							"meninggi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-5",
+						"text": "Adik sudah sama tinggi dengan saya.",
+						"translation": "Jaunesnysis brolis jau tokio pat ūgio kaip aš.",
+						"focus": "dengan",
+						"distractors": [
+							"daripada",
+							"sebagai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-6",
+						"text": "Rumah Ali sebesar rumah kami.",
+						"translation": "Alio namas toks pat didelis kaip mūsų.",
+						"focus": "sebesar",
+						"distractors": [
+							"terbesar",
+							"berbesar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-comparison-7",
+						"text": "Bas ini kurang selesa daripada kereta api.",
+						"translation": "Šis autobusas ne toks patogus kaip traukinys. (pažodžiui: mažiau patogus)",
+						"focus": "kurang",
+						"distractors": [
+							"paling",
+							"sama"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lebih",
+					"kurang",
+					"paling",
+					"sama",
+					"daripada",
+					"dengan"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "First, second: pertama and ke-",
+			"lesson": {
+				"id": "a1-ordinals",
+				"level": "a1",
+				"title": "Pirmas, antras: pertama ir ke-",
+				"summary": "Kelintinis skaitvardis yra ke- + skaičius po daiktavardžio: anak kedua (antras vaikas), tingkat ketiga (trečias aukštas); pirmas yra pertama. Kali skaičiuoja kartus: dua kali (du kartus). Prieš daiktavardį sudvejinta ke- forma reiškia abu arba visi: kedua-dua anak saya (abu mano vaikai).",
+				"pattern": [
+					"daiktavardis + ke- + skaičius: anak kedua, tingkat ketiga · daiktavardis + pertama: hari pertama",
+					"kali: sekali (kartą), dua kali (du kartus), kali pertama (pirmas kartas)",
+					"kedua-dua / ketiga-tiga + daiktavardis = abu / visi trys: kedua-dua anak saya"
+				],
+				"body": [
+					"Norėdami pasakyti antras, trečias ir taip toliau, prieš skaičių dėkite ke-, o visą žodį – po daiktavardžio: anak kedua (antras vaikas), tingkat ketiga (trečias aukštas), rumah kelima (penktas namas). Tvarka priešinga nei įprasta lietuviškai, o giminės ir linksnio derinti nereikia. Pabrėžiant prieš jį gali eiti yang: rumah yang kelima (penktasis namas). Pirmas yra atskiras žodis pertama: hari pertama (pirma diena), anak pertama (pirmas vaikas). Rašant skaitmenimis, kelintinis skaitvardis yra ke- su brūkšneliu: tingkat ke-3.",
+					"Kali (kartas) skaičiuoja, kaip dažnai kas nors vyksta: sekali (vieną kartą), dua kali (du kartus), tiga kali seminggu (tris kartus per savaitę). Pirmas kartas yra kali pertama arba pertama kali, paskutinis kartas – kali terakhir: Ini kali pertama saya ke Sabah (Pirmą kartą vykstu į Sabahą). Nepainiokite kali su jam (valanda) ir pukul (valanda pagal laikrodį), kuriuos jau matėte pamokoje apie laikrodžio laiką.",
+					"Kai ke- + skaičius eina prieš daiktavardį ir yra sudvejintas, jis reiškia abu arba visus grupės narius: kedua-dua anak saya (abu mano vaikai), ketiga-tiga budak itu (visi trys tie vaikai). Taigi vieta keičia reikšmę: anak kedua yra antras vaikas, o kedua-dua anak – abu vaikai. Reikšme abu prieš daiktavardį pamatysite ir vieną kedua, pavyzdžiui, kedua ibu bapa (abu tėvai), bet mokyklinė gramatika (Tatabahasa Dewan) teikia pirmenybę kedua-dua ibu bapa, nes vieną kedua galima suprasti kaip antras."
+				],
+				"examples": [
+					{
+						"id": "a1-ordinals-1",
+						"text": "Ini anak kedua saya.",
+						"translation": "Tai mano antras vaikas.",
+						"focus": "kedua",
+						"distractors": [
+							"dua",
+							"kedua-dua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-2",
+						"text": "Pejabat kami di tingkat kelima.",
+						"translation": "Mūsų biuras yra penktame aukšte.",
+						"focus": "kelima",
+						"distractors": [
+							"selima",
+							"lima kali"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-3",
+						"text": "Ini hari pertama saya di pejabat baharu.",
+						"translation": "Tai mano pirma diena naujame biure.",
+						"focus": "pertama",
+						"distractors": [
+							"satu",
+							"sekali"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-4",
+						"text": "Saya minum kopi dua kali sehari.",
+						"translation": "Kavą geriu du kartus per dieną.",
+						"focus": "kali",
+						"distractors": [
+							"kedua",
+							"orang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-5",
+						"text": "Ini kali pertama saya ke Sabah.",
+						"translation": "Pirmą kartą vykstu į Sabahą.",
+						"focus": "kali",
+						"distractors": [
+							"pukul",
+							"orang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-6",
+						"text": "Kedua-dua beg ini terlalu berat.",
+						"translation": "Abu šie krepšiai per sunkūs.",
+						"focus": "Kedua-dua",
+						"distractors": [
+							"Dua kali",
+							"Yang kedua"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-7",
+						"text": "Ketiga-tiga anak mereka belajar di luar negara.",
+						"translation": "Visi trys jų vaikai mokosi užsienyje.",
+						"focus": "Ketiga-tiga",
+						"distractors": [
+							"Tiga kali",
+							"Yang ketiga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ordinals-8",
+						"text": "Dia anak ketiga dalam keluarga itu.",
+						"translation": "Jis yra trečias vaikas toje šeimoje.",
+						"focus": "ketiga",
+						"distractors": [
+							"ketiga-tiga",
+							"tiga kali"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pertama",
+					"kali",
+					"sekali",
+					"kedua",
+					"dua",
+					"tiga"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Greetings and set phrases",
+			"lesson": {
+				"id": "a1-greetings",
+				"level": "a1",
+				"title": "Pasisveikinimai ir nusistovėję posakiai",
+				"summary": "Selamat (saugus, sveikas) pradeda daugumą pasisveikinimų: selamat pagi (labas rytas), selamat datang (sveiki atvykę). Apa khabar? reiškia Kaip sekasi?, terima kasih – ačiū, o Assalamualaikum yra kasdienis Malaizijos musulmonų pasisveikinimas.",
+				"pattern": [
+					"Selamat pagi / petang / malam · Selamat datang / jalan / tinggal",
+					"Apa khabar? — Khabar baik. · Terima kasih. — Sama-sama.",
+					"Minta maaf. · Tumpang lalu. · Jemput masuk. · Assalamualaikum. — Waalaikumussalam."
+				],
+				"body": [
+					"Dauguma pasisveikinimų prasideda žodžiu selamat (saugus, sveikas), taigi iš tikrųjų tai geri linkėjimai. Pagal paros laiką: selamat pagi (labas rytas), selamat tengah hari (laba diena, apie vidurdienį), selamat petang (laba diena arba labas vakaras, nuo popietės iki sutemų) ir selamat malam (labas vakaras ir labanakt). Indoneziečiai vietoj to sako selamat siang ir selamat sore. Atvykstant ir išvykstant: selamat datang (sveiki atvykę, sakoma atvykstančiam), selamat jalan (viso gero, sakoma išeinančiam, pažodžiui saugaus kelio) ir selamat tinggal (viso gero, išeinantis sako tiems, kurie lieka, pažodžiui saugiai likite). Lietuviškas viso gero tinka abiem pusėms, o čia reikia žiūrėti, kas išeina. Tuo pačiu žodžiu sveikinama ir su šventėmis: Selamat Hari Raya.",
+					"Į Apa khabar? (Kaip sekasi?, pažodžiui kokios naujienos?) atsakoma Khabar baik (Gerai) arba tiesiog Baik, terima kasih. Malaizijoje rašoma khabar; kabar yra indonezietiška rašyba. Į terima kasih (ačiū) atsakoma sama-sama (prašom, nėra už ką). Minta maaf (atsiprašau) vartojamas atsiprašant; vienas maaf trumpesnis ir lengvesnis. Tumpang lalu (atsiprašau, ar galiu praeiti) sakoma einant kam nors pro priekį arba prasispraudžiant, dažnai šiek tiek nusilenkus ir priekyje žemai laikant dešinę ranką. Jemput (prašom, pažodžiui kviesti) kviečia svečius ką nors daryti: Jemput masuk (Prašom užeiti), Jemput makan (Prašom vaišintis).",
+					"Assalamualaikum (ramybė jums), atėjęs iš arabų kalbos, yra kasdienis Malaizijos musulmonų pasisveikinimas: prie durų, telefonu, kalbos pradžioje. Atsakoma Waalaikumussalam (ir jums ramybė). Su nemusulmonais dažnai sveikinamasi selamat pagi ir panašiai arba paprastu Hai (labas). Jei abejojate, pasisveikinimas su selamat pagal paros laiką visada mandagus."
+				],
+				"examples": [
+					{
+						"id": "a1-greetings-1",
+						"text": "Selamat pagi, cikgu!",
+						"translation": "Labas rytas, mokytoja!",
+						"focus": "pagi",
+						"distractors": [
+							"malam",
+							"petang"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-2",
+						"text": "Selamat datang ke Malaysia!",
+						"translation": "Sveiki atvykę į Malaiziją!",
+						"focus": "datang",
+						"distractors": [
+							"jalan",
+							"tinggal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-3",
+						"text": "Apa khabar, Puan Siti?",
+						"translation": "Kaip sekasi, ponia Siti?",
+						"focus": "khabar",
+						"distractors": [
+							"kabar",
+							"nama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-4",
+						"text": "Terima kasih banyak-banyak!",
+						"translation": "Labai ačiū!",
+						"focus": "kasih",
+						"distractors": [
+							"kasihan",
+							"sayang"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-5",
+						"text": "Minta maaf, saya terlambat.",
+						"translation": "Atsiprašau, pavėlavau.",
+						"focus": "maaf",
+						"distractors": [
+							"tolong",
+							"izin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-6",
+						"text": "Tumpang lalu, ya.",
+						"translation": "Atsiprašau, ar galiu praeiti?",
+						"focus": "lalu",
+						"distractors": [
+							"datang",
+							"pergi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-7",
+						"text": "Selamat jalan, jaga diri baik-baik.",
+						"translation": "Viso gero, saugok save! (sakoma išeinančiam)",
+						"focus": "jalan",
+						"distractors": [
+							"tinggal",
+							"datang"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-greetings-8",
+						"text": "Assalamualaikum, Pak Cik Hassan!",
+						"translation": "Ramybė jums, dėde Hasanai! (pasisveikinimas atėjus)",
+						"focus": "Assalamualaikum",
+						"distractors": [
+							"Waalaikumussalam",
+							"Sama-sama"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"selamat",
+					"pagi",
+					"petang",
+					"malam",
+					"datang",
+					"jalan",
+					"tinggal",
+					"khabar",
+					"terima",
+					"kasih",
+					"maaf",
+					"tumpang"
+				]
+			}
+		}
+	]
+}

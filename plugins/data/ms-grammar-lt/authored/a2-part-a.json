@@ -1,0 +1,2026 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The passive with di-",
+			"lesson": {
+				"id": "a2-di-passive",
+				"level": "a2",
+				"title": "Neveikiamoji rūšis su di-",
+				"summary": "Malajų kalboje dažnai pirmiausia pasakoma, su kuo kas nors daroma, o veiksmažodis gauna priešdėlį di-: Buku itu dibaca oleh Ali (Ta knyga buvo Alio perskaityta). Veikėją nurodo oleh. Ši forma labai dažna raštuose ir žiniose. Neplakite priešdėlio di- (rašomo kartu) su prielinksniu di (kur?).",
+				"pattern": [
+					"daiktas + di- + šaknis (+ oleh + veikėjas)",
+					"Ali membaca buku itu. / Buku itu dibaca oleh Ali.",
+					"dibaca, ditulis (kartu), bet di rumah, di pejabat (atskirai)"
+				],
+				"body": [
+					"Įprastame veikiamosios rūšies sakinyje pirmas eina veikėjas, o veiksmažodis turi meN-: Ali membaca buku itu (Alis skaito tą knygą). Kai į pirmą vietą norima iškelti knygą, sakinys apverčiamas: papildinys keliasi į priekį, veiksmažodis netenka meN- ir prie šaknies gauna di-: Buku itu dibaca oleh Ali (Ta knyga buvo Alio perskaityta). Šaknis yra ta žodyninė forma, kuri slypi po meN- veiksmažodžiu: membaca (skaityti) padarytas iš baca, todėl sakoma dibaca; menulis (rašyti) padarytas iš tulis, todėl ditulis (buvo parašyta), o ne dinulis; iš memasak (virti, gaminti) gauname dimasak (buvo išvirta), iš menghantar (siųsti) – dihantar (buvo išsiųsta). Priešdėlio meN- sukelti garsų pakitimai neveikiamojoje rūšyje dingsta, todėl visada grįžkite prie šaknies.",
+					"Veikėją nurodo žodis oleh; lietuviškai čia pakanka kilmininko: Surat ini ditulis oleh pengurus (Šis laiškas parašytas vadovo). Labai dažnai veikėjas nežinomas arba nesvarbus, tada jis tiesiog praleidžiamas: Kereta saya dicuri (Mano automobilis pavogtas). Pati di- forma laiko nerodo, todėl prireikus pridedamas laiko arba veikslo žodis: Rumah itu akan dijual (Tas namas bus parduotas), Kerja itu sudah disiapkan (Darbas jau baigtas). Neveikiamoji rūšis su di- vartojama, kai veikėjas yra vardas, daiktavardis arba dia (jis, ji) ir mereka (jie, jos). Kai veikėjas yra saya (aš), kami (mes) ar awak (tu), malajų kalba renkasi kitokią neveikiamąją rūšį; ji aiškinama pamokoje apie tai, kaip pasakyti, kas tai padarė.",
+					"Malajų kalboje neveikiamoji rūšis vartojama kur kas dažniau negu lietuvių kalboje, kurioje dažnai pakanka pakeisti žodžių tvarką. Jos pilna laikraščiuose ir televizijos žiniose: Seorang lelaki ditahan polis (Policijos sulaikytas vienas vyras). Šnekamojoje kalboje ji taip pat vartojama visada, kai kalbama apie patį daiktą: Nasi sudah dimasak? (Ar ryžiai jau išvirti?). Ji neskamba nei sustabarėjusiai, nei knygiškai, todėl jos nevenkite.",
+					"Neplakite priešdėlio di- su prielinksniu di, kuris nurodo vietą (lietuviškai vietininkas arba ant, prie). Priešdėlis rašomas kartu su veiksmažodžiu: dibaca, dijual, dibuka (buvo atidaryta). Prielinksnis yra atskiras žodis prieš vietos pavadinimą: di rumah (namie), di pejabat (biure), di kantin (valgykloje), di mana (kur). Greitas patikrinimas: jei toliau eina veiksmas, rašykite kartu, jei vieta – atskirai. Čia klystama net parduotuvių iškabose, todėl išmokite tai anksti."
+				],
+				"examples": [
+					{
+						"id": "a2-di-passive-1",
+						"text": "Buku itu dibaca oleh Ali.",
+						"translation": "Ta knyga buvo Alio perskaityta.",
+						"focus": "dibaca",
+						"distractors": [
+							"membaca",
+							"di baca",
+							"baca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-2",
+						"text": "Kereta saya dicuri semalam.",
+						"translation": "Mano automobilis vakar buvo pavogtas.",
+						"focus": "dicuri",
+						"distractors": [
+							"mencuri",
+							"di curi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-3",
+						"text": "Surat ini ditulis oleh pengurus.",
+						"translation": "Šis laiškas parašytas vadovo.",
+						"focus": "ditulis",
+						"distractors": [
+							"dinulis",
+							"menulis",
+							"di tulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-4",
+						"text": "Rumah itu akan dijual tahun depan.",
+						"translation": "Tas namas bus parduotas kitais metais.",
+						"focus": "dijual",
+						"distractors": [
+							"menjual",
+							"di jual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-5",
+						"text": "Seorang lelaki ditahan oleh polis malam tadi.",
+						"translation": "Vakar vakare policijos buvo sulaikytas vienas vyras.",
+						"focus": "oleh",
+						"distractors": [
+							"dari",
+							"untuk",
+							"dengan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-6",
+						"text": "Nasi lemak ini dimasak oleh ibu saya.",
+						"translation": "Šis nasi lemak pagamintas mano mamos.",
+						"focus": "dimasak",
+						"distractors": [
+							"memasak",
+							"di masak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-7",
+						"text": "Kami makan tengah hari di kantin.",
+						"translation": "Mes pietaujame valgykloje.",
+						"focus": "di kantin",
+						"distractors": [
+							"dikantin",
+							"di-kantin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-di-passive-8",
+						"text": "Ali membaca buku itu setiap malam.",
+						"translation": "Alis skaito tą knygą kiekvieną vakarą.",
+						"focus": "membaca",
+						"distractors": [
+							"dibaca",
+							"di baca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baca",
+					"tulis",
+					"oleh",
+					"curi",
+					"jual",
+					"masak"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Saying who did it: buku itu saya baca",
+			"lesson": {
+				"id": "a2-object-focus",
+				"level": "a2",
+				"title": "Kaip pasakyti, kas tai padarė: buku itu saya baca",
+				"summary": "Kai veikėjas yra įvardis, pavyzdžiui, saya, kami ar awak, malajų neveikiamoji rūšis priešdėlio neturi: pirma eina papildinys, tada įvardis, tada plikas veiksmažodis: Buku itu saya baca (Tą knygą aš perskaičiau). Veikslo žodžiai stovi prieš įvardį. Su saya ar kami niekada nevartokite di-.",
+				"pattern": [
+					"daiktas + (veikslo žodis) + įvardis + veiksmažodžio šaknis",
+					"Buku itu saya baca. / Surat itu sudah kami hantar.",
+					"netaisyklinga: Buku itu dibaca oleh saya."
+				],
+				"body": [
+					"Pamokoje apie neveikiamąją rūšį su di- susipažinote su sakiniu Buku itu dibaca oleh Ali (Ta knyga buvo Alio perskaityta). Kai veikėjas yra saya (aš), kami (mes, be pašnekovo), kita (mes, kartu su pašnekovu), awak arba kamu (tu) ar anda (jūs, oficialiai), bendrinė malajų kalba neveikiamąją rūšį sudaro kitaip. Papildinys vis tiek eina pirmas, bet po jo stovi įvardis, o iškart po įvardžio – plika veiksmažodžio šaknis be jokio priešdėlio: Buku itu saya baca (Tą knygą aš perskaičiau). Kereta ini kami beli tahun lepas (Šį automobilį mes pirkome pernai). Žodžių tvarka tokia pat kaip šiuose lietuviškuose sakiniuose, tik malajų kalboje nėra galininko, o veiksmažodis netenka meN-. Įvardis ir veiksmažodis sudaro vieną visumą, tarp jų nieko įterpti negalima.",
+					"Veikslo žodžiai ir neiginiai, tokie kaip sudah (jau), telah (jau, oficialiai), belum (dar ne), akan (būsimasis laikas), sedang (kaip tik dabar) ir tidak (ne), stovi prieš įvardį: Surat itu sudah kami hantar (Tą laišką mes jau išsiuntėme), Kerja rumah itu belum saya buat (Tų namų darbų aš dar nepadariau). Laisvoje šnekoje išgirsite Surat itu kami dah hantar, kur dah (šnekamosios kalbos sudah) eina po įvardžio, bet rašant ir rūpestingai kalbant veikslo žodis eina pirmas.",
+					"Kam to reikia, jei yra veikiamoji rūšis? Saya membaca buku itu (Aš perskaičiau tą knygą) yra visiškai taisyklinga. Neveikiamoji rūšis pasirenkama, kai apie daiktą jau kalbama, pavyzdžiui, atsakant: Mana kunci kereta? Kunci itu saya letakkan di atas meja (Kur automobilio raktai? Raktus padėjau ant stalo). Malaizijoje taip sakoma ir rašoma nuolat. Tik nesumaišykite dviejų neveikiamosios rūšies formų: dibaca oleh saya ir dihantar oleh kami bendrinės malajų kalbos gramatikoje laikomos klaidomis. Kai veikėjas yra vardas arba daiktavardis, vartokite di- ir oleh: Surat itu dihantar oleh Encik Rahman (Tas laiškas išsiųstas pono Rahmano). Su dia (jis, ji) ir mereka (jie, jos) bendrinė forma yra di-: Buku itu dibacanya arba Buku itu dibaca oleh mereka; šnekamojoje kalboje dažnai pasakoma ir Buku itu dia baca."
+				],
+				"examples": [
+					{
+						"id": "a2-object-focus-1",
+						"text": "Buku itu saya baca semalam.",
+						"translation": "Tą knygą aš skaičiau vakar.",
+						"focus": "baca",
+						"distractors": [
+							"dibaca",
+							"membaca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-2",
+						"text": "Surat itu sudah kami hantar.",
+						"translation": "Tą laišką mes jau išsiuntėme.",
+						"focus": "hantar",
+						"distractors": [
+							"dihantar",
+							"menghantar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-3",
+						"text": "Kereta ini kami beli tahun lepas.",
+						"translation": "Šį automobilį mes pirkome pernai.",
+						"focus": "beli",
+						"distractors": [
+							"dibeli",
+							"membeli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-4",
+						"text": "Kunci itu saya letakkan di atas meja.",
+						"translation": "Raktą aš padėjau ant stalo.",
+						"focus": "letakkan",
+						"distractors": [
+							"diletakkan",
+							"meletakkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-5",
+						"text": "Kerja rumah itu belum saya buat.",
+						"translation": "Tų namų darbų aš dar nepadariau.",
+						"focus": "saya buat",
+						"distractors": [
+							"dibuat oleh saya",
+							"saya dibuat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-6",
+						"text": "Rumah ini kami sewa.",
+						"translation": "Šį namą mes nuomojamės.",
+						"focus": "sewa",
+						"distractors": [
+							"disewa",
+							"menyewa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-object-focus-7",
+						"text": "Surat itu dihantar oleh Encik Rahman.",
+						"translation": "Tas laiškas buvo išsiųstas pono Rahmano.",
+						"focus": "dihantar",
+						"distractors": [
+							"hantar",
+							"menghantar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"baca",
+					"hantar",
+					"beli",
+					"letak",
+					"sudah",
+					"belum"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "The suffix -kan: doing for someone, making something happen",
+			"lesson": {
+				"id": "a2-kan",
+				"level": "a2",
+				"title": "Priesaga -kan: sukelti veiksmą arba padaryti ką nors kitam",
+				"summary": "Su priesaga -kan sudaromas veiksmažodis, kuris ką nors sukelia (membersihkan, valyti; menghidupkan, įjungti), jatuh (kristi) virsta veiksmažodžiu su papildiniu (menjatuhkan, numesti), arba pasakoma, kam kas daroma (membelikan adik baju). Ji dera su di- ir mandagiais prašymais.",
+				"pattern": [
+					"meN- + šaknis + -kan: bersih, membersihkan; jatuh, menjatuhkan",
+					"Ibu membelikan adik baju. (nupirko broliukui marškinius)",
+					"dibersihkan / Tolong bukakan pintu."
+				],
+				"body": [
+					"Pirmoji -kan paskirtis – parodyti, kad kas nors sukeliama. Pridėjus ją prie būdvardžio arba prie veiksmažodžio be papildinio, gaunamas veiksmažodis, reiškiantis padaryti tokį ar priversti tai vykti: iš bersih (švarus) gauname membersihkan (valyti, švarinti), iš hidup (gyvas, įjungtas) – menghidupkan (įjungti, užvesti), iš jatuh (kristi) – menjatuhkan (numesti, išmesti iš rankų), iš naik (kilti) – menaikkan (kelti, pakelti). Panašiai lietuvių kalboje iš švarus padaromas švarinti. Palyginkite Gelas itu jatuh (Stiklinė nukrito) ir Budak itu menjatuhkan gelas (Vaikas numetė stiklinę): pirmame sakinyje papildinio nėra, antrame yra, ir būtent -kan tai leidžia. Jei šaknis baigiasi k, rašoma kk: naikkan, masukkan (įdėti).",
+					"Antroji paskirtis – pasakyti, kad kas nors daroma kito labui. Tas, kam daroma, eina iškart po veiksmažodžio, o tada – daiktas: Ibu membelikan adik baju baharu (Mama nupirko broliukui naujus marškinius). Lietuviškai tam pakanka naudininko, o malajų kalboje linksnių nėra, todėl viską parodo priesaga ir žodžių tvarka. Tą patį reiškia Ibu membeli baju baharu untuk adik su untuk (kam, dėl ko). Be -kan sakinys Ibu membeli adik reikštų, kad mama nusipirko patį vaiką, taigi priesaga svarbi. Kiti dažni tokie veiksmažodžiai yra membuatkan (padaryti kam nors) ir mengambilkan (atnešti, paimti kam nors).",
+					"Veiksmažodis su -kan gauna di- kaip ir bet kuris kitas: Bilik itu sudah dibersihkan (Kambarys jau išvalytas), Enjin dihidupkan (Variklis buvo užvestas). Liepiant ir prašant meN- nukrinta, o -kan lieka: Bersihkan bilik awak! (Išvalyk savo kambarį!), Tolong hidupkan kipas (Prašau įjungti ventiliatorių). Su tolong (prašau, pažodžiui padėk) priesaga -kan prašymui suteikia draugišką, tiesiai į pašnekovą kreipiamą atspalvį: Tolong bukakan pintu (Prašau atidaryti man duris). Tolong buka pintu taip pat taisyklinga, tik truputį paprasčiau."
+				],
+				"examples": [
+					{
+						"id": "a2-kan-1",
+						"text": "Saya membersihkan dapur setiap pagi.",
+						"translation": "Aš kiekvieną rytą valau virtuvę.",
+						"focus": "membersihkan",
+						"distractors": [
+							"membersih",
+							"dibersihkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-2",
+						"text": "Tolong hidupkan kipas itu.",
+						"translation": "Prašau įjungti tą ventiliatorių.",
+						"focus": "hidupkan",
+						"distractors": [
+							"hidup",
+							"menghidup"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-3",
+						"text": "Ibu membelikan adik baju baharu.",
+						"translation": "Mama nupirko broliukui naujus marškinius.",
+						"focus": "membelikan",
+						"distractors": [
+							"membeli",
+							"dibeli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-4",
+						"text": "Budak itu menjatuhkan gelas.",
+						"translation": "Vaikas numetė stiklinę (išmetė ją iš rankų).",
+						"focus": "menjatuhkan",
+						"distractors": [
+							"menjatuh",
+							"jatuh"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-5",
+						"text": "Gelas itu jatuh dari meja.",
+						"translation": "Stiklinė nukrito nuo stalo.",
+						"focus": "jatuh",
+						"distractors": [
+							"menjatuhkan",
+							"dijatuh"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-6",
+						"text": "Bilik mesyuarat sudah dibersihkan.",
+						"translation": "Posėdžių kambarys jau išvalytas.",
+						"focus": "dibersihkan",
+						"distractors": [
+							"membersihkan",
+							"dibersih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-7",
+						"text": "Tolong bukakan pintu, tangan saya penuh.",
+						"translation": "Prašau atidaryti man duris, mano rankos užimtos.",
+						"focus": "bukakan",
+						"distractors": [
+							"bukaan",
+							"terbuka",
+							"pembuka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-8",
+						"text": "Lampu itu hidup sepanjang malam.",
+						"translation": "Lempa degė visą naktį.",
+						"focus": "hidup",
+						"distractors": [
+							"hidupkan",
+							"menghidupkan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bersih",
+					"hidup",
+					"beli",
+					"jatuh",
+					"buka",
+					"tolong"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "The suffix -i: doing at or to something, again and again",
+			"lesson": {
+				"id": "a2-i",
+				"level": "a2",
+				"title": "Priesaga -i: veiksmas nukreipiamas į vietą arba žmogų",
+				"summary": "Su priesaga -i vieta ar žmogus tampa tiesioginiu papildiniu: duduk di kerusi virsta menduduki, dekat – mendekati (artintis prie). Ji rodo jausmus kam nors (menyukai, mencintai) ir, retai, kartojamą veiksmą (memukuli). Su di-: disukai.",
+				"pattern": [
+					"meN- + šaknis + -i + vieta arba žmogus",
+					"hadir ke majlis / menghadiri majlis (dalyvauti renginyje)",
+					"menyukai, menghormati / disukai, dihormati"
+				],
+				"body": [
+					"Daugeliui malajų veiksmažodžių prieš vietos pavadinimą reikia prielinksnio: duduk di kerusi (sėdėti ant kėdės), hadir ke majlis (atvykti į renginį), masuk ke bilik (eiti į kambarį). Priesaga -i prielinksnį tarsi sugeria, ir vieta tampa tiesioginiu papildiniu: menduduki (užimti, sėdėti), menghadiri majlis (dalyvauti renginyje), memasuki bilik (įeiti į kambarį). Junginys naik bas (lipti į autobusą, važiuoti autobusu) prielinksnio neturi, bet jo -i veiksmažodis veikia taip pat: menaiki bas (lipti į autobusą, važiuoti autobusu). Panašiai iš dekat (arti) gauname mendekati (artintis, prieiti): Kucing itu mendekati budak kecil itu (Katė priėjo prie mažo vaiko). Lietuviškame vertime prielinksnis dažnai lieka, todėl nepridėkite jo prie malajų -i veiksmažodžio. Šie veiksmažodžiai skamba kiek oficialiau negu paprastas veiksmažodis su prielinksniu. Labai malaizietiškas posakis yra menduduki peperiksaan (laikyti egzaminą): Adik saya akan menduduki peperiksaan SPM (Mano jaunesnioji sesuo laikys SPM egzaminą).",
+					"Kai šaknis reiškia jausmą, -i nukreipia jį į žmogų: iš suka (mėgstantis) gauname menyukai (mėgti), iš cinta (meilė) – mencintai (mylėti), iš hormat (pagarba) – menghormati (gerbti), iš sayang (brangus) – menyayangi (labai mylėti, branginti). Kasdienėje šnekoje dažnai sakoma tiesiog suka ar sayang, bet rašant įprasta rinktis šiuos -i veiksmažodžius.",
+					"Kai kuriems veiksmo veiksmažodžiams -i suteikia kartojimo arba daugelio objektų reikšmę: memukul (smogti, mušti) ir memukuli (mušti, smūgiuoti ne kartą). Malaizijoje tokia vartosena reta, ją daugiausia sutiksite indonezietiškose knygose ir filmuose; malaiziečiai sako memukul berkali-kali (smogti daug kartų). Atpažinkite ją, bet patys nevartokite. Kaip ir -kan veiksmažodžiai, -i veiksmažodžiai neveikiamojoje rūšyje gauna di-: Lagu itu disukai ramai (Ta daina daugelio mėgstama), Majlis itu dihadiri oleh menteri (Renginyje dalyvavo ministras). Įsidėmėkite, kad su -i papildinys yra vieta arba žmogus; kuo tai skiriasi nuo -kan, parodys kita pamoka."
+				],
+				"examples": [
+					{
+						"id": "a2-i-1",
+						"text": "Ramai orang menghadiri majlis itu.",
+						"translation": "Tame renginyje dalyvavo daug žmonių.",
+						"focus": "menghadiri",
+						"distractors": [
+							"menghadirkan",
+							"dihadiri"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-2",
+						"text": "Kucing itu mendekati budak kecil itu.",
+						"translation": "Katė priėjo prie mažo vaiko.",
+						"focus": "mendekati",
+						"distractors": [
+							"mendekat",
+							"pendekatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-3",
+						"text": "Semua pelajar menyukai cikgu baharu itu.",
+						"translation": "Visi mokiniai mėgsta tą naują mokytoją.",
+						"focus": "menyukai",
+						"distractors": [
+							"menyuka",
+							"bersuka"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-4",
+						"text": "Lagu itu disukai ramai.",
+						"translation": "Ta daina daugelio mėgstama.",
+						"focus": "disukai",
+						"distractors": [
+							"menyukai",
+							"suka"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-5",
+						"text": "Adik saya akan menduduki peperiksaan SPM tahun ini.",
+						"translation": "Mano jaunesnioji sesuo šiemet laikys SPM egzaminą.",
+						"focus": "menduduki",
+						"distractors": [
+							"diduduki",
+							"mendudukkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-6",
+						"text": "Dia duduk di kerusi dekat tingkap.",
+						"translation": "Ji sėdėjo ant kėdės prie lango.",
+						"focus": "duduk",
+						"distractors": [
+							"menduduki",
+							"mendudukkan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-7",
+						"text": "Kami sangat menghormati datuk.",
+						"translation": "Mes labai gerbiame senelį.",
+						"focus": "menghormati",
+						"distractors": [
+							"berhormat",
+							"kehormatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-i-8",
+						"text": "Setiap pagi saya menaiki bas ke tempat kerja.",
+						"translation": "Kiekvieną rytą į darbą važiuoju autobusu.",
+						"focus": "menaiki",
+						"distractors": [
+							"menaikkan",
+							"dinaiki"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"duduk",
+					"dekat",
+					"suka",
+					"cinta",
+					"hormat",
+					"hadir",
+					"naik"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "-kan or -i?",
+			"lesson": {
+				"id": "a2-kan-or-i",
+				"level": "a2",
+				"title": "-kan ar -i? Kuris daiktavardis tampa papildiniu",
+				"summary": "Kai kurios šaknys jungiasi ir su -kan, ir su -i, bet papildiniai skiriasi. Su -kan papildinys yra perduodamas daiktas: menghadiahkan jam kepada isteri. Su -i papildinys yra gavėjas arba vieta: menghadiahi isteri jam.",
+				"pattern": [
+					"-kan: veiksmažodis + daiktas + kepada / di + žmogus arba vieta",
+					"-i: veiksmažodis + žmogus arba vieta + daiktas (arba dengan + daiktas)",
+					"menghadiahkan jam kepada isteri / menghadiahi isteri jam"
+				],
+				"body": [
+					"Kai kurios šaknys gali gauti ir -kan, ir -i; sakinio reikšmė lieka beveik ta pati, bet daiktavardžiai susikeičia vietomis. Taisyklė tokia: su -kan tiesioginis papildinys yra daiktas, kuris juda arba yra duodamas, o žmogus ar vieta eina po kepada (kam) arba di (kur). Su -i tiesioginis papildinys yra gaunantis žmogus arba vieta, o daiktas eina po jo, kartais su dengan (su, kuo). Panašiai skiriasi lietuvių padovanoti ką kam ir apdovanoti ką kuo.",
+					"Paimkime hadiah (dovana). Encik Lim menghadiahkan sebuah jam kepada isterinya (Ponas Limas padovanojo žmonai laikrodį): veiksmažodžio menghadiahkan (padovanoti) papildinys yra laikrodis. Encik Lim menghadiahi isterinya sebuah jam (Ponas Limas apdovanojo žmoną laikrodžiu): veiksmažodžio menghadiahi (apdovanoti ką nors kuo nors) papildinys yra žmona. Taip pat elgiasi bekal (atsargos, maistas kelionei): sakinyje Kerajaan membekalkan makanan kepada mangsa banjir (Vyriausybė tiekė maistą potvynio aukoms) pirmas eina maistas, o sakinyje Kerajaan membekali mangsa banjir dengan makanan (Vyriausybė aprūpino potvynio aukas maistu) – aukos. Gramatikose dar pateikiamos šaknys tanam (sodinti) ir kirim (siųsti): menanamkan ir menanami, mengirimkan ir mengirimi. Tačiau Malaizijoje sodinama su paprastu menanam (menanam padi, sodinti ryžius), menanamkan paliekamas idėjoms (menanamkan minat, žadinti susidomėjimą), o siunčiama su menghantar arba mengirimkan; mengirimi daugumai malaiziečių skamba indonezietiškai.",
+					"Patarimai. Paklauskite, kas eina iškart po veiksmažodžio. Jei tai judantis daiktas – dovana, maistas ar laiškas, vartokite -kan. Jei tai žmogus ar vieta, kam tas daiktas atitenka, vartokite -i. Neveikiamoji rūšis paklūsta tai pačiai taisyklei: Hadiah itu dikirimkan melalui pos (Dovana buvo išsiųsta paštu), bet Mangsa banjir dibekali makanan (Potvynio aukos buvo aprūpintos maistu). Jei po -i veiksmažodžio pavartosite kepada arba žmogų pasakysite iškart po davimą reiškiančio -kan veiksmažodžio, sakinys bus netaisyklingas. Ši taisyklė skirta davimo ir siuntimo veiksmažodžiams; -kan, rodantis, kad kas nors daroma kito labui, kaip sakinyje Ibu membelikan adik baju iš pamokos apie -kan, atlieka kitą darbą, ir ten žmogus tikrai eina iškart po veiksmažodžio."
+				],
+				"examples": [
+					{
+						"id": "a2-kan-or-i-1",
+						"text": "Encik Lim menghadiahkan sebuah jam kepada isterinya.",
+						"translation": "Ponas Limas padovanojo savo žmonai laikrodį.",
+						"focus": "menghadiahkan",
+						"distractors": [
+							"menghadiahi",
+							"menghadiah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-2",
+						"text": "Syarikat itu menghadiahi setiap pekerja sebuah hamper.",
+						"translation": "Ta įmonė kiekvieną darbuotoją apdovanojo dovanų krepšiu.",
+						"focus": "menghadiahi",
+						"distractors": [
+							"menghadiahkan",
+							"menghadiah"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-3",
+						"text": "Kerajaan membekalkan makanan kepada mangsa banjir.",
+						"translation": "Vyriausybė tiekė maistą potvynio aukoms.",
+						"focus": "membekalkan",
+						"distractors": [
+							"membekali",
+							"dibekali"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-4",
+						"text": "Kerajaan membekali mangsa banjir dengan makanan dan selimut.",
+						"translation": "Vyriausybė aprūpino potvynio aukas maistu ir antklodėmis.",
+						"focus": "membekali",
+						"distractors": [
+							"membekalkan",
+							"dibekalkan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-5",
+						"text": "Saya mengirimkan gambar itu kepada kawan saya.",
+						"translation": "Aš nusiunčiau tą nuotrauką savo draugui.",
+						"focus": "mengirimkan",
+						"distractors": [
+							"mengirimi",
+							"dikirimi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-6",
+						"text": "Pelajar terbaik dihadiahi sebuah komputer riba.",
+						"translation": "Geriausias mokinys buvo apdovanotas nešiojamuoju kompiuteriu.",
+						"focus": "dihadiahi",
+						"distractors": [
+							"dihadiahkan",
+							"menghadiahi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kan-or-i-7",
+						"text": "Hadiah itu dikirimkan melalui pos.",
+						"translation": "Dovana buvo išsiųsta paštu.",
+						"focus": "dikirimkan",
+						"distractors": [
+							"dikirimi",
+							"mengirimkan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hadiah",
+					"bekal",
+					"kirim",
+					"tanam"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "The prefix ter-: by accident, a state, the most",
+			"lesson": {
+				"id": "a2-ter",
+				"level": "a2",
+				"title": "Priešdėlis ter-: netyčia, būsena, aukščiausiasis laipsnis",
+				"summary": "ter- turi keturias paskirtis: netyčinis veiksmas (tertidur, terlupa), būsena kaip veiksmo rezultatas (terbuka, atviras; terletak, esantis kur nors), su tidak – tai, ko negalima padaryti (tidak terangkat), ir aukščiausiasis laipsnis (terbaik, geriausias).",
+				"pattern": [
+					"ter- + šaknis: tertidur, terjatuh, terlupa (netyčia)",
+					"terbuka, tertutup, terletak (būsena)",
+					"tidak terangkat (nepakeliamas) / terbaik (geriausias)"
+				],
+				"body": [
+					"Priešdėlis ter- dažnai rodo, kad kas nors įvyksta niekam to nenorint: tertidur (netyčia užmigti, užsnūsti), terjatuh (nukristi, pargriūti), terlupa (užmiršti, išleisti iš galvos), termakan (netyčia suvalgyti), terambil (per klaidą paimti). Saya tertidur di depan televisyen (Užmigau prie televizoriaus) pasako, kad miegoti neketinote. Palyginkite su neveikiamosios rūšies di-, kuris leidžia suprasti, kad kažkas veikė sąmoningai: Pintu itu dibuka oleh pengawal (Durys buvo atidarytos apsaugininko), o Pintu itu terbuka (Durys atviros, atsidarė) nieko nesako apie tai, kad kas nors jas atidarė.",
+					"ter- taip pat nusako būseną, kuri yra veiksmo rezultatas: terbuka (atviras), tertutup (uždarytas), tertulis (parašytas), terletak (esantis, įsikūręs). Bangunan itu terletak di Jalan Ampang (Tas pastatas yra Ampango gatvėje). Šie žodžiai vartojami kaip būdvardžiai ir labai dažni aprašymuose bei skelbimuose: Tingkap itu tertutup rapat (Langas sandariai uždarytas).",
+					"Su tidak (ne) priešdėlis ter- pasako, kad ko nors padaryti neįmanoma: Beg itu terlalu berat sehingga tidak terangkat (Krepšys toks sunkus, kad jo nepakelsi), tidak tertahan (nepakeliamas, neištveriamas), tidak terkira (nesuskaičiuojamas). Galiausiai su būdvardžiais ter- sudaro aukščiausiąjį laipsnį: iš baik (geras) gauname terbaik (geriausias), iš besar (didelis) – terbesar (didžiausias), iš cantik (gražus) – tercantik (gražiausias), iš mahal (brangus) – termahal (brangiausias). Tą patį reiškia paling (labiausiai) su būdvardžiu: taisyklinga ir terbaik, ir paling baik, bet niekada nevartokite abiejų kartu. Atkreipkite dėmesį, kad terlalu (per, pernelyg) yra atskiras žodis, o ne aukščiausiasis laipsnis."
+				],
+				"examples": [
+					{
+						"id": "a2-ter-1",
+						"text": "Saya tertidur di depan televisyen.",
+						"translation": "Aš netyčia užmigau prie televizoriaus.",
+						"focus": "tertidur",
+						"distractors": [
+							"ditidur",
+							"menidurkan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-2",
+						"text": "Maaf, saya terlupa membawa buku awak.",
+						"translation": "Atsiprašau, užmiršau atnešti tavo knygą.",
+						"focus": "terlupa",
+						"distractors": [
+							"dilupa",
+							"melupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-3",
+						"text": "Pintu pejabat masih terbuka.",
+						"translation": "Biuro durys vis dar atviros.",
+						"focus": "terbuka",
+						"distractors": [
+							"membuka",
+							"berbuka"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-4",
+						"text": "Bangunan itu terletak di Jalan Ampang.",
+						"translation": "Tas pastatas yra Ampango gatvėje.",
+						"focus": "terletak",
+						"distractors": [
+							"diletak",
+							"meletak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-5",
+						"text": "Beg itu terlalu berat sehingga tidak terangkat.",
+						"translation": "Krepšys toks sunkus, kad jo neįmanoma pakelti.",
+						"focus": "terangkat",
+						"distractors": [
+							"berangkat",
+							"mengangkat"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-6",
+						"text": "Inilah nasi lemak terbaik di Kuala Lumpur.",
+						"translation": "Štai geriausias nasi lemak Kvala Lumpūre.",
+						"focus": "terbaik",
+						"distractors": [
+							"dibaik",
+							"berbaik"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-7",
+						"text": "Dia terjatuh dari tangga semalam.",
+						"translation": "Vakar jis nukrito nuo laiptų.",
+						"focus": "terjatuh",
+						"distractors": [
+							"menjatuh",
+							"berjatuh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ter-8",
+						"text": "Pintu itu dibuka oleh pengawal pada pukul lapan.",
+						"translation": "Durys buvo atidarytos apsaugininko aštuntą valandą.",
+						"focus": "dibuka",
+						"distractors": [
+							"membuka",
+							"berbuka"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tidur",
+					"lupa",
+					"buka",
+					"letak",
+					"angkat",
+					"baik"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "ke-...-an: what happens to you",
+			"lesson": {
+				"id": "a2-ke-an",
+				"level": "a2",
+				"title": "ke-...-an: kas jums nutinka",
+				"summary": "Apgaubęs šaknį, ke-...-an dažnai nusako nemalonų nutikimą: kehujanan (užkluptas lietaus), ketinggalan (atsilikęs), kecurian (apvogtas), kesejukan (sušalęs). Jis sudaro ir abstrakčius daiktavardžius, pvz., kebersihan. Indoneziečių kebesaran (per didelis) Malaizijoje nevartojamas.",
+				"pattern": [
+					"ke- + šaknis + -an: kehujanan, ketinggalan, kecurian",
+					"Kami kehujanan. (Mus užklupo lietus.)",
+					"kepanasan (kenčiantis nuo karščio) / kebersihan (švara)"
+				],
+				"body": [
+					"Dvipusis afiksas ke-...-an apgaubia šaknį iš abiejų pusių: ke + hujan + an virsta kehujanan. Viena pagrindinių jo paskirčių – nusakyti tai, kas žmogui nutinka, paprastai prieš jo valią ir dažniausiai nemaloniai. Veiksnys yra nukentėjusysis: Kami kehujanan (Mus užklupo lietus, iš hujan, lietus), Kita akan ketinggalan bas (Pavėluosime į autobusą, iš tinggal, pasilikti), Rumah jiran saya kecurian (Mano kaimyno namas buvo apvogtas, iš curi, vogti), Budak itu kesejukan (Vaikas sušalęs, kenčia nuo šalčio, iš sejuk, šaltas). Lietuviškai nukentėjusysis dažnai pasakomas galininku (mus užklupo lietus), o malajų kalboje jis yra sakinio veiksnys. Dar dažnai išgirsite kepanasan (kam per karšta, kenčiantis nuo karščio), kelaparan (išbadėjęs) ir ketakutan (išsigandęs, iš takut, bijantis).",
+					"Palyginkite paprastą sakinį su nukentėjusiojo sakiniu: Pencuri itu mencuri telefon bimbit saya (Vagis pavogė mano mobilųjį telefoną) pasakoja, ką padarė vagis; Saya kecurian telefon bimbit (Iš manęs pavogė mobilųjį telefoną) pasakoja, kas nutiko man. Sakinyje su tokiu ke-...-an nėra nei veikėjo, nei oleh.",
+					"Indoneziečių kalboje ke-...-an su būdvardžiu dar reiškia per daug: baju itu kebesaran (tie marškiniai per dideli). Malaiziečiai taip nesako; Malaizijoje kebesaran reiškia didybę arba iškilmingumą (pakaian kebesaran, iškilmių apdaras). Sakykite terlalu besar (per didelis) arba šnekamojoje kalboje besar sangat. Galiausiai ke-...-an iš būdvardžių sudaro ir abstrakčius daiktavardžius: iš bersih (švarus) gauname kebersihan (švara), iš sihat (sveikas) – kesihatan (sveikata). Šiems daiktavardžiams skirta atskira pamoka; kol kas įsidėmėkite, kad kebersihan yra daiktavardis, o ne tai, kas jums nutinka."
+				],
+				"examples": [
+					{
+						"id": "a2-ke-an-1",
+						"text": "Kami kehujanan dalam perjalanan pulang.",
+						"translation": "Pakeliui namo mus užklupo lietus.",
+						"focus": "kehujanan",
+						"distractors": [
+							"menghujan",
+							"kehujankan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-2",
+						"text": "Cepat, nanti kita ketinggalan bas!",
+						"translation": "Greičiau, nes pavėluosime į autobusą!",
+						"focus": "ketinggalan",
+						"distractors": [
+							"ketinggalkan",
+							"bertinggal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-3",
+						"text": "Rumah jiran saya kecurian minggu lepas.",
+						"translation": "Mano kaimyno namas praėjusią savaitę buvo apvogtas.",
+						"focus": "kecurian",
+						"distractors": [
+							"mencuri",
+							"pencurian"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-4",
+						"text": "Budak itu menggigil kesejukan.",
+						"translation": "Vaikas drebėjo sušalęs.",
+						"focus": "kesejukan",
+						"distractors": [
+							"sejukan",
+							"menyejukkan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-5",
+						"text": "Kami kepanasan di dalam kereta kerana penghawa dingin rosak.",
+						"translation": "Automobilyje mes kentėjome nuo karščio, nes buvo sugedęs oro kondicionierius.",
+						"focus": "kepanasan",
+						"distractors": [
+							"memanaskan",
+							"pemanasan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-6",
+						"text": "Kebersihan tandas awam sangat penting.",
+						"translation": "Viešųjų tualetų švara yra labai svarbi.",
+						"focus": "Kebersihan",
+						"distractors": [
+							"Bersihan",
+							"Berbersih"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ke-an-7",
+						"text": "Pencuri itu mencuri telefon bimbit saya.",
+						"translation": "Vagis pavogė mano mobilųjį telefoną.",
+						"focus": "mencuri",
+						"distractors": [
+							"kecurian",
+							"dicuri"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hujan",
+					"tinggal",
+					"curi",
+					"sejuk",
+					"panas",
+					"bersih"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Nouns with -an: makanan, minuman",
+			"lesson": {
+				"id": "a2-an",
+				"level": "a2",
+				"title": "Daiktavardžiai su -an: makanan, minuman",
+				"summary": "Prie veiksmažodžio šaknies pridėję -an gausite daiktą: makan (valgyti) – makanan (maistas), minum (gerti) – minuman (gėrimas), tulis (rašyti) – tulisan (raštas, rašysena). Su laiko žodžiais -an reiškia kas: bulanan (mėnesinis), tahunan (metinis). Kartojimas su -an rodo įvairovę: sayur-sayuran.",
+				"pattern": [
+					"šaknis + -an = daiktas: makanan, minuman, tulisan, bacaan, jualan",
+					"bulan + -an = bulanan (mėnesinis), tahun + -an = tahunan (metinis)",
+					"sayur-sayuran (įvairios daržovės)"
+				],
+				"body": [
+					"Priesaga -an veiksmažodžio šaknį paverčia daiktavardžiu; paprastai tai daiktas, su kuriuo veiksmas atliekamas arba kuris iš jo atsiranda: iš makan (valgyti) gauname makanan (maistas), iš minum (gerti) – minuman (gėrimas), iš tulis (rašyti) – tulisan (raštas, rašysena), iš baca (skaityti) – bacaan (skaitiniai, kas skaitoma), iš jual (parduoti) – jualan (parduodamos prekės, išpardavimas), iš pakai (dėvėti) – pakaian (drabužiai). Priesaga -an dedama prie plikos šaknies, niekada prie meN- formos: makanan, o ne memakanan. Tai kasdieniai žodžiai: Makanan di gerai itu murah dan sedap (Maistas tame kioske pigus ir skanus).",
+					"Su laiko vienetų pavadinimais -an sudaro būdvardžius, reiškiančius, kas kiek laiko kas nors vyksta: iš hari (diena) gauname harian (kasdienis), iš minggu (savaitė) – mingguan (savaitinis), iš bulan (mėnuo) – bulanan (mėnesinis), iš tahun (metai) – tahunan (metinis). Kaip ir kiti malajų būdvardžiai, jie eina po daiktavardžio, kurį apibūdina, taigi priešingai negu įprasta lietuviškai: gaji bulanan (mėnesinis atlyginimas), mesyuarat tahunan (metinis susirinkimas), akhbar harian (dienraštis).",
+					"Pakartojus šaknį ir pridėjus -an, išreiškiama įvairovė, daug skirtingų rūšių: iš sayur (daržovė) gauname sayur-sayuran (įvairios daržovės), iš buah (vaisius) – buah-buahan (įvairūs vaisiai). Daugiau apie tai sužinosite pamokoje apie žodžių kartojimą. Nepainiokite -an daiktavardžių su peN- daiktavardžiais: tulisan yra tai, kas parašyta, o penulis (rašytojas) – žmogus, kuris rašo; tam skirta atskira pamoka."
+				],
+				"examples": [
+					{
+						"id": "a2-an-1",
+						"text": "Makanan di gerai itu murah dan sedap.",
+						"translation": "Maistas tame kioske pigus ir skanus.",
+						"focus": "Makanan",
+						"distractors": [
+							"Memakan",
+							"Pemakan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-2",
+						"text": "Minuman apa yang awak mahu?",
+						"translation": "Kokio gėrimo norėtum?",
+						"focus": "Minuman",
+						"distractors": [
+							"Peminum",
+							"Meminum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-3",
+						"text": "Tulisan budak itu sangat kemas.",
+						"translation": "To vaiko rašysena labai tvarkinga.",
+						"focus": "Tulisan",
+						"distractors": [
+							"Tulis",
+							"Penulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-4",
+						"text": "Gaji bulanan saya masuk pada hujung bulan.",
+						"translation": "Mano mėnesinis atlyginimas ateina mėnesio pabaigoje.",
+						"focus": "bulanan",
+						"distractors": [
+							"bulan",
+							"berbulan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-5",
+						"text": "Mesyuarat tahunan syarikat akan diadakan pada bulan Mac.",
+						"translation": "Metinis įmonės susirinkimas vyks kovo mėnesį.",
+						"focus": "tahunan",
+						"distractors": [
+							"tahun",
+							"bertahun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-6",
+						"text": "Ibu membeli sayur-sayuran di pasar pagi.",
+						"translation": "Mama rytiniame turguje perka įvairias daržoves.",
+						"focus": "sayur-sayuran",
+						"distractors": [
+							"sayuran-sayuran",
+							"bersayur-sayur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-7",
+						"text": "Kedai itu ada jualan murah minggu ini.",
+						"translation": "Toje parduotuvėje šią savaitę išpardavimas.",
+						"focus": "jualan",
+						"distractors": [
+							"penjual",
+							"berjual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-an-8",
+						"text": "Ali sedang menulis surat.",
+						"translation": "Alis dabar rašo laišką.",
+						"focus": "menulis",
+						"distractors": [
+							"tulisan",
+							"penulis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"makan",
+					"minum",
+					"tulis",
+					"baca",
+					"jual",
+					"bulan",
+					"tahun",
+					"sayur"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "peN- and peN-...-an: doers and processes",
+			"lesson": {
+				"id": "a2-pen",
+				"level": "a2",
+				"title": "peN- ir peN-...-an: veikėjai ir procesai",
+				"summary": "peN- sudaro asmens ar įrankio pavadinimą, garsai kinta kaip su meN-: penulis (rašytojas), pembaca (skaitytojas), pemandu (vairuotojas), penyapu (šluota). peN-...-an reiškia procesą ar sritį: pendidikan (švietimas). Su ber- veiksmažodžiais dažniausiai pe-: pelajar (mokinys), petinju (boksininkas).",
+				"pattern": [
+					"menulis / penulis, memandu / pemandu, menyapu / penyapu, mengajar / pengajar",
+					"peN- + šaknis + -an: penulisan, pembacaan, pendidikan",
+					"belajar / pelajar, bertinju / petinju"
+				],
+				"body": [
+					"Jei mokate veiksmažodžio meN- formą, jau mokate ir jo peN- formą: pakeiskite meN- į peN-, garsų pakitimai tie patys. Gausite veiksmo atlikėją arba įrankį; lietuvių kalboje tam skirtos priesagos, pavyzdžiui, -tojas ar -ėjas. Iš menulis (rašyti) gauname penulis (rašytojas); iš membaca (skaityti) – pembaca (skaitytojas); iš memandu (vairuoti, iš pandu) – pemandu (vairuotojas), kur p iškrinta kaip ir žodyje memandu; iš menyapu (šluoti, iš sapu) – penyapu (šluota), kur s virsta ny; iš mengajar (mokyti, iš ajar) – pengajar (dėstytojas, mokytojas). Prieš t, d, c, j būna pen- (pencuri, vagis), prieš b, p – pem-, prieš s – peny-, prieš k, g, h ir balses – peng-, o prieš l, r, m, n, w, y – tik pe- (pelukis, dailininkas). Kaip ir su meN-, šaknis, prasidedanti t, p, s ar k, tą garsą praranda: tulis, penulis; pandu, pemandu; sapu, penyapu; karang, pengarang (autorius).",
+					"Apgaubę šaknį peN-...-an gausite procesą, veiklą, kartais vietą: penulisan (rašymas), pembacaan (skaitymas), pendidikan (švietimas, ugdymas, iš didik, auklėti), penerbangan (skrydis, iš terbang, skristi). Taigi penulis yra žmogus, tulisan – tai, kas parašyta, o penulisan – veikla, panašiai kaip lietuvių rašytojas, raštas ir rašymas: Penulisan laporan itu mengambil masa dua minggu (Tos ataskaitos rašymas užtruko dvi savaites).",
+					"Veiksmažodžiai, kurie vietoj meN- turi ber-, veikėjo pavadinimą dažniausiai sudaro su paprastu pe-, be garsų pakitimų: iš belajar (mokytis) gauname pelajar (mokinys, studentas), iš bertinju (boksuotis) – petinju (boksininkas), iš bekerja (dirbti) – pekerja (darbuotojas), iš bertani (ūkininkauti) – petani (ūkininkas). Todėl mokinys yra pelajar, o mokytojas – pengajar: pirmasis žodis padarytas iš belajar, antrasis iš mengajar, kaip lietuvių mokytis ir mokyti."
+				],
+				"examples": [
+					{
+						"id": "a2-pen-1",
+						"text": "Penulis buku ini berasal dari Pulau Pinang.",
+						"translation": "Šios knygos rašytojas kilęs iš Pinango.",
+						"focus": "Penulis",
+						"distractors": [
+							"Petulis",
+							"Pentulis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-2",
+						"text": "Pemandu bas itu sangat berhati-hati.",
+						"translation": "To autobuso vairuotojas labai atsargus.",
+						"focus": "Pemandu",
+						"distractors": [
+							"Pempandu",
+							"Pepandu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-3",
+						"text": "Tolong ambil penyapu di belakang pintu.",
+						"translation": "Prašau paimti šluotą už durų.",
+						"focus": "penyapu",
+						"distractors": [
+							"pensapu",
+							"pesapu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-4",
+						"text": "Encik Ahmad ialah pengajar di kolej itu.",
+						"translation": "Ponas Ahmadas yra tos kolegijos dėstytojas.",
+						"focus": "pengajar",
+						"distractors": [
+							"penajar",
+							"pemajar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-5",
+						"text": "Semua pelajar mesti memakai kasut sekolah.",
+						"translation": "Visi mokiniai privalo avėti mokyklinius batus.",
+						"focus": "pelajar",
+						"distractors": [
+							"pebelajar",
+							"penlajar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-6",
+						"text": "Pendidikan percuma penting untuk semua kanak-kanak.",
+						"translation": "Nemokamas švietimas svarbus visiems vaikams.",
+						"focus": "Pendidikan",
+						"distractors": [
+							"Pendidik",
+							"Pedidikan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-7",
+						"text": "Penulisan laporan itu mengambil masa dua minggu.",
+						"translation": "Tos ataskaitos rašymas užtruko dvi savaites.",
+						"focus": "Penulisan",
+						"distractors": [
+							"Petulisan",
+							"Pentulisan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pen-8",
+						"text": "Petinju itu menang dalam pusingan ketiga.",
+						"translation": "Tas boksininkas laimėjo trečiajame raunde.",
+						"focus": "Petinju",
+						"distractors": [
+							"Pentinju",
+							"Bertinju"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tulis",
+					"baca",
+					"pandu",
+					"sapu",
+					"ajar",
+					"didik",
+					"belajar",
+					"tinju"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "per-...-an and ke-...-an nouns",
+			"lesson": {
+				"id": "a2-per-an",
+				"level": "a2",
+				"title": "Daiktavardžiai su per-...-an ir ke-...-an",
+				"summary": "per-...-an sudaro daiktavardžius iš ber- veiksmažodžių: berjalan – perjalanan (kelionė), berniaga – perniagaan (verslas). ke-...-an sudaro abstrakčius daiktavardžius, daugiausia iš būdvardžių: sihat – kesihatan (sveikata), merdeka – kemerdekaan (nepriklausomybė).",
+				"pattern": [
+					"ber- veiksmažodis virsta per-...-an: berjalan / perjalanan, berkahwin / perkahwinan",
+					"būdvardis virsta ke-...-an: bersih / kebersihan, sihat / kesihatan",
+					"ada / keadaan (padėtis, būklė)"
+				],
+				"body": [
+					"Daugelis ber- veiksmažodžių turi daiktavardį su per-...-an: iš berjalan (eiti, keliauti) gauname perjalanan (kelionė), iš bertemu (susitikti) – pertemuan (susitikimas), iš berniaga (verstis prekyba) – perniagaan (verslas), iš berkahwin (tuoktis) – perkahwinan (santuoka, vestuvės), iš bermain (žaisti) – permainan (žaidimas), iš bersatu (vienytis) – persatuan (draugija, sąjunga). Toks daiktavardis įvardija veiklą arba įvykį: Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam (Kelionė iš Kvala Lumpūro į Ipohą trunka dvi valandas).",
+					"ke-...-an sudaro abstrakčius daiktavardžius, daugiausia iš būdvardžių ir kitų būsenos žodžių: iš bersih (švarus) gauname kebersihan (švara), iš sihat (sveikas) – kesihatan (sveikata), iš merdeka (laisvas, nepriklausomas) – kemerdekaan (nepriklausomybė), iš selamat (saugus) – keselamatan (saugumas), o iš ada (yra, būti) – keadaan (padėtis, būklė). Tanah Melayu mencapai kemerdekaan pada tahun 1957 (Malaja nepriklausomybę pasiekė 1957 metais). Pamokoje apie tai, kas jums nutinka, ke-...-an nusakė nelaimę, o čia jis tiesiog įvardija ypatybę.",
+					"Kaip pasirinkti? Žiūrėkite į šaknį. Jei šaknis vartojama kaip ber- veiksmažodis (berniaga, berkahwin), daiktavardis paprastai turi per-...-an (bet iš berjaya, pasisekti, gauname kejayaan, sėkmė). Jei tai būdvardis ar būsena (sihat, merdeka), daiktavardis turi ke-...-an. Jei veiksmažodis turi meN- (menulis, mendidik), proceso daiktavardis dažniausiai turi peN-...-an, kaip ankstesnėje pamokoje: penulisan, pendidikan. Kai kurios šaknys turi kelis daiktavardžius su skirtingomis reikšmėmis: kebersihan yra švara, ypatybė, o pembersihan – valymas, veikla. Išmokę naują daiktavardį, įsidėmėkite ir jo veiksmažodį: tai patikimiausias kelrodis."
+				],
+				"examples": [
+					{
+						"id": "a2-per-an-1",
+						"text": "Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa dua jam.",
+						"translation": "Kelionė iš Kvala Lumpūro į Ipohą trunka dvi valandas.",
+						"focus": "Perjalanan",
+						"distractors": [
+							"Kejalanan",
+							"Pejalanan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-2",
+						"text": "Pertemuan kami dengan pengurus dibatalkan.",
+						"translation": "Mūsų susitikimas su vadovu buvo atšauktas.",
+						"focus": "Pertemuan",
+						"distractors": [
+							"Ketemuan",
+							"Penemuan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-3",
+						"text": "Abang saya membuka perniagaan kecil di Shah Alam.",
+						"translation": "Mano vyresnysis brolis pradėjo nedidelį verslą Šah Alame.",
+						"focus": "perniagaan",
+						"distractors": [
+							"keniagaan",
+							"peniagaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-4",
+						"text": "Majlis perkahwinan mereka diadakan di dewan orang ramai.",
+						"translation": "Jų vestuvių pokylis vyko bendruomenės salėje.",
+						"focus": "perkahwinan",
+						"distractors": [
+							"kekahwinan",
+							"pengahwinan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-5",
+						"text": "Kesihatan ibu bapa saya semakin baik.",
+						"translation": "Mano tėvų sveikata vis gerėja.",
+						"focus": "Kesihatan",
+						"distractors": [
+							"Persihatan",
+							"Pensihatan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-6",
+						"text": "Tanah Melayu mencapai kemerdekaan pada tahun 1957.",
+						"translation": "Malaja nepriklausomybę pasiekė 1957 metais.",
+						"focus": "kemerdekaan",
+						"distractors": [
+							"permerdekaan",
+							"pemerdekaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-7",
+						"text": "Bagaimana keadaan datuk awak sekarang?",
+						"translation": "Kokia dabar tavo senelio būklė?",
+						"focus": "keadaan",
+						"distractors": [
+							"peradaan",
+							"adaan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-per-an-8",
+						"text": "Kebersihan kawasan rumah ialah tanggungjawab semua orang.",
+						"translation": "Namų aplinkos švara yra visų atsakomybė.",
+						"focus": "Kebersihan",
+						"distractors": [
+							"Perbersihan",
+							"Bersihan"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jalan",
+					"temu",
+					"niaga",
+					"kahwin",
+					"sihat",
+					"merdeka",
+					"ada",
+					"bersih"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Doubling words: more than one, kinds, back and forth",
+			"lesson": {
+				"id": "a2-doubling",
+				"level": "a2",
+				"title": "Žodžių kartojimas: daugiau negu vienas, įvairovė, vienas kitą",
+				"summary": "Kartojimas gali rodyti daugiskaitą ar įvairovę (buku-buku, buah-buahan), būdvardį paversti prieveiksmiu (cepat-cepat, perlahan-lahan), veiksmui suteikti neskubrumo (jalan-jalan) arba reikšti vienas kitą (tolong-menolong). Kai kurie žodžiai būna tik dvigubi: rama-rama (drugelis).",
+				"pattern": [
+					"buku-buku (knygos), buah-buahan (įvairūs vaisiai)",
+					"cepat-cepat (greitai), jalan-jalan (vaikštinėti), tolong-menolong (padėti vienas kitam)",
+					"rama-rama, labah-labah: vienas drugelis, vienas voras"
+				],
+				"body": [
+					"Malajų daiktavardžiai neturi daugiskaitos galūnių; daugiskaitą dažniausiai parodo kontekstas arba skaičius. Pakartotas daiktavardis pabrėžia, kad daiktų yra keli, dažnai skirtingų: buku-buku (knygos, įvairios knygos), rumah-rumah (namai). Nekartokite po skaičiaus arba po tokių žodžių kaip banyak (daug) ar semua (visi), nes jie jau rodo daugiskaitą: tiga buku (trys knygos), banyak rumah (daug namų), o ne tiga buku-buku. Lietuviškai po trys būtina daugiskaita, todėl čia lengva suklysti. Kartojimas su -an pabrėžia įvairovę: buah-buahan (įvairūs vaisiai), sayur-sayuran (įvairios daržovės).",
+					"Pakartotas būdvardis dažnai virsta prieveiksmiu: iš cepat (greitas) gauname cepat-cepat (greitai, skubiai), iš baik (geras) – baik-baik (atsargiai, tinkamai), iš elok (gražus) – elok-elok (atsargiai). Kai kurie žodžiai kartojami tik iš dalies: iš perlahan (lėtas) gauname perlahan-lahan (lėtai). Pakartota veiksmažodžio šaknis rodo neskubrų arba aiškaus tikslo neturintį veiksmą: jalan-jalan (vaikštinėti, eiti pasivaikščioti), duduk-duduk (sėdinėti), tengok-tengok (apsižvalgyti, pasidairyti, šnekamosios kalbos žodis). Petang Ahad kami suka jalan-jalan di taman (Sekmadienio popietėmis mėgstame vaikštinėti parke).",
+					"Veiksmažodžio šaknis, po kurios eina jos meN- forma, reiškia, kad veiksmas atliekamas vienas kitam: pukul-memukul (mušti vienas kitą, muštis), tolong-menolong (padėti vienas kitam), kunjung-mengunjungi (lankyti vienas kitą). Penduduk kampung itu selalu tolong-menolong (To kaimo gyventojai visada padeda vieni kitiems).",
+					"Galiausiai kai kurie žodžiai būna tik dvigubi, ir kartojimas nereiškia, kad daiktų daugiau negu vienas: rama-rama (drugelis), labah-labah (voras), biri-biri (avis), kura-kura (vėžlys), kanak-kanak (vaikas, vaikai). Ada rama-rama kuning di dalam bilik (Kambaryje yra geltonas drugelis) gali reikšti tik vieną drugelį. Vieni žodžiai rama ar labah čia nieko nereiškia. Galite perskaityti ir kupu-kupu (drugelis), taip sakoma Indonezijoje; Malaizijoje kasdienis žodis yra rama-rama."
+				],
+				"examples": [
+					{
+						"id": "a2-doubling-1",
+						"text": "Saya ada tiga buku dalam beg.",
+						"translation": "Mano krepšyje yra trys knygos.",
+						"focus": "buku",
+						"distractors": [
+							"buku-buku",
+							"buku-bukuan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-2",
+						"text": "Kanak-kanak suka makan buah-buahan.",
+						"translation": "Vaikai mėgsta valgyti įvairius vaisius.",
+						"focus": "buah-buahan",
+						"distractors": [
+							"buahan-buahan",
+							"berbuah-buah"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-3",
+						"text": "Jalan perlahan-lahan, lantai licin.",
+						"translation": "Eik lėtai, grindys slidžios.",
+						"focus": "perlahan-lahan",
+						"distractors": [
+							"lahan-perlahan",
+							"berlahan-lahan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-4",
+						"text": "Dia cepat-cepat menutup pintu.",
+						"translation": "Jis skubiai uždarė duris.",
+						"focus": "cepat-cepat",
+						"distractors": [
+							"kecepatan",
+							"cepatan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-5",
+						"text": "Petang Ahad kami suka jalan-jalan di taman.",
+						"translation": "Sekmadienio popietėmis mėgstame vaikštinėti parke.",
+						"focus": "jalan-jalan",
+						"distractors": [
+							"perjalanan-jalan",
+							"berjalanan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-6",
+						"text": "Penduduk kampung itu selalu tolong-menolong.",
+						"translation": "To kaimo gyventojai visada padeda vieni kitiems.",
+						"focus": "tolong-menolong",
+						"distractors": [
+							"menolong-tolong",
+							"pertolongan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-7",
+						"text": "Dua budak lelaki itu pukul-memukul di padang.",
+						"translation": "Tie du berniukai aikštėje mušė vienas kitą.",
+						"focus": "pukul-memukul",
+						"distractors": [
+							"pukulan-memukul",
+							"memukul-pukulan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-doubling-8",
+						"text": "Ada rama-rama kuning di dalam bilik.",
+						"translation": "Kambaryje yra geltonas drugelis.",
+						"focus": "rama-rama",
+						"distractors": [
+							"rama",
+							"ramaan"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"buku",
+					"buah",
+					"cepat",
+					"perlahan",
+					"jalan",
+					"tolong",
+					"pukul",
+					"rama-rama",
+					"labah-labah"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "yang: the one that, who, which",
+			"lesson": {
+				"id": "a2-yang",
+				"level": "a2",
+				"title": "yang: tas, kuris",
+				"summary": "yang sieja daiktavardį su apibūdinimu: orang yang tinggal di situ (žmogus, kuris ten gyvena), baju yang merah (raudonieji marškiniai). Be daiktavardžio reiškia tas, kuris: Yang mana? (Kuris?). Kai daiktavardis yra veiksmažodžio papildinys, vartojama neveikiamoji rūšis: buku yang saya beli.",
+				"pattern": [
+					"daiktavardis + yang + veiksmažodis arba būdvardis: orang yang tinggal di situ",
+					"yang + būdvardis be daiktavardžio: yang merah (raudonasis), Yang mana? (Kuris?)",
+					"buku yang saya beli / kek yang dibuat oleh ibu (neveikiamoji rūšis)"
+				],
+				"body": [
+					"yang (kuris, kuri, kurie, kurios) prijungia prie daiktavardžio po jo einantį apibūdinimą. Jis tinka ir žmonėms, ir daiktams ir niekada nekinta, o lietuvių kuris kaitomas gimine, skaičiumi ir linksniu: Orang yang tinggal di situ seorang doktor (Žmogus, kuris ten gyvena, yra gydytojas), Pelajar yang paling rajin akan mendapat hadiah (Darbščiausias mokinys gaus prizą). Apibūdinimui prijungti niekada nevartokite siapa (kas?) ar di mana (kur?); tai tik klausiamieji žodžiai, nors lietuviškai galima sakyti namas, kur gyvenu.",
+					"Su būdvardžiu yang nebūtinas, bet jis pabrėžia arba išskiria vieną iš kitų: kereta besar (didelis automobilis) yra neutralu, o kereta yang besar (tas didysis automobilis) supriešina jį su kitais. Panašų atspalvį lietuvių kalboje dažnai turi įvardžiuotinė forma: didysis, raudonasis. Be daiktavardžio yang su apibūdinimu reiškia tas, kuris: Yang merah itu milik saya (Raudonasis yra mano). Yang mana? arba Yang mana satu? klausia, kuris iš kelių. Klausimuose su siapa ir apa dažnai eina yang, kad būtų aišku, ko klausiama: Siapa yang datang tadi? (Kas čia ką tik buvo atėjęs?).",
+					"Čia slypi vieta, kurioje dažnai klysta ir kalbantieji lietuviškai. yang gali atstoti tik po jo einančio veiksmažodžio veiksnį. Jei daiktavardis yra papildinys, tai yra daiktas, su kuriuo kas nors daroma, veiksmažodis turi būti neveikiamosios rūšies. Todėl sakoma Buku yang saya beli semalam sangat menarik (Knyga, kurią vakar nusipirkau, labai įdomi) su įvardine neveikiamąja rūšimi iš pamokos apie tai, kas tai padarė, ir Kek yang dibuat oleh ibu habis dimakan (Mamos keptas pyragas visas suvalgytas) su di-. Lietuviškai pakanka galininko kurį ar kurią, o malajų kalboje linksnių nėra, todėl pažodinis vertinys Kek yang ibu membuat (pyragas, kurį mama kepė) yra klaida."
+				],
+				"examples": [
+					{
+						"id": "a2-yang-1",
+						"text": "Orang yang tinggal di situ seorang doktor.",
+						"translation": "Žmogus, kuris ten gyvena, yra gydytojas.",
+						"focus": "yang",
+						"distractors": [
+							"siapa",
+							"di mana",
+							"itu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-2",
+						"text": "Saya mahu baju yang merah.",
+						"translation": "Noriu tų marškinių, kurie raudoni.",
+						"focus": "yang",
+						"distractors": [
+							"apa",
+							"siapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-3",
+						"text": "Yang mana satu awak suka?",
+						"translation": "Kuris tau patinka?",
+						"focus": "Yang mana",
+						"distractors": [
+							"Apa mana",
+							"Siapa mana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-4",
+						"text": "Buku yang saya beli semalam sangat menarik.",
+						"translation": "Knyga, kurią vakar nusipirkau, labai įdomi.",
+						"focus": "saya beli",
+						"distractors": [
+							"saya dibeli",
+							"dibeli saya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-5",
+						"text": "Pelajar yang paling rajin akan mendapat hadiah.",
+						"translation": "Mokinys, kuris yra darbščiausias, gaus prizą.",
+						"focus": "yang",
+						"distractors": [
+							"siapa",
+							"mana"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-6",
+						"text": "Siapa yang datang tadi?",
+						"translation": "Kas buvo tas, kuris ką tik atėjo?",
+						"focus": "yang",
+						"distractors": [
+							"apa",
+							"mana"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-7",
+						"text": "Yang merah itu milik saya.",
+						"translation": "Raudonasis yra mano.",
+						"focus": "Yang",
+						"distractors": [
+							"Siapa",
+							"Itu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-yang-8",
+						"text": "Kek yang dibuat oleh ibu habis dimakan.",
+						"translation": "Mamos keptas pyragas visas suvalgytas.",
+						"focus": "dibuat",
+						"distractors": [
+							"membuat",
+							"buat"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"yang",
+					"mana",
+					"tinggal",
+					"beli"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Time clauses: apabila, ketika, semasa, sebelum, selepas",
+			"lesson": {
+				"id": "a2-when",
+				"level": "a2",
+				"title": "Laiko šalutiniai sakiniai: apabila, ketika, semasa, sebelum, selepas",
+				"summary": "Laiko šalutinius sakinius malajų kalboje prijungia apabila (kai, kai tik), ketika ir semasa (kai, tuo metu kai), sebelum (prieš), selepas (po, kai jau), sejak (nuo), sehingga (iki, kol) ir sambil (darant dar ką nors). bila yra šnekamoji apabila forma, taip pat klausiamasis žodis kada?",
+				"pattern": [
+					"apabila / bila, ketika, semasa / sewaktu, sebelum, selepas / sesudah / setelah",
+					"sejak (nuo), sehingga / hingga (iki, kol), sambil (tuo pat metu darant)",
+					"Dia makan sambil menonton televisyen."
+				],
+				"body": [
+					"Malajų veiksmažodžiai laiko nerodo, todėl laiko šalutiniai sakiniai perteikia didelę reikšmės dalį. apabila (kai, kaskart kai) pradeda sakinį apie tai, kas vyksta, dažnai ne kartą: Apabila hujan turun, jalan ini selalu banjir (Kai lyja, šią gatvę visada užlieja). Šnekamojoje kalboje apabila sutrumpinamas iki bila; rašydami ir oficialiai kalbėdami šia reikšme vartokite apabila. Būkite atidūs: bila yra ir klausiamasis žodis kada?, pavyzdžiui, Bila awak balik ke kampung? (Kada grįši į gimtąjį kaimą?), o apabila klausiamuoju žodžiu niekada nebūna. Skirtumas panašus į lietuvių kai ir kada. ketika (kai, tuo metu kai) nurodo vieną praeities ar ateities momentą: Ketika saya sampai, mereka sudah pulang (Kai atvykau, jie jau buvo išėję namo). semasa ir sewaktu (kol, per) apima laiko tarpą, o po jų gali eiti ne tik sakinys, bet ir daiktavardis ar vieta: Semasa di universiti, saya tinggal di asrama (Kai mokiausi universitete, gyvenau bendrabutyje).",
+					"sebelum (prieš) ir selepas (po, kai jau) gali eiti tiesiai prieš veiksmažodį: Basuh tangan sebelum makan (Prieš valgydamas nusiplauk rankas). selepas yra kasdienis Malaizijos žodis; sesudah ir setelah reiškia tą patį, bet yra oficialesni arba knygiškesni. sejak (nuo) nurodo pradžią: Saya sudah tinggal di Johor Bahru sejak tahun 2015 (Džohor Bahru gyvenu nuo 2015 metų). sehingga arba hingga (iki, kol) nurodo pabaigą: Tunggu di sini sehingga saya kembali (Palauk čia, kol grįšiu).",
+					"sambil yra ypatingas: jis sujungia du veiksmus, kuriuos tas pats žmogus atlieka tuo pačiu metu, ir po jo iškart eina veiksmažodis: Dia makan sambil menonton televisyen (Jis valgo žiūrėdamas televizorių). Lietuviškai čia paprastai tinka pusdalyvis: žiūrėdamas, dainuodama. Kai tuo pačiu metu veikia du skirtingi žmonės arba sutampa du įvykiai, vartokite semasa arba ketika, o ne sambil. Laiko šalutinis sakinys gali eiti pirmas arba antras; kai jis pirmas, rašant po jo dedamas kablelis."
+				],
+				"examples": [
+					{
+						"id": "a2-when-1",
+						"text": "Basuh tangan sebelum makan.",
+						"translation": "Prieš valgydamas nusiplauk rankas.",
+						"focus": "sebelum",
+						"distractors": [
+							"hingga",
+							"sejak"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-2",
+						"text": "Dia makan sambil menonton televisyen.",
+						"translation": "Jis valgo žiūrėdamas televizorių.",
+						"focus": "sambil",
+						"distractors": [
+							"sejak",
+							"hingga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-3",
+						"text": "Saya sudah tinggal di Johor Bahru sejak tahun 2015.",
+						"translation": "Džohor Bahru gyvenu nuo 2015 metų.",
+						"focus": "sejak",
+						"distractors": [
+							"sambil",
+							"apabila"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-4",
+						"text": "Ketika saya sampai, mereka sudah pulang.",
+						"translation": "Kai atvykau, jie jau buvo išėję namo.",
+						"focus": "Ketika",
+						"distractors": [
+							"Sambil",
+							"Sejak"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-5",
+						"text": "Tunggu di sini sehingga saya kembali.",
+						"translation": "Palauk čia, kol grįšiu.",
+						"focus": "sehingga",
+						"distractors": [
+							"sejak",
+							"sambil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-6",
+						"text": "Apabila hujan turun, jalan ini selalu banjir.",
+						"translation": "Kai lyja, šią gatvę visada užlieja.",
+						"focus": "Apabila",
+						"distractors": [
+							"Sehingga",
+							"Sambil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-7",
+						"text": "Bila awak balik ke kampung?",
+						"translation": "Kada grįši į gimtąjį kaimą?",
+						"focus": "Bila",
+						"distractors": [
+							"Apabila",
+							"Semasa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-when-8",
+						"text": "Semasa di universiti, saya tinggal di asrama.",
+						"translation": "Kai mokiausi universitete, gyvenau bendrabutyje.",
+						"focus": "Semasa",
+						"distractors": [
+							"Sambil",
+							"Sehingga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"apabila",
+					"ketika",
+					"semasa",
+					"sebelum",
+					"selepas",
+					"sejak",
+					"hingga",
+					"sambil"
+				]
+			}
+		}
+	]
+}

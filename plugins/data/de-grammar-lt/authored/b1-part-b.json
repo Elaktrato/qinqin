@@ -1,0 +1,1674 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "Konjunktiv II in the past (hätte gemacht, wäre gegangen)",
+			"lesson": {
+				"id": "b1-konjunktiv-past",
+				"level": "b1",
+				"title": "Konjunktiv II praeityje: hätte gemacht, wäre gegangen",
+				"summary": "Praeities Konjunktiv II (hätte arba wäre + Partizip II) vartojamas kalbant apie tai, kas buvo įmanoma, bet neįvyko: apgailestavimą, praleistas progas ir nerealias sąlygas praeityje. Jis atitinka lietuvių kalbos formas „būčiau padaręs“, „būčiau nuėjęs“.",
+				"pattern": [
+					"hätte + ... + Partizip II: Ich hätte das gemacht.",
+					"wäre + ... + Partizip II: Ich wäre gegangen.",
+					"Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
+				],
+				"body": [
+					"Praeities Konjunktiv II (vokiečių kalbos tariamoji nuosaka) reiškia veiksmus, kurie buvo įmanomi, bet neįvyko. Lietuviškai čia vartojame sudurtinę tariamąją nuosaką: būčiau tau padėjęs. Vokiškai sakoma Ich hätte dir gern geholfen, ir reikšmė ta pati: pagalbos nebuvo, nors kalbėtojas norėjo padėti. Tipiškos situacijos: apgailestavimas, praleistos progos, patarimas žvelgiant atgal (Was hättest du an meiner Stelle gemacht? – Ką tu būtum daręs mano vietoje?) ir nerealios sąlygos praeityje.",
+					"Forma sudaroma kaip Perfekt (haben arba sein + Partizip II), tik pagalbinis veiksmažodis yra Konjunktiv II: vietoj habe ar hat vartojama hätte, vietoj bin ar ist – wäre. Lietuviškai visada pakanka „būčiau“, o vokiškai reikia rinktis haben arba sein, ir renkamasi taip pat kaip Perfekt formoje: judėjimo ir būsenos kitimo veiksmažodžiai (gehen, kommen, fahren, einschlafen), taip pat bleiben, sein ir werden vartojami su wäre, dauguma kitų – su hätte. Formos: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten ir ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären. Partizip II, kaip ir Perfekt formoje, stovi sakinio gale; kitaip nei lietuvių kalbos dalyvis, čia jis nederinamas nei gimine, nei skaičiumi. Würde čia nereikia. Besimokantieji dažnai jį pavartoja, nes yra išmokę würde + bendratis, bet Ich würde geholfen haben yra reta ir gremėzdiška; įprastai vokiškai sakoma Ich hätte geholfen.",
+					"Nerealios sąlygos praeityje sakinyje ši forma vartojama abiejose dalyse: Wenn du früher gekommen wärst, hättest du ihn gesehen (Jei būtum atėjęs anksčiau, būtum jį pamatęs). Lietuviškai taip pat abiejose dalyse vartojame tariamąją nuosaką. Skiriasi žodžių tvarka: šalutiniame sakinyje su wenn pagalbinis veiksmažodis stovi pačiame gale, po dalyvio. Norai ir apgailestavimas dažnai pradedami veiksmažodžiu, o sakinyje būna doch: Wärst du doch mitgekommen! reiškia „O kad būtum važiavęs kartu!“",
+					"Kontrastinis pavyzdys yra paprastas Perfekt: Leider habe ich den Zug verpasst (Deja, pavėlavau į traukinį). Tai iš tikrųjų įvyko, todėl Konjunktiv nevartojamas. Palyginkite Ich habe den Zug verpasst (Pavėlavau į traukinį – faktas) ir Ich hätte den Zug fast verpasst (Vos nepavėlavau į traukinį – bet suspėjau). Atkreipkite dėmesį, kad su „vos ne-“ lietuviškai vartojame tiesioginę nuosaką, o vokiškai čia reikia hätte. Įsiminkite: habe ir bin nusako tai, kas įvyko, hätte ir wäre – tai, kas neįvyko."
+				],
+				"examples": [
+					{
+						"id": "b1-konjunktiv-past-1",
+						"text": "Ich hätte dir gern geholfen.",
+						"translation": "Mielai būčiau tau padėjęs.",
+						"focus": "hätte",
+						"distractors": [
+							"wäre",
+							"würde",
+							"hättest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-konjunktiv-past-2",
+						"text": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+						"translation": "Jei būtum atėjęs anksčiau, būtum jį pamatęs.",
+						"focus": "wärst",
+						"distractors": [
+							"hättest",
+							"warst",
+							"würdest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-konjunktiv-past-3",
+						"text": "Wir wären gern länger am Meer geblieben.",
+						"translation": "Mes mielai būtume ilgiau pabuvę prie jūros.",
+						"focus": "wären",
+						"distractors": [
+							"hätten",
+							"würden",
+							"wärt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-konjunktiv-past-4",
+						"text": "Wärst du doch mitgekommen!",
+						"translation": "O kad tu būtum važiavęs kartu!",
+						"focus": "Wärst",
+						"distractors": [
+							"Hättest",
+							"Würdest",
+							"Wäre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-konjunktiv-past-5",
+						"text": "Was hättest du an meiner Stelle gemacht?",
+						"translation": "Ką tu būtum daręs mano vietoje?",
+						"focus": "hättest",
+						"distractors": [
+							"wärst",
+							"würdest",
+							"hätte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-konjunktiv-past-6",
+						"text": "Leider habe ich den Zug verpasst.",
+						"translation": "Deja, pavėlavau į traukinį.",
+						"focus": "habe",
+						"distractors": [
+							"bin",
+							"hat",
+							"haben"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"haben",
+					"sein"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Unreal conditions: Wenn ich Zeit hätte, würde ich ...",
+			"lesson": {
+				"id": "b1-irreal-condition",
+				"level": "b1",
+				"title": "Nerealios sąlygos: Wenn ich Zeit hätte, würde ich ...",
+				"summary": "Nereali sąlyga dabartyje reiškiama Konjunktiv II: wenn + hätte, wäre arba könnte, o pagrindiniame sakinyje – würde + bendratis. Lietuviškai čia vartojame tariamąją nuosaką: „Jei turėčiau laiko, skaityčiau.“",
+				"pattern": [
+					"Wenn + Subjekt + ... + hätte/wäre, würde + Subjekt + ... + Infinitiv",
+					"Hätte ich ..., würde ich ... (be wenn)",
+					"Ich würde ..., wenn ich ... hätte."
+				],
+				"body": [
+					"Nereali sąlyga kalba apie tai, kas šiuo metu nėra tiesa: Wenn ich mehr Zeit hätte, würde ich öfter lesen reiškia, kad laiko neturiu. Lietuviškai abiejose sakinio dalyse vartojame tariamąją nuosaką: Jei turėčiau daugiau laiko, dažniau skaityčiau. Vokiškai taip pat abiejose dalyse vartojamas Konjunktiv II, tik jo forma ne visada vienažodė. Haben, sein, modaliniai ir keli dažni veiksmažodžiai turi savo formas (hätte, wäre, könnte, müsste, wüsste); su visais kitais veiksmažodžiais vartojama würde + bendratis gale: ich würde lesen, wir würden essen.",
+					"Žodžių tvarka: šalutiniame sakinyje su wenn veiksmažodis stovi gale (wenn ich ein Auto hätte). Jei šis sakinys eina pirmas, jis visas užima pirmąją vietą, todėl pagrindinio sakinio veiksmažodis eina iškart po kablelio: Wenn Luka hier wäre, könnte er uns helfen. Lietuviškai tvarka laisvesnė ir galime sakyti „Jei Luka būtų čia, jis galėtų mums padėti“; vokiškai veiksmažodis privalo eiti prieš veiksnį. Jei pirmas eina pagrindinis sakinys, jo tvarka įprasta: Ich würde dich abholen, wenn ich ein Auto hätte. Wenn galima ir praleisti, o veiksmažodį iškelti į pradžią: Hätte ich Geld, würde ich eine Weltreise machen. Tai dažna ir natūralu, ypač rašant; panašiai lietuviškai sakome „Turėčiau pinigų, keliaučiau aplink pasaulį“.",
+					"Tipiškos klaidos: tiesioginė nuosaka vienoje dalyje (Wenn ich Zeit habe, würde ich ...) ir würde abiejose dalyse (Wenn ich Zeit haben würde ...). Antroji klaida vilioja, nes lietuviškai abiejose dalyse forma tokia pati, tad norisi ir vokiškai du kartus vartoti würde. Šnekamojoje kalboje taip galima išgirsti, bet bendrinėje vokiečių kalboje šalutiniame sakinyje su wenn vartojama hätte ir wäre, o ne würde haben ar würde sein. Taip pat skirkite wurde (werden būtasis laikas Präteritum, „tapo“) ir würde: tariamąją nuosaką reiškia tik würde su umliautu.",
+					"Kontrastiniame pavyzdyje sąlyga reali: Wenn ich morgen Zeit habe, komme ich vorbei (Jei rytoj turėsiu laiko, užsuksiu). Situacija įmanoma ir atvira, todėl vokiškai vartojamas paprastas esamasis laikas, nors lietuviškai čia sakome būsimąjį. Palyginkite Wenn ich Zeit hätte, würde ich vorbeikommen (jei turėčiau laiko – bet neturiu). Lietuviškas „jei turėsiu ..., užsuksiu“ atitinka vokiečių kalbos tiesioginę nuosaką, o „jei turėčiau ..., užsukčiau“ – Konjunktiv II."
+				],
+				"examples": [
+					{
+						"id": "b1-irreal-condition-1",
+						"text": "Wenn ich mehr Zeit hätte, würde ich öfter lesen.",
+						"translation": "Jei turėčiau daugiau laiko, dažniau skaityčiau.",
+						"focus": "hätte",
+						"distractors": [
+							"habe",
+							"hatte",
+							"wäre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-irreal-condition-2",
+						"text": "Wenn es nicht so kalt wäre, würden wir im Garten essen.",
+						"translation": "Jei nebūtų taip šalta, valgytume sode.",
+						"focus": "würden",
+						"distractors": [
+							"werden",
+							"wurden",
+							"würde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irreal-condition-3",
+						"text": "Ich würde dich abholen, wenn ich ein Auto hätte.",
+						"translation": "Paimčiau tave, jei turėčiau automobilį.",
+						"focus": "würde",
+						"distractors": [
+							"werde",
+							"wurde",
+							"wäre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irreal-condition-4",
+						"text": "Wenn Luka hier wäre, könnte er uns helfen.",
+						"translation": "Jei Luka būtų čia, jis galėtų mums padėti.",
+						"focus": "wäre",
+						"distractors": [
+							"war",
+							"hätte",
+							"würde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-irreal-condition-5",
+						"text": "Hätte ich Geld, würde ich eine Weltreise machen.",
+						"translation": "Jei turėčiau pinigų, leisčiausi į kelionę aplink pasaulį.",
+						"focus": "Hätte",
+						"distractors": [
+							"Habe",
+							"Wäre",
+							"Würde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irreal-condition-6",
+						"text": "Wenn ich morgen Zeit habe, komme ich vorbei.",
+						"translation": "Jei rytoj turėsiu laiko, užsuksiu.",
+						"focus": "habe",
+						"distractors": [
+							"hätte",
+							"hat",
+							"bin"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"wenn",
+					"haben",
+					"sein",
+					"werden"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Verbs with fixed prepositions (warten auf, denken an, sich freuen auf/über)",
+			"lesson": {
+				"id": "b1-verbs-prepositions",
+				"level": "b1",
+				"title": "Veiksmažodžiai su pastoviais prielinksniais: warten auf, denken an, sich freuen auf/über",
+				"summary": "Daug vokiečių kalbos veiksmažodžių reikalauja tam tikro prielinksnio ir linksnio. Lietuviškai čia dažnai būna kitas prielinksnis arba vien linksnis, todėl prielinksnį mokykitės kartu su veiksmažodžiu.",
+				"pattern": [
+					"warten auf + Akk., denken an + Akk., sich ärgern über + Akk.",
+					"sich freuen auf + Akk. (kas dar bus) / über + Akk. (kas jau yra)",
+					"träumen von + Dat., teilnehmen an + Dat."
+				],
+				"body": [
+					"Kai kurie veiksmažodžiai vartojami su pastoviu prielinksniu, ir tas prielinksnis netenka pagrindinės reikšmės: junginyje warten auf den Bus auf nereiškia „ant“, jis tiesiog priklauso veiksmažodžiui „laukti“. Lietuviškai tokius ryšius dažnai reiškia vien linksnis: laukti autobuso = warten auf, dalyvauti kursuose = teilnehmen an, domėtis kuo nors = sich interessieren für. Kitur prielinksnį turime ir mes, bet jis retai sutampa: galvoti apie = denken an, svajoti apie = träumen von, pykti dėl = sich ärgern über. Todėl visada mokykitės veiksmažodį su prielinksniu ir linksniu: warten auf + galininkas, denken an + galininkas, träumen von + naudininkas, teilnehmen an + naudininkas.",
+					"Linksnis priklauso nuo prielinksnio ir veiksmažodžio. Von, mit, bei ir zu visada reikalauja naudininko, für – visada galininko. Kai prielinksnis gali eiti su abiem linksniais (an, auf, über, in), šiuose junginiuose neklausiama wo ar wohin; linksnį reikia išmokti kartu su veiksmažodžiu. Su veiksmažodžiais auf ir über beveik visada reikalauja galininko (warten auf den Bus, sprechen über das Wetter); su an tai priklauso nuo veiksmažodžio: denken an + galininkas, bet teilnehmen an + naudininkas. Prielinksninė konstrukcija paprastai stovi arčiau sakinio galo, prieš dalyvį, bendratį arba atskirtąją veiksmažodžio dalį: Wir nehmen morgen an einem Deutschkurs teil.",
+					"Dažna klaida – pažodžiui versti iš savo kalbos arba spėti prielinksnį: praleisti jį, nes lietuviškai sakome „laukti autobuso“, arba sakyti Ich warte für den Bus vietoj auf; sakyti Ich denke über dich, kai galvojama apie žmogų (teisingai: an dich; denken über reiškia turėti nuomonę apie ką nors); sakyti Ich träume über ... vietoj von. „Apie“ tad verčiamas nevienodai: denken an, träumen von, sprechen über. Geriausia susidaryti ištisų junginių sąrašą: auf den Bus warten, an den Urlaub denken, von einem Haus träumen.",
+					"Kontrastiniame pavyzdyje tas pats veiksmažodis sich freuen vartojamas su kitu prielinksniu. Sich freuen auf reiškia džiaugsmingai laukti to, kas dar tik bus: Die Kinder freuen sich schon auf Weihnachten. Sich freuen über reiškia džiaugtis tuo, kas jau įvyko arba jau yra: Ana hat sich sehr über dein Geschenk gefreut. Lietuviškai šį skirtumą paprastai rodo du skirtingi posakiai („nekantriai laukti ko“ ir „džiaugtis kuo“), todėl įsiminkite: auf – laukiu su džiaugsmu, über – džiaugiuosi tuo, kas yra."
+				],
+				"examples": [
+					{
+						"id": "b1-verbs-prepositions-1",
+						"text": "Ich warte seit einer Stunde auf den Bus.",
+						"translation": "Jau valandą laukiu autobuso.",
+						"focus": "auf",
+						"distractors": [
+							"für",
+							"an",
+							"nach"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-verbs-prepositions-2",
+						"text": "Denkst du noch an unseren Urlaub?",
+						"translation": "Ar dar pagalvoji apie mūsų atostogas?",
+						"focus": "an",
+						"distractors": [
+							"auf",
+							"über",
+							"von"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verbs-prepositions-3",
+						"text": "Die Kinder freuen sich schon auf Weihnachten.",
+						"translation": "Vaikai jau su džiaugsmu laukia Kalėdų.",
+						"focus": "auf",
+						"distractors": [
+							"von",
+							"für",
+							"mit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verbs-prepositions-4",
+						"text": "Wir nehmen morgen an einem Deutschkurs teil.",
+						"translation": "Rytoj dalyvausime vokiečių kalbos kursuose.",
+						"focus": "an",
+						"distractors": [
+							"in",
+							"auf",
+							"zu"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-verbs-prepositions-5",
+						"text": "Ich träume von einem eigenen Haus.",
+						"translation": "Svajoju apie nuosavą namą.",
+						"focus": "von",
+						"distractors": [
+							"über",
+							"auf",
+							"an"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verbs-prepositions-6",
+						"text": "Ana hat sich sehr über dein Geschenk gefreut.",
+						"translation": "Ana labai apsidžiaugė tavo dovana.",
+						"focus": "über",
+						"distractors": [
+							"an",
+							"für",
+							"von"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"warten",
+					"denken",
+					"freuen",
+					"teilnehmen",
+					"träumen",
+					"auf",
+					"an",
+					"über",
+					"von"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Pronominal adverbs: darauf, daran, worauf, woran",
+			"lesson": {
+				"id": "b1-da-wo-compounds",
+				"level": "b1",
+				"title": "Įvardiniai prieveiksmiai: darauf, daran, worauf, woran",
+				"summary": "Kai veiksmažodis su pastoviu prielinksniu nurodo daiktą, vietoj prielinksnio ir įvardžio vartojama da(r) + prielinksnis (darauf, daran), o klausimuose – wo(r) + prielinksnis (worauf, woran).",
+				"pattern": [
+					"da + prielinksnis: damit, dafür, davon; dar + balsis: darauf, daran, darüber",
+					"wo(r) + prielinksnis klausimuose: womit, worauf, woran, worüber",
+					"asmuo: an ihn, auf sie; An wen? Auf wen?"
+				],
+				"body": [
+					"Kai veiksmažodis reikalauja pastovaus prielinksnio (warten auf, denken an, sprechen über), o daikto kartoti nenorite, vokiškai nesakoma auf es ar an es. Prielinksnis sujungiamas su da: darauf, daran, darüber, damit, dafür, davon. Jei prielinksnis prasideda balsiu, įterpiamas r: dar-auf, dar-an, dar-über. Lietuviškai vartojame įvardį „tai“, „tuo“ ar „jis“ reikiamu linksniu, su prielinksniu arba be jo (galvoju apie tai, džiaugiuosi tuo); vokiškai tai vienas žodis: Ich freue mich darauf. Taip daroma ir su įprastais prielinksniais: Kannst du damit das Brot schneiden? (juo, tuo peiliu).",
+					"Klausimai apie daiktą sudaromi taip pat – su wo(r) + prielinksnis: Worauf wartet ihr? Woran denkst du? Worüber sprecht ihr? Womit schreibst du? Lietuviškai klausiame „ko?“, „kuo?“ arba „apie ką?“; vokiškai prielinksnis visada lieka, tik prijungiamas prie wo-. Klausiamasis žodis eina pirmas, o veiksmažodis – iškart po jo. Šnekamojoje kalboje išgirsite ir Auf was wartest du?, bet bendrinėje ir rašomojoje kalboje vartokite worauf. Žiūrėkite, kad prielinksnis liktų toks pat kaip su veiksmažodžiu: iš denken an gauname daran ir woran, iš warten auf – darauf ir worauf.",
+					"Įvardinis prieveiksmis paprastai stovi arčiau sakinio galo, kaip ir prielinksninė konstrukcija, kurią jis pakeičia: Wir haben lange darüber gesprochen. Norint pabrėžti, jį galima iškelti į pradžią: Darauf freue ich mich. Dažna klaida – netinkamas prielinksnis (daran vietoj darauf), todėl visada pasitikrinkite, kokio prielinksnio reikalauja veiksmažodis.",
+					"Kontrastinis pavyzdys kalba apie žmogų, o formos su da- ir wo- žmonėms nevartojamos. Tada lieka prielinksnis ir įvardis: Mein Bruder wohnt in Kanada. Ich denke oft an ihn. Klausiama An wen denkst du? arba Auf wen wartest du? Lietuviškai „Apie ką galvoji?“ tinka ir daiktui, ir žmogui, o vokiškai reikia rinktis. Įsiminkite: daiktas – daran ir woran, žmogus – an ihn ir an wen."
+				],
+				"examples": [
+					{
+						"id": "b1-da-wo-compounds-1",
+						"text": "Der Urlaub? Ich freue mich schon sehr darauf.",
+						"translation": "Atostogos? Aš jau labai jų laukiu.",
+						"focus": "darauf",
+						"distractors": [
+							"davon",
+							"dafür",
+							"damit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-da-wo-compounds-2",
+						"text": "Woran denkst du gerade?",
+						"translation": "Apie ką dabar galvoji? (apie kokį dalyką)",
+						"focus": "Woran",
+						"distractors": [
+							"Worauf",
+							"Wovon",
+							"Womit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-da-wo-compounds-3",
+						"text": "Worauf wartet ihr noch?",
+						"translation": "Ko jūs dar laukiate? (kokio dalyko)",
+						"focus": "Worauf",
+						"distractors": [
+							"Woran",
+							"Wofür",
+							"Worüber"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-da-wo-compounds-4",
+						"text": "Wir haben lange darüber gesprochen.",
+						"translation": "Mes ilgai apie tai kalbėjome.",
+						"focus": "darüber",
+						"distractors": [
+							"daran",
+							"darauf",
+							"damit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-da-wo-compounds-5",
+						"text": "Hier ist ein Messer. Kannst du damit das Brot schneiden?",
+						"translation": "Štai peilis. Ar gali juo supjaustyti duoną?",
+						"focus": "damit",
+						"distractors": [
+							"darauf",
+							"daran",
+							"davon"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-da-wo-compounds-6",
+						"text": "Mein Bruder wohnt in Kanada. Ich denke oft an ihn.",
+						"translation": "Mano brolis gyvena Kanadoje. Dažnai apie jį galvoju.",
+						"focus": "an ihn",
+						"distractors": [
+							"an ihm",
+							"an er",
+							"woran"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"darauf",
+					"daran",
+					"darüber",
+					"damit",
+					"worauf",
+					"woran"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "lassen (have something done, let, leave)",
+			"lesson": {
+				"id": "b1-lassen",
+				"level": "b1",
+				"title": "Veiksmažodis lassen: duoti ką nors padaryti, leisti, palikti",
+				"summary": "Lassen su bendratimi reiškia, kad ką nors jūsų prašymu padaro kitas (Ich lasse mein Auto reparieren – atiduodu automobilį pataisyti) arba kad kam nors leidžiate ką nors daryti. Be antro veiksmažodžio lassen reiškia „palikti“.",
+				"pattern": [
+					"lassen + ... + Infinitiv (gale): Ich lasse mein Auto reparieren.",
+					"jemanden etwas tun lassen: Sie lassen mich allein reisen.",
+					"lassen = palikti: Ich lasse den Hund zu Hause."
+				],
+				"body": [
+					"Veiksmažodis lassen turi tris pagrindines reikšmes. Pirma: pavesti ką nors padaryti kitam. Ich lasse mein Auto reparieren reiškia, kad automobilį taiso mechanikas, o ne kalbėtojas – lietuviškai „atiduodu automobilį pataisyti“. Antra: leisti: Meine Eltern lassen mich nicht allein reisen (Tėvai neleidžia man keliauti vienam). Trečia: be antro veiksmažodžio lassen reiškia „palikti“: Heute lasse ich den Hund zu Hause.",
+					"Lassen asmenuojamas netaisyklingai: ich lasse, du lässt, er lässt, wir lassen, ihr lasst, sie lassen; liepiamoji nuosaka – lass!, lasst! ir lassen Sie!. Pirmosiomis dviem reikšmėmis lassen elgiasi kaip modalinis veiksmažodis: antrasis veiksmažodis yra bendratis be zu sakinio gale. Asmuo, kuris ką nors daro arba kuriam leidžiama daryti, reiškiamas galininku (lassen mich), nors lietuviškai su „leisti“ vartojame naudininką (leidžia man). Kalbant apie kūną ir drabužius, dažnai pridedamas sangrąžinis įvardis naudininko linksniu: Lässt du dir die Haare schneiden? Atkreipkite dėmesį į tvarką: lassen + papildinys + bendratis gale.",
+					"Besimokantieji dažnai sako Ich repariere mein Auto, kai taiso autoservisas, arba Ich schneide mir die Haare, kai eina į kirpyklą. Lietuviškai „kerpuosi plaukus“ sakome ir tada, kai kerpa kirpėjas, bet vokietis tai supras pažodžiui: kad automobilį taisote ar plaukus kerpatės patys. Jei darbą atlieka kitas, vartokite lassen. Posakiai Lass mich in Ruhe! (Palik mane ramybėje!) ir Lass das! (Liaukis!) kasdienėje kalboje labai dažni.",
+					"Kontrastiniame pavyzdyje lassen nėra, nes darbą atlieka pats kalbėtojas: Ich repariere mein Fahrrad selbst. Žodis selbst (pats) tai pabrėžia. Palyginkite Ich lasse mein Fahrrad reparieren (taiso kitas) ir Ich repariere mein Fahrrad selbst (kalbėtojas taiso pats)."
+				],
+				"examples": [
+					{
+						"id": "b1-lassen-1",
+						"text": "Ich lasse mein Auto in der Werkstatt reparieren.",
+						"translation": "Atiduodu savo automobilį pataisyti į autoservisą.",
+						"focus": "lasse",
+						"distractors": [
+							"lässt",
+							"habe",
+							"bin"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-lassen-2",
+						"text": "Lässt du dir die Haare schneiden?",
+						"translation": "Ar eisi į kirpyklą kirptis plaukų?",
+						"focus": "Lässt",
+						"distractors": [
+							"Lasst",
+							"Lasse",
+							"Hast"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-lassen-3",
+						"text": "Meine Eltern lassen mich nicht allein reisen.",
+						"translation": "Tėvai neleidžia man keliauti vienam.",
+						"focus": "lassen",
+						"distractors": [
+							"lässt",
+							"lasst",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-lassen-4",
+						"text": "Lass mich in Ruhe!",
+						"translation": "Palik mane ramybėje!",
+						"focus": "Lass",
+						"distractors": [
+							"Lässt",
+							"Lassen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-lassen-5",
+						"text": "Heute lasse ich den Hund zu Hause.",
+						"translation": "Šiandien palieku šunį namie.",
+						"focus": "lasse",
+						"distractors": [
+							"lässt",
+							"lassen",
+							"bleibe"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-lassen-6",
+						"text": "Ich repariere mein Fahrrad selbst.",
+						"translation": "Savo dviratį taisau pats.",
+						"focus": "repariere",
+						"distractors": [
+							"lasse",
+							"reparierst",
+							"reparieren"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"lassen"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "The n-declension (der Junge, den Jungen, dem Kunden)",
+			"lesson": {
+				"id": "b1-n-declension",
+				"level": "b1",
+				"title": "N linksniuotė: der Junge, den Jungen, dem Kunden",
+				"summary": "Nedidelė vyriškosios giminės daiktavardžių grupė visuose linksniuose, išskyrus vienaskaitos vardininką, gauna -n arba -en: der Junge, den Jungen, dem Jungen, des Jungen.",
+				"pattern": [
+					"der Junge – den Jungen – dem Jungen – des Jungen",
+					"der Student – den Studenten – dem Studenten – des Studenten",
+					"der Herr – den Herrn – dem Herrn – des Herrn"
+				],
+				"body": [
+					"Daugumos vyriškosios giminės daiktavardžių vienaskaitos galininke ir naudininke keičiasi tik artikelis, o kilmininke pridedama -s arba -es: der Mann, den Mann, dem Mann, des Mannes. Tačiau yra grupė vyriškosios giminės daiktavardžių, kurie vienaskaitos galininke, naudininke ir kilmininke gauna -n arba -en. Tai n linksniuotė (n-Deklination). Lietuviškai esame įpratę keisti daiktavardžio galūnę (studentas, studentą, studentui, studento), o vokiškai priprantame, kad keičiasi beveik vien artikelis, todėl šią galūnę lengva pamiršti; gera žinia ta, kad ji visuose trijuose linksniuose vienoda.",
+					"Kurie daiktavardžiai čia priklauso? Pirma, vyriškosios giminės daiktavardžiai su galūne -e, reiškiantys žmones ir gyvūnus: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, ir tautybės: der Franzose, der Brite. Antra, svetimos kilmės vyriškosios giminės daiktavardžiai, reiškiantys žmones (ir kelis gyvūnus), su baigmenimis -ent, -ant, -ist, -at ir -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Trečia, keli trumpi daiktavardžiai: der Mensch, der Herr, der Nachbar, der Bauer. Herr vienaskaitoje gauna tik -n (den Herrn, dem Herrn), bet daugiskaita yra die Herren. Visų šių daiktavardžių daugiskaita baigiasi -n arba -en: die Jungen, die Kunden, die Studenten.",
+					"Keli daiktavardžiai kilmininke dar gauna -s: der Name, den Namen, dem Namen, des Namens; taip pat linksniuojami der Gedanke ir der Glaube. Laiškuose ir adresuose atkreipkite dėmesį į Herrn: Sehr geehrter Herr Müller, bet Ich habe mit Herrn Müller gesprochen. Tipiškos klaidos – Ich kenne den neuen Kollege arba mit dem Student; vokiečiai jus supras, bet tai skamba neteisingai.",
+					"Kontrastiniame pavyzdyje daiktavardis yra vienaskaitos vardininko linksnio, todėl galūnė nepridedama: Der Junge spielt im Garten. Vienaskaitoje -n atsiranda tik kitais linksniais: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. Taigi pirmiausia nustatykite linksnį, tada galūnę."
+				],
+				"examples": [
+					{
+						"id": "b1-n-declension-1",
+						"text": "Kennst du den neuen Kollegen?",
+						"translation": "Ar pažįsti naująjį kolegą?",
+						"focus": "Kollegen",
+						"distractors": [
+							"Kollege",
+							"Kolleges",
+							"Kollegens"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-n-declension-2",
+						"text": "Die Verkäuferin hilft dem Kunden.",
+						"translation": "Pardavėja padeda klientui.",
+						"focus": "Kunden",
+						"distractors": [
+							"Kunde",
+							"Kundes",
+							"Kundem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-n-declension-3",
+						"text": "Ich habe gestern einen Studenten aus Zagreb kennengelernt.",
+						"translation": "Vakar susipažinau su vienu studentu iš Zagrebo.",
+						"focus": "Studenten",
+						"distractors": [
+							"Student",
+							"Studentes",
+							"Studentem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-n-declension-4",
+						"text": "Das ist das Fahrrad des Jungen.",
+						"translation": "Tai berniuko dviratis.",
+						"focus": "Jungen",
+						"distractors": [
+							"Junge",
+							"Junges",
+							"Jungens"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-n-declension-5",
+						"text": "Wir haben mit Herrn Müller gesprochen.",
+						"translation": "Mes kalbėjomės su ponu Mülleriu.",
+						"focus": "Herrn",
+						"distractors": [
+							"Herr",
+							"Herren",
+							"Herrem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-n-declension-6",
+						"text": "Der Junge spielt im Garten.",
+						"translation": "Berniukas žaidžia sode.",
+						"focus": "Junge",
+						"distractors": [
+							"Jungen",
+							"Junges",
+							"Jung"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"Junge",
+					"Kunde",
+					"Kollege",
+					"Student",
+					"Herr",
+					"Mensch"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Adjectives used as nouns (der Deutsche, ein Deutscher, die Bekannte)",
+			"lesson": {
+				"id": "b1-adjective-nouns",
+				"level": "b1",
+				"title": "Būdvardžiai kaip daiktavardžiai: der Deutsche, ein Deutscher, die Bekannte",
+				"summary": "Kai kurie būdvardžiai ir dalyviai vartojami kaip daiktavardžiai (der Kranke, die Bekannte, die Erwachsenen). Jie rašomi didžiąja raide, bet gauna būdvardžių galūnes, priklausančias nuo prieš juos einančio artikelio.",
+				"pattern": [
+					"der Deutsche / ein Deutscher; die Deutsche / eine Deutsche",
+					"die Deutschen / Deutsche (be artikelio)",
+					"dem Bekannten, einem Bekannten, mit Bekannten"
+				],
+				"body": [
+					"Būdvardžiai ir dalyviai gali virsti žmones reiškiančiais daiktavardžiais: iš deutsch gauname der Deutsche (vokietis), iš krank – der Kranke (ligonis), iš bekannt – der Bekannte ir die Bekannte (pažįstamas, pažįstama), iš verwandt – der Verwandte (giminaitis), iš erwachsen – der Erwachsene (suaugusysis). Lietuviškai taip pat darome: pažįstamas, suaugusysis. Kadangi vokiškai toks žodis jau yra daiktavardis, jis rašomas didžiąja raide, bet išlaiko būdvardžio galūnes. Vyriškoji giminė reiškia vyrą, moteriškoji – moterį, o niekatroji – ką nors abstraktaus: das Gute (gėris, tai, kas gera), das Neue (tai, kas nauja).",
+					"Galūnės tokios pat kaip būdvardžio prieš daiktavardį. Su žymimuoju artikeliu: der Deutsche, die Deutsche, den Deutschen, dem Deutschen, daugiskaita die Deutschen. Su nežymimuoju artikeliu: ein Deutscher, eine Deutsche, einen Deutschen, einem Deutschen. Be artikelio: Deutscher, Deutsche, daugiskaita Deutsche. Taigi tas pats žodis turi skirtingas formas: Er ist Deutscher, bet Er ist der Deutsche aus dem Kurs. Po alle galūnė yra -en: alle Erwachsenen.",
+					"Dažniausia klaida – vartoti vieną galūnę su bet kokiu artikeliu, pvz., ein Deutsche vietoj ein Deutscher arba eine Bekannter vietoj eine Bekannte. Padeda mintyse pridėti daiktavardį: ein deutscher Mann, eine bekannte Frau, einem verwandten Menschen; daiktavardį praleidus, galūnė lieka ta pati. Taip pat linksniuojamas ir der Beamte (valstybės tarnautojas): ein Beamter; moteriškoji forma die Beamtin yra išimtis su priesaga -in.",
+					"Kontrastiniame pavyzdyje krank yra paprastas būdvardis prieš daiktavardį Mann, todėl rašomas mažąja raide: Der kranke Mann wartet beim Arzt. Kai daiktavardžio nelieka, būdvardis pats tampa daiktavardžiu ir rašomas didžiąja raide: Der Kranke wartet beim Arzt. Galūnė abiem atvejais ta pati, skiriasi tik pirmoji raidė."
+				],
+				"examples": [
+					{
+						"id": "b1-adjective-nouns-1",
+						"text": "Im Zug habe ich einen Deutschen kennengelernt.",
+						"translation": "Traukinyje susipažinau su vienu vokiečiu.",
+						"focus": "Deutschen",
+						"distractors": [
+							"Deutscher",
+							"Deutsche",
+							"Deutsches"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-adjective-nouns-2",
+						"text": "Der Kranke muss im Bett bleiben.",
+						"translation": "Ligonis turi gulėti lovoje.",
+						"focus": "Kranke",
+						"distractors": [
+							"Kranker",
+							"Kranken",
+							"Krankes"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adjective-nouns-3",
+						"text": "Ivana ist eine Bekannte von mir.",
+						"translation": "Ivana yra mano pažįstama.",
+						"focus": "Bekannte",
+						"distractors": [
+							"Bekannter",
+							"Bekannten",
+							"Bekanntes"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adjective-nouns-4",
+						"text": "Ich habe gestern mit einem Verwandten telefoniert.",
+						"translation": "Vakar kalbėjausi telefonu su vienu giminaičiu.",
+						"focus": "Verwandten",
+						"distractors": [
+							"Verwandter",
+							"Verwandte",
+							"Verwandtem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-adjective-nouns-5",
+						"text": "Alle Erwachsenen zahlen zehn Euro.",
+						"translation": "Visi suaugusieji moka dešimt eurų.",
+						"focus": "Erwachsenen",
+						"distractors": [
+							"Erwachsene",
+							"Erwachsener",
+							"Erwachsenes"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adjective-nouns-6",
+						"text": "Der kranke Mann wartet beim Arzt.",
+						"translation": "Sergantis vyras laukia pas gydytoją.",
+						"focus": "kranke",
+						"distractors": [
+							"Kranke",
+							"kranken",
+							"kranker"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"Deutsche",
+					"Kranke",
+					"Bekannte",
+					"Verwandte",
+					"Erwachsene"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "je ... desto/umso",
+			"lesson": {
+				"id": "b1-je-desto",
+				"level": "b1",
+				"title": "je ... desto/umso: kuo ..., tuo ...",
+				"summary": "Je ... desto (arba umso) susieja du pokyčius: vienam dalykui didėjant, kitas taip pat didėja arba mažėja. Tai atitinka lietuvių kalbos „kuo ..., tuo ...“; abiejose dalyse vartojamas aukštesnysis laipsnis.",
+				"pattern": [
+					"Je + Komparativ + ... + Verb (gale),",
+					"desto/umso + Komparativ + Verb + Subjekt ...",
+					"Je mehr du übst, desto besser sprichst du."
+				],
+				"body": [
+					"Konstrukcija je ... desto sako, kad du dalykai keičiasi kartu: Je mehr du übst, desto besser sprichst du (Kuo daugiau mokaisi, tuo geriau kalbi). Lietuviškai „kuo ..., tuo ...“ reiškia tą patį, ir abiejose dalyse taip pat vartojame aukštesnįjį laipsnį. Vietoj desto galima sakyti umso; reikšmė ta pati.",
+					"Atkreipkite dėmesį į žodžių tvarką, nes ji sunkiausia: lietuviškai ji gana laisva, o vokiškai griežta. Pirmoji dalis su je yra šalutinis sakinys: aukštesnysis laipsnis (su jam priklausančiais žodžiais) eina iškart po je, o veiksmažodis nukeliamas į galą: je mehr du übst, je länger ich in Berlin lebe. Antroji dalis yra pagrindinis sakinys: desto arba umso su aukštesniuoju laipsniu užima pirmąją vietą, tada iškart eina veiksmažodis ir tik po jo veiksnys: desto besser sprichst du, umso ruhiger ist er. Lietuviškai galime sakyti „tuo geriau tu kalbi“, todėl besimokantieji dažnai pasako desto besser du sprichst arba pirmojoje dalyje veiksmažodį nukelia į antrąją vietą (je mehr übst du). Abu variantai klaidingi.",
+					"Aukštesnysis laipsnis sudaromas kaip įprasta: mehr, weniger, besser, älter, früher, teurer (teuer netenka e), höher (hoch netenka c). Aukštesnysis laipsnis gali eiti ir su daiktavardžiu: desto weniger Verkehr. Žiūrėkite, kad abiejose dalyse būtų aukštesnysis laipsnis, o ne nelyginamasis ar aukščiausiasis.",
+					"Kontrastiniame pavyzdyje nėra dviejų susijusių pokyčių, tik paprasta sąlyga: Wenn ich viel übe, spreche ich besser (Jei daug mokausi, kalbu geriau). Sakinys nesako, kad kiekviena papildoma valanda duoda dar daugiau pažangos. Šioje konstrukcijoje je eina tik su aukštesniuoju laipsniu, o antrojoje dalyje reikia desto arba umso; wenn gali įvesti bet kokią sąlygą."
+				],
+				"examples": [
+					{
+						"id": "b1-je-desto-1",
+						"text": "Je mehr du übst, desto besser sprichst du.",
+						"translation": "Kuo daugiau mokaisi, tuo geriau kalbi.",
+						"focus": "desto",
+						"distractors": [
+							"dann",
+							"so",
+							"als"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-je-desto-2",
+						"text": "Je älter er wird, umso ruhiger ist er.",
+						"translation": "Kuo jis vyresnis, tuo ramesnis.",
+						"focus": "umso",
+						"distractors": [
+							"als",
+							"dann",
+							"wie"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-je-desto-3",
+						"text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+						"translation": "Kuo anksčiau išvažiuosime, tuo mažiau bus eismo.",
+						"focus": "Je",
+						"distractors": [
+							"Wenn",
+							"Als",
+							"Wie"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-je-desto-4",
+						"text": "Je länger ich in Berlin lebe, desto besser gefällt mir die Stadt.",
+						"translation": "Kuo ilgiau gyvenu Berlyne, tuo labiau man patinka šis miestas.",
+						"focus": "besser",
+						"distractors": [
+							"gut",
+							"am besten",
+							"gute"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-je-desto-5",
+						"text": "Je teurer das Hotel ist, desto höher sind die Erwartungen.",
+						"translation": "Kuo brangesnis viešbutis, tuo didesni lūkesčiai.",
+						"focus": "teurer",
+						"distractors": [
+							"teuer",
+							"teuerste",
+							"am teuersten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-je-desto-6",
+						"text": "Wenn ich viel übe, spreche ich besser.",
+						"translation": "Jei daug mokausi, kalbu geriau.",
+						"focus": "Wenn",
+						"distractors": [
+							"Je",
+							"Als",
+							"Desto"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"desto",
+					"umso"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "nicht brauchen ... zu (no need to) and nur brauchen ... zu",
+			"lesson": {
+				"id": "b1-brauchen-zu",
+				"level": "b1",
+				"title": "nicht brauchen ... zu ir nur brauchen ... zu",
+				"summary": "Nicht brauchen + zu + bendratis reiškia, kad ko nors daryti nebūtina (nereikia), o nur brauchen + zu – kad reikia tik to vieno (tereikia). Šios konstrukcijos gali pakeisti nicht müssen ir nur müssen.",
+				"pattern": [
+					"nicht/kein ... brauchen + zu + Infinitiv = nereikia ko nors daryti",
+					"nur ... brauchen + zu + Infinitiv = reikia tik ką nors padaryti",
+					"Du brauchst nicht zu kommen. = Du musst nicht kommen."
+				],
+				"body": [
+					"Kai kas nors nebūtina, vokiškai galima sakyti nicht müssen arba nicht brauchen zu: Du brauchst morgen nicht zu kommen reiškia tą patį kaip Du musst morgen nicht kommen (Rytoj tau nereikia ateiti). Lietuviškas „nereikia“ su bendratimi labai panašus, tik asmenį reiškiame naudininku (tau nereikia), o vokiškai jis yra veiksnys: du brauchst. Su nur gauname „tereikia“: Du brauchst mich nur anzurufen (Tau tereikia man paskambinti). Be nicht, kein, nur ar panašaus žodžio (erst, bloß, kaum) ši konstrukcija bendrinėje vokiečių kalboje nevartojama. Todėl teigiamo „tau reikia ateiti“ su brauchen neverskite; prievolei reikšti vartokite müssen: Du musst kommen.",
+					"Brauchen yra taisyklingas veiksmažodis (ich brauche, du brauchst, er braucht, wir brauchen, ihr braucht), o antrasis veiksmažodis eina į galą kaip bendratis su zu. Atskiriamųjų veiksmažodžių zu įsiterpia į vidurį: anzurufen, mitzubringen, aufzuräumen. Neigti galima ir su kein: Ihr braucht keine Angst zu haben. Būkite atidūs: po müssen zu niekada nevartojamas (Du musst nicht kommen), o po šios reikšmės brauchen – vartojamas.",
+					"Šnekėdami vokiečiai zu dažnai praleidžia (Du brauchst nicht kommen), ir brauchen skamba kaip modalinis veiksmažodis. Rašydami ir kalbėdami bendrine kalba zu palikite. Dažna klaida – sumaišyti abu veiksmažodžius: Du musst nicht zu kommen. Įsiminkite porą: musst be zu, brauchst su zu. Taip pat nepamirškite, kad müssen + nicht reiškia „nereikia, nebūtina“, o ne „negalima“; draudimui vokiškai vartojama nicht dürfen.",
+					"Kontrastiniame pavyzdyje brauchen turi pagrindinę reikšmę „ko nors reikia“, po jo eina daiktavardis galininko linksniu (lietuviškai čia kilmininkas), be zu ir be bendraties: Ich brauche einen neuen Laptop. Šia reikšme jis vartojamas ir teigiamuose sakiniuose, be nicht ar nur, o brauchen su zu reikalauja neiginio arba nur."
+				],
+				"examples": [
+					{
+						"id": "b1-brauchen-zu-1",
+						"text": "Du brauchst morgen nicht zu kommen.",
+						"translation": "Rytoj tau nereikia ateiti.",
+						"focus": "brauchst",
+						"distractors": [
+							"musst",
+							"brauchen",
+							"braucht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-brauchen-zu-2",
+						"text": "Ihr braucht keine Angst zu haben.",
+						"translation": "Jums nereikia bijoti. (kreipiamasi į kelis žmones)",
+						"focus": "zu",
+						"distractors": [
+							"um",
+							"zum",
+							"für"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-brauchen-zu-3",
+						"text": "Sie brauchen hier nur zu unterschreiben.",
+						"translation": "Jums čia tereikia pasirašyti. (mandagiai)",
+						"focus": "brauchen",
+						"distractors": [
+							"müssen",
+							"brauchst",
+							"sollen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-brauchen-zu-4",
+						"text": "Du brauchst mich nur anzurufen.",
+						"translation": "Tau tereikia man paskambinti.",
+						"focus": "anzurufen",
+						"distractors": [
+							"zu anrufen",
+							"angerufen",
+							"anrufst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-brauchen-zu-5",
+						"text": "Wir brauchen heute nicht zu arbeiten.",
+						"translation": "Šiandien mums nereikia dirbti.",
+						"focus": "brauchen",
+						"distractors": [
+							"müssen",
+							"braucht",
+							"brauche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-brauchen-zu-6",
+						"text": "Ich brauche einen neuen Laptop.",
+						"translation": "Man reikia naujo nešiojamojo kompiuterio.",
+						"focus": "brauche",
+						"distractors": [
+							"brauchst",
+							"muss",
+							"brauchen"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"brauchen",
+					"zu",
+					"nicht",
+					"nur"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "sondern vs. aber after a negation",
+			"lesson": {
+				"id": "b1-sondern-aber",
+				"level": "b1",
+				"title": "sondern ar aber po neiginio",
+				"summary": "Po nicht arba kein jungtukas sondern pataiso tai, kas paneigta (ne tai, o tai), o aber prideda dalyką, kuris yra tiesa nepaisant neiginio (to nėra, bet vis dėlto yra kas kita).",
+				"pattern": [
+					"nicht/kein ..., sondern ... = ne ..., o ...",
+					"nicht/kein ..., aber ... = ne ..., bet (vis dėlto) ...",
+					"sondern, aber: po jų žodžių tvarka nesikeičia"
+				],
+				"body": [
+					"Lietuviškai po neiginio galime sakyti ir „o“, ir „bet“ (ne arbata, o kava; ne arbata, bet kava), o vokiškai šios dvi funkcijos griežtai atskirtos. Sondern vartojamas tik po neiginio (nicht, kein, nie) ir paneigtą dalį pakeičia kita: Das ist kein Tee, sondern Kaffee (Tai ne arbata, o kava). Marko kommt nicht heute, sondern morgen (Marko ateis ne šiandien, o rytoj). Tai, kas eina po sondern, užima paneigtojo dalyko vietą.",
+					"Aber netaiso, jis prideda priešpriešą: pirmasis teiginys lieka teisingas, o antrasis jam prieštarauja. Greitas patikrinimas: jei po neiginio lietuviškai tinka „ne ..., o ...“ ir viena pakeičiama kita, vokiškai reikia sondern; jei tinka tik „bet“ (arba „tačiau“), vartokite aber. Kadangi „bet“ lietuviškai gali reikšti abu dalykus, lengva pasakyti Das ist kein Tee, aber Kaffee, o tai klaida.",
+					"Jungtukai sondern ir aber stovi prieš sakinį, kaip und ir oder, todėl žodžių tvarkos po savęs nekeičia: ..., aber ich bin glücklich. Aber gali atsidurti ir sakinio viduje (Ich bin aber glücklich – Tačiau aš laimingas), o sondern – ne. Jei veiksnys tas pats, jį galima praleisti: Wir fahren nicht mit dem Auto, sondern nehmen den Zug. Dažnai praleidžiama viskas, kas kartojasi: Sie wohnt nicht in Zagreb, sondern in Split. Prieš sondern ir aber visada rašomas kablelis. Junginiui nicht nur ..., sondern auch skirta atskira pamoka.",
+					"Kontrastiniame pavyzdyje niekas netaisoma, todėl vartojamas aber: Ich habe nicht viel Geld, aber ich bin glücklich (Neturiu daug pinigų, bet esu laimingas). Pinigai ir laimė vienas kito nepakeičia, abu teiginiai teisingi, todėl sondern čia būtų klaida."
+				],
+				"examples": [
+					{
+						"id": "b1-sondern-aber-1",
+						"text": "Das ist kein Tee, sondern Kaffee.",
+						"translation": "Tai ne arbata, o kava.",
+						"focus": "sondern",
+						"distractors": [
+							"aber",
+							"oder",
+							"denn"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sondern-aber-2",
+						"text": "Marko kommt nicht heute, sondern morgen.",
+						"translation": "Marko ateis ne šiandien, o rytoj.",
+						"focus": "sondern",
+						"distractors": [
+							"denn",
+							"und",
+							"oder"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sondern-aber-3",
+						"text": "Wir fahren nicht mit dem Auto, sondern nehmen den Zug.",
+						"translation": "Mes nevažiuojame automobiliu, o sėdame į traukinį.",
+						"focus": "sondern",
+						"distractors": [
+							"aber",
+							"denn",
+							"oder"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sondern-aber-4",
+						"text": "Ich trinke keinen Alkohol, sondern nur Wasser.",
+						"translation": "Geriu ne alkoholį, o tik vandenį.",
+						"focus": "sondern",
+						"distractors": [
+							"aber",
+							"denn",
+							"als"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sondern-aber-5",
+						"text": "Sie wohnt nicht in Zagreb, sondern in Split.",
+						"translation": "Ji gyvena ne Zagrebe, o Splite.",
+						"focus": "sondern",
+						"distractors": [
+							"aber",
+							"oder",
+							"als"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sondern-aber-6",
+						"text": "Ich habe nicht viel Geld, aber ich bin glücklich.",
+						"translation": "Neturiu daug pinigų, bet esu laimingas.",
+						"focus": "aber",
+						"distractors": [
+							"sondern",
+							"als",
+							"wie"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"sondern",
+					"aber"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "indem (by doing) and sodass / so ..., dass (result)",
+			"lesson": {
+				"id": "b1-indem-sodass",
+				"level": "b1",
+				"title": "indem (kokiu būdu) ir sodass / so ..., dass (padarinys)",
+				"summary": "Indem nusako, kokiu būdu kas nors pasiekiama (ką nors darant). Sodass ir so ..., dass nusako padarinį (tad, todėl; toks ..., kad). Abu įveda šalutinius sakinius, kurių veiksmažodis stovi gale.",
+				"pattern": [
+					"..., indem + Subjekt + ... + Verb (gale)",
+					"..., sodass + Subjekt + ... + Verb (gale)",
+					"so + Adjektiv ..., dass + ... + Verb (gale)"
+				],
+				"body": [
+					"Indem atsako į klausimą „kaip?“, „kokiu būdu?“: Man lernt eine Sprache am besten, indem man viel spricht (Kalbos geriausiai išmokstama daug kalbant). Lietuviškai čia vartojame padalyvį arba pusdalyvį (kalbant, klausydamasis); vokiškai reikia viso šalutinio sakinio su savo veiksniu ir veiksmažodžiu. Abiejų sakinių veiksnys paprastai tas pats. Indem yra prijungiamasis jungtukas, todėl veiksmažodis eina į galą, o Perfekt formoje pačiame gale stovi pagalbinis veiksmažodis: indem er jeden Tag Podcasts gehört hat.",
+					"Sodass (rašoma ir so dass) reiškia padarinį: Es hat stark geregnet, sodass das Spiel abgesagt wurde (Smarkiai lijo, tad rungtynės buvo atšauktos). Sakinys su sodass visada eina po pagrindinio. Jei norite pabrėžti, kokio stiprumo buvo ypatybė, so rašomas pagrindiniame sakinyje prieš būdvardį ar prieveiksmį, o dass pradeda šalutinį sakinį: Der Kaffee war so heiß, dass ich ihn nicht trinken konnte. Tai atitinka lietuvišką „toks karštas, kad ...“, tik vokiečių kalbos so nekaitomas.",
+					"Tipiškos klaidos: weil vietoj indem, kai nusakomas būdas, ir sehr vietoj so: Der Kaffee war sehr heiß, dass ... yra neteisinga; šios reikšmės dass reikalauja so, kaip ir lietuviškai sakome „tokia karšta, kad“, o ne „labai karšta, kad“. Abiejų rūšių šalutiniuose sakiniuose veiksmažodis stovi gale: dass ich sofort eingeschlafen bin.",
+					"Kontrastiniame pavyzdyje yra damit, reiškiantis tikslą, o ne padarinį: Sprich bitte lauter, damit dich alle hören (Prašau, kalbėk garsiau, kad visi tave girdėtų). Lietuviškas „kad“ gali reikšti ir tikslą, ir padarinį, todėl lengva suklysti; tikslą atpažinsite iš tariamosios nuosakos (kad girdėtų). Damit sako, ko siekiama, sodass – kas iš tikrųjų įvyko. Palyginkite Er sprach laut, damit ihn alle hörten (jis norėjo, kad visi jį girdėtų) ir Er sprach laut, sodass ihn alle hörten (visi jį tikrai girdėjo)."
+				],
+				"examples": [
+					{
+						"id": "b1-indem-sodass-1",
+						"text": "Man lernt eine Sprache am besten, indem man viel spricht.",
+						"translation": "Kalbos geriausiai išmokstama daug kalbant.",
+						"focus": "indem",
+						"distractors": [
+							"ohne",
+							"um",
+							"als"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-indem-sodass-2",
+						"text": "Er hat sein Deutsch verbessert, indem er jeden Tag Podcasts gehört hat.",
+						"translation": "Jis patobulino savo vokiečių kalbą kasdien klausydamasis tinklalaidžių.",
+						"focus": "indem",
+						"distractors": [
+							"um",
+							"ohne",
+							"statt"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-indem-sodass-3",
+						"text": "Es hat stark geregnet, sodass das Spiel abgesagt wurde.",
+						"translation": "Smarkiai lijo, tad rungtynės buvo atšauktos.",
+						"focus": "sodass",
+						"distractors": [
+							"indem",
+							"um",
+							"ohne"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indem-sodass-4",
+						"text": "Der Kaffee war so heiß, dass ich ihn nicht trinken konnte.",
+						"translation": "Kava buvo tokia karšta, kad negalėjau jos gerti.",
+						"focus": "so",
+						"distractors": [
+							"zu",
+							"sehr",
+							"als"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indem-sodass-5",
+						"text": "Ich war so müde, dass ich sofort eingeschlafen bin.",
+						"translation": "Buvau toks pavargęs, kad iškart užmigau.",
+						"focus": "dass",
+						"distractors": [
+							"damit",
+							"als",
+							"indem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indem-sodass-6",
+						"text": "Sprich bitte lauter, damit dich alle hören.",
+						"translation": "Prašau, kalbėk garsiau, kad visi tave girdėtų.",
+						"focus": "damit",
+						"distractors": [
+							"indem",
+							"ohne",
+							"um"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"indem",
+					"sodass",
+					"so",
+					"dass"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Reciprocal sich and einander (Wir treffen uns. Sie helfen einander.)",
+			"lesson": {
+				"id": "b1-reciprocal",
+				"level": "b1",
+				"title": "Vienas kitą: sich ir einander (Wir treffen uns. Sie helfen einander.)",
+				"summary": "Kai du ar daugiau žmonių ką nors daro vienas kitam, vokiškai vartojamas daugiskaitos sangrąžinis įvardis (uns, euch, sich) arba žodis einander – „vienas kitą“, „vienas kitam“.",
+				"pattern": [
+					"wir ... uns / ihr ... euch / sie ... sich: Wir treffen uns.",
+					"einander = vienas kitą, vienas kitam: Sie helfen einander.",
+					"prielinksnis + einander: miteinander, voneinander, aufeinander"
+				],
+				"body": [
+					"Abipusis veiksmas reiškia, kad veiksniu įvardyti žmonės ką nors daro vienas kitam: Ana und Marko kennen sich (Ana ir Marko pažįsta vienas kitą). Vokiškai tam vartojamas daugiskaitos sangrąžinis įvardis: uns su wir, euch su ihr, sich su sie ir Sie. Lietuviškai abipusiškumą dažnai rodo sangrąžos dalelytė pačiame veiksmažodyje (susitinkame, susipykome), ir ji visiems asmenims bendra; vokiškai reikia atskiro įvardžio: Wir treffen uns, o ne Wir treffen. Įvardis turi atitikti veiksnį: Wir treffen uns, Habt ihr euch gestritten?",
+					"Vietoj sangrąžinio įvardžio galima vartoti einander (vienas kitą, vienas kitam). Kitaip nei lietuviškas „vienas kitas“, einander niekada nekaitomas ir visiems asmenims yra tas pats: Die Geschwister helfen einander. Jis skamba kiek oficialiau, todėl šnekamojoje kalboje dažnesni sich ar uns. Tačiau kai veiksmažodis reikalauja prielinksnio, vartojamas einander, ir prielinksnis su juo susilieja į vieną žodį: miteinander sprechen (kalbėtis vienam su kitu), voneinander lernen (mokytis vienam iš kito), sich aufeinander verlassen (pasikliauti vienam kitu). Lietuviškai prielinksnis įsiterpia į vidurį (vienas su kitu), o vokiškai prilimpa prie einander priekio.",
+					"Būkite atidūs: sich einander yra klaida – vartokite arba sich, arba einander. Taip pat nesakykite mit uns, kai norite pasakyti „vienas su kitu“; sakykite miteinander: Wir haben lange miteinander gesprochen. Daugiskaitoje sich kartais gali reikšti ir „save“, ir „vienas kitą“ (Sie waschen sich); jei turi būti aišku, kad veiksmas abipusis, vartokite einander arba pridėkite gegenseitig.",
+					"Kontrastiniame pavyzdyje veiksnys yra vienas asmuo, todėl sich čia ne abipusis, o paprastas sangrąžinis įvardis: Luka freut sich auf die Ferien. Veiksmažodis sich freuen visada vartojamas su sangrąžiniu įvardžiu, ir einander čia neįmanomas. Reikšmė „vienas kitą“ galima tik tada, kai veiksnys apima bent du žmones."
+				],
+				"examples": [
+					{
+						"id": "b1-reciprocal-1",
+						"text": "Wir treffen uns jeden Freitag im Café.",
+						"translation": "Mes kiekvieną penktadienį susitinkame kavinėje.",
+						"focus": "uns",
+						"distractors": [
+							"sich",
+							"euch",
+							"unser"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-reciprocal-2",
+						"text": "Ana und Marko kennen sich seit der Schule.",
+						"translation": "Ana ir Marko pažįsta vienas kitą nuo mokyklos laikų.",
+						"focus": "sich",
+						"distractors": [
+							"uns",
+							"euch",
+							"ihnen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-reciprocal-3",
+						"text": "Die Geschwister helfen einander bei den Hausaufgaben.",
+						"translation": "Broliai ir seserys padeda vieni kitiems ruošti namų darbus.",
+						"focus": "einander",
+						"distractors": [
+							"sich einander",
+							"aufeinander",
+							"voneinander"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-reciprocal-4",
+						"text": "Wir haben lange miteinander gesprochen.",
+						"translation": "Mes ilgai kalbėjomės vienas su kitu.",
+						"focus": "miteinander",
+						"distractors": [
+							"mit sich",
+							"aufeinander"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-reciprocal-5",
+						"text": "Habt ihr euch gestern gestritten?",
+						"translation": "Ar jūs vakar susipykote? (kreipiamasi į kelis žmones)",
+						"focus": "euch",
+						"distractors": [
+							"sich",
+							"uns",
+							"einander"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reciprocal-6",
+						"text": "Luka freut sich auf die Ferien.",
+						"translation": "Luka su džiaugsmu laukia atostogų.",
+						"focus": "sich",
+						"distractors": [
+							"einander",
+							"ihn",
+							"mich"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sich",
+					"einander",
+					"miteinander"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "ohne ... zu and (an)statt ... zu",
+			"lesson": {
+				"id": "b1-statt-ohne-zu",
+				"level": "b1",
+				"title": "ohne ... zu ir (an)statt ... zu",
+				"summary": "Ohne ... zu reiškia, kad kas nors nepadaroma (Er ging, ohne sich zu verabschieden – neatsisveikinęs). (An)statt ... zu reiškia „užuot“ (Statt zu lernen, hat er gespielt). Abiem atvejais bendratis su zu stovi gale.",
+				"pattern": [
+					"..., ohne + ... + zu + Infinitiv = ko nors nedarant, nepadarius",
+					"(An)statt + ... + zu + Infinitiv, ... = užuot ką nors darius",
+					"ohne dass / statt dass + šalutinis sakinys (skirtingi veiksniai)"
+				],
+				"body": [
+					"Ohne ... zu sako, kad neįvyko tai, ko buvo galima tikėtis: Er ist gegangen, ohne sich zu verabschieden (Jis išėjo neatsisveikinęs). Anstatt ... zu arba trumpesnis statt ... zu sako, kad vietoj laukto veiksmo buvo padaryta kas kita: Statt zu lernen, hat Jonas den ganzen Abend gespielt (Užuot mokęsis, Jonas visą vakarą žaidė). Anstatt ir statt reiškia tą patį; statt trumpesnis ir dažnesnis. Lietuviškai čia vartojame neigiamą dalyvį ar pusdalyvį arba „užuot“ su dalyviu, o vokiškai – bendratį su zu.",
+					"Konstrukcija sudaroma kaip um ... zu: ohne arba statt ją pradeda, kiti žodžiai eina per vidurį, o bendratis su zu stovi gale. Atskiriamųjų veiksmažodžių zu įsiterpia į žodžio vidų: ohne den Fernseher auszuschalten. Savo veiksnio ši konstrukcija neturi: veiksmą atlieka pagrindinio sakinio veiksnys. Ji gali eiti po pagrindinio sakinio arba prieš jį; jei eina pirma, ji užima pirmąją vietą, ir veiksmažodis stovi iškart po kablelio: Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+					"Besimokantieji dažnai pamiršta zu (ohne sich verabschieden yra klaida) arba nukelia papildinį po bendraties, nes lietuviškai galima sakyti ir „nedarant klaidų“. Teisinga tvarka yra ohne + papildinys + zu + bendratis: ohne Fehler zu machen, o ne ohne zu machen Fehler. Taip pat nepamirškite, kad ohne + vien daiktavardis yra tiesiog prielinksnis su galininku: ohne Fehler, ohne meinen Bruder (lietuviškai po „be“ eina kilmininkas).",
+					"Kontrastiniame pavyzdyje sakinių veiksniai skirtingi: Ivana išėjo iš kambario, ir niekas to nepastebėjo. Tada bendratis su zu neįmanoma; reikia šalutinio sakinio su ohne dass (arba statt dass) ir veiksmažodžiu gale: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Lietuviškai taip pat keičiame formą: kai veikėjas tas pats, sakome „neatsisveikinęs“, o kai kitas – vartojame padalyvį su naudininku („niekam nepastebėjus“). Todėl vokiškai visada pasitikrinkite, ar veiksnys tas pats."
+				],
+				"examples": [
+					{
+						"id": "b1-statt-ohne-zu-1",
+						"text": "Er ist gegangen, ohne sich zu verabschieden.",
+						"translation": "Jis išėjo neatsisveikinęs.",
+						"focus": "ohne",
+						"distractors": [
+							"damit",
+							"dass",
+							"sondern"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-statt-ohne-zu-2",
+						"text": "Statt zu lernen, hat Jonas den ganzen Abend gespielt.",
+						"translation": "Užuot mokęsis, Jonas visą vakarą žaidė.",
+						"focus": "Statt",
+						"distractors": [
+							"Damit",
+							"Sondern",
+							"Dass"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-statt-ohne-zu-3",
+						"text": "Sie hat den Vertrag unterschrieben, ohne ihn zu lesen.",
+						"translation": "Ji pasirašė sutartį jos neskaičiusi.",
+						"focus": "zu",
+						"distractors": [
+							"um",
+							"für",
+							"zum"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-statt-ohne-zu-4",
+						"text": "Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+						"translation": "Užuot važiavę autobusu, einame pėsčiomis.",
+						"focus": "Anstatt",
+						"distractors": [
+							"Damit",
+							"Dass",
+							"Sondern"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-statt-ohne-zu-5",
+						"text": "Man kann keine Sprache lernen, ohne Fehler zu machen.",
+						"translation": "Neįmanoma išmokti kalbos nedarant klaidų.",
+						"focus": "zu",
+						"distractors": [
+							"um",
+							"zum",
+							"für"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b1-statt-ohne-zu-6",
+						"text": "Er ist eingeschlafen, ohne den Fernseher auszuschalten.",
+						"translation": "Jis užmigo neišjungęs televizoriaus.",
+						"focus": "auszuschalten",
+						"distractors": [
+							"zu ausschalten",
+							"ausschalten",
+							"ausgeschaltet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-statt-ohne-zu-7",
+						"text": "Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat.",
+						"translation": "Ivana išėjo iš kambario niekam to nepastebėjus.",
+						"focus": "dass",
+						"distractors": [
+							"zu",
+							"um",
+							"damit"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"ohne",
+					"statt",
+					"anstatt",
+					"zu"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,317 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading Lithuanian: letters and sounds",
+			"lesson": {
+				"id": "sounds-letters",
+				"level": "sounds",
+				"title": "Membaca bahasa Lithuania: huruf dan bunyi",
+				"summary": "Ejaan bahasa Lithuania hampir sama dengan sebutannya. Pelajari huruf tambahan (ą ę į ų ė y ū č š ž), gabungan ch, dz dan dž, huruf c yang dibaca ts, serta i yang hanya melembutkan konsonan di hadapannya, seperti dalam ačiū.",
+				"pattern": [
+					"č = c dalam cawan, š = sy dalam syarikat, ž = s dalam kata Inggeris measure, c = ts",
+					"ą ę į ų ū y ė ialah vokal panjang; į dan y sama bunyinya",
+					"konsonan + i + a, o, u atau ū: i hanya melembutkan konsonan (ačiū, šiuo, kiaušinis)"
+				],
+				"body": [
+					"Bahasa Lithuania menggunakan abjad Latin dengan beberapa huruf tambahan, dan ejaannya sangat teratur: apabila anda tahu bunyi setiap huruf, anda dapat membaca hampir semua kata dengan kuat. Kebanyakan konsonan berbunyi lebih kurang seperti dalam bahasa Melayu. Yang perlu dipelajari ialah č, yang berbunyi seperti c dalam cawan (čia, di sini), š, seperti sy dalam syarikat (šuo, anjing), dan ž, seperti s dalam kata Inggeris measure (žmona, isteri). Berhati-hatilah dengan huruf c: bunyinya bukan seperti c dalam cawan, dan bukan juga k atau s, tetapi sentiasa ts (centras, pusat). Dua huruf bersama-sama boleh mewakili satu bunyi: ch ialah bunyi geseran seperti kh dalam akhir (choras, koir), dz ialah d dan z yang disebut serentak (dzūkas, lelaki dari wilayah Dzūkija), dan dž ialah j dalam jalan (džiaugsmas, kegembiraan).",
+					"Bahasa Lithuania mempunyai vokal pendek dan vokal panjang, dan panjang pendeknya vokal boleh membezakan dua kata. Bahasa Melayu tidak membezakan kata dengan cara ini, jadi baca setiap vokal dengan teliti. Huruf yang berekor kecil di bawahnya, iaitu ą, ę, į dan ų, dahulu ialah vokal sengau; kini huruf itu hanyalah a panjang, e panjang, i panjang dan u panjang. Huruf ą dalam knygą (buku, sebagai objek) ialah a panjang tanpa sebarang bunyi sengau. Huruf y juga ialah i panjang, jadi y dalam gyventi (hidup, tinggal) dan į dalam įdomus (menarik) sama bunyinya. Huruf ū ialah u panjang, seperti dalam ačiū (terima kasih) dan sūnus (anak lelaki), manakala u biasa adalah pendek, seperti u dalam kata Inggeris put. Huruf ė ialah e yang panjang dan tertutup, mirip e taling dalam meja tetapi lebih panjang (upė, sungai). Huruf e biasa disebut dengan mulut lebih terbuka, selalunya hampir dengan a dalam kata Inggeris cat (medis, pokok); bunyinya bukan e pepet seperti dalam emas. Huruf o biasanya panjang (namo, ke rumah).",
+					"Setiap konsonan mempunyai bentuk keras dan bentuk lembut. Di hadapan i, y, į, e, ę dan ė, konsonan menjadi lembut: konsonan itu disebut dengan bahagian tengah lidah dinaikkan, seolah-olah ada bunyi y yang sangat ringan bersamanya. Anda jarang perlu berusaha untuk hal ini kerana vokal itu sendiri membawa kelembutannya. Yang perlu diberi perhatian ialah ejaannya. Untuk melembutkan konsonan di hadapan a, o, u atau ū, bahasa Lithuania menulis i yang bukan vokal tersendiri. Dalam ačiū (terima kasih), i hanya melembutkan č: sebutlah dalam dua suku kata, a-čū, bukan a-či-ū. Huruf i pelembut yang sama terdapat dalam šiuo (dengan ini), kiaušinis (telur), yang disebut lebih kurang kyau-syi-nis, dan dalam banyak akhiran, seperti broliai (adik-beradik lelaki) dan tikiu (saya percaya).",
+					"Selain i pelembut itu, bahasa Lithuania tidak mempunyai huruf senyap, jadi sebutlah setiap huruf yang anda lihat: laikraštis (surat khabar) mempunyai tiga suku kata dan setiap konsonannya disebut. Jangan selitkan vokal antara konsonan yang berderet. Beberapa pasangan vokal dibaca sebagai satu suku kata: ai seperti dalam pandai (laikas, masa), ei seperti dalam survei (eiti, pergi), au seperti dalam pulau (autobusas, bas), ie yang bermula dengan i lalu meluncur ke e (pienas, susu), dan uo yang bermula dengan u lalu meluncur ke o (duona, roti). Huruf tidak menunjukkan suku kata mana yang mendapat tekanan; tekanan ada pelajarannya sendiri."
+				],
+				"examples": [
+					{
+						"id": "sounds-letters-1",
+						"text": "Ačiū, labai skanu.",
+						"translation": "Terima kasih, sedap sungguh.",
+						"focus": "Ačiū",
+						"distractors": [
+							"Aciu",
+							"Ačių",
+							"Aču"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-2",
+						"text": "Čia mano šuo.",
+						"translation": "Ini anjing saya.",
+						"focus": "šuo",
+						"distractors": [
+							"suo",
+							"šiuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-3",
+						"text": "Kiaušinis yra šaldytuve.",
+						"translation": "Telur itu ada di dalam peti sejuk.",
+						"focus": "Kiaušinis",
+						"distractors": [
+							"Kaušinis",
+							"Kiausinis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-4",
+						"text": "Mano draugas gyvena Vilniuje.",
+						"translation": "Kawan saya tinggal di Vilnius.",
+						"focus": "gyvena",
+						"distractors": [
+							"givena",
+							"gyvęna"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-5",
+						"text": "Mano žmona geria arbatą.",
+						"translation": "Isteri saya sedang minum teh.",
+						"focus": "žmona",
+						"distractors": [
+							"zmona",
+							"šmona"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-6",
+						"text": "Vaikai žaidžia kieme.",
+						"translation": "Kanak-kanak sedang bermain di halaman.",
+						"focus": "žaidžia",
+						"distractors": [
+							"žaidzia",
+							"žaidčia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-7",
+						"text": "Centras yra netoli.",
+						"translation": "Pusat bandar tidak jauh.",
+						"focus": "Centras",
+						"distractors": [
+							"Tsentras",
+							"Čentras",
+							"Kentras"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-letters-8",
+						"text": "Choras dainuoja bažnyčioje.",
+						"translation": "Koir itu sedang menyanyi di gereja.",
+						"focus": "Choras",
+						"distractors": [
+							"Koras",
+							"Horas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"tags": [
+					"pronunciation"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Stress and the accent marks",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"title": "Tekanan dan tanda aksen",
+				"summary": "Tekanan dalam bahasa Lithuania adalah bebas: tekanan boleh jatuh pada mana-mana suku kata dan boleh berpindah antara bentuk kata yang sama. Kamus dan aplikasi ini menandakannya dengan tiga tanda, iaitu akut, grave dan tilde; tulisan biasa tidak memakainya.",
+				"pattern": [
+					"tekanan bebas: boleh jatuh pada mana-mana suku kata",
+					"tekanan boleh berpindah antara bentuk kata yang sama",
+					"tanda aksen ada dalam kamus dan aplikasi ini, tidak dalam tulisan biasa"
+				],
+				"body": [
+					"Setiap kata bahasa Lithuania yang mempunyai lebih daripada satu suku kata mempunyai satu suku kata bertekanan, yang disebut lebih kuat daripada yang lain, tetapi ejaan biasa tidak menunjukkan yang mana satu. Bagi penutur bahasa Melayu, hal ini perlu dibiasakan kerana tekanan dalam bahasa Melayu biasanya tidak membezakan makna kata. Tekanan bahasa Lithuania adalah bebas: tekanan boleh jatuh pada suku kata pertama, seperti dalam vyras (lelaki), pada suku kata terakhir, seperti dalam ranka (tangan), atau di tengah-tengah kata yang lebih panjang. Tekanan itu juga boleh bergerak, maksudnya satu kata boleh memindahkan tekanannya antara bentuk-bentuknya. Vaikas (anak, budak) mendapat tekanan pada suku kata pertama, tetapi bentuk jamaknya vaikai (anak-anak, budak-budak) mendapat tekanan pada suku kata terakhir. Banyak kata nama dan kata kerja bersifat begini, jadi tekanan pada satu bentuk tidak memberitahu anda tekanan pada bentuk yang lain.",
+					"Oleh sebab teks biasa tidak menunjukkan semua ini, kamus, buku teks dan aplikasi ini menandakan tekanan dengan tiga tanda aksen. Tanda akut terletak pada vokal panjang atau diftong yang bertekanan: výras (lelaki). Tanda grave terletak pada vokal pendek yang bertekanan: rankà (tangan), knygà (buku), žmogùs (orang). Tanda tilde juga menandakan suku kata panjang yang bertekanan, seperti dalam vaĩkas (anak, budak) dan namõ (ke rumah, pulang), dan apabila vokal diikuti oleh l, m, n atau r dalam suku kata yang sama, tilde boleh terletak pada konsonan itu: vil̃kas (serigala). Dalam bentuk jamak, tekanan vaĩkas berpindah ke hujung: vaikaĩ (anak-anak, budak-budak).",
+					"Tanda akut dan tilde kedua-duanya meminta anda memberikan tekanan dan memanjangkan suku kata itu. Perbezaannya ialah nada: dengan akut, suara bermula tinggi lalu menurun, manakala dengan tilde, suara menaik. Ahli bahasa mementingkan hal ini, dan perbezaan itu menjelaskan beberapa perubahan pada akhiran, tetapi pelajar tetap dapat difahami dengan baik tanpanya. Yang penting ialah memberikan tekanan pada suku kata yang betul serta mengekalkan vokal panjang tetap panjang dan vokal pendek tetap pendek. Apabila anda mempelajari kata baharu, lihat di mana tanda itu terletak dan sebut kata itu dengan kuat beberapa kali dengan tekanan tersebut.",
+					"Tanda-tanda ini tidak ditulis dalam bahasa Lithuania biasa: tidak dalam buku, akhbar, papan tanda atau mesej, jadi jangan tambahkannya apabila anda menulis. Dalam aplikasi ini, ayat ditulis dengan cara biasa, dan aplikasi melukis tanda aksen di atas kata untuk anda berdasarkan kamusnya. Gunakan tanda itu sebagai bantuan membaca, bukan sebagai sebahagian daripada ejaan."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Tas vyras yra mano tėvas.",
+						"translation": "Lelaki itu ayah saya.",
+						"focus": "vyras",
+						"distractors": [
+							"vyrą",
+							"vyro"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Mano ranka šalta.",
+						"translation": "Tangan saya sejuk.",
+						"focus": "ranka",
+						"distractors": [
+							"ranką",
+							"rankos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Vaikas miega.",
+						"translation": "Budak itu sedang tidur.",
+						"focus": "Vaikas",
+						"distractors": [
+							"Vaiką",
+							"Vaiko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "Vaikai jau miega.",
+						"translation": "Budak-budak itu sudah tidur.",
+						"focus": "Vaikai",
+						"distractors": [
+							"Vaikų",
+							"Vaikus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Miške gyvena vilkas.",
+						"translation": "Seekor serigala tinggal di dalam hutan.",
+						"focus": "vilkas",
+						"distractors": [
+							"vilką",
+							"vilko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Vakare einu namo.",
+						"translation": "Pada waktu malam saya pulang ke rumah.",
+						"focus": "namo",
+						"distractors": [
+							"namuose",
+							"namas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Ši knyga labai įdomi.",
+						"translation": "Buku ini sangat menarik.",
+						"focus": "knyga",
+						"distractors": [
+							"knygą",
+							"knygos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Jis geras žmogus.",
+						"translation": "Dia seorang yang baik hati.",
+						"focus": "žmogus",
+						"distractors": [
+							"žmogų",
+							"žmonės"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"tags": [
+					"pronunciation"
+				]
+			}
+		}
+	]
+}

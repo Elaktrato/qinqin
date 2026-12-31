@@ -1,0 +1,1360 @@
+{
+	"level": {
+		"id": "level-1"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "Possessive 의; 제/내",
+			"lesson": {
+				"id": "l1-ui",
+				"level": "level-1",
+				"title": "L’appartenance (« de ») avec 의, et « mon, ma, mes » : 제, 내",
+				"summary": "의 relie deux noms, comme « de », mais dans l’ordre inverse du français : 친구의 책 (« le livre d’un ami »). À l’oral, on l’omet souvent (친구 책). 저의 et 나의 se contractent en 제 et 내 : 제 이름 (« mon nom »).",
+				"pattern": [
+					"possesseur + 의 + chose : 선생님의 가방",
+					"저의 → 제, 나의 → 내, 너의 → 네",
+					"souvent omis : 우리 집, 친구 차"
+				],
+				"body": [
+					"의 marque le possesseur, ou l’ensemble auquel une chose appartient : 민수의 차 (« la voiture de Minsu »), 한국의 수도 (« la capitale de la Corée »). Le possesseur vient en premier : c’est l’ordre inverse du français, « Minsu + 의 + voiture ». Dans la langue de tous les jours, 의 est très souvent omis quand le sens est clair : 친구 집 (« la maison d’un ami »), 회사 이름 (« le nom de l’entreprise »). Quand on la dit, la particule 의 se prononce le plus souvent 에 ; la prononciation 의 est correcte aussi.",
+					"Avec les pronoms, les formes courtes sont la norme : 제 (« mon, ma, mes », humble, de 저의), 내 (« mon, ma, mes », de 나의) et 네 (« ton, ta, tes », de 너의, souvent prononcé 니 pour le distinguer de 내). Ces formes ne changent ni avec le genre ni avec le nombre de la chose possédée. Pour « notre », le coréen emploie 우리 sans 의, même là où le français dit « mon » ou « ma » : 우리 엄마 (« ma maman »), 우리 집 (« ma maison, chez moi »)."
+				],
+				"examples": [
+					{
+						"id": "l1-ui-1",
+						"text": "이건 민수의 차예요.",
+						"reading": "이건 민수에 차예요.",
+						"translation": "C’est la voiture de Minsu.",
+						"focus": "민수의",
+						"distractors": [
+							"민수가",
+							"민수를"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-ui-2",
+						"text": "제 이름은 지민이에요.",
+						"reading": "제 이르믄 지미니에요.",
+						"translation": "Mon nom est Jimin.",
+						"focus": "제",
+						"distractors": [
+							"저",
+							"저는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-ui-3",
+						"text": "서울은 한국의 수도예요.",
+						"reading": "서우른 한구게 수도예요.",
+						"translation": "Séoul est la capitale de la Corée.",
+						"focus": "한국의",
+						"distractors": [
+							"한국에",
+							"한국을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-ui-4",
+						"text": "우리 엄마는 선생님이에요.",
+						"reading": "우리 엄마는 선생니미에요.",
+						"translation": "Ma maman est professeure. (mot à mot : « notre maman »)",
+						"focus": "우리",
+						"distractors": [
+							"저는",
+							"제가"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-ui-5",
+						"text": "내 가방이 어디 있어요?",
+						"reading": "내 가방이 어디 이써요?",
+						"translation": "Où est mon sac ?",
+						"focus": "내",
+						"distractors": [
+							"나",
+							"나는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Past tense: -았/었/했어요",
+			"lesson": {
+				"id": "l1-past",
+				"level": "level-1",
+				"title": "Le passé : -았어요, -었어요, 했어요",
+				"summary": "Le passé ajoute -았- ou -었- au radical, selon la même règle que -아요/-어요 : 가다 → 갔어요, 먹다 → 먹었어요, 하다 → 했어요. Au style poli, la terminaison qui suit est toujours -어요 : -았어요, -었어요.",
+				"pattern": [
+					"radical en ㅏ/ㅗ + 았어요 : 가다 → 갔어요, 보다 → 봤어요",
+					"autres radicaux + 었어요 : 먹다 → 먹었어요, 마시다 → 마셨어요",
+					"하다 → 했어요 ; 이다 → 이었어요/였어요"
+				],
+				"body": [
+					"Pour former le passé, regardez la dernière voyelle du radical, comme au présent : après ㅏ ou ㅗ, ajoutez -았어요 (살다 → 살았어요, 좋다 → 좋았어요) ; après toute autre voyelle, ajoutez -었어요 (읽다 → 읽었어요, 있다 → 있었어요) ; 하다 devient 했어요 (공부했어요). Les voyelles fusionnent comme au présent : 가 + 았 → 갔, 오 + 았 → 왔, 마시 + 었 → 마셨, 배우 + 었 → 배웠.",
+					"Les adjectifs se mettent eux aussi au passé : 어제는 추웠어요 (« Hier, il faisait froid »). Cette forme unique se traduit donc tantôt par un passé composé, tantôt par un imparfait. 이다 donne 이었어요 après une consonne et 였어요 après une voyelle : 학생이었어요, 의사였어요. Le ㅆ du passé se prononce tendu : 갔어요 (prononcé 가써요), 먹었어요 (prononcé 머거써요). Pour certaines actions dont le résultat dure encore, le coréen emploie le passé là où le français emploie le présent : 결혼했어요 (« Je suis marié », mot à mot « je me suis marié »)."
+				],
+				"examples": [
+					{
+						"id": "l1-past-1",
+						"text": "어제 친구를 만났어요.",
+						"reading": "어제 친구를 만나써요.",
+						"translation": "Hier, j’ai vu un ami.",
+						"focus": "만났어요",
+						"distractors": [
+							"만나었어요",
+							"만나요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-past-2",
+						"text": "아침에 빵을 먹었어요.",
+						"reading": "아치메 빵을 머거써요.",
+						"translation": "Ce matin, j’ai mangé du pain.",
+						"focus": "먹었어요",
+						"distractors": [
+							"먹았어요",
+							"먹어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-past-3",
+						"text": "주말에 공부했어요.",
+						"reading": "주마레 공부해써요.",
+						"translation": "J’ai étudié ce week-end.",
+						"focus": "공부했어요",
+						"distractors": [
+							"공부하았어요",
+							"공부했다요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-past-4",
+						"text": "어제는 날씨가 좋았어요.",
+						"reading": "어제는 날씨가 조아써요.",
+						"translation": "Hier, il faisait beau.",
+						"focus": "좋았어요",
+						"distractors": [
+							"좋었어요",
+							"좋아요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-past-5",
+						"text": "그때 저는 학생이었어요.",
+						"reading": "그때 저는 학쌩이어써요.",
+						"translation": "À cette époque, j’étais étudiant.",
+						"focus": "학생이었어요",
+						"distractors": [
+							"학생였어요",
+							"학생이에요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-past-6",
+						"text": "동생이 집에 왔어요.",
+						"reading": "동생이 지베 와써요.",
+						"translation": "Mon petit frère est rentré à la maison.",
+						"focus": "왔어요",
+						"distractors": [
+							"오었어요",
+							"오았어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Short negation: 안",
+			"lesson": {
+				"id": "l1-an",
+				"level": "level-1",
+				"title": "La négation « ne… pas » : 안 devant le verbe",
+				"summary": "안 devant un verbe ou un adjectif le rend négatif : 안 가요 (« je n’y vais pas »), 안 비싸요 (« ce n’est pas cher »). Avec les verbes en 하다 formés sur un nom, 안 se place devant 하다 : 공부 안 해요.",
+				"pattern": [
+					"안 + verbe/adjectif : 안 먹어요, 안 추워요",
+					"verbes nom + 하다 : 운동 안 해요, 공부 안 했어요",
+					"pas avec 있다/이다 : 없어요, 아니에요"
+				],
+				"body": [
+					"La négation la plus simple consiste à mettre 안 juste devant le verbe ou l’adjectif : 저는 고기를 안 먹어요 (« Je ne mange pas de viande »), 오늘은 안 바빠요 (« Aujourd’hui, je ne suis pas occupé »). Un seul mot suffit donc, là où le français écrit encadre le verbe avec « ne… pas ». Cela marche à tous les temps : 어제 안 갔어요 (« Hier, je n’y suis pas allé »). 안 exprime qu’on ne fait pas quelque chose ou que quelque chose n’est pas le cas ; pour « ne pas pouvoir », employez 못 (leçon suivante).",
+					"Avec les verbes formés d’un nom et de 하다, 안 se glisse entre les deux : 운동 안 해요 (« Je ne fais pas de sport »), 숙제 안 했어요 (« Je n’ai pas fait mes devoirs »). Les adjectifs en 하다, comme 깨끗하다 (« être propre »), gardent 안 devant : 안 깨끗해요. Deux verbes ont un négatif à part : 있다 → 없다 et 이다 → 아니다 ; et pour 알다 (« savoir, connaître »), on emploie d’ordinaire 모르다 (« ne pas savoir, ne pas connaître »)."
+				],
+				"examples": [
+					{
+						"id": "l1-an-1",
+						"text": "저는 고기를 안 먹어요.",
+						"reading": "저는 고기를 안 머거요.",
+						"translation": "Je ne mange pas de viande.",
+						"focus": "안",
+						"distractors": [
+							"못",
+							"아니"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-an-2",
+						"text": "오늘은 안 바빠요.",
+						"reading": "오느른 안 바빠요.",
+						"translation": "Aujourd’hui, je ne suis pas occupé.",
+						"focus": "안",
+						"distractors": [
+							"못",
+							"없"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-an-3",
+						"text": "어제 학교에 안 갔어요.",
+						"reading": "어제 학꾜에 안 가써요.",
+						"translation": "Hier, je ne suis pas allé à l’école.",
+						"focus": "안",
+						"distractors": [
+							"못",
+							"아니"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-an-4",
+						"text": "요즘 운동 안 해요.",
+						"translation": "Ces temps-ci, je ne fais pas de sport.",
+						"focus": "운동 안 해요",
+						"distractors": [
+							"안 운동해요",
+							"운동 안 하요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-an-5",
+						"text": "저는 그 사람을 몰라요.",
+						"reading": "저는 그 사라믈 몰라요.",
+						"translation": "Je ne connais pas cette personne.",
+						"focus": "몰라요",
+						"distractors": [
+							"안 알아요",
+							"안 몰라요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Cannot: 못",
+			"lesson": {
+				"id": "l1-mot",
+				"level": "level-1",
+				"title": "« Ne pas pouvoir » : 못 devant le verbe",
+				"summary": "못 devant un verbe veut dire « ne pas pouvoir » : 못 가요 (« je ne peux pas y aller »). Il indique que quelque chose vous en empêche, alors que 안 dit que vous ne le faites pas. Avec les verbes nom + 하다, 못 se place devant 하다 : 수영 못 해요.",
+				"pattern": [
+					"못 + verbe : 못 먹어요, 못 갔어요",
+					"nom + 못 해요 : 오늘은 운동 못 해요",
+					"prononciation : 못 가요 (prononcé 몯 까요), 못 와요 (prononcé 모 돠요)"
+				],
+				"body": [
+					"못 est la négation de la capacité ou de la possibilité : 오늘은 바빠서 못 가요 (« Aujourd’hui, je suis occupé, je ne peux donc pas y aller »), 매운 음식을 못 먹어요 (« Je ne peux pas manger épicé »). Comparez avec 안 먹어요, qui dit seulement que vous n’en mangez pas, peut-être par choix. 못 s’emploie avec les verbes, pas avec les adjectifs.",
+					"Comme avec 안, un verbe formé d’un nom et de 하다 prend 못 au milieu : 오늘은 수영 못 해요 (« Aujourd’hui, je ne peux pas nager »), 숙제를 못 했어요 (« Je n’ai pas pu faire mes devoirs »). Quand il s’agit d’un manque de savoir-faire, 못하다 s’écrit en un seul mot : 저는 수영을 못해요 (« Je ne sais pas nager », je n’ai jamais appris), 노래를 못해요 (« Je chante mal »). C’est à peu près la différence française entre « je ne peux pas nager » et « je ne sais pas nager ». 못 modifie le son de ce qui suit : 못 가요 (prononcé 몯 까요), 못 해요 (prononcé 모태요) et 못 먹어요 (prononcé 몬 머거요). La forme plus longue -지 못하다 a le même sens et viendra plus tard."
+				],
+				"examples": [
+					{
+						"id": "l1-mot-1",
+						"text": "오늘은 못 가요.",
+						"reading": "오느른 몯 까요.",
+						"translation": "Aujourd’hui, je ne peux pas y aller.",
+						"focus": "못",
+						"distractors": [
+							"안",
+							"없"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-mot-2",
+						"text": "저는 매운 음식을 못 먹어요.",
+						"reading": "저는 매운 음시글 몬 머거요.",
+						"translation": "Je ne peux pas manger épicé.",
+						"focus": "못",
+						"distractors": [
+							"안",
+							"아니"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-mot-3",
+						"text": "오늘은 수영 못 해요.",
+						"reading": "오느른 수영 모태요.",
+						"translation": "Aujourd’hui, je ne peux pas nager.",
+						"focus": "수영 못 해요",
+						"distractors": [
+							"못 수영해요",
+							"수영 못 하요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-mot-4",
+						"text": "어제 숙제를 못 했어요.",
+						"reading": "어제 숙쩨를 모태써요.",
+						"translation": "Hier, je n’ai pas pu faire mes devoirs.",
+						"focus": "못",
+						"distractors": [
+							"안",
+							"아니"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-mot-5",
+						"text": "너무 시끄러워서 못 잤어요.",
+						"reading": "너무 시끄러워서 몯 짜써요.",
+						"translation": "Il y avait trop de bruit, je n’ai pas pu dormir.",
+						"focus": "못",
+						"distractors": [
+							"안",
+							"없"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Want to: -고 싶어요",
+			"lesson": {
+				"id": "l1-go-sipda",
+				"level": "level-1",
+				"title": "Avoir envie de faire quelque chose : -고 싶어요",
+				"summary": "Radical + -고 싶어요 dit ce que vous voulez faire : 가고 싶어요 (« je veux y aller »). Pour le souhait d’une autre personne, employez -고 싶어 해요. Pour dire que vous voulez une chose, dites 갖고 싶어요 (« je veux l’avoir ») ; 원해요 est soutenu.",
+				"pattern": [
+					"radical + 고 싶어요 : 먹고 싶어요, 쉬고 싶어요",
+					"passé : 보고 싶었어요 ; question : 뭐 하고 싶어요?",
+					"une autre personne : 동생이 가고 싶어 해요"
+				],
+				"body": [
+					"-고 싶다 s’attache à n’importe quel radical de verbe, sans différence entre consonne et voyelle : 한국에 가고 싶어요 (« Je veux aller en Corée »), 오늘은 집에서 쉬고 싶어요 (« Aujourd’hui, je veux me reposer à la maison »). Il se conjugue comme un adjectif : 가고 싶었어요 (« Je voulais y aller »), 안 가고 싶어요 ou 가고 싶지 않아요 (« Je ne veux pas y aller »). 보고 싶어요 veut dire aussi « Vous me manquez » : en coréen, c’est la personne qui ressent le manque qui est le sujet, comme dans « j’ai envie de vous voir ».",
+					"Le coréen parle avec prudence de ce que ressentent les autres. À la troisième personne, employez donc -고 싶어 하다, « montrer qu’on a envie de » : 동생이 강아지를 키우고 싶어 해요 (« Mon petit frère veut avoir un chiot »). Le français, lui, emploie le même « vouloir » pour « je » et pour « il », d’où une erreur fréquente. Dans une question à votre interlocuteur, -고 싶어요? convient : 뭐 먹고 싶어요? (« Que voulez-vous manger ? »)"
+				],
+				"examples": [
+					{
+						"id": "l1-go-sipda-1",
+						"text": "한국에 가고 싶어요.",
+						"reading": "한구게 가고 시퍼요.",
+						"translation": "Je veux aller en Corée.",
+						"focus": "가고 싶어요",
+						"distractors": [
+							"가고 싶어 해요",
+							"가요 싶어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-sipda-2",
+						"text": "뭐 먹고 싶어요?",
+						"reading": "뭐 먹꼬 시퍼요?",
+						"translation": "Que voulez-vous manger ?",
+						"focus": "먹고",
+						"distractors": [
+							"먹어",
+							"먹은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-sipda-3",
+						"text": "오늘은 집에서 쉬고 싶어요.",
+						"reading": "오느른 지베서 쉬고 시퍼요.",
+						"translation": "Aujourd’hui, je veux me reposer à la maison.",
+						"focus": "쉬고",
+						"distractors": [
+							"쉬어",
+							"쉬는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-sipda-4",
+						"text": "동생이 강아지를 키우고 싶어 해요.",
+						"reading": "동생이 강아지를 키우고 시퍼 해요.",
+						"translation": "Mon petit frère veut avoir un chiot.",
+						"focus": "싶어 해요",
+						"distractors": [
+							"싶어요",
+							"싶다요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-sipda-5",
+						"text": "정말 보고 싶었어요.",
+						"reading": "정말 보고 시퍼써요.",
+						"translation": "Vous m’avez vraiment manqué.",
+						"focus": "싶었어요",
+						"distractors": [
+							"싶어 했어요",
+							"싶었다요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-고 싶다"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Polite requests: -(으)세요",
+			"lesson": {
+				"id": "l1-seyo",
+				"level": "level-1",
+				"title": "Demander poliment de faire quelque chose : -(으)세요",
+				"summary": "-(으)세요 sert à demander poliment à quelqu’un de faire quelque chose : 앉으세요 (« asseyez-vous »), 가세요 (« allez-y »). Après une consonne, c’est -으세요, après une voyelle -세요. C’est aussi le présent honorifique, pour interroger quelqu’un avec respect : 어디 가세요?",
+				"pattern": [
+					"radical (voyelle) + 세요 : 가세요, 오세요, 주세요",
+					"radical (consonne) + 으세요 : 앉으세요, 읽으세요",
+					"question : 어디 가세요? (« Où allez-vous ? »)"
+				],
+				"body": [
+					"Pour demander ou dire poliment à quelqu’un de faire quelque chose, ajoutez -세요 à un radical terminé par une voyelle (보세요, 기다리세요) et -으세요 à un radical terminé par une consonne (앉으세요, 잡으세요). Les radicaux en ㄹ perdent ce ㄹ et prennent -세요 : 만들다 → 만드세요, 살다 → 사세요. Quelques verbes ont une forme honorifique particulière : 드세요 (« mangez, je vous en prie », de 드시다) et 주무세요 (« dormez », comme dans 안녕히 주무세요, « dormez bien »).",
+					"La même forme est aussi le présent honorifique, dans une affirmation ou une question sur votre interlocuteur ou sur une personne plus âgée (l’élément honorifique -(으)시- viendra plus tard) : 선생님은 어디 가세요? (« Où allez-vous, professeur ? »). Voilà pourquoi 안녕히 가세요 (« allez en paix », dit à la personne qui part) et 안녕히 계세요 (« restez en paix », dit à la personne qui reste) se terminent en -세요. Le français dit « au revoir » dans les deux cas : demandez-vous donc qui part et qui reste. Pour demander de ne pas faire quelque chose, employez -지 마세요 : 가지 마세요 (« ne partez pas »)."
+				],
+				"examples": [
+					{
+						"id": "l1-seyo-1",
+						"text": "여기 앉으세요.",
+						"reading": "여기 안즈세요.",
+						"translation": "Asseyez-vous ici, je vous en prie.",
+						"focus": "앉으세요",
+						"distractors": [
+							"앉세요",
+							"앉아세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-seyo-2",
+						"text": "잠깐만 기다리세요.",
+						"translation": "Attendez un instant, s’il vous plaît.",
+						"focus": "기다리세요",
+						"distractors": [
+							"기다리으세요",
+							"기다려세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-seyo-3",
+						"text": "어디 가세요?",
+						"translation": "Où allez-vous ?",
+						"focus": "가세요",
+						"distractors": [
+							"가으세요",
+							"가요세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-seyo-4",
+						"text": "안녕히 계세요.",
+						"reading": "안녕히 게세요.",
+						"translation": "Au revoir. (dit à la personne qui reste)",
+						"focus": "계세요",
+						"distractors": [
+							"가세요",
+							"있으세요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-seyo-5",
+						"text": "여기에서 사진을 찍지 마세요.",
+						"reading": "여기에서 사지늘 찍찌 마세요.",
+						"translation": "Ne prenez pas de photos ici, s’il vous plaît.",
+						"focus": "찍지 마세요",
+						"distractors": [
+							"안 찍으세요",
+							"찍으세요 마"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으세요"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Give me / do for me: 주세요",
+			"lesson": {
+				"id": "l1-juseyo",
+				"level": "level-1",
+				"title": "Demander une chose ou un service : 주세요, -아/어 주세요",
+				"summary": "Nom + 주세요 sert à demander une chose : 물 주세요 (« de l’eau, s’il vous plaît »). Radical du verbe + -아/어 주세요 demande à quelqu’un de faire quelque chose pour vous : 도와주세요 (« aidez-moi, s’il vous plaît »), 천천히 말해 주세요 (« parlez lentement, s’il vous plaît »).",
+				"pattern": [
+					"nom (을/를) 주세요 : 커피 한 잔 주세요",
+					"radical + 아/어 주세요 : 열어 주세요, 기다려 주세요",
+					"하다 → 해 주세요 : 전화해 주세요"
+				],
+				"body": [
+					"주다 veut dire « donner », et 주세요 est la façon courante de commander ou de demander quelque chose : 이거 주세요 (« celui-ci, s’il vous plaît »), 김치찌개 하나 주세요 (« un ragoût de kimchi, s’il vous plaît »). Dans cette demande brève, la particule de l’objet est le plus souvent omise.",
+					"Après la forme en -아/-어 d’un verbe, 주다 veut dire « faire pour quelqu’un » : 문 좀 열어 주세요 (« Ouvrez la porte, s’il vous plaît »), 다시 한번 말해 주세요 (« Répétez encore une fois, s’il vous plaît »), 사진 좀 찍어 주세요 (« Pourriez-vous prendre une photo, s’il vous plaît ? »). Ajouter 좀 (« un peu ») adoucit la demande. La forme en -아/-어 est celle du présent sans 요 : 열어, 찍어, 해. Quelques combinaisons s’écrivent en un seul mot : 도와주다 (« aider »)."
+				],
+				"examples": [
+					{
+						"id": "l1-juseyo-1",
+						"text": "물 좀 주세요.",
+						"translation": "De l’eau, s’il vous plaît.",
+						"focus": "주세요",
+						"distractors": [
+							"줘요세요",
+							"주으세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-juseyo-2",
+						"text": "김치찌개 하나 주세요.",
+						"translation": "Un ragoût de kimchi, s’il vous plaît.",
+						"focus": "하나",
+						"distractors": [
+							"한",
+							"하나가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-juseyo-3",
+						"text": "문 좀 열어 주세요.",
+						"reading": "문 좀 여러 주세요.",
+						"translation": "Ouvrez la porte, s’il vous plaît.",
+						"focus": "열어",
+						"distractors": [
+							"열고",
+							"열은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-juseyo-4",
+						"text": "다시 한번 말해 주세요.",
+						"translation": "Répétez encore une fois, s’il vous plaît.",
+						"focus": "말해",
+						"distractors": [
+							"말하",
+							"말하고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-juseyo-5",
+						"text": "사진 좀 찍어 주세요.",
+						"reading": "사진 좀 찌거 주세요.",
+						"translation": "Pourriez-vous prendre une photo, s’il vous plaît ?",
+						"focus": "찍어",
+						"distractors": [
+							"찍고",
+							"찍으"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-juseyo-6",
+						"text": "저 좀 도와주세요.",
+						"translation": "Aidez-moi, s’il vous plaît.",
+						"focus": "도와주세요",
+						"distractors": [
+							"도우주세요",
+							"돕아 주세요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Question words",
+			"lesson": {
+				"id": "l1-question-words",
+				"level": "level-1",
+				"title": "Poser des questions : 뭐, 누구, 어디, 언제, 왜, 어떻게, 몇",
+				"summary": "Les mots interrogatifs restent à la place de la réponse : 어디에 가요? (« Vous allez où ? ») – 학교에 가요. (« Je vais à l’école. ») 누구 + 가 devient 누가, et 무엇 se réduit à 뭐 à l’oral.",
+				"pattern": [
+					"뭐/무엇 « que, quoi », 누구 « qui » (누가 comme sujet), 어디 « où »",
+					"언제 « quand », 왜 « pourquoi », 어떻게 « comment », 얼마 « combien » (prix)",
+					"몇 + classificateur : « combien de » (몇 시, 몇 살, 몇 개)"
+				],
+				"body": [
+					"Le coréen ne déplace pas le mot interrogatif en tête de phrase : il fait comme le français familier dans « Vous allez où ? », et non comme « Où allez-vous ? ». Mettez le mot interrogatif là où viendra la réponse et gardez la terminaison polie ; avec un mot interrogatif, la voix peut monter ou descendre à la fin : 이름이 뭐예요? (« Quel est votre nom ? »), 화장실이 어디예요? (« Où sont les toilettes ? »), 언제 와요? (« Quand venez-vous ? »), 왜 안 먹어요? (« Pourquoi ne mangez-vous pas ? »).",
+					"Quelques détails : 무엇 (« que, quoi ») appartient surtout à l’écrit, 뭐 à l’oral, et 뭘 est la forme courte de 뭐를. 누구 veut dire « qui », mais comme sujet il devient 누가 : 누가 왔어요? (« Qui est venu ? ») 얼마예요? demande un prix. 몇 demande un classificateur après lui : 몇 시예요? (« Quelle heure est-il ? »), 몇 살이에요? (« Quel âge avez-vous ? »), 몇 명이에요? (« Combien de personnes êtes-vous ? »). « Combien » se traduit donc par 얼마 pour un prix, mais par 몇 pour un nombre de choses ou de personnes."
+				],
+				"examples": [
+					{
+						"id": "l1-question-words-1",
+						"text": "이름이 뭐예요?",
+						"reading": "이르미 뭐예요?",
+						"translation": "Quel est votre nom ?",
+						"focus": "뭐예요",
+						"distractors": [
+							"누구예요",
+							"어디예요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-question-words-2",
+						"text": "화장실이 어디예요?",
+						"reading": "화장시리 어디예요?",
+						"translation": "Où sont les toilettes ?",
+						"focus": "어디예요",
+						"distractors": [
+							"언제예요",
+							"뭐예요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-question-words-3",
+						"text": "누가 전화했어요?",
+						"reading": "누가 전화해써요?",
+						"translation": "Qui a téléphoné ?",
+						"focus": "누가",
+						"distractors": [
+							"누구가",
+							"누구를"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-question-words-4",
+						"text": "이거 얼마예요?",
+						"translation": "C’est combien, ça ?",
+						"focus": "얼마예요",
+						"distractors": [
+							"몇이에요",
+							"어떻게예요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-question-words-5",
+						"text": "지금 몇 시예요?",
+						"reading": "지금 멷 씨예요?",
+						"translation": "Quelle heure est-il maintenant ?",
+						"focus": "몇",
+						"distractors": [
+							"얼마",
+							"무슨"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-question-words-6",
+						"text": "왜 안 먹어요?",
+						"reading": "왜 안 머거요?",
+						"translation": "Pourquoi ne mangez-vous pas ?",
+						"focus": "왜",
+						"distractors": [
+							"어떻게",
+							"언제"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Native Korean numbers and counters",
+			"lesson": {
+				"id": "l1-native-numbers",
+				"level": "level-1",
+				"title": "Compter les choses : les nombres coréens et les classificateurs",
+				"summary": "Pour compter les choses, les personnes et les heures, le coréen emploie ses propres nombres (하나, 둘, 셋…), suivis d’un classificateur. Devant celui-ci, 하나, 둘, 셋, 넷 et 스물 se raccourcissent : 한 개, 두 명, 세 시, 네 살, 스무 살.",
+				"pattern": [
+					"하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 (1 à 10)",
+					"formes courtes devant un classificateur : 한, 두, 세, 네, 스무",
+					"nom + nombre + classificateur : 사과 세 개, 학생 두 명"
+				],
+				"body": [
+					"Le coréen a deux séries de nombres. Les nombres purement coréens (하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열, puis 스물 pour 20, 서른 30, 마흔 40) comptent les choses, les personnes, l’âge en années et les heures de l’horloge ; ils ne vont que jusqu’à 99. Ils se placent après le nom et devant un classificateur, un petit mot comparable à « tasses » dans « deux tasses de café » : 커피 두 잔 (« deux tasses de café »), 친구 세 명 (« trois amis »). En français, « trois amis » se passe d’un tel mot ; en coréen, il faut l’ajouter.",
+					"Classificateurs courants : 개 (choses), 명 (personnes ; 분 par respect), 마리 (animaux), 잔 (tasses, verres), 병 (bouteilles), 권 (livres), 장 (feuilles, billets), 살 (années d’âge), 시 (heures de l’horloge). Devant un classificateur, 하나 devient 한, 둘 두, 셋 세, 넷 네 et 스물 스무 : 한 시 (« une heure »), 스무 살 (« vingt ans »). Les minutes emploient l’autre série : 세 시 십 분 (3 h 10)."
+				],
+				"examples": [
+					{
+						"id": "l1-native-numbers-1",
+						"text": "사과 세 개 샀어요.",
+						"reading": "사과 세 개 사써요.",
+						"translation": "J’ai acheté trois pommes.",
+						"focus": "세",
+						"distractors": [
+							"셋",
+							"삼"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-native-numbers-2",
+						"text": "친구 두 명이 왔어요.",
+						"reading": "친구 두 명이 와써요.",
+						"translation": "Deux amis sont venus.",
+						"focus": "두",
+						"distractors": [
+							"둘",
+							"이"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-native-numbers-3",
+						"text": "저는 스무 살이에요.",
+						"reading": "저는 스무 사리에요.",
+						"translation": "J’ai vingt ans.",
+						"focus": "스무",
+						"distractors": [
+							"스물",
+							"이십"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-native-numbers-4",
+						"text": "커피 한 잔 마셨어요.",
+						"reading": "커피 한 잔 마셔써요.",
+						"translation": "J’ai bu une tasse de café.",
+						"focus": "한",
+						"distractors": [
+							"하나",
+							"일"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-native-numbers-5",
+						"text": "지금 세 시 십 분이에요.",
+						"reading": "지금 세 시 십 뿌니에요.",
+						"translation": "Il est maintenant 3 h 10.",
+						"focus": "세",
+						"distractors": [
+							"삼",
+							"셋"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-native-numbers-6",
+						"text": "고양이 네 마리가 있어요.",
+						"reading": "고양이 네 마리가 이써요.",
+						"translation": "Il y a quatre chats.",
+						"focus": "네",
+						"distractors": [
+							"넷",
+							"사"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Sino-Korean numbers",
+			"lesson": {
+				"id": "l1-sino-numbers",
+				"level": "level-1",
+				"title": "Les dates, l’argent et les minutes : 일, 이, 삼…",
+				"summary": "La seconde série de nombres vient du chinois : 일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십, 백, 천, 만. Elle sert pour les dates, l’argent, les minutes, les numéros de téléphone, les étages et les centaines, les milliers et au-delà.",
+				"pattern": [
+					"일 이 삼 사 오 육 칠 팔 구 십 (1 à 10) ; 백 100, 천 1 000, 만 10 000",
+					"dates : 2025년 3월 15일 ; argent : 오천 원",
+					"minutes et secondes : 십 분, 삼십 초 ; aussi avec 층, 번, 호"
+				],
+				"body": [
+					"Les nombres sino-coréens se construisent comme en chinois : 십일 (11), 이십 (20), 이십삼 (23), 백 (100), 천 (1 000). Le coréen groupe les grands nombres par dix mille, 만, et non par mille comme le français : 만 원 (10 000 wons), 십만 원 (100 000 wons, mot à mot « dix fois dix mille »), 백만 (1 000 000). Quand un nombre commence par 십, 백, 천 ou 만, on ne dit normalement pas le « un » : 백 원, et non 일백 원, tout comme le français dit « cent » et « mille ».",
+					"Employez-les pour les années, les mois et les jours (이천이십오 년 삼월 십오 일), les prix (삼천오백 원), les minutes (사십 분), les numéros de téléphone (공일공, 010, avec 공 pour zéro), les étages (오 층) et ce qui porte un numéro (삼 번 버스, « le bus numéro 3 »). Attention aux étages : le rez-de-chaussée est déjà 일 층 (1), si bien que 오 층 correspond à notre quatrième étage. Deux mois changent de forme : 6월 (juin) se dit 유월 et 10월 (octobre) se dit 시월. Les heures prennent les nombres purement coréens : 2 h 30 se dit donc 두 시 삼십 분."
+				],
+				"examples": [
+					{
+						"id": "l1-sino-numbers-1",
+						"text": "이거 오천 원이에요.",
+						"reading": "이거 오처눠니에요.",
+						"translation": "Ça coûte 5 000 wons.",
+						"focus": "오천",
+						"distractors": [
+							"다섯천",
+							"오천의"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-sino-numbers-2",
+						"text": "제 생일은 시월 이 일이에요.",
+						"reading": "제 생이른 시월 이 이리에요.",
+						"translation": "Mon anniversaire est le 2 octobre.",
+						"focus": "시월",
+						"distractors": [
+							"십월",
+							"열월"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-sino-numbers-3",
+						"text": "사무실은 오 층에 있어요.",
+						"reading": "사무시른 오 층에 이써요.",
+						"translation": "Le bureau est au quatrième étage. (le niveau 5 en Corée, où le rez-de-chaussée compte pour 1)",
+						"focus": "오",
+						"distractors": [
+							"다섯",
+							"오의"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-sino-numbers-4",
+						"text": "삼십 분 기다렸어요.",
+						"reading": "삼십 뿐 기다려써요.",
+						"translation": "J’ai attendu trente minutes.",
+						"focus": "삼십",
+						"distractors": [
+							"서른",
+							"삼십의"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-sino-numbers-5",
+						"text": "두 시 삼십 분에 만나요.",
+						"reading": "두 시 삼십 뿌네 만나요.",
+						"translation": "Retrouvons-nous à 2 h 30.",
+						"focus": "두",
+						"distractors": [
+							"이",
+							"둘"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "This, that: 이, 그, 저",
+			"lesson": {
+				"id": "l1-this-that",
+				"level": "level-1",
+				"title": "Ce…-ci, ce…-là, ce…là-bas : 이, 그, 저",
+				"summary": "이 (près de moi), 그 (près de vous, ou déjà mentionné) et 저 (là-bas, loin de nous deux) se placent devant un nom : 이 책, 그 사람, 저 건물. Joints à 것 (« chose »), ils donnent 이것, 그것, 저것, à l’oral 이거, 그거, 저거.",
+				"pattern": [
+					"이/그/저 + nom : 이 사람, 그 가방, 저 차",
+					"이것/그것/저것 → à l’oral : 이거/그거/저거",
+					"lieu : 여기, 거기, 저기"
+				],
+				"body": [
+					"Le coréen a trois démonstratifs, là où « ce, cette, ces » suffisent souvent en français. 이 désigne ce qui est près de la personne qui parle, 그 ce qui est près de l’interlocuteur ou ce que les deux connaissent déjà, et 저 ce qui est loin des deux : 이 옷 (« ce vêtement-ci »), 그 영화 (« ce film », celui dont on a parlé), 저 산 (« cette montagne, là-bas »). Ils demandent toujours un nom après eux et ne changent ni en genre ni en nombre.",
+					"Pour dire « celui-ci », « ceci » ou « cela » sans nom, employez 것 (« chose ») : 이것, 그것, 저것, réduits à l’oral à 이거, 그거, 저거. Avec les particules : 이건 (= 이것은), 이게 (= 이것이), 이걸 (= 이것을). On retrouve les trois mêmes éléments dans les mots de lieu 여기 (« ici »), 거기 (« là ») et 저기 (« là-bas »)."
+				],
+				"examples": [
+					{
+						"id": "l1-this-that-1",
+						"text": "이 책은 재미있어요.",
+						"reading": "이 채근 재미이써요.",
+						"translation": "Ce livre-ci est intéressant.",
+						"focus": "이",
+						"distractors": [
+							"그것",
+							"이거"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-this-that-2",
+						"text": "저 건물이 뭐예요?",
+						"reading": "저 건무리 뭐예요?",
+						"translation": "C’est quoi, ce bâtiment là-bas ?",
+						"focus": "저",
+						"distractors": [
+							"저거",
+							"저것"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-this-that-3",
+						"text": "그 영화 봤어요?",
+						"reading": "그 영화 봐써요?",
+						"translation": "Vous avez vu ce film ? (celui dont on a parlé)",
+						"focus": "그",
+						"distractors": [
+							"그거",
+							"거기"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-this-that-4",
+						"text": "이거 얼마예요?",
+						"translation": "C’est combien, ça ? (l’objet est près de moi)",
+						"focus": "이거",
+						"distractors": [
+							"이",
+							"이걸"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-this-that-5",
+						"text": "여기가 어디예요?",
+						"translation": "Où sommes-nous ? (mot à mot : « ici, c’est où ? »)",
+						"focus": "여기가",
+						"distractors": [
+							"이가",
+							"이거가"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "And (verbs): -고",
+			"lesson": {
+				"id": "l1-go",
+				"level": "level-1",
+				"title": "« Et », « et puis » entre deux verbes : -고",
+				"summary": "Radical + -고 relie deux actions ou deux états : 밥을 먹고 커피를 마셔요 (« je mange, puis je bois un café »), 싸고 맛있어요 (« c’est bon marché et délicieux »). En général, seul le dernier verbe porte le temps.",
+				"pattern": [
+					"radical + 고 + second verbe : 먹고 마셔요",
+					"adjectifs : 크고 예뻐요",
+					"passé sur le dernier verbe : 숙제하고 잤어요"
+				],
+				"body": [
+					"-고 s’attache à n’importe quel radical, terminé par une consonne ou par une voyelle, et relie deux propositions. Il énumère (이 식당은 싸고 맛있어요, « Ce restaurant est bon marché et bon ») ou range des actions dans l’ordre (샤워하고 아침을 먹어요, « Je prends une douche, puis je prends mon petit-déjeuner »). D’ordinaire, seul le dernier verbe porte le temps et la terminaison polie : 어제 숙제하고 잤어요 (« Hier, j’ai fait mes devoirs et je me suis couché »). En français, au contraire, chaque verbe porte son temps ; ne mettez donc pas le premier verbe au passé par réflexe.",
+					"On peut aussi relier deux sujets différents : 형은 회사원이고 누나는 학생이에요 (« Mon grand frère est employé de bureau et ma grande sœur est étudiante ») ; avec 이다, on a 이고 après une consonne et le plus souvent 고 après une voyelle. Ne confondez pas -고 avec la particule 하고, qui relie des noms et non des verbes (빵하고 우유, « du pain et du lait »). Le français dit « et » dans les deux cas."
+				],
+				"examples": [
+					{
+						"id": "l1-go-1",
+						"text": "이 식당은 싸고 맛있어요.",
+						"reading": "이 식땅은 싸고 마시써요.",
+						"translation": "Ce restaurant est bon marché et bon.",
+						"focus": "싸고",
+						"distractors": [
+							"싸서",
+							"싸하고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-2",
+						"text": "밥을 먹고 커피를 마셔요.",
+						"reading": "바블 먹꼬 커피를 마셔요.",
+						"translation": "Je mange, puis je bois un café.",
+						"focus": "먹고",
+						"distractors": [
+							"먹어고",
+							"먹하고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-3",
+						"text": "어제 숙제하고 잤어요.",
+						"reading": "어제 숙쩨하고 자써요.",
+						"translation": "Hier, j’ai fait mes devoirs et je me suis couché.",
+						"focus": "숙제하고",
+						"distractors": [
+							"숙제했고요",
+							"숙제해서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-4",
+						"text": "형은 회사원이고 누나는 학생이에요.",
+						"reading": "형은 회사워니고 누나는 학쌩이에요.",
+						"translation": "Mon grand frère est employé de bureau et ma grande sœur est étudiante.",
+						"focus": "회사원이고",
+						"distractors": [
+							"회사원고",
+							"회사원하고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-5",
+						"text": "샤워하고 아침을 먹어요.",
+						"reading": "샤워하고 아치믈 머거요.",
+						"translation": "Je prends une douche, puis je prends mon petit-déjeuner.",
+						"focus": "샤워하고",
+						"distractors": [
+							"샤워해고",
+							"샤워하는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l1-go-6",
+						"text": "빵하고 우유를 샀어요.",
+						"reading": "빵하고 우유를 사써요.",
+						"translation": "J’ai acheté du pain et du lait.",
+						"focus": "빵하고",
+						"distractors": [
+							"빵고",
+							"빵이고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

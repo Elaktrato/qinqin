@@ -1,0 +1,1990 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Word order: subject, verb, object",
+			"lesson": {
+				"id": "a1-word-order",
+				"level": "a1",
+				"title": "Žodžių tvarka: veiksnys, tarinys, papildinys, be veiksmažodžio „būti“",
+				"summary": "Malajų kalbos sakinio tvarka yra veiksnys, veiksmažodis, papildinys: Saya minum kopi. Prieš būdvardį ar vietą žodžio „yra“ nėra (Dia penat, Saya di rumah), apibūdinantys žodžiai eina po daiktavardžio, o laiko žodžiai – sakinio pradžioje arba gale.",
+				"pattern": [
+					"veiksnys + veiksmažodis + papildinys: Saya minum kopi.",
+					"veiksnys + būdvardis arba vieta, be „yra“: Dia penat. Saya di rumah.",
+					"laiko žodis pradžioje arba gale: Esok saya bekerja. Saya bekerja esok."
+				],
+				"body": [
+					"Paprasto malajų kalbos sakinio tvarka tokia pati kaip įprasto neutralaus lietuviško sakinio: pirma veiksnys, tada veiksmažodis, tada papildinys. Saya minum kopi (aš geriu kavą), Ali membaca buku (Ali skaito knygą), Mereka suka nasi lemak (jie mėgsta nasi lemak – kokosų piene virtus ryžius). Lietuviškai žodžius galime sukeisti, nes, kas ką daro, parodo linksniai. Malajų kalboje linksnių nėra, todėl tvarkos reikia laikytis. Veiksmažodis nekinta nei pagal asmenį, nei pagal laiką: minum (gerti) yra tas pats žodis kalbant apie mane, tave ir juos, apie vakar, šiandien ir rytoj. Todėl žodžių tvarka ir keli pagalbiniai žodžiai, su kuriais susipažinsite vėliau, yra pagrindinės malajų kalbos gramatikos priemonės.",
+					"Sakiniuose, kurie ką nors apibūdina arba pasako, kur kas yra, malajų kalba neturi veiksmažodžio „būti“. Tiesiog greta veiksnio pasakote apibūdinimą: Dia penat (jis pavargęs), Kopi ini panas (ši kava karšta), Saya di rumah (aš namie), Ibu di pejabat (mama biure). Lietuviškai „yra“ čia dažnai irgi praleidžiame, bet galime ir pasakyti, o malajų kalboje įterpti tokį žodį yra viena dažniausių pradedančiųjų klaidų: Dia ialah penat yra neteisinga. Prieš vietą dar išgirsite ada (pažodžiui „yra, esama“): Ibu ada di pejabat (mama yra biure). Tai taisyklinga, bet niekada nebūtina, o prieš būdvardį ada nevartojamas. Yra du jungiamieji žodžiai, ialah ir adalah, bet jie vartojami tarp dviejų daiktavardžių arba oficialioje rašytinėje kalboje ir turi atskirą pamoką.",
+					"Daiktavardžio junginyje tvarka priešinga nei lietuvių kalboje: apibūdinantis žodis eina po daiktavardžio. Rumah besar (didelis namas, pažodžiui „namas didelis“), kopi panas (karšta kava), o savininkas eina po to, kas jam priklauso: kereta saya (mano automobilis, pažodžiui „automobilis aš“), beg Siti (Siti krepšys). Abu dalykus vėliau aptarsime atskirose pamokose. Laiko žodžių, tokių kaip esok (rytoj), semalam (vakar), sekarang (dabar) ir hari ini (šiandien), vieta laisva: paprastai jie būna pačioje sakinio pradžioje arba pačiame gale, todėl taisyklinga ir Esok saya bekerja, ir Saya bekerja esok (rytoj aš dirbu; bekerja – dirbti). Dėkite juos ten, o ne tarp veiksmažodžio ir papildinio."
+				],
+				"examples": [
+					{
+						"id": "a1-word-order-1",
+						"text": "Saya minum kopi setiap pagi.",
+						"translation": "Aš kas rytą geriu kavą.",
+						"focus": "minum kopi",
+						"distractors": [
+							"kopi minum",
+							"adalah minum kopi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-2",
+						"text": "Dia penat hari ini.",
+						"translation": "Jis šiandien pavargęs.",
+						"focus": "Dia penat",
+						"distractors": [
+							"Dia ialah penat",
+							"Dia ada penat"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-3",
+						"text": "Saya di rumah sekarang.",
+						"translation": "Aš dabar namie.",
+						"focus": "Saya di rumah",
+						"distractors": [
+							"Saya ialah di rumah",
+							"Saya rumah di"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-4",
+						"text": "Ali membaca buku di perpustakaan.",
+						"translation": "Ali bibliotekoje skaito knygą.",
+						"focus": "membaca buku",
+						"distractors": [
+							"buku membaca",
+							"ialah membaca buku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-5",
+						"text": "Mereka ada rumah besar.",
+						"translation": "Jie turi didelį namą.",
+						"focus": "rumah besar",
+						"distractors": [
+							"besar rumah",
+							"rumah ialah besar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-6",
+						"text": "Adik saya suka kucing.",
+						"translation": "Mano jaunesnysis brolis mėgsta kates.",
+						"focus": "suka kucing",
+						"distractors": [
+							"kucing suka",
+							"ialah suka kucing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-7",
+						"text": "Kopi ini panas.",
+						"translation": "Ši kava karšta.",
+						"focus": "panas",
+						"distractors": [
+							"ialah panas",
+							"ada panas"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"minum",
+					"penat",
+					"rumah",
+					"besar",
+					"esok",
+					"sekarang"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Personal pronouns: saya, awak, dia, kami, kita, mereka",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Asmeniniai įvardžiai: saya, awak, dia, kami, kita, mereka",
+				"summary": "Malajų kalbos įvardžiai rodo mandagumą, o ne giminę: dia yra ir „jis“, ir „ji“. Saya yra saugus žodis „aš“. „Mes“ sakoma dvejopai: kami (be jūsų) ir kita (kartu su jumis). „Tu“ ir „jūs“ turi kelias formas – nuo mandagaus anda iki familiaraus engkau.",
+				"pattern": [
+					"„aš“: saya (mandagu, visada tinka), aku (artimi draugai, šeima)",
+					"„tu, jūs“: awak, kamu, anda (reklama, formos), engkau arba kau (familiaru); „jis, ji“: dia, beliau",
+					"„mes“: kami (be jūsų), kita (ir jūs); „jie, jos“: mereka"
+				],
+				"body": [
+					"Malajų kalbos įvardžiai niekada nekeičia formos: saya reiškia „aš“, „mane“, „man“, o po daiktavardžio – „mano“ (buku saya, mano knyga). Saya sakykite visiems, ko gerai nepažįstate; šis žodis niekada nebus klaida. Aku taip pat reiškia „aš“, bet vartojamas tik tarp artimų draugų, su jaunesniais šeimos nariais, dainose ir maldose. Prie aku dera engkau, paprastai trumpinamas į kau (tu): Aku tunggu kau (aš tavęs palauksiu). Sakyti aku ar kau nepažįstamam arba vyresniam žmogui yra nemandagu.",
+					"Kreipdamiesi į pašnekovą, lietuviškai renkamės tarp „tu“ ir „jūs“. Malajų kalboje žodžių yra daugiau, ir nė vienas netinka visoms situacijoms. Awak yra kasdienis kreipinys tarp maždaug vienodo amžiaus žmonių, kolegų ir draugų. Kamu panašus, kiek dažniau jį vartoja suaugusieji, kalbėdami su vaikais, ir Rytų Malaizijos gyventojai. Anda mandagus, bet beasmenis: jį matote reklamose, formose, užrašuose ir instrukcijose (Sila tulis nama anda, prašom parašyti savo vardą), girdite per televiziją, bet akis į akį žmonės jį sako retai. Kalbėdami su vyresniais ir gerbtinais žmonėmis, malaiziečiai visų šių žodžių vengia ir vartoja titulą arba giminystės žodį. Apie tai – kita pamoka.",
+					"Dia reiškia ir „jis“, ir „ji“: malajų kalbos įvardžiai giminės visai neturi, todėl apie ką kalbama, parodo kontekstas. Beliau yra pagarbus „jis“ arba „ji“, kai kalbama apie svarbų ar vyresnį žmogų, kurio čia nėra: ministrą, mokytoją, žinomą rašytoją (Beliau sedang menunggu, jis laukia). Ia rašytinėje kalboje vartojamas apie daiktus ir gyvūnus; senesniuose ar oficialiuose tekstuose jis gali reikšti ir žmogų, bet kasdienėje kalboje apie žmones sakykite dia. Mereka reiškia „jie, jos“ ir vartojamas apie žmones.",
+					"Malajų kalboje yra du žodžiai „mes“, o lietuvių kalboje tik vienas, todėl teks išmokti rinktis. Kami reiškia „mes, bet ne jūs“: kalbantysis ir kiti, be klausytojo. Pardavėjas sako Maaf, kami sudah tutup (atsiprašome, mes jau uždarėme), nes klientas nėra parduotuvės žmogus. Kita reiškia „mes kartu su jumis“: Jom kita makan (eime, pavalgykime; jom – šnekamosios kalbos žodis) kviečia ir klausytoją. Laisvoje malaiziečių šnekoje kita kartais pasakoma vietoj kami, bet skirtumą išmokite ir jo laikykitės: taisyklingai pavartoti žodžiai skamba išsilavinusiai ir aiškiai."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Jom kita makan dulu.",
+						"translation": "Eime, pirma pavalgykime. (mes kartu su tavimi)",
+						"focus": "kita",
+						"distractors": [
+							"kami",
+							"mereka"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "Maaf, kami sudah tutup.",
+						"translation": "Atsiprašome, mes jau uždarėme. (sako pardavėjas klientui)",
+						"focus": "kami",
+						"distractors": [
+							"kita",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Ini Aminah. Dia kawan saya.",
+						"translation": "Čia Aminah. Ji mano draugė.",
+						"focus": "Dia",
+						"distractors": [
+							"Mereka",
+							"Kami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "Aku tunggu kau di kedai.",
+						"translation": "Aš palauksiu tavęs parduotuvėje.",
+						"focus": "kau",
+						"distractors": [
+							"anda",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Ali dan Siti pelajar. Mereka tinggal di Pulau Pinang.",
+						"translation": "Ali ir Siti yra studentai. Jie gyvena Penange.",
+						"focus": "Mereka",
+						"distractors": [
+							"Dia",
+							"Beliau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Datuk Hashim sudah tiba. Beliau sedang menunggu di bilik mesyuarat.",
+						"translation": "Datukas Hashimas jau atvyko. Jis laukia posėdžių kambaryje. (pagarbiai)",
+						"focus": "Beliau",
+						"distractors": [
+							"Aku",
+							"Mereka"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Sila tulis nama anda di sini.",
+						"translation": "Prašom čia parašyti savo vardą.",
+						"focus": "anda",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saya",
+					"aku",
+					"awak",
+					"kamu",
+					"anda",
+					"engkau",
+					"dia",
+					"ia",
+					"beliau",
+					"kami",
+					"kita",
+					"mereka"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Saying \"you\": names, titles and family words",
+			"lesson": {
+				"id": "a1-address",
+				"level": "a1",
+				"title": "Kaip pasakyti „tu“ ir „jūs“: vardai, titulai ir giminystės žodžiai",
+				"summary": "Malaiziečiai dažnai vengia žodžių, reiškiančių „tu“ ar „jūs“. Vietoj jų vartojamas titulas, pavyzdžiui, encik ar puan, giminystės žodis, pavyzdžiui, abang ar mak cik, arba žmogaus vardas. Taip mandagiai kalbama su vyresniais ir nepažįstamais žmonėmis.",
+				"pattern": [
+					"titulas arba giminystės žodis vietoj „jūs“: Encik nak minum apa? Mak cik apa khabar?",
+					"tas pats žodis vietoj „aš“: Kakak pergi dulu (aš jau einu, sako vyresnė sesuo)",
+					"anda: reklama, formos ir užrašai, ne pokalbis akis į akį"
+				],
+				"body": [
+					"Lietuviškai mandagumui dažnai pakanka „jūs“. Malajų kalboje awak ir kamu skamba pernelyg familiariai, kai kalbate su vyresniu žmogumi, klientu ar nepažįstamuoju, o engkau – šiurkščiai. Todėl malaiziečiai į žmogų kreipiasi titulu, giminystės žodžiu arba vardu ir tą žodį kartoja ten, kur lietuviškai būtų „jūs“: Encik nak minum apa? (ko norėtumėte gerti, pone? pažodžiui „ko ponas nori gerti?“; nak yra šnekamoji hendak, „norėti“, forma), Puan Lim, ini dokumen puan (ponia Lim, štai jūsų dokumentai).",
+					"Pirmiausia prireiks šių titulų: encik (ponas) – vyrui, puan (ponia) – ištekėjusiai arba vyresnei moteriai, cik (panelė) – jaunai arba netekėjusiai moteriai, tuan (ponas, gerbiamasis) – aukštas pareigas einančiam vyrui arba labai oficialioje aptarnavimo kalboje. Jie eina prieš vardą (Encik Ahmad, Puan Lim, Cik Aina) arba vartojami vieni kaip mandagus „jūs“. Giminystės žodžiai veikia taip pat, tik skamba šilčiau: abang (vyresnysis brolis) – jaunam, už jus kiek vyresniam vyrui, kakak arba kak (vyresnioji sesuo) – jaunai moteriai, adik (jaunesnysis brolis ar sesuo) – vaikui arba aiškiai jaunesniam žmogui, o pak cik (dėdė) ir mak cik (teta) – jūsų tėvų amžiaus vyrams ir moterims. Turguje Mak cik, berapa harga pisang ini? (teta, kiek kainuoja šitie bananai?) skamba ir mandagiai, ir draugiškai; tai nereiškia, kad esate giminės.",
+					"Tais pačiais žodžiais arba savo vardu žmonės vadina ir save, ten, kur lietuviškai sakytume „aš“. Vyresnė sesuo broliukui sako Adik nak ikut kakak? (ar nori eiti su manimi?): čia adik yra „tu“, o kakak – „aš“. Tarp draugų „tu“ gali pakeisti vardas: Siti nak pergi mana? (kur eini, Siti?). Galiausiai anda yra mandagus reklamų, formų, užrašų ir skelbimų „jūs“, skirtas visiems iš karto: Dapatkan telefon bimbit anda hari ini (įsigykite savo mobilųjį telefoną šiandien). Pokalbyje rinkitės titulą arba giminystės žodį."
+				],
+				"examples": [
+					{
+						"id": "a1-address-1",
+						"text": "Encik nak minum apa?",
+						"translation": "Ko norėtumėte gerti, pone?",
+						"focus": "Encik",
+						"distractors": [
+							"Kau",
+							"Aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-2",
+						"text": "Mak cik, berapa harga pisang ini?",
+						"translation": "Teta, kiek kainuoja šitie bananai?",
+						"focus": "Mak cik",
+						"distractors": [
+							"Awak",
+							"Engkau"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-3",
+						"text": "Puan Lim, ini dokumen puan.",
+						"translation": "Ponia Lim, štai jūsų dokumentai.",
+						"focus": "puan",
+						"distractors": [
+							"kamu",
+							"engkau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-4",
+						"text": "Adik nak ikut kakak ke pasar?",
+						"translation": "Ar nori eiti su manimi į turgų? (vyresnė sesuo jaunesniam broliui ar seseriai)",
+						"focus": "kakak",
+						"distractors": [
+							"adik",
+							"kamu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-5",
+						"text": "Ini baki cik, ya.",
+						"translation": "Štai jūsų grąža, panele.",
+						"focus": "cik",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-6",
+						"text": "Abang, satu teh tarik, ya.",
+						"translation": "Vieną teh tarik, prašau. (jaunam vyrui prie maisto prekystalio)",
+						"focus": "Abang",
+						"distractors": [
+							"Engkau",
+							"Aku"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-7",
+						"text": "Dapatkan telefon bimbit baharu anda hari ini!",
+						"translation": "Įsigykite savo naująjį mobilųjį telefoną šiandien!",
+						"focus": "anda",
+						"distractors": [
+							"engkau",
+							"aku"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"encik",
+					"puan",
+					"cik",
+					"tuan",
+					"abang",
+					"kakak",
+					"adik",
+					"pak cik",
+					"mak cik",
+					"anda"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Linking nouns: ialah and adalah",
+			"lesson": {
+				"id": "a1-ialah-adalah",
+				"level": "a1",
+				"title": "Jungiamieji žodžiai: ialah ir adalah",
+				"summary": "Ialah jungia veiksnį su daiktavardžio junginiu (Kuala Lumpur ialah ibu negara Malaysia); adalah tą patį daro oficialioje rašytinėje kalboje prieš būdvardžius ir paaiškinimus. Kasdienėje šnekoje abu paprastai praleidžiami: Dia guru.",
+				"pattern": [
+					"veiksnys + ialah + daiktavardžio junginys: Ini ialah buku saya. (oficialu)",
+					"veiksnys + adalah + būdvardis arba paaiškinimas: Keputusannya adalah baik. (oficialus raštas)",
+					"šneka: be jungiamojo žodžio: Dia guru. Rumah itu besar."
+				],
+				"body": [
+					"Jau matėte, kad malajų kalbai nereikia veiksmažodžio „būti“: Dia penat (jis pavargęs), Saya di rumah (aš namie). Kai apibūdinama daiktavardžiu, pavyzdžiui, „jis mokytojas“, kasdienėje malajų kalboje abu žodžiai irgi tiesiog sakomi greta: Dia guru (jis mokytojas), Ini kereta saya (čia mano automobilis). Tačiau rūpestingoje šnekoje ir rašte tarp dviejų daiktavardžių dažnai įterpiamas jungiamasis žodis ialah. Kuala Lumpur ialah ibu negara Malaysia (Kvala Lumpūras yra Malaizijos sostinė), Encik Rahman ialah pengurus syarikat ini (ponas Rahmanas yra šios įmonės vadovas). Su ialah sakinys skamba aiškiai, kaip apibrėžimas vadovėlyje ar žinių pranešime.",
+					"Adalah yra oficialus ialah porininkas. Pagal mokyklinę gramatiką ialah rašomas prieš daiktavardžio junginį, o adalah – prieš būdvardį arba junginį su prielinksniu, ypač rašte: Keputusan peperiksaan itu adalah baik (to egzamino rezultatai yra geri), Hadiah ini adalah untuk ibu saya (ši dovana yra mano mamai). Tikruose tekstuose adalah pamatysite ir prieš daiktavardžius; taip rašoma dažnai, bet ten saugiau rinktis ialah.",
+					"Niekada nedėkite ialah prieš būdvardį: Rumah itu ialah besar yra neteisinga. Nė vienas iš šių žodžių nevartojamas prieš veiksmažodį ar prieš tidak: neteisinga ir Saya adalah suka kopi, ir Dia adalah tidak datang. O šnekoje prieš būdvardį praleiskite abu: sakykite Kawan saya baik sangat (mano draugas labai geras), o ne Kawan saya adalah baik sangat, nes tai skamba kaip prastai išverstas laiškas. Lietuviškasis „yra“ čia klaidina, nes tinka ir prieš daiktavardį, ir prieš būdvardį. Paprasta taisyklė pradedantiesiems: pokalbyje nevartokite nė vieno, rašte tarp dviejų daiktavardžių rašykite ialah, o adalah palikite oficialiems teiginiams."
+				],
+				"examples": [
+					{
+						"id": "a1-ialah-adalah-1",
+						"text": "Kuala Lumpur ialah ibu negara Malaysia.",
+						"translation": "Kvala Lumpūras yra Malaizijos sostinė.",
+						"focus": "ialah",
+						"distractors": [
+							"ada",
+							"sangat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-2",
+						"text": "Keputusan peperiksaan itu adalah baik.",
+						"translation": "To egzamino rezultatai yra geri. (oficialus rašto stilius)",
+						"focus": "adalah",
+						"distractors": [
+							"ialah",
+							"ada"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-3",
+						"text": "Encik Rahman ialah pengurus syarikat ini.",
+						"translation": "Ponas Rahmanas yra šios įmonės vadovas.",
+						"focus": "ialah",
+						"distractors": [
+							"sangat",
+							"di"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-4",
+						"text": "Kawan saya baik sangat.",
+						"translation": "Mano draugas labai geras.",
+						"focus": "baik sangat",
+						"distractors": [
+							"ialah baik sangat",
+							"ada baik sangat"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-5",
+						"text": "Hadiah ini adalah untuk ibu saya.",
+						"translation": "Ši dovana yra mano mamai. (oficialus rašto stilius)",
+						"focus": "adalah",
+						"distractors": [
+							"ialah",
+							"sangat"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ialah-adalah-6",
+						"text": "Bahasa Melayu ialah bahasa rasmi Malaysia.",
+						"translation": "Malajų kalba yra oficialioji Malaizijos kalba.",
+						"focus": "ialah",
+						"distractors": [
+							"sangat",
+							"dengan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ialah",
+					"adalah",
+					"guru",
+					"ibu negara"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Saying no: tidak and bukan",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Neigimas: tidak ir bukan",
+				"summary": "Malajų kalboje yra du neigimo žodžiai. Tidak (šnekoje tak) eina prieš veiksmažodžius ir būdvardžius: Saya tidak suka durian. Bukan eina prieš daiktavardžius ir įvardžius: Itu bukan kereta saya. Su bukan taip pat priešpriešinama ir klausiama pritarimo: ..., bukan?",
+				"pattern": [
+					"tidak (tak) + veiksmažodis arba būdvardis: Saya tidak suka. Hari ini tak panas.",
+					"bukan + daiktavardis arba įvardis: Itu bukan kereta saya. Bukan saya!",
+					"bukan X, tetapi Y; klausimas gale: Awak orang Malaysia, bukan?"
+				],
+				"body": [
+					"Norėdami paneigti veiksmažodį arba būdvardį, prieš jį pasakykite tidak: Saya tidak suka durian (aš nemėgstu durianų), Hari ini tidak panas (šiandien nekaršta), Dia tidak datang (jis neatėjo). Kasdienėje šnekoje tidak beveik visada trumpinamas į tak: Dia tak datang semalam (jis vakar neatėjo), Saya tak tahu (nežinau). Tak tinka pokalbyje ir žinutėse, bet oficialiame tekste rašykite tidak.",
+					"Daiktavardį arba įvardį neigkite žodžiu bukan: Itu bukan kereta saya (tai ne mano automobilis), Saya bukan guru (aš ne mokytojas), Bukan saya! (tai ne aš!). Lietuviškai visais šiais atvejais vartojame tą patį „ne“, tik vienur rašome jį kartu, kitur atskirai, todėl klauskite savęs, kas eina toliau: veiksmui ar ypatybei reikia tidak, daiktui ar žmogui – bukan. Pasakyti tidak kereta arba vien bukan suka yra tipiška pradedančiųjų klaida.",
+					"Bukan vartojamas ir pataisymui „ne tas, o anas“. Modelis yra bukan ... tetapi ... (ne ..., o ...), šnekoje – su tapi: Saya bukan guru, tetapi pelajar (aš ne mokytojas, o studentas). Čia bukan gali stovėti net prieš būdvardį ar veiksmažodį, nes jis pataiso žodį, o ne tiesiog jį paneigia: Dia bukan malas, tetapi penat (jis ne tingus, o pavargęs). Galiausiai bukan sakinio gale paverčia jį klausimu, kuriuo laukiama pritarimo, kaip lietuviškai „ar ne?“ arba „tiesa?“: Awak orang Malaysia, bukan? (tu iš Malaizijos, ar ne?). Šnekoje šis žodis trumpinamas į kan: Esok cuti, kan? (rytoj laisvadienis, ar ne?)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Saya tidak suka durian.",
+						"translation": "Aš nemėgstu durianų.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Itu bukan kereta saya.",
+						"translation": "Tai ne mano automobilis.",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"tak"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Dia tak datang semalam.",
+						"translation": "Jis vakar neatėjo.",
+						"focus": "tak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Hari ini tidak panas.",
+						"translation": "Šiandien nekaršta.",
+						"focus": "tidak",
+						"distractors": [
+							"bukan",
+							"jangan"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Saya bukan guru, tetapi pelajar.",
+						"translation": "Aš ne mokytojas, o studentas.",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"tak"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Dia bukan malas, tetapi penat.",
+						"translation": "Jis ne tingus, o pavargęs.",
+						"focus": "bukan",
+						"distractors": [
+							"jangan",
+							"belum"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Awak orang Malaysia, bukan?",
+						"translation": "Tu iš Malaizijos, ar ne?",
+						"focus": "bukan",
+						"distractors": [
+							"tidak",
+							"belum"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tidak",
+					"tak",
+					"bukan",
+					"tetapi",
+					"tapi",
+					"kan"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Yes-no questions",
+			"lesson": {
+				"id": "a1-yes-no",
+				"level": "a1",
+				"title": "Klausimai, į kuriuos atsakoma „taip“ arba „ne“: kylanti intonacija, adakah ir -kah",
+				"summary": "Šnekoje toks klausimas dažnai yra tiesiog teiginys su kylančia intonacija: Awak dah makan? Oficialioje kalboje jis pradedamas žodžiu adakah arba prie klausiamojo žodžio pridedama -kah. Atsakoma ya, tidak, bukan, sudah arba belum.",
+				"pattern": [
+					"šneka: teiginys + kylanti intonacija: Awak dah makan?",
+					"oficialiai: Adakah + teiginys? arba žodis, apie kurį klausiama, + -kah: Diakah yang datang?",
+					"atsakymai: ya, tidak (tak), bukan (daiktavardžiams), sudah, belum (dar ne)"
+				],
+				"body": [
+					"Lengviausia paklausti ištariant teiginį ir pabaigoje pakeliant balsą: Awak sudah makan? (ar jau pavalgei?), Ini bas ke KLCC? (ar tai autobusas į KLCC?). Žodžių tvarka lieka tokia pati kaip teiginyje. Kasdieniuose pokalbiuose dažniausiai girdėsite būtent taip.",
+					"Rūpestingoje šnekoje ir rašte toks klausimas pradedamas žodžiu adakah, kuris labai panašus į lietuvišką „ar“ sakinio pradžioje: Adakah awak sudah makan? Adakah kedai itu buka pada hari Ahad? (ar ta parduotuvė dirba sekmadieniais?). Apakah čia nevartokite: apakah yra oficialus „kas, koks“, ir Malaizijos mokyklinė gramatika tokį klausimą su apakah laiko klaida, nors jį sutiksite indoneziečių kalboje ir dainų tekstuose. Adakah sudarytas iš ada (yra) ir klausiamosios galūnės -kah. Ją galima pridėti ir tiesiai prie žodžio, apie kurį klausiate; tada tas žodis perkeliamas į pradžią: Diakah yang menelefon saya semalam? (ar tai jis man vakar skambino?), Mahalkah harga rumah di sini? (ar namai čia brangūs?). Ši -kah rašoma kartu su žodžiu ir būdinga oficialiam ar literatūriniam stiliui.",
+					"Atsakymui „ne“ malajų kalboje nėra vieno žodžio. Ya reiškia „taip“. Neigiamai atsakydami apie veiksmą ar ypatybę, sakykite tidak arba tak, o apie daiktavardį – bukan: Dia orang Jepun? Bukan, dia orang Korea (ar ji japonė? Ne, ji korėjietė). Į klausimus su sudah (jau; šnekoje dah) atsakoma sudah (taip, jau) arba belum (dar ne), bet niekada tidak: Awak sudah makan? Belum (ar jau pavalgei? Dar ne). Malaiziečiai dažnai atsako pakartodami svarbiausią žodį: Ada? Ada (ar yra? Yra). Teiginiu, po kurio eina bukan arba šnekoje kan, prašoma pritarti: Esok cuti, kan? (rytoj laisvadienis, ar ne?)."
+				],
+				"examples": [
+					{
+						"id": "a1-yes-no-1",
+						"text": "Adakah awak sudah makan?",
+						"translation": "Ar tu jau pavalgei?",
+						"focus": "Adakah",
+						"distractors": [
+							"Apakah",
+							"Siapakah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-2",
+						"text": "Awak sudah makan? Belum, sekejap lagi.",
+						"translation": "Ar tu jau pavalgei? Dar ne, tuoj.",
+						"focus": "Belum",
+						"distractors": [
+							"Bukan",
+							"Ya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-3",
+						"text": "Dia orang Jepun? Bukan, dia orang Korea.",
+						"translation": "Ar ji japonė? Ne, ji korėjietė.",
+						"focus": "Bukan",
+						"distractors": [
+							"Belum",
+							"Sudah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-4",
+						"text": "Diakah yang menelefon saya semalam?",
+						"translation": "Ar tai jis man vakar skambino?",
+						"focus": "Diakah",
+						"distractors": [
+							"Bilakah",
+							"Apakah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-5",
+						"text": "Mahalkah harga rumah di sini?",
+						"translation": "Ar namai čia brangūs?",
+						"focus": "Mahalkah",
+						"distractors": [
+							"Mahal-kah",
+							"Kahmahal"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-6",
+						"text": "Awak sudah siap? Sudah, jom pergi.",
+						"translation": "Ar tu jau pasiruošei? Jau, eime.",
+						"focus": "Sudah",
+						"distractors": [
+							"Belum",
+							"Bukan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-7",
+						"text": "Adakah ini bas ke KLCC? Ya, naiklah.",
+						"translation": "Ar tai autobusas į KLCC? Taip, lipkite.",
+						"focus": "Ya",
+						"distractors": [
+							"Belum",
+							"Bukan"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yes-no-8",
+						"text": "Esok cuti, kan?",
+						"translation": "Rytoj laisvadienis, ar ne?",
+						"focus": "kan",
+						"distractors": [
+							"kah",
+							"lah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"adakah",
+					"ya",
+					"tidak",
+					"bukan",
+					"sudah",
+					"dah",
+					"belum",
+					"kan"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Question words: apa, siapa, bila, kenapa, bagaimana, berapa",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Klausiamieji žodžiai: apa, siapa, bila, kenapa, bagaimana, berapa",
+				"summary": "Malajų kalbos klausiamieji žodžiai: apa (kas, ką), siapa (kas – apie žmogų), bila (kada), kenapa arba mengapa (kodėl), bagaimana arba šnekoje macam mana (kaip), berapa (kiek) ir yang mana (kuris). Jie gali pradėti klausimą arba likti atsakymo vietoje.",
+				"pattern": [
+					"apa, siapa, bila, kenapa (mengapa), bagaimana (macam mana), berapa, yang mana",
+					"pradžioje: Bila awak balik? arba atsakymo vietoje: Awak balik bila?",
+					"berapa + daiktavardis: berapa harga, berapa orang"
+				],
+				"body": [
+					"Lietuviškai „kas“ klausiame ir apie daiktus, ir apie žmones, o malajų kalboje tai du žodžiai. Apa vartojamas apie daiktus: Apa ini? (kas čia?), Awak nak makan apa? (ką nori valgyti?). Siapa vartojamas apie žmones: Siapa lelaki itu? (kas tas vyras?). Vardo malaiziečiai klausia ir Apa nama awak?, ir Siapa nama awak?; mokyklinė gramatika teikia pirmenybę siapa, nes vardas priklauso žmogui. Bila klausiama laiko: Bila awak balik ke kampung? (kada grįši į gimtąjį kaimą?). Kenapa kasdienėje šnekoje reiškia „kodėl“; mengapa yra tas pats žodis oficialesniu stiliumi: Kenapa awak lambat? (kodėl vėluoji?).",
+					"Bagaimana reiškia „kaip“, kai klausiama apie būdą ar būklę: Bagaimana keadaan ibu awak? (kaip laikosi tavo mama?). Šnekoje įprasta macam mana: Macam mana nak pergi ke stesen? (kaip nueiti iki stoties?). Berapa klausiama kiekio, ir šis žodis eina prieš daiktavardį: Berapa harga baju ini? (kiek kainuoja šie marškiniai?), Awak ada berapa orang anak? (kiek turi vaikų?); čia orang yra skaitiklis žmonėms. Yang mana reiškia „kuris“, kai renkamasi iš to, kas matoma: Kereta awak yang mana? (kuris automobilis tavo?).",
+					"Malajų kalbos klausiamieji žodžiai nebūtinai eina pirmi. Jie gali pradėti klausimą – taip paprastai rašoma – arba stovėti ten, kur bus atsakymas, o tai labai įprasta šnekoje: Bila awak balik? ir Awak balik bila? abu reiškia „kada grįši?“, o Apa nama awak? ir Nama awak apa? abu klausia vardo. Klausimo su klausiamuoju žodžiu pabaigoje balsas leidžiasi, kitaip nei klausime, į kurį atsakoma „taip“ arba „ne“. Oficialiame rašte prie klausiamojo žodžio dažnai pridedama -kah: Siapakah, Apakah, Bilakah; tai matysite užrašuose ir vadovėliuose."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Apa nama awak?",
+						"translation": "Koks tavo vardas?",
+						"focus": "Apa",
+						"distractors": [
+							"Bila",
+							"Berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Siapa lelaki itu?",
+						"translation": "Kas tas vyras?",
+						"focus": "Siapa",
+						"distractors": [
+							"Apa",
+							"Bila"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Bila awak balik ke kampung?",
+						"translation": "Kada grįši į gimtąjį kaimą?",
+						"focus": "Bila",
+						"distractors": [
+							"Berapa",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Kenapa awak lambat?",
+						"translation": "Kodėl tu vėluoji?",
+						"focus": "Kenapa",
+						"distractors": [
+							"Siapa",
+							"Berapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Berapa harga baju ini?",
+						"translation": "Kiek kainuoja šie marškiniai?",
+						"focus": "Berapa",
+						"distractors": [
+							"Bila",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Awak ada berapa orang anak?",
+						"translation": "Kiek tu turi vaikų?",
+						"focus": "berapa",
+						"distractors": [
+							"bila",
+							"siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Bagaimana keadaan ibu awak?",
+						"translation": "Kaip laikosi tavo mama?",
+						"focus": "Bagaimana",
+						"distractors": [
+							"Berapa",
+							"Siapa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Kereta awak yang mana?",
+						"translation": "Kuris automobilis tavo?",
+						"focus": "yang mana",
+						"distractors": [
+							"siapa",
+							"bila"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"apa",
+					"siapa",
+					"bila",
+					"kenapa",
+					"mengapa",
+					"bagaimana",
+					"macam mana",
+					"berapa",
+					"yang mana"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Where: di mana, ke mana, dari mana",
+			"lesson": {
+				"id": "a1-where",
+				"level": "a1",
+				"title": "Kur ir iš kur: di mana, ke mana, dari mana",
+				"summary": "Mana klausiama vietos, ir prieš jį eina tie patys žodeliai kaip prieš vietos pavadinimą: di mana (kur, kurioje vietoje), ke mana (kur, į kurią vietą), dari mana (iš kur). Šnekoje di mana dažnai virsta kat mana. Awak dari mana? klausiama, iš kur žmogus kilęs.",
+				"pattern": [
+					"di mana: kur kas yra; ke mana: kur link; dari mana: iš kur",
+					"šneka: kat mana (= di mana), pergi mana (= pergi ke mana)",
+					"Awak dari mana? Saya dari Ipoh."
+				],
+				"body": [
+					"Lietuviškai „kur“ klausiame ir apie buvimo vietą (kur gyveni?), ir apie kryptį (kur eini?), o malajų kalboje tai du skirtingi klausimai. Prie mana pridedamas tas pats žodelis, kuris bus ir atsakyme. Di reiškia buvimą vietoje, todėl di mana klausiama, kur kas yra: Awak tinggal di mana? (kur tu gyveni?), Saya tinggal di Ipoh (aš gyvenu Ipohe). Ke reiškia „į“, todėl ke mana klausiama tikslo: Awak nak pergi ke mana? (kur eini? nak, šnekamoji hendak forma, reiškia norą arba ketinimą), Saya nak pergi ke pasar (einu į turgų). Dari reiškia „iš“, todėl dari mana klausiama pradžios vietos: Bas ini datang dari mana? (iš kur atvažiuoja šis autobusas?).",
+					"Dažniausia klaida – di mana su judėjimo veiksmažodžiu. Su pergi (eiti, vykti), datang (ateiti, atvykti), balik (grįžti namo) ir panašiais veiksmažodžiais rinkitės ke mana arba dari mana. Ke mana mereka pergi semalam? (kur jie vakar išvyko?), o ne Di mana mereka pergi. Kaip ir kiti klausiamieji žodžiai, šis junginys gali būti pradžioje arba gale: tinka ir Di mana tandas?, ir Tandas di mana? (kur tualetas?).",
+					"Awak dari mana? (iš kur tu?) yra įprastas klausimas apie žmogaus gimtąjį miestą ar šalį; atsakoma Saya dari Melaka arba Saya dari England. Tas pats klausimas gali reikšti ir „iš kur dabar ateini?“, todėl prasmę lemia situacija. Oficialiau sakoma berasal dari mana (berasal – būti kilusiam); taip klausiama tik apie kilmės vietą: Awak berasal dari mana? Kasdienėje malaiziečių šnekoje di dažnai keičiamas į kat: Kau kat mana sekarang? (kur tu dabar?), o ke po pergi dažnai praleidžiamas: Nak pergi mana? (kur eini?). Taip kalbėkite su draugais, o rašykite di mana ir ke mana."
+				],
+				"examples": [
+					{
+						"id": "a1-where-1",
+						"text": "Awak tinggal di mana?",
+						"translation": "Kur tu gyveni?",
+						"focus": "di mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-2",
+						"text": "Awak nak pergi ke mana?",
+						"translation": "Kur tu eini?",
+						"focus": "ke mana",
+						"distractors": [
+							"di mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-3",
+						"text": "Awak berasal dari mana?",
+						"translation": "Iš kur tu esi kilęs?",
+						"focus": "dari mana",
+						"distractors": [
+							"ke mana",
+							"di mana"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-4",
+						"text": "Tandas di mana?",
+						"translation": "Kur yra tualetas?",
+						"focus": "di mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-5",
+						"text": "Rumah awak kat mana?",
+						"translation": "Kur yra tavo namai? (šnekamoji kalba)",
+						"focus": "kat mana",
+						"distractors": [
+							"ke mana",
+							"dari mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-6",
+						"text": "Bas ini datang dari mana?",
+						"translation": "Iš kur atvažiuoja šis autobusas?",
+						"focus": "dari mana",
+						"distractors": [
+							"di mana",
+							"ke mana"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-where-7",
+						"text": "Ke mana mereka pergi semalam?",
+						"translation": "Kur jie vakar išvyko?",
+						"focus": "Ke mana",
+						"distractors": [
+							"Di mana",
+							"Dari mana"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mana",
+					"di",
+					"ke",
+					"dari",
+					"kat",
+					"pergi",
+					"datang"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "No plural ending: how Malay counts and says \"many\"",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Daugiskaitos galūnės nėra: kaip malajų kalba pasako „vienas“ arba „daug“",
+				"summary": "Malajų kalbos daiktavardžiai neturi daugiskaitos galūnės: buku yra „knyga“ arba „knygos“. Kad daiktų keli, rodo skaičiai, banyak, semua, beberapa ir para. Daugiskaitą žymi ir kartojimas (buku-buku), bet tik kai jos nerodo niekas kitas: niekada po skaičiaus ar semua.",
+				"pattern": [
+					"vienas daiktavardis: buku = knyga arba knygos; sprendžia kontekstas",
+					"dua, banyak, semua, beberapa, para + nekartojamas daiktavardis: semua pelajar",
+					"kartojimas, kai daugiskaitos nerodo niekas kitas: buku-buku itu (tos knygos)"
+				],
+				"body": [
+					"Malajų kalbos daiktavardis nekinta, ar daiktas vienas, ar jų daug: buku gali reikšti ir „knyga“, ir „knygos“. Lietuviškai skaičių visada tenka pasirinkti galūne, o malajų kalba kalbantys žmonės retai jaučia poreikį jį patikslinti; paprastai viską paaiškina situacija: Saya beli buku (nusipirkau knygą arba knygų). Kai skaičius svarbus, prieš daiktavardį sakomas skaitvardis arba kiekio žodis: dua anak (du vaikai), banyak kereta (daug automobilių), semua pelajar (visi mokiniai), beberapa kawan (keli draugai). Para oficialioje kalboje eina prieš daiktavardžius, reiškiančius žmonių grupes: para pelajar (mokiniai), para hadirin (susirinkusieji, svečiai).",
+					"Kitas būdas pažymėti daugiskaitą – pakartoti daiktavardį ir parašyti jį su brūkšneliu: buku-buku, kucing-kucing. Taip darykite, kai norite pabrėžti, kad daiktų keli, o joks kitas žodis to nerodo: Buku-buku itu di atas meja (tos knygos yra ant stalo). Nekartokite daiktavardžio, prieš kurį jau yra skaitvardis ar kiekio žodis: dua anak, o ne dua anak-anak; semua pelajar, o ne semua pelajar-pelajar. Taip daugiskaita būtų pasakyta du kartus, ir malajų kalbos mokytojai tai taiso kaip klaidą, nors kartais taip išgirsite.",
+					"Kartojama rečiau, nei galėtumėte tikėtis. Kasdienėje šnekoje dauguma daugiskaitinių daiktavardžių lieka nepakartoti, o pakartotas žodis gali turėti savo ypatingą reikšmę: kanak-kanak (vaikai) ir rama-rama (drugelis) vartojami tik pakartoti, o kai kurie pakartoti žodžiai reiškia daikto rūšį ar įvairovę. Kol kas įsiminkite paprastą taisyklę: vienas žodis ir vienam, ir daugeliui, skaitvardis arba kiekio žodis, kai kiekis svarbus, o kartojimas tik tada, kai daugiskaitos nerodo niekas kitas."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Dia ada dua orang anak.",
+						"translation": "Ji turi du vaikus.",
+						"focus": "anak",
+						"distractors": [
+							"anak-anak",
+							"anaks"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Semua pelajar sudah datang.",
+						"translation": "Visi mokiniai jau atėjo.",
+						"focus": "pelajar",
+						"distractors": [
+							"pelajar-pelajar",
+							"pelajars"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Banyak kereta di jalan hari ini.",
+						"translation": "Šiandien kelyje daug automobilių.",
+						"focus": "kereta",
+						"distractors": [
+							"kereta-kereta",
+							"keretas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Beberapa kawan saya tinggal di Johor.",
+						"translation": "Keli mano draugai gyvena Džohore.",
+						"focus": "kawan",
+						"distractors": [
+							"kawan-kawan",
+							"kawans"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Para pelajar diminta berkumpul di dewan.",
+						"translation": "Mokiniai prašomi susirinkti salėje. (oficialus stilius)",
+						"focus": "Para",
+						"distractors": [
+							"Seorang",
+							"Sebuah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Buku-buku itu di atas meja.",
+						"translation": "Tos knygos yra ant stalo.",
+						"focus": "Buku-buku",
+						"distractors": [
+							"Dua buku-buku",
+							"Banyak buku-buku"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"banyak",
+					"semua",
+					"beberapa",
+					"para",
+					"buku",
+					"pelajar"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Numbers: satu, dua, tiga and se-",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Skaičiai: satu, dua, tiga, belas, puluh ir se-",
+				"summary": "Malajų kalbos skaičiai sudedami kaip iš konstruktoriaus: nuo satu iki sembilan, tada belas (-lika), puluh (dešimtys), ratus (šimtai), ribu (tūkstančiai) ir juta (milijonai). Kai dešimtis, šimtas ar tūkstantis yra vienas, satu virsta se-: sepuluh, seratus, seribu.",
+				"pattern": [
+					"0 kosong, 1 satu, 2 dua, 3 tiga, 4 empat, 5 lima, 6 enam, 7 tujuh, 8 lapan, 9 sembilan, 10 sepuluh",
+					"11 sebelas, 13 tiga belas, 20 dua puluh, 25 dua puluh lima, 100 seratus, 300 tiga ratus",
+					"1000 seribu, 2000 dua ribu, 1 000 000 sejuta; RM2.50 dua ringgit lima puluh sen"
+				],
+				"body": [
+					"Skaičiai nuo vieno iki devynių yra satu, dua, tiga, empat, lima, enam, tujuh, lapan ir sembilan. Lapan (aštuoni) yra malaizietiška forma; indonezietiškai sakoma delapan. Nulis kasdienėje kalboje yra kosong (pažodžiui „tuščias“), o matematikoje ir oficialioje kalboje – sifar. Telefono numeriai skaitomi po vieną skaitmenį, paprastai mažomis grupėmis, o 0 sakomas kosong: kosong satu dua, tiga empat lima (012-345).",
+					"Didesni skaičiai sudaromi iš kelių žodžių. Belas atitinka lietuvišką -lika: sebelas (11), dua belas (12), tiga belas (13). Puluh reiškia dešimtis: dua puluh (20), tiga puluh (30), o vienetai eina po jų: dua puluh lima (25), sembilan puluh sembilan (99). Ratus yra šimtas, ribu – tūkstantis, juta – milijonas, ir daugiklis visada eina pirmas: tiga ratus (300), lima ribu (5000), dua juta (2 milijonai). Ilgas skaičius skaitomas ta pačia tvarka kaip lietuviškai: seribu dua ratus tiga puluh (1230). Skirtingai nei lietuviškai, skaičių žodžiai nelinksniuojami.",
+					"Kai daugiklis yra vienas, satu keičiamas priešdėliu se-, kuris rašomas kartu su žodžiu: sepuluh (10), sebelas (11), seratus (100), seribu (1000), sejuta (milijonas). Taigi šimtas yra seratus, o ne satu ratus, tūkstantis – seribu, o ne satu ribu. Lietuviškai „vienas“ čia paprastai tiesiog nesakome, o malajų kalboje se- praleisti negalima. Kainos Malaizijoje nurodomos ringitais (rašoma RM) ir senais; ringitą sudaro 100 senų: RM2.50 yra dua ringgit lima puluh sen, o RM10 – sepuluh ringgit. Parduotuvėse sen dažnai praleidžiamas: dua ringgit lima puluh (2.50)."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Saya ada sepuluh ringgit.",
+						"translation": "Aš turiu dešimt ringitų.",
+						"focus": "sepuluh",
+						"distractors": [
+							"satu puluh",
+							"puluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Harga buku ini dua puluh lima ringgit.",
+						"translation": "Ši knyga kainuoja dvidešimt penkis ringitus.",
+						"focus": "dua puluh lima",
+						"distractors": [
+							"dua lima puluh",
+							"puluh dua lima"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ada seratus orang di dewan.",
+						"translation": "Salėje yra šimtas žmonių.",
+						"focus": "seratus",
+						"distractors": [
+							"satu ratus",
+							"ratus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Umur saya tiga belas tahun.",
+						"translation": "Man trylika metų.",
+						"focus": "tiga belas",
+						"distractors": [
+							"belas tiga",
+							"sepuluh tiga"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Harga air ini dua ringgit lima puluh sen.",
+						"translation": "Šis gėrimas kainuoja du ringitus penkiasdešimt senų.",
+						"focus": "lima puluh sen",
+						"distractors": [
+							"puluh lima sen",
+							"sen lima puluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Nombor saya kosong satu dua, tiga empat lima, enam tujuh lapan sembilan.",
+						"translation": "Mano numeris yra 012-345 6789.",
+						"focus": "kosong",
+						"distractors": [
+							"tiada",
+							"sepuluh"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Harga telefon ini seribu dua ratus ringgit.",
+						"translation": "Šis telefonas kainuoja tūkstantį du šimtus ringitų.",
+						"focus": "seribu dua ratus",
+						"distractors": [
+							"satu ribu dua ratus",
+							"ribu dua ratus"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"satu",
+					"belas",
+					"puluh",
+					"ratus",
+					"ribu",
+					"juta",
+					"kosong",
+					"ringgit",
+					"sen",
+					"lapan"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Counting words: orang, ekor, buah, biji",
+			"lesson": {
+				"id": "a1-classifiers",
+				"level": "a1",
+				"title": "Skaitikliai: orang, ekor, buah, biji, helai",
+				"summary": "Malajų kalboje skaičiuojant tarp skaičiaus ir daiktavardžio įterpiamas skaitiklis: dua orang pelajar, tiga ekor kucing. Koks skaitiklis, priklauso nuo to, kas skaičiuojama. Su se- jis reiškia „vienas, kažkoks“: sebuah rumah, seorang guru.",
+				"pattern": [
+					"skaičius + skaitiklis + daiktavardis: dua orang pelajar, tiga ekor kucing",
+					"orang (žmonės), ekor (gyvūnai), buah (dauguma daiktų), biji (maži apvalūs), helai (ploni, plokšti)",
+					"se- + skaitiklis = vienas, kažkoks: seorang, seekor, sebuah, sebiji, sehelai"
+				],
+				"body": [
+					"Kažką panašaus turime ir lietuviškai, kai sakome „du lapai popieriaus“ ar „trys kepalai duonos“. Malajų kalboje tokie žodžiai, vadinami skaitikliais arba klasifikatoriais, vartojami daug dažniau, net skaičiuojant žmones ir gyvūnus. Tvarka tokia: skaičius, skaitiklis, daiktavardis: dua orang pelajar (du mokiniai, pažodžiui „du žmogus mokinys“), tiga ekor kucing (trys katės, pažodžiui „trys uodega katė“). Skaitiklį lemia ne skaičius, o tai, kas skaičiuojama.",
+					"Kasdieniame gyvenime dažniausiai pakanka penkių skaitiklių. Orang (žmogus) skirtas žmonėms: seorang guru (mokytojas), lima orang pekerja (penki darbuotojai). Ekor (uodega) – gyvūnams, net žuvims ir paukščiams: dua ekor ayam (dvi vištos). Buah (vaisius) yra bendras žodis daugumai daiktų, dideliems daiktams, pastatams ir transporto priemonėms: sebuah rumah (namas), dua buah kereta (du automobiliai), sebuah buku (knyga). Biji (sėkla) – mažiems, apvaliems daiktams, pavyzdžiui, kiaušiniams, vaisiams ir puodeliams: sebiji telur (kiaušinis), tiga biji oren (trys apelsinai). Helai – ploniems, plokštiems daiktams, pavyzdžiui, popieriui, drabužiams, ir plaukams: sehelai kertas (popieriaus lapas), dua helai baju (dveji marškiniai).",
+					"Kai daiktas vienas, skaitiklis gauna priešdėlį se-. Taip malajų kalboje prireikus pasakoma „vienas“ arba „kažkoks“; lietuviškai tokio žodžio dažnai visai nereikia: Seorang lelaki sedang menunggu di luar (lauke laukia kažkoks vyras), Mereka tinggal di sebuah rumah besar (jie gyvena dideliame name). Rašte ir rūpestingoje šnekoje skaitiklių tikimasi. Laisvame pokalbyje po skaičių jie dažnai praleidžiami, todėl Dia ada dua kereta (jis turi du automobilius) yra normali šneka, o ilgiausiai išlieka žmonėms skirtas orang. Tačiau niekada po skaičiaus nekartokite daiktavardžio: dua kereta, o ne dua kereta-kereta."
+				],
+				"examples": [
+					{
+						"id": "a1-classifiers-1",
+						"text": "Ada dua orang pelajar di dalam kelas.",
+						"translation": "Klasėje yra du mokiniai.",
+						"focus": "orang",
+						"distractors": [
+							"ekor",
+							"buah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-2",
+						"text": "Saya ada tiga ekor kucing.",
+						"translation": "Aš turiu tris kates.",
+						"focus": "ekor",
+						"distractors": [
+							"orang",
+							"biji"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-3",
+						"text": "Mereka tinggal di sebuah rumah besar.",
+						"translation": "Jie gyvena dideliame name.",
+						"focus": "sebuah",
+						"distractors": [
+							"seekor",
+							"seorang"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-4",
+						"text": "Saya makan dua biji telur pagi tadi.",
+						"translation": "Šįryt suvalgiau du kiaušinius.",
+						"focus": "biji",
+						"distractors": [
+							"ekor",
+							"orang"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-5",
+						"text": "Boleh beri saya sehelai kertas?",
+						"translation": "Gal galite duoti man popieriaus lapą?",
+						"focus": "sehelai",
+						"distractors": [
+							"seekor",
+							"seorang"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-6",
+						"text": "Seorang lelaki sedang menunggu di luar.",
+						"translation": "Lauke laukia kažkoks vyras.",
+						"focus": "Seorang",
+						"distractors": [
+							"Sebuah",
+							"Seekor"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-classifiers-7",
+						"text": "Dia ada dua kereta.",
+						"translation": "Jis turi du automobilius.",
+						"focus": "dua kereta",
+						"distractors": [
+							"dua kereta-kereta",
+							"kereta dua ekor"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"orang",
+					"ekor",
+					"buah",
+					"biji",
+					"helai"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Possession: buku saya, bukunya",
+			"lesson": {
+				"id": "a1-possession",
+				"level": "a1",
+				"title": "Priklausymas: rumah saya, kereta Ali, bukunya",
+				"summary": "Malajų kalboje savininkas eina po daikto: rumah saya (mano namas), kereta Ali (Ali automobilis). Galūnės -ku, -mu ir -nya yra trumposios aku, kamu ir dia formos. Šnekoje išgirsite ir saya punya; kepunyaan reiškia „priklausantis kam nors“.",
+				"pattern": [
+					"daiktas + savininkas: rumah saya, kereta Ali, beg kawan saya",
+					"-ku (mano), -mu (tavo), -nya (jo, jos, jų): rumahku, ibumu, bukunya",
+					"daiktavardis + būdvardis + savininkas: kereta baharu saya; šnekoje: saya punya (mano)"
+				],
+				"body": [
+					"Malajų kalboje nėra atskirų žodžių „mano“, „tavo“ ar „jo“, nėra ir kilmininko galūnės. Savininkas tiesiog pasakomas po daikto, taigi atvirkščiai nei lietuviškai: rumah saya (mano namas, pažodžiui „namas aš“), kereta Ali (Ali automobilis), beg kawan saya (mano draugo krepšys). Įvardis nekinta: saya yra „aš“ ir „mano“, dia – „jis“, „ji“, „jo“ ir „jos“, mereka – „jie“ ir „jų“.",
+					"Trys įvardžiai turi trumpąją formą, kuri rašoma kartu su daiktavardžiu. -ku kilusi iš aku ir reiškia „mano“ familiariame ar literatūriniame stiliuje: rumahku (mano namas). -mu kilusi iš kamu, dera ir prie engkau, ir reiškia „tavo“: ibumu (tavo mama). -nya siejama su dia ir reiškia „jo“ arba „jos“, dažnai ir „jų“, o kartais tik parodo, kad kalbama apie jau žinomą daiktą: bukunya (jo knyga, jos knyga, ta knyga). -nya labai dažna ir šnekoje, ir rašte, o -ku ir -mu skamba artimai arba poetiškai. Su nepažįstamais žmonėmis sakykite rumah saya, o vietoj „jūsų“ vartokite titulą, pavyzdžiui, rumah encik (jūsų namas, pone).",
+					"Kai daiktavardis turi ir būdvardį, ir savininką, pirmas, iškart po daiktavardžio, eina būdvardis, o savininkas – paskutinis: kereta baharu saya (mano naujas automobilis; baharu yra norminė rašytinė žodžio „naujas“ forma, o šnekoje dauguma sako baru), rumah besar Ali (didelis Ali namas). Kasdienėje malaiziečių šnekoje dar išgirsite punya. Jis žymi savininką prieš daiktą arba vartojamas be daikto: saya punya kereta (mano automobilis), Ini saya punya (tai mano). Tai šnekamoji, neoficiali kalba; rašykite kereta saya. Kepunyaan (nuosavybė, priklausymas) yra oficialus žodis, daugiausia vartojamas klausiant ar sakant, kam kas priklauso: Beg ini kepunyaan siapa? (kieno šis krepšys?)."
+				],
+				"examples": [
+					{
+						"id": "a1-possession-1",
+						"text": "Ini rumah saya.",
+						"translation": "Tai mano namas.",
+						"focus": "rumah saya",
+						"distractors": [
+							"saya rumah",
+							"rumah ialah saya"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-2",
+						"text": "Kereta Ali rosak.",
+						"translation": "Ali automobilis sugedo.",
+						"focus": "Kereta Ali",
+						"distractors": [
+							"Ali kereta",
+							"Kereta ialah Ali"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-3",
+						"text": "Bukunya di atas meja.",
+						"translation": "Jo knyga yra ant stalo.",
+						"focus": "Bukunya",
+						"distractors": [
+							"Nyabuku",
+							"Dia buku"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-4",
+						"text": "Rumahku dekat dengan sekolah.",
+						"translation": "Mano namas netoli mokyklos.",
+						"focus": "Rumahku",
+						"distractors": [
+							"Kurumah",
+							"Aku rumah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-5",
+						"text": "Kereta baharu saya berwarna merah.",
+						"translation": "Mano naujas automobilis yra raudonas.",
+						"focus": "Kereta baharu saya",
+						"distractors": [
+							"Kereta saya baharu",
+							"Saya kereta baharu"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-6",
+						"text": "Ini saya punya.",
+						"translation": "Tai mano. (šnekamoji kalba)",
+						"focus": "saya punya",
+						"distractors": [
+							"saya ada",
+							"ada saya"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possession-7",
+						"text": "Beg ini kepunyaan siapa?",
+						"translation": "Kieno šis krepšys?",
+						"focus": "kepunyaan",
+						"distractors": [
+							"ada",
+							"ialah"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"punya",
+					"kepunyaan",
+					"aku",
+					"kamu",
+					"dia",
+					"saya"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Adjectives after the noun",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Būdvardis po daiktavardžio: rumah besar",
+				"summary": "Malajų kalbos būdvardis eina po daiktavardžio: rumah besar (didelis namas), air sejuk (šaltas vanduo). Po veiksnio jis vienas yra tarinys: Rumah itu besar. Yang prieš būdvardį išskiria vieną daiktą (yang merah, raudonasis) arba pabrėžia ypatybę.",
+				"pattern": [
+					"daiktavardis + būdvardis: rumah besar, kopi panas, kucing hitam",
+					"veiksnys + būdvardis, be „yra“: Rumah itu besar. Kopi ini panas dan manis.",
+					"yang + būdvardis: yang merah (raudonasis); kucing kecil yang comel"
+				],
+				"body": [
+					"Malajų kalboje būdvardis eina po daiktavardžio, kurį apibūdina, o lietuviškai jo įprasta vieta – prieš daiktavardį: rumah besar (didelis namas), air sejuk (šaltas vanduo, šaltas gėrimas), baju merah (raudoni marškiniai). Užtat malajų kalbos būdvardžiai niekada nekeičia formos: nėra nei daugiskaitos, nei giminės, nei linksnių, ir su daiktavardžiu jų derinti nereikia. Pasakyti būdvardį pirmą, pavyzdžiui, besar rumah, yra tipiška klaida, kurią lemia lietuviška tvarka; malajų kalboje taip nesakoma.",
+					"Kai būdvardis eina po užbaigto veiksnio, pavyzdžiui, rumah itu (tas namas), jis vienas yra visas tarinys, ir „yra“ nereikia: Rumah itu besar (tas namas didelis). Palyginkite su rumah besar itu (tas didelis namas): tai tik daiktavardžio junginys, o ne sakinys. Tokiame sakinyje prieš būdvardį nereikia nei ialah, nei adalah. Du būdvardžiai jungiami jungtuku dan (ir): Kopi ini panas dan manis (ši kava karšta ir saldi).",
+					"Yang (kuris, tas, kuris) prieš būdvardį atlieka du darbus. Be daiktavardžio jis išskiria vieną daiktą iš kitų, panašiai kaip lietuviškas įvardžiuotinis būdvardis „raudonasis“: Saya mahu yang merah, bukan yang biru (noriu raudonojo, o ne mėlynojo). Po daiktavardžio jis išskiria vieną daiktą iš kelių arba prideda antrą apibūdinimą: kucing kecil yang comel (miela maža katytė, pažodžiui „katė maža kuri miela“), baju putih yang cantik (gražūs balti marškiniai). Trumpas, paprastas būdvardis, pavyzdžiui, kecil (mažas) ar putih (baltas), paprastai eina iškart po daiktavardžio, o antrasis pridedamas su yang. Kitas yang vartosenas išmoksite vėliau."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Saya suka baju merah itu.",
+						"translation": "Man patinka tie raudoni marškiniai.",
+						"focus": "baju merah",
+						"distractors": [
+							"merah baju",
+							"baju ialah merah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Rumah itu besar.",
+						"translation": "Tas namas didelis.",
+						"focus": "besar",
+						"distractors": [
+							"ialah besar",
+							"ada besar"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Saya mahu yang merah, bukan yang biru.",
+						"translation": "Noriu raudonojo, o ne mėlynojo.",
+						"focus": "yang merah",
+						"distractors": [
+							"merah yang",
+							"itu merah"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Kopi ini panas dan manis.",
+						"translation": "Ši kava karšta ir saldi.",
+						"focus": "panas dan manis",
+						"distractors": [
+							"panas manis dan",
+							"dan panas manis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "Dia ada kucing kecil yang comel.",
+						"translation": "Ji turi mielą mažą katytę.",
+						"focus": "kucing kecil yang comel",
+						"distractors": [
+							"kecil kucing yang comel",
+							"comel kecil kucing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Saya mahu air sejuk.",
+						"translation": "Norėčiau šalto gėrimo.",
+						"focus": "air sejuk",
+						"distractors": [
+							"sejuk air",
+							"air ialah sejuk"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"besar",
+					"kecil",
+					"merah",
+					"panas",
+					"sejuk",
+					"yang"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "This and that: ini and itu",
+			"lesson": {
+				"id": "a1-ini-itu",
+				"level": "a1",
+				"title": "Šis ir tas: ini ir itu, sini, situ, sana",
+				"summary": "Ini (šis) ir itu (tas) eina po daiktavardžio: buku ini, rumah itu. Sakinio pradžioje jie reiškia „tai yra“, „čia yra“: Ini buku saya. Itu taip pat rodo, kad kalbama apie jau žinomą dalyką. Sini, situ ir sana reiškia „čia“, „ten“ ir „va ten, toliau“.",
+				"pattern": [
+					"daiktavardis + ini / itu: buku ini (ši knyga), rumah itu (tas namas)",
+					"Ini / Itu + daiktavardis = tai yra: Ini buku saya.",
+					"sini (čia), situ (ten, prie jūsų), sana (ten, toliau): di sini, ke sana"
+				],
+				"body": [
+					"Ini reiškia „šis“, o itu – „tas“. Kaip ir būdvardžiai, jie eina po daiktavardžio, nors lietuviškai sakome juos prieš jį: buku ini (ši knyga), rumah itu (tas namas), kereta baharu itu (tas naujas automobilis). Pagal skaičių ir giminę jie nekinta: buku ini gali būti ir „ši knyga“, ir „šios knygos“. Sakyti ini buku, kai norima pasakyti „ši knyga“, yra dažna klaida, nes tokia tvarka reiškia ką kita.",
+					"Sakinio pradžioje prieš daiktavardį ini ir itu reiškia „tai yra“, ir jokio papildomo žodžio nereikia: Ini buku saya (tai mano knyga), Itu rumah kawan saya (ten mano draugo namas). Taigi tvarka keičia prasmę: buku ini yra „ši knyga“, o Ini buku – „tai knyga“. Be to, itu dažnai rodo, kad kalbama apie abiem pašnekovams jau žinomą dalyką; lietuviškai čia kartais sakome „tas“, o kartais nieko: Saya beli kereta semalam. Kereta itu berwarna biru (vakar nusipirkau automobilį. Tas automobilis mėlynas).",
+					"Vietai nusakyti malajų kalba turi tris žodžius: sini (čia, prie manęs), situ (ten, prie jūsų arba ką tik minėtoje vietoje) ir sana (va ten, toli nuo mūsų abiejų). Lietuviškai ir situ, ir sana dažnai verčiame tuo pačiu „ten“, todėl galvokite, prie ko ta vieta yra arčiau. Šie žodžiai vartojami po di, ke ir dari: Mari duduk di sini (ateik, sėskis čia), Kunci awak ada di situ (tavo raktai ten, prie tavęs), Pejabat saya di sana (mano biuras va ten), Dia datang dari sana (jis atėjo iš ten). Kasdienėje šnekoje ini ir itu dažnai trumpinami į ni ir tu, pavyzdžiui, buku ni ir rumah tu; rašykite visas formas."
+				],
+				"examples": [
+					{
+						"id": "a1-ini-itu-1",
+						"text": "Saya suka rumah itu.",
+						"translation": "Man patinka tas namas.",
+						"focus": "rumah itu",
+						"distractors": [
+							"itu rumah",
+							"situ rumah"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-2",
+						"text": "Ini buku saya.",
+						"translation": "Tai mano knyga.",
+						"focus": "Ini",
+						"distractors": [
+							"Sini",
+							"Situ"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-3",
+						"text": "Kedai itu tutup pada hari Ahad.",
+						"translation": "Ta parduotuvė sekmadieniais nedirba.",
+						"focus": "Kedai itu",
+						"distractors": [
+							"Itu kedai",
+							"Situ kedai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-4",
+						"text": "Saya beli kereta semalam. Kereta itu berwarna biru.",
+						"translation": "Vakar nusipirkau automobilį. Tas automobilis mėlynas.",
+						"focus": "Kereta itu",
+						"distractors": [
+							"Itu kereta",
+							"Situ kereta"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-5",
+						"text": "Mari duduk di sini.",
+						"translation": "Ateik, sėskis čia.",
+						"focus": "sini",
+						"distractors": [
+							"ini",
+							"itu"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-6",
+						"text": "Kunci awak ada di situ, di atas meja.",
+						"translation": "Tavo raktai ten, ant stalo. (prie tavęs)",
+						"focus": "situ",
+						"distractors": [
+							"itu",
+							"ini"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ini-itu-7",
+						"text": "Pejabat saya di sana, dekat stesen LRT.",
+						"translation": "Mano biuras va ten, prie LRT stoties. (toli nuo mūsų abiejų)",
+						"focus": "sana",
+						"distractors": [
+							"itu",
+							"ini"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ini",
+					"itu",
+					"sini",
+					"situ",
+					"sana"
+				]
+			}
+		}
+	]
+}

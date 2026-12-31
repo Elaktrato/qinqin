@@ -1,0 +1,1962 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The dative: dem, der, einem, den ...-n (plural)",
+			"lesson": {
+				"id": "a2-dative-articles",
+				"level": "a2",
+				"title": "Kasus datif: dem, der, einem, den ...-n",
+				"summary": "Datif menjawab soalan wem? (kepada siapa?). Artikelnya berubah: maskulin dan neuter dem/einem, feminin der/einer, jamak den, dan kata nama jamak mendapat tambahan -n.",
+				"pattern": [
+					"m/n: dem / einem / meinem · f: der / einer / meiner",
+					"jamak: den + kata nama + -n (den Kindern, den Freunden)"
+				],
+				"body": [
+					"Datif ialah kasus untuk objek tak langsung, iaitu orang yang anda beri sesuatu, bantu atau tunjukkan sesuatu. Kata tanyanya ialah wem? (kepada siapa?). Datif juga digunakan selepas kata kerja dan kata sendi nama tertentu, yang akan anda temui dalam pelajaran seterusnya. Dalam bahasa Melayu, penerima biasanya ditandai dengan kata sendi nama kepada, dan kata namanya tidak berubah: “Saya memberikan bola kepada budak itu”. Dalam bahasa Jerman, artikel yang menunjukkan kasus, jadi artikel itulah yang mesti anda ubah.",
+					"Bentuknya: maskulin dan neuter menggunakan dem dan einem (der Mann menjadi dem Mann, das Kind menjadi dem Kind), feminin menggunakan der dan einer (die Frau menjadi der Frau). Akhiran yang sama digunakan untuk kein dan kata ganti nama milik: keinem, meinem, deinem, unserem, dan keiner, meiner, ihrer. Dalam bentuk jamak, artikelnya den dan kata nama mendapat tambahan -n: die Kinder menjadi den Kindern, die Freunde menjadi den Freunden. Jika bentuk jamak itu sudah berakhir dengan -n atau -s, tiada apa-apa yang ditambah: den Frauen, den Autos.",
+					"Satu perangkap yang biasa: der untuk datif feminin kelihatan sama dengan der untuk nominatif maskulin, jadi kata nama itu mudah disangka maskulin. Ingat: der Frau bukan maskulin, tetapi feminin dalam kasus datif. Satu lagi kesalahan yang kerap berlaku ialah terlupa -n pada bentuk jamak (den Kinder dan bukannya den Kindern).",
+					"Contoh kontras Ich frage den Lehrer menggunakan akusatif, kerana fragen memerlukan objek akusatif (wen?, siapa yang ditanya?). Berhati-hati, kerana dalam bahasa Melayu kita “bertanya kepada” seseorang, jadi mudah tersilap memilih datif. Bandingkan den Lehrer (akusatif, maskulin tunggal) dengan den Gästen (datif jamak): kedua-duanya bermula dengan den, tetapi dalam datif jamak kata nama mendapat tambahan -n, dan datif maskulin tunggal ialah dem."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-articles-1",
+						"text": "Ich helfe dem Kind.",
+						"translation": "Saya sedang membantu budak itu.",
+						"focus": "dem",
+						"distractors": [
+							"den",
+							"das",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-articles-2",
+						"text": "Wir fahren mit der Straßenbahn.",
+						"translation": "Kami pergi dengan trem.",
+						"focus": "der",
+						"distractors": [
+							"die",
+							"dem",
+							"den"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-articles-3",
+						"text": "Das Fahrrad gehört einem Freund von mir.",
+						"translation": "Basikal itu milik seorang kawan saya.",
+						"focus": "einem",
+						"distractors": [
+							"einen",
+							"ein",
+							"eine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-articles-4",
+						"text": "Ana zeigt den Kindern die Stadt.",
+						"translation": "Ana menunjukkan bandar itu kepada kanak-kanak itu.",
+						"focus": "Kindern",
+						"distractors": [
+							"Kinder",
+							"Kind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-articles-5",
+						"text": "Ich spreche mit einer Kollegin.",
+						"translation": "Saya sedang bercakap dengan seorang rakan sekerja perempuan.",
+						"focus": "einer",
+						"distractors": [
+							"eine",
+							"einem",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-articles-6",
+						"text": "Das Essen schmeckt den Gästen.",
+						"translation": "Para tetamu suka akan makanan itu. (secara harfiah: Makanan itu sedap bagi para tetamu.)",
+						"focus": "den Gästen",
+						"distractors": [
+							"die Gäste",
+							"den Gäste",
+							"der Gäste"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-articles-7",
+						"text": "Ich frage den Lehrer.",
+						"translation": "Saya bertanya kepada guru itu.",
+						"focus": "den",
+						"distractors": [
+							"dem",
+							"der"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"der",
+					"ein",
+					"kein",
+					"mein"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Verbs with a dative object (helfen, gefallen, gehören, danken, schmecken)",
+			"lesson": {
+				"id": "a2-dative-verbs",
+				"level": "a2",
+				"title": "Kata kerja dengan datif: helfen, gefallen, gehören, danken, schmecken",
+				"summary": "Sesetengah kata kerja memerlukan objek datif, bukan objek akusatif: Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm. Pelajari setiap kata kerja ini bersama-sama kasusnya.",
+				"pattern": [
+					"jemandem helfen / danken / gratulieren / antworten",
+					"etwas gefällt / gehört / schmeckt + jemandem (mir, dir, ihm ...)"
+				],
+				"body": [
+					"Kebanyakan kata kerja Jerman yang berobjek memerlukan objek akusatif. Satu kumpulan kecil yang sangat kerap digunakan memerlukan datif: helfen (membantu), danken (berterima kasih), gratulieren (mengucapkan tahniah), antworten (menjawab), gefallen (menarik hati, disukai), gehören (milik, kepunyaan) dan schmecken (terasa sedap). Pelajarinya bersama-sama kasusnya: jemandem helfen, jemandem danken.",
+					"Kumpulan ini mengelirukan kerana bahasa Melayu tidak selalu memberikan petunjuk. Kita berterima kasih “kepada” seseorang, dan itu sepadan dengan datif, tetapi kita “membantu seseorang” dengan objek langsung tanpa kata sendi nama. Bentuk awak atau saya pula tidak berubah mengikut kasus. Jadi kesalahan yang mudah berlaku ialah Ich helfe dich atau Ich danke dich. Dalam bahasa Jerman mesti Ich helfe dir, Ich danke dir.",
+					"Dengan gefallen dan schmecken, susunannya terbalik berbanding “suka” dalam bahasa Melayu: benda yang disukai menjadi subjek, dan orang yang menyukainya berada dalam datif. Der Film gefällt mir secara harfiah bermaksud “filem itu menarik hati saya”, iaitu “saya suka filem itu”. Kata kerja mengikut filem itu (gefällt), bukan orangnya. Das Essen schmeckt mir bermaksud “saya suka makanan itu” (rasanya sedap bagi saya). Dalam bentuk jamak: Die Schuhe gefallen mir. Gehören berfungsi dengan cara yang sama: Die Tasche gehört mir (beg itu milik saya).",
+					"Kata ganti nama datif ialah mir, dir, ihm, ihr, ihm, uns, euch, ihnen dan bentuk sopan Ihnen. Dalam contoh kontras Ich rufe dich morgen an, kata kerja anrufen memerlukan akusatif (dich). Bandingkan Ich helfe dir (datif) dengan Ich rufe dich an (akusatif). Besuchen, fragen dan sehen juga memerlukan akusatif."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-verbs-1",
+						"text": "Ich helfe meiner Mutter.",
+						"translation": "Saya sedang membantu ibu saya.",
+						"focus": "meiner",
+						"distractors": [
+							"meine",
+							"meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-verbs-2",
+						"text": "Der Film gefällt mir.",
+						"translation": "Saya suka filem itu. (secara harfiah: Filem itu menarik hati saya.)",
+						"focus": "mir",
+						"distractors": [
+							"mich",
+							"ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-verbs-3",
+						"text": "Gehört die Tasche dir?",
+						"translation": "Adakah beg itu milik awak?",
+						"focus": "dir",
+						"distractors": [
+							"dich",
+							"du"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-verbs-4",
+						"text": "Wir danken Ihnen für die Hilfe.",
+						"translation": "Kami berterima kasih kepada anda (sopan) atas bantuan anda.",
+						"focus": "Ihnen",
+						"distractors": [
+							"Sie",
+							"Ihre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-verbs-5",
+						"text": "Schmeckt dir die Suppe?",
+						"translation": "Awak suka sup itu? (secara harfiah: Sedapkah sup itu bagi awak?)",
+						"focus": "dir",
+						"distractors": [
+							"dich",
+							"du"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-verbs-6",
+						"text": "Ich gratuliere dir zum Geburtstag.",
+						"translation": "Selamat hari jadi! (secara harfiah: Saya mengucapkan tahniah kepada awak sempena hari jadi awak.)",
+						"focus": "gratuliere dir",
+						"distractors": [
+							"gratuliere dich",
+							"gratuliert dich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-verbs-7",
+						"text": "Ich rufe dich morgen an.",
+						"translation": "Saya akan menelefon awak esok.",
+						"focus": "dich",
+						"distractors": [
+							"dir",
+							"du"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"helfen",
+					"gefallen",
+					"gehören",
+					"danken",
+					"schmecken",
+					"gratulieren",
+					"antworten"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Verbs with dative and accusative (geben, schenken, zeigen) and object order",
+			"lesson": {
+				"id": "a2-dative-accusative",
+				"level": "a2",
+				"title": "Datif dan akusatif bersama-sama: geben, schenken, zeigen dan susunan objek",
+				"summary": "Geben, schenken, zeigen, bringen dan erklären mempunyai dua objek: orang dalam datif dan benda dalam akusatif. Dua kata nama: datif sebelum akusatif. Kata ganti nama akusatif diletakkan sebelum datif.",
+				"pattern": [
+					"Ich gebe + datif (dem Mann) + akusatif (das Buch)",
+					"Ich gebe + es / ihn / sie + datif (dir, dem Mann)"
+				],
+				"body": [
+					"Kata kerja seperti geben (memberi), schenken (menghadiahkan), zeigen (menunjukkan), bringen (membawa), erklären (menerangkan) dan schicken (menghantar) mempunyai dua objek: orang yang menerima sesuatu (datif) dan bendanya (akusatif). Ich schenke meiner Schwester ein Buch bermaksud “Saya menghadiahkan sebuah buku kepada adik perempuan saya”. Soalan untuk orang ialah wem? (kepada siapa?), untuk benda was? (apa?).",
+					"Susunan objek mengikut peraturan. Apabila kedua-dua objek ialah kata nama, biasanya datif dahulu dan akusatif kemudian: Ich gebe dem Kind den Ball. Dalam bahasa Melayu, susunan dengan kepada adalah sebaliknya, iaitu benda dahulu: “Saya memberikan bola kepada budak itu”. Apabila satu objek ialah kata ganti nama, kata ganti nama itu mendahului kata nama: Kannst du mir das Foto zeigen? Apabila kedua-duanya kata ganti nama, akusatif mendahului datif: Ich gebe es dir, Ich zeige ihn dir. Susunan ini serupa dengan “Saya memberikannya kepada awak”, tetapi bahasa Jerman tidak memerlukan kata seperti kepada di sini: bentuk datif sudah menunjukkan penerimanya.",
+					"Dalam contoh kontras Ich gebe es meinem Bruder, bendanya ialah kata ganti nama es (akusatif), jadi kata itu mendahului datif meinem Bruder. Bandingkan Ich gebe meinem Bruder das Geld (dua kata nama, datif dahulu) dengan Ich gebe es meinem Bruder (kata ganti nama akusatif dahulu). Kesalahan biasa ialah meletakkan kata ganti nama itu selepas datif, seperti dalam ayat dengan dua kata nama: Ich gebe meinem Bruder es adalah salah."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-accusative-1",
+						"text": "Ich schenke meiner Schwester ein Buch.",
+						"translation": "Saya menghadiahkan sebuah buku kepada adik perempuan saya.",
+						"focus": "meiner",
+						"distractors": [
+							"meine",
+							"meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-accusative-2",
+						"text": "Ich gebe es meinem Bruder.",
+						"translation": "Saya memberikannya kepada adik lelaki saya. (-nya = benda itu)",
+						"focus": "es",
+						"distractors": [
+							"ihm",
+							"er"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-accusative-3",
+						"text": "Kannst du mir das Foto zeigen?",
+						"translation": "Bolehkah awak tunjukkan foto itu kepada saya?",
+						"focus": "mir",
+						"distractors": [
+							"mich",
+							"ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-accusative-4",
+						"text": "Wem gibst du die Blumen?",
+						"translation": "Kepada siapakah awak memberikan bunga itu?",
+						"focus": "Wem",
+						"distractors": [
+							"Wen",
+							"Wer"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-accusative-5",
+						"text": "Petra zeigt den Gästen ihre Wohnung.",
+						"translation": "Petra menunjukkan rumahnya kepada para tetamu.",
+						"focus": "den Gästen",
+						"distractors": [
+							"die Gäste",
+							"der Gäste"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-accusative-6",
+						"text": "Der Kellner bringt uns die Rechnung.",
+						"translation": "Pelayan itu membawakan bil kepada kami.",
+						"focus": "uns",
+						"distractors": [
+							"wir",
+							"unser"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"geben",
+					"schenken",
+					"zeigen",
+					"bringen",
+					"erklären",
+					"wem"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Prepositions with the accusative (für, ohne, durch, gegen, um)",
+			"lesson": {
+				"id": "a2-accusative-prepositions",
+				"level": "a2",
+				"title": "Kata sendi nama dengan akusatif: für, ohne, durch, gegen, um",
+				"summary": "Selepas für (untuk), ohne (tanpa), durch (melalui), gegen (menentang, melanggar) dan um (mengelilingi, pada pukul), akusatif sentiasa digunakan: für meinen Vater, ohne den Hund.",
+				"pattern": [
+					"für / ohne / durch / gegen / um + akusatif",
+					"für den / einen / meinen Vater · für die Mutter · für das Kind"
+				],
+				"body": [
+					"Lima kata sendi nama yang biasa sentiasa memerlukan akusatif: für (untuk), ohne (tanpa), durch (melalui), gegen (menentang; juga apabila sesuatu melanggar sesuatu) dan um (mengelilingi; um acht Uhr, pada pukul lapan). Kelimanya mudah diingat sebagai satu kumpulan, contohnya dengan kata rekaan FUDGO: für, um, durch, gegen, ohne.",
+					"Dalam akusatif, hanya maskulin yang jelas berubah: der Vater menjadi den Vater, ein Freund menjadi einen Freund, mein Bruder menjadi meinen Bruder. Feminin, neuter dan jamak kekal sama seperti dalam nominatif: für die Mutter, für das Kind, für die Kinder. Jadi pada maskulinlah akhiran paling kerap terlupa, lebih-lebih lagi kerana dalam bahasa Melayu tiada kata yang berubah selepas untuk atau tanpa: für mein Vater salah, für meinen Vater betul.",
+					"Beberapa perkara tentang makna. Ohne sering digunakan tanpa artikel: Kaffee ohne Zucker. Um juga bermaksud mengelilingi sesuatu dalam ruang: Die Kinder laufen um das Haus. Gegen bermaksud menentang, tetapi juga digunakan apabila sesuatu dilanggar: gegen einen Baum fahren (melanggar pokok dengan kenderaan).",
+					"Contoh kontras menggunakan mit, yang memerlukan datif: mit ihrem Bruder. Bandingkan pasangan berlawanan mit dan ohne: mit meinem Freund (datif), ohne meinen Freund (akusatif). Maknanya berlawanan dan kasusnya berbeza, jadi pelajarinya secara berasingan."
+				],
+				"examples": [
+					{
+						"id": "a2-accusative-prepositions-1",
+						"text": "Das Geschenk ist für meinen Vater.",
+						"translation": "Hadiah itu untuk bapa saya.",
+						"focus": "meinen",
+						"distractors": [
+							"meinem",
+							"mein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-accusative-prepositions-2",
+						"text": "Wir gehen ohne den Hund spazieren.",
+						"translation": "Kami pergi bersiar-siar tanpa anjing itu.",
+						"focus": "den Hund",
+						"distractors": [
+							"dem Hund",
+							"der Hund"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-accusative-prepositions-3",
+						"text": "Wir fahren durch den Tunnel.",
+						"translation": "Kami memandu melalui terowong itu.",
+						"focus": "den",
+						"distractors": [
+							"dem",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-accusative-prepositions-4",
+						"text": "Der Bus ist gegen einen Baum gefahren.",
+						"translation": "Bas itu telah melanggar sebatang pokok.",
+						"focus": "einen",
+						"distractors": [
+							"einem",
+							"ein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-accusative-prepositions-5",
+						"text": "Die Kinder laufen um das Haus.",
+						"translation": "Kanak-kanak itu berlari mengelilingi rumah itu.",
+						"focus": "das",
+						"distractors": [
+							"dem",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-accusative-prepositions-6",
+						"text": "Ana geht mit ihrem Bruder ins Kino.",
+						"translation": "Ana pergi ke pawagam dengan abangnya.",
+						"focus": "ihrem",
+						"distractors": [
+							"ihren",
+							"ihre"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"für",
+					"ohne",
+					"durch",
+					"gegen",
+					"um"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Prepositions with the dative (mit, bei, von, zu, aus, nach, seit, gegenüber)",
+			"lesson": {
+				"id": "a2-dative-prepositions",
+				"level": "a2",
+				"title": "Kata sendi nama dengan datif: mit, bei, von, zu, aus, nach, seit, gegenüber",
+				"summary": "Selepas aus, bei, mit, nach, seit, von, zu dan gegenüber, datif sentiasa digunakan, walaupun ada pergerakan: zum Arzt, aus der Schweiz, mit dem Bus.",
+				"pattern": [
+					"aus / bei / mit / nach / seit / von / zu / gegenüber + datif",
+					"zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+				],
+				"body": [
+					"Lapan kata sendi nama yang biasa sentiasa memerlukan datif: aus (dari, keluar dari), bei (di tempat seseorang, berdekatan), mit (dengan; juga untuk kenderaan), nach (selepas; ke, untuk bandar dan kebanyakan negara), seit (sejak, selama), von (dari, daripada), zu (ke, kepada) dan gegenüber (bertentangan dengan). Datif kekal walaupun anda bercakap tentang pergerakan: Ich gehe zum Arzt (Saya pergi berjumpa doktor), Ich komme aus der Schweiz. Jangan bertukar kepada akusatif hanya kerana seseorang pergi ke sesuatu tempat.",
+					"Sebahagian daripadanya bergabung dengan artikel: zu dem menjadi zum, zu der menjadi zur, bei dem menjadi beim, von dem menjadi vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Gegenüber juga boleh diletakkan selepas kata nama, dan dengan kata ganti nama memang sentiasa begitu: mir gegenüber.",
+					"Seit digunakan untuk sesuatu yang bermula pada masa lalu dan masih berlangsung, dan kata kerjanya dalam kala kini: Seit einem Jahr lerne ich Deutsch. Dalam bahasa Melayu kita sering menggunakan sudah di sini (“Sudah setahun saya belajar bahasa Jerman”), jadi mudah tersilap memilih Perfekt. Ich habe seit einem Jahr Deutsch gelernt salah di sini: untuk sesuatu yang masih berlangsung, bahasa Jerman menggunakan kala kini dengan seit.",
+					"Bentuk selepas mit paling kerap menimbulkan kesalahan: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. Contoh kontras menggunakan ohne, iaitu kata sendi nama dengan akusatif: ohne meinen Freund. Bandingkan mit meinem Freund (datif) dengan ohne meinen Freund (akusatif)."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-prepositions-1",
+						"text": "Marko kommt aus der Schweiz.",
+						"translation": "Marko berasal dari Switzerland.",
+						"focus": "der",
+						"distractors": [
+							"die",
+							"dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-prepositions-2",
+						"text": "Ich wohne bei meinen Eltern.",
+						"translation": "Saya tinggal dengan ibu bapa saya.",
+						"focus": "meinen Eltern",
+						"distractors": [
+							"meine Eltern",
+							"meiner Eltern"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-prepositions-3",
+						"text": "Nach dem Unterricht gehen wir nach Hause.",
+						"translation": "Selepas kelas, kami pulang ke rumah.",
+						"focus": "dem",
+						"distractors": [
+							"den",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-prepositions-4",
+						"text": "Seit einem Jahr lerne ich Deutsch.",
+						"translation": "Sudah setahun saya belajar bahasa Jerman. (masih belajar sekarang)",
+						"focus": "einem",
+						"distractors": [
+							"einen",
+							"ein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-prepositions-5",
+						"text": "Ich gehe heute zum Arzt.",
+						"translation": "Saya akan pergi berjumpa doktor hari ini.",
+						"focus": "zum",
+						"distractors": [
+							"zur",
+							"zu den"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dative-prepositions-6",
+						"text": "Die Apotheke ist gegenüber dem Bahnhof.",
+						"translation": "Farmasi itu bertentangan dengan stesen kereta api.",
+						"focus": "dem",
+						"distractors": [
+							"den",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-prepositions-7",
+						"text": "Ich komme ohne meinen Freund.",
+						"translation": "Saya datang tanpa teman lelaki saya.",
+						"focus": "meinen",
+						"distractors": [
+							"meinem",
+							"mein"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aus",
+					"bei",
+					"mit",
+					"nach",
+					"seit",
+					"von",
+					"zu",
+					"gegenüber"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Two-way prepositions: wo? + dative, wohin? + accusative (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
+			"lesson": {
+				"id": "a2-two-way-prepositions",
+				"level": "a2",
+				"title": "Kata sendi nama dua kasus: wo? dan wohin?",
+				"summary": "Sembilan kata sendi nama (in, an, auf, unter, über, vor, hinter, neben, zwischen) memerlukan datif untuk wo? (di mana?) dan akusatif untuk wohin? (ke mana?). Perbezaannya mirip dengan di dan ke dalam bahasa Melayu.",
+				"pattern": [
+					"wo? → kata sendi nama + datif: auf dem Tisch, im Garten",
+					"wohin? → kata sendi nama + akusatif: auf den Tisch, ins Kino"
+				],
+				"body": [
+					"Kata sendi nama in, an, auf, unter, über, vor, hinter, neben dan zwischen disebut kata sendi nama dua kasus (Wechselpräpositionen). Apabila sesuatu berada di sesuatu tempat dan anda bertanya wo? (di mana?), datif digunakan: Das Buch liegt auf dem Tisch. Apabila sesuatu bergerak menuju ke sesuatu tempat dan anda bertanya wohin? (ke mana?), akusatif digunakan: Ich lege das Buch auf den Tisch.",
+					"Bahasa Melayu membuat perbezaan yang serupa dengan di dan ke: “Kanak-kanak itu bermain di taman”, tetapi “Kanak-kanak itu berlari ke taman”. Bahasa Jerman menunjukkannya dengan kasus, bagi kesemua sembilan kata sendi nama ini: unter dem Tisch (di bawah meja, kedudukan), unter den Tisch (ke bawah meja, pergerakan). Namun jangan hanya bergantung pada di dan ke. Dengan meletakkan atau menggantung, bahasa Melayu lazim menggunakan di atau pada (“meletakkan buku di atas meja”), sedangkan bahasa Jerman memerlukan akusatif. Jadi tanya diri anda setiap kali: adakah berlaku pergerakan ke tempat baharu?",
+					"Sesetengah bentuk bergabung dengan artikel: in dem menjadi im, in das menjadi ins, an dem menjadi am, an das menjadi ans. Sebab itulah kita berkata Wir gehen ins Kino (ke mana?), tetapi Wir sind im Kino (di mana?).",
+					"Dalam contoh kontras Wir fahren morgen zur Oma, kata sendi namanya ialah zu, yang sentiasa memerlukan datif walaupun ada pergerakan (ke mana?). Peraturan wo/wohin hanya untuk sembilan kata sendi nama dalam pelajaran ini. Zu, nach dan aus sentiasa memerlukan datif, manakala für, durch dan um sentiasa memerlukan akusatif, tidak kira apa soalannya."
+				],
+				"examples": [
+					{
+						"id": "a2-two-way-prepositions-1",
+						"text": "Das Buch liegt auf dem Tisch.",
+						"translation": "Buku itu ada di atas meja.",
+						"focus": "dem",
+						"distractors": [
+							"den",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-way-prepositions-2",
+						"text": "Ich lege das Buch auf den Tisch.",
+						"translation": "Saya meletakkan buku itu di atas meja. (perbuatan: buku berpindah ke situ)",
+						"focus": "den",
+						"distractors": [
+							"dem",
+							"der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-way-prepositions-3",
+						"text": "Wir gehen heute Abend ins Kino.",
+						"translation": "Kami akan pergi ke pawagam malam ini.",
+						"focus": "ins",
+						"distractors": [
+							"im",
+							"in dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-two-way-prepositions-4",
+						"text": "Die Kinder spielen im Garten.",
+						"translation": "Kanak-kanak itu sedang bermain di taman.",
+						"focus": "im",
+						"distractors": [
+							"ins",
+							"in den"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-way-prepositions-5",
+						"text": "Hängst du das Bild an die Wand?",
+						"translation": "Awak akan gantung gambar itu pada dinding? (perbuatan menggantung)",
+						"focus": "die",
+						"distractors": [
+							"der",
+							"dem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-way-prepositions-6",
+						"text": "Die Katze schläft unter dem Bett.",
+						"translation": "Kucing itu sedang tidur di bawah katil.",
+						"focus": "dem",
+						"distractors": [
+							"das",
+							"den"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-two-way-prepositions-7",
+						"text": "Wir fahren morgen zur Oma.",
+						"translation": "Kami akan pergi ke rumah nenek esok.",
+						"focus": "zur",
+						"distractors": [
+							"zum",
+							"zu die"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"in",
+					"an",
+					"auf",
+					"unter",
+					"über",
+					"vor",
+					"hinter",
+					"neben",
+					"zwischen",
+					"wo",
+					"wohin"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Position verbs: stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+			"lesson": {
+				"id": "a2-stellen-stehen",
+				"level": "a2",
+				"title": "Kata kerja kedudukan: stellen dan stehen, legen dan liegen, setzen dan sitzen, hängen",
+				"summary": "Pasangan kata kerja ini membezakan perbuatan (stellen, legen, setzen + akusatif, wohin?) daripada keadaan (stehen, liegen, sitzen + datif, wo?). Hängen digunakan untuk kedua-duanya.",
+				"pattern": [
+					"stellen / legen / setzen / hängen + wohin? + akusatif",
+					"stehen / liegen / sitzen / hängen + wo? + datif"
+				],
+				"body": [
+					"Bahasa Jerman menyatakan bagaimana sesuatu itu berkedudukan: menegak (stehen), mendatar (liegen), duduk (sitzen) atau tergantung (hängen). Bahasa Melayu selalunya cukup dengan “meletakkan” dan “ada” atau “berada”, tetapi bahasa Jerman memilih kata kerja mengikut kedudukan. Botol di dalam peti sejuk berdiri (steht), telefon di atas meja terbaring (liegt), gambar pada dinding tergantung (hängt).",
+					"Setiap kedudukan mempunyai dua makna: perbuatan dan keadaan. Kata kerja perbuatan menyatakan bahawa seseorang mengalihkan sesuatu: stellen (meletakkan secara menegak), legen (meletakkan secara mendatar, membaringkan), setzen (mendudukkan), hängen (menggantung). Kata kerja ini digunakan dengan wohin? dan akusatif: Ich stelle die Flasche in den Kühlschrank. Kata kerja keadaan menyatakan di mana sesuatu sudah berada: stehen, liegen, sitzen, hängen. Kata kerja ini digunakan dengan wo? dan datif: Die Flasche steht im Kühlschrank. Kata kerja perbuatan beraturan (stellte, gestellt), kata kerja keadaan tidak beraturan (stand, gestanden). Untuk orang, gunakan sich setzen: Ana setzt sich auf den Stuhl, kemudian Ana sitzt auf dem Stuhl.",
+					"Dalam bahasa Melayu, “duduk” boleh bermaksud perbuatan dan juga keadaan, jadi setzen dan sitzen mudah tertukar. Satu lagi kesalahan biasa ialah Ich liege das Handy auf den Tisch dan bukannya Ich lege das Handy auf den Tisch. Peraturan yang membantu: kata kerja perbuatan (legen, setzen, stellen) mempunyai objek akusatif dan memerlukan akusatif selepas kata sendi nama (wohin?); kata kerja keadaan (liegen, sitzen, stehen) tidak mempunyai objek dan memerlukan datif (wo?). Selain itu, liegen dan sitzen mempunyai huruf i, manakala legen dan setzen mempunyai huruf e.",
+					"Dalam contoh kontras Ich hänge die Lampe über den Tisch, bentuk kala kini hängen sama untuk perbuatan dan keadaan. Perbezaannya terlihat pada objek dan kasus: über den Tisch (akusatif, ke mana saya menggantungnya?) dan an der Wand (datif, di mana benda itu tergantung?). Dalam Perfekt bentuknya berbeza: ich habe gehängt (perbuatan) dan es hat gehangen (keadaan)."
+				],
+				"examples": [
+					{
+						"id": "a2-stellen-stehen-1",
+						"text": "Ich stelle die Flasche in den Kühlschrank.",
+						"translation": "Saya meletakkan botol itu di dalam peti sejuk. (perbuatan, secara menegak)",
+						"focus": "stelle",
+						"distractors": [
+							"stehe",
+							"steht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-stellen-stehen-2",
+						"text": "Die Flasche steht im Kühlschrank.",
+						"translation": "Botol itu ada di dalam peti sejuk. (keadaan, berdiri menegak)",
+						"focus": "steht",
+						"distractors": [
+							"stellt",
+							"stehen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-stellen-stehen-3",
+						"text": "Leg das Handy bitte auf den Tisch!",
+						"translation": "Tolong letakkan telefon bimbit itu di atas meja!",
+						"focus": "Leg",
+						"distractors": [
+							"Lieg",
+							"Liegt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-stellen-stehen-4",
+						"text": "Das Handy liegt auf dem Sofa.",
+						"translation": "Telefon bimbit itu ada di atas sofa. (keadaan, terletak mendatar)",
+						"focus": "liegt",
+						"distractors": [
+							"legt",
+							"liegen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-stellen-stehen-5",
+						"text": "Ana setzt sich auf den Stuhl.",
+						"translation": "Ana duduk di atas kerusi itu. (perbuatan: dari berdiri ke duduk)",
+						"focus": "setzt",
+						"distractors": [
+							"sitzt",
+							"sitzen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-stellen-stehen-6",
+						"text": "Luka sitzt am Fenster.",
+						"translation": "Luka sedang duduk di tepi tingkap. (keadaan)",
+						"focus": "sitzt",
+						"distractors": [
+							"setzt",
+							"sitzen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-stellen-stehen-7",
+						"text": "Das Bild hängt an der Wand.",
+						"translation": "Gambar itu tergantung pada dinding.",
+						"focus": "der",
+						"distractors": [
+							"die",
+							"den"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-stellen-stehen-8",
+						"text": "Ich hänge die Lampe über den Tisch.",
+						"translation": "Saya menggantung lampu itu di atas meja. (perbuatan: lampu dipasang di situ)",
+						"focus": "den",
+						"distractors": [
+							"dem",
+							"der"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"stellen",
+					"stehen",
+					"legen",
+					"liegen",
+					"setzen",
+					"sitzen",
+					"hängen"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Reflexive verbs with the accusative (sich freuen, sich waschen, sich interessieren)",
+			"lesson": {
+				"id": "a2-reflexive",
+				"level": "a2",
+				"title": "Kata kerja refleksif: ich freue mich, du interessierst dich",
+				"summary": "Kata kerja refleksif mempunyai kata ganti nama refleksif yang berubah mengikut orang: mich, dich, sich, uns, euch, sich. Maknanya mirip dengan “diri”, tetapi bahasa Jerman menggunakannya pada banyak kata kerja yang tidak memerlukan “diri” dalam bahasa Melayu.",
+				"pattern": [
+					"ich freue mich · du freust dich · er/sie/es freut sich",
+					"wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+				],
+				"body": [
+					"Kata kerja refleksif (reflexives Verb) mempunyai kata ganti nama yang merujuk kembali kepada subjek, seperti “Saya membersihkan diri”: sich freuen (gembira, menantikan dengan gembira), sich waschen (membersihkan diri), sich interessieren für (berminat akan), sich treffen (berjumpa), sich beeilen (bergegas), sich setzen (duduk). Kamus menyenaraikan kata kerja itu dengan sich, tetapi dalam ayat kata ganti namanya berubah mengikut orang: mich, dich, sich, uns, euch, sich. Sich digunakan hanya untuk orang ketiga (er, sie, es, sie jamak, dan kata nama seperti Marko atau die Kinder) dan untuk bentuk sopan Sie. Kata diri dalam bahasa Melayu tidak perlu berubah, jadi Ich freue sich ialah kesalahan yang biasa dalam kalangan pelajar baharu.",
+					"Banyak kata kerja yang refleksif dalam bahasa Jerman tidak memerlukan “diri” dalam bahasa Melayu: kita hanya “bergegas”, “duduk”, “berjumpa” atau “ingat”, tetapi dalam bahasa Jerman sich beeilen, sich setzen, sich treffen, sich erinnern. Contoh lain: sich verspäten (terlewat), sich bedanken (mengucapkan terima kasih). Jadi pelajari setiap kata kerja bersama-sama sich.",
+					"Dalam klausa utama, kata ganti nama refleksif terletak betul-betul selepas kata kerja: Ich freue mich auf das Wochenende. Dalam ayat tanya atau selepas penyongsangan, kata itu terletak selepas subjek yang berupa kata ganti nama: Interessierst du dich für Fußball? Morgen treffen wir uns. Banyak kata kerja refleksif mempunyai kata sendi nama yang tetap: sich freuen auf (menantikan dengan gembira), sich interessieren für, sich erinnern an. Pelajarinya bersama-sama kata sendi nama itu.",
+					"Dalam contoh kontras Die Kinder lachen über den Witz, lachen (ketawa) tidak refleksif, jadi tiada sich. Setelah mempelajari beberapa kata kerja refleksif, anda mungkin tergoda untuk menambah sich pada kata kerja lain, tetapi lachen, spielen (bermain) dan zurückkommen (kembali) tidak refleksif. Lachen über bermaksud “mentertawakan” atau “ketawa tentang”."
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-1",
+						"text": "Ich freue mich auf das Wochenende.",
+						"translation": "Saya menantikan hujung minggu dengan gembira.",
+						"focus": "mich",
+						"distractors": [
+							"mir",
+							"sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-2",
+						"text": "Interessierst du dich für Fußball?",
+						"translation": "Adakah awak berminat akan bola sepak?",
+						"focus": "dich",
+						"distractors": [
+							"dir",
+							"sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-3",
+						"text": "Wir treffen uns um acht Uhr.",
+						"translation": "Kita berjumpa pada pukul lapan.",
+						"focus": "uns",
+						"distractors": [
+							"sich",
+							"unser"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-4",
+						"text": "Marko wäscht sich jeden Morgen.",
+						"translation": "Marko membersihkan diri setiap pagi.",
+						"focus": "sich",
+						"distractors": [
+							"er",
+							"ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-reflexive-5",
+						"text": "Ihr müsst euch beeilen!",
+						"translation": "Kamu semua mesti cepat!",
+						"focus": "euch",
+						"distractors": [
+							"sich",
+							"uns"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-6",
+						"text": "Setz dich bitte!",
+						"translation": "Duduklah! (kepada seorang yang dipanggil du)",
+						"focus": "dich",
+						"distractors": [
+							"dir",
+							"sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-reflexive-7",
+						"text": "Die Kinder lachen über den Witz.",
+						"translation": "Kanak-kanak itu mentertawakan jenaka itu.",
+						"focus": "lachen",
+						"distractors": [
+							"lachen sich",
+							"lacht",
+							"lachst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sich",
+					"freuen",
+					"waschen",
+					"interessieren",
+					"treffen",
+					"beeilen"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Reflexive pronouns in the dative (Ich wasche mir die Hände.)",
+			"lesson": {
+				"id": "a2-reflexive-dative",
+				"level": "a2",
+				"title": "Kata ganti nama refleksif dalam datif: Ich wasche mir die Hände",
+				"summary": "Apabila kata kerja refleksif mempunyai satu lagi objek dalam akusatif, kata ganti nama refleksifnya bertukar kepada datif: ich wasche mich, tetapi ich wasche mir die Hände. Perbezaannya terlihat hanya pada ich (mir) dan du (dir).",
+				"pattern": [
+					"ich wasche mich → ich wasche mir die Hände",
+					"datif: mir, dir, sich, uns, euch, sich"
+				],
+				"body": [
+					"Apabila saya membersihkan diri, kata ganti namanya dalam akusatif: Ich wasche mich. Apabila saya mencuci satu bahagian badan, atau melakukan sesuatu untuk diri sendiri, bahagian badan atau benda itu (die Hände, eine Jacke) menjadi objek akusatif, dan kata ganti nama refleksif bertukar kepada datif: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. Kata kerja ini tidak boleh mempunyai dua objek akusatif, jadi “diri saya” menjadi datif (kepada atau untuk diri saya).",
+					"Kata ganti nama refleksif datif ialah mir, dir, sich, uns, euch, sich. Bentuknya berbeza daripada akusatif hanya untuk ich (mich dan mir) dan du (dich dan dir). Untuk er, sie, es, wir, ihr, sie dan Sie bentuknya sama, jadi anda tidak perlu risau. Ungkapan yang biasa: sich die Zähne putzen (memberus gigi), sich die Haare kämmen (menyikat rambut), sich etwas kaufen (membeli sesuatu untuk diri sendiri), sich etwas wünschen (menginginkan sesuatu), sich etwas ansehen (melihat atau menonton sesuatu).",
+					"Perhatikan bahagian badan. Bahasa Melayu berkata “Saya mencuci tangan”, tanpa menyebut tangan siapa, atau “mencuci tangan saya”. Bahasa Jerman biasanya menyatakannya dengan kata ganti nama datif dan artikel takrif: Ich wasche mir die Hände. Ich wasche meine Hände tidak salah, tetapi kurang lazim. Apabila bahasa Melayu boleh berkata “untuk diri saya” (“Saya membeli jaket untuk diri saya”), bahasa Jerman menggunakan datif: Ich kaufe mir eine Jacke.",
+					"Dalam contoh kontras Ich wasche mich jeden Abend, tiada objek lain, jadi kata ganti nama refleksifnya akusatif (mich). Bandingkan Ich wasche mich (Saya membersihkan diri) dengan Ich wasche mir die Hände (Saya mencuci tangan)."
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-dative-1",
+						"text": "Ich wasche mir die Hände.",
+						"translation": "Saya sedang mencuci tangan.",
+						"focus": "mir",
+						"distractors": [
+							"mich",
+							"meine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-dative-2",
+						"text": "Putzt du dir die Zähne?",
+						"translation": "Adakah awak sedang memberus gigi?",
+						"focus": "dir",
+						"distractors": [
+							"dich",
+							"du"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-dative-3",
+						"text": "Ich kaufe mir eine neue Jacke.",
+						"translation": "Saya membeli jaket baharu untuk diri saya.",
+						"focus": "mir",
+						"distractors": [
+							"mich",
+							"ich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-dative-4",
+						"text": "Kämm dir die Haare!",
+						"translation": "Sikat rambut awak!",
+						"focus": "dir",
+						"distractors": [
+							"dich",
+							"sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-dative-5",
+						"text": "Ana wünscht sich ein Fahrrad.",
+						"translation": "Ana menginginkan sebuah basikal. (sebagai hadiah)",
+						"focus": "sich",
+						"distractors": [
+							"sie",
+							"er"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-dative-6",
+						"text": "Wir sehen uns den Film an.",
+						"translation": "Kami sedang menonton filem itu.",
+						"focus": "uns",
+						"distractors": [
+							"sich",
+							"euch"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-dative-7",
+						"text": "Ich wasche mich jeden Abend.",
+						"translation": "Saya membersihkan diri setiap malam.",
+						"focus": "mich",
+						"distractors": [
+							"mir",
+							"ich"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"sich",
+					"waschen",
+					"putzen",
+					"kaufen",
+					"wünschen",
+					"ansehen"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Subordinate clauses with weil: the verb goes to the end",
+			"lesson": {
+				"id": "a2-weil",
+				"level": "a2",
+				"title": "Klausa dengan weil: kata kerja di hujung",
+				"summary": "Weil (kerana) memulakan klausa subordinat, dan di dalamnya kata kerja berkonjugasi terletak di hujung: Ich bleibe zu Hause, weil ich krank bin.",
+				"pattern": [
+					"klausa utama, weil + subjek + ... + kata kerja (di hujung).",
+					"Weil + ... + kata kerja, kata kerja + subjek + ..."
+				],
+				"body": [
+					"Weil bermaksud kerana dan menyatakan sebab. Selepas weil ada klausa subordinat (Nebensatz), dan di dalamnya kata kerja berkonjugasi terletak di hujung sekali: Ich bleibe zu Hause, weil ich krank bin. Dalam bahasa Melayu, susunan kata selepas “kerana” tidak berubah (“kerana saya sakit”), jadi penutur bahasa Melayu mudah tersilap berkata weil ich bin krank. Susunan ini kadang-kadang kedengaran dalam pertuturan santai, tetapi dalam bahasa Jerman baku dan dalam peperiksaan, susunan ini salah.",
+					"Klausa subordinat sentiasa dipisahkan dengan koma, jadi apabila weil mengikuti klausa utama, ada koma sebelumnya. Jika terdapat lebih daripada satu kata kerja dalam klausa itu, kata kerja berkonjugasi terletak paling akhir, dan infinitif atau partisipel betul-betul sebelumnya: weil ich arbeiten muss, weil sie schlecht geschlafen hat. Kata kerja boleh pisah tidak dipisahkan dalam klausa subordinat: weil er morgen anruft.",
+					"Klausa weil juga boleh diletakkan di awal. Seluruh klausa itu kemudiannya mengisi tempat pertama dalam ayat, jadi kata kerja klausa utama terletak terus selepas koma, diikuti oleh subjek: Weil es regnet, nehmen wir den Bus. Inilah peraturan kata kerja di tempat kedua: klausa weil dikira sebagai tempat pertama.",
+					"Contoh kontras menggunakan denn, yang juga bermaksud kerana tetapi menggabungkan dua klausa utama. Selepas denn, susunan kata kekal biasa, dengan kata kerja di tempat kedua: Ich bleibe zu Hause, denn ich bin krank. Bandingkan weil ich krank bin (kata kerja di hujung) dengan denn ich bin krank (kata kerja di tempat kedua). Klausa denn tidak boleh diletakkan di awal ayat."
+				],
+				"examples": [
+					{
+						"id": "a2-weil-1",
+						"text": "Ich bleibe zu Hause, weil ich krank bin.",
+						"translation": "Saya tinggal di rumah kerana saya sakit.",
+						"focus": "weil",
+						"distractors": [
+							"denn",
+							"aber",
+							"und"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-weil-2",
+						"text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+						"translation": "Marko belajar bahasa Jerman kerana dia bekerja di Vienna.",
+						"focus": "arbeitet",
+						"distractors": [
+							"arbeiten",
+							"arbeitest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-weil-3",
+						"text": "Weil es regnet, nehmen wir den Bus.",
+						"translation": "Kerana hari hujan, kami naik bas.",
+						"focus": "Weil",
+						"distractors": [
+							"Denn",
+							"Aber"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-weil-4",
+						"text": "Ich komme nicht, weil ich arbeiten muss.",
+						"translation": "Saya tidak datang kerana saya mesti bekerja.",
+						"focus": "muss",
+						"distractors": [
+							"müssen",
+							"musst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-weil-5",
+						"text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+						"translation": "Lena letih kerana dia tidak tidur lena semalam.",
+						"focus": "hat",
+						"distractors": [
+							"ist",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-weil-6",
+						"text": "Ich bleibe zu Hause, denn ich bin krank.",
+						"translation": "Saya tinggal di rumah, kerana saya sakit.",
+						"focus": "denn",
+						"distractors": [
+							"dass",
+							"ob"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"weil",
+					"denn"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Subordinate clauses with dass",
+			"lesson": {
+				"id": "a2-dass",
+				"level": "a2",
+				"title": "Klausa dengan dass",
+				"summary": "Dass (bahawa) memulakan klausa subordinat selepas kata kerja yang menyatakan fikiran dan ujaran (glauben, wissen, sagen, hoffen). Kata kerja berkonjugasi terletak di hujung: Ich weiß, dass du recht hast.",
+				"pattern": [
+					"glauben / wissen / sagen / hoffen, dass + ... + kata kerja (di hujung).",
+					"Es ist schön / wichtig, dass + ... + kata kerja."
+				],
+				"body": [
+					"Dass sepadan dengan “bahawa” dalam ayat seperti “Saya percaya bahawa dia akan datang”. Kata ini digunakan selepas kata kerja seperti glauben (percaya, rasa), denken (fikir), wissen (tahu), sagen (berkata), hoffen (berharap) dan finden (berpendapat), dan selepas ungkapan seperti Es ist schön, dass ... atau Es ist wichtig, dass ... Seperti dengan weil, ada koma sebelum dass dan kata kerja berkonjugasi terletak di hujung: Ich glaube, dass Luka heute kommt. Kesalahan biasa ialah mengekalkan susunan kata klausa utama, seperti dalam bahasa Melayu selepas “bahawa”: dass du hast recht. Tempat kata kerja ialah di hujung: dass du recht hast.",
+					"Dalam bahasa Melayu, “bahawa” sering boleh digugurkan (“Saya rasa dia akan datang”). Selepas kata kerja seperti glauben, bahasa Jerman juga boleh menggugurkan dass, tetapi klausa itu kemudiannya mengekalkan susunan kata klausa utama: Ich glaube, Luka kommt heute. Dengan dass, kata kerja di hujung; tanpa dass, kata kerja di tempat kedua. Jangan campurkan kedua-duanya.",
+					"Dengan “mahu”, bahasa Melayu boleh berkata “Saya mahu awak datang”. Dengan möchten dan wollen, susunan ini tidak boleh ditiru: bahasa Jerman menggunakan dass apabila subjeknya berlainan: Ich möchte, dass du kommst. Apabila subjeknya sama, bahasa Jerman menggunakan infinitif: Ich möchte kommen (“Saya mahu datang”), bukan Ich möchte, dass ich komme.",
+					"Dalam contoh kontras Ich weiß das nicht, das mempunyai satu s: kata ini ialah kata ganti nama (itu, ini) atau artikel, bukan kata hubung. Dass dengan dua s hanyalah kata hubung, dan sentiasa diikuti oleh klausa subordinat yang lengkap. Satu ujian: jika kata itu boleh digantikan dengan dieses atau welches, tulis das. Bandingkan Ich weiß das (Saya tahu itu) dengan Ich weiß, dass er kommt (Saya tahu bahawa dia akan datang)."
+				],
+				"examples": [
+					{
+						"id": "a2-dass-1",
+						"text": "Ich glaube, dass Luka heute kommt.",
+						"translation": "Saya percaya bahawa Luka akan datang hari ini.",
+						"focus": "dass",
+						"distractors": [
+							"das",
+							"ob"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-dass-2",
+						"text": "Ich weiß, dass du recht hast.",
+						"translation": "Saya tahu bahawa awak betul.",
+						"focus": "hast",
+						"distractors": [
+							"hat",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dass-3",
+						"text": "Es ist schön, dass ihr da seid.",
+						"translation": "Seronoknya kamu semua ada di sini. (secara harfiah: Seronok bahawa kamu semua ada di sini.)",
+						"focus": "seid",
+						"distractors": [
+							"seit",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dass-4",
+						"text": "Petra sagt, dass sie keine Zeit hat.",
+						"translation": "Petra berkata bahawa dia tidak ada masa.",
+						"focus": "hat",
+						"distractors": [
+							"hast",
+							"habt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dass-5",
+						"text": "Wir hoffen, dass das Wetter gut wird.",
+						"translation": "Kami berharap bahawa cuaca akan baik.",
+						"focus": "dass",
+						"distractors": [
+							"das",
+							"ob"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dass-6",
+						"text": "Ich weiß das nicht.",
+						"translation": "Saya tidak tahu hal itu.",
+						"focus": "das",
+						"distractors": [
+							"dass",
+							"dem"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dass",
+					"glauben",
+					"wissen",
+					"hoffen",
+					"sagen"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "wenn for conditions and repeated events",
+			"lesson": {
+				"id": "a2-wenn",
+				"level": "a2",
+				"title": "Wenn: syarat dan peristiwa yang berulang",
+				"summary": "Wenn bermaksud kalau atau jika (syarat), atau apabila, setiap kali (sesuatu yang berulang). Kata ini memulakan klausa subordinat, jadi kata kerja terletak di hujung: Wenn ich Zeit habe, rufe ich dich an.",
+				"pattern": [
+					"Wenn + ... + kata kerja, kata kerja + subjek + ...",
+					"klausa utama, wenn + ... + kata kerja."
+				],
+				"body": [
+					"Wenn mempunyai dua makna utama. Yang pertama ialah syarat, iaitu “kalau” atau “jika”: Wenn ich Zeit habe, rufe ich dich an (Kalau saya ada masa, saya akan menelefon awak). Yang kedua ialah sesuatu yang berulang atau sentiasa benar, iaitu “apabila” atau “setiap kali”: Immer wenn ich müde bin, trinke ich Kaffee. Kala kini adalah biasa selepas wenn walaupun yang dimaksudkan ialah masa depan: wenn ich morgen Zeit habe, seperti “kalau saya ada masa esok”, yang juga tidak memerlukan “akan”.",
+					"Wenn memulakan klausa subordinat, jadi kata kerja berkonjugasi terletak di hujung: wenn du Fragen hast. Apabila klausa wenn berada di awal, klausa utama bermula dengan kata kerjanya: Wenn es regnet, bleiben wir zu Hause. Kesalahan biasa ialah berkata wir bleiben selepas koma, seperti “kami tinggal di rumah” dalam bahasa Melayu. Dalam bahasa Jerman, seluruh klausa wenn mengisi tempat pertama, jadi kata kerja mesti terus mengikutinya. Untuk satu peristiwa tunggal pada masa lalu, bahasa Jerman menggunakan als, bukan wenn; anda akan mempelajarinya pada tahap B1.",
+					"Contoh kontras Wann beginnt der Kurs? menggunakan kata tanya wann (bila?), yang bertanya tentang waktu. Dalam pertuturan bahasa Melayu, “bila” sering digunakan untuk kedua-dua makna (“Bila kursus bermula?” dan “Bila saya letih, saya minum kopi”), tetapi bahasa Jerman membezakannya: wann untuk soalan (juga soalan tak langsung: Ich weiß nicht, wann er kommt), dan wenn ialah kata hubung untuk syarat dan peristiwa yang berulang. Jangan terkeliru dengan ejaannya yang hampir sama: dalam soalan tentang waktu, anda memerlukan wann."
+				],
+				"examples": [
+					{
+						"id": "a2-wenn-1",
+						"text": "Wenn ich Zeit habe, rufe ich dich an.",
+						"translation": "Kalau saya ada masa, saya akan menelefon awak.",
+						"focus": "Wenn",
+						"distractors": [
+							"Wann",
+							"Als"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-wenn-2",
+						"text": "Wenn es regnet, bleiben wir zu Hause.",
+						"translation": "Apabila hari hujan, kami tinggal di rumah.",
+						"focus": "bleiben wir",
+						"distractors": [
+							"wir bleiben",
+							"bleibt wir"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-wenn-3",
+						"text": "Du kannst mich anrufen, wenn du Fragen hast.",
+						"translation": "Awak boleh menelefon saya kalau awak ada soalan.",
+						"focus": "hast",
+						"distractors": [
+							"hat",
+							"haben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-wenn-4",
+						"text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+						"translation": "Setiap kali saya letih, saya minum kopi.",
+						"focus": "wenn",
+						"distractors": [
+							"wann",
+							"ob"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-wenn-5",
+						"text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+						"translation": "Kalau cuaca baik, kami akan pergi berenang.",
+						"focus": "ist",
+						"distractors": [
+							"sind",
+							"bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-wenn-6",
+						"text": "Wann beginnt der Kurs?",
+						"translation": "Bilakah kursus itu bermula?",
+						"focus": "Wann",
+						"distractors": [
+							"Wenn",
+							"Als"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wenn",
+					"wann"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Indirect questions with ob and question words (Weißt du, ob/wo ...)",
+			"lesson": {
+				"id": "a2-indirect-questions",
+				"level": "a2",
+				"title": "Soalan tak langsung dengan ob dan kata tanya",
+				"summary": "Soalan tak langsung bermula dengan kata tanya (wo, wann, warum, wie viel) atau dengan ob (sama ada) untuk soalan ya/tidak. Kata kerja terletak di hujung: Weißt du, wo Marko wohnt?",
+				"pattern": [
+					"Weißt du / Ich weiß nicht, + kata tanya + ... + kata kerja (di hujung).",
+					"Weißt du, ob + ... + kata kerja (di hujung)?"
+				],
+				"body": [
+					"Soalan tak langsung ialah soalan yang diletakkan di dalam ayat lain, selalunya supaya lebih sopan: Kannst du mir sagen, wann der Zug kommt? Soalan ini juga mengikuti ungkapan seperti Ich weiß nicht atau Ich frage mich (saya tertanya-tanya). Jika soalan langsungnya mempunyai kata tanya (wo, wann, warum, wie, wie viel, wer, was), kata yang sama memulakan soalan tak langsung. Jika soalan langsungnya ialah soalan ya/tidak (Ist der Supermarkt offen?), soalan tak langsung bermula dengan ob, iaitu “sama ada”: Weißt du, ob der Supermarkt heute offen ist?",
+					"Soalan tak langsung ialah klausa subordinat, jadi kata kerja berkonjugasi terletak di hujung, dan ada koma sebelum kata tanya atau ob: Ich weiß nicht, wo Marko wohnt. Kata kerja boleh pisah kekal bercantum: warum sie nicht anruft. Tanda baca di akhir bergantung pada klausa utama: selepas Weißt du ... ada tanda soal, selepas Ich weiß nicht ... ada noktah.",
+					"Dalam bahasa Melayu, susunan kata boleh kekal sama dalam soalan langsung dan tak langsung (“Di mana Marko tinggal?” dan “Saya tidak tahu di mana Marko tinggal”), tetapi bahasa Jerman memindahkan kata kerja ke hujung. Dua kesalahan biasa: mengekalkan susunan soalan langsung (Ich weiß nicht, wo wohnt Marko), dan menggunakan wenn kerana dalam pertuturan kita kadang-kadang berkata “kalau” (“Awak tahu tak kalau kedai itu buka?”). Dalam soalan ya/tidak tak langsung, maksudnya “sama ada”, dan itu sentiasa ob. Dalam contoh kontras Wo wohnt Marko?, soalannya langsung: kata kerja terletak betul-betul selepas kata tanya, di tempat kedua. Bandingkan Wo wohnt Marko? dengan Ich weiß nicht, wo Marko wohnt."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-questions-1",
+						"text": "Weißt du, ob der Supermarkt heute offen ist?",
+						"translation": "Adakah awak tahu sama ada pasar raya itu buka hari ini?",
+						"focus": "ob",
+						"distractors": [
+							"wenn",
+							"weil"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-indirect-questions-2",
+						"text": "Ich weiß nicht, wo Marko wohnt.",
+						"translation": "Saya tidak tahu di mana Marko tinggal.",
+						"focus": "wohnt",
+						"distractors": [
+							"wohnen",
+							"wohnst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-questions-3",
+						"text": "Kannst du mir sagen, wann der Zug kommt?",
+						"translation": "Bolehkah awak beritahu saya bila kereta api itu akan tiba?",
+						"focus": "kommt",
+						"distractors": [
+							"kommen",
+							"kommst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-questions-4",
+						"text": "Ich frage mich, warum sie nicht anruft.",
+						"translation": "Saya tertanya-tanya mengapa dia (perempuan) tidak menelefon.",
+						"focus": "anruft",
+						"distractors": [
+							"ruft an",
+							"anrufst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-questions-5",
+						"text": "Wissen Sie, wie viel das kostet?",
+						"translation": "Adakah anda (sopan) tahu berapa harganya?",
+						"focus": "kostet",
+						"distractors": [
+							"kosten",
+							"kostest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-questions-6",
+						"text": "Wo wohnt Marko?",
+						"translation": "Di manakah Marko tinggal?",
+						"focus": "wohnt",
+						"distractors": [
+							"wohnen",
+							"wohnst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ob",
+					"wo",
+					"wann",
+					"warum",
+					"wie",
+					"wissen"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Comparative and superlative (schneller, am schnellsten; gut, besser, am besten)",
+			"lesson": {
+				"id": "a2-comparative",
+				"level": "a2",
+				"title": "Darjah perbandingan dan darjah penghabisan: schneller, am schnellsten",
+				"summary": "Darjah perbandingan mendapat tambahan -er (schneller), darjah penghabisan menggunakan am ... -sten (am schnellsten). Kata adjektif pendek sering mendapat umlaut (alt, älter), dan sesetengahnya tidak beraturan (gut, besser, am besten).",
+				"pattern": [
+					"schnell → schneller → am schnellsten",
+					"alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+				],
+				"body": [
+					"Untuk membentuk darjah perbandingan, tambahkan -er pada kata adjektif: schnell, schneller (lebih cepat), billig, billiger (lebih murah). Darjah penghabisan tanpa kata nama (selepas kata kerja) berbentuk am ... -sten: am schnellsten (paling cepat), am billigsten. Jika kata adjektif pendek berakhir dengan -t, -d, -s, -sch, -z atau -ß, biasanya e ditambah: alt, am ältesten, heiß, am heißesten. Pengecualiannya ialah groß, am größten. Banyak kata adjektif pendek mendapat umlaut: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+					"Hafalkan bentuk yang tidak beraturan: gut, besser, am besten (baik, lebih baik, paling baik), viel, mehr, am meisten (banyak, lebih banyak, paling banyak), gern, lieber, am liebsten (suka, lebih suka, paling suka), hoch, höher, am höchsten (tinggi, lebih tinggi, paling tinggi). Gern dan lieber digunakan untuk perkara yang anda suka lakukan: Ich trinke lieber Tee als Kaffee (Saya lebih suka minum teh daripada kopi). Selepas darjah perbandingan, als memperkenalkan perkara yang dibandingkan; hal ini dibincangkan dalam pelajaran seterusnya.",
+					"Dalam contoh kontras Ich habe mehr Zeit als du, mehr ialah darjah perbandingan bagi viel dan menyatakan jumlah (lebih banyak masa, lebih banyak wang), bukan untuk membentuk darjah perbandingan kata adjektif. Bahasa Melayu meletakkan “lebih” di hadapan kata adjektif (lebih menarik, lebih cepat), jadi penutur bahasa Melayu mudah tergoda untuk berkata mehr interessant atau mehr schnell. Dalam bahasa Jerman, kata adjektif yang panjang pun hanya mendapat tambahan -er: interessanter, komplizierter."
+				],
+				"examples": [
+					{
+						"id": "a2-comparative-1",
+						"text": "Der Zug ist schneller als der Bus.",
+						"translation": "Kereta api lebih cepat daripada bas.",
+						"focus": "schneller",
+						"distractors": [
+							"schnell",
+							"am schnellsten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-2",
+						"text": "Im Sommer sind die Tage länger.",
+						"translation": "Pada musim panas, siang lebih panjang.",
+						"focus": "länger",
+						"distractors": [
+							"langer",
+							"länge"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-3",
+						"text": "Meine Schwester ist älter als ich.",
+						"translation": "Kakak saya lebih tua daripada saya.",
+						"focus": "älter",
+						"distractors": [
+							"alter",
+							"älteste"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-4",
+						"text": "Mein Bruder läuft am schnellsten.",
+						"translation": "Abang saya berlari paling cepat.",
+						"focus": "am schnellsten",
+						"distractors": [
+							"am schnellste",
+							"schnellsten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-5",
+						"text": "Ich trinke lieber Tee als Kaffee.",
+						"translation": "Saya lebih suka minum teh daripada kopi.",
+						"focus": "lieber",
+						"distractors": [
+							"gerner",
+							"mehr gern"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-comparative-6",
+						"text": "Das Essen hier ist besser als zu Hause.",
+						"translation": "Makanan di sini lebih sedap daripada di rumah.",
+						"focus": "besser",
+						"distractors": [
+							"guter",
+							"am besten",
+							"güter"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-comparative-7",
+						"text": "Ich habe mehr Zeit als du.",
+						"translation": "Saya ada lebih banyak masa daripada awak.",
+						"focus": "mehr",
+						"distractors": [
+							"viel",
+							"vieler"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gut",
+					"besser",
+					"viel",
+					"mehr",
+					"gern",
+					"lieber"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Comparisons with als and so ... wie",
+			"lesson": {
+				"id": "a2-als-wie",
+				"level": "a2",
+				"title": "Perbandingan: als dan so ... wie",
+				"summary": "Selepas darjah perbandingan, gunakan als (daripada): größer als ich. Untuk kesamaan, gunakan so ... wie (sama ... dengan): so alt wie Ivana. Nicht so ... wie menyatakan ketidaksamaan, contohnya “tidak setua”.",
+				"pattern": [
+					"darjah perbandingan + als: größer als, besser als",
+					"(nicht) so / genauso + kata adjektif + wie"
+				],
+				"body": [
+					"Apabila dua perkara berbeza, darjah perbandingan diikuti oleh als, iaitu “daripada”: Mein Bruder ist größer als ich (Abang saya lebih tinggi daripada saya). Selepas als, kasusnya sama seperti kasus perkara yang dibandingkan di bahagian pertama ayat, biasanya nominatif: größer als ich. Kata “saya” tidak berubah dalam bahasa Melayu, tetapi dalam bahasa Jerman anda mesti memilih ich di sini, bukan mich. Apabila dua perkara sama, gunakan so ... wie (sama ... dengan): Ana ist so alt wie Ivana. Genauso ... wie menekankan bahawa kedua-duanya betul-betul sama: genauso gut wie (sama baik dengan).",
+					"Nicht so ... wie bermaksud sesuatu itu mempunyai sifat tersebut pada tahap yang lebih rendah: Der Kaffee ist nicht so gut wie gestern (Kopi ini tidak sesedap semalam). Perhatikan susunannya: so sebelum kata adjektif dan wie selepasnya. Dalam pertuturan santai anda mungkin mendengar größer wie, tetapi dalam bahasa Jerman baku hanya als mengikuti darjah perbandingan.",
+					"Contoh kontras Ana ist so alt wie Ivana menunjukkan perbandingan kesamaan. Satu peraturan untuk diingat: darjah perbandingan (-er) memerlukan als, dan bentuk dasar kata adjektif dengan so atau genauso memerlukan wie. Kedua-duanya mudah tertukar, jadi ingat pasangannya: als bermaksud “daripada”, so ... wie bermaksud “sama ... dengan” atau “se-”. Bandingkan älter als Ivana (lebih tua daripada Ivana) dengan so alt wie Ivana (sama tua dengan Ivana, setua Ivana)."
+				],
+				"examples": [
+					{
+						"id": "a2-als-wie-1",
+						"text": "Mein Bruder ist größer als ich.",
+						"translation": "Abang saya lebih tinggi daripada saya.",
+						"focus": "als",
+						"distractors": [
+							"so",
+							"dass",
+							"ob"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-als-wie-2",
+						"text": "Ana ist so alt wie Ivana.",
+						"translation": "Ana sama tua dengan Ivana.",
+						"focus": "wie",
+						"distractors": [
+							"als",
+							"dass"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-als-wie-3",
+						"text": "Der Kaffee ist nicht so gut wie gestern.",
+						"translation": "Kopi ini tidak sesedap semalam.",
+						"focus": "so",
+						"distractors": [
+							"als",
+							"mehr"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-als-wie-4",
+						"text": "Heute ist es kälter als gestern.",
+						"translation": "Hari ini lebih sejuk daripada semalam.",
+						"focus": "kälter",
+						"distractors": [
+							"kalt",
+							"kälteste"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a2-als-wie-5",
+						"text": "Die Prüfung war leichter als der Test.",
+						"translation": "Peperiksaan itu lebih mudah daripada ujian itu.",
+						"focus": "als",
+						"distractors": [
+							"so",
+							"dass",
+							"ob"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-als-wie-6",
+						"text": "Luka spricht genauso gut Deutsch wie Petra.",
+						"translation": "Luka bertutur dalam bahasa Jerman sama baik dengan Petra.",
+						"focus": "genauso",
+						"distractors": [
+							"als",
+							"mehr"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"als",
+					"wie",
+					"so",
+					"genauso"
+				]
+			}
+		}
+	]
+}

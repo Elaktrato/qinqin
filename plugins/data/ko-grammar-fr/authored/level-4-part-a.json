@@ -1,0 +1,1472 @@
+{
+	"level": {
+		"id": "level-4"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reported statements: -다고 하다",
+			"lesson": {
+				"id": "l4-dago-hada",
+				"level": "level-4",
+				"title": "Rapporter les paroles de quelqu’un : -다고 하다",
+				"summary": "Pour rapporter une affirmation, mettez la forme neutre devant -고 하다 : 친구가 바쁘다고 했어요 (« Mon ami a dit qu’il était occupé »). Les verbes prennent -ㄴ/는다고, les adjectifs -다고, les noms -(이)라고.",
+				"pattern": [
+					"adjectif + 다고 : 바쁘다고, 좋다고",
+					"verbe + ㄴ다고 / 는다고 : 간다고, 먹는다고 ; passé -았/었다고, futur -(으)ㄹ 거라고",
+					"nom + 이라고 / 라고 : 학생이라고, 의사라고"
+				],
+				"body": [
+					"Le discours indirect se construit sur le style neutre, celui de l’écrit. Au présent, les verbes prennent -ㄴ다 après une voyelle et -는다 après une consonne (les radicaux en ㄹ perdent ce ㄹ : 만든다고), les adjectifs et 있다/없다 prennent -다, et 이다 devient -(이)라 : 민수 씨가 내일 온다고 했어요 (« Minsu a dit qu’il viendrait demain »), 날씨가 춥다고 해요 (« On dit qu’il fait froid »), 그 사람이 의사라고 했어요 (« Il a dit qu’il était médecin »). Il n’y a pas de concordance des temps comme en français : après 했어요, on garde le temps des paroles d’origine, donc 온다고 là où le français dit « viendrait ».",
+					"Le passé se rapporte avec -았/었다고 et le futur avec -(으)ㄹ 거라고 : 어제 영화를 봤다고 했어요 (« Il a dit qu’il avait vu un film hier »), 내일 비가 올 거라고 했어요 (« On a dit qu’il pleuvrait demain »). On peut remplacer 하다 par d’autres verbes : 말하다 (« dire »), 듣다 (« entendre »), 생각하다 (« penser ») : 맛있다고 들었어요 (« J’ai entendu dire que c’était délicieux »)."
+				],
+				"examples": [
+					{
+						"id": "l4-dago-hada-1",
+						"text": "친구가 바쁘다고 했어요.",
+						"reading": "친구가 바쁘다고 해써요.",
+						"translation": "Mon ami a dit qu’il était occupé.",
+						"focus": "바쁘다고",
+						"distractors": [
+							"바쁜다고",
+							"바빠다고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dago-hada-2",
+						"text": "민수 씨가 내일 온다고 했어요.",
+						"reading": "민수 씨가 내일 온다고 해써요.",
+						"translation": "Minsu a dit qu’il viendrait demain.",
+						"focus": "온다고",
+						"distractors": [
+							"오다고",
+							"오는다고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dago-hada-3",
+						"text": "동생이 지금 밥을 먹는다고 해요.",
+						"reading": "동생이 지금 바블 멍는다고 해요.",
+						"translation": "Mon petit frère dit qu’il est en train de manger.",
+						"focus": "먹는다고",
+						"distractors": [
+							"먹다고",
+							"먹ㄴ다고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dago-hada-4",
+						"text": "그 사람이 의사라고 했어요.",
+						"reading": "그 사라미 의사라고 해써요.",
+						"translation": "Il a dit qu’il était médecin.",
+						"focus": "의사라고",
+						"distractors": [
+							"의사다고",
+							"의사이다고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dago-hada-5",
+						"text": "그 식당이 맛있다고 들었어요.",
+						"reading": "그 식땅이 마싣따고 드러써요.",
+						"translation": "J’ai entendu dire que ce restaurant était bon.",
+						"focus": "맛있다고",
+						"distractors": [
+							"맛있는다고",
+							"맛있라고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-dago-hada-6",
+						"text": "내일 비가 올 거라고 했어요.",
+						"reading": "내일 비가 올 꺼라고 해써요.",
+						"translation": "On a dit qu’il pleuvrait demain.",
+						"focus": "거라고",
+						"distractors": [
+							"거다고",
+							"것이다고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Reported questions: -냐고",
+			"lesson": {
+				"id": "l4-nyago",
+				"level": "level-4",
+				"title": "Rapporter une question : -냐고 하다/묻다",
+				"summary": "Une question rapportée se termine par -냐고 (ou -느냐고) + 하다, 묻다 ou 물어보다 : 친구가 어디 가냐고 물어봤어요 (« Mon ami m’a demandé où j’allais »).",
+				"pattern": [
+					"verbe / adjectif + 냐고 : 가냐고, 먹냐고, 바쁘냐고",
+					"passé : -았/었냐고 ; nom : -(이)냐고 : 학생이냐고",
+					"style soigné : verbes -느냐고, adjectifs -(으)냐고"
+				],
+				"body": [
+					"Dans la langue courante, on ajoute simplement -냐고 au radical, verbe ou adjectif : 선생님이 숙제를 했냐고 물어보셨어요 (« Le professeur m’a demandé si j’avais fait mes devoirs »), 엄마가 배고프냐고 했어요 (« Maman m’a demandé si j’avais faim »), 직원이 학생이냐고 물었어요 (« L’employé m’a demandé si j’étais étudiant »). Le coréen n’a pas besoin d’un mot comme « si » : c’est -냐고 qui indique que l’on rapporte une question.",
+					"Les manuels et l’écrit soigné emploient -느냐고 après les verbes et -(으)냐고 après les adjectifs : 어디 가느냐고, 바쁘냐고, 좋으냐고. Les radicaux en ㄹ perdent ce ㄹ : 어디 사냐고. Le mot interrogatif reste en place : 뭐 (« quoi »), 어디 (« où »), 언제 (« quand »), 왜 (« pourquoi »)."
+				],
+				"examples": [
+					{
+						"id": "l4-nyago-1",
+						"text": "친구가 어디 가냐고 물어봤어요.",
+						"reading": "친구가 어디 가냐고 무러봐써요.",
+						"translation": "Mon ami m’a demandé où j’allais.",
+						"focus": "가냐고",
+						"distractors": [
+							"간다고",
+							"가자고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-nyago-2",
+						"text": "선생님이 숙제를 했냐고 물어보셨어요.",
+						"reading": "선생니미 숙쩨를 핸냐고 무러보셔써요.",
+						"translation": "Le professeur m’a demandé si j’avais fait mes devoirs.",
+						"focus": "했냐고",
+						"distractors": [
+							"했다고",
+							"하냐고었"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-nyago-3",
+						"text": "엄마가 배고프냐고 했어요.",
+						"reading": "엄마가 배고프냐고 해써요.",
+						"translation": "Maman m’a demandé si j’avais faim.",
+						"focus": "배고프냐고",
+						"distractors": [
+							"배고프다고",
+							"배고파냐고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-nyago-4",
+						"text": "직원이 학생이냐고 물었어요.",
+						"reading": "지궈니 학쌩이냐고 무러써요.",
+						"translation": "L’employé m’a demandé si j’étais étudiant.",
+						"focus": "학생이냐고",
+						"distractors": [
+							"학생이라고",
+							"학생냐고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-nyago-5",
+						"text": "친구가 어디 사냐고 물었어요.",
+						"reading": "친구가 어디 사냐고 무러써요.",
+						"translation": "Un ami m’a demandé où j’habitais.",
+						"focus": "사냐고",
+						"distractors": [
+							"살냐고",
+							"산다고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Reported commands: -(으)라고, -자고",
+			"lesson": {
+				"id": "l4-rago-jago",
+				"level": "level-4",
+				"title": "Rapporter un ordre ou une proposition : -(으)라고, -자고",
+				"summary": "Un ordre se rapporte avec -(으)라고 하다 : 선생님이 앉으라고 하셨어요 (« Le professeur nous a dit de nous asseoir »). Une proposition se rapporte avec -자고 하다 : 친구가 같이 가자고 했어요 (« Un ami m’a proposé d’y aller ensemble »).",
+				"pattern": [
+					"ordre : radical + (으)라고 : 가라고, 먹으라고, 만들라고",
+					"ordre négatif : -지 말라고",
+					"proposition : radical + 자고 : 가자고 ; négatif : -지 말자고"
+				],
+				"body": [
+					"-(으)라고 rapporte un ordre ou une demande, là où le français dit « dire de » + infinitif : 의사가 담배를 끊으라고 했어요 (« Le médecin m’a dit d’arrêter de fumer »), 엄마가 일찍 자라고 했어요 (« Maman m’a dit de me coucher tôt »). « De ne pas » se dit -지 말라고 : 늦지 말라고 했어요 (« Il m’a dit de ne pas être en retard »). Les radicaux en ㄹ gardent leur ㄹ : 만들라고.",
+					"Pour une demande avec 주다, la forme dépend du bénéficiaire : -아/어 달라고 quand la personne demande quelque chose pour elle-même (친구가 도와 달라고 했어요, « Mon ami m’a demandé de l’aider »), -아/어 주라고 quand c’est pour une tierce personne. -자고 rapporte une proposition du type « allons-y », « faisons cela » : 주말에 등산 가자고 했어요 (« Il a proposé d’aller faire de la randonnée ce week-end »)."
+				],
+				"examples": [
+					{
+						"id": "l4-rago-jago-1",
+						"text": "선생님이 앉으라고 하셨어요.",
+						"reading": "선생니미 안즈라고 하셔써요.",
+						"translation": "Le professeur nous a dit de nous asseoir.",
+						"focus": "앉으라고",
+						"distractors": [
+							"앉라고",
+							"앉자고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-rago-jago-2",
+						"text": "의사가 담배를 끊으라고 했어요.",
+						"reading": "의사가 담배를 끄느라고 해써요.",
+						"translation": "Le médecin m’a dit d’arrêter de fumer.",
+						"focus": "끊으라고",
+						"distractors": [
+							"끊는다고",
+							"끊라고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-rago-jago-3",
+						"text": "늦지 말라고 했어요.",
+						"reading": "늗찌 말라고 해써요.",
+						"translation": "Il m’a dit de ne pas être en retard.",
+						"focus": "말라고",
+						"distractors": [
+							"않으라고",
+							"안 라고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-rago-jago-4",
+						"text": "친구가 같이 가자고 했어요.",
+						"reading": "친구가 가치 가자고 해써요.",
+						"translation": "Un ami m’a proposé d’y aller ensemble.",
+						"focus": "가자고",
+						"distractors": [
+							"가라고",
+							"간다고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-rago-jago-5",
+						"text": "친구가 도와 달라고 했어요.",
+						"reading": "친구가 도와 달라고 해써요.",
+						"translation": "Mon ami m’a demandé de l’aider.",
+						"focus": "달라고",
+						"distractors": [
+							"주라고",
+							"드리라고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Contracted reports: -대요, -래요",
+			"lesson": {
+				"id": "l4-daeyo",
+				"level": "level-4",
+				"title": "Le ouï-dire à l’oral : -대요, -냬요, -래요, -재요",
+				"summary": "À l’oral, -다고 해요 se contracte en -대요, -냐고 해요 en -냬요, -(으)라고 해요 en -(으)래요 et -자고 해요 en -재요 : 내일 비가 온대요 (« Il paraît qu’il va pleuvoir demain »).",
+				"pattern": [
+					"affirmation : 춥대요, 간대요, 먹는대요, 학생이래요",
+					"question : 가냬요 ; ordre : 가래요, 먹으래요",
+					"proposition : 가재요 ; familier : 온대, 가래"
+				],
+				"body": [
+					"Ces contractions sont extrêmement courantes pour transmettre une nouvelle ou un ouï-dire, un peu comme « il paraît que » ou « on dit que » : 뉴스에서 내일 춥대요 (« Aux informations, ils disent qu’il fera froid demain »), 민지 씨가 결혼한대요 (« Il paraît que Minji va se marier »), 선생님이 내일까지 숙제 내래요 (« Le professeur dit de rendre les devoirs pour demain »).",
+					"Avec un nom, la forme est 이래요 / 래요 : 그 사람 가수래요 (« Il paraît qu’il est chanteur »). Comme 래요 sert aussi à rapporter un ordre, c’est le contexte qui tranche. Ne confondez pas -대요 (ouï-dire) avec -데요 (« je l’ai constaté moi-même », forme apparentée à -더라고요)."
+				],
+				"examples": [
+					{
+						"id": "l4-daeyo-1",
+						"text": "내일 비가 온대요.",
+						"translation": "Il paraît qu’il va pleuvoir demain.",
+						"focus": "온대요",
+						"distractors": [
+							"온데요",
+							"오대요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-daeyo-2",
+						"text": "뉴스에서 내일 춥대요.",
+						"reading": "뉴스에서 내일 춥때요.",
+						"translation": "Aux informations, ils disent qu’il fera froid demain.",
+						"focus": "춥대요",
+						"distractors": [
+							"춥는대요",
+							"추운대요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-daeyo-3",
+						"text": "민지 씨가 결혼한대요.",
+						"translation": "Il paraît que Minji va se marier.",
+						"focus": "결혼한대요",
+						"distractors": [
+							"결혼하대요",
+							"결혼한데요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-daeyo-4",
+						"text": "선생님이 내일까지 숙제 내래요.",
+						"reading": "선생니미 내일까지 숙쩨 내래요.",
+						"translation": "Le professeur dit de rendre les devoirs pour demain.",
+						"focus": "내래요",
+						"distractors": [
+							"낸대요",
+							"내재요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-daeyo-5",
+						"text": "그 사람 가수래요.",
+						"translation": "Il paraît qu’il est chanteur.",
+						"focus": "가수래요",
+						"distractors": [
+							"가수대요",
+							"가수재요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-daeyo-6",
+						"text": "친구가 같이 영화 보재요.",
+						"translation": "Mon ami propose qu’on regarde un film ensemble.",
+						"focus": "보재요",
+						"distractors": [
+							"보래요",
+							"본대요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "It seems: -(으)ㄴ/는/(으)ㄹ 것 같다",
+			"lesson": {
+				"id": "l4-geot-gatda",
+				"level": "level-4",
+				"title": "Il semble que, je crois que : -는 것 같다",
+				"summary": "Une forme déterminante + 것 같다 veut dire « on dirait que, je crois que, sans doute » : 비가 오는 것 같아요 (« On dirait qu’il pleut »), 비가 온 것 같아요 (« On dirait qu’il a plu »), 비가 올 것 같아요 (« On dirait qu’il va pleuvoir »).",
+				"pattern": [
+					"présent : verbes -는 것 같아요 ; adjectifs -(으)ㄴ 것 같아요",
+					"passé : verbes -(으)ㄴ 것 같아요",
+					"supposition sur l’avenir ou impression : -(으)ㄹ 것 같아요"
+				],
+				"body": [
+					"것 같다 rend une affirmation moins catégorique, et les Coréens l’emploient sans cesse pour paraître modestes : 이 옷이 좀 작은 것 같아요 (« Je crois que ce vêtement est un peu petit »), 그 사람은 집에 없는 것 같아요 (« On dirait qu’il n’est pas chez lui »). Le temps se marque sur la forme déterminante, celle qui précède un nom : -는 (maintenant), -(으)ㄴ (passé pour les verbes), -(으)ㄹ (supposition).",
+					"-(으)ㄹ 것 같다 exprime une supposition fondée sur ce que l’on voit ou ressent : 하늘을 보니까 비가 올 것 같아요 (« À voir le ciel, je crois qu’il va pleuvoir »), 너무 피곤해서 쓰러질 것 같아요 (« Je suis si fatigué que j’ai l’impression que je vais m’écrouler »). Avec un nom, on emploie N인 것 같아요 : 학생인 것 같아요 (« Je crois qu’il est étudiant »)."
+				],
+				"examples": [
+					{
+						"id": "l4-geot-gatda-1",
+						"text": "밖에 비가 오는 것 같아요.",
+						"reading": "바께 비가 오는 걷 까타요.",
+						"translation": "On dirait qu’il pleut dehors.",
+						"focus": "오는",
+						"distractors": [
+							"온",
+							"오"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geot-gatda-2",
+						"text": "이 옷이 좀 작은 것 같아요.",
+						"reading": "이 오시 좀 자근 걷 까타요.",
+						"translation": "Je crois que ce vêtement est un peu petit.",
+						"focus": "작은",
+						"distractors": [
+							"작는",
+							"작다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geot-gatda-3",
+						"text": "어젯밤에 비가 온 것 같아요.",
+						"reading": "어젣빠메 비가 온 걷 까타요.",
+						"translation": "On dirait qu’il a plu cette nuit.",
+						"focus": "온",
+						"distractors": [
+							"오는",
+							"올"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geot-gatda-4",
+						"text": "하늘을 보니까 비가 올 것 같아요.",
+						"reading": "하느를 보니까 비가 올 껃 까타요.",
+						"translation": "À voir le ciel, je crois qu’il va pleuvoir.",
+						"focus": "올",
+						"distractors": [
+							"오는",
+							"온"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geot-gatda-5",
+						"text": "그 사람은 학생인 것 같아요.",
+						"reading": "그 사라믄 학쌩인 걷 까타요.",
+						"translation": "Je crois qu’il est étudiant.",
+						"focus": "학생인",
+						"distractors": [
+							"학생는",
+							"학생일 것"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-geot-gatda-6",
+						"text": "그 사람은 집에 없는 것 같아요.",
+						"reading": "그 사라믄 지베 엄는 걷 까타요.",
+						"translation": "On dirait qu’il n’est pas chez lui.",
+						"focus": "없는",
+						"distractors": [
+							"없은",
+							"없다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"같다"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Guessing: -나 보다",
+			"lesson": {
+				"id": "l4-na-boda",
+				"level": "level-4",
+				"title": "Déduire de ce que l’on constate : -나 보다 / -(으)ㄴ가 보다",
+				"summary": "Un verbe + -나 보다 ou un adjectif + -(으)ㄴ가 보다 exprime une déduction à partir d’indices que l’on remarque : 밖에 비가 오나 봐요 (« Il doit pleuvoir dehors » : les gens ont des parapluies).",
+				"pattern": [
+					"verbes, 있다/없다 + 나 봐요 : 오나 봐요, 맛있나 봐요",
+					"adjectifs + (으)ㄴ가 봐요 : 바쁜가 봐요, 좋은가 봐요",
+					"passé : -았/었나 봐요 ; nom : N인가 봐요"
+				],
+				"body": [
+					"-나 보다 signifie « d’après ce que je vois, il semble que », souvent rendu en français par « devoir » : 사람들이 줄을 서 있네요. 여기가 맛있나 봐요 (« Les gens font la queue. Ça doit être bon, ici »), 민수 씨가 전화를 안 받아요. 바쁜가 봐요 (« Minsu ne répond pas au téléphone. Il doit être occupé »). On ne l’emploie pas pour ce que l’on ressent ou sait soi-même directement, seulement pour ce que l’on déduit d’un indice : 제가 잘못 들었나 봐요 (« J’ai dû mal entendre »).",
+					"Beaucoup de locuteurs emploient aujourd’hui -나 보다 après les adjectifs aussi (바쁘나 봐요). Le passé est -았/었나 봐요 : 어제 많이 피곤했나 봐요 (« Vous deviez être très fatigué hier »). Comparez avec -는 것 같다, plus général, qui peut aussi porter sur ce que l’on ressent soi-même."
+				],
+				"examples": [
+					{
+						"id": "l4-na-boda-1",
+						"text": "밖에 비가 오나 봐요.",
+						"reading": "바께 비가 오나 봐요.",
+						"translation": "Il doit pleuvoir dehors.",
+						"focus": "오나",
+						"distractors": [
+							"온가",
+							"와나"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-na-boda-2",
+						"text": "여기가 맛있나 봐요.",
+						"reading": "여기가 마신나 봐요.",
+						"translation": "Ça doit être bon, ici.",
+						"focus": "맛있나",
+						"distractors": [
+							"맛있은가",
+							"맛있는가요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-na-boda-3",
+						"text": "민수 씨가 바쁜가 봐요.",
+						"translation": "Minsu doit être occupé.",
+						"focus": "바쁜가",
+						"distractors": [
+							"바쁘는가",
+							"바빠나"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-na-boda-4",
+						"text": "어제 많이 피곤했나 봐요.",
+						"reading": "어제 마니 피곤핸나 봐요.",
+						"translation": "Vous deviez être très fatigué hier.",
+						"focus": "피곤했나",
+						"distractors": [
+							"피곤하나었",
+							"피곤한가었"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-na-boda-5",
+						"text": "저는 좀 피곤한 것 같아요.",
+						"reading": "저는 좀 피곤한 걷 까타요.",
+						"translation": "Je crois que je suis un peu fatigué.",
+						"focus": "피곤한",
+						"distractors": [
+							"피곤하나 봐요",
+							"피곤한가"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Deciding: -기로 하다",
+			"lesson": {
+				"id": "l4-giro-hada",
+				"level": "level-4",
+				"title": "Décider et convenir : -기로 하다",
+				"summary": "Le radical du verbe + -기로 하다 veut dire « décider de » ou « convenir de » : 내년에 한국에 가기로 했어요 (« J’ai décidé d’aller en Corée l’année prochaine »), 친구랑 3시에 만나기로 했어요 (« J’ai convenu avec un ami de nous retrouver à trois heures »).",
+				"pattern": [
+					"radical + 기로 하다 : 가기로 했어요, 먹기로 했어요",
+					"négatif : -지 않기로 했어요",
+					"aussi avec 결정하다, 약속하다 : 하기로 약속했어요"
+				],
+				"body": [
+					"-기로 하다 est presque toujours au passé, puisque la décision est déjà prise : 오늘부터 담배를 끊기로 했어요 (« J’ai décidé d’arrêter de fumer à partir d’aujourd’hui »), 우리 주말에 등산하기로 했어요 (« Nous avons convenu de faire de la randonnée ce week-end »). Il peut s’agir d’une décision personnelle ou d’un accord avec d’autres. Au présent, -기로 해요 propose un accord : 우리 내일 다시 만나기로 해요 (« Convenons de nous revoir demain »).",
+					"Pour une décision négative, mettez la négation devant -기로 : 다시는 늦지 않기로 했어요 (« J’ai décidé de ne plus jamais être en retard »). On emploie aussi -지 말기로 하다 : 늦지 말기로 했어요. 하다 peut être remplacé par des verbes comme 결정하다 (« décider »), 약속하다 (« promettre ») et 결심하다 (« prendre la résolution de »)."
+				],
+				"examples": [
+					{
+						"id": "l4-giro-hada-1",
+						"text": "내년에 한국에 가기로 했어요.",
+						"reading": "내녀네 한구게 가기로 해써요.",
+						"translation": "J’ai décidé d’aller en Corée l’année prochaine.",
+						"focus": "가기로",
+						"distractors": [
+							"가려고",
+							"가게"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-giro-hada-2",
+						"text": "친구랑 3시에 만나기로 했어요.",
+						"reading": "친구랑 세 시에 만나기로 해써요.",
+						"translation": "J’ai convenu avec un ami de nous retrouver à trois heures.",
+						"focus": "만나기로",
+						"distractors": [
+							"만나기를",
+							"만나려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-giro-hada-3",
+						"text": "오늘부터 담배를 끊기로 했어요.",
+						"reading": "오늘부터 담배를 끈키로 해써요.",
+						"translation": "J’ai décidé d’arrêter de fumer à partir d’aujourd’hui.",
+						"focus": "끊기로",
+						"distractors": [
+							"끊으기로",
+							"끊게로"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-giro-hada-4",
+						"text": "다시는 늦지 않기로 했어요.",
+						"reading": "다시는 늗찌 안키로 해써요.",
+						"translation": "J’ai décidé de ne plus jamais être en retard.",
+						"focus": "않기로",
+						"distractors": [
+							"안기로",
+							"않으기로"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-giro-hada-5",
+						"text": "저는 한국에 가 본 적이 있어요.",
+						"reading": "저는 한구게 가 본 저기 이써요.",
+						"translation": "Je suis déjà allé en Corée.",
+						"focus": "적이",
+						"distractors": [
+							"기로",
+							"것이"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-기로"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "After finishing: -고 나서",
+			"lesson": {
+				"id": "l4-go-naseo",
+				"level": "level-4",
+				"title": "Une fois l’action terminée : -고 나서",
+				"summary": "Le radical du verbe + -고 나서 veut dire « après avoir fini de faire » : 숙제를 하고 나서 놀아요 (« Je m’amuse après avoir fini mes devoirs »). On insiste sur le fait que la première action est achevée.",
+				"pattern": [
+					"radical + 고 나서 : 먹고 나서, 끝나고 나서",
+					"aussi -고 나면 : 하고 나면 (« une fois qu’on a fait »)",
+					"comparez -(으)ㄴ 후에 : même sens, plus neutre"
+				],
+				"body": [
+					"-고 나서 met deux actions dans l’ordre et souligne que la première est terminée avant que la seconde commence : 밥을 먹고 나서 약을 드세요 (« Prenez le médicament après avoir mangé »), 영화가 끝나고 나서 저녁을 먹었어요 (« Une fois le film terminé, nous avons dîné »).",
+					"Le sens est proche de -(으)ㄴ 후에 et du simple -고, mais -고 나서 rend l’achèvement explicite. -고 나면 veut dire « une fois qu’on a fait » : 한번 해 보고 나면 쉬워요 (« Une fois qu’on a essayé, c’est facile »). On ne l’emploie pas avec des verbes comme 가다 ou 오다 pour dire que l’on va ou vient quelque part et que l’on y fait quelque chose ; il faut alors -아서/어서."
+				],
+				"examples": [
+					{
+						"id": "l4-go-naseo-1",
+						"text": "숙제를 하고 나서 놀아요.",
+						"reading": "숙쩨를 하고 나서 노라요.",
+						"translation": "Je m’amuse après avoir fini mes devoirs.",
+						"focus": "나서",
+						"distractors": [
+							"나고",
+							"나면서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-go-naseo-2",
+						"text": "밥을 먹고 나서 약을 드세요.",
+						"reading": "바블 먹꼬 나서 야글 드세요.",
+						"translation": "Prenez le médicament après avoir mangé.",
+						"focus": "먹고",
+						"distractors": [
+							"먹어",
+							"먹은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-go-naseo-3",
+						"text": "영화가 끝나고 나서 저녁을 먹었어요.",
+						"reading": "영화가 끈나고 나서 저녀글 머거써요.",
+						"translation": "Une fois le film terminé, nous avons dîné.",
+						"focus": "끝나고",
+						"distractors": [
+							"끝나서",
+							"끝난"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-go-naseo-4",
+						"text": "한번 해 보고 나면 쉬워요.",
+						"translation": "Une fois qu’on a essayé, c’est facile.",
+						"focus": "나면",
+						"distractors": [
+							"나서",
+							"나고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-go-naseo-5",
+						"text": "친구 집에 가서 놀았어요.",
+						"reading": "친구 지베 가서 노라써요.",
+						"translation": "Je suis allé chez mon ami et nous nous y sommes amusés.",
+						"focus": "가서",
+						"distractors": [
+							"가고 나서",
+							"가고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "On the way: -는 길에",
+			"lesson": {
+				"id": "l4-neun-gire",
+				"level": "level-4",
+				"title": "En chemin : -는 길에",
+				"summary": "Un verbe signifiant « aller » ou « venir » + -는 길에 veut dire « en allant à, sur le chemin de » : 집에 가는 길에 빵을 샀어요 (« J’ai acheté du pain en rentrant chez moi »). 길 veut dire « route, chemin ».",
+				"pattern": [
+					"가다/오다 + 는 길에 : 가는 길에, 오는 길에",
+					"aussi 출근하는 길에, 퇴근하는 길에, 돌아오는 길에",
+					"-는 길이에요 : « je suis en route »"
+				],
+				"body": [
+					"-는 길에 ne s’emploie qu’avec des verbes de déplacement : 회사에 오는 길에 친구를 만났어요 (« En venant au bureau, j’ai rencontré un ami »), 퇴근하는 길에 마트에 들렀어요 (« Je suis passé au supermarché en rentrant du travail »). La seconde partie de la phrase dit ce que l’on fait en chemin. Le gérondif français (« en rentrant ») rend bien cette forme, mais il a un emploi bien plus large : « en mangeant » ne peut pas se dire avec -는 길에.",
+					"En fin de phrase, -는 길이에요 indique où l’on se rend : 지금 학교에 가는 길이에요 (« Je suis en route pour l’école »). Comparez avec -다가, plus large, qui convient pour toute action interrompue."
+				],
+				"examples": [
+					{
+						"id": "l4-neun-gire-1",
+						"text": "집에 가는 길에 빵을 샀어요.",
+						"reading": "지베 가는 기레 빵을 사써요.",
+						"translation": "J’ai acheté du pain en rentrant chez moi.",
+						"focus": "길에",
+						"distractors": [
+							"길을",
+							"때에"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-gire-2",
+						"text": "회사에 오는 길에 친구를 만났어요.",
+						"reading": "회사에 오는 기레 친구를 만나써요.",
+						"translation": "En venant au bureau, j’ai rencontré un ami.",
+						"focus": "오는",
+						"distractors": [
+							"온",
+							"올"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-gire-3",
+						"text": "퇴근하는 길에 마트에 들렀어요.",
+						"reading": "퇴근하는 기레 마트에 들러써요.",
+						"translation": "Je suis passé au supermarché en rentrant du travail.",
+						"focus": "퇴근하는",
+						"distractors": [
+							"퇴근한",
+							"퇴근해서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-gire-4",
+						"text": "지금 학교에 가는 길이에요.",
+						"reading": "지금 학꾜에 가는 기리에요.",
+						"translation": "Je suis en route pour l’école.",
+						"focus": "길이에요",
+						"distractors": [
+							"길에요",
+							"길예요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-neun-gire-5",
+						"text": "책을 읽다가 잠이 들었어요.",
+						"reading": "채글 익따가 자미 드러써요.",
+						"translation": "Je me suis endormi en lisant un livre.",
+						"focus": "읽다가",
+						"distractors": [
+							"읽는 길에",
+							"읽는 길이"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Recalling: -더라고요",
+			"lesson": {
+				"id": "l4-deoragoyo",
+				"level": "level-4",
+				"title": "Raconter ce que l’on a constaté : -더라고요",
+				"summary": "Un radical + -더라고요 rapporte ce que l’on a vécu ou remarqué soi-même dans le passé, souvent avec une pointe de surprise : 그 식당 정말 맛있더라고요 (« Ce restaurant, j’ai trouvé ça vraiment bon »).",
+				"pattern": [
+					"radical + 더라고요 : 맛있더라고요, 오더라고요",
+					"N(이)더라고요 : 학생이더라고요",
+					"action achevée : -았/었더라고요"
+				],
+				"body": [
+					"-더라고요 transmet une impression de première main : 한국 사람들은 정말 빨리 걷더라고요 (« J’ai remarqué que les Coréens marchent vraiment vite »), 어제 가 보니까 문을 닫았더라고요 (« Quand j’y suis allé hier, j’ai vu que c’était fermé »). On ne l’emploie pas pour ses propres actions volontaires, mais il peut décrire ses propres sentiments et réactions tels qu’on les a constatés : 저도 모르게 눈물이 나더라고요 (« Les larmes me sont venues malgré moi »).",
+					"Le ton est plus chaleureux et plus vivant qu’avec un simple passé, un peu comme « vous savez, j’ai constaté que… ». Une forme apparentée est -던데요, qui invite elle aussi l’autre à réagir. Dans la langue familière, on dit -더라."
+				],
+				"examples": [
+					{
+						"id": "l4-deoragoyo-1",
+						"text": "그 식당 정말 맛있더라고요.",
+						"reading": "그 식땅 정말 마싣떠라고요.",
+						"translation": "Ce restaurant, j’ai trouvé ça vraiment bon.",
+						"focus": "맛있더라고요",
+						"distractors": [
+							"맛있었어요더",
+							"맛있다라고요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deoragoyo-2",
+						"text": "한국 사람들은 정말 빨리 걷더라고요.",
+						"reading": "한국 사람드른 정말 빨리 걷떠라고요.",
+						"translation": "J’ai remarqué que les Coréens marchent vraiment vite.",
+						"focus": "걷더라고요",
+						"distractors": [
+							"걸더라고요",
+							"걷다라고요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deoragoyo-3",
+						"text": "어제 가 보니까 문을 닫았더라고요.",
+						"reading": "어제 가 보니까 무늘 다닫떠라고요.",
+						"translation": "Quand j’y suis allé hier, j’ai vu que c’était fermé.",
+						"focus": "닫았더라고요",
+						"distractors": [
+							"닫더라고요었",
+							"닫았다고요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deoragoyo-4",
+						"text": "그 사람 학생이더라고요.",
+						"reading": "그 사람 학쌩이더라고요.",
+						"translation": "En fait, j’ai découvert qu’il était étudiant.",
+						"focus": "학생이더라고요",
+						"distractors": [
+							"학생더라고이요",
+							"학생이라고요더"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deoragoyo-5",
+						"text": "내일 비가 온대요.",
+						"translation": "Il paraît qu’il va pleuvoir demain.",
+						"focus": "온대요",
+						"distractors": [
+							"오더라고요",
+							"왔더라고요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-더라고요"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Retrospective -던",
+			"lesson": {
+				"id": "l4-deon",
+				"level": "level-4",
+				"title": "Évoquer ce qui était : -던 et -았/었던",
+				"summary": "-던 devant un nom évoque une action qui était en cours ou habituelle dans le passé : 제가 자주 가던 카페 (« le café où j’allais souvent »), 먹던 빵 (« le pain que j’étais en train de manger », entamé).",
+				"pattern": [
+					"radical + 던 + nom : 다니던 학교, 살던 집",
+					"-았/었던 : terminé dans le passé : 갔던 곳 (« un endroit où je suis allé »)",
+					"adjectifs : 예쁘던, 작았던"
+				],
+				"body": [
+					"-던 revient sur une action répétée ou inachevée, ce que le français rend souvent par l’imparfait : 어릴 때 살던 집 (« la maison où j’habitais quand j’étais petit »), 제가 마시던 커피 어디 있어요? (« Où est le café que j’étais en train de boire ? »). Comparez 마신 커피 (« le café que j’ai bu », terminé) et 마시던 커피 (« le café que je buvais », peut-être pas fini).",
+					"-았/었던 souligne qu’un fait est révolu ; il s’agit souvent d’un fait qui s’est produit une seule fois : 작년에 갔던 식당 (« le restaurant où je suis allé l’année dernière »), 처음 만났던 날 (« le jour où nous nous sommes rencontrés »). Avec les adjectifs, -던 et -았/었던 évoquent un état passé : 조용하던 동네가 시끄러워졌어요 (« Le quartier, autrefois calme, est devenu bruyant »)."
+				],
+				"examples": [
+					{
+						"id": "l4-deon-1",
+						"text": "제가 자주 가던 카페가 없어졌어요.",
+						"reading": "제가 자주 가던 카페가 업써저써요.",
+						"translation": "Le café où j’allais souvent n’existe plus.",
+						"focus": "가던",
+						"distractors": [
+							"가는",
+							"갈"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deon-2",
+						"text": "어릴 때 살던 집이에요.",
+						"reading": "어릴 때 살던 지비에요.",
+						"translation": "C’est la maison où j’habitais quand j’étais petit.",
+						"focus": "살던",
+						"distractors": [
+							"사는",
+							"살은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deon-3",
+						"text": "제가 마시던 커피 어디 있어요?",
+						"reading": "제가 마시던 커피 어디 이써요?",
+						"translation": "Où est le café que j’étais en train de boire ?",
+						"focus": "마시던",
+						"distractors": [
+							"마신던",
+							"마실"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deon-4",
+						"text": "작년에 갔던 식당에 또 갔어요.",
+						"reading": "장녀네 갇떤 식땅에 또 가써요.",
+						"translation": "Je suis retourné au restaurant où j’étais allé l’année dernière.",
+						"focus": "갔던",
+						"distractors": [
+							"가던었",
+							"간던"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-deon-5",
+						"text": "지금 읽는 책은 재미있어요.",
+						"reading": "지금 잉는 채근 재미이써요.",
+						"translation": "Le livre que je lis en ce moment est intéressant.",
+						"focus": "읽는",
+						"distractors": [
+							"읽던",
+							"읽었던"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Completely: -아/어 버리다",
+			"lesson": {
+				"id": "l4-a-beorida",
+				"level": "level-4",
+				"title": "C’est fait, et bien fini : -아/어 버리다",
+				"summary": "La forme en -아/어 + 버리다 dit qu’une action est complètement achevée, souvent avec du soulagement ou du regret : 케이크를 다 먹어 버렸어요 (« J’ai mangé tout le gâteau, oups »). Seul, 버리다 veut dire « jeter ».",
+				"pattern": [
+					"-아/어 버리다 : 먹어 버리다, 가 버리다, 잊어버리다",
+					"souvent avec 다 (« tout ») : 다 써 버렸어요",
+					"regret ou soulagement, selon le contexte"
+				],
+				"body": [
+					"-아/어 버리다 ajoute un sentiment à l’achèvement : du regret (지갑을 잃어버렸어요, « J’ai perdu mon portefeuille » ; 버스가 떠나 버렸어요, « Le bus est parti »), ou du soulagement (숙제를 다 해 버렸어요, « Ça y est, j’ai fini tous mes devoirs »). Certaines combinaisons sont devenues des verbes à part entière, écrits en un mot : 잊어버리다 (« oublier »), 잃어버리다 (« perdre »).",
+					"Dans la langue familière, les formes sont -아/어 버렸어 et -아/어 버려 : 벌써 가 버렸어 (« Il est déjà parti »). Comparez avec -고 말다, qui exprime aussi un résultat non souhaité, mais dans un style plus littéraire."
+				],
+				"examples": [
+					{
+						"id": "l4-a-beorida-1",
+						"text": "케이크를 다 먹어 버렸어요.",
+						"reading": "케이크를 다 머거 버려써요.",
+						"translation": "J’ai mangé tout le gâteau.",
+						"focus": "버렸어요",
+						"distractors": [
+							"버리었요",
+							"버렸요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-beorida-2",
+						"text": "지갑을 잃어버렸어요.",
+						"reading": "지가블 이러버려써요.",
+						"translation": "J’ai perdu mon portefeuille.",
+						"focus": "잃어버렸어요",
+						"distractors": [
+							"잃어버렸요",
+							"잃버렸어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-beorida-3",
+						"text": "버스가 떠나 버렸어요.",
+						"reading": "버스가 떠나 버려써요.",
+						"translation": "Le bus est parti. (et c’est bien dommage)",
+						"focus": "떠나",
+						"distractors": [
+							"떠나고",
+							"떠난"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-beorida-4",
+						"text": "숙제를 다 해 버렸어요.",
+						"reading": "숙쩨를 다 해 버려써요.",
+						"translation": "Ça y est, j’ai fini tous mes devoirs.",
+						"focus": "해",
+						"distractors": [
+							"하",
+							"하고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-beorida-5",
+						"text": "친구 이름을 잊어버렸어요.",
+						"reading": "친구 이르믈 이저버려써요.",
+						"translation": "J’ai oublié le nom de mon ami.",
+						"focus": "잊어버렸어요",
+						"distractors": [
+							"잊버렸어요",
+							"잊어보았어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-beorida-6",
+						"text": "쓰레기를 버렸어요.",
+						"reading": "쓰레기를 버려써요.",
+						"translation": "J’ai jeté les ordures.",
+						"focus": "버렸어요",
+						"distractors": [
+							"버려요",
+							"버린어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "In advance: -아/어 두다, -아/어 놓다",
+			"lesson": {
+				"id": "l4-a-duda",
+				"level": "level-4",
+				"title": "Faire à l’avance, laisser en l’état : -아/어 두다 et -아/어 놓다",
+				"summary": "La forme en -아/어 + 두다 ou 놓다 dit que l’on fait une chose et qu’on la laisse en l’état, souvent pour préparer la suite : 표를 미리 사 두었어요 (« J’ai acheté les billets à l’avance »), 문을 열어 놓으세요 (« Laissez la porte ouverte »).",
+				"pattern": [
+					"-아/어 두다 : 사 두다, 적어 두다, 알아 두다",
+					"-아/어 놓다 : 열어 놓다, 켜 놓다, 만들어 놓다",
+					"état qui en résulte : -아/어 있다 (à côté des verbes passifs)"
+				],
+				"body": [
+					"Les deux formes veulent dire « faire et laisser ainsi » : 손님이 오기 전에 음식을 만들어 놓았어요 (« J’ai préparé le repas avant l’arrivée des invités »), 이 단어는 꼭 알아 두세요 (« Retenez bien ce mot »), 에어컨을 켜 놓고 나갔어요 (« Je suis sorti en laissant la climatisation allumée »).",
+					"Elles sont le plus souvent interchangeables. 두다 évoque un peu plus l’idée de garder pour plus tard, 놓다 celle de laisser en place. À l’oral, 놓아요 se contracte en 놔요 et 두었어요 en 뒀어요 : 미리 예약해 놨어요 (« J’ai réservé à l’avance »), 돈을 모아 뒀어요 (« J’ai mis de l’argent de côté »)."
+				],
+				"examples": [
+					{
+						"id": "l4-a-duda-1",
+						"text": "표를 미리 사 두었어요.",
+						"reading": "표를 미리 사 두어써요.",
+						"translation": "J’ai acheté les billets à l’avance.",
+						"focus": "두었어요",
+						"distractors": [
+							"두었요",
+							"둬었어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-duda-2",
+						"text": "문을 열어 놓으세요.",
+						"reading": "무늘 여러 노으세요.",
+						"translation": "Laissez la porte ouverte.",
+						"focus": "놓으세요",
+						"distractors": [
+							"놓세요",
+							"놔으세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-duda-3",
+						"text": "이 단어는 꼭 알아 두세요.",
+						"reading": "이 다너는 꼭 아라 두세요.",
+						"translation": "Retenez bien ce mot.",
+						"focus": "알아",
+						"distractors": [
+							"알",
+							"알고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-duda-4",
+						"text": "에어컨을 켜 놓고 나갔어요.",
+						"reading": "에어커늘 켜 노코 나가써요.",
+						"translation": "Je suis sorti en laissant la climatisation allumée.",
+						"focus": "켜",
+						"distractors": [
+							"켜고",
+							"켠"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-duda-5",
+						"text": "미리 예약해 놨어요.",
+						"reading": "미리 예야캐 놔써요.",
+						"translation": "J’ai réservé à l’avance.",
+						"focus": "놨어요",
+						"distractors": [
+							"놓었어요",
+							"놔요었"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l4-a-duda-6",
+						"text": "제가 도와드릴게요.",
+						"reading": "제가 도와드릴께요.",
+						"translation": "Je vais vous aider.",
+						"focus": "도와드릴게요",
+						"distractors": [
+							"도와 둘게요",
+							"도와 놓을게요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

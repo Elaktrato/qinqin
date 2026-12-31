@@ -1,0 +1,1308 @@
+{
+	"level": {
+		"id": "level-2"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "If: -(으)면",
+			"lesson": {
+				"id": "l2-myeon",
+				"level": "level-2",
+				"title": "Si et quand : -(으)면",
+				"summary": "Radical + -(으)면 veut dire « si » ou « quand, chaque fois que » : 비가 오면 집에 있어요 (« S’il pleut, je reste à la maison »). Après une voyelle ou ㄹ, on emploie -면, après une autre consonne -으면.",
+				"pattern": [
+					"radical (voyelle/ㄹ) + 면 : 가면, 살면, 바쁘면",
+					"radical (consonne) + 으면 : 먹으면, 있으면",
+					"nom (consonne) + 이면 / nom (voyelle) + 면 : 학생이면, 친구면"
+				],
+				"body": [
+					"-(으)면 pose une condition : 시간이 있으면 같이 가요 (« Si vous avez le temps, allons-y ensemble »), 이 버튼을 누르면 문이 열려요 (« Si on appuie sur ce bouton, la porte s’ouvre »). La terminaison s’emploie aussi pour les habitudes, là où le français dit plutôt « quand » : 피곤하면 커피를 마셔요 (« Quand je suis fatigué, je bois du café »). Les radicaux en ㄹ prennent simplement -면 (만들면, 알면).",
+					"Pour une condition imaginaire ou passée, ajoutez la marque du passé : 돈이 많았으면 좋겠어요 (« J’aimerais avoir beaucoup d’argent »). Le français fait un peu de même avec l’imparfait de « si j’avais ». La tournure -(으)면 좋겠어요 est une façon très courante d’exprimer un souhait : 내일 날씨가 좋으면 좋겠어요 (« J’espère qu’il fera beau demain »). À l’oral, on place souvent 만약 (« si, au cas où ») en tête de phrase pour bien annoncer la condition : 만약 늦으면 전화하세요 (« Si vous êtes en retard, téléphonez »). 만약 ne remplace pas la terminaison : c’est -(으)면 qui porte le sens de « si »."
+				],
+				"examples": [
+					{
+						"id": "l2-myeon-1",
+						"text": "시간이 있으면 같이 가요.",
+						"reading": "시가니 이쓰면 가치 가요.",
+						"translation": "Si vous avez le temps, allons-y ensemble.",
+						"focus": "있으면",
+						"distractors": [
+							"있면",
+							"있어서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-2",
+						"text": "비가 오면 집에 있어요.",
+						"reading": "비가 오면 지베 이써요.",
+						"translation": "S’il pleut, je reste à la maison.",
+						"focus": "오면",
+						"distractors": [
+							"오으면",
+							"와면"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-3",
+						"text": "피곤하면 커피를 마셔요.",
+						"translation": "Quand je suis fatigué, je bois du café.",
+						"focus": "피곤하면",
+						"distractors": [
+							"피곤해면",
+							"피곤하으면"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-4",
+						"text": "내일 날씨가 좋으면 좋겠어요.",
+						"reading": "내일 날씨가 조으면 조케써요.",
+						"translation": "J’espère qu’il fera beau demain.",
+						"focus": "좋으면",
+						"distractors": [
+							"좋면",
+							"좋아서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-5",
+						"text": "이 문제를 알면 말해 주세요.",
+						"translation": "Si vous savez répondre à cette question, dites-le-moi, s’il vous plaît.",
+						"focus": "알면",
+						"distractors": [
+							"알으면",
+							"아면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으면"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Can: -(으)ㄹ 수 있다",
+			"lesson": {
+				"id": "l2-l-su-itda",
+				"level": "level-2",
+				"title": "Pouvoir et ne pas pouvoir : -(으)ㄹ 수 있어요/없어요",
+				"summary": "Radical + -(으)ㄹ 수 있어요 veut dire « pouvoir », -(으)ㄹ 수 없어요 « ne pas pouvoir » : 한국어를 읽을 수 있어요 (« Je sais lire le coréen »). La tournure exprime la capacité et la possibilité.",
+				"pattern": [
+					"radical (voyelle) + ㄹ 수 있어요 : 갈 수 있어요",
+					"radical (consonne) + 을 수 있어요 : 먹을 수 있어요",
+					"radicaux en ㄹ : 만들다 → 만들 수 있어요"
+				],
+				"body": [
+					"수 signifie « moyen, façon » ; -(으)ㄹ 수 있다 veut donc dire littéralement « il y a moyen de le faire » : 저는 운전할 수 있어요 (« Je sais conduire » ou « Je peux conduire »), 여기에서 사진을 찍을 수 있어요? (« Est-ce que je peux prendre des photos ici ? »). La négation est -(으)ㄹ 수 없다 : 지금은 갈 수 없어요 (« Je ne peux pas y aller maintenant »). C’est 있다/없다 qui se conjugue : 할 수 있었어요 (« J’ai pu le faire »).",
+					"Dans la langue de tous les jours, la forme courte 못 + verbe est souvent plus naturelle pour une simple incapacité (못 가요), tandis que -(으)ㄹ 수 없다 paraît plus catégorique, souvent à propos de règles ou de circonstances. Pour un savoir-faire que l’on a appris, on emploie aussi -(으)ㄹ 줄 알다, comme « savoir » suivi d’un infinitif : 수영할 줄 알아요 (« Je sais nager »). Mais là où le français choisit entre « savoir » et « pouvoir », -(으)ㄹ 수 있다 convient dans les deux cas. La prononciation est tendue : 갈 수 (prononcé 갈 쑤)."
+				],
+				"examples": [
+					{
+						"id": "l2-l-su-itda-1",
+						"text": "저는 한국어를 읽을 수 있어요.",
+						"reading": "저는 한구거를 일글 쑤 이써요.",
+						"translation": "Je sais lire le coréen.",
+						"focus": "읽을",
+						"distractors": [
+							"읽ㄹ",
+							"읽는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-2",
+						"text": "지금은 갈 수 없어요.",
+						"reading": "지그믄 갈 쑤 업써요.",
+						"translation": "Je ne peux pas y aller maintenant.",
+						"focus": "없어요",
+						"distractors": [
+							"아니에요",
+							"못해요요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-3",
+						"text": "여기에서 사진을 찍을 수 있어요?",
+						"reading": "여기에서 사지늘 찌글 쑤 이써요?",
+						"translation": "Est-ce que je peux prendre des photos ici ?",
+						"focus": "찍을",
+						"distractors": [
+							"찍는",
+							"찍ㄹ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-4",
+						"text": "저는 김치를 만들 수 있어요.",
+						"reading": "저는 김치를 만들 쑤 이써요.",
+						"translation": "Je peux faire du kimchi. (J’en suis capable.)",
+						"focus": "만들",
+						"distractors": [
+							"만들을",
+							"만드는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-5",
+						"text": "저는 수영할 줄 알아요.",
+						"reading": "저는 수영할 쭐 아라요.",
+						"translation": "Je sais nager.",
+						"focus": "줄",
+						"distractors": [
+							"수",
+							"것"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Must: -아야/어야 하다",
+			"lesson": {
+				"id": "l2-aya-hada",
+				"level": "level-2",
+				"title": "Devoir, être obligé de : -아야/-어야 해요",
+				"summary": "Radical + -아야/-어야 해요 (ou 돼요) veut dire « devoir, il faut que » : 일찍 일어나야 해요 (« Je dois me lever tôt »). On part de la forme en -아/-어 et on ajoute 야.",
+				"pattern": [
+					"radicaux en ㅏ/ㅗ + 아야 해요 : 가야 해요, 봐야 해요",
+					"autres radicaux + 어야 해요 : 먹어야 해요 ; 하다 → 해야 해요",
+					"해요 ou 돼요 : 가야 돼요 (à l’oral)"
+				],
+				"body": [
+					"Prenez la forme en -아/-어 du verbe (가, 먹어, 해), ajoutez 야, puis 하다 ou 되다 : 내일 시험이 있어서 공부해야 해요 (« J’ai un examen demain, donc je dois étudier »), 약을 먹어야 돼요 (« Je dois prendre un médicament »). Ici, 해요 et 돼요 ont le même sens ; 돼요 est très courant à l’oral. Le passé est -아야/어야 했어요 (« j’ai dû, je devais »).",
+					"Pour « ne pas être obligé de », le coréen dit « même si on ne le fait pas, ça va » : -지 않아도 돼요 ou 안 -아도 돼요 : 오늘은 안 와도 돼요 (« Vous n’êtes pas obligé de venir aujourd’hui »). Pour une interdiction, employez -(으)면 안 돼요 : 여기에서 담배를 피우면 안 돼요 (« Il ne faut pas fumer ici »). Ne partez pas de « ne pas devoir », qui exprime en général l’interdiction en français : demandez-vous d’abord si la chose est interdite ou simplement pas nécessaire."
+				],
+				"examples": [
+					{
+						"id": "l2-aya-hada-1",
+						"text": "내일 일찍 일어나야 해요.",
+						"reading": "내일 일찌기러나야 해요.",
+						"translation": "Je dois me lever tôt demain.",
+						"focus": "일어나야",
+						"distractors": [
+							"일어나아야",
+							"일어나서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-2",
+						"text": "약을 먹어야 돼요.",
+						"reading": "야글 머거야 돼요.",
+						"translation": "Je dois prendre un médicament.",
+						"focus": "먹어야",
+						"distractors": [
+							"먹아야",
+							"먹으야"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-3",
+						"text": "시험이 있어서 공부해야 해요.",
+						"reading": "시허미 이써서 공부해야 해요.",
+						"translation": "J’ai un examen, donc je dois étudier.",
+						"focus": "공부해야",
+						"distractors": [
+							"공부하야",
+							"공부해서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-4",
+						"text": "오늘은 안 와도 돼요.",
+						"reading": "오느른 안 와도 돼요.",
+						"translation": "Vous n’êtes pas obligé de venir aujourd’hui.",
+						"focus": "와도",
+						"distractors": [
+							"와야",
+							"오면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-5",
+						"text": "여기에서 담배를 피우면 안 돼요.",
+						"translation": "Il ne faut pas fumer ici. (C’est interdit.)",
+						"focus": "피우면",
+						"distractors": [
+							"피워야",
+							"피워도"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-어야"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Try: -아/어 보다",
+			"lesson": {
+				"id": "l2-a-boda",
+				"level": "level-2",
+				"title": "Essayer de faire quelque chose : -아/-어 보다",
+				"summary": "La forme en -아/-어 + 보다 veut dire « essayer de faire » ou, au passé, « avoir déjà fait » : 이거 먹어 보세요 (« Goûtez ça »), 한국에 가 봤어요 (« Je suis déjà allé en Corée »).",
+				"pattern": [
+					"-아/어 보세요 : essayez donc (suggestion polie)",
+					"-아/어 봤어요 : j’ai essayé, j’ai déjà fait, je suis déjà allé",
+					"-아/어 보고 싶어요 : j’aimerais essayer"
+				],
+				"body": [
+					"보다 (« voir ») après la forme en -아/-어 d’un autre verbe veut dire qu’on fait l’action pour voir ce que cela donne : 이 옷을 입어 보세요 (« Essayez ce vêtement »), 한번 해 볼게요 (« Je vais essayer »). -아/어 보세요 est la façon habituelle et aimable de recommander quelque chose, dans les magasins et avec toute personne à qui l’on parle poliment.",
+					"Au passé, la tournure parle d’une expérience, là où le français ajoute souvent « déjà » : 김치를 먹어 봤어요? (« Avez-vous déjà mangé du kimchi ? ») – 네, 먹어 봤어요. Avec 가다 et 오다, les formes sont 가 보다 et 와 보다 : 제주도에 가 봤어요 (« Je suis déjà allé à Jeju »). Pour « je n’ai jamais… », employez 안 -아/어 봤어요 ou -아/어 본 적이 없어요 (dans une leçon ultérieure)."
+				],
+				"examples": [
+					{
+						"id": "l2-a-boda-1",
+						"text": "이 옷을 입어 보세요.",
+						"reading": "이 오슬 이버 보세요.",
+						"translation": "Essayez ce vêtement.",
+						"focus": "입어",
+						"distractors": [
+							"입고",
+							"입은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-2",
+						"text": "김치를 먹어 봤어요?",
+						"reading": "김치를 머거 봐써요?",
+						"translation": "Avez-vous déjà mangé du kimchi ?",
+						"focus": "봤어요",
+						"distractors": [
+							"봐요었",
+							"보았다요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-3",
+						"text": "제주도에 가 봤어요.",
+						"reading": "제주도에 가 봐써요.",
+						"translation": "Je suis déjà allé sur l’île de Jeju.",
+						"focus": "가",
+						"distractors": [
+							"가아",
+							"가고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-4",
+						"text": "한번 해 볼게요.",
+						"reading": "한번 해 볼께요.",
+						"translation": "Je vais essayer.",
+						"focus": "해",
+						"distractors": [
+							"하",
+							"하고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-5",
+						"text": "한복을 입어 보고 싶어요.",
+						"reading": "한보글 이버 보고 시퍼요.",
+						"translation": "J’aimerais essayer un hanbok.",
+						"focus": "보고",
+						"distractors": [
+							"봐",
+							"보는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Progressive: -고 있다",
+			"lesson": {
+				"id": "l2-go-itda",
+				"level": "level-2",
+				"title": "Être en train de : -고 있어요",
+				"summary": "Radical + -고 있어요 indique qu’une action est en cours : 지금 밥을 먹고 있어요 (« Je suis en train de manger »). La tournure décrit aussi des activités qui durent, comme un travail ou des études.",
+				"pattern": [
+					"radical + 고 있어요 : 자고 있어요, 비가 오고 있어요",
+					"passé : 공부하고 있었어요 (« j’étais en train d’étudier »)",
+					"honorifique : 하고 계세요"
+				],
+				"body": [
+					"Le présent simple 먹어요 peut déjà vouloir dire « je suis en train de manger », comme « je mange » en français, mais -고 있다 souligne que l’action est en cours : 동생은 지금 자고 있어요 (« Mon petit frère est en train de dormir »), 무엇을 하고 있어요? (« Qu’est-ce que vous êtes en train de faire ? »). La tournure décrit aussi une situation plus longue, où « être en train de » ne conviendrait guère en français : 요즘 한국어를 배우고 있어요 (« J’apprends le coréen en ce moment »).",
+					"Au passé, elle donne l’arrière-plan d’un autre événement, un peu comme l’imparfait : 전화가 왔을 때 샤워하고 있었어요 (« Je prenais ma douche quand le téléphone a sonné »). Pour une personne plus âgée, employez 계시다 : 할머니는 주무시고 계세요 (« Ma grand-mère dort »). Avec les verbes qui signifient « mettre, porter » sur soi, -고 있다 décrit ce que quelqu’un porte : 안경을 쓰고 있어요 (« Elle porte des lunettes »)."
+				],
+				"examples": [
+					{
+						"id": "l2-go-itda-1",
+						"text": "지금 밥을 먹고 있어요.",
+						"reading": "지금 바블 먹꼬 이써요.",
+						"translation": "Je suis en train de manger.",
+						"focus": "먹고",
+						"distractors": [
+							"먹어",
+							"먹는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-2",
+						"text": "동생은 자고 있어요.",
+						"reading": "동생은 자고 이써요.",
+						"translation": "Mon petit frère est en train de dormir.",
+						"focus": "있어요",
+						"distractors": [
+							"이에요",
+							"해요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-3",
+						"text": "요즘 한국어를 배우고 있어요.",
+						"reading": "요즘 한구거를 배우고 이써요.",
+						"translation": "J’apprends le coréen en ce moment.",
+						"focus": "배우고",
+						"distractors": [
+							"배워",
+							"배운"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-4",
+						"text": "전화가 왔을 때 샤워하고 있었어요.",
+						"reading": "전화가 와쓸 때 샤워하고 이써써요.",
+						"translation": "J’étais en train de prendre ma douche quand le téléphone a sonné.",
+						"focus": "있었어요",
+						"distractors": [
+							"있어요었",
+							"이었어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-5",
+						"text": "할머니는 주무시고 계세요.",
+						"translation": "Ma grand-mère est en train de dormir.",
+						"focus": "계세요",
+						"distractors": [
+							"있어요세",
+							"있으세요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Honorific -(으)시-",
+			"lesson": {
+				"id": "l2-honorific-si",
+				"level": "level-2",
+				"title": "Marquer le respect : l’honorifique -(으)시-",
+				"summary": "-(으)시- après le radical marque le respect envers la personne qui fait l’action, par exemple un professeur, un parent ou un client : 선생님이 오세요 (« Le professeur arrive »). On emploie -시- après une voyelle, -으시- après une consonne.",
+				"pattern": [
+					"présent : 가세요, 읽으세요 (-(으)시 + 어요)",
+					"passé : 가셨어요, 읽으셨어요",
+					"style formel : 가십니다, 계십니다"
+				],
+				"body": [
+					"Le coréen marque le respect envers le sujet à l’intérieur même du verbe. Ajoutez -시- après un radical terminé par une voyelle, -으시- après une consonne : 아버지가 신문을 읽으세요 (« Mon père lit le journal »), 사장님이 어제 오셨어요 (« Le patron est venu hier »). Dans le style en 해요, -시 + 어요 se contracte en -세요, le passé est -셨어요 et la forme du style formel -십니다. Ne l’employez jamais pour vous-même.",
+					"L’honorifique dépend de la personne dont on parle, pas de celle à qui l’on parle : vous l’employez à propos de votre professeur même quand vous parlez à un ami. Ce n’est donc pas l’équivalent du vouvoiement, qui ne concerne que l’interlocuteur. Les radicaux en ㄹ perdent cette consonne : 사시다 (« habiter », honorifique), 아세요 (« vous savez »). On emploie aussi l’honorifique pour poser poliment une question sur l’interlocuteur, qui est alors le sujet : 어디 사세요? (« Où habitez-vous ? »), 뭐 하세요? (« Que faites-vous ? »). Certains verbes ont à la place un mot honorifique à part (leçon suivante)."
+				],
+				"examples": [
+					{
+						"id": "l2-honorific-si-1",
+						"text": "아버지가 신문을 읽으세요.",
+						"reading": "아버지가 신무늘 일그세요.",
+						"translation": "Mon père lit le journal. (avec respect)",
+						"focus": "읽으세요",
+						"distractors": [
+							"읽세요",
+							"읽어요세"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-2",
+						"text": "사장님이 어제 오셨어요.",
+						"reading": "사장니미 어제 오셔써요.",
+						"translation": "Le patron est venu hier. (avec respect)",
+						"focus": "오셨어요",
+						"distractors": [
+							"오시었어요요",
+							"왔으셨어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-3",
+						"text": "어디 사세요?",
+						"translation": "Où habitez-vous ?",
+						"focus": "사세요",
+						"distractors": [
+							"살으세요",
+							"살세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-4",
+						"text": "선생님은 지금 수업 중이십니다.",
+						"reading": "선생니믄 지금 수업 쭝이심니다.",
+						"translation": "Le professeur est en cours en ce moment. (style formel, avec respect)",
+						"focus": "중이십니다",
+						"distractors": [
+							"중입니다시",
+							"중이세요습"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-5",
+						"text": "저는 학생이에요.",
+						"reading": "저는 학쌩이에요.",
+						"translation": "Je suis étudiant.",
+						"focus": "학생이에요",
+						"distractors": [
+							"학생이세요",
+							"학생이십니다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Honorific words",
+			"lesson": {
+				"id": "l2-honorific-words",
+				"level": "level-2",
+				"title": "Les mots honorifiques à part : 께서, 드시다, 계시다, 주무시다",
+				"summary": "Certains verbes, noms et particules ont leur propre forme honorifique : 먹다 → 드시다, 있다 → 계시다, 자다 → 주무시다, 이/가 → 께서, 집 → 댁, 나이 → 연세, 이름 → 성함.",
+				"pattern": [
+					"verbes : 드시다 (manger), 계시다 (être, rester), 주무시다 (dormir), 말씀하시다 (parler, dire)",
+					"particules : 께서 (sujet), 께 (à)",
+					"noms : 댁 (maison), 연세 (âge), 성함 (nom), 생신 (anniversaire), 분 (personne)"
+				],
+				"body": [
+					"Pour quelques mots courants, -(으)시- ne suffit pas. Employez le mot honorifique particulier : 할머니께서 진지를 드세요 (« Ma grand-mère mange »), 아버지는 집에 계세요 (« Mon père est à la maison »), 안녕히 주무세요 (« Bonne nuit », à une personne plus âgée). 께서 remplace 이/가 pour un sujet que l’on honore, 께 remplace 에게. Attention, 있다 a deux honorifiques : 계시다 pour une personne qui se trouve quelque part, 있으시다 pour le fait d’avoir quelque chose : 시간 있으세요? (« Avez-vous le temps ? »).",
+					"Les mots d’humilité, eux, vous abaissent vous-même : 저 (« je, moi »), 드리다 (« donner » à une personne de rang plus élevé, au lieu de 주다), 여쭙다 (« demander »), 뵙다 (« voir » une personne de rang plus élevé). Les questions polies emploient souvent les noms honorifiques : 성함이 어떻게 되세요? (« Quel est votre nom ? »), 연세가 어떻게 되세요? (« Quel âge avez-vous ? », à une personne plutôt âgée)."
+				],
+				"examples": [
+					{
+						"id": "l2-honorific-words-1",
+						"text": "할머니께서 진지를 드세요.",
+						"translation": "Ma grand-mère mange. (avec respect)",
+						"focus": "할머니께서",
+						"distractors": [
+							"할머니가께서",
+							"할머니께가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-2",
+						"text": "아버지는 지금 집에 계세요.",
+						"reading": "아버지는 지금 지베 게세요.",
+						"translation": "Mon père est à la maison en ce moment. (avec respect)",
+						"focus": "계세요",
+						"distractors": [
+							"있으세요",
+							"있어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-3",
+						"text": "안녕히 주무세요.",
+						"translation": "Bonne nuit. (à une personne plus âgée)",
+						"focus": "주무세요",
+						"distractors": [
+							"자세요",
+							"잘 자요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-4",
+						"text": "성함이 어떻게 되세요?",
+						"reading": "성하미 어떠케 되세요?",
+						"translation": "Quel est votre nom, s’il vous plaît ?",
+						"focus": "성함이",
+						"distractors": [
+							"이름이세요",
+							"성함을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-5",
+						"text": "선생님께 선물을 드렸어요.",
+						"reading": "선생님께 선무를 드려써요.",
+						"translation": "J’ai offert un cadeau à mon professeur. (avec respect)",
+						"focus": "드렸어요",
+						"distractors": [
+							"줬어요",
+							"주셨어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-6",
+						"text": "시간 있으세요?",
+						"reading": "시간 이쓰세요?",
+						"translation": "Avez-vous le temps ?",
+						"focus": "있으세요",
+						"distractors": [
+							"계세요",
+							"있어요세"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"께서",
+					"주무시다"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "In order to: -(으)려고",
+			"lesson": {
+				"id": "l2-ryeogo",
+				"level": "level-2",
+				"title": "Pour, avoir l’intention de : -(으)려고 (하다)",
+				"summary": "-(으)려고 exprime un but : 한국어를 배우려고 학원에 다녀요 (« Je suis des cours dans une école de langues pour apprendre le coréen »). Avec 하다, il signifie « compter, avoir l’intention de » : 내일 떠나려고 해요 (« Je compte partir demain »).",
+				"pattern": [
+					"radical (voyelle/ㄹ) + 려고 : 보려고, 만들려고",
+					"radical (consonne) + 으려고 : 먹으려고, 읽으려고",
+					"-(으)려고 해요 : j’ai l’intention de ; 했어요 : j’avais l’intention de"
+				],
+				"body": [
+					"-(으)려고 relie un but à une action, comme « pour » suivi d’un infinitif : 살을 빼려고 매일 운동해요 (« Je fais du sport tous les jours pour maigrir »), 친구에게 주려고 케이크를 샀어요 (« J’ai acheté un gâteau pour l’offrir à un ami »). Les deux propositions ont le même sujet. Après une voyelle ou ㄹ, employez -려고, après une autre consonne -으려고. Une erreur fréquente consiste à ajouter un ㄹ : écrivez 가려고, et non 갈려고.",
+					"-(으)려고 해요 énonce une intention : 이번 여름에 한국에 가려고 해요 (« J’ai l’intention d’aller en Corée cet été »). Au passé, la tournure indique souvent qu’on voulait faire quelque chose mais qu’on ne l’a pas fait : 전화하려고 했어요 (« J’allais vous appeler »). Le but en -(으)려고 ne se met pas devant un ordre ou une proposition ; pour « aller faire », employez -(으)러 avec 가다/오다 (leçon suivante)."
+				],
+				"examples": [
+					{
+						"id": "l2-ryeogo-1",
+						"text": "한국어를 배우려고 학원에 다녀요.",
+						"reading": "한구거를 배우려고 하궈네 다녀요.",
+						"translation": "Je suis des cours dans une école de langues pour apprendre le coréen.",
+						"focus": "배우려고",
+						"distractors": [
+							"배워려고",
+							"배우으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-2",
+						"text": "살을 빼려고 매일 운동해요.",
+						"reading": "사를 빼려고 매일 운동해요.",
+						"translation": "Je fais du sport tous les jours pour maigrir.",
+						"focus": "빼려고",
+						"distractors": [
+							"빼으려고",
+							"빼러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-3",
+						"text": "친구에게 주려고 케이크를 샀어요.",
+						"reading": "친구에게 주려고 케이크를 사써요.",
+						"translation": "J’ai acheté un gâteau pour l’offrir à un ami.",
+						"focus": "주려고",
+						"distractors": [
+							"줘려고",
+							"주으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-4",
+						"text": "이번 여름에 한국에 가려고 해요.",
+						"reading": "이번 여르메 한구게 가려고 해요.",
+						"translation": "J’ai l’intention d’aller en Corée cet été.",
+						"focus": "가려고",
+						"distractors": [
+							"가러",
+							"가으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-5",
+						"text": "점심을 먹으려고 했어요.",
+						"reading": "점시믈 머그려고 해써요.",
+						"translation": "J’avais l’intention de déjeuner.",
+						"focus": "먹으려고",
+						"distractors": [
+							"먹려고",
+							"먹으러"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으려고"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Go to do: -(으)러 가다",
+			"lesson": {
+				"id": "l2-reo",
+				"level": "level-2",
+				"title": "Aller quelque part pour faire quelque chose : -(으)러 가다/오다",
+				"summary": "Radical + -(으)러 + 가다/오다/다니다 dit pourquoi on va ou vient quelque part : 밥 먹으러 가요 (« Je vais manger », je me déplace pour cela). La tournure ne s’emploie qu’avec des verbes de mouvement.",
+				"pattern": [
+					"radical (voyelle/ㄹ) + 러 : 보러, 놀러",
+					"radical (consonne) + 으러 : 먹으러, 찾으러",
+					"+ 가다, 오다, 다니다, 나가다, 들어오다"
+				],
+				"body": [
+					"-(으)러 indique le but d’un déplacement : 영화 보러 가요 (« Je vais voir un film »), 친구가 놀러 왔어요 (« Un ami est venu passer un moment avec moi »), 책을 빌리러 도서관에 가요 (« Je vais à la bibliothèque pour emprunter des livres »). Après une voyelle ou ㄹ, ajoutez -러 (놀다 → 놀러), après une autre consonne -으러. Attention au français « je vais manger », qui peut aussi être un simple futur proche : -(으)러 가요 suppose que l’on se déplace vraiment.",
+					"À la différence de -(으)려고, cette tournure peut précéder une proposition ou un ordre : 같이 점심 먹으러 가요! (« Allons déjeuner ensemble ! »). Elle doit être suivie d’un verbe de mouvement ; avec les autres verbes, employez -(으)려고 : 한국어를 배우려고 책을 샀어요, et non 배우러 샀어요. Le français « pour » ne fait pas cette différence ; regardez donc le verbe principal."
+				],
+				"examples": [
+					{
+						"id": "l2-reo-1",
+						"text": "영화 보러 가요.",
+						"translation": "Je vais voir un film (au cinéma).",
+						"focus": "보러",
+						"distractors": [
+							"보으러",
+							"봐러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-2",
+						"text": "친구가 놀러 왔어요.",
+						"reading": "친구가 놀러 와써요.",
+						"translation": "Un ami est venu passer un moment avec moi.",
+						"focus": "놀러",
+						"distractors": [
+							"놀으러",
+							"노러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-3",
+						"text": "책을 빌리러 도서관에 가요.",
+						"reading": "채글 빌리러 도서과네 가요.",
+						"translation": "Je vais à la bibliothèque pour emprunter des livres.",
+						"focus": "빌리러",
+						"distractors": [
+							"빌려러",
+							"빌리으러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-4",
+						"text": "같이 점심 먹으러 가요!",
+						"reading": "가치 점심 머그러 가요!",
+						"translation": "Allons déjeuner ensemble !",
+						"focus": "먹으러",
+						"distractors": [
+							"먹러",
+							"먹으려고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-5",
+						"text": "한국어를 배우려고 책을 샀어요.",
+						"reading": "한구거를 배우려고 채글 사써요.",
+						"translation": "J’ai acheté un livre pour apprendre le coréen.",
+						"focus": "배우려고",
+						"distractors": [
+							"배우러",
+							"배워러"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으러"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Shall we?: -(으)ㄹ까요?",
+			"lesson": {
+				"id": "l2-lkkayo",
+				"level": "level-2",
+				"title": "Proposer ou se demander : -(으)ㄹ까요?",
+				"summary": "-(으)ㄹ까요? sert à suggérer (같이 갈까요? « On y va ensemble ? »), à offrir son aide (제가 도와드릴까요? « Voulez-vous que je vous aide ? ») ou à se demander quelque chose (내일 비가 올까요? « Est-ce qu’il va pleuvoir demain, à votre avis ? »).",
+				"pattern": [
+					"radical (voyelle) + ㄹ까요 : 갈까요, 마실까요",
+					"radical (consonne) + 을까요 : 먹을까요, 앉을까요",
+					"radicaux en ㄹ : 만들까요"
+				],
+				"body": [
+					"Avec « nous » ou sans sujet, -(으)ㄹ까요? est une suggestion discrète ou une façon de demander l’avis de l’interlocuteur : 뭐 먹을까요? (« Qu’est-ce qu’on mange ? »), 커피 한잔할까요? (« On prend un café ? »). Avec « je », la forme sert à proposer son aide : 창문을 열까요? (« Voulez-vous que j’ouvre la fenêtre ? »). On répond d’habitude avec -아요/어요 (네, 그래요) ou -(으)ㅂ시다, et non en répétant -(으)ㄹ까요.",
+					"Avec une troisième personne ou une situation, la forme veut dire « je me demande si » et invite l’interlocuteur à donner son avis : 그 사람이 올까요? (« Vous croyez qu’il viendra ? »), 이게 맞을까요? (« Est-ce que ce serait bien ça ? »). La forme familière est -(으)ㄹ까?."
+				],
+				"examples": [
+					{
+						"id": "l2-lkkayo-1",
+						"text": "같이 영화 볼까요?",
+						"reading": "가치 영화 볼까요?",
+						"translation": "On regarde un film ensemble ?",
+						"focus": "볼까요",
+						"distractors": [
+							"봐까요",
+							"보을까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-2",
+						"text": "뭐 먹을까요?",
+						"reading": "뭐 머글까요?",
+						"translation": "Qu’est-ce qu’on mange ?",
+						"focus": "먹을까요",
+						"distractors": [
+							"먹ㄹ까요",
+							"먹어까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-3",
+						"text": "제가 도와드릴까요?",
+						"translation": "Voulez-vous que je vous aide ?",
+						"focus": "도와드릴까요",
+						"distractors": [
+							"도와드리을까요",
+							"도와드려까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-4",
+						"text": "내일 비가 올까요?",
+						"translation": "Est-ce qu’il va pleuvoir demain, à votre avis ?",
+						"focus": "올까요",
+						"distractors": [
+							"오을까요",
+							"와까요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-5",
+						"text": "네, 같이 가요.",
+						"reading": "네, 가치 가요.",
+						"translation": "Oui, allons-y ensemble.",
+						"focus": "가요",
+						"distractors": [
+							"갈까요",
+							"가읍시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-을까"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Let's: -(으)ㅂ시다",
+			"lesson": {
+				"id": "l2-eupsida",
+				"level": "level-2",
+				"title": "Dire « faisons » : -(으)ㅂ시다 et -아요/어요",
+				"summary": "-(으)ㅂ시다 correspond à l’impératif en « -ons » dans le style formel : 갑시다 (« allons-y »), 먹읍시다 (« mangeons »). Dans la langue polie de tous les jours, la forme en 해요 joue le même rôle : 같이 가요! (« Allons-y ensemble ! »).",
+				"pattern": [
+					"radical (voyelle/ㄹ) + ㅂ시다 : 갑시다, 만듭시다",
+					"radical (consonne) + 읍시다 : 먹읍시다, 앉읍시다",
+					"langue polie de tous les jours : 가요! 먹어요! ; négation : -지 맙시다"
+				],
+				"body": [
+					"-(으)ㅂ시다 fait une proposition qui inclut la personne qui parle : 자, 시작합시다 (« Bon, commençons »), 여기에서 잠깐 쉽시다 (« Reposons-nous un moment ici »). On croirait entendre quelqu’un qui dirige un groupe ; la forme n’est donc pas polie envers une personne nettement plus âgée ou de rang plus élevé. À cette personne, dites -(으)시지요 ou posez une question avec -(으)ㄹ까요?.",
+					"Entre amis et dans la langue polie de tous les jours, la forme en 해요, dite sur un ton descendant et engageant, est la façon habituelle de proposer quelque chose : 우리 같이 가요! (« Allons-y ensemble ! »). Les radicaux en ㄹ perdent cette consonne (만들다 → 만듭시다). Pour proposer de ne pas faire quelque chose, on dit -지 맙시다 : 늦지 맙시다 (« Ne soyons pas en retard »). La forme familière est -자 (dans une leçon ultérieure)."
+				],
+				"examples": [
+					{
+						"id": "l2-eupsida-1",
+						"text": "자, 시작합시다.",
+						"reading": "자, 시자캅씨다.",
+						"translation": "Bon, commençons.",
+						"focus": "시작합시다",
+						"distractors": [
+							"시작하읍시다",
+							"시작해습시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-2",
+						"text": "여기에서 잠깐 쉽시다.",
+						"reading": "여기에서 잠깐 쉽씨다.",
+						"translation": "Reposons-nous un moment ici.",
+						"focus": "쉽시다",
+						"distractors": [
+							"쉬읍시다",
+							"쉬어습시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-3",
+						"text": "점심을 먹읍시다.",
+						"reading": "점시믈 머급씨다.",
+						"translation": "Déjeunons.",
+						"focus": "먹읍시다",
+						"distractors": [
+							"먹ㅂ시다",
+							"먹어읍시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-4",
+						"text": "우리 같이 가요!",
+						"reading": "우리 가치 가요!",
+						"translation": "Allons-y ensemble !",
+						"focus": "가요",
+						"distractors": [
+							"갑시다요",
+							"가읍시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-5",
+						"text": "내일은 늦지 맙시다.",
+						"reading": "내이른 늗찌 맙씨다.",
+						"translation": "Ne soyons pas en retard demain.",
+						"focus": "맙시다",
+						"distractors": [
+							"않읍시다",
+							"못합시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-읍시다"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Before and after: -기 전에, -(으)ㄴ 후에",
+			"lesson": {
+				"id": "l2-before-after",
+				"level": "level-2",
+				"title": "Avant et après : -기 전에, -(으)ㄴ 후에",
+				"summary": "Radical + -기 전에 veut dire « avant de faire » : 자기 전에 (« avant de dormir »). Radical + -(으)ㄴ 후에 (ou 다음에) veut dire « après avoir fait » : 먹은 후에 (« après avoir mangé »). Avec un nom : 수업 전에 (« avant le cours »), 식사 후에 (« après le repas »).",
+				"pattern": [
+					"radical + 기 전에 : 가기 전에, 먹기 전에",
+					"radical (voyelle/ㄹ) + ㄴ 후에, (consonne) + 은 후에 : 끝난 후에, 먹은 후에",
+					"nom + 전에 / 후에 : 회의 전에, 일주일 후에"
+				],
+				"body": [
+					"-기 전에 s’ajoute à n’importe quel radical de verbe : 자기 전에 이를 닦아요 (« Je me brosse les dents avant de me coucher »), 한국에 오기 전에 한국어를 공부했어요 (« J’ai étudié le coréen avant de venir en Corée »). Le verbe placé devant 전에 ne se met jamais au passé ; c’est le verbe principal qui le porte.",
+					"-(으)ㄴ 후에 emploie la forme déterminante du passé : après une voyelle ou ㄹ, -ㄴ (본 후에, 만든 후에, où ㄹ disparaît), après une autre consonne, -은 (먹은 후에). Le français « après avoir mangé » marque lui aussi l’action comme accomplie. 다음에 et 뒤에 ont le même sens : 수업이 끝난 다음에 만나요 (« Voyons-nous après la fin du cours »). Avec un nom, ajoutez simplement 전에 ou 후에 : 식사 후에 (« après le repas »), 3년 전에 (« il y a trois ans »). Après une durée, 전에 se traduit donc par « il y a », et non par « avant »."
+				],
+				"examples": [
+					{
+						"id": "l2-before-after-1",
+						"text": "자기 전에 이를 닦아요.",
+						"reading": "자기 저네 이를 다까요.",
+						"translation": "Je me brosse les dents avant de me coucher.",
+						"focus": "자기",
+						"distractors": [
+							"잤기",
+							"자는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-2",
+						"text": "한국에 오기 전에 한국어를 공부했어요.",
+						"reading": "한구게 오기 저네 한구거를 공부해써요.",
+						"translation": "J’ai étudié le coréen avant de venir en Corée.",
+						"focus": "오기",
+						"distractors": [
+							"왔기",
+							"온"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-3",
+						"text": "밥을 먹은 후에 산책해요.",
+						"reading": "바블 머근 후에 산채캐요.",
+						"translation": "Je me promène après avoir mangé.",
+						"focus": "먹은",
+						"distractors": [
+							"먹는",
+							"먹기"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-4",
+						"text": "수업이 끝난 다음에 만나요.",
+						"reading": "수어비 끈난 다으메 만나요.",
+						"translation": "Voyons-nous après la fin du cours.",
+						"focus": "끝난",
+						"distractors": [
+							"끝나는",
+							"끝날"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-5",
+						"text": "3년 전에 서울에 왔어요.",
+						"reading": "삼년 저네 서우레 와써요.",
+						"translation": "Je suis arrivé à Séoul il y a trois ans.",
+						"focus": "전에",
+						"distractors": [
+							"후에",
+							"동안"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

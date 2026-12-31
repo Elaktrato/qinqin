@@ -1,0 +1,1444 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The state passive with sein (Die Tür ist geöffnet.) vs. the process passive with werden",
+			"lesson": {
+				"id": "b2-zustandspassiv",
+				"level": "b2",
+				"title": "Pasif keadaan: Die Tür ist geöffnet",
+				"summary": "Pasif keadaan (Zustandspassiv) dibentuk dengan sein dan Partizip II serta menggambarkan hasil sesuatu perbuatan. Pasif proses dengan werden pula menggambarkan perbuatan itu sendiri.",
+				"pattern": [
+					"Subjek + sein + ... + Partizip II",
+					"Die Tür ist geöffnet. / Die Tür wird geöffnet."
+				],
+				"body": [
+					"Bahasa Jerman mempunyai dua jenis pasif. Pasif proses (Vorgangspassiv) dibentuk dengan werden dan menggambarkan sesuatu yang sedang berlaku: Die Tür wird geöffnet bermaksud ada orang sedang membuka pintu itu. Pasif keadaan (Zustandspassiv) dibentuk dengan sein dan Partizip II (partisipel lampau): Die Tür ist geöffnet bermaksud pintu itu berada dalam keadaan terbuka, sebagai hasil perbuatan yang dilakukan sebelumnya. Bentuk sein berada di kedudukan kedua dan partisipel terletak di hujung ayat, seperti dalam mana-mana ayat Jerman yang kata kerjanya terdiri daripada dua bahagian.",
+					"Pasif keadaan digunakan terutamanya dalam dua kala: kala kini (ist geöffnet) dan Präteritum, iaitu kala lampau mudah (war geöffnet). Kata seperti schon (sudah), noch (masih) atau seit acht Uhr (sejak pukul lapan) lazim muncul bersamanya kerana kata-kata ini menggambarkan keadaan. Pasif ini hanya sesuai dengan kata kerja yang perbuatannya meninggalkan hasil yang kekal: öffnen (membuka), schließen (menutup), reparieren (membaiki), reservieren (menempah), putzen (membersihkan), kochen (memasak). Partisipel di sini tidak menerima akhiran kerana menjadi sebahagian daripada predikat, sama seperti kata adjektif dalam Die Tür ist offen.",
+					"Dalam bahasa Melayu, bentuk di- seperti “dibuka” boleh merujuk kepada proses atau hasilnya, dan kata seperti “sedang” atau “sudah” membantu menjelaskan maksudnya. Bahasa Jerman membezakan kedua-duanya melalui kata kerja bantu, jadi tanyalah diri anda: adakah saya menggambarkan proses atau hasil? Jika sesuatu sedang berlaku, gunakan werden. Pelaku dengan von hampir selalu muncul bersama pasif werden, seperti dalam contoh perbandingan Die Straße wird von einer Baufirma repariert: kerja itu masih berjalan.",
+					"Dalam contoh perbandingan yang kedua, Das Auto ist gestern repariert worden, anda melihat pasif werden dalam Perfekt (kala lampau Jerman yang dibentuk dengan haben atau sein): ist ... repariert worden. Di sini ist ialah sebahagian daripada Perfekt, dan worden menunjukkan bahawa ini perbuatan yang berlaku semalam. Tanpa worden, ayat itu hanya menggambarkan keadaan. Berhati-hati: dalam pasif kita menulis worden, bukan geworden."
+				],
+				"examples": [
+					{
+						"id": "b2-zustandspassiv-1",
+						"text": "Das Geschäft ist seit acht Uhr geöffnet.",
+						"translation": "Kedai itu sudah dibuka sejak pukul lapan.",
+						"focus": "ist",
+						"distractors": [
+							"sind",
+							"werden",
+							"bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-2",
+						"text": "Die Fenster sind schon geputzt.",
+						"translation": "Tingkap-tingkap itu sudah dibersihkan.",
+						"focus": "sind",
+						"distractors": [
+							"haben",
+							"ist",
+							"seid"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-3",
+						"text": "Der Tisch ist für zwei Personen reserviert.",
+						"translation": "Meja itu sudah ditempah untuk dua orang.",
+						"focus": "reserviert",
+						"distractors": [
+							"reservieren",
+							"reservierte",
+							"reservierst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-4",
+						"text": "Die Straße wird von einer Baufirma repariert.",
+						"translation": "Jalan itu sedang dibaiki oleh sebuah syarikat pembinaan.",
+						"focus": "wird",
+						"distractors": [
+							"werden",
+							"hat",
+							"wirst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-zustandspassiv-5",
+						"text": "Als wir ankamen, war das Essen schon gekocht.",
+						"translation": "Semasa kami tiba, makanan sudah siap dimasak.",
+						"focus": "war",
+						"distractors": [
+							"wart",
+							"waren",
+							"ist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-zustandspassiv-6",
+						"text": "Das Auto ist gestern repariert worden.",
+						"translation": "Kereta itu telah dibaiki semalam.",
+						"focus": "worden",
+						"distractors": [
+							"geworden",
+							"wurde",
+							"werden"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"werden"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Alternatives to the passive: man, sich lassen, -bar, sein + zu",
+			"lesson": {
+				"id": "b2-passive-alternatives",
+				"level": "b2",
+				"title": "Pengganti pasif: man, sich lassen, -bar, sein + zu",
+				"summary": "Sebagai ganti pasif dengan werden, bahasa Jerman sering menggunakan man, sich lassen + infinitif, kata adjektif berakhiran -bar, atau sein + zu + infinitif.",
+				"pattern": [
+					"man + kata kerja (orang ketiga tunggal)",
+					"Subjek + lässt sich + ... + infinitif",
+					"Subjek + ist + ... + zu + infinitif"
+				],
+				"body": [
+					"Pasif dengan werden sering berbunyi formal, maka bahasa Jerman menggunakan bentuk lain, baik dalam pertuturan mahupun penulisan. Yang paling mudah ialah man dengan kata kerja aktif: Hier spricht man Deutsch, di sini orang bertutur dalam bahasa Jerman. Man lebih kurang seperti “orang” atau “kita” dalam bahasa Melayu apabila yang dimaksudkan ialah orang secara umum. Man sentiasa dalam kasus nominatif, dan kata kerjanya dalam bentuk orang ketiga tunggal.",
+					"Untuk menyatakan bahawa sesuatu boleh dilakukan, ada tiga pilihan. Sich lassen + infinitif: Das Fenster lässt sich leicht öffnen, tingkap itu mudah dibuka. Kata adjektif berakhiran -bar, yang biasanya dibentuk daripada kata kerja transitif (kata kerja dengan objek akusatif): lesbar (boleh dibaca), trinkbar (boleh diminum), machbar (boleh dilakukan), contohnya Diese Schrift ist kaum lesbar. Fungsinya mirip “boleh di-” dalam bahasa Melayu, tetapi dalam bentuk satu kata adjektif. Sein + zu + infinitif: Das Problem ist leicht zu lösen, masalah itu mudah diselesaikan. Ketiga-tiganya lebih kurang bermaksud kann ... werden.",
+					"Sein + zu + infinitif mempunyai maksud kedua: sesuatu mesti atau perlu dilakukan. Der Antrag ist bis Freitag abzugeben bermaksud permohonan itu mesti diserahkan selewat-lewatnya pada hari Jumaat. Konteks menunjukkan maksud yang mana; arahan, peraturan dan notis biasanya menyatakan kewajipan. Dengan kata kerja boleh pisah, zu diletakkan antara awalan dengan kata dasar dan semuanya ditulis sebagai satu perkataan: abzugeben, anzumelden. Kesilapan yang lazim ialah zu abgeben.",
+					"Dalam contoh perbandingan Ich lasse das Fahrrad reparieren tidak ada sich. Di sini lassen bermaksud menyuruh atau meminta orang lain melakukan sesuatu: saya menghantar basikal saya untuk dibaiki, saya tidak membaikinya sendiri. Lässt sich pula, apabila tiada sesiapa yang menyuruh orang lain membuat kerja itu, hanya menyatakan bahawa sesuatu itu boleh dilakukan: Das Fahrrad lässt sich reparieren, basikal itu boleh dibaiki."
+				],
+				"examples": [
+					{
+						"id": "b2-passive-alternatives-1",
+						"text": "Hier spricht man Deutsch.",
+						"translation": "Di sini orang bertutur dalam bahasa Jerman.",
+						"focus": "man",
+						"distractors": [
+							"es",
+							"sich",
+							"wird"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-2",
+						"text": "Das Fenster lässt sich leicht öffnen.",
+						"translation": "Tingkap itu mudah dibuka.",
+						"focus": "lässt sich",
+						"distractors": [
+							"lässt es",
+							"wird sich",
+							"ist sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-3",
+						"text": "Diese Schrift ist kaum lesbar.",
+						"translation": "Tulisan ini hampir tidak boleh dibaca.",
+						"focus": "lesbar",
+						"distractors": [
+							"lesend",
+							"lesbaren",
+							"lesen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-4",
+						"text": "Der Antrag ist bis Freitag abzugeben.",
+						"translation": "Permohonan itu mesti diserahkan selewat-lewatnya pada hari Jumaat.",
+						"focus": "abzugeben",
+						"distractors": [
+							"zu abgeben",
+							"abgeben",
+							"abgibt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-5",
+						"text": "Die Rechnung ist sofort zu bezahlen.",
+						"translation": "Bil itu mesti dibayar dengan segera.",
+						"focus": "zu bezahlen",
+						"distractors": [
+							"bezahlen",
+							"zu bezahlt",
+							"bezahlt zu"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-passive-alternatives-6",
+						"text": "Ich lasse das Fahrrad reparieren.",
+						"translation": "Saya menghantar basikal saya untuk dibaiki (orang lain yang membaikinya).",
+						"focus": "lasse",
+						"distractors": [
+							"lässt",
+							"lassen",
+							"lasst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"man",
+					"lassen",
+					"sich",
+					"sein",
+					"zu"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Konjunktiv I in reported speech (Er sagt, er sei krank / habe keine Zeit)",
+			"lesson": {
+				"id": "b2-konjunktiv-i",
+				"level": "b2",
+				"title": "Konjunktiv I dalam cakap pindah: er sei, er habe",
+				"summary": "Dengan Konjunktiv I, anda melaporkan kata-kata orang lain tanpa menjamin kebenarannya. Bentuk ini lazim dalam berita dan teks rasmi: Er sagt, er sei krank.",
+				"pattern": [
+					"Er sagt, er sei / habe / komme ...",
+					"Er sagt, dass er krank sei.",
+					"Sie sagen, sie hätten ... (apabila Konjunktiv I = indikatif)"
+				],
+				"body": [
+					"Konjunktiv I digunakan dalam cakap pindah (indirekte Rede): anda menyampaikan kata-kata orang lain tanpa mendakwa bahawa kata-kata itu benar. Anda akan menemuinya dalam berita, akhbar dan teks rasmi. Er sagt, er sei krank bermaksud dia mengatakan bahawa dia sakit, tetapi orang yang melaporkannya tidak menjamin kebenarannya. Bahasa Melayu tidak mempunyai bentuk kata kerja khas untuk hal ini; kita menggunakan kata seperti “menurutnya”, “dikatakan” atau “kononnya”.",
+					"Konjunktiv I dibentuk daripada kata dasar infinitif dengan akhiran -e, -est, -e, -en, -et, -en. Dalam penggunaan sebenar, orang ketiga tunggal ialah bentuk yang jauh paling kerap: er habe, er komme, er könne, er werde. Sein tidak teratur: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. Kata hubung dass boleh digugurkan; kata kerja kemudiannya berada di kedudukan kedua (Er sagt, er sei krank). Dengan dass, kata kerja terletak di hujung (Er sagt, dass er krank sei).",
+					"Apabila bentuk Konjunktiv I sama dengan bentuk kala kini biasa, dan ini sering berlaku dalam bentuk jamak (sie haben, wir kommen), Konjunktiv II digunakan sebagai ganti: Die Nachbarn behaupten, sie hätten nichts gehört. Untuk masa lampau, gunakan sei atau habe dengan Partizip II: Der Fahrer sei zu schnell gefahren. Kata kerja yang membentuk Perfekt dengan sein tetap memakai sei, bukan habe. Untuk masa depan, gunakan werde: Die Firma werde neue Stellen schaffen. Perhatikan bahawa kala tidak berundur ke masa lampau hanya kerana kata kerja pelapor berbentuk lampau: “dia berkata bahawa dia sakit” ialah er sagte, er sei krank, bukan er war.",
+					"Contoh perbandingan menunjukkan cakap ajuk: Er sagte: „Ich bin heute krank.“ Kata-kata itu dipetik dengan tepat dalam tanda petikan, maka bentuk biasa bin digunakan. Konjunktiv I hanya muncul apabila anda melaporkan ayat itu: Er sagte, er sei heute krank. Dalam perbualan harian, penutur Jerman sering menggunakan indikatif biasa atau Konjunktiv II dalam cakap pindah, tetapi dalam penulisan dan berita, Konjunktiv I diharapkan."
+				],
+				"examples": [
+					{
+						"id": "b2-konjunktiv-i-1",
+						"text": "Er sagt, er sei krank.",
+						"translation": "Dia mengatakan bahawa dia sakit.",
+						"focus": "sei",
+						"distractors": [
+							"seie",
+							"sein",
+							"seist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-konjunktiv-i-2",
+						"text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+						"translation": "Menteri itu menyatakan bahawa beliau tidak mempunyai masa untuk temu bual.",
+						"focus": "habe",
+						"distractors": [
+							"habest",
+							"habt",
+							"hättest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-konjunktiv-i-3",
+						"text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+						"translation": "Jurucakap itu berkata bahawa syarikat itu akan mewujudkan pekerjaan baharu tidak lama lagi.",
+						"focus": "werde",
+						"distractors": [
+							"werden",
+							"wirst",
+							"würden"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-konjunktiv-i-4",
+						"text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+						"translation": "Jiran-jiran itu mendakwa bahawa mereka tidak mendengar apa-apa.",
+						"focus": "hätten",
+						"distractors": [
+							"hättest",
+							"hättet",
+							"habt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-konjunktiv-i-5",
+						"text": "Marko meint, er könne morgen nicht kommen.",
+						"translation": "Marko berkata bahawa dia tidak dapat datang esok.",
+						"focus": "könne",
+						"distractors": [
+							"können",
+							"könnest",
+							"konnte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-konjunktiv-i-6",
+						"text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+						"translation": "Polis memaklumkan bahawa pemandu itu telah memandu terlalu laju.",
+						"focus": "sei",
+						"distractors": [
+							"habe",
+							"seien",
+							"sein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-konjunktiv-i-7",
+						"text": "Er sagte: „Ich bin heute krank.“",
+						"translation": "Dia berkata, “Saya sakit hari ini.”",
+						"focus": "bin",
+						"distractors": [
+							"sei",
+							"ist",
+							"bist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"haben",
+					"werden",
+					"können"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Participles as adjectives (das schlafende Kind, das gekochte Ei)",
+			"lesson": {
+				"id": "b2-participle-adjectives",
+				"level": "b2",
+				"title": "Partisipel sebagai kata adjektif: das schlafende Kind, das gekochte Ei",
+				"summary": "Partizip I (schlafend) membawa maksud aktif; Partizip II (gekocht) biasanya membawa maksud pasif. Di hadapan kata nama, kedua-duanya menerima akhiran kata adjektif.",
+				"pattern": [
+					"Artikel + infinitif + d + akhiran + kata nama (das schlafende Kind)",
+					"Artikel + Partizip II + akhiran + kata nama (das gekochte Ei)"
+				],
+				"body": [
+					"Partizip I (partisipel kini) ialah infinitif ditambah -d: schlafen, schlafend; lachen, lachend. Maksudnya aktif dan menggambarkan sesuatu yang berlaku pada masa yang sama: das schlafende Kind ialah kanak-kanak yang sedang tidur. Dalam bahasa Melayu kita biasanya memerlukan frasa dengan “yang” selepas kata nama, tetapi dalam bahasa Jerman partisipel ini ialah kata adjektif biasa di hadapan kata nama dan menerima akhiran yang lazim.",
+					"Partizip II (partisipel lampau) yang digunakan sebagai kata adjektif biasanya membawa maksud pasif dan selesai: das gekochte Ei ialah telur yang sudah direbus, das gestohlene Fahrrad ialah basikal yang dicuri. Bagi kata kerja yang membentuk Perfekt dengan sein dan menggambarkan perubahan keadaan atau pergerakan yang sudah selesai, Partizip II membawa maksud aktif: der angekommene Zug ialah kereta api yang sudah tiba.",
+					"Apabila partisipel berada di hadapan kata nama, partisipel itu menerima akhiran seperti kata adjektif lain: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. Kata adjektif bahasa Melayu tidak menerima akhiran mengikut jantina tatabahasa atau kasus, maka kesilapan yang paling lazim ialah tertinggal akhiran atau tersalah memilihnya. Ingat juga bahawa Partizip I sentiasa mempunyai d: schlafende, bukan schlafene.",
+					"Dalam contoh perbandingan Das Ei ist schon gekocht, partisipel berada selepas sein sebagai sebahagian daripada predikat. Maka partisipel itu tidak berakhiran, sama seperti kata adjektif dalam Das Ei ist weich. Hanya partisipel di hadapan kata nama yang menerima akhiran: das gekochte Ei."
+				],
+				"examples": [
+					{
+						"id": "b2-participle-adjectives-1",
+						"text": "Weck das schlafende Kind nicht auf!",
+						"translation": "Jangan kejutkan kanak-kanak yang sedang tidur itu!",
+						"focus": "schlafende",
+						"distractors": [
+							"geschlafene",
+							"schlafenden",
+							"schlafend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-2",
+						"text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+						"translation": "Untuk sarapan, saya suka makan sebiji telur rebus.",
+						"focus": "gekochtes",
+						"distractors": [
+							"gekochte",
+							"gekochten",
+							"kochen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-3",
+						"text": "Die steigenden Preise machen vielen Familien Sorgen.",
+						"translation": "Harga yang semakin naik merisaukan banyak keluarga.",
+						"focus": "steigenden",
+						"distractors": [
+							"gestiegene",
+							"steigende",
+							"steigend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-4",
+						"text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+						"translation": "Basikal yang dicuri itu ditemukan di taman.",
+						"focus": "gestohlene",
+						"distractors": [
+							"stehlende",
+							"gestohlenen",
+							"gestohlen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-5",
+						"text": "Das Ei ist schon gekocht.",
+						"translation": "Telur itu sudah direbus.",
+						"focus": "gekocht",
+						"distractors": [
+							"gekochte",
+							"gekochtes",
+							"gekochten"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-participle-adjectives-6",
+						"text": "Wir sprachen mit den streikenden Arbeitern.",
+						"translation": "Kami bercakap dengan para pekerja yang sedang mogok.",
+						"focus": "streikenden",
+						"distractors": [
+							"gestreikten",
+							"streikende",
+							"streikend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Extended participle phrases (der seit Jahren geplante Bau)",
+			"lesson": {
+				"id": "b2-extended-attribute",
+				"level": "b2",
+				"title": "Frasa partisipel yang diperluas: der seit Jahren geplante Bau",
+				"summary": "Dalam bahasa Jerman bertulis, sekumpulan kata yang berakhir dengan partisipel boleh berada di hadapan kata nama. Cara paling mudah untuk memahaminya ialah membacanya sebagai klausa relatif yang dipendekkan.",
+				"pattern": [
+					"Artikel + (keterangan) + partisipel + akhiran + kata nama",
+					"der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+				],
+				"body": [
+					"Dalam bahasa Jerman bertulis, terutamanya dalam akhbar dan teks khusus, sekumpulan kata yang menerangkan kata nama boleh berada di hadapannya: der seit Jahren geplante Bau. Inilah frasa partisipel yang diperluas (erweitertes Partizipialattribut). Antara artikel dengan kata nama terdapat keterangan tambahan, dan di hujungnya, betul-betul sebelum kata nama, terdapat partisipel dengan akhiran kata adjektif. Dalam bahasa Melayu, keterangan sepanjang ini diletakkan selepas kata nama, biasanya dengan “yang”, maka susunan Jerman terasa terbalik bagi kita.",
+					"Cara paling mudah untuk memahami frasa seperti ini ialah menukarnya kepada klausa relatif: der seit Jahren geplante Bau bermaksud der Bau, der seit Jahren geplant ist, pembinaan yang sudah dirancang sejak bertahun-tahun. Partizip II biasanya memberikan maksud pasif (die von der Regierung beschlossenen Maßnahmen, langkah-langkah yang diputuskan oleh kerajaan), manakala Partizip I memberikan maksud aktif (der seit einer Stunde wartende Kunde, pelanggan yang sudah menunggu selama sejam). Petua membaca yang berguna: jika artikel tidak diikuti oleh kata adjektif atau kata nama, tetapi oleh kata lain (seit Jahren, von der Regierung), cari partisipel dan kata nama di bahagian seterusnya, dan hubungkan kedua-duanya dengan artikel terlebih dahulu.",
+					"Apabila anda menterjemah ke dalam bahasa Melayu, mulakan dengan kata nama, kemudian sambung dengan “yang”: “langkah-langkah yang diputuskan oleh kerajaan”. Perhatikan akhiran partisipel: akhiran itu bergantung pada artikel, kasus dan bilangan, sama seperti kata adjektif: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+					"Contoh perbandingan menyatakan hal yang sama dengan klausa relatif: Der Bau, der seit Jahren geplant ist, beginnt im Mai. Dalam klausa relatif, partisipel berada bersama sein sebagai sebahagian daripada predikat dan tidak berakhiran. Dalam pertuturan, klausa relatif jauh lebih lazim; frasa partisipel yang diperluas ialah ciri bahasa Jerman bertulis."
+				],
+				"examples": [
+					{
+						"id": "b2-extended-attribute-1",
+						"text": "Der seit Jahren geplante Bau beginnt im Mai.",
+						"translation": "Pembinaan yang sudah dirancang sejak bertahun-tahun itu bermula pada bulan Mei.",
+						"focus": "geplante",
+						"distractors": [
+							"planende",
+							"geplanten",
+							"geplant"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-extended-attribute-2",
+						"text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+						"translation": "Langkah-langkah yang diputuskan oleh kerajaan berkuat kuasa mulai hari Isnin.",
+						"focus": "beschlossenen",
+						"distractors": [
+							"beschlossene",
+							"beschließenden",
+							"beschlossen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-extended-attribute-3",
+						"text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+						"translation": "Kami sedang bercakap dengan pelanggan yang sudah menunggu selama sejam.",
+						"focus": "wartenden",
+						"distractors": [
+							"gewarteten",
+							"wartende",
+							"wartend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-extended-attribute-4",
+						"text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+						"translation": "Undang-undang yang dibahaskan di Bundestag semalam menimbulkan kontroversi.",
+						"focus": "diskutierte",
+						"distractors": [
+							"diskutierende",
+							"diskutierten",
+							"diskutiert"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-extended-attribute-5",
+						"text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+						"translation": "Sewa rumah yang naik semakin mendadak merupakan masalah besar.",
+						"focus": "steigenden",
+						"distractors": [
+							"gestiegene",
+							"steigende",
+							"steigend"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-extended-attribute-6",
+						"text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+						"translation": "Pembinaan itu, yang sudah dirancang sejak bertahun-tahun, bermula pada bulan Mei.",
+						"focus": "geplant",
+						"distractors": [
+							"geplante",
+							"geplanten",
+							"planende"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Nominal style: turning verbs into nouns (bei der Ankunft = als wir ankamen)",
+			"lesson": {
+				"id": "b2-nominalisation",
+				"level": "b2",
+				"title": "Gaya nominal: bei der Ankunft sebagai ganti als wir ankamen",
+				"summary": "Dalam bahasa Jerman formal dan bertulis, klausa subordinat sering menjadi kata nama dengan kata sendi nama: als wir ankamen menjadi bei der Ankunft.",
+				"pattern": [
+					"als / wenn ... → bei + datif",
+					"nachdem ... → nach + datif, während ... → während + genitif",
+					"Kata kerja + subjek → kata nama + genitif (die Ankunft des Zuges)"
+				],
+				"body": [
+					"Dalam bahasa Jerman formal dan bertulis, kata nama dengan kata sendi nama sering menggantikan klausa subordinat. Ini dipanggil gaya nominal (Nominalstil): Als wir ankamen, war es dunkel menjadi Bei der Ankunft war es dunkel. Ayatnya lebih pendek tetapi lebih padat, maka gaya ini lazim dalam berita, surat rasmi dan teks khusus. Bahasa Melayu formal juga mengenal cara ini, contohnya “semasa ketibaan kereta api” sebagai ganti “semasa kereta api tiba”.",
+					"Kata nama dibentuk daripada kata kerja dengan beberapa cara. Infinitif yang digunakan sebagai kata nama sentiasa neuter dan ditulis dengan huruf besar: das Essen (makan, makanan), das Lesen (pembacaan). Akhiran -ung menghasilkan kata nama feminin: erhöhen (menaikkan), die Erhöhung; entscheiden (memutuskan), die Entscheidung. Yang lain dibentuk dengan cara lain dan perlu dihafal: ankommen (tiba), die Ankunft; abfahren (bertolak), die Abfahrt; beginnen (bermula), der Beginn. Subjek atau objek kata kerja itu biasanya menjadi genitif: der Zug kommt an menjadi die Ankunft des Zuges, “ketibaan kereta api itu”.",
+					"Kata hubung digantikan dengan kata sendi nama: als dan wenn menjadi bei, nachdem menjadi nach, bevor menjadi vor, während kekal während tetapi mengambil genitif, dan weil menjadi wegen. Perhatikan kasus yang diperlukan oleh setiap kata sendi nama: nach dem Essen (datif), während des Studiums (genitif; während dem Studium kedengaran dalam pertuturan tetapi bukan bentuk baku).",
+					"Contoh perbandingan Als wir ankamen, war es schon dunkel menunjukkan gaya verbal dengan klausa subordinat. Als ialah kata hubung dan menghantar kata kerja ke hujung klausa, manakala bei ialah kata sendi nama yang diikuti oleh kata nama sahaja. Jangan campuradukkan kedua-duanya: als der Ankunft dan bei wir ankamen sama-sama salah."
+				],
+				"examples": [
+					{
+						"id": "b2-nominalisation-1",
+						"text": "Bei der Ankunft des Zuges war es schon dunkel.",
+						"translation": "Semasa ketibaan kereta api itu, hari sudah gelap.",
+						"focus": "der Ankunft",
+						"distractors": [
+							"die Ankunft",
+							"dem Ankunft",
+							"der Ankommen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-2",
+						"text": "Nach dem Essen machen wir einen Spaziergang.",
+						"translation": "Selepas makan, kami akan pergi bersiar-siar.",
+						"focus": "dem Essen",
+						"distractors": [
+							"der Essen",
+							"das Essen",
+							"den Essen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-3",
+						"text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+						"translation": "Disebabkan oleh kenaikan harga, ramai orang mengurangkan pembelian.",
+						"focus": "Erhöhung",
+						"distractors": [
+							"Erhöhen",
+							"Erhöhte",
+							"Erhöhheit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-4",
+						"text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+						"translation": "Keputusan mahkamah dijangka diketahui esok.",
+						"focus": "Entscheidung",
+						"distractors": [
+							"Entscheiden",
+							"Entschied",
+							"Entscheidungen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-nominalisation-5",
+						"text": "Während des Studiums arbeitete Ivana in einem Café.",
+						"translation": "Semasa pengajiannya di universiti, Ivana bekerja di sebuah kafe.",
+						"focus": "des Studiums",
+						"distractors": [
+							"der Studium",
+							"das Studium",
+							"des Studium"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-nominalisation-6",
+						"text": "Als wir ankamen, war es schon dunkel.",
+						"translation": "Semasa kami tiba, hari sudah gelap.",
+						"focus": "Als",
+						"distractors": [
+							"Wann",
+							"Bei",
+							"Nach"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bei",
+					"nach",
+					"Ankunft",
+					"Entscheidung",
+					"Erhöhung"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Futur II and werden for assumptions (Er wird schon angekommen sein.)",
+			"lesson": {
+				"id": "b2-futur-ii",
+				"level": "b2",
+				"title": "Futur II dan werden untuk andaian: Er wird schon angekommen sein",
+				"summary": "Futur II (werden + Partizip II + haben/sein) biasanya menyatakan andaian tentang masa lampau, dan kadang-kadang perbuatan yang akan selesai menjelang suatu masa pada masa depan.",
+				"pattern": [
+					"werden (kedudukan kedua) + ... + Partizip II + haben/sein",
+					"Er wird schon angekommen sein.",
+					"Sie wird wohl zu Hause sein. (Futur I)"
+				],
+				"body": [
+					"Futur II dibentuk daripada satu bentuk werden, Partizip II dan infinitif haben atau sein: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. Werden berada di kedudukan kedua; partisipel dan haben atau sein terletak di hujung. Pilihan antara haben dengan sein sama seperti dalam Perfekt: angekommen sein, geschrieben haben.",
+					"Dalam penggunaan sebenar, Futur II paling kerap menyatakan andaian tentang masa lampau: Er wird schon angekommen sein bermaksud dia tentu sudah tiba, atau dia mungkin sekali sudah tiba. Bentuk ini sering disertai wohl (agaknya), schon (sudah), sicher atau bestimmt (tentu). Oleh itu, jangan terjemahkan werden di sini dengan “akan”; “tentu sudah” atau “agaknya sudah” lebih tepat. Kurang kerap, Futur II menggambarkan perbuatan yang akan selesai menjelang suatu masa pada masa depan: Bis Freitag werde ich den Bericht geschrieben haben, menjelang hari Jumaat saya sudah siap menulis laporan itu. Dalam pertuturan, penutur Jerman sering memilih bentuk yang lebih mudah, Bis Freitag habe ich den Bericht geschrieben.",
+					"Kesilapan yang lazim ialah kata kerja bantu yang salah di hujung: angekommen haben sebagai ganti angekommen sein. Semak bentuk Perfekt: ist angekommen, maka angekommen sein; hat gelesen, maka gelesen haben. Bahasa Melayu hanya memakai “sudah” atau “telah” untuk kedua-duanya, maka pilihan ini perlu dilatih.",
+					"Contoh perbandingan Sie wird jetzt wohl zu Hause sein menunjukkan Futur I dengan maksud andaian yang sama, tetapi tentang masa kini: dia agaknya ada di rumah sekarang. Futur I hanya mempunyai infinitif (sein); Futur II mempunyai partisipel dan infinitif (gewesen sein, gelesen haben). Tanyalah diri anda: adakah saya meneka tentang masa kini, atau tentang sesuatu yang sudah berlaku?"
+				],
+				"examples": [
+					{
+						"id": "b2-futur-ii-1",
+						"text": "Er wird schon angekommen sein.",
+						"translation": "Dia tentu sudah tiba.",
+						"focus": "angekommen sein",
+						"distractors": [
+							"angekommen haben",
+							"ankommen sein",
+							"angekommen werden"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-2",
+						"text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+						"translation": "Menjelang hari Jumaat, saya sudah siap menulis laporan itu.",
+						"focus": "geschrieben haben",
+						"distractors": [
+							"geschrieben sein",
+							"schreiben haben",
+							"geschrieben werden"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-3",
+						"text": "Ana wird den Zug verpasst haben.",
+						"translation": "Ana agaknya sudah terlepas kereta api itu.",
+						"focus": "haben",
+						"distractors": [
+							"sein",
+							"werden",
+							"hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-4",
+						"text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+						"translation": "Dalam masa dua tahun lagi, kami sudah selesai membayar hutang rumah itu.",
+						"focus": "werden",
+						"distractors": [
+							"werde",
+							"wird",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-futur-ii-5",
+						"text": "Sie wird jetzt wohl zu Hause sein.",
+						"translation": "Dia agaknya ada di rumah sekarang.",
+						"focus": "sein",
+						"distractors": [
+							"ist",
+							"seien",
+							"sind"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-futur-ii-6",
+						"text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+						"translation": "Bos agaknya sudah membaca e-mel itu.",
+						"focus": "gelesen haben",
+						"distractors": [
+							"gelesen sein",
+							"lesen haben",
+							"gelesen hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"werden",
+					"haben",
+					"sein",
+					"wohl"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Modal verbs for assumptions and claims (Er muss krank sein. Sie soll reich sein.)",
+			"lesson": {
+				"id": "b2-subjective-modals",
+				"level": "b2",
+				"title": "Kata kerja modal untuk andaian dan dakwaan: Er muss krank sein",
+				"summary": "Dengan kata kerja modal, penutur boleh menunjukkan sejauh mana dia yakin (muss, dürfte, kann) atau menyampaikan dakwaan orang lain (soll, will).",
+				"pattern": [
+					"muss / dürfte / kann / könnte + ... + infinitif",
+					"soll / will + ... + infinitif (dakwaan)",
+					"muss + ... + Partizip II + haben/sein (masa lampau)"
+				],
+				"body": [
+					"Selain maksud asasnya, kata kerja modal mempunyai kegunaan kedua yang subjektif: penutur menunjukkan sejauh mana dia yakin tentang sesuatu, atau menyampaikan dakwaan orang lain. Er muss krank sein tidak bermaksud dia diwajibkan sakit, tetapi dia tentu sakit. Kata “mesti” dalam bahasa Melayu juga boleh membawa kedua-dua maksud ini: “dia mesti datang” (wajib) dan “dia mesti sakit” (andaian). Strukturnya seperti biasa: kata kerja modal di kedudukan kedua, infinitif di hujung.",
+					"Tahap keyakinannya ialah: muss (saya hampir pasti), dürfte (mungkin sekali; bentuk Konjunktiv II), kann (ada kemungkinan), kann nicht (mustahil: Das kann nicht stimmen, itu tidak mungkin betul) dan könnte (barangkali). Sollen dan wollen melaporkan dakwaan: Sie soll reich sein bermaksud dia dikatakan kaya, dan Der Minister will nichts gewusst haben bermaksud menteri itu mendakwa bahawa beliau tidak tahu apa-apa, tetapi penutur tidak begitu mempercayainya. Dengan wollen, subjek sendiri yang membuat dakwaan; dengan sollen, orang lain yang membuatnya. Berhati-hati: will di sini tidak bermaksud “mahu”, dan bukan juga penanda masa depan.",
+					"Untuk andaian tentang masa lampau, kata kerja modal diikuti oleh infinitif lampau, iaitu Partizip II ditambah haben atau sein: Petra muss den Schlüssel verloren haben, Petra tentu telah kehilangan kunci itu. Kata kerja modal kekal dalam kala kini kerana tekaan itu dibuat sekarang; masa lampau dinyatakan oleh infinitif. Dalam bahasa Melayu, “sudah” atau “telah” memainkan peranan ini.",
+					"Dalam contoh perbandingan Ich muss heute länger arbeiten, müssen membawa maksud asasnya: ini kewajipan, bukan andaian. Konteks menunjukkan maksud yang mana. Maksud subjektif sering muncul bersama sein atau infinitif lampau; maksud asas pula bersama perbuatan yang mesti, boleh atau mahu dilakukan oleh seseorang."
+				],
+				"examples": [
+					{
+						"id": "b2-subjective-modals-1",
+						"text": "Er muss krank sein, er hustet die ganze Zeit.",
+						"translation": "Dia mesti sakit, dia asyik batuk.",
+						"focus": "muss",
+						"distractors": [
+							"müsst",
+							"müssen",
+							"sollt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-2",
+						"text": "Sie soll sehr reich sein.",
+						"translation": "Dia dikatakan sangat kaya.",
+						"focus": "soll",
+						"distractors": [
+							"sollt",
+							"sollst",
+							"solltest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-3",
+						"text": "Das kann nicht stimmen.",
+						"translation": "Itu tidak mungkin betul.",
+						"focus": "kann",
+						"distractors": [
+							"könnt",
+							"können",
+							"kannst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-4",
+						"text": "Er dürfte etwa vierzig Jahre alt sein.",
+						"translation": "Umurnya mungkin sekali sekitar empat puluh tahun.",
+						"focus": "dürfte",
+						"distractors": [
+							"dürftet",
+							"dürften",
+							"durfte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-5",
+						"text": "Der Minister will vom Skandal nichts gewusst haben.",
+						"translation": "Menteri itu mendakwa bahawa beliau tidak tahu apa-apa tentang skandal itu.",
+						"focus": "will",
+						"distractors": [
+							"willst",
+							"wollen",
+							"wollt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-subjective-modals-6",
+						"text": "Petra muss den Schlüssel verloren haben.",
+						"translation": "Petra tentu telah kehilangan kunci itu.",
+						"focus": "verloren haben",
+						"distractors": [
+							"verloren sein",
+							"verlieren haben",
+							"verloren hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjective-modals-7",
+						"text": "Ich muss heute länger arbeiten.",
+						"translation": "Saya mesti bekerja lebih lama hari ini.",
+						"focus": "muss",
+						"distractors": [
+							"müsst",
+							"müssen",
+							"musst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"müssen",
+					"sollen",
+					"können",
+					"dürfen",
+					"wollen"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "als ob / als wenn with Konjunktiv II",
+			"lesson": {
+				"id": "b2-als-ob",
+				"level": "b2",
+				"title": "als ob dan als wenn dengan Konjunktiv II: seolah-olah",
+				"summary": "Als ob dan als wenn memulakan perbandingan yang tidak nyata, dengan Konjunktiv II dan kata kerja di hujung; dalam bentuk pendek als, kata kerja terletak betul-betul selepas als.",
+				"pattern": [
+					"..., als ob / als wenn + ... + kata kerja (Konjunktiv II, di hujung)",
+					"..., als + kata kerja (Konjunktiv II) + subjek + ..."
+				],
+				"body": [
+					"Als ob dan als wenn bermaksud “seolah-olah” atau “seakan-akan” dan memulakan perbandingan yang tidak nyata: sesuatu kelihatan begitu tetapi sebenarnya tidak, atau penutur tidak tahu sama ada hal itu benar. Er tut so, als ob er nichts wüsste bermaksud dia berpura-pura tidak tahu apa-apa. Kata kerja terletak di hujung, seperti dalam klausa subordinat yang lain, dan biasanya dalam Konjunktiv II: wüsste, wäre, hätte, ginge atau würde + infinitif.",
+					"Ada juga bentuk yang lebih pendek dengan als sahaja: kata kerja berada betul-betul selepas als, diikuti oleh subjek. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen sama maksudnya dengan als ob sie in Berlin aufgewachsen wäre. Untuk sesuatu yang berlaku lebih awal, gunakan bentuk lampau Konjunktiv II: als hättest du nicht geschlafen. Kata kerja yang lazim dalam klausa utama ialah so tun (berpura-pura), aussehen (kelihatan), sich fühlen (berasa), klingen (berbunyi) dan es scheint (nampaknya).",
+					"Dalam bahasa Melayu, “seolah-olah” sudah cukup dan kata kerja tidak berubah bentuk, maka penutur bahasa Melayu mudah terlupa akan Konjunktiv II. Dalam bahasa Jerman santai kadang-kadang kedengaran indikatif, tetapi bahasa Jerman baku mengharapkan Konjunktiv II. Perhatikan susunan kata: dengan als ob kata kerja berada di hujung, dengan als sahaja kata kerja berada betul-betul selepas als. Dalam penulisan, Konjunktiv I juga boleh digunakan (als ob er nichts wisse).",
+					"Dalam contoh perbandingan Er arbeitet so schnell wie sein Kollege, perbandingan itu nyata: kedua-duanya memang bekerja dengan pantas. Maka gunakan wie, tanpa klausa subordinat dan tanpa Konjunktiv. Gunakan als ob hanya apabila perbandingan itu khayalan atau tidak nyata."
+				],
+				"examples": [
+					{
+						"id": "b2-als-ob-1",
+						"text": "Er tut so, als ob er nichts wüsste.",
+						"translation": "Dia berpura-pura seolah-olah dia tidak tahu apa-apa.",
+						"focus": "wüsste",
+						"distractors": [
+							"wüsstest",
+							"wissen",
+							"weißt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-2",
+						"text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+						"translation": "Dia bertutur dalam bahasa Jerman seolah-olah dia dibesarkan di Berlin.",
+						"focus": "wäre",
+						"distractors": [
+							"hätte",
+							"würde",
+							"ist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-3",
+						"text": "Du siehst aus, als hättest du nicht geschlafen.",
+						"translation": "Awak kelihatan seolah-olah awak tidak tidur.",
+						"focus": "hättest",
+						"distractors": [
+							"hast",
+							"wärst",
+							"hätte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-4",
+						"text": "Marko lief, als ob es um sein Leben ginge.",
+						"translation": "Marko berlari seolah-olah nyawanya menjadi taruhan.",
+						"focus": "ginge",
+						"distractors": [
+							"gingen",
+							"gingest",
+							"gegangen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-5",
+						"text": "Es sieht so aus, als würde es gleich regnen.",
+						"translation": "Nampaknya seolah-olah hujan akan turun sebentar lagi.",
+						"focus": "würde",
+						"distractors": [
+							"wird",
+							"würden",
+							"wurde"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-als-ob-6",
+						"text": "Lena tut so, als wenn sie krank wäre.",
+						"translation": "Lena berpura-pura seolah-olah dia sakit.",
+						"focus": "als wenn",
+						"distractors": [
+							"als dass",
+							"ob als",
+							"als wann"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-als-ob-7",
+						"text": "Er arbeitet so schnell wie sein Kollege.",
+						"translation": "Dia bekerja sepantas rakan sekerjanya.",
+						"focus": "wie",
+						"distractors": [
+							"als ob",
+							"wenn",
+							"dass"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"als",
+					"ob",
+					"wenn"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "More genitive prepositions (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+			"lesson": {
+				"id": "b2-genitive-prepositions",
+				"level": "b2",
+				"title": "Lagi kata sendi nama dengan genitif: aufgrund, innerhalb, außerhalb, statt",
+				"summary": "Aufgrund, innerhalb, außerhalb, statt, anhand dan bezüglich mengambil kasus genitif dan lazim dalam bahasa Jerman bertulis dan formal.",
+				"pattern": [
+					"aufgrund / innerhalb / außerhalb + genitif",
+					"statt / anhand / bezüglich + genitif",
+					"außer + datif"
+				],
+				"body": [
+					"Selain wegen, trotz dan während, ada beberapa lagi kata sendi nama yang mengambil genitif dan lazim dalam bahasa Jerman bertulis dan formal. Aufgrund bermaksud disebabkan oleh, berdasarkan (aufgrund des Regens). Innerhalb dan außerhalb bermaksud di dalam atau dalam tempoh dan di luar, untuk tempat dan juga masa (innerhalb einer Woche, außerhalb der Stadt). Statt atau anstatt bermaksud sebagai ganti, anhand bermaksud dengan bantuan, berdasarkan (anhand der Daten), dan bezüglich bermaksud berhubung dengan, mengenai (bezüglich Ihrer Anfrage).",
+					"Selepas kata sendi nama ini, artikel dan kata adjektif berada dalam genitif: des starken Regens, einer Woche, der Stadt, eines Autos. Kebanyakan kata nama maskulin dan neuter dalam bentuk tunggal menerima -s atau -es: des Regens, eines Autos. Bahasa Melayu tidak mempunyai kasus, dan kata nama selepas kata sendi nama tidak berubah bentuk, maka akhiran inilah yang perlu anda pelajari.",
+					"Dalam pertuturan harian, penutur Jerman kadang-kadang menggunakan datif selepas beberapa kata sendi nama genitif, terutamanya statt dan wegen, tetapi dalam penulisan genitif ialah bentuk yang betul. Jika genitif tidak kelihatan dalam bentuk jamak kerana tiada artikel atau kata adjektif, gunakan von dengan datif: innerhalb von zwei Wochen.",
+					"Contoh perbandingan Außer meinem Bruder waren alle da menunjukkan kata sendi nama außer. Maksudnya kecuali, selain, dan kata ini mengambil datif, walaupun rupanya mirip außerhalb. Außerhalb (di luar) mengambil genitif: außerhalb der Stadt; außer mengambil datif: außer meinem Bruder."
+				],
+				"examples": [
+					{
+						"id": "b2-genitive-prepositions-1",
+						"text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+						"translation": "Disebabkan oleh hujan lebat, perlawanan itu dibatalkan.",
+						"focus": "des starken Regens",
+						"distractors": [
+							"dem starken Regen",
+							"der starke Regen",
+							"des starken Regen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-2",
+						"text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+						"translation": "Sila bayar bil itu dalam tempoh seminggu.",
+						"focus": "einer Woche",
+						"distractors": [
+							"eine Woche",
+							"einem Woche",
+							"einen Woche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-genitive-prepositions-3",
+						"text": "Außerhalb der Stadt sind die Mieten niedriger.",
+						"translation": "Di luar bandar itu, sewa rumah lebih rendah.",
+						"focus": "der Stadt",
+						"distractors": [
+							"die Stadt",
+							"den Stadt",
+							"dem Stadt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-4",
+						"text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+						"translation": "Sebagai ganti kereta, Luka membeli basikal.",
+						"focus": "eines Autos",
+						"distractors": [
+							"eines Auto",
+							"einen Autos",
+							"ein Autos"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-5",
+						"text": "Anhand der Daten kann man den Trend gut erkennen.",
+						"translation": "Berdasarkan data itu, trend tersebut dapat dilihat dengan jelas.",
+						"focus": "der Daten",
+						"distractors": [
+							"den Daten",
+							"die Daten",
+							"dem Daten"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-genitive-prepositions-6",
+						"text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+						"translation": "Berhubung dengan pertanyaan anda, kami akan menghubungi anda esok.",
+						"focus": "Ihrer Anfrage",
+						"distractors": [
+							"Ihre Anfrage",
+							"Ihren Anfrage",
+							"Ihrem Anfrage"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-genitive-prepositions-7",
+						"text": "Außer meinem Bruder waren alle da.",
+						"translation": "Semua orang ada di situ kecuali abang saya.",
+						"focus": "meinem Bruder",
+						"distractors": [
+							"meines Bruders",
+							"meinen Bruder",
+							"meines Bruder"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aufgrund",
+					"innerhalb",
+					"außerhalb",
+					"statt",
+					"anhand",
+					"bezüglich",
+					"außer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Conditional and time connectors: falls, sofern, solange, sobald, sooft",
+			"lesson": {
+				"id": "b2-falls-sobald",
+				"level": "b2",
+				"title": "Kata hubung syarat dan masa: falls, sofern, solange, sobald, sooft",
+				"summary": "Falls dan sofern menyatakan syarat; sobald (sebaik sahaja), solange (selagi) dan sooft (setiap kali) menyatakan masa. Semuanya kata hubung subordinat dengan kata kerja di hujung klausa.",
+				"pattern": [
+					"falls / sofern / sobald / solange / sooft + ... + kata kerja (di hujung)",
+					"Falls es regnet, bleiben wir zu Hause."
+				],
+				"body": [
+					"Falls dan sofern menyatakan syarat, hampir seperti wenn. Falls menekankan bahawa syarat itu hanya satu kemungkinan, seperti “sekiranya” atau “kalau” dalam bahasa Melayu: Falls es regnet, bleiben wir zu Hause, sekiranya hujan, kami akan tinggal di rumah. Sofern lebih formal dan bermaksud asalkan, dengan syarat: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+					"Sobald, solange dan sooft ialah kata hubung masa. Sobald bermaksud sebaik sahaja: Ruf mich an, sobald du in Zagreb bist. Solange bermaksud selagi: Solange du Fieber hast, solltest du nicht arbeiten. Sooft bermaksud setiap kali: Sooft ich in Wien bin, besuche ich meine Tante. Semuanya kata hubung subordinat, maka kata kerja terletak di hujung klausa, dan kata kerja boleh pisah kekal bercantum: sofern das Wetter mitspielt.",
+					"Apabila klausa subordinat berada di hadapan, klausa itu mengisi kedudukan pertama, maka klausa utama bermula dengan kata kerja: Falls es regnet, bleiben wir zu Hause. Dalam bahasa Melayu, subjek biasanya tetap mendahului kata kerja di sini (“sekiranya hujan, kami tinggal di rumah”), maka kita mudah tersilap menulis wir bleiben. Ingat: klausa subordinat, koma, kata kerja, subjek.",
+					"Contoh perbandingan Ich rufe dich sofort an menggunakan kata adverba sofort (dengan segera), bukan kata hubung sobald. Sofort tidak memulakan klausa dan tidak mengubah susunan kata, manakala sobald memulakan klausa subordinat dengan kata kerja di hujung. Begitu juga dengan so oft yang ditulis sebagai dua perkataan: itu kata adverba (begitu kerap), manakala sooft sebagai satu perkataan ialah kata hubung."
+				],
+				"examples": [
+					{
+						"id": "b2-falls-sobald-1",
+						"text": "Falls es regnet, bleiben wir zu Hause.",
+						"translation": "Sekiranya hujan, kami akan tinggal di rumah.",
+						"focus": "bleiben wir",
+						"distractors": [
+							"wir bleiben",
+							"bleiben uns",
+							"wir bleibt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-2",
+						"text": "Ruf mich an, sobald du in Zagreb bist.",
+						"translation": "Telefon saya sebaik sahaja awak berada di Zagreb.",
+						"focus": "du in Zagreb bist",
+						"distractors": [
+							"bist du in Zagreb",
+							"du bist in Zagreb",
+							"in Zagreb du bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-3",
+						"text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+						"translation": "Selagi awak demam, awak tidak sepatutnya bekerja.",
+						"focus": "solltest du",
+						"distractors": [
+							"du solltest",
+							"du sollst",
+							"sollt du"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-4",
+						"text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+						"translation": "Setiap kali saya berada di Vienna, saya melawat ibu saudara saya.",
+						"focus": "Sooft",
+						"distractors": [
+							"Sofort",
+							"Wie oft",
+							"Oft"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-falls-sobald-5",
+						"text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+						"translation": "Asalkan cuaca mengizinkan, konsert itu akan diadakan di luar.",
+						"focus": "mitspielt",
+						"distractors": [
+							"spielt mit",
+							"mitspielen",
+							"mit spielt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-falls-sobald-6",
+						"text": "Ich rufe dich sofort an.",
+						"translation": "Saya akan menelefon awak dengan segera.",
+						"focus": "sofort",
+						"distractors": [
+							"sobald",
+							"sofern",
+							"falls"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falls",
+					"sofern",
+					"solange",
+					"sobald",
+					"sooft"
+				]
+			}
+		}
+	]
+}

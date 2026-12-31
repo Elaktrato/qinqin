@@ -1,0 +1,2121 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "möchten for polite wishes (Ich möchte einen Kaffee.)",
+			"lesson": {
+				"id": "a1-moechten",
+				"level": "a1",
+				"title": "möchten: mandagus noras (Ich möchte einen Kaffee.)",
+				"summary": "Vartokite möchten (norėčiau, norėtum...), kai mandagiai sakote, ko norite. Po jo eina daiktavardis galininko linksniu arba bendratis sakinio gale.",
+				"pattern": [
+					"ich möchte / du möchtest / er, sie, es möchte",
+					"wir möchten / ihr möchtet / sie, Sie möchten",
+					"Veiksnys + möchte (2 vieta) + ... + bendratis (gale)"
+				],
+				"body": [
+					"Möchten atitinka lietuvių kalbos tariamosios nuosakos formas „norėčiau, norėtum, norėtų“. Taip mandagiai pasakoma, ko norima: kavinėje, parduotuvėje, prie langelio. Po möchten eina arba daiktavardis galininko linksniu (Ich möchte einen Kaffee. – Norėčiau kavos.), arba bendratis sakinio gale (Ich möchte nach Hause gehen. – Norėčiau eiti namo.). Atkreipkite dėmesį į linksnį: lietuviškai po „norėti“ vartojame kilmininką („norėčiau kavos“), o vokiškai reikia galininko (einen Kaffee). Su bendratimi möchten elgiasi kaip modalinis veiksmažodis: jis stovi antroje vietoje, o bendratis užbaigia sakinį. Ši dviejų dalių konstrukcija vadinama Satzklammer (sakinio rėmas).",
+					"Formos yra tokios: ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sie ir Sie möchten. Įsidėmėkite, kad ich ir er forma sutampa ir neturi galūnės -t, visai kaip modalinių veiksmažodžių (ich kann, er kann). Dažnos klaidos yra er möchtet ir ich möchtest. Klausime, į kurį atsakoma „taip“ arba „ne“, veiksmažodis eina pirmas (Möchtest du ein Glas Wasser?), o klausime su klausiamuoju žodžiu – antras (Was möchten Sie trinken?).",
+					"Būkite atsargūs su Ich will einen Kaffee: ich will reiškia „noriu“, ir užsisakant tai skamba labai tiesmukai, net nemandagiai. Kavinėje ar parduotuvėje sakykite ich möchte. Kontrastiniame pavyzdyje vartojamas veiksmažodis mögen (ich mag, du magst). Möchten iš tikrųjų yra kilęs iš mögen, bet reikšmė skiriasi: mögen reiškia, kad kas nors apskritai patinka (Ich mag Kaffee mit Milch. – Mėgstu kavą su pienu.), o möchten išreiškia norą šiuo metu (norėčiau kavos dabar)."
+				],
+				"examples": [
+					{
+						"id": "a1-moechten-1",
+						"text": "Ich möchte einen Kaffee.",
+						"translation": "Norėčiau kavos.",
+						"focus": "möchte",
+						"distractors": [
+							"möchtest",
+							"möchten",
+							"möchtet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-moechten-2",
+						"text": "Möchtest du ein Glas Wasser?",
+						"translation": "Ar norėtum stiklinės vandens?",
+						"focus": "Möchtest",
+						"distractors": [
+							"Möchte",
+							"Möchten",
+							"Möchtet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-moechten-3",
+						"text": "Wir möchten heute Abend ins Kino gehen.",
+						"translation": "Šį vakarą norėtume eiti į kiną.",
+						"focus": "möchten",
+						"distractors": [
+							"möchte",
+							"möchtest",
+							"möchtet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-moechten-4",
+						"text": "Was möchten Sie trinken?",
+						"translation": "Ko norėtumėte atsigerti? (mandagus kreipinys)",
+						"focus": "möchten",
+						"distractors": [
+							"möchte",
+							"möchtest",
+							"möchtet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-moechten-5",
+						"text": "Lena möchte eine Pizza bestellen.",
+						"translation": "Lena norėtų užsisakyti picą.",
+						"focus": "möchte",
+						"distractors": [
+							"möchtest",
+							"möchten",
+							"möchtet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-moechten-6",
+						"text": "Ich mag Kaffee mit Milch.",
+						"translation": "Mėgstu kavą su pienu.",
+						"focus": "mag",
+						"distractors": [
+							"magst",
+							"mögen",
+							"möchtest"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"möchten",
+					"mögen"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Separable verbs (aufstehen: Ich stehe um 7 Uhr auf.)",
+			"lesson": {
+				"id": "a1-separable",
+				"level": "a1",
+				"title": "Veiksmažodžiai su atskiriamuoju priešdėliu: Ich stehe um 7 Uhr auf.",
+				"summary": "Veiksmažodžiai su atskiriamuoju priešdėliu (aufstehen, anrufen, anfangen, fernsehen) esamajame laike skyla: veiksmažodis stovi antroje vietoje, o priešdėlis nukeliamas į sakinio galą.",
+				"pattern": [
+					"Veiksnys + stehe (2 vieta) + ... + auf (gale)",
+					"Veiksnys + muss (2 vieta) + ... + aufstehen (gale, vienu žodžiu)"
+				],
+				"body": [
+					"Daug vokiečių kalbos veiksmažodžių turi priešdėlį, kuris gali atsiskirti: aufstehen (keltis, atsikelti), anrufen (skambinti telefonu), anfangen (prasidėti, pradėti), einkaufen (apsipirkti), fernsehen (žiūrėti televizorių), aussteigen (išlipti iš transporto priemonės), mitkommen (eiti kartu). Tai trennbare Verben, veiksmažodžiai su atskiriamuoju priešdėliu. Žodyne jie rašomi vienu žodžiu, o kirtis visada krinta ant priešdėlio: auf-, an-, ein-, fern-. Lietuvių kalboje priešdėlis irgi keičia reikšmę (lipti, išlipti), tačiau jis niekada neatsiskiria nuo veiksmažodžio, todėl prie šios vokiečių kalbos ypatybės reikia priprasti.",
+					"Pagrindiniame sakinyje esamajame laike veiksmažodis skyla į dvi dalis. Asmenuojamoji dalis (stehe, rufst, fängt) stovi antroje vietoje, o priešdėlis keliamas į patį sakinio galą: Ich stehe um sieben Uhr auf. Susidaro toks pat sakinio rėmas (Satzklammer) kaip su modaliniais veiksmažodžiais. Klausimuose yra taip pat: Steigt Marko in Zagreb aus? Dažna klaida – pamiršti priešdėlį (Ich stehe um sieben Uhr) arba palikti jį prie veiksmažodžio (Ich aufstehe). Be priešdėlio veiksmažodis reiškia ką kita: stehen yra „stovėti“, o aufstehen – „keltis“.",
+					"Kontrastiniame pavyzdyje yra modalinis veiksmažodis: Ich muss morgen früh aufstehen. Čia niekas neskyla, nes į sakinio galą eina visa bendratis, rašoma vienu žodžiu. Taip pat įsidėmėkite, kad veiksmažodžių su priešdėliais be-, ver- ir er- (besuchen, verstehen, erklären) priešdėlis niekada neatsiskiria, todėl sakoma Ich verstehe dich."
+				],
+				"examples": [
+					{
+						"id": "a1-separable-1",
+						"text": "Ich stehe um sieben Uhr auf.",
+						"translation": "Keliuosi septintą valandą.",
+						"focus": "stehe",
+						"distractors": [
+							"aufstehe",
+							"stehst",
+							"aufstehen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-separable-2",
+						"text": "Der Film fängt um acht Uhr an.",
+						"translation": "Filmas prasideda aštuntą valandą.",
+						"focus": "fängt",
+						"distractors": [
+							"anfängt",
+							"fangen",
+							"fängst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-separable-3",
+						"text": "Ich rufe dich morgen an.",
+						"translation": "Rytoj tau paskambinsiu.",
+						"focus": "rufe",
+						"distractors": [
+							"anrufe",
+							"ruft",
+							"rufen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-separable-4",
+						"text": "Wir sehen am Abend fern.",
+						"translation": "Vakare žiūrime televizorių.",
+						"focus": "sehen",
+						"distractors": [
+							"fernsehen",
+							"seht",
+							"sieht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-separable-5",
+						"text": "Ich muss morgen früh aufstehen.",
+						"translation": "Rytoj turiu anksti keltis.",
+						"focus": "aufstehen",
+						"distractors": [
+							"stehen auf",
+							"aufstehe",
+							"stehe auf"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-separable-6",
+						"text": "Steigt Marko in Zagreb aus?",
+						"translation": "Ar Marko išlipa Zagrebe?",
+						"focus": "Steigt",
+						"distractors": [
+							"Aussteigt",
+							"Steigst",
+							"Steigen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"aufstehen",
+					"anfangen",
+					"anrufen",
+					"fernsehen",
+					"aussteigen"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "The imperative (Komm! Kommt! Kommen Sie!)",
+			"lesson": {
+				"id": "a1-imperative",
+				"level": "a1",
+				"title": "Liepiamoji nuosaka: Komm! Kommt! Kommen Sie!",
+				"summary": "Liepiamąja nuosaka duodami nurodymai, prašoma ir patariama. Vokiečių kalboje yra trys formos: kreipiantis du (Komm!), ihr (Kommt!) ir Sie (Kommen Sie!).",
+				"pattern": [
+					"du: Komm! / Lies! / Steh auf!",
+					"ihr: Kommt! / Lest! / Steht auf!",
+					"Sie: Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+				],
+				"body": [
+					"Liepiamoji nuosaka vartojama nurodymams, prašymams, patarimams ir įsakymams. Veiksmažodis eina pirmas, o sakinio gale dažnai rašomas šauktukas. Žodis bitte (prašau) prašymą sušvelnina: Nehmen Sie bitte Platz! (Prašom sėstis.) Lietuviškai kreipdamiesi renkamės iš dviejų formų: „ateik“ vienam artimam žmogui ir „ateikite“ keliems žmonėms arba mandagiai vienam. Vokiečių kalboje jų yra trys: viena žmogui, į kurį kreipiatės du, kita keliems žmonėms, į kuriuos kreipiatės du (ihr), ir trečia mandagiajam Sie. Taigi „ateikite“ gali būti ir Kommt!, ir Kommen Sie!",
+					"Du forma daroma iš esamojo laiko: numeskite du ir galūnę -st (tik -t, jei kamienas baigiasi -s: du liest, Lies!). Iš du kommst gauname Komm!, iš du machst – Mach! Veiksmažodžiai, kurių e virsta i arba ie, šią kaitą išlaiko: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! Veiksmažodžiai, kurių a virsta ä, liepiamojoje nuosakoje jos netenka: du fährst, bet Fahr! Ihr forma sutampa su esamojo laiko forma, tik be ihr: ihr kommt, Kommt! Sie formai imkite esamojo laiko formą ir po veiksmažodžio pridėkite Sie: Kommen Sie! Jei kamienas baigiasi -t arba -d, du forma gauna -e: Warte! Arbeite! Atskiriamasis priešdėlis eina į sakinio galą: Steh auf! Veiksmažodis sein yra netaisyklingas: Sei leise!, Seid leise!, Seien Sie leise!",
+					"Tipiškos klaidos yra Les! vietoj Lies!, kai pamirštama e ir ie kaita, ir Kommst! vietoj Komm!, kai paliekama galūnė -st. Mandagiojoje formoje nepamirškite, kad žodis Sie turi likti sakinyje; lietuviškai sakome tiesiog „ateikite“, todėl jį lengva praleisti. Kontrastinis pavyzdys yra klausimas: Kommst du heute mit? Čia veiksmažodis irgi eina pirmas, bet turi galūnę -st ir įvardį du, nes tai klausimas, o ne liepiamoji nuosaka."
+				],
+				"examples": [
+					{
+						"id": "a1-imperative-1",
+						"text": "Luka, komm bitte her!",
+						"translation": "Luka, prašau, ateik čia!",
+						"focus": "komm",
+						"distractors": [
+							"kommst",
+							"kommt",
+							"kommen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-imperative-2",
+						"text": "Petra, lies bitte den Text!",
+						"translation": "Petra, prašau, perskaityk tekstą!",
+						"focus": "lies",
+						"distractors": [
+							"liest",
+							"les",
+							"lest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-imperative-3",
+						"text": "Kinder, seid bitte leise!",
+						"translation": "Vaikai, prašau, būkite tylūs!",
+						"focus": "seid",
+						"distractors": [
+							"sind",
+							"sei",
+							"seien"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-imperative-4",
+						"text": "Öffnen Sie das Fenster!",
+						"translation": "Atidarykite langą! (mandagus kreipinys)",
+						"focus": "Öffnen",
+						"distractors": [
+							"Öffne",
+							"Öffnet",
+							"Öffnest"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-5",
+						"text": "Steh jetzt auf!",
+						"translation": "Dabar kelkis!",
+						"focus": "Steh",
+						"distractors": [
+							"Stehst",
+							"Aufsteh",
+							"Stehen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-6",
+						"text": "Kommst du heute mit?",
+						"translation": "Ar tu šiandien eini kartu?",
+						"focus": "Kommst",
+						"distractors": [
+							"Komm",
+							"Kommt",
+							"Kommen"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kommen",
+					"lesen",
+					"sein",
+					"öffnen",
+					"aufstehen",
+					"bitte"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Time prepositions am, um, im (am Montag, um acht Uhr, im Mai)",
+			"lesson": {
+				"id": "a1-time-prepositions",
+				"level": "a1",
+				"title": "Laiko prielinksniai: am Montag, um acht Uhr, im Mai",
+				"summary": "Am vartojamas su savaitės dienomis ir paros dalimis (am Montag), um – su valandomis (um acht Uhr), im – su mėnesiais ir metų laikais (im Mai, im Winter).",
+				"pattern": [
+					"am + diena / paros dalis / data: am Montag, am Abend, am 3. Mai",
+					"um + valanda: um acht Uhr, um halb neun",
+					"im + mėnuo / metų laikas: im Mai, im Winter"
+				],
+				"body": [
+					"Lietuviškai tokį laiką paprastai pasakome vien linksniu, be prielinksnio: „pirmadienį“, „aštuntą valandą“, „vakare“, „gegužę“. Vokiečių kalboje čia reikia prielinksnio, ir pagrindiniais atvejais jų yra trys: am, um ir im. Am yra sutrumpintas an dem, o im – sutrumpintas in dem; kol kas tiesiog išmokite juos kaip pastovias formas.",
+					"Am vartojamas su savaitės dienomis (am Montag, am Wochenende – savaitgalį), paros dalimis (am Morgen, am Vormittag, am Nachmittag, am Abend) ir datomis (am 3. Mai). Um vartojamas su valandomis: um acht Uhr, um halb neun, um Mitternacht (vidurnaktį). Halb neun skaičiuojama kaip lietuviškai: „pusė devynių“, tai yra 8.30. Im vartojamas su mėnesiais (im Mai, im August) ir metų laikais (im Sommer, im Winter). Metai sakomi be prielinksnio (Ich fahre 2026 nach Wien.) arba su im Jahr (im Jahr 2026); in 2026 bendrinėje kalboje venkite. Laiko aplinkybė gali stovėti pirmoje vietoje, o veiksmažodis tada lieka antroje: Im Winter ist es kalt.",
+					"Kontrastinis pavyzdys rodo išimtį in der Nacht (naktį): nors naktis yra paros dalis, am Nacht nesakoma. Taip pat įsidėmėkite, kad heute, morgen ir gestern prielinksnio nereikia, kaip ir lietuviškiems „šiandien“, „rytoj“ ir „vakar“: Ich arbeite heute."
+				],
+				"examples": [
+					{
+						"id": "a1-time-prepositions-1",
+						"text": "Ich habe am Montag einen Termin.",
+						"translation": "Pirmadienį turiu susitarimą. (sutartas vizitas ar susitikimas)",
+						"focus": "am",
+						"distractors": [
+							"um",
+							"im",
+							"in"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-time-prepositions-2",
+						"text": "Der Kurs beginnt um acht Uhr.",
+						"translation": "Kursas prasideda aštuntą valandą.",
+						"focus": "um",
+						"distractors": [
+							"am",
+							"im",
+							"in"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-prepositions-3",
+						"text": "Wir fahren im August nach Kroatien.",
+						"translation": "Rugpjūtį važiuojame į Kroatiją.",
+						"focus": "im",
+						"distractors": [
+							"am",
+							"um",
+							"in"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-time-prepositions-4",
+						"text": "Im Winter ist es kalt.",
+						"translation": "Žiemą šalta.",
+						"focus": "Im",
+						"distractors": [
+							"Am",
+							"Um",
+							"In"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-prepositions-5",
+						"text": "Petra lernt am Abend Deutsch.",
+						"translation": "Petra vakare mokosi vokiečių kalbos.",
+						"focus": "am",
+						"distractors": [
+							"um",
+							"im",
+							"in"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-time-prepositions-6",
+						"text": "Das Baby schläft in der Nacht nicht.",
+						"translation": "Kūdikis naktį nemiega.",
+						"focus": "in",
+						"distractors": [
+							"am",
+							"um",
+							"im"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"an",
+					"um",
+					"in"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Where to and where: in, nach, zu, aus (Ich fahre nach Berlin. Ich komme aus Kroatien.)",
+			"lesson": {
+				"id": "a1-place-in-nach-zu",
+				"level": "a1",
+				"title": "Kur ir iš kur: in, nach, zu, aus",
+				"summary": "Su miestais ir dauguma šalių kryptis reiškiama nach (nach Berlin), su žmonėmis ir daugeliu vietų – zu (zum Arzt), su pastatais – in (ins Kino), o kilmė – aus (aus Kroatien).",
+				"pattern": [
+					"Wohin? nach Berlin / nach Kroatien / nach Hause",
+					"Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+					"Wo? in Berlin / zu Hause; Woher? aus Kroatien"
+				],
+				"body": [
+					"Lietuviškai krypčiai dažniausiai pakanka prielinksnio „į“: į Berlyną, į darbą, į kiną; su žmonėmis sakome „pas“. Vokiečių kalboje renkamasi iš kelių prielinksnių. Be to, lietuviškas „kur?“ gali reikšti ir kryptį, ir vietą, o vokiškai yra du klausimai: wohin? (į kurią vietą?) ir wo? (kurioje vietoje?). Atsakant į klausimą wohin?, su miestais ir šalimis be artikelio vartojamas nach: nach Berlin, nach Zagreb, nach Kroatien, nach Österreich. Taip pat sakoma nach Hause (namo). Atsakant į klausimą wo?, su miestais ir šalimis vartojamas in: Ich wohne in Berlin, Wir sind in Kroatien.",
+					"Šalys su artikeliu (die Schweiz, die Türkei) vartojamos su in: Petra fliegt in die Türkei. Pastatai ir patalpos, į kurias įeinama, taip pat vartojami su in: ins Kino, ins Büro (ins yra sutrumpintas in das). Su žmonėmis ir daugeliu vietų vartojamas zu: zu Ana, zum Arzt, zum Bahnhof, zur Arbeit, zur Schule. Zum vartojamas su vyriškosios ir niekatrosios giminės daiktavardžiais, zur – su moteriškosios. Į klausimą woher? (iš kur?) atsakoma su aus: Ich komme aus Kroatien, Ana kommt aus Split.",
+					"Dažniausia klaida – sakyti in Berlin, kai turima omenyje kryptis; lietuviškas „į“ prie jos stumia. Taisyklinga forma yra Ich fahre nach Berlin. Kontrastinis pavyzdys rodo zu Hause: tai reiškia „namie“ ir atsako į klausimą wo? (Ich bleibe zu Hause.). Nach Hause reiškia „namo“ ir atsako į klausimą wohin? (Ich gehe nach Hause.). Taigi skirtumas toks pat kaip tarp lietuviškų „namie“ ir „namo“. Linksnių po šių prielinksnių mokysitės vėliau; kol kas išmokite visus junginius kaip nedalomus."
+				],
+				"examples": [
+					{
+						"id": "a1-place-in-nach-zu-1",
+						"text": "Ich fliege morgen nach Zagreb.",
+						"translation": "Rytoj skrendu į Zagrebą.",
+						"focus": "nach",
+						"distractors": [
+							"zu",
+							"ins",
+							"zum"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-place-in-nach-zu-2",
+						"text": "Ana kommt aus Kroatien.",
+						"translation": "Ana yra iš Kroatijos.",
+						"focus": "aus",
+						"distractors": [
+							"zu",
+							"ins",
+							"im"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-in-nach-zu-3",
+						"text": "Ich gehe heute zum Arzt.",
+						"translation": "Šiandien einu pas gydytoją.",
+						"focus": "zum",
+						"distractors": [
+							"nach",
+							"ins",
+							"zur"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-place-in-nach-zu-4",
+						"text": "Wir gehen am Samstag ins Kino.",
+						"translation": "Šeštadienį einame į kiną.",
+						"focus": "ins",
+						"distractors": [
+							"nach",
+							"im",
+							"in"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-place-in-nach-zu-5",
+						"text": "Am Sonntag bleibe ich zu Hause.",
+						"translation": "Sekmadienį lieku namie.",
+						"focus": "zu",
+						"distractors": [
+							"nach",
+							"in",
+							"bei"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-in-nach-zu-6",
+						"text": "Luka geht nach Hause.",
+						"translation": "Luka eina namo.",
+						"focus": "nach",
+						"distractors": [
+							"zu",
+							"in",
+							"zum"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-place-in-nach-zu-7",
+						"text": "Petra fliegt in die Türkei.",
+						"translation": "Petra skrenda į Turkiją.",
+						"focus": "in",
+						"distractors": [
+							"nach",
+							"zu",
+							"aus"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"in",
+					"nach",
+					"zu",
+					"aus"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "es gibt + accusative",
+			"lesson": {
+				"id": "a1-es-gibt",
+				"level": "a1",
+				"title": "es gibt + galininkas: yra, esama",
+				"summary": "Es gibt vartojamas pasakyti, kad kas nors egzistuoja arba yra. Veiksmažodis visada yra gibt, ir vienaskaitoje, ir daugiskaitoje, o po jo eina galininkas.",
+				"pattern": [
+					"Es gibt + galininkas: Es gibt einen Park.",
+					"Hier gibt es + galininkas: Hier gibt es keinen Parkplatz.",
+					"Gibt es + galininkas ...? Gibt es hier ein Café?"
+				],
+				"body": [
+					"Es gibt atitinka lietuvišką „yra“, kai sakome, kad kas nors egzistuoja: In Zagreb gibt es einen Zoo (Zagrebe yra zoologijos sodas). Pažodžiui tai reiškia „tai duoda“. Es yra formalus veiksnys ir niekada nesikeičia, o veiksmažodis geben visada yra vienaskaitos trečiojo asmens: es gibt. Kaip ir lietuviškas „yra“, ši forma tinka ir daugiskaitai: Es gibt viele Parks, niekada es geben.",
+					"Tai, kas egzistuoja, čia yra ne veiksnys, o papildinys, todėl vartojamas galininkas (tiesioginio papildinio linksnis). Lietuviškai po „yra“ dažniausiai eina vardininkas, o po „nėra“ – kilmininkas, todėl vokišką galininką reikia įsidėmėti atskirai. Dėl jo vyriškosios giminės daiktavardžiai gauna einen arba keinen: Es gibt einen Zoo, Es gibt keinen Parkplatz. Moteriškosios ir niekatrosios giminės formos nesikeičia (eine Bank, ein Café). Jei pirmoje vietoje pasakote ką nors kita, pavyzdžiui, In Zagreb arba Hier, veiksmažodis lieka antroje vietoje, o es eina iškart po jo: In Zagreb gibt es ... Klausime gibt eina pirmas: Gibt es hier ein Café? Es gibt taip pat vartojamas kalbant apie tai, kas bus valgoma: Heute gibt es Fisch (Šiandien valgysime žuvį).",
+					"Dažnos dvi klaidos: pavartojamas vardininkas (Es gibt ein Zoo) arba praleidžiamas es, kai jis nėra sakinio pradžioje (In Zagreb gibt einen Zoo). Kontrastinis pavyzdys yra klausimas Wo ist der Bahnhof? Kai kalbate apie vieną konkretų dalyką ir jo vietą, vartokite sein ir vardininką. Lietuviškai abiem atvejais tinka „yra“, o vokiškai reikia rinktis: es gibt pasako, ar kas nors apskritai yra, o sein – kur yra konkretus dalykas."
+				],
+				"examples": [
+					{
+						"id": "a1-es-gibt-1",
+						"text": "In Zagreb gibt es einen Zoo.",
+						"translation": "Zagrebe yra zoologijos sodas.",
+						"focus": "einen",
+						"distractors": [
+							"ein",
+							"eine",
+							"einem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-es-gibt-2",
+						"text": "Es gibt hier keinen Parkplatz.",
+						"translation": "Čia nėra automobilių stovėjimo aikštelės.",
+						"focus": "keinen",
+						"distractors": [
+							"kein",
+							"keine",
+							"nicht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-es-gibt-3",
+						"text": "Gibt es hier ein Café?",
+						"translation": "Ar čia yra kavinė?",
+						"focus": "Gibt",
+						"distractors": [
+							"Gibst",
+							"Geben",
+							"Sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-es-gibt-4",
+						"text": "In der Stadt gibt es viele Parks.",
+						"translation": "Mieste yra daug parkų.",
+						"focus": "gibt es",
+						"distractors": [
+							"es gibt",
+							"geben es",
+							"es geben"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-es-gibt-5",
+						"text": "Heute gibt es Fisch mit Reis.",
+						"translation": "Šiandien yra žuvies su ryžiais. (šios dienos patiekalas)",
+						"focus": "gibt",
+						"distractors": [
+							"geben",
+							"gibst",
+							"gebt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-es-gibt-6",
+						"text": "Wo ist der Bahnhof?",
+						"translation": "Kur yra stotis?",
+						"focus": "ist",
+						"distractors": [
+							"gibt",
+							"gibt es",
+							"hat"
+						],
+						"contrast": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"geben",
+					"es"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "gern, lieber, am liebsten with verbs (Ich spiele gern Tennis.)",
+			"lesson": {
+				"id": "a1-gern",
+				"level": "a1",
+				"title": "gern, lieber, am liebsten: Ich spiele gern Tennis.",
+				"summary": "Prie veiksmažodžio pridėkite gern, kai norite pasakyti, kad mėgstate ką nors daryti. Lieber reiškia „mieliau“, o am liebsten – „mieliausiai“, „labiausiai mėgstu“.",
+				"pattern": [
+					"Veiksnys + veiksmažodis + gern + ...: Ich spiele gern Tennis.",
+					"lieber ... als ...: Ich trinke lieber Tee als Kaffee.",
+					"Am liebsten + veiksmažodis + veiksnys + ...: Am liebsten lese ich."
+				],
+				"body": [
+					"Lietuviškai sakome „mėgstu plaukioti“ arba „man patinka plaukioti“. Vokiečių kalboje tai išreiškiama prieveiksmiu gern šalia veiksmažodžio: Ich schwimme gern. Veiksmažodis pasako, ką darote, o gern – kad tai darote su malonumu, panašiai kaip lietuviškas „mielai“. Gern eina po veiksmažodžio, dažniausiai prieš daiktavardį papildinį: Ich spiele gern Tennis. Neiginys yra nicht gern: Ich koche nicht gern (Nemėgstu gaminti valgio). Yra ir tos pačios reikšmės forma gerne, dažna šnekamojoje kalboje.",
+					"Gern laipsniuojamas netaisyklingai: gern, lieber (mieliau), am liebsten (mieliausiai). Lieber dažnai vartojamas su als (negu): Marko isst lieber Fisch als Fleisch (Marko mieliau valgo žuvį negu mėsą). Am liebsten dažnai stovi pirmoje vietoje, o veiksmažodis tada lieka antroje: Am liebsten trinke ich Kaffee. Formos mehr gern ir am gernsten bendrinėje kalboje nevartojamos.",
+					"Verčiant „mėgstu“ pažodžiui, lengva pasakyti Ich mag Tennis spielen arba Ich liebe Tennis spielen, bet tai skamba nenatūraliai. Kalbant apie veiklą, natūralu sakyti Ich spiele gern Tennis. Kontrastiniame pavyzdyje vartojamas veiksmažodis mögen: Ich mag Schokolade. Mögen vartojamas su daiktavardžiu ir pasako, kad kas nors jums patinka; gern vartojamas su veiksmažodžiu. Palyginkite: Ich mag Tee, bet Ich trinke gern Tee."
+				],
+				"examples": [
+					{
+						"id": "a1-gern-1",
+						"text": "Ich spiele gern Tennis.",
+						"translation": "Mėgstu žaisti tenisą.",
+						"focus": "gern",
+						"distractors": [
+							"mag",
+							"liebe",
+							"gefällt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-gern-2",
+						"text": "Marko isst lieber Fisch als Fleisch.",
+						"translation": "Marko mieliau valgo žuvį negu mėsą.",
+						"focus": "lieber",
+						"distractors": [
+							"gern",
+							"am liebsten",
+							"mehr gern"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-gern-3",
+						"text": "Am liebsten trinke ich Kaffee.",
+						"translation": "Mieliausiai geriu kavą.",
+						"focus": "Am liebsten",
+						"distractors": [
+							"Am gernsten",
+							"Am lieber",
+							"Am meisten gern"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gern-4",
+						"text": "Trinkst du gern Tee?",
+						"translation": "Ar mėgsti gerti arbatą?",
+						"focus": "gern",
+						"distractors": [
+							"mag",
+							"liebst",
+							"gefällt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-gern-5",
+						"text": "Ich koche nicht gern.",
+						"translation": "Nemėgstu gaminti valgio.",
+						"focus": "nicht gern",
+						"distractors": [
+							"gern nicht",
+							"kein gern",
+							"nicht mag"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gern-6",
+						"text": "Ich mag Schokolade.",
+						"translation": "Mėgstu šokoladą.",
+						"focus": "mag",
+						"distractors": [
+							"gern",
+							"mögen",
+							"magst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gern",
+					"lieber",
+					"am liebsten",
+					"mögen"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Conjunctions und, aber, oder, denn, sondern (position zero, no change in word order)",
+			"lesson": {
+				"id": "a1-und-aber-oder",
+				"level": "a1",
+				"title": "Jungtukai und, aber, oder, denn, sondern",
+				"summary": "Jungtukai und, aber, oder, denn ir sondern jungia du pagrindinius sakinius. Jie stovi nulinėje vietoje, todėl žodžių tvarka po jų nesikeičia: veiksmažodis lieka antroje vietoje.",
+				"pattern": [
+					"Pagrindinis sakinys + und / aber / oder / denn + veiksnys + veiksmažodis + ...",
+					"Ich bleibe zu Hause, denn ich bin krank.",
+					"nicht / kein ..., sondern ..."
+				],
+				"body": [
+					"Šie penki jungtukai jungia du pagrindinius sakinius arba dvi sakinio dalis: und (ir, o), aber (bet), oder (ar, arba), denn (nes), sondern (o, bet po neiginio). Jungtukas neskaičiuojamas kaip sakinio vieta; sakoma, kad jis stovi nulinėje vietoje. Todėl po jo eina įprastas pagrindinis sakinys, dažniausiai veiksnys ir tada veiksmažodis antroje vietoje: Ich bleibe zu Hause, denn ich bin krank.",
+					"Prieš aber, denn ir sondern rašykite kablelį. Prieš und ir oder tarp dviejų pilnų sakinių kablelis neprivalomas, o tarp dviejų pavienių žodžių jo nėra (Tee oder Kaffee). Denn nurodo priežastį, ir sakinys su denn visada eina antras: juo negalima pradėti viso sakinio. Sondern vartokite tik po neiginio (nicht, kein), kai pataisote tai, kas pasakyta: Lena wohnt nicht in Wien, sondern in Graz (ne Vienoje, o Grace). Aber tiesiog išreiškia priešpriešą: Das Hotel ist klein, aber sehr schön. Atsargiai su lietuvišku „o“: junginyje „ne..., o...“ jis atitinka sondern, bet kai tik gretinate du dalykus be neiginio („aš geriu kavą, o Ana – arbatą“), vokiškai tinka und, o ne sondern. Lietuviškas „bet“ po neiginio, kai vienas dalykas pakeičiamas kitu, irgi beveik visada yra sondern.",
+					"Besimokantieji dažnai painioja denn ir weil, nes abu gali reikšti „nes“. Po weil veiksmažodis eina į sakinio galą, o po denn lieka antroje vietoje (weil mokysitės vėliau). Kontrastiniame pavyzdyje yra prieveiksmis dann (tada, paskui): Wir essen zuerst, dann gehen wir ins Kino. Dann yra ne jungtukas, o sakinio dalis ir užima pirmą vietą, todėl veiksmažodis eina iškart po jo, o veiksnys – po veiksmažodžio. Lietuviškai galime sakyti „paskui mes einame“, o vokiškai reikia dann gehen wir. Palyginkite: und wir gehen, bet dann gehen wir."
+				],
+				"examples": [
+					{
+						"id": "a1-und-aber-oder-1",
+						"text": "Ich trinke Kaffee und Ana trinkt Tee.",
+						"translation": "Aš geriu kavą, o Ana geria arbatą. (paprastas gretinimas be neiginio)",
+						"focus": "und",
+						"distractors": [
+							"sondern",
+							"weil",
+							"dass"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-und-aber-oder-2",
+						"text": "Das Hotel ist klein, aber sehr schön.",
+						"translation": "Viešbutis mažas, bet labai gražus.",
+						"focus": "aber",
+						"distractors": [
+							"sondern",
+							"denn",
+							"weil"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-und-aber-oder-3",
+						"text": "Möchtest du Tee oder Kaffee?",
+						"translation": "Ar norėtum arbatos, ar kavos?",
+						"focus": "oder",
+						"distractors": [
+							"aber",
+							"sondern",
+							"denn"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-und-aber-oder-4",
+						"text": "Ich bleibe zu Hause, denn ich bin krank.",
+						"translation": "Lieku namie, nes sergu.",
+						"focus": "denn",
+						"distractors": [
+							"dass",
+							"sondern",
+							"deshalb"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-und-aber-oder-5",
+						"text": "Lena wohnt nicht in Wien, sondern in Graz.",
+						"translation": "Lena gyvena ne Vienoje, o Grace.",
+						"focus": "sondern",
+						"distractors": [
+							"aber",
+							"oder",
+							"denn"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-und-aber-oder-6",
+						"text": "Wir essen zuerst, dann gehen wir ins Kino.",
+						"translation": "Pirmiausia pavalgysime, paskui eisime į kiną.",
+						"focus": "gehen wir",
+						"distractors": [
+							"wir gehen",
+							"wir geht",
+							"geht wir"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"und",
+					"aber",
+					"oder",
+					"denn",
+					"sondern"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "The Perfekt with haben (Ich habe gearbeitet.)",
+			"lesson": {
+				"id": "a1-perfekt-haben",
+				"level": "a1",
+				"title": "Perfekt su haben: Ich habe gearbeitet.",
+				"summary": "Perfekt yra pagrindinis būtasis laikas šnekamojoje kalboje. Dauguma veiksmažodžių jį sudaro su pagalbiniu veiksmažodžiu haben antroje vietoje ir Partizip II sakinio gale.",
+				"pattern": [
+					"Veiksnys + haben (2 vieta) + ... + Partizip II (gale)",
+					"ich habe, du hast, er hat, wir haben, ihr habt, sie haben + gemacht"
+				],
+				"body": [
+					"Kai šnekamojoje vokiečių kalboje pasakojate apie praeitį, dažniausiai vartojate Perfekt: Ich habe gestern gearbeitet. Perfekt sudarytas iš dviejų dalių: pagalbinio veiksmažodžio haben esamojo laiko formos ir pagrindinio veiksmažodžio Partizip II (būtojo laiko dalyvio). Haben kinta pagal asmenį (ich habe, du hast, er hat, wir haben, ihr habt, sie haben), o dalyvis visada lieka toks pat. Tuo jis skiriasi nuo lietuviško dalyvio, kuris derinamas gimine ir skaičiumi (dirbęs, dirbusi, dirbę).",
+					"Haben stovi antroje vietoje, o dalyvis eina į sakinio galą, po papildinių ir aplinkybių. Taip susidaro sakinio rėmas (Satzklammer): Wir haben am Wochenende Fußball gespielt. Klausime, į kurį atsakoma „taip“ arba „ne“, haben eina pirmas (Hast du schon gegessen?), o klausime su klausiamuoju žodžiu – antras (Was habt ihr am Samstag gemacht?). Kaip sudaromas dalyvis, aiškinama atskiroje pamokoje.",
+					"Ich habe gearbeitet sandara primena lietuviškas sudurtines formas („esu dirbęs“), tačiau vartojama kitaip: Ich habe gestern gearbeitet reiškia tiesiog „vakar dirbau“. Taigi vokišką Perfekt dažniausiai verčiame būtuoju kartiniu laiku. Be to, lietuviškose sudurtinėse formose yra „būti“, o vokiškai dažniausiai reikia haben (turėti): su haben vartojami beveik visi veiksmažodžiai, turintys papildinį galininko linksniu, ir dauguma kitų. Kontrastiniame pavyzdyje yra veiksmažodis gehen: Ich bin nach Hause gegangen. Judėjimo iš vienos vietos į kitą veiksmažodžiai Perfekt sudaro su sein; apie tai – kita pamoka."
+				],
+				"examples": [
+					{
+						"id": "a1-perfekt-haben-1",
+						"text": "Ich habe viel gearbeitet.",
+						"translation": "Daug dirbau.",
+						"focus": "habe",
+						"distractors": [
+							"bin",
+							"hat",
+							"hast"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-haben-2",
+						"text": "Hast du schon gegessen?",
+						"translation": "Ar jau pavalgei?",
+						"focus": "Hast",
+						"distractors": [
+							"Bist",
+							"Hat",
+							"Habe"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-haben-3",
+						"text": "Wir haben am Wochenende Fußball gespielt.",
+						"translation": "Savaitgalį žaidėme futbolą.",
+						"focus": "gespielt",
+						"distractors": [
+							"spielen",
+							"gespielen",
+							"spielt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-perfekt-haben-4",
+						"text": "Marko hat eine Pizza bestellt.",
+						"translation": "Marko užsisakė picą.",
+						"focus": "hat",
+						"distractors": [
+							"ist",
+							"habe",
+							"hast"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-haben-5",
+						"text": "Was habt ihr am Samstag gemacht?",
+						"translation": "Ką veikėte šeštadienį? (keliems žmonėms, į kuriuos kreipiatės du)",
+						"focus": "habt",
+						"distractors": [
+							"seid",
+							"haben",
+							"hat"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-haben-6",
+						"text": "Ana hat heute Deutsch gelernt.",
+						"translation": "Ana šiandien mokėsi vokiečių kalbos.",
+						"focus": "gelernt",
+						"distractors": [
+							"lernt",
+							"gelernen",
+							"lernen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-perfekt-haben-7",
+						"text": "Ich bin nach Hause gegangen.",
+						"translation": "Parėjau namo.",
+						"focus": "bin",
+						"distractors": [
+							"habe",
+							"hat",
+							"ist"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haben"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "The Perfekt with sein (Ich bin gefahren. Er ist gekommen.)",
+			"lesson": {
+				"id": "a1-perfekt-sein",
+				"level": "a1",
+				"title": "Perfekt su sein: Ich bin gefahren. Er ist gekommen.",
+				"summary": "Judėjimo iš vienos vietos į kitą ir būsenos pasikeitimo veiksmažodžiai Perfekt sudaro su pagalbiniu veiksmažodžiu sein. Taip pat ir sein, bleiben bei passieren.",
+				"pattern": [
+					"Veiksnys + sein (2 vieta) + ... + Partizip II (gale)",
+					"ich bin, du bist, er ist, wir sind, ihr seid, sie sind + gefahren"
+				],
+				"body": [
+					"Mažesnė veiksmažodžių grupė Perfekt sudaro ne su haben, o su sein. Pirmiausia tai judėjimo iš vienos vietos į kitą veiksmažodžiai be papildinio galininko linksniu: gehen (gegangen), kommen (gekommen), fahren (gefahren), fliegen (geflogen), laufen (gelaufen). Antra grupė – veiksmažodžiai, reiškiantys būsenos pasikeitimą: werden (geworden), einschlafen (užmigti), aufwachen (pabusti), sterben (mirti). Trečia grupė – sein (gewesen), bleiben (geblieben) ir passieren (passiert).",
+					"Žodžių tvarka tokia pati kaip su haben: sein forma stovi antroje vietoje, o dalyvis – gale. Er ist gestern spät gekommen. Seid ihr nach Wien geflogen? Lietuviškose sudurtinėse formose pagalbinis veiksmažodis yra „būti“ („esu važiavęs“, „esu dirbęs“), todėl reikia priprasti, kad vokiškai jų yra du. Išmokus haben, dažnai klystama ir sakoma Ich habe gefahren. Ich bin gegangen nebūtinai reiškia dabartinę būseną „esu išėjęs“: paprastai tai tiesiog „ėjau“ arba „išėjau“. Mokykitės pagalbinio veiksmažodžio kartu su kiekvienu nauju veiksmažodžiu; jis nurodomas žodynuose.",
+					"Kontrastiniame pavyzdyje yra veiksmažodis schlafen: Ich habe gut geschlafen. Miegojimas nėra nei judėjimas, nei būsenos pasikeitimas, todėl vartojamas haben. Palyginkite: einschlafen (užmigti) reiškia būsenos pasikeitimą ir vartojamas su sein, o schlafen (miegoti) – su haben. Įsidėmėkite ir tai, kad bleiben (likti, pasilikti) vartojamas su sein, nors niekur nejudama: Wir sind zu Hause geblieben."
+				],
+				"examples": [
+					{
+						"id": "a1-perfekt-sein-1",
+						"text": "Ich bin mit dem Zug gefahren.",
+						"translation": "Važiavau traukiniu.",
+						"focus": "bin",
+						"distractors": [
+							"habe",
+							"ist",
+							"bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-sein-2",
+						"text": "Er ist gestern spät gekommen.",
+						"translation": "Vakar jis atėjo vėlai.",
+						"focus": "ist",
+						"distractors": [
+							"hat",
+							"bist",
+							"sind"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-perfekt-sein-3",
+						"text": "Seid ihr nach Wien geflogen?",
+						"translation": "Ar jūs skridote į Vieną? (keliems žmonėms, į kuriuos kreipiatės du)",
+						"focus": "Seid",
+						"distractors": [
+							"Habt",
+							"Sind",
+							"Ist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-sein-4",
+						"text": "Wir sind zu Hause geblieben.",
+						"translation": "Mes likome namie.",
+						"focus": "sind",
+						"distractors": [
+							"haben",
+							"seid",
+							"ist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-sein-5",
+						"text": "Was ist passiert?",
+						"translation": "Kas atsitiko?",
+						"focus": "ist",
+						"distractors": [
+							"hat",
+							"sind",
+							"bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-sein-6",
+						"text": "Petra ist letztes Jahr Mutter geworden.",
+						"translation": "Petra pernai tapo mama.",
+						"focus": "ist",
+						"distractors": [
+							"hat",
+							"habe",
+							"bist"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-perfekt-sein-7",
+						"text": "Ich habe gut geschlafen.",
+						"translation": "Gerai miegojau.",
+						"focus": "habe",
+						"distractors": [
+							"bin",
+							"hat",
+							"hast"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"gehen",
+					"kommen",
+					"fahren",
+					"fliegen",
+					"bleiben",
+					"passieren",
+					"werden"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Forming the Partizip II (ge-...-t, ge-...-en; no ge- for -ieren and be-/ver-)",
+			"lesson": {
+				"id": "a1-partizip",
+				"level": "a1",
+				"title": "Partizip II: gemacht, gefahren, studiert, besucht",
+				"summary": "Taisyklingųjų veiksmažodžių Partizip II sudaromas su ge- ir galūne -t, netaisyklingųjų – su ge- ir galūne -en. Veiksmažodžiai, kurie baigiasi -ieren arba turi priešdėlius be-, ver-, er-, ge- negauna.",
+				"pattern": [
+					"taisyklingieji: ge + kamienas + t: machen, gemacht; arbeiten, gearbeitet",
+					"netaisyklingieji: ge + kamienas + en: fahren, gefahren; schreiben, geschrieben",
+					"be ge-: studieren, studiert; besuchen, besucht; verstehen, verstanden"
+				],
+				"body": [
+					"Taisyklingųjų (silpnųjų) veiksmažodžių Partizip II sudaromas kamieno priekyje pridedant ge-, o gale -t: machen, gemacht; kochen, gekocht; spielen, gespielt; kaufen, gekauft. Jei kamienas baigiasi -t arba -d, pridedama -et, kad būtų lengviau ištarti: arbeiten, gearbeitet; warten, gewartet. Tas pats galioja kai kuriems kamienams, kurie baigiasi -n, pavyzdžiui, öffnen, geöffnet.",
+					"Netaisyklingieji (stiprieji) veiksmažodžiai gauna ge- ir -en, o kamienas dažnai kinta: fahren, gefahren; kommen, gekommen; sehen, gesehen; schreiben, geschrieben; trinken, getrunken; gehen, gegangen. Balsių kaitos atspėti negalima, todėl netaisyklingųjų veiksmažodžių dalyvį mokykitės kartu su bendratimi, panašiai kaip lietuvių kalboje mokomasi pagrindinių formų (pirkti, perka, pirko). Kai kurie veiksmažodžiai sujungia abu tipus: jų kamienas kinta, bet gale vis tiek yra -t: bringen, gebracht; denken, gedacht; wissen, gewusst.",
+					"Dvi grupės ge- neturi. Pirmoji – veiksmažodžiai, kurie baigiasi -ieren: studieren, studiert; telefonieren, telefoniert; passieren, passiert. Antroji – veiksmažodžiai su nekirčiuotais priešdėliais be-, ver-, er-, ent-, ge-, zer-: besuchen, besucht; bezahlen, bezahlt; verstehen, verstanden; erzählen, erzählt; gehören, gehört. Dažnos klaidos yra gestudiert ir geverstanden. Jei priešdėlis atskiriamasis, ge- įterpiamas į vidurį, tarp priešdėlio ir kamieno (eingekauft, aufgestanden).",
+					"Kontrastiniame pavyzdyje yra modalinis veiksmažodis: Ich kann heute nicht kommen. Po modalinio veiksmažodžio į sakinio galą eina bendratis, o ne dalyvis. Partizip II vartojamas su pagalbiniais veiksmažodžiais haben ir sein, sudarant Perfekt: Ich bin gekommen, bet Ich kann kommen."
+				],
+				"examples": [
+					{
+						"id": "a1-partizip-1",
+						"text": "Ich habe das Abendessen gekocht.",
+						"translation": "Pagaminau vakarienę.",
+						"focus": "gekocht",
+						"distractors": [
+							"gekochen",
+							"kochen",
+							"kocht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partizip-2",
+						"text": "Wir haben drei Stunden gearbeitet.",
+						"translation": "Dirbome tris valandas.",
+						"focus": "gearbeitet",
+						"distractors": [
+							"gearbeitt",
+							"gearbeiten",
+							"arbeitet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partizip-3",
+						"text": "Ana hat einen Brief geschrieben.",
+						"translation": "Ana parašė laišką.",
+						"focus": "geschrieben",
+						"distractors": [
+							"geschreibt",
+							"geschriebt",
+							"schreibt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partizip-4",
+						"text": "Luka hat in Zagreb Medizin studiert.",
+						"translation": "Luka studijavo mediciną Zagrebe.",
+						"focus": "studiert",
+						"distractors": [
+							"gestudiert",
+							"studieren",
+							"gestudieren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-partizip-5",
+						"text": "Hast du die Frage verstanden?",
+						"translation": "Ar supratai klausimą?",
+						"focus": "verstanden",
+						"distractors": [
+							"geverstanden",
+							"verstehen",
+							"verstandet"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partizip-6",
+						"text": "Am Sonntag haben wir meine Oma besucht.",
+						"translation": "Sekmadienį aplankėme mano močiutę.",
+						"focus": "besucht",
+						"distractors": [
+							"gebesucht",
+							"besuchen",
+							"besuchte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partizip-7",
+						"text": "Ich kann heute nicht kommen.",
+						"translation": "Šiandien negaliu ateiti.",
+						"focus": "kommen",
+						"distractors": [
+							"gekommen",
+							"komme",
+							"kommt"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"machen",
+					"arbeiten",
+					"schreiben",
+					"studieren",
+					"verstehen",
+					"besuchen"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Präteritum of sein and haben (war, hatte)",
+			"lesson": {
+				"id": "a1-war-hatte",
+				"level": "a1",
+				"title": "Veiksmažodžių sein ir haben Präteritum: war, hatte",
+				"summary": "Kalbant apie praeitį, sein ir haben paprastai vartojami ne Perfekt, o Präteritum forma, net šnekamojoje kalboje: Ich war krank. Wir hatten keine Zeit.",
+				"pattern": [
+					"ich war, du warst, er war, wir waren, ihr wart, sie waren",
+					"ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+				],
+				"body": [
+					"Šnekamojoje kalboje dauguma veiksmažodžių vartojami Perfekt forma, bet sein ir haben yra išimtis: jiems net kalbant paprastai renkamasi Präteritum (vientisinis būtasis laikas). Ich war gestern krank skamba natūraliau negu Ich bin gestern krank gewesen, o Wir hatten keine Zeit – natūraliau negu Wir haben keine Zeit gehabt. Šių veiksmažodžių Perfekt egzistuoja ir nėra klaidingas, tik retesnis. Lietuviams tai patogu: war ir hatte, kaip ir „buvau“ ir „turėjau“, yra vienas žodis.",
+					"Formos yra tokios: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie ir Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie ir Sie hatten. Įsidėmėkite, kad ich ir er forma sutampa (ich war, er war, ich hatte, er hatte); kitaip negu esamajame laike, er forma neturi -t. Nepainiokite ihr wart su ihr wartet: wartet yra veiksmažodžio warten (laukti) forma.",
+					"Präteritum yra vienas veiksmažodis antroje vietoje, be dalyvio sakinio gale: Wo warst du am Wochenende? Kontrastiniame pavyzdyje yra esamasis laikas su morgen: Morgen habe ich keine Zeit. Kalbėdami apie dabartį ir ateitį, vartokite esamąjį laiką (bin, habe), nors lietuviškai apie rytojų dažnai sakome būsimuoju laiku („neturėsiu“). War ir hatte vartokite tik praeičiai, dažnai su gestern, letztes Jahr arba am Wochenende."
+				],
+				"examples": [
+					{
+						"id": "a1-war-hatte-1",
+						"text": "Ich war gestern krank.",
+						"translation": "Vakar sirgau.",
+						"focus": "war",
+						"distractors": [
+							"bin",
+							"warst",
+							"waren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-war-hatte-2",
+						"text": "Wo warst du am Wochenende?",
+						"translation": "Kur buvai savaitgalį?",
+						"focus": "warst",
+						"distractors": [
+							"war",
+							"wart",
+							"waren"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-war-hatte-3",
+						"text": "Wir hatten keine Zeit.",
+						"translation": "Neturėjome laiko.",
+						"focus": "hatten",
+						"distractors": [
+							"hatte",
+							"hattet",
+							"habt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-war-hatte-4",
+						"text": "Hattest du gestern Geburtstag?",
+						"translation": "Ar vakar buvo tavo gimtadienis?",
+						"focus": "Hattest",
+						"distractors": [
+							"Hatte",
+							"Hattet",
+							"Hast"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-war-hatte-5",
+						"text": "Die Kinder waren sehr müde.",
+						"translation": "Vaikai buvo labai pavargę.",
+						"focus": "waren",
+						"distractors": [
+							"war",
+							"wart",
+							"warst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-war-hatte-6",
+						"text": "Ihr wart gestern nicht im Kurs.",
+						"translation": "Vakar jūs nebuvote kurse. (keliems žmonėms, į kuriuos kreipiatės du)",
+						"focus": "wart",
+						"distractors": [
+							"wartet",
+							"waren",
+							"war"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-war-hatte-7",
+						"text": "Morgen habe ich keine Zeit.",
+						"translation": "Rytoj neturiu laiko.",
+						"focus": "habe",
+						"distractors": [
+							"hatte",
+							"hat",
+							"hattest"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"sein",
+					"haben"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Dative personal pronouns in fixed phrases (Wie geht es dir? Das gefällt mir.)",
+			"lesson": {
+				"id": "a1-dative-pronouns",
+				"level": "a1",
+				"title": "Įvardžių naudininkas dažnuose posakiuose: Wie geht es dir?",
+				"summary": "Tokiuose posakiuose kaip Wie geht es dir? ir Das gefällt mir asmeninis įvardis yra naudininko linksnio: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+				"pattern": [
+					"mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+					"Wie geht es dir / Ihnen? Mir geht es gut.",
+					"Das gefällt mir. Schmeckt dir die Suppe?"
+				],
+				"body": [
+					"Kai kuriuose labai dažnuose posakiuose reikia įvardžio naudininko linksniu (kam?). Klausdami, kaip kam nors sekasi, sakote Wie geht es dir? (Kaip tau sekasi?) arba mandagiai Wie geht es Ihnen? ir atsakote Mir geht es gut, danke. Lietuviškai linksnis čia toks pat: „man sekasi gerai“. Tik nepamirškite žodžio es, kurio lietuviškame sakinyje nėra.",
+					"Naudininko formos yra: ich, mir; du, dir; er, ihm; sie, ihr; es, ihm; wir, uns; ihr, euch; sie, ihnen; Sie, Ihnen. Su naudininku vartojami veiksmažodžiai gefallen (patikti: Die Jacke gefällt mir, Man patinka striukė) ir schmecken (būti skaniam: Schmeckt dir die Suppe?), taip pat posakis es geht mir gut. Atkreipkite dėmesį: tai, kas patinka, yra veiksnys, todėl veiksmažodis derinamas su juo: Die Schuhe gefallen mir (Man patinka batai). Lietuviškai sakinio sandara tokia pati, bet „patinka“ vienaskaitoje ir daugiskaitoje nesiskiria, o vokiškai reikia rinktis gefällt arba gefallen.",
+					"Mir ir mich skiriasi kaip „man“ ir „mane“, dir ir dich – kaip „tau“ ir „tave“, tačiau panašiai skambančias vokiškas formas lengva supainioti. Kontrastiniame pavyzdyje yra galininkas: Ich besuche dich morgen. Besuchen (aplankyti) reikalauja tiesioginio papildinio galininko linksniu, todėl sakoma dich, o ne dir. Atkreipkite dėmesį ir į ihr: tai ir įvardžio sie naudininkas (jai), ir įvardis ihr (jūs, kreipiantis į kelis žmones)."
+				],
+				"examples": [
+					{
+						"id": "a1-dative-pronouns-1",
+						"text": "Wie geht es dir?",
+						"translation": "Kaip tau sekasi?",
+						"focus": "dir",
+						"distractors": [
+							"dich",
+							"du",
+							"dein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-dative-pronouns-2",
+						"text": "Mir geht es gut, danke.",
+						"translation": "Man sekasi gerai, ačiū.",
+						"focus": "Mir",
+						"distractors": [
+							"Ich",
+							"Mich",
+							"Mein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-dative-pronouns-3",
+						"text": "Die Jacke gefällt mir.",
+						"translation": "Man patinka ši striukė.",
+						"focus": "mir",
+						"distractors": [
+							"mich",
+							"ich",
+							"mein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-dative-pronouns-4",
+						"text": "Wie geht es Ihnen, Frau Horvat?",
+						"translation": "Kaip jums sekasi, ponia Horvat? (mandagus kreipinys)",
+						"focus": "Ihnen",
+						"distractors": [
+							"Sie",
+							"Ihre"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-dative-pronouns-5",
+						"text": "Schmeckt dir die Suppe?",
+						"translation": "Ar tau skani sriuba?",
+						"focus": "dir",
+						"distractors": [
+							"dich",
+							"du",
+							"deine"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-dative-pronouns-6",
+						"text": "Das Buch gefällt ihm nicht.",
+						"translation": "Jam nepatinka ši knyga.",
+						"focus": "ihm",
+						"distractors": [
+							"ihn",
+							"er",
+							"sein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-dative-pronouns-7",
+						"text": "Ich besuche dich morgen.",
+						"translation": "Rytoj tave aplankysiu.",
+						"focus": "dich",
+						"distractors": [
+							"dir",
+							"du",
+							"dein"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"gefallen",
+					"schmecken",
+					"gehen"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Compound nouns take the gender of the last part (das Haus + die Tür = die Haustür)",
+			"lesson": {
+				"id": "a1-compounds",
+				"level": "a1",
+				"title": "Sudurtiniai daiktavardžiai: giminę lemia paskutinė dalis (die Haustür)",
+				"summary": "Vokiečių kalbos sudurtiniai daiktavardžiai sujungia du ar daugiau žodžių į vieną. Giminę ir daugiskaitą visada lemia paskutinė dalis: das Haus + die Tür = die Haustür.",
+				"pattern": [
+					"das Haus + die Tür = die Haustür",
+					"die Bahn + der Hof = der Bahnhof",
+					"die Arbeit + s + der Tag = der Arbeitstag"
+				],
+				"body": [
+					"Vokiečių kalboje žodžiai labai dažnai sujungiami į vieną ilgą daiktavardį – sudurtinį daiktavardį (Kompositum). Paskutinė dalis yra pagrindinė ir pasako, kas tai yra, o pirmoji – koks tai daiktas: die Haustür yra lauko durys, namo durys, die Kaffeemaschine – kavos aparatas. Lietuvių kalboje irgi yra sudurtinių žodžių, bet vokiškus dažnai atitinka junginys su kilmininku („kavos aparatas“, „darbo diena“). Vokiškai rašomas vienas žodis, o jo pirmoji raidė yra didžioji.",
+					"Giminės taisyklė paprasta: sudurtinis daiktavardis yra tos giminės, kurios yra paskutinė jo dalis. Iš die Bahn ir der Hof gauname der Bahnhof, iš der Kaffee ir die Maschine – die Kaffeemaschine, iš fahren ir die Karte – die Fahrkarte, iš die Wörter ir das Buch – das Wörterbuch. Tas pats galioja daugiskaitai: die Bahnhöfe, die Wörterbücher. Kirtis dažniausiai krinta ant pirmosios dalies.",
+					"Kartais tarp dalių įterpiamas jungiamasis garsas -s- arba -n-: der Arbeitstag (die Arbeit ir der Tag), die Straßenbahn (die Straße ir die Bahn). Dažna klaida – pasirinkti pirmosios dalies giminę, nes ji išgirstama pirma: das Haustür. Kontrastiniame pavyzdyje daiktavardis Haus stovi vienas, todėl turi savo giminę: das Haus. Kai tik jis tampa pirmąja sudurtinio žodžio dalimi, giminės nebelemia."
+				],
+				"examples": [
+					{
+						"id": "a1-compounds-1",
+						"text": "Die Haustür ist offen.",
+						"translation": "Lauko durys atidarytos.",
+						"focus": "Die",
+						"distractors": [
+							"Das",
+							"Der"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-compounds-2",
+						"text": "Der Bahnhof ist nicht weit.",
+						"translation": "Stotis netoli.",
+						"focus": "Der",
+						"distractors": [
+							"Die",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-compounds-3",
+						"text": "Ich kaufe eine Fahrkarte.",
+						"translation": "Perku bilietą. (kelionės bilietas)",
+						"focus": "eine",
+						"distractors": [
+							"einen",
+							"ein"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-compounds-4",
+						"text": "Wir brauchen ein Wörterbuch.",
+						"translation": "Mums reikia žodyno.",
+						"focus": "ein",
+						"distractors": [
+							"eine",
+							"einen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-compounds-5",
+						"text": "Die Kaffeemaschine ist kaputt.",
+						"translation": "Kavos aparatas sugedo.",
+						"focus": "Die",
+						"distractors": [
+							"Der",
+							"Das"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-compounds-6",
+						"text": "Mein Arbeitstag beginnt um acht.",
+						"translation": "Mano darbo diena prasideda aštuntą.",
+						"focus": "Mein",
+						"distractors": [
+							"Meine",
+							"Meinen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-compounds-7",
+						"text": "Das Haus hat einen Garten.",
+						"translation": "Namas turi sodą.",
+						"focus": "Das",
+						"distractors": [
+							"Die",
+							"Der"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"Haustür",
+					"Bahnhof",
+					"Fahrkarte",
+					"Wörterbuch",
+					"Kaffeemaschine",
+					"Arbeitstag"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "The pronoun man (Hier spricht man Deutsch.)",
+			"lesson": {
+				"id": "a1-man",
+				"level": "a1",
+				"title": "Įvardis man: Hier spricht man Deutsch.",
+				"summary": "Man vartojamas kalbant apie žmones apskritai, kai nesvarbu, kas atlieka veiksmą. Veiksmažodis su man yra vienaskaitos trečiojo asmens. Lietuviškai dažnai sakome be veiksnio: „kalbama“, „sakoma“, „galima“.",
+				"pattern": [
+					"man + veiksmažodis (vienaskaitos 3 asmuo): man spricht, man isst, man kann",
+					"Hier spricht man Deutsch. / Kann man hier ...?"
+				],
+				"body": [
+					"Man reiškia žmones apskritai, ką nors arba visus. Jis vartojamas, kai nesvarbu, kas atlieka veiksmą: In Deutschland isst man viel Brot. Lietuvių kalboje tokio įvardžio nėra; pagal sakinį vartojame neveikiamosios rūšies formas („čia kalbama vokiškai“), trečiąjį asmenį be veiksnio („sako, kad...“), žodžius „galima“, „reikia“ arba veiksnį „žmonės“. Vokiškai visais šiais atvejais tinka man. Lietuviškas „man“ (kam?) su juo neturi nieko bendra: vokiškai tai mir.",
+					"Veiksmažodis su man visada yra vienaskaitos trečiojo asmens, kaip su er arba sie: man spricht, man sagt, man muss, man kann. Man yra veiksnys, todėl stovi ten, kur ir kiti veiksniai: pirmoje vietoje arba iškart po veiksmažodžio (Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?). Kaip veiksnys man niekada nekeičia formos, rašomas su viena n ir mažąja raide (išskyrus sakinio pradžią).",
+					"Dažna klaida – daugiskaitos veiksmažodis (man sprechen), nes man nurodo daug žmonių. Kontrastiniame pavyzdyje yra daiktavardis der Mann (vyras): jis rašomas didžiąja raide, su dviem n ir turi artikelį. Der Mann spricht Deutsch pasakoma apie vieną konkretų vyrą, o Hier spricht man Deutsch – apie žmones apskritai. Tariami šie žodžiai vienodai, todėl žiūrėkite į artikelį ir rašybą: įvardis man nereiškia vyrų."
+				],
+				"examples": [
+					{
+						"id": "a1-man-1",
+						"text": "Hier spricht man Deutsch.",
+						"translation": "Čia kalbama vokiškai.",
+						"focus": "man",
+						"distractors": [
+							"Mann",
+							"wir",
+							"ihr"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-man-2",
+						"text": "Wie sagt man das auf Deutsch?",
+						"translation": "Kaip tai pasakyti vokiškai? (kaip apskritai sakoma)",
+						"focus": "sagt",
+						"distractors": [
+							"sagen",
+							"sagst",
+							"sage"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-man-3",
+						"text": "Im Museum muss man leise sein.",
+						"translation": "Muziejuje reikia elgtis tyliai.",
+						"focus": "muss",
+						"distractors": [
+							"müssen",
+							"musst",
+							"müsst"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-man-4",
+						"text": "Kann man hier mit Karte bezahlen?",
+						"translation": "Ar čia galima mokėti kortele?",
+						"focus": "Kann",
+						"distractors": [
+							"Können",
+							"Kannst",
+							"Könnt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-man-5",
+						"text": "In Deutschland isst man viel Brot.",
+						"translation": "Vokietijoje valgoma daug duonos.",
+						"focus": "isst",
+						"distractors": [
+							"essen",
+							"esst",
+							"isse"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-man-6",
+						"text": "Der Mann spricht Deutsch.",
+						"translation": "Vyras kalba vokiškai.",
+						"focus": "Mann",
+						"distractors": [
+							"man",
+							"Männer",
+							"Mannes"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"man"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "sie (she), sie (they) and Sie (formal you): telling them apart by the verb",
+			"lesson": {
+				"id": "a1-sie-sie-sie",
+				"level": "a1",
+				"title": "sie, sie ar Sie: ji, jie (jos) ar mandagusis jūs",
+				"summary": "Vokiečių kalboje yra trys sie: sie (ji) su veiksmažodžio galūne -t, sie (jie, jos) ir Sie (mandagusis jūs) su galūne -en. Atskirti padeda veiksmažodis ir didžioji raidė.",
+				"pattern": [
+					"sie (ji) + veiksmažodis su -t: sie wohnt, sie hat, sie ist",
+					"sie (jie, jos) + veiksmažodis su -en: sie wohnen, sie haben (bet: sie sind)",
+					"Sie (mandagusis jūs) + veiksmažodis su -en: Sie wohnen, Haben Sie ...?"
+				],
+				"body": [
+					"Žodis sie gali reikšti tris dalykus. Sie, reiškiantis „ji“, vartojamas su vienaskaitos trečiojo asmens veiksmažodžiu, kurio galūnė -t: Ivana ist krank, sie hat Fieber. Sie, reiškiantis „jie“ arba „jos“, vartojamas su daugiskaitos trečiojo asmens veiksmažodžiu, kurio galūnė -en: Meine Eltern sind in Rente, sie wohnen jetzt in Split. Sie didžiąja raide yra mandagusis kreipinys „jūs“, o jo veiksmažodžio forma tokia pati kaip daugiskaitos: Haben Sie Zeit? Lietuviškai įvardžiai skiriasi („ji“, „jie“, „jos“, „jūs“), bet trečiojo asmens veiksmažodis nekinta („ji gyvena“, „jie gyvena“). Vokiškai yra atvirkščiai: įvardis tas pats, o skirtumą rodo veiksmažodis ir didžioji raidė.",
+					"Kaip juos atskirti? Pirmiausia žiūrėkite į veiksmažodį: kommt arba hat reiškia „ji“, kommen arba haben – „jie“, „jos“ arba mandagųjį „jūs“. Kai kurie veiksmažodžiai šių įprastų galūnių neturi (sie kann be -t, sie sind be -en), bet ir jų forma su „ji“ skiriasi nuo formos su „jie“ ir „jūs“. Tada žiūrėkite į raidę: sakinio viduryje Sie didžiąja raide visada yra mandagusis „jūs“. Sakinio pradžioje viskas rašoma didžiąja raide, todėl lemia kontekstas: su kuo kalbate ir apie ką kalbate. Sie vartojamas mandagiai kreipiantis ir į vieną žmogų, ir į kelis.",
+					"Dažnos klaidos yra sie kommen, kai kalbama apie vieną moterį, ir Sie kommt, kai į ką nors kreipiamasi mandagiai. Kontrastiniame pavyzdyje yra įvardis ihr (jūs, kai kalbate su dviem ar daugiau žmonių, į kuriuos kreipiatės du): Ana und Marko, kommt ihr heute mit? Lietuviškas „jūs“ tinka abiem atvejais, o vokiškai reikia rinktis ihr arba Sie. Ihr reikalauja galūnės -t, Sie – galūnės -en: kommt ihr, bet kommen Sie."
+				],
+				"examples": [
+					{
+						"id": "a1-sie-sie-sie-1",
+						"text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+						"translation": "Mano sesuo yra gydytoja, ji dirba Grace.",
+						"focus": "arbeitet",
+						"distractors": [
+							"arbeiten",
+							"arbeitest",
+							"arbeite"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sie-sie-sie-2",
+						"text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+						"translation": "Mano tėvai yra pensininkai, jie dabar gyvena Splite.",
+						"focus": "wohnen",
+						"distractors": [
+							"wohnt",
+							"wohnst",
+							"wohne"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-sie-sie-sie-3",
+						"text": "Frau Kovač, haben Sie heute Zeit?",
+						"translation": "Ponia Kovač, ar šiandien turite laiko? (mandagus kreipinys)",
+						"focus": "haben",
+						"distractors": [
+							"hat",
+							"hast",
+							"habt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-sie-sie-sie-4",
+						"text": "Herr Novak, sprechen Sie Englisch?",
+						"translation": "Pone Novakai, ar kalbate angliškai? (mandagus kreipinys)",
+						"focus": "sprechen",
+						"distractors": [
+							"spricht",
+							"sprichst",
+							"sprecht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "a1-sie-sie-sie-5",
+						"text": "Ivana ist krank, sie hat Fieber.",
+						"translation": "Ivana serga, ji turi temperatūros.",
+						"focus": "hat",
+						"distractors": [
+							"haben",
+							"hast",
+							"habt"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-sie-sie-sie-6",
+						"text": "Ana und Marko, kommt ihr heute mit?",
+						"translation": "Ana ir Marko, ar jūs šiandien einate kartu? (kreipinys į du žmones, kuriems sakote du)",
+						"focus": "kommt",
+						"distractors": [
+							"kommen",
+							"kommst",
+							"komme"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"sie",
+					"Sie",
+					"ihr"
+				]
+			}
+		}
+	]
+}

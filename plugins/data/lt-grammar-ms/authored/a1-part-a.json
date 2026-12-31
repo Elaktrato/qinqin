@@ -1,0 +1,2147 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Noun gender: masculine and feminine endings",
+			"lesson": {
+				"id": "a1-gender",
+				"level": "a1",
+				"title": "Jantina tatabahasa kata nama: akhiran maskulin dan feminin",
+				"summary": "Setiap kata nama Lithuania adalah maskulin atau feminin, dan akhirannya biasanya menunjukkan jantina itu: -as, -is, -ys dan -us maskulin, -a dan -ė feminin. Tiada kata nama neuter. Beberapa kata nama, seperti dėdė dan naktis, menyimpang daripada pola ini.",
+				"pattern": [
+					"maskulin: -as, -is, -ys, -us (namas, brolis, arklys, sūnus)",
+					"feminin: -a, -ė (knyga, upė)",
+					"pengecualian: dėdė maskulin; naktis, pilis feminin"
+				],
+				"body": [
+					"Kata nama Lithuania mempunyai dua jantina tatabahasa, iaitu maskulin dan feminin. Bahasa Melayu tidak mempunyai jantina tatabahasa, jadi hal ini perlu dibiasakan. Jantina ini lebih merupakan soal tatabahasa daripada soal makna: meja, stalas, adalah maskulin, manakala buku, knyga, adalah feminin. Hal ini penting kerana kata adjektif, kata ganti nama dan banyak kata lain berubah mengikut kata nama. Oleh itu, bagi setiap kata nama baharu, anda perlu tahu jantinanya. Berbeza daripada bahasa Jerman atau bahasa Rusia, bahasa Lithuania tidak mempunyai kata nama neuter; kelak anda akan bertemu dengan bentuk neuter kata adjektif, tetapi tiada kata nama yang neuter.",
+					"Berita baiknya, akhiran bentuk kamus, iaitu nominatif tunggal, hampir selalu menunjukkan jantina. Kata nama maskulin berakhir dengan -as (namas, rumah; draugas, kawan), -is (brolis, abang atau adik lelaki; peilis, pisau), -ys (arklys, kuda; obuolys, epal) atau -us (sūnus, anak lelaki; turgus, pasar). Kata nama feminin berakhir dengan -a (knyga, buku; mama, emak) atau -ė (upė, sungai; gatvė, jalan). Kata ganti nama mengikut kata nama: kata nama maskulin diganti dengan jis dan kata nama feminin dengan ji, sama ada kata itu merujuk kepada orang atau benda. Dalam bahasa Melayu, dia digunakan untuk lelaki dan perempuan, dan benda biasanya disebut semula atau diganti dengan ia; bahasa Lithuania tidak mempunyai kata khusus untuk benda seperti ia.",
+					"Beberapa kata nama menyimpang daripada pola ini, dan elok dipelajari apabila anda menemuinya. Sebahagian kata nama berakhiran -is adalah feminin: naktis (malam), pilis (istana kota), širdis (hati, jantung), akis (mata). Beberapa kata nama berakhiran -ė yang menamakan lelaki adalah maskulin, kerana kata itu merujuk kepada lelaki: dėdė (bapa saudara) ialah yang pertama anda perlukan. Terdapat juga kumpulan kecil yang berakhir dengan -uo: šuo (anjing) dan vanduo (air) maskulin, tetapi sesuo (kakak atau adik perempuan) feminin. Apabila sesuatu akhiran boleh menjadi maskulin atau feminin, seperti -is, kamus akan memberitahu anda jantinanya. Dalam contoh, perhatikan bagaimana jis dan ji mengikut jantina kata nama walaupun kata nama itu merujuk kepada benda."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-1",
+						"text": "Čia mano namas. Jis labai senas.",
+						"translation": "Ini rumah saya. Rumah itu sangat lama.",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-2",
+						"text": "Kur tavo knyga? Ji ant stalo.",
+						"translation": "Di manakah buku awak? Buku itu di atas meja.",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-3",
+						"text": "Tai mano brolis. Jis gyvena Kaune.",
+						"translation": "Ini abang saya. Dia tinggal di Kaunas.",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-4",
+						"text": "Ten teka upė. Ji labai švari.",
+						"translation": "Di sana mengalir sebatang sungai. Sungai itu sangat bersih.",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-5",
+						"text": "Mano sūnus? Jis dabar mokykloje.",
+						"translation": "Anak lelaki saya? Dia sekarang di sekolah.",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-6",
+						"text": "Ten mano dėdė. Jis gydytojas.",
+						"translation": "Di sana itu bapa saudara saya. Dia doktor.",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-7",
+						"text": "Ar matai tą pilį? Ji labai sena.",
+						"translation": "Nampakkah awak istana kota itu? Istana kota itu sangat lama.",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jie"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Būti: esu, esi, yra",
+			"lesson": {
+				"id": "a1-buti",
+				"level": "a1",
+				"title": "Būti: esu, esi, yra",
+				"summary": "Būti (ialah, adalah, berada) tidak teratur: esu, esi, yra, esame, esate, yra. Yra digunakan untuk dia dan mereka, dan juga bermaksud ada. Selepas būti, kata nama kekal dalam nominatif: Aš esu studentas.",
+				"pattern": [
+					"aš esu, tu esi, jis, ji yra",
+					"mes esame, jūs esate, jie, jos yra",
+					"yra juga bermaksud ada: Čia yra kavinė."
+				],
+				"body": [
+					"Būti ialah kata kerja yang paling tidak teratur dalam bahasa Lithuania, dan juga yang paling berguna. Maknanya merangkumi ialah, adalah dan berada. Bentuk kala kininya ialah aš esu (saya), tu esi (awak), jis atau ji yra (dia), mes esame (kami, kita), jūs esate (kamu semua, atau anda yang sopan) dan jie atau jos yra (mereka). Seperti setiap kata kerja Lithuania, orang ketiga mempunyai satu bentuk sahaja untuk tunggal dan jamak: jis yra dan jie yra. Dalam pertuturan harian, anda juga akan mendengar bentuk pendek esam dan esat bagi esame dan esate; bentuk itu boleh digunakan dalam perbualan, tetapi tulislah bentuk penuh.",
+					"Selepas būti, kata nama atau kata adjektif yang menerangkan subjek kekal dalam nominatif, iaitu bentuk kamus: Aš esu studentas (saya pelajar, kata seorang lelaki), Aš esu studentė (kata seorang perempuan), Jis yra gydytojas (dia doktor). Bahasa Lithuania tidak mempunyai artikel, jadi studentas boleh bermaksud seorang pelajar atau pelajar itu, bergantung pada situasi. Kelak anda akan mempelajari cara kedua untuk menyatakan siapa atau apa seseorang itu, dengan kasus lain; hal itu ada pelajarannya sendiri.",
+					"Yra mempunyai tugas kedua: kata ini bermaksud ada. Tempat biasanya disebut dahulu dan bendanya di akhir: Čia yra kavinė (di sini ada kafe), Mieste yra du parkai (di bandar ada dua taman). Ar čia yra bankas? (adakah bank di sini?) ialah soalan yang diperlukan oleh setiap pelawat.",
+					"Bolehkah kata kerja ini digugurkan? Dalam ayat pendek tentang orang ketiga, yra sering digugurkan dalam pertuturan dan dalam tajuk berita: Jis mokytojas (dia guru), Oras šiltas (cuaca hangat). Hal ini serupa dengan ayat Melayu Dia guru, yang tidak memerlukan ialah. Namun demikian, esu dan esi biasanya dikekalkan, walaupun anda akan mendengar kedua-duanya digugurkan dalam perbualan santai. Oleh sebab dalam bahasa Melayu kita biasa berkata Saya pelajar sahaja, penutur bahasa Melayu mudah terlupa akan esu. Bentuk penuh sentiasa betul, jadi gunakannya semasa anda belajar."
+				],
+				"examples": [
+					{
+						"id": "a1-buti-1",
+						"text": "Aš esu studentas.",
+						"translation": "Saya pelajar.",
+						"focus": "esu",
+						"distractors": [
+							"esi",
+							"yra",
+							"esame"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-2",
+						"text": "Tu esi labai geras draugas.",
+						"translation": "Awak kawan yang sangat baik.",
+						"focus": "esi",
+						"distractors": [
+							"esu",
+							"yra"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-3",
+						"text": "Mes esame iš Lietuvos.",
+						"translation": "Kami dari Lithuania.",
+						"focus": "esame",
+						"distractors": [
+							"esate",
+							"esu",
+							"yra"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-4",
+						"text": "Ar jūs esate mokytoja?",
+						"translation": "Adakah anda seorang guru? (kepada seorang perempuan, sopan)",
+						"focus": "esate",
+						"distractors": [
+							"esame",
+							"esi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-5",
+						"text": "Jie yra broliai.",
+						"translation": "Mereka adik-beradik lelaki.",
+						"focus": "yra",
+						"distractors": [
+							"esame",
+							"esate"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-6",
+						"text": "Ji yra gydytoja.",
+						"translation": "Dia doktor. (perempuan)",
+						"focus": "yra",
+						"distractors": [
+							"esi",
+							"esu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-7",
+						"text": "Čia yra gera kavinė.",
+						"translation": "Di sini ada kafe yang bagus.",
+						"focus": "yra",
+						"distractors": [
+							"esu",
+							"esi"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-buti-8",
+						"text": "Mano tėvai yra namie.",
+						"translation": "Ibu bapa saya ada di rumah.",
+						"focus": "yra",
+						"distractors": [
+							"esame",
+							"esate"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"būti"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Personal pronouns: aš, tu, jis, ji, mes, jūs, jie, jos; tu and Jūs",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Kata ganti nama diri: aš, tu, jis, ji, mes, jūs, jie, jos; tu dan Jūs",
+				"summary": "Kata ganti nama sebagai subjek ialah aš, tu, jis, ji, mes, jūs, jie dan jos. Untuk mereka ada dua bentuk: jie bagi lelaki atau kumpulan campuran, jos bagi perempuan sahaja. Gunakan tu dengan kawan dan Jūs untuk bersopan.",
+				"pattern": [
+					"aš, tu, jis, ji: saya, awak, dia (lelaki), dia (perempuan)",
+					"mes, jūs, jie, jos: kami/kita, kamu semua, mereka (lelaki atau campuran), mereka (perempuan)",
+					"tu = awak yang mesra; Jūs = anda yang sopan, dengan kata kerja jamak"
+				],
+				"body": [
+					"Kata ganti nama diri dalam nominatif, iaitu kasus subjek, ialah aš (saya, aku), tu (awak, untuk seorang yang anda kenal rapat), jis (dia, lelaki), ji (dia, perempuan), mes (kami, kita), jūs (kamu semua, atau seorang yang disapa dengan sopan), jie (mereka, lelaki atau kumpulan campuran) dan jos (mereka, perempuan). Bahasa Lithuania tidak membezakan kami dengan kita: kedua-duanya mes. Aš ditulis dengan huruf kecil di tengah ayat. Oleh sebab setiap kata nama mempunyai jantina, jis dan ji juga menggantikan benda: rumah, namas, ialah jis, dan jalan, gatvė, ialah ji.",
+					"Dalam bentuk jamak, bahasa Lithuania membuat pilihan yang tidak ada dalam bahasa Melayu, yang hanya mempunyai mereka. Jie digunakan untuk kumpulan lelaki atau kumpulan kata nama maskulin dan untuk sebarang kumpulan campuran; jos digunakan hanya apabila semuanya perempuan atau kata nama feminin. Jonas ir Rūta (Jonas dan Rūta) ialah jie, Rūta ir Ona ialah jos, dan seorang lelaki sahaja dalam kumpulan perempuan sudah cukup untuk menjadikannya jie.",
+					"Tu digunakan untuk keluarga, kawan, kanak-kanak dan orang yang sebaya dengan anda dalam suasana santai. Jūs digunakan untuk orang yang tidak dikenali, orang yang lebih tua, rakan sekerja yang tidak anda kenal rapat, pekerja kedai dan pegawai. Jūs yang sopan memerlukan kata kerja jamak walaupun untuk seorang sahaja: Ar Jūs esate iš Vilniaus? (adakah anda dari Vilnius?). Dalam surat, e-mel dan mesej kepada seorang, Jūs yang sopan dan bentuk-bentuknya ditulis dengan huruf besar sebagai tanda hormat; apabila jūs merujuk kepada beberapa orang, kata itu ditulis dengan huruf kecil. Orang Lithuania yang mahu beralih kepada tu biasanya akan menyatakannya; sebelum itu, Jūs ialah pilihan yang selamat.",
+					"Oleh sebab akhiran kata kerja sudah menunjukkan orangnya, orang Lithuania sering menggugurkan aš, tu, mes dan jūs: Dirbu banke (saya bekerja di bank), Kur gyveni? (awak tinggal di mana?). Menambah kata ganti nama tidak pernah salah dan memberikan sedikit penekanan: Aš dirbu, o jis ne (saya bekerja, tetapi dia tidak). Jis, ji, jie dan jos lebih kerap dikekalkan, kerana bentuk seperti dirba (bekerja) tidak menunjukkan siapa yang dimaksudkan."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Marija ir Ona dirba mokykloje. Jos mokytojos.",
+						"translation": "Marija dan Ona bekerja di sekolah. Mereka guru. (kedua-duanya perempuan)",
+						"focus": "Jos",
+						"distractors": [
+							"Jie",
+							"Ji"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "Ten Jonas ir Rūta. Jie mano draugai.",
+						"translation": "Di sana Jonas dan Rūta. Mereka kawan saya. (seorang lelaki dan seorang perempuan)",
+						"focus": "Jie",
+						"distractors": [
+							"Jos",
+							"Ji"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Petras? Jis dabar darbe.",
+						"translation": "Petras? Dia di tempat kerja sekarang. (lelaki)",
+						"focus": "Jis",
+						"distractors": [
+							"Ji",
+							"Jie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "Mes gyvename Kaune.",
+						"translation": "Kami tinggal di Kaunas.",
+						"focus": "Mes",
+						"distractors": [
+							"Jūs",
+							"Aš"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Ar Jūs kalbate angliškai?",
+						"translation": "Adakah anda bertutur dalam bahasa Inggeris? (sopan)",
+						"focus": "Jūs",
+						"distractors": [
+							"Tu",
+							"Jis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Tu labai gerai dainuoji.",
+						"translation": "Awak menyanyi dengan sangat baik. (mesra, seorang)",
+						"focus": "Tu",
+						"distractors": [
+							"Jūs",
+							"Aš"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Kur mano rankinė? Ji ant kėdės.",
+						"translation": "Di manakah beg tangan saya? Beg itu di atas kerusi.",
+						"focus": "Ji",
+						"distractors": [
+							"Jis",
+							"Jie"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-8",
+						"text": "Aš dirbu banke.",
+						"translation": "Saya bekerja di bank.",
+						"focus": "Aš",
+						"distractors": [
+							"Tu",
+							"Jis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Questions: ar and question words",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Ayat tanya: ar dan kata tanya",
+				"summary": "Soalan ya atau tidak bermula dengan ar: Ar tu kalbi lietuviškai? Soalan lain bermula dengan kata tanya seperti kas, kur, kada, kodėl, kaip, kiek, koks atau kuris, dan bahagian yang lain mengekalkan susunan ayat penyata.",
+				"pattern": [
+					"Ar + ayat penyata? Ar tu dirbi?",
+					"kata tanya + bahagian lain: Kur tu gyveni? Kiek kainuoja?",
+					"koks, kokia (apa, yang bagaimana); kuris, kuri (yang mana) mengikut kata nama"
+				],
+				"body": [
+					"Untuk mengubah ayat penyata menjadi soalan ya atau tidak, letakkan ar di hadapannya dan naikkan suara di hujung: Tu kalbi lietuviškai (awak bertutur dalam bahasa Lithuania) menjadi Ar tu kalbi lietuviškai? (adakah awak bertutur dalam bahasa Lithuania?). Ar hanya menandakan soalan, lebih kurang seperti adakah di awal ayat Melayu. Tiada perkara lain yang berubah: subjek dan kata kerja tidak bertukar tempat. Dalam pertuturan santai, ar sering digugurkan dan hanya suara yang menaik menunjukkan soalan: Kalbi lietuviškai? Jawapannya ialah taip (ya) atau ne (tidak).",
+					"Soalan lain bermula dengan kata tanya: kas (siapa, apa), kur (di mana), kada (bila), kodėl (mengapa), kaip (bagaimana), kiek (berapa). Kas merangkumi siapa dan apa: Kas tai? (siapakah itu? atau apakah itu?), Kas čia gyvena? (siapa yang tinggal di sini?). Selepas kata tanya, bahagian ayat yang lain mengekalkan susunan biasa, dan kata ganti nama sering digugurkan: Kur tu gyveni? atau Kur gyveni? (awak tinggal di mana?). Dalam bahasa Melayu kata tanya boleh berada di hujung ayat, tetapi dalam soalan biasa bahasa Lithuania letakkannya di awal. Dua ungkapan tetap yang patut dipelajari segera ialah Kiek kainuoja? (berapa harganya?) dan Kaip sekasi? (apa khabar?).",
+					"Dua kata tanya berubah seperti kata adjektif mengikut kata nama yang ditanyakan. Koks (apa, yang bagaimana) menanyakan sifat atau identiti: Koks tavo vardas? (siapa nama awak?), Kokia šiandien diena? (hari ini hari apa?); bentuk jamaknya ialah kokie dan kokios. Kuris (yang mana) memilih satu daripada beberapa: Kuris autobusas važiuoja į centrą? (bas yang mana pergi ke pusat bandar?), Kuri tavo kuprinė? (yang mana satu beg galas awak?). Gunakan koks dan kuris dengan kata nama maskulin, dan kokia dan kuri dengan kata nama feminin."
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Ar tu kalbi lietuviškai?",
+						"translation": "Adakah awak bertutur dalam bahasa Lithuania?",
+						"focus": "Ar",
+						"distractors": [
+							"Kas",
+							"Koks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Kur tu gyveni? Vilniuje.",
+						"translation": "Awak tinggal di mana? Di Vilnius.",
+						"focus": "Kur",
+						"distractors": [
+							"Kada",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Kada prasideda pamoka? Rytoj rytą.",
+						"translation": "Bilakah pelajaran bermula? Pagi esok.",
+						"focus": "Kada",
+						"distractors": [
+							"Kur",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Kodėl tu nevalgai? Aš nealkanas.",
+						"translation": "Mengapakah awak tidak makan? Saya tidak lapar.",
+						"focus": "Kodėl",
+						"distractors": [
+							"Kiek",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Kaip sekasi? Ačiū, gerai.",
+						"translation": "Apa khabar? Khabar baik, terima kasih.",
+						"focus": "Kaip",
+						"distractors": [
+							"Kas",
+							"Kur"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Kiek kainuoja kava? Du eurus.",
+						"translation": "Berapakah harga kopi? Dua euro.",
+						"focus": "Kiek",
+						"distractors": [
+							"Kas",
+							"Koks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Kokia šiandien diena? Pirmadienis.",
+						"translation": "Hari ini hari apa? Hari Isnin.",
+						"focus": "Kokia",
+						"distractors": [
+							"Koks",
+							"Kokie"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Kuris autobusas važiuoja į centrą?",
+						"translation": "Bas yang mana pergi ke pusat bandar?",
+						"focus": "Kuris",
+						"distractors": [
+							"Kuri",
+							"Kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ar",
+					"kas",
+					"kur",
+					"kada",
+					"kodėl",
+					"kaip",
+					"kiek",
+					"koks",
+					"kuris"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Saying no: ne joined to the verb, nėra",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Menyatakan tidak: ne yang bercantum dengan kata kerja, nėra",
+				"summary": "Untuk menafikan kata kerja, cantumkan ne di hadapannya: dirbu, nedirbu; esu, nesu. Ne dan yra bergabung menjadi nėra. Di hadapan kata ganti nama, mano, čia dan dalam pertentangan, ne ditulis terpisah: ne aš, ne čia, ne mano. Kebanyakan kata adjektif dan adverba bercantum: nealkanas, netoli.",
+				"pattern": [
+					"ne + kata kerja, ditulis sebagai satu kata: nedirbu, nežinau, nesu",
+					"ne + yra = nėra: Jis nėra gydytojas.",
+					"ne terpisah dengan kata ganti nama dan dalam pertentangan: ne aš, ne mano; bercantum dengan adjektif: nealkanas"
+				],
+				"body": [
+					"Dalam bahasa Lithuania, ne (tidak, bukan) bercantum dengan kata kerja dan ditulis sebagai satu kata: dirbu (saya bekerja) menjadi nedirbu (saya tidak bekerja), žinau (saya tahu) menjadi nežinau (saya tidak tahu), kalbame (kami bertutur) menjadi nekalbame (kami tidak bertutur). Penutur bahasa Melayu perlu berhati-hati dengan ejaan ini kerana dalam bahasa Melayu kata tidak ditulis terpisah daripada kata kerja. Kata kerja nafi hanyalah kata kerja biasa dengan ne- di hadapannya, dan akhirannya kekal sama. Cara ini sama dalam setiap kala yang akan anda pelajari.",
+					"Būti juga mengikut peraturan ini: nesu (saya bukan), nesi (awak bukan), nesame (kami bukan), nesate (kamu semua bukan). Satu-satunya bentuk khas ialah orang ketiga, apabila ne dan yra bergabung menjadi nėra (bukan, tidak): Jis nėra gydytojas (dia bukan doktor). Jangan sekali-kali menulis ne yra. Nėra juga menafikan yra yang bermaksud ada: Čia nėra kavinės (di sini tiada kafe). Dalam penggunaan itu, benda yang tiada mengambil kasus lain, iaitu genitif, yang ada pelajarannya sendiri.",
+					"Di hadapan kata ganti nama, kata milik dan kata seperti čia (di sini) dan šiandien (hari ini), ne ditulis terpisah: ne aš (bukan saya), ne čia (bukan di sini), ne mano (bukan milik saya), ne šiandien (bukan hari ini). Kata adjektif dan adverba berbeza: apabila ne hanya menjadikannya lawan kata, ne bercantum dengannya sebagai satu kata, seperti dengan kata kerja: nealkanas (tidak lapar), negerai (tidak baik, teruk), netoli (tidak jauh). Dengan kata-kata ini, ne ditulis terpisah hanya dalam pertentangan: ne geras, o puikus (bukan baik, tetapi cemerlang). Beginilah cara membetulkan sesuatu butiran: Kaune gyvena ne aš, o mano brolis (yang tinggal di Kaunas bukan saya, tetapi abang saya). Jika berdiri sendiri, ne ialah jawapan tidak: Ar tu dirbi? Ne, nedirbu (adakah awak bekerja? Tidak, saya tidak bekerja). Perhatikan koma selepas ne yang menjadi jawapan. Bahasa Lithuania juga mengekalkan ne- pada kata kerja selepas kata seperti niekas (tiada sesiapa): Niekas nežino (tiada sesiapa yang tahu), sedangkan bahasa Melayu hanya memakai satu kata nafi di sini."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Aš šiandien nedirbu.",
+						"translation": "Saya tidak bekerja hari ini.",
+						"focus": "nedirbu",
+						"distractors": [
+							"ne dirbu",
+							"nedirba",
+							"nedirbi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Aš nesu studentas.",
+						"translation": "Saya bukan pelajar.",
+						"focus": "nesu",
+						"distractors": [
+							"ne esu",
+							"nėra",
+							"nesi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Jis nėra gydytojas.",
+						"translation": "Dia bukan doktor.",
+						"focus": "nėra",
+						"distractors": [
+							"ne yra",
+							"nera",
+							"nesu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Mes nekalbame vokiškai.",
+						"translation": "Kami tidak bertutur dalam bahasa Jerman.",
+						"focus": "nekalbame",
+						"distractors": [
+							"ne kalbame",
+							"nekalbate"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Kaune gyvena ne aš, o mano brolis.",
+						"translation": "Yang tinggal di Kaunas bukan saya, tetapi abang saya.",
+						"focus": "ne aš",
+						"distractors": [
+							"neaš",
+							"nesu aš"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Ar tu žinai? Ne, nežinau.",
+						"translation": "Adakah awak tahu? Tidak, saya tidak tahu.",
+						"focus": "nežinau",
+						"distractors": [
+							"ne žinau",
+							"nežinoti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Čia ne mano knyga.",
+						"translation": "Ini bukan buku saya.",
+						"focus": "ne mano",
+						"distractors": [
+							"nemano",
+							"nesu mano"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Jie nerūko.",
+						"translation": "Mereka tidak merokok.",
+						"focus": "nerūko",
+						"distractors": [
+							"ne rūko",
+							"nerūkai"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"nėra"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Nominative plural of nouns",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Nominatif jamak kata nama",
+				"summary": "Bentuk jamak subjek bergantung pada akhiran tunggal: -as menjadi -ai, -ys dan kebanyakan -is menjadi -iai, -us biasanya menjadi -ūs, -a menjadi -os dan -ė menjadi -ės. Beberapa kata nama, seperti žmogus, žmonės, tidak teratur.",
+				"pattern": [
+					"m: vaikas, vaikai; brolis, broliai; arklys, arkliai; sūnus, sūnūs",
+					"f: knyga, knygos; upė, upės; naktis, naktys",
+					"t dan d di hadapan -iai menjadi č dan dž: medis, medžiai"
+				],
+				"body": [
+					"Nominatif jamak ialah bentuk bagi subjek jamak. Dalam bahasa Melayu, jamak boleh ditunjukkan dengan penggandaan (buku-buku) atau difahami daripada konteks; dalam bahasa Lithuania, akhiran kata nama berubah, dan perubahan itu wajib. Pelajari akhiran tunggal bersama-sama akhiran jamaknya secara berpasangan. Kata nama maskulin berakhiran -as mengambil -ai: vaikas (anak, budak), vaikai; namas (rumah), namai. Kata nama berakhiran -is dan -ys mengambil -iai, dengan i yang hanya melembutkan konsonan di hadapannya: brolis (abang atau adik lelaki), broliai; arklys (kuda), arkliai. Kata nama berakhiran -us seperti yang berikut mengambil -ūs yang panjang: sūnus (anak lelaki), sūnūs; turgus (pasar), turgūs.",
+					"Kata nama feminin berakhiran -a mengambil -os: knyga (buku), knygos; mama (emak), mamos. Kata nama berakhiran -ė mengambil -ės: upė (sungai), upės; gatvė (jalan), gatvės. Kata nama feminin berakhiran -is yang anda temui dalam pelajaran tentang jantina mengambil -ys: naktis (malam), naktys; akis (mata), akys. Beberapa kata nama maskulin berakhiran -is juga mengambil -ys, seperti dantis (gigi), dantys.",
+					"Dua perubahan ejaan berlaku dengan akhiran -iai: t menjadi č dan d menjadi dž, kerana dalam akhiran seperti ini bahasa Lithuania tidak menulis ti atau di di hadapan a, o atau u. Oleh itu, medis (pokok) mempunyai bentuk jamak medžiai, dan paukštis (burung) menjadi paukščiai. Beberapa kata nama yang lazim tidak teratur. Bentuk jamak žmogus (orang) ialah žmonės (orang ramai, orang-orang), dan kata nama berakhiran -uo mendapat pangkal kata yang lebih panjang: šuo (anjing), šunys; sesuo (kakak atau adik perempuan), seserys.",
+					"Ingat bahawa orang ketiga kata kerja sama untuk satu dan untuk ramai, jadi dalam Vaikai žaidžia (kanak-kanak sedang bermain) hanya kata nama yang menunjukkan bahawa ada beberapa orang. Sebaliknya, kata adjektif dan kata ganti nama mempunyai bentuk jamak yang mesti sepadan: Mano vaikai jau dideli (anak-anak saya sudah besar). Bahasa Lithuania juga mempunyai kata yang wujud dalam bentuk jamak sahaja, seperti durys (pintu) dan marškiniai (kemeja); pelajarilah kata itu apabila anda menemuinya."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Mano vaikai jau dideli.",
+						"translation": "Anak-anak saya sudah besar.",
+						"focus": "vaikai",
+						"distractors": [
+							"vaikas",
+							"vaikos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Abu mano broliai gyvena Klaipėdoje.",
+						"translation": "Kedua-dua abang saya tinggal di Klaipėda.",
+						"focus": "broliai",
+						"distractors": [
+							"brolis",
+							"brolai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Šios knygos labai įdomios.",
+						"translation": "Buku-buku ini sangat menarik.",
+						"focus": "knygos",
+						"distractors": [
+							"knyga",
+							"knygai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Upės čia labai švarios.",
+						"translation": "Sungai-sungai di sini sangat bersih.",
+						"focus": "Upės",
+						"distractors": [
+							"Upė",
+							"Upos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Jo sūnūs jau suaugę.",
+						"translation": "Anak-anak lelakinya sudah dewasa.",
+						"focus": "sūnūs",
+						"distractors": [
+							"sūnus",
+							"sūnai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Žmonės čia labai draugiški.",
+						"translation": "Orang-orang di sini sangat ramah.",
+						"focus": "Žmonės",
+						"distractors": [
+							"Žmogai",
+							"Žmogūs"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Naktys žiemą labai ilgos.",
+						"translation": "Malam-malam pada musim sejuk sangat panjang.",
+						"focus": "Naktys",
+						"distractors": [
+							"Naktiai",
+							"Naktis",
+							"Naktos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-8",
+						"text": "Medžiai parke jau žali.",
+						"translation": "Pokok-pokok di taman sudah menghijau.",
+						"focus": "Medžiai",
+						"distractors": [
+							"Mediai",
+							"Medis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adjectives in the nominative: geras, gera",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Kata adjektif dalam nominatif: geras, gera",
+				"summary": "Kata adjektif mengikut jantina dan bilangan kata namanya: geras draugas, gera knyga, geri draugai, geros knygos. Jenis -us berubah begini: gražus, graži, gražūs, gražios. Kata adjektif biasanya berada di hadapan kata namanya.",
+				"pattern": [
+					"geras (m), gera (f); jamak geri, geros",
+					"gražus (m), graži (f); jamak gražūs, gražios",
+					"kata adjektif di hadapan kata nama: geras draugas, graži gatvė"
+				],
+				"body": [
+					"Kata adjektif Lithuania mengubah akhirannya supaya sepadan dengan kata nama yang diterangkannya, dari segi jantina dan bilangan. Dalam bahasa Melayu, kata adjektif tidak berubah mengikut jantina. Jenis yang paling lazim berakhir dengan -as bersama kata nama maskulin dan -a bersama kata nama feminin: geras draugas (kawan yang baik), gera knyga (buku yang bagus), naujas namas (rumah baharu), nauja mašina (kereta baharu). Dalam bentuk jamak, -as menjadi -i dan -a menjadi -os: geri draugai (kawan-kawan yang baik), geros knygos (buku-buku yang bagus). Perhatikan bahawa kata adjektif maskulin jamak ini berakhir dengan -i, bukan -ai seperti kata namanya.",
+					"Jenis kedua berakhir dengan -us dalam maskulin dan -i dalam feminin: gražus miestas (bandar yang cantik), graži gatvė (jalan yang cantik). Bentuk jamaknya ialah gražūs, dengan ū panjang, dan gražios: gražūs miestai, gražios gatvės. Kata adjektif harian lain daripada jenis ini ialah saldus (manis), brangus (mahal), skanus (sedap) dan įdomus (menarik). Jenis ketiga yang lebih kecil berakhir dengan -is dan -ė, seperti didelis, didelė (besar), dengan bentuk jamak dideli dan didelės.",
+					"Kata adjektif yang menerangkan kata nama secara langsung berada di hadapannya, terbalik daripada susunan biasa bahasa Melayu: geras vyras ialah lelaki yang baik, dengan geras (baik) di hadapan vyras (lelaki). Kata adjektif juga boleh berada selepas subjek, dengan atau tanpa būti, dan tetap sepadan dengannya: Kava karšta (kopi itu panas), Gėlės gražios (bunga-bunga itu cantik), Jonas yra aukštas (Jonas tinggi). Kata adjektif juga berubah mengikut kasus, seperti kata nama; bentuk-bentuk itu akan dipelajari kemudian. Buat masa ini, gunakan bentuk nominatif ini untuk subjek dan selepas būti."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Jonas yra geras draugas.",
+						"translation": "Jonas kawan yang baik.",
+						"focus": "geras",
+						"distractors": [
+							"gera",
+							"geri"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Tai labai gera knyga.",
+						"translation": "Ini buku yang sangat bagus.",
+						"focus": "gera",
+						"distractors": [
+							"geras",
+							"geros"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Vilnius yra gražus miestas.",
+						"translation": "Vilnius bandar yang cantik.",
+						"focus": "gražus",
+						"distractors": [
+							"graži",
+							"gražūs",
+							"gražas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Mano sesuo labai graži.",
+						"translation": "Adik perempuan saya sangat cantik.",
+						"focus": "graži",
+						"distractors": [
+							"gražus",
+							"gražia"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "Čia gyvena geri žmonės.",
+						"translation": "Orang-orang yang baik tinggal di sini.",
+						"focus": "geri",
+						"distractors": [
+							"geros",
+							"geras"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Tavo gėlės labai gražios.",
+						"translation": "Bunga-bunga awak sangat cantik.",
+						"focus": "gražios",
+						"distractors": [
+							"gražūs",
+							"graži"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Mūsų namas didelis.",
+						"translation": "Rumah kami besar.",
+						"focus": "didelis",
+						"distractors": [
+							"didelė",
+							"didelas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Kava šiandien karšta.",
+						"translation": "Kopi hari ini panas.",
+						"focus": "karšta",
+						"distractors": [
+							"karštas",
+							"karšti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Possessives: mano, tavo, jo, jos, mūsų, jūsų, jų",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Kata milik: mano, tavo, jo, jos, mūsų, jūsų, jų",
+				"summary": "Kata milik bagi saya, awak, dia dan yang lain ialah mano, tavo, jo, jos, mūsų, jūsų dan jų. Kata-kata ini tidak pernah berubah, walau apa pun jantina, bilangan atau kasus kata namanya: mano brolis, mano sesuo, mano draugai.",
+				"pattern": [
+					"mano, tavo, jo, jos: milik saya, awak, dia (lelaki), dia (perempuan)",
+					"mūsų, jūsų, jų: milik kami/kita, anda atau kamu semua, mereka",
+					"tidak pernah berubah: mano brolis, mano sesuo, mano knygos"
+				],
+				"body": [
+					"Kata milik ialah mano (saya), tavo (awak, untuk orang yang disapa dengan tu), jo (dia, pemilik lelaki atau maskulin), jos (dia, pemilik perempuan atau feminin), mūsų (kami, kita), jūsų (kamu semua, atau anda yang sopan) dan jų (mereka). Dalam bahasa Melayu kita berkata telefon awak, tetapi dalam bahasa Lithuania kata milik berada di hadapan kata nama: mano brolis (abang atau adik lelaki saya), tavo telefonas (telefon awak), mūsų butas (pangsapuri kami).",
+					"Yang melegakan, kata-kata ini tidak pernah berubah. Kata adjektif mesti sepadan dengan kata namanya, tetapi mano tetap mano dengan kata nama maskulin atau feminin, dalam tunggal dan jamak, dan dalam setiap kasus: mano brolis (abang atau adik lelaki saya), mano sesuo (kakak atau adik perempuan saya), mano draugai (kawan-kawan saya), mano knygos (buku-buku saya). Sebabnya, kata-kata ini sebenarnya ialah genitif, iaitu kasus pemilikan, bagi kata ganti nama diri: mano secara harfiah bermaksud kepunyaan saya, jo kepunyaan dia (lelaki), jų kepunyaan mereka.",
+					"Dalam bahasa Melayu, isterinya dan suaminya memakai -nya yang sama, tetapi bahasa Lithuania memerlukan pilihan. Pilih jo atau jos mengikut pemilik, bukan mengikut benda yang dimiliki: Petras ir jo žmona (Petras dan isterinya), Rūta ir jos vyras (Rūta dan suaminya). Hal yang sama berlaku bagi benda: rumah, namas, ialah jis, jadi bumbungnya ialah jo stogas. Jų (mereka) digunakan untuk jie dan jos. Jangan kelirukan jos yang bermaksud milik dia (perempuan) dengan jos yang bermaksud mereka (perempuan): ayat itu menjelaskan maksudnya.",
+					"Ada satu had: apabila pemilik ialah subjek ayat yang sama, seperti dalam saya membaca buku saya, bahasa Lithuania biasanya menggunakan kata lain, savo (milik sendiri), dan bukan mano atau jo. Savo ada pelajarannya sendiri. Dalam contoh di sini, pemilik bukan subjek ayat, atau ayatnya menggunakan tai dan būti, jadi mano dan kata-kata sekumpulannya adalah betul."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Tai mano brolis.",
+						"translation": "Ini abang saya.",
+						"focus": "mano",
+						"distractors": [
+							"mane",
+							"manęs"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Kur tavo telefonas?",
+						"translation": "Di manakah telefon awak?",
+						"focus": "tavo",
+						"distractors": [
+							"tave",
+							"tu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Petras ir jo žmona gyvena Kaune.",
+						"translation": "Petras dan isterinya tinggal di Kaunas.",
+						"focus": "jo",
+						"distractors": [
+							"jis",
+							"jį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Tai Rūta, o čia jos vyras.",
+						"translation": "Ini Rūta, dan ini suaminya.",
+						"focus": "jos",
+						"distractors": [
+							"ji",
+							"jai"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "Mūsų butas mažas, bet jaukus.",
+						"translation": "Pangsapuri kami kecil tetapi selesa.",
+						"focus": "Mūsų",
+						"distractors": [
+							"Mes",
+							"Mūsas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Ar tai jūsų automobilis?",
+						"translation": "Adakah ini kereta anda?",
+						"focus": "jūsų",
+						"distractors": [
+							"jūs",
+							"jus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Tai mūsų kaimynai, o čia jų namas.",
+						"translation": "Ini jiran-jiran kami, dan ini rumah mereka.",
+						"focus": "jų",
+						"distractors": [
+							"jie",
+							"juos"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Čia mano sesuo.",
+						"translation": "Ini kakak saya.",
+						"focus": "mano",
+						"distractors": [
+							"mana",
+							"manos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mano",
+					"tavo",
+					"mūsų",
+					"jūsų"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "This and that: šis, tas, toks",
+			"lesson": {
+				"id": "a1-this-that",
+				"level": "a1",
+				"title": "Ini dan itu: šis, tas, toks",
+				"summary": "Šis (ini) dan tas (itu) sepadan dengan kata namanya: šis namas, ši knyga, šie namai, šios knygos; tas, ta, tie, tos. Toks bermaksud seperti itu, begitu. Untuk memperkenalkan sesuatu, gunakan tai, yang tidak pernah berubah: Tai mano namas.",
+				"pattern": [
+					"šis, ši; jamak šie, šios: ini",
+					"tas, ta; jamak tie, tos: itu; toks, tokia: seperti itu",
+					"tai tidak pernah berubah: Tai mano namas. Tai mano draugai."
+				],
+				"body": [
+					"Šis bermaksud ini dan tas bermaksud itu. Dalam bahasa Melayu, ini dan itu terletak selepas kata nama dan tidak berubah; dalam bahasa Lithuania, kata ini berada di hadapan kata nama dan sepadan dengannya seperti kata adjektif: šis namas (rumah ini), ši knyga (buku ini), šie namai (rumah-rumah ini), šios knygos (buku-buku ini); tas vyras (lelaki itu), ta moteris (perempuan itu), tie vyrai (lelaki-lelaki itu), tos moterys (perempuan-perempuan itu). Dalam pertuturan harian, anda juga akan mendengar šitas dan šita, yang sama maksudnya dengan šis dan ši.",
+					"Toks (seperti itu, begitu) berfungsi dengan cara yang sama: toks namas (rumah seperti itu), tokia diena (hari seperti itu), tokie žmonės (orang-orang seperti itu), tokios gėlės (bunga-bunga seperti itu). Kata ini ialah jawapan yang wajar bagi koks? (yang bagaimana?), dan sering hadir bersama kata adjektif: toks gražus miestas (bandar yang begitu cantik).",
+					"Untuk memperkenalkan atau mengenal pasti sesuatu, seperti ini atau itu di awal ayat Melayu Ini rumah saya, bahasa Lithuania menggunakan tai, kata yang tidak pernah berubah: Tai mano namas (ini rumah saya), Tai mano sesuo (ini kakak saya), Tai mano tėvai (ini ibu bapa saya). Tai tidak perlu sepadan dengan apa-apa, jadi kata ini kekal tai di hadapan kata nama feminin atau jamak. Bandingkan Tai mano namas, satu ayat lengkap, dengan Šis namas yra mano (rumah ini milik saya), yang di dalamnya šis ialah sebahagian daripada subjek. Tai juga boleh berdiri sendiri dengan maksud itu: Tai gerai (itu bagus)."
+				],
+				"examples": [
+					{
+						"id": "a1-this-that-1",
+						"text": "Šis namas labai senas.",
+						"translation": "Rumah ini sangat lama.",
+						"focus": "Šis",
+						"distractors": [
+							"Ši",
+							"Šie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-2",
+						"text": "Ši knyga labai įdomi.",
+						"translation": "Buku ini sangat menarik.",
+						"focus": "Ši",
+						"distractors": [
+							"Šis",
+							"Šios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-3",
+						"text": "Tas vyras yra mano dėdė.",
+						"translation": "Lelaki itu bapa saudara saya.",
+						"focus": "Tas",
+						"distractors": [
+							"Ta",
+							"Tie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-4",
+						"text": "Tos gėlės labai gražios.",
+						"translation": "Bunga-bunga itu sangat cantik.",
+						"focus": "Tos",
+						"distractors": [
+							"Tie",
+							"Ta"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-5",
+						"text": "Šie obuoliai labai saldūs.",
+						"translation": "Epal-epal ini sangat manis.",
+						"focus": "Šie",
+						"distractors": [
+							"Šios",
+							"Šis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-6",
+						"text": "Tai mano tėvai.",
+						"translation": "Ini ibu bapa saya.",
+						"focus": "Tai",
+						"distractors": [
+							"Tas",
+							"Šis"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-7",
+						"text": "Toks namas labai brangus.",
+						"translation": "Rumah seperti itu sangat mahal.",
+						"focus": "Toks",
+						"distractors": [
+							"Tokia",
+							"Tokie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-8",
+						"text": "Tokios gėlės auga tik kalnuose.",
+						"translation": "Bunga-bunga seperti itu hanya tumbuh di pergunungan.",
+						"focus": "Tokios",
+						"distractors": [
+							"Tokie",
+							"Toks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šis",
+					"tas",
+					"toks",
+					"tai"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Present tense: verbs with -a (dirbti: dirba)",
+			"lesson": {
+				"id": "a1-present-a",
+				"level": "a1",
+				"title": "Kala kini: kata kerja dengan -a (dirbti: dirba)",
+				"summary": "Kata kerja yang orang ketiganya berakhir dengan -a, seperti dirbti (bekerja), berubah begini: dirbu, dirbi, dirba, dirbame, dirbate, dirba. Orang ketiga mempunyai satu bentuk sahaja untuk dia dan mereka.",
+				"pattern": [
+					"aš dirbu, tu dirbi, jis, ji dirba",
+					"mes dirbame, jūs dirbate, jie, jos dirba",
+					"dengan i pelembut: gerti: geriu, geri, geria"
+				],
+				"body": [
+					"Dalam bahasa Melayu, kata kerja tidak berubah mengikut orang: saya bekerja, dia bekerja. Dalam bahasa Lithuania, akhirannya berubah. Kata kerja Lithuania terbahagi kepada tiga kumpulan dalam kala kini, yang dinamakan mengikut vokal orang ketiga: -a, -i dan -o. Pelajaran ini membincangkan kumpulan terbesar, iaitu kata kerja dengan -a, seperti dirbti (bekerja), yang orang ketiganya ialah dirba. Buang -a dan anda mendapat pangkal kata kala kini, dirb-. Kemudian tambahkan akhiran: aš dirbu (saya bekerja), tu dirbi (awak bekerja), jis atau ji dirba (dia bekerja), mes dirbame (kami bekerja), jūs dirbate (kamu semua bekerja), jie atau jos dirba (mereka bekerja).",
+					"Orang ketiga ialah satu bentuk untuk tunggal dan jamak: jis dirba dan jie dirba. Subjek atau konteks menunjukkan siapa yang dimaksudkan: Mama dirba (emak bekerja), Tėvai dirba (ibu bapa bekerja). Dalam pertuturan, dirbame dan dirbate sering dipendekkan menjadi dirbam dan dirbat; hal itu tidak salah dalam perbualan, tetapi tulislah bentuk penuh. Kala kini merangkumi kebiasaan dan juga perbuatan yang sedang berlaku, jadi tiada kata khusus seperti sedang yang diperlukan: Dabar dirbu bermaksud saya sedang bekerja sekarang.",
+					"Banyak kata kerja yang lazim tergolong di sini: gyventi (tinggal, hidup: gyvenu, gyveni, gyvena), kalbėti (bercakap, bertutur: kalbu, kalbi, kalba), eiti (pergi: einu, eini, eina). Sesetengahnya mempunyai i pelembut di hadapan akhiran dan mengekalkannya dalam setiap bentuk kecuali bentuk tu: gerti (minum: geriu, geri, geria, geriame, geriate), žaisti (bermain: žaidžiu, žaidi, žaidžia). Infinitif tidak memberitahu anda kumpulannya: kalbėti kelihatan seperti kata kerja -i dalam pelajaran berikutnya, tetapi kala kininya ialah kalba. Itulah sebabnya kamus memberikan orang ketiga bagi setiap kata kerja, seperti yang dijelaskan dalam pelajaran tentang tiga bentuk utama."
+				],
+				"examples": [
+					{
+						"id": "a1-present-a-1",
+						"text": "Aš dirbu banke.",
+						"translation": "Saya bekerja di bank.",
+						"focus": "dirbu",
+						"distractors": [
+							"dirba",
+							"dirbi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-2",
+						"text": "Tu labai gerai kalbi lietuviškai.",
+						"translation": "Awak bertutur dalam bahasa Lithuania dengan sangat baik.",
+						"focus": "kalbi",
+						"distractors": [
+							"kalbu",
+							"kalba"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-3",
+						"text": "Mano mama dirba ligoninėje.",
+						"translation": "Emak saya bekerja di hospital.",
+						"focus": "dirba",
+						"distractors": [
+							"dirbu",
+							"dirbame"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-4",
+						"text": "Mes gyvename Kaune.",
+						"translation": "Kami tinggal di Kaunas.",
+						"focus": "gyvename",
+						"distractors": [
+							"gyvenate",
+							"gyvena"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-5",
+						"text": "Ar jūs geriate kavą?",
+						"translation": "Adakah anda minum kopi?",
+						"focus": "geriate",
+						"distractors": [
+							"geriame",
+							"gerate"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-6",
+						"text": "Jie dirba kartu.",
+						"translation": "Mereka bekerja bersama-sama.",
+						"focus": "dirba",
+						"distractors": [
+							"dirbate",
+							"dirbu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-7",
+						"text": "Aš einu namo.",
+						"translation": "Saya sedang pulang ke rumah.",
+						"focus": "einu",
+						"distractors": [
+							"eina",
+							"eini"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-a-8",
+						"text": "Ar tu dažnai žaidi futbolą?",
+						"translation": "Adakah awak kerap bermain bola sepak?",
+						"focus": "žaidi",
+						"distractors": [
+							"žaidžia",
+							"žaidžiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dirbti",
+					"gyventi",
+					"kalbėti",
+					"gerti"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Present tense: verbs with -i (tikėti: tiki)",
+			"lesson": {
+				"id": "a1-present-i",
+				"level": "a1",
+				"title": "Kala kini: kata kerja dengan -i (tikėti: tiki)",
+				"summary": "Kata kerja yang orang ketiganya berakhir dengan -i, seperti tikėti (percaya), berubah begini: tikiu, tiki, tiki, tikime, tikite, tiki. Dalam kumpulan ini, tu dan jis berkongsi satu bentuk: tu tiki, jis tiki.",
+				"pattern": [
+					"aš tikiu, tu tiki, jis, ji tiki",
+					"mes tikime, jūs tikite, jie, jos tiki",
+					"kebanyakannya kata kerja -ėti: norėti, nori; mylėti, myli; žiūrėti, žiūri"
+				],
+				"body": [
+					"Kumpulan kedua kata kerja mempunyai -i pada orang ketiga: tikėti (percaya), tiki. Akhirannya mempunyai i di tempat kata kerja -a mempunyai a: aš tikiu (saya percaya), tu tiki (awak percaya), jis atau ji tiki (dia percaya), mes tikime (kami percaya), jūs tikite (kamu semua percaya), jie atau jos tiki (mereka percaya). Bentuk aš berakhir dengan -iu, dengan i yang hanya melembutkan konsonan di hadapan u: tikiu, noriu (saya mahu).",
+					"Dalam kumpulan ini, tu dan jis berkongsi satu bentuk: tu tiki dan jis tiki, tu nori (awak mahu) dan ji nori (dia mahu). Subjek atau konteks memberitahu anda siapa yang dimaksudkan. Seperti dalam setiap kumpulan, orang ketiga juga digunakan untuk jamak: jis tiki, jie tiki. Oleh itu, satu bentuk, tiki, merangkumi awak, dia dan mereka.",
+					"Kebanyakan kata kerja kumpulan ini mempunyai infinitif berakhiran -ėti: norėti (mahu: noriu, nori), turėti (mempunyai: turiu, turi), mylėti (mencintai, menyayangi: myliu, myli), žiūrėti (menonton, melihat: žiūriu, žiūri), girdėti (mendengar: girdžiu, girdi), sėdėti (duduk: sėdžiu, sėdi). Dalam girdžiu dan sėdžiu, d di hadapan i pelembut menjadi dž, perubahan yang sama seperti dalam medis, medžiai (pokok, pokok-pokok). Namun begitu, -ėti hanyalah petunjuk: kalbėti (bercakap) mempunyai kalba dan tergolong dalam kata kerja -a, manakala mokėti (tahu cara, pandai) mempunyai moka. Sentiasa semak orang ketiga dalam kamus."
+				],
+				"examples": [
+					{
+						"id": "a1-present-i-1",
+						"text": "Aš tikiu, kad viskas bus gerai.",
+						"translation": "Saya percaya semuanya akan baik.",
+						"focus": "tikiu",
+						"distractors": [
+							"tiki",
+							"tikau",
+							"tikime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-2",
+						"text": "Ar tu mane myli?",
+						"translation": "Adakah awak mencintai saya?",
+						"focus": "myli",
+						"distractors": [
+							"myliu",
+							"mylai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-3",
+						"text": "Mes norime kavos.",
+						"translation": "Kami mahu kopi.",
+						"focus": "norime",
+						"distractors": [
+							"norame",
+							"norite",
+							"noriu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-4",
+						"text": "Ką jūs žiūrite?",
+						"translation": "Anda semua sedang menonton apa?",
+						"focus": "žiūrite",
+						"distractors": [
+							"žiūrate",
+							"žiūrime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-5",
+						"text": "Ji sėdi prie lango.",
+						"translation": "Dia sedang duduk di tepi tingkap. (perempuan)",
+						"focus": "sėdi",
+						"distractors": [
+							"sėdime",
+							"sėdžia",
+							"sėdu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-6",
+						"text": "Kaimynai girdi muziką.",
+						"translation": "Jiran-jiran mendengar bunyi muzik.",
+						"focus": "girdi",
+						"distractors": [
+							"girdite",
+							"girdžia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-7",
+						"text": "Mes kalbame lietuviškai.",
+						"translation": "Kami bertutur dalam bahasa Lithuania.",
+						"focus": "kalbame",
+						"distractors": [
+							"kalbime",
+							"kalbate"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-i-8",
+						"text": "Tu visada tyli.",
+						"translation": "Awak sentiasa diam.",
+						"focus": "tyli",
+						"distractors": [
+							"tylai",
+							"tyliu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tikėti",
+					"norėti",
+					"mylėti",
+					"žiūrėti"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Present tense: verbs with -o (skaityti: skaito)",
+			"lesson": {
+				"id": "a1-present-o",
+				"level": "a1",
+				"title": "Kala kini: kata kerja dengan -o (skaityti: skaito)",
+				"summary": "Kata kerja yang orang ketiganya berakhir dengan -o, seperti skaityti (membaca), berubah begini: skaitau, skaitai, skaito, skaitome, skaitote, skaito. Banyak kata kerja berakhiran -yti dan -oti tergolong di sini.",
+				"pattern": [
+					"aš skaitau, tu skaitai, jis, ji skaito",
+					"mes skaitome, jūs skaitote, jie, jos skaito",
+					"banyak kata kerja -yti dan -oti: rašyti, rašo; žinoti, žino"
+				],
+				"body": [
+					"Kumpulan ketiga mempunyai -o pada orang ketiga: skaityti (membaca), skaito. Bentuknya ialah aš skaitau (saya membaca), tu skaitai (awak membaca), jis atau ji skaito (dia membaca), mes skaitome (kami membaca), jūs skaitote (kamu semua membaca), jie atau jos skaito (mereka membaca). Bentuk aš dan tu berakhir dengan -au dan -ai, bukan -u dan -i seperti dalam dua kumpulan yang lain, dan hal ini menjadikan kumpulan ini mudah dikenali.",
+					"Kebanyakan kata kerja kumpulan ini mempunyai infinitif berakhiran -yti atau -oti: rašyti (menulis: rašau, rašai, rašo), valgyti (makan: valgau, valgo), daryti (membuat, melakukan: darau, daro), matyti (nampak, melihat: matau, mato), žinoti (tahu: žinau, žino), klausyti (mendengar dengan sengaja: klausau, klauso). Ką tu darai? (awak sedang buat apa?) ialah antara soalan pertama yang akan anda dengar.",
+					"Berhati-hatilah dengan kata kerja berakhiran -uoti dan -auti, yang kelihatan serupa tetapi tergolong dalam kumpulan -a: dainuoti (menyanyi) mempunyai dainuoju, dainuoji, dainuoja, dan keliauti (mengembara) mempunyai keliauju, keliauja. Seperti biasa, vokal orang ketiga menentukan kumpulannya, jadi apabila anda tahu rašo, anda tahu rašau dan rašome juga. Dalam pertuturan, bentuk mes dan jūs sering dipendekkan di sini juga: skaitom, skaitot."
+				],
+				"examples": [
+					{
+						"id": "a1-present-o-1",
+						"text": "Aš skaitau laikraštį.",
+						"translation": "Saya sedang membaca surat khabar.",
+						"focus": "skaitau",
+						"distractors": [
+							"skaitu",
+							"skaito",
+							"skaitai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-2",
+						"text": "Ką tu darai?",
+						"translation": "Awak sedang buat apa?",
+						"focus": "darai",
+						"distractors": [
+							"dari",
+							"darau",
+							"daro"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-3",
+						"text": "Jis rašo laišką.",
+						"translation": "Dia sedang menulis surat. (lelaki)",
+						"focus": "rašo",
+						"distractors": [
+							"raša",
+							"rašau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-4",
+						"text": "Mes valgome pietus.",
+						"translation": "Kami sedang makan tengah hari.",
+						"focus": "valgome",
+						"distractors": [
+							"valgame",
+							"valgote"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-5",
+						"text": "Ar jūs žinote, kur stotis?",
+						"translation": "Adakah anda tahu di mana stesen?",
+						"focus": "žinote",
+						"distractors": [
+							"žinate",
+							"žinome"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-6",
+						"text": "Jie klauso muzikos.",
+						"translation": "Mereka sedang mendengar muzik.",
+						"focus": "klauso",
+						"distractors": [
+							"klausote",
+							"klausa"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-7",
+						"text": "Mano sesuo gražiai dainuoja.",
+						"translation": "Kakak saya menyanyi dengan merdu.",
+						"focus": "dainuoja",
+						"distractors": [
+							"dainuo",
+							"dainuoji"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-o-8",
+						"text": "Ar tu matai tą namą?",
+						"translation": "Nampakkah awak rumah itu?",
+						"focus": "matai",
+						"distractors": [
+							"mati",
+							"matau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"skaityti",
+					"rašyti",
+					"žinoti",
+					"daryti"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "The three main forms of a verb",
+			"lesson": {
+				"id": "a1-three-forms",
+				"level": "a1",
+				"title": "Tiga bentuk utama kata kerja",
+				"summary": "Kamus menyenaraikan kata kerja dengan tiga bentuk: infinitif, orang ketiga kala kini dan orang ketiga kala lampau, seperti dalam dirbti, dirba, dirbo atau eiti, eina, ėjo. Daripada tiga bentuk ini, anda boleh membina semua bentuk yang lain.",
+				"pattern": [
+					"infinitif, orang ketiga kala kini, orang ketiga kala lampau",
+					"dirbti, dirba, dirbo; tikėti, tiki, tikėjo; skaityti, skaito, skaitė",
+					"eiti, eina, ėjo: pelajari bentuk tidak teratur sebagai satu set"
+				],
+				"body": [
+					"Kamus atau senarai kosa kata Lithuania memberikan tiga bentuk bagi setiap kata kerja: infinitif (dirbti, bekerja), orang ketiga kala kini (dirba, dia bekerja) dan orang ketiga kala lampau (dirbo, dia telah bekerja). Dalam bahasa Melayu, kata kerja tidak berubah mengikut masa, dan kata seperti sudah atau semalam menunjukkan waktunya; dalam bahasa Lithuania, bentuk kata kerja itu sendiri berubah. Oleh itu, pelajari setiap kata kerja baharu sebagai set tiga bentuk. Bersama-sama, ketiga-tiganya memberitahu anda hampir semua perkara tentang perubahan kata kerja itu.",
+					"Setiap bentuk ialah kunci kepada sebahagian daripada kata kerja. Infinitif, yang berakhir dengan -ti, ialah bentuk yang digunakan selepas kata kerja seperti noriu (saya mahu): Noriu dirbti (saya mahu bekerja). Infinitif juga menjadi asas bagi kala depan dan bentuk perintah, yang akan dipelajari kemudian. Orang ketiga kala kini memberitahu anda kumpulan kala kininya, seperti yang ditunjukkan dalam tiga pelajaran yang lalu: dirba ialah kata kerja -a, tiki (percaya) kata kerja -i, skaito (membaca) kata kerja -o; buang vokalnya dan tambahkan akhiran kumpulan itu. Orang ketiga kala lampau berakhir dengan -o atau -ė, dan vokal itu menentukan akhiran kala lampau dengan cara yang sama; kala lampau ada pelajarannya sendiri.",
+					"Bagi banyak kata kerja, ketiga-tiga bentuk berkongsi satu pangkal kata: dirbti, dirba, dirbo; gyventi, gyvena, gyveno (tinggal, hidup); rašyti, rašo, rašė (menulis). Yang lain mengubah pangkalnya, dan itulah kata kerja yang tidak dapat anda teka: eiti, eina, ėjo (pergi); gerti, geria, gėrė (minum); tikėti, tiki, tikėjo (percaya). Perhatikan juga bahawa kumpulan kala kini dan kumpulan kala lampau tidak bergantung antara satu sama lain: skaityti, skaito, skaitė (membaca) ialah kata kerja -o dalam kala kini tetapi mempunyai -ė dalam kala lampau.",
+					"Apabila anda menemui kata kerja dalam teks, jejaki semula bentuk kamusnya. Ėjo ialah bentuk lampau, dan kamus menyenaraikannya di bawah eiti; gėrė berada di bawah gerti. Kamus menggunakan infinitif sebagai kata masukan, jadi mencari infinitif ialah langkah pertama untuk memahami kata kerja baharu."
+				],
+				"examples": [
+					{
+						"id": "a1-three-forms-1",
+						"text": "Vakar jis dirbo iki devynių.",
+						"translation": "Semalam dia bekerja hingga pukul sembilan.",
+						"focus": "dirbo",
+						"distractors": [
+							"dirba",
+							"dirbti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-2",
+						"text": "Dabar ji eina į darbą.",
+						"translation": "Sekarang dia sedang pergi ke tempat kerja.",
+						"focus": "eina",
+						"distractors": [
+							"ėina",
+							"eiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-3",
+						"text": "Vakar vaikai ėjo į kiną.",
+						"translation": "Semalam kanak-kanak pergi ke pawagam.",
+						"focus": "ėjo",
+						"distractors": [
+							"eina",
+							"eiti",
+							"ėja"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-4",
+						"text": "Aš noriu skaityti šią knygą.",
+						"translation": "Saya mahu membaca buku ini.",
+						"focus": "skaityti",
+						"distractors": [
+							"skaito",
+							"skaitė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-5",
+						"text": "Jonas dabar geria arbatą.",
+						"translation": "Jonas sedang minum teh sekarang.",
+						"focus": "geria",
+						"distractors": [
+							"gėria",
+							"gerti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-6",
+						"text": "Vakar Rūta rašė laišką mamai.",
+						"translation": "Semalam Rūta menulis surat kepada emaknya.",
+						"focus": "rašė",
+						"distractors": [
+							"rašo",
+							"rašyti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-three-forms-7",
+						"text": "Anksčiau jie gyveno Kaune.",
+						"translation": "Dahulu mereka tinggal di Kaunas.",
+						"focus": "gyveno",
+						"distractors": [
+							"gyvena",
+							"gyventi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dirbti",
+					"eiti",
+					"tikėti",
+					"skaityti"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "The direct object: accusative",
+			"lesson": {
+				"id": "a1-accusative",
+				"level": "a1",
+				"title": "Objek langsung: akusatif",
+				"summary": "Objek langsung kata kerja mengambil kasus akusatif: Skaitau knygą. Akhiran tunggalnya mudah: -ą bagi kata nama -as dan -a, -į bagi -is dan -ys, -ų bagi -us dan -ę bagi -ė.",
+				"pattern": [
+					"-as dan -a: -ą (vaikas, vaiką; knyga, knygą)",
+					"-is dan -ys: -į (brolis, brolį; obuolys, obuolį)",
+					"-us: -ų (sūnus, sūnų); -ė: -ę (upė, upę)"
+				],
+				"body": [
+					"Kata nama Lithuania mengubah akhirannya untuk menunjukkan peranannya dalam ayat. Bentuk-bentuk ini dinamakan kasus, dan tujuh kasus itu ada pelajarannya sendiri. Kasus pertama yang perlu dipelajari selepas nominatif ialah akusatif, kasus objek langsung, iaitu orang atau benda yang dikenai perbuatan. Dalam Skaitau knygą (saya sedang membaca buku), knyga (buku) ialah objek dan mengambil akhiran akusatif -ą. Dalam bahasa Melayu, kata buku tidak berubah, dan kedudukannya selepas kata kerja menunjukkan bahawa kata itu objek. Dalam bahasa Lithuania, akhiran yang menandakan objek, jadi susunannya bebas: Knygą skaitau juga bermaksud saya sedang membaca buku, dengan sedikit lebih penekanan pada buku.",
+					"Akhiran tunggalnya mudah dan teratur. Kata nama berakhiran -as dan -a kedua-duanya mendapat -ą: vaikas (anak, budak) menjadi vaiką, knyga menjadi knygą. Kata nama berakhiran -is dan -ys mendapat -į: brolis (abang atau adik lelaki) menjadi brolį, obuolys (epal) menjadi obuolį, dan begitu juga kata nama feminin berakhiran -is: naktis (malam) menjadi naktį. Kata nama berakhiran -us mendapat -ų: sūnus (anak lelaki) menjadi sūnų. Kata nama berakhiran -ė mendapat -ę: upė (sungai) menjadi upę. Huruf yang berekor ialah vokal panjang, seperti yang ditunjukkan dalam pelajaran membaca, jadi ą di hujung knygą lebih panjang daripada a di hujung knyga; dalam kata ini tekanannya juga berpindah, seperti yang ditunjukkan oleh tanda aksen dalam aplikasi.",
+					"Kata adjektif serta kata šis dan tas mengambil akhiran yang sejenis: Perku naują knygą (saya membeli buku baharu), Matau tą namą (saya nampak rumah itu). Dua perkara akan dipelajari kemudian. Selepas kata kerja nafi, objek mengambil kasus lain, iaitu genitif: Skaitau knygą, tetapi Neskaitau knygos (saya tidak membaca buku itu); peraturan itu ada pelajarannya sendiri. Bentuk jamak pula mempunyai bentuk akusatifnya sendiri, yang akan anda pelajari bersama kasus jamak yang lain."
+				],
+				"examples": [
+					{
+						"id": "a1-accusative-1",
+						"text": "Aš skaitau knygą.",
+						"translation": "Saya sedang membaca buku.",
+						"focus": "knygą",
+						"distractors": [
+							"knyga",
+							"knygos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-2",
+						"text": "Ji augina vaiką viena.",
+						"translation": "Dia membesarkan anaknya seorang diri. (ibu tunggal, seorang anak)",
+						"focus": "vaiką",
+						"distractors": [
+							"vaikas",
+							"vaikui"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-3",
+						"text": "Aš dažnai lankau brolį.",
+						"translation": "Saya sering melawat abang saya.",
+						"focus": "brolį",
+						"distractors": [
+							"brolis",
+							"brolą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-4",
+						"text": "Jie turi sūnų ir dukterį.",
+						"translation": "Mereka mempunyai seorang anak lelaki dan seorang anak perempuan.",
+						"focus": "sūnų",
+						"distractors": [
+							"sūną",
+							"sūnį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-5",
+						"text": "Ar tu geri kavą?",
+						"translation": "Adakah awak minum kopi?",
+						"focus": "kavą",
+						"distractors": [
+							"kava",
+							"kavę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-6",
+						"text": "Iš lango matome upę.",
+						"translation": "Dari tingkap kami nampak sungai.",
+						"focus": "upę",
+						"distractors": [
+							"upė",
+							"upą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-7",
+						"text": "Aš perku obuolį.",
+						"translation": "Saya sedang membeli sebiji epal.",
+						"focus": "obuolį",
+						"distractors": [
+							"obuolys",
+							"obuolą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-accusative-8",
+						"text": "Aš nematau autobuso.",
+						"translation": "Saya tidak nampak bas itu.",
+						"focus": "autobuso",
+						"distractors": [
+							"autobusą",
+							"autobusas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

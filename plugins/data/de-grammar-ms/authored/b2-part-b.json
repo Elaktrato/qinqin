@@ -1,0 +1,1366 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 12,
+			"label": "Noun-verb phrases (Funktionsverbgefüge): zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen",
+			"lesson": {
+				"id": "b2-funktionsverben",
+				"level": "b2",
+				"title": "Gabungan kata nama dan kata kerja: eine Entscheidung treffen, zur Verfügung stellen",
+				"summary": "Funktionsverbgefüge ialah gabungan tetap kata nama dengan kata kerja yang maknanya lebih kurang sama dengan satu kata kerja (eine Entscheidung treffen = entscheiden, memutuskan). Gabungan ini lazim dalam bahasa Jerman rasmi dan perniagaan, dan paling baik dipelajari sebagai frasa lengkap.",
+				"pattern": [
+					"eine Entscheidung treffen = entscheiden",
+					"Subjek + Funktionsverb (kedudukan 2) + ... + zur Verfügung / in Frage / in Kraft",
+					"etwas zur Verfügung stellen / zur Verfügung stehen"
+				],
+				"body": [
+					"Funktionsverbgefüge ialah gabungan tetap yang kata kerjanya hampir kehilangan makna asalnya, manakala kata namanya membawa isi. Eine Entscheidung treffen sama maknanya dengan entscheiden (memutuskan), walaupun treffen secara bersendirian bermaksud bertemu atau mengenai sasaran. Frasa seperti ini banyak terdapat dalam akhbar, di tempat kerja dan dalam surat rasmi kerana bunyinya lebih formal daripada kata kerja biasa. Bahasa Melayu juga ada gabungan yang serupa (membuat keputusan, mengambil kira, mula berkuat kuasa), tetapi kata kerjanya sering berbeza: in Kraft treten secara harfiah bermaksud melangkah ke dalam kuasa. Oleh itu, jangan terjemahkan kata kerjanya kata demi kata.",
+					"Ada dua jenis. Dalam jenis pertama, kata nama itu ialah objek langsung dalam kasus akusatif (kasus bagi benda yang dikenai perbuatan): eine Entscheidung treffen, eine Frage stellen, Kritik üben, Bescheid geben. Dalam jenis kedua, kata nama itu hadir bersama kata sendi nama: zur Verfügung stellen (menyediakan untuk digunakan), in Frage kommen (boleh dipertimbangkan), in Kraft treten (mula berkuat kuasa), zum Ausdruck bringen (menyatakan). Kata kerja ditasrifkan dan berada di kedudukan kedua, manakala bahagian kata nama pergi ke hujung klausa, sama seperti awalan kata kerja boleh pisah: Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung. Dengan ini terbentuklah kurungan ayat bahasa Jerman (Satzklammer). Untuk menafikan, letakkan nicht di hadapan bahagian yang berkata sendi nama (Das kommt nicht in Frage); bagi kata nama yang biasanya memakai ein, gunakan kein (keine Entscheidung treffen).",
+					"Kesilapan yang biasa ialah meminjam kata kerja daripada bahasa sendiri. Membuat keputusan bukan eine Entscheidung machen, tetapi eine Entscheidung treffen. Bertanya soalan memakai stellen, jangan sekali-kali eine Frage fragen. Undang-undang pula tidak kommen, tetapi tritt in Kraft. Jadi, pelajari setiap frasa sebagai satu blok: kata nama, kata kerja dan kata sendi nama bersama-sama.",
+					"Contoh kontras menunjukkan pasangan zur Verfügung stellen dan zur Verfügung stehen. Stellen ialah perbuatan: seseorang menyediakan sesuatu, maka kata kerja ini ada objek akusatif (Die Firma stellt neue Laptops zur Verfügung). Stehen ialah keadaan: sesuatu sedia untuk digunakan, dan orang yang boleh menggunakannya berada dalam kasus datif (Der Raum steht Ihnen zur Verfügung). Hubungan antara perbuatan dengan keadaan ini sama seperti yang anda kenal daripada stellen (meletakkan secara menegak) dan stehen (berdiri)."
+				],
+				"examples": [
+					{
+						"id": "b2-funktionsverben-1",
+						"text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+						"translation": "Syarikat itu menyediakan komputer riba baharu untuk kegunaan para pekerjanya.",
+						"focus": "stellt",
+						"distractors": [
+							"steht",
+							"legt",
+							"macht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-funktionsverben-2",
+						"text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+						"translation": "Kita mesti membuat keputusan selewat-lewatnya pada hari Jumaat.",
+						"focus": "treffen",
+						"distractors": [
+							"bringen",
+							"nehmen",
+							"geben"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-funktionsverben-3",
+						"text": "Das kommt nicht in Frage.",
+						"translation": "Perkara itu langsung tidak boleh dipertimbangkan.",
+						"focus": "kommt",
+						"distractors": [
+							"geht",
+							"stellt",
+							"bringt"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-funktionsverben-4",
+						"text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+						"translation": "Bilik persidangan itu tersedia untuk kegunaan tuan mulai hari Isnin. (sopan)",
+						"focus": "steht",
+						"distractors": [
+							"stellt",
+							"kommt",
+							"bringt"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-funktionsverben-5",
+						"text": "Darf ich Ihnen eine Frage stellen?",
+						"translation": "Bolehkah saya bertanya satu soalan kepada tuan? (sopan)",
+						"focus": "stellen",
+						"distractors": [
+							"fragen",
+							"machen",
+							"geben"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-funktionsverben-6",
+						"text": "Das neue Gesetz tritt im Januar in Kraft.",
+						"translation": "Undang-undang baharu itu mula berkuat kuasa pada bulan Januari.",
+						"focus": "tritt",
+						"distractors": [
+							"kommt",
+							"geht",
+							"stellt"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"Verfügung",
+					"Entscheidung",
+					"Frage",
+					"Kraft",
+					"stellen",
+					"stehen",
+					"treffen",
+					"kommen",
+					"treten"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Modal particles doch, ja, mal, eben, halt, wohl",
+			"lesson": {
+				"id": "b2-modal-particles",
+				"level": "b2",
+				"title": "Partikel modal: doch, ja, mal, eben, halt, wohl",
+				"summary": "Partikel modal tidak mengubah isi ayat; partikel ini menunjukkan sikap penutur: peringatan, kemesraan, sikap pasrah atau dugaan. Partikel ini sangat lazim dalam pertuturan, dan tanpanya bahasa Jerman boleh kedengaran kasar.",
+				"pattern": [
+					"Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+					"Das ist eben/halt so. / Er ist wohl krank.",
+					"Wo warst du denn? (denn hanya dalam ayat tanya)"
+				],
+				"body": [
+					"Partikel modal (Modalpartikeln) ialah kata pendek seperti doch, ja, mal, eben, halt dan wohl. Kata ini tidak mengubah isi ayat, tetapi mewarnainya dengan sikap penutur: rasa terkejut, tidak sabar, kemesraan, sikap pasrah atau dugaan. Ayat tanpa partikel ini betul dari segi tatabahasa, tetapi boleh kedengaran dingin atau terlalu terus terang dalam perbualan. Bahasa Melayu melakukan kerja yang serupa dengan -lah, kan, sajalah atau agaknya (Datanglah!), tetapi tiada satu pun yang sepadan satu lawan satu dengan partikel Jerman. Oleh itu, pelajarilah partikel ini melalui situasi yang biasa. Partikel modal tidak ditekankan dan berada di tengah ayat, selepas kata kerja dan biasanya selepas kata ganti nama, tidak sekali-kali di kedudukan pertama.",
+					"Dalam ayat penyata, doch mengingatkan pendengar tentang sesuatu yang diketahuinya atau menambah teguran ringan; dalam ayat perintah, doch menjadikan pelawaan atau nasihat lebih mesra: Komm doch vorbei! (Datanglah singgah!). Ja menandakan sesuatu yang sudah diketahui oleh kedua-dua penutur, atau menyatakan rasa terkejut: Du weißt ja ... (Awak tahu, kan ...). Mal melembutkan permintaan atau perintah dan menjadikannya lebih santai: Kannst du mir mal helfen? (Boleh tolong saya sekejap?). Eben dan halt menyatakan bahawa sesuatu tidak dapat diubah dan harus diterima, lebih kurang seperti sajalah atau memang begitulah keadaannya; halt lebih lazim di selatan Jerman dan di Austria, eben di utara. Wohl menyatakan dugaan, seperti agaknya atau mungkin: Sie wird wohl im Stau stehen.",
+					"Perhatikan jenis ayat. Ja digunakan dalam ayat penyata; eben dan halt dalam ayat penyata dan kadang-kadang dalam ayat perintah (Dann frag halt!); mal terutamanya dalam permintaan dan perintah; doch dalam ayat penyata dan ayat perintah, tetapi tidak dalam ayat tanya biasa. Pelajar cenderung meninggalkan partikel sama sekali, lalu kedengaran lebih tegas daripada yang dimaksudkan. Jangan pula keliru antara partikel dengan kata jawapan: ja di awal ayat bermaksud ya, dan Doch! sebagai jawapan kepada soalan nafi (Hast du keinen Hunger? Doch!) bermaksud sebaliknya, saya memang lapar. Kedua-duanya bukan partikel modal.",
+					"Contoh kontras menunjukkan partikel denn, yang tergolong dalam ayat tanya: Wo warst du denn so lange? Denn menjadikan soalan kedengaran lebih wajar dan menunjukkan minat atau rasa terkejut, lebih kurang seperti sebenarnya atau pula dalam soalan bahasa Melayu (Awak ke mana pula?). Anda tidak boleh meletakkan ja, eben atau halt dalam soalan seperti ini, dan dalam ayat penyata biasa denn bukan partikel, tetapi kata hubung yang bermaksud kerana."
+				],
+				"examples": [
+					{
+						"id": "b2-modal-particles-1",
+						"text": "Komm doch heute Abend vorbei!",
+						"translation": "Datanglah singgah malam ini!",
+						"focus": "doch",
+						"distractors": [
+							"denn",
+							"wohl",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-2",
+						"text": "Du weißt ja, dass ich kein Fleisch esse.",
+						"translation": "Awak tahu, kan, saya tidak makan daging.",
+						"focus": "ja",
+						"distractors": [
+							"mal",
+							"denn",
+							"etwa"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modal-particles-3",
+						"text": "Kannst du mir mal das Salz geben?",
+						"translation": "Boleh tolong hulurkan garam itu sekejap?",
+						"focus": "mal",
+						"distractors": [
+							"ja",
+							"halt",
+							"doch"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-4",
+						"text": "Dann nehmen wir eben den Bus.",
+						"translation": "Kalau begitu, kita naik bas sajalah.",
+						"focus": "eben",
+						"distractors": [
+							"denn",
+							"etwa"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-5",
+						"text": "Er hat halt keine Lust.",
+						"translation": "Dia memang tak ada mood, nak buat macam mana.",
+						"focus": "halt",
+						"distractors": [
+							"denn",
+							"etwa",
+							"bitte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modal-particles-6",
+						"text": "Sie wird wohl im Stau stehen.",
+						"translation": "Dia agaknya tersangkut dalam kesesakan jalan raya.",
+						"focus": "wohl",
+						"distractors": [
+							"denn",
+							"etwa",
+							"bitte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-7",
+						"text": "Wo warst du denn so lange?",
+						"translation": "Awak ke mana pula selama ini?",
+						"focus": "denn",
+						"distractors": [
+							"ja",
+							"halt",
+							"nämlich"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"doch",
+					"ja",
+					"mal",
+					"eben",
+					"halt",
+					"wohl",
+					"denn"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Relative clauses with wer, was, wo(r)- (Wer ..., der ...; alles, was ...)",
+			"lesson": {
+				"id": "b2-wer-was-relative",
+				"level": "b2",
+				"title": "Klausa relatif dengan wer, was dan wo(r)-: Wer ..., der ...; alles, was ...",
+				"summary": "Apabila klausa relatif tiada kata nama untuk dirujuk, bahasa Jerman memakai wer (sesiapa yang) atau was (apa yang). Was juga digunakan selepas alles, nichts, etwas, bentuk superlatif dan seluruh klausa; dengan kata sendi nama, was menjadi wo(r) + kata sendi nama.",
+				"pattern": [
+					"Wer/Wem ... + kata kerja (di hujung), (der/dem) + kata kerja + ...",
+					"alles / nichts / etwas / das Beste, was ...",
+					"nichts, worüber / wofür / woran ..."
+				],
+				"body": [
+					"Apabila tiada kata nama di hadapan klausa relatif untuk dirujuk, bahasa Jerman tidak memakai der, die, das, tetapi wer (siapa, sesiapa yang) dan was (apa yang). Wer bermaksud sesiapa sahaja yang: Wer zu spät kommt, muss draußen warten (Sesiapa yang datang lewat mesti tunggu di luar). Klausa seperti ini biasanya datang dahulu, kata kerjanya pergi ke hujung, dan klausa utama kemudian bermula dengan kata kerjanya atau dengan kata penunjuk der, den atau dem. Susunan ini mirip peribahasa Melayu Siapa makan cili, dialah yang terasa pedas: siapa sepadan dengan wer, dan dialah dengan der.",
+					"Tidak seperti siapa, yang bentuknya tetap, wer berubah mengikut kasus: wer, wen, wem, wessen. Kasusnya bergantung pada kata kerja di dalam klausa relatif: Wem das Essen nicht schmeckt, ... (schmecken memerlukan datif). Kata penunjuk dalam klausa utama pula mengambil kasus yang diperlukan oleh kata kerjanya sendiri: Wer mir hilft, dem helfe ich auch (helfen memerlukan datif). Apabila kedua-duanya nominatif, der biasanya digugurkan: Wer viel arbeitet, braucht Urlaub.",
+					"Was digunakan selepas kata yang tidak menamakan benda tertentu: alles, nichts, etwas, vieles, das; selepas bentuk superlatif yang dipakai sebagai kata nama (das Beste, was ...); dan apabila merujuk kembali kepada seluruh klausa: Er hat die Prüfung bestanden, was mich sehr freut (..., dan hal itu sangat menggembirakan saya). Jika was memerlukan kata sendi nama, bahasa Jerman memakai wo(r) + kata sendi nama: nichts, worüber ich mich freue; alles, wofür er kämpft. Huruf r ditambah di hadapan kata sendi nama yang bermula dengan vokal (worüber, woran, worauf). Kesilapan yang biasa ialah memakai das atau dass dan bukannya was selepas alles dan nichts; bahasa Melayu tidak membantu di sini kerana yang digunakan dalam semua hal ini (orang yang ..., semua yang ...).",
+					"Dalam contoh kontras, klausa relatif mengikuti kata nama yang konkrit: Ich kenne den Mann, der dort wartet. Di sini anda memakai kata ganti relatif biasa der, die, das, yang sepadan dengan jantina tatabahasa dan bilangan kata nama itu, seperti dalam pelajaran B1. Wer dan was hanya digunakan apabila tiada kata nama seperti itu, atau, bagi was, selepas alles, nichts, etwas atau seluruh klausa."
+				],
+				"examples": [
+					{
+						"id": "b2-wer-was-relative-1",
+						"text": "Wer zu spät kommt, muss draußen warten.",
+						"translation": "Sesiapa yang datang lewat mesti tunggu di luar.",
+						"focus": "Wer",
+						"distractors": [
+							"Der",
+							"Wen",
+							"Wem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-2",
+						"text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+						"translation": "Sesiapa yang tidak suka akan makanan itu boleh memesan makanan lain.",
+						"focus": "Wem",
+						"distractors": [
+							"Wer",
+							"Wen",
+							"Wessen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-3",
+						"text": "Wer mir hilft, dem helfe ich auch.",
+						"translation": "Siapa yang menolong saya, dia akan saya tolong juga.",
+						"focus": "dem",
+						"distractors": [
+							"der",
+							"den",
+							"wem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-wer-was-relative-4",
+						"text": "Das ist alles, was ich weiß.",
+						"translation": "Itu sahaja yang saya tahu.",
+						"focus": "was",
+						"distractors": [
+							"dass",
+							"der",
+							"wo"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-5",
+						"text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+						"translation": "Dia lulus peperiksaan itu, dan hal itu sangat menggembirakan saya.",
+						"focus": "was",
+						"distractors": [
+							"das",
+							"dass",
+							"welche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-6",
+						"text": "Das ist etwas, woran ich oft denke.",
+						"translation": "Itu sesuatu yang sering saya fikirkan.",
+						"focus": "woran",
+						"distractors": [
+							"daran",
+							"wofür",
+							"wovon"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-7",
+						"text": "Ich kenne den Mann, der dort wartet.",
+						"translation": "Saya kenal lelaki yang sedang menunggu di sana itu.",
+						"focus": "der",
+						"distractors": [
+							"wer",
+							"was",
+							"den"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wer",
+					"was",
+					"woran",
+					"worüber",
+					"alles",
+					"nichts",
+					"etwas"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "es as a placeholder for a following clause (Es freut mich, dass ...; Ich finde es gut, dass ...)",
+			"lesson": {
+				"id": "b2-es-correlate",
+				"level": "b2",
+				"title": "es yang mendahului klausa: Es freut mich, dass ...; Ich finde es gut, dass ...",
+				"summary": "Apabila subjek atau objek ialah satu klausa penuh yang datang kemudian, es sering mengisi tempatnya dalam klausa utama. Apabila klausa itu datang dahulu, es digugurkan.",
+				"pattern": [
+					"Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+					"Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+					"Dass ..., freut mich. (tanpa es)"
+				],
+				"body": [
+					"Dalam ayat penyata bahasa Jerman, kedudukan di hadapan kata kerja tidak boleh dibiarkan kosong, dan sesetengah kata kerja juga memerlukan objek yang benar-benar disebut. Apabila subjek atau objek yang sebenar ialah satu klausa penuh (dengan dass, ob atau infinitif dengan zu) yang datang kemudian, es mengisi tempatnya dalam klausa utama. Es freut mich, dass du gekommen bist bermaksud saya gembira awak datang; es tidak membawa makna di sini, hanya memberitahu bahawa ada klausa yang menyusul. Bahasa Melayu tidak memerlukan pengisi seperti ini: Penting untuk bersenam sudah lengkap, dan begitu juga Saya rasa bagus kamu semua bekerjasama. Oleh sebab itu, penutur bahasa Melayu mudah terlupa akan es, misalnya dalam Ich kann es kaum erwarten, ... zu ... (Saya tidak sabar untuk ...).",
+					"Pola yang paling lazim ialah: Es ist wichtig, schön atau schwer, ... zu ...; Es freut mich atau Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ... (Saya susah hendak ...); Ich finde es gut, dass ...; Ich kann es kaum erwarten, ... zu ... Dengan finden, schaffen dan satt haben, bahasa Jerman baku memerlukan es sebagai objek. Es sentiasa neuter dan bentuknya tidak berubah, sama ada sebagai subjek atau objek, jadi jangan gantikannya dengan er, ihn atau ihm.",
+					"Kesilapan yang biasa ialah ayat yang kedudukan pertamanya kosong: Ist wichtig, dass ... atau Freut mich, dass ... Dalam perbualan anda akan mendengar Freut mich! sebagai jawapan pendek, tetapi ayat penyata yang lengkap tidak boleh bermula dengan kata kerja: Es ist wichtig, regelmäßig Sport zu treiben. Perhatikan juga perbezaan antara es dengan das: das menunjuk kembali kepada sesuatu yang sudah dikatakan, manakala es menunjuk ke hadapan kepada apa yang akan datang.",
+					"Dalam contoh kontras, klausa subordinat datang dahulu: Dass du gekommen bist, freut mich sehr. Kini klausa itu sendiri mengisi kedudukan pertama, maka es tidak ada; Dass du gekommen bist, freut es mich adalah salah. Hal yang sama berlaku pada infinitif dengan zu: Regelmäßig Sport zu treiben ist wichtig. Dalam pola ini, es hanyalah pengganti sementara bagi klausa yang datang kemudian."
+				],
+				"examples": [
+					{
+						"id": "b2-es-correlate-1",
+						"text": "Es freut mich, dass du gekommen bist.",
+						"translation": "Saya gembira awak datang.",
+						"focus": "Es",
+						"distractors": [
+							"Er",
+							"Ihn",
+							"Ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-2",
+						"text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+						"translation": "Saya rasa bagus kamu semua bekerjasama.",
+						"focus": "es",
+						"distractors": [
+							"er",
+							"ihn",
+							"sie"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-3",
+						"text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+						"translation": "Penting untuk bersenam secara tetap.",
+						"focus": "Es",
+						"distractors": [
+							"Er",
+							"Sie",
+							"Ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-es-correlate-4",
+						"text": "Mir fällt es schwer, früh aufzustehen.",
+						"translation": "Saya susah hendak bangun awal.",
+						"focus": "es",
+						"distractors": [
+							"er",
+							"ihn",
+							"ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-5",
+						"text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+						"translation": "Saya tidak sabar untuk berjumpa awak lagi.",
+						"focus": "es",
+						"distractors": [
+							"er",
+							"ihn",
+							"sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-6",
+						"text": "Dass du gekommen bist, freut mich sehr.",
+						"translation": "Kedatangan awak sangat menggembirakan saya. (harfiah: bahawa awak datang, sangat menggembirakan saya)",
+						"focus": "Dass",
+						"distractors": [
+							"Es",
+							"Das",
+							"Ob"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"es",
+					"dass",
+					"freuen",
+					"finden",
+					"wichtig"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Modal verbs in the Perfekt: the double infinitive (Ich habe arbeiten müssen.) and its word order in a subordinate clause",
+			"lesson": {
+				"id": "b2-double-infinitive",
+				"level": "b2",
+				"title": "Kata kerja modal dalam Perfekt: Ich habe arbeiten müssen",
+				"summary": "Dalam Perfekt, kata kerja modal yang dipakai bersama infinitif lain tidak muncul sebagai partisipel lampau, tetapi sebagai infinitif: habe arbeiten müssen. Dalam klausa subordinat, kata kerja bantu mendahului kedua-dua infinitif: dass er hat kommen können.",
+				"pattern": [
+					"haben + ... + infinitif + kata kerja modal (infinitif)",
+					"..., dass + subjek + ... + hat + infinitif + kata kerja modal",
+					"tanpa kata kerja lain: Das habe ich nicht gewollt."
+				],
+				"body": [
+					"Apabila kata kerja modal (können, müssen, dürfen, wollen, sollen) dipakai dalam Perfekt bersama kata kerja lain, bahasa Jerman tidak memakai partisipel lampau gekonnt atau gemusst, tetapi infinitif kata kerja modal itu. Hasilnya ialah infinitif berganda (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Semalam saya terpaksa bekerja sampai lewat). Kata kerja bantunya sentiasa haben, walaupun kata kerja utama biasanya membentuk Perfekt dengan sein: Wir haben nicht kommen können. Hal yang sama berlaku pada lassen, dan sering juga pada sehen dan hören: Ich habe dich warten lassen. Sekali-sekala anda akan mendengar partisipel gelassen, tetapi infinitif ialah bentuk baku.",
+					"Dalam pertuturan, Präteritum lebih lazim untuk kata kerja modal pada masa lampau (ich musste arbeiten, wir konnten nicht kommen) kerana lebih pendek. Namun begitu, anda akan sering mendengar dan membaca Perfekt dengan infinitif berganda. Kesilapan biasa pelajar ialah mengikut pola Perfekt biasa dengan partisipel dan berkata habe arbeiten gemusst, yang salah. Bahasa Melayu tidak dapat membantu di sini, kerana kata seperti mesti dan boleh tidak berubah bentuk mengikut kala dan tiada partisipel.",
+					"Dalam klausa subordinat, kata kerja bantu tidak pergi ke hujung sekali seperti yang dijangka daripada peraturan umum, tetapi ke hadapan kedua-dua infinitif: ..., dass er gestern nicht hat kommen können. Jadi, urutannya ialah kata kerja bantu + kata kerja utama + kata kerja modal. Hal yang sama berlaku pada lassen: Es tut mir leid, dass ich dich habe warten lassen. Urutan kommen können hat dianggap salah dalam bahasa Jerman baku.",
+					"Dalam contoh kontras, kata kerja modal berdiri sendiri tanpa infinitif lain: Das habe ich nicht gewollt. Di sini anda memakai partisipel lampau yang sebenar: gewollt, gekonnt, gemusst, gedurft. Peraturannya mudah: jika ada infinitif lain dalam klausa itu, kata kerja modal juga berbentuk infinitif; jika tidak ada, kata kerja modal berbentuk partisipel."
+				],
+				"examples": [
+					{
+						"id": "b2-double-infinitive-1",
+						"text": "Ich habe gestern lange arbeiten müssen.",
+						"translation": "Semalam saya terpaksa bekerja sampai lewat.",
+						"focus": "müssen",
+						"distractors": [
+							"gemusst",
+							"muss",
+							"musste"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-double-infinitive-2",
+						"text": "Wir haben das Konzert nicht sehen können.",
+						"translation": "Kami tidak dapat menonton konsert itu. (sudah berlaku)",
+						"focus": "können",
+						"distractors": [
+							"gekonnt",
+							"konnten",
+							"kann"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-double-infinitive-3",
+						"text": "Das habe ich nicht gewollt.",
+						"translation": "Saya tidak berniat begitu. (sudah berlaku)",
+						"focus": "gewollt",
+						"distractors": [
+							"wollen",
+							"will",
+							"wollte"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-double-infinitive-4",
+						"text": "Er sagt, dass er gestern nicht hat kommen können.",
+						"translation": "Dia berkata bahawa dia tidak dapat datang semalam.",
+						"focus": "hat kommen können",
+						"distractors": [
+							"kommen können hat",
+							"hat kommen gekonnt",
+							"hat gekommen können"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-double-infinitive-5",
+						"text": "Es tut mir leid, dass ich dich habe warten lassen.",
+						"translation": "Maaf kerana saya telah membuat awak tertunggu-tunggu.",
+						"focus": "habe warten lassen",
+						"distractors": [
+							"warten lassen habe",
+							"habe gewartet lassen",
+							"habe warten gelassen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-double-infinitive-6",
+						"text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+						"translation": "Malangnya, kami masih belum dibenarkan menandatangani kontrak itu.",
+						"focus": "dürfen",
+						"distractors": [
+							"gedurft",
+							"durften",
+							"darf"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"können",
+					"müssen",
+					"dürfen",
+					"wollen",
+					"lassen",
+					"haben"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Concessive clauses: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+			"lesson": {
+				"id": "b2-concessive",
+				"level": "b2",
+				"title": "Klausa konsesif: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+				"summary": "Auch wenn dan selbst wenn bermaksud walaupun atau kalau ... sekalipun dan sering merujuk situasi yang mungkin berlaku; wenn auch menambah batasan (walaupun hanya); zwar ... aber seperti memang ... tetapi dalam bahasa Melayu.",
+				"pattern": [
+					"Auch wenn / Selbst wenn + ... + kata kerja (di hujung), kata kerja + subjek ...",
+					"..., wenn auch + ...",
+					"Subjek + kata kerja + zwar ..., aber ..."
+				],
+				"body": [
+					"Klausa konsesif menyatakan bahawa sesuatu itu benar meskipun ada keadaan yang bertentangan. Anda sudah mengenal obwohl (walaupun) daripada B1. Auch wenn dan selbst wenn bermaksud kalau ... sekalipun: Auch wenn es regnet, gehen wir spazieren. Kedua-duanya memulakan klausa subordinat, maka kata kerja pergi ke hujung. Tidak seperti obwohl, yang merujuk fakta sebenar, auch wenn dan selbst wenn sering merujuk situasi yang mungkin atau yang dibayangkan, jadi boleh memakai Konjunktiv II: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen (Kalau saya ada masa sekalipun, saya tidak akan ikut). Berhati-hatilah, kerana walaupun dalam bahasa Melayu boleh dipakai untuk kedua-dua hal ini. Selbst wenn sedikit lebih kuat daripada auch wenn.",
+					"Apabila klausa konsesif datang dahulu, klausa utama biasanya bermula dengan kata kerjanya (gehen wir spazieren). Selepas auch wenn dan selbst wenn, susunan kata biasa dalam klausa utama juga boleh dipakai, kerana klausa itu terasa seperti pernyataan yang berasingan: Auch wenn es regnet, wir gehen spazieren. Wenn auch lebih formal dan sering memendekkan bahagian konsesif kepada beberapa patah kata tanpa kata kerja: Er hat die Stelle bekommen, wenn auch mit etwas Glück (walaupun dengan sedikit nasib baik). Perhatikan urutan kedua-dua kata ini: auch wenn memulakan klausa penuh, manakala wenn auch biasanya mengikuti klausa utama dan menambah batasan.",
+					"Zwar ... aber ialah kata hubung dua bahagian: zwar dalam bahagian pertama mengakui satu fakta, dan aber (atau doch) dalam bahagian kedua membawa pertentangannya: Das Hotel war zwar teuer, aber sehr schön (Hotel itu memang mahal, tetapi sangat cantik). Pola memang ... tetapi dalam bahasa Melayu hampir sepadan. Zwar ialah adverba dan bukan kata hubung klausa subordinat: kedudukannya selepas kata kerja, atau di kedudukan pertama, dan dalam hal ini kata kerja terus mengikutinya (Zwar spricht sie gut Deutsch, ...). Kesilapan yang biasa ialah memakai sondern dan bukannya aber; sondern hanya mengikuti penafian, seperti tetapi dalam bukan ... tetapi. Kata tetapi boleh sepadan dengan kedua-duanya, jadi lihat dahulu sama ada bahagian pertama dinafikan.",
+					"Contoh kontras memakai obwohl: Obwohl es geregnet hat, sind wir spazieren gegangen. Obwohl memperkenalkan fakta sebenar yang diketahui (hujan memang turun), dan klausa utama bermula dengan kata kerjanya. Trotz ialah kata sendi nama dengan genitif (trotz des Regens, meskipun hujan), dan trotzdem ialah adverba dalam klausa utama (namun begitu), maka kedua-duanya tidak boleh memulakan klausa subordinat."
+				],
+				"examples": [
+					{
+						"id": "b2-concessive-1",
+						"text": "Auch wenn es regnet, gehen wir spazieren.",
+						"translation": "Kalau hujan sekalipun, kami tetap pergi bersiar-siar.",
+						"focus": "Auch wenn",
+						"distractors": [
+							"Trotz",
+							"Damit",
+							"Zwar"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-2",
+						"text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+						"translation": "Kalau saya ada masa sekalipun, saya tidak akan ikut.",
+						"focus": "Selbst wenn",
+						"distractors": [
+							"Selbst ob",
+							"Selbst dass",
+							"Trotz"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-3",
+						"text": "Das Hotel war zwar teuer, aber sehr schön.",
+						"translation": "Hotel itu memang mahal, tetapi sangat cantik.",
+						"focus": "zwar",
+						"distractors": [
+							"obwohl",
+							"sondern",
+							"weder"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-4",
+						"text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+						"translation": "Dia mendapat jawatan itu, walaupun dengan sedikit nasib baik.",
+						"focus": "wenn auch",
+						"distractors": [
+							"zwar auch",
+							"als ob",
+							"ob auch"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-concessive-5",
+						"text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+						"translation": "Dia memang fasih berbahasa Jerman, tetapi dia tidak faham sebarang dialek.",
+						"focus": "aber",
+						"distractors": [
+							"sondern",
+							"oder",
+							"sodass"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-6",
+						"text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+						"translation": "Walaupun hujan turun, kami pergi juga bersiar-siar. (hujan memang sudah turun)",
+						"focus": "Obwohl",
+						"distractors": [
+							"Trotz",
+							"Trotzdem",
+							"Damit"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"auch",
+					"wenn",
+					"selbst",
+					"zwar",
+					"aber",
+					"obwohl"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Formal connectors of cause and result: da, folglich, infolgedessen, somit, nämlich",
+			"lesson": {
+				"id": "b2-causal-connectors",
+				"level": "b2",
+				"title": "Sebab dan akibat: da, folglich, infolgedessen, somit, nämlich",
+				"summary": "Da ialah kata hubung sebab yang formal dan membawa kata kerja ke hujung. Folglich, infolgedessen dan somit ialah adverba akibat yang boleh mengisi kedudukan pertama, manakala nämlich menambah alasan kemudian dan tidak pernah berada di kedudukan pertama.",
+				"pattern": [
+					"Da + ... + kata kerja (di hujung), kata kerja + subjek ...",
+					"..., folglich / infolgedessen / somit + kata kerja + subjek ...",
+					"..., subjek + kata kerja + nämlich ..."
+				],
+				"body": [
+					"Dalam bahasa Jerman bertulis dan rasmi, sebab dan akibat sering dinyatakan dengan kata hubung dan adverba yang lebih formal. Da (memandangkan, oleh sebab) memulakan klausa subordinat seperti weil, maka kata kerja pergi ke hujung: Da der Zug Verspätung hatte, kam ich zu spät. Da dipakai terutamanya apabila sebabnya sudah diketahui atau kurang penting, dan itulah sebabnya klausa da biasanya datang dahulu, seperti klausa Memandangkan kereta api lewat, ... Untuk menjawab soalan warum?, gunakan weil, bukan da. Jangan keliru antara da ini dengan adverba da (di situ, ketika itu): hanya kata hubung yang membawa kata kerja ke hujung.",
+					"Folglich (oleh itu), infolgedessen (akibatnya) dan somit (dengan itu, maka) ialah adverba yang memperkenalkan akibat. Kelakuannya seperti deshalb: boleh berada di kedudukan pertama dalam klausa utama, dengan kata kerja terus selepasnya (folglich müssen wir ...), atau selepas kata kerja (wir müssen folglich ...). Ketiga-tiganya bukan kata hubung, maka tidak diikuti susunan kata klausa subordinat. Berhati-hatilah dengan kebiasaan bahasa Melayu: selepas oleh itu atau akibatnya, subjek biasanya datang sebelum kata kerja (oleh itu, kami perlu ...), tetapi bahasa Jerman meletakkan kata kerja terus selepas folglich. Infolgedessen sangat formal dan lazim dalam berita; somit sering menutup sesuatu hujah: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+					"Nämlich (sebenarnya, soalnya) menambah alasan bagi apa yang baru dikatakan. Dengan makna ini, nämlich tidak pernah berada di kedudukan pertama, tetapi di tengah klausa, biasanya selepas kata kerja dan kata ganti nama: Ich kann heute nicht kommen, ich muss nämlich arbeiten (Hari ini saya tidak dapat datang, sebenarnya saya kena bekerja). Memulakan ayat dengan Nämlich ... adalah salah, walaupun sebenarnya boleh berada di awal ayat Melayu.",
+					"Contoh kontras memakai denn, yang maknanya hampir sama dengan nämlich tetapi merupakan kata hubung: denn berdiri di awal klausa utama yang kedua, tidak mengisi mana-mana kedudukan di dalamnya dan tidak mengubah susunan kata (denn ich bin krank). Bandingkan ..., denn ich bin krank dengan ..., ich bin nämlich krank. Klausa denn sentiasa mengikuti klausa utama, tidak pernah mendahuluinya."
+				],
+				"examples": [
+					{
+						"id": "b2-causal-connectors-1",
+						"text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+						"translation": "Memandangkan kereta api lewat, saya terlambat ke mesyuarat.",
+						"focus": "Da",
+						"distractors": [
+							"Denn",
+							"Deshalb",
+							"Nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-2",
+						"text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+						"translation": "Kos telah meningkat, oleh itu kami perlu menaikkan harga.",
+						"focus": "folglich",
+						"distractors": [
+							"denn",
+							"weil",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-3",
+						"text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+						"translation": "Salji turun dengan lebat, akibatnya banyak penerbangan dibatalkan.",
+						"focus": "infolgedessen",
+						"distractors": [
+							"weil",
+							"denn",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-4",
+						"text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+						"translation": "Semua dokumen sudah ada, maka kami boleh menyemak permohonan itu.",
+						"focus": "somit",
+						"distractors": [
+							"weil",
+							"denn",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-5",
+						"text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+						"translation": "Hari ini saya tidak dapat datang, sebenarnya saya kena bekerja.",
+						"focus": "nämlich",
+						"distractors": [
+							"denn",
+							"weil",
+							"obwohl"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-causal-connectors-6",
+						"text": "Ich bleibe zu Hause, denn ich bin krank.",
+						"translation": "Saya tinggal di rumah kerana saya sakit.",
+						"focus": "denn",
+						"distractors": [
+							"nämlich",
+							"da",
+							"folglich"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"da",
+					"folglich",
+					"infolgedessen",
+					"somit",
+					"nämlich",
+					"denn"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "haben/sein + zu + infinitive (Du hast das zu erledigen. Das ist nicht zu ändern.)",
+			"lesson": {
+				"id": "b2-haben-zu",
+				"level": "b2",
+				"title": "haben/sein + zu + infinitif: Du hast das zu erledigen. Das ist nicht zu ändern.",
+				"summary": "Haben + zu + infinitif bermaksud müssen: seseorang wajib melakukan sesuatu. Sein + zu + infinitif bermakna pasif: sesuatu mesti atau boleh dilakukan.",
+				"pattern": [
+					"Orang + haben + ... + zu + infinitif (= müssen)",
+					"Benda + sein + ... + zu + infinitif (= muss/kann ... werden)",
+					"abgeben → abzugeben, anrufen → anzurufen"
+				],
+				"body": [
+					"Haben + zu + infinitif menyatakan kewajipan dan maknanya lebih kurang sama dengan müssen: Du hast das bis morgen zu erledigen (Awak wajib membereskan hal itu selewat-lewatnya esok). Bunyinya lebih tegas dan lebih rasmi daripada müssen, dan sering terdapat dalam arahan, peraturan dan perintah. Subjeknya ialah orang yang wajib melakukan sesuatu, maka maknanya aktif. Dengan nicht atau nichts, binaan ini sering menyatakan bahawa seseorang tidak berhak melakukan sesuatu: Du hast hier nichts zu sagen (Awak tidak berhak bersuara di sini). Ich habe noch viel zu tun ialah frasa tetap sehari-hari: masih banyak yang perlu saya buat.",
+					"Sein + zu + infinitif bermakna pasif dan sepadan dengan ayat pasif dengan müssen atau können, yang anda kenal daripada pelajaran tentang bentuk pengganti pasif. Die Formulare sind bis Freitag abzugeben bermaksud Die Formulare müssen bis Freitag abgegeben werden (Borang itu mesti diserahkan selewat-lewatnya pada hari Jumaat). Das ist nicht zu ändern bermaksud Das kann nicht geändert werden (Hal itu tidak dapat diubah). Sama ada maknanya boleh atau mesti bergantung pada konteks. Dalam bahasa Melayu, makna pasif ini biasanya dinyatakan dengan kata kerja berawalan di- (mesti diserahkan, tidak dapat diubah), tetapi dalam bahasa Jerman infinitifnya kekal berbentuk aktif. Bagi kata kerja boleh pisah, zu berada di antara awalan dengan kata kerja: abzugeben, anzurufen.",
+					"Pelajar tersilap pada dua perkara. Pertama, mereka keliru antara haben dengan sein: orang yang wajib melakukan sesuatu memakai haben, benda yang mesti atau boleh diuruskan memakai sein. Kedua, mereka menggugurkan zu, mungkin kerana terpengaruh oleh müssen; dalam binaan ini, ayat tanpa zu adalah salah. Bagi penutur bahasa Melayu, zu mudah terlupa kerana selepas mesti atau perlu, kata kerja boleh terus mengikuti (mesti membereskan).",
+					"Contoh kontras memakai kata kerja modal biasa: Du musst das bis morgen erledigen. Selepas müssen, können dan kata kerja modal yang lain, infinitif hadir tanpa zu, sedangkan haben dan sein dalam binaan ini sentiasa memerlukannya. Bandingkan Du musst das erledigen dengan Du hast das zu erledigen: maknanya serupa, tetapi hanya yang kedua ada zu."
+				],
+				"examples": [
+					{
+						"id": "b2-haben-zu-1",
+						"text": "Du hast das bis morgen zu erledigen.",
+						"translation": "Awak wajib membereskan hal itu selewat-lewatnya esok.",
+						"focus": "zu erledigen",
+						"distractors": [
+							"erledigen",
+							"zu erledigt",
+							"um zu erledigen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-haben-zu-2",
+						"text": "Das ist leider nicht zu ändern.",
+						"translation": "Malangnya, hal itu tidak dapat diubah.",
+						"focus": "zu ändern",
+						"distractors": [
+							"ändern",
+							"zu geändert",
+							"ändernd"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-3",
+						"text": "Die Formulare sind bis Freitag abzugeben.",
+						"translation": "Borang itu mesti diserahkan selewat-lewatnya pada hari Jumaat.",
+						"focus": "abzugeben",
+						"distractors": [
+							"zu abgeben",
+							"abgeben",
+							"abgeben zu"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-4",
+						"text": "Die Mitarbeiter haben die Regeln zu beachten.",
+						"translation": "Para pekerja wajib mematuhi peraturan.",
+						"focus": "haben",
+						"distractors": [
+							"sind",
+							"werden",
+							"müssen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-haben-zu-5",
+						"text": "Ich habe noch viel zu tun.",
+						"translation": "Masih banyak yang perlu saya buat.",
+						"focus": "zu tun",
+						"distractors": [
+							"tun",
+							"zu getan",
+							"um zu tun"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-6",
+						"text": "Diese Aufgabe ist leicht zu lösen.",
+						"translation": "Tugasan ini mudah diselesaikan.",
+						"focus": "ist",
+						"distractors": [
+							"hat",
+							"wird",
+							"muss"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-7",
+						"text": "Du musst das bis morgen erledigen.",
+						"translation": "Awak mesti membereskan hal itu selewat-lewatnya esok.",
+						"focus": "erledigen",
+						"distractors": [
+							"zu erledigen",
+							"erledigt",
+							"erledigst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"haben",
+					"sein",
+					"zu",
+					"müssen"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "je nachdem, ob/wie and ob ... oder (alternatives)",
+			"lesson": {
+				"id": "b2-je-nachdem",
+				"level": "b2",
+				"title": "je nachdem, ob/wie dan ob ... oder: bergantung pada, sama ada ... atau",
+				"summary": "Je nachdem, ob/wie ... bermaksud bergantung pada sama ada / bagaimana ... Ob ... oder (nicht) menyatakan bahawa pilihan mana pun yang benar, hasilnya sama; klausa utama selepasnya biasanya mengekalkan susunan kata biasa.",
+				"pattern": [
+					"je nachdem, ob / wie / wann + ... + kata kerja (di hujung)",
+					"Ob ... oder nicht, subjek + kata kerja + ...",
+					"Ob jung oder alt, ..."
+				],
+				"body": [
+					"Je nachdem bermaksud bergantung pada dan memulakan klausa subordinat dengan ob, wie atau kata tanya lain (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Biasanya ada koma selepas je nachdem, dan kata kerja klausa subordinat pergi ke hujung. Gunakan ob (sama ada) apabila ada dua pilihan, ya atau tidak, dan wie (bagaimana, betapa) apabila berkaitan dengan cara atau darjah: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
+					"Klausa je nachdem boleh datang dahulu, dan dalam hal ini klausa utama bermula dengan kata kerjanya, atau boleh datang selepas klausa utama. Dalam perbualan, je nachdem sering dipakai bersendirian sebagai jawapan pendek: Kommst du morgen? Je nachdem. (Tengoklah keadaan.) Jangan keliru dengan je ... desto, yang menyatakan perkadaran (semakin ... semakin ...), walaupun kedua-duanya bermula dengan je.",
+					"Ob ... oder (nicht) menyatakan bahawa pilihan mana pun yang benar, hasilnya sama, seperti sama ada ... atau tidak dalam bahasa Melayu: Ob du mitkommst oder nicht, wir fahren morgen los. Klausa ini biasanya mendahului klausa utama, dan klausa utama kemudian lazimnya mengekalkan susunan kata biasa, dengan subjek di hadapan. Hal yang sama berlaku pada bentuk pendek tanpa kata kerja: Ob jung oder alt, alle hatten Spaß (Tua atau muda, semuanya berseronok). Kesilapan yang biasa ialah memakai wenn atau falls (kalau, jika) dan bukannya ob; dalam binaan ini, bahasa Jerman memerlukan ob. Ingatlah: jika anda boleh berkata sama ada, gunakan ob.",
+					"Contoh kontras memakai nachdem bersendirian, tanpa je: Nachdem wir gegessen hatten, gingen wir spazieren. Ini ialah kata hubung waktu selepas daripada B1 dan tiada kaitan dengan makna bergantung pada. Je nachdem sentiasa ada kedua-dua bahagiannya dan, apabila memulakan klausa, diikuti ob atau kata tanya, manakala nachdem sahaja biasanya hadir bersama Plusquamperfekt dan menyatakan apa yang berlaku dahulu."
+				],
+				"examples": [
+					{
+						"id": "b2-je-nachdem-1",
+						"text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+						"translation": "Bergantung pada keadaan cuaca, kami akan pergi ke tepi laut atau tinggal di rumah.",
+						"focus": "Je nachdem",
+						"distractors": [
+							"Je desto",
+							"Nachdem",
+							"Wie nachdem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-je-nachdem-2",
+						"text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+						"translation": "Kami akan membuat keputusan bergantung pada sama ada cukup orang datang atau tidak.",
+						"focus": "ob",
+						"distractors": [
+							"dass",
+							"wenn",
+							"weil"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-je-nachdem-3",
+						"text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+						"translation": "Perjalanan itu mengambil masa dua hingga tiga jam, bergantung pada betapa sesaknya lalu lintas.",
+						"focus": "wie",
+						"distractors": [
+							"ob",
+							"was",
+							"dass"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-je-nachdem-4",
+						"text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+						"translation": "Sama ada awak ikut atau tidak, kami akan bertolak esok.",
+						"focus": "Ob",
+						"distractors": [
+							"Wenn",
+							"Dass",
+							"Falls"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-je-nachdem-5",
+						"text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+						"translation": "Sama ada awak suka atau tidak, peraturan itu terpakai kepada semua orang.",
+						"focus": "oder",
+						"distractors": [
+							"und",
+							"aber",
+							"noch"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-je-nachdem-6",
+						"text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+						"translation": "Selepas kami makan, kami pergi bersiar-siar.",
+						"focus": "Nachdem",
+						"distractors": [
+							"Je nachdem",
+							"Je",
+							"Ob"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nachdem",
+					"je",
+					"ob",
+					"oder",
+					"wie"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Adjectives with fixed prepositions (stolz auf, zufrieden mit, abhängig von)",
+			"lesson": {
+				"id": "b2-adjective-prepositions",
+				"level": "b2",
+				"title": "Kata adjektif dengan kata sendi nama tetap: stolz auf, zufrieden mit, abhängig von",
+				"summary": "Banyak kata adjektif memerlukan kata sendi nama dan kasus tertentu (stolz auf + akusatif, zufrieden mit + datif, abhängig von + datif). Kata sendi nama itu sering tidak dapat diterjemahkan secara harfiah daripada bahasa Melayu, jadi pelajarilah bersama kata adjektifnya.",
+				"pattern": [
+					"sein + (kata sendi nama + kata nama) + kata adjektif",
+					"stolz auf + akusatif / zufrieden mit + datif / abhängig von + datif",
+					"Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+				],
+				"body": [
+					"Banyak kata adjektif bahasa Jerman memerlukan satu kata sendi nama tertentu, sama seperti kata kerja dengan kata sendi nama (warten auf, denken an) daripada B1. Kata sendi nama dan kasusnya tidak dapat ditentukan dengan peraturan, jadi hafalkannya bersama kata adjektif: stolz auf + akusatif (bangga dengan), zufrieden mit + datif (berpuas hati dengan), abhängig von + datif (bergantung pada), interessiert an + datif (berminat dengan), bekannt für + akusatif (terkenal dengan), gespannt auf + akusatif (tidak sabar hendak tahu, ingin tahu tentang sesuatu yang akan datang), dankbar für + akusatif (bersyukur atau berterima kasih atas).",
+					"Kata adjektif dengan frasa sendi nama biasanya hadir bersama sein atau werden. Frasa sendi nama itu boleh datang sebelum kata adjektif (Ich bin mit meinem Job zufrieden) atau selepasnya (Ich bin zufrieden mit meinem Job); yang pertama lebih neutral, yang kedua sangat lazim dalam pertuturan. Soalan tentang benda dibentuk dengan wo(r) + kata sendi nama (Worauf bist du gespannt? Wovon ist das abhängig?), dan klausa yang menyusul didahului da(r) + kata sendi nama: Ich bin stolz darauf, dass ...",
+					"Penutur bahasa Melayu tersilap apabila menterjemahkan kata sendi nama Melayu. Berpuas hati dengan memang sepadan dengan zufrieden mit, tetapi dengan yang sama menyesatkan pada kata adjektif lain: bangga dengan bukan stolz mit tetapi stolz auf, berminat dengan bukan interessiert mit tetapi interessiert an, dan terkenal dengan bukan bekannt mit tetapi bekannt für. Bergantung pada pula bukan abhängig auf tetapi abhängig von. Perhatikan juga kasusnya: dengan kata adjektif ini, mit, von dan an memerlukan datif, auf dan für memerlukan akusatif.",
+					"Contoh kontras menunjukkan kata kerja refleksif sich interessieren für: Ich interessiere mich sehr für moderne Kunst. Kata kerja ini memakai für dengan akusatif, manakala kata adjektif interessiert memakai an dengan datif: Ich bin an moderner Kunst sehr interessiert. Maknanya sama, tetapi kata sendi nama dan kasusnya berubah, jadi pelajarilah kedua-dua bentuk ini bersama-sama."
+				],
+				"examples": [
+					{
+						"id": "b2-adjective-prepositions-1",
+						"text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+						"translation": "Ibu bapa itu sangat bangga dengan anak perempuan mereka.",
+						"focus": "auf",
+						"distractors": [
+							"von",
+							"an",
+							"mit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-2",
+						"text": "Bist du mit deinem neuen Job zufrieden?",
+						"translation": "Adakah awak berpuas hati dengan kerja baharu awak?",
+						"focus": "mit",
+						"distractors": [
+							"von",
+							"auf",
+							"an"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-3",
+						"text": "Viele Regionen sind vom Tourismus abhängig.",
+						"translation": "Banyak wilayah bergantung pada pelancongan.",
+						"focus": "vom",
+						"distractors": [
+							"am",
+							"zum",
+							"beim"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-4",
+						"text": "Ich bin an moderner Kunst sehr interessiert.",
+						"translation": "Saya sangat berminat dengan seni moden.",
+						"focus": "an",
+						"distractors": [
+							"für",
+							"auf",
+							"über"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-5",
+						"text": "Ich interessiere mich sehr für moderne Kunst.",
+						"translation": "Saya sangat meminati seni moden.",
+						"focus": "für",
+						"distractors": [
+							"an",
+							"auf",
+							"über"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-6",
+						"text": "Worauf bist du so gespannt?",
+						"translation": "Apakah yang awak tidak sabar sangat hendak tahu?",
+						"focus": "Worauf",
+						"distractors": [
+							"Wovon",
+							"Woran",
+							"Womit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-adjective-prepositions-7",
+						"text": "Wovon ist der Preis abhängig?",
+						"translation": "Harga itu bergantung pada apa?",
+						"focus": "Wovon",
+						"distractors": [
+							"Worauf",
+							"Woran",
+							"Wofür"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"stolz",
+					"zufrieden",
+					"abhängig",
+					"interessiert",
+					"bekannt",
+					"gespannt"
+				]
+			}
+		}
+	]
+}

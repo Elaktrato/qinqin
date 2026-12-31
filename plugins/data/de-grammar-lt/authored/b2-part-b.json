@@ -1,0 +1,1366 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 12,
+			"label": "Noun-verb phrases (Funktionsverbgefüge): zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen",
+			"lesson": {
+				"id": "b2-funktionsverben",
+				"level": "b2",
+				"title": "Daiktavardžio ir veiksmažodžio junginiai: eine Entscheidung treffen, zur Verfügung stellen",
+				"summary": "Funktionsverbgefüge – pastovus daiktavardžio ir veiksmažodžio junginys, kurio reikšmė maždaug tokia kaip vieno veiksmažodžio (eine Entscheidung treffen = entscheiden, nuspręsti). Tokie junginiai dažni oficialioje ir dalykinėje kalboje, juos geriausia mokytis ištisai.",
+				"pattern": [
+					"eine Entscheidung treffen = entscheiden",
+					"veiksnys + Funktionsverb (2 vieta) + ... + zur Verfügung / in Frage / in Kraft",
+					"etwas zur Verfügung stellen / zur Verfügung stehen"
+				],
+				"body": [
+					"Daiktavardžio ir veiksmažodžio junginys (Funktionsverbgefüge) yra pastovus: veiksmažodis jame beveik netenka savo reikšmės, o turinį perteikia daiktavardis. Eine Entscheidung treffen reiškia tą patį kaip entscheiden (nuspręsti), nors pats treffen reiškia „sutikti“ arba „pataikyti“. Tokių junginių apstu laikraščiuose, darbe ir oficialiuose laiškuose, nes jie skamba oficialiau nei paprastas veiksmažodis. Panašių posakių turi ir lietuvių kalba (priimti sprendimą, užduoti klausimą), tačiau veiksmažodžiai dažnai nesutampa, todėl niekada neverskite veiksmažodžio pažodžiui. Be to, kartais vokišką junginį lietuviškai atitinka vienas žodis: in Kraft treten – įsigalioti.",
+					"Yra du tipai. Pirmojo tipo junginiuose daiktavardis yra tiesioginis papildinys ir eina galininku (Akkusativ): eine Entscheidung treffen, eine Frage stellen, Kritik üben (kritikuoti), Bescheid geben (pranešti). Antrojo tipo junginiuose daiktavardis vartojamas su prielinksniu: zur Verfügung stellen (suteikti, duoti naudotis), in Frage kommen (būti galimam, tikti), in Kraft treten (įsigalioti), zum Ausdruck bringen (išreikšti). Veiksmažodis asmenuojamas ir stovi antroje vietoje, o daiktavardinė dalis nukeliama į sakinio galą, visai kaip atskiriamojo veiksmažodžio priešdėlis: Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung. Taip susidaro vokiečių kalbai būdingas sakinio rėmas (Satzklammer). Neigiant nicht rašomas prieš prielinksninę dalį (Das kommt nicht in Frage), o prie daiktavardžio, kuris šiaip būtų vartojamas su ein, vartojamas kein (keine Entscheidung treffen).",
+					"Tipiška klaida – pažodžiui perkelti savo kalbos veiksmažodį. Lietuviškai sprendimą priimame, bet vokiškai sakoma ne eine Entscheidung nehmen ir ne eine Entscheidung machen, o eine Entscheidung treffen. Klausimas užduodamas su stellen, niekada ne eine Frage fragen ir ne eine Frage geben. O įstatymas ne kommt, bet tritt in Kraft. Todėl kiekvieną junginį mokykitės kaip visumą: daiktavardį, veiksmažodį ir prielinksnį kartu.",
+					"Kontrastinis pavyzdys rodo porą zur Verfügung stellen ir zur Verfügung stehen. Stellen reiškia veiksmą: kas nors ką nors suteikia, todėl veiksmažodis turi papildinį galininku (Die Firma stellt neue Laptops zur Verfügung). Stehen reiškia būseną: kuo nors galima naudotis, o asmuo, kuris gali naudotis, eina naudininku (Der Raum steht Ihnen zur Verfügung). Tai tas pats veiksmo ir būsenos santykis, kurį pažįstate iš stellen (pastatyti) ir stehen (stovėti)."
+				],
+				"examples": [
+					{
+						"id": "b2-funktionsverben-1",
+						"text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+						"translation": "Įmonė suteikia darbuotojams naujus nešiojamuosius kompiuterius.",
+						"focus": "stellt",
+						"distractors": [
+							"steht",
+							"legt",
+							"macht"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-funktionsverben-2",
+						"text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+						"translation": "Iki penktadienio turime priimti sprendimą.",
+						"focus": "treffen",
+						"distractors": [
+							"bringen",
+							"nehmen",
+							"geben"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-funktionsverben-3",
+						"text": "Das kommt nicht in Frage.",
+						"translation": "Apie tai negali būti nė kalbos.",
+						"focus": "kommt",
+						"distractors": [
+							"geht",
+							"stellt",
+							"bringt"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-funktionsverben-4",
+						"text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+						"translation": "Konferencijų salė nuo pirmadienio yra Jūsų žinioje (mandagus kreipinys).",
+						"focus": "steht",
+						"distractors": [
+							"stellt",
+							"kommt",
+							"bringt"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-funktionsverben-5",
+						"text": "Darf ich Ihnen eine Frage stellen?",
+						"translation": "Ar galiu Jums užduoti klausimą? (mandagus kreipinys)",
+						"focus": "stellen",
+						"distractors": [
+							"fragen",
+							"machen",
+							"geben"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-funktionsverben-6",
+						"text": "Das neue Gesetz tritt im Januar in Kraft.",
+						"translation": "Naujasis įstatymas įsigalioja sausio mėnesį.",
+						"focus": "tritt",
+						"distractors": [
+							"kommt",
+							"geht",
+							"stellt"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"Verfügung",
+					"Entscheidung",
+					"Frage",
+					"Kraft",
+					"stellen",
+					"stehen",
+					"treffen",
+					"kommen",
+					"treten"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Modal particles doch, ja, mal, eben, halt, wohl",
+			"lesson": {
+				"id": "b2-modal-particles",
+				"level": "b2",
+				"title": "Modalinės dalelytės: doch, ja, mal, eben, halt, wohl",
+				"summary": "Modalinės dalelytės nekeičia sakinio turinio, jos parodo kalbėtojo požiūrį: priminimą, draugiškumą, susitaikymą ar spėjimą. Šnekamojoje kalboje jos labai dažnos, be jų vokiečių kalba gali skambėti šiurkštokai.",
+				"pattern": [
+					"Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+					"Das ist eben/halt so. / Er ist wohl krank.",
+					"Wo warst du denn? (denn tik klausimuose)"
+				],
+				"body": [
+					"Modalinės dalelytės (Modalpartikeln) – trumpi žodeliai, tokie kaip doch, ja, mal, eben, halt ir wohl. Jos nekeičia sakinio turinio, o suteikia jam kalbėtojo požiūrio atspalvį: nuostabos, nekantrumo, draugiškumo, susitaikymo ar spėjimo. Sakinys be jų gramatiškai taisyklingas, bet pokalbyje gali skambėti šaltai ar šiurkščiai. Lietuvių kalboje panašiai vartojami juk, gi, tiesiog, turbūt, tačiau nė vienas iš jų ne visur atitinka tą pačią vokišką dalelytę, todėl mokykitės jų iš tipiškų situacijų. Dalelytės nekirčiuojamos ir stovi sakinio viduryje, po veiksmažodžio ir dažniausiai po įvardžių, niekada ne pirmoje vietoje.",
+					"Teiginyje doch primena pašnekovui tai, ką jis žino, arba išreiškia švelnų priekaištą, o liepiamajame sakinyje kvietimas ar patarimas su doch skamba šilčiau: Komm doch vorbei! (Užsuk gi!) Ja žymi tai, ką abu pašnekovai jau žino, arba išreiškia nuostabą: Du weißt ja ... (Juk žinai ...). Mal sušvelnina prašymą ar paliepimą ir suteikia jam laisvesnį toną: Kannst du mir mal helfen? Eben ir halt sako, kad nieko nepakeisi ir reikia susitaikyti, panašiai kaip lietuvių „tiesiog“ arba „ką padarysi“; halt dažnesnis pietų Vokietijoje ir Austrijoje, eben – šiaurėje. Wohl reiškia spėjimą, kaip „turbūt“ ar „ko gero“: Sie wird wohl im Stau stehen.",
+					"Atkreipkite dėmesį į sakinio tipą. Ja vartojama teiginiuose; eben ir halt – teiginiuose ir kartais liepiamuosiuose sakiniuose (Dann frag halt!); mal – daugiausia prašymuose ir paliepimuose; doch – teiginiuose ir liepiamuosiuose sakiniuose, bet ne įprastuose klausimuose. Besimokantieji dalelytes dažnai visai praleidžia ir todėl skamba griežčiau, nei nori. Nepainiokite dalelyčių su atsakymo žodeliais: ja sakinio pradžioje reiškia „taip“, o Doch! kaip atsakymas į neigiamą klausimą (Hast du keinen Hunger? Doch!) paneigia tą neiginį: taip, esu alkanas. Tai ne modalinės dalelytės.",
+					"Kontrastinis pavyzdys rodo dalelytę denn, kuri vartojama klausimuose: Wo warst du denn so lange? Su denn klausimas skamba natūraliau ir rodo susidomėjimą ar nuostabą, panašiai kaip lietuvių „gi“ ar „tai“ (Tai kur tu buvai?). Ja, eben ar halt į tokį klausimą įterpti negalima, o įprastame teiginyje denn yra ne dalelytė, bet jungtukas „nes“."
+				],
+				"examples": [
+					{
+						"id": "b2-modal-particles-1",
+						"text": "Komm doch heute Abend vorbei!",
+						"translation": "Užsuk gi šįvakar!",
+						"focus": "doch",
+						"distractors": [
+							"denn",
+							"wohl",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-2",
+						"text": "Du weißt ja, dass ich kein Fleisch esse.",
+						"translation": "Juk žinai, kad aš nevalgau mėsos.",
+						"focus": "ja",
+						"distractors": [
+							"mal",
+							"denn",
+							"etwa"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modal-particles-3",
+						"text": "Kannst du mir mal das Salz geben?",
+						"translation": "Gal gali man paduoti druską?",
+						"focus": "mal",
+						"distractors": [
+							"ja",
+							"halt",
+							"doch"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-4",
+						"text": "Dann nehmen wir eben den Bus.",
+						"translation": "Ką padarysi, tada važiuosime autobusu.",
+						"focus": "eben",
+						"distractors": [
+							"denn",
+							"etwa"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-5",
+						"text": "Er hat halt keine Lust.",
+						"translation": "Jis tiesiog neturi noro.",
+						"focus": "halt",
+						"distractors": [
+							"denn",
+							"etwa",
+							"bitte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-modal-particles-6",
+						"text": "Sie wird wohl im Stau stehen.",
+						"translation": "Ji turbūt stovi spūstyje.",
+						"focus": "wohl",
+						"distractors": [
+							"denn",
+							"etwa",
+							"bitte"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-modal-particles-7",
+						"text": "Wo warst du denn so lange?",
+						"translation": "Tai kur gi tu taip ilgai buvai?",
+						"focus": "denn",
+						"distractors": [
+							"ja",
+							"halt",
+							"nämlich"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"doch",
+					"ja",
+					"mal",
+					"eben",
+					"halt",
+					"wohl",
+					"denn"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Relative clauses with wer, was, wo(r)- (Wer ..., der ...; alles, was ...)",
+			"lesson": {
+				"id": "b2-wer-was-relative",
+				"level": "b2",
+				"title": "Šalutiniai sakiniai su wer, was ir wo(r)-: Wer ..., der ...; alles, was ...",
+				"summary": "Kai šalutinis sakinys neturi daiktavardžio, prie kurio šlietųsi, vartojamas wer (kas, apie žmones) arba was (kas, apie dalykus). Was vartojamas ir po alles, nichts, etwas, aukščiausiojo laipsnio bei viso sakinio, o su prielinksniu virsta wo(r) + prielinksnis.",
+				"pattern": [
+					"Wer/Wem ... + veiksmažodis (gale), (der/dem) + veiksmažodis + ...",
+					"alles / nichts / etwas / das Beste, was ...",
+					"nichts, worüber / wofür / woran ..."
+				],
+				"body": [
+					"Kai prieš šalutinį sakinį nėra daiktavardžio, su kuriuo jis būtų siejamas, vokiečių kalboje vartojami ne der, die, das, o wer (kas, apie žmones) ir was (kas, apie daiktus ir reiškinius). Lietuviškai abiem atvejais sakome „kas“, todėl vokiškai kaskart reikia pasirinkti: žmogus ar dalykas. Wer reiškia „kiekvienas, kas“: Wer zu spät kommt, muss draußen warten (Kas pavėluoja, turi laukti lauke). Toks šalutinis sakinys dažniausiai eina pirmas, jo veiksmažodis keliauja į galą, o pagrindinis sakinys prasideda veiksmažodžiu arba parodomuoju žodžiu der, den ar dem. Sandara panaši į lietuvių „kas ..., tas ...“.",
+					"Wer linksniuojamas, kaip ir lietuvių „kas“ (kas, ką, kam, kieno): wer, wen, wem, wessen. Linksnis priklauso nuo šalutinio sakinio veiksmažodžio: Wem das Essen nicht schmeckt, ... (schmecken reikalauja naudininko). Parodomasis žodis pagrindiniame sakinyje eina tuo linksniu, kurio reikalauja pagrindinio sakinio veiksmažodis: Wer mir hilft, dem helfe ich auch (helfen reikalauja naudininko). Kai abu eina vardininku, der paprastai praleidžiamas: Wer viel arbeitet, braucht Urlaub.",
+					"Was vartojamas po žodžių, kurie neįvardija konkretaus daikto: alles, nichts, etwas, vieles, das; po sudaiktavardėjusio aukščiausiojo laipsnio (das Beste, was ...); taip pat tada, kai nurodo į visą ankstesnį sakinį: Er hat die Prüfung bestanden, was mich sehr freut (..., ir tai mane labai džiugina). Kai prie was reikėtų prielinksnio, vietoj jo vartojama wo(r) + prielinksnis: nichts, worüber ich mich freue; alles, wofür er kämpft. Prieš prielinksnį, prasidedantį balsiu, įterpiamas r (worüber, woran, worauf). Dažna klaida – po alles ir nichts vietoj was vartoti das arba dass. Lietuviams padeda palyginimas: „viskas, ką“ yra alles, was, o dass atitinka jungtuką „kad“.",
+					"Kontrastiniame pavyzdyje šalutinis sakinys eina po konkretaus daiktavardžio: Ich kenne den Mann, der dort wartet. Tada vartojamas įprastas santykinis įvardis der, die, das, kurio giminė ir skaičius derinami su tuo daiktavardžiu, kaip B1 pamokose. Lietuviškai čia būtų „kuris“. Wer ir was vartojami tik tada, kai tokio daiktavardžio nėra, arba po alles, nichts, etwas ar viso sakinio."
+				],
+				"examples": [
+					{
+						"id": "b2-wer-was-relative-1",
+						"text": "Wer zu spät kommt, muss draußen warten.",
+						"translation": "Kas pavėluoja, turi laukti lauke.",
+						"focus": "Wer",
+						"distractors": [
+							"Der",
+							"Wen",
+							"Wem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-2",
+						"text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+						"translation": "Kam maistas neskanus, tas gali užsisakyti ką nors kita.",
+						"focus": "Wem",
+						"distractors": [
+							"Wer",
+							"Wen",
+							"Wessen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-3",
+						"text": "Wer mir hilft, dem helfe ich auch.",
+						"translation": "Kas man padeda, tam ir aš padedu.",
+						"focus": "dem",
+						"distractors": [
+							"der",
+							"den",
+							"wem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-wer-was-relative-4",
+						"text": "Das ist alles, was ich weiß.",
+						"translation": "Tai viskas, ką žinau.",
+						"focus": "was",
+						"distractors": [
+							"dass",
+							"der",
+							"wo"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-5",
+						"text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+						"translation": "Jis išlaikė egzaminą, ir tai mane labai džiugina.",
+						"focus": "was",
+						"distractors": [
+							"das",
+							"dass",
+							"welche"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-6",
+						"text": "Das ist etwas, woran ich oft denke.",
+						"translation": "Tai dalykas, apie kurį dažnai galvoju.",
+						"focus": "woran",
+						"distractors": [
+							"daran",
+							"wofür",
+							"wovon"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-wer-was-relative-7",
+						"text": "Ich kenne den Mann, der dort wartet.",
+						"translation": "Pažįstu vyrą, kuris ten laukia.",
+						"focus": "der",
+						"distractors": [
+							"wer",
+							"was",
+							"den"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"wer",
+					"was",
+					"woran",
+					"worüber",
+					"alles",
+					"nichts",
+					"etwas"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "es as a placeholder for a following clause (Es freut mich, dass ...; Ich finde es gut, dass ...)",
+			"lesson": {
+				"id": "b2-es-correlate",
+				"level": "b2",
+				"title": "Es prieš šalutinį sakinį: Es freut mich, dass ...; Ich finde es gut, dass ...",
+				"summary": "Kai veiksnys arba papildinys yra visas vėliau einantis sakinys, jo vietą pagrindiniame sakinyje dažnai užima es. Kai tas sakinys eina pirmas, es nevartojamas.",
+				"pattern": [
+					"Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+					"Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+					"Dass ..., freut mich. (be es)"
+				],
+				"body": [
+					"Vokiškame teiginyje vieta prieš veiksmažodį negali likti tuščia, o kai kuriems veiksmažodžiams būtinas ir ištartas papildinys. Kai tikrasis veiksnys arba papildinys yra visas sakinys (su dass, ob arba bendratimi su zu), einantis tik vėliau, jo vietą pagrindiniame sakinyje užima es. Es freut mich, dass du gekommen bist reiškia „Džiaugiuosi, kad atėjai“; es čia nieko nereiškia, tik praneša, kad bus šalutinis sakinys. Lietuviškai tokio žodelio paprastai nereikia: Svarbu sportuoti; Man sunku ...; Manau, gerai, kad ... Todėl lietuviams es lengva pamiršti. Taip yra ir sakinyje Ich kann es kaum erwarten, ... zu ... – lietuviškai tiesiog „nekantrauju“ arba „vos galiu sulaukti“.",
+					"Dažniausi modeliai: Es ist wichtig, schön arba schwer, ... zu ...; Es freut mich arba Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ... (man sunku ...); Ich finde es gut, dass ...; Ich kann es kaum erwarten, ... zu ... Su finden, schaffen ir satt haben bendrinėje vokiečių kalboje papildinys es būtinas. Es visada yra niekatrosios giminės ir nekeičia formos, nesvarbu, ar tai veiksnys, ar papildinys, todėl nekeiskite jo į er, ihn ar ihm.",
+					"Tipiška klaida – sakinys, kurio pirma vieta tuščia: Ist wichtig, dass ... arba Freut mich, dass ... Lietuviams ji ypač artima, nes sakome „Svarbu, kad ...“. Pokalbyje išgirsite Freut mich! kaip trumpą atsakymą, bet pilnas teiginys veiksmažodžiu prasidėti negali: Es ist wichtig, regelmäßig Sport zu treiben. Atkreipkite dėmesį ir į es bei das skirtumą: das nurodo atgal, į tai, kas jau pasakyta, o es – pirmyn, į tai, kas dar bus pasakyta.",
+					"Kontrastiniame pavyzdyje šalutinis sakinys eina pirmas: Dass du gekommen bist, freut mich sehr. Dabar pirmą vietą užima pats sakinys, todėl es nereikia; Dass du gekommen bist, freut es mich yra klaida. Tas pats galioja bendračiai su zu: Regelmäßig Sport zu treiben ist wichtig. Es tik pavaduoja vėliau einantį sakinį."
+				],
+				"examples": [
+					{
+						"id": "b2-es-correlate-1",
+						"text": "Es freut mich, dass du gekommen bist.",
+						"translation": "Džiaugiuosi, kad atėjai.",
+						"focus": "Es",
+						"distractors": [
+							"Er",
+							"Ihn",
+							"Ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-2",
+						"text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+						"translation": "Manau, gerai, kad jūs dirbate kartu.",
+						"focus": "es",
+						"distractors": [
+							"er",
+							"ihn",
+							"sie"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-3",
+						"text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+						"translation": "Svarbu reguliariai sportuoti.",
+						"focus": "Es",
+						"distractors": [
+							"Er",
+							"Sie",
+							"Ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-es-correlate-4",
+						"text": "Mir fällt es schwer, früh aufzustehen.",
+						"translation": "Man sunku anksti keltis.",
+						"focus": "es",
+						"distractors": [
+							"er",
+							"ihn",
+							"ihm"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-5",
+						"text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+						"translation": "Nekantrauju vėl tave pamatyti.",
+						"focus": "es",
+						"distractors": [
+							"er",
+							"ihn",
+							"sich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-es-correlate-6",
+						"text": "Dass du gekommen bist, freut mich sehr.",
+						"translation": "Tai, kad atėjai, mane labai džiugina.",
+						"focus": "Dass",
+						"distractors": [
+							"Es",
+							"Das",
+							"Ob"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"es",
+					"dass",
+					"freuen",
+					"finden",
+					"wichtig"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Modal verbs in the Perfekt: the double infinitive (Ich habe arbeiten müssen.) and its word order in a subordinate clause",
+			"lesson": {
+				"id": "b2-double-infinitive",
+				"level": "b2",
+				"title": "Modaliniai veiksmažodžiai Perfekt laiku: Ich habe arbeiten müssen",
+				"summary": "Perfekt laiku modalinis veiksmažodis, vartojamas su kita bendratimi, eina ne dalyviu, o bendratimi: habe arbeiten müssen. Šalutiniame sakinyje pagalbinis veiksmažodis stovi prieš abi bendratis: dass er hat kommen können.",
+				"pattern": [
+					"haben + ... + bendratis + modalinis veiksmažodis (bendratis)",
+					"..., dass + veiksnys + ... + hat + bendratis + modalinis veiksmažodis",
+					"Be kito veiksmažodžio: Das habe ich nicht gewollt."
+				],
+				"body": [
+					"Kai modalinis veiksmažodis (können, müssen, dürfen, wollen, sollen) Perfekt laiku vartojamas kartu su kitu veiksmažodžiu, vietoj dalyvio gekonnt ar gemusst imama modalinio veiksmažodžio bendratis. Susidaro dviguba bendratis (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Vakar turėjau ilgai dirbti). Pagalbinis veiksmažodis visada haben, net jei pagrindinis veiksmažodis Perfekt šiaip sudaro su sein: Wir haben nicht kommen können. Tas pats galioja lassen, o dažnai ir sehen bei hören: Ich habe dich warten lassen. Kartais išgirsite ir dalyvį gelassen, bet įprasta norminė forma yra bendratis.",
+					"Šnekamojoje kalboje modaliniams veiksmažodžiams praeičiai reikšti dažnesnis Präteritum (ich musste arbeiten, wir konnten nicht kommen), nes jis trumpesnis. Vis dėlto Perfekt su dviguba bendratimi dažnai girdėsite ir skaitysite. Įprasta besimokančiųjų klaida – pagal bendrą Perfekt modelį vartoti dalyvį ir sakyti habe arbeiten gemusst; tai neteisinga. Lietuvių kalba čia nepadės: praeitį reiškia pats modalinis veiksmažodis (turėjau dirbti, negalėjome ateiti), o dviejų bendračių greta su pagalbiniu veiksmažodžiu nėra.",
+					"Šalutiniame sakinyje pagalbinis veiksmažodis stovi ne pačiame gale, kaip būtų galima tikėtis pagal bendrą taisyklę, o prieš abi bendratis: ..., dass er gestern nicht hat kommen können. Taigi tvarka tokia: pagalbinis veiksmažodis + pagrindinis veiksmažodis + modalinis veiksmažodis. Tas pats galioja lassen: Es tut mir leid, dass ich dich habe warten lassen. Tvarka kommen können hat bendrinėje vokiečių kalboje laikoma klaida.",
+					"Kontrastiniame pavyzdyje modalinis veiksmažodis vartojamas vienas, be kitos bendraties: Das habe ich nicht gewollt. Tada imamas tikrasis dalyvis: gewollt, gekonnt, gemusst, gedurft. Taisyklė paprasta: jei sakinyje yra kita bendratis, modalinis veiksmažodis irgi eina bendratimi; jei jos nėra – dalyviu."
+				],
+				"examples": [
+					{
+						"id": "b2-double-infinitive-1",
+						"text": "Ich habe gestern lange arbeiten müssen.",
+						"translation": "Vakar turėjau ilgai dirbti.",
+						"focus": "müssen",
+						"distractors": [
+							"gemusst",
+							"muss",
+							"musste"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-double-infinitive-2",
+						"text": "Wir haben das Konzert nicht sehen können.",
+						"translation": "Mes negalėjome pamatyti koncerto.",
+						"focus": "können",
+						"distractors": [
+							"gekonnt",
+							"konnten",
+							"kann"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-double-infinitive-3",
+						"text": "Das habe ich nicht gewollt.",
+						"translation": "Aš šito nenorėjau.",
+						"focus": "gewollt",
+						"distractors": [
+							"wollen",
+							"will",
+							"wollte"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-double-infinitive-4",
+						"text": "Er sagt, dass er gestern nicht hat kommen können.",
+						"translation": "Jis sako, kad vakar negalėjo ateiti.",
+						"focus": "hat kommen können",
+						"distractors": [
+							"kommen können hat",
+							"hat kommen gekonnt",
+							"hat gekommen können"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-double-infinitive-5",
+						"text": "Es tut mir leid, dass ich dich habe warten lassen.",
+						"translation": "Atsiprašau, kad priverčiau tave laukti.",
+						"focus": "habe warten lassen",
+						"distractors": [
+							"warten lassen habe",
+							"habe gewartet lassen",
+							"habe warten gelassen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-double-infinitive-6",
+						"text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+						"translation": "Deja, mums dar nebuvo leista pasirašyti sutarties.",
+						"focus": "dürfen",
+						"distractors": [
+							"gedurft",
+							"durften",
+							"darf"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"können",
+					"müssen",
+					"dürfen",
+					"wollen",
+					"lassen",
+					"haben"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Concessive clauses: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+			"lesson": {
+				"id": "b2-concessive",
+				"level": "b2",
+				"title": "Nuolaidos sakiniai: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+				"summary": "Auch wenn ir selbst wenn reiškia „net jei“ ir dažnai kalba apie galimą situaciją; wenn auch prideda išlygą (nors ir); zwar ... aber atitinka maždaug „tiesa, ..., bet“.",
+				"pattern": [
+					"Auch wenn / Selbst wenn + ... + veiksmažodis (gale), veiksmažodis + veiksnys ...",
+					"..., wenn auch + ...",
+					"veiksnys + veiksmažodis + zwar ..., aber ..."
+				],
+				"body": [
+					"Nuolaidos sakiniai sako, kad kažkas vyksta nepaisant kokios nors aplinkybės. Iš B1 pažįstate obwohl (nors). Auch wenn ir selbst wenn reiškia „net jei“: Auch wenn es regnet, gehen wir spazieren. Jie pradeda šalutinį sakinį, todėl veiksmažodis eina į galą. Obwohl kalba apie tikrą faktą, o auch wenn ir selbst wenn dažnai apie galimą ar įsivaizduojamą situaciją, todėl su jais gali būti vartojamas Konjunktiv II, kaip lietuvių kalboje tariamoji nuosaka: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen (Net jei turėčiau laiko, neičiau kartu). Selbst wenn šiek tiek stipresnis už auch wenn.",
+					"Kai nuolaidos sakinys eina pirmas, pagrindinis sakinys paprastai prasideda veiksmažodžiu (gehen wir spazieren). Po auch wenn ir selbst wenn pagrindiniame sakinyje galima ir įprasta žodžių tvarka, nes jis suvokiamas kaip atskiras teiginys: Auch wenn es regnet, wir gehen spazieren. Wenn auch oficialesnis, o nuolaidos dalis su juo dažnai sutrumpėja iki kelių žodžių be veiksmažodžio: Er hat die Stelle bekommen, wenn auch mit etwas Glück (nors ir su trupučiu sėkmės). Žiūrėkite, kuria tvarka eina abu žodžiai: auch wenn (net jei) pradeda visą sakinį, o wenn auch (nors ir) dažniausiai eina po pagrindinio sakinio ir prideda išlygą.",
+					"Zwar ... aber yra dviejų dalių jungiamasis junginys: zwar pirmoje dalyje pripažįsta kokį nors faktą, o aber (arba doch) antroje įveda priešpriešą: Das Hotel war zwar teuer, aber sehr schön (Viešbutis, tiesa, buvo brangus, bet labai gražus). Zwar yra prieveiksmis ir žodžių tvarkos nekeičia: jis stovi po veiksmažodžio arba pirmoje vietoje, ir tada veiksmažodis eina iš karto po jo (Zwar spricht sie gut Deutsch, ...). Tipiška klaida – sondern vietoj aber; sondern (o, bet) vartojamas tik po neiginio. Lietuvių „bet“ gali atitikti abu žodžius, todėl patikrinkite, ar pirmoje dalyje yra neiginys, kurį antroji dalis pataiso.",
+					"Kontrastiniame pavyzdyje vartojamas obwohl: Obwohl es geregnet hat, sind wir spazieren gegangen. Obwohl įveda tikrą, žinomą faktą (iš tiesų lijo), o pagrindinis sakinys prasideda veiksmažodžiu. Trotz yra prielinksnis su kilmininku (trotz des Regens, nepaisant lietaus), o trotzdem – pagrindinio sakinio prieveiksmis (vis tiek, vis dėlto), todėl nė vienas iš jų negali pradėti šalutinio sakinio."
+				],
+				"examples": [
+					{
+						"id": "b2-concessive-1",
+						"text": "Auch wenn es regnet, gehen wir spazieren.",
+						"translation": "Net jei lis, eisime pasivaikščioti.",
+						"focus": "Auch wenn",
+						"distractors": [
+							"Trotz",
+							"Damit",
+							"Zwar"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-2",
+						"text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+						"translation": "Net jei turėčiau laiko, neičiau kartu.",
+						"focus": "Selbst wenn",
+						"distractors": [
+							"Selbst ob",
+							"Selbst dass",
+							"Trotz"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-3",
+						"text": "Das Hotel war zwar teuer, aber sehr schön.",
+						"translation": "Viešbutis, tiesa, buvo brangus, bet labai gražus.",
+						"focus": "zwar",
+						"distractors": [
+							"obwohl",
+							"sondern",
+							"weder"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-4",
+						"text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+						"translation": "Jis gavo tą darbą, nors ir su trupučiu sėkmės.",
+						"focus": "wenn auch",
+						"distractors": [
+							"zwar auch",
+							"als ob",
+							"ob auch"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-concessive-5",
+						"text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+						"translation": "Tiesa, ji gerai kalba vokiškai, bet nesupranta jokios tarmės.",
+						"focus": "aber",
+						"distractors": [
+							"sondern",
+							"oder",
+							"sodass"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-concessive-6",
+						"text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+						"translation": "Nors lijo, mes ėjome pasivaikščioti.",
+						"focus": "Obwohl",
+						"distractors": [
+							"Trotz",
+							"Trotzdem",
+							"Damit"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"auch",
+					"wenn",
+					"selbst",
+					"zwar",
+					"aber",
+					"obwohl"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Formal connectors of cause and result: da, folglich, infolgedessen, somit, nämlich",
+			"lesson": {
+				"id": "b2-causal-connectors",
+				"level": "b2",
+				"title": "Priežastis ir pasekmė: da, folglich, infolgedessen, somit, nämlich",
+				"summary": "Da – oficialesnis priežasties jungtukas, nukeliantis veiksmažodį į galą. Folglich, infolgedessen ir somit – pasekmės prieveiksmiai, galintys stovėti pirmoje vietoje, o nämlich priežastį prideda vėliau ir niekada nestovi pirmas.",
+				"pattern": [
+					"Da + ... + veiksmažodis (gale), veiksmažodis + veiksnys ...",
+					"..., folglich / infolgedessen / somit + veiksmažodis + veiksnys ...",
+					"..., veiksnys + veiksmažodis + nämlich ..."
+				],
+				"body": [
+					"Rašytinėje ir oficialioje vokiečių kalboje priežastis ir pasekmė dažnai reiškiamos oficialesniais jungtukais ir prieveiksmiais. Da (kadangi) pradeda šalutinį sakinį kaip ir weil, todėl veiksmažodis eina į galą: Da der Zug Verspätung hatte, kam ich zu spät. Jis vartojamas daugiausia tada, kai priežastis jau žinoma arba ne tokia svarbi, todėl sakinys su da dažniausiai eina pirmas, panašiai kaip lietuvių sakinys su „kadangi“. Atsakydami į klausimą warum?, vartokite weil, o ne da. Nepainiokite šio da su prieveiksmiu da (ten, čia, tada): veiksmažodį į galą nukelia tik jungtukas.",
+					"Folglich (vadinasi, todėl), infolgedessen (dėl to) ir somit (taigi) yra prieveiksmiai, įvedantys pasekmę. Jie elgiasi kaip deshalb: gali stovėti pagrindinio sakinio pirmoje vietoje, ir tada iš karto po jų eina veiksmažodis (folglich müssen wir ...), arba po veiksmažodžio (wir müssen folglich ...). Tai ne jungtukai, todėl po jų nevartojama šalutinio sakinio žodžių tvarka. Saugokitės lietuviško įpročio: po „todėl“ ar „vadinasi“ veiksnys gali ramiai stovėti prieš veiksmažodį (todėl mes turime ...), o vokiškai iš karto po folglich eina veiksmažodis. Infolgedessen labai oficialus ir dažnas žiniose; somit dažnai užbaigia samprotavimą: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+					"Nämlich (mat) prideda priežastį to, kas ką tik pasakyta. Jis niekada nestovi pirmoje vietoje, o tik sakinio viduryje, dažniausiai po veiksmažodžio ir įvardžių: Ich kann heute nicht kommen, ich muss nämlich arbeiten (Šiandien negaliu ateiti, mat turiu dirbti). Lietuvių „mat“ dažnai pradeda sakinį, tad čia lengva suklysti: pradėti sakinį žodžiu Nämlich ... neteisinga.",
+					"Kontrastiniame pavyzdyje vartojamas denn, kuris reiškia beveik tą patį kaip nämlich, bet yra jungtukas: jis stovi antrojo pagrindinio sakinio pradžioje, neužima jame vietos ir nekeičia žodžių tvarkos (denn ich bin krank). Palyginkite: ..., denn ich bin krank ir ..., ich bin nämlich krank. Sakinys su denn visada eina po pagrindinio sakinio, niekada prieš jį, kaip ir lietuvių sakinys su „nes“."
+				],
+				"examples": [
+					{
+						"id": "b2-causal-connectors-1",
+						"text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+						"translation": "Kadangi traukinys vėlavo, pavėlavau į posėdį.",
+						"focus": "Da",
+						"distractors": [
+							"Denn",
+							"Deshalb",
+							"Nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-2",
+						"text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+						"translation": "Išlaidos išaugo, vadinasi, turime didinti kainas.",
+						"focus": "folglich",
+						"distractors": [
+							"denn",
+							"weil",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-3",
+						"text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+						"translation": "Smarkiai snigo, dėl to buvo atšaukta daug skrydžių.",
+						"focus": "infolgedessen",
+						"distractors": [
+							"weil",
+							"denn",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-4",
+						"text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+						"translation": "Visi dokumentai pateikti, taigi galime nagrinėti prašymą.",
+						"focus": "somit",
+						"distractors": [
+							"weil",
+							"denn",
+							"nämlich"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-causal-connectors-5",
+						"text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+						"translation": "Šiandien negaliu ateiti, mat turiu dirbti.",
+						"focus": "nämlich",
+						"distractors": [
+							"denn",
+							"weil",
+							"obwohl"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-causal-connectors-6",
+						"text": "Ich bleibe zu Hause, denn ich bin krank.",
+						"translation": "Lieku namie, nes sergu.",
+						"focus": "denn",
+						"distractors": [
+							"nämlich",
+							"da",
+							"folglich"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"da",
+					"folglich",
+					"infolgedessen",
+					"somit",
+					"nämlich",
+					"denn"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "haben/sein + zu + infinitive (Du hast das zu erledigen. Das ist nicht zu ändern.)",
+			"lesson": {
+				"id": "b2-haben-zu",
+				"level": "b2",
+				"title": "haben/sein + zu + bendratis: Du hast das zu erledigen. Das ist nicht zu ändern.",
+				"summary": "Haben + zu + bendratis reiškia müssen: asmuo turi ką nors padaryti. Sein + zu + bendratis turi neveikiamąją reikšmę: kažkas turi arba gali būti padaryta.",
+				"pattern": [
+					"Asmuo + haben + ... + zu + bendratis (= müssen)",
+					"Daiktas + sein + ... + zu + bendratis (= muss/kann ... werden)",
+					"abgeben → abzugeben, anrufen → anzurufen"
+				],
+				"body": [
+					"Haben + zu + bendratis reiškia prievolę ir yra maždaug tas pats kaip müssen: Du hast das bis morgen zu erledigen (Turi tai sutvarkyti iki rytojaus). Skamba griežčiau ir oficialiau nei müssen, todėl dažnai pasitaiko nurodymuose, taisyklėse ir įsakymuose. Veiksnys yra asmuo, kuris turi ką nors padaryti, taigi reikšmė veikiamoji, kaip ir lietuvių „turėti“ su bendratimi (turi padaryti). Su nicht arba nichts dažnai pasakoma, kad kas nors neturi teisės ko nors daryti ar kištis: Du hast hier nichts zu sagen (Tavo žodis čia nieko nereiškia). Ich habe noch viel zu tun – kasdienis pastovus posakis: „Dar turiu daug darbo“.",
+					"Sein + zu + bendratis turi neveikiamąją reikšmę ir atitinka neveikiamąją rūšį su müssen arba können, kurią pažįstate iš pamokos apie neveikiamosios rūšies pakaitus. Die Formulare sind bis Freitag abzugeben reiškia Die Formulare müssen bis Freitag abgegeben werden (Formas reikia pateikti iki penktadienio). Das ist nicht zu ändern reiškia Das kann nicht geändert werden (To negalima pakeisti). Ar reikšmė „galima“, ar „reikia“, priklauso nuo konteksto. Kai reiškiama prievolė, artimas lietuviškas atitikmuo yra reikiamybės dalyvis: formos pateiktinos iki penktadienio. Atskiriamųjų veiksmažodžių zu įsiterpia tarp priešdėlio ir veiksmažodžio: abzugeben, anzurufen.",
+					"Besimokantieji klysta dviejose vietose. Pirma, supainioja haben ir sein: su asmeniu, kuris turi ką nors padaryti, vartojamas haben, o su daiktu, su kuriuo ką nors reikia ar galima padaryti, – sein. Antra, praleidžia zu, galbūt pagal müssen pavyzdį; šioje konstrukcijoje sakinys be zu neteisingas. Lietuviškai po „turėti“ eina vien bendratis be jokio žodelio, todėl apie zu reikia pagalvoti atskirai.",
+					"Kontrastiniame pavyzdyje vartojamas paprastas modalinis veiksmažodis: Du musst das bis morgen erledigen. Po müssen, können ir kitų modalinių veiksmažodžių bendratis eina be zu, o haben ir sein šioje konstrukcijoje jo visada reikalauja. Palyginkite Du musst das erledigen ir Du hast das zu erledigen: reikšmė panaši, bet zu yra tik antrajame sakinyje. Lietuviškai abu galima išversti su „turi“, todėl vertimas skirtumo neparodo."
+				],
+				"examples": [
+					{
+						"id": "b2-haben-zu-1",
+						"text": "Du hast das bis morgen zu erledigen.",
+						"translation": "Turi tai sutvarkyti iki rytojaus (griežtas nurodymas).",
+						"focus": "zu erledigen",
+						"distractors": [
+							"erledigen",
+							"zu erledigt",
+							"um zu erledigen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-haben-zu-2",
+						"text": "Das ist leider nicht zu ändern.",
+						"translation": "Deja, to pakeisti negalima.",
+						"focus": "zu ändern",
+						"distractors": [
+							"ändern",
+							"zu geändert",
+							"ändernd"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-3",
+						"text": "Die Formulare sind bis Freitag abzugeben.",
+						"translation": "Formas reikia pateikti iki penktadienio.",
+						"focus": "abzugeben",
+						"distractors": [
+							"zu abgeben",
+							"abgeben",
+							"abgeben zu"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-4",
+						"text": "Die Mitarbeiter haben die Regeln zu beachten.",
+						"translation": "Darbuotojai privalo laikytis taisyklių.",
+						"focus": "haben",
+						"distractors": [
+							"sind",
+							"werden",
+							"müssen"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-haben-zu-5",
+						"text": "Ich habe noch viel zu tun.",
+						"translation": "Dar turiu daug darbo.",
+						"focus": "zu tun",
+						"distractors": [
+							"tun",
+							"zu getan",
+							"um zu tun"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-6",
+						"text": "Diese Aufgabe ist leicht zu lösen.",
+						"translation": "Šią užduotį lengva išspręsti.",
+						"focus": "ist",
+						"distractors": [
+							"hat",
+							"wird",
+							"muss"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-haben-zu-7",
+						"text": "Du musst das bis morgen erledigen.",
+						"translation": "Tu turi tai sutvarkyti iki rytojaus (įprastas pasakymas su modaliniu veiksmažodžiu).",
+						"focus": "erledigen",
+						"distractors": [
+							"zu erledigen",
+							"erledigt",
+							"erledigst"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"haben",
+					"sein",
+					"zu",
+					"müssen"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "je nachdem, ob/wie and ob ... oder (alternatives)",
+			"lesson": {
+				"id": "b2-je-nachdem",
+				"level": "b2",
+				"title": "je nachdem, ob/wie ir ob ... oder: nelygu ar / kaip, ar ..., ar ...",
+				"summary": "Je nachdem, ob/wie ... reiškia „nelygu ar / kaip ...“, „pagal tai, ar / kaip ...“. Ob ... oder (nicht) sako, kad nesvarbu, kuri galimybė teisinga; po jo einančiame pagrindiniame sakinyje dažniausiai lieka įprasta žodžių tvarka.",
+				"pattern": [
+					"je nachdem, ob / wie / wann + ... + veiksmažodis (gale)",
+					"Ob ... oder nicht, veiksnys + veiksmažodis + ...",
+					"Ob jung oder alt, ..."
+				],
+				"body": [
+					"Je nachdem reiškia „nelygu“, „pagal tai“ ir įveda šalutinį sakinį su ob, wie ar kitu klausiamuoju žodžiu (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Po je nachdem paprastai rašomas kablelis, o šalutinio sakinio veiksmažodis eina į galą. Ob (ar) vartojamas, kai yra dvi galimybės, taip arba ne, o wie (kaip, koks) – kai kalbama apie būdą ar laipsnį: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
+					"Sakinys su je nachdem gali eiti pirmas, ir tada pagrindinis sakinys prasideda veiksmažodžiu, arba po pagrindinio sakinio. Pokalbyje je nachdem dažnai vartojamas vienas kaip trumpas atsakymas: Kommst du morgen? Je nachdem. (Žiūrint kaip.) Nepainiokite jo su je ... desto, kuris reiškia proporciją (kuo daugiau, tuo geriau), nors abu prasideda je.",
+					"Ob ... oder (nicht) sako, kad nesvarbu, kuri galimybė teisinga, kaip lietuvių „ar ..., ar ne“: Ob du mitkommst oder nicht, wir fahren morgen los. Toks sakinys dažniausiai eina prieš pagrindinį, o pagrindiniame sakinyje tada paprastai lieka įprasta žodžių tvarka su veiksniu pirmoje vietoje. Tas pats galioja trumpoms formoms be veiksmažodžio: Ob jung oder alt, alle hatten Spaß (Ar jauni, ar seni – visiems buvo smagu). Tipiška klaida – wenn arba falls vietoj ob; šioje konstrukcijoje reikia ob. Padeda lietuviškas skirtumas: „ar“ yra ob, o „jei“ – wenn arba falls. Lietuviškai kartojame „ar ..., ar ...“, o vokiškai antroji dalis prijungiama su oder, ne antru ob.",
+					"Kontrastiniame pavyzdyje vartojamas vienas nachdem, be je: Nachdem wir gegessen hatten, gingen wir spazieren. Tai laiko jungtukas „po to, kai“ iš B1, neturintis nieko bendra su „nelygu“. Je nachdem visada sudarytas iš abiejų dalių, o kai įveda sakinį, po jo eina ob arba klausiamasis žodis; vienas nachdem dažniausiai vartojamas su Plusquamperfekt ir pasako, kas įvyko pirmiau."
+				],
+				"examples": [
+					{
+						"id": "b2-je-nachdem-1",
+						"text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+						"translation": "Nelygu koks bus oras, važiuosime prie jūros arba liksime namie.",
+						"focus": "Je nachdem",
+						"distractors": [
+							"Je desto",
+							"Nachdem",
+							"Wie nachdem"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-je-nachdem-2",
+						"text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+						"translation": "Spręsime pagal tai, ar ateis pakankamai žmonių.",
+						"focus": "ob",
+						"distractors": [
+							"dass",
+							"wenn",
+							"weil"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-je-nachdem-3",
+						"text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+						"translation": "Kelionė trunka nuo dviejų iki trijų valandų, nelygu koks intensyvus eismas.",
+						"focus": "wie",
+						"distractors": [
+							"ob",
+							"was",
+							"dass"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-je-nachdem-4",
+						"text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+						"translation": "Ar tu važiuosi kartu, ar ne, mes rytoj išvykstame.",
+						"focus": "Ob",
+						"distractors": [
+							"Wenn",
+							"Dass",
+							"Falls"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-je-nachdem-5",
+						"text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+						"translation": "Ar tau tai patinka, ar ne, taisyklės galioja visiems.",
+						"focus": "oder",
+						"distractors": [
+							"und",
+							"aber",
+							"noch"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-je-nachdem-6",
+						"text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+						"translation": "Pavalgę mes ėjome pasivaikščioti (pirmiau pavalgėme, paskui ėjome).",
+						"focus": "Nachdem",
+						"distractors": [
+							"Je nachdem",
+							"Je",
+							"Ob"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nachdem",
+					"je",
+					"ob",
+					"oder",
+					"wie"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Adjectives with fixed prepositions (stolz auf, zufrieden mit, abhängig von)",
+			"lesson": {
+				"id": "b2-adjective-prepositions",
+				"level": "b2",
+				"title": "Būdvardžiai su pastoviais prielinksniais: stolz auf, zufrieden mit, abhängig von",
+				"summary": "Daug būdvardžių reikalauja tam tikro prielinksnio ir linksnio (stolz auf + galininkas, zufrieden mit + naudininkas, abhängig von + naudininkas). Pažodžiui iš lietuvių kalbos jų dažnai neišversi, todėl prielinksnį mokykitės kartu su būdvardžiu.",
+				"pattern": [
+					"sein + (prielinksnis + daiktavardis) + būdvardis",
+					"stolz auf + galininkas / zufrieden mit + naudininkas / abhängig von + naudininkas",
+					"Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+				],
+				"body": [
+					"Daug vokiškų būdvardžių reikalauja vieno tam tikro prielinksnio, visai kaip veiksmažodžiai su prielinksniais (warten auf, denken an) iš B1. Nei prielinksnio, nei linksnio negalima nustatyti pagal taisyklę, todėl mokykitės jų kartu su būdvardžiu: stolz auf + galininkas (besididžiuojantis kuo), zufrieden mit + naudininkas (patenkintas kuo), abhängig von + naudininkas (priklausomas nuo ko), interessiert an + naudininkas (susidomėjęs kuo), bekannt für + galininkas (žinomas dėl ko), gespannt auf + galininkas (smalsaujantis, nekantriai laukiantis ko), dankbar für + galininkas (dėkingas už ką).",
+					"Būdvardis su prielinksnine konstrukcija dažniausiai vartojamas su sein arba werden. Prielinksninė konstrukcija gali eiti prieš būdvardį (Ich bin mit meinem Job zufrieden) arba po jo (Ich bin zufrieden mit meinem Job); pirmasis variantas neutralesnis, antrasis labai dažnas šnekamojoje kalboje. Klausimas apie daiktą sudaromas su wo(r) + prielinksnis (Worauf bist du gespannt? Wovon ist das abhängig?), o toliau einantį šalutinį sakinį praneša da(r) + prielinksnis: Ich bin stolz darauf, dass ...",
+					"Lietuviams sunku todėl, kad lietuviškai dažnai pakanka vieno įnagininko be prielinksnio: didžiuotis kuo, būti patenkintam kuo, domėtis kuo. Vokiškai kiekvienu atveju reikia kito prielinksnio: ne stolz mit ir ne stolz von, o stolz auf; zufrieden mit; ne interessiert mit ir ne interessiert in, o interessiert an. Kai kurie prielinksniai sutampa: priklausomas nuo – abhängig von (ne abhängig auf), dėkingas už – dankbar für. Žinomas dėl ko yra bekannt für. Žiūrėkite ir linksnio: su šiais būdvardžiais mit, von ir an reikalauja naudininko, auf ir für – galininko.",
+					"Kontrastinis pavyzdys rodo sangrąžinį veiksmažodį sich interessieren für: Ich interessiere mich sehr für moderne Kunst. Veiksmažodis vartojamas su für ir galininku, o būdvardis interessiert – su an ir naudininku: Ich bin an moderner Kunst sehr interessiert. Reikšmė ta pati, bet prielinksnis ir linksnis skiriasi, todėl išmokite abi formas kartu."
+				],
+				"examples": [
+					{
+						"id": "b2-adjective-prepositions-1",
+						"text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+						"translation": "Tėvai labai didžiuojasi savo dukterimi.",
+						"focus": "auf",
+						"distractors": [
+							"von",
+							"an",
+							"mit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-2",
+						"text": "Bist du mit deinem neuen Job zufrieden?",
+						"translation": "Ar esi patenkintas savo nauju darbu?",
+						"focus": "mit",
+						"distractors": [
+							"von",
+							"auf",
+							"an"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-3",
+						"text": "Viele Regionen sind vom Tourismus abhängig.",
+						"translation": "Daugelis regionų yra priklausomi nuo turizmo.",
+						"focus": "vom",
+						"distractors": [
+							"am",
+							"zum",
+							"beim"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-4",
+						"text": "Ich bin an moderner Kunst sehr interessiert.",
+						"translation": "Esu labai susidomėjęs šiuolaikiniu menu.",
+						"focus": "an",
+						"distractors": [
+							"für",
+							"auf",
+							"über"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-5",
+						"text": "Ich interessiere mich sehr für moderne Kunst.",
+						"translation": "Aš labai domiuosi šiuolaikiniu menu.",
+						"focus": "für",
+						"distractors": [
+							"an",
+							"auf",
+							"über"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "b2-adjective-prepositions-6",
+						"text": "Worauf bist du so gespannt?",
+						"translation": "Ko taip nekantriai lauki?",
+						"focus": "Worauf",
+						"distractors": [
+							"Wovon",
+							"Woran",
+							"Womit"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-adjective-prepositions-7",
+						"text": "Wovon ist der Preis abhängig?",
+						"translation": "Nuo ko priklauso kaina?",
+						"focus": "Wovon",
+						"distractors": [
+							"Worauf",
+							"Woran",
+							"Wofür"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"stolz",
+					"zufrieden",
+					"abhängig",
+					"interessiert",
+					"bekannt",
+					"gespannt"
+				]
+			}
+		}
+	]
+}
