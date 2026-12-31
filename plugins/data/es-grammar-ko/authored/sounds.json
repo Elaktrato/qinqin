@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "다섯 모음",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "다섯 모음: /a e i o u/",
+				"summary": "스페인어 모음은 다섯 개이고, 강세가 있든 없든 언제나 제소리를 지켜요. 짧고 또렷하며 중간에 변하지 않는 소리예요. casa, mesa, piso, todo, luna에서, 그리고 chocolate의 모든 음절에서 이 모음들을 온전히 들을 수 있어요.",
+				"pattern": [
+					"a /a/: casa; e /e/: mesa; i /i/: piso; o /o/: todo; u /u/: luna",
+					"모든 모음은 짧고, 끝에서 다른 소리로 미끄러지지 않음: se는 영어 say와 다르고, no는 영어 know와 다름",
+					"강세 없는 모음도 제소리를 그대로 지킴: chocolate, Barcelona, noche"
+				],
+				"body": [
+					"스페인어에는 모음 소리가 다섯 개뿐이고, 모음 글자 하나는 그중 한 소리를 나타내요. 이 앱의 발음 표기는 마드리드의 소리를 빗금 사이에 IPA(국제 음성 기호)로 적은 것이고, ˈ 표시는 강세가 있는 음절 바로 앞에 와요. /a/는 ‘ㅏ’와 비슷한 열린 소리예요: casa(집) /ˈkasa/. /e/는 ‘ㅔ’와 비슷해요: mesa(탁자) /ˈmesa/. /i/는 ‘ㅣ’와 비슷하고 짧아요: piso(아파트) /ˈpiso/. /o/는 ‘ㅗ’보다 입을 조금 더 벌리고 입술의 힘을 빼서 덜 둥글게 내요: todo(모두, 모든 것) /ˈtoðo/(/ð/는 b, v, d를 다루는 과에 나오는 부드러운 d예요). /u/는 ‘ㅜ’와 비슷하고 짧아요: luna(달) /ˈluna/. 이것이 전부예요. 긴 모음과 짧은 모음의 짝도 없고, 강세가 옮겨 간다고 소리가 바뀌는 모음도 없어요.",
+					"다섯 소리는 한국어 화자에게 어렵지 않지만, 영어를 먼저 배우면서 생긴 습관 두 가지는 버려야 해요. 첫째는 모음 끝을 미끄러뜨리는 습관이에요. 영어 say와 know는 끝에서 다른 소리로 넘어가지만 스페인어 se와 no는 움직이지 않아요. mesa가 ‘메이사’가 되지 않도록 모음이 끝날 때까지 혀와 입술을 그대로 두세요. 둘째는 모음을 약하게 흐리는 습관이에요. 영어에서는 강세 없는 모음이 대부분 짧고 흐린 ‘어’ 같은 소리가 되지만(about의 a, chocolate의 두 번째 o), 스페인어에서는 절대 그렇게 되지 않아요. chocolate(초콜릿)는 네 모음을 모두 온전히 내는 /t͡ʃokoˈlate/이고, Barcelona(바르셀로나) /baɾθeˈlona/에서 강세 없는 a, e, a는 강세 있는 o만큼 또렷해요. 음절마다 걸리는 시간이 거의 같아서 스페인어는 고르고 빠른 리듬으로 들려요.",
+					"강세를 넣으려다가 모음을 길게 끄는 것도 조심하세요. 스페인어 모음은 강세가 있어도 짧아요. piso는 ‘피이소’가 아니에요. o와 u에서 입술을 너무 둥글게 내밀지도 마세요. 스페인어에서는 입술을 조금만 둥글려요. 단어 끝의 e도 흐려지지 않는 온전한 /e/예요: noche(밤) /ˈnot͡ʃe/, nombre(이름) /ˈnombɾe/. 또 한국어에서는 자음이 겹치면 사이에 ‘ㅡ’를 넣기 쉬운데, 스페인어에는 ‘ㅡ’라는 모음이 없어요. nombre는 ‘놈브레’처럼 세 음절이 아니라 nom-bre 두 음절이에요.",
+					"누구에게나 통하는 규칙이 하나 있어요. que, qui, gue, gui의 u를 빼면, 눈에 보이는 모음은 단어 끝에서도 모두 발음해요. 영어 make의 e처럼 소리 나지 않는 e는 스페인어에 없어요. nube(구름)는 nu-be 두 음절이고 calle(거리)도 두 음절이에요. 단어가 길어 보이면 모든 모음을 빠르고 또렷하게 말하세요. 그러면 제대로 들려요."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "탁자",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "아파트",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "다 좋아요.",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "달",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "초콜릿",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "바르셀로나",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "밤(하루의 밤 시간)",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "강세와 강세 부호",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "강세의 위치와 강세 부호",
+				"summary": "간단한 규칙 두 가지만 알면 스페인어 단어의 어느 음절에 강세가 있는지 알 수 있어요. 규칙에서 벗어나는 단어에는 강세 부호(tilde)를 적어요: café, árbol, música, canción. 강세 부호는 tú와 tu 같은 짧은 단어를 구별해 주기도 해요.",
+				"pattern": [
+					"모음, n, s로 끝남 → 끝에서 두 번째 음절에 강세: casa, hablan, libros",
+					"그 밖의 자음으로 끝남 → 마지막 음절에 강세: hotel, Madrid, hablar",
+					"이 규칙에서 벗어나는 강세는 부호로 표시: café, árbol, música, canción"
+				],
+				"body": [
+					"두 음절 이상인 스페인어 단어에는 대개 조금 더 크고 길게 말하는 강세 음절이 하나 있어요. 어느 음절인지는 철자가 알려 줘요. 모음이나 n, s로 끝나는 단어는 끝에서 두 번째 음절에 강세가 있어요: casa(집) /ˈkasa/, hablan(그들은 말한다) /ˈaβlan/, libros(책들) /ˈliβɾos/. 그 밖의 자음으로 끝나는 단어는 마지막 음절에 강세가 있어요: hotel(호텔) /oˈtel/, Madrid(마드리드) /maˈðɾið/, hablar(말하다) /aˈβlaɾ/. 발음 표기에서는 ˈ 표시가 강세 음절 바로 앞에 와요.",
+					"이 규칙에서 벗어나는 단어는 강세가 있는 모음 위에 강세 부호(´)를 적어요. 스페인어로는 tilde라고 해요. café(커피) /kaˈfe/와 canción(노래) /kanˈθjon/은 모음과 n으로 끝나지만 강세가 끝에 있고, árbol(나무) /ˈaɾβol/과 lápiz(연필) /ˈlapiθ/는 다른 자음으로 끝나지만 강세가 끝에서 두 번째 음절에 있어요. 끝에서 세 번째 음절에 강세가 있는 단어에는 언제나 부호가 있어요: música(음악) /ˈmusika/, teléfono(전화) /teˈlefono/, sábado(토요일) /ˈsaβaðo/. 규칙이 마지막 글자를 기준으로 하기 때문에 복수형이 되면서 부호가 없어지거나 생기기도 해요: canción은 canciones가 되고, joven(젊은)은 jóvenes가 돼요. 강세 부호 덕분에 처음 보는 단어도 올바르게 소리 내어 읽을 수 있어요.",
+					"강세 부호에 따라 뜻이 달라지기도 해요. el papa(교황) /ˈpapa/와 papá(아빠) /paˈpa/, hablo(나는 말한다) /ˈaβlo/와 habló(그는/그녀는 말했다) /aˈβlo/, esta(이)와 está(~에 있다, 어떤 상태이다)는 서로 다른 말이에요. 철자가 같은 짧은 단어 몇 쌍도 부호로 구별해요. 부호가 있는 쪽은 강세를 넣어 말하고, 없는 쪽은 강세 없이 다음 단어에 붙여 말해요. tú(너)와 tu(너의), él(그)과 el(정관사), sí(네)와 si(만약 ~면), más(더)와 mas(그러나, 문학적인 글에만 나와요)가 그런 쌍이에요: tú tienes(너는 가지고 있다), tu coche(네 차); sí, quiero(응, 원해), si quieres(네가 원하면). 오늘날의 맞춤법에서는 solo(오직)와 este(이것)를 보통 부호 없이 써요.",
+					"한국어 표준어에는 단어의 뜻을 가르는 강세가 없어서, 한국어 화자는 강세 부호를 지나치고 모든 음절을 똑같은 세기로 읽기 쉬워요. 그러면 papa와 papá, hablo와 habló가 구별되지 않아요. 영어를 먼저 배운 사람은 teléfono를 영어 telephone처럼 ‘TEléfono’로 읽기도 하고, 부호를 놓치면 música를 ‘muSIca’로 읽게 돼요. 말하기 전에 강세 부호부터 찾으세요. 강세 부호는 장식이 아니며, 글에서 빠뜨리면 맞춤법이 틀린 거예요."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "커피",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "나무",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "음악",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "노래",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "전화",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "우리 아빠는 일을 많이 해요.",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "그녀는 아나와 이야기했어요.",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "너는 차 있어?",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b와 v, d: 모음 사이에서 부드러워지는 소리",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b와 v, 그리고 d: 쉼 뒤에서는 단단하게, 모음 사이에서는 부드럽게",
+				"summary": "스페인에서 b와 v는 같은 소리예요. 쉼 뒤나 m, n 뒤에서는 입술을 완전히 닫는 b이고, 모음 사이에서는 입술을 반쯤만 닫는 부드러운 소리예요. 글자 d도 똑같이 움직이고, Madrid처럼 단어 끝에 오면 약해지거나 아예 들리지 않아요.",
+				"pattern": [
+					"b와 v → 쉼이나 m, n 뒤에서는 /b/: vino, ambos, un vaso; 그 밖에는 부드러운 /β/: la vaca, uva, el vino",
+					"d → 쉼이나 n, l 뒤에서는 /d/: donde, falda, el dedo; 그 밖에는 부드러운 /ð/: cada, nada, todo",
+					"단어 끝의 d → 아주 약하고, 마드리드에서는 자주 안 들림: Madrid, usted, verdad"
+				],
+				"body": [
+					"스페인어는 한 소리를 두 글자로 적어요. b와 v는 소리가 완전히 같아요. baca(자동차 지붕 짐받이)와 vaca(암소)는 똑같이 들리고, 어느 글자를 쓰는지는 단어마다 외워야 해요. 이 소리는 두 가지로 나타나요. 쉼 뒤와 m, n 뒤에서는 두 입술을 완전히 닫았다가 여는 b예요: vino(와인) /ˈbino/, ambos(둘 다) /ˈambos/, un vaso(컵 하나) /um ˈbaso/(앞의 n은 m으로 바뀌어요). 그 밖의 자리, 특히 모음 사이에서는 두 입술이 가까워지기만 하고 완전히 닿지는 않아서 공기가 계속 흘러요: uva(포도) /ˈuβa/, Cuba(쿠바) /ˈkuβa/, la vaca /la ˈβaka/, el vino /el ˈβino/. 발음을 다루는 과에서는 이 부드러운 소리를 /β/로 적어요.",
+					"글자 d도 같은 방식이에요. 쉼 뒤와 n, l 뒤에서는 완전히 막았다가 터뜨리는 d인데, 혀끝을 잇몸이 아니라 윗니 뒷면에 대요: donde(~하는 곳) /ˈdonde/, falda(치마) /ˈfalda/, el dedo(손가락) /el ˈdeðo/. 그 밖의 자리에서는 혀끝을 윗니에 가볍게 가져가기만 하고 공기를 막지 않은 채 목청을 울리는 부드러운 소리 /ð/가 돼요: cada(각각의, ~마다) /ˈkaða/, nada(아무것도) /ˈnaða/, todo(모두) /ˈtoðo/. 단어 끝의 d는 더 약해요. 마드리드에서는 거의 안 들리거나 아예 소리 나지 않는 일이 많고, 가볍게 /θ/로 말하는 마드리드 사람도 있어요: Madrid /maˈðɾið/, usted(상대를 높여 부르는 말) /usˈteð/, verdad(진실) /beɾˈðað/. 편한 말투에서는 cansado(피곤한)를 cansao라고 하는 것도 들려요. 알아듣기만 하고, 말하거나 쓸 때는 cansado라고 하세요.",
+					"영어를 먼저 배운 사람은 v를 영어 very처럼 윗니를 아랫입술에 대고 내기 쉬운데, 스페인어에는 이 소리가 없어요. vino는 b 소리로 시작해요. 한국어 ‘ㅂ’, ‘ㄷ’도 그대로 옮기면 안 돼요. ‘비’, ‘도’처럼 말의 첫머리에 오는 ‘ㅂ’, ‘ㄷ’은 목청이 울리지 않아서 스페인어 p, t처럼 들릴 수 있으니, vino와 donde는 처음부터 목청을 울리세요. 반대로 모음 사이에서 입술이나 혀를 꽉 막으면 uva와 cada가 무겁고 느리게 들려요. 영어 ladder의 dd를 ‘ㄹ’처럼 빠르게 튕기는 습관도 조심하세요. cada를 그렇게 말하면 cara(얼굴)로 들려요. /ð/는 혀를 튕기지 말고 공기를 부드럽게 흘리고, /β/는 입술의 힘을 빼세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "와인",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "물 한 컵",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "포도",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "어디에 있어요?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "매일",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "마드리드 분이세요?",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "손가락",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "진실",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c, z, s와 qu: distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c, z, s와 qu: 스페인의 distinción(구별)",
+				"summary": "스페인에서 z와, e나 i 앞의 c는 혀끝을 이 사이에 두고 내는 /θ/ 소리이고, s는 언제나 s예요. 그래서 casa와 caza, coser와 cocer는 서로 다른 단어예요. /k/ 소리를 어떻게 적는지, lápiz가 왜 lápices가 되는지도 배워요.",
+				"pattern": [
+					"z, 그리고 e나 i 앞의 c → /θ/(혀끝을 이 사이에 두는 소리): zapato, cine, cerveza, gracias",
+					"s → /s/, 모음 앞에서 울리는 z 소리가 되지 않음: casa, mesa, rosa; 그래서 casa ≠ caza, coser ≠ cocer",
+					"/k/ → ca, que, qui, co, cu: casa, queso, aquí, cosa, cuna; e 앞에서 z → c: lápiz, lápices"
+				],
+				"body": [
+					"스페인 대부분의 지역에서는 학습자에게 낯선 구별을 해요. z와, e나 i 앞의 c는 /θ/로 발음해요. 혀끝을 윗니와 아랫니 사이에 살짝 두고 목청을 울리지 않은 채 공기를 내보내는 소리로, 한국어에는 없어요: zapato(신발) /θaˈpato/, cine(영화관) /ˈθine/, cerveza(맥주) /θeɾˈβeθa/, gracias(고맙습니다) /ˈɡɾaθjas/. 글자 s는 /s/예요. 스페인 중부와 북부에서는 혀끝을 윗잇몸 쪽으로 들어 올려서 내기 때문에(설첨음 s) ‘시’의 ‘ㅅ’ 쪽으로 살짝 기운 소리로 들릴 수 있어요. 그렇다고 과장해서 ‘샤’, ‘슈’의 ‘ㅅ’처럼 내지는 마세요. /θ/와 /s/는 다른 소리라서 casa(집) /ˈkasa/와 caza(사냥) /ˈkaθa/는 다른 단어이고, coser(바느질하다) /koˈseɾ/와 cocer(삶다, 익히다) /koˈθeɾ/도 그래요.",
+					"이것을 distinción(구별)이라고 해요. 안달루시아의 많은 지역과 카나리아 제도, 라틴 아메리카 전체에서는 seseo라고 해서 z와, e나 i 앞의 c를 /s/로 말해요. 그래서 casa와 caza가 똑같이 들려요. seseo도 완전히 올바른 스페인어지만, 이 앱은 스페인 중부의 distinción을 기준으로 해요. 반대 방향으로 바꾸지는 마세요. s를 /θ/로 말하면 안달루시아의 일부 지역을 빼고는 혀 짧은 소리로 들려요.",
+					"/k/ 소리는 a, o, u 앞에서는 c로, e, i 앞에서는 qu로 적고, 이때 u는 소리 나지 않아요: casa, cosa(물건, 것), cuna(요람), queso(치즈) /ˈkeso/, aquí(여기) /aˈki/. k는 kilo(킬로) 같은 몇몇 외래어에만 나와요. 스페인어 /k/는 ‘ㅋ’처럼 숨을 세게 내뿜지 않아서 ‘ㄲ’에 더 가깝게 들려요. /θ/ 소리는 a, o, u 앞에서는 z로, e, i 앞에서는 c로 적어요: zapato, azúcar(설탕), cena(저녁 식사), cine. 그래서 z로 끝나는 단어에 -es가 붙으면 z가 c로 바뀌어요: lápiz(연필)는 lápices, vez(번, 차례)는 veces, luz(빛)는 luces가 돼요.",
+					"한국어 화자가 자주 하는 실수는 /θ/를 ‘ㅅ’이나 ‘ㅆ’으로 내는 거예요. 한글로도 cerveza를 ‘세르베사’로 적으니 더 그렇게 되기 쉽지만, 그러면 casa와 caza의 구별이 사라져요. z를 영어식으로 ‘ㅈ’처럼 읽어서 zapato를 ‘자파토’라고 하는 것도 틀려요. s에서는 두 가지를 조심하세요. ‘시’의 ‘ㅅ’은 ‘ㅣ’ 앞에서 ‘쉬’에 가까운 소리로 바뀌지만, 스페인어 sí(네)의 s는 casa의 s와 똑같은 /s/예요. 또 영어 music처럼 모음 사이의 s를 울려서 rosa를 ‘로자’로 읽지 마세요. 스페인어 s는 모음 앞에서 울리지 않아요. z와 ce, ci는 /θ/로, s는 목청을 울리지 않는 또렷한 /s/로 지키세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "신발",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "영화관",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "맥주 한 잔",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "정말 고맙습니다.",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "저는 단독 주택에 살아요.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "저는 단추를 하나 달아야 해요(바느질로).",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "치즈",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "연필 두 자루",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g, j와 gu, gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g와 j: jota, 부드러운 g, gu와 gü",
+				"summary": "글자 j와, e나 i 앞의 g는 jota예요. 입안 깊숙한 곳에서 거칠게 마찰시켜 내는 강한 소리예요. 그 밖의 g는 g 소리로, 쉼이나 n 뒤에서는 단단하고 모음 사이에서는 부드러워요. u를 발음하는지는 gue, gui와 güe, güi라는 철자가 알려 줘요.",
+				"pattern": [
+					"j, 그리고 e나 i 앞의 g → /x/(혀 뒤쪽의 거친 마찰음): jamón, joven, gente, página",
+					"g + a, o, u, 자음 → 쉼이나 n 뒤에서는 단단한 /ɡ/: gato, tengo; 그 밖에는 부드러운 /ɣ/: agua, lago",
+					"gue, gui: u는 소리 나지 않음(guerra, guitarra); güe, güi: u를 발음함(pingüino, vergüenza)"
+				],
+				"body": [
+					"글자 j와, e나 i 앞의 g는 jota라는 소리를 나타내고 /x/로 적어요: jamón(하몬, 스페인식 생햄) /xaˈmon/, joven(젊은) /ˈxoβen/, gente(사람들) /ˈxente/, página(쪽, 페이지) /ˈpaxina/. 스페인에서는 혀 뒤쪽을 입천장 깊숙한 곳에 가까이 대고 마찰이 뚜렷하게 들리도록 내서, 한국어 ‘ㅎ’보다 훨씬 강해요. 카나리아 제도와 안달루시아 일부, 라틴 아메리카의 많은 지역에서는 ‘하’의 ‘ㅎ’에 더 가까운 부드러운 소리지만, 이 앱은 스페인 중부의 강한 jota를 기준으로 해요. a, o, u 앞에서는 j로만 적을 수 있어요(jamón, joven, jugar(놀다)). e와 i 앞에서는 두 글자를 다 쓰기 때문에 단어마다 외워야 해요: jefe(상사)이지만 gente, jirafa(기린)이지만 girar(돌다)예요.",
+					"a, o, u와 자음 앞에서 g는 g 소리예요. 쉼 뒤와 n 뒤에서는 완전히 막았다가 터뜨리는 단단한 /ɡ/예요: gato(고양이) /ˈɡato/, tengo(나는 가지고 있다) /ˈtenɡo/(앞의 n은 ‘텡고’의 받침 ‘ㅇ’처럼 입 뒤쪽에서 나는데, 발음 표기에는 n으로 적어요). 그 밖의 자리, 특히 모음 사이에서는 혀 뒤쪽이 입천장에 가까워지기만 하고 닿지 않는 부드러운 /ɣ/가 돼요: agua(물) /ˈaɣwa/, lago(호수) /ˈlaɣo/, algo(무언가) /ˈalɣo/, el gato /el ˈɣato/.",
+					"e나 i 앞에서 단단한 g 소리를 적으려면 g 뒤에 소리 나지 않는 u를 넣어요: guerra(전쟁) /ˈɡera/, guitarra(기타) /ɡiˈtara/, Miguel(미겔, 남자 이름). 이 u를 발음해야 할 때는 위에 점 두 개, 곧 diéresis를 찍어요: pingüino(펭귄) /pinˈɡwino/, vergüenza(부끄러움, 창피) /beɾˈɣwenθa/. 그래서 gui는 /ɡi/이지만 güi는 /ɡwi/예요.",
+					"한국어 화자는 jota를 약한 ‘ㅎ’으로 내기 쉬워요. ‘고향’을 빨리 말할 때처럼 한국어 ‘ㅎ’은 모음 사이에서 더 약해지지만, página의 jota는 그 자리에서도 강하게 긁는 소리예요. ‘힘’의 ‘ㅎ’처럼 ‘ㅣ’ 앞에서 소리 내는 자리가 앞으로 옮겨 가는 것도 조심하세요. gente와 página에서도 jamón과 똑같이 입 뒤쪽에서 내야 해요. 영어 gentle에 이끌려 gente를 ‘젠테’로 읽는 것도 흔한 실수예요. g도 살펴보세요. 말 첫머리의 ‘ㄱ’은 목청이 울리지 않아서 gato가 ‘카토’처럼 들릴 수 있으니 처음부터 목청을 울리세요. 모음 사이에서는 반대로 꽉 막은 g가 딱딱하게 들리니까, agua에서는 혀의 힘을 빼고 /ɣ/로 내세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "하몬(스페인식 생햄)",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "사람들",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "쪽(페이지)",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "물",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "저는 고양이가 한 마리 있어요.",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "기타",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "펭귄",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "전쟁",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll과 y: yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll과 y: 하나의 소리(yeísmo)",
+				"summary": "오늘날 스페인 대부분의 지역에서 ll과 y는 똑같이 들려요. ‘야’, ‘요’의 첫소리에 마찰을 조금 더한 소리예요: calle, llamar, yo, playa. ‘~와/과, 그리고’라는 뜻으로 혼자 쓰인 y는 모음 i이고(tú y yo), 단어 끝의 y는 이중 모음을 닫는 짧은 i예요: hoy, muy.",
+				"pattern": [
+					"ll, 그리고 모음 앞의 y → 똑같은 /ʝ/(yeísmo): calle, llamar, yo, playa",
+					"n이나 l 뒤, 또는 강조할 때 /ʝ/는 ‘먼지’의 ‘ㅈ’에 가깝게 들리기도 함: cónyuge, el yate, ¡yo!",
+					"‘~와/과’라는 뜻의 y → 모음 /i/: tú y yo; 단어 끝의 y → 짧은 반모음 /j/: hoy, rey, muy"
+				],
+				"body": [
+					"오늘날 스페인 사람들은 대부분 ll과 모음 앞의 y를 똑같이 발음해요. 이것을 yeísmo라고 하고, 발음 표기에서는 이 소리를 /ʝ/로 적어요: calle(거리) /ˈkaʝe/, llamar(부르다) /ʝaˈmaɾ/, me llamo(내 이름은 ~이다) /me ˈʝamo/, yo(나) /ʝo/, playa(해변) /ˈplaʝa/. ‘야’, ‘요’를 시작할 때의 소리와 비슷하지만, 혀 가운데를 입천장에 더 가까이 붙여서 마찰이 조금 들려요. 두 철자의 소리가 같기 때문에 pollo(닭고기)와 poyo(돌 벤치)는 똑같이 들리고, 철자는 단어마다 외워야 해요.",
+					"모음 사이에서는 부드러운 소리예요. n이나 l 뒤에서, 그리고 단어를 강조할 때는 더 강해져서 ‘먼지’의 ‘ㅈ’처럼 울리는 소리에 가깝게 들리기도 해요: cónyuge(배우자) /ˈkonʝuxe/, el yate(요트) /el ˈʝate/, 강조한 ¡Yo!(나!). 발음 표기는 어느 경우에나 /ʝ/로 적어요. 아르헨티나와 우루과이에서는 같은 글자를 ‘샤’의 첫소리나 그 소리를 목청을 울려 낸 소리로 말해서 llamo가 ‘샤모’처럼 들려요. 이것은 라틴 아메리카의 발음이고 여기서 배우는 기준은 아니에요. ll의 옛 발음 /ʎ/는 ‘빌려’의 ‘ㄹㄹ’과 비슷한 소리인데, 스페인 북부 시골의 일부 사람들과 남아메리카 일부 지역에 아직 남아 있어요. 이 앱은 yeísmo를 따라요.",
+					"단어 y(~와/과, 그리고)는 그냥 모음 /i/예요: tú y yo(너와 나) /tu i ʝo/. 단어 끝의 y도 모음 쪽에 속해요. 이중 모음을 끝맺는 짧은 i이고, 발음 표기에서는 /j/로 적어요: hoy(오늘) /oj/, rey(왕) /rej/, muy(매우) /muj/, estoy(나는 ~에 있다, 어떤 상태이다) /esˈtoj/. 모두 한 음절로 붙여 말하기 때문에 hoy는 두 음절인 한국어 ‘오이’보다 짧아요.",
+					"한국어 화자는 ‘야’, ‘요’를 말하듯이 /ʝ/를 너무 약하게 내기 쉬워요. 혀를 입천장에 조금 더 붙이세요. 철자에 이끌려 ll을 ‘ㄹㄹ’로 읽는 것도 흔한 실수예요. paella(파에야)는 /paˈeʝa/이지 ‘파엘라’가 아니고, calle에는 l 소리가 전혀 없어요. l 뒤에 y를 붙인 소리로 읽어도 안 돼요."
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "거리",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "제 이름은 아나예요.",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "해변",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "저는 마드리드 출신이에요.",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "커피와 차",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "아주 잘",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "왕",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "파에야",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r와 rr: 한 번 튕기기와 떨기",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r와 rr: 한 번 튕기는 소리와 떠는 소리",
+				"summary": "스페인어에는 r 소리가 두 가지 있어요. pero와 caro처럼 한 번 빠르게 튕기는 소리와, perro, carro, rosa처럼 혀를 떠는 소리예요. 이 차이로 단어가 달라지기 때문에 pero(하지만)와 perro(개)가 똑같이 들리면 안 돼요.",
+				"pattern": [
+					"모음 사이, 같은 음절의 자음 뒤, 음절 끝의 r 하나 → 튕기는 /ɾ/: pero, caro, tres, hablar",
+					"rr, 그리고 단어 첫머리나 n, l, s 뒤의 r → 떠는 /r/: perro, rosa, Enrique, alrededor",
+					"pero ≠ perro, caro ≠ carro, coro ≠ corro: 튕기느냐 떠느냐에 따라 단어가 달라짐"
+				],
+				"body": [
+					"튕기는 소리 /ɾ/는 혀끝이 윗니 바로 뒤 잇몸을 아주 빠르게 한 번 치는 소리예요. 한국어 ‘나라’, ‘머리’처럼 모음 사이에 오는 ‘ㄹ’이 바로 이 소리예요. 모음 사이의 r 하나, 같은 음절 안에서 자음 뒤에 오는 r(tres, otro(다른), libro(책)), 음절 끝, 곧 다른 자음 앞이나 단어 끝의 r는 튕기는 소리예요: pero(하지만) /ˈpeɾo/, caro(비싼) /ˈkaɾo/, tres(셋) /tɾes/, hablar(말하다) /aˈβlaɾ/. 단어 끝의 r는 항상 발음해요.",
+					"떠는 소리 /r/는 혀끝이 윗니 뒤 잇몸에서 두세 번 또는 그 이상 떨리는 소리예요. 모음 사이에서는 rr로 적어요: perro(개) /ˈpero/, carro(수레) /ˈkaro/. 단어 첫머리의 r와 n, l, s 뒤의 r는 하나만 적어도 떠는 소리예요: rosa(장미) /ˈrosa/, la rosa /la ˈrosa/, Enrique(엔리케, 남자 이름) /enˈrike/, alrededor(주위에) /alreðeˈðoɾ/, Israel(이스라엘) /israˈel/. 자음 뒤나 단어 첫머리에는 절대 rr를 겹쳐 쓰지 않아요.",
+					"두 소리에 따라 단어가 달라지기 때문에, 한 소리만 다른 짝을 연습해 두면 좋아요: pero(하지만)와 perro(개), caro(비싼)와 carro(수레, 스페인에서 자동차는 el coche예요), coro(합창단)와 corro(둥글게 모인 사람들). Es caro, pero me gusta(비싸지만 마음에 들어요)는 짧게 두 번 튕기고, El perro come(개가 먹고 있어요)는 길게 떨면서 말해 보세요.",
+					"한국어 화자에게 모음 사이의 r는 쉬워요. ‘나라’의 ‘ㄹ’로 내면 돼요. 어려운 것은 다른 자리예요. 단어 끝의 r를 받침 ‘ㄹ’로 읽으면 l 소리가 되고, 빠뜨리면 hablar가 habla(그는/그녀는 말한다)로 들려요. 혀끝을 한 번 가볍게 튕기며 끝내세요. ‘ㄹㄹ’은 l로 들리기 때문에 pero를 ‘펠로’처럼 말하면 pelo(머리카락)가 돼요. tres에는 ‘ㅡ’를 넣지 말고 t와 r를 바로 이으세요. perro의 rr를 ‘ㄹ’ 하나로 내면 pero가 되고 말아요. 떠는 소리는 연습이 필요해요. tres처럼 tr나 dr에서 시작해서 소리를 늘려 보세요. 아직 안 될 때는 혀를 뒤로 마는 영어식 r보다 힘 있게 한 번 튕기는 소리가 나아요."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "비싸지만 마음에 들어요.",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "개가 먹고 있어요.",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "셋(숫자 3)",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "장미",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "엔리케(남자 이름)",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "저는 이야기하고 싶어요.",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "이 차는 아주 비싸요.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch, ñ, h와 x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch, ñ, h와 x",
+				"summary": "ch는 언제나 ‘ㅊ’과 비슷한 소리이고, ñ는 ‘냐’, ‘뇨’의 첫소리와 비슷한 한 소리이며, h는 항상 소리 나지 않아요. 글자 x는 보통 /ks/인데, 자음 앞에서는 /s/로만 말하는 일이 많고 México에서는 jota예요.",
+				"pattern": [
+					"ch → /t͡ʃ/(‘ㅊ’과 비슷함): chico, coche, mucho; ñ → /ɲ/(‘뇨’의 첫소리): año, España, mañana",
+					"h는 항상 소리 없음: hola, hay, ahora, zanahoria(ch 안에서만 구실을 함; 외래어 hámster는 jota)",
+					"x → 모음 사이에서 /ks/: taxi, examen; 자음 앞에서는 흔히 /s/: extranjero; México에서는 /x/"
+				],
+				"body": [
+					"ch는 두 글자로 적지만 한 소리 /t͡ʃ/예요: chico(남자아이) /ˈt͡ʃiko/, coche(자동차) /ˈkot͡ʃe/, mucho(많이) /ˈmut͡ʃo/. ‘ㅊ’과 비슷하지만 ‘ㅊ’만큼 숨을 세게 내뿜지는 않아요. ‘샤’, ‘슈’처럼 마찰만 있는 소리로 내면 안 돼요. ñ도 한 소리 /ɲ/예요. 혀 가운데를 입천장에 대고 내는 소리로, ‘냐’, ‘뇨’의 ‘ㄴ’과 비슷해요. ‘니오’처럼 n 뒤에 긴 i를 따로 붙이지 말고 짧게 한 번에 움직이세요: año(해, 년) /ˈaɲo/, España(스페인) /esˈpaɲa/, mañana(내일, 아침) /maˈɲana/. 글자 위의 물결표를 빠뜨리지 마세요. 물결표가 없으면 año가 입에 올리고 싶지 않은 다른 단어가 돼요.",
+					"글자 h는 항상 소리 나지 않아요: hola(안녕) /ˈola/, hay(~이/가 있다) /aj/, ahora(지금) /aˈoɾa/, zanahoria(당근) /θanaˈoɾja/, hablar(말하다) /aˈβlaɾ/. ch의 일부일 때만 구실을 하고, hámster(햄스터) 같은 몇몇 외래어에서는 jota로 말해요. h가 소리 나지 않으니 hola와 ola(파도)는 똑같이 들리고, hay와 ay(아야)도 그래요.",
+					"글자 x는 모음 사이에서 /ks/예요: taxi(택시) /ˈtaksi/, examen(시험) /ekˈsamen/. 자음 앞에서는 스페인 사람들 대부분이 일상 말투에서 /s/로만 말해요: extranjero(외국의, 외국) /estɾanˈxeɾo/, explicar(설명하다) /espliˈkaɾ/. 또박또박 말하는 사람은 /ks/를 지키고, 둘 다 맞아요. México(멕시코), Texas(텍사스), Oaxaca(와하카)와 몇몇 옛 이름에서는 x가 jota를 적던 옛 철자로 남아 있어요: México /ˈmexiko/, mexicano(멕시코의, 멕시코 사람).",
+					"한국어 화자는 글자 h를 보면 ‘ㅎ’을 넣기 쉬워요. 한국어 ‘호텔’에 익숙해서 hotel에서 특히 그렇고, hoy(오늘)나 hablar에서도 마찬가지예요. 스페인어에서는 바로 모음으로 시작해요. hola는 ‘홀라’가 아니라 ‘올라’에 가까워요. ñ를 그냥 n으로 읽으면 España는 ‘Espana’가 되고 año는 아까 말한 그 다른 단어가 돼요. México를 한국어 ‘멕시코’처럼 ks로 읽는 것도 조심하세요. 가운데 소리는 jota예요. examen을 영어 exam처럼 gz로 울려서 읽지도 마세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "자동차",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "해(열두 달)",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "스페인",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "안녕, 어떻게 지내?",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "지금은 안 돼요.",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "택시",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "저는 외국에 살아요.",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "멕시코",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "이중 모음과 모음 분립",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "이중 모음과 모음 분립: 한 음절인가 두 음절인가",
+				"summary": "약모음 i와 u는 강모음과 만나면 한 음절로 합쳐져요: bueno, tiene, aire. 강모음끼리 만나면 leer처럼 따로따로 두 음절이 되고, 강모음 옆의 i나 u에 강세 부호가 있을 때도 둘로 나뉘어요: día, país, Raúl.",
+				"pattern": [
+					"i나 u가 a, e, o와 만나거나 i와 u가 만남 → 한 음절: bueno, tiene, aire, ciudad, hoy",
+					"강모음(a, e, o) 둘 → 두 음절: le-er, ma-es-tro, pa-se-o",
+					"강모음 옆의 i나 u에 강세 부호가 있으면 둘로 나뉨: dí-a, pa-ís, rí-o, ba-úl; Ra-úl, 하지만 cau-sa"
+				],
+				"body": [
+					"스페인어에는 강모음 세 개(a, e, o)와 약모음 두 개(i, u)가 있어요. 약모음이 강모음 옆에 오거나 i와 u가 나란히 오면 한 음절로 미끄러지듯 합쳐지고, 이것을 이중 모음이라고 해요. 이때 약모음은 짧은 반모음이 되고, 발음 표기에서는 /j/(‘야’의 첫소리)와 /w/(‘와’의 첫소리)로 적어요: bueno(좋은) /ˈbweno/, tiene(그는/그녀는 가지고 있다) /ˈtjene/, aire(공기) /ˈajɾe/, ciudad(도시) /θjuˈðað/, causa(원인) /ˈkawsa/, seis(여섯) /sejs/, euro(유로) /ˈewɾo/, hoy(오늘) /oj/. 이중 모음은 강세 규칙에서 한 음절로 세요. 그래서 bueno는 bue-no 두 음절이에요. 동사 형태 중에는 모음 세 개가 한 음절에 들어가는 것도 있어요: estudiáis(너희는 공부한다) /estuˈðjajs/.",
+					"한 단어 안에서 또박또박 말할 때 강모음 둘은 합쳐지지 않아요. 각각 자기 음절과 온전한 소리를 지켜요(빨리 말할 때나 단어와 단어 사이에서는 합쳐지기도 하는데, 단어를 이어 말하기를 다루는 과에서 배워요). leer(읽다)는 le-er /leˈeɾ/, maestro(선생님)는 ma-es-tro /maˈestɾo/, paseo(산책)는 pa-se-o /paˈseo/, teatro(극장)는 te-a-tro예요.",
+					"강모음 옆의 약모음에 강세 부호가 있으면 이중 모음이 깨져요. i나 u가 강세를 받는 온전한 모음이 되어 따로 한 음절을 이뤄요. día(날)는 dí-a /ˈdia/, país(나라)는 pa-ís /paˈis/이고, río(강) /ˈrio/, frío(추위, 차가운) /ˈfɾio/, baúl(궤, 트렁크) /baˈul/도 그래요. tenía(나는/그는 가지고 있었다)는 te-ní-a /teˈnia/예요. 이 부호는 일반 강세 규칙으로는 필요 없는 자리에도 적어요. 두 모음이 떨어져 있다는 것을 보여 주기 때문이에요. u에 강세가 있는 두 음절의 Raúl(라울) /raˈul/과, au가 한 음절인 causa /ˈkawsa/를 비교해 보세요.",
+					"한국어 화자는 한글로 적은 대로 모음마다 한 음절씩 읽기 쉬워요. bueno를 ‘부에노’ 세 음절로, tiene를 ‘티에네’ 세 음절로, seis를 ‘세이스’ 세 음절로 읽는 식이에요. bueno의 ue는 ‘웨’처럼, tiene의 ie는 ‘예’처럼 한 번에 미끄러지는 소리이고, seis는 전체가 한 음절이에요. 그렇다고 ‘보노’처럼 모음 하나로 줄여도 안 돼요. euro를 한국어 ‘유로’처럼 읽는 것도 흔한 실수예요. 스페인어에서는 글자마다 제소리를 지켜서, seis는 또렷한 e로 시작하고 euro는 e 다음에 u가 이어져요. tiene도 긴 i 하나가 아니라 반모음과 e가 있는 /ˈtjene/예요."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "아주 좋은",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "그 아이는 여섯 살이에요.",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "유로(화폐)",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "날",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "나라",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "도시",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "라울(남자 이름)",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "저는 책을 읽고 싶어요.",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "단어를 이어 말하기",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "말할 때 단어를 이어 말하기",
+				"summary": "스페인어는 구 안의 단어들을 이어서 말해요. 단어 끝 자음은 다음 모음에 붙고, 모음끼리는 합쳐지거나 미끄러지듯 이어지고, n은 b, p, m 앞에서 m으로 바뀌어요. 부드러운 b, d, g도 단어의 경계를 넘어 나타나요.",
+				"pattern": [
+					"단어 끝 자음 + 모음 → 한 음절: los amigos(lo-sa-mi-gos), el agua, un euro",
+					"같은 모음은 합쳐지고 다른 모음은 이어짐: la amiga, de España; mi amigo, todo el día",
+					"b, v, p, m 앞의 n → /m/: un poco, en Barcelona; 모음 뒤에서는 부드러운 /β ð ɣ/: la boca, mi dedo"
+				],
+				"body": [
+					"스페인어에서는 구 전체가 긴 단어 하나인 것처럼 단어들이 끊기지 않고 이어져요. 단어 끝의 자음은 다음 단어의 첫 모음에 붙어요. los amigos(친구들) /los‿aˈmiɣos/는 lo-sa-mi-gos처럼, el agua(물)는 e-la-gua처럼, un euro(1유로)는 u-neu-ro처럼 들려요. 발음 표기에서는 이어지는 자리를 ‿로 나타내요. ‘옷이’를 ‘오시’로 읽는 한국어의 연음과 비슷해요. 다만 한국어에서는 ‘옷 안’을 ‘오단’으로 읽듯이 받침소리가 바뀌는 경우가 있지만, 스페인어 los의 s는 그대로 s로 이어져요. 단어마다 끊어 읽으면서 모음 앞에서 목을 한 번 막지도 마세요. 말이 뚝뚝 끊기고 외국인처럼 들려요. 자음을 모음으로 바로 미끄러뜨리세요.",
+					"모음끼리도 이어져요. 단어 경계에서 같은 모음 둘이 만나면 조금 더 긴 모음 하나로 합쳐져요. la amiga(여자인 친구) /la‿aˈmiɣa/는 거의 ‘lamiga’처럼, de España(스페인의, 스페인 출신의) /de‿esˈpaɲa/는 ‘des-pa-ña’처럼 들려요. 서로 다른 모음 둘은 이중 모음과 비슷하게 한 음절로 미끄러져요: mi amigo(내 친구) /mi‿aˈmiɣo/, 그리고 to-doel-dí-a처럼 들리는 todo el día(하루 종일) /ˈtoðo‿el ˈdia/.",
+					"b, v, d, g의 규칙은 단어 안에서와 마찬가지로 단어 사이에서도 통해요. 모음 뒤에서는 부드러워요: la boca(입) /la ˈβoka/, mi dedo(내 손가락) /mi ˈðeðo/, la gata(암고양이) /la ˈɣata/. n 뒤에서는 단단하고, d는 l 뒤에서도 단단해요: un dedo(손가락 하나) /un ˈdeðo/, el dedo(손가락) /el ˈdeðo/, un gato(고양이 한 마리) /un ˈɡato/.",
+					"n도 다음 소리에 따라 바뀌어요. b, v, p, m 앞에서는 철자는 그대로 n이지만 소리는 /m/이 돼요: un poco(조금) /um ˈpoko/, en Barcelona(바르셀로나에) /em baɾθeˈlona/, un vaso(컵 하나) /um ˈbaso/, con Pedro(페드로와) /kom ˈpeðɾo/. ca, co, cu, qu의 /k/ 앞과 g, j 앞에서는 받침 ‘ㅇ’처럼 입 뒤쪽에서 나요: tengo(나는 가지고 있다), cinco(다섯), un gato. 발음 표기에는 n으로 적어요. 부드럽게 이어 말하면 저절로 일어나는 변화이니 억지로 막지 마세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "친구들",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "저는 스페인 출신이에요.",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "내 친구(남자 한 명)",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "하루 종일",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "조금",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "저는 바르셀로나에 살아요.",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "저는 손가락 하나가 아파요.",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "입",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "평서문과 의문문의 억양",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "억양: 평서문과 의문문",
+				"summary": "평서문과 의문사가 있는 의문문은 끝을 내리고, 예/아니요로 답하는 의문문은 끝을 올려요. 예/아니요 의문문은 평서문과 단어가 똑같은 경우가 많아요. 글에서는 의문문을 ¿로, 감탄문을 ¡로 열고, 스페인에서는 문장 끝에 ¿verdad?, ¿no?, ¿vale?를 자주 붙여요.",
+				"pattern": [
+					"평서문과 의문사 의문문은 끝을 내림: Tienes hambre. ¿Dónde vives?",
+					"예/아니요 의문문은 끝을 올리고, 어순은 흔히 평서문과 같음: ¿Tienes hambre?",
+					"¿ ?와 ¡ !로 열고 닫음; 덧붙이는 말: ¿verdad?, ¿no?는 올림; ¿vale?는 제안을 맺으며 조금만 올리거나 내림"
+				],
+				"body": [
+					"스페인어 평서문은 끝에서 음이 내려가요: Tienes hambre(너 배고프구나)는 ham-bre에서 목소리가 내려가요. 의문사가 있는 의문문도 내려가요: ¿Dónde vives?(너 어디 살아?), ¿Cómo te llamas?(너 이름이 뭐야?). 의문사가 가장 높고, 거기서부터 목소리가 내려와요. 한국어에서는 ‘어디 살아요?’처럼 의문사가 있어도 끝을 부드럽게 올려 묻는 일이 많아서 스페인어에서도 끝을 올리기 쉬워요. 그러면 놀랐거나 같은 질문을 다시 하는 것처럼 들려요.",
+					"예/아니요로 답하는 의문문은 평서문과 단어가 완전히 같은 경우가 많고, 억양만으로 질문이 돼요. 강세가 있는 마지막 음절에서 목소리가 조금 낮아졌다가 끝까지 올라가요. Tienes hambre는 내려가고, ¿Tienes hambre?(너 배고파?)는 ham-에서 낮고 -bre에서 올라가요. 한국어 ‘배고파.’와 ‘배고파?’가 억양으로만 구별되는 것과 같아요. ¿Vives en Madrid?(너 마드리드에 살아?)도 평서문 Vives en Madrid의 끝을 올린 거예요. 영어를 먼저 배운 사람은 do 같은 말을 찾거나 어순을 꼭 바꿔야 한다고 생각하기 쉬운데, 스페인어에는 그런 조동사가 필요 없고 어순을 바꾸지 않아도 돼요. 끝을 올리기만 하면 충분해요. 의문사의 문법은 A1의 의문문 과에서 배워요.",
+					"글에서는 의문문을 ¿로 열고 ?로 닫으며, 감탄문을 ¡로 열고 !로 닫아요: ¡Qué bien!(정말 잘됐다!). 여는 부호는 문장 중간이라도 질문이나 감탄이 시작되는 자리에 와요: Y tú, ¿de dónde eres?(그럼 너는, 어디 출신이야?). 한국어에는 여는 부호가 없어서 빠뜨리기 쉬우니 조심하세요.",
+					"스페인에서는 평서문 뒤에 짧은 말을 덧붙여요. ¿verdad?와 ¿no?는 듣는 사람에게 확인을 구하는 말이고 끝을 올려요: Eres de Madrid, ¿verdad?(너 마드리드 출신이지, 맞지?), Hace frío, ¿no?(날씨가 춥네, 그렇지?). ¿vale?(알았지?, 괜찮지?)는 제안이나 지시를 맺는 말이에요. 그렇다는 대답을 기대하기 때문에 진짜 질문과 달리 조금만 올리거나 오히려 내려요: Quedamos a las ocho, ¿vale?(여덟 시에 만나자, 알았지?). 대답은 간단히 Vale(알았어, 좋아)이고 끝을 내려요. vale는 스페인의 특징이 아주 강한 말이에요. 라틴 아메리카에서는 드물고, 대신 ¿está bien?이나 ¿ok?라고 해요."
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "너 어디 살아?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "너 배고파?",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "너 배고프구나.",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "너 마드리드에 살아?",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "너 마드리드 출신이지, 맞지?",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "날씨가 춥네, 그렇지?",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "여덟 시에 만나자, 알았지?",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "정말 잘됐다!",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

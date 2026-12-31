@@ -111,6 +111,7 @@ func TestBundledGrammarTranslations(t *testing.T) {
 		"es-grammar-it": {"it", "es-grammar"},
 		"es-grammar-pt": {"pt", "es-grammar"},
 		"es-grammar-ja": {"ja", "es-grammar"},
+		"es-grammar-ko": {"ko", "es-grammar"},
 		"es-grammar-zh": {"zh", "es-grammar"},
 		"es-grammar-ru": {"ru", "es-grammar"},
 		"pt-grammar-hr": {"hr", "pt-grammar"},

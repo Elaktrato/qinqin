@@ -109,6 +109,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"es-grammar-it":   {"CC BY-SA 4.0", "AI model", "Italian-speaking teachers", "not yet by a person", "estimates", "Spain", "es-grammar"},
 		"es-grammar-pt":   {"CC BY-SA 4.0", "AI model", "Portuguese-speaking teachers", "not yet by a person", "estimates", "Spain", "es-grammar"},
 		"es-grammar-ja":   {"CC BY-SA 4.0", "AI model", "Japanese-speaking teachers", "not yet by a person", "estimates", "Spain", "es-grammar"},
+		"es-grammar-ko":   {"CC BY-SA 4.0", "AI model", "Korean-speaking teachers", "not yet by a person", "estimates", "Spain", "es-grammar"},
 		"es-grammar-zh":   {"CC BY-SA 4.0", "AI model", "Chinese-speaking teachers", "not yet by a person", "estimates", "Spain", "es-grammar"},
 		"es-grammar-ru":   {"CC BY-SA 4.0", "AI model", "Russian-speaking teachers", "not yet by a person", "estimates", "Spain", "es-grammar"},
 		"ms-grammar":      {"CC BY-SA 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Indonesian", "Malaysia"},
