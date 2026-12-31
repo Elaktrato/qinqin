@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "일곱 모음과 강세 부호",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "일곱 모음: 닫힌 e, o와 열린 e, o, 그리고 강세 부호",
+				"summary": "이탈리아어는 모음 글자는 다섯 개이지만 모음 소리는 일곱 개예요. e와 o에 닫힌 소리(/e/, /o/)와 열린 소리(/ɛ/, /ɔ/)가 따로 있거든요: pésca(낚시), pèsca(복숭아). 강세 부호는 강세가 있는 끝 모음에만 쓰고, 모양은 à와 é의 두 가지예요: città, caffè, perché.",
+				"pattern": [
+					"a /a/, i /i/, u /u/; e: 닫힌 /e/(sera) 또는 열린 /ɛ/(bene); o: 닫힌 /o/(sole) 또는 열린 /ɔ/(nove)",
+					"강세가 있든 없든 모든 모음을 온전하게: pomodoro /pomoˈdɔro/, 미끄러지는 소리도 흐린 ‘어’도 없음",
+					"강세 있는 끝 모음에 부호: à ì ò ù, è(열린 소리), é(닫힌 소리): città, caffè, perché; è(~이다) ≠ e(그리고)"
+				],
+				"body": [
+					"이탈리아어에는 모음 글자가 다섯 개, 모음 소리가 일곱 개 있어요. 이 앱의 발음 표기는 표준 발음을 빗금 사이에 IPA(국제 음성 기호)로 적은 것이고, ˈ 표시는 강세가 있는 음절 바로 앞에 와요. /a/는 ‘ㅏ’와 비슷한 열린 소리예요: casa(집) /ˈkasa/. /i/는 ‘ㅣ’, /u/는 ‘ㅜ’와 비슷하지만 /u/는 입술을 더 둥글게 내밀어요. 글자 e에는 소리가 두 가지 있어요. sera(저녁) /ˈsera/의 닫힌 /e/는 혀를 ‘ㅣ’ 쪽으로 조금 올려 내는 ‘ㅔ’이고, bene(잘) /ˈbɛne/의 열린 /ɛ/는 턱을 더 내리고 입을 더 벌려서 내요. 글자 o에도 두 가지가 있어요. sole(해) /ˈsole/의 닫힌 /o/는 ‘ㅗ’와 비슷하고, nove(아홉) /ˈnɔve/의 열린 /ɔ/는 ‘ㅗ’보다 입을 더 벌리되 입술은 둥글게 유지해요. 이 차이는 강세가 있는 음절에만 있고, 강세가 없는 e와 o는 언제나 닫힌 소리예요. 이 차이만으로 구별되는 단어도 몇 쌍 있어요: pésca(낚시) /ˈpeska/와 pèsca(복숭아) /ˈpɛska/, vénti(스물) /ˈventi/와 vènti(바람들) /ˈvɛnti/. 보통의 철자에는 이 차이가 드러나지 않고, 사전에서는 é/è와 ó/ò로 표시해요. 또 강세 있는 모음이 단어의 마지막이 아닌 열린음절(모음으로 끝나는 음절)에 있으면 조금 더 길어져요(casa). 발음 표기에는 이 길이를 표시하지 않아요.",
+					"표준 발음은 토스카나에서 왔고, 이탈리아 중부가 가장 잘 지키고 있어요. 북부와 남부에서는 많은 단어의 e나 o를 표준과 반대로 발음해요. 예를 들어 밀라노 사람은 perché를 열린 e로, bene를 닫힌 e로 말할 때가 많아요. 교육받은 사람 중에도 이렇게 말하는 사람이 많아요. 지역 차이일 뿐 틀린 발음이 아니고, 이 때문에 오해가 생기는 일도 드물어요. 자주 쓰는 단어는 표준 모음과 함께 외우세요. è(~이다), bene(잘), sette(일곱), bello(아름다운), nove(아홉), otto(여덟), buono(좋은)는 열린 소리이고, perché(왜), sera(저녁), sole(해), nome(이름), molto(많이)는 닫힌 소리예요. 쓸모 있는 규칙도 하나 있어요. 강세가 있는 이중 모음 ie와 uo에서는 모음이 거의 언제나 열린 소리예요: piede(발) /ˈpjɛde/, buono(좋은) /ˈbwɔno/.",
+					"한국어 화자에게 어려운 것은 열린 소리와 닫힌 소리의 구별이에요. 오늘날 한국어에서는 ‘ㅔ’와 ‘ㅐ’를 구별하지 않고 말하는 사람이 많아서, /e/와 /ɛ/도 같은 소리로 들리기 쉬워요. 열린 소리에서는 턱을 더 내린다고 생각하세요. 영어를 먼저 배우면서 생긴 습관 두 가지도 버려야 해요. 첫째는 모음 끝을 미끄러뜨리는 습관이에요. 이탈리아어 me(나를)와 no(아니요)는 영어 may나 know처럼 다른 소리로 넘어가지 않아요. 둘째는 모음을 약하게 만드는 습관이에요. 영어에서는 강세 없는 모음이 흐린 ‘어’ 같은 소리로 변하는 일이 많지만, 이탈리아어는 모든 모음을 온전하게 지켜요. pomodoro(토마토) /pomoˈdɔro/에는 또렷한 모음이 네 개 있어요. 끝 모음은 문법에도 중요해요: amico(남자인 친구), amica(여자인 친구), amici(친구들), amiche(여자인 친구들). 끝의 e를 흐리지 마세요. bene는 온전한 /e/로 끝나요.",
+					"강세 부호는 다음 세 경우에만 써요. 첫째, 두 음절 이상인 단어에서 강세가 끝 모음에 있을 때예요. 둘째, 한 음절 단어가 모음 글자 두 개로 끝나고 강세가 둘째 모음에 있을 때예요: può(할 수 있다), già(이미), più(더), giù(아래로). 다만 qui(여기)와 qua(이쪽)에는 부호가 없고, 첫째 모음에 강세가 있는 mai(결코), poi(그다음에), lui(그)에도 필요 없어요. 셋째, 한 음절 단어 몇 개를 철자가 같은 짝과 구별할 때예요: è(~이다)와 e(그리고), sì(네)와 si(재귀 대명사), là(저기)와 la(정관사), dà(준다)와 da(~에서), né(~도 아니다)와 ne(그것에 대해), tè(차)와 te(너를). a, i, o, u에는 언제나 à 방향의 부호(accento grave)를 써요: città(도시), lunedì(월요일), però(하지만), virtù(미덕). e에서는 부호가 소리를 알려 줘요. 열린 e에는 è(è, caffè, cioè), 닫힌 e에는 é(perché, poiché, benché, né, ventitré)를 써요. perchè나 caffé라고 쓰는 것은 이탈리아 사람도 자주 하는 실수예요. 대문자는 È이고, E 뒤에 아포스트로피를 붙인 것이 아니에요."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "저는 시내에 가요.",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "왜 안 돼요?",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "커피가 준비됐어요.",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "그녀는 이탈리아 사람이에요.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "마르코와 안나는 여기 있어요.",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "이 복숭아는 달아요.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "저희 할아버지는 낚시를 아주 좋아하세요.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "아홉 시예요.",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "강세의 위치",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "강세의 위치: parole piane, sdrucciole, tronche",
+				"summary": "이탈리아어 단어는 대부분 끝에서 두 번째 음절에 강세가 있어요(parlo). 끝에서 세 번째에 있는 단어도 많고(tavolo, parlano), 마지막 음절에 있는 두 음절 이상의 단어에는 강세 부호를 적어요(città). 단어 중간에는 부호를 쓰지 않으니 강세를 단어와 함께 외우세요.",
+				"pattern": [
+					"piana, 끝에서 두 번째 음절에 강세(대부분의 단어): parlo, amico, ragazza",
+					"sdrucciola, 끝에서 세 번째: tavolo, telefono, macchina; parla → parlano, abita → abitano",
+					"tronca, 마지막 음절, 두 음절 이상이고 모음으로 끝나면 부호를 꼭 씀: città, perché, lunedì; 단어 중간에는 부호 없음: tavolo(tàvolo로 쓰지 않음)"
+				],
+				"body": [
+					"이탈리아어에는 모든 단어에 통하는 강세 규칙은 없지만 뚜렷한 경향이 있어요. 단어 대부분은 끝에서 두 번째 음절에 강세가 있는 parole piane예요: parlo(나는 말한다) /ˈparlo/, amico(친구) /aˈmiko/, ragazza(여자아이) /raˈɡatt͡sa/. 자주 쓰는 단어 중에는 끝에서 세 번째 음절에 강세가 있는 parole sdrucciole도 많아요: tavolo(탁자) /ˈtavolo/, telefono(전화) /teˈlɛfono/, macchina(자동차) /ˈmakkina/, piccolo(작은) /ˈpikkolo/. parole tronche는 마지막 음절에 강세가 있어요. 두 음절 이상이고 모음으로 끝나는 tronca에는 언제나 강세 부호를 적어요: città(도시) /t͡ʃitˈta/, perché(왜), caffè(커피), lunedì(월요일) /luneˈdi/. 동사 현재형에서 loro(그들) 형태는 단수형의 강세 자리를 그대로 지켜요. 그래서 강세가 끝에서 한 음절 더 멀어져요: parla(그는/그녀는 말한다) /ˈparla/와 parlano(그들은 말한다) /ˈparlano/, abita(그는/그녀는 산다)와 abitano(그들은 산다) /ˈabitano/. telefona(그는/그녀는 전화한다)의 loro 형태 telefonano /teˈlɛfonano/는 강세가 끝에서 네 번째 음절에 있어요.",
+					"스페인어와 달리 이탈리아어는 단어 중간에 강세 부호를 쓰지 않아요. tavolo, telefono, macchina를 부호 없이 쓰고, 강세 자리는 이탈리아 사람들처럼 단어와 함께 익혀요. 사전에는 강세가 표시되어 있어요. 문맥만으로 두 단어가 구별되지 않을 때는 글쓴이가 부호를 붙이기도 해요: àncora(닻) /ˈankora/와 ancora(다시, 아직) /anˈkora/, prìncipi(왕자들)와 princìpi(원칙들). 하지만 일상적인 글에서는 이런 단어도 부호 없이 써요. 반면 강세 있는 끝 모음의 부호는 철자의 일부라서 뺄 수 없어요. citta는 틀린 철자이고, città가 맞는 단어예요.",
+					"한국어 표준어에는 단어의 뜻을 가르는 강세가 없어서, 한국어 화자는 모든 음절을 비슷한 세기로 읽기 쉬워요. 영어를 먼저 배운 사람은 강세를 영어의 자리로 옮기기도 해요. telefono의 강세는 영어 telephone과 달라서 te-LE-fo-no예요. Milano(밀라노)는 MI-lan-o가 아니라 mi-LA-no이고, Napoli(나폴리)는 NA-po-li예요. 가장 흔한 실수는 동사의 loro 형태에서 나와요. parlano, abitano, lavorano(그들은 일한다)의 강세는 parlo, abito, lavoro와 같은 자리에 있어요. parLAno나 abiTAno라고 하면 안 돼요. 강세에 따라 단어가 달라지기도 해요: papa(교황) /ˈpapa/와 papà(아빠) /paˈpa/, parlo(나는 말한다)와 parlò(그는/그녀는 말했다, 주로 글에서 쓰는 과거 시제), ancora와 àncora. 강세 없는 모음도 제소리를 온전히 지키니까, 강세는 다른 모음을 삼켜서 만드는 것이 아니라 강세 있는 모음을 더 길고 크고 높게 내서 만들어요."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "저는 이탈리아어를 해요.",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "그 테이블은 비어 있어요.",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "그들은 영어를 해요.",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "저는 작은 도시에 살아요.",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "전화가 울려요.",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "월요일에 저는 일해요.",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "빵 좀 더 먹을래?",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "그들은 어디에 살아요?",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c와 g: 단단한 소리와 부드러운 소리",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c와 g: 단단한 소리와 부드러운 소리, ch와 gh, 소리 나지 않는 i",
+				"summary": "c와 g는 a, o, u 앞에서 단단한 소리(/k/, /ɡ/), e와 i 앞에서 부드러운 소리(/t͡ʃ/, /d͡ʒ/)예요: casa, cena, gatto, gelato. h를 넣으면 e, i 앞에서도 단단하고(chi, ghiaccio), 소리 나지 않는 i를 넣으면 a, o, u 앞에서도 부드러워요(ciao, giallo).",
+				"pattern": [
+					"c, g + a, o, u 또는 자음 → 단단한 /k/, /ɡ/: casa, cuore, classe; gatto, gola, grande(gli, gn은 따로)",
+					"c, g + e, i → 부드러운 /t͡ʃ/, /d͡ʒ/: cena, cinema; gelato, giro",
+					"ch, gh + e, i → 단단함: chi, che, ghiaccio; ci, gi + a, o, u → 부드러움, i는 묵음: ciao, giallo, giorno"
+				],
+				"body": [
+					"글자 c와 g에는 소리가 두 가지씩 있고, 바로 뒤의 글자가 소리를 결정해요. a, o, u 앞과 자음 앞에서는 단단한 소리예요. c는 casa(집) /ˈkasa/, cosa(것), classe(학급)에서처럼 /k/이고, g는 gatto(고양이) /ˈɡatto/, gola(목), grande(큰)에서처럼 /ɡ/예요. 한 소리를 나타내는 gli와 gn은 예외이고, 다음 과에서 다뤄요. e와 i 앞에서는 부드러운 소리예요. c는 cena(저녁 식사) /ˈt͡ʃena/, cinema(영화관) /ˈt͡ʃinema/에서처럼 /t͡ʃ/이고, g는 gelato(아이스크림) /d͡ʒeˈlato/, giro(한 바퀴) /ˈd͡ʒiro/에서처럼 /d͡ʒ/예요. 그래서 한 단어의 여러 형태에서 같은 글자가 다르게 소리 나기도 해요: amico(친구) /aˈmiko/, amici(친구들) /aˈmit͡ʃi/.",
+					"철자로 이 규칙을 바꾸는 방법이 두 가지 있어요. e나 i 앞에서 c와 g를 단단하게 유지하려면 뒤에 h를 써요: chi(누구) /ki/, che(무엇) /ke/, chiave(열쇠) /ˈkjave/, ghiaccio(얼음) /ˈɡjatt͡ʃo/, spaghetti(스파게티) /spaˈɡetti/. 이 h에는 소리가 없어요. 반대로 a, o, u 앞에서 c와 g를 부드럽게 하려면 발음하지 않는 i를 써요: ciao(안녕) /ˈt͡ʃao/, cioccolato(초콜릿) /t͡ʃokkoˈlato/, giallo(노란) /ˈd͡ʒallo/, giorno(날) /ˈd͡ʒorno/, giugno(6월). ciao는 세 음절이 아니라 두 음절이고, giorno도 두 음절이에요. 이 i는 대체로 강세가 있을 때만 들려요: farmacia(약국) /farmaˈt͡ʃia/, bugia(거짓말) /buˈd͡ʒia/.",
+					"영어의 ch는 잊으세요. 이탈리아어 ch는 언제나 /k/라서 Chianti(키안티)는 /ˈkjanti/, Michele(미켈레)는 /miˈkɛle/예요. 영어 church의 ch 같은 소리는 c나 ci로 적어요. /k/는 ‘ㅋ’처럼 숨을 세게 내뿜지 않아서 ‘ㄲ’에 더 가까워요. /ɡ/는 처음부터 목청을 울려요. ‘아기’의 ‘ㄱ’처럼 울리는 소리를 단어 첫머리에서도 내야 해요. e와 i 앞의 c는 /t͡ʃ/이고, /t͡s/나 /s/가 되지 않아요. ‘ㅊ’보다 숨을 약하게 내고 입술을 조금 내밀어 보세요. e와 i 앞의 g는 /d͡ʒ/예요. ‘바지’의 ‘ㅈ’처럼 울리는 소리에 가깝고, gelato의 첫소리부터 목청을 울려야 해요. 글자가 겹치면 소리를 더 오래 끌어요: faccia(얼굴) /ˈfatt͡ʃa/, oggi(오늘) /ˈɔdd͡ʒi/.",
+					"따라 할 필요는 없지만 알아 두면 좋은 지역 특징이 두 가지 있어요. 토스카나에서는 모음 사이의 단단한 c가 숨소리로 바뀔 때가 많아서 la casa가 거의 ‘라 하사’처럼 들려요. 로마와 중부의 많은 지역에서는 모음 사이에 하나만 있는 부드러운 c가 /ʃ/가 돼서 la cena가 ‘라 셰나’처럼 들려요. 둘 다 지역 발음이고, 표준 발음은 /k/와 /t͡ʃ/를 지켜요."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "그 집은 노란색이에요.",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "저녁 식사가 준비됐어요.",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "안녕, 어떻게 지내?",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "누구세요?",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "고양이가 자고 있어요.",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "아이스크림 하나 주세요.",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "오늘 무슨 요일이에요?",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "얼음은 차가워요.",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn, sc의 소리",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn, sc: 글자를 모아 적는 세 소리",
+				"summary": "gli는 한 소리 /ʎ/(figlio), gn은 스페인어 ñ과 같은 /ɲ/(bagno)이고, e나 i 앞의 sc는 /ʃ/예요(pesce, sciarpa). a, o, u, h 앞의 sc는 그대로 /sk/예요(scuola, schiena). 모음 사이에서 이 세 소리는 언제나 길어요.",
+				"pattern": [
+					"gli /ʎ/: gli, figlio, famiglia; gl + a, e, o, u는 /ɡl/: gloria, inglese",
+					"gn /ɲ/: bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/: pesce, sci; sci + a, o, u → /ʃ/, i는 대체로 묵음: sciarpa; sc + a, o, u, h → /sk/: scuola, schiena"
+				],
+				"body": [
+					"gli는 한 소리 /ʎ/를 나타내요. 혀를 센입천장에 넓게 붙이고 공기를 혀 양옆으로 내보내는 소리예요. ‘빨리’에서 ‘ㅣ’ 앞에 이어지는 ㄹㄹ 소리와 비슷해요. 관사이자 대명사인 gli /ʎi/, figlio(아들) /ˈfiʎʎo/, famiglia(가족) /faˈmiʎʎa/, aglio(마늘) /ˈaʎʎo/에서 들을 수 있어요. 다른 모음 앞에서 i는 철자일 뿐이라서 figlio는 fi-glio 두 음절이에요. i가 없으면 gl은 보통의 g와 l이에요: gloria(영광) /ˈɡlɔrja/, inglese(영어, 영국의) /iŋˈɡlese/. glicine(등나무) 같은 몇몇 학술적인 단어에서는 i 앞에서도 /ɡl/로 소리 나요.",
+					"gn은 /ɲ/이고, 스페인어의 ñ이나 프랑스어 champagne의 gn과 같은 소리예요. ‘어머니’의 ‘니’나 ‘뉴스’의 ‘뉴’를 말할 때처럼 혀 가운데를 입천장에 대고 한 번에 내요: bagno(욕실, 화장실) /ˈbaɲɲo/, signora(부인) /siɲˈɲora/, montagna(산) /monˈtaɲɲa/, gnocchi(뇨키) /ˈɲɔkki/. 영어 signal처럼 g와 n을 차례로 발음하지 마세요. e나 i 앞의 sc는 /ʃ/예요. ‘시’나 ‘셰’의 ‘ㅅ’과 비슷하지만 혀를 조금 더 뒤에 두고 입술을 살짝 내밀어요: pesce(생선) /ˈpeʃʃe/, scena(장면) /ˈʃɛna/, uscire(나가다) /uʃˈʃire/. a, o, u 앞에서는 소리 나지 않는 i를 넣어 적어요: sciarpa(목도리) /ˈʃarpa/, lasciare(두다, 떠나다) /laʃˈʃare/. 그 밖의 sc는 s 뒤에 k가 이어지는 소리예요: scuola(학교) /ˈskwɔla/, scala(계단). e와 i 앞에서는 h를 넣어 적어요: schiena(등, 허리) /ˈskjɛna/, scherzo(농담) /ˈskert͡so/.",
+					"이탈리아어의 sch는 /ʃ/가 아니에요. schiena는 /sk/로 시작해요. 메뉴에서 자주 보는 bruschetta(브루스케타)도 /bruˈsketta/이고, /ʃ/가 아니라 /sk/로 발음해요. 이때 s와 k 사이에 ‘ㅡ’를 넣지 마세요. gli와 gn도 한 소리로 내야 해요. famiglia를 fa-mig-lia로 끊으면 안 되고, lasagne(라자냐)는 /ɲe/로 끝나요.",
+					"모음 사이에서 이 세 소리는 언제나 길어요. 글자 묶음은 하나뿐이지만 다른 홑자음보다 잠깐 더 끌어요. 발음 표기에서는 겹쳐서 적어요: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. 북부 일부에서는 짧게 말하는데, 이것은 지역 발음이에요."
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "제 아들은 열 살이에요.",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "친구들이 도착하고 있어요.",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "욕실이 비어 있어요.",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "그 산은 높아요.",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "그 생선은 신선해요.",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "저는 학교에 가요.",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "저는 빨간 목도리가 하나 있어요.",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "저는 허리가 아파요.",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "겹자음",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "겹자음: 더 길게 끌고, 단어의 뜻을 바꾸는 소리",
+				"summary": "겹자음은 길게 발음하고, 그 길이에 따라 단어가 달라져요: caro(비싼)와 carro(수레), sete(갈증)와 sette(일곱), nono(아홉째)와 nonno(할아버지). 자음을 잠깐 붙들고, 그 앞의 모음은 짧게 하세요.",
+				"pattern": [
+					"겹자음은 더 오래 끎: sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"단어가 달라짐: caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"겹자음 앞의 모음은 짧고, 홑자음 앞의 모음은 더 긺: cassa, casa"
+				],
+				"body": [
+					"이탈리아어 자음은 대부분 홑자음으로도 겹자음으로도 쓰이고, 겹자음은 실제로 길게 발음해요. p, t, k, b, d, g는 막은 상태를 잠깐 유지했다가 터뜨려요. sette(일곱) /ˈsɛtte/의 tt는 ‘있다’를 ‘읻따’로 발음할 때 ‘ㄷ’ 받침에서 ‘ㄸ’으로 이어지는 소리와 비슷해요. l, m, n, r, s, f, v는 소리 자체를 끌어요: palla(공) /ˈpalla/, mamma(엄마), nonno(할아버지) /ˈnɔnno/, rosso(빨간), caffè(커피). mamma의 mm은 ‘엄마’의 ㅁㅁ, nonno의 nn은 ‘언니’의 ㄴㄴ, palla의 ll은 ‘빨래’의 ㄹㄹ과 비슷해요. 강세 있는 모음은 겹자음 앞에서 짧고 홑자음 앞에서 조금 더 길어요. 그래서 casa(집)와 cassa(계산대)는 두 가지 점에서 달라요. 발음 표기에서는 겹자음을 겹쳐서 적어요: /ˈpalla/.",
+					"이 길이는 장식이 아니라 단어를 구별해 줘요. pala(삽)와 palla(공), caro(소중한, 비싼)와 carro(수레), sete(갈증)와 sette(일곱), nono(아홉째)와 nonno(할아버지), fato(운명)와 fatto(fare(하다)의 과거분사, 사실), camino(벽난로)와 cammino(나는 걷는다), papa(교황)와 pappa(이유식)가 그런 쌍이에요. 민망해지는 쌍도 있어요. anno(해, 년)의 n을 짧게 말하면 식사 자리에서 꺼내기 곤란한 단어가 되니, 나이를 물을 때는 n을 길게 하세요.",
+					"한국어 화자는 sete와 sette를 둘 다 ‘세떼’처럼 듣고 말하기 쉬워요. 이탈리아어 홑자음 t도 숨을 세게 내뿜지 않아서 ‘ㄸ’처럼 들리기 때문이에요. 된소리로 세게 말하는 것이 아니라 길이를 달리해야 해요. sete는 모음을 조금 길게 하고 t를 짧게, sette는 모음을 짧게 하고 t를 길게 붙드세요. pala의 홑자음 l도 조심하세요. ‘나라’의 ‘ㄹ’처럼 혀끝을 한 번 튀기면 r로 들려요. 혀끝을 댄 채 l을 내되 palla보다 짧게 끝내세요. 겹친 글자를 보면 소리를 붙들고 있으라는 표시로 읽으세요. 잘 듣고, 처음에는 과장해서 연습하세요: tut-ta, pal-la, non-no. 한 번만 적어도 모음 사이에서 언제나 긴 소리도 있어요. gli, gn, sc(figlio, bagno, pesce)와 z(azione)예요. 북부 일부에서는 겹자음을 조금 짧게 말해요. 이것은 지역 발음이고, 이런 단어 쌍의 구별은 그대로 유지돼요."
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "저희 할아버지는 호감 가는 분이세요.",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "아홉째 날이에요.",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "아주 비싸요.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "우리는 목이 많이 말라요.",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "일주일은 칠 일이에요.",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "우리는 장을 봤어요.",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "저는 매일 걸어요.",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "우리는 케이크를 전부 먹었어요.",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s와 z: 무성음과 유성음",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s와 z: 무성음과 유성음, 표준 발음과 지역 발음",
+				"summary": "s는 무성음 /s/이고(sole, rosso, scuola), 유성 자음 앞에서는 /z/예요(sbaglio). 모음 사이에서는 지역마다 규범이 달라요(casa, rosa). z는 /t͡s/ 또는 /d͡z/이고(zio, zero), 모음 사이에서는 언제나 길어요(pizza).",
+				"pattern": [
+					"s /s/: 단어 첫머리의 모음 앞, 겹칠 때, 무성 자음 앞, 자음 뒤: sole, rosso, scuola, penso",
+					"s /z/: b, d, g, l, m, n, r, v 앞: sbaglio, smettere, sveglia; 모음 사이: casa /s/, rosa /z/, 지역마다 다름",
+					"z: /t͡s/(zio, grazie) 또는 /d͡z/(zero, mezzo); 모음 사이에서는 언제나 긺: pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"글자 s에는 목청을 울리지 않는 무성음 /s/와 목청을 울리는 유성음 /z/, 두 가지 소리가 있어요. 단어 첫머리에서 모음 앞에 올 때(sole(해) /ˈsole/, sera(저녁)), 겹칠 때(rosso(빨간), passo(걸음)), 무성 자음 옆에 올 때(scuola(학교), spesa(장보기), studio(공부)), 자음 뒤에 올 때(penso(나는 생각한다) /ˈpɛnso/, borsa(가방) /ˈborsa/)는 무성음이에요. 유성 자음 b, d, g, l, m, n, r, v 앞에서는 단어 첫머리에서도 유성음이에요: sbaglio(실수) /ˈzbaʎʎo/, smettere(그만두다) /ˈzmettere/, sveglia(알람 시계) /ˈzveʎʎa/. 한국어에는 /z/가 없어서 ‘ㅈ’으로 바꾸기 쉬운데, ‘ㅈ’은 혀로 공기를 막았다가 내는 소리예요. /z/는 /s/를 길게 끌면서 목청만 울리면 돼요. 또 ‘시’의 ‘ㅅ’은 /ʃ/에 가까운 소리이니, sì(네)에서는 혀끝을 앞에 두고 /s/를 지키세요. 영어 zoo의 첫소리인 /z/를 이탈리아어에서는 z가 아니라 언제나 s로 적는다는 점도 기억하세요. 글자 z는 /t͡s/나 /d͡z/를 나타내요.",
+					"모음 사이에 하나만 있는 s는 이탈리아 안에서도 발음이 갈려요. 토스카나에서 온 전통적인 규범은 단어마다 달라요. casa(집) /ˈkasa/, cosa(것), così(그렇게), mese(달), naso(코)와 어미 -oso, 그리고 어미 -ese가 붙은 많은 단어(famoso(유명한), inglese(영국의))에서는 무성음이고, rosa(장미) /ˈrɔza/, chiesa(교회), viso(얼굴), musica(음악)에서는 유성음이에요. 북부에서는 이런 s가 거의 모두 유성음이라서 casa가 /ˈkaza/처럼 들리고, 중부와 남부에서는 대부분 무성음이라서 rosa도 /s/로 말해요. 두 발음 모두 전국 방송에서 들을 수 있고 모두 인정돼요. 이 앱의 발음 표기는 전통적인 규범을 따라요. 중요한 것은 s와 ss의 구별이에요. rosa(장미)의 s는 짧고, rossa(빨간)의 ss는 길어요.",
+					"글자 z에도 소리가 두 가지 있어요. 무성음 /t͡s/는 영어 cats의 ts와 비슷하고, 유성음 /d͡z/는 영어 beds의 ds와 비슷해요. ‘ㅉ’이나 ‘ㅈ’을 말할 때보다 혀끝을 더 앞으로, 윗니 바로 뒤에 대세요. zio가 ‘찌오’가 되면 안 돼요. 어느 쪽인지 알려 주는 간단한 규칙은 없으니 단어와 함께 외우세요. /t͡s/는 zio(삼촌) /ˈt͡sio/, zucca(호박), grazie(고맙습니다) /ˈɡratt͡sje/, stazione(역)와 -zione로 끝나는 모든 단어에 나와요. /d͡z/는 zero(영) /ˈd͡zɛro/, zaino(배낭), zona(구역), mezzo(반) /ˈmɛdd͡zo/에 나와요. 오늘날 단어 첫머리에서는 zio, zucca, zitto(조용한) 같은 몇몇 단어를 빼면 /d͡z/로 말하는 사람이 대부분이에요. 모음 사이의 z는 zz로 적든 z로 적든 언제나 길어요: pizza(피자) /ˈpitt͡sa/, ragazzo(남자아이) /raˈɡatt͡so/, azione(행동) /atˈt͡sjone/.",
+					"지역 습관도 두 가지 있어요. 중부와 남부의 많은 곳에서는 n, l, r 뒤의 s가 ts로 바뀌어요(penso를 pentso로, insalata(샐러드)를 intsalata로). 북부에서는 모음 사이의 z가 짧아지기도 해요. 둘 다 지역 발음이고, 표준 발음에서는 자음 뒤의 /s/와 긴 z를 지켜요."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "햇볕이 뜨거워요.",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "빨간 장미 한 송이.",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "우리는 실수를 하나 했어요.",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "그 집은 새집이에요.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "제 삼촌은 로마에 살아요.",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "피자 하나 주세요.",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "오늘은 기온이 0도예요.",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "그 남자아이는 키가 커요.",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "혀끝을 떠는 r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "혀끝을 떠는 r: 모음 사이의 r, rr, 자음과 이어지는 r",
+				"summary": "이탈리아어 r는 혀끝으로 내요. 하나일 때는 한두 번 빠르게 튀기고(caro), rr는 더 길게 떨고(carro), 다른 자음 뒤에서는 짧게 한 번 튀겨요(treno). 자음 앞에서도 단어 끝에서도 언제나 발음해요: porta, per.",
+				"pattern": [
+					"홑 r: 혀끝을 한두 번 빠르게 튀김: caro, mare, Roma",
+					"rr: 더 길게 떨고, 단어가 달라짐: carro, ferro, terra; caro ≠ carro",
+					"자음 뒤의 r와 자음 앞의 r, 언제나 발음함: treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"이탈리아어 r는 혀끝을 떨어서 내는 소리예요. 혀끝이 윗니 바로 뒤의 잇몸을 두드려요. r가 하나면 짧게 한두 번 튀겨요: caro(소중한, 비싼) /ˈkaro/, mare(바다) /ˈmare/, Roma(로마) /ˈroma/. 모음 사이에서는 ‘나라’나 ‘머리’의 ‘ㄹ’과 비슷하니, 한국어 화자는 여기에서 시작하면 돼요. 겹친 rr는 혀끝을 여러 번 튀기며 더 길게 떨어요: carro(수레) /ˈkarro/, ferro(철) /ˈfɛrro/, terra(땅) /ˈtɛrra/. 길이에 따라 단어가 달라지므로 caro와 carro는 다르게 들려야 해요. rr를 ‘빨래’의 ㄹㄹ처럼 내면 떠는 소리가 아니라 l 소리가 되니 조심하세요. 발음 표기에서는 r 하나를 /r/, 겹친 것을 /rr/로 적어요.",
+					"다른 자음 뒤에서 r는 빠르게 한 번만 튀기고, 사이에 모음을 넣지 않아요: treno(기차) /ˈtrɛno/, tre(셋), prendo(나는 잡는다), grazie(고맙습니다). 한국어에서는 자음 사이에 ‘ㅡ’를 넣기 쉽지만, treno는 ‘트레노’처럼 세 음절이 아니라 tre-no 두 음절이에요. 자음 앞과 단어 끝에서도 r를 언제나 발음해요: porta(문) /ˈpɔrta/, parlare(말하다), per(~을 위해). 이 자리의 r를 받침 ‘ㄹ’로 내면 l처럼 들려요. 받침 ‘ㄹ’은 혀끝을 붙인 채 내는 소리이지만, r는 혀끝을 튀겨야 해요. ‘ㅡ’를 붙여 porta를 ‘포르타’처럼 세 음절로 늘리지도 마세요. 영어를 먼저 배운 사람은 혀끝이 입천장에 닿지 않는 영어식 r를 쓰거나, 영국식 영어처럼 자음 앞의 r를 빼기도 해요. 어느 자리에서나 혀끝으로 r를 내세요. per가 흐린 모음으로 끝나거나 porta가 poata처럼 들리면 안 돼요. 떠는 소리가 잘 안 나오면 d를 아주 빠르게 여러 번 이어서 말하거나(dddd), tre와 pre를 되풀이해 보세요. t와 p 뒤에서 튀기는 소리를 가장 먼저 익히는 학습자가 많아요.",
+					"이탈리아 사람 중에는 r를 입 안쪽에서 내는 사람도 있어요. 이 소리를 erre moscia라고 하고, 피에몬테 일부와 파르마 주변에서, 그리고 지역과 상관없이 몇몇 집안에서 들을 수 있어요. 지역이나 개인의 특징이고 표준 발음은 아니에요. 알아듣는 데는 전혀 문제가 없지만, 학습자는 혀끝으로 내는 r를 목표로 하세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "로마는 아름다워요.",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "기차가 출발해요.",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "바다가 잔잔해요.",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "이 와인은 비싸요.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "건초 한 수레.",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "모든 게 다 고마워요.",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "문이 열려 있어요.",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "철은 단단해요.",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "소리 없는 h, 그리고 qu와 cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "소리 없는 h(ho, ha, hanno)와 /kw/를 적는 qu, cu",
+				"summary": "h는 발음하지 않아요. ho, hai, ha, hanno의 h는 이 단어들을 o, ai, a, anno와 구별해 줄 뿐이에요. qu는 /kw/이고(quando, quattro), 몇몇 단어는 같은 소리를 cu로 적어요(cuore, scuola). 긴 /kkw/는 cqu로 적어요(acqua).",
+				"pattern": [
+					"h는 묵음: ho /ɔ/, hai, ha /a/, hanno /ˈanno/; ha(가지고 있다) ≠ a(~에), hanno(그들은 가지고 있다) ≠ anno(해, 년)",
+					"qu /kw/: quando, quattro, questo, qui; cu /kw/: cuore, cuoco, scuola",
+					"긴 /kkw/는 cqu로 적음: acqua, acquistare; qual è는 아포스트로피 없이"
+				],
+				"body": [
+					"글자 h는 이탈리아어에서 발음하지 않아요. h가 하는 일은 세 가지예요. 첫째, ch와 gh에서 c와 g를 단단하게 유지해요(chi(누구), ghiaccio(얼음)). 둘째, avere(가지다)의 네 형태를 글에서 다른 단어와 구별해 줘요. ho(나는 가지고 있다) /ɔ/, hai(너는 가지고 있다) /ai/, ha(그는/그녀는 가지고 있다) /a/, hanno(그들은 가지고 있다) /ˈanno/는 o(또는), ai(~에, 전치사 a와 관사 i가 합쳐진 말), a(~에), anno(해, 년)처럼 들려요. h가 더하는 소리는 없어요(표준 발음에서 ho의 o는 열린 소리, o(또는)의 o는 닫힌 소리예요). 셋째, 감탄사(ah, oh, eh, ahi)와 hotel(호텔) /oˈtɛl/, hobby(취미) 같은 외래어에 나오는데, 외래어에서도 이탈리아 사람들은 대부분 h를 발음하지 않아요. 한국어 화자는 ‘호텔’의 ‘ㅎ’에 익숙하고 영어에서도 h를 발음하기 때문에 h를 소리 내기 쉬워요. hanno나 ho에서 h를 발음하면 바로 외국인의 말투로 들려요. ho는 열린 o 하나일 뿐이에요.",
+					"글에서 ha와 a를 헷갈리는 것은 이탈리아 초등학생도 자주 빠지는 함정이에요. ha는 동사이고(Lei ha un cane, 그녀에게는 개가 한 마리 있어요), a는 전치사예요(Vado a Roma, 저는 로마에 가요). 그 자리에 aveva(가지고 있었다)를 넣을 수 있으면 ha, 넣을 수 없으면 a를 쓰세요. hanno(그들은 가지고 있다)와 anno(해, 년), ho(나는 가지고 있다)와 o(또는)도 같은 방법으로 구별해요.",
+					"이탈리아어 단어에서 q 뒤에는 언제나 u가 오고, qu는 영어 quick에서처럼 /kw/예요: quando(언제) /ˈkwando/, quattro(넷) /ˈkwattro/, questo(이것), qui(여기) /kwi/. 입술을 둥글게 했다가 바로 다음 모음으로 넘어가세요. quando의 ua는 ‘ㅘ’와 비슷해요. quello(저것)의 u를 v로 발음하면 안 돼요. 스페인어나 프랑스어를 배운 사람은 qu를 /k/로만 읽는 일이 많은데(que, qui), 이탈리아어에서는 u가 들려야 해요. qui는 /ki/가 아니라 /kwi/예요. 자주 쓰는 단어 몇 개는 같은 /kw/를 cu로 적고, 대개 cuo의 형태예요: cuore(심장) /ˈkwɔre/, cuoco(요리사), scuola(학교), cuocere(익히다). quore와 squola는 전형적인 철자 실수예요. 긴 /kkw/는 cqu로 적어요: acqua(물) /ˈakkwa/, acquistare(구입하다), nacque(그는/그녀는 태어났다). qq로 적는 일상 단어는 soqquadro(난장판)뿐이에요. acqua를 라틴어 철자인 aqua로 쓰지 않도록 조심하세요.",
+					"qual è(무엇이다, 어느 것이다)는 아포스트로피 없이 써요. qual은 모음 앞에서만 생기는 생략형이 아니라 자음 앞에도 쓰는 짧은 형태예요(qual buon vento, 무슨 좋은 바람이 불어서). qual'è는 이탈리아어 글에서 가장 자주 보이는 실수 가운데 하나예요."
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "저는 배고파요.",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "그녀에게는 개가 한 마리 있어요.",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "저는 로마에 가요.",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "그들에게는 아이가 둘 있어요.",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "너 언제 도착해?",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "심장이 뛰어요.",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "저는 물을 많이 마셔요.",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "네 이름이 뭐야?",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "이어 말하기, 모음 생략, raddoppiamento, 억양",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "이어 말하기와 모음 생략, raddoppiamento sintattico, 의문문의 억양",
+				"summary": "이탈리아어는 단어를 이어서 말해요. 강세 없는 모음이 다른 모음 앞에서 빠지기도 하고(l'amico, c'è), a, che, è 같은 단어 뒤에서는 다음 자음을 하나만 적어도 겹쳐서 발음해요(a casa /akˈkasa/). 예/아니요로 답하는 의문문은 평서문과 단어가 같고 끝이 올라가요.",
+				"pattern": [
+					"모음 생략: l'amico, un'amica, c'è, dov'è; 끝음절 생략: un po'(아포스트로피 있음), 끝 모음 탈락: qual è(없음)",
+					"raddoppiamento: a, da, e, è, che, chi, ma, o, tre, ho, ha와 끝 강세 단어 뒤: a casa /akˈkasa/",
+					"예/아니요 의문문 = 평서문 + 올라가는 끝: Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"이탈리아어는 물 흐르듯 이어서 말해요. 모음으로 끝나는 단어는 다음 단어와 끊김 없이 이어져요. 모음 앞에서는 많은 짧은 단어가 강세 없는 모음을 잃고, 글에서는 그 자리에 아포스트로피를 써요: l'amico(그 친구) /laˈmiko/(lo amico라고 하지 않아요), un'amica(여자인 친구 한 명), c'è(~이 있다) /t͡ʃɛ/, dov'è(어디에 있다) /doˈvɛ/, anch'io(나도) /aŋˈkio/. l'amico는 중간에 쉬지 말고 la-mi-co로 이어서 말하세요. 말할 때는 글에서보다 모음을 더 많이 생략하지만, 글에 쓰는 형태부터 익히세요. un po'(조금)는 성격이 달라요. poco를 줄인 말이고, 아포스트로피가 없어진 음절을 표시해요. 그래서 pò가 아니라 po'라고 써요. qual è에는 아포스트로피가 아예 없어요.",
+					"표준 발음에서는 특정한 단어 뒤에 오는 단어의 첫 자음을 겹쳐서 발음하고, 글에는 하나만 적어요. 이것을 raddoppiamento sintattico(통사적 겹자음화)라고 해요. a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche 뒤에서, 그리고 마지막 음절에 강세가 있는 모든 단어(città, perché, caffè) 뒤에서 일어나요. 그래서 a casa(집에)는 /akˈkasa/, che cosa(무엇)는 /kekˈkɔsa/, è vero(사실이다)는 /ɛvˈvero/로 말하고, perché no(왜 안 되겠어)의 n도 길어요. 한 단어로 굳어진 말에서는 철자에 드러나기도 해요: davvero(정말로, da vero에서), soprattutto(특히), appena(방금, 겨우), chissà(글쎄, 누가 알겠어). 이 현상은 토스카나, 로마, 남부의 발음에 있어요. 북부 사람들은 대부분 이렇게 하지 않고, 그 발음도 인정돼요. 이 과의 발음 표기에는 이 현상을 표시했지만, 다른 과에서는 단어를 하나씩 따로 말할 때의 발음을 적어요.",
+					"예/아니요로 답할 수 있는 의문문은 평서문과 단어도 어순도 같고, 억양만 달라요. Parli italiano.(너는 이탈리아어를 해.)는 끝이 내려가고, Parli italiano?(너 이탈리아어 해?)는 마지막 강세 음절에서 올라가요. 한국어에서 “이탈리아어 해요.”와 “이탈리아어 해요?”를 억양으로 구별하는 것과 비슷해요. 영어의 do 같은 말을 넣거나 주어와 동사의 자리를 바꾸려고 하지 마세요. Marco parla italiano?(마르코는 이탈리아어를 해요?)는 그대로 의문문이에요. 억양이 모든 일을 해요. 의문사(dove(어디), quando(언제), che cosa(무엇))가 있는 의문문은 보통 높게 시작해서 내려가요. 문장 끝에 덧붙이는 확인 질문은 올라가요: Sei di Roma, vero?(너 로마 출신이지, 그렇지?) 의문문의 억양은 지역마다 많이 달라서, 나폴리나 바리에서는 의문문의 끝이 내려가기도 해요. 이탈리아 사람들은 이 억양으로 상대방의 출신 지역을 알아차려요."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "너 마르코의 친구를 알아?(남자인 친구)",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "문제가 하나 있어요.",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "역이 어디에 있어요?",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "저는 집에 가요.",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "너 뭐 해?",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "정말 맛있어요.",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "너 이탈리아어 해?",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "너는 이탈리아어를 해.",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

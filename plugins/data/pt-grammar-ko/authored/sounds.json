@@ -1,0 +1,1910 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "이 앱의 IPA 읽기",
+			"lesson": {
+				"id": "sounds-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "IPA 읽기: 앞으로 만날 기호들",
+				"summary": "이 앱의 많은 예문에는 리스본 발음이 빗금 사이에 IPA로 적혀 있어요. 이 과에서는 /ɐ/, /ɨ/, /ʃ/, /ʎ/와 콧소리를 나타내는 물결표 등 특별한 기호 열두 개 남짓을 만나고, 음성 버튼과 함께 쓰는 법을 배워요.",
+				"pattern": [
+					"약한 a → /ɐ/: casa; 약한 e → /ɨ/: nome; 약한 o → /u/: filho; 열린 e, o → /ɛ/, /ɔ/: janela, porta",
+					"ch, 흔히 x → /ʃ/: chá, peixe; j, e/i 앞의 g → /ʒ/: janela, gente; lh → /ʎ/: filho; nh → /ɲ/: vinho",
+					"r → /ɾ/: caro, porta; rr, 첫머리 r, n/l/s 뒤의 r → /ʁ/: carro, rua, honra; ão → /ɐ̃w̃/: pão; ˈ는 강세 표시"
+				],
+				"body": [
+					"이 앱의 많은 예문에는 발음이 IPA(국제 음성 기호)로 빗금 사이에 적혀 있어요. 예를 들어 o pão(빵)은 /u ˈpɐ̃w̃/이에요. 여기 적힌 IPA는 포르투갈의 소리, 그중에서도 리스본에서 말하는 소리예요. 유럽 포르투갈어는 대부분의 브라질 포르투갈어와 아주 다르게 들려요. 강세 없는 모음이 많이 줄어들거나 사라져요. 음절 끝의 s나 z는 ‘쉬’의 첫소리처럼 들리는데, 이 점은 리우데자네이루에서도 같아요: três(셋) /ˈtɾeʃ/. b, d, g, j, l, m, n, r, v, z 앞에서는 영어 measure의 s처럼 들려요: mesmo(같은) /ˈmeʒmu/. 다음 단어가 모음으로 시작하면 z처럼 들려요: os amigos(친구들) /uz ɐˈmiɡuʃ/. 그리고 음절 끝의 l은 혀 뒤쪽을 들어 올려 내는 ‘어두운’ l로 남아요. 영어 full의 l과 비슷하고, 대부분의 브라질 사람은 이 자리에서 w로 말해요: Portugal(포르투갈) /puɾtuˈɡal/. 그래서 여기 적힌 발음이 브라질 사전이나 영상과 늘 맞지는 않아요. IPA는 사전에서 가져온 길잡이이고, 음성 버튼을 누르면 실제 단어를 들을 수 있어요. 둘을 함께 쓰세요.",
+					"기호의 상당수는 보통 글자이지만, 새로운 기호도 열두 개쯤 만나게 돼요. /ɐ/는 약한 a로, ‘ㅏ’보다 입을 덜 벌리고 힘을 뺀 짧은 소리예요. 영어 about의 a와도 비슷해요. 다음 음절을 여는 m, n, nh 앞에서는 강세 있는 a도 /ɐ/가 되고(cama(침대) /ˈkɐmɐ/), pão에서는 물결표가 붙어요. 리스본 발음에서는 lh, nh, ch, j 앞의 강세 있는 e도 /ɐ/로 적힌 것을 자주 봐요: tenho(나는 가지고 있다) /ˈtɐɲu/. 뒤에 가벼운 반모음 ‘이’를 붙이는 사람이 많아서 /ˈtɐjɲu/처럼 들리기도 해요. 모든 단어가 그런 것은 아니어서 velho(늙은, 오래된)는 /ˈvɛʎu/예요. ei는 /ɐj/로 적혀요: primeiro(첫째의) /pɾiˈmɐjɾu/. /ɨ/는 약한 e예요. ‘ㅡ’와 비슷하지만 아주 짧고 거의 안 들릴 때가 많아요. nome(이름) /ˈnomɨ/의 끝소리가 그래요. /ɛ/와 /ɔ/는 열린 e와 o로, 각각 ‘ㅔ’와 ‘ㅗ’보다 입을 더 벌려요: janela(창문), porta(문). /e/와 /o/는 닫힌 e와 o예요. 끝까지 변하지 않는 소리이고, /o/는 ‘ㅗ’와 비슷해요. nome의 o가 이 소리예요. 평범해 보이는 글자도 조심하세요. /u/는 ‘ㅜ’와 비슷한데, 강세 없는 o는 대개 이 소리예요. 정관사 o와 단어 끝의 강세 없는 -o도 모두 그래요: o filho(아들) /u ˈfiʎu/. /i/는 ‘ㅣ’와 비슷해요.",
+					"나머지 기호에도 뜻밖의 것이 있어요. /j/는 영어 글자 j의 소리가 아니라 ‘야’를 시작할 때의 반모음이고, /w/는 ‘와’를 시작할 때의 반모음이에요. 둘 다 다른 모음에 미끄러지듯 이어져요: pai(아버지) /ˈpaj/, pão /ˈpɐ̃w̃/. /ʃ/는 ‘쉬’의 첫소리와 비슷해요: chá(차). x로 적는 일도 많아요: peixe(생선) /ˈpɐjʃɨ/. /ʒ/는 영어 measure의 s 소리이고, j로 적거나 e, i 앞에서 g로 적어요: janela, gente(사람들) /ˈʒẽtɨ/. /z/는 영어 zoo의 z 소리이고, 모음 사이에 있는 s 하나도 이 소리예요: casa(집) /ˈkazɐ/. /ʒ/와 /z/는 한국어에 없는 소리이니 ‘ㅈ’으로 바꾸지 마세요. /ʎ/는 lh이고 ‘빌려’의 ‘ㄹㄹ’과 비슷해요: filho(아들). /ɲ/는 nh이고 ‘뇨’의 첫소리와 비슷해요: vinho(와인). 모음 위의 물결표는 콧소리, 곧 공기의 일부를 코로 내보내는 소리라는 뜻이에요: pão /ˈpɐ̃w̃/, mãe(어머니) /ˈmɐ̃j̃/. 철자에 음절을 끝맺는 m이나 n이 있을 때도 IPA에는 물결표가 나와요: campo(들판) /ˈkɐ̃pu/, bom(좋은) /ˈbõ/. 이때 m이나 n은 자음으로 소리 내지 않아요. 작은 표시 ˈ는 강세 있는 음절 바로 앞에 와요: /ʒɐˈnɛlɐ/.",
+					"포르투갈어에는 r 소리가 두 가지 있고, IPA는 둘을 구별해서 적어요. /ɾ/는 혀끝을 한 번 빠르게 튕기는 소리로, ‘나라’의 ‘ㄹ’과 같은 방식으로 내요. 모음 사이, 같은 음절의 자음 뒤, 음절 끝에서 r 하나로 적어요: caro(비싼) /ˈkaɾu/, três(셋) /ˈtɾeʃ/, porta /ˈpɔɾtɐ/. /ʁ/는 입 안쪽 목 가까이에서 내는 소리로 프랑스어 r와 조금 비슷하고, 한국어에는 없어요. 모음 사이에서는 rr로, 단어 첫머리와 n, l, s 뒤에서는 r로 적어요: carro(자동차) /ˈkaʁu/, rua(거리) /ˈʁuɐ/, honra(명예) /ˈõʁɐ/. 일부 사람들, 주로 북부와 시골의 나이 든 사람들은 이 r를 혀끝을 떨어서 내는데, 둘 다 맞는 발음이에요. caro와 carro는 이 소리 하나만 달라요. 혀끝을 튕기는 소리인지 목에서 나는 소리인지 귀 기울여 듣고, 발음 표기에서 /ɾ/인지 /ʁ/인지 확인하세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-ipa-1",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "문",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"porda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-2",
+						"text": "o chá",
+						"reading": "/u ˈʃa/",
+						"translation": "차(마시는 차)",
+						"focus": "chá",
+						"distractors": [
+							"cha",
+							"shá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-3",
+						"text": "a janela",
+						"reading": "/ɐ ʒɐˈnɛlɐ/",
+						"translation": "창문",
+						"focus": "janela",
+						"distractors": [
+							"janella",
+							"xanela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-4",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "아들",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-5",
+						"text": "o vinho",
+						"reading": "/u ˈviɲu/",
+						"translation": "와인",
+						"focus": "vinho",
+						"distractors": [
+							"vino",
+							"vinio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-6",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "빵",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-7",
+						"text": "o nome",
+						"reading": "/u ˈnomɨ/",
+						"translation": "이름",
+						"focus": "nome",
+						"distractors": [
+							"nom",
+							"nomi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-8",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "자동차",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"carru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "강세의 위치와 강세 부호",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "강세의 위치와 강세 부호",
+				"summary": "두 음절 이상인 포르투갈어 단어에는 거의 모두 강세 음절이 하나 있고, 어느 음절인지는 철자가 알려 줘요. 기본 규칙 두 가지와, café와 médico처럼 규칙에서 벗어나는 강세를 부호로 표시하는 방법을 배워요.",
+				"pattern": [
+					"-a, -e, -o (+ -s), -am, -em, -ens로 끝남 → 끝에서 두 번째 음절에 강세: casa, livros, falam, homens",
+					"-i, -u, -im, -um, -om, -ã, -ão이나 그 복수형, 또는 -r, -l, -z로 끝남 → 마지막 음절: falar, aqui, aviões",
+					"부호 → 강세 모음, 대개 규칙의 예외: café, médico, ténis; á é ó는 열린 소리(-ém은 제외: também), â ê ô는 닫힌 소리"
+				],
+				"body": [
+					"두 음절 이상인 포르투갈어 단어에는 거의 모두 다른 음절보다 크고 길게 말하는 강세 음절이 하나 있어요. para(~을 위해) 같은 몇몇 짧은 문법 단어에만 강세가 없어요. 한국어 표준어에는 단어의 뜻을 가르는 강세가 없지만, 유럽 포르투갈어에서는 강세가 아주 중요해요. 강세 주변의 모음이 약해지거나 거의 사라지기 때문이에요. 다행히 강세의 위치는 철자가 알려 줘요. a, e, o로 끝나는 단어(뒤에 s가 붙어도 같아요)와 -am, -em, -ens로 끝나는 단어는 끝에서 두 번째 음절에 강세가 있어요: casa(집) /ˈkazɐ/, livros(책들) /ˈlivɾuʃ/, falam(그들은 말한다) /ˈfalɐ̃w̃/, homens(남자들) /ˈɔmɐ̃j̃ʃ/. falam 끝의 -am은 ão처럼 들리지만 강세가 없다는 점에 주의하세요.",
+					"r, l, z로 끝나는 단어, i나 u로 끝나는 단어(뒤에 s가 붙어도 같아요), 그리고 -im, -um, -om, -ã, -ão과 그 복수형인 -ins, -uns, -ons, -ãs, -ãos, -ães, -ões로 끝나는 단어는 마지막 음절에 강세가 있어요(콧소리 어미 가운데 앞에서 본 -am, -em, -ens만 달라요): falar(말하다) /fɐˈlaɾ/, papel(종이) /pɐˈpɛl/, feliz(행복한) /fɨˈliʃ/, aqui(여기) /ɐˈki/, irmã(언니, 누나, 여동생) /iɾˈmɐ̃/, avião(비행기) /ɐviˈɐ̃w̃/, aviões(비행기들) /ɐviˈõj̃ʃ/. r나 z로 끝나는 단어는 복수형에 -es가 붙으므로 복수형은 첫째 규칙을 따라요: flores(꽃들) /ˈfloɾɨʃ/, felizes(행복한, 복수) /fɨˈlizɨʃ/. 이 규칙에서 벗어나는 단어는 강세 모음에 부호를 적어요: café(커피) /kɐˈfɛ/, médico(의사) /ˈmɛdiku/, lâmpada(전구) /ˈlɐ̃pɐdɐ/. ténis(테니스) /ˈtɛniʃ/도 -is로 끝나서 부호가 없으면 마지막 음절에 강세가 갈 거예요. médico와 lâmpada처럼 끝에서 세 번째 음절에 강세가 있는 단어에는 모두 부호가 있어요. 양음 부호(á, é, ó)는 열린 모음도 나타내고, 곡절 부호(â, ê, ô)는 닫힌 모음을 나타내요. 포르투갈에서는 e가 열린 소리여서 ténis를 양음 부호로 적고, 브라질에서는 곡절 부호로 적어요.",
+					"양음 부호가 열린 소리를 나타낸다는 규칙에는 흔한 예외가 하나 있어요. 어미 -ém과 -éns에서는 양음 부호가 강세만 표시하고, 소리는 콧소리 /ɐ̃j̃/예요: também(~도, 또한) /tɐ̃ˈbɐ̃j̃/, parabéns(축하합니다) /pɐɾɐˈbɐ̃j̃ʃ/. a, e, o로 끝나고(s가 붙어도 같아요) 강세를 넣어 말하는 한 음절 단어에도 부호가 있어요: chá(차), pé(발), só(오직), nós(우리), é(~이다). 다른 모음 옆의 i나 u에 붙은 양음 부호는 그 모음이 이중 모음의 일부가 아니라 따로 한 음절이라는 것을 보여 줘요. país(나라)는 /pɐˈiʃ/이지만 pais(부모)는 /ˈpajʃ/이고, saúde(건강)는 /sɐˈudɨ/예요. 다음 과에 나오는 falámos(우리는 말했다)처럼, 강세가 규칙대로인데도 열린 모음을 나타내려고 부호를 적기도 해요. 물결표는 콧소리 모음을 나타내요. -ã나 -ão으로 끝나는 단어는 irmã와 avião처럼 위의 규칙에 따라 마지막 음절에 강세가 있어요. 그래서 첫 음절에 강세가 있는 órfão(고아)과 órgão(기관, 오르간)에는 양음 부호도 필요해요.",
+					"부호를 빠뜨리면 다른 단어가 될 수 있어요. esta(이)에는 부호가 없으니 규칙대로 첫 음절에 강세가 있어요: /ˈɛʃtɐ/. está(~에 있다, 어떤 상태이다)는 강세가 마지막 음절에 있어서 부호를 적어요: /ɨʃˈta/. o livro está aqui(책은 여기 있다)의 está가 그래요. 그러니 이 짝에서는 강세가 끝에서 들리면 está로, 첫 음절에서 들리면 esta로 쓰세요. 모음도 잘 들어 보세요. esta의 강세 있는 e는 열린 /ɛ/이고, está의 첫 e는 약한 /ɨ/라서 거의 사라져요. 그래서 está는 shta처럼 들리기도 해요. 한국어 화자는 두 단어를 모두 고른 세기의 ‘에스타’로 읽기 쉬운데, 그러면 둘이 구별되지 않아요."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Os alunos falam.",
+						"reading": "/uz ɐˈlunuʃ ˈfalɐ̃w̃/",
+						"translation": "학생들이 말해요.",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"fálam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "말하다",
+						"focus": "falar",
+						"distractors": [
+							"falár",
+							"falá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "o papel",
+						"reading": "/u pɐˈpɛl/",
+						"translation": "종이",
+						"focus": "papel",
+						"distractors": [
+							"papél",
+							"papeu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "커피",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "o médico",
+						"reading": "/u ˈmɛdiku/",
+						"translation": "의사",
+						"focus": "médico",
+						"distractors": [
+							"medíco",
+							"médicu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "o avião",
+						"reading": "/u ɐviˈɐ̃w̃/",
+						"translation": "비행기",
+						"focus": "avião",
+						"distractors": [
+							"aviao",
+							"aviãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "esta casa",
+						"reading": "/ˈɛʃtɐ ˈkazɐ/",
+						"translation": "이 집",
+						"focus": "esta",
+						"distractors": [
+							"está",
+							"ésta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "강세 있는 a와 약한 a: /a/와 /ɐ/",
+			"lesson": {
+				"id": "sounds-weak-a",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "강세 있는 a와 약한 a: /a/와 /ɐ/",
+				"summary": "강세 있는 a는 ‘ㅏ’처럼 열린 소리이고, 강세 없는 a는 입을 덜 벌리는 약한 /ɐ/예요. casa에서는 두 소리가 다 들려요. 다음 음절을 여는 m, n, nh 앞에서는 강세 있는 a도 /ɐ/가 돼요.",
+				"pattern": [
+					"강세 있는 a → /a/: casa, batata, falar",
+					"강세 없는 a와 정관사 a → /ɐ/: casa, a mesa (단, almoço, ação에서는 /a/)",
+					"m, n, nh + 모음 앞의 강세 있는 a → /ɐ/: cama, ano, banho; à → /a/: à porta"
+				],
+				"body": [
+					"한국어 화자는 포르투갈어의 a를 모두 똑같이 또렷한 ‘ㅏ’로 읽기 쉬워요. 하지만 포르투갈어의 a는 강세에 따라 규칙적으로 달라져요. 강세가 있으면 ‘ㅏ’처럼 입을 벌린 또렷한 /a/예요. 강세가 없으면 대개 약한 /ɐ/가 돼요. ‘ㅏ’보다 입을 덜 벌리고 힘을 뺀 짧은 소리로, 영어 about의 a와 비슷해요. casa(집) /ˈkazɐ/에는 둘 다 있어요. 앞의 a는 열린 소리이고 뒤의 a는 약한 소리예요. batata(감자) /bɐˈtatɐ/에는 a가 세 개 있지만 가운데 것만 열린 소리예요. 정관사 a는 언제나 약해요: a casa /ɐ ˈkazɐ/. 강세가 없어도 열린 소리로 남는 a가 조금 있는데, IPA에 표시돼 있어요. almoço(점심) /alˈmosu/처럼 음절을 끝맺는 l 앞의 a, 그리고 ação(행동) /aˈsɐ̃w̃/처럼 1990년 맞춤법에서 소리 나지 않는 c나 p가 빠진 일부 단어의 a가 그래요.",
+					"m, n, nh가 다음 음절을 열면 강세 있는 a도 /ɐ/로 닫혀요: cama(침대) /ˈkɐmɐ/, ano(해, 년) /ˈɐnu/, banana(바나나) /bɐˈnɐnɐ/, banho(목욕) /ˈbɐɲu/. 포르투갈 북부에서는 여기서도 열린 /a/를 지키는 사람이 많지만, 이 앱의 발음 표기는 리스본을 따라요. 음절을 끝맺는 m이나 n 앞에서는 a가 콧소리가 돼요: campo(들판) /ˈkɐ̃pu/. m, n, nh 앞의 강세 있는 a에 부호가 필요할 때는 바로 이 /ɐ/ 소리이기 때문에 곡절 부호를 써요: câmara(카메라, 시청이라는 뜻도 있어요) /ˈkɐmɐɾɐ/. 그 자리에 양음 부호가 있으면 a가 열린 소리라는 뜻이에요. 아래에 나오는 과거형 -ámos가 그래요. à의 억음 부호는 강세가 없어도 열린 소리로 남는 a를 나타내요. 전치사 a(~에, ~로)와 정관사 a가 합쳐질 때 나와요: à porta(문 앞에) /a ˈpɔɾtɐ/. 스페인어를 먼저 배운 분은 조심하세요. 스페인어의 a는 어디서나 또렷한 한 가지 소리여서, 그대로 옮기면 포르투갈어가 너무 무겁게 들려요. 브라질 포르투갈어도 스페인어처럼 강세 앞의 a를 열린 소리로 두는 일이 많지만, 포르투갈에서는 약하게 말해요.",
+					"이 차이로 동사의 뜻이 달라지기도 해요. 현재형 falamos(우리는 말한다)는 m 앞의 a가 닫힌 /ɐ/예요: /fɐˈlɐmuʃ/. 과거형 falámos(우리는 말했다)는 열린 /a/예요: /fɐˈlamuʃ/. 포르투갈에서는 이것을 보여 주려고 양음 부호를 적어요(브라질에서는 둘 다 falamos로 적어요). 규칙 변화를 하는 -ar 동사에는 모두 이런 짝이 있어요: moramos(우리는 산다)와 morámos(우리는 살았다). 가운데 소리가 닫힌 /ɐ/인지 열린 /a/인지 잘 듣고, 열린 소리일 때만 부호를 적으세요. 포르투갈 북부에서는 cama에서처럼 두 형태 모두 열린 /a/로 말하는 사람이 많아요. 그래서 이 차이는 주로 리스본과 남부 사람들의 말에서 들리지만, 철자는 누구나 똑같이 구별해서 써요."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-a-1",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "집",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cása"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-2",
+						"text": "a batata",
+						"reading": "/ɐ bɐˈtatɐ/",
+						"translation": "감자",
+						"focus": "batata",
+						"distractors": [
+							"bátata",
+							"batáta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-3",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "침대",
+						"focus": "cama",
+						"distractors": [
+							"câma",
+							"cáma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-4",
+						"text": "o ano",
+						"reading": "/u ˈɐnu/",
+						"translation": "해(열두 달)",
+						"focus": "ano",
+						"distractors": [
+							"âno",
+							"anno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-5",
+						"text": "Estou à porta.",
+						"reading": "/ɨʃˈto a ˈpɔɾtɐ/",
+						"translation": "저는 문 앞에 있어요.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-6",
+						"text": "Hoje em dia falamos português.",
+						"reading": "/ˈoʒɨ ɐ̃j̃ ˈdiɐ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+						"translation": "요즘 우리는 포르투갈어로 말해요.",
+						"focus": "falamos",
+						"distractors": [
+							"falámos",
+							"falâmos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-7",
+						"text": "Ontem falámos muito.",
+						"reading": "/ˈõtɐ̃j̃ fɐˈlamuʒ ˈmũj̃tu/",
+						"translation": "어제 우리는 이야기를 많이 했어요.",
+						"focus": "falámos",
+						"distractors": [
+							"falâmos",
+							"fálamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "약한 e: /ɨ/ 또는 소리 없음",
+			"lesson": {
+				"id": "sounds-weak-e",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "약한 e: /ɨ/ 또는 소리 없음",
+				"summary": "포르투갈에서 강세 없는 e는 아주 짧은 /ɨ/이고 거의 사라질 때가 많아요. 그래서 pequeno는 pquenu처럼 들리기도 해요. 짧은 단어 e(그리고, ~와/과)는 달라서 /i/로 소리 나요.",
+				"pattern": [
+					"강세 없는 e → /ɨ/ 또는 소리 없음: pequeno, telefone, semana, de, que; 모음 앞 → /i/: teatro",
+					"첫머리의 약한 e: es- + 자음 → /ɨ/: estar; ex- + 자음 → /ɐjʃ/: explicar; en-, em- + 자음 → /ẽ/: entrar; 그 밖에는 /i/",
+					"e(그리고) → /i/: pai e mãe; é(~이다) → /ɛ/: a Rita é fixe"
+				],
+				"body": [
+					"유럽 포르투갈어가 처음에 알아듣기 어려운 것은 바로 이 소리 때문이에요. 강세 없는 e는 ‘ㅔ’처럼 소리 나지 않아요. 혀를 입 가운데에서 높이 들고 입술을 옆으로 편 아주 짧은 모음 /ɨ/가 돼요. ‘ㅡ’와 비슷하지만 훨씬 짧고 약해요. 거의 사라질 때도 많은데, 단어 끝과 자음 사이에서 특히 그래요. pequeno(작은) /pɨˈkenu/는 자주 pquenu처럼 들리고, telefone(전화) /tɨlɨˈfɔnɨ/는 tlfon처럼 들려요. 짧은 단어 de(~의, ~에서), que(~라는 것, 무엇), se(만약 ~면)는 /dɨ/, /kɨ/, /sɨ/인데, 아주 가볍게 말해서 다음 단어에 붙은 것처럼 들려요.",
+					"이렇게 줄어드는 모음이 많아서 포르투갈어 단어는 눈으로 보는 것보다 훨씬 짧게 들리기도 해요. 유럽 포르투갈어가 브라질 포르투갈어와 그토록 다르게 들리는 가장 큰 이유도 이것이에요. 브라질에서는 강세 없는 e가 또렷한 /i/나 /e/여서 pequeno의 모음이 모두 살아 있어요. 포르투갈에서는 철자를 믿으세요. e가 거의 들리지 않아도 글자로는 적어요. 한국어 화자는 글자 e를 보고 또렷한 ‘ㅔ’를 넣기 쉬운데(스페인어를 아는 분은 스페인어의 또렷한 e도 조심하세요), 짧고 부드럽게 말하세요. 단어 첫머리에서 ‘s + 자음’ 앞의 약한 e는 희미한 /ɨ/예요. estar(~에 있다, 어떤 상태이다) /ɨʃˈtaɾ/는 거의 shtar처럼, escola(학교) /ɨʃˈkɔlɐ/는 shkola처럼 들려요(강세 있는 e는 온전한 소리를 지켜요: esta /ˈɛʃtɐ/, este /ˈeʃtɨ/). 단어가 ex로 시작하고 자음이 이어지면 리스본 사람들은 /ɐjʃ/로 말해요: explicar(설명하다) /ɐjʃpliˈkaɾ/. 그 밖에 단어 맨 첫머리의 약한 e는 /i/예요: educado(예의 바른) /iduˈkadu/. 다만 음절을 끝맺는 m이나 n 앞에서는 콧소리 /ẽ/예요: entrar(들어가다) /ẽˈtɾaɾ/. 다른 모음 앞의 약한 e도 /i/예요: teatro(극장) /tiˈatɾu/. 그리고 1990년 맞춤법에서 소리 나지 않는 c나 p가 빠진 몇몇 단어는 열린 /ɛ/를 지켜요: receção(접수처) /ʁɨsɛˈsɐ̃w̃/.",
+					"짧은 단어 두 개가 거의 똑같이 생겼지만 소리는 꽤 달라요. 단어 e(그리고, ~와/과)는 희미해지지 않아요. educado 첫머리의 약한 e처럼 /i/이고, ‘ㅣ’와 비슷하면서 짧아요: pai e mãe(아버지와 어머니) /ˈpaj i ˈmɐ̃j̃/. 단어 é(~이다)는 양음 부호가 있고, 강세가 있는 열린 /ɛ/예요. ‘ㅔ’보다 입을 더 벌리세요: a Rita é fixe(히타는 멋지다) /ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/. 두 단어 사이에서 /i/가 들리면 e로 쓰고, 열린 /ɛ/가 들리면 é로 쓰세요. fixe 끝의 약한 e도 놓치지 마세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-e-1",
+						"text": "pequeno",
+						"reading": "/pɨˈkenu/",
+						"translation": "작은",
+						"focus": "pequeno",
+						"distractors": [
+							"piqueno",
+							"pqueno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-2",
+						"text": "o telefone",
+						"reading": "/u tɨlɨˈfɔnɨ/",
+						"translation": "전화",
+						"focus": "telefone",
+						"distractors": [
+							"telefon",
+							"telifone"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-3",
+						"text": "a semana",
+						"reading": "/ɐ sɨˈmɐnɐ/",
+						"translation": "주(일주일)",
+						"focus": "semana",
+						"distractors": [
+							"simana",
+							"smana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-4",
+						"text": "Que bom!",
+						"reading": "/kɨ ˈbõ/",
+						"translation": "정말 잘됐다!",
+						"focus": "Que",
+						"distractors": [
+							"Qui",
+							"Ke"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-5",
+						"text": "estar",
+						"reading": "/ɨʃˈtaɾ/",
+						"translation": "~에 있다, 어떤 상태이다",
+						"focus": "estar",
+						"distractors": [
+							"star",
+							"istar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-6",
+						"text": "pai e filho",
+						"reading": "/ˈpaj i ˈfiʎu/",
+						"translation": "아버지와 아들",
+						"focus": "e",
+						"distractors": [
+							"i",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-7",
+						"text": "A Rita é fixe.",
+						"reading": "/ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/",
+						"translation": "히타는 멋져요.",
+						"focus": "é",
+						"distractors": [
+							"e",
+							"ê"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "강세 없는 o: /u/",
+			"lesson": {
+				"id": "sounds-weak-o",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "강세 없는 o: 짧은 /u/",
+				"summary": "o에 강세가 없으면 대개 ‘ㅜ’와 비슷한 짧은 /u/로 들려요. 단어 끝(livro, obrigado)과 짧은 정관사 o에서 가장 자주 들리지만, 글자는 언제나 o로 써요.",
+				"pattern": [
+					"단어 끝의 강세 없는 o → /u/: livro, gato, Porto, obrigado (강세 있는 끝 o는 제 모음을 지킴: avô, avó, só)",
+					"o, os, do, no(짧은 단어) → /u/, /uʃ/, /du/, /nu/",
+					"단어 안의 강세 없는 o → 대부분 /u/: comer, bonito, dormir"
+				],
+				"body": [
+					"유럽 포르투갈어에서 강세 없는 o는 대개 짧고 약한 /u/가 돼요. ‘ㅜ’와 비슷하지만 더 짧아요. 단어 끝에서 가장 또렷하게 들려요: livro(책) /ˈlivɾu/, gato(고양이) /ˈɡatu/, Porto(포르투) /ˈpoɾtu/. 짧은 단어 o(정관사), os(정관사 복수), do(~의, ~에서), no(~ 안에, ~에)는 /u/, /uʃ/, /du/, /nu/로 말해요. 그래서 o livro는 ‘오 리브로’가 아니라 ‘우 리브루’에 가까워요. 모음 앞에서는 os의 s가 /z/로 다음 단어에 이어져요: os amigos /uz‿ɐˈmiɡuʃ/. b, d, g, j, l, m, n, r, v, z 앞에서는 영어 pleasure의 s와 같은 /ʒ/예요: os livros /uʒ ˈlivɾuʃ/. p, t, f나 /k/로 소리 나는 c 앞에서는 그대로 /ʃ/예요. as의 s와 단어 끝의 모든 s도 마찬가지예요. 한국어 화자는 글자를 따라 여기서 또렷한 ‘ㅗ’를 말하기 쉬운데, 그러면 바로 외국인 말투로 들려요. 그래도 쓸 때는 글자 o를 그대로 써요. livru나 gatu라고 쓰면 안 돼요. 브라질에서도 끝의 o는 /u/처럼 들리지만, 단어 안에서는 o 소리를 더 많이 지켜요. 포르투갈에서는 모음이 훨씬 많이 줄어들고, 이 앱은 포르투갈의 소리를 가르쳐요.",
+					"단어 안에서도 강세 없는 o는 대부분 /u/예요: comer(먹다) /kuˈmeɾ/, bonito(예쁜) /buˈnitu/, dormir(자다) /duɾˈmiɾ/. 강세가 없어도 더 온전한 열린 /ɔ/를 지키는 단어도 있어요. ‘ㅗ’보다 입을 더 벌리는 소리예요. 무엇보다 단어 맨 첫머리에서 그런데, 이 자리의 강세 없는 o가 /u/가 되는 일은 거의 없어요: hotel(호텔) /ɔˈtɛl/(h는 소리 나지 않아요), ocupado(바쁜) /ɔkuˈpadu/, olhar(보다) /ɔˈʎaɾ/, obrigado(고맙습니다). voltar(돌아오다) /vɔlˈtaɾ/처럼 음절을 끝맺는 l 앞에서도 자주 그래요. 리스본에서 obrigado는 보통 /ɔbɾiˈɡadu/이고, 빠르고 편한 말투에서는 첫 모음이 거의 사라지기도 해요. 강세 없는 닫힌 /o/는 주로 철자 ou와 oi에서 나와요. ou는 /u/가 아니라 닫힌 /o/예요: ouvir(듣다) /oˈviɾ/, outubro(10월) /oˈtubɾu/. oi의 o도 닫힌 소리예요: oitenta(여든) /ojˈtẽtɐ/. 강세 있는 o는 닫힌 /o/(avô, todo)일 수도 있고 열린 /ɔ/(avó, porta)일 수도 있는데, 다음 과에서 배워요.",
+					"고맙다는 말은 말하는 사람의 성에 맞춰요. 남자는 obrigado /ɔbɾiˈɡadu/, 여자는 obrigada /ɔbɾiˈɡadɐ/라고 해요. 한국어 ‘고맙습니다’에는 이런 구별이 없으니 자기에게 맞는 형태를 익혀 두세요. 끝의 o는 /u/이고 끝의 a는 a를 다룬 과에서 배운 약한 /ɐ/이므로, 차이는 마지막 모음 하나뿐이에요. 단어의 끝을 잘 듣고, /u/가 들리면 o로 쓰세요. 첫 o도 눈여겨보세요. 두 단어 모두 /u/가 아니라 위에서 본 열린 /ɔ/로 시작하지만, 글자는 부호 없는 o예요. ubrigado나 óbrigado로 쓰면 안 돼요."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-o-1",
+						"text": "o livro",
+						"reading": "/u ˈlivɾu/",
+						"translation": "책",
+						"focus": "livro",
+						"distractors": [
+							"livru",
+							"libro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-2",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "친구들",
+						"focus": "amigos",
+						"distractors": [
+							"amigus",
+							"amigosh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-3",
+						"text": "do Porto",
+						"reading": "/du ˈpoɾtu/",
+						"translation": "포르투의",
+						"focus": "Porto",
+						"distractors": [
+							"Portu",
+							"Purto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-4",
+						"text": "bonito",
+						"reading": "/buˈnitu/",
+						"translation": "예쁜",
+						"focus": "bonito",
+						"distractors": [
+							"bunito",
+							"bonitu",
+							"boneeto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-5",
+						"text": "comer",
+						"reading": "/kuˈmeɾ/",
+						"translation": "먹다",
+						"focus": "comer",
+						"distractors": [
+							"cumer",
+							"kumer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-8",
+						"text": "dormir",
+						"reading": "/duɾˈmiɾ/",
+						"translation": "자다",
+						"focus": "dormir",
+						"distractors": [
+							"durmir",
+							"dormer",
+							"dorrmir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-7",
+						"text": "obrigado",
+						"reading": "/ɔbɾiˈɡadu/",
+						"translation": "고맙습니다(남자가 하는 말)",
+						"focus": "obrigado",
+						"distractors": [
+							"obrigadu",
+							"obrigada",
+							"óbrigado",
+							"ubrigado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-9",
+						"text": "obrigada",
+						"reading": "/ɔbɾiˈɡadɐ/",
+						"translation": "고맙습니다(여자가 하는 말)",
+						"focus": "obrigada",
+						"distractors": [
+							"obrigado",
+							"ubrigada",
+							"obrigadã"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "열린 e, o와 닫힌 e, o",
+			"lesson": {
+				"id": "sounds-open-closed",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "열린 e, o와 닫힌 e, o",
+				"summary": "강세 있는 e와 o는 열린 소리(/ɛ/, /ɔ/)일 수도 있고 닫힌 소리(/e/, /o/)일 수도 있어요. 양음 부호(é, ó)는 열린 모음을, 곡절 부호(ê, ô)는 닫힌 모음을 나타내요. 단, 단어 끝의 m이나 ns 앞은 예외예요(também). 부호가 없으면 단어와 함께 모음을 외워요.",
+				"pattern": [
+					"é, ó → 열린 /ɛ/, /ɔ/: pé, café, avó, só (단, 단어 끝의 -ém, -éns는 콧소리: também, parabéns)",
+					"ê, ô → 닫힌 /e/, /o/: três, avô, pôr, português (단, 단어 끝의 -êm은 콧소리: têm)",
+					"부호 없음 → 단어마다 외움: porta /ɔ/, todo /o/; novo /o/, 그러나 nova /ɔ/"
+				],
+				"body": [
+					"강세 있는 음절에서 e와 o에는 각각 두 가지 주된 소리가 있어요. 열린 소리는 입을 더 크게 벌려요. /ɛ/는 ‘ㅔ’보다 입을 더 벌린 소리이고, /ɔ/는 입술을 둥글게 한 채 ‘ㅗ’보다 입을 더 벌린 소리예요. 닫힌 소리는 입을 덜 벌려요. /e/는 ‘ㅔ’보다 입을 조금 더 다문 소리이고, /o/는 ‘ㅗ’와 비슷해요. 닫힌 소리는 끝까지 변하지 않게 하세요. 영어 they나 go처럼 끝을 y나 w로 미끄러뜨리면 안 돼요. 오늘날 ‘ㅔ’와 ‘ㅐ’를 구별하지 않는 한국어 화자가 많고 한국어의 ‘ㅗ’는 하나뿐이라서, 처음에는 차이가 잘 안 들릴 수 있어요. 이것은 모두 강세 있는 음절의 이야기예요. 강세 없는 e와 o는 앞의 두 과에서 본 것처럼 대개 약해져요(/ɨ/와 /u/). 리스본 소리를 하나 더 알아 두세요. lh, nh, ch, j 앞에서(그리고 ch나 j처럼 소리 나는 x나 g 앞에서) 강세 있는 닫힌 e는 대개 약한 a와 같은 /ɐ/로 들리고, 뒤에 가벼운 반모음 ‘이’가 붙을 때가 많아요: tenho(나는 가지고 있다) /ˈtɐɲu/, espelho(거울) /ɨʃˈpɐʎu/, vejo(나는 본다) /ˈvɐʒu/. 열린 e는 그대로 열린 소리예요: velho(늙은, 오래된) /ˈvɛʎu/. 포르투를 포함한 북부의 많은 곳에서는 이런 단어에서 /e/가 들려요.",
+					"부호가 도움이 돼요. 양음 부호(é, ó)는 강세 있는 열린 모음을 나타내요: pé(발) /ˈpɛ/, café(커피) /kɐˈfɛ/, avó(할머니) /ɐˈvɔ/, só(오직) /ˈsɔ/. 곡절 부호(ê, ô)는 강세 있는 닫힌 모음을 나타내요: três(셋) /ˈtɾeʃ/, avô(할아버지) /ɐˈvo/, pôr(놓다) /ˈpoɾ/(이 부호는 /puɾ/로 말하는 por(~에 의해, ~ 때문에)와 구별해 주기도 해요), português(포르투갈어) /puɾtuˈɡeʃ/. 예외가 하나 있어요. 단어 끝의 m이나 ns 앞에서는 모음이 콧소리 이중 모음이라서 부호가 열린 소리나 닫힌 소리를 나타내지 않아요. também과 parabéns의 부호는 강세를 나타내고, têm(그들은 가지고 있다)의 곡절 부호는 복수를 tem(그는/그녀는 가지고 있다)과 구별해 줘요(콧소리 이중 모음을 다루는 과를 보세요). 단어 대부분에는 부호가 없으니 모음을 단어와 함께 외워요. porta(문) /ˈpɔɾtɐ/와 festa(파티) /ˈfɛʃtɐ/는 열린 소리이고, todo(모든) /ˈtodu/와 mesa(탁자) /ˈmezɐ/는 닫힌 소리예요. 철자가 똑같은 두 단어도 있어요: sede /ˈsedɨ/(목마름)와 sede /ˈsɛdɨ/(본부). 한 단어의 여러 형태나 서로 관련된 단어들 사이에서 모음이 바뀌기도 해요. novo(새로운) /ˈnovu/는 닫힌 소리이지만 nova와 novos는 /ˈnɔvɐ/, /ˈnɔvuʃ/로 열린 소리예요. o olho(눈) /u ˈoʎu/는 닫힌 소리이지만 eu olho(나는 본다) /ˈew ˈɔʎu/는 열린 소리예요. 포르투갈에서는 모음이 열린 소리여서 같은 단어에 브라질과 다른 부호를 쓰기도 해요: ténis(테니스), género(종류, 성), António(안토니우)(브라질에서는 tênis, gênero, Antônio). 포르투갈의 형태로 쓰세요.",
+					"꼭 알아 둘 짝은 avô와 avó예요. avô(할아버지) /ɐˈvo/는 입술을 둥글게 한 닫힌 /o/로 끝나고, avó(할머니) /ɐˈvɔ/는 입을 더 벌린 열린 /ɔ/로 끝나요. 곡절 부호는 모음을 덮어 닫는 작은 지붕, 양음 부호는 모음을 여는 선이라고 생각하세요. 관사도 도움이 돼요: o avô, a avó. 보통 말할 때 a avó의 두 a는 축약형 à처럼 열린 a 하나로 합쳐져서 /aˈvɔ/로 들려요. 그런데 복수형 os avós는 ‘조부모’라는 뜻이에요(os avôs는 ‘할아버지들’만 가리켜요). 연습 문제에서는 마지막 모음을 잘 들으세요. 입술을 좁게 오므린 ‘ㅗ’ 같은 소리면 ô이고, 입을 더 벌린 소리면 ó예요."
+				],
+				"examples": [
+					{
+						"id": "sounds-open-closed-1",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "커피",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê",
+							"kafé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-2",
+						"text": "a avó",
+						"reading": "/ɐ ɐˈvɔ/",
+						"translation": "할머니",
+						"focus": "avó",
+						"distractors": [
+							"avô",
+							"ávo",
+							"abó"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-3",
+						"text": "o avô",
+						"reading": "/u ɐˈvo/",
+						"translation": "할아버지",
+						"focus": "avô",
+						"distractors": [
+							"avó",
+							"avou",
+							"abô"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-4",
+						"text": "três",
+						"reading": "/ˈtɾeʃ/",
+						"translation": "셋",
+						"focus": "três",
+						"distractors": [
+							"tres",
+							"trés",
+							"tresh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-5",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "문",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"purta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-6",
+						"text": "a casa nova",
+						"reading": "/ɐ ˈkazɐ ˈnɔvɐ/",
+						"translation": "새집",
+						"focus": "nova",
+						"distractors": [
+							"nóva",
+							"nouva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-7",
+						"text": "o português",
+						"reading": "/u puɾtuˈɡeʃ/",
+						"translation": "포르투갈어",
+						"focus": "português",
+						"distractors": [
+							"portugues",
+							"portugués",
+							"portuguêsh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-8",
+						"text": "a mesa",
+						"reading": "/ɐ ˈmezɐ/",
+						"translation": "탁자",
+						"focus": "mesa",
+						"distractors": [
+							"mésa",
+							"mêsa",
+							"meza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "콧소리 모음(비모음)",
+			"lesson": {
+				"id": "sounds-nasal",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "콧소리 모음: am, em, im, om, um과 ã",
+				"summary": "m이나 n이 음절을 끝맺으면 앞의 모음을 코로 울려 말하고, m이나 n은 온전한 자음으로 소리 내지 않아요: campo, tempo, sim, bom, um. ã의 물결표도 콧소리 모음을 나타내요. 단어 끝의 -am, -em, -ens는 달라요(다음 과).",
+				"pattern": [
+					"자음 앞의 am, an과 ã → /ɐ̃/: campo, branco, irmã, lã",
+					"자음 앞의 em, en → /ẽ/, im, in → /ĩ/; 단어 끝 -im → /ĩ/: tempo, cinco, sim (단어 끝 -em, -ens는 다음 과)",
+					"자음 앞의 om, on, um, un과 단어 끝 -om, -um → /õ/, /ũ/: onde, mundo, bom, um"
+				],
+				"body": [
+					"콧소리 모음은 공기를 입과 코로 함께 내보내며 말하는 모음이에요. 프랑스어(bon)에서 들어 본 분도 있겠지만, 포르투갈어의 콧소리 모음은 입을 조금 더 다물고 말해요. 포르투갈어에서는 같은 음절 안에서 모음 뒤에 m이나 n을 적어 콧소리 모음을 나타내요: campo(시골, 들판) /ˈkɐ̃pu/, tempo(날씨, 시간) /ˈtẽpu/, sim(네) /ˈsĩ/, bom(좋은) /ˈbõ/, um(하나, 부정관사) /ˈũ/. IPA에서는 모음 위의 작은 물결표가 콧소리라는 표시예요: /ɐ̃ ẽ ĩ õ ũ/. 철자 규칙은 간단해요. p와 b 앞, 그리고 단어 끝에서는 m을 쓰고(campo, sim), 다른 자음 앞에서는 n을 써요(branco(흰), cinco(다섯), onde(어디), mundo(세계)). 그래서 bom의 복수형은 bons이고 um의 복수형은 uns예요. 두 가지는 달라요. 첫째, 단어 끝의 -am, -em, -ens는 콧소리 이중 모음이고(falam, bem, homens) 다음 과에서 배워요. 둘째, 단어 끝의 콧소리 a는 am이 아니라 ã로 적어요: irmã, lã.",
+					"가장 중요한 것은 m이나 n을 온전한 자음으로 발음하지 않는다는 점이에요. 한국어 화자는 sim을 ‘심’처럼 입술을 닫아 끝내거나, sim과 bom을 ‘싱’, ‘봉’처럼 받침 ‘ㅇ’으로 끝내기 쉬워요. pensar(생각하다)와 inverno(겨울)에서도 또렷한 받침 ‘ㄴ’을 넣기 쉬운데, 모두 어색하게 들려요. 입술도 혀도 닫지 말고 모음을 코로 보내세요. sim은 콧소리 /ĩ/ 하나로 끝나고 뒤에 m이 없어요. p, b, t, d나 /k/, /ɡ/로 소리 나는 c, g 앞에서는(campo, onde, cinco) 입이 다음 자음으로 옮겨 가면서 아주 짧은 m이나 n 소리(/k/, /ɡ/ 앞에서는 받침 ‘ㅇ’ 같은 소리)가 끼어들 수 있어요. 모음 자체가 이미 콧소리라면 괜찮아요. am과 an은 활짝 벌린 ‘ㅏ’가 아니라, 약한 a를 코로 울린 짧은 /ɐ̃/라는 점도 기억하세요. 물결표가 있는 글자 ã도 똑같은 /ɐ̃/예요: irmã(언니, 누나, 여동생) /iɾˈmɐ̃/, lã(양털) /ˈlɐ̃/, amanhã(내일). 하지만 두 모음 사이의 m과 n은 다음 음절을 여는 보통 자음이에요: cama(침대) /ˈkɐmɐ/, ano(해, 년) /ˈɐnu/. 리스본에서는 그 앞의 강세 있는 a가 닫힌 /ɐ/이고 콧소리가 조금 섞일 수도 있지만, 뒤에 진짜 m이나 n이 또렷이 들려요. campo /ˈkɐ̃pu/와 cama /ˈkɐmɐ/를 비교해 보세요. 일찍 알아 둘 예외가 하나 있어요. 포르투갈에서는 과거형 falámos(우리는 말했다)를 부호와 열린 a로 적어 /fɐˈlamuʃ/로 말하고, 현재형 falamos(우리는 말한다) /fɐˈlɐmuʃ/와 구별해요. 브라질에서는 둘 다 falamos로 적어요.",
+					"단어 끝 a 위의 작은 표시를 잘 보세요. lá(거기) /ˈla/에는 양음 부호가 있어요. 입으로만 내는 밝고 열린 a예요. lã(양털) /ˈlɐ̃/에는 물결표가 있어요. 입을 덜 벌리고 코로 울리는 소리예요. 단어가 강세 있는 a로 끝날 때 콧소리가 들리면 ã로, 입을 크게 벌린 또렷한 a가 들리면 á로 쓰세요. 단어 안의 자음 앞에서는 콧소리 a를 보통 ã가 아니라 am이나 an으로 적어요: campo, branco. 복수형에서도 물결표는 그대로 있어요: irmã → irmãs, maçã(사과) → maçãs."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-1",
+						"text": "o campo",
+						"reading": "/u ˈkɐ̃pu/",
+						"translation": "시골",
+						"focus": "campo",
+						"distractors": [
+							"canpo",
+							"campu",
+							"cãpo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-2",
+						"text": "o tempo",
+						"reading": "/u ˈtẽpu/",
+						"translation": "날씨",
+						"focus": "tempo",
+						"distractors": [
+							"tenpo",
+							"tempu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-3",
+						"text": "sim",
+						"reading": "/ˈsĩ/",
+						"translation": "네(대답)",
+						"focus": "sim",
+						"distractors": [
+							"sin",
+							"cim"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-4",
+						"text": "bom dia",
+						"reading": "/bõ ˈdiɐ/",
+						"translation": "안녕하세요(아침 인사)",
+						"focus": "bom",
+						"distractors": [
+							"bon",
+							"bõ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-5",
+						"text": "cinco",
+						"reading": "/ˈsĩku/",
+						"translation": "다섯",
+						"focus": "cinco",
+						"distractors": [
+							"cimco",
+							"sinco",
+							"cinko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-6",
+						"text": "a irmã",
+						"reading": "/ɐ iɾˈmɐ̃/",
+						"translation": "여자 형제",
+						"focus": "irmã",
+						"distractors": [
+							"irman",
+							"irma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-7",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "침대",
+						"focus": "cama",
+						"distractors": [
+							"cãma",
+							"kama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-8",
+						"text": "a lã",
+						"reading": "/ɐ ˈlɐ̃/",
+						"translation": "양털",
+						"focus": "lã",
+						"distractors": [
+							"lá",
+							"lan",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "콧소리 이중 모음: ão, ãe, õe, -em, -am",
+			"lesson": {
+				"id": "sounds-nasal-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "콧소리 이중 모음: ão, ãe, õe, -em, -am",
+				"summary": "콧소리 모음 가운데에는 짧은 콧소리 w나 y로 미끄러지는 것이 있어요. ão과 단어 끝의 -am은 /ɐ̃w̃/, ãe와 단어 끝의 -em은 /ɐ̃j̃/, õe는 /õj̃/로 소리 나요. 리스본에서는 mãe와 bem의 운이 맞아요.",
+				"pattern": [
+					"ão, 단어 끝 -am → /ɐ̃w̃/: pão, não, mão, falam",
+					"ãe, 단어 끝 -em, -ém → /ɐ̃j̃/: mãe, pães, bem, também",
+					"õe → /õj̃/: põe, lições"
+				],
+				"body": [
+					"콧소리 이중 모음은 콧소리 모음이 짧은 w나 y로 미끄러지는 소리로, 전체가 한 음절이고 처음부터 끝까지 코로 울려요. 가장 유명한 것은 ão /ɐ̃w̃/이에요: pão(빵) /ˈpɐ̃w̃/, não(아니요, ~지 않다) /ˈnɐ̃w̃/, mão(손) /ˈmɐ̃w̃/. ‘ㅏ’보다 입을 덜 벌린 약한 /ɐ/에서 시작해 코로 울리면서, 입술을 둥글려 가벼운 w로 끝내세요. 활짝 벌린 ‘ㅏ’로 시작하면 안 되고, pa-o처럼 두 음절로 나누어도 안 돼요. 한국어 화자는 pão을 ‘팡’이나 ‘파웅’처럼 받침 ‘ㅇ’으로 끝내기 쉬운데, 혀 뒤쪽을 입천장에 붙이지 말고 입술만 둥글리세요. 같은 소리가 강세 없이 -am으로 적는 동사 끝에도 나와요: falam(그들은 말한다) /ˈfalɐ̃w̃/, moram(그들은 산다) /ˈmɔɾɐ̃w̃/. 그래서 동사에서는 강세 있는 어미를 ão으로, 강세 없는 어미를 -am으로 적어요. falaram(그들은 말했다) /fɐˈlaɾɐ̃w̃/과 falarão(그들은 말할 것이다) /fɐlɐˈɾɐ̃w̃/은 끝소리는 같고 강세와 철자가 달라요. 강세 없는 ão으로 끝나는 명사도 조금 있는데, 언제나 강세 음절에 부호가 있어요: órgão(기관, 오르간), sótão(다락방).",
+					"ãe /ɐ̃j̃/에서는 콧소리 /ɐ̃/가 가벼운 y로 미끄러져요: mãe(어머니) /ˈmɐ̃j̃/, pães(빵들, pão의 복수형) /ˈpɐ̃j̃ʃ/. õe /õj̃/에서는 콧소리 o가 y로 미끄러져요: põe(그는/그녀는 놓는다) /ˈpõj̃/, lições(수업들) /liˈsõj̃ʃ/. 조심하세요. -ão으로 끝나는 단어의 복수형은 -ães, -ões, -ãos 가운데 하나이고, 단어와 함께 외워야 해요: pão → pães, lição → lições, mão → mãos /ˈmɐ̃w̃ʃ/. 뜻밖의 사실도 있어요. 리스본에서는 단어 끝의 -em과 -ém이 ãe와 같은 소리예요: bem(잘) /ˈbɐ̃j̃/, também(~도, 또한) /tɐ̃ˈbɐ̃j̃/, tem(그는/그녀는 가지고 있다) /ˈtɐ̃j̃/, homem(남자) /ˈɔmɐ̃j̃/. 복수형 -ens는 여기에 /ʃ/가 붙은 소리예요: homens /ˈɔmɐ̃j̃ʃ/. 그래서 mãe와 bem은 운이 맞아요. 한국어 화자는 글자를 따라 bem을 ‘벰’이나 ‘벵’으로 읽기 쉬운데, 둘 다 틀린 소리예요. 브라질과 포르투갈 북부 일부에서는 -em이 /ẽj̃/에 더 가깝지만, 이 앱은 리스본의 소리를 가르쳐요. têm(그들은 가지고 있다) /ˈtɐ̃j̃ɐ̃j̃/도 눈여겨보세요. 곡절 부호는 복수를 나타내고, 또박또박 말하면 이중 모음이 두 번 들려요(빨리 말하면 tem과 똑같이 들릴 때가 많아요). 단수인 tem은 /ˈtɐ̃j̃/예요. 아주 흔한 단어 하나에는 철자에 보이지 않는 콧소리 이중 모음이 있어요: muito(매우, 많이) /ˈmũj̃tu/.",
+					"꼭 알아 둘 짝은 mão과 mãe예요. mão(손) /ˈmɐ̃w̃/과 mãe(어머니) /ˈmɐ̃j̃/는 똑같이 시작하고, 끝의 미끄러지는 소리만 달라요. mão에서는 입술이 둥글어지며 w로 가고, mãe에서는 입술을 편 채 혀가 y 쪽으로 올라가요. 두 단어 모두 여성 명사여서(a mão, a mãe) 관사는 도움이 되지 않으니, 끝소리를 들으세요. 철자에서는 o가 w로, e가 y로 미끄러지는 소리를 나타내요."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-diphthongs-1",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "빵",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu",
+							"pan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-2",
+						"text": "não",
+						"reading": "/ˈnɐ̃w̃/",
+						"translation": "아니요",
+						"focus": "não",
+						"distractors": [
+							"nao",
+							"naum",
+							"nãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-3",
+						"text": "a mão",
+						"reading": "/ɐ ˈmɐ̃w̃/",
+						"translation": "손",
+						"focus": "mão",
+						"distractors": [
+							"mãe",
+							"mao",
+							"mãu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-4",
+						"text": "a mãe",
+						"reading": "/ɐ ˈmɐ̃j̃/",
+						"translation": "어머니",
+						"focus": "mãe",
+						"distractors": [
+							"mão",
+							"mãi",
+							"mae"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-5",
+						"text": "as lições",
+						"reading": "/ɐʒ liˈsõj̃ʃ/",
+						"translation": "수업들",
+						"focus": "lições",
+						"distractors": [
+							"licões",
+							"lissões",
+							"liçoes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-6",
+						"text": "também",
+						"reading": "/tɐ̃ˈbɐ̃j̃/",
+						"translation": "~도, 또한",
+						"focus": "também",
+						"distractors": [
+							"tambem",
+							"tambãe",
+							"tanbém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-7",
+						"text": "eles falam",
+						"reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
+						"translation": "그들은 말해요",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"falan",
+							"falaum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "글자 s, z, x",
+			"lesson": {
+				"id": "sounds-s-z-x",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "글자 s, z, x: /s/, /z/, /ʃ/, /ʒ/",
+				"summary": "포르투갈에서 글자 s는 단어 안의 자리에 따라 /s/, /z/, /ʃ/로도, 영어 measure의 s인 /ʒ/로도 소리 나요. s와 z의 간단한 규칙을 배우고, x는 대부분 단어마다 외워야 한다는 것을 알게 돼요.",
+				"pattern": [
+					"단어 첫머리의 s, 자음 뒤·모음 앞의 s, ss → /s/: sopa, pensar, passar; 모음 사이의 s 하나 → /z/: casa",
+					"음절 끝의 s, z → /ʃ/: festa, luz; 유성 자음 앞 → /ʒ/: mesmo; 다음 단어의 모음 앞 → /z/: os amigos",
+					"x → /ʃ/: caixa, peixe; /z/: exame; /ks/: táxi; /s/: próximo (x는 단어와 함께 외움)"
+				],
+				"body": [
+					"유럽 포르투갈어에서 글자 s에는 여러 소리가 있고, 놓인 자리에 따라 소리가 달라져요. 단어 첫머리에서, 자음 뒤에 있고 모음이 이어질 때, 그리고 겹쳐 쓸 때(ss) s는 또렷한 /s/예요: sopa(수프), pensar(생각하다), passar(지나가다). 흔한 예외가 하나 있어요. trânsito(교통) /ˈtɾɐ̃zitu/처럼 trans-가 모음 앞에 오는 단어에서는 s가 /z/예요. 그리고 constante(끊임없는) /kõʃˈtɐ̃tɨ/처럼 s가 자음 뒤에서 음절을 끝맺을 때는 다음 문단의 규칙을 따라요. 두 모음 사이의 s 하나는 영어 zoo의 z와 같은 /z/예요: casa(집), mesa(탁자). 음절 첫머리의 글자 z도 /z/예요: zero(영, 0), fazer(하다, 만들다). 한국어에는 /z/가 없어서 ‘ㅈ’으로 바꾸기 쉬운데, 혀끝을 입천장에 붙이지 말고 /s/를 내면서 목청을 울리세요.",
+					"음절 끝에서는 s와 z가 모두 바뀌어요. p, t, c, f 같은 무성 자음 앞과 말마디의 끝에서는 ‘쉬’의 첫소리와 비슷한 /ʃ/가 들려요: festa(파티), gosto(나는 좋아한다), pais(부모), luz(빛), três(셋). 단어 끝의 s와 z는 소리가 같으니 철자를 단어와 함께 외우세요. 복수형을 보면 알 수 있을 때가 많아요: luz, luzes; mês(달, 월), meses. b, d, g, l, m, n, r, v 같은 유성 자음 앞에서는 영어 measure의 s와 같은 /ʒ/가 돼요: mesmo(같은), Lisboa(리스본) /liʒˈboɐ/. 단어와 단어 사이에서도 마찬가지예요. os dias(날들)는 /uʒ ˈdiɐʃ/이지만 os pais(부모님)는 /uʃ ˈpajʃ/예요. 다음 단어가 모음으로 시작하면 끝의 s나 z가 /z/로 이어져요: os amigos(친구들) /uz‿ɐˈmiɡuʃ/. 이 /ʃ/ 소리는 포르투갈 발음의 가장 뚜렷한 특징 가운데 하나예요. 브라질 대부분에서는 끝의 s가 그냥 /s/이지만, 이 앱은 포르투갈의 소리를 가르치니 festa를 /ˈfɛʃtɐ/로 말하세요. s 뒤에 ‘ㅡ’를 넣어 ‘페스타’처럼 세 음절로 늘리지도 마세요. festa는 두 음절이에요.",
+					"글자 x에는 하나로 통하는 규칙이 없으니 단어마다 외우세요. 가장 흔한 소리는 /ʃ/예요: caixa(상자), xadrez(체스), peixe(생선) /ˈpɐjʃɨ/. ei는 이중 모음을 다루는 과에서 설명해요. ai, ei, ou 뒤에서는 /ʃ/ 소리를 거의 언제나 x로 적어요: caixa, peixe, baixo(낮은). 자음 앞의 x도 /ʃ/이고, 리스본에서는 그 앞의 e가 peixe의 ei처럼 들려요: texto(글) /ˈtɐjʃtu/. 모음 앞의 ex-에서는 /z/예요: exame(시험) /iˈzɐmɨ/. 첫머리의 강세 없는 e는 /i/로 소리 나요. 몇몇 단어에서는 táxi(택시)처럼 /ks/이고, 또 몇몇 단어에서는 próximo(다음의)처럼 /s/예요.",
+					"casa(집) /ˈkazɐ/와 caça(사냥) /ˈkasɐ/의 차이를 들어 보세요. 단어 안에서 두 모음 사이의 s 하나는 거의 언제나 z처럼 소리 나요. 그래서 모음 사이에서 /s/가 들리면 ss나 ç로(e와 i 앞에서는 c로), próximo 같은 몇몇 단어에서는 x로 적어요: passo(걸음), caça. 모음 사이에서 /z/가 들리면 s 하나로 적고, fazer 같은 단어에서는 z로, exame 같은 몇몇 단어에서는 x로 적어요. 소리만 듣고 casa를 caza나 cassa로 잘못 쓰기 쉬운데, 모음 사이의 s 하나가 이미 z 소리라는 것을 기억하세요. 말할 때는 casa를 ‘카사’로 읽으면 caça로 들려요. 스페인어를 먼저 배운 분도 casa를 /s/가 아니라 /z/로 말하고, 스페인어 caza(사냥)가 포르투갈어로는 caça라는 것을 기억하세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-x-1",
+						"text": "pensar",
+						"reading": "/pẽˈsaɾ/",
+						"translation": "생각하다",
+						"focus": "pensar",
+						"distractors": [
+							"pençar",
+							"penssar",
+							"penzar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-2",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "집",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa",
+							"caça"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-3",
+						"text": "a festa",
+						"reading": "/ɐ ˈfɛʃtɐ/",
+						"translation": "파티",
+						"focus": "festa",
+						"distractors": [
+							"fexta",
+							"fechta",
+							"fezta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-4",
+						"text": "a luz",
+						"reading": "/ɐ ˈluʃ/",
+						"translation": "빛",
+						"focus": "luz",
+						"distractors": [
+							"lus",
+							"luch",
+							"luj"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-5",
+						"text": "em Lisboa",
+						"reading": "/ɐ̃j̃ liʒˈboɐ/",
+						"translation": "리스본에서",
+						"focus": "Lisboa",
+						"distractors": [
+							"Lijboa",
+							"Lizboa",
+							"Lisbôa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-6",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "친구들",
+						"focus": "os amigos",
+						"distractors": [
+							"oz amigos",
+							"us amigos",
+							"uz amigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-7",
+						"text": "o peixe",
+						"reading": "/u ˈpɐjʃɨ/",
+						"translation": "생선",
+						"focus": "peixe",
+						"distractors": [
+							"peiche",
+							"peishe",
+							"pexe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-8",
+						"text": "o exame",
+						"reading": "/u iˈzɐmɨ/",
+						"translation": "시험",
+						"focus": "exame",
+						"distractors": [
+							"ezame",
+							"esame",
+							"exami"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "lh, nh, ch, j, g의 소리",
+			"lesson": {
+				"id": "sounds-lh-nh-ch",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "lh, nh, ch, j, g: 특별한 자음들",
+				"summary": "포르투갈어에서는 한 소리를 두 글자로 적기도 해요: lh, nh, ch. j의 소리와 c, g의 소리가 언제 바뀌는지, qu, gu, ç는 어떻게 쓰는지, 그리고 혼자 있는 h는 소리 나지 않는다는 것도 배워요.",
+				"pattern": [
+					"lh → /ʎ/: filho, trabalho; nh → /ɲ/: vinho, senhor; ch → /ʃ/: chave, chá",
+					"j, 그리고 e, i 앞의 g → /ʒ/: janela, gente; a, o, u 앞의 g → /ɡ/: gato; e, i 앞의 gu → /ɡ/: guerra",
+					"e, i 앞의 c, 그리고 ç → /s/: cidade, praça; e, i 앞의 qu → /k/: aqui; 혼자 있는 h는 소리 없음: hoje, hotel"
+				],
+				"body": [
+					"글자 두 개가 한 소리를 나타내는 짝이 세 가지 있어요. lh는 /ʎ/예요. 혀 가운데를 입천장에 납작하게 붙여 내는 부드러운 l로, ‘빌려’의 ‘ㄹㄹ’과 비슷하지만 매끄러운 한 소리예요: filho(아들), olhar(보다), trabalho(일). nh는 /ɲ/이고 ‘냐’, ‘뇨’의 첫소리와 비슷해요: vinho(와인), amanhã(내일), senhor(남자를 높여 부르는 말). filio처럼 l이나 n 뒤에 i를 따로 붙여 ‘필리우’, ‘비니우’ 세 음절로 늘리지 말고, 한 소리로 내세요. 스페인어를 아는 분에게 nh는 이미 익숙한 소리예요. 스페인어의 ñ와 같아요. ch는 ‘쉬’의 첫소리와 비슷한 /ʃ/이고, 영어 church의 ch나 ‘ㅊ’처럼 소리 나는 일은 없어요: chave(열쇠), chá(차).",
+					"글자 j는 영어 measure나 pleasure의 s와 같은 /ʒ/예요: janela(창문), hoje(오늘). 한국어의 ‘ㅈ’은 혀가 입천장에 한 번 닿았다가 떨어지지만, /ʒ/는 혀를 붙이지 않고 공기를 계속 흘려요. 글자 g도 e와 i 앞에서는 같은 소리예요: gente(사람들), girafa(기린), gelado(아이스크림). a, o, u 앞의 g는 영어 go의 g와 같은 /ɡ/예요: gato(고양이), gosto(나는 좋아한다). e나 i 앞에서 /ɡ/ 소리를 지키려면 gu로 적고, 이때 u는 대개 소리 나지 않아요: guerra(전쟁), guitarra(파두에 쓰는 포르투갈 기타, 포르투갈에서 보통 기타는 대개 viola라고 해요). pinguim(펭귄)과 aguentar(견디다) 같은 몇몇 단어에서는 u가 들리니 단어와 함께 외우세요. 그래서 e와 i 앞의 /ʒ/ 소리는 j로도 g로도 적을 수 있고(hoje, gente), 음절 첫머리의 /ʃ/ 소리는 어떤 모음 앞에서든 ch로도 x로도 적을 수 있어요(chave, xadrez(체스), peixe(생선)). 거의 언제나 x로 적는 ai, ei, ou 뒤(caixa(상자), peixe)를 빼면 규칙이 없으니 철자를 단어마다 외우세요. 스페인어를 먼저 배운 분은 조심하세요. 포르투갈어의 j와 g는 목에서 긁는 스페인어 jota 소리가 절대 아니에요.",
+					"글자 c도 g와 같은 방식이에요. a, o, u 앞에서는 /k/이고(casa, 집), e와 i 앞에서는 /s/예요(cidade, 도시). e나 i 앞에서 /k/ 소리를 지키려면 qu로 적고, 이때 u는 대개 소리 나지 않아요: quero(나는 원한다), aqui(여기). cinquenta(쉰) 같은 몇몇 단어에서는 u가 들려요. a 앞에서는 qu와 gu의 u가 언제나 들려요: quando(언제) /ˈkwɐ̃du/, quatro(넷), água(물) /ˈaɡwɐ/, guarda(경비원). 글자 ç는 a, o, u 앞에서 /s/ 소리이고(praça, 광장; almoço, 점심), e나 i 앞, 그리고 단어 첫머리에는 절대 쓰지 않아요. 마지막으로 혼자 있는 h는 언제나 소리가 없어요. hoje는 /ˈoʒɨ/이고 hotel은 o 소리로 시작해요. 한국어 ‘호텔’ 때문에 ‘ㅎ’을 넣기 쉬우니 조심하세요. h는 lh, nh, ch 안에서만 구실을 해요.",
+					"sono(잠) /ˈsonu/와 sonho(꿈) /ˈsoɲu/의 차이를 들어 보세요. sono에서는 혀끝으로 내는 보통 n이 들리고, sonho에서는 혀 가운데가 입천장을 눌러 /ɲ/가 돼요. ‘소누’와 ‘소뉴’의 차이와 비슷해요. fila(줄) /ˈfilɐ/와 filha(딸) /ˈfiʎɐ/도 똑같이 작은 차이로 갈려요. 혀를 납작하게 붙인 그 부드러운 소리가 들리면 nh나 lh로 쓰세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-lh-nh-ch-1",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "아들",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"filyo",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-2",
+						"text": "a chave",
+						"reading": "/ɐ ˈʃavɨ/",
+						"translation": "열쇠",
+						"focus": "chave",
+						"distractors": [
+							"xave",
+							"shave",
+							"chabe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-3",
+						"text": "hoje",
+						"reading": "/ˈoʒɨ/",
+						"translation": "오늘",
+						"focus": "hoje",
+						"distractors": [
+							"oje",
+							"hoge",
+							"oge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-4",
+						"text": "o gelado",
+						"reading": "/u ʒɨˈladu/",
+						"translation": "아이스크림",
+						"focus": "gelado",
+						"distractors": [
+							"jelado",
+							"guelado",
+							"helado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-8",
+						"text": "a guerra",
+						"reading": "/ɐ ˈɡɛʁɐ/",
+						"translation": "전쟁",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"gherra",
+							"guera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-5",
+						"text": "aqui",
+						"reading": "/ɐˈki/",
+						"translation": "여기",
+						"focus": "aqui",
+						"distractors": [
+							"aki",
+							"acui",
+							"aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-6",
+						"text": "a praça",
+						"reading": "/ɐ ˈpɾasɐ/",
+						"translation": "광장",
+						"focus": "praça",
+						"distractors": [
+							"praca",
+							"prassa",
+							"prasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-7",
+						"text": "o sonho",
+						"reading": "/u ˈsoɲu/",
+						"translation": "꿈",
+						"focus": "sonho",
+						"distractors": [
+							"sono",
+							"sonio",
+							"sonyo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "l과 두 가지 r 소리",
+			"lesson": {
+				"id": "sounds-l-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "어두운 l과 두 가지 r 소리: /ɾ/와 /ʁ/",
+				"summary": "음절 끝의 l은 깊고 어두운 l이에요. 글자 r에는 두 가지 소리가 있어요. caro처럼 혀끝을 빠르게 한 번 튕기는 소리와, rua와 carro처럼 목 안쪽에서 나는 소리예요.",
+				"pattern": [
+					"음절 끝의 l → 어두운 /l/: mal, Portugal, alto",
+					"모음 사이의 r 하나, 같은 음절의 자음 뒤, 음절 끝 → 튕기는 /ɾ/: caro, prato, porta, falar",
+					"단어 첫머리의 r, n, l, s 뒤의 r, 그리고 rr → 목에서 나는 /ʁ/: rua, carro, Henrique, honra, Israel"
+				],
+				"body": [
+					"음절 첫머리의 l은 ‘달라’의 ‘ㄹㄹ’처럼 혀끝을 붙이고 내는 소리인데, 그보다 조금 어둡게 들려요: lua(달), mala(여행 가방). mala를 ‘나라’의 ‘ㄹ’처럼 한 번 튕기면 r로 들리니 조심하세요. 음절 끝에서는 혀 뒤쪽을 들어 올려 내는 어두운 l이 돼요. 영어 full의 ll이나 milk의 l과 비슷해요: mal(나쁘게), Portugal(포르투갈), alto(키가 큰, 높은), papel(종이). ‘말’의 받침 ‘ㄹ’로 내면 너무 밝게 들리니 혀 뒤쪽도 함께 올리세요. 이 점은 브라질과 뚜렷이 달라요. 브라질에서는 이 l이 u처럼 들려서 Portugal이 Portugau처럼 들려요. 포르투갈에서는 언제나 l을 지키고, 이 앱은 포르투갈의 소리를 가르쳐요. 이 앱의 IPA에서는 두 가지 l을 모두 /l/로 적어요.",
+					"포르투갈어에는 r 소리가 두 가지 있고, 둘 다 영어의 r와 달라요. 첫째는 튕기는 소리 /ɾ/예요. 혀끝으로 윗니 바로 뒤 잇몸을 한 번 빠르게 치는 소리로, ‘나라’의 ‘ㄹ’과 같은 방식이에요. 모음 사이의 r 하나와 같은 음절의 자음 뒤에 오는 r(pr, br, tr, dr, cr, gr, fr, vr)에서 들려요: caro(비싼), prato(접시), três(셋), livro(책). 음절이나 단어 끝의 r도 /ɾ/예요: porta(문), Portugal, falar(말하다), comer(먹다). 한국어 화자는 이 r를 받침 ‘ㄹ’로 읽기 쉬운데, 그러면 l로 들려요. 받침처럼 혀를 붙여 두지 말고 한 번 튕기고 떼세요. 포르투갈에서는 이 r를 언제나 발음하고, 말마디 끝에서는 아주 짧고 희미한 모음을 뒤에 붙이는 사람이 많아요. 말할 때 ‘falá’처럼 끝의 r를 빠뜨리는 것은 유럽이 아니라 브라질의 발음이에요. (나중에 falá-lo(그것을 말하다)처럼 -lo와 -la 앞에서 r가 빠진 형태를 보게 될 텐데, 그것은 발음 습관이 아니라 문법 규칙이에요.) 둘째 r는 입 안쪽에서 내는 /ʁ/예요. 프랑스어 r에 가깝고, 목을 살살 가다듬는 소리와 조금 비슷해요. 단어 첫머리의 r(rua, 거리; rio, 강), 모음 사이의 rr(carro, 자동차; terra, 땅), n, l, s 뒤의 r(Henrique(엔히크, 남자 이름); honra, 명예; melro, 검은지빠귀 /ˈmɛlʁu/; Israel, 이스라엘 /iʒʁɐˈɛl/)에서 들려요. 스페인어를 먼저 배운 분은 조심하세요. 리스본에서는 이 강한 r를 대개 혀끝을 떨지 않고 목에서 내요. 주로 나이 든 사람이나 시골 사람 가운데 혀끝을 떠는 사람도 있는데, 그것도 맞는 발음이에요.",
+					"가장 중요한 짝은 caro(비싼, 소중한) /ˈkaɾu/와 carro(자동차) /ˈkaʁu/예요. 모음 사이에 r가 하나면 가볍게 튕기는 소리가 들리고, rr면 목에서 나는 /ʁ/가 들려요. 두 단어를 함께 말해 보세요: O carro é caro(그 자동차는 비싸다) /u ˈkaʁu ˈɛ ˈkaɾu/. carro를 ‘카루’처럼 ‘ㄹ’로 말하면 caro로 들려요. 자동차를 말하려고 하면서 caro라고 쓰면 포르투갈 사람은 ‘비싼’으로 읽어요. 그러니 목에서 나는 소리가 들리면 rr로 쓰세요."
+				],
+				"examples": [
+					{
+						"id": "sounds-l-r-1",
+						"text": "Portugal",
+						"reading": "/puɾtuˈɡal/",
+						"translation": "포르투갈",
+						"focus": "Portugal",
+						"distractors": [
+							"Portugau",
+							"Purtugal",
+							"Portogal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-2",
+						"text": "alto",
+						"reading": "/ˈaltu/",
+						"translation": "키가 큰",
+						"focus": "alto",
+						"distractors": [
+							"autu",
+							"altu",
+							"aulto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-3",
+						"text": "o prato",
+						"reading": "/u ˈpɾatu/",
+						"translation": "접시",
+						"focus": "prato",
+						"distractors": [
+							"prrato",
+							"plato",
+							"pratu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-4",
+						"text": "a rua",
+						"reading": "/ɐ ˈʁuɐ/",
+						"translation": "거리",
+						"focus": "rua",
+						"distractors": [
+							"rrua",
+							"hrua",
+							"ruha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-5",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "자동차",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"caru",
+							"cahro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-6",
+						"text": "é caro",
+						"reading": "/ˈɛ ˈkaɾu/",
+						"translation": "비싸요",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"caru",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-7",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "말하다",
+						"focus": "falar",
+						"distractors": [
+							"falá",
+							"fallar",
+							"falarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-8",
+						"text": "Henrique",
+						"reading": "/ẽˈʁikɨ/",
+						"translation": "엔히크(남자 이름)",
+						"focus": "Henrique",
+						"distractors": [
+							"Henrrique",
+							"Enrique",
+							"Henrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "입소리 이중 모음: ei, ou, ai, oi, eu",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "입소리 이중 모음: ei, ou, ai, oi, eu",
+				"summary": "두 모음이 한 음절 안에서 미끄러지듯 이어지면 이중 모음이 돼요. 대부분은 적힌 대로 소리 나지만, 리스본에서는 ei가 /ɐj/로 들리고 ou는 대개 그냥 /o/예요.",
+				"pattern": [
+					"ei → /ɐj/: primeiro, leite, sei; ou → /o/: pouco, ouro, falou",
+					"ai → /aj/: pai, mais; au → /aw/: mau, Paulo; oi → /oj/: oito, noite; ui → /uj/: fui; muito /ˈmũj̃tu/는 콧소리",
+					"eu → /ew/: eu, meu; éu → /ɛw/: céu, chapéu; iu → /iw/: partiu; ói → /ɔj/: dói, herói; joia, dezoito도 /ɔj/"
+				],
+				"body": [
+					"이중 모음은 두 모음 소리가 한 음절 안에서 미끄러지듯 이어지는 소리예요. 한국어로 ‘아이’라고 하면 두 음절이지만, 포르투갈어의 pai(아버지)는 한 음절이에요. 포르투갈어의 이중 모음 가운데 두 개는 리스본에서 보이는 대로 소리 나지 않으니 특히 주의하세요. ei는 /ɐj/예요. 약한 a와 같은 짧고 어두운 모음에서 시작해 i로 미끄러져요. 그래서 ‘에이’보다는 입을 덜 벌린 ‘아이’에 가깝게 들려요: primeiro(첫째의), leite(우유), sei(나는 안다). 브라질, 그리고 포르투갈에서도 리스본 지역 밖의 많은 곳에서는 /ej/나 그냥 /e/로 들리지만, 이 앱은 리스본의 소리를 가르쳐요. ou는 대개 그냥 /o/예요. 끝이 미끄러지지 않는 닫힌 o로, ‘오우’가 아니에요: pouco(적은, 적게), ouro(금), falou(그는/그녀는 말했다). 모음은 하나만 들려도 글자는 ou로 써요. 북부에서는 ou를 끝이 미끄러지는 /ow/로 말하는 것도 들려요.",
+					"나머지 이중 모음은 대체로 적힌 대로 소리 나요. ai는 /aj/예요: pai(아버지), mais(더). au는 /aw/예요: mau(나쁜), Paulo(파울루, 남자 이름). 포르투갈에서는 l이 l로 남아 있어서 mau(나쁜) /ˈmaw/와 mal(나쁘게) /ˈmal/이 다르게 들리지만, 브라질에서는 똑같이 들려요. oi는 대개 닫힌 o에서 i로 미끄러지는 /oj/예요: oito(여덟), noite(밤). 부호가 있는 ói는 언제나 열린 o로 시작하는 /ɔj/예요: dói(아프다), herói(영웅). 마찬가지로 éi는 /ɛj/예요: papéis(종이들). 하지만 1990년 맞춤법 개정 뒤로 열린 /ɔj/인데도 부호가 없는 단어들이 있으니 단어와 함께 외우세요: joia(보석) /ˈʒɔjɐ/, heroico(영웅적인). 일상에서 흔히 쓰는 comboio(기차) /kõˈbɔju/도 부호 없이 열린 o예요. dezoito(열여덟) /dɨˈzɔjtu/도 조심하세요. oito와 달리 열린 o예요. ui는 /uj/예요: fui(나는 갔다, 나는 ~이었다). 아주 흔한 단어 muito(많이, 매우)는 특별해요. 물결표도 없고 모음 뒤에 m이나 n도 없는데 콧소리 /ˈmũj̃tu/예요. eu는 닫힌 e에서 u로 미끄러지는 /ew/예요: eu(나), meu(나의). 부호가 있는 éu는 열린 e로 시작하는 /ɛw/예요: céu(하늘), chapéu(모자). iu는 /iw/예요: partiu(그는/그녀는 떠났다). 한국어의 로마자 표기에서는 eu가 ‘ㅡ’를 나타내지만, 포르투갈어의 eu는 ‘으’도 ‘유’도 아니에요. e를 먼저 또렷이 내고 u를 짧게 붙이세요.",
+					"헷갈리기 쉬운 짝이 둘 있어요. 리스본의 ei는 /ɐj/라서 sei(나는 안다) /ˈsɐj/가 sai(그는/그녀는 나간다) /ˈsaj/와 비슷하게 들려요. sei의 첫 모음이 더 짧고 어둡고 닫힌 소리이며, 글자는 e로 써요. 그래서 ‘나는 안다’는 eu sei이고, eu sai는 틀린 말이에요(부호가 있는 eu saí /sɐˈi/는 í에 강세가 있는 두 음절이고, ‘나는 나갔다’라는 다른 단어예요). 둘째 짝은 céu(하늘) /ˈsɛw/와 seu(격식을 갖춰 대하는 상대의 것을 가리키는 말, ‘그의, 그녀의, 그들의’라는 뜻도 있지만 그때는 dele와 dela를 더 많이 써요) /ˈsew/예요. céu의 열린 e는 입을 더 벌리고, seu의 닫힌 e는 입을 더 다물어요. é 위의 양음 부호가 열린 소리라는 것을 알려 줘요."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "o leite",
+						"reading": "/u ˈlɐjtɨ/",
+						"translation": "우유",
+						"focus": "leite",
+						"distractors": [
+							"laite",
+							"lete",
+							"leiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "pouco",
+						"reading": "/ˈpoku/",
+						"translation": "적게",
+						"focus": "pouco",
+						"distractors": [
+							"poco",
+							"pouko",
+							"puco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "o pai",
+						"reading": "/u ˈpaj/",
+						"translation": "아버지",
+						"focus": "pai",
+						"distractors": [
+							"pay",
+							"pae",
+							"pái"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "oito",
+						"reading": "/ˈojtu/",
+						"translation": "여덟",
+						"focus": "oito",
+						"distractors": [
+							"oyto",
+							"oitu",
+							"oto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "muito",
+						"reading": "/ˈmũj̃tu/",
+						"translation": "많이",
+						"focus": "muito",
+						"distractors": [
+							"muinto",
+							"munto",
+							"muyto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "o céu",
+						"reading": "/u ˈsɛw/",
+						"translation": "하늘",
+						"focus": "céu",
+						"distractors": [
+							"ceu",
+							"seu",
+							"séu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "eu sei",
+						"reading": "/ˈew ˈsɐj/",
+						"translation": "나는 알아",
+						"focus": "sei",
+						"distractors": [
+							"sai",
+							"sey",
+							"sêi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

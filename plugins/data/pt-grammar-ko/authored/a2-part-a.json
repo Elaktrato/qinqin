@@ -1,0 +1,2217 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "목적어 대명사 o, a, os, as",
+			"lesson": {
+				"id": "a2-direct-pronouns",
+				"level": "a2",
+				"title": "목적어 대명사 o, a, os, as(와 lo, no)",
+				"summary": "직접 목적어 대명사 me, te, o, a, nos, vos, os, as는 동사의 행위를 받는 사람이나 사물을 대신해요. 평서문에서는 동사 뒤에 하이픈으로 붙이고, o, a, os, as는 일부 동사 어미 뒤에서 lo, la, los, las 또는 no, na, nos, nas로 바뀌어요.",
+				"pattern": [
+					"me, te, o / a, nos, vos, os / as",
+					"동사 + 하이픈 + 대명사: Conheço-o. Vejo-as amanhã.",
+					"comprar + o = comprá-lo; comemos + o = comemo-lo; compram + o = compram-no"
+				],
+				"body": [
+					"직접 목적어는 동사의 행위를 받는 사람이나 사물이에요. Vejo a Ana(나는 아나를 봐요)에서는 a Ana가 직접 목적어예요. 같은 말을 되풀이하지 않으려면 대명사를 써서 Vejo-a(나는 그녀를 봐요)라고 해요. 형태는 me(나를), te(너를, tu로 부르는 사람), o(그를, 그것을, 또는 o senhor나 você로 부르는 상대를), a(그녀를, 그것을, 또는 a senhora나 você로 부르는 상대를), nos(우리를), vos(너희를, 여러분을), os(그들을: 남성이나 남녀가 섞인 경우, 또는 os senhores나 더 격식 있게 대하는 vocês), as(그들을: 모두 여성인 경우, 또는 as senhoras나 더 격식 있게 대하는 vocês)예요. 포르투갈에서는 vocês의 목적어로 일상적으로 vos를 써서 Vejo-vos amanhã(내일 너희를 볼 거야)라고 하고, 브라질에서는 Vejo vocês라고 해요. 사물을 가리킬 때는 o와 a가 모두 ‘그것을’이고, 명사의 성을 따라요. o livro(책)는 o, a mala(가방)는 a가 돼요. 한국어에서는 목적어가 보통 동사 앞에 오지만, 포르투갈어 평서문에서는 이 대명사가 동사 뒤에 하이픈으로 붙어요: Conheço-o(나는 그를 알아요), Vejo-as amanhã(나는 내일 그 여자들을 볼 거예요).",
+					"대명사 o, a, os, as는 일부 어미 뒤에서 모양이 바뀌어요. 동사가 -r, -s, -z로 끝나면 그 글자가 떨어지고 대명사는 lo, la, los, las가 돼요. comprar + o는 comprá-lo예요: Vou comprá-lo(그것을 살 거예요). 강세 부호의 규칙은 하나예요. 글자가 떨어진 동사가 강세 있는 a, e, o로 끝나면 부호를 쓰는데, a에는 양음 부호(´), e와 o에는 곡절 부호(^)를 써요: comprá-lo, vendê-lo, fazê-lo, pô-lo. faz → fá-lo, traz → trá-lo, fez → fê-lo 같은 짧은 형태도 마찬가지예요. 끝에 오는 강세 있는 i에는 부호를 쓰지 않아요: abri-lo, pedi-lo, diz → di-lo, fiz → fi-lo. i가 다른 모음 뒤에 오는 -air, -uir 동사만 í로 써요: construí-lo, traí-lo. 강세 없는 어미에도 부호가 없어요: comemos + o = comemo-lo, compras + o = compra-lo(tu compras에서 온 형태이고, comprá-lo는 동사 원형 comprar에서 온 형태예요). 동사가 비음(-am, -em, -ão, -õe)으로 끝나면 대명사는 no, na, nos, nas가 돼요: Compram-no(그들은 그것을 사요), Dão-na(그들은 그것을 줘요). 이때의 no, na, nos, nas는 o, a, os, as의 모양만 바뀐 것이라서, Compram-nos는 ‘그들은 그것들을 사요’도 되고 ‘그들은 우리를 사요’도 돼요. 어느 쪽인지는 문맥으로 알 수 있어요. me, te, nos, vos는 모양이 바뀌지 않지만, nos 앞에서는 -mos로 끝나는 동사가 -s를 잃어요: Vemos-nos가 아니라 Vemo-nos amanhã(내일 봐요)예요.",
+					"아주 흔한 실수가 두 가지 있어요. 첫째는 -r를 그대로 두고 comprar-o라고 쓰는 거예요. -r, -s, -z 뒤에 오는 o는 보통 lo가 되고 동사는 마지막 글자를 잃으니 Vou comprá-lo가 맞아요. 둘째는 ele나 ela를 목적어로 쓰는 거예요. 한국어에서는 ‘그녀가’, ‘그녀를’처럼 같은 대명사에 조사만 바꿔 붙이기 때문에 목적어 자리에도 ela를 그대로 쓰기 쉬워요. 브라질에서는 일상 대화에서 Eu vi ele라고도 자주 하지만, 포르투갈에서는 틀린 말이에요. Conheço ela가 아니라 Conheço-a(나는 그녀를 알아요)라고 해야 해요."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-pronouns-1",
+						"text": "O Tiago espera-te à porta.",
+						"translation": "티아구가 문 앞에서 너를 기다리고 있을 거야.",
+						"focus": "espera-te",
+						"distractors": [
+							"espera-tu",
+							"espera-ti",
+							"espera-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-2",
+						"text": "As tuas amigas? Vejo-as amanhã.",
+						"translation": "네 친구들(모두 여자)? 걔들은 내일 볼 거야.",
+						"focus": "Vejo-as",
+						"distractors": [
+							"Vejo-os",
+							"Vejo-a",
+							"Vejo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-3",
+						"text": "Este bolo parece ótimo. Vou comprá-lo.",
+						"translation": "이 케이크 정말 맛있어 보여요. 이걸 살 거예요.",
+						"focus": "comprá-lo",
+						"distractors": [
+							"comprar-o",
+							"comprá-o",
+							"comprar-lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-4",
+						"text": "O peixe? Comemo-lo amanhã ao jantar.",
+						"translation": "생선? 그건 우리가 내일 저녁에 먹을 거야.",
+						"focus": "Comemo-lo",
+						"distractors": [
+							"Comemos-o",
+							"Comemos-lo",
+							"Comemo-la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-5",
+						"text": "O jornal? Os meus pais compram-no todos os dias.",
+						"translation": "신문? 그건 우리 부모님이 매일 사셔.",
+						"focus": "compram-no",
+						"distractors": [
+							"compram-o",
+							"compram-lo",
+							"compram-na"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-6",
+						"text": "A Inês? Eu conheço-a da escola.",
+						"translation": "이네스? 나는 걔를 학교 다닐 때부터 알아.",
+						"focus": "conheço-a",
+						"distractors": [
+							"conheço ela",
+							"conheço-o",
+							"conheço-la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "간접 목적어 lhe, lhes",
+			"lesson": {
+				"id": "a2-indirect-pronouns",
+				"level": "a2",
+				"title": "간접 목적어 lhe, lhes(그에게, 그녀에게, 상대방에게)",
+				"summary": "간접 목적어 대명사 me, te, lhe, nos, vos, lhes는 누구에게 또는 누구를 위해 하는 일인지 나타내요. lhe는 ‘그에게’, ‘그녀에게’, 또는 o senhor, a senhora, você로 부르는 상대에게라는 뜻이고, 평서문에서는 동사 뒤에 하이픈으로 붙어요.",
+				"pattern": [
+					"me, te, lhe, nos, vos, lhes",
+					"Dou o livro à Ana. → Dou-lhe o livro. (나는 그녀에게 책을 줘요.)",
+					"dar, dizer, perguntar, mostrar, escrever, telefonar + a alguém(누구에게)"
+				],
+				"body": [
+					"간접 목적어는 무엇을 받는 사람이나 말을 듣는 사람이에요. Dou o livro à Ana(나는 아나에게 책을 줘요)에서는 à Ana가 간접 목적어예요. 대명사로 바꾸면 lhe가 되어 Dou-lhe o livro(나는 그녀에게 책을 줘요)라고 해요. 형태는 me(나에게), te(너에게, tu로 부르는 사람), lhe(그에게, 그녀에게, 또는 높여 부르는 상대에게), nos(우리에게), vos(너희에게, 여러분에게), lhes(그들에게, 또는 os senhores나 as senhoras로 부르는 상대에게)예요. vos는 포르투갈에서 vocês에게 일상적으로 쓰는 형태예요: Mostro-vos a casa(너희에게 집을 보여 줄게). lhe와 lhes는 남성과 여성의 구별이 없고, lhe는 높여 부르는 상대에게도 써요: O senhor está perdido? Eu mostro-lhe o caminho(길을 잃으셨어요? 제가 길을 알려 드릴게요). 직접 목적어 대명사처럼 평서문에서는 동사 뒤에 하이픈으로 붙어요.",
+					"일상에서 자주 쓰는 여러 동사가 사람 앞에 a를 써요: dar(주다), dizer(말하다), perguntar(묻다), mostrar(보여 주다), escrever(쓰다), telefonar(전화하다). telefonar는 영어 call someone을 떠올리면 틀리기 쉬운 동사예요. 한국어 ‘누구에게 전화하다’처럼 telefonar a alguém이라고 하고, 같은 뜻의 일상어 ligar a alguém도 마찬가지예요. 그래서 대명사는 lhe예요: Telefono-lhe amanhã(내일 그녀에게 전화할 거예요). lhe와 lhes 앞에서는 동사의 모양이 바뀌지 않아요. comprá-lo, comemo-lo와 달리 -r와 -s가 그대로 남아서 Vou dar-lhe o livro(그에게 책을 줄 거예요), Telefonamos-lhes(우리는 그들에게 전화해요)라고 해요. lhe는 그 남자, 그 여자, 높여 부르는 상대를 모두 가리킬 수 있으므로, 분명히 하거나 강조하려고 a ele나 a ela를 덧붙일 수 있어요. 이때도 lhe는 그대로 남아요: Dou-lhe o livro a ele, não a ela(나는 책을 그 여자가 아니라 그 남자에게 줘요). o senhor나 a senhora에게는 lhe와 ao senhor / à senhora 가운데 하나만 쓰고 둘을 함께 쓰지 않아요: Dou-lhe o livro 또는 Dou o livro ao senhor.",
+					"동사 gostar(좋아하다)는 좋아하는 사람이나 사물 앞에 전치사 de가 필요해요. 그래서 한국어 ‘그를 좋아해요’처럼 직접 목적어 대명사 o, a를 쓰지도 않고, 스페인어 le gusta에서 짐작하기 쉬운 lhe를 쓰지도 않아요. Gosto dele(나는 그를 좋아해요), Gosto dela(나는 그녀를 좋아해요)라고 하는데, dele와 dela는 de + ele, de + ela예요. Gosto-o, Gosto-lhe, Gosto ele는 모두 틀려요. 또 lhe는 기본적으로 사람 앞에 a를 쓰는 동사에 써요. ajudar(돕다), ver(보다), conhecer(알다), convidar(초대하다) 같은 동사는 직접 목적어를 쓰므로 o senhor나 a senhora에게도 o나 a를 써요. Posso ajudar-lhe?가 아니라 Posso ajudá-lo? / Posso ajudá-la?(도와드릴까요?)라고 해요."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-pronouns-7",
+						"text": "A Sofia está em Paris. Escrevo-lhe uma carta.",
+						"translation": "소피아는 파리에 있어요. 저는 소피아에게 편지를 쓸 거예요.",
+						"focus": "Escrevo-lhe",
+						"distractors": [
+							"Escrevo-a",
+							"Escrevo-la",
+							"Escrevo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-2",
+						"text": "O senhor está perdido? Eu mostro-lhe o caminho.",
+						"translation": "길을 잃으셨어요? 제가 길을 알려 드릴게요.",
+						"focus": "mostro-lhe",
+						"distractors": [
+							"mostro-o",
+							"mostro-lhes",
+							"mostro-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-3",
+						"text": "Os avós? Telefonamos-lhes ao domingo.",
+						"translation": "할아버지 할머니요? 우리는 일요일마다 두 분께 전화해요.",
+						"focus": "Telefonamos-lhes",
+						"distractors": [
+							"Telefonamo-lhes",
+							"Telefonamos-os",
+							"Telefonamos-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-4",
+						"text": "A minha mãe? Telefono-lhe amanhã.",
+						"translation": "우리 어머니요? 내일 어머니께 전화할 거예요.",
+						"focus": "Telefono-lhe",
+						"distractors": [
+							"Telefono-a",
+							"Telefono-la",
+							"Telefono-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-5",
+						"text": "Dou-lhe o livro a ele, não a ela.",
+						"translation": "저는 그 책을 그 여자가 아니라 그 남자에게 줘요.",
+						"focus": "a ele",
+						"distractors": [
+							"lhe",
+							"ele",
+							"a lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-6",
+						"text": "O Rui é simpático. Gosto muito dele.",
+						"translation": "후이는 친절해요. 저는 그를 아주 좋아해요.",
+						"focus": "dele",
+						"distractors": [
+							"lhe",
+							"o",
+							"ele"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "동사 앞일까 뒤일까: 대명사의 자리",
+			"lesson": {
+				"id": "a2-clitic-placement",
+				"level": "a2",
+				"title": "동사 앞일까 뒤일까: 대명사의 자리",
+				"summary": "유럽 포르투갈어에서 목적어 대명사는 보통 동사 뒤에 하이픈으로 붙어요(Chamo-me Rui). 하지만 não 같은 부정어, 의문사, já와 também 같은 부사, 그리고 que, quando, se(만약), porque는 대명사를 동사 앞으로 끌어와요.",
+				"pattern": [
+					"평서문: Chamo-me Rui. O João conhece-me. 동사가 둘일 때: Quero ver-te / Quero-te ver.",
+					"부정어와 의문사: não, nunca, nada, ninguém, quem, onde, como + 대명사 + 동사",
+					"그 밖에: já, também, ainda, sempre, só, alguém, todos, tudo, que, quando, se(만약), porque + 대명사 + 동사"
+				],
+				"body": [
+					"포르투갈에서 쓰는 기본 규칙은 간단해요. 보통의 평서문에서는 대명사가 동사 뒤에 오고 하이픈으로 이어져요. 동사 앞에 일반적인 주어(이름, 명사, eu, tu, ele 등)가 있든 없든 마찬가지예요: Chamo-me Beatriz(제 이름은 베아트리스예요), O João conhece-me(주앙은 나를 알아요), Eu dou-te o livro(내가 너에게 책을 줄게). alguém, todos, tudo 같은 몇몇 주어만 다르게 움직이는데, 아래에서 설명할게요. ‘예/아니요’로 답하는 의문문에서도 똑같아요: Ajudas-me?(나 도와줄래?).",
+					"그런데 어떤 단어들은 대명사를 동사 앞으로 끌어오고, 이때는 하이픈을 쓰지 않아요. 부정어(não, nunca, ninguém, nada: Não o conheço, 나는 그를 몰라요), 의문사(quem, onde, como, quando, o que: Quem te ajuda?, 누가 너를 도와줘?), 동사 앞에 놓인 일부 부사(já, também, ainda, sempre, só: Já te digo, 금방 말해 줄게; Também me lembro, 나도 기억나요), 주어로 쓰인 alguém, todos, tudo(Alguém me ajuda?, 누가 나 좀 도와줄래요?; Todos o conhecem, 모두 그를 알아요), 그리고 두 번째 절을 이끄는 말(que, quando, ‘만약’이라는 뜻의 se, porque: Acho que se chama Rui, 그 사람 이름은 후이인 것 같아요)이 그래요. 이때 대명사는 동사 바로 앞에 와요. 마지막 예에서 대명사를 끌어온 말은 que이고, chama 앞의 se는 chamar-se의 대명사예요.",
+					"querer, poder, ir 뒤에 동사 원형이 올 때처럼 동사가 둘이면 선택할 수 있어요. 대명사를 동사 원형에 붙여도 되고 첫 번째 동사에 붙여도 돼요. Quero ver-te와 Quero-te ver는 둘 다 ‘나는 너를 보고 싶어’라는 뜻이에요. 앞에 não 같은 말이 오면 대명사를 첫 번째 동사 앞으로 끌어오거나, 대명사가 동사 원형에 그대로 남아요: Não te quero ver 또는 Não quero ver-te. Quero-te ver의 하이픈에 주의하세요. 대명사가 두 동사 사이에 하이픈 없이 놓인 Quero te ver는 브라질식이에요.",
+					"배우는 사람들은 não이 대명사의 자리를 바꾼다는 것을 잊고 Não conheço-o라고 말하곤 해요. 맞는 문장은 Não o conheço예요. 대명사가 동사 앞으로 가면 모양은 언제나 원래의 o, a, os, as예요. Vou comprá-lo이지만 Não o compro, Não o vou comprar라고 해요. 또 하나의 함정은 거의 모든 경우에 대명사를 동사 앞에 두는 브라질 포르투갈어예요. 브라질에서는 Me chamo Ana나 Ele me conhece라고 말해요. 포르투갈에서는 목적어 대명사로 문장을 시작하지 않고 평서문에서는 대명사를 동사 뒤에 두므로, 하이픈을 써서 Chamo-me Beatriz, Ele conhece-me라고 해요."
+				],
+				"examples": [
+					{
+						"id": "a2-clitic-placement-1",
+						"text": "Chamo-me Beatriz e sou de Braga.",
+						"translation": "제 이름은 베아트리스이고, 저는 브라가 출신이에요.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Chamo-mim"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-2",
+						"text": "O Pedro? Não o conheço.",
+						"translation": "페드루요? 저는 그 사람을 몰라요.",
+						"focus": "o conheço",
+						"distractors": [
+							"conheço-o",
+							"conheço o",
+							"lhe conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-8",
+						"text": "Quem te ensina português?",
+						"translation": "누가 너에게 포르투갈어를 가르쳐 줘?",
+						"focus": "te ensina",
+						"distractors": [
+							"ensina-te",
+							"ti ensina",
+							"te ensinas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-4",
+						"text": "Já te digo.",
+						"translation": "금방 너에게 말해 줄게.",
+						"focus": "te digo",
+						"distractors": [
+							"digo-te",
+							"tu digo",
+							"ti digo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-5",
+						"text": "Acho que se chama Rui.",
+						"translation": "그 사람 이름은 후이인 것 같아요.",
+						"focus": "se chama",
+						"distractors": [
+							"chama-se",
+							"chama-me",
+							"se chamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-6",
+						"text": "Ninguém me telefona ao domingo.",
+						"translation": "일요일에는 아무도 저에게 전화하지 않아요.",
+						"focus": "me telefona",
+						"distractors": [
+							"telefona-me",
+							"mim telefona",
+							"me telefonas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-7",
+						"text": "Sofia, não te quero ver triste.",
+						"translation": "소피아, 나는 네가 슬퍼하는 모습을 보고 싶지 않아.",
+						"focus": "te quero",
+						"distractors": [
+							"quero-te",
+							"ti quero",
+							"lhe quero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "전치사 뒤의 대명사 mim, ti, comigo",
+			"lesson": {
+				"id": "a2-prepositional-pronouns",
+				"level": "a2",
+				"title": "전치사 뒤의 대명사 mim, ti, comigo, connosco",
+				"summary": "전치사 뒤에서 eu와 tu는 mim과 ti가 되고, 높여 부르는 상대(o senhor, a senhora)는 si예요. 나머지 인칭은 주어 형태를 그대로 써요(para ele, para nós). com과 만나면 comigo, contigo, consigo, connosco, convosco가 되지만 com ele, com ela, com eles, com elas는 그대로예요.",
+				"pattern": [
+					"para mim, para ti, para si(높여 부르는 상대), para ele / ela, para nós, para vocês, para eles / elas",
+					"com: comigo, contigo, connosco, convosco, consigo(높여 부르는 상대; 자기 자신), com ele / ela / eles / elas",
+					"de + ele = dele, em + ela = nela"
+				],
+				"body": [
+					"para(~을 위해, ~에게), de(~의, ~에서, ~에 대해), sem(~ 없이), a(~에게, ~에), por(~에 의해, ~ 때문에) 같은 전치사 뒤에서 ‘나’와 ‘너’(tu)는 특별한 형태인 mim과 ti가 돼요: Isto é para ti(이건 너를 위한 거야), Gosto muito de ti(나는 너를 아주 좋아해), Não saio sem ti(너 없이는 안 나갈 거야). 높여 부르는 상대(o senhor, a senhora, você)에게는 포르투갈에서 si를 써요: Isto é para si(이건 드리는 거예요). para você는 브라질에서는 보통이고 포르투갈에서도 들을 수 있지만, 무뚝뚝하게 들릴 수 있어서 공손하게 말할 때는 para si를 더 많이 써요. para o senhor처럼 o senhor나 a senhora를 되풀이해도 돼요. 나머지 인칭은 모두 주어와 같은 형태예요: para ele, sem ela, a nós, para vocês, por eles. a nós의 강세 부호에 주의하세요. 전치사 뒤에서는 nós이고, nos는 Ela vê-nos(그녀는 우리를 봐요)에 쓰인 목적어 대명사예요. 예외도 있어요. 예를 들어 menos와 exceto(~을 제외하고) 뒤에는 eu와 tu를 써요: Foram todos menos eu(나만 빼고 모두 갔어요). de와 em은 ele, ela, eles, elas와 합쳐진다는 점도 기억하세요: dele, dela, nele, nela.",
+					"전치사 com(~와 함께)은 일부 대명사와 합쳐져 한 단어가 돼요: comigo(나와 함께), contigo(너와 함께, tu), connosco(우리와 함께), convosco(너희와 함께, 여러분과 함께). 포르투갈의 일상 대화에서는 convosco 대신 com vocês도 흔히 써요. connosco는 포르투갈에서 n을 두 번 쓰고, 브라질에서는 conosco라고 써요. consigo는 쓰임이 두 가지예요. o senhor, a senhora, você로 부르는 상대에게는 그 상대와 함께라는 뜻이고(Posso ir consigo?, 제가 함께 가도 될까요?), ‘자기 자신과 함께’, 곧 ‘몸에 지니고’라는 뜻도 있어요(O Rui traz o livro consigo, 후이는 책을 가지고 와요). 다른 사람인 ‘그’, ‘그녀’, ‘그들’과 함께라면 그냥 com ele, com ela, com eles, com elas라고 해요. 이 consigo를 동사 conseguir(해내다, 할 수 있다)의 형태인 consigo(나는 할 수 있어요)와 혼동하지 마세요: Não consigo abrir a porta(문을 열 수가 없어요).",
+					"한국어에서는 ‘나’에 조사를 붙이면 되니 주어 형태를 그대로 써서 para eu라고 하기 쉽고, 영어 for me를 본떠 para me라고 하기도 쉬워요. 하지만 전치사 뒤의 ‘나’는 mim이에요. para me나 para eu가 아니라 Este presente é para mim?(이 선물은 나를 위한 거야?)이라고 해요. (para eu는 eu가 뒤에 오는 동사 원형의 주어일 때만 맞아요: Dá-me o livro para eu ler, 내가 읽게 그 책을 줘. 이것은 나중에 배울 거예요.) 그리고 com과 함께 쓰는 ‘나’는 언제나 comigo이고 ‘너’는 contigo예요. com mim이나 com eu가 아니라 Vens comigo?(나랑 같이 갈래?)라고 해요."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositional-pronouns-1",
+						"text": "Este presente é para mim?",
+						"translation": "이 선물은 나를 위한 거야?",
+						"focus": "mim",
+						"distractors": [
+							"eu",
+							"me",
+							"migo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-2",
+						"text": "Vens ao cinema comigo?",
+						"translation": "나랑 같이 영화관에 갈래?",
+						"focus": "comigo",
+						"distractors": [
+							"com mim",
+							"com eu",
+							"contigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-3",
+						"text": "A Rita vai ao Porto connosco.",
+						"translation": "히타는 우리와 함께 포르투에 가요.",
+						"focus": "connosco",
+						"distractors": [
+							"com nos",
+							"com nós",
+							"connós"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-4",
+						"text": "Gosto muito de ti.",
+						"translation": "나는 너를 아주 좋아해.",
+						"focus": "ti",
+						"distractors": [
+							"tu",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-5",
+						"text": "Não vou sem ela.",
+						"translation": "저는 그녀 없이는 안 갈 거예요.",
+						"focus": "ela",
+						"distractors": [
+							"lhe",
+							"a",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-6",
+						"text": "Senhor Costa, posso ir consigo?",
+						"translation": "코스타 씨, 제가 코스타 씨와 함께 가도 될까요?",
+						"focus": "consigo",
+						"distractors": [
+							"com si",
+							"com se",
+							"comigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-7",
+						"text": "Dona Teresa, este café é para si.",
+						"translation": "테레자 씨, 이 커피는 테레자 씨께 드리는 거예요.",
+						"focus": "si",
+						"distractors": [
+							"se",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "과거 시제: pretérito perfeito 규칙 동사",
+			"lesson": {
+				"id": "a2-perfeito-regular",
+				"level": "a2",
+				"title": "단순 과거 pretérito perfeito: falei, comi, parti",
+				"summary": "pretérito perfeito(단순 과거)는 일어나서 이미 끝난 일을 말해요: Ontem comi peixe(어제 나는 생선을 먹었어요). 규칙 동사는 -ar 동사, -er 동사, -ir 동사가 저마다 한 벌의 어미를 써요.",
+				"pattern": [
+					"falar: falei, falaste, falou, falámos, falaram",
+					"comer: comi, comeste, comeu, comemos, comeram",
+					"partir: parti, partiste, partiu, partimos, partiram"
+				],
+				"body": [
+					"pretérito perfeito(단순 과거)는 일어나서 끝난 일에 쓰는 시제예요. 동사 원형에서 -ar, -er, -ir를 떼고 어미를 붙여요. falar(말하다): falei, falaste, falou, falámos, falaram. comer(먹다): comi, comeste, comeu, comemos, comeram. partir(떠나다): parti, partiste, partiu, partimos, partiram. 한국어의 ‘-았/었-’과 달리 주어의 인칭과 수에 따라 어미가 달라져요. ele, ela, o senhor, a senhora, você는 모두 3인칭 단수형(falou, comeu, partiu)을 쓰고, eles, elas, vocês는 falaram, comeram, partiram을 써요. eu 형태는 언제나 마지막 음절에 강세가 있어요: falei, comi, parti.",
+					"-car, -gar, -çar로 끝나는 동사는 모두 eu 형태에서 철자가 바뀌어요. -ei 앞에서도 자음의 소리를 그대로 지키기 위해서예요. chegar(도착하다)는 cheguei, pagar(지불하다)는 paguei가 되고(g → gu), ficar(머무르다)는 fiquei, tocar(만지다, 연주하다)는 toquei가 되며(c → qu), começar(시작하다)는 comecei, almoçar(점심을 먹다)는 almocei가 돼요(ç → c). 나머지 인칭은 모두 규칙적이에요: chegaste, ficou, pagámos, começaram. pretérito perfeito는 ontem(어제), ontem à noite(어젯밤에), no sábado(토요일에), na semana passada(지난주에), em 2019(2019년에) 같은 시간 표현과 함께 써요. ‘말했어요’, ‘먹었어요’처럼 끝난 일을 말하는 한국어 과거형에 대체로 해당해요. ‘벌써 점심을 먹었어요’처럼 이미 끝난 한 번의 행위도 이 시제로 말해요: Já almocei. 영어의 I have eaten을 떠올려 tenho comido라고 옮기지 마세요. 그 형태는 뜻이 다르고, 나중에 배울 거예요.",
+					"-ar 동사의 nós 형태에 주의하세요. 유럽 포르투갈어에서 강세 부호가 없는 falamos는 현재형(presente)이고 닫힌 a로 발음해요: /fɐˈlɐmuʃ/(우리는 말해요). 부호가 있는 falámos는 pretérito perfeito이고 열린 a로 발음해요: /fɐˈlamuʃ/(우리는 말했어요). 그래서 Ontem nós falámos com o professor(어제 우리는 선생님과 이야기했어요)는 부호를 써서 적어요. 포르투갈에서는 이것이 표준이고 시험에서도 이렇게 쓰기를 요구해요. 브라질에서는 두 시제의 falamos를 똑같이 발음하므로 둘 다 부호 없이 써요. (1990년 철자법 협정에서는 이 부호를 써도 되고 안 써도 되지만, 포르투갈은 부호를 유지하고 있고 부호가 없으면 현재형으로 읽혀요.) -er 동사와 -ir 동사에는 이런 차이가 없어요. comemos와 partimos는 현재형과 pretérito perfeito가 같고, 어느 쪽인지는 ontem 같은 말이 알려 줘요."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-regular-1",
+						"text": "Eu falei com a Rita ontem à noite.",
+						"translation": "저는 어젯밤에 히타와 이야기했어요.",
+						"focus": "falei",
+						"distractors": [
+							"falou",
+							"falaste",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-2",
+						"text": "Ontem o João comeu peixe ao almoço.",
+						"translation": "어제 주앙은 점심으로 생선을 먹었어요.",
+						"focus": "comeu",
+						"distractors": [
+							"comi",
+							"comeram",
+							"comeste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-3",
+						"text": "Os meus amigos partiram para o Porto no sábado.",
+						"translation": "제 친구들은 토요일에 포르투로 떠났어요.",
+						"focus": "partiram",
+						"distractors": [
+							"partiu",
+							"partimos",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-4",
+						"text": "Ontem eu cheguei a casa muito tarde.",
+						"translation": "어제 저는 집에 아주 늦게 도착했어요.",
+						"focus": "cheguei",
+						"distractors": [
+							"chegei",
+							"chegou",
+							"chego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-5",
+						"text": "Tu compraste os bilhetes para o comboio?",
+						"translation": "너 기차표 샀어?",
+						"focus": "compraste",
+						"distractors": [
+							"comprou",
+							"comprei",
+							"compraram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-6",
+						"text": "Ontem nós falámos com o professor.",
+						"reading": "/ˈõtɐ̃j̃ ˈnɔʃ fɐˈlamuʃ kõ u pɾufɨˈsoɾ/",
+						"translation": "어제 우리는 선생님과 이야기했어요.",
+						"focus": "falámos",
+						"distractors": [
+							"falamos",
+							"falaram",
+							"falei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "과거 시제: pretérito perfeito 불규칙 동사",
+			"lesson": {
+				"id": "a2-perfeito-irregular",
+				"level": "a2",
+				"title": "불규칙 pretérito perfeito: fui, tive, fiz, disse",
+				"summary": "일상에서 자주 쓰는 많은 동사가 pretérito perfeito(단순 과거)에서 불규칙해요: fui, tive, estive, fiz, disse, vim, vi. ser와 ir는 형태가 똑같아서 fui는 ‘나는 ~이었어요’도 되고 ‘나는 갔어요’도 돼요.",
+				"pattern": [
+					"ser와 ir: fui, foste, foi, fomos, foram",
+					"ter: tive, tiveste, teve, tivemos, tiveram; estar: estive, estiveste, esteve",
+					"fazer: fiz, fez; dizer: disse; poder: pude, pôde; vir: vim, veio, vieram; ver: vi, viu, viram"
+				],
+				"body": [
+					"아주 자주 쓰는 동사 가운데 많은 수가 pretérito perfeito(단순 과거)에서 불규칙하므로 목록으로 외워 두면 좋아요. ser(~이다)와 ir(가다)는 형태가 완전히 같아요: fui, foste, foi, fomos, foram. Fui ao Porto는 ‘나는 포르투에 갔어요’이고 Fui professor는 ‘나는 교사였어요’예요. 어느 동사인지는 문장의 나머지 부분이 알려 줘요. 다른 불규칙 동사는 대부분 특별한 어간을 써요. falei나 comi와 달리 eu 형태의 강세가 어미가 아니라 어간에 있고(tive /ˈtivɨ/, pude /ˈpudɨ/), ele 형태는 모음이 다른 경우가 많아요: tive, ele teve(ter, 가지다); estive, ele esteve(estar, 있다); fiz, ele fez(fazer, 하다); pude, ele pôde(poder, 할 수 있다); pus, ele pôs(pôr, 놓다); vim, ele veio(vir, 오다).",
+					"어떤 동사는 eu 형태와 ele 형태가 같아요: disse(dizer, 말하다), quis(querer, 원하다), soube(saber, 알다), trouxe(trazer, 가져오다). trouxe는 s 소리로 /ˈtɾosɨ/라고 발음해요. 나머지 인칭은 어간에 -este, -emos, -eram을 붙여요: tiveste, tivemos, tiveram; fizeste, fizemos, fizeram; disseste, dissemos, disseram. 포르투갈에서는 이 어미의 e를 열린 소리로 발음해요. fizeram /fiˈzɛɾɐ̃w̃/, tiveste /tiˈvɛʃtɨ/로, 규칙 동사의 comeram /kuˈmeɾɐ̃w̃/과 달라요. vir도 같은 규칙을 따라요: vim, vieste, veio, viemos, vieram. 형태가 짧은 ver(보다)와 섞지 마세요: vi, viste, viu, vimos, viram. 그러니까 vieram은 ‘그들은 왔어요’, viram은 ‘그들은 봤어요’예요. dar(주다)는 eu 형태가 dei이고 나머지는 -er 동사의 어미를 써요: deste, deu, demos, deram. houve(~이 있었다)는 há의 과거예요. 규칙 동사처럼 fazi, dizeu, trazeu를 만드는 실수가 흔한데, 이런 형태는 없어요. 장소를 말할 때 estive와 fui도 구별하세요. Estive no Porto는 ‘나는 포르투에 있었어요, 거기서 지냈어요’이고 Fui ao Porto는 ‘나는 포르투에 갔어요’예요.",
+					"poder에는 거의 똑같아 보이는 한 쌍이 있어요. 곡절 부호가 있는 pôde는 pretérito perfeito예요: ele pôde /ˈpodɨ/(그는 그때 할 수 있었어요). 부호가 없는 pode는 현재형(presente)이에요: ele pode /ˈpɔdɨ/(그는 할 수 있어요). 부호는 과거형의 닫힌 o를 나타내요. Ontem o Pedro não pôde vir à festa(어제 페드루는 파티에 올 수 없었어요)에서는 ontem이 과거를 요구하므로 pôde라고 써요. pode는 ‘할 수 있어요’가 되고, pude는 eu 형태(나는 할 수 있었어요)예요."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-irregular-1",
+						"text": "No sábado, a Rita foi ao cinema.",
+						"translation": "토요일에 히타는 영화관에 갔어요.",
+						"focus": "foi",
+						"distractors": [
+							"fui",
+							"foram",
+							"foste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-2",
+						"text": "Ontem eu fiz o jantar para os meus pais.",
+						"translation": "어제 저는 부모님을 위해 저녁을 만들었어요.",
+						"focus": "fiz",
+						"distractors": [
+							"fez",
+							"fazi",
+							"faço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-3",
+						"text": "O João não disse nada.",
+						"translation": "주앙은 아무 말도 하지 않았어요.",
+						"focus": "disse",
+						"distractors": [
+							"dizeu",
+							"dissemos",
+							"disseram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-4",
+						"text": "Nós estivemos em Coimbra no fim de semana passado.",
+						"translation": "우리는 지난 주말에 코임브라에 있었어요.",
+						"focus": "estivemos",
+						"distractors": [
+							"esteve",
+							"estiveram",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-5",
+						"text": "Os meus tios vieram de Braga de comboio.",
+						"translation": "우리 삼촌과 숙모는 브라가에서 기차로 오셨어요.",
+						"focus": "vieram",
+						"distractors": [
+							"veio",
+							"viemos",
+							"viram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-6",
+						"text": "A Inês trouxe um bolo de chocolate.",
+						"reading": "/ɐ iˈneʃ ˈtɾosɨ ũ ˈbolu dɨ ʃukuˈlatɨ/",
+						"translation": "이네스가 초콜릿 케이크를 가져왔어요.",
+						"focus": "trouxe",
+						"distractors": [
+							"trazeu",
+							"trouxeram",
+							"trouxemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-7",
+						"text": "Ontem o Pedro não pôde vir à festa.",
+						"reading": "/ˈõtɐ̃j̃ u ˈpedɾu ˈnɐ̃w̃ ˈpodɨ ˈviɾ a ˈfɛʃtɐ/",
+						"translation": "어제 페드루는 파티에 올 수 없었어요.",
+						"focus": "pôde",
+						"distractors": [
+							"pode",
+							"pude",
+							"podeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "과거 시제: pretérito imperfeito",
+			"lesson": {
+				"id": "a2-imperfeito",
+				"level": "a2",
+				"title": "불완료 과거 pretérito imperfeito: falava, comia, era",
+				"summary": "pretérito imperfeito(불완료 과거)는 과거의 습관, 사람과 장소의 모습, 나이와 시각, 진행 중이던 일을 묘사해요. Quando era criança, ia à praia todos os dias(어렸을 때 나는 매일 바닷가에 가곤 했어요).",
+				"pattern": [
+					"-ar: falava, falavas, falava, falávamos, falavam",
+					"-er와 -ir: comia, comias, comia, comíamos, comiam",
+					"불규칙: ser era, ter tinha, pôr punha, vir vinha"
+				],
+				"body": [
+					"pretérito imperfeito(불완료 과거)는 형태를 만들기가 가장 쉬운 과거 시제예요. -ar 동사는 -ar를 떼고 -ava를 붙여요: falava, falavas, falava, falávamos, falavam. -er 동사와 -ir 동사는 -er나 -ir를 떼고 -ia를 붙여요: comia, comias, comia, comíamos, comiam; partia, partias, partia, partíamos, partiam. nós 형태에는 강세 부호가 있어요: falávamos, comíamos. eu 형태와 ele 형태가 같으므로(eu falava, ele falava) 분명하지 않을 때는 주어를 넣으세요. ir(가다)는 여기서 규칙적이에요: ia, ias, ia, íamos, iam. 불규칙 동사는 네 개와 거기서 만들어진 동사(manter → mantinha)뿐이에요: ser(era, eras, era, éramos, eram), ter(tinha, tinhas, tinha, tínhamos, tinham), pôr(punha, punhas, punha, púnhamos, punham), vir(vinha, vinhas, vinha, vínhamos, vinham).",
+					"pretérito imperfeito는 무슨 일이 일어났는지 이야기할 때가 아니라 과거를 묘사할 때 써요. 습관을 나타내는 시제예요: Quando era pequena, ia à praia todos os dias(어렸을 때 나는 매일 바닷가에 가곤 했어요. 말하는 사람이 남자라면 pequeno라고 해요). 사람, 장소, 날씨를 묘사해요: A casa era grande(그 집은 컸어요), Estava frio(추웠어요). 나이와 시각도 말해요: Tinha dez anos(나는 열 살이었어요), Eram cinco horas(다섯 시였어요). 그리고 estar a + 동사 원형과 함께 쓰면 진행 중이던 일을 나타내요: Estava a ler(나는 책을 읽고 있었어요). 한국어의 ‘-곤 했어요’나 진행을 나타내는 ‘-고 있었어요’는 거의 언제나 pretérito imperfeito로 옮겨요. 브라질에서는(그리고 포르투갈 남부와 아소르스 제도의 일부 지역 말에서도) estava lendo라고 하지만, 표준 유럽 포르투갈어에서는 estava a ler라고 해요.",
+					"시각을 말할 때 ser는 현재형에서와 마찬가지로 시간의 수에 맞춰요. Eram cinco horas(다섯 시였어요)는 horas가 다섯이므로 복수예요. uma(한 시), meio-dia(정오), meia-noite(자정)를 쓰는 시각만 단수예요: Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite. 그래서 Eram cinco horas quando o Rui chegou(후이가 도착했을 때는 다섯 시였어요)에 era를 쓰면 틀려요. 두 과거 시제가 일을 나누는 모습도 보세요. 시각은 배경이므로 pretérito imperfeito(eram)를 쓰고, 일어난 일은 pretérito perfeito(단순 과거, chegou)를 써요."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfeito-1",
+						"text": "Quando era pequena, a Sofia brincava na rua todos os dias.",
+						"translation": "소피아는 어렸을 때 매일 길에서 놀곤 했어요.",
+						"focus": "brincava",
+						"distractors": [
+							"brincavam",
+							"brinca",
+							"brincávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-2",
+						"text": "Antigamente nós morávamos no Porto.",
+						"translation": "예전에 우리는 포르투에 살았어요.",
+						"focus": "morávamos",
+						"distractors": [
+							"moravamos",
+							"moramos",
+							"moravam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-3",
+						"text": "A casa dos meus avós era muito grande.",
+						"translation": "우리 할아버지 할머니의 집은 아주 컸어요.",
+						"focus": "era",
+						"distractors": [
+							"eram",
+							"éramos",
+							"eras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-4",
+						"text": "Em 2015, o Tiago tinha vinte anos.",
+						"translation": "2015년에 티아구는 스무 살이었어요.",
+						"focus": "tinha",
+						"distractors": [
+							"tinham",
+							"tinhas",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-5",
+						"text": "O Miguel estava a ler quando a Ana ligou.",
+						"translation": "아나가 전화했을 때 미겔은 책을 읽고 있었어요.",
+						"focus": "estava a ler",
+						"distractors": [
+							"está a ler",
+							"estavam a ler",
+							"era a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-6",
+						"text": "Os meus pais vinham sempre a Lisboa no verão.",
+						"translation": "우리 부모님은 여름이면 늘 리스본에 오시곤 했어요.",
+						"focus": "vinham",
+						"distractors": [
+							"vinha",
+							"vínhamos",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-7",
+						"text": "Eram cinco horas quando o Rui chegou.",
+						"translation": "후이가 도착했을 때는 다섯 시였어요.",
+						"focus": "Eram",
+						"distractors": [
+							"Era",
+							"Foram",
+							"Estavam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "perfeito일까 imperfeito일까?",
+			"lesson": {
+				"id": "a2-perfeito-imperfeito",
+				"level": "a2",
+				"title": "perfeito일까 imperfeito일까? 사건과 배경",
+				"summary": "끝난 사건에는 pretérito perfeito(단순 과거)를 써요: Ontem jantei fora(어제 나는 외식했어요). 습관, 묘사, 진행 중이던 일 같은 배경에는 pretérito imperfeito(불완료 과거)를 써요: Estava a ler quando o telefone tocou(전화가 울렸을 때 나는 책을 읽고 있었어요).",
+				"pattern": [
+					"사건(perfeito): Ontem fui ao cinema.",
+					"습관(imperfeito): Antigamente ia ao cinema todos os sábados.",
+					"배경 + 사건: Estava a ler quando o telefone tocou."
+				],
+				"body": [
+					"과거의 이야기를 하려면 두 시제가 모두 필요해요. pretérito perfeito(단순 과거)는 사건을 말해요. 일어나서 끝났고 이야기를 앞으로 끌고 가는 일이에요. pretérito imperfeito(불완료 과거)는 배경을 그려요. 상황이 어땠는지, 사람들이 평소에 무엇을 했는지, 어떤 일이 일어났을 때 무엇이 진행 중이었는지를 말해요. Estava a ler quando o telefone tocou(전화가 울렸을 때 나는 책을 읽고 있었어요)에서 estava a ler는 배경이고 tocou는 거기에 끼어든 사건이에요. Ontem jantei fora(어제 나는 외식했어요)는 한 번의 사건이고, Antigamente jantava fora todos os sábados(예전에 나는 토요일마다 외식하곤 했어요)는 습관이에요.",
+					"시간 표현 가운데는 한쪽으로 기우는 것이 있어요. ontem(어제), no ano passado(작년에), em 2019(2019년에), uma vez(한 번), de repente(갑자기)는 보통 pretérito perfeito와 함께 써요. antigamente(옛날에), todos os dias(매일), sempre(늘), normalmente(보통), quando era pequeno(어렸을 때)는 보통 pretérito imperfeito와 함께 써요. 도움이 되는 표시이지만 결정하는 것은 뜻이에요. Ontem estava cansado(어제 나는 피곤했어요)는 상태를 묘사하므로 보통 pretérito imperfeito를 써요. 반면 Sempre vivi em Lisboa(나는 늘 리스본에서 살아왔어요)는 지금까지의 기간 전체를 한 덩어리로 묶어 말하므로, 아직 거기 살고 있어도 pretérito perfeito를 써요. 한국어의 ‘-았/었-’만으로는 이 차이가 드러나지 않을 때가 많아요. ‘포르투에 살았어요’는 Morava no Porto(배경: 그때는 그렇게 살았어요)도 되고, 기간을 넣으면 Morei três anos no Porto(포르투에서 3년 살았어요: 끝난 기간을 전체로 봐요)도 돼요. 습관을 말하는 ‘-곤 했어요’와 진행을 말하는 ‘-고 있었어요’는 거의 언제나 pretérito imperfeito를 가리켜요.",
+					"몇몇 동사는 시제에 따라 뜻이 달라져요. Conheci a Ana em 2020은 ‘2020년에 아나를 처음 만났어요, 알게 됐어요’라는 뜻으로, 첫 만남은 사건이에요. Conhecia a Ana는 ‘아나를 알고 있었어요’라는 뜻으로, 이미 그러했던 상태예요. 그래서 Eu conheci a Ana numa festa em 2020(나는 2020년에 어느 파티에서 아나를 처음 만났어요)에는 conheci가 필요하고, Quando cheguei a Lisboa, eu já conhecia a Ana(리스본에 도착했을 때 나는 이미 아나를 알고 있었어요)에는 도착하기 전부터 알던 사이이므로 conhecia가 필요해요. saber(알다)도 똑같아요: Soube a notícia ontem(어제 그 소식을 알게 됐어요), 하지만 Já sabia(이미 알고 있었어요)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-imperfeito-1",
+						"text": "O Pedro estava a ler quando o telefone tocou.",
+						"translation": "전화가 울렸을 때 페드루는 책을 읽고 있었어요.",
+						"focus": "estava a ler",
+						"distractors": [
+							"esteve a ler",
+							"está a ler",
+							"estiveram a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-2",
+						"text": "Ontem a Inês jantou num restaurante italiano e depois foi ao cinema.",
+						"translation": "어제 이네스는 이탈리아 식당에서 저녁을 먹고 나서 영화관에 갔어요.",
+						"focus": "jantou",
+						"distractors": [
+							"jantava",
+							"janta",
+							"jantei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-3",
+						"text": "Antigamente, o meu avô ia sempre a pé para o trabalho.",
+						"translation": "예전에 우리 할아버지는 늘 걸어서 출근하시곤 했어요.",
+						"focus": "ia",
+						"distractors": [
+							"vai",
+							"iam",
+							"fui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-4",
+						"text": "De repente, começou a chover.",
+						"translation": "갑자기 비가 내리기 시작했어요.",
+						"focus": "começou",
+						"distractors": [
+							"começava",
+							"comecei",
+							"começaram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-5",
+						"text": "Eu conheci a Ana numa festa em 2020.",
+						"translation": "저는 2020년에 어느 파티에서 아나를 처음 만났어요.",
+						"focus": "conheci",
+						"distractors": [
+							"conhecia",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-6",
+						"text": "Quando cheguei a Lisboa, eu já conhecia a Ana.",
+						"translation": "리스본에 도착했을 때 저는 이미 아나를 알고 있었어요.",
+						"focus": "conhecia",
+						"distractors": [
+							"conheci",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "복합 과거 tenho feito: pretérito perfeito composto",
+			"lesson": {
+				"id": "a2-perfeito-composto",
+				"level": "a2",
+				"title": "tenho feito: pretérito perfeito composto(요즘 계속되어 온 일)",
+				"summary": "ter의 현재형에 과거분사를 붙인 형태(tenho trabalhado)는 과거부터 지금까지 되풀이되거나 계속되어 온 일을 말해요. 영어의 현재완료와는 달라서, 끝난 한 번의 일에는 pretérito perfeito simples(단순 과거: comi, estive)를 써요.",
+				"pattern": [
+					"ter(현재형) + 과거분사: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado",
+					"과거분사는 변하지 않음: a Rita tem estudado, os meus pais têm viajado",
+					"ultimamente, nos últimos dias, esta semana, este mês + tenho ...ado / ...ido"
+				],
+				"body": [
+					"pretérito perfeito composto(복합 과거)는 ter의 현재형(presente)과 동사의 과거분사로 만들어요: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado. 인칭에 따라 변하는 것은 ter뿐이에요. 과거분사는 주어가 누구든 언제나 -o로 끝나고 변하지 않아요: a Rita tem estudado, os meus pais têm viajado. 포르투갈에서는 tem과 têm의 발음이 달라요. tem은 /ˈtɐ̃j̃/, têm은 /ˈtɐ̃j̃ɐ̃j̃/으로 비음을 두 번 소리 내요. 규칙적인 과거분사는 -ar 동사가 -ado(trabalhado), -er 동사와 -ir 동사가 -ido(comido)로 끝나요. -ido 바로 앞에 모음 소리가 오면 i에 강세 부호를 써서 따로 떨어진 강세 음절로 읽어요: sair → saído(sa-í-do), cair → caído, construir → construído. seguido에는 부호가 없는데, gu의 u를 발음하지 않기 때문이에요. 자주 쓰는 동사 가운데는 feito(fazer, 하다), visto(ver, 보다)처럼 과거분사가 불규칙한 것도 있어요: tenho feito, tenho visto. 다음 과에서 정리할게요.",
+					"유럽 포르투갈어에서 이 시제는 과거의 어느 때부터 지금까지 되풀이되어 왔거나 계속되어 왔고 아마 지금도 계속되는 일을 나타내요: Tenho trabalhado muito(나는 요즘 일을 많이 하고 있어요), Tem chovido todos os dias(요즘 매일 비가 와요). 한국어로는 ‘요즘 ~하고 있어요’나 ‘계속 ~해 왔어요’로 옮기면 잘 맞을 때가 많아요. 그래서 현재까지 이어지는 시간 표현과 잘 어울려요: ultimamente(요즘, 최근에), nos últimos dias(지난 며칠 동안), esta semana(이번 주에), este mês(이번 달에). 최근의 습관이나 상황에 쓰고, 단 한 번의 일에는 절대 쓰지 않아요.",
+					"영어를 먼저 배운 한국 사람이 빠지기 쉬운 함정은 영어의 현재완료예요. 끝난 한 번의 행위나 살면서 해 본 경험을 말할 때 포르투갈어는 ‘이미’나 ‘한 번도’ 같은 말이 있어도 단순한 pretérito perfeito를 써요: Já comeste? Sim, já comi.(밥 먹었어? 응, 먹었어.) Nunca estive em Paris.(나는 파리에 가 본 적이 없어요.) 여기서 Já tenho comido나 nunca tenho estado em Paris는 틀려요. tenho comido는 Tenho comido muita fruta(나는 요즘 과일을 많이 먹고 있어요)처럼 ‘요즘 계속 먹고 있다’는 뜻이에요. 그러니 한 번의 일인지, 지금까지 되풀이된 일인지 스스로 물어보세요. 뒤의 경우에만 tenho + 과거분사를 써요. 함정이 하나 더 있어요. 어떤 일이 지금까지 얼마나 계속되었는지 말할 때는 tenho + 과거분사가 아니라 현재형과 há를 써요: Moro em Lisboa há dois anos(리스본에 산 지 2년 됐어요)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-composto-1",
+						"text": "Tenho trabalhado muito ultimamente.",
+						"translation": "저는 요즘 일을 많이 하고 있어요.",
+						"focus": "trabalhado",
+						"distractors": [
+							"trabalhada",
+							"trabalhar",
+							"trabalhando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-2",
+						"text": "Tem chovido muito este mês.",
+						"translation": "이번 달에는 계속 비가 많이 오고 있어요.",
+						"focus": "Tem chovido",
+						"distractors": [
+							"Tem chovida",
+							"Têm chovido",
+							"Tenho chovido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-3",
+						"text": "A Rita tem estudado todas as noites.",
+						"translation": "히타는 요즘 매일 밤 공부하고 있어요.",
+						"focus": "tem estudado",
+						"distractors": [
+							"têm estudado",
+							"tenho estudado",
+							"tem estudada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-4",
+						"text": "Nos últimos dias, temos saído pouco.",
+						"translation": "요 며칠 우리는 별로 외출하지 않고 지내고 있어요.",
+						"focus": "temos saído",
+						"distractors": [
+							"temos saídos",
+							"temos sair",
+							"temos saindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-5",
+						"text": "Os meus pais têm viajado muito.",
+						"reading": "/uʒ ˈmewʃ ˈpajʃ ˈtɐ̃j̃ɐ̃j̃ viɐˈʒadu ˈmũj̃tu/",
+						"translation": "우리 부모님은 요즘 여행을 많이 다니고 계세요.",
+						"focus": "têm viajado",
+						"distractors": [
+							"tem viajado",
+							"têm viajados",
+							"temos viajado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-6",
+						"text": "Já comeste? Sim, já comi.",
+						"translation": "밥 먹었어? 응, 벌써 먹었어.",
+						"focus": "comi",
+						"distractors": [
+							"tenho comido",
+							"comeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-7",
+						"text": "Eu nunca estive em Paris.",
+						"translation": "저는 파리에 가 본 적이 한 번도 없어요.",
+						"focus": "estive",
+						"distractors": [
+							"tenho estado",
+							"esteve",
+							"estiveste"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "과거분사",
+			"lesson": {
+				"id": "a2-participles",
+				"level": "a2",
+				"title": "과거분사: falado, comido, feito, aberto",
+				"summary": "과거분사는 동사의 -ado, -ido 형태예요(falado, comido). 자주 쓰는 동사 가운데는 불규칙한 것도 있어요(feito, visto, aberto). estar 뒤에서는 결과를 묘사하고 명사의 성과 수에 맞추지만, ter 바로 뒤에서는 변하지 않아요.",
+				"pattern": [
+					"-ar → -ado(falado), -er와 -ir → -ido(comido, partido)",
+					"불규칙: feito, dito, escrito, visto, posto, aberto, vindo, ganho, gasto, pago",
+					"estar + 과거분사는 일치: a porta está aberta; ter 바로 뒤에서는 변화 없음: a Inês tem escrito muitas cartas"
+				],
+				"body": [
+					"과거분사는 ‘한’, ‘먹은’, ‘열린’ 같은 뜻을 나타내는 동사의 형태예요. 규칙 동사는 쉬워요. -ar 동사는 -ado(falar → falado, fechar → fechado), -er 동사와 -ir 동사는 -ido(comer → comido, partir → partido)를 붙여요. 자주 쓰는 동사 몇 개는 과거분사가 불규칙하므로 단어로 외우는 것이 가장 좋아요: fazer → feito(하다, 만들다), dizer → dito(말하다), escrever → escrito(쓰다), ver → visto(보다), pôr → posto(놓다), abrir → aberto(열다), vir → vindo(오다), ganhar → ganho(이기다, 벌다), gastar → gasto(돈을 쓰다), pagar → pago(지불하다). vindo에 주의하세요. vir는 과거분사와 gerúndio(현재분사)가 똑같이 vindo예요. ter 뒤에서는 과거분사예요: Tenho vindo cá muitas vezes(나는 요즘 여기에 자주 오고 있어요).",
+					"estar와 함께 쓴 과거분사는 행위의 결과로 생긴 상태를 묘사해요. 한국어의 ‘열려 있다’, ‘닫혀 있다’와 비슷해요: A porta está aberta(문이 열려 있어요), As janelas estão fechadas(창문들이 닫혀 있어요), A cama está feita(침대가 정리되어 있어요). 이때 과거분사는 형용사처럼 쓰여서 명사의 성과 수에 맞춰요: aberto, aberta, abertos, abertas; pago, paga, pagos, pagas. 지난 과에서 배운 pretérito perfeito composto(복합 과거)에서 ter와 함께 쓰면 과거분사는 절대 변하지 않아요: tenho feito, temos visto, têm gasto. 포르투갈에서는 ter 뒤에서도 ganho, gasto, pago를 보통 써요.",
+					"배우는 사람들은 이 두 틀을 자주 섞어요. estar 뒤에서는 과거분사를 일치시키세요. as cartas estão escrito가 아니라 as cartas estão escritas(편지들이 쓰여 있어요)예요. ter 바로 뒤에서는 목적어가 여성이나 복수여도 -o 형태를 그대로 써요. tem escritas가 아니라 A Inês tem escrito muitas cartas(이네스는 요즘 편지를 많이 쓰고 있어요)예요. Já tenho as malas feitas(나는 벌써 짐을 다 싸 놓았어요)처럼 ter를 쓰고 명사를 과거분사 앞에 두는 말도 듣게 될 거예요. 이것은 다른 구문이에요. 이미 갖추어진 결과를 묘사하므로 estar 뒤에서처럼 과거분사가 명사에 일치해요. 불규칙 동사도 조심하세요. fazido나 escrevido라고 하는 학습자가 많지만, 맞는 형태는 feito와 escrito뿐이에요."
+				],
+				"examples": [
+					{
+						"id": "a2-participles-1",
+						"text": "A porta está aberta.",
+						"translation": "문이 열려 있어요.",
+						"focus": "aberta",
+						"distractors": [
+							"aberto",
+							"abrida",
+							"abertas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-2",
+						"text": "As janelas estão fechadas.",
+						"translation": "창문들이 닫혀 있어요.",
+						"focus": "fechadas",
+						"distractors": [
+							"fechado",
+							"fechada",
+							"fechados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-3",
+						"text": "A cama está feita.",
+						"translation": "침대가 정리되어 있어요.",
+						"focus": "feita",
+						"distractors": [
+							"fazido",
+							"feito",
+							"feitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-4",
+						"text": "Os bilhetes estão pagos.",
+						"translation": "표는 결제되어 있어요.",
+						"focus": "pagos",
+						"distractors": [
+							"pago",
+							"pagados",
+							"pagas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-5",
+						"text": "Tenho visto o Pedro no café.",
+						"translation": "저는 요즘 카페에서 페드루를 자주 봐요.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-6",
+						"text": "Eles têm gasto muito dinheiro.",
+						"translation": "그들은 요즘 돈을 많이 쓰고 있어요.",
+						"focus": "gasto",
+						"distractors": [
+							"gastos",
+							"gastido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-7",
+						"text": "A Inês tem escrito muitas cartas.",
+						"translation": "이네스는 요즘 편지를 많이 쓰고 있어요.",
+						"focus": "escrito",
+						"distractors": [
+							"escritas",
+							"escrevido"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "부사 já, ainda, ainda não, já não",
+			"lesson": {
+				"id": "a2-ja-ainda",
+				"level": "a2",
+				"title": "já, ainda, ainda não, já não: 벌써, 아직도, 아직 안, 이제는 안",
+				"summary": "já는 ‘벌써, 이미’(의문문에서는 ‘~한 적 있어요?’나 ‘벌써’, Já vou에서는 ‘지금 바로’), ainda는 ‘아직도, 여전히’라는 뜻이에요. ainda não은 ‘아직 ~ 않다’, já não은 ‘이제는 ~ 않다’예요. 보통 동사 앞에 오고, Já. Ainda não.처럼 짧은 대답으로도 써요.",
+				"pattern": [
+					"já + 동사 = 벌써, 이미(의문문: ~한 적 있어요?, 벌써); ainda + 동사 = 아직도, 여전히",
+					"ainda não + 동사 = 아직 ~ 않다; já não + 동사 = 이제는 ~ 않다",
+					"Já comeste? Já. / Ainda não. — Esse filme? Já o vi."
+				],
+				"body": [
+					"já와 ainda는 늘 듣게 되는 짧은 두 단어예요. já는 ‘벌써, 이미’라는 뜻이에요: Já almocei(나는 벌써 점심을 먹었어요). pretérito perfeito(단순 과거)를 쓴 의문문에서는 경험을 묻거나 벌써 했는지를 물어요: Já estiveste no Porto?(포르투에 가 본 적 있어?), Já jantaste?(저녁 벌써 먹었어?). ainda는 ‘아직도, 여전히’라는 뜻이에요: Ainda moro em Braga(나는 아직도 브라가에 살아요). 둘 다 보통 동사 앞에 와요.",
+					"não을 더하면 서로 다른 두 가지 뜻이 생겨요. ainda não은 ‘아직 ~ 않다’로, 나중에 일어날 것으로 기대하는 일이에요: Ainda não jantei(나는 아직 저녁을 안 먹었어요). já não은 ‘이제는 ~ 않다, 더 이상 ~ 않다’로, 전에는 그랬지만 끝난 일이에요: Já não moro em Lisboa(나는 이제 리스본에 살지 않아요). 이 말들은 아주 짧은 대답도 돼요. Já jantaste?(저녁 먹었어?)에는 Já.(먹었어.)나 Ainda não.(아직.)이라고, Ainda vives em Faro?(아직도 파루에 살아?)에는 Ainda vivo.(아직 살아.)나 Já não.(이제는 아니야.)이라고 대답해요. 누가 부를 때 Já vou!라고 하면 ‘지금 가요!’라는 뜻이에요. 한국어처럼 ‘가다’에 해당하는 동사(ir)를 써요.",
+					"헷갈리기 쉬운 점이 두 가지 있어요. 첫째는 ‘아직 안’과 ‘이제는 안’이에요. ainda não은 앞을 내다보고(아직 일어나지 않았지만 일어날 거예요), já não은 뒤를 돌아봐요(전에는 그랬지만 끝났어요): O Pedro fumava, mas já não fuma(페드루는 예전에 담배를 피웠지만 이제는 안 피워요). 함께 붙여 쓸 때의 순서는 não이 뒤에 오는 ainda não, já não이고, 여기서 não ainda와 não já는 틀려요. (Não jantei ainda처럼 ainda가 동사 뒤에 올 수도 있지만, 포르투갈에서는 ainda não jantei가 보통의 어순이에요.) ‘나는 이제 담배를 안 피워요’를 Não fumo mais라고 하는 것도 들을 수 있는데, 주로 브라질에서 쓰는 말이에요. 포르투갈에서는 Já não fumo라고 하세요. 둘째는 목적어 대명사예요. 평서문에서는 대명사가 동사 뒤에 오지만(Vi-o ontem, 나는 어제 그를 봤어요), já는 대명사를 동사 앞으로 끌어와요: Esse filme? Já o vi.(그 영화요? 벌써 봤어요.) Já vi-o는 전형적인 실수예요. ainda도 não이 있든 없든 똑같고, já não도 마찬가지예요: Ainda me lembro dele(나는 아직도 그를 기억해요), Ainda não o vi(나는 아직 그것을 못 봤어요), Já não a vejo(나는 이제 그녀를 만나지 않아요)."
+				],
+				"examples": [
+					{
+						"id": "a2-ja-ainda-1",
+						"text": "Já jantaste? Ainda não, vou jantar agora.",
+						"translation": "저녁 먹었어? 아직 안 먹었어, 지금 먹을 거야.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda",
+							"Já"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-2",
+						"text": "O Pedro fumava, mas já não fuma.",
+						"translation": "페드루는 예전에 담배를 피웠지만 이제는 안 피워요.",
+						"focus": "já não",
+						"distractors": [
+							"ainda não",
+							"não já"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-3",
+						"text": "A minha avó tem noventa anos, mas ainda trabalha.",
+						"translation": "우리 할머니는 아흔 살이시지만 아직도 일하세요.",
+						"focus": "ainda",
+						"distractors": [
+							"ainda não",
+							"não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-4",
+						"text": "Ainda vives em Faro? Já não, agora moro em Lisboa.",
+						"translation": "아직도 파루에 살아? 이제는 아니야, 지금은 리스본에 살아.",
+						"focus": "Já não",
+						"distractors": [
+							"Ainda não",
+							"Ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-5",
+						"text": "— O jantar está pronto, Rui! — Já vou!",
+						"translation": "“후이, 저녁 다 됐어!” “지금 가요!”",
+						"focus": "Já vou",
+						"distractors": [
+							"Ainda vou",
+							"Não já vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-6",
+						"text": "Esse filme? Já o vi.",
+						"translation": "그 영화요? 벌써 봤어요.",
+						"focus": "o vi",
+						"distractors": [
+							"vi-o",
+							"a vi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já",
+					"ainda"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "미래: futuro simples",
+			"lesson": {
+				"id": "a2-futuro",
+				"level": "a2",
+				"title": "미래: futuro simples(falarei, farei, estará)",
+				"summary": "futuro simples(단순 미래)는 동사 원형에 -ei, -ás, -á, -emos, -ão을 붙여요(falarei, falará). 글, 뉴스, 일기 예보에서 볼 수 있고 현재의 일을 짐작할 때도 써요(Onde estará o Rui?). 대화에서는 ir + 동사 원형이 더 흔해요.",
+				"pattern": [
+					"동사 원형 + -ei, -ás, -á, -emos, -ão: falarei, falarás, falará, falaremos, falarão",
+					"불규칙: fazer → farei, dizer → direi, trazer → trarei",
+					"Onde estará o Rui? = 후이는 어디에 있을까요?"
+				],
+				"body": [
+					"futuro simples(단순 미래)는 만들기가 아주 쉬운 시제 가운데 하나예요. 동사 원형 전체에 -ei, -ás, -á, -emos, -ão을 붙이면 돼요. 어미는 -ar, -er, -ir 동사가 모두 같아요: falarei, comerás, partirá, abriremos, ficarão. fazer(하다), dizer(말하다), trazer(가져오다)와 거기서 만들어진 동사(desfazer → desfarei 등)만 어간이 바뀌어요: fazer → farei, dizer → direi, trazer → trarei. 나머지는 ser, ter, ir까지도 모두 규칙적이에요: serei, terá, iremos. pôr는 강세 부호만 없어져요: porei, porá. 강세는 어미에 있어요. 그래서 falarão /fɐlɐˈɾɐ̃w̃/(그들은 말할 거예요)은 과거형 falaram /fɐˈlaɾɐ̃w̃/(그들은 말했어요)과 다르게 들려요.",
+					"포르투갈의 일상 대화에서는 계획을 말할 때 이 시제를 거의 쓰지 않아요. ir + 동사 원형으로 Vou jantar fora(나는 외식할 거예요)라고 하거나, 그냥 현재형(presente)으로 Amanhã trabalho(나는 내일 일해요)라고 해요. futuro simples는 글, 뉴스, 안내 방송, 격식 있는 말에서 만나요: Amanhã choverá no norte(내일 북부 지방에 비가 오겠습니다), O comboio partirá às dez(열차는 10시에 출발하겠습니다). 목적어 대명사가 있으면 격식 있는 글에서는 대명사를 동사 가운데에 넣어요(dir-lhe-ei, 그에게, 그녀에게, 또는 높여 부르는 상대에게 말할 거예요). não을 비롯해 대명사를 앞으로 끌어오는 말 뒤에서는 동사 앞에 와요: não lhe direi. 지금은 알아볼 수만 있으면 돼요. 말할 때는 vou dizer-lhe나 vou-lhe dizer라고 해요.",
+					"대화에서 futuro simples는 아주 흔한 일을 하나 더 해요. 현재의 일을 짐작하거나 궁금해할 때 써요. Onde estará o Rui agora?는 후이가 앞으로 어디에 있을지를 묻는 말이 아니라 ‘후이는 지금 어디에 있을까요?’라는 뜻이에요. 마찬가지로 Que horas serão?은 ‘지금 몇 시나 됐을까요?’라는 뜻이에요. 그러니 지금 이 순간에 대한 의문문에서 미래형을 들으면 앞으로의 일이 아니라 한국어의 ‘-(으)ㄹ까요?’를 떠올리세요. 같은 뜻으로 Será que…?도 늘 들을 수 있어요: Será que o Rui está em casa?(후이가 집에 있을까요?)"
+				],
+				"examples": [
+					{
+						"id": "a2-futuro-1",
+						"text": "Amanhã choverá no norte do país.",
+						"translation": "내일 북부 지방에 비가 오겠습니다.",
+						"focus": "choverá",
+						"distractors": [
+							"choverão",
+							"choverei",
+							"chovará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-2",
+						"text": "O comboio para o Porto partirá às dez.",
+						"translation": "포르투행 열차는 10시에 출발하겠습니다.",
+						"focus": "partirá",
+						"distractors": [
+							"partirão",
+							"partirei",
+							"partará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-3",
+						"text": "O ministro fará uma visita ao Porto.",
+						"translation": "장관은 포르투를 방문할 예정입니다.",
+						"focus": "fará",
+						"distractors": [
+							"fazerá",
+							"farão",
+							"farei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-8",
+						"text": "O festival trará muitos turistas a Lisboa.",
+						"translation": "그 축제는 리스본에 많은 관광객을 불러올 것입니다.",
+						"focus": "trará",
+						"distractors": [
+							"trazerá",
+							"trarão",
+							"trarei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-5",
+						"text": "Os alunos falarão com o diretor.",
+						"reading": "/uz‿ɐˈlunuʃ fɐlɐˈɾɐ̃w̃ kõ u diɾɛˈtoɾ/",
+						"translation": "학생들은 교장 선생님과 이야기할 거예요.",
+						"focus": "falarão",
+						"distractors": [
+							"falarem",
+							"falará",
+							"falarei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-6",
+						"text": "Onde estará o Rui agora?",
+						"translation": "후이는 지금 어디에 있을까요?",
+						"focus": "estará",
+						"distractors": [
+							"estarão",
+							"estarei",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-7",
+						"text": "Que horas serão?",
+						"translation": "지금 몇 시나 됐을까요?",
+						"focus": "serão",
+						"distractors": [
+							"seremos",
+							"serei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "공손한 부탁: queria, podia, gostava",
+			"lesson": {
+				"id": "a2-polite-requests",
+				"level": "a2",
+				"title": "공손한 부탁: queria, podia, gostava",
+				"summary": "포르투갈에서 공손하게 부탁할 때는 querer, poder, gostar의 pretérito imperfeito(불완료 과거)를 써요: Queria um café, Podia ajudar-me?, Gostava de reservar uma mesa. por favor나 se faz favor를 덧붙이고, 종업원을 부를 때는 Faz favor라고 해요.",
+				"pattern": [
+					"Queria + 명사나 동사 원형: Queria um café, por favor.",
+					"Podia + 동사 원형: Podia ajudar-me?",
+					"Gostava de + 동사 원형: Gostava de reservar uma mesa."
+				],
+				"body": [
+					"포르투갈의 카페나 가게에서는 보통 Quero(나는 ~을 원해요)보다 Queria라고 말해요. queria는 querer의 pretérito imperfeito(불완료 과거)예요. 여기서는 과거를 말하는 것이 아니라 부탁을 부드럽게 만들어요. 한국어의 ‘~ 부탁드려요’나 ‘~해 주시겠어요?’와 비슷한 느낌이에요. poder와 gostar도 똑같이 써요: Podia ajudar-me?(저 좀 도와주시겠어요?), Gostava de reservar uma mesa(테이블을 하나 예약하고 싶은데요). eu와 o senhor, a senhora, você는 형태가 같아요: queria, podia, gostava. tu에는 -s를 붙여요: Podias abrir a porta?(문 좀 열어 줄래?). quero가 틀린 말은 아니지만 부탁할 때 쓰면 퉁명스럽게 들릴 수 있어요.",
+					"queria 뒤에는 명사나 동사 원형이 와요(Queria um galão, 긴 유리잔에 담은 우유 커피 한 잔 주세요; Queria pagar, 계산하고 싶은데요). podia 뒤에는 동사 원형이 와요. gostava de 뒤에도 동사 원형이 와요(Gostava de reservar uma mesa). 물건을 달라고 할 때는 Queria를 쓰고, 두 사람 이상의 몫을 주문할 때는 Queríamos를 써요: Queríamos uma mesa perto da janela, se faz favor(창가 쪽 테이블로 부탁드려요). por favor나 se faz favor(둘 다 부탁할 때 덧붙이는 공손한 말)는 보통 끝에 붙이지만 앞에도 붙여요: Por favor, queria a conta(계산서 부탁드려요). poder의 현재형(presente)도 공손하고 아주 흔해요: Pode ajudar-me? 카페에서는 ser의 imperfeito인 era를 쓴 Era um galão, se faz favor도 듣게 될 거예요. 종업원을 부르거나 계산대에서 누군가의 주의를 끌 때는 Faz favor!(여기요!)라고 하세요. 모르는 사람에게 말을 걸 때는 Desculpe(실례합니다)로 시작하세요: Desculpe, sabe onde é a farmácia?(실례합니다, 약국이 어디인지 아세요?) condicional(조건법)인 gostaria, poderia도 들을 수 있어요. 맞고 공손한 말이지만 포르투갈에서는 더 격식 있거나 글말처럼 들리고, 브라질에서 훨씬 더 흔해요. 일상의 유럽 포르투갈어에서는 queria, podia, gostava가 보통이에요.",
+					"이 형태들은 진짜 imperfeito이므로 원래의 과거 뜻으로도 쓰여요. Quando era pequena, a Rita queria ser médica는 ‘히타는 어렸을 때 의사가 되고 싶어 했어요’라는 뜻이에요. 여기서 queria는 과거의 한동안 누군가가 바라던 것을 말하고, 공손한 부탁이 아니에요. gostava도 마찬가지예요. Quando era pequeno, o Rui gostava de futebol은 ‘후이는 어렸을 때 축구를 좋아했어요’라는 뜻이에요. 어느 뜻인지는 문맥이 알려 줘요. quando era pequena나 ontem 같은 과거의 시간 표현은 과거를 가리켜요. 앞에 있는 사람에게 하는 부탁이라면 공손한 쓰임이고, 이때는 por favor가 함께 오는 일이 많아요."
+				],
+				"examples": [
+					{
+						"id": "a2-polite-requests-1",
+						"text": "Queria um café, por favor.",
+						"translation": "에스프레소 한 잔 부탁드려요.",
+						"focus": "Queria",
+						"distractors": [
+							"Querer",
+							"Quis",
+							"Querendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-2",
+						"text": "Podia ajudar-me, se faz favor?",
+						"translation": "저 좀 도와주시겠어요?",
+						"focus": "Podia",
+						"distractors": [
+							"Poder",
+							"Pude",
+							"Podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-3",
+						"text": "Gostava de reservar uma mesa para quatro.",
+						"translation": "네 명이 앉을 테이블을 하나 예약하고 싶은데요.",
+						"focus": "Gostava de",
+						"distractors": [
+							"Gostava a",
+							"Gostava em",
+							"Gostar de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-4",
+						"text": "Faz favor, podia trazer-me a conta?",
+						"translation": "여기요, 계산서 좀 가져다주시겠어요?",
+						"focus": "podia",
+						"distractors": [
+							"poder",
+							"pude",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-5",
+						"text": "Rita, podias emprestar-me o teu livro?",
+						"translation": "히타, 네 책 좀 빌려줄 수 있어?",
+						"focus": "podias",
+						"distractors": [
+							"podia",
+							"poder",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-6",
+						"text": "Quando era pequena, a Rita queria ser médica.",
+						"translation": "히타는 어렸을 때 의사가 되고 싶어 했어요.",
+						"focus": "queria",
+						"distractors": [
+							"quer",
+							"querer",
+							"queres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"querer",
+					"poder",
+					"gostar"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "조건법: faria, diria",
+			"lesson": {
+				"id": "a2-condicional",
+				"level": "a2",
+				"title": "조건법: falaria, faria, diria",
+				"summary": "condicional(조건법)은 ‘~할 텐데, ~하겠어요’처럼 상상한 일을 말하는 형태로, 동사 원형에 -ia를 붙여요(falaria, comeria). faria, diria, traria는 불규칙해요. 상상한 상황, 조언, 과거에서 본 미래(Disse que viria)에 써요.",
+				"pattern": [
+					"동사 원형 + -ia: falaria, comeria, partiria",
+					"eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam",
+					"fazer → faria, dizer → diria, trazer → traria"
+				],
+				"body": [
+					"condicional(조건법)은 falaria(나라면 말하겠어요, 그라면 말할 거예요)처럼 실제가 아닌 상상 속의 일을 말하는 형태예요. 동사 원형 전체에 -ia, -ias, -ia, -íamos, -iam을 붙여요: eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam. comeria와 partiria도 똑같아요. 강세는 어미의 i에 있어요: falaria /fɐlɐˈɾiɐ/. 자주 쓰는 동사 가운데 불규칙한 것은 셋뿐이에요. futuro(미래형)에서처럼 동사 원형의 -ze-가 없어져요: fazer → faria, dizer → diria, trazer → traria(farei, direi, trarei와 비교해 보세요). pôr도 규칙을 따르지만 강세 부호가 없어져요: poria, porias, poríamos. eu와 ele는 형태가 같으므로 뜻이 분명하지 않을 때는 주어나 이름을 넣으세요.",
+					"실제가 아니라 상상한 일에 써요. 나라면 어떻게 할지(No lugar dela, eu faria o mesmo, 내가 그녀의 입장이라면 똑같이 할 거예요), 또는 다른 조건에서라면 무슨 일이 일어날지(Com mais tempo, a Sofia aprenderia alemão, 시간이 더 있다면 소피아는 독일어를 배울 텐데요)를 말해요. ‘만약’이 들어가는 완전한 문장에서 condicional은 주절에만 쓰고, se가 이끄는 절에는 나중에 배울 다른 형태인 conjuntivo(접속법)가 필요해요: Se eu tivesse tempo, aprenderia alemão(시간이 있다면 독일어를 배울 텐데요). 지금은 com mais tempo(시간이 더 있다면), no teu lugar(네 입장이라면), no lugar dela(그녀의 입장이라면) 같은 표현을 쓰세요. condicional로 조언도 해요: Eu, no teu lugar, falaria com ele(내가 너라면 그와 이야기할 거야). diria que는 의견을 부드럽게 만들어요: Eu diria que o Pedro tem razão(나는 페드루 말이 맞다고 하겠어요). 과거에서 본 미래도 나타내는데, disse que(~라고 말했다), pensava que(~라고 생각했다), sabia que(~라는 것을 알고 있었다) 뒤에 자주 와요: O Tiago disse que viria à festa(티아구는 파티에 오겠다고 말했어요). 또 부탁을 아주 공손하고 격식 있게 만들어요: Gostaria de falar com o diretor(책임자분과 이야기하고 싶습니다).",
+					"목적어 대명사가 있을 때 condicional의 끝에 대명사를 붙이면 안 돼요. falaria-lhe나 diria-lhe는 틀려요. 동사 앞에 대명사를 끌어오는 말이 없으면, 신경 써서 쓴 글에서는 대명사를 동사 안에, 곧 동사 원형(또는 짧은 형태 far-, dir-, trar-)과 어미 사이에 넣어요: falar-lhe-ia, dir-lhe-ia(그에게 이야기할 텐데요, 그에게 말할 텐데요). 아주 격식 있게 들리므로, 말할 때는 다음 단락에서 설명하는 것처럼 imperfeito(불완료 과거)를 대신 써요: Eu falava-lhe. não 뒤, que 뒤, 그리고 também, já, nunca 같은 말 뒤에서는 대명사가 앞에 와요: Eu não lhe diria nada(나라면 그에게 아무 말도 하지 않을 거예요). O Tiago disse que me telefonaria(티아구는 나에게 전화하겠다고 말했어요).",
+					"포르투갈의 일상 대화에서는 condicional 대신 pretérito imperfeito(불완료 과거)를 아주 자주 써요: Eu, no teu lugar, ia ao médico(내가 너라면 병원에 갈 거야), Ela disse que vinha(그녀는 오겠다고 말했어요). 둘 다 맞아요. condicional은 더 신경 쓴 말처럼 들리고, 글에서는 보통 condicional을 써요. 영어를 먼저 배운 사람은 would의 다른 쓰임에 주의하세요. 영어에서는 ‘어렸을 때 매일 축구를 하곤 했다’ 같은 과거의 습관에도 would를 쓰지만, 포르투갈어에서는 여기에 imperfeito만 써요: Em criança, o Rui jogava à bola todos os dias(어렸을 때 후이는 매일 축구를 하곤 했어요). jogaria는 상상 속의 경기를 뜻하게 되므로 여기서는 틀려요."
+				],
+				"examples": [
+					{
+						"id": "a2-condicional-1",
+						"text": "Eu, no teu lugar, falaria com ele.",
+						"reading": "/ˈew nu ˈtew luˈɡaɾ fɐlɐˈɾiɐ kõ ˈelɨ/",
+						"translation": "내가 너라면 그와 이야기할 거야.",
+						"focus": "falaria",
+						"distractors": [
+							"falarias",
+							"falaste",
+							"falar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-2",
+						"text": "No lugar dela, eu faria o mesmo.",
+						"translation": "제가 그녀의 입장이라면 똑같이 할 거예요.",
+						"focus": "faria",
+						"distractors": [
+							"fazeria",
+							"farias",
+							"faríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-3",
+						"text": "Com mais tempo, a Sofia aprenderia alemão.",
+						"translation": "시간이 더 있다면 소피아는 독일어를 배울 텐데요.",
+						"focus": "aprenderia",
+						"distractors": [
+							"aprenderiam",
+							"aprender",
+							"aprenderias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-4",
+						"text": "O Tiago disse que viria à festa.",
+						"translation": "티아구는 파티에 오겠다고 말했어요.",
+						"focus": "viria",
+						"distractors": [
+							"vieria",
+							"vir",
+							"vindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-5",
+						"text": "A Inês disse que traria o bolo.",
+						"translation": "이네스는 케이크를 가져오겠다고 말했어요.",
+						"focus": "traria",
+						"distractors": [
+							"trazeria",
+							"trazer",
+							"trazendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-6",
+						"text": "Eu diria que o Pedro tem razão.",
+						"translation": "저는 페드루 말이 맞다고 하겠어요.",
+						"focus": "diria",
+						"distractors": [
+							"dizeria",
+							"diriam",
+							"dirias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-7",
+						"text": "Eu, no teu lugar, ia ao médico.",
+						"translation": "내가 너라면 병원에 갈 거야.",
+						"focus": "ia",
+						"distractors": [
+							"vais",
+							"foste",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-8",
+						"text": "Em criança, o Rui jogava à bola todos os dias.",
+						"translation": "어렸을 때 후이는 매일 축구를 하곤 했어요.",
+						"focus": "jogava",
+						"distractors": [
+							"jogaria",
+							"joga",
+							"jogar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "tu에게 하는 명령",
+			"lesson": {
+				"id": "a2-imperative-tu",
+				"level": "a2",
+				"title": "tu에게 하는 명령: fala, come, abre",
+				"summary": "tu로 부르는 사람에게 무엇을 하라고 할 때는 현재형의 ele 형태를 쓰고 대명사는 하이픈으로 뒤에 붙여요: Fala!, Abre!, Senta-te! 부정 명령은 다른 형태를 쓰고 대명사가 앞에 와요: Não fales, Não te sentes.",
+				"pattern": [
+					"fala, come, abre = 현재형(presente)의 ele 형태",
+					"faz, diz, traz, vai, vem, tem, põe, dá, vê; 단, ser → sê",
+					"Fala! 하지만 Não fales! Senta-te! 하지만 Não te sentes!"
+				],
+				"body": [
+					"친구나 아이처럼 tu로 부르는 사람에게 무엇을 하라고 할 때는 imperativo(명령법)를 써요. tu에게 하는 긍정 명령은 현재형(presente)의 ele 형태와 같아요: falar → fala(말해), comer → come(먹어), abrir → abre(열어). Fala mais devagar!는 ‘더 천천히 말해!’라는 뜻이에요. 평서문이 아니라 명령이라는 것은 상황과 말투로 알 수 있어요. 불규칙 동사도 대부분 ele 형태를 그대로 써요: faz, diz, traz, vai, vem, tem, põe, dá, vê. 진짜 예외는 ser 하나로, 명령형이 sê예요: Sê simpático!(친절하게 굴어!)",
+					"목적어 대명사와 재귀 대명사는 평서문에서처럼 명령형 뒤에 하이픈으로 붙어요: Diz-me(나에게 말해 줘), Dá-me isso(그거 나 줘), Ajuda-me(나 좀 도와줘), Senta-te(앉아), Levanta-te(일어나). o, a, os, as는 일부 형태 뒤에서 모양이 바뀌어요. z 뒤에서는 z가 없어지고 o가 lo가 돼요: faz + o → fá-lo, diz + o → di-lo, traz + o → trá-lo. 비음 뒤에서는 o가 no가 돼요: põe + o → põe-no. 비음이 아닌 모음 뒤에서는 아무것도 바뀌지 않아요: Compra-o, Abre-a, Dá-o. 포르투갈에서는 긍정 명령을 대명사로 시작하지 않아요. Me diz와 Te senta는 브라질식이에요. tu의 재귀 대명사는 te이므로 Senta-te라고 하고 Senta-se라고 하지 않아요. Senta-se는 ‘그가, 그녀가 앉아요’라는 뜻이에요(또는 o senhor나 você로 부르는 상대에게 하는 평서문 ‘앉으시네요’). 명령형만 쓰면 이래라저래라 하는 말로 들릴 수 있어요. por favor를 덧붙이거나 podes나 podias로 물어보세요: Podes fechar a porta?(문 좀 닫아 줄래?)",
+					"부정 명령에는 ele 형태를 쓰지 않아요. não 뒤에는 나중에 배울 다른 형태인 conjuntivo(접속법)가 필요해요. 지금은 틀만 익히세요. -ar 동사는 -es로, -er 동사와 -ir 동사는 -as로 끝나요. 그래서 fala이지만 não fales(말하지 마), come이지만 não comas(먹지 마), abre이지만 não abras(열지 마)예요. 이 형태는 현재형의 eu 형태에서 나와요: faço → não faças, digo → não digas, ponho → não ponhas, venho → não venhas, tenho → não tenhas. 소리를 지키려고 철자가 바뀌는 동사도 있어요: ficar → não fiques, pagar → não pagues, chegar → não chegues, começar → não comeces. 몇 개는 그냥 외워야 해요: não vás, não sejas, não estejas, não dês. não 뒤에서는 대명사도 동사 앞으로 옮겨 가요. Levanta-te!이지만 Não te levantes!예요. 예를 들어 Não te preocupes, eu ajudo-te(걱정하지 마, 내가 도와줄게)라고 해요. Não fala tão alto는 브라질의 격의 없는 말에서는 들을 수 있지만, 포르투갈에서는 명령으로 쓰이지 않아요. 친구에게는 Não fales tão alto(그렇게 크게 말하지 마)라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-1",
+						"text": "Fala mais devagar, por favor.",
+						"translation": "좀 더 천천히 말해 줘.",
+						"focus": "Fala",
+						"distractors": [
+							"Falo",
+							"Falei",
+							"Falaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-2",
+						"text": "Rita, abre a janela, por favor.",
+						"translation": "히타, 창문 좀 열어 줘.",
+						"focus": "abre",
+						"distractors": [
+							"abriu",
+							"abrir",
+							"abriste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-3",
+						"text": "Diz-me o teu número de telemóvel.",
+						"translation": "나에게 네 휴대전화 번호를 말해 줘.",
+						"focus": "Diz-me",
+						"distractors": [
+							"Me diz",
+							"Diz-te",
+							"Dizer-me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-4",
+						"text": "Pedro, senta-te aqui ao pé da tua irmã.",
+						"translation": "페드루, 여기 네 여동생 옆에 앉아.",
+						"focus": "senta-te",
+						"distractors": [
+							"te senta",
+							"senta-se",
+							"sentar-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-5",
+						"text": "Põe o casaco, está frio lá fora.",
+						"translation": "외투 입어, 밖이 추워.",
+						"focus": "Põe",
+						"distractors": [
+							"Pôr",
+							"Ponhe",
+							"Pondo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-6",
+						"text": "Tiago, sê simpático com a tua irmã.",
+						"translation": "티아구, 네 여동생에게 친절하게 대해.",
+						"focus": "sê",
+						"distractors": [
+							"sejas",
+							"ser",
+							"sês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-7",
+						"text": "Não fales tão alto, o bebé está a dormir.",
+						"translation": "그렇게 크게 말하지 마, 아기가 자고 있어.",
+						"focus": "fales",
+						"distractors": [
+							"fala",
+							"falares",
+							"falando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-8",
+						"text": "Não te preocupes, eu ajudo-te.",
+						"translation": "걱정하지 마, 내가 도와줄게.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocupa-te",
+							"preocupes-te",
+							"te preocupar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "o senhor, você, vocês에게 하는 명령",
+			"lesson": {
+				"id": "a2-imperative-polite",
+				"level": "a2",
+				"title": "o senhor, você, vocês에게 하는 명령: fale, coma, abra",
+				"summary": "o senhor, a senhora, você, vocês에게 하는 명령은 모음을 맞바꾸고(fale, coma, abra; falem, comam, abram), 많은 형태가 eu 형태에서 나와요: faço → faça. 대명사는 동사 뒤에 오지만(Sente-se), não 뒤에서는 동사 앞에 와요(Não se preocupe).",
+				"pattern": [
+					"fale, coma, abra(o senhor, a senhora, você); falem, comam, abram(vocês)",
+					"faço → faça, digo → diga, venho → venha, tenho → tenha, ponho → ponha",
+					"vá, seja, esteja, dê; Sente-se! 하지만 Não se preocupe!"
+				],
+				"body": [
+					"o senhor, a senhora, você로 부르는 사람이나 vocês로 부르는 여러 사람에게 하는 명령에는 따로 형태가 있어요. 한 사람에게는 fale, coma, abra, 여러 사람에게는 falem, comam, abram이라고 해요. 요령은 모음을 맞바꾸는 거예요. -ar 동사는 e, -er 동사와 -ir 동사는 a를 써요. 대부분의 형태는 현재형(presente)의 eu 형태에서 나와요: falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja. 소리를 지키려고 철자가 바뀌는 동사도 있어요: ficar → fique, pagar → pague, chegar → chegue, começar → comece. 몇 개는 그냥 외워야 해요: ir → vá(vão), ser → seja, estar → esteja, dar → dê(deem). 이것들은 나중에 배울 conjuntivo(접속법)의 형태인데, 여기서는 imperativo(명령법)로 쓰여요.",
+					"가게나 병원에서, 길을 알려 줄 때, 그리고 설명서나 지시문에서 써요. 포르투갈에서 vocês는 친구든 모르는 사람이든 여러 사람을 부르는 보통의 말이에요: Meninos, abram os livros(어린이 여러분, 책을 펴세요). 가게나 사무실처럼 격식 있는 자리에서는 같은 동사 형태와 함께 os senhores나 as senhoras도 들을 수 있어요: Os senhores façam favor de entrar(여러분, 들어오십시오). 한 사람에게 말할 때 포르투갈 사람들은 보통 você를 빼고 동사 형태만 쓰거나 o senhor, a senhora라고 해요. 모르는 사람에게 você라고 하면 무례하게 들릴 수 있어요. 대명사는 동사 뒤에 하이픈으로 붙어요: Sente-se(앉으세요), Diga-me(저에게 말씀해 주세요). não 뒤에서는 동사 앞에 와요: Não se preocupe(걱정하지 마세요), Não me diga!(설마요!). tu의 경우와 달리 não이 있어도 동사 형태는 바뀌지 않아요: Fale! 그리고 Não fale! Faça favor는 어디에서나 듣게 될 거예요. ‘어서 하세요’나 ‘여기 있습니다’라는 뜻이고, Faça favor de entrar는 ‘어서 들어오세요’예요. Faça favor는 종업원이나 점원이 손님에게 자주 하는 말이에요. 종업원을 부르거나 부탁에 공손하게 덧붙이는 Faz favor, Se faz favor와 혼동하지 마세요. 여기서 faz는 tu에게 하는 명령이 아니라 você의 현재형이고(se faz favor는 글자 그대로 ‘호의를 베풀어 주신다면’이에요), 누구에게나 쓸 수 있는 굳은 공손 표현이에요. 계산대에서나 전화를 받을 때 Diga!(네, 말씀하세요!)라고 하는 것도 듣게 될 거예요.",
+					"배우는 사람들은 동사 원형의 모음을 그대로 두는 실수를 자주 해요. 친구에게는 Fala mais devagar가 괜찮지만, 모르는 사람에게 하는 명령이라면 fale가 필요해요. (명령하지 않고 부탁하려면 poder를 쓰세요: Pode falar mais devagar, por favor?, 좀 더 천천히 말씀해 주시겠어요?) desculpe도 바로 이 형태라서 둘이 잘 맞아요: Desculpe, fale mais devagar, por favor(실례합니다, 좀 더 천천히 말씀해 주세요). 마찬가지로 ‘앉으세요’는 Senta-se가 아니라 Sente-se예요. Senta-se는 현재형으로 ‘그가, 그녀가 앉아요’, 또는 높여 부르는 상대에 대한 평서문 ‘앉으시네요’이고 명령이 아니에요. 주의할 점은 sente-se가 sentir-se(느끼다)의 현재형이기도 하다는 거예요: Ele sente-se cansado(그는 피곤함을 느껴요). 어느 쪽인지는 문맥이 알려 줘요. 기억하세요. -ar 동사는 e, -er 동사와 -ir 동사는 a예요."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-polite-1",
+						"text": "Desculpe, fale mais devagar, por favor.",
+						"translation": "실례합니다, 좀 더 천천히 말씀해 주세요.",
+						"focus": "fale",
+						"distractors": [
+							"fala",
+							"falas",
+							"falou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-2",
+						"text": "Meninos, abram os livros na página dez.",
+						"translation": "어린이 여러분, 책 10쪽을 펴세요.",
+						"focus": "abram",
+						"distractors": [
+							"abriu",
+							"abre",
+							"abras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-3",
+						"text": "Diga-me o seu nome, por favor.",
+						"translation": "저에게 성함을 말씀해 주세요.",
+						"focus": "Diga-me",
+						"distractors": [
+							"Me diga",
+							"Digas-me",
+							"Diga-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-4",
+						"text": "Vá sempre em frente e vire à esquerda.",
+						"translation": "계속 직진하다가 왼쪽으로 도세요.",
+						"focus": "Vá",
+						"distractors": [
+							"Vais",
+							"Vás",
+							"Ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-5",
+						"text": "Não se preocupe, está tudo bem.",
+						"translation": "걱정하지 마세요, 다 괜찮아요.",
+						"focus": "se preocupe",
+						"distractors": [
+							"preocupe-se",
+							"preocupa-se",
+							"lhe preocupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-6",
+						"text": "Faça favor de entrar.",
+						"translation": "어서 들어오세요.",
+						"focus": "Faça",
+						"distractors": [
+							"Fazer",
+							"Fiz",
+							"Faço"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-7",
+						"text": "Esteja à vontade, a casa é sua.",
+						"translation": "내 집이라고 생각하고 편하게 계세요.",
+						"focus": "Esteja",
+						"distractors": [
+							"Esteje",
+							"Seja",
+							"Estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-8",
+						"text": "Sente-se, por favor, o médico já vem.",
+						"translation": "앉으세요, 의사 선생님이 곧 오실 거예요.",
+						"focus": "Sente-se",
+						"distractors": [
+							"Senta-se",
+							"Se sente",
+							"Sente-te"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

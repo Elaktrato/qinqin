@@ -1,0 +1,11 @@
+{
+	"of": "fr",
+	"heading": "# French grammar explained in Korean — coverage",
+	"source": "French grammar explained in Korean, for Korean speakers: the lessons of fr-grammar under the same ids, with the same examples. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\nregional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\nFrance Education International text is reproduced: the selection and order of grammar points per level are\nqinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\nwritten by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\nperson (REVIEW.md).",
+	"levels": {
+		"sounds": "소리와 철자",
+		"a1": "레벨 A1 · 첫 문장",
+		"a2": "레벨 A2 · 매일 쓰는 프랑스어",
+		"b1": "레벨 B1 · 자연스럽게 말하기"
+	}
+}
