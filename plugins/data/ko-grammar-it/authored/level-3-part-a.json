@@ -441,14 +441,14 @@
 				"id": "l3-h-irregular",
 				"level": "level-3",
 				"title": "Aggettivi irregolari: i colori e 이렇다 perdono ㅎ",
-				"summary": "Aggettivi in ㅎ come 빨갛다 (essere rosso), 그렇다 (essere così) e 어떻다 (essere come) perdono ㅎ davanti a una vocale: 빨개요, 그래요, 어때요; davanti a un nome diventano 빨간, 그런, 어떤.",
+				"summary": "Aggettivi in ㅎ come 빨갛다 (essere rosso), 그렇다 (essere così) e 어떻다 (com'è?) perdono ㅎ davanti a una vocale: 빨개요, 그래요, 어때요; davanti a un nome diventano 빨간, 그런, 어떤.",
 				"pattern": [
 					"빨갛다 → 빨개요, 빨간 사과; 하얗다 → 하얘요, 하얀",
 					"그렇다 → 그래요, 그런; 이렇다 → 이래요, 이런",
 					"어떻다 → 어때요?, 어떤; regolari: 좋다 → 좋아요, 놓다 → 놓아요"
 				],
 				"body": [
-					"Gli aggettivi di colore e la famiglia 이렇다/그렇다/저렇다/어떻다 perdono ㅎ e davanti a -아/어 cambiano di solito la vocale in ㅐ: 하늘이 파래요 (Il cielo è azzurro), 네, 그래요 (Sì, è così), 날씨가 어때요? (Com'è il tempo?). Con -(으)ㄴ cadono sia ㅎ sia 으: 빨간 사과 (una mela rossa), 어떤 음식 (che tipo di cibo), 그런 사람 (una persona così).",
+					"Gli aggettivi di colore in ㅎ e la famiglia 이렇다/그렇다/저렇다/어떻다 perdono ㅎ e davanti a -아/어 cambiano di solito la vocale in ㅐ: 하늘이 파래요 (Il cielo è azzurro), 네, 그래요 (Sì, è così), 날씨가 어때요? (Com'è il tempo?). Con -(으)ㄴ cadono sia ㅎ sia 으: 빨간 사과 (una mela rossa), 어떤 음식 (che tipo di cibo), 그런 사람 (una persona così).",
 					"좋다 (essere buono), 놓다 (posare) e 낳다 (partorire) sono regolari: 좋아요, 놓았어요. Davanti a una consonante non cambia nulla: 빨갛고, 그렇지만 (ma, però). 하얗다 (essere bianco) dà 하얘요, con ㅒ."
 				],
 				"examples": [
@@ -988,7 +988,7 @@
 				"summary": "Radice + -(으)ㄹ 때 significa «quando, nel momento in cui»: 어릴 때 (quando ero piccolo), 한국에 갈 때 (quando vado in Corea). Con un nome: 방학 때 (durante le vacanze), 점심 때 (all'ora di pranzo).",
 				"pattern": [
 					"radice + (으)ㄹ 때: 갈 때, 먹을 때, 바쁠 때",
-					"passato: -았/었을 때: 도착했을 때 (quando ero arrivato)",
+					"passato: -았/었을 때: 도착했을 때 (quando sono arrivato)",
 					"nome + 때: 휴가 때, 학생 때"
 				],
 				"body": [
@@ -1216,7 +1216,7 @@
 				"id": "l3-neunde",
 				"level": "level-3",
 				"title": "Preparare il contesto: -는데 / -(으)ㄴ데",
-				"summary": "-는데 (dopo i verbi e 있다/없다) o -(으)ㄴ데 (dopo gli aggettivi) collega due frasi: la prima dà il contesto, un contrasto o un'introduzione: 비가 오는데 우산이 없어요 (Piove e non ho l'ombrello).",
+				"summary": "-는데 (dopo i verbi e 있다/없다) o -(으)ㄴ데 (dopo gli aggettivi) collega due frasi per dare il contesto, esprimere un contrasto o introdurre un discorso: 비가 오는데 우산이 없어요 (Piove e non ho l'ombrello).",
 				"pattern": [
 					"verbi, 있다/없다 + 는데: 가는데, 맛있는데",
 					"aggettivi + (으)ㄴ데: 큰데, 작은데; 이다 → 인데",

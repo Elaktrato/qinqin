@@ -850,7 +850,7 @@
 						"id": "l3-eun-5",
 						"text": "지금 읽는 책은 어려워요.",
 						"reading": "지금 잉는 채근 어려워요.",
-						"translation": "Knyga, kurią dabar skaitau, yra sunki.",
+						"translation": "Knyga, kurią dabar skaitau, yra sudėtinga.",
 						"focus": "읽는",
 						"distractors": [
 							"읽은",
@@ -984,7 +984,7 @@
 			"lesson": {
 				"id": "l3-l-ttae",
 				"level": "level-3",
-				"title": "Kada: -(으)ㄹ 때",
+				"title": "„Kai“: -(으)ㄹ 때",
 				"summary": "Kamienas + -(으)ㄹ 때 reiškia „kai, tuo metu, kai“: 어릴 때 (kai buvau mažas), 한국에 갈 때 (kai vykstu į Korėją). Su daiktavardžiu: 방학 때 (per atostogas), 점심 때 (per pietus).",
 				"pattern": [
 					"kamienas + (으)ㄹ 때: 갈 때, 먹을 때, 바쁠 때",
@@ -1115,7 +1115,7 @@
 				],
 				"body": [
 					"-는 것 yra bendriausias būdas kalbėti apie veiksmą kaip apie dalyką: 저는 영화 보는 것을 좋아해요 (Mėgstu žiūrėti filmus), 제 취미는 사진 찍는 거예요 (Mano pomėgis – fotografuoti). Šnekamojoje kalboje 것을 trumpinama į 걸, 것이 – į 게, o 것 – į 거.",
-					"-기 vartojama pastoviuose junginiuose ir su būdvardžiais, reiškiančiais lengvumą ar norą: 이 책은 읽기 쉬워요 (Šią knygą lengva skaityti), 비가 오기 시작했어요 (Pradėjo lyti), 오늘은 나가기 싫어요 (Šiandien nesinori niekur eiti). Taip pat vadinami kalbos įgūdžiai: 듣기, 말하기, 읽기, 쓰기 (klausymas, kalbėjimas, skaitymas, rašymas)."
+					"-기 vartojama pastoviuose junginiuose ir su būdvardžiais, kurie nusako, ar ką nors daryti lengva ir ar tai patinka: 이 책은 읽기 쉬워요 (Šią knygą lengva skaityti), 비가 오기 시작했어요 (Pradėjo lyti), 오늘은 나가기 싫어요 (Šiandien nesinori niekur eiti). Taip pat vadinami kalbos įgūdžiai: 듣기, 말하기, 읽기, 쓰기 (klausymas, kalbėjimas, skaitymas, rašymas)."
 				],
 				"examples": [
 					{
@@ -1216,7 +1216,7 @@
 				"id": "l3-neunde",
 				"level": "level-3",
 				"title": "Aplinkybių nusakymas: -는데 / -(으)ㄴ데",
-				"summary": "-는데 (po veiksmažodžių ir 있다/없다) arba -(으)ㄴ데 (po būdvardžių) sujungia du sakinius: pirmasis nusako aplinkybes, priešpriešą ar įžangą: 비가 오는데 우산이 없어요 (Lyja, o skėčio neturiu).",
+				"summary": "-는데 (po veiksmažodžių ir 있다/없다) arba -(으)ㄴ데 (po būdvardžių) sujungia du sakinius: pirmasis pateikia aplinkybes, priešpriešą ar įžangą: 비가 오는데 우산이 없어요 (Lyja, o skėčio neturiu).",
 				"pattern": [
 					"veiksmažodžiai, 있다/없다 + 는데: 가는데, 맛있는데",
 					"būdvardžiai + (으)ㄴ데: 큰데, 작은데; 이다 → 인데",
@@ -1342,15 +1342,15 @@
 				"id": "l3-banmal",
 				"level": "level-3",
 				"title": "Familiarioji kalba: 반말",
-				"summary": "Su artimais draugais, vaikais ir jaunesniais šeimos nariais iš 해요체 (mandagaus kasdienio stiliaus su 요 gale) formų 요 išmetama: 가요 → 가, 먹어요 → 먹어, 했어요 → 했어. 이에요/예요 virsta 이야/야.",
+				"summary": "Kalbant su artimais draugais, vaikais ir jaunesniais šeimos nariais iš 해요체 (mandagaus kasdienio stiliaus su 요 gale) formų 요 išmetama: 가요 → 가, 먹어요 → 먹어, 했어요 → 했어. 이에요/예요 virsta 이야/야.",
 				"pattern": [
 					"해요 be 요: 가, 먹어, 좋아, 했어, 갈 거야",
 					"N이에요 → N이야; N예요 → N야",
 					"taip / ne: 응 / 아니; aš: 나, 내가; tu: 너, 네가 (dažnai tariama 니가)"
 				],
 				"body": [
-					"반말 (pažodžiui „pusinė kalba“) – tai 해요 stilius be 요: 뭐 해? (Ką veiki?), 밥 먹었어? (Ar pavalgei?), 나 지금 바빠 (Aš dabar užsiėmęs). Ta pati forma tinka teiginiams, klausimams ir pasiūlymams, juos skiria intonacija. 이다 po priebalsio virsta 이야, po balsio 야: 내 친구야 (Čia mano draugas).",
-					"Kartu su 반말 vartojami ir familiarūs žodžiai: 나 (aš) vietoj 저, 너 (tu), 응 (aha) ir 아니 (ne). Taip kalbėkite tik su artimais draugais, vaikais ir žmonėmis, kurie su tuo sutiko; kreiptis 반말 į nepažįstamąjį, net jaunesnį suaugusį, arba į vyresnį žmogų yra nemandagu. Jei abejojate, likite prie 해요."
+					"반말 (pažodžiui „pusinė kalba“) – tai 해요체 be 요: 뭐 해? (Ką veiki?), 밥 먹었어? (Ar pavalgei?), 나 지금 바빠 (Aš dabar užsiėmęs). Ta pati forma tinka teiginiams, klausimams ir pasiūlymams, juos skiria intonacija. 이다 po priebalsio virsta 이야, po balsio 야: 내 친구야 (Čia mano draugas).",
+					"Kartu su 반말 vartojami ir familiarūs žodžiai: 나 (aš) vietoj 저, 너 (tu), 응 (aha) ir 아니 (ne). Taip kalbėkite tik su artimais draugais, vaikais ir žmonėmis, kurie su tuo sutiko; kreiptis 반말 į nepažįstamąjį, net jaunesnį suaugusįjį, arba į vyresnį žmogų yra nemandagu. Jei abejojate, likite prie 해요체."
 				],
 				"examples": [
 					{

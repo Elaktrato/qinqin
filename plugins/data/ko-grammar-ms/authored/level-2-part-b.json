@@ -1,0 +1,1308 @@
+{
+	"level": {
+		"id": "level-2"
+	},
+	"rows": [
+		{
+			"row": 14,
+			"label": "If: -(으)면",
+			"lesson": {
+				"id": "l2-myeon",
+				"level": "level-2",
+				"title": "Kalau dan apabila: -(으)면",
+				"summary": "Pangkal kata + -(으)면 bermaksud “kalau” atau “setiap kali”: 비가 오면 집에 있어요 (Kalau hujan, saya duduk di rumah). Selepas vokal atau ㄹ bentuknya -면, selepas konsonan lain -으면.",
+				"pattern": [
+					"pangkal kata (vokal/ㄹ) + 면: 가면, 살면, 바쁘면",
+					"pangkal kata (konsonan) + 으면: 먹으면, 있으면",
+					"kata nama (konsonan) + 이면 / kata nama (vokal) + 면: 학생이면, 친구면"
+				],
+				"body": [
+					"-(으)면 menyatakan syarat: 시간이 있으면 같이 가요 (Kalau ada masa, mari kita pergi bersama-sama), 이 버튼을 누르면 문이 열려요 (Kalau butang ini ditekan, pintu akan terbuka). Bentuk ini juga bermaksud “setiap kali” untuk kebiasaan: 피곤하면 커피를 마셔요 (Apabila letih, saya minum kopi). Pangkal kata yang berakhir dengan ㄹ hanya ditambah -면 (만들면, 알면). Berbeza daripada “kalau” yang berada di awal klausa, -(으)면 melekat pada hujung kata kerja atau kata adjektif.",
+					"Untuk syarat yang dibayangkan atau syarat pada masa lampau, tambahkan bentuk lampau: 돈이 많았으면 좋겠어요 (Alangkah baiknya kalau saya ada banyak wang). Pola -(으)면 좋겠어요 sangat lazim untuk menyatakan harapan: 내일 날씨가 좋으면 좋겠어요 (Saya harap cuaca esok baik). Dalam pertuturan, 만약 (kalau, sekiranya) sering diletakkan di awal ayat supaya syarat itu jelas: 만약 늦으면 전화하세요 (Kalau lewat, sila telefon)."
+				],
+				"examples": [
+					{
+						"id": "l2-myeon-1",
+						"text": "시간이 있으면 같이 가요.",
+						"reading": "시가니 이쓰면 가치 가요.",
+						"translation": "Kalau ada masa, mari kita pergi bersama-sama.",
+						"focus": "있으면",
+						"distractors": [
+							"있면",
+							"있어서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-2",
+						"text": "비가 오면 집에 있어요.",
+						"reading": "비가 오면 지베 이써요.",
+						"translation": "Kalau hujan, saya duduk di rumah.",
+						"focus": "오면",
+						"distractors": [
+							"오으면",
+							"와면"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-3",
+						"text": "피곤하면 커피를 마셔요.",
+						"translation": "Apabila letih, saya minum kopi.",
+						"focus": "피곤하면",
+						"distractors": [
+							"피곤해면",
+							"피곤하으면"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-4",
+						"text": "내일 날씨가 좋으면 좋겠어요.",
+						"reading": "내일 날씨가 조으면 조케써요.",
+						"translation": "Saya harap cuaca esok baik.",
+						"focus": "좋으면",
+						"distractors": [
+							"좋면",
+							"좋아서"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-myeon-5",
+						"text": "이 문제를 알면 말해 주세요.",
+						"translation": "Kalau anda tahu jawapan soalan ini, tolong beritahu saya.",
+						"focus": "알면",
+						"distractors": [
+							"알으면",
+							"아면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으면"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Can: -(으)ㄹ 수 있다",
+			"lesson": {
+				"id": "l2-l-su-itda",
+				"level": "level-2",
+				"title": "Boleh dan tidak boleh: -(으)ㄹ 수 있어요/없어요",
+				"summary": "Pangkal kata + -(으)ㄹ 수 있어요 bermaksud “boleh”, -(으)ㄹ 수 없어요 “tidak boleh”: 한국어를 읽을 수 있어요 (Saya boleh membaca bahasa Korea). Pola ini merangkumi kebolehan dan kemungkinan.",
+				"pattern": [
+					"pangkal kata (vokal) + ㄹ 수 있어요: 갈 수 있어요",
+					"pangkal kata (konsonan) + 을 수 있어요: 먹을 수 있어요",
+					"pangkal kata dengan ㄹ: 만들다 → 만들 수 있어요"
+				],
+				"body": [
+					"수 bermaksud “cara, jalan”, jadi makna harfiah -(으)ㄹ 수 있다 ialah “ada cara untuk melakukannya”: 저는 운전할 수 있어요 (Saya boleh memandu), 여기에서 사진을 찍을 수 있어요? (Bolehkah saya mengambil gambar di sini?). Bentuk nafinya ialah -(으)ㄹ 수 없다: 지금은 갈 수 없어요 (Sekarang saya tidak boleh pergi). Yang berubah bentuk ialah 있다/없다: 할 수 있었어요 (Saya dapat melakukannya, pada masa lampau).",
+					"Dalam pertuturan harian, 못 + kata kerja yang pendek sering lebih wajar untuk ketidakmampuan biasa (못 가요), manakala -(으)ㄹ 수 없다 kedengaran lebih tegas dan sering digunakan untuk peraturan atau keadaan. Untuk kemahiran yang dipelajari, -(으)ㄹ 줄 알다 juga digunakan: 수영할 줄 알아요 (Saya pandai berenang). Bunyi ㅅ dalam 수 disebut tegang: 갈 수 (disebut 갈 쑤)."
+				],
+				"examples": [
+					{
+						"id": "l2-l-su-itda-1",
+						"text": "저는 한국어를 읽을 수 있어요.",
+						"reading": "저는 한구거를 일글 쑤 이써요.",
+						"translation": "Saya boleh membaca bahasa Korea.",
+						"focus": "읽을",
+						"distractors": [
+							"읽ㄹ",
+							"읽는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-2",
+						"text": "지금은 갈 수 없어요.",
+						"reading": "지그믄 갈 쑤 업써요.",
+						"translation": "Sekarang saya tidak boleh pergi.",
+						"focus": "없어요",
+						"distractors": [
+							"아니에요",
+							"못해요요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-3",
+						"text": "여기에서 사진을 찍을 수 있어요?",
+						"reading": "여기에서 사지늘 찌글 쑤 이써요?",
+						"translation": "Bolehkah saya mengambil gambar di sini?",
+						"focus": "찍을",
+						"distractors": [
+							"찍는",
+							"찍ㄹ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-4",
+						"text": "저는 김치를 만들 수 있어요.",
+						"reading": "저는 김치를 만들 쑤 이써요.",
+						"translation": "Saya boleh membuat kimchi.",
+						"focus": "만들",
+						"distractors": [
+							"만들을",
+							"만드는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-l-su-itda-5",
+						"text": "저는 수영할 줄 알아요.",
+						"reading": "저는 수영할 쭐 아라요.",
+						"translation": "Saya pandai berenang. (kemahiran yang dipelajari)",
+						"focus": "줄",
+						"distractors": [
+							"수",
+							"것"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Must: -아야/어야 하다",
+			"lesson": {
+				"id": "l2-aya-hada",
+				"level": "level-2",
+				"title": "Mesti, perlu: -아야/-어야 해요",
+				"summary": "Pangkal kata + -아야/-어야 해요 (atau 돼요) bermaksud “mesti, perlu”: 일찍 일어나야 해요 (Saya mesti bangun awal). Pola ini dibentuk daripada bentuk -아/-어 ditambah 야.",
+				"pattern": [
+					"pangkal kata dengan ㅏ/ㅗ + 아야 해요: 가야 해요, 봐야 해요",
+					"pangkal kata lain + 어야 해요: 먹어야 해요; 하다 → 해야 해요",
+					"해요 atau 돼요: 가야 돼요 (lisan)"
+				],
+				"body": [
+					"Ambil bentuk -아/-어 kata kerja itu (가, 먹어, 해), tambahkan 야 dan kemudian 하다 atau 되다: 내일 시험이 있어서 공부해야 해요 (Esok ada peperiksaan, jadi saya mesti belajar), 약을 먹어야 돼요 (Saya mesti makan ubat). Di sini 해요 dan 돼요 sama maksudnya; 돼요 sangat lazim dalam pertuturan. Bentuk lampaunya ialah -아야/어야 했어요 (terpaksa atau perlu melakukannya pada masa lampau).",
+					"Untuk “tidak perlu”, bahasa Korea menyebut “kalau tidak buat pun tidak mengapa”: -지 않아도 돼요 atau 안 -아도 돼요: 오늘은 안 와도 돼요 (Hari ini anda tidak perlu datang). Untuk larangan “tidak boleh”, gunakan -(으)면 안 돼요: 여기에서 담배를 피우면 안 돼요 (Anda tidak boleh merokok di sini). Berhati-hati dengan “tidak boleh”: untuk larangan padanannya -(으)면 안 돼요, tetapi untuk ketidakmampuan gunakan 못 atau -(으)ㄹ 수 없다."
+				],
+				"examples": [
+					{
+						"id": "l2-aya-hada-1",
+						"text": "내일 일찍 일어나야 해요.",
+						"reading": "내일 일찌기러나야 해요.",
+						"translation": "Esok saya mesti bangun awal.",
+						"focus": "일어나야",
+						"distractors": [
+							"일어나아야",
+							"일어나서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-2",
+						"text": "약을 먹어야 돼요.",
+						"reading": "야글 머거야 돼요.",
+						"translation": "Saya mesti makan ubat.",
+						"focus": "먹어야",
+						"distractors": [
+							"먹아야",
+							"먹으야"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-3",
+						"text": "시험이 있어서 공부해야 해요.",
+						"reading": "시허미 이써서 공부해야 해요.",
+						"translation": "Saya ada peperiksaan, jadi saya mesti belajar.",
+						"focus": "공부해야",
+						"distractors": [
+							"공부하야",
+							"공부해서"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-4",
+						"text": "오늘은 안 와도 돼요.",
+						"reading": "오느른 안 와도 돼요.",
+						"translation": "Hari ini anda tidak perlu datang.",
+						"focus": "와도",
+						"distractors": [
+							"와야",
+							"오면"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-aya-hada-5",
+						"text": "여기에서 담배를 피우면 안 돼요.",
+						"translation": "Anda tidak boleh merokok di sini. (larangan)",
+						"focus": "피우면",
+						"distractors": [
+							"피워야",
+							"피워도"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-어야"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Try: -아/어 보다",
+			"lesson": {
+				"id": "l2-a-boda",
+				"level": "level-2",
+				"title": "Mencuba sesuatu: -아/-어 보다",
+				"summary": "Bentuk -아/-어 + 보다 bermaksud “cuba melakukan”, atau dengan bentuk lampau “pernah melakukan”: 이거 먹어 보세요 (cubalah makan ini), 한국에 가 봤어요 (saya pernah pergi ke Korea).",
+				"pattern": [
+					"-아/어 보세요: cubalah (saranan yang sopan)",
+					"-아/어 봤어요: saya sudah mencuba, saya pernah",
+					"-아/어 보고 싶어요: saya ingin mencuba"
+				],
+				"body": [
+					"보다 (melihat) selepas bentuk -아/-어 kata kerja lain bermaksud melakukan sesuatu untuk mengetahui bagaimana rasanya atau keadaannya: 이 옷을 입어 보세요 (Cubalah pakai baju ini), 한번 해 볼게요 (Saya akan cuba). -아/어 보세요 ialah saranan mesra yang biasa didengar di kedai dan digunakan kepada sesiapa sahaja yang anda sapa dengan sopan.",
+					"Dalam bentuk lampau, pola ini menyatakan pengalaman: 김치를 먹어 봤어요? (Pernahkah anda makan kimchi?) – 네, 먹어 봤어요 (Ya, pernah). Dengan 가다 dan 오다, bentuknya ialah 가 보다 dan 와 보다: 제주도에 가 봤어요 (Saya pernah pergi ke Jeju). Untuk “saya tidak pernah”, gunakan 안 -아/어 봤어요 atau -아/어 본 적이 없어요 (pelajaran kemudian)."
+				],
+				"examples": [
+					{
+						"id": "l2-a-boda-1",
+						"text": "이 옷을 입어 보세요.",
+						"reading": "이 오슬 이버 보세요.",
+						"translation": "Cubalah pakai baju ini.",
+						"focus": "입어",
+						"distractors": [
+							"입고",
+							"입은"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-2",
+						"text": "김치를 먹어 봤어요?",
+						"reading": "김치를 머거 봐써요?",
+						"translation": "Pernahkah anda makan kimchi?",
+						"focus": "봤어요",
+						"distractors": [
+							"봐요었",
+							"보았다요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-3",
+						"text": "제주도에 가 봤어요.",
+						"reading": "제주도에 가 봐써요.",
+						"translation": "Saya pernah pergi ke Pulau Jeju.",
+						"focus": "가",
+						"distractors": [
+							"가아",
+							"가고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-4",
+						"text": "한번 해 볼게요.",
+						"reading": "한번 해 볼께요.",
+						"translation": "Saya akan cuba melakukannya.",
+						"focus": "해",
+						"distractors": [
+							"하",
+							"하고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-a-boda-5",
+						"text": "한복을 입어 보고 싶어요.",
+						"reading": "한보글 이버 보고 시퍼요.",
+						"translation": "Saya ingin mencuba memakai hanbok.",
+						"focus": "보고",
+						"distractors": [
+							"봐",
+							"보는"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Progressive: -고 있다",
+			"lesson": {
+				"id": "l2-go-itda",
+				"level": "level-2",
+				"title": "Sedang melakukan sesuatu: -고 있어요",
+				"summary": "Pangkal kata + -고 있어요 menyatakan bahawa suatu perbuatan sedang berlaku: 지금 밥을 먹고 있어요 (Saya sedang makan sekarang). Pola ini juga digunakan untuk kegiatan yang berterusan seperti pekerjaan dan pengajian.",
+				"pattern": [
+					"pangkal kata + 고 있어요: 자고 있어요, 비가 오고 있어요",
+					"lampau: 공부하고 있었어요 (sedang belajar ketika itu)",
+					"bentuk hormat: 하고 계세요"
+				],
+				"body": [
+					"Bentuk kini biasa 먹어요 sudah boleh bermaksud “saya sedang makan”, tetapi -고 있다 menekankan bahawa perbuatan itu sedang berjalan: 동생은 지금 자고 있어요 (Adik saya sedang tidur sekarang), 무엇을 하고 있어요? (Anda sedang buat apa?). Pola ini juga menggambarkan keadaan yang berterusan lebih lama: 요즘 한국어를 배우고 있어요 (Sekarang ini saya sedang belajar bahasa Korea).",
+					"Dalam bentuk lampau, pola ini memberikan latar bagi peristiwa lain: 전화가 왔을 때 샤워하고 있었어요 (Saya sedang mandi ketika telefon berbunyi). Untuk orang yang lebih tua, gunakan 계시다: 할머니는 주무시고 계세요 (Nenek sedang tidur). Dengan kata kerja yang bermaksud memakai, -고 있다 menggambarkan apa yang ada pada badan seseorang: 안경을 쓰고 있어요 (Dia memakai cermin mata). Dalam makna ini, bahasa Melayu biasanya menggunakan “memakai” tanpa “sedang”."
+				],
+				"examples": [
+					{
+						"id": "l2-go-itda-1",
+						"text": "지금 밥을 먹고 있어요.",
+						"reading": "지금 바블 먹꼬 이써요.",
+						"translation": "Saya sedang makan sekarang.",
+						"focus": "먹고",
+						"distractors": [
+							"먹어",
+							"먹는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-2",
+						"text": "동생은 자고 있어요.",
+						"reading": "동생은 자고 이써요.",
+						"translation": "Adik saya sedang tidur.",
+						"focus": "있어요",
+						"distractors": [
+							"이에요",
+							"해요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-3",
+						"text": "요즘 한국어를 배우고 있어요.",
+						"reading": "요즘 한구거를 배우고 이써요.",
+						"translation": "Sekarang ini saya sedang belajar bahasa Korea.",
+						"focus": "배우고",
+						"distractors": [
+							"배워",
+							"배운"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-4",
+						"text": "전화가 왔을 때 샤워하고 있었어요.",
+						"reading": "전화가 와쓸 때 샤워하고 이써써요.",
+						"translation": "Saya sedang mandi ketika telefon berbunyi.",
+						"focus": "있었어요",
+						"distractors": [
+							"있어요었",
+							"이었어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-go-itda-5",
+						"text": "할머니는 주무시고 계세요.",
+						"translation": "Nenek sedang tidur. (bentuk hormat)",
+						"focus": "계세요",
+						"distractors": [
+							"있어요세",
+							"있으세요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Honorific -(으)시-",
+			"lesson": {
+				"id": "l2-honorific-si",
+				"level": "level-2",
+				"title": "Menunjukkan hormat: bentuk hormat -(으)시-",
+				"summary": "-(으)시- selepas pangkal kata menunjukkan hormat kepada orang yang melakukan perbuatan itu, seperti guru, ibu bapa atau pelanggan: 선생님이 오세요 (guru datang). Bentuknya -시- selepas vokal dan -으시- selepas konsonan.",
+				"pattern": [
+					"kini: 가세요, 읽으세요 (-(으)시 + 어요)",
+					"lampau: 가셨어요, 읽으셨어요",
+					"formal: 가십니다, 계십니다"
+				],
+				"body": [
+					"Bahasa Korea menunjukkan hormat kepada subjek di dalam kata kerja itu sendiri. Tambahkan -시- pada pangkal kata yang berakhir dengan vokal atau -으시- selepas konsonan: 아버지가 신문을 읽으세요 (Ayah membaca surat khabar), 사장님이 어제 오셨어요 (Bos datang semalam). Dalam gaya 해요, iaitu gaya sopan harian, -시 + 어요 disingkatkan menjadi -세요, bentuk lampaunya -셨어요 dan bentuk formalnya -십니다. Jangan sekali-kali menggunakannya untuk diri sendiri.",
+					"Bentuk hormat ini mengikut orang yang dibicarakan, bukan pendengar: anda menggunakannya tentang guru anda walaupun ketika bercakap dengan kawan. Pangkal kata dengan ㄹ menggugurkan ㄹ: 사시다 (tinggal, bentuk hormat), 아세요 (anda tahu). Pertanyaan sopan tentang pendengar juga menggunakannya: 어디 사세요? (Anda tinggal di mana?), 뭐 하세요? (Anda sedang buat apa?). Sesetengah kata kerja mempunyai kata hormat yang tersendiri (pelajaran seterusnya). Imbuhan kata kerja bahasa Melayu tidak menandakan hormat seperti ini, jadi penutur bahasa Melayu mudah terlupa akan -(으)시-."
+				],
+				"examples": [
+					{
+						"id": "l2-honorific-si-1",
+						"text": "아버지가 신문을 읽으세요.",
+						"reading": "아버지가 신무늘 일그세요.",
+						"translation": "Ayah sedang membaca surat khabar. (bentuk hormat)",
+						"focus": "읽으세요",
+						"distractors": [
+							"읽세요",
+							"읽어요세"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-2",
+						"text": "사장님이 어제 오셨어요.",
+						"reading": "사장니미 어제 오셔써요.",
+						"translation": "Bos datang semalam. (bentuk hormat)",
+						"focus": "오셨어요",
+						"distractors": [
+							"오시었어요요",
+							"왔으셨어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-3",
+						"text": "어디 사세요?",
+						"translation": "Anda tinggal di mana? (bentuk hormat)",
+						"focus": "사세요",
+						"distractors": [
+							"살으세요",
+							"살세요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-4",
+						"text": "선생님은 지금 수업 중이십니다.",
+						"reading": "선생니믄 지금 수업 쭝이심니다.",
+						"translation": "Guru sedang mengajar di kelas sekarang. (bentuk hormat, formal)",
+						"focus": "중이십니다",
+						"distractors": [
+							"중입니다시",
+							"중이세요습"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-si-5",
+						"text": "저는 학생이에요.",
+						"reading": "저는 학쌩이에요.",
+						"translation": "Saya seorang pelajar.",
+						"focus": "학생이에요",
+						"distractors": [
+							"학생이세요",
+							"학생이십니다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Honorific words",
+			"lesson": {
+				"id": "l2-honorific-words",
+				"level": "level-2",
+				"title": "Kata hormat khas: 께서, 드시다, 계시다, 주무시다",
+				"summary": "Sesetengah kata kerja, kata nama dan partikel mempunyai bentuk hormat yang tersendiri: 먹다 → 드시다, 있다 → 계시다, 자다 → 주무시다, 이/가 → 께서, 집 → 댁, 나이 → 연세, 이름 → 성함.",
+				"pattern": [
+					"kata kerja: 드시다 (makan), 계시다 (berada), 주무시다 (tidur), 말씀하시다 (bercakap)",
+					"partikel: 께서 (subjek), 께 (kepada)",
+					"kata nama: 댁 (rumah), 연세 (umur), 성함 (nama), 생신 (hari jadi), 분 (orang)"
+				],
+				"body": [
+					"Bagi beberapa kata yang lazim, -(으)시- sahaja tidak mencukupi. Gunakan kata hormat yang khas: 할머니께서 진지를 드세요 (Nenek sedang makan), 아버지는 집에 계세요 (Ayah ada di rumah), 안녕히 주무세요 (Selamat malam, kepada orang yang lebih tua). 께서 menggantikan 이/가 bagi subjek yang dihormati, 께 menggantikan 에게. Perhatikan bahawa 있다 mempunyai dua bentuk hormat: 계시다 untuk seseorang yang berada di sesuatu tempat, 있으시다 untuk mempunyai sesuatu: 시간 있으세요? (Anda ada masa?).",
+					"Kata merendah diri pula merendahkan diri penutur: 저 (saya), 드리다 (memberi kepada orang yang lebih tinggi kedudukannya, sebagai ganti 주다), 여쭙다 (bertanya), 뵙다 (berjumpa orang yang lebih tinggi kedudukannya). Pertanyaan sopan sering menggunakan kata nama hormat: 성함이 어떻게 되세요? (Siapakah nama anda?), 연세가 어떻게 되세요? (Berapakah umur anda?, kepada orang yang lebih tua)."
+				],
+				"examples": [
+					{
+						"id": "l2-honorific-words-1",
+						"text": "할머니께서 진지를 드세요.",
+						"translation": "Nenek sedang makan. (bentuk hormat)",
+						"focus": "할머니께서",
+						"distractors": [
+							"할머니가께서",
+							"할머니께가"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-2",
+						"text": "아버지는 지금 집에 계세요.",
+						"reading": "아버지는 지금 지베 게세요.",
+						"translation": "Ayah ada di rumah sekarang. (bentuk hormat)",
+						"focus": "계세요",
+						"distractors": [
+							"있으세요",
+							"있어요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-3",
+						"text": "안녕히 주무세요.",
+						"translation": "Selamat malam. (kepada orang yang lebih tua, sebelum tidur)",
+						"focus": "주무세요",
+						"distractors": [
+							"자세요",
+							"잘 자요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-4",
+						"text": "성함이 어떻게 되세요?",
+						"reading": "성하미 어떠케 되세요?",
+						"translation": "Boleh saya tahu nama anda? (sangat sopan)",
+						"focus": "성함이",
+						"distractors": [
+							"이름이세요",
+							"성함을"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-5",
+						"text": "선생님께 선물을 드렸어요.",
+						"reading": "선생님께 선무를 드려써요.",
+						"translation": "Saya memberikan hadiah kepada guru. (merendah diri)",
+						"focus": "드렸어요",
+						"distractors": [
+							"줬어요",
+							"주셨어요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-honorific-words-6",
+						"text": "시간 있으세요?",
+						"reading": "시간 이쓰세요?",
+						"translation": "Anda ada masa? (bentuk hormat)",
+						"focus": "있으세요",
+						"distractors": [
+							"계세요",
+							"있어요세"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"께서",
+					"주무시다"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "In order to: -(으)려고",
+			"lesson": {
+				"id": "l2-ryeogo",
+				"level": "level-2",
+				"title": "Untuk, berniat hendak: -(으)려고 (하다)",
+				"summary": "-(으)려고 menyatakan tujuan: 한국어를 배우려고 학원에 다녀요 (Saya pergi ke pusat bahasa untuk belajar bahasa Korea). Dengan 하다, maksudnya “hendak, bercadang”: 내일 떠나려고 해요 (Saya bercadang hendak bertolak esok).",
+				"pattern": [
+					"pangkal kata (vokal/ㄹ) + 려고: 보려고, 만들려고",
+					"pangkal kata (konsonan) + 으려고: 먹으려고, 읽으려고",
+					"-(으)려고 해요: saya bercadang hendak; 했어요: tadinya saya hendak"
+				],
+				"body": [
+					"-(으)려고 menghubungkan tujuan dengan perbuatan: 살을 빼려고 매일 운동해요 (Saya bersenam setiap hari untuk menurunkan berat badan), 친구에게 주려고 케이크를 샀어요 (Saya membeli kek untuk diberikan kepada kawan). Kedua-dua klausa mempunyai subjek yang sama. Selepas vokal atau ㄹ gunakan -려고, selepas konsonan -으려고. Kesilapan yang lazim ialah menambah ㄹ yang tidak perlu: tulis 가려고, bukan 갈려고.",
+					"-(으)려고 해요 menyatakan niat: 이번 여름에 한국에 가려고 해요 (Saya bercadang hendak pergi ke Korea musim panas ini). Dalam bentuk lampau, pola ini sering bermaksud anda berniat tetapi tidak jadi melakukannya: 전화하려고 했어요 (Tadinya saya hendak menelefon anda). Pola ini tidak digunakan sebelum suruhan atau ajakan; gunakan -(으)러 dengan 가다/오다 untuk “pergi untuk melakukan sesuatu” (pelajaran seterusnya)."
+				],
+				"examples": [
+					{
+						"id": "l2-ryeogo-1",
+						"text": "한국어를 배우려고 학원에 다녀요.",
+						"reading": "한구거를 배우려고 하궈네 다녀요.",
+						"translation": "Saya pergi ke pusat bahasa untuk belajar bahasa Korea.",
+						"focus": "배우려고",
+						"distractors": [
+							"배워려고",
+							"배우으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-2",
+						"text": "살을 빼려고 매일 운동해요.",
+						"reading": "사를 빼려고 매일 운동해요.",
+						"translation": "Saya bersenam setiap hari untuk menurunkan berat badan.",
+						"focus": "빼려고",
+						"distractors": [
+							"빼으려고",
+							"빼러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-3",
+						"text": "친구에게 주려고 케이크를 샀어요.",
+						"reading": "친구에게 주려고 케이크를 사써요.",
+						"translation": "Saya membeli kek untuk diberikan kepada kawan.",
+						"focus": "주려고",
+						"distractors": [
+							"줘려고",
+							"주으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-4",
+						"text": "이번 여름에 한국에 가려고 해요.",
+						"reading": "이번 여르메 한구게 가려고 해요.",
+						"translation": "Saya bercadang hendak pergi ke Korea musim panas ini.",
+						"focus": "가려고",
+						"distractors": [
+							"가러",
+							"가으려고"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-ryeogo-5",
+						"text": "점심을 먹으려고 했어요.",
+						"reading": "점시믈 머그려고 해써요.",
+						"translation": "Tadinya saya hendak makan tengah hari.",
+						"focus": "먹으려고",
+						"distractors": [
+							"먹려고",
+							"먹으러"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으려고"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Go to do: -(으)러 가다",
+			"lesson": {
+				"id": "l2-reo",
+				"level": "level-2",
+				"title": "Pergi untuk melakukan sesuatu: -(으)러 가다/오다",
+				"summary": "Pangkal kata + -(으)러 + 가다/오다/다니다 menyatakan sebab anda pergi atau datang: 밥 먹으러 가요 (Saya hendak pergi makan). Pola ini hanya digunakan dengan kata kerja pergerakan.",
+				"pattern": [
+					"pangkal kata (vokal/ㄹ) + 러: 보러, 놀러",
+					"pangkal kata (konsonan) + 으러: 먹으러, 찾으러",
+					"+ 가다, 오다, 다니다, 나가다, 들어오다"
+				],
+				"body": [
+					"-(으)러 menyatakan tujuan sesuatu pergerakan: 영화 보러 가요 (Saya hendak pergi menonton filem), 친구가 놀러 왔어요 (Kawan saya datang melepak), 책을 빌리러 도서관에 가요 (Saya pergi ke perpustakaan untuk meminjam buku). Selepas vokal atau ㄹ tambahkan -러 (놀다 → 놀러), selepas konsonan -으러.",
+					"Berbeza daripada -(으)려고, pola ini boleh digunakan sebelum ajakan atau suruhan: 같이 점심 먹으러 가요! (Jom pergi makan tengah hari bersama-sama!). Pola ini mesti diikuti kata kerja pergerakan; untuk kata kerja lain gunakan -(으)려고: 한국어를 배우려고 책을 샀어요 (Saya membeli buku untuk belajar bahasa Korea), bukan 배우러 샀어요. Kata “untuk” dalam bahasa Melayu sesuai bagi kedua-duanya, jadi lihat kata kerja yang menyusul."
+				],
+				"examples": [
+					{
+						"id": "l2-reo-1",
+						"text": "영화 보러 가요.",
+						"translation": "Saya hendak pergi menonton filem.",
+						"focus": "보러",
+						"distractors": [
+							"보으러",
+							"봐러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-2",
+						"text": "친구가 놀러 왔어요.",
+						"reading": "친구가 놀러 와써요.",
+						"translation": "Kawan saya datang melepak.",
+						"focus": "놀러",
+						"distractors": [
+							"놀으러",
+							"노러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-3",
+						"text": "책을 빌리러 도서관에 가요.",
+						"reading": "채글 빌리러 도서과네 가요.",
+						"translation": "Saya pergi ke perpustakaan untuk meminjam buku.",
+						"focus": "빌리러",
+						"distractors": [
+							"빌려러",
+							"빌리으러"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-4",
+						"text": "같이 점심 먹으러 가요!",
+						"reading": "가치 점심 머그러 가요!",
+						"translation": "Jom pergi makan tengah hari bersama-sama!",
+						"focus": "먹으러",
+						"distractors": [
+							"먹러",
+							"먹으려고"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-reo-5",
+						"text": "한국어를 배우려고 책을 샀어요.",
+						"reading": "한구거를 배우려고 채글 사써요.",
+						"translation": "Saya membeli buku untuk belajar bahasa Korea.",
+						"focus": "배우려고",
+						"distractors": [
+							"배우러",
+							"배워러"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-으러"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Shall we?: -(으)ㄹ까요?",
+			"lesson": {
+				"id": "l2-lkkayo",
+				"level": "level-2",
+				"title": "Mari kita? Agaknya?: -(으)ㄹ까요?",
+				"summary": "-(으)ㄹ까요? digunakan untuk mengajak (같이 갈까요? Mahu pergi bersama-sama?), menawarkan bantuan (제가 도와드릴까요? Boleh saya bantu?) atau tertanya-tanya (내일 비가 올까요? Agaknya esok hujan tak?).",
+				"pattern": [
+					"pangkal kata (vokal) + ㄹ까요: 갈까요, 마실까요",
+					"pangkal kata (konsonan) + 을까요: 먹을까요, 앉을까요",
+					"pangkal kata dengan ㄹ: 만들까요"
+				],
+				"body": [
+					"Dengan subjek “kita” atau tanpa subjek, -(으)ㄹ까요? ialah ajakan yang lembut atau cara meminta pendapat pendengar: 뭐 먹을까요? (Kita hendak makan apa?), 커피 한잔할까요? (Mahu minum kopi bersama-sama?). Dengan subjek “saya”, pola ini menawarkan bantuan: 창문을 열까요? (Mahu saya buka tingkap?). Jawapan yang biasa ialah -아요/어요 (네, 그래요) atau -(으)ㅂ시다.",
+					"Dengan orang ketiga atau sesuatu keadaan, maksudnya “agaknya”, dan pendengar diminta meneka: 그 사람이 올까요? (Agaknya dia akan datang?), 이게 맞을까요? (Agaknya betulkah ini?). Bentuk tidak formal ialah -(으)ㄹ까?."
+				],
+				"examples": [
+					{
+						"id": "l2-lkkayo-1",
+						"text": "같이 영화 볼까요?",
+						"reading": "가치 영화 볼까요?",
+						"translation": "Mahu menonton filem bersama-sama?",
+						"focus": "볼까요",
+						"distractors": [
+							"봐까요",
+							"보을까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-2",
+						"text": "뭐 먹을까요?",
+						"reading": "뭐 머글까요?",
+						"translation": "Kita hendak makan apa?",
+						"focus": "먹을까요",
+						"distractors": [
+							"먹ㄹ까요",
+							"먹어까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-3",
+						"text": "제가 도와드릴까요?",
+						"translation": "Boleh saya bantu?",
+						"focus": "도와드릴까요",
+						"distractors": [
+							"도와드리을까요",
+							"도와드려까요"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-4",
+						"text": "내일 비가 올까요?",
+						"translation": "Agaknya esok akan hujan?",
+						"focus": "올까요",
+						"distractors": [
+							"오을까요",
+							"와까요"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-lkkayo-5",
+						"text": "네, 같이 가요.",
+						"reading": "네, 가치 가요.",
+						"translation": "Ya, mari kita pergi bersama-sama.",
+						"focus": "가요",
+						"distractors": [
+							"갈까요",
+							"가읍시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-을까"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Let's: -(으)ㅂ시다",
+			"lesson": {
+				"id": "l2-eupsida",
+				"level": "level-2",
+				"title": "Mari kita: -(으)ㅂ시다 dan -아요/어요",
+				"summary": "-(으)ㅂ시다 bermaksud “mari kita” dalam gaya formal: 갑시다 (mari kita pergi), 먹읍시다 (mari kita makan). Dalam pertuturan sopan harian, bentuk 해요 mempunyai fungsi yang sama: 같이 가요! (Jom pergi bersama-sama!)",
+				"pattern": [
+					"pangkal kata (vokal/ㄹ) + ㅂ시다: 갑시다, 만듭시다",
+					"pangkal kata (konsonan) + 읍시다: 먹읍시다, 앉읍시다",
+					"sopan harian: 가요! 먹어요!; nafi: -지 맙시다"
+				],
+				"body": [
+					"-(으)ㅂ시다 menyatakan ajakan yang merangkumi penutur: 자, 시작합시다 (Baiklah, mari kita mulakan), 여기에서 잠깐 쉽시다 (Mari kita berehat sebentar di sini). Bunyinya seperti orang yang mengetuai kumpulan, jadi bentuk ini tidak sopan terhadap orang yang jelas lebih tua atau lebih tinggi kedudukannya; kepada mereka gunakan -(으)시지요 atau pertanyaan dengan -(으)ㄹ까요?.",
+					"Antara kawan dan dalam pertuturan sopan harian, bentuk 해요 dengan nada mengajak yang menurun ialah cara biasa untuk berkata “jom”: 우리 같이 가요! (Jom kita pergi bersama-sama!). Pangkal kata dengan ㄹ menggugurkan ㄹ (만들다 → 만듭시다). “Janganlah kita” ialah -지 맙시다: 늦지 맙시다 (Janganlah kita lewat). Bentuk tidak formal ialah -자 (pelajaran kemudian). Seperti “kita”, ajakan ini merangkumi pendengar."
+				],
+				"examples": [
+					{
+						"id": "l2-eupsida-1",
+						"text": "자, 시작합시다.",
+						"reading": "자, 시자캅씨다.",
+						"translation": "Baiklah, mari kita mulakan.",
+						"focus": "시작합시다",
+						"distractors": [
+							"시작하읍시다",
+							"시작해습시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-2",
+						"text": "여기에서 잠깐 쉽시다.",
+						"reading": "여기에서 잠깐 쉽씨다.",
+						"translation": "Mari kita berehat sebentar di sini.",
+						"focus": "쉽시다",
+						"distractors": [
+							"쉬읍시다",
+							"쉬어습시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-3",
+						"text": "점심을 먹읍시다.",
+						"reading": "점시믈 머급씨다.",
+						"translation": "Mari kita makan tengah hari.",
+						"focus": "먹읍시다",
+						"distractors": [
+							"먹ㅂ시다",
+							"먹어읍시다"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-4",
+						"text": "우리 같이 가요!",
+						"reading": "우리 가치 가요!",
+						"translation": "Jom kita pergi bersama-sama!",
+						"focus": "가요",
+						"distractors": [
+							"갑시다요",
+							"가읍시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-eupsida-5",
+						"text": "내일은 늦지 맙시다.",
+						"reading": "내이른 늗찌 맙씨다.",
+						"translation": "Esok janganlah kita lewat.",
+						"focus": "맙시다",
+						"distractors": [
+							"않읍시다",
+							"못합시다"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"-읍시다"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Before and after: -기 전에, -(으)ㄴ 후에",
+			"lesson": {
+				"id": "l2-before-after",
+				"level": "level-2",
+				"title": "Sebelum dan selepas: -기 전에, -(으)ㄴ 후에",
+				"summary": "Pangkal kata + -기 전에 bermaksud “sebelum melakukan”: 자기 전에 (sebelum tidur). Pangkal kata + -(으)ㄴ 후에 (atau 다음에) bermaksud “selepas melakukan”: 먹은 후에 (selepas makan). Dengan kata nama: 수업 전에 (sebelum kelas), 식사 후에 (selepas makan).",
+				"pattern": [
+					"pangkal kata + 기 전에: 가기 전에, 먹기 전에",
+					"pangkal kata (vokal/ㄹ) + ㄴ 후에, (konsonan) + 은 후에: 끝난 후에, 먹은 후에",
+					"kata nama + 전에 / 후에: 회의 전에, 일주일 후에"
+				],
+				"body": [
+					"-기 전에 boleh dilekatkan pada mana-mana pangkal kata kerja tanpa perubahan bentuk: 자기 전에 이를 닦아요 (Saya memberus gigi sebelum tidur), 한국에 오기 전에 한국어를 공부했어요 (Saya belajar bahasa Korea sebelum datang ke Korea). Kata kerja sebelum 전에 tidak pernah mengambil bentuk lampau; kala lampau ditandakan pada kata kerja utama. Perhatikan susunannya: “sebelum” dan “selepas” berada di depan klausa, tetapi 전에 dan 후에 berada di belakang.",
+					"-(으)ㄴ 후에 menggunakan bentuk penerang lampau: selepas vokal atau ㄹ -ㄴ, dan ㄹ itu gugur (본 후에, 만든 후에), selepas konsonan -은 (먹은 후에). 다음에 dan 뒤에 sama maksudnya di sini: 수업이 끝난 다음에 만나요 (Mari kita berjumpa selepas kelas tamat). Dengan kata nama, hanya tambahkan 전에 atau 후에: 식사 후에 (selepas makan), 3년 전에 (tiga tahun yang lalu)."
+				],
+				"examples": [
+					{
+						"id": "l2-before-after-1",
+						"text": "자기 전에 이를 닦아요.",
+						"reading": "자기 저네 이를 다까요.",
+						"translation": "Saya memberus gigi sebelum tidur.",
+						"focus": "자기",
+						"distractors": [
+							"잤기",
+							"자는"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-2",
+						"text": "한국에 오기 전에 한국어를 공부했어요.",
+						"reading": "한구게 오기 저네 한구거를 공부해써요.",
+						"translation": "Saya belajar bahasa Korea sebelum datang ke Korea.",
+						"focus": "오기",
+						"distractors": [
+							"왔기",
+							"온"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-3",
+						"text": "밥을 먹은 후에 산책해요.",
+						"reading": "바블 머근 후에 산채캐요.",
+						"translation": "Saya bersiar-siar selepas makan.",
+						"focus": "먹은",
+						"distractors": [
+							"먹는",
+							"먹기"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-4",
+						"text": "수업이 끝난 다음에 만나요.",
+						"reading": "수어비 끈난 다으메 만나요.",
+						"translation": "Mari kita berjumpa selepas kelas tamat.",
+						"focus": "끝난",
+						"distractors": [
+							"끝나는",
+							"끝날"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "l2-before-after-5",
+						"text": "3년 전에 서울에 왔어요.",
+						"reading": "삼년 저네 서우레 와써요.",
+						"translation": "Saya datang ke Seoul tiga tahun yang lalu.",
+						"focus": "전에",
+						"distractors": [
+							"후에",
+							"동안"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

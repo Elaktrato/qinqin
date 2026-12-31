@@ -1240,14 +1240,14 @@
 				"id": "l1-go",
 				"level": "level-1",
 				"title": "E, e poi (tra verbi): -고",
-				"summary": "Radice + -고 unisce due azioni o due stati: 밥을 먹고 커피를 마셔요 (mangio e poi bevo il caffè), 싸고 맛있어요 (costa poco ed è buono). Il tempo si segna solo sull'ultimo verbo.",
+				"summary": "Radice + -고 unisce due azioni o due stati: 밥을 먹고 커피를 마셔요 (mangio e poi bevo il caffè), 싸고 맛있어요 (costa poco ed è buono). Il tempo di solito si segna solo sull'ultimo verbo.",
 				"pattern": [
 					"radice + 고 + secondo verbo: 먹고 마셔요",
 					"aggettivi: 크고 예뻐요",
 					"passato sull'ultimo verbo: 숙제하고 잤어요"
 				],
 				"body": [
-					"-고 si attacca a qualsiasi radice, in consonante o in vocale, e collega due frasi. Elenca delle cose (이 식당은 싸고 맛있어요, in questo ristorante si spende poco e si mangia bene) o mette le azioni in ordine (샤워하고 아침을 먹어요, faccio la doccia e poi colazione). Di solito solo l'ultimo verbo porta il tempo e la desinenza cortese: 어제 숙제하고 잤어요 (Ieri ho fatto i compiti e sono andato a dormire). In italiano invece ogni verbo ha il suo tempo: «ho fatto», «sono andato».",
+					"-고 si attacca a qualsiasi radice, in consonante o in vocale, e collega due frasi. Elenca delle cose (이 식당은 싸고 맛있어요, in questo ristorante si spende poco e si mangia bene) o mette le azioni in ordine (샤워하고 아침을 먹어요, faccio la doccia e poi colazione). Di solito solo l'ultimo verbo porta il tempo e la desinenza cortese: 어제 숙제하고 잤어요 (Ieri ho fatto i compiti e sono andato a dormire). In italiano invece qui il passato si vede in tutti e due i verbi: «ho fatto», «sono andato».",
 					"Si possono unire anche due frasi con soggetti diversi: 형은 회사원이고 누나는 학생이에요 (Mio fratello maggiore è impiegato e mia sorella maggiore è studentessa); con 이다 si ha 이고 dopo una consonante e di solito 고 dopo una vocale. Non confondere -고 con la particella 하고 (빵하고 우유, pane e latte), che unisce nomi e non verbi: la «e» italiana copre tutti e due i casi."
 				],
 				"examples": [

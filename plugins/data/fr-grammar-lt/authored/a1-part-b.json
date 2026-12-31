@@ -1,0 +1,2688 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Present of -ir verbs with -iss- (finir, choisir)",
+			"lesson": {
+				"id": "a1-present-ir",
+				"level": "a1",
+				"title": "Finir, choisir: -ir veiksmažodžiai su -iss-",
+				"summary": "Dauguma -ir veiksmažodžių asmenuojami kaip finir: vienaskaitos galūnės yra -is, -is, -it, o daugiskaitoje prieš galūnę įterpiama -iss-: nous finissons, vous finissez, ils finissent. Mažesnė grupė (partir, dormir, sortir) -iss- neturi, jos mokomasi su netaisyklingaisiais.",
+				"pattern": [
+					"finir: je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent",
+					"taip pat asmenuojami: choisir, réussir, réfléchir, grandir, obéir à, remplir, maigrir",
+					"be -iss-: dormir (je dors, nous dormons), partir, sortir, servir"
+				],
+				"body": [
+					"Antroji didelė prancūzų kalbos veiksmažodžių grupė baigiasi -ir ir asmenuojama kaip finir (baigti). Vienaskaitoje atmeskite -ir ir pridėkite -is, -is, -it: je finis, tu finis, il finit. Daugiskaitoje prieš galūnes -ons, -ez, -ent atsiranda -iss-: nous finissons, vous finissez, ils finissent. Taip pat asmenuojami choisir (rinktis), réussir (pavykti, pasisekti), réfléchir (galvoti, mąstyti), grandir (augti), maigrir (lieknėti), remplir (pildyti) ir obéir à (klausyti, paklusti): je choisis, nous choisissons; ils réussissent.",
+					"Formas ne tik skaitykite, bet ir klausykitės jų. Visos trys vienaskaitos formos tariamos vienodai, /fini/, nes galinės -s ir -t netariamos. Skirtumas girdėti daugiskaitoje: il finit ir ils finissent skiriasi rašyba, bet tik ils finissent /il finis/ gale turi garsą /s/. Klausantis prancūzų kalbos tai naudinga užuomina: il choisit /il ʃwazi/ yra vienas asmuo, ils choisissent /il ʃwazis/ – keli. Daugiskaitoje -iss- niekada nepraleidžiama: formų ils finent ar nous choisons nėra.",
+					"Būkite atidūs: ne kiekvienas -ir veiksmažodis priklauso šiai grupei. Dormir (miegoti), partir (išvykti), sortir (išeiti) ir servir (patarnauti, patiekti) vienaskaitoje praranda paskutinį kamieno priebalsį ir neturi -iss-: je dors, tu dors, il dort, nous dormons, vous dormez, ils dorment. Jų mokysimės kitoje pamokoje. Sutikę naują -ir veiksmažodį, žodyne pasitikrinkite nous formą: nous finissons rodo, kad jis asmenuojamas kaip finir.",
+					"Esamasis laikas čia vartojamas panašiai kaip lietuvių kalboje: Nous réfléchissons reiškia ir tai, kad galvojame apskritai, ir tai, kad galvojame kaip tik dabar. Atkreipkite dėmesį į obéir à: prieš asmenį reikia prielinksnio à (Les enfants obéissent à leurs parents), o lietuviškai klausome ko nors be prielinksnio. Kontrastiniai pavyzdžiai rodo daugiskaitą su -iss- (Les cours finissent à midi) ir veiksmažodį, kuris jos neturi (Je ne dors pas bien)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ir-1",
+						"text": "Je finis mon travail à six heures.",
+						"translation": "Darbą baigiu šeštą valandą.",
+						"focus": "finis",
+						"distractors": [
+							"finit",
+							"fini",
+							"finissons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-2",
+						"text": "Les cours finissent à midi.",
+						"translation": "Pamokos baigiasi vidurdienį.",
+						"focus": "finissent",
+						"distractors": [
+							"finent",
+							"finissons",
+							"finit"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-3",
+						"text": "Qu'est-ce que vous choisissez ?",
+						"translation": "Ką renkatės?",
+						"focus": "choisissez",
+						"distractors": [
+							"choisez",
+							"choisissons",
+							"choisis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-4",
+						"text": "Nous réfléchissons encore.",
+						"translation": "Mes dar galvojame.",
+						"focus": "réfléchissons",
+						"distractors": [
+							"réfléchons",
+							"réfléchissez",
+							"réfléchit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-5",
+						"text": "Mon fils grandit vite.",
+						"translation": "Mano sūnus greitai auga.",
+						"focus": "grandit",
+						"distractors": [
+							"grandis",
+							"grandissent",
+							"grand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-6",
+						"text": "Tu réussis toujours tes gâteaux.",
+						"translation": "Tau pyragai visada pavyksta.",
+						"focus": "réussis",
+						"distractors": [
+							"réussit",
+							"réussissez",
+							"réussi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-7",
+						"text": "Les enfants obéissent à leurs parents.",
+						"translation": "Vaikai klauso savo tėvų.",
+						"focus": "obéissent",
+						"distractors": [
+							"obéisent",
+							"obéissons",
+							"obéit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ir-8",
+						"text": "Je ne dors pas bien.",
+						"translation": "Aš blogai miegu.",
+						"focus": "dors",
+						"distractors": [
+							"dormissons",
+							"dorms",
+							"dort"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"finir",
+					"choisir",
+					"réussir",
+					"réfléchir",
+					"grandir",
+					"obéir",
+					"dormir"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Present of -re verbs and other common irregulars: prendre, mettre, venir, partir",
+			"lesson": {
+				"id": "a1-present-irregular",
+				"level": "a1",
+				"title": "Prendre, mettre, venir, partir ir -re veiksmažodžiai",
+				"summary": "Taisyklingieji -re veiksmažodžiai (attendre, vendre) atmeta -re ir gauna -s, -s, o trečiajame asmenyje – nieko: il attend. Prendre (prends, prenons, prennent), mettre (mets, mettons), venir (viens, venons, viennent) ir partir (pars, partons) netaisyklingi, juos reikia išmokti ištisai.",
+				"pattern": [
+					"attendre: j'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent",
+					"prendre: prends, prends, prend, prenons, prenez, prennent; mettre: mets, mets, met, mettons, mettez, mettent",
+					"venir: viens, viens, vient, venons, venez, viennent; partir: pars, pars, part, partons, partez, partent"
+				],
+				"body": [
+					"Taisyklingieji -re veiksmažodžiai, pavyzdžiui, attendre (laukti), vendre (parduoti), répondre (atsakyti), entendre (girdėti) ir descendre (leistis, lipti žemyn), atmeta -re ir gauna -s, -s, o su il ir elle – jokios galūnės: j'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent. Il attend baigiasi kamieno raide d, o ne -t. Tariant d vienaskaitoje negirdima, o daugiskaitoje girdima: il attend /il atɑ̃/, ils attendent /ilz‿atɑ̃d/.",
+					"Prendre (imti) labai dažnas ir netaisyklingas: je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. Įsidėmėkite vieną n formose prenons ir prenez ir dvi n formoje prennent, kur pakinta ir balsis: /pʁən/ ir /pʁɛn/. Taip pat asmenuojami apprendre (mokytis) ir comprendre (suprasti): Vous comprenez ? Ils apprennent le français. Prancūzai prendre vartoja kalbėdami apie maistą, gėrimus ir transportą: prendre un café (išgerti kavos), prendre le bus (važiuoti autobusu). Mettre (dėti, apsivilkti) vienaskaitoje turi mets, mets, met, o daugiskaitoje – dvi t: nous mettons, ils mettent. Mettre la table reiškia padengti stalą.",
+					"Venir (ateiti, atvykti) keičia balsį: je viens, tu viens, il vient, nous venons, vous venez, ils viennent; taip pat asmenuojami revenir (grįžti) ir devenir (tapti). Venir de + vieta pasako, iš kur žmogus kilęs: Mes parents viennent de Lyon. Partir (išvykti) vienaskaitoje praranda kamieno t: je pars, tu pars, il part, bet nous partons, vous partez, ils partent. Taip pat elgiasi sortir (išeiti) ir dormir (miegoti): je sors, je dors.",
+					"Besimokantieji pagal attendre dažnai sudaro taisyklingai atrodančias daugiskaitos formas, pavyzdžiui, ils prendent ar ils venent. Tokių formų nėra. Patikimiausia kiekvieną veiksmažodį išmokti kaip šešių formų rinkinį ir daugiskaitos formas kartoti balsu, nes būtent jos labiausiai skiriasi. Kontrastiniai pavyzdžiai rodo dvi daugiskaitos formas, kuriose klystama dažniausiai: prennent ir viennent."
+				],
+				"examples": [
+					{
+						"id": "a1-present-irregular-1",
+						"text": "Je prends le bus tous les matins.",
+						"translation": "Kiekvieną rytą važiuoju autobusu.",
+						"focus": "prends",
+						"distractors": [
+							"prend",
+							"prenons",
+							"prendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-2",
+						"text": "Ils prennent un café au bar.",
+						"translation": "Jie bare geria kavą.",
+						"focus": "prennent",
+						"distractors": [
+							"prendent",
+							"prenent",
+							"prenons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-3",
+						"text": "Vous comprenez la question ?",
+						"translation": "Ar suprantate klausimą?",
+						"focus": "comprenez",
+						"distractors": [
+							"comprendez",
+							"comprenons",
+							"comprends"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-4",
+						"text": "Je mets la table.",
+						"translation": "Dengiu stalą.",
+						"focus": "mets",
+						"distractors": [
+							"met",
+							"mettons",
+							"mettre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-5",
+						"text": "Tu viens avec nous ce soir ?",
+						"translation": "Ar eini šįvakar su mumis?",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venis",
+							"venez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-6",
+						"text": "Mes parents viennent de Lyon.",
+						"translation": "Mano tėvai yra iš Liono.",
+						"focus": "viennent",
+						"distractors": [
+							"venent",
+							"venont",
+							"venons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-7",
+						"text": "Le train part à huit heures.",
+						"translation": "Traukinys išvyksta aštuntą valandą.",
+						"focus": "part",
+						"distractors": [
+							"pars",
+							"parte",
+							"partent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-irregular-8",
+						"text": "Il attend sa sœur devant la gare.",
+						"translation": "Jis laukia sesers prie stoties.",
+						"focus": "attend",
+						"distractors": [
+							"attendt",
+							"attends",
+							"attende"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"prendre",
+					"comprendre",
+					"apprendre",
+					"mettre",
+					"venir",
+					"partir",
+					"sortir",
+					"attendre"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Modal verbs: pouvoir, vouloir, devoir (+ savoir for skills)",
+			"lesson": {
+				"id": "a1-modal-verbs",
+				"level": "a1",
+				"title": "Pouvoir, vouloir, devoir ir savoir: galėti, norėti, turėti, mokėti",
+				"summary": "Pouvoir (galėti), vouloir (norėti) ir devoir (turėti, privalėti) yra netaisyklingi, po jų eina bendratis be prielinksnio: je peux venir, je veux manger, je dois partir. Kalbant apie išmoktą įgūdį vartojamas savoir: je sais nager (moku plaukti).",
+				"pattern": [
+					"pouvoir: peux, peux, peut, pouvons, pouvez, peuvent; vouloir: veux, veux, veut, voulons, voulez, veulent",
+					"devoir: dois, dois, doit, devons, devez, doivent; savoir: sais, sais, sait, savons, savez, savent",
+					"modalinis veiksmažodis + bendratis be prielinksnio: je peux entrer ? je dois partir; je voudrais un café"
+				],
+				"body": [
+					"Trys modaliniai veiksmažodžiai yra netaisyklingi, todėl išmokite juos ištisai. Pouvoir: je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent. Vouloir: je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent. Devoir: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. Vienaskaitos formos baigiasi -x, -x, -t (devoir: -s, -s, -t), o ils formos balsės yra tokios kaip vienaskaitos, ne kaip nous ir vous formų: peuvent, veulent, doivent. Po visų trijų iškart eina bendratis, be prielinksnio: Je peux ouvrir la fenêtre ? Nous voulons apprendre l'allemand. Je veux de manger ar je dois à partir yra klaidos.",
+					"Pouvoir, kaip ir lietuvių „galėti“, reiškia ir galimybę, ir leidimą: Je ne peux pas venir ce soir (Šįvakar negaliu ateiti), Je peux entrer ? (Ar galiu įeiti?). Po vouloir gali eiti ir daiktavardis: Je veux un café. Parduotuvėje, kavinėje ar su nepažįstamais žmonėmis je veux skamba šiurkščiai; prancūzai sako je voudrais (norėčiau), tai vouloir tariamoji nuosaka: Je voudrais un verre d'eau, s'il vous plaît. Kol kas je voudrais išmokite kaip pastovų posakį, pačios nuosakos mokomasi A2 lygiu. Devoir reiškia turėti ką nors daryti, privalėti: Je dois travailler demain. Čia lengva suklysti: lietuvių „turėti“ reiškia ir nuosavybę, ir pareigą, o prancūziškai pareigai paprastai vartojamas devoir, ne avoir. Junginys avoir à + bendratis egzistuoja, bet jis retesnis ir oficialesnis.",
+					"Kalbant apie išmoktą įgūdį – plaukti, vairuoti, skaityti, groti instrumentu – vartojamas savoir, ne pouvoir. Lietuviškai čia taip pat skiriame „mokėti“ ir „galėti“: Je sais nager (Moku plaukti), Ma fille sait déjà lire (Mano dukra jau moka skaityti). Je peux nager reiškia, kad dabar niekas netrukdo: baseinas atidarytas arba gydytojas leidžia. Nepainiokite savoir ir su connaître, kuris reiškia pažinti žmogų ar vietą ir po kurio niekada neina bendratis: je connais nager yra klaida.",
+					"Šnekamojoje kalboje klausiant tiesiog pakeliamas balsas: Tu peux m'aider ? Vous pouvez répéter ? Forma su atvirkštine žodžių tvarka Pouvez-vous répéter ? yra oficialesnė, o labai mandagus Puis-je entrer ? turi seną je peux formą, kuri išliko daugiausia tokiame klausime. Kontrastiniai pavyzdžiai rodo savoir, kai kalbama apie įgūdį (Ma fille sait déjà nager), ir mandagų je voudrais vietoj je veux."
+				],
+				"examples": [
+					{
+						"id": "a1-modal-verbs-1",
+						"text": "Je ne peux pas venir ce soir.",
+						"translation": "Šįvakar negaliu ateiti.",
+						"focus": "peux",
+						"distractors": [
+							"peut",
+							"pouve",
+							"peux de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-2",
+						"text": "Ma fille sait déjà nager.",
+						"translation": "Mano dukra jau moka plaukti.",
+						"focus": "sait",
+						"distractors": [
+							"connaît",
+							"sais",
+							"savoir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-3",
+						"text": "Tu veux venir au cinéma avec nous ?",
+						"translation": "Ar nori eiti su mumis į kiną?",
+						"focus": "veux",
+						"distractors": [
+							"veut",
+							"voules",
+							"veux de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-4",
+						"text": "Demain, nous devons partir tôt.",
+						"translation": "Rytoj turime anksti išvykti.",
+						"focus": "devons",
+						"distractors": [
+							"doivons",
+							"avons",
+							"devons de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-5",
+						"text": "Les enfants ne peuvent pas entrer.",
+						"translation": "Vaikai negali įeiti.",
+						"focus": "peuvent",
+						"distractors": [
+							"pouvent",
+							"peut",
+							"pouvons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-6",
+						"text": "Je voudrais un verre d'eau, s'il vous plaît.",
+						"translation": "Norėčiau stiklinės vandens, prašau.",
+						"focus": "voudrais",
+						"distractors": [
+							"voulerais",
+							"voudrait",
+							"veux de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-7",
+						"text": "Vous pouvez parler plus lentement ?",
+						"translation": "Ar galite kalbėti lėčiau?",
+						"focus": "pouvez",
+						"distractors": [
+							"peuvez",
+							"pouvons",
+							"peux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-8",
+						"text": "Elles doivent travailler samedi.",
+						"translation": "Jos turi dirbti šeštadienį.",
+						"focus": "doivent",
+						"distractors": [
+							"devent",
+							"doit",
+							"devons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pouvoir",
+					"vouloir",
+					"devoir",
+					"savoir",
+					"connaître"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Contractions: au, aux, du, des (à le → au, de le → du)",
+			"lesson": {
+				"id": "a1-contractions",
+				"level": "a1",
+				"title": "Au, aux, du, des: à ir de, susilieję su artikeliu",
+				"summary": "À ir de susilieja su le ir les: à + le = au, à + les = aux, de + le = du, de + les = des. La ir l' niekada nesusilieja: à la gare, à l'hôtel, de la poste, de l'école.",
+				"pattern": [
+					"à + le = au (au cinéma), à + les = aux (aux enfants); à la, à l' lieka atskirai",
+					"de + le = du (du professeur), de + les = des (des billets); de la, de l' lieka atskirai",
+					"aller au, à la, à l', aux...; venir du, de la, de l', des..."
+				],
+				"body": [
+					"Prielinksniai à (į, prie, kam) ir de (iš, ko) negali stovėti prieš artikelius le ir les: jie su jais susilieja. À + le virsta au, à + les – aux, de + le – du, o de + les – des. Todėl sakoma Je vais au cinéma (į kiną), Elle parle aux enfants (vaikams, su vaikais), le livre du professeur (mokytojo knyga), le prix des billets (bilietų kaina). Formos à le, à les, de le ir de les prieš daiktavardį visada klaidingos.",
+					"Moteriškosios giminės la ir sutrumpintas l' niekada nesusilieja: à la gare, à la plage, de la poste; à l'école, à l'hôpital, de l'aéroport. L' vartojamas prieš balsį arba nebyliąją h, nesvarbu, kokia giminė, todėl ir vyriškosios giminės hôtel bei hôpital gauna à l': au hôpital yra klaida. Daugiskaitoje giminės neskiriamos: aux enfants, aux filles, des garçons, des villes. Prieš balsį aux ir des tariami su susiejimu (liaison): aux‿enfants /oz‿ɑ̃fɑ̃/.",
+					"Šios formos pasitaiko nuolat: jouer au tennis, jouer aux cartes, aller au marché, revenir du travail, la fin du film (bet les clés de la voiture, čia niekas nesusilieja). Atminkite, kad des atlieka du vaidmenis: tai de + les junginys (le prix des billets) ir kartu daugiskaitos nežymimasis artikelis (j'ai des amis, turiu draugų). Susiliejimas yra privalomas: prieš daiktavardį prancūziškai niekada negalima sakyti à le.",
+					"Lietuvių kalboje artikelių nėra, o tokius ryšius dažnai rodo linksnis (vaikams, mokytojo), todėl artikelis lengvai pamirštamas arba prielinksnis ir artikelis paliekami kaip du atskiri žodžiai. Pirmiausia nustatykite daiktavardžio giminę ir skaičių, tada rinkitės au, à la, à l' arba aux (atitinkamai du, de la, de l', des). Kontrastiniai pavyzdžiai rodo, kad la ir l' lieka atskirai: Il revient de la gare, Nous allons à l'hôpital."
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-1",
+						"text": "Je vais au cinéma ce soir.",
+						"translation": "Šįvakar einu į kiną.",
+						"focus": "au",
+						"distractors": [
+							"à le",
+							"à la",
+							"aux"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-2",
+						"text": "Elle parle aux enfants.",
+						"translation": "Ji kalba su vaikais.",
+						"focus": "aux",
+						"distractors": [
+							"à les",
+							"au",
+							"à le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-3",
+						"text": "C'est le livre du professeur.",
+						"translation": "Tai mokytojo knyga.",
+						"focus": "du",
+						"distractors": [
+							"de le",
+							"de les",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-4",
+						"text": "Il revient de la gare.",
+						"translation": "Jis grįžta iš stoties.",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"de le",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-5",
+						"text": "Nous allons à l'hôpital.",
+						"translation": "Mes važiuojame į ligoninę.",
+						"focus": "à l'hôpital",
+						"distractors": [
+							"au hôpital",
+							"à le hôpital",
+							"à la hôpital"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-6",
+						"text": "Le prix des billets est trop élevé.",
+						"translation": "Bilietų kaina per didelė.",
+						"focus": "des",
+						"distractors": [
+							"de les",
+							"du",
+							"aux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-7",
+						"text": "Tu joues au tennis ?",
+						"translation": "Ar žaidi tenisą?",
+						"focus": "au",
+						"distractors": [
+							"du",
+							"à le",
+							"le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-8",
+						"text": "Je reviens du marché à midi.",
+						"translation": "Iš turgaus grįžtu vidurdienį.",
+						"focus": "du",
+						"distractors": [
+							"de le",
+							"de la",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"à",
+					"de",
+					"au",
+					"aux",
+					"du",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Prepositions of place: à, en, au, aux with cities and countries; chez",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "À Paris, en France, au Japon, chez Paul: kur ir į kur",
+				"summary": "Miestams vartojamas à: à Paris. Moteriškosios giminės šalims (dauguma baigiasi -e) – en: en France, en Italie; daugumai vyriškosios – au: au Japon; daugiskaitinėms – aux: aux États-Unis. Iš kur: de Paris, de France, du Japon. Pas žmogų – chez: chez Paul.",
+				"pattern": [
+					"à + miestas: à Paris, à Lyon, à Berlin; en + moteriškosios g. šalis arba vns. šalis iš balsio: en France, en Iran",
+					"au + vyriškosios giminės šalis: au Canada, au Japon, au Mexique; aux + daugiskaita: aux États-Unis, aux Pays-Bas",
+					"iš kur: de Paris, d'Italie, de France, du Japon, des États-Unis; chez + asmuo: chez Paul, chez moi, chez le médecin"
+				],
+				"body": [
+					"Kalbant apie vietas prancūzų kalboje neskiriama, ar esama kur nors, ar vykstama į ten: abiem atvejais tinka tas pats prielinksnis. Lietuviškai sakome „Paryžiuje“ ir „į Paryžių“, o prancūziškai J'habite à Paris (Gyvenu Paryžiuje) ir Je vais à Paris (Vykstu į Paryžių) turi tą patį à. Su miestais taisyklė paprasta: à + pavadinimas, paprastai be artikelio: à Lyon, à Londres, à Berlin. Su šalimis viską lemia šalies giminė. Dauguma šalių, kurios baigiasi -e, yra moteriškosios giminės ir vartojamos su en: en France, en Italie, en Espagne, en Allemagne, en Chine. Vienaskaitinės šalys, prasidedančios balsiu, vartojamos su en, kad ir kokia jų giminė: en Iran, en Irak.",
+					"Kitos vyriškosios giminės šalys vartojamos su au: au Japon, au Canada, au Brésil, au Portugal, au Maroc. Kelios šalys baigiasi -e, bet yra vyriškosios giminės, todėl gauna au: le Mexique, le Cambodge, le Mozambique: Ma cousine habite au Mexique. Daugiskaitinės šalys vartojamos su aux: aux États-Unis, aux Pays-Bas. Sakydami, iš kur, su miestais ir moteriškosios giminės šalimis vartokite de (de Paris, de France, d'Italie), su vyriškosios giminės šalimis – du (du Japon, du Canada; bet prieš balsį d': d'Iran), su daugiskaitinėmis – des (des États-Unis). Je viens d'Italie, il revient du Brésil.",
+					"Chez atitinka lietuvių „pas“ ir reiškia žmogaus namus arba jo darbo vietą: chez Paul (pas Paulį), chez moi (pas mane, namie), chez mes parents, chez le médecin (pas gydytoją), chez le boulanger (pas kepėją). Kaip ir „pas“, jis tinka ir kai kur nors esame, ir kai ten einame: Ce soir, on dîne chez Paul; Je vais chez le coiffeur. Po chez eina žmogus, o ne parduotuvės ar įstaigos rūšis: chez la boulangerie yra klaida, reikia sakyti à la boulangerie.",
+					"Lietuvio ausiai vietininkas ir „į“ panašūs į dans, todėl kyla pagunda sakyti dans Paris, dans France. Tačiau dans vartojamas su daiktavardžiu, turinčiu artikelį (dans la cuisine, dans le train), o ne pasakyti, kad esama mieste ar šalyje arba ten vykstama; dans Paris reiškia tik miesto viduje, pavyzdžiui, se promener dans Paris. Kontrastiniai pavyzdžiai rodo vyriškosios giminės šalis: au Japon ir au Mexique, nors šis žodis baigiasi -e."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "J'habite à Paris.",
+						"translation": "Gyvenu Paryžiuje.",
+						"focus": "à Paris",
+						"distractors": [
+							"en Paris",
+							"au Paris",
+							"chez Paris"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "Nous partons en France cet été.",
+						"translation": "Šią vasarą važiuojame į Prancūziją.",
+						"focus": "en France",
+						"distractors": [
+							"à France",
+							"au France",
+							"dans France"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Mon frère travaille au Japon.",
+						"translation": "Mano brolis dirba Japonijoje.",
+						"focus": "au Japon",
+						"distractors": [
+							"en Japon",
+							"à Japon",
+							"à le Japon"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "Ils vivent aux États-Unis.",
+						"translation": "Jie gyvena Jungtinėse Amerikos Valstijose.",
+						"focus": "aux États-Unis",
+						"distractors": [
+							"en États-Unis",
+							"au États-Unis",
+							"à les États-Unis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "Elle vient d'Italie.",
+						"translation": "Ji yra iš Italijos.",
+						"focus": "d'Italie",
+						"distractors": [
+							"du Italie",
+							"de Italie",
+							"des Italie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Ce soir, on dîne chez Paul.",
+						"translation": "Šįvakar vakarieniaujame pas Paulį.",
+						"focus": "chez Paul",
+						"distractors": [
+							"à Paul",
+							"chez le Paul",
+							"en Paul"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Je vais chez le médecin demain.",
+						"translation": "Rytoj einu pas gydytoją.",
+						"focus": "chez le médecin",
+						"distractors": [
+							"à le médecin",
+							"chez médecin",
+							"en médecin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-8",
+						"text": "Ma cousine habite au Mexique.",
+						"translation": "Mano pusseserė gyvena Meksikoje.",
+						"focus": "au Mexique",
+						"distractors": [
+							"en Mexique",
+							"à Mexique",
+							"aux Mexique"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"à",
+					"en",
+					"au",
+					"aux",
+					"chez",
+					"de"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Possessive determiners: mon, ma, mes, ton, son, notre, votre, leur (mon amie)",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Mon, ma, mes: savybiniai būdvardžiai",
+				"summary": "Savybinis būdvardis derinamas su daiktu, o ne su savininku: mon livre, ma maison, mes amis. Son, sa, ses reiškia jo, jos arba savo: sa voiture yra ir jo, ir jos automobilis. Prieš balsį moteriškoji giminė gauna mon, ton, son: mon amie, son école.",
+				"pattern": [
+					"mon, ma, mes; ton, ta, tes; son, sa, ses (jo, jos, savo)",
+					"notre, nos; votre, vos; leur, leurs (jų, savo)",
+					"mon, ton, son prieš balsį ar nebyliąją h, net jei daiktavardis moteriškosios g.: mon amie, ton histoire, son école"
+				],
+				"body": [
+					"Lietuvių „mano“ ar „tavo“ nekinta, o prancūzų kalbos savybiniai būdvardžiai gimine ir skaičiumi derinami su po jų einančiu daiktavardžiu, tai yra su turimu daiktu. Mano: mon prieš vyriškosios giminės vienaskaitą (mon frère), ma prieš moteriškosios giminės vienaskaitą (ma sœur), mes prieš bet kokią daugiskaitą (mes parents). Tavo sudaroma taip pat: ton, ta, tes. Jo ir jos – son, sa, ses. Mūsų, jūsų ir jų giminės neskiria: notre ir nos, votre ir vos, leur ir leurs. Leur gauna -s tik tada, kai daiktavardis yra daugiskaitos: leur maison, leurs enfants.",
+					"Son, sa ir ses nepasako, ar savininkas vyras, ar moteris. Sa voiture gali būti jo arba jos automobilis, son travail – jo arba jos darbas: formą lemia tik voiture (moteriškoji giminė) ir travail (vyriškoji). Lietuvių „jo“ ir „jos“ priklauso nuo savininko, taigi yra atvirkščiai. Be to, prancūzų kalba neturi atskiro žodžio „savo“: Paul cherche sa voiture paprastai reiškia, kad Paulis ieško savo automobilio, Marie aime son travail – kad Marie mėgsta savo darbą. Jei iš konteksto neaišku, kieno daiktas, pridedama à lui arba à elle: sa voiture à elle.",
+					"Prieš moteriškosios giminės daiktavardį, prasidedantį balsiu arba nebyliąja h, ma, ta ir sa virsta mon, ton ir son, kad nesusidurtų du balsiai: mon amie, ton école, son histoire. Daiktavardis lieka moteriškosios giminės: mon amie est française. Tariant n susiejama su daiktavardžiu: mon amie /mɔ̃n‿ami/. Ma amie ir m'amie yra klaidos. Daugiskaitoje sunkumų nėra: mes amies.",
+					"Nuo tu ar vous priklauso, kurį savybinį būdvardį vartosite: draugui, kuriam sakote tu, tinka ton, ta, tes, o žmogui, kuriam sakote vous, – votre, vos. Vous avez vos billets ? bet Tu as ton passeport ? Viename sakinyje jų nemaišykite. Lietuviškai čia abiem atvejais sakytume „savo“, todėl formą rinkitės pagal veiksnį. Kontrastiniai pavyzdžiai rodo mon prieš balsiu prasidedantį moteriškosios giminės daiktavardį (Mon amie Claire) ir tai, kad son, sa derinami su daiktu, o ne su savininku (Paul cherche sa voiture)."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Voici mon frère et ma sœur.",
+						"translation": "Čia mano brolis ir mano sesuo.",
+						"focus": "ma",
+						"distractors": [
+							"mon",
+							"mes",
+							"me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Mon amie Claire habite à Lyon.",
+						"translation": "Mano draugė Claire gyvena Lione.",
+						"focus": "Mon amie",
+						"distractors": [
+							"Ma amie",
+							"M'amie",
+							"Mes amie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Paul cherche sa voiture.",
+						"translation": "Paulis ieško savo automobilio.",
+						"focus": "sa",
+						"distractors": [
+							"son",
+							"ses",
+							"se"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Marie aime son travail.",
+						"translation": "Marie mėgsta savo darbą.",
+						"focus": "son",
+						"distractors": [
+							"sa",
+							"ses",
+							"sons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "Les enfants rangent leurs jouets.",
+						"translation": "Vaikai tvarkosi savo žaislus.",
+						"focus": "leurs",
+						"distractors": [
+							"leur",
+							"leures",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Vous avez vos billets ?",
+						"translation": "Ar turite savo bilietus?",
+						"focus": "vos",
+						"distractors": [
+							"votre",
+							"vous",
+							"ton"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Nous aimons beaucoup notre quartier.",
+						"translation": "Mums labai patinka mūsų rajonas.",
+						"focus": "notre",
+						"distractors": [
+							"nos",
+							"notres",
+							"nôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Tu as ton passeport ?",
+						"translation": "Ar turi savo pasą?",
+						"focus": "ton",
+						"distractors": [
+							"ta",
+							"tes",
+							"toi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mon",
+					"ton",
+					"son",
+					"notre",
+					"votre",
+					"leur"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Demonstratives: ce, cet, cette, ces",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Ce, cet, cette, ces: šis ir tas",
+				"summary": "Ce vartojamas prieš vyriškosios giminės daiktavardį (ce livre), cet – prieš vyriškosios giminės daiktavardį iš balsio ar nebyliosios h (cet homme), cette – prieš moteriškosios (cette robe), ces – prieš daugiskaitą (ces gens). Norint pabrėžti „šis“ ar „tas“, pridedama -ci arba -là.",
+				"pattern": [
+					"ce + vyriškoji g.: ce livre, ce soir; cet + vyriškoji g. iš balsio ar nebyliosios h: cet homme, cet hôtel",
+					"cette + moteriškoji giminė: cette robe, cette année; ces + daugiskaita: ces chaussures, ces enfants",
+					"šis čia, tas ten: ce livre-ci, cette table-là"
+				],
+				"body": [
+					"Prancūzų kalbos parodomasis būdvardis reiškia ir „šis“, ir „tas“. Ce eina prieš vyriškosios giminės vienaskaitos daiktavardį: ce livre (ši knyga, ta knyga), ce garçon. Cette eina prieš moteriškosios giminės vienaskaitą: cette robe, cette ville. Ces eina prieš bet kokią daugiskaitą, vyriškosios ar moteriškosios giminės: ces chaussures, ces gens. Ce soir reiškia šįvakar, cette semaine – šią savaitę, cette année – šiemet; prielinksnio jiems nereikia: Qu'est-ce que tu fais ce soir ?",
+					"Prieš vyriškosios giminės daiktavardį, prasidedantį balsiu arba nebyliąja h, ce virsta cet, kad nesusidurtų du balsiai: cet homme, cet hôtel, cet ami, cet été. Cet tariamas lygiai taip pat kaip cette, /sɛt/, todėl prieš balsį giminės iš klausos neatskirsite: cet ami ir cette amie skamba vienodai. Ce homme ir ce hôtel yra klaidos. Jei prieš daiktavardį stovi būdvardis, lemia pirmasis būdvardžio garsas: cet autre livre, bet ce grand hôtel.",
+					"Norėdami pabrėžti skirtumą tarp „šis“ ir „tas“, prie daiktavardžio su brūkšneliu pridėkite -ci (čia) arba -là (ten): ce pull-ci (šis megztinis), ce pull-là (tas megztinis). Kasdienėje kalboje -là daug dažnesnis ir neretai reiškia tiesiog „šitas“: Je préfère cette table-là. Formos su -ci ir -là skirtos priešpriešai; daugumoje sakinių pakanka vien ce, cet, cette, ces.",
+					"Nepainiokite parodomojo ce su ce junginyje c'est (tai yra) ir su se (sangrąžinis įvardis): ce livre, bet c'est un livre ir il se lève. Kontrastiniai pavyzdžiai rodo cet prieš vyriškosios giminės daiktavardį, prasidedantį balsiu arba nebyliąja h: Cet homme est mon voisin, Nous dormons dans cet hôtel."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Ce livre est très intéressant.",
+						"translation": "Ši knyga labai įdomi.",
+						"focus": "Ce",
+						"distractors": [
+							"Cette",
+							"Cet",
+							"Ces"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Cet homme est mon voisin.",
+						"translation": "Tas vyras yra mano kaimynas.",
+						"focus": "Cet",
+						"distractors": [
+							"Ce",
+							"Cette",
+							"Ces"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "J'aime beaucoup cette robe.",
+						"translation": "Man labai patinka ši suknelė.",
+						"focus": "cette",
+						"distractors": [
+							"ce",
+							"cet",
+							"ces"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Ces chaussures sont trop petites.",
+						"translation": "Šie batai per maži.",
+						"focus": "Ces",
+						"distractors": [
+							"Ce",
+							"Cettes",
+							"Cet"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Qu'est-ce que tu fais ce soir ?",
+						"translation": "Ką veiki šįvakar?",
+						"focus": "ce soir",
+						"distractors": [
+							"cette soir",
+							"cet soir",
+							"ces soir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Nous dormons dans cet hôtel.",
+						"translation": "Nakvojame šiame viešbutyje.",
+						"focus": "cet",
+						"distractors": [
+							"ce",
+							"cette",
+							"ces"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Tu connais ces gens ?",
+						"translation": "Ar pažįsti šiuos žmones?",
+						"focus": "ces",
+						"distractors": [
+							"ce",
+							"cettes",
+							"cet"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Cette année, nous partons en Espagne.",
+						"translation": "Šiemet važiuojame į Ispaniją.",
+						"focus": "Cette année",
+						"distractors": [
+							"Cet année",
+							"Ce année",
+							"Ces année"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"cet",
+					"cette",
+					"ces"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Partitive articles: du, de la, de l', des; quantities (beaucoup de)",
+			"lesson": {
+				"id": "a1-partitive",
+				"level": "a1",
+				"title": "Du, de la, de l': dalies artikeliai ir kiekis",
+				"summary": "Kalbant apie neskaičiuojamo dalyko kiekį vartojama du, de la arba de l': du pain, de la soupe, de l'eau; neapibrėžtai daugiskaitai – des. Po neiginio ir po kiekio žodžių lieka tik de: pas de viande, beaucoup de monde, un kilo de pommes.",
+				"pattern": [
+					"du + vyriškoji g. (du pain), de la + moteriškoji g. (de la soupe), de l' + balsis (de l'eau), des + dgs. (des légumes)",
+					"neiginys: pas de, pas d' (je ne mange pas de viande, il n'y a pas d'eau)",
+					"kiekis + de: beaucoup de, un peu de, trop de, un kilo de, une bouteille de, un verre de"
+				],
+				"body": [
+					"Kai valgome, geriame ar perkame neskaičiuojamo dalyko kiekį, prancūzų kalboje reikia artikelio: Je bois du café (Geriu kavą), Tu veux de la soupe ? (Ar nori sriubos?), Nous achetons de l'eau. Lietuviškai neapibrėžtą kiekį dažnai rodo kilmininkas („nori sriubos“, „perkame vandens“), o prancūziškai – dalies artikelis: du prieš vyriškosios giminės daiktavardį, de la prieš moteriškosios, de l' prieš balsį arba nebyliąją h. Skaičiuojamiems daiktams daugiskaitoje vartojamas des: Elle mange des légumes tous les jours. Čia artikelio praleisti negalima: je bois café yra klaida.",
+					"Po neiginio du, de la, de l', des, taip pat un, une virsta de (prieš balsį d'): Je ne mange pas de viande, Il n'y a pas d'eau, Je n'ai pas de voiture. Tai ta pati pas de taisyklė, kurią matėte mokydamiesi neiginio. Ji panaši į lietuvių kalbos kilmininką po neiginio („nevalgau mėsos“). Su être ji negalioja, nes c'est kalba ne apie kiekį: Ce n'est pas du café, c'est du thé.",
+					"Po kiekio žodžių vartojamas tik de, be artikelio: beaucoup de monde (daug žmonių), un peu de sucre, trop de bruit, assez de temps, un kilo de pommes, une bouteille de vin, un verre d'eau. Beaucoup du monde ir un kilo des pommes yra klaidos. Lietuviškai po tokių žodžių eina kilmininkas (kilogramas obuolių), prancūziškai jo vietą užima de: un kilo de pommes.",
+					"Dalies artikelio nepainiokite su žymimuoju. Su veiksmažodžiais, reiškiančiais pomėgį, prancūzai kalba apie dalykus apskritai ir vartoja le, la, les: J'aime le café (Mėgstu kavą), bet Je bois du café (Geriu kavą, šiek tiek kavos). Prie to dar grįšime kitose pamokose. Kontrastiniai pavyzdžiai rodo du atvejus, kai dalies artikelis dingsta: po neiginio (Je ne bois pas de lait) ir po kiekio žodžio (beaucoup de monde)."
+				],
+				"examples": [
+					{
+						"id": "a1-partitive-1",
+						"text": "Je bois du café le matin.",
+						"translation": "Rytais geriu kavą.",
+						"focus": "du",
+						"distractors": [
+							"de",
+							"de la",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-2",
+						"text": "Tu veux de la soupe ?",
+						"translation": "Ar nori sriubos?",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"de le",
+							"la de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-3",
+						"text": "Nous achetons de l'eau.",
+						"translation": "Perkame vandens.",
+						"focus": "de l'eau",
+						"distractors": [
+							"du eau",
+							"de la eau",
+							"des eau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-4",
+						"text": "Elle mange des légumes tous les jours.",
+						"translation": "Ji kasdien valgo daržoves.",
+						"focus": "des",
+						"distractors": [
+							"du",
+							"de les",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-5",
+						"text": "Je ne bois pas de lait.",
+						"translation": "Aš negeriu pieno.",
+						"focus": "de",
+						"distractors": [
+							"du",
+							"des",
+							"de le"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-6",
+						"text": "Il y a beaucoup de monde ici.",
+						"translation": "Čia daug žmonių.",
+						"focus": "beaucoup de",
+						"distractors": [
+							"beaucoup du",
+							"beaucoup des",
+							"beaucoup la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-7",
+						"text": "Je voudrais un kilo de pommes.",
+						"translation": "Norėčiau kilogramo obuolių.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du",
+							"de les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-partitive-8",
+						"text": "Vous avez du pain ?",
+						"translation": "Ar turite duonos?",
+						"focus": "du",
+						"distractors": [
+							"de",
+							"de le",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"du",
+					"de",
+					"beaucoup",
+					"peu",
+					"kilo",
+					"bouteille"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Telling the time (quelle heure est-il ? il est trois heures et quart)",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Kiek valandų: quelle heure est-il ? il est trois heures",
+				"summary": "Klausiama Quelle heure est-il ?, atsakoma Il est + skaičius + heures: il est trois heures, il est une heure, bet il est midi, il est minuit. Pridedama et quart, et demie, moins le quart, moins dix. Kelintą valandą – su à: à huit heures, à midi.",
+				"pattern": [
+					"Quelle heure est-il ? Il est deux heures, il est une heure dix, il est midi, il est minuit",
+					"et quart, et demie, moins le quart, moins cinq: il est huit heures moins le quart",
+					"À quelle heure... ? à neuf heures, à midi; du matin, de l'après-midi, du soir; 24 valandų laikas: 15 h 40"
+				],
+				"body": [
+					"Norėdami sužinoti, kiek valandų, klauskite Quelle heure est-il ? Laisvesnėje kalboje išgirsite ir Il est quelle heure ? Atsakymas visada prasideda vienaskaitos il est, kad ir koks būtų skaičius: Il est trois heures, il est onze heures. Lietuviškai valandas sakome kelintiniu skaitvardžiu ir žodį „valanda“ galime praleisti („dabar trečia“), o prancūziškai vartojamas kiekinis skaitvardis ir žodis heures nepraleidžiamas: il est trois yra klaida. Pirma valanda yra une heure, moteriškosios giminės vienaskaita: il est une heure. Vidurdienis ir vidurnaktis neturi nei heures, nei artikelio: il est midi, il est minuit. Rašant valanda dažnai žymima raide h: 9 h, 15 h 40.",
+					"Minutės tiesiog pridedamos po heures: il est trois heures dix (dešimt minučių po trijų), il est sept heures vingt. Ketvirtis po yra et quart, pusė – et demie, be ketvirčio – moins le quart, o minutės iki valandos sakomos moins + skaičius: il est huit heures moins le quart (be ketvirčio aštuonios), il est six heures moins dix. Po heures žodis demie gauna -e, nes heure yra moteriškosios giminės: trois heures et demie; po midi ir minuit rašykite et demi: midi et demi. Lietuviams čia didžiausi spąstai: sakydami „pusė keturių“ minime ateinančią valandą, o prancūzų et demie visada pridedama prie jau praėjusios, todėl 3.30 yra trois heures et demie.",
+					"Kelintą valandą kas nors vyksta, pasakoma su à: Le film commence à neuf heures, à midi, à minuit. Klausiama À quelle heure... ? Kai laikas sakomas 12 valandų sistema, rytas, popietė ar vakaras nurodomi žodžiais du matin, de l'après-midi arba du soir: à six heures du matin, à quatre heures de l'après-midi, à dix heures du soir. Tvarkaraščiuose, per radiją, parduotuvėse ir įstaigose vartojama 24 valandų sistema, ir tada et quart bei moins le quart nevartojami: le train part à 15 h 40, skaitoma quinze heures quarante.",
+					"Dažnos klaidos – sakyti c'est trois heures arba praleisti heures. Visada vartokite il est ir palikite heures. Kontrastiniai pavyzdžiai rodo daugiskaitą heures po skaičiaus (Il est trois heures et demie) ir vienaskaitą une heure."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Il est trois heures et demie.",
+						"translation": "Dabar pusė keturių (3.30).",
+						"focus": "Il est trois heures",
+						"distractors": [
+							"Il est trois",
+							"Ils sont trois heures",
+							"C'est trois heures"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "Il est une heure dix.",
+						"translation": "Dabar dešimt minučių po pirmos.",
+						"focus": "une heure",
+						"distractors": [
+							"un heure",
+							"une heures",
+							"la une"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "Le film commence à neuf heures.",
+						"translation": "Filmas prasideda devintą valandą.",
+						"focus": "à neuf heures",
+						"distractors": [
+							"aux neuf heures",
+							"à le neuf heures",
+							"en neuf heures"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Nous déjeunons à midi.",
+						"translation": "Pietaujame vidurdienį.",
+						"focus": "à midi",
+						"distractors": [
+							"à la midi",
+							"à midi heures",
+							"aux midi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "Il est huit heures moins le quart.",
+						"translation": "Dabar be ketvirčio aštuonios.",
+						"focus": "moins le quart",
+						"distractors": [
+							"moins quarte",
+							"moins la quart",
+							"moins de quart"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "On se voit à une heure et quart.",
+						"translation": "Susitinkame ketvirtį po pirmos.",
+						"focus": "et quart",
+						"distractors": [
+							"et la quart",
+							"et quarte",
+							"plus quart"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "Le bus part à six heures du matin.",
+						"translation": "Autobusas išvyksta šeštą valandą ryto.",
+						"focus": "du matin",
+						"distractors": [
+							"de matin",
+							"au matin",
+							"en matin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-8",
+						"text": "Excusez-moi, quelle heure est-il ?",
+						"translation": "Atsiprašau, kiek dabar valandų?",
+						"focus": "quelle heure",
+						"distractors": [
+							"quel heure",
+							"quelles heures",
+							"quelle heures"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"heure",
+					"midi",
+					"minuit",
+					"quart",
+					"demi",
+					"matin",
+					"soir"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Days, months, dates (le 3 mai, en 2027, le lundi)",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Dienos, mėnesiai ir datos: lundi, le lundi, le 3 mai, en août",
+				"summary": "Dienos ir mėnesiai rašomi mažąja raide. Vien lundi reiškia šį pirmadienį, le lundi paprastai – kiekvieną pirmadienį. Data sakoma le + kiekinis skaitvardis (le trois mai), išskyrus pirmąją dieną: le premier mai. Su mėnesiu ir metais vartojamas en: en août, en 2027.",
+				"pattern": [
+					"dienos: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche; samedi (šį šeštadienį), le samedi (šeštadieniais)",
+					"le + skaičius + mėnuo: le trois mai, le vingt juillet; bet le premier mai (le 1er mai)",
+					"en mai, en août, en 2027; metų laikai: au printemps, en été, en automne, en hiver"
+				],
+				"body": [
+					"Savaitės dienos yra lundi, mardi, mercredi, jeudi, vendredi, samedi ir dimanche, mėnesiai – janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre ir décembre. Visi šie žodžiai yra vyriškosios giminės ir, kaip lietuvių kalboje, rašomi mažąja raide: le lundi, en août. Août tariamas /ut/ arba /u/.",
+					"Kalbant apie dienas artikelis keičia prasmę. Diena be artikelio reiškia artimiausią arba praėjusią: On se voit samedi ? (Susitinkame šeštadienį?). Su le ir be datos ji paprastai reiškia kiekvieną savaitę: Je travaille le lundi (Dirbu pirmadieniais), Le dimanche, nous allons chez mes parents. Taigi tai, ką lietuviškai rodo linksnis ir skaičius („šeštadienį“, „šeštadieniais“), prancūziškai rodo artikelis. Prielinksnio nereikia: en samedi ir au samedi yra klaidos. Norėdami paklausti, kokia diena, sakykite Quel jour sommes-nous ? arba laisviau On est quel jour ? Atsakoma Nous sommes mardi arba On est mardi.",
+					"Data sakoma le + kiekinis skaitvardis + mėnuo: le trois mai, le quatorze juillet, le vingt-cinq décembre. Lietuviškai vartojame kelintinį skaitvardį („gegužės trečia“), todėl norisi sakyti le troisième mai, bet tai klaida. Vienintelė išimtis – pirmoji mėnesio diena, kuriai vartojamas kelintinis premier: le premier mai, rašoma le 1er mai. Visa data yra le samedi 14 juillet. Su mėnesiu ar metais vartokite en: en août, en mai, en 2027 (en deux mille vingt-sept). Galima sakyti ir au mois d'août. Skaitmenimis visos datos, išskyrus le 1er, rašomos be jokios galūnės: le 3 mai.",
+					"Metų laikai taip pat vyriškosios giminės: le printemps, l'été, l'automne, l'hiver. Trys iš jų prasideda balsiu (tariant) ir vartojami su en: en été, en automne, en hiver. Le printemps prasideda priebalsiu ir vartojamas su au: au printemps. Kontrastiniai pavyzdžiai rodo le lundi, kai kalbama apie įprotį, ir le premier, kai kalbama apie pirmąją mėnesio dieną."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Je travaille le lundi.",
+						"translation": "Dirbu pirmadieniais.",
+						"focus": "le lundi",
+						"distractors": [
+							"au lundi",
+							"en lundi",
+							"à lundi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "On se voit samedi ?",
+						"translation": "Susitinkame šeštadienį?",
+						"focus": "samedi",
+						"distractors": [
+							"en samedi",
+							"au samedi",
+							"à samedi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Mon anniversaire, c'est le trois mai.",
+						"translation": "Mano gimtadienis – gegužės trečią.",
+						"focus": "le trois mai",
+						"distractors": [
+							"le troisième mai",
+							"au trois mai",
+							"en trois mai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Le cours commence le premier septembre.",
+						"translation": "Kursas prasideda rugsėjo pirmą.",
+						"focus": "premier",
+						"distractors": [
+							"un",
+							"une",
+							"première"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Nous partons en vacances en août.",
+						"translation": "Rugpjūtį išvykstame atostogauti.",
+						"focus": "en août",
+						"distractors": [
+							"à août",
+							"au août",
+							"dans août"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "Mon fils commence l'école en 2027.",
+						"translation": "Mano sūnus pradės lankyti mokyklą 2027 metais.",
+						"focus": "en 2027",
+						"distractors": [
+							"à 2027",
+							"au 2027",
+							"dans 2027"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "Au printemps, il fait doux.",
+						"translation": "Pavasarį būna švelnus oras.",
+						"focus": "Au printemps",
+						"distractors": [
+							"En printemps",
+							"À printemps",
+							"Dans printemps"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Quel jour sommes-nous aujourd'hui ?",
+						"translation": "Kokia šiandien diena?",
+						"focus": "Quel jour",
+						"distractors": [
+							"Quelle jour",
+							"Quels jour",
+							"Que jour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lundi",
+					"samedi",
+					"mai",
+					"août",
+					"premier",
+					"printemps",
+					"jour",
+					"date"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Aimer, adorer, préférer + article or infinitive (j'aime le café, j'aime nager)",
+			"lesson": {
+				"id": "a1-likes",
+				"level": "a1",
+				"title": "Aimer, adorer, préférer: j'aime le café, j'aime nager",
+				"summary": "Su pomėgio veiksmažodžiais dalykai apskritai įvardijami su žymimuoju artikeliu (j'aime le café, je déteste les embouteillages), taip pat ir neigiant: je n'aime pas le café. Gali eiti ir bendratis be prielinksnio: j'aime nager. Préférer keičia ženklą: je préfère, nous préférons.",
+				"pattern": [
+					"aimer, adorer, détester, préférer + le, la, l', les: j'aime le chocolat, je n'aime pas les épinards",
+					"+ bendratis be prielinksnio: elle adore nager, tu aimes danser ?",
+					"préférer: je préfère, tu préfères, il préfère, nous préférons, vous préférez, ils préfèrent"
+				],
+				"body": [
+					"Tai, kas patinka ar nepatinka, prancūziškai pasakoma su aimer (mėgti, mylėti), adorer (dievinti, labai mėgti), détester (nekęsti) ir préférer (labiau mėgti, teikti pirmenybę). Kai papildinys reiškia dalyką apskritai, vartojamas žymimasis artikelis: J'aime le café (Mėgstu kavą), Elle adore la musique, Je déteste les embouteillages. Palyginkite su Je bois du café: gerdami turime galvoje kiekį, o mėgdami – kavą apskritai. J'aime du café yra klaida.",
+					"Neigiant artikelis lieka: Je n'aime pas les épinards, Il n'aime pas le fromage. Lietuviškai po neiginio galininką keičia kilmininkas („mėgstu sūrį“, „nemėgstu sūrio“), bet prancūziškai čia niekas nesikeičia. Pas de taisyklė, kurią matėte su dalies artikeliu, negalioja, nes le, la, les nėra dalies artikeliai. Je n'aime pas d'épinards ir je n'aime pas des épinards yra klaidos. Norėdami pasakyti, ką mėgstate daryti, pridėkite bendratį be prielinksnio: J'aime nager, Elle adore voyager, Tu aimes danser ? Je déteste attendre. Aimer de nager yra klaida.",
+					"Préférer yra -er veiksmažodis, bet paskutinė jo kamieno é virsta è, kai galūnė netariama: je préfère, tu préfères, il préfère, ils préfèrent, o nous préférons ir vous préférez, kaip ir bendratis, išlaiko é. Taisyklė tokia pati kaip acheter (j'achète) ir susijusi su tarimu: prieš netariamą galūnę yra è /ɛ/. Vietoj préférer dažnai sakoma aimer mieux: Il aime mieux rester à la maison.",
+					"Kalbant apie žmones, aimer reiškia mylėti: J'aime Paul yra meilės prisipažinimas. Norėdami pasakyti, kad žmogus jums patinka, pridėkite bien: J'aime bien Paul (Paulis man patinka). Kalbant apie daiktus, j'aime bien yra truputį silpnesnis už j'aime: J'aime bien ce restaurant. Kontrastiniai pavyzdžiai rodo žymimąjį artikelį su pomėgio veiksmažodžiais teigiamajame ir neigiamajame sakinyje."
+				],
+				"examples": [
+					{
+						"id": "a1-likes-1",
+						"text": "J'aime beaucoup le chocolat noir.",
+						"translation": "Labai mėgstu juodąjį šokoladą.",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"des",
+							"de la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-2",
+						"text": "Je n'aime pas les épinards.",
+						"translation": "Nemėgstu špinatų.",
+						"focus": "les épinards",
+						"distractors": [
+							"d'épinards",
+							"des épinards",
+							"de épinards"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-3",
+						"text": "Elle adore nager.",
+						"translation": "Ji dievina plaukimą (labai mėgsta plaukti).",
+						"focus": "nager",
+						"distractors": [
+							"nage",
+							"de nager",
+							"à nager"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-4",
+						"text": "Nous préférons le thé.",
+						"translation": "Mes labiau mėgstame arbatą.",
+						"focus": "préférons",
+						"distractors": [
+							"préfèrons",
+							"préfères",
+							"préferons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-5",
+						"text": "Mes parents préfèrent la montagne.",
+						"translation": "Mano tėvai labiau mėgsta kalnus.",
+						"focus": "préfèrent",
+						"distractors": [
+							"préférent",
+							"préfèrons",
+							"préfèrer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-6",
+						"text": "Tu aimes danser ?",
+						"translation": "Ar mėgsti šokti?",
+						"focus": "danser",
+						"distractors": [
+							"danses",
+							"dansé",
+							"de danser"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-7",
+						"text": "Je déteste les embouteillages.",
+						"translation": "Nekenčiu eismo spūsčių.",
+						"focus": "les",
+						"distractors": [
+							"des",
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-likes-8",
+						"text": "Il aime mieux rester à la maison.",
+						"translation": "Jis mieliau lieka namie.",
+						"focus": "aime mieux",
+						"distractors": [
+							"aime meilleur",
+							"aime plus bien",
+							"aime mieux de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aimer",
+					"adorer",
+					"préférer",
+					"détester",
+					"mieux"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Reflexive verbs and the daily routine (se lever, s'appeler)",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Se lever, s'appeler: sangrąžiniai veiksmažodžiai ir dienotvarkė",
+				"summary": "Sangrąžiniai veiksmažodžiai turi su veiksniu derinamą įvardį: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Prieš balsį me, te, se virsta m', t', s': je m'appelle. Tokie yra daug kasdienių veiksmų: se réveiller, s'habiller, se coucher.",
+				"pattern": [
+					"je me, tu te, il/elle/on se, nous nous, vous vous, ils/elles se (+ m', t', s' prieš balsį)",
+					"se lever: je me lève, nous nous levons; s'appeler: je m'appelle, nous nous appelons",
+					"neiginys: je ne me lève pas; bendratis: je vais me coucher; kūno dalys: je me brosse les dents"
+				],
+				"body": [
+					"Sangrąžinis veiksmažodis turi įvardį, nurodantį atgal į veiksnį. Žodyne bendratis pateikiama su se: se lever (keltis), se réveiller (pabusti), se laver (praustis), s'habiller (rengtis), se coucher (gultis), se reposer (ilsėtis), s'appeler (vadintis, būti kuo vardu). Esamajame laike įvardis keičiasi pagal veiksnį ir stovi prieš veiksmažodį: je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent. Prieš balsį arba nebyliąją h įvardžiai me, te ir se netenka balsio: je m'appelle, tu t'habilles, elle s'habille.",
+					"Daugelis šių veiksmažodžių sangrąžiniai ir lietuvių kalboje (keltis, praustis, rengtis), bet ne visi: se réveiller yra „pabusti“. Lietuvių sangrąžos dalelytė visiems asmenims ta pati (keliuosi, keliesi, keliasi), o prancūzų įvardis kinta, todėl je se lève yra klaida. Įvardis būtinas: vien je lève reiškia „keliu (ką nors)“. Įsidėmėkite s'appeler ir se lever formas, kurių kamienas kinta tose pačiose vietose kaip préférer: je m'appelle (dvi l), nous nous appelons (viena l); je me lève (è), nous nous levons (e).",
+					"Neigiant ne eina prieš įvardį, o pas – po veiksmažodžio: Je ne me réveille pas avant huit heures. Įvardis visada lieka tiesiai prieš veiksmažodį, išskyrus teigiamą liepimą (Lève-toi !). Kai yra bendratis, pavyzdžiui, po aller ar modalinio veiksmažodžio, įvardis stovi prieš bendratį ir vis tiek derinamas su veiksniu: Demain, je vais me lever tôt; Tu dois te reposer. Je vais se lever yra klaida, nors lietuviškai bendratis „keltis“ visiems asmenims vienoda.",
+					"Kalbant apie kūno dalis, vartojamas sangrąžinis veiksmažodis ir žymimasis artikelis, o ne savybinis būdvardis: Je me lave les mains (Plaunuosi rankas), Les enfants se brossent les dents (Vaikai valosi dantis). Lietuviškai čia taip pat pakanka sangrąžos. Įvardis jau pasako, kieno tie dantys, todėl leurs dents čia klaidinga. Kontrastiniai pavyzdžiai rodo nous nous, kai įvardis pakartoja veiksnį (Nous nous levons à sept heures), ir artikelį su kūno dalimis."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Je m'appelle Julie.",
+						"translation": "Mano vardas Julie.",
+						"focus": "m'appelle",
+						"distractors": [
+							"me appelle",
+							"m'appelles",
+							"s'appelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "Nous nous levons à sept heures.",
+						"translation": "Mes keliamės septintą valandą.",
+						"focus": "nous levons",
+						"distractors": [
+							"se levons",
+							"levons",
+							"nous lèvons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Elle s'habille vite le matin.",
+						"translation": "Rytais ji greitai apsirengia.",
+						"focus": "s'habille",
+						"distractors": [
+							"se habille",
+							"s'habiller",
+							"habille"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "Tu te couches tard ?",
+						"translation": "Ar vėlai guliesi?",
+						"focus": "te",
+						"distractors": [
+							"se",
+							"toi",
+							"me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Les enfants se brossent les dents.",
+						"translation": "Vaikai valosi dantis.",
+						"focus": "les dents",
+						"distractors": [
+							"leurs dents",
+							"ses dents",
+							"des dents"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "Je ne me réveille pas avant huit heures.",
+						"translation": "Aš nepabundu anksčiau nei aštuntą valandą.",
+						"focus": "ne me réveille",
+						"distractors": [
+							"me ne réveille",
+							"ne réveille me",
+							"ne se réveille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Vous vous reposez le dimanche ?",
+						"translation": "Ar sekmadieniais ilsitės?",
+						"focus": "vous reposez",
+						"distractors": [
+							"se reposez",
+							"reposez",
+							"vous reposer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-8",
+						"text": "Demain, je vais me lever tôt.",
+						"translation": "Rytoj kelsiuosi anksti.",
+						"focus": "me",
+						"distractors": [
+							"se",
+							"te",
+							"moi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lever",
+					"appeler",
+					"réveiller",
+					"habiller",
+					"coucher",
+					"reposer",
+					"brosser"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Imperative: tu, nous, vous forms (Viens ! Allons-y ! Asseyez-vous)",
+			"lesson": {
+				"id": "a1-imperative",
+				"level": "a1",
+				"title": "Liepiamoji nuosaka: Viens ! Allons-y ! Asseyez-vous !",
+				"summary": "Liepiamoji nuosaka – tai esamojo laiko tu, nous ir vous formos be veiksnio: viens, venons, venez. Veiksmažodžiai su -er netenka tu formos -s: parle, mange. Être ir avoir netaisyklingi: sois, soyons, soyez. Sangrąžinis įvardis eina po brūkšnelio: lève-toi, asseyez-vous.",
+				"pattern": [
+					"tu, nous, vous be įvardžio: finis, finissons, finissez; viens, venons, venez",
+					"-er veiksmažodžiai ir aller netenka tu formos -s: parle ! mange ! va ! (bet vas-y)",
+					"être: sois, soyons, soyez; avoir: aie, ayons, ayez; sangr.: lève-toi, levons-nous, asseyez-vous; ne te lève pas"
+				],
+				"body": [
+					"Įsakymui, prašymui ar patarimui vartojama liepiamoji nuosaka. Ji turi tris formas, kurios imamos iš esamojo laiko tu, nous ir vous formų, tik be asmeninio įvardžio: Finis ton assiette ! (Suvalgyk viską iš lėkštės), Venez ici ! (Ateikite čia), Partons ! (Eikime, vykstame). Nous forma atitinka lietuvių „eikime“, „darykime“: Allons au parc ! Tu arba vous rinkitės taip pat kaip bet kuriame kitame sakinyje ir laikykitės pasirinkimo visame sakinyje: Parle plus fort, s'il te plaît, bet Parlez plus fort, s'il vous plaît.",
+					"Veiksmažodžiai su -er, taip pat aller, netenka tu formos -s: tu parles, bet Parle !, tu manges, bet Mange !, tu vas, bet Va ! Ši -s dėl skambesio grįžta tik prieš įvardžius y ir en: Vas-y ! (Pirmyn!), Manges-en ! Veiksmažodžiai kaip ouvrir ir offrir, kurie esamajame laike gauna -er grupės galūnes, jos taip pat netenka: Ouvre ! Dauguma kitų veiksmažodžių išlaiko tu formą nepakitusią: Viens ! Finis ! Prends ! Keturi veiksmažodžiai turi savas liepiamosios nuosakos formas: être (sois, soyons, soyez), avoir (aie, ayons, ayez), savoir (sache, sachons, sachez) ir vouloir (veuillez, oficialiuose laiškuose). Soyez patients yra dažnas prašymas.",
+					"Teigiamai liepiant sangrąžinis įvardis persikelia po veiksmažodžio, jungiamas brūkšneliu, o te virsta toi: Lève-toi ! (Kelkis!), Levons-nous !, Asseyez-vous ! (Sėskitės!), Repose-toi. Draudžiant įvardis grįžta prieš veiksmažodį ir išlaiko įprastą formą: Ne te lève pas ! Ne vous asseyez pas ici. Pats neiginys sudaromas kaip visada, apgaubiant veiksmažodį: Ne mange pas trop vite.",
+					"Rašant dažnai per klaidą paliekama tu parles -s, o kai kas prideda veiksnį (Tu viens !), ir liepimas virsta teiginiu. Šnekamojoje kalboje prašymas švelninamas žodžiais s'il te plaît ar s'il vous plaît arba klausimu su pouvoir: Tu peux fermer la porte ? Kontrastiniai pavyzdžiai rodo -er veiksmažodžio liepiamąją nuosaką be -s (Parle plus fort) ir toi po veiksmažodžio (Lève-toi)."
+				],
+				"examples": [
+					{
+						"id": "a1-imperative-1",
+						"text": "Parle plus fort, s'il te plaît !",
+						"translation": "Kalbėk garsiau, prašau!",
+						"focus": "Parle",
+						"distractors": [
+							"Parles",
+							"Parlé",
+							"Parlez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-2",
+						"text": "Viens ici !",
+						"translation": "Ateik čia!",
+						"focus": "Viens",
+						"distractors": [
+							"Vien",
+							"Venir",
+							"Vient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-3",
+						"text": "Allons au parc cet après-midi !",
+						"translation": "Eikime šią popietę į parką!",
+						"focus": "Allons",
+						"distractors": [
+							"Allions",
+							"Vas",
+							"Allont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-4",
+						"text": "Asseyez-vous, je vous en prie.",
+						"translation": "Sėskitės, prašau.",
+						"focus": "Asseyez-vous",
+						"distractors": [
+							"Asseyez-toi",
+							"Vous asseyez-vous",
+							"Asseyez-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-5",
+						"text": "Lève-toi, il est tard !",
+						"translation": "Kelkis, jau vėlu!",
+						"focus": "Lève-toi",
+						"distractors": [
+							"Lève-te",
+							"Te lève",
+							"Lèves-toi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-6",
+						"text": "Ne mange pas trop vite.",
+						"translation": "Nevalgyk per greitai.",
+						"focus": "mange",
+						"distractors": [
+							"manges",
+							"manger",
+							"mangé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-7",
+						"text": "Soyez patients, s'il vous plaît.",
+						"translation": "Būkite kantrūs, prašau.",
+						"focus": "Soyez",
+						"distractors": [
+							"Êtes",
+							"Soyiez",
+							"Sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperative-8",
+						"text": "Vas-y, c'est ton tour !",
+						"translation": "Pirmyn, tavo eilė!",
+						"focus": "Vas-y",
+						"distractors": [
+							"Va-y",
+							"Vais-y",
+							"Va-s-y"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"venir",
+					"aller",
+					"être",
+					"avoir",
+					"lever",
+					"asseoir"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Stressed pronouns: moi, toi, lui, elle, nous, vous, eux, elles",
+			"lesson": {
+				"id": "a1-stressed-pronouns",
+				"level": "a1",
+				"title": "Moi, toi, lui, eux: kirčiuotieji įvardžiai",
+				"summary": "Moi, toi, lui, elle, nous, vous, eux, elles vartojami po prielinksnio (avec moi, chez eux), po c'est (c'est toi), vieni arba trumpuose atsakymuose (moi aussi) ir veiksniui pabrėžti (Moi, je préfère le thé).",
+				"pattern": [
+					"moi, toi, lui, elle, nous, vous, eux, elles",
+					"po prielinksnio: avec moi, pour elle, chez eux; po c'est: c'est moi, c'est lui",
+					"pabrėžimas ir trumpi atsakymai: Moi, je reste. Lui, il est médecin. Moi aussi. Et toi ?"
+				],
+				"body": [
+					"Prancūzų kalba turi antrą asmeninių įvardžių eilę – kirčiuotuosius įvardžius: moi, toi, lui, elle, nous, vous, eux, elles. Nous, vous, elle ir elles sutampa su veiksnio įvardžiais, o moi, toi, lui ir eux yra kiti žodžiai. Jie vartojami ten, kur įvardis stovi atskirai nuo veiksmažodžio, o ne kaip įprastas jo veiksnys ar papildinys. Dažniausiai tai būna po prielinksnio: avec moi, pour toi, chez lui, sans elle, devant nous, à côté d'eux. Lietuviškai po prielinksnio keičiame linksnį (su manimi, be manęs, pas mane), o prancūziškai forma visur ta pati – moi. Tu viens avec je ir chez ils yra klaidos.",
+					"Kirčiuotieji įvardžiai vartojami ir po c'est: C'est moi (Tai aš), C'est toi, Paul ? C'est lui. Jie taip pat vartojami vieni arba su kitu žodeliu trumpuose atsakymuose: Et toi ? (O tu?) Moi aussi (Aš irgi). Moi non plus (Aš irgi ne) atsako į neigiamą sakinį: Je n'aime pas le froid. Moi non plus. Po teigiamo sakinio vartokite aussi: Tu as faim ? Moi aussi.",
+					"Kirčiuotasis įvardis gali stovėti sakinio pradžioje arba pabaigoje ir pabrėžti veiksnį, kuris pakartojamas įprastu veiksnio įvardžiu: Moi, je préfère le thé (O aš labiau mėgstu arbatą), Lui, il est médecin, Je reste ici, moi. Lietuviškai užtenka balsu pabrėžti „aš“ ar pridėti „o“. Prancūziškai reikia papildomo įvardžio, nes je, tu, il negali būti kirčiuojami: Je, je préfère yra klaida.",
+					"Eux yra vyriškosios giminės daugiskaita, vartojama ir mišriai grupei; elles tinka tik moterims arba moteriškosios giminės daiktavardžiams, panašiai kaip lietuvių „jie“ ir „jos“: Les filles ? Je pars en vacances avec elles. Nepainiokite kirčiuotojo lui su veiksniu il, o eux – su ils: chez eux, ne chez ils. Kontrastiniai pavyzdžiai rodo eux po prielinksnio (chez eux) ir pabrėžiamąjį lui prieš il."
+				],
+				"examples": [
+					{
+						"id": "a1-stressed-pronouns-1",
+						"text": "Tu viens avec moi ?",
+						"translation": "Ar eini su manimi?",
+						"focus": "moi",
+						"distractors": [
+							"me",
+							"je",
+							"mon"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-2",
+						"text": "Ce soir, nous dînons chez eux.",
+						"translation": "Šįvakar vakarieniaujame pas juos.",
+						"focus": "eux",
+						"distractors": [
+							"ils",
+							"leur",
+							"les"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-3",
+						"text": "Moi, je préfère le thé.",
+						"translation": "O aš labiau mėgstu arbatą.",
+						"focus": "Moi",
+						"distractors": [
+							"Me",
+							"Je",
+							"Mon"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-4",
+						"text": "C'est toi, Paul ?",
+						"translation": "Čia tu, Pauli?",
+						"focus": "toi",
+						"distractors": [
+							"tu",
+							"te",
+							"ton"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-5",
+						"text": "Ce cadeau est pour elle.",
+						"translation": "Ši dovana skirta jai.",
+						"focus": "elle",
+						"distractors": [
+							"la",
+							"sa",
+							"se"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-6",
+						"text": "Lui, il est médecin.",
+						"translation": "O jis yra gydytojas.",
+						"focus": "Lui",
+						"distractors": [
+							"Il",
+							"Le",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-7",
+						"text": "Tu as faim ? Moi aussi.",
+						"translation": "Ar esi alkanas? Aš irgi.",
+						"focus": "Moi aussi",
+						"distractors": [
+							"Je aussi",
+							"Me aussi",
+							"Moi non plus"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stressed-pronouns-8",
+						"text": "Les filles ? Je pars en vacances avec elles.",
+						"translation": "Merginos? Aš su jomis vykstu atostogauti.",
+						"focus": "elles",
+						"distractors": [
+							"eux",
+							"les",
+							"leur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"moi",
+					"toi",
+					"lui",
+					"elle",
+					"nous",
+					"vous",
+					"eux",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Linking ideas: et, ou, mais, parce que, donc, aussi",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Et, ou, mais, parce que, donc, aussi: minčių siejimas",
+				"summary": "Et (ir), ou (arba, ar), mais (bet), parce que (nes), donc (todėl, taigi) ir aussi (taip pat, irgi) jungia žodžius ir sakinius. Ou rašomas be ženklo; où su ženklu reiškia „kur“. Prieš balsį parce que virsta parce qu': parce qu'il pleut.",
+				"pattern": [
+					"et (ir), ou (arba, ar), mais (bet): un thé et un croissant; du thé ou du café ?",
+					"parce que, prieš balsį parce qu' (nes); donc (todėl, taigi); alors (tai, tada, šnekamojoje kalboje)",
+					"aussi (taip pat, irgi) po veiksmažodžio: Ma sœur parle aussi italien; Moi aussi"
+				],
+				"body": [
+					"Pagrindiniai jungiamieji žodžiai vartojami panašiai kaip lietuvių kalboje. Et (ir) jungia žodžius ir sakinius: un thé et un croissant. Ou (arba, ar) siūlo rinktis: Tu veux du thé ou du café ? Mais (bet) reiškia priešpriešą: Il est fatigué, mais il travaille. Atkreipkite dėmesį į rašybą: ou (arba) rašomas be ženklo, o où (kur) – su kairiniu ženklu; abu tariami vienodai, /u/. Žodžio et /e/ raidė t niekada netariama; nepainiokite jo su est (yra).",
+					"Parce que (nes, todėl, kad) nurodo priežastį, po jo eina visas sakinys su veiksmažodžiu: Je reste à la maison parce qu'il pleut. Lietuviškai prieš „nes“ rašome kablelį, o prancūziškai prieš parce que čia jo nėra. Prieš balsį que netenka e: parce qu'il, parce qu'elle, parce qu'on. Parce que il yra klaida. Parce que taip pat atsako į klausimą pourquoi ? (kodėl?): Pourquoi tu apprends le français ? Parce que j'aime la France. Car irgi reiškia „nes“, bet jis oficialesnis, dažniausiai rašytinis ir niekada neatsako į pourquoi.",
+					"Donc (todėl, taigi) nurodo pasekmę: Il pleut, donc nous restons ici. Šnekamojoje kalboje pasekmei dažnesnis alors (tai, tada): Il fait beau, alors on va à la plage. Aussi reiškia „taip pat“, „irgi“. Lietuviškai „taip pat“ dažnai sakome prieš veiksmažodį, o aussi eina po veiksmažodžio arba po kirčiuotojo įvardžio: Ma sœur parle aussi italien, Moi aussi. Rašytinio sakinio pradžioje aussi reiškia „todėl“ ir yra oficialus; norėdami pradžioje pasakyti „taip pat“, vartokite et aussi arba aussi nukelkite po veiksmažodžio.",
+					"Po šių žodžių prancūzų kalbos žodžių tvarka nesikeičia: po parce que eina veiksnys + tarinys, kaip ir pagrindiniame sakinyje (parce qu'il pleut). Kontrastiniai pavyzdžiai rodo skirtumą tarp ou ir où bei parce qu' prieš balsį."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Je prends un thé et un croissant.",
+						"translation": "Imsiu arbatos ir raguolį.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"mais",
+							"donc"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "Tu veux du thé ou du café ?",
+						"translation": "Ar nori arbatos, ar kavos?",
+						"focus": "ou",
+						"distractors": [
+							"où",
+							"mais",
+							"donc"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "Il est fatigué, mais il travaille.",
+						"translation": "Jis pavargęs, bet dirba.",
+						"focus": "mais",
+						"distractors": [
+							"mes",
+							"met",
+							"mai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "Je reste à la maison parce qu'il pleut.",
+						"translation": "Lieku namie, nes lyja.",
+						"focus": "parce qu'il",
+						"distractors": [
+							"parce que il",
+							"parce qu'ils",
+							"pour que il"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "Il pleut, donc nous restons ici.",
+						"translation": "Lyja, todėl liekame čia.",
+						"focus": "donc",
+						"distractors": [
+							"dont",
+							"donne",
+							"donque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "Ma sœur parle aussi italien.",
+						"translation": "Mano sesuo kalba ir itališkai.",
+						"focus": "aussi",
+						"distractors": [
+							"aussi que",
+							"non plus",
+							"autant que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-7",
+						"text": "Pourquoi tu apprends le français ? Parce que j'aime la France.",
+						"translation": "Kodėl mokaisi prancūzų kalbos? Todėl, kad myliu Prancūziją.",
+						"focus": "Parce que",
+						"distractors": [
+							"Parce",
+							"Car",
+							"Donc"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-8",
+						"text": "Il fait beau, alors on va à la plage.",
+						"translation": "Oras gražus, tai einame į paplūdimį.",
+						"focus": "alors",
+						"distractors": [
+							"lors",
+							"alor",
+							"donque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"et",
+					"ou",
+					"mais",
+					"parce que",
+					"donc",
+					"aussi",
+					"alors",
+					"car"
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Passé composé with avoir: regular participles",
+			"lesson": {
+				"id": "a1-passe-compose-avoir",
+				"level": "a1",
+				"title": "Passé composé su avoir: j'ai mangé, nous avons fini",
+				"summary": "Passé composé (sudėtinis būtasis laikas) – tai avoir esamasis laikas + būtojo laiko dalyvis: j'ai mangé, tu as fini, il a attendu. Taisyklingieji dalyviai baigiasi -é (-er veiksmažodžiai), -i (-ir, kaip finir) ir -u (-re). J'ai mangé reiškia ir „valgiau“, ir „esu valgęs“.",
+				"pattern": [
+					"avoir + dalyvis: j'ai, tu as, il a, nous avons, vous avez, ils ont + parlé",
+					"-er → -é (manger → mangé), -ir → -i (finir → fini, choisir → choisi), -re → -u (attendre → attendu)",
+					"neiginys apgaubia avoir: je n'ai pas mangé; trumpi prieveiksmiai prieš dalyvį: j'ai déjà mangé"
+				],
+				"body": [
+					"Passé composé yra kasdienis prancūzų kalbos būtasis laikas. Daugumai veiksmažodžių jis sudaromas iš avoir esamojo laiko ir veiksmažodžio būtojo laiko dalyvio: j'ai mangé, tu as mangé, il a mangé, nous avons mangé, vous avez mangé, ils ont mangé. Juo sakomi praeityje įvykę, užbaigti veiksmai, o lietuviškai jį dažniausiai atitinka būtasis kartinis laikas: Hier, j'ai mangé une pizza (Vakar valgiau picą), J'ai fini mes devoirs (Baigiau ruošti namų darbus). Lietuviškai užtenka vieno žodžio, prancūziškai reikia dviejų. Lietuvių sudėtinės formos sudaromos su „būti“ (esu valgęs), o čia pagalbinis veiksmažodis yra avoir (turėti).",
+					"Taisyklinguosius dalyvius sudaryti lengva. Veiksmažodžiai su -er vietoj -er gauna -é: parler → parlé, manger → mangé, regarder → regardé. Veiksmažodžiai kaip finir vietoj -ir gauna -i: finir → fini, choisir → choisi, réussir → réussi. Taisyklingieji -re veiksmažodžiai vietoj -re gauna -u: attendre → attendu, vendre → vendu, répondre → répondu. Dalyvio -é tariama lygiai taip pat kaip bendraties -er, /e/, todėl žiūrėkite rašybos: j'ai mangé, niekada j'ai manger. Daug dažnų veiksmažodžių (faire, prendre, voir) turi netaisyklingus dalyvius, jų mokomasi A2 lygiu.",
+					"Lietuvių kalbos žodžių tvarka gana laisva, o prancūzų dalyvis eina iškart po avoir arba po trumpo žodelio: J'ai mangé une pizza hier, ne j'ai une pizza mangé. Trumpi prieveiksmiai, pavyzdžiui, déjà, bien, beaucoup, souvent, taip pat pas, stovi tarp avoir ir dalyvio: Vous avez déjà visité Paris ? J'ai bien dormi. Neigiant ne ir pas apgaubia avoir: Je n'ai pas regardé le film, Ils n'ont pas répondu. Lietuvių dalyvis derinamas su veiksniu (jis valgęs, jie valgę), o prancūzų dalyvis su avoir su veiksniu nederinamas: Ils ont choisi, niekada ils ont choisis.",
+					"Keli veiksmažodžiai, daugiausia judėjimo, pavyzdžiui, aller, venir ir partir, taip pat visi sangrąžiniai vietoj avoir vartojami su être; jų mokomasi A2 pamokose. Kol kas vartokite avoir. Klausimai sudaromi kaip esamajame laike: Tu as parlé à Marc ? arba As-tu parlé à Marc ? Kontrastiniai pavyzdžiai rodo neiginį, apgaubiantį avoir (Je n'ai pas regardé le film), ir avoir su dalyviu, kuris nederinamas (Ils ont choisi)."
+				],
+				"examples": [
+					{
+						"id": "a1-passe-compose-avoir-1",
+						"text": "Hier, j'ai mangé une pizza.",
+						"translation": "Vakar valgiau picą.",
+						"focus": "mangé",
+						"distractors": [
+							"manger",
+							"mangez",
+							"mangeait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-2",
+						"text": "Nous avons fini nos devoirs.",
+						"translation": "Mes baigėme ruošti namų darbus.",
+						"focus": "fini",
+						"distractors": [
+							"finis",
+							"finit",
+							"finé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-3",
+						"text": "Elle a attendu le bus vingt minutes.",
+						"translation": "Ji dvidešimt minučių laukė autobuso.",
+						"focus": "attendu",
+						"distractors": [
+							"attendé",
+							"attendi",
+							"attendre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-4",
+						"text": "Tu as parlé à Marc ?",
+						"translation": "Ar kalbėjai su Marcu?",
+						"focus": "as parlé",
+						"distractors": [
+							"es parlé",
+							"as parler",
+							"a parlé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-5",
+						"text": "Je n'ai pas regardé le film.",
+						"translation": "Aš nežiūrėjau to filmo.",
+						"focus": "n'ai pas regardé",
+						"distractors": [
+							"ne pas ai regardé",
+							"n'ai regardé pas",
+							"ne ai pas regardé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-6",
+						"text": "Ils ont choisi un petit hôtel.",
+						"translation": "Jie išsirinko nedidelį viešbutį.",
+						"focus": "ont choisi",
+						"distractors": [
+							"sont choisi",
+							"ont choisis",
+							"ont choisé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-7",
+						"text": "Vous avez déjà visité Paris ?",
+						"translation": "Ar jau esate lankęsi Paryžiuje?",
+						"focus": "avez déjà visité",
+						"distractors": [
+							"avez visité déjà",
+							"déjà avez visité",
+							"avez déjà visiter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passe-compose-avoir-8",
+						"text": "Samedi dernier, nous avons vendu notre voiture.",
+						"translation": "Praėjusį šeštadienį pardavėme savo automobilį.",
+						"focus": "vendu",
+						"distractors": [
+							"vendé",
+							"vendi",
+							"vendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"manger",
+					"finir",
+					"attendre",
+					"choisir",
+					"vendre",
+					"parler"
+				]
+			}
+		}
+	]
+}

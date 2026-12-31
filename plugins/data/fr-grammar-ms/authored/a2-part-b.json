@@ -1,0 +1,2495 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Negation: jamais, rien, personne, plus",
+			"lesson": {
+				"id": "a2-negation-more",
+				"level": "a2",
+				"title": "Penafian lain: ne... jamais, ne... rien, ne... personne, ne... plus",
+				"summary": "Ne... pas ada saudaranya: ne... jamais (tidak pernah), ne... rien (tidak... apa-apa), ne... personne (tidak... sesiapa), ne... plus (tidak lagi). Ne terletak sebelum kata kerja, kata kedua selepasnya; rien dan personne juga boleh memulakan ayat: Personne n'est venu.",
+				"pattern": [
+					"ne + kata kerja + jamais / rien / plus: je ne fume plus, il ne mange rien",
+					"je n'ai jamais vu, je n'ai rien dit · tetapi je n'ai vu personne",
+					"Rien ne marche. Personne n'est venu. · plus de, jamais de + kata nama"
+				],
+				"body": [
+					"Ne... pas hanyalah satu daripada sekumpulan penafian yang berfungsi dengan cara yang sama: ne (n' sebelum vokal) terletak sebelum kata kerja dan kata kedua menyusul selepasnya. Ne... jamais bermaksud tidak pernah: Il ne boit jamais d'alcool. Ne... rien bermaksud tidak... apa-apa: Je ne comprends rien. Ne... personne bermaksud tidak... sesiapa: Je ne connais personne ici. Ne... plus bermaksud tidak lagi: Elle n'habite plus à Lyon. Kata kedua itu menggantikan pas dan tidak digunakan bersamanya, jadi je ne fume pas plus adalah salah jika anda mahu mengatakan “saya tidak merokok lagi”. Kata ganti nama objek tetap berada antara ne dengan kata kerja, seperti dengan pas: Je ne le vois jamais.",
+					"Dalam passé composé, jamais, rien dan plus terletak antara kata kerja bantu dengan partisipel, sama seperti pas: Je n'ai jamais mangé d'escargots; Il n'a rien dit; Nous ne sommes plus retournés là-bas. Personne ialah pengecualian: kata ini terletak selepas partisipel, di tempat objek kata nama: Je n'ai vu personne; Elle n'a invité personne. Selepas jamais dan plus, seperti selepas pas, un, une, du, de la dan des menjadi de: Je n'ai plus de pain; Il ne mange jamais de viande. Selepas être, artikel itu kekal: Ce n'est plus un problème.",
+					"Rien dan personne juga boleh menjadi subjek. Kedua-duanya lalu memulakan ayat, ne masih terletak sebelum kata kerja, dan pas tidak digunakan: Rien ne change; Personne n'a téléphoné. Kata-kata ini boleh digabungkan, sentiasa tanpa pas: Je ne vois plus rien (Saya tidak nampak apa-apa lagi); On ne dit jamais rien (Orang tidak pernah berkata apa-apa). Jika berdiri sendiri, kata ini menjawab soalan: Qui est là ? Personne. Qu'est-ce que tu veux ? Rien. Dalam pertuturan harian, ne sangat kerap digugurkan (J'ai rien vu, Je fume plus); kata kedualah yang membawa maksud penafian. Walau bagaimanapun, tulislah ne. Ne... que kelihatan serupa tetapi bermaksud hanya; ada pelajaran khas tentangnya pada tahap ini.",
+					"Dalam bahasa Melayu, kita berkata “saya tidak nampak sesiapa”: ada satu kata nafi, tidak, dan satu kata lain, sesiapa. Bahasa Perancis juga menggunakan dua kata untuk satu penafian sahaja, jadi personne dan rien sudah membawa maksud sesiapa dan apa-apa selepas ne: Je n'ai vu personne, bukan je n'ai pas vu personne. Perhatikan kedudukan personne dalam passé composé (je n'ai vu personne, bukan je n'ai personne vu) dan jangan lupakan ne apabila rien atau personne menjadi subjek. Ingat juga untuk menambah ne dan mengekalkan de selepas jamais dan plus: Je ne bois plus de café."
+				],
+				"examples": [
+					{
+						"id": "a2-negation-more-1",
+						"text": "Je ne fume plus depuis deux ans.",
+						"translation": "Saya sudah dua tahun tidak merokok lagi.",
+						"focus": "plus",
+						"distractors": [
+							"personne",
+							"non",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-2",
+						"text": "Il n'y a rien dans le frigo.",
+						"translation": "Tidak ada apa-apa di dalam peti sejuk.",
+						"focus": "rien",
+						"distractors": [
+							"pas",
+							"aucun",
+							"nul"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-3",
+						"text": "Je n'ai vu personne au bureau ce matin.",
+						"translation": "Saya tidak nampak sesiapa di pejabat pagi tadi.",
+						"focus": "personne",
+						"distractors": [
+							"rien",
+							"pas",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-4",
+						"text": "Nous n'avons jamais mangé d'escargots.",
+						"translation": "Kami tidak pernah makan siput.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"toujours",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-5",
+						"text": "Personne n'a répondu à mon message.",
+						"translation": "Tiada sesiapa yang menjawab mesej saya.",
+						"focus": "Personne",
+						"distractors": [
+							"Personnes",
+							"Jamais",
+							"Pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-6",
+						"text": "Rien ne change dans ce village.",
+						"translation": "Tiada apa-apa yang berubah di kampung ini.",
+						"focus": "Rien",
+						"distractors": [
+							"Jamais",
+							"Pas",
+							"Plus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-7",
+						"text": "Elle ne boit plus de café le soir.",
+						"translation": "Dia tidak minum kopi lagi pada waktu malam. (dia perempuan)",
+						"focus": "de",
+						"distractors": [
+							"du",
+							"des",
+							"de la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-8",
+						"text": "Je ne vois plus rien sans mes lunettes.",
+						"translation": "Saya tidak nampak apa-apa lagi tanpa cermin mata saya.",
+						"focus": "plus rien",
+						"distractors": [
+							"rien plus",
+							"plus pas",
+							"jamais pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jamais",
+					"rien",
+					"personne",
+					"plus",
+					"ne"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Depuis, il y a, pendant, dans",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "Ungkapan masa: depuis, il y a, pendant, dans, en",
+				"summary": "Kata selama dan dalam masing-masing ada beberapa padanan dalam bahasa Perancis. Depuis + kala kini: sudah berapa lama sesuatu berlangsung (j'habite ici depuis trois ans); il y a: yang lalu; pendant: tempoh; dans: lagi (dari sekarang); en: masa yang diperlukan untuk sesuatu.",
+				"pattern": [
+					"depuis + kala kini: J'habite ici depuis trois ans. (dan masih tinggal di sini)",
+					"il y a + kala lampau: Je suis arrivé il y a trois ans. · pendant: J'ai dormi pendant dix heures.",
+					"dans + masa akan datang: Le train part dans dix minutes. · en: J'ai lu le livre en deux jours."
+				],
+				"body": [
+					"Depuis bermaksud sejak atau sudah selama, untuk perbuatan yang bermula pada masa lampau dan masih berlangsung. Bahasa Perancis menggunakan kala kini di sini, kerana perbuatan itu masih benar sekarang: J'habite à Paris depuis trois ans (Sudah tiga tahun saya tinggal di Paris); Il pleut depuis lundi (Hujan turun sejak hari Isnin). Depuis boleh diikuti jangka masa (depuis trois ans) dan juga titik mula (depuis lundi, depuis 2020). Untuk meletakkan jangka masa di hadapan, katakan Ça fait trois ans que j'habite à Paris atau Il y a trois ans que j'habite à Paris. Soalannya ialah Depuis combien de temps... ? (sudah berapa lama) atau Depuis quand... ? (sejak bila).",
+					"Il y a yang diikuti jangka masa bermaksud yang lalu dan digunakan dengan kala lampau: Je suis arrivé il y a trois ans (Saya tiba tiga tahun yang lalu); Elle a téléphoné il y a une heure. Pendant menyatakan tempoh perbuatan yang sudah selesai atau yang dirancang, dan melihatnya secara keseluruhan: J'ai dormi pendant dix heures; Nous allons rester pendant une semaine. Dengan jangka masa, pendant sering digugurkan: J'ai attendu deux heures. Dengan partir, venir dan aller, tempoh tinggal yang dirancang mengambil pour: Je pars pour deux semaines.",
+					"Untuk masa akan datang, dans bermaksud lagi, dikira dari sekarang: Le film commence dans dix minutes (Filem bermula sepuluh minit lagi); Je reviens dans une heure. En menyatakan berapa lama masa yang diperlukan untuk melakukan sesuatu: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Bandingkan Je fais le trajet en vingt minutes (perjalanan itu mengambil masa dua puluh minit) dengan Je pars dans vingt minutes (saya bertolak dua puluh minit lagi). En juga digunakan dengan bulan, tahun dan kebanyakan musim (en mai, en 2025, en été); hal ini diterangkan dalam pelajaran lain pada tahap ini.",
+					"Kata sudah dalam “sudah tiga tahun saya tinggal di sini” mudah membuat kita memilih kala lampau. Dalam bahasa Perancis ayat ini ialah J'habite ici depuis trois ans, bukan j'ai habité ici depuis trois ans, yang tidak akan dikatakan oleh penutur bahasa Perancis. Jangan terjemahkan “untuk dua minggu” atau “selama dua minggu” dengan pour kecuali selepas partir, venir dan aller. Hati-hati juga dengan kata dalam: “dalam dua hari” sebagai masa yang diperlukan ialah en deux jours, tetapi “dalam sepuluh minit lagi” ialah dans dix minutes, bukan en."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "J'apprends le français depuis six mois.",
+						"translation": "Sudah enam bulan saya belajar bahasa Perancis. (dan masih belajar)",
+						"focus": "depuis",
+						"distractors": [
+							"il y a",
+							"avant",
+							"vers"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Je suis arrivé à Paris il y a trois ans.",
+						"translation": "Saya tiba di Paris tiga tahun yang lalu.",
+						"focus": "il y a",
+						"distractors": [
+							"dans",
+							"pendant",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Nous avons attendu le bus pendant quarante minutes.",
+						"translation": "Kami menunggu bas selama empat puluh minit. (sudah selesai)",
+						"focus": "pendant",
+						"distractors": [
+							"depuis",
+							"dans",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "Le film commence dans dix minutes.",
+						"translation": "Filem itu bermula sepuluh minit lagi.",
+						"focus": "dans",
+						"distractors": [
+							"en",
+							"depuis",
+							"il y a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "J'ai lu ce livre en deux jours.",
+						"translation": "Saya habis membaca buku ini dalam masa dua hari.",
+						"focus": "en",
+						"distractors": [
+							"dans",
+							"depuis",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "Il pleut depuis lundi.",
+						"translation": "Hujan turun sejak hari Isnin. (dan masih turun)",
+						"focus": "depuis",
+						"distractors": [
+							"pendant",
+							"il y a",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Ça fait une heure que je t'attends !",
+						"translation": "Sudah sejam saya menunggu kamu!",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-8",
+						"text": "Je pars en vacances pour deux semaines.",
+						"translation": "Saya akan pergi bercuti selama dua minggu. (tempoh yang dirancang)",
+						"focus": "pour",
+						"distractors": [
+							"depuis",
+							"il y a",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"depuis",
+					"pendant",
+					"dans",
+					"pour",
+					"en"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Venir de, être en train de",
+			"lesson": {
+				"id": "a2-venir-de",
+				"level": "a2",
+				"title": "Venir de + infinitif (baru sahaja) dan être en train de",
+				"summary": "Venir de + infinitif menyatakan bahawa sesuatu baru sahaja berlaku: Je viens de manger (Saya baru sahaja makan). Être en train de + infinitif menekankan bahawa perbuatan sedang berlangsung: Je suis en train de travailler (Saya sedang bekerja). Seperti aller + infinitif, masanya hampir dengan kini.",
+				"pattern": [
+					"venir (kala kini) + de + infinitif: Je viens de manger. (Saya baru sahaja makan.)",
+					"être en train de + infinitif: Il est en train de travailler. (Dia sedang bekerja.)",
+					"lampau: je venais de... / j'étais en train de... quand... · aller + infinitif: tidak lama lagi"
+				],
+				"body": [
+					"Masa lampau dekat dibina dengan venir dalam kala kini, de (d' sebelum vokal) dan infinitif: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. Maksudnya baru sahaja: Le train vient de partir (Kereta api baru sahaja bertolak). Kata ganti nama objek terletak sebelum infinitif: Je viens de le voir; Elle vient de me l'expliquer. Bentuk ini ialah cerminan aller + infinitif, iaitu masa hadapan dekat: je vais manger (saya akan makan), je viens de manger (saya baru sahaja makan).",
+					"Dalam cerita tentang masa lampau, venir menggunakan imparfait: je venais de, nous venions de. Maksudnya ketika itu baru sahaja, dan bentuk ini sering menjadi latar bagi peristiwa yang berikutnya: Nous venions de nous coucher quand le téléphone a sonné. Tanpa de, venir mengekalkan maksud biasanya, iaitu datang: Il vient manger ce soir bermaksud Dia datang makan malam ini, manakala Il vient de manger bermaksud Dia baru sahaja makan. Satu kata kecil mengubah seluruh ayat, jadi dengarlah dengan teliti.",
+					"Être en train de + infinitif menyatakan bahawa perbuatan sedang berlangsung sekarang, pada saat ini juga: Ne le dérange pas, il est en train de travailler. Kala kini bahasa Perancis sendiri sudah merangkumi maksud sedang (je travaille boleh bermaksud saya bekerja dan juga saya sedang bekerja), jadi gunakan en train de hanya apabila anda mahu menekankan bahawa sesuatu sedang berlangsung, selalunya untuk menjelaskan mengapa seseorang tidak dapat melakukan perkara lain. Pada masa lampau, bentuk ini mengambil imparfait dan sering diganggu oleh passé composé: J'étais en train de cuisiner quand tu as appelé.",
+					"Dalam bahasa Melayu, baru sahaja ialah kata yang ditambah pada ayat, jadi kita cenderung mencari satu kata yang sepadan dan berkata j'ai juste mangé, tetapi ayat itu bermaksud saya cuma makan. Gunakan venir de; dalam pertuturan anda juga akan mendengar je viens juste de, yang menambah penekanan. Jangan bina bentuk sedang dengan être dan kata kerja sahaja: je suis travailler tidak wujud. Je suis en train de pula tidak diperlukan setiap kali bahasa Melayu menggunakan sedang."
+				],
+				"examples": [
+					{
+						"id": "a2-venir-de-1",
+						"text": "Je viens de finir mon travail.",
+						"translation": "Saya baru sahaja menyiapkan kerja saya.",
+						"focus": "viens",
+						"distractors": [
+							"vais",
+							"suis",
+							"venu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-2",
+						"text": "Le train vient de partir, on l'a raté.",
+						"translation": "Kereta api baru sahaja bertolak, kita terlepas.",
+						"focus": "de",
+						"distractors": [
+							"que",
+							"en",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-3",
+						"text": "Mes parents viennent d'arriver à la gare.",
+						"translation": "Ibu bapa saya baru sahaja tiba di stesen.",
+						"focus": "viennent",
+						"distractors": [
+							"vient",
+							"venons",
+							"venez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-4",
+						"text": "Nous venions de nous coucher quand le téléphone a sonné.",
+						"translation": "Kami baru sahaja masuk tidur ketika telefon berdering. (pada masa lampau)",
+						"focus": "venions",
+						"distractors": [
+							"sommes venus",
+							"venons",
+							"viendrons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-5",
+						"text": "Ne le dérange pas, il est en train de travailler.",
+						"translation": "Jangan ganggu dia, dia sedang bekerja.",
+						"focus": "en train de",
+						"distractors": [
+							"en train à",
+							"au train de",
+							"dans le train de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-6",
+						"text": "Nous étions en train de dîner quand tu as appelé.",
+						"translation": "Kami sedang makan malam ketika kamu menelefon.",
+						"focus": "étions",
+						"distractors": [
+							"sommes",
+							"avons été",
+							"avions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-7",
+						"text": "Elle vient de me l'expliquer.",
+						"translation": "Dia baru sahaja menerangkannya kepada saya.",
+						"focus": "me",
+						"distractors": [
+							"moi",
+							"je",
+							"m'a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-8",
+						"text": "Qu'est-ce que tu es en train de lire ?",
+						"translation": "Kamu sedang membaca apa?",
+						"focus": "tu es",
+						"distractors": [
+							"tu as",
+							"tu est",
+							"tu sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"être",
+					"train"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Quel and lequel",
+			"lesson": {
+				"id": "a2-quel-lequel",
+				"level": "a2",
+				"title": "Yang mana? Quel, quelle dan lequel, laquelle",
+				"summary": "Quel (yang mana, apa) bersesuaian dengan kata namanya: quel train, quelle heure, quels livres, quelles robes. Quel juga terletak sebelum être (Quelle est ton adresse ?) dan dalam seruan (Quel dommage !). Lequel, laquelle, lesquels, lesquelles menggantikan quel + kata nama: yang mana satu.",
+				"pattern": [
+					"quel, quelle, quels, quelles + kata nama: Quel train ? Quelle heure ? Quels livres ?",
+					"quel + être + kata nama: Quelle est ton adresse ? · seruan: Quelle belle journée !",
+					"lequel, laquelle, lesquels, lesquelles: yang mana (satu) · auquel, duquel"
+				],
+				"body": [
+					"Quel menanyakan yang mana atau apa tentang sesuatu kata nama dan bersesuaian dengannya dari segi jantina dan bilangan: quel train, quelle heure, quels films, quelles chaussures. Keempat-empat bentuk ini berbunyi sama, /kɛl/, kecuali liaison sebelum vokal dalam bentuk jamak: quels amis /kɛlz‿ami/. Quel boleh berada di awal (Quel film tu veux voir ?), kekal selepas kata kerja dalam pertuturan santai (Tu veux voir quel film ?) atau digunakan dengan penyongsangan subjek (Quel film veux-tu voir ?). Jika ada kata sendi nama, kata sendi itu terletak di hadapan: À quelle heure ? De quel côté ? Dans quelle ville ?",
+					"Sebelum être, quel berdiri sendiri dan bersesuaian dengan kata nama yang menyusul: Quel est ton numéro ? Quelle est la date d'aujourd'hui ? Quels sont tes horaires ? Beginilah bahasa Perancis menanyakan alamat, nama atau masalah seseorang: Quelle est ton adresse ? (bukan qu'est ton adresse). Quel juga memulakan seruan, tanpa artikel: Quel dommage ! (Sayangnya!), Quelle chance ! (Bertuahnya!), Quelle belle journée ! (Indahnya hari ini!).",
+					"Lequel menggantikan quel + kata nama apabila kata nama itu sudah diketahui: yang mana satu. Kata ini ialah le, la, les yang dicantumkan dengan quel, dan kedua-dua bahagiannya berubah: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ? Parmi ces robes, laquelle préfères-tu ? Selepas à dan de, artikel bercantum seperti biasa: auquel, auxquels, auxquelles (tetapi à laquelle), duquel, desquels, desquelles (tetapi de laquelle): Il y a trois musées. Auquel veux-tu aller ?",
+					"Dalam bahasa Melayu kita bertanya “Apa nama kamu?”, lalu mudah tersilap menggunakan que: qu'est-ce que est ton nom adalah salah; gunakan Quel est ton nom ? atau, lebih semula jadi, Comment tu t'appelles ? “Yang mana” pula tidak berubah dalam bahasa Melayu, sama ada ada kata nama atau tidak. Jangan gunakan quel tanpa kata nama untuk maksud yang mana satu: Quel veux-tu ? mesti menjadi Lequel veux-tu ? Jangan pula tambahkan artikel dalam seruan: Quelle surprise !, bukan quelle une surprise."
+				],
+				"examples": [
+					{
+						"id": "a2-quel-lequel-1",
+						"text": "Quelle heure est-il ?",
+						"translation": "Pukul berapa sekarang?",
+						"focus": "Quelle",
+						"distractors": [
+							"Quel",
+							"Quelles",
+							"Qu'elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-2",
+						"text": "Quel est ton numéro de téléphone ?",
+						"translation": "Apakah nombor telefon kamu?",
+						"focus": "Quel",
+						"distractors": [
+							"Qu'est",
+							"Quelle",
+							"Que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-3",
+						"text": "Quels films est-ce que tu aimes ?",
+						"translation": "Filem apa yang kamu suka? (lebih daripada satu)",
+						"focus": "Quels",
+						"distractors": [
+							"Quelles",
+							"Quel",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-4",
+						"text": "Tu préfères quelle robe, la bleue ou la rouge ?",
+						"translation": "Kamu lebih suka gaun yang mana, yang biru atau yang merah?",
+						"focus": "quelle",
+						"distractors": [
+							"quel",
+							"laquelle",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-5",
+						"text": "J'ai deux vélos. Lequel veux-tu ?",
+						"translation": "Saya ada dua buah basikal. Yang mana satu kamu mahu?",
+						"focus": "Lequel",
+						"distractors": [
+							"Quel",
+							"Laquelle",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-6",
+						"text": "Parmi ces chaussures, lesquelles te plaisent ?",
+						"translation": "Antara kasut-kasut ini, yang mana kamu suka? (lebih daripada satu)",
+						"focus": "lesquelles",
+						"distractors": [
+							"lesquels",
+							"quelles",
+							"laquelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-7",
+						"text": "Quelle belle journée !",
+						"translation": "Indahnya hari ini!",
+						"focus": "Quelle",
+						"distractors": [
+							"Quelle une",
+							"Quel",
+							"Comme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-8",
+						"text": "Il y a trois musées ici. Auquel veux-tu aller ?",
+						"translation": "Ada tiga buah muzium di sini. Yang mana satu kamu mahu pergi?",
+						"focus": "Auquel",
+						"distractors": [
+							"Lequel",
+							"À lequel",
+							"Duquel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quel",
+					"lequel"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Quelque chose, quelqu'un, chaque, tout",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Kata tak tentu: quelque chose, quelqu'un, chaque, chacun, tout, tous",
+				"summary": "Quelque chose (sesuatu) dan quelqu'un (seseorang) mengambil de sebelum adjektif: quelque chose de bon. Chaque (setiap) digunakan dengan kata nama tunggal, chacun berdiri sendiri. Tout bersesuaian dengan kata nama: tout le temps, toute la journée, tous les jours, toutes les semaines.",
+				"pattern": [
+					"quelque chose, quelqu'un · quelque chose de bon, quelqu'un d'intéressant",
+					"chaque + kata nama tunggal: chaque jour · chacun, chacune: masing-masing (kata kerja tunggal)",
+					"tout le, toute la, tous les, toutes les + kata nama · tout (segala-galanya) · tous /tus/ (semuanya)"
+				],
+				"body": [
+					"Quelque chose bermaksud sesuatu, atau apa-apa dalam soalan: Tu veux quelque chose ? Quelqu'un bermaksud seseorang, atau sesiapa dalam soalan: Quelqu'un a appelé ? Kedua-duanya maskulin dan tunggal, dan adjektif selepasnya disambungkan dengan de: quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent. Pasangan nafinya ialah kata-kata daripada pelajaran penafian: ne... rien dan ne... personne. Tu as vu quelqu'un ? Non, je n'ai vu personne.",
+					"Chaque bermaksud setiap atau tiap-tiap. Kata ini terletak sebelum kata nama tunggal dan tidak pernah berubah: chaque jour, chaque semaine, chaque élève. Chaque tiada bentuk jamak, jadi chaques tidak wujud. Apabila kata nama digugurkan, gunakan kata ganti nama chacun, atau chacune untuk kata nama feminin: Chacun apporte quelque chose (Masing-masing membawa sesuatu); Les chambres ont chacune une salle de bains. Kata kerja selepas subjek chacun adalah tunggal.",
+					"Tout bersesuaian dengan kata namanya dan diikuti artikel: tout le temps, toute la journée, tous les jours, toutes les semaines. Kata seperti mon atau ce boleh menggantikan artikel: tous mes amis. Tous les jours dan chaque jour kedua-duanya bermaksud setiap hari; toute la journée bermaksud sepanjang hari. Tout le monde bermaksud semua orang dan mengambil kata kerja tunggal: Tout le monde est là. Jika berdiri sendiri, tout bermaksud segala-galanya: J'ai tout compris. Tous dan toutes juga boleh menjadi kata ganti nama dengan maksud semuanya: Mes amis sont tous venus. Kata ganti nama tous disebut /tus/, dengan bunyi s, manakala tous sebelum kata nama disebut /tu/: tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
+					"Dalam bahasa Melayu, sesuatu boleh diikuti terus oleh yang dan adjektif (sesuatu yang menarik), jadi kita mudah melupakan de selepas quelque chose dan quelqu'un: sesuatu yang menarik ialah quelque chose d'intéressant, bukan quelque chose intéressant, dan sesuatu yang sedap ialah quelque chose de bon. Semua orang ialah tout le monde dengan kata kerja tunggal, walaupun maksudnya ramai (tout le monde sont adalah salah). Setiap hari ialah tous les jours, dengan kata nama jamak, atau chaque jour, dengan kata nama tunggal."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tu veux boire quelque chose ?",
+						"translation": "Kamu mahu minum apa-apa?",
+						"focus": "quelque chose",
+						"distractors": [
+							"quelque choses",
+							"quelqu'un",
+							"chaque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "J'ai rencontré quelqu'un de très sympathique.",
+						"translation": "Saya bertemu dengan seseorang yang sangat baik hati.",
+						"focus": "de",
+						"distractors": [
+							"d'un",
+							"qui",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Chaque matin, je prends le bus à sept heures.",
+						"translation": "Setiap pagi saya naik bas pada pukul tujuh.",
+						"focus": "Chaque",
+						"distractors": [
+							"Chaques",
+							"Chacun",
+							"Tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Chacun apporte quelque chose à manger.",
+						"translation": "Masing-masing membawa sesuatu untuk dimakan.",
+						"focus": "Chacun",
+						"distractors": [
+							"Chaque",
+							"Chacuns",
+							"Tous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Il a plu toute la journée.",
+						"translation": "Hujan turun sepanjang hari.",
+						"focus": "toute",
+						"distractors": [
+							"tout",
+							"toutes",
+							"tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Je vais à la piscine tous les samedis.",
+						"translation": "Saya pergi ke kolam renang setiap hari Sabtu.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Mes amis sont tous venus à ma fête.",
+						"translation": "Kawan-kawan saya semuanya datang ke parti saya.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Tout le monde est content.",
+						"translation": "Semua orang gembira.",
+						"focus": "est",
+						"distractors": [
+							"sont",
+							"êtes",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quelque chose",
+					"quelqu'un",
+					"chaque",
+					"chacun",
+					"tout"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Possessive pronouns: le mien, le tien...",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama milik: le mien, la tienne, les leurs",
+				"summary": "Kata ganti nama milik menggantikan penentu milik dan kata namanya: ta voiture menjadi la tienne (kamu punya). Artikel dan kata ganti nama bersesuaian dengan benda yang dimiliki, bukan dengan pemiliknya: Paul cherche sa veste, c'est la sienne. Le nôtre dan le vôtre bertanda sirkumfleks.",
+				"pattern": [
+					"le mien, la mienne, les miens, les miennes · le tien... · le sien...",
+					"le nôtre, la nôtre, les nôtres · le vôtre... · le leur, la leur, les leurs",
+					"bersesuaian dengan benda yang dimiliki: ta voiture → la tienne · au mien, du tien, des leurs"
+				],
+				"body": [
+					"Kata ganti nama milik mewakili penentu milik bersama kata namanya, supaya kata nama itu tidak perlu diulang: Ce n'est pas mon vélo, c'est le tien (itu kamu punya). Setiap satu terdiri daripada artikel dan kata milik: le mien, la mienne, les miens, les miennes (saya punya); le tien, la tienne, les tiens, les tiennes (kamu punya, untuk tu); le sien, la sienne, les siens, les siennes (dia punya). Untuk beberapa pemilik: le nôtre, la nôtre, les nôtres (kami atau kita punya); le vôtre, la vôtre, les vôtres (anda atau kamu semua punya, untuk vous); le leur, la leur, les leurs (mereka punya).",
+					"Seperti mon, ma, mes, bentuknya bersesuaian dengan benda yang dimiliki, bukan dengan pemiliknya. Paul cherche sa veste. C'est la sienne ? menggunakan la sienne kerana veste adalah feminin, walaupun Paul seorang lelaki; Marie a perdu son sac, et Paul a perdu le sien menggunakan le sien kerana sac adalah maskulin. Jadi le sien dan la sienne masing-masing boleh merujuk kepada pemilik lelaki atau perempuan, sama seperti dia punya, dan hanya konteks yang menjelaskannya. Le nôtre dan le vôtre mempunyai sirkumfleks dan o tertutup, /lə notʁ/, manakala penentu notre dan votre tidak bertanda dan mempunyai o terbuka, /nɔtʁ/.",
+					"Artikel bercantum dengan à dan de seperti biasa: au mien, aux tiens, du sien, des leurs. Je pense à mes vacances, et toi, tu penses aux tiennes; Ils ont parlé des leurs. Untuk sekadar menyatakan siapa pemilik sesuatu benda, bahasa Perancis sering memilih être à + kata ganti nama bertekanan: Ce stylo est à moi (Pen ini milik saya); C'est à qui ? C'est à elle. Le mien digunakan apabila anda memilih satu benda daripada beberapa benda atau membuat perbandingan: Ton jardin est plus grand que le mien.",
+					"Dalam bahasa Melayu, saya punya atau dia punya tidak berubah mengikut benda, jadi kita perlu membiasakan diri bertanya dahulu: apakah jantina kata namanya? Jangan memilih bentuk mengikut pemiliknya, contohnya le sien untuk jaket Paul (la veste) atau la sienne untuk beg Marie (le sac); biar kata nama yang menentukan. Jangan lupakan artikel (c'est mien adalah salah dalam bahasa Perancis moden) atau sirkumfleks pada nôtre dan vôtre."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "Ce n'est pas ma clé, c'est la tienne.",
+						"translation": "Itu bukan kunci saya, itu kunci kamu.",
+						"focus": "la tienne",
+						"distractors": [
+							"le tien",
+							"la tien",
+							"les tiennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Mon vélo est rouge, et le tien ?",
+						"translation": "Basikal saya berwarna merah, kamu punya pula?",
+						"focus": "le tien",
+						"distractors": [
+							"la tienne",
+							"le tienne",
+							"ton"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Marie a oublié son parapluie, alors je lui prête le mien.",
+						"translation": "Marie terlupa membawa payungnya, jadi saya meminjamkan payung saya kepadanya.",
+						"focus": "le mien",
+						"distractors": [
+							"la mienne",
+							"mon",
+							"les miens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Paul cherche sa veste. C'est la sienne ?",
+						"translation": "Paul sedang mencari jaketnya. Adakah ini dia punya?",
+						"focus": "la sienne",
+						"distractors": [
+							"le sien",
+							"la sien",
+							"sa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nos enfants jouent avec les vôtres.",
+						"translation": "Anak-anak kami bermain dengan anak-anak anda.",
+						"focus": "les vôtres",
+						"distractors": [
+							"les votres",
+							"vos",
+							"les vôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Leur maison est plus grande que la nôtre.",
+						"translation": "Rumah mereka lebih besar daripada rumah kami.",
+						"focus": "la nôtre",
+						"distractors": [
+							"la notre",
+							"notre",
+							"le nôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "J'ai parlé de mes vacances, ils ont parlé des leurs.",
+						"translation": "Saya bercerita tentang percutian saya, mereka bercerita tentang percutian mereka.",
+						"focus": "des leurs",
+						"distractors": [
+							"de les leurs",
+							"de leurs",
+							"des leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-8",
+						"text": "Ce stylo est à moi, pas à toi.",
+						"translation": "Pen ini milik saya, bukan milik kamu.",
+						"focus": "à moi",
+						"distractors": [
+							"à me",
+							"à mien",
+							"de moi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mien",
+					"tien",
+					"sien",
+					"nôtre",
+					"vôtre",
+					"leur"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Celui, celle, ceux, celles",
+			"lesson": {
+				"id": "a2-demonstrative-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama tunjuk: celui, celle, ceux, celles (-ci, -là)",
+				"summary": "Celui, celle, ceux, celles bermaksud yang (ini, itu...) dan menggantikan kata nama yang sudah disebut. Kata ini tidak berdiri sendiri: mesti diikuti -ci atau -là (celle-ci, yang ini), de (celui de Marc, Marc punya) atau qui atau que (ceux qui veulent). Ça mewakili perkara yang tidak dinamakan.",
+				"pattern": [
+					"celui (m.), celle (f.), ceux (m. jamak), celles (f. jamak)",
+					"+ -ci / -là: celui-ci, celle-là · + de: celui de Marc · + qui / que: celle que je préfère",
+					"ça, cela untuk idea atau benda yang tidak dinamakan: Ça coûte combien ?"
+				],
+				"body": [
+					"Celui dan bentuk-bentuknya menggantikan kata nama yang sudah diketahui, supaya tidak perlu diulang, dan bersesuaian dengannya: celui untuk maskulin tunggal, celle untuk feminin tunggal, ceux untuk maskulin jamak, celles untuk feminin jamak. Ceux disebut /sø/. Seperti kata yang dalam “yang ini” atau “yang merah”, kata ini tidak boleh berdiri sendiri di akhir ayat: mesti ada sesuatu selepasnya, iaitu -ci atau -là, de, atau kata ganti nama relatif.",
+					"Dengan -ci dan -là, maksudnya yang ini dan yang itu: Quelle veste préfères-tu ? Celle-ci ou celle-là ? Secara tepatnya, -ci lebih dekat dan -là lebih jauh, tetapi dalam pertuturan harian -là digunakan untuk kedua-duanya, dan -ci muncul terutamanya apabila dua benda dibandingkan. Dengan de, kata ini menyatakan siapa pemilik sesuatu: Ce n'est pas mon livre, c'est celui de Marc (itu Marc punya). Kata ini juga menjelaskan yang mana: Je préfère le train de huit heures à celui de dix heures.",
+					"Sebelum qui, que, où dan dont, maksudnya orang yang, yang, mereka yang: Ceux qui veulent venir peuvent s'inscrire; C'est celle que j'écoute tout le temps; Parmi les chambres, celle qui donne sur la mer est la plus chère. Untuk perkara atau idea yang tiada kata nama, bahasa Perancis menggunakan ça dalam pertuturan dan cela dalam tulisan: Ça ne me plaît pas; Cela dépend. Ceci (ini) jarang digunakan dan kebanyakannya dalam tulisan. Ça tidak menggantikan orang atau kata nama yang sudah disebut apabila anda mahu mengatakan yang ini atau yang itu.",
+					"Untuk “itu Marc punya”, jangan katakan c'est le de Marc: bahasa Perancis memerlukan celui de Marc. Jangan tinggalkan celui sendirian seperti dalam je préfère celui; tambahkan -ci atau -là. Jangan gunakan ça untuk kata nama yang sudah disebut jika maksudnya yang ini: Tu veux quelle pomme ? Celle-ci (bukan ça). Celui-ci, celui-là, celui de Marc dan celui qui bermaksud yang ini, yang itu, Marc punya dan orang yang; ceux qui ialah mereka yang. Kata yang dalam bahasa Melayu tidak berubah, tetapi kata ganti nama Perancis ini mengambil jantina kata nama yang digantikannya."
+				],
+				"examples": [
+					{
+						"id": "a2-demonstrative-pronouns-1",
+						"text": "Quelle veste préfères-tu ? Celle-ci ou celle-là ?",
+						"translation": "Jaket mana yang kamu lebih suka? Yang ini atau yang itu?",
+						"focus": "celle-là",
+						"distractors": [
+							"celui-là",
+							"celles-là",
+							"cela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-2",
+						"text": "Ce n'est pas mon livre, c'est celui de Marc.",
+						"translation": "Itu bukan buku saya, itu buku Marc.",
+						"focus": "celui",
+						"distractors": [
+							"celle",
+							"ce",
+							"ceux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-3",
+						"text": "Ces gâteaux sont bons, mais je préfère ceux de ma grand-mère.",
+						"translation": "Kek-kek ini sedap, tetapi saya lebih suka kek nenek saya.",
+						"focus": "ceux",
+						"distractors": [
+							"celles",
+							"ceux-ci",
+							"cela"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-4",
+						"text": "Parmi les chambres, celle qui donne sur la mer est la plus chère.",
+						"translation": "Antara bilik-bilik itu, yang menghadap laut paling mahal.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-5",
+						"text": "Tu connais cette chanson ? C'est celle que j'écoute tout le temps.",
+						"translation": "Kamu tahu lagu ini? Inilah yang saya dengar sepanjang masa.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"cette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-6",
+						"text": "Ceux qui veulent venir peuvent s'inscrire ici.",
+						"translation": "Mereka yang mahu datang boleh mendaftar di sini.",
+						"focus": "Ceux",
+						"distractors": [
+							"Celui",
+							"Ces",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-7",
+						"text": "Ça ne me plaît pas du tout.",
+						"translation": "Saya langsung tidak suka hal itu.",
+						"focus": "Ça",
+						"distractors": [
+							"Celui",
+							"Ce",
+							"Celle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-8",
+						"text": "Mes clés ? Ce sont celles-ci, sur la table.",
+						"translation": "Kunci saya? Yang ini, di atas meja. (beberapa batang kunci)",
+						"focus": "celles-ci",
+						"distractors": [
+							"ceux-ci",
+							"celle-ci",
+							"ces-ci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"celui",
+					"ça",
+					"cela"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Conditionnel: politeness and wishes",
+			"lesson": {
+				"id": "a2-conditionnel-politeness",
+				"level": "a2",
+				"title": "Conditionnel présent untuk kesopanan dan keinginan: je voudrais, tu pourrais",
+				"summary": "Conditionnel melembutkan permintaan serta menyatakan keinginan dan nasihat: Je voudrais un café; Pourriez-vous m'aider ? J'aimerais voyager; Tu devrais te reposer. Bentuknya ialah kata dasar kala hadapan dengan akhiran imparfait: -ais, -ais, -ait, -ions, -iez, -aient.",
+				"pattern": [
+					"kata dasar kala hadapan + akhiran imparfait: -ais, -ais, -ait, -ions, -iez, -aient",
+					"je voudrais, j'aimerais, tu pourrais, vous pourriez, tu devrais, il faudrait",
+					"Je voudrais un café. Pourriez-vous m'aider ? Tu devrais te reposer."
+				],
+				"body": [
+					"Conditionnel présent menggabungkan dua perkara yang sudah anda ketahui: kata dasar futur simple dan akhiran imparfait. Parler menjadi je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient; finir menjadi je finirais, prendre menjadi je prendrais. Setiap kata kerja yang tidak teratur dalam kala hadapan juga tidak teratur di sini dengan cara yang sama: vouloir menjadi je voudrais, pouvoir je pourrais, devoir je devrais, avoir j'aurais, être je serais, faire je ferais, aller j'irais, venir je viendrais, falloir il faudrait.",
+					"Pada tahap ini, kegunaannya yang paling kerap ialah kesopanan. Je voudrais ialah cara biasa untuk meminta sesuatu di kedai atau kafe, sedangkan je veux kedengaran kasar: Je voudrais deux croissants, s'il vous plaît. Pourriez-vous... ? dan Tu pourrais... ? melembutkan permintaan: Pourriez-vous parler plus lentement ? Vous auriez... ? menanyakan sama ada sesuatu itu ada: Vous auriez une table pour quatre ?",
+					"Conditionnel juga menyatakan keinginan dan nasihat. J'aimerais dan je voudrais menyatakan apa yang anda ingini: J'aimerais visiter le Japon un jour; Ça me ferait plaisir. Tu devrais dan vous devriez memberikan nasihat (kamu atau anda patut): Tu devrais te reposer. Il faudrait bermaksud sepatutnya atau kita perlu. On pourrait membuat cadangan yang lembut: On pourrait aller au cinéma. Ayat dengan si (kalaulah saya kaya, saya akan...) dipelajari pada tahap berikutnya.",
+					"Je voudrais /vudʁɛ/ dan kala hadapan je voudrai /vudʁe/ dibezakan oleh penutur yang teliti, tetapi ramai orang di Perancis menyebut kedua-duanya dengan cara yang sama; dalam tulisan, conditionnel untuk je berakhir dengan -s: je voudrais, j'aimerais. Dalam bahasa Melayu, kita melembutkan permintaan dengan menambah kata seperti boleh, tolong atau ingin, dan memberikan nasihat dengan patut; kata kerja sendiri tidak berubah. Dalam bahasa Perancis, jangan cari kata tambahan: akhiran kata kerja vouloir, pouvoir dan devoir yang membawa maksud itu."
+				],
+				"examples": [
+					{
+						"id": "a2-conditionnel-politeness-1",
+						"text": "Je voudrais deux croissants, s'il vous plaît.",
+						"translation": "Saya ingin membeli dua biji croissant, boleh? (permintaan sopan)",
+						"focus": "voudrais",
+						"distractors": [
+							"vouldrais",
+							"vouderais",
+							"voudrai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-2",
+						"text": "Pourriez-vous parler plus lentement ?",
+						"translation": "Bolehkah anda bercakap dengan lebih perlahan? (permintaan sopan)",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pouvriez",
+							"Pourraient",
+							"Pourrais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-3",
+						"text": "J'aimerais visiter le Japon un jour.",
+						"translation": "Saya ingin melawat Jepun suatu hari nanti.",
+						"focus": "aimerais",
+						"distractors": [
+							"aimrais",
+							"aimerait",
+							"aimeriez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-4",
+						"text": "Tu devrais te reposer un peu.",
+						"translation": "Kamu patut berehat sedikit.",
+						"focus": "devrais",
+						"distractors": [
+							"devrait",
+							"doivrais",
+							"deverais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-5",
+						"text": "Vous auriez une table pour quatre ?",
+						"translation": "Adakah anda mempunyai meja untuk empat orang? (pertanyaan sopan)",
+						"focus": "auriez",
+						"distractors": [
+							"avriez",
+							"auraient",
+							"aurait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-6",
+						"text": "On pourrait aller au cinéma ce soir.",
+						"translation": "Kita boleh pergi ke pawagam malam ini. (cadangan)",
+						"focus": "pourrait",
+						"distractors": [
+							"pourraient",
+							"pouvrait",
+							"pourrions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-7",
+						"text": "Ça me ferait très plaisir de te revoir.",
+						"translation": "Saya tentu gembira sekali dapat berjumpa kamu lagi.",
+						"focus": "ferait",
+						"distractors": [
+							"faisrait",
+							"faierait",
+							"ferais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-8",
+						"text": "Il faudrait réserver avant vendredi.",
+						"translation": "Kita patut membuat tempahan sebelum hari Jumaat.",
+						"focus": "faudrait",
+						"distractors": [
+							"faudrais",
+							"falloirait",
+							"faudraient"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"aimer",
+					"devoir",
+					"falloir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Il faut, devoir, avoir besoin de",
+			"lesson": {
+				"id": "a2-il-faut",
+				"level": "a2",
+				"title": "Kewajipan dan keperluan: il faut, devoir, avoir besoin de",
+				"summary": "Il faut + infinitif menyatakan kewajipan umum (Il faut réserver); devoir menyatakan bahawa seseorang mesti (Je dois partir); avoir besoin de menyatakan apa yang anda perlukan (J'ai besoin d'aide). Il ne faut pas bermaksud tidak boleh; tidak perlu ialah ne pas être obligé de.",
+				"pattern": [
+					"il faut + infinitif: Il faut réserver. · il faut + kata nama: Il faut quatre œufs.",
+					"devoir + infinitif: je dois, tu dois, il doit, nous devons, vous devez, ils doivent",
+					"avoir besoin de: J'ai besoin d'aide. · il ne faut pas = tidak boleh · pas obligé de = tidak perlu"
+				],
+				"body": [
+					"Falloir hanya wujud dengan il yang tidak merujuk kepada sesiapa: il faut, il fallait, il a fallu, il faudra, il faudrait. Il faut + infinitif menyatakan apa yang perlu secara umum, tanpa menyebut siapa yang mesti melakukannya: Il faut réserver pour ce restaurant; Il faut parler plus fort. Jika diikuti kata nama, il faut bermaksud diperlukan atau mengambil masa: Il faut quatre œufs pour cette recette; Il faut trois heures pour aller à Marseille. Untuk menyebut orangnya dalam klausa penuh, bahasa Perancis menggunakan il faut que dengan subjonctif, yang dipelajari pada tahap berikutnya.",
+					"Devoir mempunyai subjek orang dan tidak teratur: je dois, tu dois, il doit, nous devons, vous devez, ils doivent; passé composé j'ai dû. Jika diikuti infinitif, maksudnya mesti atau perlu: Je dois partir, mon train est à huit heures. Kata ini juga menyatakan tekaan yang kuat, seperti mesti dalam bahasa Melayu: Elle doit être fatiguée (Dia mesti penat). Dengan kata nama, devoir bermaksud berhutang: Je te dois dix euros.",
+					"Avoir besoin de menyatakan apa yang anda perlukan, sebelum kata nama atau infinitif: J'ai besoin d'un nouveau téléphone; Nous avons besoin de dormir. Sebelum kata nama dalam erti umum, tiada artikel selepas de: J'ai besoin d'aide, d'argent, de temps. Berhati-hatilah dengan bentuk nafi: il ne faut pas dan tu ne dois pas bermaksud tidak boleh, dilarang (Il ne faut pas toucher les tableaux). Tidak perlu disebut tu n'es pas obligé de, ce n'est pas la peine de atau pas besoin de: Tu n'es pas obligé de venir.",
+					"Untuk perlu, jangan gunakan nécessiter, yang formal dan jarang sesuai; gunakan avoir besoin de atau il faut. Berhati-hatilah dengan bentuk nafi: dalam bahasa Melayu, perlu menjadi tidak perlu, tetapi il ne faut pas dan tu ne dois pas bermaksud tidak boleh, bukan tidak perlu. Ingat bahawa subjek il faut tidak pernah berubah: je faut dan tu faut tidak wujud; katakan je dois atau il faut que je (kemudian). Il faut juga sangat biasa dalam pertuturan apabila bahasa Melayu menggunakan kena, mesti atau perlu."
+				],
+				"examples": [
+					{
+						"id": "a2-il-faut-1",
+						"text": "Il faut réserver pour ce restaurant.",
+						"translation": "Restoran ini perlu ditempah terlebih dahulu.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"fallu",
+							"faudre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-2",
+						"text": "Je dois partir, mon train est à huit heures.",
+						"translation": "Saya mesti pergi, kereta api saya pukul lapan.",
+						"focus": "dois",
+						"distractors": [
+							"doit",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-3",
+						"text": "Nous devons finir ce projet avant lundi.",
+						"translation": "Kami mesti menyiapkan projek ini sebelum hari Isnin.",
+						"focus": "devons",
+						"distractors": [
+							"doivons",
+							"devez",
+							"doivent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-4",
+						"text": "Il ne faut pas toucher les tableaux.",
+						"translation": "Lukisan-lukisan itu tidak boleh disentuh.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"faudre",
+							"fallu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-5",
+						"text": "Tu n'es pas obligé de venir si tu es fatigué.",
+						"translation": "Kamu tidak perlu datang jika kamu penat.",
+						"focus": "obligé",
+						"distractors": [
+							"besoin",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-6",
+						"text": "J'ai besoin d'un nouveau téléphone.",
+						"translation": "Saya memerlukan telefon baharu.",
+						"focus": "besoin",
+						"distractors": [
+							"besoins",
+							"bésoin",
+							"nécessaire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-7",
+						"text": "Pour cette recette, il faut quatre œufs.",
+						"translation": "Untuk resipi ini, empat biji telur diperlukan.",
+						"focus": "il faut",
+						"distractors": [
+							"il faut des",
+							"il besoin",
+							"il est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-8",
+						"text": "Elle doit être fatiguée après ce voyage.",
+						"translation": "Dia mesti penat selepas perjalanan itu. (dia perempuan; tekaan)",
+						"focus": "doit",
+						"distractors": [
+							"faut",
+							"dois",
+							"devoit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"devoir",
+					"besoin",
+					"obligé"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Il est + adjective + de; c'est or il est",
+			"lesson": {
+				"id": "a2-cest-il-est",
+				"level": "a2",
+				"title": "Ungkapan tanpa pelaku dan pilihan antara c'est dengan il est",
+				"summary": "Untuk “penting, sukar... untuk melakukan sesuatu”, gunakan il est (c'est dalam pertuturan) + adjektif + de + infinitif: Il est important de boire. Gunakan c'est + adjektif sahaja untuk idea, c'est dengan artikel sebelum kata nama (c'est un médecin), dan il est tanpa artikel (il est médecin).",
+				"pattern": [
+					"il est + adjektif + de + infinitif: Il est important de dormir. (lisan: c'est important de...)",
+					"c'est + adjektif sahaja: C'est difficile. · kata nama + être + adjektif + à: Ce texte est facile à lire.",
+					"c'est + artikel + kata nama: C'est un médecin. · il / elle est + kata nama sahaja: Il est médecin."
+				],
+				"body": [
+					"Untuk mengatakan bahawa sesuatu itu penting, sukar atau mungkin dilakukan, bahasa Perancis menggunakan il est + adjektif + de + infinitif: Il est important de boire beaucoup d'eau; Il est difficile de trouver un appartement. Il di sini tidak merujuk kepada sesiapa atau apa-apa; dalam bahasa Melayu, tempat ini kosong sahaja. Dalam pertuturan harian, c'est menggantikan il est, dengan de yang sama: C'est difficile de trouver un appartement à Paris. Apabila adjektif berdiri sendiri dan merujuk kepada sesuatu yang sudah disebut, gunakan c'est: Trouver un appartement ? C'est difficile. Adjektif selepas c'est sentiasa maskulin tunggal, walau apa pun yang dirujuknya: La mer ? C'est beau !",
+					"Apabila benda yang mudah atau sukar itu menjadi subjek, infinitif mengambil à: Ce texte est facile à comprendre; C'est facile à faire (perkara yang sudah disebut itu mudah dilakukan). Bandingkan Il est facile de comprendre ce texte (de, objek menyusul) dengan Ce texte est facile à comprendre (à, objek itu menjadi subjek). Adjektif yang biasa selepas il est, dengan de, ialah facile, difficile, important, possible, impossible, nécessaire, agréable, intéressant.",
+					"Untuk orang dan benda, pilihannya bergantung pada kata yang menyusul. Il est dan elle est mengambil adjektif, atau kata nama pekerjaan, kewarganegaraan atau agama tanpa artikel: Il est médecin; Elle est italienne. C'est (ce sont dalam bentuk jamak) mengambil kata nama dengan apa-apa penentu, nama orang atau kata ganti nama bertekanan: C'est un très bon médecin; C'est mon voisin; C'est Paul; C'est moi. Sebaik sahaja kata nama itu mempunyai artikel atau adjektif, anda beralih kepada c'est: Il est médecin, tetapi C'est un médecin dan C'est un bon médecin.",
+					"Dalam bahasa Melayu kita berkata “dia doktor” atau “dia seorang doktor”, tetapi seorang tidak boleh disalin selepas il est: il est un médecin adalah salah. Bahasa Perancis menggugurkan artikel selepas il est, atau mengekalkannya dengan c'est. Satu lagi kesilapan biasa ialah c'est difficile à trouver un appartement: apabila infinitif diikuti objeknya, kata sendi nama yang betul ialah de."
+				],
+				"examples": [
+					{
+						"id": "a2-cest-il-est-1",
+						"text": "Il est important de boire beaucoup d'eau.",
+						"translation": "Minum banyak air adalah penting.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-2",
+						"text": "Il est médecin dans un hôpital de Lyon.",
+						"translation": "Dia doktor di sebuah hospital di Lyon.",
+						"focus": "Il est",
+						"distractors": [
+							"Il est un",
+							"C'est",
+							"Il c'est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-3",
+						"text": "C'est un très bon médecin.",
+						"translation": "Dia seorang doktor yang sangat bagus.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-4",
+						"text": "Ce texte est facile à comprendre.",
+						"translation": "Teks ini mudah difahami.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-5",
+						"text": "Tu as vu la mer ce matin ? C'est beau !",
+						"translation": "Kamu nampak laut pagi tadi? Cantik!",
+						"focus": "beau",
+						"distractors": [
+							"belle",
+							"bel",
+							"beaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-6",
+						"text": "C'est difficile de trouver un appartement à Paris.",
+						"translation": "Sukar untuk mencari pangsapuri di Paris.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-7",
+						"text": "Elle est italienne, elle vient de Turin.",
+						"translation": "Dia orang Itali, dia berasal dari Turin. (dia perempuan)",
+						"focus": "Elle est",
+						"distractors": [
+							"C'est",
+							"Elle est une",
+							"Elle c'est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Siapa itu? Itu jiran saya.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Ce sont",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"ce",
+					"important",
+					"difficile",
+					"facile"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Verbs + à or de + infinitive",
+			"lesson": {
+				"id": "a2-verbs-preposition",
+				"level": "a2",
+				"title": "Kata kerja dengan à atau de sebelum infinitif: commencer à, essayer de",
+				"summary": "Apabila satu kata kerja mengikuti kata kerja lain, yang kedua ialah infinitif. Ada kata kerja yang mengambilnya terus (je veux partir), ada yang dengan à (j'apprends à nager), ada yang dengan de (j'essaie de dormir). Kata sendi itu milik kata kerja pertama: hafal bersama-sama.",
+				"pattern": [
+					"kata kerja + infinitif: aimer, vouloir, pouvoir, devoir, aller, préférer, savoir, espérer",
+					"+ à: commencer à, apprendre à, continuer à, réussir à, aider quelqu'un à, hésiter à",
+					"+ de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de"
+				],
+				"body": [
+					"Dalam bahasa Perancis, kata kerja yang mengikuti kata kerja lain berbentuk infinitif, tetapi penghubung antara kedua-duanya bergantung pada kata kerja pertama. Kumpulan pertama mengambil infinitif secara terus: aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison; Nous espérons venir. Kumpulan kedua menambah à: commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. Kumpulan ketiga yang lebih besar menambah de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
+					"De menjadi d' sebelum vokal atau h bisu (Il a décidé d'acheter, Elle a refusé d'habiter là), manakala à tidak pernah dipendekkan. Kata ganti nama objek terletak antara kata sendi nama dengan infinitif: J'ai oublié de le faire; Il commence à la comprendre. Apabila infinitif dinafikan, ne pas berada bersama-sama di hadapannya: J'ai décidé de ne pas partir. Beberapa kata kerja menerima kedua-duanya: continuer à dan continuer de sama-sama lazim, manakala commencer de jarang dan bersifat sastera berbanding commencer à yang biasa.",
+					"Banyak kata kerja yang menyuruh orang lain melakukan sesuatu mengambil à sebelum orang itu dan de sebelum infinitif: demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. J'ai demandé à Léa de m'aider; Le médecin m'a conseillé d'arrêter de fumer. Aider pula sebaliknya: aider quelqu'un à faire, dengan orang itu sebagai objek langsung: J'aide ma mère à préparer le repas.",
+					"Tiada peraturan yang memberitahu anda kata sendi yang betul, jadi hafallah setiap kata kerja bersama kata sendinya, seperti yang diberikan dalam kamus: essayer de, commencer à. Bahasa Melayu tidak membantu di sini, kerana kata kerja biasanya bertemu terus: cuba tidur ialah essayer de dormir, mula bekerja ialah commencer à travailler, tetapi mahu pergi ialah vouloir partir tanpa apa-apa di tengah, jadi je veux de partir adalah salah. Ingat juga de selepas berhenti dan selesai: Il a arrêté de fumer (Dia berhenti merokok); J'ai fini de manger (Saya sudah selesai makan)."
+				],
+				"examples": [
+					{
+						"id": "a2-verbs-preposition-1",
+						"text": "J'essaie de dormir un peu.",
+						"translation": "Saya cuba tidur sebentar.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-2",
+						"text": "Les enfants apprennent à nager cet été.",
+						"translation": "Kanak-kanak itu belajar berenang pada musim panas ini.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-3",
+						"text": "Nous avons décidé de vendre la voiture.",
+						"translation": "Kami telah memutuskan untuk menjual kereta itu.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-4",
+						"text": "Il a commencé à pleuvoir vers midi.",
+						"translation": "Hujan mula turun sekitar tengah hari.",
+						"focus": "à",
+						"distractors": [
+							"pour",
+							"en",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-5",
+						"text": "N'oublie pas de fermer la porte à clé.",
+						"translation": "Jangan lupa mengunci pintu.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-6",
+						"text": "Ce soir, elle préfère rester à la maison.",
+						"translation": "Malam ini dia lebih suka tinggal di rumah.",
+						"focus": "rester",
+						"distractors": [
+							"de rester",
+							"à rester",
+							"pour rester"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-7",
+						"text": "Mon père a arrêté de fumer il y a un an.",
+						"translation": "Ayah saya berhenti merokok setahun yang lalu.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-8",
+						"text": "J'aide ma mère à préparer le repas.",
+						"translation": "Saya menolong ibu saya menyediakan makanan.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essayer",
+					"apprendre",
+					"décider",
+					"commencer",
+					"oublier",
+					"arrêter",
+					"aider",
+					"conseiller"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Prepositions of time and place",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "Kata sendi masa dan tempat: avant, après, en, sur, sous, devant",
+				"summary": "Avant dan après menempatkan sesuatu dalam masa (avant le dîner, après le travail); sebelum infinitif, katakan avant de partir dan après avoir mangé. En digunakan dengan bulan, tahun dan kebanyakan musim. Sur, sous, devant, derrière, entre dan à côté de menempatkan benda dalam ruang.",
+				"pattern": [
+					"masa: avant (le dîner), après (le travail), pendant (les vacances), en (mai, 2025, été)",
+					"tempat: sur, sous, devant, derrière, dans, entre, à côté de, en face de, près de",
+					"avant de + infinitif: avant de partir · après + avoir / être + partisipel: après avoir mangé"
+				],
+				"body": [
+					"Avant (sebelum) dan après (selepas) mengambil kata nama atau waktu: avant midi, avant le dîner, après le travail, après les vacances. Sebelum infinitif, avant memerlukan de: Lave-toi les mains avant de manger. Après diikuti infinitif lampau, iaitu avoir atau être dan partisipel: Après avoir mangé, nous sommes allés nous promener; Après être arrivée, elle a appelé sa mère. Kedua-dua bahagian ayat mesti mempunyai subjek yang sama. Pendant (semasa) mengambil kata nama: pendant les vacances, pendant le film.",
+					"En digunakan dengan bulan, tahun dan tiga musim: en mai, en 2025, en été, en automne, en hiver. Musim bunga ialah pengecualian: au printemps. Untuk bulan, anda juga boleh berkata au mois de mai. Hari tidak mengambil kata sendi nama, berbeza daripada “pada hari Isnin”: Je viens lundi (hari Isnin ini); le lundi bermaksud setiap hari Isnin. En semaine bermaksud pada hari bekerja, dan le week-end pada hujung minggu.",
+					"Untuk tempat, sur bermaksud di atas dan sous di bawah: Le livre est sur la table; Le chat dort sous la table. Devant ialah di hadapan dan derrière di belakang: devant la maison, derrière l'église. Entre ialah antara: entre la banque et la poste. Beberapa kata dibina dengan de, yang bercantum seperti biasa: à côté de (di sebelah), en face de (bertentangan dengan), près de (dekat dengan), loin de (jauh dari): La pharmacie est à côté de la boulangerie; Il habite près du parc. Dans bermaksud di dalam: dans la boîte, dans la cuisine.",
+					"Beberapa kegunaan tidak sepadan dengan bahasa Melayu: di dalam gambar ialah sur la photo (bukan dans), di jalan ialah dans la rue, di dalam kereta api ialah dans le train, dengan kereta ialah en voiture, tetapi dengan basikal dan berjalan kaki ialah à vélo dan à pied. Dalam bahasa Melayu, sebelum dan selepas boleh bertemu terus dengan kata kerja (sebelum makan, selepas makan), jadi kita mudah berkata avant manger atau après manger; bahasa Perancis memerlukan avant de manger dan après avoir mangé. Devant hanya untuk tempat dan avant untuk masa: sebelum tengah hari ialah avant midi, bukan devant midi."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Lave-toi les mains avant de manger.",
+						"translation": "Basuh tangan kamu sebelum makan.",
+						"focus": "avant de",
+						"distractors": [
+							"avant",
+							"avant que",
+							"après de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Après avoir mangé, nous sommes allés nous promener.",
+						"translation": "Selepas makan, kami pergi bersiar-siar.",
+						"focus": "avoir",
+						"distractors": [
+							"être",
+							"avons",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Mes grands-parents partent en vacances en septembre.",
+						"translation": "Datuk dan nenek saya akan pergi bercuti pada bulan September.",
+						"focus": "en septembre",
+						"distractors": [
+							"au septembre",
+							"dans septembre",
+							"à septembre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Au printemps, le jardin est plein de fleurs.",
+						"translation": "Pada musim bunga, taman itu penuh dengan bunga.",
+						"focus": "Au",
+						"distractors": [
+							"En",
+							"Dans",
+							"À le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Le chat dort sous la table.",
+						"translation": "Kucing itu tidur di bawah meja.",
+						"focus": "sous",
+						"distractors": [
+							"sou",
+							"dessous",
+							"en dessous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Il y a une voiture garée devant la maison.",
+						"translation": "Ada sebuah kereta diletakkan di hadapan rumah.",
+						"focus": "devant",
+						"distractors": [
+							"dedans",
+							"devant de",
+							"au devant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Tu es très beau sur cette photo.",
+						"translation": "Kamu nampak sangat kacak dalam gambar ini.",
+						"focus": "sur",
+						"distractors": [
+							"par",
+							"en",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "La pharmacie est à côté de la boulangerie.",
+						"translation": "Farmasi itu terletak di sebelah kedai roti.",
+						"focus": "à côté de",
+						"distractors": [
+							"à côté",
+							"à côté du",
+							"au côté de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avant",
+					"après",
+					"pendant",
+					"sur",
+					"sous",
+					"devant",
+					"derrière",
+					"entre",
+					"côté"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Past participle agreement with avoir",
+			"lesson": {
+				"id": "a2-participle-agreement",
+				"level": "a2",
+				"title": "Kesesuaian partisipel lampau dengan avoir: les fleurs que j'ai achetées",
+				"summary": "Dengan avoir, partisipel lampau tidak bersesuaian dengan subjek. Partisipel bersesuaian dengan objek langsung apabila objek itu terletak sebelum kata kerja: sebagai kata ganti nama (Ces fleurs, je les ai achetées) atau melalui que (la robe que j'ai mise).",
+				"pattern": [
+					"avoir + partisipel, objek selepasnya: tiada kesesuaian: Elle a acheté des fleurs.",
+					"kata ganti nama objek langsung di hadapan: Ces fleurs ? Je les ai achetées. · Ta lettre ? Je l'ai lue.",
+					"que + avoir: la robe que j'ai mise · Quelles villes as-tu visitées ? · bukan dengan lui, leur, en"
+				],
+				"body": [
+					"Dengan être, anda tahu bahawa partisipel bersesuaian dengan subjek (elle est partie). Dengan avoir, partisipel tidak pernah bersesuaian dengan subjek: Elle a mangé; Elles ont acheté des chaussures. Ada satu keadaan apabila partisipel berubah juga: apabila objek langsung kata kerja itu terletak di hadapannya. Partisipel lalu mengambil -e untuk objek feminin, -s untuk maskulin jamak dan -es untuk feminin jamak, seperti adjektif.",
+					"Objek langsung terletak di hadapan dalam tiga keadaan yang lazim. Pertama, apabila objek itu kata ganti nama, iaitu le, la, l', les, me, te, nous atau vous: Ces fleurs, je les ai achetées au marché; Ta lettre ? Je l'ai lue hier soir; Paul nous a invités à dîner. Kedua, dalam klausa relatif dengan que, apabila partisipel bersesuaian dengan kata nama yang diwakili que: La robe que j'ai mise hier; Les photos que tu as prises. Ketiga, dalam soalan dengan quel + kata nama: Quelles villes as-tu visitées ?",
+					"Hanya objek langsung yang dikira. Tiada kesesuaian dengan kata ganti nama tak langsung lui dan leur, atau dengan en: Mes cousines ? Je leur ai téléphoné; Des pommes ? J'en ai mangé. Jika objek menyusul selepas kata kerja, tiada apa-apa yang berubah: Elle a acheté des chaussures rouges. Biasanya kesesuaian ini hanya kelihatan dalam tulisan, kerana achetée dan acheté berbunyi sama. Anda dapat mendengarnya pada partisipel yang berakhir dengan konsonan: mis, mise /mi, miz/; pris, prise; fait, faite; écrit, écrite; ouvert, ouverte.",
+					"Dalam pertuturan harian, ramai penutur bahasa Perancis meninggalkan kesesuaian ini (la robe que j'ai mis), tetapi pertuturan yang teliti dan bahasa Perancis bertulis yang baku mengekalkannya. Bahasa Melayu tiada kesesuaian seperti ini, jadi risiko utama ialah terlupa akannya atau menyesuaikan partisipel dengan subjek: elle a achetée adalah salah, kerana subjek tidak memainkan peranan dengan avoir. Sebelum menambah akhiran, tanyakan dua soalan: Adakah terdapat objek langsung? Adakah objek itu terletak sebelum kata kerja? Hanya jika kedua-dua jawapannya ya, partisipel itu berubah."
+				],
+				"examples": [
+					{
+						"id": "a2-participle-agreement-1",
+						"text": "Ces fleurs, je les ai achetées au marché.",
+						"translation": "Bunga-bunga ini, saya membelinya di pasar.",
+						"focus": "achetées",
+						"distractors": [
+							"acheté",
+							"achetés",
+							"achetée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-2",
+						"text": "La robe que j'ai mise hier était trop chaude.",
+						"translation": "Gaun yang saya pakai semalam terlalu panas.",
+						"focus": "mise",
+						"distractors": [
+							"mis",
+							"mises",
+							"mit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-3",
+						"text": "Elle a acheté des chaussures rouges.",
+						"translation": "Dia membeli kasut merah. (dia perempuan)",
+						"focus": "acheté",
+						"distractors": [
+							"achetée",
+							"achetées",
+							"achetés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-4",
+						"text": "Ta lettre ? Je l'ai lue hier soir.",
+						"translation": "Surat kamu? Saya sudah membacanya malam semalam.",
+						"focus": "lue",
+						"distractors": [
+							"lu",
+							"lues",
+							"lus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-5",
+						"text": "Quelles villes as-tu visitées en Espagne ?",
+						"translation": "Bandar-bandar mana yang kamu lawati di Sepanyol?",
+						"focus": "visitées",
+						"distractors": [
+							"visité",
+							"visités",
+							"visitée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-6",
+						"text": "Mes cousines ? Je leur ai téléphoné ce matin.",
+						"translation": "Sepupu-sepupu saya? Saya sudah menelefon mereka pagi tadi. (sepupu perempuan)",
+						"focus": "téléphoné",
+						"distractors": [
+							"téléphonées",
+							"téléphonée",
+							"téléphonés"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-7",
+						"text": "Les photos que tu as prises sont superbes.",
+						"translation": "Gambar-gambar yang kamu ambil sangat cantik.",
+						"focus": "prises",
+						"distractors": [
+							"pris",
+							"prise",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-8",
+						"text": "Paul nous a invités à dîner samedi.",
+						"translation": "Paul menjemput kami makan malam pada hari Sabtu.",
+						"focus": "invités",
+						"distractors": [
+							"invité",
+							"invitée",
+							"invitait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"acheter",
+					"mettre",
+					"prendre",
+					"lire"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Si + present: real conditions",
+			"lesson": {
+				"id": "a2-si-present",
+				"level": "a2",
+				"title": "Si + kala kini: syarat yang nyata (si tu veux, on y va)",
+				"summary": "Untuk syarat yang nyata atau mungkin berlaku, si (jika) mengambil kala kini, dan klausa yang lain menggunakan kala kini, kala hadapan, aller + infinitif atau bentuk perintah: S'il pleut, nous resterons à la maison. Jangan gunakan kala hadapan selepas si. Si menjadi s' hanya sebelum il dan ils.",
+				"pattern": [
+					"si + kala kini, kala kini: Si tu veux, on y va.",
+					"si + kala kini, kala hadapan: S'il pleut demain, nous resterons à la maison.",
+					"si + kala kini, perintah: Si tu as le temps, appelle-moi. · s'il, s'ils, tetapi si elle, si on"
+				],
+				"body": [
+					"Ayat dengan si (jika, kalau) menyatakan syarat dan akibatnya. Apabila syarat itu nyata atau mungkin berlaku, klausa si menggunakan kala kini: Si tu veux, on va au cinéma; Si vous avez des questions, écrivez-moi. Akibatnya boleh dalam kala kini (akibat umum atau serta-merta), kala hadapan atau aller + infinitif (akibat yang akan datang), atau bentuk perintah (arahan): Si tu finis tes devoirs, tu pourras jouer; Si elle arrive en retard, elle va rater le début du film.",
+					"Satu peraturan yang tegas: kala hadapan dan conditionnel tidak boleh datang terus selepas si dalam ayat jenis ini: S'il pleut demain, nous resterons à la maison, bukan s'il pleuvra. Bahasa Melayu juga biasanya berkata “jika hujan esok” tanpa akan, jadi biarkan kebiasaan itu membantu anda; esok sudah menunjukkan masanya. Ayat tentang keadaan yang tidak nyata (si j'étais riche, je voyagerais) menggunakan imparfait dan conditionnel dan dipelajari pada tahap berikutnya.",
+					"Si dipendekkan menjadi s' hanya sebelum il dan ils: s'il, s'ils. Sebelum vokal lain, bentuknya kekal penuh: si elle, si on, si un ami, si Anne. Kedua-dua klausa boleh disusun mengikut mana-mana urutan. Apabila klausa si berada di hadapan, koma memisahkannya: Si j'ai un problème, je t'appelle. Apabila klausa itu berada di belakang, biasanya tiada koma: Je t'appelle si j'ai un problème.",
+					"Jangan kelirukan si ini dengan si dalam soalan tak langsung, yang bermaksud sama ada dan boleh mengambil mana-mana kala: Je ne sais pas s'il viendra (Saya tidak tahu sama ada dia akan datang). Kesilapan yang biasa ialah si + kala hadapan (si tu viendras), si ils untuk s'ils dan s'elle untuk si elle. Si mengambil kala kini dan mengekalkan susunan biasa subjek dan kata kerja: Si tu veux, on y va."
+				],
+				"examples": [
+					{
+						"id": "a2-si-present-1",
+						"text": "Si tu veux, on va au cinéma ce soir.",
+						"translation": "Kalau kamu mahu, kita pergi ke pawagam malam ini.",
+						"focus": "veux",
+						"distractors": [
+							"voudras",
+							"voudrais",
+							"veut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-2",
+						"text": "S'il pleut demain, nous resterons à la maison.",
+						"translation": "Jika hujan turun esok, kami akan tinggal di rumah.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuvra",
+							"pleuvrait",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-3",
+						"text": "Si vous avez des questions, écrivez-moi.",
+						"translation": "Jika anda ada soalan, tulislah kepada saya.",
+						"focus": "écrivez",
+						"distractors": [
+							"écrivé",
+							"écrivons",
+							"écriviez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-4",
+						"text": "Si elle arrive en retard, elle va rater le début du film.",
+						"translation": "Jika dia tiba lewat, dia akan terlepas permulaan filem itu. (dia perempuan)",
+						"focus": "arrive",
+						"distractors": [
+							"arrivera",
+							"arriverait",
+							"arrivée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-5",
+						"text": "S'ils ont faim, ils peuvent manger avant nous.",
+						"translation": "Jika mereka lapar, mereka boleh makan sebelum kita.",
+						"focus": "S'ils",
+						"distractors": [
+							"Si ils",
+							"Si'ls",
+							"Ce ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-6",
+						"text": "Si on part maintenant, on arrivera avant midi.",
+						"translation": "Jika kita bertolak sekarang, kita akan tiba sebelum tengah hari.",
+						"focus": "part",
+						"distractors": [
+							"partira",
+							"partait",
+							"partirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-7",
+						"text": "Je t'appelle si j'ai un problème.",
+						"translation": "Saya akan menelefon kamu jika saya ada masalah.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"comme si",
+							"s'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-8",
+						"text": "Si tu finis tes devoirs, tu pourras jouer.",
+						"translation": "Jika kamu menyiapkan kerja rumah kamu, kamu akan boleh bermain.",
+						"focus": "pourras",
+						"distractors": [
+							"pourriez",
+							"pouvras",
+							"pourra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"vouloir",
+					"pleuvoir",
+					"pouvoir"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Ne... que: only",
+			"lesson": {
+				"id": "a2-ne-que",
+				"level": "a2",
+				"title": "Ne... que: menyatakan hanya",
+				"summary": "Ne... que bermaksud hanya: Je n'ai que dix euros. Ini bukan penafian sebenar: ne terletak sebelum kata kerja dan que tepat sebelum kata yang dihadkannya, dan artikel tidak berubah (Je ne bois que de l'eau). Ne... pas que bermaksud bukan hanya.",
+				"pattern": [
+					"ne + kata kerja + que + yang dihadkan: Je n'ai que dix euros. (= seulement)",
+					"que terletak tepat sebelum kata yang dihadkannya: Il ne travaille que le matin.",
+					"artikel kekal: Je ne bois que de l'eau. · ne... pas que = bukan hanya · ne... plus que"
+				],
+				"body": [
+					"Ne... que kelihatan seperti penafian tetapi bermaksud hanya: Je n'ai que dix euros (Saya hanya ada sepuluh euro); Il ne travaille que le matin (Dia bekerja pada waktu pagi sahaja). Ne (n') terletak sebelum kata kerja, seperti dalam penafian, dan que terletak tepat sebelum kata atau frasa yang dihadkan, yang boleh berada agak jauh dari kata kerja: Je ne l'ai dit qu'à toi (Saya hanya memberitahu kamu); Nous n'avons visité qu'un musée à Rome. Que menjadi qu' sebelum vokal.",
+					"Oleh sebab ayat ini sebenarnya bukan ayat nafi, artikel tidak berubah menjadi de: Il ne mange que des légumes; Je ne bois que de l'eau. Bandingkan Je ne bois pas de vin (penafian sebenar, de) dengan Je ne bois que du vin (hanya wain, du dikekalkan). Dalam passé composé, que biasanya mengikuti partisipel, kerana kata yang dihadkan terletak selepasnya: Je n'ai mangé qu'une pomme.",
+					"Ne... que boleh bergabung dengan kata lain. Ne... plus que bermaksud hanya tinggal: Il ne reste plus que deux places. Ne... pas que bermaksud bukan hanya: Ce n'est pas qu'une question d'argent. Adverba seulement mempunyai maksud yang sama dan boleh digunakan sebagai ganti, tanpa ne: J'ai seulement cinq minutes. Dalam pertuturan, seperti dalam penafian lain, ne sering digugurkan (J'ai que dix euros), jadi que sahaja selepas kata kerja sudah bermaksud hanya; dalam tulisan, tulislah ne.",
+					"Oleh sebab ne mengingatkan kita kepada penafian, ada pelajar yang menambah pas: je n'ai pas que dix euros bermaksud saya ada lebih daripada sepuluh euro, bukan saya hanya ada sepuluh euro. Jangan campurkan ne dengan seulement (je n'ai seulement dix euros adalah salah) dan jangan tukar des kepada de selepas que. Dalam bahasa Melayu, hanya sering terletak sebelum kata kerja (saya hanya ada sepuluh euro) dan sahaja di belakang; anggaplah ne... que sebagai hanya yang terdiri daripada dua bahagian dan letakkan que tepat sebelum kata yang dihadkan: Je n'ai que dix euros."
+				],
+				"examples": [
+					{
+						"id": "a2-ne-que-1",
+						"text": "Je n'ai que dix euros sur moi.",
+						"translation": "Saya hanya ada sepuluh euro sekarang. (wang yang dibawa)",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"rien",
+							"seulement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-2",
+						"text": "Il ne travaille que le matin.",
+						"translation": "Dia bekerja pada waktu pagi sahaja.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"seul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-3",
+						"text": "Je ne bois que de l'eau pendant les repas.",
+						"translation": "Saya hanya minum air semasa makan.",
+						"focus": "de l'eau",
+						"distractors": [
+							"d'eau",
+							"des eau",
+							"du eau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-4",
+						"text": "Nous n'avons visité qu'un musée à Rome.",
+						"translation": "Kami hanya melawat sebuah muzium di Rom.",
+						"focus": "qu'un",
+						"distractors": [
+							"que un",
+							"qu'une",
+							"seulement un"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-5",
+						"text": "Il ne reste plus que deux places.",
+						"translation": "Hanya tinggal dua tempat duduk lagi.",
+						"focus": "plus que",
+						"distractors": [
+							"plus pas",
+							"que plus",
+							"rien que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-6",
+						"text": "Ce n'est pas qu'une question d'argent.",
+						"translation": "Ini bukan hanya soal wang.",
+						"focus": "pas qu'une",
+						"distractors": [
+							"que pas une",
+							"pas que une",
+							"qu'une pas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-7",
+						"text": "Je ne l'ai dit qu'à toi.",
+						"translation": "Saya hanya memberitahu kamu seorang.",
+						"focus": "qu'à",
+						"distractors": [
+							"que à",
+							"à que",
+							"qu'aux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-8",
+						"text": "J'ai seulement cinq minutes, désolé.",
+						"translation": "Saya cuma ada lima minit, maaf.",
+						"focus": "seulement",
+						"distractors": [
+							"seul",
+							"ne",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"que",
+					"seulement",
+					"rester"
+				]
+			}
+		}
+	]
+}

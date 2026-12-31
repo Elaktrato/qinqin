@@ -674,7 +674,7 @@
 				],
 				"body": [
 					"주다 veut dire « donner », et 주세요 est la façon courante de commander ou de demander quelque chose : 이거 주세요 (« celui-ci, s’il vous plaît »), 김치찌개 하나 주세요 (« un ragoût de kimchi, s’il vous plaît »). Dans cette demande brève, la particule de l’objet est le plus souvent omise.",
-					"Après la forme en -아/-어 d’un verbe, 주다 veut dire « faire pour quelqu’un » : 문 좀 열어 주세요 (« Ouvrez la porte, s’il vous plaît »), 다시 한번 말해 주세요 (« Répétez encore une fois, s’il vous plaît »), 사진 좀 찍어 주세요 (« Pourriez-vous prendre une photo, s’il vous plaît ? »). Ajouter 좀 (« un peu ») adoucit la demande. La forme en -아/-어 est celle du présent sans 요 : 열어, 찍어, 해. Quelques combinaisons s’écrivent en un seul mot : 도와주다 (« aider »)."
+					"Après la forme en -아/-어 d’un verbe, 주다 veut dire « faire pour quelqu’un » : 문 좀 열어 주세요 (« Ouvrez la porte, s’il vous plaît »), 다시 한번 말해 주세요 (« Dites-le encore une fois, s’il vous plaît »), 사진 좀 찍어 주세요 (« Pourriez-vous prendre une photo, s’il vous plaît ? »). Ajouter 좀 (« un peu ») adoucit la demande. La forme en -아/-어 est celle du présent sans 요 : 열어, 찍어, 해. Quelques combinaisons s’écrivent en un seul mot : 도와주다 (« aider »)."
 				],
 				"examples": [
 					{
@@ -729,7 +729,7 @@
 					{
 						"id": "l1-juseyo-4",
 						"text": "다시 한번 말해 주세요.",
-						"translation": "Répétez encore une fois, s’il vous plaît.",
+						"translation": "Dites-le encore une fois, s’il vous plaît.",
 						"focus": "말해",
 						"distractors": [
 							"말하",
@@ -793,7 +793,7 @@
 				],
 				"body": [
 					"Le coréen ne déplace pas le mot interrogatif en tête de phrase : il fait comme le français familier dans « Vous allez où ? », et non comme « Où allez-vous ? ». Mettez le mot interrogatif là où viendra la réponse et gardez la terminaison polie ; avec un mot interrogatif, la voix peut monter ou descendre à la fin : 이름이 뭐예요? (« Quel est votre nom ? »), 화장실이 어디예요? (« Où sont les toilettes ? »), 언제 와요? (« Quand venez-vous ? »), 왜 안 먹어요? (« Pourquoi ne mangez-vous pas ? »).",
-					"Quelques détails : 무엇 (« que, quoi ») appartient surtout à l’écrit, 뭐 à l’oral, et 뭘 est la forme courte de 뭐를. 누구 veut dire « qui », mais comme sujet il devient 누가 : 누가 왔어요? (« Qui est venu ? ») 얼마예요? demande un prix. 몇 demande un classificateur après lui : 몇 시예요? (« Quelle heure est-il ? »), 몇 살이에요? (« Quel âge avez-vous ? »), 몇 명이에요? (« Combien de personnes êtes-vous ? »). « Combien » se traduit donc par 얼마 pour un prix, mais par 몇 pour un nombre de choses ou de personnes."
+					"Quelques détails : 무엇 (« que, quoi ») appartient surtout à l’écrit, 뭐 à l’oral, et 뭘 est la forme courte de 뭐를. 누구 veut dire « qui », mais comme sujet il devient 누가 : 누가 왔어요? (« Qui est venu ? ») 얼마예요? demande un prix. 몇 demande un classificateur après lui : 몇 시예요? (« Quelle heure est-il ? »), 몇 살이에요? (« Quel âge avez-vous ? »), 몇 명이에요? (« Combien êtes-vous ? »). « Combien » se traduit donc par 얼마 pour un prix, mais par 몇 pour un nombre de choses ou de personnes."
 				],
 				"examples": [
 					{
@@ -914,7 +914,7 @@
 					"nom + nombre + classificateur : 사과 세 개, 학생 두 명"
 				],
 				"body": [
-					"Le coréen a deux séries de nombres. Les nombres purement coréens (하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열, puis 스물 pour 20, 서른 30, 마흔 40) comptent les choses, les personnes, l’âge en années et les heures de l’horloge ; ils ne vont que jusqu’à 99. Ils se placent après le nom et devant un classificateur, un petit mot comparable à « tasses » dans « deux tasses de café » : 커피 두 잔 (« deux tasses de café »), 친구 세 명 (« trois amis »). En français, « trois amis » se passe d’un tel mot ; en coréen, il faut l’ajouter.",
+					"Le coréen a deux séries de nombres. Les nombres purement coréens (하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열, puis 스물 pour 20, 서른 30, 마흔 40) comptent les choses, les personnes, l’âge en années et les heures de l’horloge ; ils ne vont que jusqu’à 99. Ils se placent après le nom et devant un classificateur, un petit mot comparable à « tasses » dans « deux tasses de café » : 커피 두 잔 (« deux tasses de café »), 친구 세 명 (« trois amis »). En français, « trois amis » se passe d’un tel mot ; en coréen, on l’ajoute d’ordinaire.",
 					"Classificateurs courants : 개 (choses), 명 (personnes ; 분 par respect), 마리 (animaux), 잔 (tasses, verres), 병 (bouteilles), 권 (livres), 장 (feuilles, billets), 살 (années d’âge), 시 (heures de l’horloge). Devant un classificateur, 하나 devient 한, 둘 두, 셋 세, 넷 네 et 스물 스무 : 한 시 (« une heure »), 스무 살 (« vingt ans »). Les minutes emploient l’autre série : 세 시 십 분 (3 h 10)."
 				],
 				"examples": [

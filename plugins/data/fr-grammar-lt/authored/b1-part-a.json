@@ -1,0 +1,2377 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subjonctif présent: forms",
+			"lesson": {
+				"id": "b1-subjonctif-forms",
+				"level": "b1",
+				"title": "Subjonctif présent: formos",
+				"summary": "Subjonctif présent (que je parle, qu'il finisse, que nous prenions) daromas iš esamojo laiko ils formos: numeskite -ent ir pridėkite -e, -es, -e, -ions, -iez, -ent. Septyni dažni veiksmažodžiai netaisyklingi: être, avoir, aller, faire, pouvoir, savoir, vouloir.",
+				"pattern": [
+					"ils finissent → que je finisse, que tu finisses, qu'il finisse, qu'ils finissent",
+					"nous ir vous kaip imparfait laiko: que nous prenions, que vous veniez",
+					"que je sois, que j'aie, que j'aille, que je fasse, que je puisse, que je sache, que je veuille"
+				],
+				"body": [
+					"Subjonctif – tai nuosaka, kurią prancūzai vartoja po tam tikrų veiksmažodžių ir jungtukų su que; po kokių, parodys kitos pamokos. Pirmiausia formos: jos taisyklingesnės, nei atrodo. Paimkite esamojo laiko ils formą, numeskite -ent ir pridėkite -e, -es, -e, -ions, -iez, -ent. Finir: ils finissent, taigi que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent. Partir: ils partent, que je parte. Attendre: ils attendent, que j'attende. Écrire: ils écrivent, que j'écrive. Connaître: que je connaisse. Gramatikose šios formos visada pateikiamos su que priekyje, ir taip jas geriausia mokytis.",
+					"Veiksmažodžiai, kurie esamajame laike turi du kamienus, juos išlaiko ir čia. Je, tu, il ir ils gauna ils formos kamieną, o nous ir vous – nous formos kamieną ir atrodo lygiai taip pat kaip imparfait. Venir: qu'ils viennent, que je vienne, bet que nous venions, que vous veniez. Prendre: que je prenne, que nous prenions. Boire: que je boive, que nous buvions. Taip pat kaitomi devoir (doive, devions), recevoir (reçoive, recevions), voir (voie, voyions) ir croire (croie, croyions). Nous ir vous galūnės -ions ir -iez yra visų veiksmažodžių subjonctif požymis, išskyrus être ir avoir.",
+					"Septynis veiksmažodžius reikia išmokti atmintinai. Être: que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient. Avoir: que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient. Aller: que j'aille, nous allions, ils aillent. Faire: que je fasse, nous fassions. Pouvoir: que je puisse, nous puissions. Savoir: que je sache, nous sachions. Vouloir: que je veuille, nous voulions, ils veuillent. Dar pridėkite beasmenius qu'il faille (falloir) ir qu'il pleuve (pleuvoir). Atkreipkite dėmesį į rašybą: žodžiuose soyons ir ayons po y nėra i, todėl dažnai pasitaikanti forma soyions yra klaidinga.",
+					"Veiksmažodžių su -er (išskyrus aller) vienaskaita ir ils forma skamba ir rašoma kaip esamojo laiko: que je parle nesiskiria nuo je parle. Skirtumas matyti iš daugumos kitų veiksmažodžių, kurių galinis priebalsis tampa girdimas: il part /paʁ/, bet qu'il parte /paʁt/, il attend, bet qu'il attende, il finit, bet qu'il finisse. Lietuvių kalbos tariamoji nuosaka (kad baigtum, kad ateitų) turi savo ryškias galūnes, o čia skirtumas kartais vos pastebimas, todėl lengva iš įpročio palikti tiesioginės nuosakos formą."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-forms-1",
+						"text": "Il faut que tu finisses tes devoirs avant le dîner.",
+						"translation": "Reikia, kad pamokas paruoštum iki vakarienės.",
+						"focus": "finisses",
+						"distractors": [
+							"finis",
+							"finiras",
+							"finissais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-2",
+						"text": "Je veux que vous soyez à l'heure demain.",
+						"translation": "Noriu, kad rytoj ateitumėte laiku.",
+						"focus": "soyez",
+						"distractors": [
+							"êtes",
+							"serez",
+							"soyiez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-3",
+						"text": "Il faut que j'aille à la banque ce matin.",
+						"translation": "Man šįryt reikia nueiti į banką.",
+						"focus": "aille",
+						"distractors": [
+							"vais",
+							"alle",
+							"irai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-4",
+						"text": "Il est possible qu'elle ait raison.",
+						"translation": "Gali būti, kad ji teisi.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-5",
+						"text": "Il faut que nous prenions une décision rapidement.",
+						"translation": "Reikia, kad greitai priimtume sprendimą.",
+						"focus": "prenions",
+						"distractors": [
+							"prenons",
+							"prennions",
+							"prenne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-6",
+						"text": "Mes parents aimeraient que je fasse des études de médecine.",
+						"translation": "Mano tėvai norėtų, kad studijuočiau mediciną.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"ferai",
+							"faisse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-7",
+						"text": "Il faut que vous veniez avec nous.",
+						"translation": "Reikia, kad eitumėte su mumis.",
+						"focus": "veniez",
+						"distractors": [
+							"venez",
+							"vienniez",
+							"viendrez"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-8",
+						"text": "Bien que je sache la réponse, je préfère me taire.",
+						"translation": "Nors žinau atsakymą, verčiau patylėsiu.",
+						"focus": "sache",
+						"distractors": [
+							"sais",
+							"saches",
+							"saurai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"pouvoir",
+					"savoir",
+					"venir",
+					"prendre",
+					"finir"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Subjonctif after il faut que, vouloir que, wishes and feelings",
+			"lesson": {
+				"id": "b1-subjonctif-uses",
+				"level": "b1",
+				"title": "Subjonctif po il faut que, vouloir que, norų ir jausmų",
+				"summary": "Subjonctif vartojamas po que, kai reiškiama būtinybė (il faut que), valia ir norai (je veux que, je souhaite que, j'aimerais que) ir jausmai (je suis content que, j'ai peur que, c'est dommage que). Kai abiejų dalių veiksnys tas pats, vartojama de + bendratis arba viena bendratis.",
+				"pattern": [
+					"il faut que, il vaut mieux que, je veux que, je souhaite que + subjonctif",
+					"jausmai: je suis content que, j'ai peur que, je regrette que, c'est dommage que",
+					"tas pats veiksnys → bendratis: Je veux partir. Je suis content d'être là. (espérer que + tiesioginė nuosaka)"
+				],
+				"body": [
+					"Subjonctif – nuosaka šalutinio sakinio, kuris ne pateikiamas kaip faktas, o matomas per būtinybę, valią ar jausmą. Pirmoji grupė – būtinybė: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte reiškia „man reikia išeiti“ ir sakoma apie konkretų asmenį; bendrai taisyklei prancūzai vartoja bendratį: il faut partir, „reikia eiti“. Antroji grupė – valia: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi.",
+					"Trečioji grupė – jausmai, kad ir kokie jie būtų: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. Faktas gali būti visiškai tikras (tu sergi), bet jis pateikiamas per kalbėtojo reakciją, ir to pakanka. Lietuviškai čia paprastai vartojama tiesioginė nuosaka (gaila, kad sergi), todėl šią grupę lengviausia pamiršti. Po avoir peur que ir craindre que rūpestingoje rašto kalboje pridedamas ne, kuris nieko neneigia: j'ai peur qu'il ne pleuve. Jį reikia tik atpažinti; šnekant jis praleidžiamas.",
+					"Po valios ir jausmų veiksmažodžių subjonctif reikalauja dviejų skirtingų veiksnių. Kai nori ar jaučia tas pats asmuo, kuris veikia, vartojama bendratis: je veux partir (niekada je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Jausmų pasakymai prieš bendratį reikalauja de (content de, avoir peur de, regretter de), o po vouloir, aimer, préférer ir souhaiter eina viena bendratis. Atkreipkite dėmesį į espérer: po jo vartojama tiesioginė nuosaka, dažniausiai būsimasis laikas: j'espère que tu viendras, j'espère qu'il fera beau.",
+					"Po valios veiksmažodžių lietuvių kalba padeda: „noriu, kad ateitum“ sudaryta taip pat kaip je veux que tu viennes, tik vietoj tariamosios nuosakos eina subjonctif. Tas pats tinka sakiniams „norėčiau, kad tu...“, „man reikia, kad jis...“, o „laukiu, kol jie ateis“ verčiama attendre que + subjonctif. Negalima po vouloir dėti asmens su bendratimi (niekada je veux toi venir). Be to, lietuviškos formos „ateitum“ neverskite conditionnel forma. Dažniausia besimokančiųjų klaida – pamiršti subjonctif po il faut que, kurį kiekvienas prancūzakalbis pavartoja daug kartų per dieną."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-uses-1",
+						"text": "Je voudrais que tu m'aides à déménager samedi.",
+						"translation": "Norėčiau, kad šeštadienį padėtum man persikraustyti.",
+						"focus": "aides",
+						"distractors": [
+							"aider",
+							"aideras",
+							"aidais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-2",
+						"text": "Mes parents sont contents que nous venions pour Noël.",
+						"translation": "Mano tėvai džiaugiasi, kad atvažiuojame per Kalėdas.",
+						"focus": "venions",
+						"distractors": [
+							"venons",
+							"viendrons",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-3",
+						"text": "J'espère qu'il fera beau demain.",
+						"translation": "Tikiuosi, kad rytoj bus gražus oras.",
+						"focus": "fera",
+						"distractors": [
+							"fasse",
+							"faire",
+							"faisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-4",
+						"text": "C'est dommage que Julie ne puisse pas venir ce soir.",
+						"translation": "Gaila, kad Julie šįvakar negali ateiti.",
+						"focus": "puisse",
+						"distractors": [
+							"peut",
+							"pourra",
+							"puisses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-5",
+						"text": "Je suis content d'être enfin en vacances.",
+						"translation": "Džiaugiuosi, kad pagaliau atostogauju.",
+						"focus": "d'être",
+						"distractors": [
+							"que je sois",
+							"que je suis",
+							"être"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-6",
+						"text": "Le médecin veut que je fasse plus de sport.",
+						"translation": "Gydytojas nori, kad daugiau sportuočiau.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"faire",
+							"ferai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-7",
+						"text": "J'ai peur qu'il soit déjà trop tard.",
+						"translation": "Bijau, kad jau per vėlu.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-8",
+						"text": "Il vaut mieux que vous partiez avant les bouchons.",
+						"translation": "Verčiau išvažiuokite, kol nėra spūsčių.",
+						"focus": "partiez",
+						"distractors": [
+							"partez",
+							"partirez",
+							"partir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"souhaiter",
+					"aimer",
+					"préférer",
+					"demander",
+					"content",
+					"peur",
+					"dommage",
+					"regretter",
+					"espérer"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Subjonctif or indicative after opinions (je pense que / je ne pense pas que)",
+			"lesson": {
+				"id": "b1-subjonctif-opinion",
+				"level": "b1",
+				"title": "Subjonctif ar tiesioginė nuosaka reiškiant nuomonę (je pense que / je ne pense pas que)",
+				"summary": "Po je pense que, je crois que, je trouve que ir je suis sûr que eina tiesioginė nuosaka: sakote, ką laikote tiesa. Paneigus arba klausiant su inversija (je ne pense pas que, crois-tu que...?), paprastai vartojamas subjonctif. Po abejonės ir galimybės (je doute que, il est possible que) jis būtinas.",
+				"pattern": [
+					"Je pense qu'il a raison. (tiesioginė nuosaka: tai, ką laikote tiesa)",
+					"Je ne pense pas qu'il ait raison. Penses-tu qu'il ait raison ? (abejonė: subjonctif)",
+					"je doute que, il est possible que, il se peut que + subjonctif; il est probable que + tiesioginė nuosaka"
+				],
+				"body": [
+					"Po teigiamų nuomonės ir tikrumo veiksmažodžių bei pasakymų eina tiesioginė nuosaka: penser, croire, trouver, être sûr, être certain, il me semble que, il est clair, évident, vrai, probable que. Je crois qu'elle est partie; je trouve que ce film est trop long; il est probable qu'il pleuvra demain. Kalbėtojas turinį pateikia kaip tiesą ar bent kaip tai, kuo tiki, todėl tinka faktų nuosaka. Ką tik išmokus subjonctif, norisi jį dėti visur po que; je pense qu'il soit yra tipiška klaida.",
+					"Kai nuomonė paneigiama, turinys nebepateikiamas kaip tiesa, ir prancūzai paprastai pereina prie subjonctif: je ne pense pas qu'il ait raison, je ne crois pas que ce soit une bonne idée, je ne suis pas sûr qu'elle puisse venir. Taip pat yra klausime su inversija, kuris būdingas rūpestingai kalbai: Crois-tu qu'il soit trop tard ? Kasdieniuose klausimuose, kurie reiškiami vien intonacija, įprasta tiesioginė nuosaka: Tu crois qu'il est trop tard ? Šnekamojoje kalboje tiesioginę nuosaką išgirsite ir po neiginio, kai kalbėtojas faktu neabejoja arba kalba apie ateitį (je ne pense pas qu'il viendra); subjonctif yra saugus pasirinkimas ir jį reikia vartoti raštu.",
+					"Abejonės, galimybės ir negalimumo pasakymai reikalauja subjonctif, nesvarbu, ar jie teigiami, ar ne: je doute que, il est possible que, il est impossible que, il se peut que. Il se peut qu'il y ait du monde. Įsidėmėkite panašias poras: il est possible que + subjonctif, bet il est probable que + tiesioginė nuosaka; il semble que dažniausiai + subjonctif, bet il me semble que + tiesioginė nuosaka. Tikrumas – tiesioginė nuosaka, galimybė – subjonctif; tikėtinumas laikomas beveik tikrumu.",
+					"Lietuviškai po neiginio nuosakos keisti nebūtina: galima sakyti ir „nemanau, kad jis teisus“, ir „nemanau, kad jis būtų teisus“. Todėl prancūzišką perėjimą reikia išmokti iki automatizmo: teigiama nuomonė – tiesioginė nuosaka, neigiama nuomonė ar abejonė – subjonctif. Reiškiant nuomonę padeda trumpas patikrinimas: jei po šalutinio sakinio galite pridurti c'est vrai ir sau neprieštaraujate, vartokite tiesioginę nuosaką."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-opinion-1",
+						"text": "Je pense que ce film est un peu trop long.",
+						"translation": "Manau, kad šis filmas truputį per ilgas.",
+						"focus": "est",
+						"distractors": [
+							"soit",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-2",
+						"text": "Je ne pense pas que ce film soit trop long.",
+						"translation": "Nemanau, kad šis filmas būtų per ilgas.",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-3",
+						"text": "Je doute qu'ils puissent arriver à l'heure avec cette neige.",
+						"translation": "Abejoju, ar per tokį sniegą jie galės atvykti laiku.",
+						"focus": "puissent",
+						"distractors": [
+							"peuvent",
+							"pouvoir",
+							"puisse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-4",
+						"text": "Crois-tu qu'elle soit vraiment malade ?",
+						"translation": "Ar manai, kad ji tikrai serga?",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-5",
+						"text": "Je suis sûr que tu vas réussir ton examen.",
+						"translation": "Esu tikras, kad išlaikysi egzaminą.",
+						"focus": "vas",
+						"distractors": [
+							"ailles",
+							"aller",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-6",
+						"text": "Il est possible que le train ait du retard ce soir.",
+						"translation": "Gali būti, kad šįvakar traukinys vėluos.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-7",
+						"text": "Je trouve que ton frère a changé.",
+						"translation": "Man atrodo, kad tavo brolis pasikeitė.",
+						"focus": "a changé",
+						"distractors": [
+							"ait changé",
+							"aie changé",
+							"avoir changé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-8",
+						"text": "Je ne suis pas sûr qu'il comprenne la question.",
+						"translation": "Nesu tikras, kad jis supranta klausimą.",
+						"focus": "comprenne",
+						"distractors": [
+							"comprendre",
+							"comprennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"croire",
+					"trouver",
+					"douter",
+					"sûr",
+					"possible",
+					"probable",
+					"sembler"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conditionnel présent: hypotheses",
+			"lesson": {
+				"id": "b1-conditionnel",
+				"level": "b1",
+				"title": "Conditionnel présent: įsivaizduojamos situacijos",
+				"summary": "Conditionnel présent (je voudrais, tu pourrais, nous irions) – tai futur kamienas ir imparfait galūnės. Jis reiškia, kas būtų, mandagų prašymą, patarimą ir norą, dar nepatvirtintą žinią ir ateitį, žiūrint iš praeities.",
+				"pattern": [
+					"futur kamienas + -ais, -ais, -ait, -ions, -iez, -aient: parler → je parlerais",
+					"tie patys netaisyklingi kamienai kaip futur: je serais, j'aurais, j'irais, je ferais, je pourrais",
+					"Je voudrais un café. Tu devrais te reposer. Pourriez-vous m'aider ?"
+				],
+				"body": [
+					"Conditionnel sudaromas kaip futur, tik vietoj futur galūnių dedamos imparfait galūnės. Prie bendraties (veiksmažodžių su -re numetama galinė e) pridėkite -ais, -ais, -ait, -ions, -iez, -aient: je parlerais, tu finirais, il prendrait, nous parlerions, vous finiriez, ils prendraient. Netaisyklingi veiksmažodžiai išlaiko futur kamieną: être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-, falloir faudr-. Taigi je serais, j'irais, il faudrait, nous viendrions. Daug kas je parlerai ir je parlerais taria vienodai, todėl skirtumą rodo rašyba ir kontekstas.",
+					"Pirmiausia – kasdienė vartosena. Mandagumas: je voudrais, j'aimerais, pourriez-vous, auriez-vous, ça vous dérangerait de... ? Patarimas: tu devrais, vous pourriez, à ta place je + conditionnel. Norai: j'aimerais bien vivre au bord de la mer; on irait bien au restaurant ce soir. Įsivaizduojamos situacijos: avec plus d'argent, nous achèterions une maison. Visam sąlygos sakiniui, si + imparfait + conditionnel, skirta kita pamoka; jau dabar įsidėmėkite, kad reiškiant sąlygą conditionnel niekada neina po si.",
+					"Du vartojimo atvejai ne tokie akivaizdūs. Žiniasklaidoje conditionnel rodo, kad informacija perduodama, bet nepatvirtinta: selon la presse, le ministre serait sur le point de démissionner (ministras esą netrukus atsistatydins). O po būtojo laiko veiksmažodžio jis reiškia tos praeities ateitį: elle dit qu'elle viendra virsta elle a dit qu'elle viendrait. Lietuviškai čia lieka būsimasis laikas: „ji sakė, kad ateis“, todėl norisi klaidingai palikti futur.",
+					"Daug kur conditionnel atitinka lietuvių tariamąją nuosaką: je voudrais – „norėčiau“, tu devrais – „turėtum“. Tačiau praeities įpročio jis nereiškia: ten, kur lietuviškai tinka būtasis dažninis laikas, prancūzai vartoja imparfait: quand j'étais petit, je jouais au foot tous les jours, „kai buvau mažas, kasdien žaisdavau futbolą“. Žiniasklaidos vartoseną lietuviškai perteikia „esą“, „kaip pranešama“ arba netiesioginė nuosaka (le ministre aurait démissionné, „ministras esą atsistatydino“)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-1",
+						"text": "Je voudrais un café et un croissant, s'il vous plaît.",
+						"translation": "Norėčiau kavos ir kruasano, prašau.",
+						"focus": "voudrais",
+						"distractors": [
+							"voudrai",
+							"vouloir",
+							"voudrait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-2",
+						"text": "Tu devrais te coucher plus tôt.",
+						"translation": "Turėtum anksčiau eiti miegoti.",
+						"focus": "devrais",
+						"distractors": [
+							"devrai",
+							"devrait",
+							"devoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-3",
+						"text": "Pourriez-vous fermer la fenêtre, s'il vous plaît ?",
+						"translation": "Ar galėtumėte uždaryti langą?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pourrais",
+							"Pourrions",
+							"Pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-4",
+						"text": "Avec plus de temps, nous voyagerions davantage.",
+						"translation": "Turėdami daugiau laiko, daugiau keliautume.",
+						"focus": "voyagerions",
+						"distractors": [
+							"voyagerait",
+							"voyager",
+							"voyagez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-5",
+						"text": "Selon la presse, le ministre serait sur le point de démissionner.",
+						"translation": "Anot spaudos, ministras esą netrukus atsistatydins.",
+						"focus": "serait",
+						"distractors": [
+							"serais",
+							"soit",
+							"être"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-6",
+						"text": "Elle m'a dit qu'elle viendrait demain.",
+						"translation": "Ji man pasakė, kad ateis rytoj.",
+						"focus": "viendrait",
+						"distractors": [
+							"viendrais",
+							"vienne",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-7",
+						"text": "À ta place, j'accepterais ce travail.",
+						"translation": "Tavo vietoje sutikčiau dirbti šį darbą.",
+						"focus": "accepterais",
+						"distractors": [
+							"accepterai",
+							"accepterait",
+							"accepter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-8",
+						"text": "Quand j'étais petit, je jouais au foot tous les jours.",
+						"translation": "Kai buvau mažas, kasdien žaisdavau futbolą.",
+						"focus": "jouais",
+						"distractors": [
+							"jouerais",
+							"jouerai",
+							"jouer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"devoir",
+					"aimer",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"place",
+					"selon"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Si + imparfait, conditionnel",
+			"lesson": {
+				"id": "b1-si-imparfait",
+				"level": "b1",
+				"title": "Si + imparfait, conditionnel",
+				"summary": "Kai sąlyga nereali arba mažai tikėtina dabar ar ateityje, po si eina imparfait, o kitoje sakinio dalyje – conditionnel: Si j'avais le temps, je t'aiderais. Reiškiant sąlygą conditionnel niekada neina iškart po si.",
+				"pattern": [
+					"si + imparfait, conditionnel: Si j'avais le temps, je t'aiderais.",
+					"dalis galima sukeisti: Je t'aiderais si j'avais le temps.",
+					"niekada si + conditionnel (si j'aurais – klaida); s'il, s'ils, bet si elle, si on"
+				],
+				"body": [
+					"Prancūzų kalboje yra trys sąlygos sakinių tipai. Si + présent, o kitoje dalyje présent arba futur – reali galimybė (si tu viens, on ira au cinéma; A2). Si + imparfait su conditionnel présent, šios pamokos tema, – įsivaizduojama situacija: nereali dabar (si j'étais riche, j'achèterais une maison) arba mažiau tikėtina ateityje (si tu venais demain, on irait au cinéma). Si + plus-que-parfait su conditionnel passé – nereali praeitis, jos mokysimės po dviejų pamokų. Si tu viens ar si tu venais, renkasi kalbėtojas: antrasis variantas skamba hipotetiškiau.",
+					"Svarbiausia taisyklė: conditionnel eina rezultato dalyje, niekada po si. Prancūzų mokiniai ją įsimena taip: les si n'aiment pas les -rais. Si j'aurais su – garsi liaudiškos šnekos klaida, vartojama norint prajuokinti. Dalys gali eiti bet kuria tvarka; jei si dalis pirma, po jos rašomas kablelis: si j'avais une voiture, je viendrais / je viendrais si j'avais une voiture. Si sutrumpėja tik prieš il ir ils: s'il faisait beau, s'ils venaient, bet si elle, si on, si un jour.",
+					"Kelis pastovius pasakymus verta išmokti ištisai. Patarimas: si j'étais toi, si j'étais à ta place, je + conditionnel. Pasiūlymas: vienas si + imparfait klausime reiškia „o jeigu“, „gal“: Si on allait au cinéma ? Si on commandait une pizza ? Norai ir apgailestavimas: si seulement j'avais plus de temps ! („kad tik“, „jei tik“). Imparfait po si čia visai nekalba apie praeitį: si j'avais le temps sakoma apie dabartį. Nepainiokite šio si su netiesioginio klausimo si (je me demandais si elle viendrait), kuris reiškia „ar“ ir po kurio galimi futur ir conditionnel.",
+					"Lietuviškai tariamoji nuosaka vartojama abiejose dalyse: „jei turėčiau laiko, tau padėčiau“. Iš čia dažniausia mūsų klaida – conditionnel ir po si. Prancūziškai formos skiriasi: „jei turėčiau“ yra si j'avais, o „padėčiau“ – je t'aiderais; „jei būčiau tavo vietoje“ – si j'étais toi."
+				],
+				"examples": [
+					{
+						"id": "b1-si-imparfait-1",
+						"text": "Si j'avais plus de temps, j'apprendrais le piano.",
+						"translation": "Jei turėčiau daugiau laiko, mokyčiausi skambinti pianinu.",
+						"focus": "avais",
+						"distractors": [
+							"aurais",
+							"ai",
+							"aurai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-2",
+						"text": "Si j'étais toi, je ne dirais rien.",
+						"translation": "Tavo vietoje aš nieko nesakyčiau.",
+						"focus": "dirais",
+						"distractors": [
+							"dirai",
+							"dis",
+							"dirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-3",
+						"text": "Nous irions à la plage s'il faisait beau.",
+						"translation": "Eitume į paplūdimį, jei būtų gražus oras.",
+						"focus": "faisait",
+						"distractors": [
+							"ferait",
+							"fait",
+							"fasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-4",
+						"text": "Que ferais-tu si tu gagnais au loto ?",
+						"translation": "Ką darytum, jei laimėtum loterijoje?",
+						"focus": "gagnais",
+						"distractors": [
+							"gagnerais",
+							"gagnes",
+							"gagnerai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-5",
+						"text": "Si elle parlait français, elle trouverait du travail plus facilement.",
+						"translation": "Jei ji kalbėtų prancūziškai, lengviau rastų darbą.",
+						"focus": "trouverait",
+						"distractors": [
+							"trouverais",
+							"trouvera",
+							"trouve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-6",
+						"text": "Si on allait au cinéma ce soir ?",
+						"translation": "O jeigu šįvakar nueitume į kiną?",
+						"focus": "allait",
+						"distractors": [
+							"irait",
+							"aille",
+							"aller"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-7",
+						"text": "S'il pleuvait demain, le match serait annulé.",
+						"translation": "Jei rytoj lytų, rungtynės būtų atšauktos.",
+						"focus": "pleuvait",
+						"distractors": [
+							"pleuvrait",
+							"pleut",
+							"pleuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-8",
+						"text": "Je serais ravie si vous pouviez venir.",
+						"translation": "Labai apsidžiaugčiau, jei galėtumėte ateiti.",
+						"focus": "pouviez",
+						"distractors": [
+							"pourriez",
+							"pouvez",
+							"puissiez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"être",
+					"avoir",
+					"faire",
+					"aller",
+					"pouvoir",
+					"gagner",
+					"place"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plus-que-parfait",
+			"lesson": {
+				"id": "b1-plus-que-parfait",
+				"level": "b1",
+				"title": "Plus-que-parfait",
+				"summary": "Plus-que-parfait (j'avais fini, elle était partie) rodo, kad vienas praeities įvykis buvo anksčiau už kitą: quand nous sommes arrivés, le film avait déjà commencé. Jis sudaromas kaip passé composé, tik pagalbinis veiksmažodis yra imparfait laiko.",
+				"pattern": [
+					"avoir arba être imparfait + dalyvis: j'avais fini, tu étais parti, nous nous étions levés",
+					"Quand je suis arrivé, elle était déjà partie. (pirma partie, paskui arrivé)",
+					"déjà, jamais, pas encore eina tarp abiejų dalių: je n'avais jamais vu la mer"
+				],
+				"body": [
+					"Plus-que-parfait – tai passé composé, pastumtas vienu žingsniu atgal. Paimkite pagalbinį veiksmažodį, kurį vartotumėte passé composé laiku, padarykite jo imparfait ir pridėkite dalyvį: j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini; j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti. Galioja passé composé taisyklės. Tokie veiksmažodžiai kaip aller, venir, partir, arriver, rester, naître ir visi sangrąžiniai veiksmažodžiai vartojami su être, o dalyvis paprastai derinamas su veiksniu: elles étaient sorties, je m'étais trompée. Su avoir dalyvis derinamas su prieš jį einančiu tiesioginiu papildiniu: la lettre qu'il avait écrite.",
+					"Vartokite jį įvykiui, kuris tuo praeities momentu, apie kurį kalbate, jau buvo pasibaigęs. Quand nous sommes arrivés, le film avait déjà commencé: pirma prasidėjo filmas, paskui atvykome mes. Palyginkite: quand nous sommes arrivés, le film a commencé – čia filmas prasideda mums atvykus. Plus-que-parfait taip pat nurodo praeities situacijos priežastį (j'étais épuisée parce que je n'avais pas dormi), pirmą kartą (je n'avais jamais vu la mer avant ce voyage), tai, ką kas nors sakė apie ankstesnį įvykį (il m'a dit qu'il avait perdu ses clés), ir apgailestavimą su si seulement: si seulement j'avais su !",
+					"Trumpi prieveiksmiai eina tarp pagalbinio veiksmažodžio ir dalyvio, kaip ir passé composé: j'avais déjà mangé, il n'était pas encore rentré, je n'avais jamais entendu ça, elle avait bien dormi. Įvardžiai eina prieš pagalbinį veiksmažodį: je l'avais déjà vu, nous y étions allés l'année précédente. Romanuose dar rasite passé antérieur: il eut fini, elle fut partie; jis vartojamas po quand, lorsque, dès que ir après que kartu su passé simple; jį reikia tik atpažinti.",
+					"Lietuvių kalba turi panašią formą („buvau pamiršęs“), bet dažnai pakanka būtojo kartinio laiko: „supratau, kad pamiršau piniginę“. Prancūziškai likus prie passé composé, įvykių eilė tampa neaiški: je me suis rendu compte que j'avais oublié mon portefeuille. Lietuviškai čia visiems veiksmažodžiams tinka „būti“, o prancūziškai pagalbinį veiksmažodį reikia pasirinkti: j'avais nagé, j'avais couru, bet j'étais parti. Rinkitės jį taip pat kaip passé composé."
+				],
+				"examples": [
+					{
+						"id": "b1-plus-que-parfait-1",
+						"text": "Quand nous sommes arrivés à la gare, le train était déjà parti.",
+						"translation": "Kai atvykome į stotį, traukinys jau buvo išvykęs.",
+						"focus": "était",
+						"distractors": [
+							"avait",
+							"est",
+							"soit"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-2",
+						"text": "J'étais épuisée parce que je n'avais pas dormi la nuit précédente.",
+						"translation": "Buvau išsekusi, nes prieš tai visą naktį nebuvau miegojusi.",
+						"focus": "dormi",
+						"distractors": [
+							"dormie",
+							"dormir",
+							"dormé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-3",
+						"text": "Marc m'a dit qu'il avait perdu ses clés.",
+						"translation": "Marcas man pasakė, kad pametė raktus.",
+						"focus": "avait perdu",
+						"distractors": [
+							"était perdu",
+							"avait perdre",
+							"avais perdu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-4",
+						"text": "Je n'avais jamais vu la mer avant ce voyage.",
+						"translation": "Iki tos kelionės niekada nebuvau matęs jūros.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"aucun",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-5",
+						"text": "Les filles étaient déjà sorties quand j'ai appelé.",
+						"translation": "Kai paskambinau, merginos jau buvo išėjusios.",
+						"focus": "sorties",
+						"distractors": [
+							"sorti",
+							"sortie",
+							"sortis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-6",
+						"text": "Je me suis rendu compte que j'avais oublié mon portefeuille.",
+						"translation": "Supratau, kad pamiršau piniginę.",
+						"focus": "avais oublié",
+						"distractors": [
+							"étais oublié",
+							"avais oubliée",
+							"avais oublier"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-7",
+						"text": "J'avais déjà lu ce livre, donc je ne l'ai pas acheté.",
+						"translation": "Tą knygą jau buvau skaitęs, todėl jos nepirkau.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"aie",
+							"aurais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-8",
+						"text": "La lettre qu'il avait écrite est arrivée trop tard.",
+						"translation": "Jo parašytas laiškas atėjo per vėlai.",
+						"focus": "écrite",
+						"distractors": [
+							"écrit",
+							"écrits",
+							"écrites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"déjà",
+					"jamais",
+					"encore",
+					"partir",
+					"perdre",
+					"oublier"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Conditionnel passé and si + plus-que-parfait",
+			"lesson": {
+				"id": "b1-conditionnel-passe",
+				"level": "b1",
+				"title": "Conditionnel passé ir si + plus-que-parfait",
+				"summary": "Conditionnel passé (j'aurais aimé, elle serait venue) sako, kas būtų įvykę. Su si + plus-que-parfait jis reiškia nerealią praeitį: si j'avais su, je serais venu. Jis taip pat reiškia apgailestavimą ir priekaištą (j'aurais dû, tu aurais pu) bei nepatvirtintas žinias apie praeitį.",
+				"pattern": [
+					"avoir arba être conditionnel + dalyvis: j'aurais fini, elle serait partie",
+					"si + plus-que-parfait, conditionnel passé: Si tu m'avais appelé, je serais venu.",
+					"apgailestavimas ir priekaištas: J'aurais dû partir plus tôt. Tu aurais pu me le dire !"
+				],
+				"body": [
+					"Conditionnel passé – tai pagalbinio veiksmažodžio conditionnel ir dalyvis: j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient + fini; je serais, tu serais, il serait, nous serions, vous seriez, ils seraient + venu. Pagalbinis veiksmažodis ir derinimas tokie patys kaip passé composé: elle serait partie, nous nous serions perdus. Ši forma nusako tai, kas būtų įvykę, bet neįvyko: sans toi, je ne serais jamais arrivé à l'heure.",
+					"Reiškiant nerealią praeitį, po si eina plus-que-parfait, o rezultato dalyje – conditionnel passé: si j'avais su, je serais venu plus tôt; si tu m'avais prévenu, je t'aurais attendu. Kaip visada reiškiant sąlygą, conditionnel po si neina. Laikus galima derinti ir kitaip, kai praeities sąlygos rezultatas yra dabartyje: si j'avais pris le train de huit heures, je serais déjà à Paris (praeities sąlyga, dabarties rezultatas, conditionnel présent). Galima ir atvirkščiai: si j'étais plus organisé, j'aurais fini hier.",
+					"Dažniausiai ši forma reiškia apgailestavimą ir priekaištą. J'aurais aimé, j'aurais voulu, j'aurais préféré reiškia apgailestavimą: j'aurais aimé te voir avant ton départ. Su devoir ir pouvoir: j'aurais dû prendre un parapluie (reikėjo pasiimti), tu aurais pu me le dire ! (galėjai pasakyti). Žiniasklaidoje ji perteikia nepatvirtintą praeities įvykį, kaip conditionnel présent – dabarties: selon les témoins, l'incendie aurait commencé vers minuit.",
+					"Lietuviškai apgailestaujant dažnai pakanka būtojo laiko: „reikėjo pasiimti“, „galėjai pasakyti“. Prancūziškai modalinis veiksmažodis yra conditionnel passé formos, o po jo eina paprasta bendratis: j'aurais dû prendre, tu aurais pu dire. Apgailestavimui niekada netinka je devrais avoir pris: tokia forma reiškia tik tai, ko tikimasi (il devrait avoir fini maintenant, „dabar jis jau turėtų būti baigęs“). Lietuviškame sąlygos sakinyje abiejose dalyse yra tariamoji nuosaka („jei būčiau žinojęs, būčiau atėjęs“), o po si jos atitikmens conditionnel nededame. Kadangi lietuviškai visur tinka „būčiau“, saugokitės ir painiavos tarp aurais ir serais; renkamės kaip passé composé: je serais venu, ne j'aurais venu."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-passe-1",
+						"text": "Si j'avais su, je serais venu plus tôt.",
+						"translation": "Jei būčiau žinojęs, būčiau atėjęs anksčiau.",
+						"focus": "serais venu",
+						"distractors": [
+							"aurais venu",
+							"serai venu",
+							"étais venu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-2",
+						"text": "Si tu m'avais prévenu, je t'aurais attendu.",
+						"translation": "Jei būtum mane įspėjęs, būčiau tavęs palaukęs.",
+						"focus": "avais prévenu",
+						"distractors": [
+							"aurais prévenu",
+							"as prévenu",
+							"avais prévenir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-3",
+						"text": "J'aurais dû prendre un parapluie.",
+						"translation": "Man reikėjo pasiimti skėtį.",
+						"focus": "aurais dû",
+						"distractors": [
+							"aurais devoir",
+							"aurais devu",
+							"serais dû"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-4",
+						"text": "Tu aurais pu me le dire !",
+						"translation": "Galėjai man tai pasakyti!",
+						"focus": "aurais pu",
+						"distractors": [
+							"pourrais avoir",
+							"aurais pouvoir",
+							"serais pu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-5",
+						"text": "Nous serions partis en vacances si nous avions eu assez d'argent.",
+						"translation": "Būtume išvažiavę atostogauti, jei būtume turėję pakankamai pinigų.",
+						"focus": "serions partis",
+						"distractors": [
+							"aurions partis",
+							"serions parti",
+							"sommes partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-6",
+						"text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
+						"translation": "Liudytojų teigimu, gaisras esą kilo apie vidurnaktį.",
+						"focus": "aurait commencé",
+						"distractors": [
+							"aurait commencée",
+							"aurait commencer",
+							"aurais commencé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-7",
+						"text": "Si j'avais pris le train de huit heures, je serais déjà à Paris.",
+						"translation": "Jei būčiau važiavęs aštuntos valandos traukiniu, jau būčiau Paryžiuje.",
+						"focus": "serais",
+						"distractors": [
+							"aurais",
+							"serait",
+							"serai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-8",
+						"text": "J'aurais aimé te voir avant ton départ.",
+						"translation": "Būčiau norėjęs tave pamatyti prieš tau išvykstant.",
+						"focus": "aurais aimé",
+						"distractors": [
+							"serais aimé",
+							"aurais aimer",
+							"aurai aimé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"devoir",
+					"pouvoir",
+					"aimer",
+					"savoir",
+					"si",
+					"avoir",
+					"être",
+					"regretter"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Futur antérieur",
+			"lesson": {
+				"id": "b1-futur-anterieur",
+				"level": "b1",
+				"title": "Futur antérieur",
+				"summary": "Futur antérieur (j'aurai fini, elle sera partie) reiškia ateities veiksmą, kuris bus pasibaigęs iki kito ateities momento: quand tu rentreras, j'aurai fini. Juo taip pat spėjama apie praeitį: il n'est pas là ? Il aura oublié.",
+				"pattern": [
+					"avoir arba être futur + dalyvis: j'aurai fini, nous serons arrivés",
+					"quand, lorsque, dès que, une fois que + futur antérieur: Dès que j'aurai fini, je t'appellerai.",
+					"terminas ir spėjimas: D'ici lundi, j'aurai terminé. Il n'est pas là ? Il aura oublié."
+				],
+				"body": [
+					"Futur antérieur – tai pagalbinio veiksmažodžio futur ir dalyvis: j'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront + fini; je serai, tu seras, il sera, nous serons, vous serez, ils seront + parti. Pagalbinis veiksmažodis ir derinimas tokie patys kaip passé composé: elles seront rentrées, nous nous serons couchés. Skirkite j'aurai fini /ʒɔʁe fini/ nuo conditionnel passé j'aurais fini /ʒɔʁɛ fini/: viena raidė -s „būsiu baigęs“ paverčia į „būčiau baigęs“.",
+					"Daugiausia jis vartojamas laiko šalutiniuose sakiniuose apie ateitį. Po quand, lorsque, dès que, aussitôt que, une fois que ir après que prancūzai, kaip ir mes, apie ateitį kalba būsimuoju laiku: „kai baigsiu, tau paskambinsiu“ yra quand j'aurai fini, je t'appellerai. Futur antérieur šalutiniame sakinyje rodo, kad šis veiksmas įvyks pirmas. Jei abu veiksmai vyksta tuo pačiu metu, pakanka paprasto futur: quand tu seras à Paris, appelle-moi.",
+					"Jis taip pat reiškia, kas bus padaryta iki tam tikro termino, su d'ici, avant arba dans: d'ici vendredi, nous aurons terminé les travaux; dans une heure, les invités seront partis. Be to, juo spėjama apie praeitį, pateikiant tikėtiną paaiškinimą: Paul n'est pas encore là ; il aura raté son bus (tikriausiai pavėlavo į autobusą). Ši reikšmė tokia pati kaip il a dû rater son bus, tik truputį oficialesnė.",
+					"Lietuviškai laiko sakinyje dažniausiai pakanka paprasto būsimojo laiko: „kai tik atvyksiu, tau paskambinsiu“; kad veiksmas bus baigtas, parodo priešdėlis. Todėl norisi vartoti paprastą futur, bet pirma įvyksiančiam veiksmui prancūzams reikia dès que je serai arrivé. Dažna besimokančiųjų klaida yra ir dès que je suis arrivé, je t'appellerai. Spėjimas lengvesnis: lietuviškai irgi galima sakyti „jis bus pavėlavęs į autobusą“, il aura raté son bus."
+				],
+				"examples": [
+					{
+						"id": "b1-futur-anterieur-1",
+						"text": "Quand tu rentreras, j'aurai fini le ménage.",
+						"translation": "Kai grįši namo, jau būsiu sutvarkęs namus.",
+						"focus": "aurai fini",
+						"distractors": [
+							"aurais fini",
+							"ai fini",
+							"avais fini"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-2",
+						"text": "Je t'appellerai dès que je serai arrivé.",
+						"translation": "Paskambinsiu tau, kai tik atvyksiu.",
+						"focus": "serai arrivé",
+						"distractors": [
+							"suis arrivé",
+							"aurai arrivé",
+							"serais arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-3",
+						"text": "D'ici vendredi, nous aurons terminé les travaux.",
+						"translation": "Iki penktadienio būsime baigę darbus.",
+						"focus": "aurons",
+						"distractors": [
+							"serons",
+							"avons",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-4",
+						"text": "Paul n'est pas encore là : il aura raté son bus.",
+						"translation": "Paulo dar nėra: jis bus pavėlavęs į autobusą.",
+						"focus": "aura raté",
+						"distractors": [
+							"sera raté",
+							"aura rater",
+							"aurai raté"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-5",
+						"text": "Une fois que vous aurez lu le contrat, vous pourrez le signer.",
+						"translation": "Kai perskaitysite sutartį, galėsite ją pasirašyti.",
+						"focus": "aurez lu",
+						"distractors": [
+							"aurez lire",
+							"serez lu",
+							"auriez lu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-6",
+						"text": "Dans une heure, les invités seront partis.",
+						"translation": "Po valandos svečiai jau bus išėję.",
+						"focus": "seront partis",
+						"distractors": [
+							"auront partis",
+							"seront parti",
+							"étaient partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-7",
+						"text": "Elle pourra sortir quand elle aura fait ses devoirs.",
+						"translation": "Ji galės eiti į lauką, kai bus paruošusi pamokas.",
+						"focus": "aura fait",
+						"distractors": [
+							"aura faite",
+							"sera fait",
+							"aurait fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-8",
+						"text": "Tu verras, dans dix ans, tout aura changé.",
+						"translation": "Pamatysi, po dešimties metų viskas bus pasikeitę.",
+						"focus": "aura changé",
+						"distractors": [
+							"aurait changé",
+							"aura changer",
+							"aurai changé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"quand",
+					"lorsque",
+					"dès",
+					"finir",
+					"terminer",
+					"arriver"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Gérondif: en + -ant",
+			"lesson": {
+				"id": "b1-gerondif",
+				"level": "b1",
+				"title": "Gérondif: en + -ant",
+				"summary": "Gérondif, en + esamojo laiko dalyvis (en marchant, en faisant), susieja veiksmą su to paties veiksnio pagrindiniu veiksmažodžiu. Jis nusako vienalaikiškumą (je chante en cuisinant), būdą (il a appris l'anglais en regardant des séries) arba sąlygą (en partant tôt, tu éviteras les bouchons).",
+				"pattern": [
+					"en + nous kamienas + -ant: nous parlons → en parlant, nous finissons → en finissant",
+					"trys netaisyklingi: en étant, en ayant, en sachant",
+					"vienu metu, būdas, sąlyga: Il s'est blessé en jouant. Tout en souriant, elle a refusé."
+				],
+				"body": [
+					"Esamojo laiko dalyvis daromas iš esamojo laiko nous formos: numeskite -ons ir pridėkite -ant. Parler: nous parlons, parlant; finir: nous finissons, finissant; faire: nous faisons, faisant; prendre: nous prenons, prenant; voir: nous voyons, voyant. Rašybos pakitimai išlieka: nous mangeons, mangeant; nous commençons, commençant. Netaisyklingi tik trys veiksmažodžiai: être étant, avoir ayant, savoir sachant. Gérondif – tai en + šis dalyvis, ir jis niekada nekinta: en parlant, en faisant, en étant.",
+					"Gérondif nusako pagrindinio veiksmažodžio veiksnio veiksmą, kuris lydi pagrindinį veiksmą. Jis gali reikšti, kad du dalykai vyksta vienu metu (je chante souvent en cuisinant; ne téléphone pas en conduisant), priemonę ar būdą (il a appris l'anglais en regardant des séries; c'est en forgeant qu'on devient forgeron, „kalviu tampama kalant“, t. y. išmokstama darant), sąlygą (en prenant le métro, tu arriveras plus vite) arba to, kas nutiko, priežastį (elle s'est fait mal en tombant). Tout en pabrėžia vienalaikiškumą arba priešpriešą: tout en étant fatigué, il a terminé son travail, „nors buvo pavargęs“.",
+					"Gérondif veiksnys turi sutapti su pagrindinio veiksmažodžio veiksniu. En sortant du cinéma, il pleuvait rūpestingoje kalboje laikoma klaida, nes ne lietus išėjo iš kino teatro; sakykite quand nous sommes sortis du cinéma, il pleuvait. Gérondif gali eiti prieš pagrindinį sakinį arba po jo, jį galima ir paneigti: en ne disant rien, tu as évité une dispute. Po sans prancūzai vartoja bendratį, niekada dalyvį: il est parti sans dire au revoir.",
+					"Artimiausias lietuviškas atitikmuo – pusdalyvis: „dainuoju gamindamas“, je chante en cuisinant. Jo veiksnys irgi tas pats, tik jis derinamas gimine ir skaičiumi (gamindamas, gamindama, gamindami), o gérondif nekinta. Lietuviškas padalyvis („išeinant iš kino lijo“) tinka ir skirtingiems veiksniams, todėl jo gérondif forma neverskite. Po veiksmažodžių, kaip ir lietuviškai, eina bendratis: j'aime lire, „mėgstu skaityti“; je pense partir, „ketinu išvykti“. Dabar vykstantis veiksmas reiškiamas esamuoju laiku arba être en train de: je lis, „skaitau“. En + -ant palikite vienalaikiškumui, būdui, sąlygai ir priežasčiai."
+				],
+				"examples": [
+					{
+						"id": "b1-gerondif-1",
+						"text": "Je chante souvent en cuisinant.",
+						"translation": "Dažnai dainuoju gamindamas valgyti.",
+						"focus": "en cuisinant",
+						"distractors": [
+							"en cuisiner",
+							"cuisinant",
+							"à cuisinant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-2",
+						"text": "Il a appris l'anglais en regardant des séries.",
+						"translation": "Jis išmoko anglų kalbą žiūrėdamas serialus.",
+						"focus": "regardant",
+						"distractors": [
+							"regarder",
+							"regardé",
+							"regardent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-3",
+						"text": "Ne téléphone pas en conduisant !",
+						"translation": "Nekalbėk telefonu vairuodamas!",
+						"focus": "conduisant",
+						"distractors": [
+							"conduire",
+							"conduisent",
+							"conduitant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-4",
+						"text": "En prenant le métro, tu arriveras plus vite.",
+						"translation": "Važiuodamas metro, atvyksi greičiau.",
+						"focus": "prenant",
+						"distractors": [
+							"prendant",
+							"prendre",
+							"prenons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-5",
+						"text": "Elle s'est fait mal au dos en faisant du jardinage.",
+						"translation": "Ji susižeidė nugarą dirbdama sode.",
+						"focus": "faisant",
+						"distractors": [
+							"fesant",
+							"faire",
+							"fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-6",
+						"text": "Tout en étant très fatigué, il a terminé son travail.",
+						"translation": "Nors ir būdamas labai pavargęs, jis baigė savo darbą.",
+						"focus": "étant",
+						"distractors": [
+							"ayant",
+							"être",
+							"été"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-7",
+						"text": "J'aime lire dans le train.",
+						"translation": "Mėgstu skaityti traukinyje.",
+						"focus": "lire",
+						"distractors": [
+							"en lisant",
+							"lisant",
+							"lis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-8",
+						"text": "Il est parti sans dire au revoir.",
+						"translation": "Jis išėjo neatsisveikinęs.",
+						"focus": "dire",
+						"distractors": [
+							"disant",
+							"en disant",
+							"dit"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"tout",
+					"sans",
+					"faire",
+					"être",
+					"avoir",
+					"savoir"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Present participle and the verbal adjective",
+			"lesson": {
+				"id": "b1-participe-present",
+				"level": "b1",
+				"title": "Esamojo laiko dalyvis ir veiksmažodinis būdvardis",
+				"summary": "Esamojo laiko dalyvis be en (parlant, ayant) būdingas raštui: keičia šalutinį sakinį (des étudiants parlant italien) arba nurodo priežastį (étant malade, il est resté chez lui) ir niekada nederinamas. Veiksmažodinis būdvardis (une soirée amusante) derinamas; kai kurie rašomi kitaip: fatigant.",
+				"pattern": [
+					"dalyvis = qui + veiksmažodis, nekinta: Nous cherchons un vendeur parlant anglais.",
+					"priežastis, rašto stilius: Étant en retard, j'ai pris un taxi. Ayant fini, il est sorti.",
+					"veiksmažodinis būdvardis derinamas: des films amusants; rašyba: fatigant, convaincant, différent"
+				],
+				"body": [
+					"Esamojo laiko dalyvio forma tokia pati kaip gérondif (parlant, finissant, étant, ayant, sachant), tik be en. Jis daugiausia vartojamas raštu ir oficialiai. Jis gali pakeisti šalutinį sakinį su qui: nous cherchons un vendeur parlant anglais (qui parle anglais), les voyageurs ayant un billet électronique peuvent monter directement. Jo pilna darbo skelbimuose, pranešimuose ir instrukcijose. Jis taip pat gali nurodyti priežastį ar aplinkybes: étant malade, Sophie n'est pas venue; ne sachant pas quoi répondre, je me suis tu. Šnekant sakoma comme elle était malade, parce que je ne savais pas quoi répondre.",
+					"Sudėtinė forma, ayant arba étant + būtojo laiko dalyvis, rodo, kad veiksmas jau atliktas: ayant fini son travail, il est rentré chez lui („baigęs darbą“); étant arrivés en avance, nous avons pris un café („atvykę anksčiau“). Su étant būtojo laiko dalyvis derinamas kaip passé composé (étant arrivée, elle...). Pats esamojo laiko dalyvis niekada nederinamas: des enfants jouant dans la rue, une femme parlant trois langues.",
+					"Veiksmažodinis būdvardis atrodo kaip dalyvis, bet yra paprastas būdvardis: jis nusako pastovią ypatybę ir derinamas su daiktavardžiu. Une soirée amusante, des enfants obéissants, une couleur brillante. Patikrinti galima taip: dalyvis atlieka veiksmažodžio vaidmenį ir dažnai turi papildinį ar kitą priklausomą žodį (des enfants obéissant à leurs parents), o būdvardis apibūdina. Nedaug veiksmažodinių būdvardžių rašoma kitaip nei dalyvis: fatigant (dalyvis fatiguant), convaincant (convainquant), provocant (provoquant), communicant (communiquant), négligent (négligeant), différent (différant), précédent (précédant), excellent (excellant). Ce voyage était fatigant, bet en fatiguant ses élèves.",
+					"Lietuviškai dalyvis derinamas gimine, skaičiumi ir linksniu („kalbantis“, „kalbanti“, „kalbantys“), todėl norisi derinti ir parlant; prancūziškai to daryti negalima. Prancūziškas dalyvis ir retesnis, nei galėtų atrodyti: lietuviškai lengvai pasakome „besijuokiantys vaikai“, o prancūzai dažniau renkasi šalutinį sakinį: des enfants qui rient. Niekada nevartokite jo dabar vykstančiam veiksmui: „skaitau“ yra je lis. Veiksmažodinis būdvardis derinamas ir po être: la soirée était passionnante."
+				],
+				"examples": [
+					{
+						"id": "b1-participe-present-1",
+						"text": "Nous cherchons un vendeur parlant anglais et espagnol.",
+						"translation": "Ieškome pardavėjo, kalbančio angliškai ir ispaniškai.",
+						"focus": "parlant",
+						"distractors": [
+							"parlante",
+							"parlants",
+							"parlé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-2",
+						"text": "Étant malade, Sophie n'est pas venue au cours.",
+						"translation": "Sirgdama Sophie neatėjo į pamoką.",
+						"focus": "Étant",
+						"distractors": [
+							"Été",
+							"Être",
+							"Ayant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-3",
+						"text": "Ayant fini son travail, il est rentré chez lui.",
+						"translation": "Baigęs darbą, jis grįžo namo.",
+						"focus": "Ayant",
+						"distractors": [
+							"Étant",
+							"Avant",
+							"Avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-4",
+						"text": "C'était une soirée vraiment amusante.",
+						"translation": "Tai buvo tikrai smagus vakaras.",
+						"focus": "amusante",
+						"distractors": [
+							"amusant",
+							"amusantes",
+							"amusants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-5",
+						"text": "Ce voyage en bus était très fatigant.",
+						"translation": "Ta kelionė autobusu buvo labai varginanti.",
+						"focus": "fatigant",
+						"distractors": [
+							"fatiguant",
+							"fatigants",
+							"fatigante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-6",
+						"text": "Il m'a donné un argument convaincant.",
+						"translation": "Jis man pateikė įtikinamą argumentą.",
+						"focus": "convaincant",
+						"distractors": [
+							"convainquant",
+							"convaincante",
+							"convaincu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-7",
+						"text": "Les voyageurs ayant un billet électronique peuvent monter directement.",
+						"translation": "Keleiviai, turintys elektroninį bilietą, gali lipti tiesiai į vidų.",
+						"focus": "ayant",
+						"distractors": [
+							"ayants",
+							"étant",
+							"avant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-8",
+						"text": "Ne sachant pas quoi répondre, je me suis tu.",
+						"translation": "Nežinodamas, ką atsakyti, nutylėjau.",
+						"focus": "sachant",
+						"distractors": [
+							"savant",
+							"savoir",
+							"sachants"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"savoir",
+					"parler",
+					"amusant",
+					"fatigant",
+					"convaincant",
+					"intéressant"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Passive voice (être + participle, par/de); on instead of the passive",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Neveikiamoji rūšis (être + dalyvis, par/de); on vietoj neveikiamosios rūšies",
+				"summary": "Neveikiamoji rūšis – tai être + būtojo laiko dalyvis, suderintas su veiksniu: la maison a été construite en 1920. Veikėjas nurodomas su par, o po jausmų ir apibūdinimo veiksmažodžių – su de (respecté de tous, couvert de neige). Šnekant dažnai renkamasi on: on m'a volé mon vélo.",
+				"pattern": [
+					"bet kurio laiko être + dalyvis (derinamas): Les lettres ont été envoyées hier.",
+					"veikėjas su par (veiksmai) arba de (jausmai, būsenos): Il est respecté de tous.",
+					"šnekant: on + veikiamoji rūšis: On m'a volé mon portefeuille. On m'a demandé de venir."
+				],
+				"body": [
+					"Neveikiamoji rūšis sudaroma iš reikiamo laiko être ir būtojo laiko dalyvio, kuris derinamas su veiksniu: le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée. Laiką rodo être: a été construite – praeities įvykis, sera construite – ateities. Paprastai neveikiamąją rūšį galima sudaryti tik iš veiksmažodžio, turinčio tiesioginį papildinį: on a arrêté le voleur virsta le voleur a été arrêté.",
+					"Veikėjas, tai yra tas, kas atlieka veiksmą, nurodomas su par: le voleur a été arrêté par la police. Po jausmų ir apibūdinimo veiksmažodžių įprastas de: il est aimé de tous, respecté de ses élèves, connu de tout le monde; le sommet était couvert de neige, la maison est entourée d'arbres, il était accompagné de sa femme. Su šiais veiksmažodžiais galimas ir par, ypač kai veiksmas konkretus ir vienkartinis. Daugumoje neveikiamosios rūšies sakinių veikėjo visai nėra, ir dažnai kaip tik todėl ši rūšis pasirenkama.",
+					"Šnekamojoje prancūzų kalboje neveikiamoji rūšis ne itin dažna. Dažniausiai ją pakeičia on su veikiamosios rūšies veiksmažodžiu: on a volé mon vélo, on parle français ici, on a annulé la réunion. Neveikiamąją reikšmę gali turėti ir sangrąžinis veiksmažodis (ça se vend bien, ce mot ne se dit plus; žr. sangrąžinių veiksmažodžių pamoką), o se faire + bendratis nusako tai, kas veiksniui nutinka: il s'est fait renverser par une voiture.",
+					"Lietuviškai veikėjas reiškiamas kilmininku be prielinksnio („policijos sulaikytas“), todėl nepamirškite par arba de. On atitinka mūsų sakinius be veiksnio: „pavogė mano dviratį“, „čia kalbama prancūziškai“. Lietuviškai galima sakyti „buvau paprašytas“, bet prancūziškai asmuo, į kurį kreipiamasi ar kuriam duodama, lieka netiesioginis papildinys, o sakinys paprastai pradedamas on: on m'a demandé de remplir ce formulaire, on lui a donné un prix, on nous a dit d'attendre. Niekada j'ai été demandé. Être tinka ir veiksmui, ir būsenai, o juos atskiria laikas: la porte a été fermée à minuit (buvo uždarytos vidurnaktį), la porte est fermée (yra uždarytos)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Cette église a été construite au douzième siècle.",
+						"translation": "Ši bažnyčia buvo pastatyta dvyliktajame amžiuje.",
+						"focus": "construite",
+						"distractors": [
+							"construit",
+							"construites",
+							"construits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Le voleur a été arrêté par la police.",
+						"translation": "Vagis buvo sulaikytas policijos.",
+						"focus": "par",
+						"distractors": [
+							"de",
+							"pour",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Ce professeur est respecté de tous ses élèves.",
+						"translation": "Šis mokytojas yra visų savo mokinių gerbiamas.",
+						"focus": "de",
+						"distractors": [
+							"pour",
+							"à",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Hier soir, on m'a volé mon vélo.",
+						"translation": "Vakar vakare iš manęs pavogė dviratį.",
+						"focus": "m'a volé",
+						"distractors": [
+							"j'ai été volé",
+							"suis volé",
+							"m'est volé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Les résultats seront publiés la semaine prochaine.",
+						"translation": "Rezultatai bus paskelbti kitą savaitę.",
+						"focus": "seront publiés",
+						"distractors": [
+							"seront publié",
+							"auront publiés",
+							"seront publiées"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Le sommet de la montagne était couvert de neige.",
+						"translation": "Kalno viršūnė buvo padengta sniegu.",
+						"focus": "couvert",
+						"distractors": [
+							"couverte",
+							"couverts",
+							"couvrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "La réunion a été annulée à cause de la grève.",
+						"translation": "Susirinkimas buvo atšauktas dėl streiko.",
+						"focus": "a été annulée",
+						"distractors": [
+							"a annulée",
+							"est été annulée",
+							"a été annulé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Le blessé a été transporté à l'hôpital.",
+						"translation": "Sužeistasis buvo nuvežtas į ligoninę.",
+						"focus": "transporté",
+						"distractors": [
+							"transportée",
+							"transporter",
+							"transportés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"par",
+					"de",
+					"on",
+					"construire",
+					"arrêter",
+					"respecter",
+					"couvrir",
+					"voler"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Reported speech: statements and the tense shift",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "Netiesioginė kalba: teiginiai ir laikų derinimas",
+				"summary": "Netiesioginėje kalboje Il dit : « Je suis fatigué » virsta il dit qu'il est fatigué. Kai kalbėjimo veiksmažodis yra būtojo laiko, laikai pasislenka: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel. Liepiamoji nuosaka virsta de + bendratis.",
+				"pattern": [
+					"Elle dit qu'elle est fatiguée. (kalbėjimo veiksmažodis esamojo laiko: laikas nekinta)",
+					"Elle a dit qu'elle était fatiguée, qu'elle avait fini, qu'elle viendrait.",
+					"liepiamoji nuosaka → de + bendratis: Il m'a dit de l'attendre. que niekada nepraleidžiamas"
+				],
+				"body": [
+					"Netiesioginė kalba (le discours indirect) kieno nors žodžius perteikia šalutiniu sakiniu su que. Asmeniniai ir savybiniai žodžiai pritaikomi prie naujo kalbėtojo: « Je suis prête » virsta elle dit qu'elle est prête; « C'est mon livre » virsta il dit que c'est son livre. Que būtinas, kaip lietuviškame sakinyje „jis sako, kad pavargo“: il dit qu'il est fatigué. Dažniausi kalbėjimo veiksmažodžiai: dire, répondre, expliquer, annoncer, affirmer, ajouter, promettre, raconter. Kai kalbėjimo veiksmažodis yra esamojo ar būsimojo laiko, laikai lieka tokie, kokie buvo: ma sœur dit qu'elle n'aime pas le poisson.",
+					"Kai kalbėjimo veiksmažodis yra būtojo laiko, laikai pasislenka vienu žingsniu atgal. Présent virsta imparfait: « Je suis fatiguée » → elle a dit qu'elle était fatiguée. Passé composé virsta plus-que-parfait: « J'ai vu ce film » → il a dit qu'il avait vu ce film. Futur virsta conditionnel présent: « Je vous appellerai » → elle a promis qu'elle nous appellerait; futur antérieur virsta conditionnel passé. Imparfait, plus-que-parfait, conditionnel ir subjonctif nekinta. Kai turinys tebėra teisingas ir šiandien, šnekant dažnai paliekamas esamasis laikas: il m'a dit qu'il habite à Lyon.",
+					"Laiko ir vietos žodžiai keičiasi kartu su žiūros tašku: aujourd'hui virsta ce jour-là, demain – le lendemain, hier – la veille, la semaine prochaine – la semaine suivante, ici – là. « Je partirai demain » → il a dit qu'il partirait le lendemain. Įsakymas ar prašymas, pasakytas liepiamąja nuosaka, virsta de + bendratis: « Restez ensemble ! » → le guide nous a demandé de rester ensemble; « Ne m'attends pas » → elle m'a dit de ne pas l'attendre.",
+					"Lietuviškai laikai nesislenka: „ji sakė, kad yra pavargusi“, „pažadėjo, kad paskambins“. Todėl sunkiausia priprasti po būtojo laiko sakyti était ir appellerait, o ne est ir appellera. Perteikdami įsakymą, abiem kalbomis vartojame bendratį, tik prancūzams dar reikia de: „liepė man palaukti“, il m'a dit d'attendre. Specialios nuosakos, tokios kaip lietuvių netiesioginė („jis sakėsi esąs pavargęs“), prancūzų kalba neturi: tik pasislenka tiesioginės nuosakos laikai, o que visada lieka: il a dit qu'il était fatigué."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "Il m'a dit qu'il avait vu ce film la veille.",
+						"translation": "Jis man pasakė, kad dieną prieš tai buvo matęs tą filmą.",
+						"focus": "avait vu",
+						"distractors": [
+							"avait vue",
+							"avais vu",
+							"avait voir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "Elle a promis qu'elle nous appellerait le lendemain.",
+						"translation": "Ji pažadėjo, kad kitą dieną mums paskambins.",
+						"focus": "appellerait",
+						"distractors": [
+							"appellera",
+							"appellerais",
+							"appeler"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "Paul a expliqué qu'il ne pouvait pas venir ce jour-là.",
+						"translation": "Paulas paaiškino, kad tą dieną negali ateiti.",
+						"focus": "pouvait",
+						"distractors": [
+							"peut",
+							"puisse",
+							"pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Le guide nous a demandé de rester ensemble.",
+						"translation": "Gidas paprašė mūsų laikytis kartu.",
+						"focus": "de rester",
+						"distractors": [
+							"que rester",
+							"rester",
+							"à rester"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "Ma sœur dit qu'elle n'aime pas le poisson.",
+						"translation": "Mano sesuo sako, kad nemėgsta žuvies.",
+						"focus": "aime",
+						"distractors": [
+							"aimer",
+							"aimes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "Il a annoncé qu'il partirait à la retraite en juin.",
+						"translation": "Jis pranešė, kad birželį išeis į pensiją.",
+						"focus": "partirait",
+						"distractors": [
+							"partirais",
+							"partir",
+							"parte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-7",
+						"text": "Tu m'as dit que tu avais déjà réservé l'hôtel.",
+						"translation": "Tu man sakei, kad jau buvai užsakęs viešbutį.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"avait",
+							"aies"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-8",
+						"text": "Il a répondu que ce n'était pas sa faute.",
+						"translation": "Jis atsakė, kad tai ne jo kaltė.",
+						"focus": "sa",
+						"distractors": [
+							"son",
+							"mon",
+							"ses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dire",
+					"répondre",
+					"expliquer",
+					"demander",
+					"promettre",
+					"annoncer",
+					"lendemain",
+					"veille"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Reported questions (si, ce que, ce qui)",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Netiesioginiai klausimai (si, ce que, ce qui)",
+				"summary": "Netiesioginiame klausime nėra nei inversijos, nei est-ce que. Klausimas, į kurį atsakoma „taip“ arba „ne“, jungiamas su si (il me demande si je viens); klausiamieji žodžiai lieka (où, quand, pourquoi); qu'est-ce que virsta ce que, o qu'est-ce qui – ce qui.",
+				"pattern": [
+					"Tu viens ? → Il me demande si je viens. (s'il, bet si elle)",
+					"Qu'est-ce que tu veux ? → ce que tu veux; Qu'est-ce qui se passe ? → ce qui se passe",
+					"Où vas-tu ? → Il me demande où je vais. Laikai slenkasi kaip ir netiesioginiuose teiginiuose"
+				],
+				"body": [
+					"Netiesioginis klausimas (l'interrogation indirecte) eina po tokių veiksmažodžių kaip demander, se demander, vouloir savoir, ne pas savoir, dire (dis-moi...), expliquer. Žodžių tvarka įprasta, veiksnys + veiksmažodis, be inversijos, be est-ce que ir be klaustuko, nebent klausimas yra visas sakinys. Klausimas, į kurį atsakoma „taip“ arba „ne“, pradedamas si, kuris sutrumpėja tik prieš il ir ils: « Tu as faim ? » → elle m'a demandé si j'avais faim; je me demande s'il va pleuvoir.",
+					"Klausiamieji žodžiai nesikeičia: où, quand, comment, pourquoi, combien, qui, quel, lequel. « Où habite-t-il ? » → je ne sais pas où il habite; « Pourquoi êtes-vous en retard ? » → le professeur nous a demandé pourquoi nous étions en retard. Kai veiksnys yra daiktavardis, trumpas veiksmažodis gali eiti prieš jį: je ne sais pas où habite Paul yra taisyklinga, bet su įvardžiu taip niekada nedaroma (où habite-t-il yra tik tiesioginis klausimas).",
+					"Formos su qu'est-ce keičiasi. Qu'est-ce que („ką“, papildinys) virsta ce que: « Qu'est-ce qu'il veut dire ? » → je me demande ce qu'il veut dire. Qu'est-ce qui („kas“, veiksnys) virsta ce qui: « Qu'est-ce qui ne va pas ? » → dis-moi ce qui ne va pas. Prieš bendratį vartojama quoi, o rūpestingame stiliuje – que: je ne sais pas quoi faire, je ne savais plus que dire. Kai pagrindinis veiksmažodis yra būtojo laiko, laikai slenkasi kaip ir netiesioginiuose teiginiuose: il voulait savoir quand le magasin ouvrait.",
+					"Čia si atitinka lietuvišką „ar“: je me demande s'il viendra, „įdomu, ar jis ateis“. Kadangi si dar reiškia ir „jei“, šias reikšmes reikia skirti: po „ar“ reikšmės si galimi futur ir conditionnel, o po sąlygos si – ne. Renkantis tarp ce qui ir ce que, paprastai padeda linksnis: „kas“ kaip kito veiksmažodžio veiksnys – ce qui, „ką“ – ce que. Lietuviškai tiesioginis ir netiesioginis klausimas pradedami taip pat („ko jis nori?“, „nežinau, ko jis nori“), todėl besimokantieji dažnai sakinio viduje palieka tiesioginio klausimo formą: je me demande qu'est-ce qu'il veut girdima laisvoje šnekoje, bet tai nėra bendrinė kalba."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "Elle m'a demandé si j'avais faim.",
+						"translation": "Ji manęs paklausė, ar esu alkanas.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"est-ce que",
+							"ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "Je me demande ce qu'il veut dire.",
+						"translation": "Įdomu, ką jis nori pasakyti.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"qu'est-ce qu'il",
+							"quoi il",
+							"qu'il"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "Dis-moi ce qui ne va pas.",
+						"translation": "Pasakyk man, kas negerai.",
+						"focus": "ce qui",
+						"distractors": [
+							"qu'est-ce qui",
+							"ce que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Nežinau, kur jis gyvena.",
+						"focus": "il habite",
+						"distractors": [
+							"habite-t-il",
+							"est-ce qu'il habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "Le client voulait savoir quand le magasin ouvrait.",
+						"translation": "Klientas norėjo sužinoti, kada atidaroma parduotuvė.",
+						"focus": "ouvrait",
+						"distractors": [
+							"ouvert",
+							"ouvrir",
+							"ouvrais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "Ils se demandent s'il va pleuvoir demain.",
+						"translation": "Jie svarsto, ar rytoj lis.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"qu'il",
+							"s'ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "Je ne sais pas quoi faire ce week-end.",
+						"translation": "Nežinau, ką veikti šį savaitgalį.",
+						"focus": "quoi",
+						"distractors": [
+							"ce que",
+							"qu'est-ce que",
+							"quel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "Le professeur nous a demandé pourquoi nous étions en retard.",
+						"translation": "Mokytojas mūsų paklausė, kodėl vėluojame.",
+						"focus": "nous étions",
+						"distractors": [
+							"étions-nous",
+							"est-ce que nous étions"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"demander",
+					"savoir",
+					"si",
+					"ce",
+					"quoi",
+					"où",
+					"pourquoi",
+					"comment"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Relative pronouns lequel, auquel, duquel",
+			"lesson": {
+				"id": "b1-relative-lequel",
+				"level": "b1",
+				"title": "Santykiniai įvardžiai lequel, auquel, duquel",
+				"summary": "Po prielinksnio daiktą žymintis santykinis įvardis yra lequel, laquelle, lesquels, lesquelles: la raison pour laquelle. Su à jis susilieja į auquel, auxquels, auxquelles (à laquelle lieka), o su de – į duquel, kuris vartojamas po tokių junginių kaip près de ar à côté de.",
+				"pattern": [
+					"prielinksnis + lequel (derinamas): le stylo avec lequel j'écris, la raison pour laquelle",
+					"à + lequel → auquel, auxquels, auxquelles (bet à laquelle): le projet auquel je pense",
+					"de + lequel → duquel po près de, à côté de: le parc près duquel nous habitons"
+				],
+				"body": [
+					"Kai šalutinis sakinys jungiamas su prielinksniu (avec, pour, dans, sur, sans, entre...), daiktą žymintis įvardis yra lequel, derinamas su daiktavardžiu, kurį pakeičia: lequel (vyriškosios giminės vienaskaita), laquelle (moteriškosios giminės vienaskaita), lesquels, lesquelles. Le stylo avec lequel j'ai signé, la raison pour laquelle je suis parti, les outils sans lesquels on ne peut rien faire, la maison dans laquelle j'ai grandi. Kalbant apie vietą, vietoj dans laquelle dažnas ir où: la maison où j'ai grandi.",
+					"Su à vyriškosios giminės ir daugiskaitos formos susilieja kaip artikelis: auquel, auxquels, auxquelles; tik à laquelle lieka dviem žodžiais. Šių formų reikia su veiksmažodžiais ir junginiais, reikalaujančiais à: penser à, participer à, assister à, s'intéresser à, répondre à. Le concours auquel j'ai participé, les questions auxquelles tu dois répondre, la conférence à laquelle j'ai assisté. Su de formos yra duquel, desquels, desquelles (de laquelle lieka); jos vartojamos po prielinksninių junginių, kurie baigiasi de: près de, à côté de, au milieu de, en face de, au bord de, à cause de. Le parc près duquel nous habitons, la rivière au bord de laquelle on a pique-niqué.",
+					"Kalbant apie žmones, po prielinksnio prancūzai renkasi qui: la collègue avec qui je travaille, l'ami à qui j'ai prêté ma voiture; lequel irgi galimas (avec laquelle), o po parmi ir entre vartojamas būtent jis: les candidats parmi lesquels... Vietoj paprasto de vartokite dont, ne duquel: le livre dont je parle, l'ami dont je t'ai parlé. Tačiau dont niekada neina po tokio junginio kaip près de: niekada le parc près dont; sakykite le parc près duquel.",
+					"Lietuviškas „kuris“ taip pat derinamas gimine ir skaičiumi, o prielinksnis irgi eina prieš jį („be kurių“, „prie kurio“). Tačiau dažnai mums pakanka vien linksnio: „rašiklis, kuriuo pasirašiau“, „namas, kuriame užaugau“. Prancūziškai čia reikia prielinksnio, ir praleisti jo negalima: le stylo avec lequel j'ai signé. Giminę imkite iš prancūziško daiktavardžio, ne iš lietuviško."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-lequel-1",
+						"text": "Voici la raison pour laquelle je suis parti.",
+						"translation": "Štai priežastis, dėl kurios išėjau.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-2",
+						"text": "C'est le stylo avec lequel j'ai signé le contrat.",
+						"translation": "Tai rašiklis, kuriuo pasirašiau sutartį.",
+						"focus": "lequel",
+						"distractors": [
+							"laquelle",
+							"que",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-3",
+						"text": "Le concours auquel j'ai participé était très difficile.",
+						"translation": "Konkursas, kuriame dalyvavau, buvo labai sunkus.",
+						"focus": "auquel",
+						"distractors": [
+							"à lequel",
+							"duquel",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-4",
+						"text": "Les questions auxquelles tu dois répondre sont au verso.",
+						"translation": "Klausimai, į kuriuos turi atsakyti, yra kitoje lapo pusėje.",
+						"focus": "auxquelles",
+						"distractors": [
+							"auxquels",
+							"à lesquelles",
+							"desquelles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-5",
+						"text": "La conférence à laquelle j'ai assisté était passionnante.",
+						"translation": "Paskaita, kurios klausiausi, buvo nepaprastai įdomi.",
+						"focus": "à laquelle",
+						"distractors": [
+							"auquelle",
+							"à lequel",
+							"à quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-6",
+						"text": "Le parc près duquel nous habitons est très calme.",
+						"translation": "Parkas, prie kurio gyvename, labai ramus.",
+						"focus": "duquel",
+						"distractors": [
+							"dont",
+							"lequel",
+							"auquel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-7",
+						"text": "C'est une collègue avec qui je m'entends très bien.",
+						"translation": "Tai kolegė, su kuria labai gerai sutariu.",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-8",
+						"text": "La maison dans laquelle j'ai grandi a été vendue.",
+						"translation": "Namas, kuriame užaugau, parduotas.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"quoi",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lequel",
+					"auquel",
+					"duquel",
+					"qui",
+					"dont",
+					"raison",
+					"près",
+					"côté"
+				]
+			}
+		}
+	]
+}

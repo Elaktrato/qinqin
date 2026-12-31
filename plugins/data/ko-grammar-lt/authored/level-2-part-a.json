@@ -590,7 +590,7 @@
 					"vien 까지: 내일까지 (iki rytojaus), 끝까지 (iki galo)"
 				],
 				"body": [
-					"Nusakant laiko tarpą, pradžia žymima 부터, o pabaiga 까지: 수업은 아홉 시부터 열두 시까지예요 (pamoka vyksta nuo devynių iki dvylikos), 월요일부터 금요일까지 일해요 (dirbu nuo pirmadienio iki penktadienio). Nusakant atstumą tarp vietų, pradžia dažniausiai žymima 에서: 집에서 회사까지 한 시간 걸려요 (nuo namų iki darbo užtrunka valandą). Lietuviškai abiem atvejais galima sakyti „nuo“, todėl korėjietiškai pirmiausia pagalvokite, ar kalbate apie laiką, ar apie vietą. Be to, „nuo“ ir „iki“ eina prieš žodį, o 부터, 까지 ir 에서 jungiami prie jo pabaigos.",
+					"Nusakant laiko tarpą, pradžia žymima 부터, o pabaiga 까지: 수업은 아홉 시부터 열두 시까지예요 (pamoka vyksta nuo devynių iki dvylikos), 월요일부터 금요일까지 일해요 (dirbu nuo pirmadienio iki penktadienio). Nusakant atstumą tarp vietų, pradžia dažniausiai žymima 에서: 집에서 회사까지 한 시간 걸려요 (kelias nuo namų iki darbo užtrunka valandą). Lietuviškai abiem atvejais galima sakyti „nuo“, todėl korėjietiškai pirmiausia pagalvokite, ar kalbate apie laiką, ar apie vietą. Be to, „nuo“ ir „iki“ eina prieš žodį, o 부터, 까지 ir 에서 jungiami prie jo pabaigos.",
 					"Vien 까지 nurodo ribą, „iki“: 내일까지 보내 주세요 (prašom atsiųsti iki rytojaus), 역까지 걸어갔어요 (iki stoties nuėjau pėsčiomis). Vien 부터 pasako, nuo ko kas nors prasideda: 오늘부터 운동할 거예요 (nuo šiandien sportuosiu), 저부터 할게요 (aš pradėsiu pirmas). 까지 gali reikšti ir „net“: 동생까지 왔어요 (atėjo net jaunesnysis brolis)."
 				],
 				"examples": [
@@ -632,7 +632,7 @@
 						"id": "l2-buteo-kkaji-3",
 						"text": "집에서 회사까지 한 시간 걸려요.",
 						"reading": "지베서 회사까지 한 시간 걸려요.",
-						"translation": "Nuo namų iki darbo užtrunka valandą.",
+						"translation": "Kelias nuo namų iki darbo užtrunka valandą.",
 						"focus": "집에서",
 						"distractors": [
 							"집에",
@@ -699,7 +699,7 @@
 					"po ㄹ: 연필로, 지하철로 (ne 지하철으로)"
 				],
 				"body": [
-					"(으)로 turi tris pagrindines vartosenas. Pirma, ji rodo judėjimo kryptį, panašiai kaip „link“ arba „į ... pusę“: 오른쪽으로 가세요 (eikite į dešinę), 이쪽으로 오세요 (ateikite čia). Palyginkite su 에, kuri įvardija tikslą: 학교에 가요 (einu į mokyklą) ir 학교로 가요 (einu mokyklos link) dažnai gali pakeisti viena kitą.",
+					"(으)로 turi tris pagrindines reikšmes. Pirma, ji rodo judėjimo kryptį, panašiai kaip „link“ arba „į ... pusę“: 오른쪽으로 가세요 (eikite į dešinę), 이쪽으로 오세요 (ateikite čia). Palyginkite su 에, kuri įvardija tikslą: 학교에 가요 (einu į mokyklą) ir 학교로 가요 (einu mokyklos link) dažnai gali pakeisti viena kitą.",
 					"Antra, ji nurodo priemonę, įrankį ar kalbą: 버스로 가요 (važiuoju autobusu), 젓가락으로 먹어요 (valgau lazdelėmis), 한국어로 말해 주세요 (prašom pasakyti korėjietiškai). Priemonę ir įrankį lietuviškai dažnai reiškia įnagininkas (autobusu, lazdelėmis), tad jis čia gera atrama. Trečia, ji žymi pokytį arba pasirinkimą: 커피로 주세요 (man prašom kavos). Po balsio arba ㄹ vartojama 로 (차로, 지하철로), po kitų priebalsių – 으로 (손으로, 숟가락으로)."
 				],
 				"examples": [
@@ -1148,7 +1148,7 @@
 					"seka: 친구를 만나서 영화를 봤어요"
 				],
 				"body": [
-					"-아서/-어서 sudaroma kaip mandagioji galūnė be 요: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Priežasčiai reikšti tai natūraliausias būdas kasdienėje kalboje pasakyti „todėl“ arba „nes“: 배가 고파서 라면을 먹었어요 (buvau alkanas, todėl valgiau ramyeon makaronų), 늦어서 죄송합니다 (atsiprašau, kad vėluoju). Būtasis laikas žymimas tik paskutiniame veiksmažodyje: niekada nesakoma 늦었어서. Lietuviškai būtasis laikas paprastai pasakomas abiejose dalyse (buvau, valgiau), todėl čia lengva suklysti.",
+					"-아서/-어서 sudaroma kaip mandagioji galūnė be 요: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Kai nurodoma priežastis, tai natūraliausias būdas kasdienėje kalboje pasakyti „todėl“ arba „nes“: 배가 고파서 라면을 먹었어요 (buvau alkanas, todėl valgiau ramyeon makaronų), 늦어서 죄송합니다 (atsiprašau, kad vėluoju). Būtasis laikas žymimas tik paskutiniame veiksmažodyje: niekada nesakoma 늦었어서. Lietuviškai būtasis laikas paprastai pasakomas abiejose dalyse (buvau, valgiau), todėl čia lengva suklysti.",
 					"Reikšdama seką, -아서 rodo, kad pirmas veiksmas yra antrojo pagrindas; dažniausiai sutampa vieta arba daiktas: 학교에 가서 공부해요 (einu į mokyklą ir ten mokausi), 사과를 씻어서 먹었어요 (nuploviau obuolį ir jį suvalgiau). Palyginkite su -고, kuri veiksmus tik išvardija. Vienas apribojimas: po priežasties su -아서 negali eiti liepimas ar siūlymas; tam vartokite -(으)니까 (kita pamoka)."
 				],
 				"examples": [

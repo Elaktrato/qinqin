@@ -383,7 +383,7 @@
 					"spesso con -아/어 보다: 가 본 적, 먹어 본 적"
 				],
 				"body": [
-					"적 significa «occasione» e la forma determinante passata -(으)ㄴ dice che la cosa è avvenuta: 그 영화를 본 적이 있어요 (Quel film l'ho già visto), 한 번도 비행기를 탄 적이 없어요 (Non ho mai preso l'aereo). In italiano basta il passato prossimo, spesso con «già» o «mai»; il coreano ha invece questa costruzione, alla lettera «c'è / non c'è l'occasione in cui ho fatto». Molto spesso si combina con -아/어 보다 per sottolineare l'idea di provare: 김치를 먹어 본 적이 있어요? (Ha mai assaggiato il kimchi?).",
+					"적 significa «occasione» e la forma attributiva passata -(으)ㄴ dice che la cosa è avvenuta: 그 영화를 본 적이 있어요 (Quel film l'ho già visto), 한 번도 비행기를 탄 적이 없어요 (Non ho mai preso l'aereo). In italiano basta il passato prossimo, spesso con «già» o «mai»; il coreano ha invece questa costruzione, alla lettera «c'è / non c'è l'occasione in cui ho fatto». Molto spesso si combina con -아/어 보다 per sottolineare l'idea di provare: 김치를 먹어 본 적이 있어요? (Ha mai assaggiato il kimchi?).",
 					"Non usarla per le azioni abituali che fai ogni giorno: 밥을 먹은 적이 있어요 suona strano. Con 한 번 (una volta), 두 번 (due volte) o 한 번도 + negazione (nemmeno una volta) conta le esperienze. Nel parlato 적이 può ridursi a 적."
 				],
 				"examples": [
@@ -489,7 +489,7 @@
 					"futuro: -게 될 거예요"
 				],
 				"body": [
-					"-게 되다 descrive un cambiamento o un risultato che ti è capitato: 회사 때문에 부산으로 이사하게 됐어요 (Per lavoro mi tocca trasferirmi a Busan), 그 사람을 좋아하게 됐어요 (Ho finito per affezionarmi a quella persona). È un modo modesto di dare una notizia, perché evita di dire «ho deciso»: 다음 달에 결혼하게 됐어요 (Il mese prossimo mi sposo). Attenzione: il verbo è al passato, 됐어요, perché la cosa è già stabilita, anche se in italiano useresti il presente o il futuro.",
+					"-게 되다 descrive un cambiamento o un risultato che ti è capitato: 회사 때문에 부산으로 이사하게 됐어요 (Per via del lavoro mi trasferisco a Busan), 그 사람을 좋아하게 됐어요 (Ho finito per affezionarmi a quella persona). È un modo modesto di dare una notizia, perché evita di dire «ho deciso»: 다음 달에 결혼하게 됐어요 (Il mese prossimo mi sposo). Attenzione: il verbo è al passato, 됐어요, perché la cosa è già stabilita, anche se in italiano useresti il presente o il futuro.",
 					"Con 알다 significa «venire a sapere, conoscere»: 친구 덕분에 한국 음식을 알게 됐어요 (Grazie a un amico ho conosciuto la cucina coreana). Confronta con -아/어지다 (prossima lezione), che con gli aggettivi descrive un cambiamento di stato."
 				],
 				"examples": [
@@ -514,7 +514,7 @@
 						"id": "l3-ge-doeda-2",
 						"text": "회사 때문에 부산으로 이사하게 됐어요.",
 						"reading": "회사 때무네 부사느로 이사하게 돼써요.",
-						"translation": "Per lavoro mi tocca trasferirmi a Busan.",
+						"translation": "Per via del lavoro mi trasferisco a Busan. (lo hanno deciso le circostanze)",
 						"focus": "됐어요",
 						"distractors": [
 							"됬어요",
@@ -595,7 +595,7 @@
 					"irregolari in ㅂ, 르, ㅎ: 추워지다, 빨라지다, 빨개지다"
 				],
 				"body": [
-					"Prendi la forma in -아/어 di un aggettivo e aggiungi 지다: 요즘 날씨가 추워졌어요 (Ultimamente si è messo a fare freddo), 한국어 실력이 많이 좋아졌어요 (Il Suo coreano è migliorato molto), 사람이 많아졌어요 (La gente è aumentata). Trasforma uno stato in un cambiamento e si coniuga come un verbo. L'italiano ha spesso un verbo apposta («migliorare», «aumentare», «arrossire»); in coreano basta questa forma.",
+					"Prendi la forma in -아/어 di un aggettivo e aggiungi 지다: 요즘 날씨가 추워졌어요 (Ultimamente si è messo a fare freddo), 한국어 실력이 많이 좋아졌어요 (Il Suo coreano è migliorato molto), 사람이 많아졌어요 (C'è più gente di prima). Trasforma uno stato in un cambiamento e si coniuga come un verbo. L'italiano ha spesso un verbo apposta («migliorare», «aumentare», «arrossire»); in coreano basta questa forma.",
 					"-아/어지다 può seguire anche alcuni verbi e dà un significato simile al passivo: 만들어지다 (essere fatto), 지워지다 (essere cancellato). Con gli aggettivi confronta: 좋아요 (è buono), 좋아져요 (sta migliorando), 좋게 됐어요 (è andata a finire bene)."
 				],
 				"examples": [
@@ -637,7 +637,7 @@
 						"id": "l3-a-jida-3",
 						"text": "사람이 많아졌어요.",
 						"reading": "사라미 마나저써요.",
-						"translation": "La gente è aumentata.",
+						"translation": "C'è più gente di prima.",
 						"focus": "많아졌어요",
 						"distractors": [
 							"많졌어요",
@@ -1251,7 +1251,7 @@
 				"id": "l3-a-juda",
 				"level": "level-3",
 				"title": "Fare qualcosa per qualcuno: -아/어 주다, -아/어 드리다",
-				"summary": "La forma in -아/어 + 주다 significa fare qualcosa per qualcuno: 친구를 도와줬어요 (Ho aiutato un amico). Per una persona di riguardo usa 드리다: 할머니께 읽어 드렸어요 (Ho letto per mia nonna). Richieste: -아/어 주세요.",
+				"summary": "La forma in -아/어 + 주다 significa fare qualcosa per qualcuno: 친구를 도와줬어요 (Ho aiutato un amico). Per una persona di riguardo usa 드리다: 할머니께 읽어 드렸어요 (Ho letto qualcosa a mia nonna). Richieste: -아/어 주세요.",
 				"pattern": [
 					"-아/어 주다: 사 주다, 가르쳐 주다",
 					"per persone di riguardo: -아/어 드리다: 도와드릴게요",

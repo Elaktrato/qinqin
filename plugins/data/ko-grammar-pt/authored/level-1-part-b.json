@@ -247,7 +247,7 @@
 				],
 				"body": [
 					"A negação mais simples põe 안 mesmo antes do verbo ou do adjetivo, tal como o nosso «não»: 저는 고기를 안 먹어요 (não como carne), 오늘은 안 바빠요 (hoje não estou ocupado). Funciona em todos os tempos: 어제 안 갔어요 (ontem não fui). 안 exprime que alguém não faz uma coisa ou que algo não é assim; para «não poder» ou «não conseguir», usa-se 못 (lição seguinte).",
-					"Nos verbos formados por um nome e 하다, 안 fica entre os dois: 운동 안 해요 (não faço exercício), 숙제 안 했어요 (não fiz os trabalhos de casa). Os adjetivos com 하다, como 깨끗하다, mantêm 안 à frente: 안 깨끗해요. Dois verbos têm antes uma negação própria: 있다 → 없다 e 이다 → 아니다; e 알다 (saber, conhecer) tem normalmente como negativo 모르다 (não saber, não conhecer)."
+					"Nos verbos formados por um nome e 하다, 안 fica entre os dois: 운동 안 해요 (não faço exercício), 숙제 안 했어요 (não fiz os trabalhos de casa). Os adjetivos com 하다, como 깨끗하다, mantêm 안 à frente: 안 깨끗해요. Dois verbos têm, em vez disso, uma negação própria: 있다 → 없다 e 이다 → 아니다; e 알다 (saber, conhecer) tem normalmente como negativo 모르다 (não saber, não conhecer)."
 				],
 				"examples": [
 					{
@@ -344,7 +344,7 @@
 				"id": "l1-mot",
 				"level": "level-1",
 				"title": "«Não poder, não conseguir»: 못 antes do verbo",
-				"summary": "못 antes de um verbo significa «não poder» ou «não conseguir»: 못 가요 (não posso ir). Diz que algo o impede, enquanto 안 diz apenas que não se faz. Nos verbos de nome + 하다, 못 fica antes de 하다: 수영 못 해요.",
+				"summary": "못 antes de um verbo significa «não poder» ou «não conseguir»: 못 가요 (não posso ir). Diz que algo impede a ação, enquanto 안 diz apenas que não se faz. Nos verbos de nome + 하다, 못 fica antes de 하다: 수영 못 해요.",
 				"pattern": [
 					"못 + verbo: 못 먹어요, 못 갔어요",
 					"nome + 못 해요: 오늘은 운동 못 해요",
@@ -352,7 +352,7 @@
 				],
 				"body": [
 					"못 é a negação da capacidade ou da possibilidade: 오늘은 바빠서 못 가요 (hoje estou ocupado, por isso não posso ir), 매운 음식을 못 먹어요 (não consigo comer comida picante). Compare-se com 안 먹어요, que diz apenas que não se come, talvez por opção. 못 usa-se com verbos, não com adjetivos.",
-					"Tal como com 안, um verbo formado por um nome e 하다 leva 못 no meio: 오늘은 수영 못 해요 (hoje não posso nadar), 숙제를 못 했어요 (não consegui fazer os trabalhos de casa). Quando se trata de falta de habilidade, 못하다 escreve-se numa só palavra e corresponde muitas vezes a «não saber»: 저는 수영을 못해요 (não sei nadar, nunca aprendi), 노래를 못해요 (canto mal). 못 altera o som do que se segue: 못 가요 (diz-se 몯 까요), 못 해요 (diz-se 모태요) e 못 먹어요 (diz-se 몬 머거요). A forma mais longa -지 못하다 significa o mesmo e aparece mais tarde."
+					"Tal como com 안, um verbo formado por um nome e 하다 leva 못 no meio: 오늘은 수영 못 해요 (hoje não posso nadar), 숙제를 못 했어요 (não consegui fazer os trabalhos de casa). Quando se trata de falta de habilidade, 못하다 escreve-se numa só palavra e corresponde muitas vezes a «não saber»: 저는 수영을 못해요 (não sei nadar, nunca aprendi), 노래를 못해요 (canto mal). A pronúncia de 못 e do som seguinte muda quando se juntam: 못 가요 (diz-se 몯 까요), 못 해요 (diz-se 모태요) e 못 먹어요 (diz-se 몬 머거요). A forma mais longa -지 못하다 significa o mesmo e aparece mais tarde."
 				],
 				"examples": [
 					{
@@ -559,7 +559,7 @@
 				"id": "l1-seyo",
 				"level": "level-1",
 				"title": "Pedir com cortesia: -(으)세요",
-				"summary": "-(으)세요 é a forma cortês de pedir a alguém que faça alguma coisa: 앉으세요 (sente-se, por favor), 가세요 (vá, por favor). Depois de consoante é -으세요, depois de vogal -세요. É também o presente honorífico, para perguntar com cortesia por alguém: 어디 가세요?",
+				"summary": "-(으)세요 é a forma cortês de pedir a alguém que faça alguma coisa: 앉으세요 (sente-se, por favor), 가세요 (vá, por favor). Depois de consoante é -으세요, depois de vogal -세요. É também o presente honorífico, para fazer com cortesia uma pergunta sobre alguém: 어디 가세요?",
 				"pattern": [
 					"radical (vogal) + 세요: 가세요, 오세요, 주세요",
 					"radical (consoante) + 으세요: 앉으세요, 읽으세요",
@@ -788,7 +788,7 @@
 				"summary": "As palavras interrogativas ficam no lugar onde estaria a resposta: 어디에 가요? (Aonde vai?) – 학교에 가요. 누구 + 가 passa a 누가, e 무엇 reduz-se a 뭐 na fala.",
 				"pattern": [
 					"뭐/무엇 o que, 누구 quem (누가 como sujeito), 어디 onde",
-					"언제 quando, 왜 porque, 어떻게 como, 얼마 quanto (preço)",
+					"언제 quando, 왜 porquê, 어떻게 como, 얼마 quanto (preço)",
 					"몇 + classificador: quantos, quantas (몇 시, 몇 살, 몇 개)"
 				],
 				"body": [

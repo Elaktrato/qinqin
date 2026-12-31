@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The seven vowels and the written accent",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Tujuh vokal: e dan o yang terbuka dan tertutup, serta aksen bertulis",
+				"summary": "Bahasa Itali menulis lima huruf vokal tetapi menyebut tujuh vokal: e dan o boleh tertutup (/e/, /o/) atau terbuka (/ɛ/, /ɔ/), seperti pésca (memancing) dan pèsca (pic). Dalam tulisan biasa, aksen hanya ada pada vokal akhir yang bertekanan, grave atau akut: città, caffè, perché.",
+				"pattern": [
+					"a /a/, i /i/, u /u/; e: tertutup /e/ (sera) atau terbuka /ɛ/ (bene); o: tertutup /o/ (sole) atau terbuka /ɔ/ (nove)",
+					"setiap vokal tulen dan penuh, bertekanan atau tidak: pomodoro /pomoˈdɔro/, tanpa geluncuran, tanpa e pepet",
+					"aksen pada vokal akhir bertekanan: à ì ò ù, è (terbuka), é (tertutup): città, caffè, perché; è (ialah) ≠ e (dan)"
+				],
+				"body": [
+					"Bahasa Itali ada lima huruf vokal dan tujuh bunyi vokal. Panduan sebutan dalam aplikasi ini memberikan sebutan baku dalam IPA di antara garis condong, dan tanda ˈ diletakkan betul-betul sebelum suku kata yang bertekanan. /a/ ialah a yang terbuka, seperti a pertama dalam mata: casa (rumah) /ˈkasa/. /i/ seperti i dalam kiri dan /u/ seperti u dalam buku, kedua-duanya tanpa geluncuran. Huruf e ada dua bunyi: /e/ tertutup, hampir dengan e taling dalam meja, seperti dalam sera (petang, malam) /ˈsera/, dan /ɛ/ terbuka, dengan mulut dibuka lebih luas, seperti dalam bene (dengan baik) /ˈbɛne/. Huruf o juga ada dua: /o/ tertutup, dengan bibir yang bundar, seperti dalam sole (matahari) /ˈsole/, dan /ɔ/ terbuka, dengan mulut dibuka lebih luas, seperti dalam nove (sembilan) /ˈnɔve/. Perbezaan ini wujud dalam suku kata bertekanan sahaja; e atau o yang tidak bertekanan sentiasa tertutup. Beberapa pasangan kata dibezakan oleh bunyi ini sahaja: pésca (memancing) /ˈpeska/ dan pèsca (pic) /ˈpɛska/, vénti (dua puluh) /ˈventi/ dan vènti (angin, jamak) /ˈvɛnti/. Ejaan biasa tidak menunjukkannya; kamus menandainya dengan é/è dan ó/ò. Vokal bertekanan dalam suku kata terbuka yang bukan suku kata terakhir juga sedikit lebih panjang (casa); panduan sebutan tidak menandai panjang ini.",
+					"Sebutan baku berasal dari Tuscany, dan kawasan tengah Itali paling mengekalkannya. Di utara dan di selatan, banyak kata mempunyai e atau o yang sebaliknya (orang Milan sering menyebut perché dengan e terbuka dan bene dengan e tertutup), dan ramai penutur berpendidikan pun berbuat demikian. Ini ciri daerah, bukan kesalahan, dan jarang menimbulkan salah faham. Pelajari vokal baku bersama-sama setiap kata yang lazim: terbuka dalam è, bene, sette, bello, nove, otto, buono, tertutup dalam perché, sera, sole, nome, molto. Satu petua yang berguna: dalam diftong bertekanan ie dan uo, vokalnya hampir selalu terbuka: piede (kaki) /ˈpjɛde/, buono (baik, sedap) /ˈbwɔno/.",
+					"Penutur bahasa Melayu perlu meninggalkan dua kebiasaan. Yang pertama ialah e pepet. Dalam bahasa Melayu, huruf e boleh dibaca sebagai e taling (meja) atau e pepet (emas), tetapi e Itali tidak dibaca sebagai pepet, walaupun tidak bertekanan. Yang kedua ialah a di hujung kata: ramai orang di Malaysia menyebut a akhir dalam saya atau mata seperti e pepet, tetapi a akhir dalam casa dan sera kekal /a/ yang jelas. Bahasa Itali mengekalkan setiap vokal dengan penuh, jadi pomodoro (tomato) /pomoˈdɔro/ ada empat vokal yang jelas, dan vokal akhir penting untuk tatabahasa: amico, amica, amici, amiche. Jangan biarkan e akhir menjadi kabur: bene berakhir dengan /e/ yang penuh. Vokal Itali juga tidak menggeluncur ke bunyi lain: me dan no tidak berbunyi seperti may dan know dalam bahasa Inggeris.",
+					"Aksen bertulis hanya muncul pada vokal akhir yang bertekanan dalam kata yang mempunyai dua suku kata atau lebih, pada kata satu suku kata yang berakhir dengan dua huruf vokal dan bertekanan pada vokal kedua (può, già, più, giù; tetapi qui dan qua tidak beraksen, dan mai, poi, lui, yang bertekanan pada vokal pertama, tidak memerlukannya), dan pada beberapa kata satu suku kata untuk membezakannya daripada kembarnya: è (ialah) dan e (dan), sì (ya) dan si, là (di sana) dan la, dà (memberi) dan da, né dan ne, tè (teh) dan te. Pada a, i, o dan u, aksennya sentiasa grave: città, lunedì, però, virtù. Pada e, aksen menunjukkan bunyinya: grave pada e terbuka (è, caffè, cioè), akut pada e tertutup (perché, poiché, benché, né, ventitré). Menulis perchè atau caffé ialah kesalahan yang lazim, dan orang Itali sendiri pun melakukannya. Huruf besarnya ialah È, bukan E dengan apostrof."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "Saya pergi ke bandar.",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "Mengapa tidak?",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "Kopi sudah siap.",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "Dia wanita Itali.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "Marco dan Anna ada di sini.",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "Buah pic ini manis.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "Datuk saya suka memancing.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "Sekarang pukul sembilan.",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Where the stress falls",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kedudukan tekanan: parole piane, sdrucciole dan tronche",
+				"summary": "Kebanyakan kata Itali bertekanan pada suku kata kedua dari belakang (parlo), banyak pada yang ketiga dari belakang (tavolo, parlano), dan ada yang pada vokal akhir, yang lalu ditulis dengan aksen (città). Aksen tidak ditulis di tengah kata, jadi pelajari tekanan bersama-sama katanya.",
+				"pattern": [
+					"piana, tekanan pada suku kata kedua dari belakang (kebanyakan kata): parlo, amico, ragazza",
+					"sdrucciola, pada yang ketiga dari belakang: tavolo, telefono, macchina; parla → parlano, abita → abitano",
+					"tronca, pada vokal akhir, sentiasa beraksen: città, perché, lunedì; tiada aksen di tengah kata: tavolo, bukan tàvolo"
+				],
+				"body": [
+					"Bahasa Itali tiada satu peraturan tekanan yang tunggal, tetapi ada kecenderungan yang kuat. Kebanyakan kata ialah parole piane, yang bertekanan pada suku kata kedua dari belakang: parlo (saya bercakap) /ˈparlo/, amico /aˈmiko/, ragazza /raˈɡatt͡sa/. Banyak kata lazim ialah parole sdrucciole, yang bertekanan pada suku kata ketiga dari belakang: tavolo (meja) /ˈtavolo/, telefono /teˈlɛfono/, macchina (kereta) /ˈmakkina/, piccolo /ˈpikkolo/. Parole tronche ialah kata dua suku kata atau lebih yang bertekanan pada suku kata terakhir, dan apabila berakhir dengan vokal, kata itu sentiasa ditulis dengan aksen: città /t͡ʃitˈta/, perché, caffè, lunedì /luneˈdi/. Dalam kala kini, bentuk untuk loro mengekalkan tekanan bentuk tunggal, jadi tekanan itu berada satu suku kata lebih jauh dari hujung: parla /ˈparla/ tetapi parlano /ˈparlano/, abita tetapi abitano /ˈabitano/, dan telefona tetapi telefonano /teˈlɛfonano/, yang bertekanan pada suku kata keempat dari belakang.",
+					"Berbeza daripada bahasa Sepanyol, bahasa Itali tidak menulis aksen di tengah kata: tavolo, telefono dan macchina ditulis tanpa tanda, dan anda mempelajari kedudukan tekanan bersama-sama katanya, seperti orang Itali sendiri. Kamus menunjukkannya, dan penulis boleh menambah aksen untuk membezakan dua kata apabila konteks tidak menjelaskannya: àncora (sauh) /ˈankora/ dan ancora (lagi, masih) /anˈkora/, prìncipi (putera-putera) dan princìpi (prinsip-prinsip). Dalam tulisan harian, kata-kata ini pun tidak ditandai. Sebaliknya, aksen pada vokal akhir parola tronca ialah sebahagian daripada ejaan dan tidak boleh ditinggalkan: citta ialah kesalahan, città ialah kata yang betul.",
+					"Dalam bahasa Melayu, tekanan lemah dan tidak membezakan makna kata, jadi penutur bahasa Melayu mudah terlepas pandang akan tekanan Itali. Telefono disebut te-LE-fo-no, Milano mi-LA-no dan Napoli NA-po-li. Kesalahan yang paling lazim ialah bentuk loro kata kerja: parlano, abitano, lavorano bertekanan seperti parlo, abito, lavoro, bukan parLAno atau abiTAno. Tekanan boleh mengubah kata: papa (Paus) /ˈpapa/ dan papà (ayah) /paˈpa/, parlo (saya bercakap) dan parlò (dia telah bercakap, bentuk kala lampau yang digunakan terutamanya dalam tulisan), ancora dan àncora. Oleh sebab vokal tanpa tekanan mengekalkan bunyi penuhnya, tekanan dihasilkan dengan menyebut vokal bertekanan lebih panjang, lebih kuat dan lebih tinggi, bukan dengan menelan vokal yang lain."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "Saya bercakap bahasa Itali.",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "Meja itu kosong.",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "Mereka bercakap bahasa Inggeris.",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "Saya tinggal di sebuah bandar kecil.",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "Telefon berdering.",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "Hari Isnin saya bekerja.",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "Awak mahu roti lagi?",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "Mereka tinggal di mana?",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c and g: hard and soft",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c dan g: keras dan lembut, ch dan gh, serta i senyap",
+				"summary": "c dan g keras (/k/, /ɡ/) sebelum a, o, u dan lembut (/t͡ʃ/, /d͡ʒ/) sebelum e dan i: casa, cena, gatto, gelato. Huruf h mengekalkan bunyi keras sebelum e dan i (chi, ghiaccio); i yang tidak disebut melembutkannya sebelum a, o, u (ciao, giallo).",
+				"pattern": [
+					"c, g + a, o, u atau konsonan (bukan gli, gn) → keras /k/, /ɡ/: casa, cuore, classe; gatto, gola, grande",
+					"c, g + e, i → lembut /t͡ʃ/, /d͡ʒ/: cena, cinema; gelato, giro",
+					"ch, gh + e, i → keras: chi, che, ghiaccio; ci, gi + a, o, u → lembut, i senyap: ciao, giallo, giorno"
+				],
+				"body": [
+					"Huruf c dan g masing-masing ada dua bunyi, dan huruf selepasnya menentukan bunyi itu. Sebelum a, o, u dan sebelum konsonan, kedua-duanya keras: c ialah /k/ seperti dalam casa (rumah) /ˈkasa/, cosa, classe, dan g ialah /ɡ/ seperti dalam gatto (kucing) /ˈɡatto/, gola, grande; hanya gli dan gn mempunyai bunyi tersendiri. Sebelum e dan i, kedua-duanya lembut: c ialah /t͡ʃ/, seperti c dalam cari, contohnya cena (makan malam) /ˈt͡ʃena/ dan cinema /ˈt͡ʃinema/, dan g ialah /d͡ʒ/, seperti j dalam jalan, contohnya gelato /d͡ʒeˈlato/ dan giro /ˈd͡ʒiro/. Huruf yang sama boleh berbunyi lain dalam bentuk-bentuk satu kata: amico /aˈmiko/ tetapi amici /aˈmit͡ʃi/.",
+					"Dua cara ejaan mengubah peraturan ini. Untuk mengekalkan c dan g yang keras sebelum e atau i, bahasa Itali menulis h selepasnya: chi (siapa) /ki/, che /ke/, chiave (kunci) /ˈkjave/, ghiaccio (ais) /ˈɡjatt͡ʃo/, spaghetti /spaˈɡetti/. Huruf h itu sendiri tidak berbunyi. Untuk melembutkan c dan g sebelum a, o atau u, bahasa Itali menulis i yang tidak disebut: ciao /ˈt͡ʃao/, cioccolato /t͡ʃokkoˈlato/, giallo (kuning) /ˈd͡ʒallo/, giorno (hari) /ˈd͡ʒorno/, giugno. Ciao ada dua suku kata, bukan tiga, dan giorno juga ada dua. Lazimnya i itu kedengaran hanya apabila bertekanan: farmacia (farmasi) /farmaˈt͡ʃia/, bugia (pembohongan) /buˈd͡ʒia/.",
+					"Dalam ejaan Melayu, c sentiasa seperti dalam cari dan g pula keras walaupun sebelum e dan i (gigi, gelas), jadi penutur bahasa Melayu perlu berhati-hati di dua tempat: casa bermula dengan k, dan gelato bermula seperti jelas, bukan seperti gelas. Lupakan juga ch Inggeris dan ch dalam nama seperti Cheras: ch Itali sentiasa /k/, jadi Chianti ialah /ˈkjanti/ dan Michele /miˈkɛle/, manakala bunyi c Melayu ditulis c atau ci. Huruf c Itali sebelum e dan i ialah /t͡ʃ/, bukan ts atau s, dan g sebelum e dan i ialah /d͡ʒ/. Apabila berganda, bunyinya ditahan lebih lama: faccia (muka) /ˈfatt͡ʃa/, oggi (hari ini) /ˈɔdd͡ʒi/.",
+					"Dua ciri daerah patut diketahui, tetapi tidak perlu ditiru. Di Tuscany, c di antara vokal sering disebut dengan hembusan, jadi la casa berbunyi hampir seperti la hasa, dan di Rom serta di kebanyakan kawasan tengah Itali, c lembut tunggal di antara vokal menjadi sy: la cena berbunyi seperti la syena. Kedua-duanya ciri daerah; sebutan baku mengekalkan /k/ dan /t͡ʃ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "Rumah itu berwarna kuning.",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "Makan malam sudah siap.",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "Hai, apa khabar?",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "Siapa itu?",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "Kucing itu sedang tidur.",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "Tolong beri saya satu aiskrim.",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "Hari ini hari apa?",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "Ais itu sejuk.",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn and sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn dan sc: tiga bunyi yang ditulis dengan gabungan huruf",
+				"summary": "gli ialah satu bunyi, /ʎ/ (figlio), gn ialah /ɲ/ seperti ny dalam nyanyi (bagno), dan sc sebelum e atau i ialah /ʃ/, seperti sy dalam syarikat (pesce, sciarpa). Sebelum a, o, u dan h, sc kekal /sk/ (scuola, schiena). Di antara vokal, ketiga-tiga bunyi ini sentiasa panjang.",
+				"pattern": [
+					"gli /ʎ/: gli, figlio, famiglia; gl + a, e, o, u ialah /ɡl/: gloria, inglese",
+					"gn /ɲ/: bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/: pesce, sci; sci + a, o, u → /ʃ/, i biasanya senyap: sciarpa; sc + a, o, u, h → /sk/: scuola, schiena"
+				],
+				"body": [
+					"gli mewakili satu bunyi, /ʎ/: lidah melekap rata pada lelangit keras sementara udara mengalir di sisinya. Bunyi ini tiada dalam bahasa Melayu; bayangkan l dan y yang disebut serentak sebagai satu bunyi. Anda mendengarnya dalam artikel dan kata ganti nama gli /ʎi/, dalam figlio (anak lelaki) /ˈfiʎʎo/, famiglia (keluarga) /faˈmiʎʎa/ dan aglio (bawang putih) /ˈaʎʎo/. Sebelum vokal lain, i itu hanya ejaan: figlio ada dua suku kata, fi-glio. Tanpa i, gl ialah g biasa diikuti l: gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/, dan beberapa kata ilmiah mengekalkan /ɡl/ walaupun sebelum i, seperti glicine (pokok wisteria).",
+					"gn ialah /ɲ/, sama seperti ñ Sepanyol dan gn dalam kata Perancis champagne. Bunyi ini mudah bagi penutur bahasa Melayu kerana hampir sama dengan ny dalam nyanyi: bagno (bilik air) /ˈbaɲɲo/, signora /siɲˈɲora/, montagna (gunung) /monˈtaɲɲa/, gnocchi /ˈɲɔkki/. Jangan sebut g dan kemudian n, seperti dalam signal. sc sebelum e atau i ialah /ʃ/, seperti sy dalam syarikat: pesce (ikan) /ˈpeʃʃe/, scena /ˈʃɛna/, uscire (keluar) /uʃˈʃire/. Sebelum a, o, u, ejaannya menambah i yang senyap: sciarpa (skarf) /ˈʃarpa/, lasciare /laʃˈʃare/. (Dalam sciare, bermain ski, daripada sci, i itu kedengaran.) Di tempat lain sc ialah s diikuti k: scuola /ˈskwɔla/, scala, dan dengan h sebelum e dan i, schiena (belakang badan) /ˈskjɛna/, scherzo (gurauan) /ˈskert͡so/.",
+					"sch Itali bukan sy: schiena bermula dengan sk. Bruschetta, yang mungkin anda kenal daripada menu restoran, disebut /bruˈsketta/, dengan sk, bukan sy. Jangan pula selitkan e pepet di antara s dan k: scuola bukan “sekuola”, walaupun bahasa Melayu ada kata sekolah. Berikan juga gli dan gn bunyi tunggalnya: famiglia bukan fa-mig-lia, dan lasagne berakhir dengan /ɲe/.",
+					"Di antara dua vokal, ketiga-tiga bunyi ini sentiasa panjang, ditahan sedikit lebih lama daripada konsonan tunggal yang lain, walaupun ditulis dengan satu gabungan huruf sahaja. Panduan sebutan menulisnya berganda: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. Di beberapa kawasan utara, bunyi ini disebut pendek; ini ciri daerah."
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "Anak lelaki saya berumur sepuluh tahun.",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "Kawan-kawan itu sedang tiba.",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "Bilik air itu kosong.",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "Gunung itu tinggi.",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "Ikan itu segar.",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "Saya pergi ke sekolah.",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "Saya ada sehelai skarf merah.",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "Saya sakit belakang.",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Double consonants",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Konsonan berganda: ditahan lebih lama dan mengubah kata",
+				"summary": "Konsonan berganda disebut panjang, dan panjangnya mengubah kata: caro (yang disayangi) dan carro (pedati), sete (dahaga) dan sette (tujuh), nono (kesembilan) dan nonno (datuk). Tahan konsonan itu seketika, dan pendekkan vokal sebelumnya.",
+				"pattern": [
+					"konsonan berganda ditahan lebih lama: sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"ia mengubah kata: caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"vokal sebelum konsonan berganda pendek, sebelum konsonan tunggal lebih panjang: casa, cassa"
+				],
+				"body": [
+					"Kebanyakan konsonan Itali boleh menjadi tunggal atau berganda, dan yang berganda memang disebut panjang. Bagi p, t, k, b, d, g, sekatan udara ditahan seketika sebelum dilepaskan: sette (tujuh) /ˈsɛtte/, seolah-olah anda berhenti sebentar pada t. Bagi l, m, n, r, s, f, v, bunyinya dipanjangkan: palla (bola) /ˈpalla/, mamma, nonno (datuk) /ˈnɔnno/, rosso, caffè. Vokal bertekanan sebelum konsonan berganda pendek, dan yang sebelum konsonan tunggal sedikit lebih panjang, jadi casa (rumah) dan cassa (kaunter bayaran) berbeza dari dua segi. Panduan sebutan menulis konsonan berganda dengan dua huruf: /ˈpalla/.",
+					"Panjang ini bukan hiasan: ia membezakan kata. Pala (penyodok) dan palla (bola), caro (yang disayangi, mahal) dan carro (pedati), sete (dahaga) dan sette (tujuh), nono (kesembilan) dan nonno (datuk), fato (takdir) dan fatto (sudah dibuat, fakta), camino (pendiangan) dan cammino (saya berjalan kaki), papa (Paus) dan pappa (makanan bayi). Ada pasangan yang memalukan: anno (tahun) yang disebut dengan n pendek menjadi kata yang tidak sesuai disebut di meja makan, jadi tanyalah umur seseorang dengan n yang panjang.",
+					"Dalam bahasa Melayu baku, panjang konsonan tidak membezakan kata, jadi penutur bahasa Melayu mudah menyebut sette seperti sete. Jika anda biasa dengan dialek Kelantan, anda sudah mengenal konsonan panjang, tetapi di awal kata; dalam bahasa Itali, konsonan itu ditulis berganda di tengah kata. Baca huruf berganda sebagai bunyi yang ditahan. Dengarlah dengan teliti dan lebih-lebihkan pada mulanya: tut-ta, pal-la, non-no. Beberapa bunyi sentiasa panjang di antara vokal walaupun tidak ditulis berganda: gli, gn dan sc (figlio, bagno, pesce) serta z (azione). Penutur di beberapa kawasan utara memendekkan sedikit konsonan berganda; ini ciri daerah, dan perbezaan antara pasangan kata tetap dikekalkan."
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "Datuk saya baik orangnya.",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "Ini hari yang kesembilan.",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "Harganya sangat mahal.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "Kami sangat dahaga.",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "Seminggu ada tujuh hari.",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "Kami sudah membeli barang dapur.",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "Saya berjalan kaki setiap hari.",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "Kami sudah makan seluruh kek itu.",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s and z: voiceless and voiced",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s dan z: tak bersuara dan bersuara, sebutan baku dan sebutan daerah",
+				"summary": "s ialah /s/ tak bersuara (sole, rosso, scuola), kecuali sebelum konsonan bersuara, apabila bunyinya /z/ (sbaglio); di antara vokal, kebiasaan berbeza mengikut daerah (casa, rosa). z ialah /t͡s/ atau /d͡z/ (zio, zero), dan sentiasa panjang di antara vokal (pizza).",
+				"pattern": [
+					"s /s/: di awal sebelum vokal, berganda, sebelum konsonan tak bersuara, selepas konsonan: sole, rosso, scuola, penso",
+					"s /z/ sebelum b, d, g, l, m, n, r, v: sbaglio, smettere, sveglia; antara vokal: casa /s/, rosa /z/, ikut daerah",
+					"z /t͡s/ (zio, grazie) atau /d͡z/ (zero, mezzo); di antara vokal sentiasa panjang: pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"Huruf s ada dua bunyi: /s/ tak bersuara seperti s dalam satu, dan /z/ bersuara seperti z dalam zaman. Bunyinya tak bersuara di awal kata sebelum vokal (sole /ˈsole/, sera), apabila berganda (rosso, passo), sebelum konsonan tak bersuara (scuola, spesa, studio) dan selepas konsonan (penso /ˈpɛnso/, borsa /ˈborsa/). Bunyinya bersuara sebelum konsonan bersuara b, d, g, l, m, n, r, v, termasuk di awal kata: sbaglio (kesilapan) /ˈzbaʎʎo/, smettere /ˈzmettere/, sveglia (jam loceng) /ˈzveʎʎa/. Jangan selitkan e pepet selepas s itu. Perhatikan bahawa bunyi z dalam zaman sentiasa ditulis s dalam bahasa Itali, bukan z: huruf z mewakili /t͡s/ atau /d͡z/.",
+					"Sebutan s tunggal di antara vokal tidak seragam di Itali. Norma tradisional, yang berasal dari Tuscany, menentukannya kata demi kata: tak bersuara dalam casa /ˈkasa/, cosa, così, mese, naso dan akhiran -oso dan -ese (famoso, inglese; tetapi beberapa kata berakhiran -ese, seperti francese dan cortese, mempunyai /z/), bersuara dalam rosa /ˈrɔza/, chiesa, viso, musica. Di utara, hampir setiap s seperti ini bersuara (casa berbunyi seperti caza), dan di kawasan tengah serta selatan kebanyakannya tak bersuara (rosa dengan /s/). Kedua-duanya kedengaran di televisyen nasional dan kedua-duanya diterima; panduan sebutan mengikut norma tradisional. Yang penting ialah perbezaan antara s dengan ss: rosa (bunga ros) ada s yang pendek, rossa (merah) s yang panjang.",
+					"Huruf z juga ada dua bunyi: /t͡s/ tak bersuara, iaitu t dan s yang disebut rapat sebagai satu bunyi, dan /d͡z/ bersuara, iaitu d dan z yang disebut rapat. Tiada peraturan mudah yang menentukannya, jadi pelajarilah bersama-sama katanya: /t͡s/ dalam zio (bapa saudara) /ˈt͡sio/, zucca, grazie /ˈɡratt͡sje/, stazione, dan semua kata berakhiran -zione; /d͡z/ dalam zero /ˈd͡zɛro/, zaino, zona, mezzo (setengah) /ˈmɛdd͡zo/. Di awal kata, kebanyakan penutur hari ini menyebut /d͡z/ kecuali dalam beberapa kata seperti zio, zucca dan zitto. Di antara vokal, z sentiasa panjang, sama ada ditulis zz atau tidak: pizza /ˈpitt͡sa/, ragazzo /raˈɡatt͡so/, azione /atˈt͡sjone/.",
+					"Dua kebiasaan daerah: di kebanyakan kawasan tengah dan selatan, s selepas n, l atau r menjadi ts (pentso untuk penso, intsalata untuk insalata), dan di utara z di antara vokal boleh menjadi pendek. Kedua-duanya ciri daerah; sebutan baku mengekalkan /s/ selepas konsonan dan z yang panjang."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "Matahari panas.",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "Sekuntum bunga ros merah.",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "Kami telah membuat kesilapan.",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "Rumah itu baharu.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "Bapa saudara saya tinggal di Rom.",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "Tolong beri saya satu piza.",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "Hari ini suhunya sifar darjah.",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "Budak lelaki itu tinggi.",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "The rolled r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r getaran: r di antara vokal, rr dan r dalam gugusan konsonan",
+				"summary": "r Itali dihasilkan dengan hujung lidah: satu atau dua sentuhan pantas untuk r tunggal (caro), getaran lebih panjang untuk rr (carro), sentuhan pendek dalam gugusan konsonan (treno). Bunyinya sentiasa disebut, juga sebelum konsonan dan di hujung kata: porta, per.",
+				"pattern": [
+					"r tunggal: satu atau dua sentuhan pantas hujung lidah: caro, mare, Roma",
+					"rr: getaran lebih panjang yang mengubah kata: carro, ferro, terra; caro ≠ carro",
+					"r dalam gugusan dan sebelum konsonan, sentiasa disebut: treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"r Itali ialah bunyi getaran yang dihasilkan dengan hujung lidah, yang menyentuh gusi betul-betul di belakang gigi atas. r tunggal pendek, satu atau dua sentuhan pantas: caro (yang disayangi) /ˈkaro/, mare (laut) /ˈmare/, Roma /ˈroma/. Di antara vokal, bunyinya hampir dengan r dalam cari yang disebut dengan hujung lidah, dan penutur bahasa Melayu boleh bermula dari situ. rr berganda ialah getaran yang lebih panjang dengan beberapa sentuhan: carro (pedati) /ˈkarro/, ferro (besi) /ˈfɛrro/, terra (bumi, tanah) /ˈtɛrra/. Oleh sebab panjangnya mengubah kata, caro dan carro mesti berbunyi lain. Panduan sebutan menulis r tunggal sebagai /r/ dan r berganda sebagai /rr/.",
+					"Dalam gugusan konsonan, r ialah satu sentuhan pantas, tanpa vokal yang diselitkan: treno (kereta api) /ˈtrɛno/, tre, prendo, grazie. Sebelum konsonan dan di hujung kata, r sentiasa disebut: porta (pintu) /ˈpɔrta/, parlare, per. Di sinilah ramai penutur bahasa Melayu perlu berhati-hati: dalam pertuturan harian di banyak tempat di Malaysia, r di hujung kata seperti besar atau lebar tidak kedengaran, dan jika kebiasaan ini dibawa ke dalam bahasa Itali, per kehilangan r dan porta berbunyi seperti pota. Sebut r dengan hujung lidah dan sebutlah di semua tempat: per tidak boleh berakhir dengan vokal yang kabur, dan porta tidak boleh berbunyi seperti poata. Jika getaran itu tidak menjadi, sebut d yang sangat pantas beberapa kali (dddd), atau ulang tre dan pre berkali-kali: sentuhan selepas t dan p sering menjadi yang pertama berjaya dikuasai oleh pelajar.",
+					"Sesetengah orang Itali menyebut r di belakang mulut, iaitu erre moscia, yang kedengaran di beberapa kawasan Piedmont dan di sekitar Parma serta dalam sesetengah keluarga di mana-mana sahaja. Ini ciri daerah atau peribadi, bukan sebutan baku; sebutan ini difahami sepenuhnya, tetapi pelajar patut menyasarkan r dengan hujung lidah."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "Rom cantik.",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "Kereta api sedang bertolak.",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "Laut tenang.",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "Wain ini mahal.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "Sepedati rumput kering.",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "Terima kasih atas segala-galanya.",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "Pintu itu terbuka.",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "Besi itu keras.",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The silent h; qu and cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "h senyap (ho, ha, hanno) dan qu, cu untuk /kw/",
+				"summary": "h tidak pernah disebut: dalam ho, hai, ha, hanno, ia hanya membezakan kata itu daripada o, ai, a, anno. qu ialah /kw/ (quando, quattro); beberapa kata menulis bunyi yang sama dengan cu (cuore, scuola), dan /kkw/ yang panjang ditulis cqu (acqua).",
+				"pattern": [
+					"h senyap: ho /ɔ/, hai, ha /a/, hanno /ˈanno/; ha (dia ada) ≠ a (ke), hanno (mereka ada) ≠ anno (tahun)",
+					"qu /kw/: quando, quattro, questo, qui; cu /kw/ dalam cuore, cuoco, scuola",
+					"/kkw/ panjang ditulis cqu: acqua, acquistare; qual è tanpa apostrof"
+				],
+				"body": [
+					"Huruf h tidak pernah disebut dalam bahasa Itali. Fungsinya ada tiga. Dalam ch dan gh, h mengekalkan c dan g yang keras (chi, ghiaccio). Dalam empat bentuk avere, h membezakan kata dalam tulisan: ho (saya ada) /ɔ/, hai /ai/, ha /a/ dan hanno /ˈanno/ berbunyi seperti o (atau), ai (kepada, bersama artikel jamak), a (ke, kepada) dan anno (tahun); h tidak menambah apa-apa bunyi (dalam sebutan baku, ho mempunyai o terbuka dan o (atau) mempunyai o tertutup). h juga muncul dalam kata seru (ah, oh, eh, ahi) dan dalam kata pinjaman seperti hotel /oˈtɛl/ dan hobby, dan kebanyakan orang Itali menggugurkannya di situ juga. Dalam bahasa Melayu baku, h di awal kata seperti hari disebut, tetapi h yang disebut dalam hanno atau ho terus kedengaran asing: ho hanyalah o terbuka.",
+					"Dalam tulisan, ha dan a ialah perangkap yang terkenal, juga bagi murid sekolah di Itali. Ha ialah kata kerja (Lei ha un cane, dia ada seekor anjing), a ialah kata sendi nama (Vado a Roma, saya pergi ke Rom). Jika anda boleh menggantikan kata itu dengan aveva, tulis ha; jika tidak, tulis a. Begitu juga dengan hanno (mereka ada) dan anno (tahun), ho (saya ada) dan o (atau).",
+					"q hampir selalu diikuti u, dan qu ialah /kw/: quando (bila) /ˈkwando/, quattro /ˈkwattro/, questo, qui /kwi/. Sebut k dan w rapat dalam satu suku kata, tidak seperti kuasa dalam bahasa Melayu, yang ada tiga suku kata. Bundarkan bibir untuk w; quello tidak disebut dengan bunyi v. Pelajar yang tahu bahasa Sepanyol atau Perancis, yang qu-nya sering hanya /k/ (que, qui), perlu memperdengarkan u: qui ialah /kwi/, bukan /ki/. Beberapa kata lazim menulis /kw/ yang sama dengan cu, terutamanya dalam gabungan cuo: cuore (jantung, hati) /ˈkwɔre/, cuoco (tukang masak), scuola, cuocere. Quore dan squola ialah kesalahan yang biasa. /kkw/ yang panjang ditulis cqu: acqua (air) /ˈakkwa/, acquistare, nacque; antara kata umum, hanya soqquadro yang mempunyai qq. Jangan tulis aqua, iaitu ejaan Latin yang mungkin anda kenal daripada nama jenama.",
+					"Qual è ditulis tanpa apostrof: qual ialah bentuk pendek yang juga digunakan sebelum konsonan (qual buon vento), bukan elisi. Qual'è ialah salah satu kesalahan yang paling kerap dalam tulisan Itali."
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "Saya lapar.",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "Dia ada seekor anjing.",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "Saya pergi ke Rom.",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "Mereka ada dua orang anak.",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "Bila awak tiba?",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "Jantung berdegup.",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "Saya minum banyak air.",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "Siapa nama awak?",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Linking, elision, raddoppiamento and intonation",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Penyambungan dan elisi, raddoppiamento sintattico dan intonasi soalan",
+				"summary": "Pertuturan Itali menyambungkan kata: banyak kata pendek kehilangan vokal akhirnya sebelum vokal lain (l'amico, c'è), dan selepas kata seperti a, che, è, konsonan berikutnya berganda walaupun ditulis tunggal (a casa /akˈkasa/). Soalan ya/tidak sama katanya dengan ayat penyata dan menaik di hujung.",
+				"pattern": [
+					"elisi: l'amico, un'amica, c'è, dov'è; pemenggalan: un po' (ada apostrof), qual è (tiada)",
+					"raddoppiamento: selepas a, da, e, è, che, chi, ma, o, tre, ho, ha, dan tekanan akhir: a casa /akˈkasa/",
+					"soalan ya/tidak = ayat penyata + hujung menaik: Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"Bahasa Itali dituturkan seperti rantai yang mengalir: kata yang berakhir dengan vokal bersambung dengan kata berikutnya tanpa jeda. Sebelum vokal, banyak kata pendek menggugurkan vokalnya yang tidak bertekanan, dan tulisan menunjukkannya dengan apostrof: l'amico /laˈmiko/ (bukan lo amico), un'amica, c'è /t͡ʃɛ/, dov'è /doˈvɛ/, anch'io /aŋˈkio/. Dalam pertuturan, elisi lebih banyak lagi daripada dalam tulisan, tetapi pelajarilah bentuk bertulis dahulu. Un po' (sedikit) berbeza: ini kependekan poco, dan apostrofnya menandai suku kata yang hilang, jadi tulis po', bukan pò. Qual è langsung tidak mempunyai apostrof.",
+					"Dalam sebutan baku, konsonan pertama sesuatu kata digandakan selepas kata-kata tertentu, walaupun tulisan mengekalkannya tunggal: inilah raddoppiamento sintattico. Ini berlaku selepas a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche dan setiap kata yang bertekanan pada suku kata terakhir (città, perché, caffè). Maka a casa disebut /akˈkasa/, che cosa /kekˈkɔsa/, è vero /ɛvˈvero/, dan perché no dengan n yang panjang. Beberapa kata majmuk menunjukkannya dalam ejaan: davvero (da vero), soprattutto, appena, chissà. Ciri ini terdapat di Tuscany, Rom dan selatan; kebanyakan penutur di utara tidak melakukannya, dan itu juga diterima. Panduan sebutan dalam pelajaran ini menunjukkannya; di tempat lain, setiap kata ditunjukkan seperti yang disebut secara bersendirian.",
+					"Soalan yang boleh dijawab dengan ya atau tidak mempunyai kata dan susunan yang sama dengan ayat penyata; hanya melodinya berubah. Parli italiano. menurun di hujung; Parli italiano? menaik pada suku kata bertekanan yang terakhir. Tiada penyongsangan susunan kata, dan tiada kata seperti adakah atau partikel -kah yang perlu ditambah: Marco parla italiano? sudah menjadi soalan, sama seperti soalan lisan Melayu Marco pandai bahasa Itali? yang hanya bergantung pada nada suara. Suaralah yang melakukan segala-galanya. Soalan dengan kata tanya (dove, quando, che cosa) biasanya bermula tinggi dan menurun. Penegas soalan di hujung ayat menaik: Sei di Roma, vero? Melodi soalan banyak berbeza mengikut daerah (di Naples atau Bari, soalan boleh menurun di hujung), dan orang Itali dapat mengenal sesuatu daerah melaluinya."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "Awak kenal kawan Marco?",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "Ada masalah.",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "Stesen di mana?",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "Saya balik ke rumah.",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "Awak sedang buat apa?",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "Ini memang betul-betul sedap.",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Awak bercakap bahasa Itali?",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Awak bercakap bahasa Itali.",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

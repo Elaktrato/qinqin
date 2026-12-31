@@ -1,0 +1,2682 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subject pronouns: tu and Lei; dropping the pronoun",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Kata ganti nama subjek: io, tu, lui, lei, Lei dan bila ia digugurkan",
+				"summary": "Bahasa Itali mempunyai dua cara menyapa seorang lawan bicara: tu (tidak formal) dan Lei (formal, dengan kata kerja lei). Kepada beberapa orang, pakai voi. Akhiran kata kerja sudah menunjukkan orangnya, jadi kata ganti nama biasanya digugurkan: sono di Roma.",
+				"pattern": [
+					"io, tu, lui / lei / Lei, noi, voi, loro",
+					"seorang: tu (tidak formal), Lei (formal, kata kerja lui / lei); beberapa orang: voi",
+					"Sono inglese (bukan Io sono inglese, kecuali jika io ditekankan)"
+				],
+				"body": [
+					"Kata ganti nama subjek ialah io (saya), tu (awak, seorang), lui (dia, lelaki), lei (dia, perempuan), noi (kami atau kita), voi (kamu semua, kepada beberapa orang) dan loro (mereka). Bahasa Melayu memakai dia untuk lelaki dan perempuan, tetapi bahasa Itali membezakan lui dengan lei; sebaliknya, noi merangkumi kami dan kita. Io tidak ditulis dengan huruf besar di tengah ayat. Loro sama sahaja untuk lelaki, perempuan dan kumpulan campuran: Anna e Marco? Loro sono a casa. Untuk benda atau cuaca, bahasa Itali tidak memakai kata ganti nama subjek seperti ia; subjeknya ditinggalkan sahaja: È bello (Cantik), Piove (Hujan turun). Dalam buku lama dan tulisan formal anda akan menemui egli dan ella (dia, lelaki dan perempuan) serta esso, essa, essi, esse untuk benda; dalam pertuturan dan tulisan biasa hari ini orang memakai lui, lei dan loro.",
+					"Kepada seorang lawan bicara, anda memilih antara tu dengan Lei. Tu dipakai untuk keluarga, kawan, kanak-kanak, orang muda yang sebaya, rakan sekelas dan, di banyak tempat kerja, rakan sekerja. Lei dipakai untuk orang dewasa yang tidak dikenali, jurujual, pegawai, doktor, jiran yang lebih tua dan profesor universiti. Lei ialah kata yang sama dengan lei (dia, perempuan) dan memakai bentuk kata kerja yang sama, tidak kira siapa lawan bicaranya: Come stai? (tu) tetapi Come sta? (Lei), juga kepada lelaki: Signor Rossi, Lei è di Milano? Dalam surat dan e-mel, Lei sering ditulis dengan huruf L besar. Orang Itali menyebut dare del tu dan dare del Lei (menyapa dengan tu atau dengan Lei), dan biasanya orang yang lebih tua atau ketua yang mencadangkan pertukaran itu: Ci diamo del tu? Dalam bahasa Melayu, kita sering menunjukkan hormat dengan encik, puan atau gelaran lain; dalam bahasa Itali, bentuk kata kerja juga mesti bertukar. Kepada beberapa orang, walaupun secara formal, pakai voi: Buongiorno, signori, che cosa prendete? Bentuk jamak formal Loro hanya kekal dalam layanan yang sangat beradat. Di beberapa tempat di selatan Itali, orang tua masih memakai voi kepada seorang sebagai bentuk hormat; itu ciri daerah dan tidak perlu ditiru.",
+					"Oleh sebab setiap akhiran kata kerja menunjukkan orangnya, kata ganti nama lazimnya digugurkan: Sono inglese. Parlo un po' di italiano. Kata kerja bahasa Melayu tidak berubah mengikut orang, maka penuturnya cenderung meletakkan io di hadapan setiap kata kerja seperti saya; bunyinya terlalu mendesak, seolah-olah anda menekankan saya setiap kali. Pakai kata ganti nama untuk pertentangan (Io sono di Roma, lui è di Napoli), untuk penegasan, bersendirian sebagai jawapan (Chi parla tedesco? Io!), selepas e dalam soalan pendek (E tu?), selepas anche (anch'io, saya juga) dan selepas kata kerja apabila anda menekankan siapa yang melakukannya: Pago io (Biar saya yang bayar). Untuk menyatakan Ini saya, orang Itali berkata Sono io, dengan kata kerja yang mengikut io: È me adalah salah."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ciao, Marco! Io sto bene. E tu, come stai?",
+						"translation": "Hai, Marco! Saya sihat. Awak pula, apa khabar?",
+						"focus": "tu",
+						"distractors": [
+							"ti",
+							"voi",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Buongiorno, signora Bianchi. Lei come sta?",
+						"translation": "Selamat pagi, Puan Bianchi. Puan apa khabar?",
+						"focus": "Lei",
+						"distractors": [
+							"tu",
+							"voi",
+							"loro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Sono inglese, ma abito a Firenze.",
+						"translation": "Saya orang Inggeris, tetapi saya tinggal di Florence.",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"Siamo",
+							"Siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "— Chi parla tedesco? — Io!",
+						"translation": "“Siapa yang tahu berbahasa Jerman?” “Saya!”",
+						"focus": "Io",
+						"distractors": [
+							"Me",
+							"Mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Io sono di Roma. E Marco? Lui è di Napoli.",
+						"translation": "Saya berasal dari Rom. Marco pula? Dia berasal dari Naples.",
+						"focus": "Lui",
+						"distractors": [
+							"Lei",
+							"Loro",
+							"Lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ragazzi, voi siete di qui?",
+						"translation": "Kawan-kawan, kamu semua orang sini?",
+						"focus": "voi",
+						"distractors": [
+							"loro",
+							"tu",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "— Chi è? — Sono io, Paolo!",
+						"translation": "“Siapa itu?” “Ini saya, Paolo!”",
+						"focus": "io",
+						"distractors": [
+							"me",
+							"mi",
+							"lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Anna e Luca? Loro abitano a Torino.",
+						"translation": "Anna dan Luca? Mereka tinggal di Turin.",
+						"focus": "Loro",
+						"distractors": [
+							"Voi",
+							"Lui",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Essere: who and where you are",
+			"lesson": {
+				"id": "a1-essere",
+				"level": "a1",
+				"title": "Essere: siapa anda dan di mana anda berada (sono, sei, è, siamo, siete, sono)",
+				"summary": "Essere menyatakan siapa anda, dari mana asal anda dan bagaimana sifat anda: Sono Anna, sono di Torino, sono italiana. Kewarganegaraan ditulis dengan huruf kecil dan mengikut jantina serta bilangan orangnya. È (ialah, adalah) mempunyai tanda aksen; e tanpa aksen bermaksud dan.",
+				"pattern": [
+					"io sono, tu sei, lui / lei / Lei è, noi siamo, voi siete, loro sono",
+					"Sono di Bristol. Sono inglese. Sono insegnante. Sono a casa.",
+					"è (bentuk essere) dengan aksen, e (dan) tanpa aksen: Luca è alto e simpatico."
+				],
+				"body": [
+					"Essere ialah kata kerja tidak sekata: sono (saya), sei (awak), è (dia atau benda itu; juga Lei è untuk sapaan formal), siamo (kami, kita), siete (kamu semua, kepada beberapa orang), sono (mereka). Dalam bahasa Melayu, ayat seperti Saya guru atau Dia di rumah lengkap tanpa kata kerja, tetapi dalam bahasa Itali essere tidak boleh ditinggalkan di sini. Sono dipakai untuk saya dan juga mereka; konteks atau subjek menunjukkan yang mana satu: Sono stanco (Saya letih), I bambini sono stanchi (Kanak-kanak itu letih). È mesti ditulis dengan aksen kerana e tanpa aksen bermaksud dan. Huruf besarnya ialah È, bukan E' dengan apostrof, yang akan anda lihat dalam tulisan yang cuai dan tidak patut ditiru.",
+					"Essere dipakai untuk menyatakan siapa anda dan dari mana asal anda. Untuk bandar, pakai essere di: Sono di Manchester, Siamo di Vienna. Untuk negara, biasanya orang menyebut kewarganegaraan, iaitu kata adjektif yang mengikut jantina orangnya: lelaki berkata Sono italiano, tedesco, americano, spagnolo; perempuan berkata Sono italiana, tedesca, americana, spagnola. Kewarganegaraan yang berakhir dengan -e mempunyai satu bentuk untuk kedua-duanya: inglese, francese, cinese, giapponese. Berbeza daripada bahasa Melayu, nama bangsa dan bahasa ditulis dengan huruf kecil dalam contoh seperti ini: un ragazzo inglese, parlo inglese. Untuk pekerjaan, artikel biasanya ditinggalkan: Sono insegnante, Marta è medico; jika ada kata adjektif, artikel diperlukan: È un bravo medico. Essere juga menggambarkan orang dan benda: La casa è grande, Gli esercizi sono facili.",
+					"Essere juga menyatakan di mana seseorang atau sesuatu berada: Sono a casa, Marco è in ufficio, Dove sei? Umur memakai avere (Ho trent'anni, bukan Sono trenta), dan untuk bertanya khabar pakai stare: Come stai? Come sei? bertanya bagaimana sifat atau rupa seseorang, bukan khabarnya. Seperti biasa, kata ganti nama digugurkan (Sono di Bari), kecuali untuk pertentangan: Lei è di Bari, io sono di Lecce."
+				],
+				"examples": [
+					{
+						"id": "a1-essere-1",
+						"text": "Mi chiamo Giulia e sono di Perugia.",
+						"translation": "Nama saya Giulia dan saya berasal dari Perugia.",
+						"focus": "sono",
+						"distractors": [
+							"sei",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-2",
+						"text": "Sarah è inglese.",
+						"translation": "Sarah orang Inggeris.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"sei",
+							"ha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-3",
+						"text": "Voi siete di Milano, ragazzi?",
+						"translation": "Kamu semua berasal dari Milan, kawan-kawan?",
+						"focus": "siete",
+						"distractors": [
+							"sono",
+							"siamo",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-4",
+						"text": "Noi siamo americani, di Boston.",
+						"translation": "Kami orang Amerika, dari Boston.",
+						"focus": "siamo",
+						"distractors": [
+							"sono",
+							"siete",
+							"è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-5",
+						"text": "— Dove sei? — Sono in ufficio.",
+						"translation": "“Awak di mana?” “Saya di pejabat.”",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"È",
+							"Ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-6",
+						"text": "Lei è di qui, signora?",
+						"translation": "Puan orang sini? (formal)",
+						"focus": "è",
+						"distractors": [
+							"sei",
+							"sono",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-7",
+						"text": "Paolo e Marta sono medici.",
+						"translation": "Paolo dan Marta ialah doktor.",
+						"focus": "sono",
+						"distractors": [
+							"è",
+							"siamo",
+							"siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-8",
+						"text": "È tardi, andiamo!",
+						"translation": "Sudah lewat, mari kita pergi!",
+						"focus": "È",
+						"distractors": [
+							"E'",
+							"Sei",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essere"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gender of nouns: -o, -a, -e and exceptions",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Jantina kata nama: maskulin -o, feminin -a, -e untuk kedua-duanya, dan pengecualian (la mano, il problema)",
+				"summary": "Setiap kata nama Itali adalah maskulin atau feminin; tiada neuter. Kebanyakan kata nama berakhiran -o maskulin dan -a feminin, tetapi -e boleh jadi kedua-duanya, jadi hafal setiap kata nama dengan artikelnya: il pane, la notte. Beberapa kata biasa melanggar peraturan: la mano, il problema.",
+				"pattern": [
+					"il libro, il ragazzo (-o: maskulin); la casa, la ragazza (-a: feminin)",
+					"-e: il pane, il fiore (maskulin); la notte, la chiave (feminin)",
+					"pengecualian: la mano, la foto, la radio; il problema, il programma, il cinema"
+				],
+				"body": [
+					"Bahasa Melayu tidak mempunyai jantina tatabahasa, jadi hal ini baharu bagi penuturnya. Bahasa Itali mempunyai dua jantina, maskulin dan feminin, dan setiap kata nama mempunyai satu, termasuk benda dan idea. Biasanya akhiran menunjukkannya: kata nama berakhiran -o maskulin (il libro, il tavolo, il vino) dan kata nama berakhiran -a feminin (la casa, la pizza, la lingua). Kata nama berakhiran -e boleh jadi salah satu: il pane (roti), il mare, il fiore (bunga), il nome, tetapi la notte (malam), la chiave (kunci), la classe, la gente (orang ramai, yang berbentuk tunggal dalam bahasa Itali). Hafal kata-kata ini dengan artikelnya. Beberapa akhiran dapat membantu: kata nama berakhiran -ione hampir selalu feminin (la stazione, la lezione, la televisione), kata nama berakhiran -ore biasanya maskulin (il colore, il dottore, l'errore), dan kata nama berakhiran -tà dan -tù feminin (la città, l'università, la virtù).",
+					"Beberapa kata yang sangat biasa melanggar peraturan. La mano (tangan) feminin walaupun berakhir dengan -o. La foto, la moto dan l'auto ialah singkatan la fotografia, la motocicletta dan l'automobile, jadi semuanya kekal feminin; la radio juga feminin. Banyak kata nama berakhiran -a yang berasal daripada bahasa Yunani adalah maskulin: il problema, il programma, il sistema, il tema, il clima; il cinema ialah singkatan il cinematografo, dan il papà (ayah) sudah tentu maskulin. Kata pinjaman daripada bahasa lain kebanyakannya maskulin: il bar, lo sport, il computer, il weekend, il film.",
+					"Untuk orang, akhiran sering mengikut jantina sebenar: il ragazzo, la ragazza; l'amico, l'amica; il signore, la signora. Sesetengah kata nama mempunyai satu bentuk dan hanya artikelnya berubah: il cantante, la cantante; il turista, la turista (semua kata nama berakhiran -ista dalam bentuk tunggal); yang lain mempunyai bentuk feminin sendiri: lo studente, la studentessa; il dottore, la dottoressa. Untuk benda, jangan teka jantinanya daripada makna: il sole, la luna dan il tavolo mesti dihafal dengan artikelnya. Kata adjektif mengikut kata nama, jadi jantina kelihatan di seluruh ayat: la mano fredda, il problema nuovo."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "Buku itu ada di atas meja.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "La stazione è nuova.",
+						"translation": "Stesen itu baharu.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "Il problema è difficile.",
+						"translation": "Masalah itu sukar.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Mi fa male la mano destra.",
+						"translation": "Tangan kanan saya sakit.",
+						"focus": "destra",
+						"distractors": [
+							"destro",
+							"destri"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "Il pane è buono.",
+						"translation": "Roti itu sedap.",
+						"focus": "buono",
+						"distractors": [
+							"buona",
+							"buoni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "La chiave è nella borsa.",
+						"translation": "Kunci itu ada di dalam beg.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Roma è una città molto bella.",
+						"translation": "Rom ialah bandar yang sangat indah.",
+						"focus": "bella",
+						"distractors": [
+							"bello",
+							"belli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "Il cinema è chiuso oggi.",
+						"translation": "Pawagam itu tutup hari ini.",
+						"focus": "chiuso",
+						"distractors": [
+							"chiusa",
+							"chiusi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Definite articles: il, lo, l', la, i, gli, le",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Artikel tentu: il, lo, l', la, i, gli, le",
+				"summary": "Artikel tentu mempunyai tujuh bentuk: il, lo dan l' untuk kata nama maskulin, la dan l' untuk feminin, serta i, gli, le untuk jamak. Bentuknya bergantung pada bunyi yang mengikutinya: il libro, lo studente, l'amico. Artikel juga dipakai untuk hal umum: il vino italiano.",
+				"pattern": [
+					"maskulin: il libro, lo studente, lo zaino, l'amico; jamak i libri, gli studenti, gli amici",
+					"feminin: la casa, l'amica; jamak le case, le amiche",
+					"lo / gli di hadapan s + konsonan, z, gn, ps, y; l' di hadapan vokal"
+				],
+				"body": [
+					"Untuk kata nama maskulin, il ialah bentuk biasa (il libro, il treno, il caffè), dan jamaknya i (i libri, i treni). Lo dipakai di hadapan s yang diikuti konsonan (lo studente, lo sport), di hadapan z (lo zaino, lo zio, lo zucchero), dan di hadapan gn, ps dan y yang lebih jarang (lo gnocco, lo psicologo, lo yogurt). Di hadapan vokal, lo menjadi l' (l'amico, l'albero). Jamak bagi lo dan l' ialah gli: gli studenti, gli zii, gli amici. Untuk kata nama feminin, la dipakai di hadapan konsonan (la casa, la scuola) dan l' di hadapan vokal (l'amica, l'acqua); jamaknya selalu le, tanpa apostrof: le case, le amiche.",
+					"Artikel mengikut bunyi kata yang betul-betul selepasnya, bukan kata nama itu sendiri. Jadi lo zio tetapi il vecchio zio, gli amici tetapi i miei amici, l'altro giorno tetapi il giorno. Tulis apostrof tanpa ruang selepasnya: l'acqua, l'italiano. Perhatikan akhiran kata nama Itali itu. Bahasa Melayu tidak mempunyai artikel; itu hanya kadang-kadang sepadan dengannya, jadi penutur bahasa Melayu mudah terlupa akan artikel dan perlu membiasakan diri dengan tujuh bentuk ini.",
+					"Bahasa Itali memakai artikel tentu di banyak tempat yang dalam bahasa Melayu tidak memerlukan apa-apa kata. Untuk hal umum: Il vino italiano è famoso (Wain Itali terkenal), Gli italiani mangiano tardi. Dengan gelaran apabila anda bercakap tentang seseorang: Il signor Rossi abita qui, La dottoressa Neri è in ufficio; tetapi tidak apabila anda bercakap dengannya: Buongiorno, signor Rossi. Dengan negara dan wilayah: l'Italia, la Germania, la Toscana. Anda akan menemui lebih banyak penggunaan ini dengan kata milik (il mio libro) dan dengan waktu (sono le tre)."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "Lo studente è in classe.",
+						"translation": "Pelajar itu ada di dalam kelas.",
+						"focus": "Lo",
+						"distractors": [
+							"Il",
+							"La",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Gli amici di Marco sono simpatici.",
+						"translation": "Kawan-kawan Marco baik dan mesra.",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "L'acqua è fredda.",
+						"translation": "Air itu sejuk.",
+						"focus": "L'acqua",
+						"distractors": [
+							"La acqua",
+							"Lo acqua",
+							"Il acqua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Dove sono gli zaini?",
+						"translation": "Di manakah beg-beg galas itu?",
+						"focus": "gli",
+						"distractors": [
+							"i",
+							"le",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "Il vino italiano è famoso nel mondo.",
+						"translation": "Wain Itali terkenal di seluruh dunia.",
+						"focus": "Il",
+						"distractors": [
+							"Lo",
+							"La",
+							"I"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Le ragazze sono al bar.",
+						"translation": "Gadis-gadis itu ada di kafe.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Gli",
+							"I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "I libri sono sul tavolo.",
+						"translation": "Buku-buku itu ada di atas meja.",
+						"focus": "I",
+						"distractors": [
+							"Gli",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "Gli spaghetti sono pronti!",
+						"translation": "Spageti sudah siap!",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Lo",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Indefinite articles: un, uno, una, un'",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Artikel tak tentu: un, uno, una, un'",
+				"summary": "Artikel tak tentu ialah un atau uno untuk kata nama maskulin dan una atau un' untuk feminin. Uno dipakai di tempat lo dipakai (uno studente, uno zaino). Apostrof hanya untuk feminin: un amico tetapi un'amica.",
+				"pattern": [
+					"maskulin: un libro, un amico; uno studente, uno zaino, uno psicologo",
+					"feminin: una casa, una ragazza; un'amica, un'ora",
+					"un amico (tanpa apostrof), un'amica (dengan apostrof)"
+				],
+				"body": [
+					"Untuk kata nama maskulin, artikel tak tentu ialah un: un libro, un caffè, dan juga di hadapan vokal, un amico, un albero. Uno dipakai di hadapan bunyi yang sama seperti lo: s yang diikuti konsonan (uno studente, uno spritz), z (uno zaino, uno zio), gn, ps dan y (uno psicologo, uno yogurt). Untuk kata nama feminin, pakai una di hadapan konsonan (una casa, una birra) dan un' di hadapan vokal (un'amica, un'ora, un'arancia).",
+					"Apostrof ialah perangkap yang terkenal, dan orang Itali sendiri pun kadang-kadang tersilap. Un ialah kata maskulin yang lengkap, jadi un tidak pernah memakai apostrof: un amico, un uomo, un albero. Un' ialah una yang digugurkan a di hujungnya, jadi bentuk ini hanya dipakai dengan kata nama feminin: un'amica, un'idea. Apabila anda melihat un' diikuti kata nama, kata nama itu feminin: un'insegnante ialah guru perempuan, un insegnante guru lelaki. Seperti artikel tentu, kata yang berikutnya menentukan bentuk: uno zaino tetapi un grande zaino.",
+					"Un, uno dan una juga ialah angka satu, jadi un caffè boleh bermaksud secawan kopi secara umum atau betul-betul satu kopi: Un caffè e due cornetti, per favore. Jika bersendirian, angkanya ialah uno: Quanti? Uno. Dalam bahasa Melayu, se- bergabung dengan penjodoh bilangan (seorang, sebuah, seekor); bahasa Itali tidak memerlukan penjodoh bilangan di sini, tetapi bentuk artikel mengikut jantina dan bunyi. Un tiada bentuk jamak: untuk maksud beberapa, bahasa Itali memakai dei, degli, delle, yang akan anda pelajari nanti, atau tiada apa-apa langsung: Ho amici a Roma (Saya ada kawan di Rom). Perhatikan bahawa tiada artikel dalam ayat seruan dengan che: Che bella giornata! (Indahnya hari ini!), dan biasanya tiada artikel selepas essere dengan pekerjaan: Sono insegnante."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Ho un amico a Napoli.",
+						"translation": "Saya ada seorang kawan di Naples.",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"una",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Lavoro con un'amica.",
+						"translation": "Saya bekerja dengan seorang kawan perempuan.",
+						"focus": "un'amica",
+						"distractors": [
+							"un amica",
+							"uno amica"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "Prendo uno spritz e un panino.",
+						"translation": "Saya mahu segelas spritz dan sebuah sandwic.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Mia sorella ha una casa al mare.",
+						"translation": "Kakak saya ada sebuah rumah di tepi laut.",
+						"focus": "una",
+						"distractors": [
+							"un",
+							"uno",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Vorrei un'informazione, per favore.",
+						"translation": "Saya ingin mendapatkan sedikit maklumat, boleh?",
+						"focus": "un'informazione",
+						"distractors": [
+							"un informazione",
+							"uno informazione"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Aspetta un attimo!",
+						"translation": "Tunggu sekejap!",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"un'",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "Un caffè e un'aranciata, per favore.",
+						"translation": "Tolong beri saya satu kopi dan satu minuman oren bergas.",
+						"focus": "Un",
+						"distractors": [
+							"Uno",
+							"Una",
+							"Un'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Abbiamo uno zio in America.",
+						"translation": "Kami ada seorang bapa saudara di Amerika.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plural of nouns",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Jamak kata nama: -o jadi -i, -a jadi -e, -e jadi -i, dan yang tidak berubah (città, caffè, film)",
+				"summary": "Jamak dibentuk dengan menukar vokal terakhir, bukan dengan menambah -s atau mengulang kata: libro, libri; casa, case; chiave, chiavi. Kata nama yang berakhir dengan vokal bertekanan atau konsonan, dan kata singkatan, tidak berubah: la città, le città; il film, i film; la foto, le foto.",
+				"pattern": [
+					"il libro, i libri; la casa, le case; il fiore, i fiori; la chiave, le chiavi",
+					"maskulin berakhiran -a: il problema, i problemi",
+					"tidak berubah: la città, le città; il caffè, i caffè; il film, i film; la foto, le foto"
+				],
+				"body": [
+					"Bahasa Itali membentuk jamak dengan menukar vokal terakhir. Kata nama berakhiran -o mengambil -i (il libro, i libri), kata nama feminin berakhiran -a mengambil -e (la casa, le case), dan kata nama berakhiran -e mengambil -i, sama ada maskulin atau feminin (il fiore, i fiori; la chiave, le chiavi). Kata nama maskulin berakhiran -a mengambil -i: il problema, i problemi; il turista, i turisti, tetapi la turista, le turiste. Artikel berubah bersama-sama kata nama: il menjadi i, lo dan l' menjadi gli, la dan l' menjadi le.",
+					"Sesetengah kata nama tidak berubah, dan hanya artikel menunjukkan jamak. Ini termasuk kata nama yang berakhir dengan vokal bertekanan (la città, le città; il caffè, i caffè; l'università, le università), kata nama satu suku kata (il re, i re), kata singkatan (la foto, le foto; la moto, le moto; il cinema, i cinema), kata nama berakhiran -i (la crisi, le crisi) dan kata daripada bahasa lain yang berakhir dengan konsonan (il film, i film; il bar, i bar; lo sport, gli sport; il computer, i computer). Jangan tambah -s seperti dalam bahasa Inggeris: i films atau due computers adalah salah dalam bahasa Itali. Dalam bahasa Melayu, kata nama selepas angka tidak berubah (dua buku), tetapi dalam bahasa Itali bentuk jamak tetap diperlukan: due libri.",
+					"Ejaan mengikut bunyi. Kata nama feminin berakhiran -ca dan -ga mengekalkan bunyi keras (k dan g) lalu menambah h: l'amica, le amiche; la collega, le colleghe. Kata nama maskulin berakhiran -co dan -go sering begitu juga (il gioco, i giochi; il lago, i laghi), tetapi banyak yang tidak, dan mesti dihafal: l'amico, gli amici; il medico, i medici. Beberapa kata nama biasa tidak sekata: l'uomo, gli uomini; la mano, le mani; l'uovo, le uova (feminin dalam bentuk jamak); il dito, le dita."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "Ho due fratelli e una sorella.",
+						"translation": "Saya ada dua orang adik-beradik lelaki dan seorang adik-beradik perempuan.",
+						"focus": "fratelli",
+						"distractors": [
+							"fratello",
+							"fratelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Le chiavi sono sul tavolo.",
+						"translation": "Kunci-kunci itu ada di atas meja.",
+						"focus": "chiavi",
+						"distractors": [
+							"chiave",
+							"chiavie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Le città italiane sono bellissime.",
+						"translation": "Bandar-bandar di Itali sangat indah.",
+						"focus": "città",
+						"distractors": [
+							"citte",
+							"cittàs"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Stasera guardiamo due film.",
+						"translation": "Malam ini kami menonton dua buah filem.",
+						"focus": "film",
+						"distractors": [
+							"films",
+							"filmi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Abbiamo due problemi.",
+						"translation": "Kami ada dua masalah.",
+						"focus": "problemi",
+						"distractors": [
+							"probleme",
+							"problema"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Le mie amiche sono di Bari.",
+						"translation": "Kawan-kawan perempuan saya berasal dari Bari.",
+						"focus": "amiche",
+						"distractors": [
+							"amice",
+							"amica",
+							"amici"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Gli amici di Luca sono simpatici.",
+						"translation": "Kawan-kawan Luca baik dan mesra. (kawan lelaki atau kumpulan campuran)",
+						"focus": "amici",
+						"distractors": [
+							"amichi",
+							"amico",
+							"amiche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Ho le mani fredde.",
+						"translation": "Tangan saya sejuk. (kedua-dua belah)",
+						"focus": "mani",
+						"distractors": [
+							"mane",
+							"mano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adjectives: agreement and position",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Kata adjektif: keselarasan dan kedudukan (rosso, rossa, rossi, rosse; grande, grandi)",
+				"summary": "Kata adjektif mengikut jantina dan bilangan kata namanya, juga selepas essere: la casa è piccola. Kata adjektif -o mempunyai empat bentuk, -e hanya dua. Kebanyakannya terletak selepas kata nama (una macchina rossa); beberapa yang pendek dan biasa sering di hadapannya (una bella casa).",
+				"pattern": [
+					"rosso, rossa, rossi, rosse: un vestito rosso, una macchina rossa, i vestiti rossi, le macchine rosse",
+					"grande, grandi: un uomo grande, una casa grande, le case grandi",
+					"selepas kata nama: un film italiano; sering di hadapan: un bel film, una piccola casa"
+				],
+				"body": [
+					"Kata adjektif mengikut jantina dan bilangan kata namanya. Kata adjektif berakhiran -o mempunyai empat bentuk: rosso, rossa, rossi, rosse (un libro rosso, una borsa rossa, i libri rossi, le borse rosse). Kata adjektif berakhiran -e mempunyai dua, satu untuk tunggal dan satu untuk jamak: grande, grandi (un parco grande, una piazza grande, i parchi grandi, le piazze grandi). Jadi akhiran kata adjektif dan kata nama tidak semestinya serupa: una casa grande, le chiavi nuove, il problema serio. Apabila kata adjektif menggambarkan kumpulan campuran, pakai bentuk maskulin jamak: Marco e Anna sono stanchi. Kata adjektif berakhiran -co dan -go berkelakuan seperti kata nama: tedesco, tedeschi; simpatico, simpatici.",
+					"Keselarasan ini juga berlaku selepas essere, sedangkan kata adjektif bahasa Melayu tidak berubah mengikut jantina: Le case sono piccole, dan perempuan berkata Sono stanca, lelaki Sono stanco. Kewarganegaraan dan warna ialah kata adjektif seperti yang lain: due ragazze inglesi, gli occhi verdi.",
+					"Kebanyakan kata adjektif terletak selepas kata nama, sama seperti susunan biasa bahasa Melayu (kereta merah): una macchina rossa, un ragazzo inglese, un esercizio difficile. Warna, kewarganegaraan dan bentuk lazimnya terletak di belakang, dan begitu juga, secara umum, kata adjektif yang panjang. Yang perlu diberi perhatian ialah beberapa kata adjektif pendek yang sangat biasa, yang sering mendahului kata nama: bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo (una bella giornata, un piccolo problema, un bravo insegnante). Di hadapan kata nama yang memakai un, buono dipendekkan menjadi buon (un buon vino); di hadapan kata nama, bello berubah seperti artikel tentu (un bel film, un bell'albero, dei bei posti). Sesetengah kata adjektif berubah makna mengikut kedudukan: un vecchio amico ialah kawan lama, un amico vecchio kawan yang sudah tua; un grande uomo ialah tokoh yang hebat, un uomo grande lelaki yang berbadan besar. Jika ragu-ragu, letakkan kata adjektif selepas kata nama."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Abito in una casa piccola.",
+						"translation": "Saya tinggal di sebuah rumah kecil.",
+						"focus": "piccola",
+						"distractors": [
+							"piccolo",
+							"piccole",
+							"piccoli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Ho una macchina rossa.",
+						"translation": "Saya ada sebuah kereta merah.",
+						"focus": "rossa",
+						"distractors": [
+							"rosso",
+							"rosse",
+							"rossi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Le ragazze sono inglesi.",
+						"translation": "Gadis-gadis itu orang Inggeris.",
+						"focus": "inglesi",
+						"distractors": [
+							"inglese",
+							"inglesa",
+							"ingleses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Marco e Anna sono stanchi.",
+						"translation": "Marco dan Anna letih.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanche",
+							"stanco",
+							"stanca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "È un film molto bello.",
+						"translation": "Filem ini sangat bagus.",
+						"focus": "bello",
+						"distractors": [
+							"bella",
+							"belli",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Mio nonno ha gli occhi verdi.",
+						"translation": "Mata datuk saya berwarna hijau.",
+						"focus": "verdi",
+						"distractors": [
+							"verde",
+							"verdes",
+							"verdo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Questo è un buon vino.",
+						"translation": "Ini wain yang bagus.",
+						"focus": "buon",
+						"distractors": [
+							"buono",
+							"buona",
+							"bene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Ho molti amici tedeschi.",
+						"translation": "Saya ada ramai kawan orang Jerman.",
+						"focus": "tedeschi",
+						"distractors": [
+							"tedesci",
+							"tedesche",
+							"tedesco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Avere: having, age, hunger and cold",
+			"lesson": {
+				"id": "a1-avere",
+				"level": "a1",
+				"title": "Avere: memiliki, umur dan avere fame, sete, freddo (ho, hai, ha, abbiamo, avete, hanno)",
+				"summary": "Avere (ada, mempunyai) menyatakan apa yang anda miliki, dan juga umur serta apa yang anda rasa: Ho trent'anni, ho fame, ho freddo. Secara harfiah, orang Itali mempunyai umur, lapar dan sejuk. Huruf h dalam ho, hai, ha, hanno tidak disebut dan hanya membezakannya daripada o, ai, a, anno.",
+				"pattern": [
+					"io ho, tu hai, lui / lei / Lei ha, noi abbiamo, voi avete, loro hanno",
+					"Quanti anni hai? Ho venticinque anni. (bukan Sono venticinque)",
+					"avere fame, sete, freddo, caldo, sonno, paura, fretta, ragione"
+				],
+				"body": [
+					"Avere ialah kata kerja tidak sekata: ho (saya ada), hai (awak ada), ha (dia ada; Lei ha untuk sapaan formal), abbiamo, avete, hanno. Huruf h tidak pernah disebut: ho berbunyi seperti o (atau), hai seperti ai (kepada, bentuk jamak), ha seperti a (kepada, di), hanno seperti anno (tahun). Huruf itu ada hanya untuk membezakan kata-kata ini dalam tulisan, jadi jangan lupa menulisnya. Avere dipakai untuk apa yang anda miliki: Ho una sorella, Hai una penna?, Abbiamo una casa in campagna.",
+					"Dalam bahasa Itali, umur ialah sesuatu yang dimiliki: Quanti anni hai? (Berapa umur awak?), Ho trent'anni (Umur saya tiga puluh tahun), Mia figlia ha sei anni. Sono trenta adalah salah; kata anni juga lazimnya disebut. Dalam tulisan, venti anni dan trenta anni biasanya digabungkan dengan apostrof: vent'anni, trent'anni.",
+					"Banyak perasaan dan keadaan yang dalam bahasa Melayu dinyatakan dengan kata adjektif sahaja (saya lapar) memakai avere dengan kata nama dalam bahasa Itali: avere fame (lapar), sete (dahaga), freddo (sejuk), caldo (panas), sonno (mengantuk), paura (takut), fretta (tergesa-gesa), ragione (betul, pendapatnya benar), torto (salah, pendapatnya tidak benar). Oleh sebab fame, sete dan paura ialah kata nama feminin, maksud sangat dinyatakan dengan molta, bukan molto: Ho molta fame. Freddo dan caldo kekal maskulin, tidak kira siapa yang bercakap: perempuan berkata Ho freddo, bukan Ho fredda. Bezakan tiga perkara ini, yang semuanya boleh memakai sejuk dalam bahasa Melayu: Ho freddo (saya berasa sejuk), Fa freddo (cuaca sejuk) dan È freddo (tentang benda: Il caffè è freddo, kopi itu sejuk)."
+				],
+				"examples": [
+					{
+						"id": "a1-avere-1",
+						"text": "Quanti anni hai?",
+						"translation": "Berapa umur awak?",
+						"focus": "hai",
+						"distractors": [
+							"ai",
+							"sei",
+							"è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-2",
+						"text": "Ho ventotto anni.",
+						"translation": "Umur saya dua puluh lapan tahun.",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"O"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-3",
+						"text": "Ho fame! Quando mangiamo?",
+						"translation": "Saya lapar! Bila kita makan?",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"Mi",
+							"O"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-4",
+						"text": "Chiudo la finestra? Hai freddo?",
+						"translation": "Nak saya tutup tingkap? Awak sejuk?",
+						"focus": "freddo",
+						"distractors": [
+							"fredda",
+							"freddi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-5",
+						"text": "Io e mia moglie abbiamo una casa in campagna.",
+						"translation": "Saya dan isteri saya ada sebuah rumah di desa.",
+						"focus": "abbiamo",
+						"distractors": [
+							"avete",
+							"hanno",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-6",
+						"text": "I ragazzi hanno sonno.",
+						"translation": "Budak-budak itu mengantuk.",
+						"focus": "hanno",
+						"distractors": [
+							"anno",
+							"ha",
+							"avete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-7",
+						"text": "Signora, ha un documento, per favore?",
+						"translation": "Puan, boleh tunjukkan dokumen pengenalan? (formal; secara harfiah: puan ada dokumen?)",
+						"focus": "ha",
+						"distractors": [
+							"hai",
+							"a",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-8",
+						"text": "Avete ragione, ragazzi.",
+						"translation": "Betul kata kamu semua, kawan-kawan.",
+						"focus": "Avete",
+						"distractors": [
+							"Siete",
+							"Hai",
+							"Avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avere"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Present tense: -are verbs",
+			"lesson": {
+				"id": "a1-present-are",
+				"level": "a1",
+				"title": "Kala kini: kata kerja -are (parlo, parli, parla, parliamo, parlate, parlano)",
+				"summary": "Kata kerja -are, kumpulan terbesar, menggugurkan -are dan menambah -o, -i, -a, -iamo, -ate, -ano: parlo, parli, parla. Kala kini merangkumi kebiasaan, perbuatan yang sedang berlaku dan sering juga masa depan. Dalam parlano, tekanan kekal di tempat yang sama seperti parlo: PAR-la-no.",
+				"pattern": [
+					"parlare: parlo, parli, parla, parliamo, parlate, parlano",
+					"cercare: cerco, cerchi, cerchiamo; mangiare: mangio, mangi, mangiamo",
+					"Che cosa fai? Guardo la TV. (Saya sedang menonton TV)"
+				],
+				"body": [
+					"Kebanyakan kata kerja Itali berakhir dengan -are: parlare (bercakap), abitare (tinggal), lavorare, studiare, mangiare, guardare, ascoltare, aspettare, cercare, pagare, comprare, cominciare. Buang -are dan tambah akhiran: parlo, parli, parla, parliamo, parlate, parlano. Orang ketiga jamak mengekalkan tekanan orang pertama tunggal: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. Menyebut parLAno ialah kesilapan sebutan yang biasa dalam kalangan pelajar. Kata kerja bahasa Melayu tidak berubah mengikut orang, jadi enam akhiran ini perlu dilatih. Akhiran menunjukkan orangnya, maka kata ganti nama subjek biasanya digugurkan: Lavoro in banca, Abitiamo a Pisa.",
+					"Dua peraturan ejaan mengekalkan bunyi pangkal kata. Kata kerja -care dan -gare menambah h di hadapan i supaya c dan g kekal keras: cerco, cerchi, cerchiamo; pago, paghi, paghiamo. Kata kerja -iare tidak menggandakan i: studio, studi, studiamo (bukan studii, studiiamo); mangio, mangi, mangiamo; comincio, cominci, cominciamo. Hanya beberapa kata kerja yang tekanannya jatuh pada i mengekalkan kedua-dua i dalam bentuk tu: sciare, scio, scii; inviare, invio, invii.",
+					"Kala kini bahasa Itali merangkumi kebiasaan, Lavoro a Milano (Saya bekerja di Milan), dan, apabila anda bertanya apa yang sedang dibuat seseorang, perbuatan yang sedang berlaku: Che cosa fai? Guardo un film (Saya sedang menonton filem). Kala ini juga menyatakan rancangan masa depan: Domani lavoro fino a tardi (Esok saya bekerja sampai lewat). Perhatikan bahawa aspettare (menunggu), ascoltare (mendengar), guardare (melihat, menonton) dan cercare (mencari) mengambil objek secara langsung, tanpa kata sendi nama: Aspetto l'autobus, Ascolto la radio, Cerco le chiavi. Dalam hal ini bahasa Itali serupa dengan menunggu bas; Aspetto per l'autobus, yang meniru bahasa Inggeris, adalah salah."
+				],
+				"examples": [
+					{
+						"id": "a1-present-are-1",
+						"text": "Io parlo italiano e un po' di tedesco.",
+						"translation": "Saya bertutur dalam bahasa Itali dan sedikit bahasa Jerman.",
+						"focus": "parlo",
+						"distractors": [
+							"parla",
+							"parli",
+							"parlano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-2",
+						"text": "Voi dove abitate?",
+						"translation": "Kamu semua tinggal di mana?",
+						"focus": "abitate",
+						"distractors": [
+							"abitano",
+							"abitiamo",
+							"abiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-3",
+						"text": "Marta lavora in banca.",
+						"translation": "Marta bekerja di bank.",
+						"focus": "lavora",
+						"distractors": [
+							"lavori",
+							"lavoro",
+							"lavorano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-4",
+						"text": "Tu che cosa cerchi?",
+						"translation": "Awak mencari apa?",
+						"focus": "cerchi",
+						"distractors": [
+							"cerci",
+							"cerca",
+							"cerchii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-5",
+						"text": "Noi mangiamo sempre alle otto.",
+						"translation": "Kami selalu makan pada pukul lapan.",
+						"focus": "mangiamo",
+						"distractors": [
+							"mangiiamo",
+							"mangiate",
+							"mangiano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-6",
+						"text": "I ragazzi ascoltano la musica.",
+						"translation": "Budak-budak itu sedang mendengar muzik.",
+						"focus": "ascoltano",
+						"distractors": [
+							"ascoltono",
+							"ascolta",
+							"ascoltate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-7",
+						"text": "Signor Neri, Lei fuma?",
+						"translation": "Encik Neri, encik merokok?",
+						"focus": "fuma",
+						"distractors": [
+							"fumi",
+							"fumo",
+							"fumate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-8",
+						"text": "Domani io e Paolo lavoriamo fino a tardi.",
+						"translation": "Esok saya dan Paolo bekerja sampai lewat.",
+						"focus": "lavoriamo",
+						"distractors": [
+							"lavorano",
+							"lavorate",
+							"lavoramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Present tense: -ere and -ire verbs",
+			"lesson": {
+				"id": "a1-present-ere-ire",
+				"level": "a1",
+				"title": "Kala kini: kata kerja -ere dan -ire (prendo, prendi, prende; dormo, dormi, dorme)",
+				"summary": "Kata kerja -ere dan -ire mengambil -o, -i, -e, -iamo, kemudian -ete atau -ite, dan -ono: prendo, prendete, prendono; dormo, dormite, dormono. Bezanya hanya pada bentuk voi. Dalam kata kerja sekata, ejaan pangkal kata tetap walaupun bunyinya berubah: leggo, leggi.",
+				"pattern": [
+					"prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
+					"dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
+					"leggo (g keras), leggi (g lembut, bunyi j); conosco (sk), conosci (sy)"
+				],
+				"body": [
+					"Kata kerja -ere dan -ire berkongsi hampir semua akhiran. Prendere (mengambil): prendo, prendi, prende, prendiamo, prendete, prendono. Dormire (tidur): dormo, dormi, dorme, dormiamo, dormite, dormono. Hanya voi membezakan kedua-dua kumpulan: prendete, tetapi dormite. Bandingkan dengan kata kerja -are: lui parla tetapi lui prende, loro parlano tetapi loro prendono. Kata kerja -ere yang biasa ialah vedere, leggere, scrivere, vivere, chiedere, chiudere, mettere, rispondere, credere, vendere; kata kerja -ire jenis ini yang biasa ialah partire, aprire, sentire, offrire, seguire.",
+					"Seperti kata kerja -are, tekanan orang ketiga jamak sama dengan orang pertama tunggal: PREN-do, PREN-do-no; DOR-mo, DOR-mo-no; SCRI-vo, SCRI-vo-no. Banyak infinitif -ere juga ditekankan pada pangkal kata: PREN-de-re, LEG-ge-re, SCRI-ve-re, tetapi ve-DE-re. Dalam kata kerja sekata ini, ejaan pangkal kata tidak berubah, jadi bunyinya yang berubah: c dan g keras di hadapan o, dan lembut di hadapan i dan e. Leggo mempunyai bunyi g seperti dalam gatto (g dalam gajah), leggi dan legge bunyi g seperti dalam gelato (j dalam jam); conosco berbunyi sk, conosci dan conosce berbunyi seperti sc dalam scena (sy dalam syarikat); begitu juga vinco dan vinci (k, kemudian c seperti dalam cari).",
+					"Prendere ialah kata kerja yang sangat berguna: prendere un caffè (minum kopi), prendere l'autobus (naik bas), prendere il sole (berjemur). Sentire bermaksud mendengar dan juga berasa: Senti la musica?, Non mi sento bene. Partire bermaksud bertolak: Il treno parte alle nove. Seperti kata kerja lain, kala kini juga merangkumi perbuatan yang sedang berlaku dan rancangan masa depan: Che cosa leggi? (Awak sedang membaca apa?), Partiamo domani (Kami bertolak esok)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ere-ire-1",
+						"text": "Io prendo un caffè, e tu?",
+						"translation": "Saya mahu minum kopi, awak pula?",
+						"focus": "prendo",
+						"distractors": [
+							"prende",
+							"prendi",
+							"prendono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-2",
+						"text": "Voi leggete il giornale?",
+						"translation": "Kamu semua membaca surat khabar?",
+						"focus": "leggete",
+						"distractors": [
+							"leggite",
+							"leggono",
+							"leggiete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-3",
+						"text": "Il treno parte alle nove.",
+						"translation": "Kereta api itu bertolak pada pukul sembilan.",
+						"focus": "parte",
+						"distractors": [
+							"parti",
+							"partono",
+							"parto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-4",
+						"text": "I bambini dormono già.",
+						"translation": "Kanak-kanak itu sudah tidur.",
+						"focus": "dormono",
+						"distractors": [
+							"dormeno",
+							"dorme",
+							"dormite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-5",
+						"text": "Voi quando partite?",
+						"translation": "Bila kamu semua bertolak?",
+						"focus": "partite",
+						"distractors": [
+							"partete",
+							"partono",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-6",
+						"text": "Mia madre scrive molte email.",
+						"translation": "Ibu saya menulis banyak e-mel.",
+						"focus": "scrive",
+						"distractors": [
+							"scrivi",
+							"scrivo",
+							"scrivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-7",
+						"text": "Tu senti la musica?",
+						"translation": "Awak dengar muzik itu?",
+						"focus": "senti",
+						"distractors": [
+							"sente",
+							"sento",
+							"sentite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-8",
+						"text": "Noi viviamo a Genova.",
+						"translation": "Kami tinggal di Genoa.",
+						"focus": "viviamo",
+						"distractors": [
+							"vivemo",
+							"vivete",
+							"vivono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "-ire verbs with -isc-",
+			"lesson": {
+				"id": "a1-present-isc",
+				"level": "a1",
+				"title": "Kata kerja -ire dengan -isc- (capisco, finisci, preferisce)",
+				"summary": "Banyak kata kerja -ire menambah -isc- sebelum akhiran dalam empat bentuk: capisco, capisci, capisce, capiscono, tetapi capiamo dan capite. Capire, finire, preferire dan pulire begini; dormire dan partire tidak. Tiada peraturan: hafal kata kerja yang mengambil -isc-.",
+				"pattern": [
+					"capire: capisco, capisci, capisce, capiamo, capite, capiscono",
+					"sama: finire, preferire, pulire, spedire; tetapi dormire: dormo, partire: parto",
+					"capisco, capiscono (sk); capisci, capisce (sy)"
+				],
+				"body": [
+					"Sekumpulan besar kata kerja -ire menyisipkan -isc- antara pangkal kata dengan akhiran dalam bentuk tunggal dan orang ketiga jamak: capisco (saya faham), capisci, capisce, capiscono. Noi dan voi tiada -isc-: capiamo, capite, sama seperti dormiamo, dormite. Jika anda menulis enam bentuk itu dalam dua lajur, bentuk dengan -isc- menyerupai sebuah kasut but. Kata kerja jenis ini termasuk capire, finire, preferire, pulire (membersihkan), spedire (mengirim), costruire (membina) dan suggerire (mencadangkan). Infinitifnya tidak menunjukkan jenisnya: partire menjadi parto dan dormire menjadi dormo, tetapi finire menjadi finisco. Kamus yang baik menandakan kata kerja -isc-; hafal setiap satu apabila anda menemuinya.",
+					"Ejaan sc dibaca sk di hadapan o dan sy (seperti dalam syarikat) di hadapan i dan e, jadi sebutan berubah dalam kata kerja yang sama: capisco dan capiscono dengan sk, capisci dan capisce dengan bunyi sc dalam pesce. Tekanan jatuh pada i dalam -isc-: ca-PI-sco, ca-PI-sco-no, bukan ca-pi-SCO-no.",
+					"Kata kerja ini dipakai setiap hari. Non capisco (Saya tidak faham) ialah ayat pertama yang diperlukan oleh ramai pelajar; dengan Lei, tanyalah Scusi, può ripetere? (Maaf, boleh ulang?). A che ora finisci? bertanya pukul berapa seseorang selesai, dan finire di + infinitif bermaksud selesai melakukan sesuatu: Finisco di lavorare alle sei. Preferire diikuti kata nama atau infinitif: Preferisco il mare, Preferisco restare a casa. Pelajar mungkin mahu menambah io (Io non capisco), tetapi seperti biasa kata kerja sahaja sudah memadai, dan io menekankan saya."
+				],
+				"examples": [
+					{
+						"id": "a1-present-isc-1",
+						"text": "Scusi, non capisco.",
+						"translation": "Maaf, saya tidak faham.",
+						"focus": "capisco",
+						"distractors": [
+							"capo",
+							"capio",
+							"capiscio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-2",
+						"text": "Tu a che ora finisci di lavorare?",
+						"translation": "Pukul berapa awak habis kerja?",
+						"focus": "finisci",
+						"distractors": [
+							"finisce",
+							"fini",
+							"finisco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-3",
+						"text": "Noi preferiamo il mare alla montagna.",
+						"translation": "Kami lebih suka laut daripada gunung.",
+						"focus": "preferiamo",
+						"distractors": [
+							"preferisciamo",
+							"preferiscono",
+							"preferite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-4",
+						"text": "I turisti non capiscono l'italiano.",
+						"translation": "Pelancong-pelancong itu tidak faham bahasa Itali.",
+						"focus": "capiscono",
+						"distractors": [
+							"capono",
+							"capisce",
+							"capite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-5",
+						"text": "Voi capite tutto?",
+						"translation": "Kamu semua faham semuanya?",
+						"focus": "capite",
+						"distractors": [
+							"capiscete",
+							"capiscite",
+							"capiscono"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-6",
+						"text": "Carla pulisce la cucina.",
+						"translation": "Carla sedang membersihkan dapur.",
+						"focus": "pulisce",
+						"distractors": [
+							"pule",
+							"pulisci",
+							"puliscono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-7",
+						"text": "Il film finisce alle undici.",
+						"translation": "Filem itu tamat pada pukul sebelas.",
+						"focus": "finisce",
+						"distractors": [
+							"fine",
+							"finisci",
+							"finiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-8",
+						"text": "Signora, preferisce un tè o un caffè?",
+						"translation": "Puan lebih suka teh atau kopi?",
+						"focus": "preferisce",
+						"distractors": [
+							"preferisci",
+							"prefere",
+							"preferiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"capire",
+					"finire",
+					"preferire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Questions and question words",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Soalan dan kata tanya (che cosa, chi, dove, quando, come, quanto, perché)",
+				"summary": "Soalan ya atau tidak memakai susunan ayat penyata dengan nada suara yang naik: Parli inglese? Tiada kata tambahan seperti adakah. Kata tanya terletak di awal, dan kata kerja biasanya terus mengikutinya: Dove abita Marco? Kata sendi nama mendahului kata tanya: Di dove sei?",
+				"pattern": [
+					"Parli inglese? Marco è a casa? (nada naik, susunan sama)",
+					"che cosa / che / cosa, chi, dove, quando, come, quanto / quanta / quanti / quante, perché, quale",
+					"kata tanya + kata kerja + subjek: Dove abita Marco? Di dove sei? Con chi esci?"
+				],
+				"body": [
+					"Bahasa Itali membentuk soalan ya atau tidak dengan intonasi sahaja: Parli inglese? ialah ayat penyata Parli inglese dengan suara yang naik di hujung. Tiada kata yang sepadan dengan adakah atau -kah, dan subjek tidak wajib bertukar tempat dengan kata kerja. Subjek sering berpindah ke hujung soalan: È a casa Marco?, atau kekal di depan sebagai topik: Marco è a casa? Kedua-duanya biasa.",
+					"Kata tanya ialah che cosa, che atau cosa (apa: ketiga-tiganya baku), chi (siapa), dove (di mana), quando (bila), come (bagaimana), quanto (berapa, berapa banyak), perché (mengapa) dan quale (yang mana). Quanto mengikut kata namanya: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale menjadi qual di hadapan è, tanpa apostrof: Qual è il tuo numero? Dove menjadi dov' di hadapan è: Dov'è la stazione? Perché juga bermaksud kerana, jadi jawapan boleh mengulang kata yang sama: Perché studi l'italiano? Perché lavoro a Roma. Kata ini ditulis dengan aksen akut, perché, bukan perchè. Come juga dipakai untuk meminta orang mengulang: Come? (Apa dia?). Berhati-hati dengan soalan tentang nama: Come ti chiami?, secara harfiah Bagaimana awak memanggil diri awak? Bahasa Melayu bertanya siapa nama awak, tetapi Chi ti chiami? dan Cosa ti chiami? adalah salah.",
+					"Selepas kata tanya, atau kata nama yang bersamanya (quanti anni, che ora), datang kata kerja, dan subjek mengikuti kata kerja: Dove abita Marco?, Che cosa fa tuo fratello?, bukan Dove Marco abita? Bahasa Melayu boleh meletakkan kata tanya di hujung (Marco tinggal di mana?), tetapi dalam soalan biasa bahasa Itali kata tanya terletak di awal. Perché ialah pengecualian: subjek boleh kekal di hadapan kata kerja, jadi Perché Marco non viene? adalah biasa. Kata sendi nama selalu mendahului kata tanya dan tidak diletakkan di hujung ayat: Di dove sei? (Awak berasal dari mana?), Con chi esci stasera? (Awak keluar dengan siapa malam ini?), A che ora parte il treno?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "— Di dove sei? — Sono di Lecce.",
+						"translation": "“Awak berasal dari mana?” “Saya berasal dari Lecce.”",
+						"focus": "dove",
+						"distractors": [
+							"quando",
+							"cosa",
+							"come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Come ti chiami?",
+						"translation": "Siapa nama awak? (secara harfiah: bagaimana awak dipanggil?)",
+						"focus": "Come",
+						"distractors": [
+							"Cosa",
+							"Chi",
+							"Che"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Quanti anni ha tua sorella?",
+						"translation": "Berapa umur kakak awak?",
+						"focus": "Quanti",
+						"distractors": [
+							"Quanto",
+							"Quante",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Che cosa fai stasera?",
+						"translation": "Awak buat apa malam ini?",
+						"focus": "Che cosa",
+						"distractors": [
+							"Chi",
+							"Dove",
+							"Quando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Dove abita Marco?",
+						"translation": "Di manakah Marco tinggal?",
+						"focus": "Dove",
+						"distractors": [
+							"Chi",
+							"Che",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "— Perché studi l'italiano? — Per lavoro.",
+						"translation": "“Mengapakah awak belajar bahasa Itali?” “Untuk kerja.”",
+						"focus": "Perché",
+						"distractors": [
+							"Per che",
+							"Perchè",
+							"Chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Quanto costa questa borsa?",
+						"translation": "Berapakah harga beg ini?",
+						"focus": "Quanto",
+						"distractors": [
+							"Quanta",
+							"Quale",
+							"Come"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Qual è il tuo numero di telefono?",
+						"translation": "Apakah nombor telefon awak? (secara harfiah: yang manakah nombor awak?)",
+						"focus": "Qual",
+						"distractors": [
+							"Quali",
+							"Chi",
+							"Quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Negation: non, non... mai, niente, nessuno",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Penafian: non, serta non... mai, non... niente, non... nessuno",
+				"summary": "Untuk menafikan ayat, letakkan non betul-betul sebelum kata kerja: Non parlo tedesco. No hanya kata jawapan. Dengan mai, niente dan nessuno selepas kata kerja, non tetap diperlukan: Non mangio mai carne, Non vedo nessuno. Penafian berganda ini betul dalam bahasa Itali.",
+				"pattern": [
+					"non + kata kerja: Non parlo tedesco. Non lo so.",
+					"non + kata kerja + mai / niente / nessuno / più: Non c'è niente. Non vedo nessuno.",
+					"kata nafi di awal, tanpa non: Nessuno parla inglese qui."
+				],
+				"body": [
+					"Non terletak terus sebelum kata kerja: Non parlo tedesco, Marco non lavora oggi. Kata ganti nama objek kekal antara non dengan kata kerja: Non lo so (Saya tidak tahu), Non mi piace. No menjawab soalan (No, grazie) dan tidak dipakai di hadapan kata kerja untuk menafikannya: No parlo adalah salah. Bahasa Melayu memakai tidak untuk menjawab dan juga di hadapan kata kerja, jadi penuturnya perlu membezakan no dengan non. Satu kata non sudah cukup untuk menafikan kata kerja: Non capisco bermaksud Saya tidak faham. Non juga dipakai di tempat bahasa Melayu memakai bukan: Non sono italiano (Saya bukan orang Itali).",
+					"Dengan kata nafi mai (tidak pernah), niente atau nulla (tiada apa-apa), nessuno (tiada sesiapa) dan più (tidak lagi), bahasa Itali meletakkan non sebelum kata kerja dan kata nafi itu selepasnya: Non mangio mai carne (Saya tidak pernah makan daging), Non c'è niente nel frigo, Non conosco nessuno, Paolo non lavora più qui. Dua kata nafi ini tidak saling membatalkan; dalam ayat penyata bahasa Itali, non wajib apabila kata nafi terletak selepas kata kerja, dan Mangio mai carne adalah salah. Dalam Saya tidak nampak sesiapa, hanya tidak yang bersifat nafi; dalam bahasa Itali, nessuno sendiri sudah bersifat nafi, tetapi non tetap diperlukan: Non vedo nessuno.",
+					"Apabila kata nafi terletak sebelum kata kerja, tiada non: Nessuno parla inglese qui (Tiada sesiapa bertutur dalam bahasa Inggeris di sini), Niente è impossibile. Di hadapan kata nama, nessuno berfungsi sebagai kata adjektif, tiada bentuk jamak dan berubah seperti artikel un: nessun problema, nessuno studente, nessuna idea, seperti dalam Non ho nessuna idea (Saya langsung tidak tahu). Mai, niente dan nessuno juga boleh berdiri sendiri sebagai jawapan: Mai! Niente. Nessuno."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Non parlo tedesco.",
+						"translation": "Saya tidak tahu berbahasa Jerman.",
+						"focus": "Non",
+						"distractors": [
+							"No",
+							"Nessuno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Non mangio mai carne.",
+						"translation": "Saya tidak pernah makan daging.",
+						"focus": "mai",
+						"distractors": [
+							"no",
+							"nessuno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Non c'è niente nel frigo.",
+						"translation": "Tiada apa-apa di dalam peti sejuk.",
+						"focus": "niente",
+						"distractors": [
+							"nessun",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Nessuno parla inglese qui.",
+						"translation": "Tiada sesiapa bertutur dalam bahasa Inggeris di sini.",
+						"focus": "Nessuno",
+						"distractors": [
+							"Non nessuno",
+							"Niente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Non conosco nessuno a Milano.",
+						"translation": "Saya tidak kenal sesiapa di Milan.",
+						"focus": "nessuno",
+						"distractors": [
+							"no",
+							"nessun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Non lo so.",
+						"translation": "Saya tidak tahu.",
+						"focus": "Non lo",
+						"distractors": [
+							"Lo non",
+							"No lo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Paolo non lavora più qui.",
+						"translation": "Paolo tidak bekerja di sini lagi.",
+						"focus": "non",
+						"distractors": [
+							"no",
+							"né"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Nessun problema!",
+						"translation": "Tiada masalah!",
+						"focus": "Nessun",
+						"distractors": [
+							"Nessuno",
+							"Niente",
+							"Non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Numbers 0–100 and beyond",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Nombor: 0 hingga 100 dan seterusnya (ventuno, ventotto; cento, mille, duemila)",
+				"summary": "Nombor Itali meletakkan puluh sebelum sa, seperti bahasa Melayu: ventidue (22). Venti, trenta dan puluh yang lain menggugurkan vokal terakhir sebelum uno dan otto: ventuno, ventotto. Cento tidak memakai un, mille menjadi -mila dalam jamak (duemila), dan nombor bawah sejuta ditulis sebagai satu kata.",
+				"pattern": [
+					"venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
+					"cento, duecento; mille, duemila; un milione, due milioni di",
+					"1.500 (millecinquecento), 2,5 (due virgola cinque), 3,50 € (tre euro e cinquanta)"
+				],
+				"body": [
+					"Daripada sifar hingga dua puluh: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti. Puluh ialah venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, diikuti cento. Di antaranya, puluh disebut dahulu dan sa disambungkan: ventidue, trentacinque, quarantasette. Sa terletak di belakang: ventidue, bukan dueventi. Sebelum uno dan otto, yang bermula dengan vokal, kata puluh kehilangan vokal terakhirnya: ventuno, ventotto, trentuno, trentotto, novantotto. Kata majmuk yang berakhir dengan -tre memakai aksen akut: ventitré, trentatré.",
+					"Cento (100) dan mille (1000) dipakai tanpa un, sedangkan bahasa Melayu memakai se- dalam seratus dan seribu: cento euro, mille persone. Cento tidak berubah (duecento, trecento), tetapi mille menjadi mila dalam bentuk jamak: duemila, tremila. Milione ialah kata nama, jadi kata ini mempunyai bentuk jamak dan memakai di sebelum kata nama: un milione di abitanti, tre milioni di euro. Nombor bawah sejuta ditulis sebagai satu kata, walau sepanjang mana pun: centocinquanta, duemilaventicinque (2025). Seperti dalam bahasa Melayu, tiada kata dan selepas ratus: centotré (103).",
+					"Dalam tulisan, bahasa Itali memakai titik untuk ribu dan koma untuk perpuluhan, bertentangan dengan kebiasaan di Malaysia: 1.500 ialah millecinquecento (di Malaysia 1,500), 2,5 ialah due virgola cinque (di Malaysia 2.5). Euro tidak berubah dalam bentuk jamak: un euro, tre euro. Harga disebut dengan e: 3,50 € ialah tre euro e cinquanta. Di hadapan kata nama, uno dan kata majmuknya berubah seperti artikel: un caffè, una birra, ventun anni atau ventuno anni. Nombor telefon biasanya dibaca satu demi satu angka atau dua angka sekali."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mio nonno ha novantadue anni.",
+						"translation": "Umur datuk saya sembilan puluh dua tahun.",
+						"focus": "novantadue",
+						"distractors": [
+							"duenovanta",
+							"novanta due"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Mia sorella ha ventotto anni.",
+						"translation": "Umur kakak saya dua puluh lapan tahun.",
+						"focus": "ventotto",
+						"distractors": [
+							"ventiotto",
+							"venti otto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Il biglietto costa cento euro.",
+						"translation": "Harga tiket itu seratus euro.",
+						"focus": "cento",
+						"distractors": [
+							"un cento",
+							"centi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "In questa scuola ci sono mille studenti.",
+						"translation": "Di sekolah ini ada seribu orang pelajar.",
+						"focus": "mille",
+						"distractors": [
+							"un mille",
+							"mila",
+							"milli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Roma ha quasi tre milioni di abitanti.",
+						"translation": "Rom mempunyai hampir tiga juta orang penduduk.",
+						"focus": "milioni",
+						"distractors": [
+							"milione",
+							"mila"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Sono tre euro e cinquanta.",
+						"translation": "Harganya tiga euro lima puluh sen.",
+						"focus": "euro",
+						"distractors": [
+							"euri",
+							"euros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Abito al numero trentuno.",
+						"translation": "Saya tinggal di nombor tiga puluh satu.",
+						"focus": "trentuno",
+						"distractors": [
+							"trentauno",
+							"trenta uno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "L'appartamento costa duemila euro al mese.",
+						"translation": "Sewa pangsapuri itu dua ribu euro sebulan.",
+						"focus": "duemila",
+						"distractors": [
+							"duemille",
+							"due mille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "C'è and ci sono",
+			"lesson": {
+				"id": "a1-ce-ci-sono",
+				"level": "a1",
+				"title": "C'è dan ci sono: menyatakan ada",
+				"summary": "C'è (ada) dipakai dengan kata nama tunggal dan ci sono (ada) dengan jamak: C'è un bar, Ci sono due bar. Kedua-duanya menyatakan bahawa sesuatu wujud atau hadir. Untuk menyatakan di mana letaknya benda yang sudah diketahui, pakai essere: Il bagno è in fondo.",
+				"pattern": [
+					"c'è + tunggal: C'è una farmacia qui vicino?",
+					"ci sono + jamak: Ci sono molti turisti. Non ci sono problemi.",
+					"C'è un bagno? (ada atau tidak?) / Dov'è il bagno? Il bagno è lì. (di mana?)"
+				],
+				"body": [
+					"C'è ialah ci + è dengan i digugurkan; ci sono kekal dua kata dan tiada apostrof. C'è dipakai dengan subjek tunggal (C'è un bar qui vicino), ci sono dengan subjek jamak (Ci sono due bar). Dalam bahasa Melayu ada tidak berubah, jadi ingat untuk memilih antara kedua-duanya. Untuk soalan, naikkan nada suara sahaja: C'è un bancomat? Untuk penafian, letakkan non di hadapan: Non c'è latte, Non ci sono problemi. Ada juga boleh bermaksud memiliki; untuk itu bahasa Itali memakai avere: Ho una macchina (Saya ada kereta). Jangan pula memakai là (di sana) untuk maksud ada: C'è un problema (Ada masalah), bukan Là è un problema.",
+					"C'è dan ci sono memperkenalkan sesuatu yang baharu: kedua-duanya menyatakan bahawa benda itu wujud atau ada di situ, jadi biasanya diikuti un, una, angka, molti atau tanpa artikel langsung: C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione. Apabila benda itu sudah diketahui dan anda menyatakan di mana letaknya, pakai essere dengan artikel tentu: Dov'è la farmacia? La farmacia è in piazza. Bandingkan C'è un bagno al piano terra? (Ada bilik air di tingkat bawah?) dengan Il bagno è in fondo a destra (Bilik air itu di hujung sebelah kanan). Bahasa Melayu boleh memakai ada dalam kedua-dua hal (buku itu ada di atas meja), jadi di sini penuturnya mudah tersilap.",
+					"C'è juga dipakai untuk orang yang berada di sesuatu tempat: C'è Giulia? bertanya sama ada Giulia ada, melalui telefon atau di pintu; jawapannya boleh jadi No, non c'è (Tidak, dia tiada). Chi c'è? bermaksud Siapa di situ?, dan Che cosa c'è? bermaksud Ada apa? atau Kenapa? Untuk menunjukkan sesuatu, bahasa Itali memakai ecco, bukan c'è: Ecco il bagno (Ini dia bilik air). Dalam pertuturan santai anda akan mendengar c'ho untuk ho (saya ada) di banyak daerah; bentuk ini bahasa percakapan dan tidak ditulis dalam bahasa Itali baku."
+				],
+				"examples": [
+					{
+						"id": "a1-ce-ci-sono-1",
+						"text": "Scusi, c'è una farmacia qui vicino?",
+						"translation": "Maaf, ada farmasi dekat sini?",
+						"focus": "c'è",
+						"distractors": [
+							"è",
+							"ci sono",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-2",
+						"text": "Nel frigo ci sono due birre.",
+						"translation": "Di dalam peti sejuk ada dua botol bir.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-3",
+						"text": "Il bagno è in fondo a destra.",
+						"translation": "Bilik air itu terletak di hujung sebelah kanan.",
+						"focus": "è",
+						"distractors": [
+							"c'è",
+							"ci sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-4",
+						"text": "Oggi non c'è lezione.",
+						"translation": "Hari ini tiada kelas.",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-5",
+						"text": "Ci sono molti turisti a Venezia.",
+						"translation": "Ada ramai pelancong di Venice.",
+						"focus": "Ci sono",
+						"distractors": [
+							"C'è",
+							"Ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-6",
+						"text": "Pronto, c'è Giulia?",
+						"translation": "Helo, Giulia ada?",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"ce",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-7",
+						"text": "Quante persone ci sono in classe?",
+						"translation": "Ada berapa orang di dalam kelas?",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"ci è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-8",
+						"text": "Non ci sono problemi.",
+						"translation": "Tiada sebarang masalah. (jamak dalam bahasa Itali)",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Irregular present: andare, fare, stare, dare",
+			"lesson": {
+				"id": "a1-irregular-present-1",
+				"level": "a1",
+				"title": "Kala kini tidak sekata: andare, fare, stare, dare (vado, faccio, sto, do)",
+				"summary": "Empat kata kerja -are yang sangat biasa tidak sekata: andare (vado, vai, va), fare (faccio, fai, fa), stare (sto, stai, sta) dan dare (do, dai, dà). Hanya dà (memberi) mempunyai aksen, untuk membezakannya daripada da (dari). Fare juga untuk cuaca dan pekerjaan; stare untuk khabar.",
+				"pattern": [
+					"andare: vado, vai, va, andiamo, andate, vanno; fare: faccio, fai, fa, facciamo, fate, fanno",
+					"stare: sto, stai, sta, stiamo, state, stanno; dare: do, dai, dà, diamo, date, danno",
+					"Come stai? Sto bene. Che lavoro fai? Fa freddo."
+				],
+				"body": [
+					"Andare (pergi): vado, vai, va, andiamo, andate, vanno. Fare (membuat, melakukan): faccio, fai, fa, facciamo, fate, fanno. Stare (tinggal, berada dalam keadaan tertentu): sto, stai, sta, stiamo, state, stanno. Dare (memberi): do, dai, dà, diamo, date, danno. Bentuk noi dan voi bagi andare adalah sekata, dan ini mengejutkan pelajar: andiamo, andate. Hanya dà mempunyai aksen, kerana da ialah kata sendi nama yang bermaksud dari; do, va, fa dan sta tidak mempunyai aksen, jadi fà dan stà ialah kesalahan ejaan. Di Toscana anda akan mendengar vo untuk vado; itu bentuk daerah.",
+					"Andare diikuti a dengan bandar dan dengan infinitif (Vado a Roma, Vado a dormire), dan in dengan kebanyakan negara dan banyak tempat (Vado in Italia, in centro, in banca, in ufficio). Bahasa Melayu memakai ke untuk semua tempat ini, jadi hafal a dan in bersama-sama tempatnya. Orang pergi in treno, in macchina, in bici, tetapi a piedi (berjalan kaki). Fare terdapat di mana-mana: Che lavoro fai? (Awak kerja apa?, dijawab dengan Faccio l'insegnante, dengan artikel, atau Sono insegnante), fare colazione (bersarapan), fare la spesa (membeli barang dapur), fare una doccia (mandi pancuran), fare una domanda (bertanya soalan), dan cuaca: Fa caldo, Fa freddo, Fa bel tempo.",
+					"Stare bermaksud tinggal atau tidak ke mana-mana (Stasera sto a casa) dan ialah kata kerja untuk khabar: Come stai? Sto bene, grazie; dengan Lei, Come sta? Jangan berkata Come sei? untuk bertanya khabar, kerana soalan itu bertanya bagaimana sifat atau rupa seseorang. Come va? (Macam mana?, Apa cerita?) ialah pilihan lain yang mesra. Dare bermaksud memberi (Ti do il mio numero) dan muncul dalam ungkapan yang berguna: dare una mano (menolong), dare un esame (menduduki peperiksaan), dare del tu (menyapa seseorang dengan tu). Stare juga membentuk sto mangiando (saya sedang makan), yang akan dipelajari dalam pelajaran kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-1-1",
+						"text": "Stasera io vado al cinema, e tu?",
+						"translation": "Malam ini saya pergi ke pawagam, awak pula?",
+						"focus": "vado",
+						"distractors": [
+							"ando",
+							"vai",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-2",
+						"text": "Tu che lavoro fai?",
+						"translation": "Awak kerja apa?",
+						"focus": "fai",
+						"distractors": [
+							"fa",
+							"faci",
+							"fate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-3",
+						"text": "Ciao Luca, come stai?",
+						"translation": "Hai Luca, apa khabar? (kepada kawan)",
+						"focus": "stai",
+						"distractors": [
+							"stei",
+							"stà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-4",
+						"text": "Oggi fa molto freddo.",
+						"translation": "Hari ini cuaca sangat sejuk.",
+						"focus": "fa",
+						"distractors": [
+							"ha",
+							"fà",
+							"sta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-5",
+						"text": "Noi facciamo colazione al bar.",
+						"translation": "Kami bersarapan di kafe.",
+						"focus": "facciamo",
+						"distractors": [
+							"faciamo",
+							"fammo",
+							"fanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-6",
+						"text": "Mi dai il tuo numero?",
+						"translation": "Boleh awak beri saya nombor awak?",
+						"focus": "dai",
+						"distractors": [
+							"da",
+							"dari",
+							"do"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-7",
+						"text": "Il professore dà un libro a ogni studente.",
+						"translation": "Guru itu memberikan sebuah buku kepada setiap pelajar.",
+						"focus": "dà",
+						"distractors": [
+							"da",
+							"dai",
+							"danno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-8",
+						"text": "Dove vanno i ragazzi?",
+						"translation": "Budak-budak itu pergi ke mana?",
+						"focus": "vanno",
+						"distractors": [
+							"vano",
+							"andano",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andare",
+					"fare",
+					"stare",
+					"dare"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Irregular present: venire, uscire, dire, bere",
+			"lesson": {
+				"id": "a1-irregular-present-2",
+				"level": "a1",
+				"title": "Kala kini tidak sekata: venire, uscire, dire, bere (vengo, esco, dico, bevo)",
+				"summary": "Venire (vengo, vieni, viene), uscire (esco, esci, esce), dire (dico, dici, dice) dan bere (bevo, bevi, beve) tidak sekata tetapi mengikut pola. Venire ialah gerakan ke arah penutur atau pendengar: Vieni con noi? Uscire bermaksud keluar; dire bermaksud berkata.",
+				"pattern": [
+					"venire: vengo, vieni, viene, veniamo, venite, vengono; uscire: esco, esci, esce, usciamo, uscite, escono",
+					"dire: dico, dici, dice, diciamo, dite, dicono; bere: bevo, bevi, beve, beviamo, bevete, bevono",
+					"Vieni con noi? Vengo da Londra. Esco con gli amici."
+				],
+				"body": [
+					"Venire (datang): vengo, vieni, viene, veniamo, venite, vengono; g muncul di hadapan o (vengo, vengono), dan ie dalam vieni dan viene. Uscire (keluar): esco, esci, esce, usciamo, uscite, escono; u menjadi e apabila tekanan jatuh pada pangkal kata, jadi hanya noi dan voi mengekalkan u daripada infinitif. Dire (berkata): dico, dici, dice, diciamo, dite, dicono, dibina daripada bentuk lama dicere, dengan dite untuk voi. Bere (minum): bevo, bevi, beve, beviamo, bevete, bevono, seperti kata kerja -ere sekata dengan pangkal bev- daripada bentuk lama bevere. Perhatikan bunyinya: dico dan dicono dengan c keras (k), dici dan dice dengan c lembut (seperti c dalam cari); esco dan escono dengan sk, esci dan esce dengan sy seperti dalam syarikat.",
+					"Venire ialah gerakan ke tempat penutur atau pendengar berada, atau menyertai mereka: Vieni al cinema con noi? (Awak nak ikut kami ke pawagam?), Vengo anch'io! (Saya pun ikut!) Pergi ke tempat lain ialah andare: Vado al cinema. Untuk menyertai seseorang (con noi, con me), pakai venire; bahasa Melayu sering memakai ikut di sini. Venire da menyatakan asal anda: Vengo da Londra (Saya berasal dari London), Da dove vieni? Uscire bermaksud keluar, untuk bersiar-siar pada waktu malam atau dari sebuah bangunan: Il sabato esco con gli amici, Esco di casa alle otto (perhatikan di casa), Esco dall'ufficio alle sei.",
+					"Dire bermaksud berkata atau memberitahu, dan perkara yang dikatakan menjadi objeknya: Che cosa dici? (Apa awak kata?), Come si dice «window» in italiano? (Bagaimana menyebut window dalam bahasa Itali?). Untuk bertutur dalam sesuatu bahasa atau bercakap dengan seseorang, pakai parlare: Parlo inglese, Parlo con Marco. Bere bermaksud minum secara umum (Non bevo alcol); apabila memesan, orang Itali sering memakai prendere: Prendo un'acqua frizzante. Bentuk yang sering tersilap dalam kalangan pelajar seperti veno, usco, dicete dan beo adalah salah; hafal enam bentuk setiap kata kerja seperti sebuah lagu pendek."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-2-1",
+						"text": "Stasera usciamo, vieni con noi?",
+						"translation": "Malam ini kami nak keluar, awak nak ikut kami?",
+						"focus": "vieni",
+						"distractors": [
+							"veni",
+							"vengi",
+							"vai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-2",
+						"text": "Io vengo da Manchester, e tu?",
+						"translation": "Saya berasal dari Manchester, awak pula?",
+						"focus": "vengo",
+						"distractors": [
+							"veno",
+							"vado",
+							"vieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-3",
+						"text": "Il sabato esco con gli amici.",
+						"translation": "Pada hari Sabtu saya keluar dengan kawan-kawan.",
+						"focus": "esco",
+						"distractors": [
+							"usco",
+							"uscio",
+							"escio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-4",
+						"text": "Voi a che ora uscite dall'ufficio?",
+						"translation": "Pukul berapa kamu semua keluar dari pejabat?",
+						"focus": "uscite",
+						"distractors": [
+							"escite",
+							"escono",
+							"uscete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-5",
+						"text": "Come si dice «window» in italiano?",
+						"translation": "Bagaimana menyebut “window” dalam bahasa Itali?",
+						"focus": "dice",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-6",
+						"text": "Che cosa dite, ragazzi?",
+						"translation": "Apa yang kamu semua katakan, kawan-kawan?",
+						"focus": "dite",
+						"distractors": [
+							"dicete",
+							"dicite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-7",
+						"text": "Mio padre non beve vino.",
+						"translation": "Ayah saya tidak minum wain.",
+						"focus": "beve",
+						"distractors": [
+							"bere",
+							"bevi",
+							"bevono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-8",
+						"text": "— Che cosa bevete? — Due birre, grazie.",
+						"translation": "“Kamu semua nak minum apa?” “Dua bir, terima kasih.”",
+						"focus": "bevete",
+						"distractors": [
+							"bevite",
+							"beete",
+							"beviete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venire",
+					"uscire",
+					"dire",
+					"bere"
+				]
+			}
+		}
+	]
+}

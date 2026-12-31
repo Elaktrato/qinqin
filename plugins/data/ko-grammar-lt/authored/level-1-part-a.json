@@ -10,14 +10,14 @@
 				"id": "l1-haeyo",
 				"level": "level-1",
 				"title": "Mandagusis stilius: -아요, -어요, 해요",
-				"summary": "Kasdienėje mandagioje kalboje korėjiečių veiksmažodis ar būdvardis baigiasi -아요, -어요 arba 해요. Imkite kamieną (žodį be -다) ir galūnę rinkitės pagal paskutinį jo balsį: po ㅏ ar ㅗ eina -아요, po kitų balsių -어요, o 하다 virsta 해요.",
+				"summary": "Kasdienėje mandagioje kalboje korėjiečių veiksmažodis ar būdvardis baigiasi -아요, -어요 arba 해요. Imkite kamieną (žodį be -다) ir galūnę rinkitės pagal paskutinį jo balsį: po ㅏ ar ㅗ eina -아요, po kitų balsių paprastai -어요, o 하다 virsta 해요.",
 				"pattern": [
 					"kamienas su ㅏ/ㅗ + 아요: 가다 → 가요, 보다 → 봐요",
 					"kiti kamienai + 어요: 먹다 → 먹어요, 마시다 → 마셔요",
 					"하다 → 해요: 공부하다 → 공부해요"
 				],
 				"body": [
-					"Žodyne korėjiečių veiksmažodžiai ir būdvardžiai pateikiami su -다: 가다 (eiti), 먹다 (valgyti), 좋다 (būti geram). Atmetę -다 gausite kamieną. Mandagiuoju stiliumi, kuriuo kalbama su nepažįstamaisiais, bendradarbiais ir vyresniais žmonėmis, prie kamieno dedama -아요 arba -어요. Žiūrėkite į paskutinį kamieno balsį: jei jis ㅏ arba ㅗ, dėkite -아요 (좋다 → 좋아요, 앉다 → 앉아요), po bet kurio kito balsio dėkite -어요 (먹다 → 먹어요, 읽다 → 읽어요). Visi veiksmažodžiai, kurie baigiasi 하다, gauna 해요: 공부하다 → 공부해요, 일하다 → 일해요.",
+					"Žodyne korėjiečių veiksmažodžiai ir būdvardžiai pateikiami su -다: 가다 (eiti), 먹다 (valgyti), 좋다 (būti geram). Atmetę -다 gausite kamieną. Mandagiuoju stiliumi, kuriuo kalbama su nepažįstamaisiais, bendradarbiais ir vyresniais žmonėmis, prie kamieno dedama -아요 arba -어요. Žiūrėkite į paskutinį kamieno balsį: jei jis ㅏ arba ㅗ, dėkite -아요 (좋다 → 좋아요, 앉다 → 앉아요), po kitų balsių paprastai dėkite -어요 (먹다 → 먹어요, 읽다 → 읽어요). Visi veiksmažodžiai, kurie baigiasi 하다, gauna 해요: 공부하다 → 공부해요, 일하다 → 일해요.",
 					"Kai kamienas baigiasi balsiu, abu balsiai dažniausiai susilieja: 가 + 아요 → 가요, 보 + 아요 → 봐요, 마시 + 어요 → 마셔요, 배우 + 어요 → 배워요, 되 + 어요 → 돼요. Ta pati forma tinka teiginiui, klausimui ir pasiūlymui, skiriasi tik intonacija: 가요. (Einu.) 가요? (Ar einate?). Ši forma nekinta pagal asmenį, o veiksnys dažnai praleidžiamas, kai ir taip aišku, apie ką kalbama. Paprastasis esamasis laikas, kaip ir lietuvių kalboje, tinka ir tam, kas vyksta dabar: 먹어요 reiškia ir „valgau (paprastai)“, ir „valgau (šiuo metu)“."
 				],
 				"examples": [
@@ -235,7 +235,7 @@
 			"lesson": {
 				"id": "l1-anieyo",
 				"level": "level-1",
-				"title": "Kaip pasakyti, kas tai nėra: 이/가 아니에요",
+				"title": "Neigimas su daiktavardžiu: 이/가 아니에요",
 				"summary": "이에요 neiginys yra atskiras žodis 아니에요 (iš 아니다). Prieš jį einantis daiktavardis gauna veiksnio dalelytę: po priebalsio 이, po balsio 가: 학생이 아니에요, 의사가 아니에요.",
 				"pattern": [
 					"daiktavardis (priebalsis) + 이 아니에요: 학생이 아니에요",
@@ -243,7 +243,7 @@
 					"아니요 = ne (atsakymas)"
 				],
 				"body": [
-					"Prie 이에요 negalima tiesiog pridėti 안. Norėdami pasakyti, kad kas nors nėra tas ar tai, po daiktavardžio vartokite 아니에요, o patį daiktavardį pažymėkite 이 arba 가: 저는 학생이 아니에요 (Aš nesu studentas), 이건 커피가 아니에요 (Tai ne kava). Kitaip nei 이에요, 아니에요 yra atskiras žodis, todėl prieš jį paliekamas tarpas.",
+					"Prie 이에요 negalima tiesiog pridėti 안. Norėdami pasakyti, kad kas nors kuo nors nėra, po daiktavardžio vartokite 아니에요, o patį daiktavardį pažymėkite 이 arba 가: 저는 학생이 아니에요 (Aš nesu studentas), 이건 커피가 아니에요 (Tai ne kava). Kitaip nei 이에요, 아니에요 yra atskiras žodis, todėl prieš jį paliekamas tarpas.",
 					"Nepainiokite 아니에요 su 아니요: pastarasis yra atsakymas „ne“. Lietuviškas „ne“ tinka abiem atvejais (Ne, tai ne kava), o korėjiečių kalboje tai du skirtingi žodžiai. Įprastas pokalbis: 학생이에요? – 아니요, 학생이 아니에요. 회사원이에요. (Ar jūs studentas? – Ne, aš nesu studentas. Aš įmonės darbuotojas.) Šnekamojoje kalboje dalelytė dažnai praleidžiama: 학생 아니에요."
 				],
 				"examples": [
@@ -343,14 +343,14 @@
 				"id": "l1-topic",
 				"level": "level-1",
 				"title": "Tema: 은 ir 는",
-				"summary": "은 arba 는 po daiktavardžio parodo, apie ką kalbama sakinyje: „o dėl X, tai...“. 은 eina po priebalsio, 는 po balsio: 저는, 오늘은. Šios dalelytės taip pat priešina vieną dalyką kitam: 고기는 안 먹어요 (mėsos tai nevalgau).",
+				"summary": "은 arba 는 po daiktavardžio parodo, apie ką kalbama sakinyje: „kalbant apie X, ...“. 은 eina po priebalsio, 는 po balsio: 저는, 오늘은. Šios dalelytės taip pat priešina vieną dalyką kitam: 고기는 안 먹어요 (mėsos tai nevalgau).",
 				"pattern": [
 					"daiktavardis (priebalsis) + 은: 이름은, 오늘은",
 					"daiktavardis (balsis) + 는: 저는, 친구는",
 					"priešprieša: 고기는 안 먹어요, 생선은 먹어요"
 				],
 				"body": [
-					"Korėjietiškas sakinys dažnai prasideda tema. Ją žymi 은 po priebalsio ir 는 po balsio. 저는 마리아예요 pažodžiui yra „o dėl manęs, aš Maria“; taip paprastai prisistatoma. Tema yra tai, kas jau žinoma arba apie ką kalbama, o likusi sakinio dalis apie ją ką nors pasako: 서울은 커요 (Seulas didelis), 오늘은 바빠요 (Šiandien esu užsiėmęs). Lietuvių kalboje tokios dalelytės nėra; temą dažnai parodo vieta sakinio pradžioje.",
+					"Korėjietiškas sakinys dažnai prasideda tema. Ją žymi 은 po priebalsio ir 는 po balsio. 저는 마리아예요 pažodžiui yra „kalbant apie mane, aš Maria“; taip paprastai prisistatoma. Tema yra tai, kas jau žinoma arba apie ką kalbama, o likusi sakinio dalis apie ją ką nors pasako: 서울은 커요 (Seulas didelis), 오늘은 바빠요 (Šiandien esu užsiėmęs). Lietuvių kalboje temą dažnai parodo vieta sakinio pradžioje, o šnekant kartais ir žodelis „tai“ (mėsos tai nevalgau).",
 					"Antroji vartosena yra priešprieša. 는/은 gali eiti ne tik po veiksnio, bet ir po kitų sakinio dalių, kai jos atskiriamos nuo ko nors kito: 고기는 안 먹어요. 생선은 먹어요. (Mėsos nevalgau. O žuvį valgau.) Kuo 은/는 skiriasi nuo veiksnio dalelytės 이/가, aiškinama kitoje pamokoje. Apytikrė taisyklė: 은/는 įveda temą arba ją priešina, o 이/가 nurodo naują informaciją."
 				],
 				"examples": [
@@ -1124,7 +1124,7 @@
 					"su neiginiu: 저도 안 가요 = aš irgi neinu"
 				],
 				"body": [
-					"도 prideda daiktavardį prie to, kas jau pasakyta: 민수는 학생이에요. 저도 학생이에요. (Minsu yra studentas. Aš irgi studentas.) 도 pakeičia dalelytes 이/가, 은/는 ir 을/를, todėl niekada nesakoma 저는도 ar 커피를도. Daiktavardis gali būti veiksnys, papildinys ar kita sakinio dalis: 빵도 사요 (perku ir duonos), 주말에도 일해요 (dirbu ir savaitgaliais). 도 visada dedama iškart po to žodžio, kurį pridedate, o lietuviškas „ir“ šia reikšme stovi prieš jį.",
+					"도 prideda daiktavardį prie to, kas jau pasakyta: 민수는 학생이에요. 저도 학생이에요. (Minsu yra studentas. Aš irgi studentas.) 도 pakeičia dalelytes 이/가, 은/는 ir 을/를, todėl niekada nesakoma 저는도 ar 커피를도. Daiktavardis gali būti veiksnys, papildinys ar kita sakinio dalis: 빵도 사요 (perku ir duonos), 주말에도 일해요 (dirbu ir savaitgaliais). 도 eina po žodžio, kurį pridedate, o lietuviškas „ir“ šia reikšme stovi prieš jį.",
 					"Kitos dalelytės, pavyzdžiui, 에, 에서 ir 에게, lieka, o 도 eina po jų: 학교에서도 (ir mokykloje), 동생에게도 (ir jaunesniajam broliui). Su neigiamu veiksmažodžiu 도 reiškia „irgi ne“: 저도 안 먹어요 (aš irgi nevalgau). Su žodžiu, kuris reiškia „vienas“ ar „truputis“, ir neiginiu ji reiškia „nė, net ne“: 하나도 없어요 (nėra nė vieno)."
 				],
 				"examples": [
@@ -1226,7 +1226,7 @@
 				"pattern": [
 					"daiktavardis + 만: 물만, 저만",
 					"dalelytė + 만: 집에서만, 친구에게만",
-					"po jos gali eiti 은/는 arba 이/가: 저만은, 이것만이 (retai)"
+					"po 만 gali eiti 은/는 arba 이/가: 저만은, 이것만이 (retai)"
 				],
 				"body": [
 					"만 apriboja teiginį vienu dalyku: 저는 물만 마셔요 (geriu tik vandenį), 동생만 왔어요 (atėjo tik jaunesnysis brolis). Ji paprastai pakeičia 이/가 ir 을/를, todėl 물만 yra „tik vandenį“ kaip papildinys, o 동생만 „tik brolis“ kaip veiksnys. Lietuviškas „tik“ stovi prieš žodį, o 만 eina po jo. Vietos ir asmens dalelytės lieka, o 만 dedama po jų: 주말에만 쉬어요 (ilsiuosi tik savaitgaliais), 엄마에게만 말했어요 (pasakiau tik mamai).",

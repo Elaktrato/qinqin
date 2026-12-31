@@ -459,7 +459,7 @@
 						"id": "l3-n-jeok-5",
 						"text": "저는 매일 아침을 먹어요.",
 						"reading": "저는 매일 아치믈 머거요.",
-						"translation": "Tomo o pequeno-almoço todas as manhãs.",
+						"translation": "Tomo o pequeno-almoço todos os dias.",
 						"focus": "먹어요",
 						"distractors": [
 							"먹은 적이 있어요",
@@ -1258,7 +1258,7 @@
 					"pedido: -아/어 주세요; mais suave: -아/어 주시겠어요?"
 				],
 				"body": [
-					"주다 (dar) depois da forma em -아/어 mostra que a ação beneficia outra pessoa: 동생에게 책을 사 줬어요 (Comprei um livro ao meu irmão mais novo), 친구가 한국어를 가르쳐 줬어요 (Um amigo ensinou-me coreano). Quem beneficia leva geralmente 에게/한테; mas, em 친구를 도와줬어요, é o complemento direto do verbo e leva 를. Em português, basta muitas vezes um pronome («ensinou-me»); em coreano, é 주다 que mostra o favor.",
+					"주다 (dar) depois da forma em -아/어 mostra que a ação beneficia outra pessoa: 동생에게 책을 사 줬어요 (Comprei um livro para o meu irmão mais novo), 친구가 한국어를 가르쳐 줬어요 (Um amigo ensinou-me coreano). Quem beneficia leva geralmente 에게/한테; mas, em 친구를 도와줬어요, é o complemento direto do verbo e leva 를. Em português, basta muitas vezes um pronome («ensinou-me»); em coreano, é 주다 que mostra o favor.",
 					"Quando quem beneficia é mais velho ou de estatuto superior, usa-se o verbo humilde 드리다: 제가 도와드릴게요 (Eu ajudo-o), 부모님께 편지를 써 드렸어요 (Escrevi uma carta aos meus pais). O pedido -아/어 주세요 solicita ao ouvinte que faça algo por quem fala; -아/어 주시겠어요? é mais cortês: 창문 좀 열어 주시겠어요? (Podia abrir a janela, por favor?)."
 				],
 				"examples": [
@@ -1266,7 +1266,7 @@
 						"id": "l3-a-juda-1",
 						"text": "동생에게 책을 사 줬어요.",
 						"reading": "동생에게 채글 사 줘써요.",
-						"translation": "Comprei um livro ao meu irmão mais novo.",
+						"translation": "Comprei um livro para o meu irmão mais novo.",
 						"focus": "줬어요",
 						"distractors": [
 							"드렸어요",

@@ -144,7 +144,7 @@
 				],
 				"body": [
 					"Avec un verbe causatif, le sujet amène ou aide quelqu’un d’autre à faire quelque chose : 엄마가 아기에게 밥을 먹여요 (La mère donne à manger au bébé), 아이에게 옷을 입혔어요 (J’ai habillé l’enfant), 아침 7시에 깨워 주세요 (Réveillez-moi à sept heures, s’il vous plaît), 그 영화는 정말 웃겨요 (Ce film est vraiment drôle, il fait rire). Là où le français dit souvent « faire » + infinitif, le coréen a pour ces verbes un mot à part, à apprendre. 보이다 est à la fois passif (être visible) et causatif (montrer) : 사진 좀 보여 주세요 (Montrez-moi la photo, s’il vous plaît).",
-					"La tournure générale -게 하다 s’emploie avec n’importe quel verbe et signifie souvent « faire faire » ou « laisser faire » : 선생님이 학생들에게 책을 읽게 하셨어요 (Le professeur a fait lire les élèves). 기다리게 해서 미안해요 (Désolé de vous avoir fait attendre) est une formule toute faite."
+					"La tournure générale -게 하다 s’emploie avec n’importe quel verbe et signifie souvent « faire faire » ou « laisser faire » : 선생님이 학생들에게 책을 읽게 하셨어요 (Le professeur a fait lire un livre aux élèves). 기다리게 해서 미안해요 (Désolé de vous avoir fait attendre) est une formule toute faite."
 				],
 				"examples": [
 					{
@@ -721,7 +721,7 @@
 				"id": "l4-pyeonida",
 				"level": "level-4",
 				"title": "Plutôt, avoir tendance à : -는 편이다",
-				"summary": "Une forme déterminante + 편이다 indique que quelque chose est « plutôt, dans l’ensemble » ainsi : 저는 매운 음식을 잘 먹는 편이에요 (Je supporte plutôt bien la cuisine épicée), 이 동네는 조용한 편이에요 (Ce quartier est assez calme).",
+				"summary": "Une forme déterminante + 편이다 signifie « être plutôt…, avoir tendance à… », dans l’ensemble : 저는 매운 음식을 잘 먹는 편이에요 (Je supporte plutôt bien la cuisine épicée), 이 동네는 조용한 편이에요 (Ce quartier est assez calme).",
 				"pattern": [
 					"verbes + 는 편이다 : 자주 가는 편이에요",
 					"adjectifs + (으)ㄴ 편이다 : 큰 편이에요, 작은 편이에요",
@@ -1282,7 +1282,7 @@
 			"lesson": {
 				"id": "l4-llaeyo",
 				"level": "level-4",
-				"title": "Je veux bien, vous voulez… ? : -(으)ㄹ래요",
+				"title": "J’ai envie de, vous voulez… ? : -(으)ㄹ래요",
 				"summary": "Radical + -(으)ㄹ래요 dit ce que le locuteur a envie de faire (저는 커피 마실래요, Je vais prendre un café) ou demande ce que veut l’interlocuteur (뭐 먹을래요? Qu’est-ce que vous voulez manger ?). Le ton est poli, mais décontracté.",
 				"pattern": [
 					"radical (voyelle/ㄹ) + ㄹ래요 : 갈래요, 만들래요",

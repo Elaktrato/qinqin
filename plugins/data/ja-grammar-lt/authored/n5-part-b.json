@@ -1,0 +1,2590 @@
+{
+	"level": {
+		"id": "n5"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "ませんか / ましょう / ましょうか (invitations and offers)",
+			"lesson": {
+				"id": "n5-mashou",
+				"level": "n5",
+				"title": "ませんか, ましょう, ましょうか: kvietimas ir pasiūlymas",
+				"summary": "Vietoj ます sakykite ませんか, kai mandagiai kviečiate, ましょう, kai raginate ką nors daryti kartu, ir ましょうか, kai siūlote idėją arba pagalbą.",
+				"pattern": [
+					"V-ます kamienas + ませんか",
+					"V-ます kamienas + ましょう",
+					"V-ます kamienas + ましょうか"
+				],
+				"body": [
+					"Visos trys galūnės jungiamos prie ます kamieno, tai yra dalies prieš ます: iš 行きます gauname 行きませんか, 行きましょう, 行きましょうか. Iš する gauname しませんか, しましょう. ませんか yra neigiamas klausimas, bet vartojamas kaip švelnus, mandagus kvietimas, panašiai kaip lietuvių „gal norėtumėte“ ar „ar nenorėtumėte“. ましょう atitinka lietuvių liepiamosios nuosakos formas „eikime“, „valgykime“ ir tinka tada, kai pašnekovas greičiausiai sutiks. ましょうか reiškia „gal darykime?“, o jei veikia tik kalbėtojas, „gal man padaryti?“: sakydami 持ちましょうか siūlotės ką nors panešti.",
+					"Su klausiamuoju žodžiu vartokite ましょうか, o ne ませんか: 何を食べましょうか reiškia „ką valgysime?“. ませんか po 何 skamba netaisyklingai, nes klausytojas kviečiamas į neaiškų neiginį.",
+					"Gretinamajame pavyzdyje vartojama paprasta forma ますか: ja tik klausiama apie faktą ar planą („ką veiksite rytoj?“) ir niekas nekviečiamas. Dažna klaida – jungti ましょう prie žodyninės formos, pvz., 帰るましょう; ši galūnė visada eina po ます kamieno: 帰りましょう."
+				],
+				"examples": [
+					{
+						"id": "n5-mashou-1",
+						"text": "日曜日に一緒にテニスをしませんか。",
+						"reading": "にちようびにいっしょにテニスをしませんか。",
+						"translation": "Gal norėtumėte sekmadienį kartu pažaisti tenisą?",
+						"focus": "ませんか",
+						"distractors": [
+							"です",
+							"ませ",
+							"でしょう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mashou-2",
+						"text": "さあ、食べましょう。",
+						"reading": "さあ、たべましょう。",
+						"translation": "Na, valgykime!",
+						"focus": "ましょう",
+						"distractors": [
+							"ませ",
+							"です",
+							"でしょう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-3",
+						"text": "荷物を持ちましょうか。",
+						"reading": "にもつをもちましょうか。",
+						"translation": "Gal panešti jūsų daiktus?",
+						"focus": "ましょうか",
+						"distractors": [
+							"です",
+							"でしょうか",
+							"ませ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-4",
+						"text": "駅の前で会いましょう。",
+						"reading": "えきのまえであいましょう。",
+						"translation": "Susitikime prie stoties.",
+						"focus": "会い",
+						"distractors": [
+							"会う",
+							"会って",
+							"会わ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-5",
+						"text": "昼ご飯は何を食べましょうか。",
+						"reading": "ひるごはんはなにをたべましょうか。",
+						"translation": "Ką valgysime pietums? (kalbėtojas klausia pasiūlymo, ką valgyti kartu)",
+						"focus": "ましょうか",
+						"distractors": [
+							"です",
+							"でしょうか",
+							"るましょうか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mashou-6",
+						"text": "明日は何をしますか。",
+						"reading": "あしたはなにをしますか。",
+						"translation": "Ką veiksite rytoj?",
+						"focus": "ますか",
+						"distractors": [
+							"ましたか",
+							"ですか",
+							"でしょうか"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ませんか",
+					"ましょう",
+					"ましょうか"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "たい (want to do)",
+			"lesson": {
+				"id": "n5-tai",
+				"level": "n5",
+				"title": "たい: noriu ką nors daryti",
+				"summary": "Prie ます kamieno pridėkite たい ir pasakysite, ką norite daryti; ši forma kaitoma kaip い būdvardis: たくない, たかった.",
+				"pattern": [
+					"V-ます kamienas + たいです",
+					"V-ます kamienas + たくないです / たかったです"
+				],
+				"body": [
+					"Atmeskite ます ir pridėkite たい: 行きます virsta 行きたい, 食べます virsta 食べたい, します virsta したい. Kad būtų mandagu, pridėkite です. Lietuviškai sakome du žodžius, „noriu eiti“, o japoniškai noras yra pati veiksmažodžio galūnė. たい elgiasi kaip い būdvardis, todėl neiginys yra たくない, o būtasis laikas – たかった, niekada たいでした. Papildinį galima žymėti ir を, ir が: tinka ir 水を飲みたい, ir 水が飲みたい.",
+					"たい reiškia paties kalbėtojo norą, o klausime – klausytojo norą: 何が食べたいですか. Trečiojo asmens norui reikia kitų formų, todėl šiame lygyje たい vartokite tik kalbėdami apie save ir klausdami pašnekovo.",
+					"Gretinamajame pavyzdyje vartojamas ほしい, kuriuo sakoma, kad norima daikto, o ne veiksmo: 新しい靴がほしいです. Lietuviškai abiem atvejais tinka „noriu“ („noriu miegoti“, „noriu batų“), todėl juos lengva supainioti, tačiau たい niekada neina po daiktavardžio. Dažna klaida – dėti たい po žodyninės formos, pvz., 寝るたい; ši galūnė visada eina po ます kamieno: 寝たい."
+				],
+				"examples": [
+					{
+						"id": "n5-tai-1",
+						"text": "私は日本へ行きたいです。",
+						"reading": "わたしはにほんへいきたいです。",
+						"translation": "Noriu vykti į Japoniją.",
+						"focus": "たい",
+						"distractors": [
+							"たく",
+							"ない",
+							"て"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-2",
+						"text": "何が食べたいですか。",
+						"reading": "なにがたべたいですか。",
+						"translation": "Ką norite valgyti?",
+						"focus": "たい",
+						"distractors": [
+							"たく",
+							"て",
+							"る"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-3",
+						"text": "今日は何もしたくないです。",
+						"reading": "きょうはなにもしたくないです。",
+						"translation": "Šiandien nieko nenoriu daryti.",
+						"focus": "たくない",
+						"distractors": [
+							"たいない",
+							"たない",
+							"ませんない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-4",
+						"text": "子どものとき、先生になりたかったです。",
+						"reading": "こどものとき、せんせいになりたかったです。",
+						"translation": "Vaikystėje norėjau tapti mokytoju.",
+						"focus": "たかった",
+						"distractors": [
+							"たいでした",
+							"たくて",
+							"たいだった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-5",
+						"text": "週末は家で寝たいです。",
+						"reading": "しゅうまつはいえでねたいです。",
+						"translation": "Savaitgalį noriu miegoti namie.",
+						"focus": "寝たい",
+						"distractors": [
+							"寝るたい",
+							"寝りたい",
+							"寝て"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tai-6",
+						"text": "新しい靴がほしいです。",
+						"reading": "あたらしいくつがほしいです。",
+						"translation": "Noriu naujų batų.",
+						"focus": "ほしい",
+						"distractors": [
+							"たい",
+							"ほしく",
+							"ほしいな"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"たい"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "てください (requests)",
+			"lesson": {
+				"id": "n5-tekudasai",
+				"level": "n5",
+				"title": "てください: prašom ką nors padaryti",
+				"summary": "Prieš ください pavartokite veiksmažodžio て formą ir mandagiai paprašysite ką nors padaryti.",
+				"pattern": [
+					"V-て + ください",
+					"N を ください (duokite man N)"
+				],
+				"body": [
+					"Sudarykite て formą ir pridėkite ください: 書く virsta 書いてください, 待つ virsta 待ってください, 読む virsta 読んでください, 話す virsta 話してください. て formoje garsai kinta taip pat kaip būtojo laiko た formoje: く ir ぐ virsta いて ir いで, う, つ ir る virsta って, ぬ, ぶ ir む virsta んで, す virsta して. Ichidan veiksmažodžiai tiesiog netenka る: 見てください.",
+					"てください yra mandagus prašymas arba nurodymas, dažnas mokytojų ir pardavėjų kalboje bei skelbimuose. Jis tiesus, todėl kreipiantis į nepažįstamą žmogų dažnai sušvelninamas žodžiais すみませんが arba ちょっと.",
+					"Gretinamajame pavyzdyje prieš をください eina daiktavardis, ir taip prašoma daikto: その水をください reiškia „prašom duoti tą vandenį“. Dažna klaida – prieš ください dėti ます kamieną arba žodyninę formą, pvz., 書きください ar 書くください; veiksmažodis čia visada turi て formą."
+				],
+				"examples": [
+					{
+						"id": "n5-tekudasai-1",
+						"text": "ここに名前を書いてください。",
+						"reading": "ここになまえをかいてください。",
+						"translation": "Prašom čia parašyti savo vardą ir pavardę.",
+						"focus": "書いて",
+						"distractors": [
+							"書き",
+							"書く",
+							"書いた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tekudasai-2",
+						"text": "もう一度言ってください。",
+						"reading": "もういちどいってください。",
+						"translation": "Prašom pasakyti dar kartą.",
+						"focus": "言って",
+						"distractors": [
+							"言いて",
+							"言て",
+							"言う"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-3",
+						"text": "ゆっくり話してください。",
+						"reading": "ゆっくりはなしてください。",
+						"translation": "Prašom kalbėti lėtai.",
+						"focus": "話して",
+						"distractors": [
+							"話しって",
+							"話す",
+							"話いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-4",
+						"text": "ちょっと待ってください。",
+						"reading": "ちょっとまってください。",
+						"translation": "Prašom truputį palaukti.",
+						"focus": "待って",
+						"distractors": [
+							"待ちて",
+							"待て",
+							"待った"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-5",
+						"text": "この本を読んでください。",
+						"reading": "このほんをよんでください。",
+						"translation": "Prašom perskaityti šią knygą.",
+						"focus": "読んで",
+						"distractors": [
+							"読みて",
+							"読んて",
+							"読って"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tekudasai-6",
+						"text": "その水をください。",
+						"reading": "そのみずをください。",
+						"translation": "Prašom duoti tą vandenį.",
+						"focus": "を",
+						"distractors": [
+							"が",
+							"で",
+							"に"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "て form linking actions (〜て、〜て、〜)",
+			"lesson": {
+				"id": "n5-te-linking",
+				"level": "n5",
+				"title": "て forma: vienas veiksmas po kito",
+				"summary": "て forma sujungia veiksmus ta tvarka, kuria jie vyksta; viso sakinio laiką ir mandagumą rodo paskutinis veiksmažodis.",
+				"pattern": [
+					"V1-て、V2-て、V3-ます / ました",
+					"A-くて、A (būdvardžiai)"
+				],
+				"body": [
+					"Visus veiksmažodžius, išskyrus paskutinį, vartokite て forma: 起きて、顔を洗います. Laiką ir mandagumą rodo tik paskutinis veiksmažodis, todėl 会って、食べました reiškia „susitikau ir pavalgiau“, abu veiksmai praeityje. Lietuviškai kiekvienas veiksmažodis turi savo laiką („susitikau ir pavalgiau“), o て forma laiko nerodo; ji kiek panaši į mūsų dalyvį sakinyje „atsikėlęs prausiuosi“. Įprasta sujungti du ar tris veiksmus; dėmenų tvarka yra įvykių tvarka.",
+					"て formoje garsai kinta taip pat kaip prašymuose: iš 乗る gauname 乗って, iš 帰る – 帰って (帰る yra godan veiksmažodis), o 行く yra netaisyklingas: 行って, ne 行いて.",
+					"Gretinamajame pavyzdyje sujungti du い būdvardžiai: 広くて、明るいです. い būdvardis netenka い ir gauna くて; な būdvardis arba daiktavardis gauna で. Dažna klaida – prieš kablelį rašyti ます formą arba žodyninę formą, pvz., 起きるて; vartokite paprastą て formą, o sakinį užbaikite paskutiniu veiksmažodžiu."
+				],
+				"examples": [
+					{
+						"id": "n5-te-linking-1",
+						"text": "朝起きて、顔を洗います。",
+						"reading": "あさおきて、かおをあらいます。",
+						"translation": "Rytą atsikeliu ir nusiprausiu veidą.",
+						"focus": "起きて",
+						"distractors": [
+							"起きって",
+							"起きるて",
+							"起きいて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-2",
+						"text": "昨日は友だちと会って、昼ご飯を食べました。",
+						"reading": "きのうはともだちとあって、ひるごはんをたべました。",
+						"translation": "Vakar susitikau su draugu ir pavalgiau pietus.",
+						"focus": "会って",
+						"distractors": [
+							"会いて",
+							"会て",
+							"会うで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-3",
+						"text": "電車に乗って、会社へ行きます。",
+						"reading": "でんしゃにのって、かいしゃへいきます。",
+						"translation": "Įlipu į traukinį ir važiuoju į darbą.",
+						"focus": "乗って",
+						"distractors": [
+							"乗りて",
+							"乗て",
+							"乗んで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-4",
+						"text": "家に帰って、シャワーをあびました。",
+						"reading": "いえにかえって、シャワーをあびました。",
+						"translation": "Grįžau namo ir nusiprausiau po dušu.",
+						"focus": "帰って",
+						"distractors": [
+							"帰て",
+							"帰りて",
+							"帰いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-5",
+						"text": "本を買って、カフェに行って、コーヒーを飲みました。",
+						"reading": "ほんをかって、カフェにいって、コーヒーをのみました。",
+						"translation": "Nusipirkau knygą, nuėjau į kavinę ir išgėriau kavos.",
+						"focus": "行って",
+						"distractors": [
+							"行いて",
+							"行きて",
+							"行んで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-te-linking-6",
+						"text": "この部屋は広くて、明るいです。",
+						"reading": "このへやはひろくて、あかるいです。",
+						"translation": "Šis kambarys erdvus ir šviesus.",
+						"focus": "くて",
+						"distractors": [
+							"いて",
+							"くで",
+							"かった"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "ている (action in progress, resulting state)",
+			"lesson": {
+				"id": "n5-teiru",
+				"level": "n5",
+				"title": "ている: vykstantis veiksmas ir trunkanti būsena",
+				"summary": "V-ている reiškia vykstantį veiksmą, nuolatinį įprotį ar darbą arba po pasikeitimo išliekančią būseną, pvz., kai kur nors gyvenama ar esama susituokus.",
+				"pattern": [
+					"V-て + います",
+					"V-て + いません"
+				],
+				"body": [
+					"Sudarykite て formą ir pridėkite います: 降っています, しています, 働いています, 住んでいます. Su veiksmo veiksmažodžiais tai reiškia, kad veiksmas vyksta dabar: 雨が降っています, 電話をしています. Taip pat nusakoma nuolatinė padėtis: 銀行で働いています reiškia „dirba banke“. Lietuvių esamasis laikas atskiros formos tam neturi („lyja“ gali reikšti ir „dabar lyja“, ir „dažnai lyja“), todėl ている lengva pamiršti.",
+					"Su pasikeitimo veiksmažodžiais nusakomas išliekantis rezultatas: 住んでいます reiškia „gyvena“ (atsikraustė ir tebegyvena), 結婚しています – „yra vedęs“ arba „yra ištekėjusi“. 結婚しました praneša tik apie patį įvykį: „vedė“, „ištekėjo“.",
+					"Gretinamajame pavyzdyje paprasta ます forma reiškia vieną būsimą veiksmą: 明日、友だちの家へ行きます. ます kalba apie visą veiksmą, dažnai ateityje; ている žiūri į tebevykstantį veiksmą arba išliekančią būseną. Dažna klaida – jungti いる prie žodyninės formos arba ます kamieno, pvz., するています; jis visada eina po て formos."
+				],
+				"examples": [
+					{
+						"id": "n5-teiru-1",
+						"text": "今、雨が降っています。",
+						"reading": "いま、あめがふっています。",
+						"translation": "Dabar lyja.",
+						"focus": "降っています",
+						"distractors": [
+							"降りています",
+							"降るています",
+							"降っていです"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-2",
+						"text": "山口さんは電話をしています。",
+						"reading": "やまぐちさんはでんわをしています。",
+						"translation": "Ponas Yamaguchi dabar kalba telefonu.",
+						"focus": "しています",
+						"distractors": [
+							"するています",
+							"していです",
+							"したいます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-3",
+						"text": "姉は銀行で働いています。",
+						"reading": "あねはぎんこうではたらいています。",
+						"translation": "Mano vyresnioji sesuo dirba banke.",
+						"focus": "働いて",
+						"distractors": [
+							"働きて",
+							"働って",
+							"働くて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-4",
+						"text": "私は東京に住んでいます。",
+						"reading": "わたしはとうきょうにすんでいます。",
+						"translation": "Gyvenu Tokijuje.",
+						"focus": "住んで",
+						"distractors": [
+							"住みて",
+							"住って",
+							"住むて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-5",
+						"text": "中島さんは結婚しています。",
+						"reading": "なかじまさんはけっこんしています。",
+						"translation": "Ponia Nakajima yra ištekėjusi.",
+						"focus": "しています",
+						"distractors": [
+							"するています",
+							"しっています",
+							"しいます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-teiru-6",
+						"text": "明日、友だちの家へ行きます。",
+						"reading": "あした、ともだちのいえへいきます。",
+						"translation": "Rytoj eisiu pas draugą į namus.",
+						"focus": "行きます",
+						"distractors": [
+							"行きました",
+							"行きています",
+							"行くます"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "てもいい / てはいけない (permission and prohibition)",
+			"lesson": {
+				"id": "n5-temoii",
+				"level": "n5",
+				"title": "てもいい ir てはいけない: galima ir negalima",
+				"summary": "V-てもいいです duoda leidimą arba jo prašo; V-てはいけません draudžia veiksmą.",
+				"pattern": [
+					"V-て + もいいです(か)",
+					"V-て + はいけません"
+				],
+				"body": [
+					"Abi konstrukcijos prasideda て forma. Leidimui pridėkite もいい: 撮ってもいいですか, „ar galima fotografuoti?“; 開けてもいいですよ, „galite atidaryti“. Draudimui pridėkite はいけません: 食べてはいけません, „valgyti negalima“. Svarbi dalelytė: も leidimui, は draudimui.",
+					"てはいけません yra griežtas pasakymas ir skamba kaip taisyklė; jis būdingas mokytojams, tėvams ir skelbimams. Norėdami mandagiai neleisti, kai prašoma leidimo, žmonės dažnai sako すみません、ちょっと, o ne vien いけません.",
+					"Gretinamajame pavyzdyje vartojama てください: klausytojo prašoma ką nors padaryti, o ne jam leidžiama: 静かにしてください, „prašom netriukšmauti“. Dažna klaida – sumaišyti dalelytes, pvz., てもいけません arba てはいいです; てもいい ir てはいけない įsiminkite kaip pastovius junginius."
+				],
+				"examples": [
+					{
+						"id": "n5-temoii-1",
+						"text": "ここで写真を撮ってもいいですか。",
+						"reading": "ここでしゃしんをとってもいいですか。",
+						"translation": "Ar čia galima fotografuoti?",
+						"focus": "てもいい",
+						"distractors": [
+							"てがいい",
+							"てをいい",
+							"てにいい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-temoii-2",
+						"text": "窓を開けてもいいですよ。",
+						"reading": "まどをあけてもいいですよ。",
+						"translation": "Galite atidaryti langą.",
+						"focus": "も",
+						"distractors": [
+							"が",
+							"を",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-temoii-3",
+						"text": "教室で食べてはいけません。",
+						"reading": "きょうしつでたべてはいけません。",
+						"translation": "Klasėje valgyti negalima.",
+						"focus": "てはいけません",
+						"distractors": [
+							"てがいけません",
+							"てはいいません",
+							"てもいいません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-temoii-4",
+						"text": "ここに車を止めてはいけません。",
+						"reading": "ここにくるまをとめてはいけません。",
+						"translation": "Čia statyti automobilio negalima.",
+						"focus": "は",
+						"distractors": [
+							"が",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-temoii-5",
+						"text": "鉛筆で書いてもいいですか。",
+						"reading": "えんぴつでかいてもいいですか。",
+						"translation": "Ar galima rašyti pieštuku?",
+						"focus": "書いても",
+						"distractors": [
+							"書きても",
+							"書くても",
+							"書いたも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-temoii-6",
+						"text": "静かにしてください。",
+						"reading": "しずかにしてください。",
+						"translation": "Prašom netriukšmauti.",
+						"focus": "てください",
+						"distractors": [
+							"てはください",
+							"てがください",
+							"てもください"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"てもいい"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "ないでください and the ない form",
+			"lesson": {
+				"id": "n5-naide",
+				"level": "n5",
+				"title": "ない forma ir ないでください: prašom nedaryti",
+				"summary": "ない forma yra paprastasis veiksmažodžio neiginys; pridėję でください paprašysite ko nors nedaryti.",
+				"pattern": [
+					"V-ない",
+					"V-ない + でください"
+				],
+				"body": [
+					"Godan veiksmažodžių galinis u garsas virsta a ir pridedama ない: 飲む virsta 飲まない, 撮る virsta 撮らない. Jei veiksmažodis baigiasi う, atsiranda わ: 吸う virsta 吸わない. Išimtis yra ある: jo neiginys tiesiog ない. Ichidan veiksmažodžiai netenka る: 忘れる virsta 忘れない. Netaisyklingi veiksmažodžiai yra する, しない ir 来る, 来ない (こない). Viena ない forma yra paprastasis neiginys, vartojamas laisvai šnekant: お酒を飲まない. Lietuviškai neiginys yra priešdėlis „ne-“ žodžio pradžioje, o japoniškai jis atsiduria gale.",
+					"Pridėkite でください ir gausite mandagų prašymą ko nors nedaryti: 吸わないでください, „prašom nerūkyti“. Tai neigiamas てください atitikmuo.",
+					"Gretinamajame pavyzdyje teigiamas prašymas 閉めてください parodo porą: てください reiškia „prašom padaryti“, ないでください – „prašom nedaryti“. Dažna klaida – sudaryti ない formą iš ます kamieno, pvz., 吸いない ar 飲みない; godan veiksmažodžių balsis virsta a."
+				],
+				"examples": [
+					{
+						"id": "n5-naide-1",
+						"text": "ここでたばこを吸わないでください。",
+						"reading": "ここでたばこをすわないでください。",
+						"translation": "Prašom čia nerūkyti.",
+						"focus": "吸わない",
+						"distractors": [
+							"吸いない",
+							"吸あない",
+							"吸うない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-naide-2",
+						"text": "心配しないでください。",
+						"reading": "しんぱいしないでください。",
+						"translation": "Prašom nesijaudinti.",
+						"focus": "しない",
+						"distractors": [
+							"すない",
+							"しなく",
+							"しません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-3",
+						"text": "写真を撮らないでください。",
+						"reading": "しゃしんをとらないでください。",
+						"translation": "Prašom nefotografuoti.",
+						"focus": "ないで",
+						"distractors": [
+							"なくて",
+							"ないて",
+							"ません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-4",
+						"text": "私はお酒を飲まない。",
+						"reading": "わたしはおさけをのまない。",
+						"translation": "Aš negeriu alkoholio.",
+						"focus": "飲まない",
+						"distractors": [
+							"飲みない",
+							"飲むない",
+							"飲まなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-5",
+						"text": "宿題を忘れないでください。",
+						"reading": "しゅくだいをわすれないでください。",
+						"translation": "Prašom nepamiršti namų darbų.",
+						"focus": "忘れない",
+						"distractors": [
+							"忘れらない",
+							"忘るない",
+							"忘れまない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naide-6",
+						"text": "窓を閉めてください。",
+						"reading": "まどをしめてください。",
+						"translation": "Prašom uždaryti langą.",
+						"focus": "閉めて",
+						"distractors": [
+							"閉めない",
+							"閉めって",
+							"閉める"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Dictionary form + ことができる (can do)",
+			"lesson": {
+				"id": "n5-kotogadekiru",
+				"level": "n5",
+				"title": "ことができる: galėti, mokėti ką nors daryti",
+				"summary": "Žodyninė forma + ことができます reiškia, kad kas nors moka ar gali ką nors daryti arba kad tai įmanoma ar leidžiama.",
+				"pattern": [
+					"V-žodyninė forma + ことができます",
+					"V-žodyninė forma + ことができません"
+				],
+				"body": [
+					"Vartokite žodyninę formą, tai yra tą, kuria veiksmažodis pateikiamas žodyne: 書く, 泳ぐ, 借りる, 運転する. Pridėkite ことができます: 漢字を書くことができます. こと paverčia veiksmą daiktavardžiu, o が pažymi jį kaip tai, kas įmanoma. Neiginys yra ことができません, klausimas – ことができますか.",
+					"Ši konstrukcija reiškia ir įgūdį (brolis moka vairuoti), ir galimybę ar leidimą (čia galima pasiskolinti dešimt knygų). Lietuviškai skiriame „mokėti“ ir „galėti“, o ことができます tinka abiem atvejais. Ji šiek tiek oficiali; šnekėdami žmonės dažnai vartoja trumpesnius galimybės veiksmažodžius, kurių mokysitės vėliau.",
+					"Gretinamajame pavyzdyje daiktavardis eina tiesiai prieš ができます: 英語ができます reiškia „moka angliškai“, „gerai moka anglų kalbą“. Daiktavardžiui こと nereikia. Dažna klaida – prieš こと vartoti ます kamieną arba て formą, pvz., 書きことができます; čia prieš こと visada eina žodyninė forma."
+				],
+				"examples": [
+					{
+						"id": "n5-kotogadekiru-1",
+						"text": "私は漢字を書くことができます。",
+						"reading": "わたしはかんじをかくことができます。",
+						"translation": "Moku rašyti kandži rašmenis.",
+						"focus": "書く",
+						"distractors": [
+							"書き",
+							"書いて",
+							"書きます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-2",
+						"text": "兄は車を運転することができます。",
+						"reading": "あにはくるまをうんてんすることができます。",
+						"translation": "Mano vyresnysis brolis moka vairuoti automobilį.",
+						"focus": "こと",
+						"distractors": [
+							"もの",
+							"ところ",
+							"ため"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-3",
+						"text": "この図書館では本を十冊借りることができます。",
+						"reading": "このとしょかんではほんをじゅっさつかりることができます。",
+						"translation": "Šioje bibliotekoje galima pasiskolinti dešimt knygų.",
+						"focus": "できます",
+						"distractors": [
+							"します",
+							"います",
+							"なります"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-4",
+						"text": "妹はまだ泳ぐことができません。",
+						"reading": "いもうとはまだおよぐことができません。",
+						"translation": "Mano jaunesnioji sesuo dar nemoka plaukti.",
+						"focus": "泳ぐ",
+						"distractors": [
+							"泳ぎ",
+							"泳いで",
+							"泳げ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-5",
+						"text": "カードで払うことができますか。",
+						"reading": "カードではらうことができますか。",
+						"translation": "Ar galima mokėti kortele?",
+						"focus": "払う",
+						"distractors": [
+							"払い",
+							"払って",
+							"払わ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kotogadekiru-6",
+						"text": "山口さんは英語ができます。",
+						"reading": "やまぐちさんはえいごができます。",
+						"translation": "Ponas Yamaguchi moka angliškai.",
+						"focus": "できます",
+						"distractors": [
+							"します",
+							"います",
+							"です"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "たことがある (experience)",
+			"lesson": {
+				"id": "n5-takotogaaru",
+				"level": "n5",
+				"title": "たことがある: esu tai daręs",
+				"summary": "V-た + ことがあります reiškia, kad bent kartą esate ką nors patyrę; ことがありません – kad to niekada nesate darę.",
+				"pattern": [
+					"V-た + ことがあります",
+					"V-た + ことがありません"
+				],
+				"body": [
+					"Vartokite paprastąją būtojo laiko た formą ir pridėkite ことがあります: 登ったことがあります, „esu įkopęs“. Klausimu 食べたことがありますか klausiama „ar esate kada nors valgę?“. Neiginys ことがありません, dažnai su 一度も, reiškia „niekada nesu (daręs)“. Lietuviškai tą patį gerai perteikia sudurtinė forma „esu + dalyvis“: „esu buvęs“, „nesu ragavęs“.",
+					"Konstrukcija kalba apie gyvenimo patirtį, o ne apie vieną įvykį su data. Ji nederinama su konkrečiu laiku, pvz., 昨日; tokiu atveju vartokite paprastą mandagią būtojo laiko formą ました.",
+					"Gretinamajame pavyzdyje 昨日、映画を見ました yra paprastas būtasis laikas su nurodytu laiku. Dažna klaida – vartoti žodyninę formą, pvz., 見ることがあります; tai kita konstrukcija, reiškianti „kartais pasitaiko daryti“. Patirčiai visada reikia た formos."
+				],
+				"examples": [
+					{
+						"id": "n5-takotogaaru-1",
+						"text": "私は富士山に登ったことがあります。",
+						"reading": "わたしはふじさんにのぼったことがあります。",
+						"translation": "Esu įkopęs į Fudžijamą.",
+						"focus": "登った",
+						"distractors": [
+							"登って",
+							"登り",
+							"登るた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-2",
+						"text": "すしを食べたことがありますか。",
+						"reading": "すしをたべたことがありますか。",
+						"translation": "Ar esate kada nors valgę sušių?",
+						"focus": "あります",
+						"distractors": [
+							"います",
+							"できます",
+							"します"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-3",
+						"text": "私は一度も海外へ行ったことがありません。",
+						"reading": "わたしはいちどもかいがいへいったことがありません。",
+						"translation": "Niekada nesu buvęs užsienyje.",
+						"focus": "ありません",
+						"distractors": [
+							"あります",
+							"いません",
+							"しません"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-4",
+						"text": "日本の歌を歌ったことがあります。",
+						"reading": "にほんのうたをうたったことがあります。",
+						"translation": "Esu dainavęs japonišką dainą.",
+						"focus": "歌った",
+						"distractors": [
+							"歌って",
+							"歌いた",
+							"歌うた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-5",
+						"text": "馬に乗ったことがあります。",
+						"reading": "うまにのったことがあります。",
+						"translation": "Esu jojęs žirgu.",
+						"focus": "ことが",
+						"distractors": [
+							"ことを",
+							"ことに",
+							"ものを"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-takotogaaru-6",
+						"text": "昨日、映画を見ました。",
+						"reading": "きのう、えいがをみました。",
+						"translation": "Vakar žiūrėjau filmą.",
+						"focus": "見ました",
+						"distractors": [
+							"見たことがあります",
+							"見ます",
+							"見るました"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "たり〜たりする (listing actions)",
+			"lesson": {
+				"id": "n5-tari",
+				"level": "n5",
+				"title": "たり〜たりする: daryti tai šį, tai tą",
+				"summary": "V-たり、V-たりします išvardija kelis veiksmus kaip pavyzdžius, be griežtos tvarkos; pabaigoje eina する, kuris rodo laiką.",
+				"pattern": [
+					"V1-たり、V2-たり + します / しました",
+					"V-たり + します (vienas pavyzdys)"
+				],
+				"body": [
+					"Sudarykite paprastąją būtojo laiko た formą ir pridėkite り: 読んだり, 見たり, 泳いだり, 行ったり. Surašykite veiksmus vieną šalia kito ir užbaikite します, しました arba kita する forma: 本を読んだり、映画を見たりします. Veiksmai yra tik pavyzdžiai, todėl suprantama, kad būna ir kitų, o jų tvarka nesvarbi. Lietuviškai tai perteikia žodžiai „ir panašiai“ arba „tai…, tai…“.",
+					"Dažnas ir vienas たり: 買い物に行ったりします reiškia „einu apsipirkti ir panašiai“. する gale būtinas; be jo sakinys nebaigtas.",
+					"Gretinamajame pavyzdyje vartojama て forma: 朝ご飯を食べて、学校へ行きました. て pateikia veiksmus ta tvarka, kuria jie vyksta; たり išrenka pavyzdžius be tvarkos. Dažna klaida – sudaryti たり iš ます kamieno, pvz., 読みたり; ši forma visada daroma iš た formos."
+				],
+				"examples": [
+					{
+						"id": "n5-tari-1",
+						"text": "週末は掃除をしたり、洗濯をしたりします。",
+						"reading": "しゅうまつはそうじをしたり、せんたくをしたりします。",
+						"translation": "Savaitgaliais tvarkausi, skalbiu ir panašiai.",
+						"focus": "したりします",
+						"distractors": [
+							"したります",
+							"するたりします",
+							"したりいます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-2",
+						"text": "休みの日は本を読んだり、映画を見たりします。",
+						"reading": "やすみのひはほんをよんだり、えいがをみたりします。",
+						"translation": "Laisvadieniais skaitau knygas, žiūriu filmus ir panašiai.",
+						"focus": "読んだり",
+						"distractors": [
+							"読みたり",
+							"読んたり",
+							"読むたり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-3",
+						"text": "昨日は友だちと歌ったり、おどったりしました。",
+						"reading": "きのうはともだちとうたったり、おどったりしました。",
+						"translation": "Vakar su draugais tai dainavome, tai šokome.",
+						"focus": "おどったり",
+						"distractors": [
+							"おどりたり",
+							"おどいたり",
+							"おどるたり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-4",
+						"text": "夏休みに海で泳いだり、山に登ったりしたいです。",
+						"reading": "なつやすみにうみでおよいだり、やまにのぼったりしたいです。",
+						"translation": "Per vasaros atostogas noriu maudytis jūroje, kopti į kalnus ir panašiai.",
+						"focus": "泳いだり",
+						"distractors": [
+							"泳ぎたり",
+							"泳いたり",
+							"泳ったり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-tari-5",
+						"text": "日曜日は買い物に行ったりします。",
+						"reading": "にちようびはかいものにいったりします。",
+						"translation": "Sekmadieniais einu apsipirkti ir panašiai.",
+						"focus": "たり",
+						"distractors": [
+							"たら",
+							"て",
+							"ます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-tari-6",
+						"text": "朝ご飯を食べて、学校へ行きました。",
+						"reading": "あさごはんをたべて、がっこうへいきました。",
+						"translation": "Pavalgiau pusryčius ir nuėjau į mokyklą.",
+						"focus": "食べて",
+						"distractors": [
+							"食べたり",
+							"食べって",
+							"食べるて"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"たり"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Counters: つ, 人, 枚, 本, 冊, 回",
+			"lesson": {
+				"id": "n5-counters",
+				"level": "n5",
+				"title": "Skaitvardiniai žodeliai: つ, 人, 枚, 本, 冊 ir 回",
+				"summary": "Japoniškai skaičiuojama skaičiumi ir skaitvardiniu žodeliu, kuris priklauso nuo daikto: つ įvairiems daiktams, 人 žmonėms, 枚 plokštiems, 本 ilgiems daiktams, 冊 knygoms, 回 kartams.",
+				"pattern": [
+					"N を + skaičius + skaitvardinis žodelis + V",
+					"skaičius + skaitvardinis žodelis + です"
+				],
+				"body": [
+					"つ skaičiuojami įvairūs daiktai iki dešimties, vartojant japoniškos kilmės skaitvardžius: ひとつ, ふたつ, みっつ. 人 skaičiuojami žmonės; ypatingos formos yra 一人 ひとり, 二人 ふたり, o keturi žmonės – よにん. 枚 skaičiuojami plokšti daiktai, pvz., pašto ženklai, bilietai ir marškiniai; 本 – ilgi daiktai, pvz., buteliai, rašikliai ir skėčiai, o garsai kinta: いっぽん, さんぼん; 冊 – knygos ir sąsiuviniai; 回 – kiek kartų. Lietuviškai dažniausiai pakanka skaitvardžio ir daiktavardžio („penki bilietai“), todėl skaitvardinį žodelį lengva pamiršti.",
+					"Skaičius su skaitvardiniu žodeliu paprastai eina po daiktavardžio ir jo dalelytės, prieš pat veiksmažodį: 切手を五枚買いました. Su です jis yra tarinys: 家族は四人です.",
+					"Gretinamajame pavyzdyje 人 yra paprastas daiktavardis: あの人, „anas žmogus“, skaitoma ひと. Skaitvardinis žodelis 人 yra tik po skaičiaus ir tada skaitomas にん arba り. Dažna klaida – pasirinkti netinkamą žodelį, pvz., 本 knygoms; knygos skaičiuojamos su 冊."
+				],
+				"examples": [
+					{
+						"id": "n5-counters-1",
+						"text": "りんごを三つください。",
+						"reading": "りんごをみっつください。",
+						"translation": "Prašom tris obuolius.",
+						"focus": "三つ",
+						"distractors": [
+							"三本",
+							"三枚",
+							"三人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-2",
+						"text": "私の家族は四人です。",
+						"reading": "わたしのかぞくはよにんです。",
+						"translation": "Mano šeimoje yra keturi žmonės.",
+						"focus": "四人",
+						"distractors": [
+							"四つ",
+							"四枚",
+							"四冊"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-3",
+						"text": "切手を五枚買いました。",
+						"reading": "きってをごまいかいました。",
+						"translation": "Nusipirkau penkis pašto ženklus.",
+						"focus": "枚",
+						"distractors": [
+							"本",
+							"冊",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-4",
+						"text": "ビールを三本お願いします。",
+						"reading": "ビールをさんぼんおねがいします。",
+						"translation": "Prašom tris butelius alaus.",
+						"focus": "本",
+						"distractors": [
+							"枚",
+							"冊",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-5",
+						"text": "毎月、本を三冊読みます。",
+						"reading": "まいつき、ほんをさんさつよみます。",
+						"translation": "Kas mėnesį perskaitau tris knygas.",
+						"focus": "冊",
+						"distractors": [
+							"本",
+							"枚",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-6",
+						"text": "この映画は二回見ました。",
+						"reading": "このえいがはにかいみました。",
+						"translation": "Šį filmą mačiau du kartus.",
+						"focus": "回",
+						"distractors": [
+							"枚",
+							"本",
+							"人"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-7",
+						"text": "子どもが二人います。",
+						"reading": "こどもがふたりいます。",
+						"translation": "Turiu du vaikus.",
+						"focus": "二人",
+						"distractors": [
+							"二つ",
+							"二枚",
+							"二本"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-counters-8",
+						"text": "あの人は先生です。",
+						"reading": "あのひとはせんせいです。",
+						"translation": "Anas žmogus yra mokytojas.",
+						"focus": "人",
+						"distractors": [
+							"つ",
+							"枚",
+							"冊"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "から (because)",
+			"lesson": {
+				"id": "n5-kara-because",
+				"level": "n5",
+				"title": "から: nes, todėl",
+				"summary": "Dėmuo, kuris baigiasi から, nurodo po jo einančio dėmens priežastį: priežastis から, rezultatas.",
+				"pattern": [
+					"priežastis (ます / です arba paprastoji forma) + から、rezultatas",
+					"N / な-A + だから、rezultatas"
+				],
+				"body": [
+					"から eina priežasties dėmens gale, o po jo pasakomas rezultatas: 雨ですから、タクシーで行きます. Lietuvių jungtukas „nes“ stovi priežasties dėmens pradžioje, todėl verčiant dažnai patogiau sakyti „priežastis, todėl rezultatas“. Mandagioje kalboje priežasties dėmuo prieš から dažnai baigiasi です arba ます: 忙しいですから, 痛いですから. Paprastojoje kalboje prie い būdvardžių ir veiksmažodžių から jungiamas tiesiogiai, o prie daiktavardžių ir な būdvardžių – だから: 静かだから.",
+					"から priežastį nurodo aiškiai ir tiesiai. Jis dažnai vartojamas prieš prašymą ar pasiūlymą: 寒いですから、窓を閉めてください.",
+					"Gretinamajame pavyzdyje から eina po daiktavardžio kartu su まで: 東京から大阪まで, „iš Tokijo į Osaką“. Iškart po daiktavardžio から reiškia „iš, nuo“, o po dėmens – „nes“. Dažna klaida – po い būdvardžio dėti だ, pvz., 寒いだから, arba prieš から dėti な, pvz., 静かなから; sakykite 寒いから ir 静かだから."
+				],
+				"examples": [
+					{
+						"id": "n5-kara-because-1",
+						"text": "雨ですから、タクシーで行きます。",
+						"reading": "あめですから、タクシーでいきます。",
+						"translation": "Lyja, todėl važiuosiu taksi.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"ほど",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-2",
+						"text": "今日は忙しいですから、行きません。",
+						"reading": "きょうはいそがしいですから、いきません。",
+						"translation": "Šiandien esu užsiėmęs, todėl neisiu.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"を",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-3",
+						"text": "頭が痛いですから、薬を飲みます。",
+						"reading": "あたまがいたいですから、くすりをのみます。",
+						"translation": "Man skauda galvą, todėl išgersiu vaistų.",
+						"focus": "から",
+						"distractors": [
+							"に",
+							"でも",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-4",
+						"text": "寒いですから、窓を閉めてください。",
+						"reading": "さむいですから、まどをしめてください。",
+						"translation": "Šalta, todėl prašom uždaryti langą.",
+						"focus": "ですから",
+						"distractors": [
+							"だから",
+							"でから",
+							"くから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-5",
+						"text": "この町は静かだから、好きです。",
+						"reading": "このまちはしずかだから、すきです。",
+						"translation": "Šis miestas ramus, todėl jis man patinka.",
+						"focus": "だから",
+						"distractors": [
+							"なから",
+							"でから",
+							"いから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-kara-because-6",
+						"text": "東京から大阪まで新幹線で行きます。",
+						"reading": "とうきょうからおおさかまでしんかんせんでいきます。",
+						"translation": "Iš Tokijo į Osaką važiuoju šinkansenu.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"に",
+							"が"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"から"
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "が and けど (but)",
+			"lesson": {
+				"id": "n5-ga-kedo",
+				"level": "n5",
+				"title": "が ir けど: bet",
+				"summary": "が arba けど dėmens gale reiškia „bet“; が yra neutralus ir mandagus, けど – švelnesnis ir labiau šnekamosios kalbos.",
+				"pattern": [
+					"dėmuo + が、dėmuo",
+					"dėmuo + けど、dėmuo",
+					"N / な-A + だけど (paprastoji forma)"
+				],
+				"body": [
+					"Po pirmojo dėmens pridėkite が arba けど ir tęskite priešingu teiginiu: 高いですが、便利です; 難しいけど、おもしろいです. Lietuviškai „bet“ pradeda antrąjį dėmenį, o が ir けど priklauso pirmojo dėmens galui, todėl kablelis ir pauzė eina po jų. Abu vartojami ir po mandagiųjų, ir po paprastųjų formų. Paprastojoje kalboje prie daiktavardžių ir な būdvardžių jungiama だけど: 好きだけど.",
+					"が taip pat sušvelnina įžangą prieš prašymą ar klausimą: すみませんが、ちょっと手伝ってください. Čia jis nereiškia „bet“, o tik mandagiai įveda prašymą.",
+					"Gretinamajame pavyzdyje が yra veiksnio dalelytė: 庭に鳥がいます. Po daiktavardžio が žymi veiksnį, o po dėmens reiškia „bet“. Dažna klaida – praleisti だ po daiktavardžio arba な būdvardžio, pvz., 好きけど; sakykite 好きだけど arba 好きですけど."
+				],
+				"examples": [
+					{
+						"id": "n5-ga-kedo-1",
+						"text": "このかばんは高いですが、とても便利です。",
+						"reading": "このかばんはたかいですが、とてもべんりです。",
+						"translation": "Šis krepšys brangus, bet labai patogus.",
+						"focus": "が",
+						"distractors": [
+							"まで",
+							"を",
+							"と"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-2",
+						"text": "日本語は難しいけど、おもしろいです。",
+						"reading": "にほんごはむずかしいけど、おもしろいです。",
+						"translation": "Japonų kalba sunki, bet įdomi.",
+						"focus": "けど",
+						"distractors": [
+							"まで",
+							"より",
+							"を"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-3",
+						"text": "行きたいですが、時間がありません。",
+						"reading": "いきたいですが、じかんがありません。",
+						"translation": "Noriu eiti, bet neturiu laiko.",
+						"focus": "ですが",
+						"distractors": [
+							"ですから",
+							"ですを",
+							"ですまで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-4",
+						"text": "すみませんが、ちょっと手伝ってください。",
+						"reading": "すみませんが、ちょっとてつだってください。",
+						"translation": "Atsiprašau, prašom truputį padėti.",
+						"focus": "が",
+						"distractors": [
+							"から",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-5",
+						"text": "肉は好きだけど、魚は好きじゃないです。",
+						"reading": "にくはすきだけど、さかなはすきじゃないです。",
+						"translation": "Mėsą mėgstu, bet žuvies nemėgstu.",
+						"focus": "だけど",
+						"distractors": [
+							"なけど",
+							"けど",
+							"だから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ga-kedo-6",
+						"text": "庭に鳥がいます。",
+						"reading": "にわにとりがいます。",
+						"translation": "Sode yra paukštis.",
+						"focus": "が",
+						"distractors": [
+							"を",
+							"で",
+							"へ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"が",
+					"けど"
+				]
+			}
+		},
+		{
+			"row": 34,
+			"label": "より and のほうが (comparison of two)",
+			"lesson": {
+				"id": "n5-yori-nohouga",
+				"level": "n5",
+				"title": "より ir のほうが: dviejų dalykų lyginimas",
+				"summary": "A は B より su būdvardžiu reiškia, kad A tą ypatybę turi labiau nei B; A のほうが pažymi tą, kuris laimi; どちら klausia, kuris iš dviejų.",
+				"pattern": [
+					"A は B より A(būdvardis) です",
+					"A のほうが B より A(būdvardis) です",
+					"A と B と、どちらが〜ですか"
+				],
+				"body": [
+					"より reiškia „už“, „negu“ ir eina po to, su kuo lyginama: 東京は大阪より大きいです, „Tokijas didesnis už Osaką“. Japonų būdvardžiai neturi aukštesniojo laipsnio formos, kokia yra lietuvių „didesnis“; lyginimą parodo より. のほうが pažymi tą pusę, kuri ypatybę turi labiau: 電車のほうがバスより速いです. Abi dalis galima sukeisti: バスより電車のほうが速いです skamba lygiai taip pat natūraliai.",
+					"Klausdami, kuris iš dviejų, sakykite A と B と、どちらが〜ですか, o atsakykite A のほうが〜です. どちら tinka dviem dalykams; apie tris ir daugiau skaitykite pamokoje apie いちばん.",
+					"Gretinamajame pavyzdyje ほど vartojamas su neiginiu: 私ほど背が高くないです, „ne toks aukštas kaip aš“. Taip lyginant ほど reikia neigiamo tarinio, o より vartojamas su teigiamu. Dažna klaida – po より dėti が, pvz., より が; が po より nededamas (よりも tinka), jis eina po のほう."
+				],
+				"examples": [
+					{
+						"id": "n5-yori-nohouga-1",
+						"text": "東京は大阪より大きいです。",
+						"reading": "とうきょうはおおさかよりおおきいです。",
+						"translation": "Tokijas didesnis už Osaką.",
+						"focus": "より",
+						"distractors": [
+							"から",
+							"ほう",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-yori-nohouga-2",
+						"text": "電車のほうがバスより速いです。",
+						"reading": "でんしゃのほうがバスよりはやいです。",
+						"translation": "Traukinys greitesnis už autobusą.",
+						"focus": "のほうが",
+						"distractors": [
+							"のほうを",
+							"よりが",
+							"のほうに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-yori-nohouga-3",
+						"text": "肉と魚と、どちらが好きですか。",
+						"reading": "にくとさかなと、どちらがすきですか。",
+						"translation": "Kas jums labiau patinka: mėsa ar žuvis?",
+						"focus": "どちら",
+						"distractors": [
+							"誰",
+							"どこ",
+							"いつ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-yori-nohouga-4",
+						"text": "魚のほうが好きです。",
+						"reading": "さかなのほうがすきです。",
+						"translation": "Man labiau patinka žuvis.",
+						"focus": "ほう",
+						"distractors": [
+							"より",
+							"ため",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-yori-nohouga-5",
+						"text": "今日は昨日より寒いです。",
+						"reading": "きょうはきのうよりさむいです。",
+						"translation": "Šiandien šalčiau negu vakar.",
+						"focus": "より",
+						"distractors": [
+							"ほど",
+							"と",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-yori-nohouga-6",
+						"text": "弟は私ほど背が高くないです。",
+						"reading": "おとうとはわたしほどせがたかくないです。",
+						"translation": "Mano jaunesnysis brolis ne toks aukštas kaip aš.",
+						"focus": "ほど",
+						"distractors": [
+							"のほう",
+							"から",
+							"まで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"より"
+				]
+			}
+		},
+		{
+			"row": 35,
+			"label": "いちばん and の中で (the most)",
+			"lesson": {
+				"id": "n5-ichiban",
+				"level": "n5",
+				"title": "いちばん ir の中で: labiausiai iš visų",
+				"summary": "いちばん prieš būdvardį arba veiksmažodį reiškia „labiausiai“; grupė nurodoma su の中で arba で.",
+				"pattern": [
+					"N の中で A がいちばん A(būdvardis) です",
+					"vieta で いちばん A(būdvardis) N",
+					"N の中で 何 / 誰 / どこ がいちばん〜ですか"
+				],
+				"body": [
+					"いちばん pažodžiui reiškia „numeris vienas“ ir atlieka aukščiausiojo laipsnio vaidmenį: いちばん高い, „aukščiausias“; いちばん好き, „labiausiai patinka“. Pats būdvardis nekinta, kitaip nei lietuvių „aukštas – aukščiausias“. Pirma pasakoma grupė: su の中で, kai tai daiktų ar žmonių grupė (家族の中で, 季節の中で), ir su で, kai tai vieta ar grupės pavadinimas (日本で, クラスで).",
+					"Klausiama tuo klausiamuoju žodžiu, kuris tinka grupei: 何 apie daiktus, 誰 apie žmones, どこ apie vietas, いつ apie laiką. どちら tinka tik renkantis iš dviejų, todėl sakinyje 果物の中で何がいちばん好きですか vartojama 何.",
+					"Gretinamajame pavyzdyje より lygina du žmones: 姉は私より料理が上手です. より lygina du; いちばん išrenka vieną iš trijų ar daugiau. Dažna klaida – vartoti どちら, kai grupėje yra trys ar daugiau; sakykite 何, 誰 arba どこ."
+				],
+				"examples": [
+					{
+						"id": "n5-ichiban-1",
+						"text": "家族の中で父がいちばん早く起きます。",
+						"reading": "かぞくのなかでちちがいちばんはやくおきます。",
+						"translation": "Mūsų šeimoje anksčiausiai keliasi tėtis.",
+						"focus": "いちばん",
+						"distractors": [
+							"まで",
+							"ほう",
+							"もっと"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-2",
+						"text": "果物の中で何がいちばん好きですか。",
+						"reading": "くだもののなかでなにがいちばんすきですか。",
+						"translation": "Koks vaisius jums labiausiai patinka?",
+						"focus": "何",
+						"distractors": [
+							"どちら",
+							"誰",
+							"どこ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-3",
+						"text": "日本でいちばん高い山は富士山です。",
+						"reading": "にほんでいちばんたかいやまはふじさんです。",
+						"translation": "Aukščiausias kalnas Japonijoje yra Fudžijama.",
+						"focus": "日本で",
+						"distractors": [
+							"日本を",
+							"日本が",
+							"日本へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-4",
+						"text": "季節の中で秋がいちばん好きです。",
+						"reading": "きせつのなかであきがいちばんすきです。",
+						"translation": "Iš visų metų laikų man labiausiai patinka ruduo.",
+						"focus": "の中で",
+						"distractors": [
+							"の中に",
+							"の中を",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-5",
+						"text": "三人の中で誰がいちばん若いですか。",
+						"reading": "さんにんのなかでだれがいちばんわかいですか。",
+						"translation": "Kas iš jų trijų yra jauniausias?",
+						"focus": "いちばん",
+						"distractors": [
+							"もっと",
+							"ほど",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ichiban-6",
+						"text": "姉は私より料理が上手です。",
+						"reading": "あねはわたしよりりょうりがじょうずです。",
+						"translation": "Mano vyresnioji sesuo gamina geriau už mane.",
+						"focus": "より",
+						"distractors": [
+							"いちばん",
+							"まで",
+							"ほど"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 36,
+			"label": "もう and まだ (already, yet, still)",
+			"lesson": {
+				"id": "n5-mou-mada",
+				"level": "n5",
+				"title": "もう ir まだ: jau, dar ne, vis dar",
+				"summary": "もう reiškia „jau“, o su neiginiu – „jau nebe“; まだ reiškia „vis dar“, o su ていません – „dar ne“.",
+				"pattern": [
+					"もう + V-ました",
+					"まだ + V-ていません",
+					"まだ + V-ています / です"
+				],
+				"body": [
+					"もう su būtojo laiko veiksmažodžiu reiškia „jau“: もう食べましたか, „ar jau pavalgėte?“. Su neiginiu tai reiškia „jau nebe“ arba „daugiau ne“. まだ su teiginiu reiškia „vis dar“: まだ寝ています. まだ su neiginiu reiškia „dar ne“; kai veiksmas dar neįvyko, veiksmažodis vartojamas su ていません: まだ食べていません. Lietuviškai čia sakome būtąjį laiką („dar nevalgiau“), todėl klaidingai norisi vartoti ませんでした. Trumpas atsakymas yra いいえ、まだです.",
+					"Ši pora dažnai pasitaiko klausime ir atsakyme: もう〜ましたか, はい、もう〜ました arba いいえ、まだ〜ていません.",
+					"Gretinamajame pavyzdyje mandagus būtojo laiko neiginys ませんでした kalba apie pasibaigusį laiką: 昨日は朝ご飯を食べませんでした. ませんでした sako, kad tada to neįvyko; まだ〜ていません – kad to dar neįvyko, bet gali įvykti. Dažna klaida – į klausimą su もう atsakyti まだ食べませんでした; norėdami pasakyti „dar ne“, sakykite まだ食べていません."
+				],
+				"examples": [
+					{
+						"id": "n5-mou-mada-1",
+						"text": "もう昼ご飯を食べましたか。",
+						"reading": "もうひるごはんをたべましたか。",
+						"translation": "Ar jau pavalgėte pietus?",
+						"focus": "もう",
+						"distractors": [
+							"まだ",
+							"あまり",
+							"ぜんぜん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mou-mada-2",
+						"text": "いいえ、まだ食べていません。",
+						"reading": "いいえ、まだたべていません。",
+						"translation": "Ne, dar nevalgiau.",
+						"focus": "ていません",
+						"distractors": [
+							"ました",
+							"てありません",
+							"ていです"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mou-mada-3",
+						"text": "宿題はもう終わりました。",
+						"reading": "しゅくだいはもうおわりました。",
+						"translation": "Namų darbai jau baigti.",
+						"focus": "もう",
+						"distractors": [
+							"まだ",
+							"あまり",
+							"いちばん"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mou-mada-4",
+						"text": "父はまだ寝ています。",
+						"reading": "ちちはまだねています。",
+						"translation": "Tėtis vis dar miega.",
+						"focus": "まだ",
+						"distractors": [
+							"あまり",
+							"とても",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n5-mou-mada-5",
+						"text": "いいえ、まだです。",
+						"reading": "いいえ、まだです。",
+						"translation": "Ne, dar ne.",
+						"focus": "まだ",
+						"distractors": [
+							"もう",
+							"とても",
+							"いつ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mou-mada-6",
+						"text": "昨日は朝ご飯を食べませんでした。",
+						"reading": "きのうはあさごはんをたべませんでした。",
+						"translation": "Vakar pusryčių nevalgiau.",
+						"focus": "ませんでした",
+						"distractors": [
+							"ません",
+							"ないでした",
+							"ませんだ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"もう",
+					"まだ"
+				]
+			}
+		},
+		{
+			"row": 37,
+			"label": "ね and よ (sentence-final particles)",
+			"lesson": {
+				"id": "n5-ne-yo",
+				"level": "n5",
+				"title": "ね ir よ: bendras įspūdis ir nauja informacija",
+				"summary": "ね sakinio gale kviečia pritarti tam, ką žino abu pašnekovai; よ praneša klausytojui tai, ko jis galbūt nežino.",
+				"pattern": [
+					"sakinys + ね",
+					"sakinys + よ"
+				],
+				"body": [
+					"ね panaši į lietuvių „ar ne?“, „tiesa?“: 今日は暑いですね, „karšta šiandien, ar ne?“. Kalbėtojas tikisi, kad klausytojas jaučia tą patį. Ji dažna trumpuose pokalbiuose apie orą, maistą ir bendrus įspūdžius.",
+					"よ prideda naujos informacijos arba švelniai įspėja, panašiai kaip lietuvių „žinote“ ar „juk“: この映画はとてもおもしろいですよ; あ、電車が来ましたよ. Per dažnai vartojama よ gali skambėti įkyriai, todėl ji tinka tada, kai klausytojui tos informacijos tikrai reikia.",
+					"Gretinamajame pavyzdyje vartojama klausiamoji dalelytė か: その本はおもしろいですか. か prašo informacijos, ね prašo pritarimo, o よ informaciją suteikia. Dažna klaida – sakyti よ apie tai, ką klausytojas ir pats aiškiai mato ar jaučia, pvz., orą, kai abu esate lauke; ten tinka ね."
+				],
+				"examples": [
+					{
+						"id": "n5-ne-yo-1",
+						"text": "今日は暑いですね。",
+						"reading": "きょうはあついですね。",
+						"translation": "Karšta šiandien, ar ne?",
+						"focus": "ね",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-2",
+						"text": "この映画はとてもおもしろいですよ。",
+						"reading": "このえいがはとてもおもしろいですよ。",
+						"translation": "Žinote, šis filmas labai įdomus. (kalbėtojas praneša tai, ko klausytojas nežino)",
+						"focus": "よ",
+						"distractors": [
+							"ねよ",
+							"を",
+							"は"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-3",
+						"text": "あ、電車が来ましたよ。",
+						"reading": "あ、でんしゃがきましたよ。",
+						"translation": "O, žiūrėkite, traukinys atvažiavo! (kalbėtojas atkreipia klausytojo dėmesį)",
+						"focus": "よ",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-4",
+						"text": "いい天気ですね。",
+						"reading": "いいてんきですね。",
+						"translation": "Gražus oras, ar ne?",
+						"focus": "ね",
+						"distractors": [
+							"ねよ",
+							"へ",
+							"は"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-5",
+						"text": "明日のテストは九時からですよ。",
+						"reading": "あしたのテストはくじからですよ。",
+						"translation": "Žinote, rytojaus testas prasideda devintą. (kalbėtojas primena arba praneša)",
+						"focus": "よ",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-ne-yo-6",
+						"text": "その本はおもしろいですか。",
+						"reading": "そのほんはおもしろいですか。",
+						"translation": "Ar ta knyga įdomi?",
+						"focus": "か",
+						"distractors": [
+							"ねよ",
+							"を",
+							"へ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ね",
+					"よ"
+				]
+			}
+		},
+		{
+			"row": 38,
+			"label": "Time: 時, 分, 曜日, and when に is used",
+			"lesson": {
+				"id": "n5-time",
+				"level": "n5",
+				"title": "Laiko nusakymas: 時, 分, 曜日 ir dalelytė に",
+				"summary": "Laikrodžio laikas sakomas su 時 ir 分 (半 reiškia „pusė“), savaitės dienos baigiasi 曜日; prie tikslaus laiko dedama に, o prie tokių žodžių kaip 明日 ir 昨日 – ne.",
+				"pattern": [
+					"skaičius + 時 + skaičius + 分 / 半",
+					"〜曜日",
+					"tikslus laikas + に + V; 昨日 / 明日 / 毎朝 + V (be に)"
+				],
+				"body": [
+					"Valandos sakomos skaičiumi ir 時: 三時 さんじ, 七時 しちじ, 九時 くじ, ketvirta valanda – よじ. Minutės sakomos skaičiumi ir 分, kuris skaitomas ふん arba ぷん: 十五分 じゅうごふん, 十分 じゅっぷん. 半 reiškia, kad po nurodytos valandos praėjo pusvalandis. Lietuviškai minime kitą valandą („pusė trijų“), o japoniškai – jau prasidėjusią, taigi pusė trijų yra antra valanda ir 半. Savaitės dienos yra nuo 月曜日 (pirmadienio) iki 日曜日 (sekmadienio), o 何曜日 klausia, kuri diena.",
+					"Laikrodžio laikas, savaitės diena arba data gauna に, kai pasakoma, kada kas nors vyksta: 七時に起きます, 土曜日に買い物に行きます. Žodžiai, kurių reikšmė priklauso nuo dabarties, pvz., 今日, 明日, 昨日 ir 来週, taip pat tokie žodžiai kaip 毎朝, に negauna: 昨日、友だちが来ました.",
+					"Gretinamajame pavyzdyje から ir まで nurodo laiko tarpą: 十二時から一時まで. に žymi vieną laiko tašką; から ir まで parodo, kada laikotarpis prasideda ir baigiasi. Dažna klaida – pridėti に prie žodžių, susijusių su dabartimi, pvz., 昨日に; čia に nereikia."
+				],
+				"examples": [
+					{
+						"id": "n5-time-1",
+						"text": "毎朝七時に起きます。",
+						"reading": "まいあさしちじにおきます。",
+						"translation": "Kas rytą keliuosi septintą valandą.",
+						"focus": "に",
+						"distractors": [
+							"で",
+							"を",
+							"が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-2",
+						"text": "今、三時十分です。",
+						"reading": "いま、さんじじゅっぷんです。",
+						"translation": "Dabar trečia valanda dešimt minučių.",
+						"focus": "分",
+						"distractors": [
+							"時",
+							"日",
+							"回"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-3",
+						"text": "映画は二時半からです。",
+						"reading": "えいがはにじはんからです。",
+						"translation": "Filmas prasideda pusę trijų.",
+						"focus": "半",
+						"distractors": [
+							"分",
+							"回",
+							"枚"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-4",
+						"text": "土曜日に買い物に行きます。",
+						"reading": "どようびにかいものにいきます。",
+						"translation": "Šeštadienį eisiu apsipirkti.",
+						"focus": "土曜日に",
+						"distractors": [
+							"土曜日で",
+							"土曜日を",
+							"土曜日が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-5",
+						"text": "昨日、友だちが来ました。",
+						"reading": "きのう、ともだちがきました。",
+						"translation": "Vakar atėjo draugas.",
+						"focus": "昨日",
+						"distractors": [
+							"昨日に",
+							"昨日を",
+							"昨日で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-6",
+						"text": "今日は水曜日です。",
+						"reading": "きょうはすいようびです。",
+						"translation": "Šiandien trečiadienis.",
+						"focus": "曜日",
+						"distractors": [
+							"時",
+							"回",
+							"枚"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-time-7",
+						"text": "昼休みは十二時から一時までです。",
+						"reading": "ひるやすみはじゅうにじからいちじまでです。",
+						"translation": "Pietų pertrauka yra nuo dvyliktos iki pirmos valandos.",
+						"focus": "まで",
+						"distractors": [
+							"に",
+							"で",
+							"を"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 39,
+			"label": "くなる / になる (becoming)",
+			"lesson": {
+				"id": "n5-naru",
+				"level": "n5",
+				"title": "くなる ir になる: tapti, darytis",
+				"summary": "なる reiškia „tapti, darytis“: い būdvardžių い prieš jį virsta く, o な būdvardžiai ir daiktavardžiai gauna に.",
+				"pattern": [
+					"A(い) → 〜く + なります",
+					"A(な) / N + に + なります"
+				],
+				"body": [
+					"い būdvardis netenka い ir gauna く: 寒い virsta 寒くなりました, „atšalo“. Prie な būdvardžio arba daiktavardžio pridedama に: きれいになりました, 医者になりました, 春になりました. Būtasis laikas なりました dažnai nusako įvykusį pasikeitimą, kurio rezultatas tebėra. Lietuviškai pasikeitimą dažnai reiškia vienas veiksmažodis („atšalo“, „pagražėjo“), o japoniškai čia reikia būdvardžio ir なる.",
+					"なる dažnai jungiamas su たい kalbant apie tikslus: 上手になりたいです, „noriu gerai išmokti“. いい yra netaisyklingas ir virsta よくなる.",
+					"Gretinamajame pavyzdyje vartojamas する, „padaryti kokį nors“: 音を小さくしてください, „prašom patildyti garsą“. なる yra pasikeitimas, kuris įvyksta; する – pasikeitimas, kurį kas nors sukelia, ir jo papildinys gauna を. Dažna klaida – žodį きれい laikyti い būdvardžiu, pvz., きれいくなる; tai な būdvardis, todėl sakykite きれいになる."
+				],
+				"examples": [
+					{
+						"id": "n5-naru-1",
+						"text": "春になりました。",
+						"reading": "はるになりました。",
+						"translation": "Atėjo pavasaris.",
+						"focus": "に",
+						"distractors": [
+							"が",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-2",
+						"text": "最近、寒くなりました。",
+						"reading": "さいきん、さむくなりました。",
+						"translation": "Pastaruoju metu atšalo.",
+						"focus": "寒く",
+						"distractors": [
+							"寒い",
+							"寒いに",
+							"寒に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-3",
+						"text": "弟は医者になりました。",
+						"reading": "おとうとはいしゃになりました。",
+						"translation": "Mano jaunesnysis brolis tapo gydytoju.",
+						"focus": "になりました",
+						"distractors": [
+							"くなりました",
+							"がなりました",
+							"をなりました"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-4",
+						"text": "部屋がきれいになりました。",
+						"reading": "へやがきれいになりました。",
+						"translation": "Kambarys tapo švarus.",
+						"focus": "きれいに",
+						"distractors": [
+							"きれく",
+							"きれいく",
+							"きれいな"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-5",
+						"text": "日本語が上手になりたいです。",
+						"reading": "にほんごがじょうずになりたいです。",
+						"translation": "Noriu gerai išmokti japonų kalbą.",
+						"focus": "上手に",
+						"distractors": [
+							"上手な",
+							"上手で",
+							"上手が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-naru-6",
+						"text": "音を小さくしてください。",
+						"reading": "おとをちいさくしてください。",
+						"translation": "Prašom patildyti garsą.",
+						"focus": "して",
+						"distractors": [
+							"なって",
+							"あって",
+							"いて"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 40,
+			"label": "前に and てから / たあとで (before and after)",
+			"lesson": {
+				"id": "n5-mae-ato",
+				"level": "n5",
+				"title": "前に, てから ir たあとで: prieš ir po",
+				"summary": "V žodyninė forma + 前に reiškia „prieš ką nors darant“; V-て + から ir V-た + あとで – „ką nors padarius“; su daiktavardžiais sakoma N の前に ir N のあとで.",
+				"pattern": [
+					"V-žodyninė forma / N の + 前に",
+					"V-て + から",
+					"V-た / N の + あとで"
+				],
+				"body": [
+					"前に eina po žodyninės formos net tada, kai sakinys yra būtojo laiko: 寝る前に歯をみがきます. Po daiktavardžio pridėkite の: ご飯の前に. てから sujungia du veiksmus ir pabrėžia, kad pirmasis baigiamas prieš prasidedant antrajam: 宿題をしてから、テレビを見ます. あとで eina po た formos arba N の: 映画を見たあとで, 仕事のあとで.",
+					"てから ir たあとで reikšmės artimos; てから pabrėžia, kad pirmasis veiksmas atliekamas pirma, dažnai kaip žingsnis prieš antrąjį; あとで tiesiog nurodo, kad vienas įvykis buvo po kito.",
+					"Gretinamajame pavyzdyje 前に nurodo vietą: 家の前に公園があります, „priešais mano namus“. Kai yra vietos daiktavardis ir ある arba いる, 前 reiškia „priešais“. Dažna klaida – prieš 前に vartoti た formą, pvz., 寝た前に, arba prieš あとで – žodyninę formą, pvz., 見るあとで; taisyklinga 寝る前に ir 見たあとで."
+				],
+				"examples": [
+					{
+						"id": "n5-mae-ato-1",
+						"text": "寝る前に歯をみがきます。",
+						"reading": "ねるまえにはをみがきます。",
+						"translation": "Prieš miegą valausi dantis.",
+						"focus": "寝る",
+						"distractors": [
+							"寝た",
+							"寝て",
+							"寝たり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-2",
+						"text": "ご飯の前に手を洗いましょう。",
+						"reading": "ごはんのまえにてをあらいましょう。",
+						"translation": "Prieš valgį nusiplaukime rankas.",
+						"focus": "の前に",
+						"distractors": [
+							"に前に",
+							"が前に",
+							"で前に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-3",
+						"text": "宿題をしてから、テレビを見ます。",
+						"reading": "しゅくだいをしてから、テレビをみます。",
+						"translation": "Paruošęs namų darbus, žiūriu televizorių.",
+						"focus": "してから",
+						"distractors": [
+							"するてから",
+							"したてから",
+							"しまから"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-4",
+						"text": "授業が終わってから、友だちと話しました。",
+						"reading": "じゅぎょうがおわってから、ともだちとはなしました。",
+						"translation": "Pasibaigus pamokai, pasikalbėjau su draugais.",
+						"focus": "終わって",
+						"distractors": [
+							"終わりて",
+							"終わて",
+							"終わいて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-5",
+						"text": "映画を見たあとで、ご飯を食べました。",
+						"reading": "えいがをみたあとで、ごはんをたべました。",
+						"translation": "Pažiūrėję filmą, pavalgėme.",
+						"focus": "見た",
+						"distractors": [
+							"見る",
+							"見て",
+							"見ます"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-6",
+						"text": "仕事のあとで、ジムに行きます。",
+						"reading": "しごとのあとで、ジムにいきます。",
+						"translation": "Po darbo eisiu į sporto klubą.",
+						"focus": "のあとで",
+						"distractors": [
+							"のまえで",
+							"にあとで",
+							"があとで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n5-mae-ato-7",
+						"text": "家の前に公園があります。",
+						"reading": "いえのまえにこうえんがあります。",
+						"translation": "Priešais mano namus yra parkas.",
+						"focus": "前に",
+						"distractors": [
+							"前で",
+							"前を",
+							"前へ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2377 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subjonctif présent: forms",
+			"lesson": {
+				"id": "b1-subjonctif-forms",
+				"level": "b1",
+				"title": "Subjonctif présent: bentuk",
+				"summary": "Subjonctif présent (que je parle, qu'il finisse, que nous prenions) dibina daripada bentuk ils kala présent: buang -ent dan tambah -e, -es, -e, -ions, -iez, -ent. Tujuh kata kerja lazim tidak teratur: être, avoir, aller, faire, pouvoir, savoir, vouloir.",
+				"pattern": [
+					"ils finissent → que je finisse, que tu finisses, qu'il finisse, qu'ils finissent",
+					"nous dan vous seperti dalam imparfait: que nous prenions, que vous veniez",
+					"que je sois, que j'aie, que j'aille, que je fasse, que je puisse, que je sache, que je veuille"
+				],
+				"body": [
+					"Subjonctif ialah modus yang digunakan dalam bahasa Perancis selepas kata kerja dan kata hubung tertentu yang diikuti que; pelajaran-pelajaran seterusnya menunjukkan yang mana. Kita mulakan dengan bentuknya, yang sebenarnya lebih teratur daripada yang disangka. Ambil bentuk ils kala présent, buang -ent, lalu tambah -e, -es, -e, -ions, -iez, -ent. Finir: ils finissent, maka que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent. Partir: ils partent, que je parte. Attendre: ils attendent, que j'attende. Écrire: ils écrivent, que j'écrive. Connaître: que je connaisse. Buku tatabahasa selalu menunjukkannya dengan que di hadapan, dan itulah cara terbaik untuk mempelajarinya.",
+					"Kata kerja yang mempunyai dua kata dasar dalam présent mengekalkan kedua-duanya di sini. Je, tu, il dan ils mengambil kata dasar ils; nous dan vous mengambil kata dasar nous dan bentuknya sama sahaja dengan imparfait. Venir: qu'ils viennent, que je vienne, tetapi que nous venions, que vous veniez. Prendre: que je prenne, que nous prenions. Boire: que je boive, que nous buvions. Begitu juga devoir (doive, devions), recevoir (reçoive, recevions), voir (voie, voyions) dan croire (croie, croyions). Akhiran nous dan vous, iaitu -ions dan -iez, ialah tanda subjonctif bagi semua kata kerja kecuali être dan avoir.",
+					"Tujuh kata kerja perlu dihafal. Être: que je sois, tu sois, il soit, nous soyons, vous soyez, ils soient. Avoir: que j'aie, tu aies, il ait, nous ayons, vous ayez, ils aient. Aller: que j'aille, nous allions, ils aillent. Faire: que je fasse, nous fassions. Pouvoir: que je puisse, nous puissions. Savoir: que je sache, nous sachions. Vouloir: que je veuille, nous voulions, ils veuillent. Tambah juga bentuk tak bersubjek orang qu'il faille (falloir) dan qu'il pleuve (pleuvoir). Perhatikan ejaannya: soyons dan ayons tidak mempunyai i selepas y; soyions ialah kesalahan yang lazim.",
+					"Bagi kata kerja -er (kecuali aller), bentuk tunggal dan bentuk ils berbunyi dan dieja sama seperti présent: que je parle sama sahaja dengan je parle. Perbezaannya jelas pada kebanyakan kata kerja lain, apabila konsonan akhir disebut: il part /paʁ/ tetapi qu'il parte /paʁt/, il attend tetapi qu'il attende, il finit tetapi qu'il finisse. Dalam bahasa Melayu, kata kerja tidak berubah mengikut modus (dia pergi, saya mahu dia pergi), jadi penutur bahasa Melayu mudah terus menggunakan indikatif."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-forms-1",
+						"text": "Il faut que tu finisses tes devoirs avant le dîner.",
+						"translation": "Awak mesti habiskan kerja rumah sebelum makan malam.",
+						"focus": "finisses",
+						"distractors": [
+							"finis",
+							"finiras",
+							"finissais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-2",
+						"text": "Je veux que vous soyez à l'heure demain.",
+						"translation": "Saya mahu anda tiba tepat pada masanya esok.",
+						"focus": "soyez",
+						"distractors": [
+							"êtes",
+							"serez",
+							"soyiez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-3",
+						"text": "Il faut que j'aille à la banque ce matin.",
+						"translation": "Saya perlu pergi ke bank pagi ini.",
+						"focus": "aille",
+						"distractors": [
+							"vais",
+							"alle",
+							"irai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-4",
+						"text": "Il est possible qu'elle ait raison.",
+						"translation": "Mungkin dia betul. (dia: perempuan)",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-5",
+						"text": "Il faut que nous prenions une décision rapidement.",
+						"translation": "Kita mesti membuat keputusan dengan cepat.",
+						"focus": "prenions",
+						"distractors": [
+							"prenons",
+							"prennions",
+							"prenne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-6",
+						"text": "Mes parents aimeraient que je fasse des études de médecine.",
+						"translation": "Ibu bapa saya ingin saya belajar dalam bidang perubatan.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"ferai",
+							"faisse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-7",
+						"text": "Il faut que vous veniez avec nous.",
+						"translation": "Anda mesti ikut kami.",
+						"focus": "veniez",
+						"distractors": [
+							"venez",
+							"vienniez",
+							"viendrez"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-forms-8",
+						"text": "Bien que je sache la réponse, je préfère me taire.",
+						"translation": "Walaupun saya tahu jawapannya, saya lebih suka berdiam diri.",
+						"focus": "sache",
+						"distractors": [
+							"sais",
+							"saches",
+							"saurai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"pouvoir",
+					"savoir",
+					"venir",
+					"prendre",
+					"finir"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Subjonctif after il faut que, vouloir que, wishes and feelings",
+			"lesson": {
+				"id": "b1-subjonctif-uses",
+				"level": "b1",
+				"title": "Subjonctif selepas il faut que, vouloir que, hasrat dan perasaan",
+				"summary": "Subjonctif mengikuti que selepas keperluan (il faut que), kemahuan dan hasrat (je veux que, je souhaite que, j'aimerais que) serta perasaan (je suis content que, j'ai peur que, c'est dommage que). Jika subjek kedua-dua bahagian sama, gunakan de + infinitif atau infinitif sahaja.",
+				"pattern": [
+					"il faut que, il vaut mieux que, je veux que, je souhaite que + subjonctif",
+					"perasaan: je suis content que, j'ai peur que, je regrette que, c'est dommage que",
+					"subjek sama → infinitif: Je veux partir. Je suis content d'être là. (espérer que + indikatif)"
+				],
+				"body": [
+					"Subjonctif ialah modus bagi klausa yang tidak dinyatakan sebagai fakta, tetapi dilihat melalui keperluan, kemahuan atau perasaan. Kumpulan pertama ialah keperluan: il faut que, il est nécessaire que, il est important que, il vaut mieux que. Il faut que je parte bermaksud saya mesti pergi, iaitu tentang orang tertentu; untuk peraturan umum, bahasa Perancis menggunakan infinitif: il faut partir, kita kena pergi. Kumpulan kedua ialah kemahuan: vouloir, souhaiter, aimer (j'aimerais que), préférer, demander, exiger, accepter, refuser, attendre que. Je voudrais que tu m'aides; le directeur exige que tout soit prêt lundi.",
+					"Kumpulan ketiga ialah perasaan, apa-apa pun perasaannya: être content, heureux, ravi, triste, désolé, surpris que; avoir peur que; regretter que; c'est dommage que; ça m'étonne que. Je suis désolé que tu sois malade. Faktanya mungkin memang benar (awak sakit), tetapi fakta itu disampaikan melalui reaksi penutur, dan itu sudah memadai. Selepas avoir peur que dan craindre que, bahasa Perancis tulisan yang cermat menambah ne yang tidak menafikan apa-apa: j'ai peur qu'il ne pleuve. Anda hanya perlu mengenalinya; dalam pertuturan, ne ini digugurkan.",
+					"Selepas kata kerja kemahuan dan perasaan, subjonctif memerlukan dua subjek yang berlainan. Apabila orang yang mahu atau berperasaan sama dengan orang yang bertindak, bahasa Perancis menggunakan infinitif: je veux partir (bukan je veux que je parte), je suis content d'être ici, j'ai peur de me tromper, je regrette de ne pas être venu. Ungkapan perasaan mengambil de sebelum infinitif (content de, avoir peur de, regretter de); vouloir, aimer, préférer dan souhaiter diikuti infinitif tanpa de. Berhati-hati dengan espérer: kata kerja ini mengambil indikatif, biasanya futur: j'espère que tu viendras, j'espère qu'il fera beau.",
+					"Dalam bahasa Melayu, kita boleh berkata saya mahu awak datang tanpa kata hubung dan tanpa mengubah kata kerja. Bahasa Perancis tidak boleh meniru binaan ini (jangan sekali-kali je veux toi venir) dan memerlukan que + subjonctif: je veux que tu viennes. Begitu juga dengan saya ingin awak..., saya perlu dia..., saya menunggu mereka... Kesalahan pelajar yang paling lazim ialah terlupa subjonctif selepas il faut que, sedangkan ungkapan ini digunakan oleh penutur Perancis berkali-kali setiap hari."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-uses-1",
+						"text": "Je voudrais que tu m'aides à déménager samedi.",
+						"translation": "Saya ingin awak tolong saya berpindah rumah pada hari Sabtu.",
+						"focus": "aides",
+						"distractors": [
+							"aider",
+							"aideras",
+							"aidais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-2",
+						"text": "Mes parents sont contents que nous venions pour Noël.",
+						"translation": "Ibu bapa saya gembira kami akan datang untuk Krismas.",
+						"focus": "venions",
+						"distractors": [
+							"venons",
+							"viendrons",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-3",
+						"text": "J'espère qu'il fera beau demain.",
+						"translation": "Saya harap cuaca baik esok.",
+						"focus": "fera",
+						"distractors": [
+							"fasse",
+							"faire",
+							"faisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-4",
+						"text": "C'est dommage que Julie ne puisse pas venir ce soir.",
+						"translation": "Sayangnya Julie tidak dapat datang malam ini.",
+						"focus": "puisse",
+						"distractors": [
+							"peut",
+							"pourra",
+							"puisses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-5",
+						"text": "Je suis content d'être enfin en vacances.",
+						"translation": "Saya gembira akhirnya dapat bercuti.",
+						"focus": "d'être",
+						"distractors": [
+							"que je sois",
+							"que je suis",
+							"être"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-6",
+						"text": "Le médecin veut que je fasse plus de sport.",
+						"translation": "Doktor mahu saya lebih banyak bersenam.",
+						"focus": "fasse",
+						"distractors": [
+							"fais",
+							"faire",
+							"ferai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-7",
+						"text": "J'ai peur qu'il soit déjà trop tard.",
+						"translation": "Saya takut sudah terlambat.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-uses-8",
+						"text": "Il vaut mieux que vous partiez avant les bouchons.",
+						"translation": "Lebih baik anda bertolak sebelum jalan sesak.",
+						"focus": "partiez",
+						"distractors": [
+							"partez",
+							"partirez",
+							"partir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"vouloir",
+					"souhaiter",
+					"aimer",
+					"préférer",
+					"demander",
+					"content",
+					"peur",
+					"dommage",
+					"regretter",
+					"espérer"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Subjonctif or indicative after opinions (je pense que / je ne pense pas que)",
+			"lesson": {
+				"id": "b1-subjonctif-opinion",
+				"level": "b1",
+				"title": "Subjonctif atau indikatif selepas pendapat (je pense que / je ne pense pas que)",
+				"summary": "Je pense que, je crois que, je trouve que dan je suis sûr que mengambil indikatif: anda anggap benar. Dalam bentuk nafi atau soalan songsang (je ne pense pas que, crois-tu que...?), biasanya subjonctif. Keraguan dan kemungkinan (je doute que, il est possible que) sentiasa mengambil subjonctif.",
+				"pattern": [
+					"Je pense qu'il a raison. (indikatif: yang anda anggap benar)",
+					"Je ne pense pas qu'il ait raison. Penses-tu qu'il ait raison ? (ragu: subjonctif)",
+					"je doute que, il est possible que, il se peut que + subjonctif; il est probable que + indikatif"
+				],
+				"body": [
+					"Kata kerja pendapat dan kepastian dalam ayat penyata positif mengambil indikatif: penser, croire, trouver, être sûr, être certain, il me semble que, il est clair, évident, vrai, probable que. Je crois qu'elle est partie; je trouve que ce film est trop long; il est probable qu'il pleuvra demain. Penutur menyampaikan isinya sebagai benar, atau sekurang-kurangnya sebagai apa yang dipercayainya, jadi modus untuk faktalah yang sesuai. Pelajar yang baru mempelajari subjonctif cenderung menggunakannya di mana-mana sahaja selepas que; je pense qu'il soit ialah kesalahan yang biasa.",
+					"Apabila pendapat dinafikan, isinya tidak lagi disampaikan sebagai benar, dan bahasa Perancis biasanya beralih kepada subjonctif: je ne pense pas qu'il ait raison, je ne crois pas que ce soit une bonne idée, je ne suis pas sûr qu'elle puisse venir. Hal yang sama berlaku dalam soalan dengan songsangan, yang tergolong dalam bahasa Perancis yang cermat: Crois-tu qu'il soit trop tard ? Dalam soalan harian dengan intonasi, indikatif lazim digunakan: Tu crois qu'il est trop tard ? Dalam pertuturan, anda juga akan mendengar indikatif selepas bentuk nafi apabila penutur yakin akan faktanya atau bercakap tentang masa depan (je ne pense pas qu'il viendra); subjonctif ialah pilihan yang selamat dan pilihan untuk tulisan.",
+					"Ungkapan keraguan, kemungkinan dan kemustahilan mengambil subjonctif, sama ada dalam bentuk positif atau nafi: je doute que, il est possible que, il est impossible que, il se peut que. Il se peut qu'il y ait du monde. Perhatikan pasangan yang kelihatan serupa: il est possible que + subjonctif tetapi il est probable que + indikatif; il semble que biasanya + subjonctif tetapi il me semble que + indikatif. Kepastian mengambil indikatif, kemungkinan mengambil subjonctif; kebarangkalian tinggi dikira hampir pasti.",
+					"Dalam bahasa Melayu, kata kerja tidak berubah di sini: saya rasa dia betul, saya tidak rasa dia betul. Oleh itu, pertukaran ini perlu dijadikan refleks: pendapat positif, indikatif; pendapat yang dinafikan atau keraguan, subjonctif. Ada satu ujian ringkas: jika anda boleh menambah c'est vrai selepas klausa itu tanpa bercanggah dengan diri sendiri, gunakan indikatif."
+				],
+				"examples": [
+					{
+						"id": "b1-subjonctif-opinion-1",
+						"text": "Je pense que ce film est un peu trop long.",
+						"translation": "Saya rasa filem ini agak terlalu panjang.",
+						"focus": "est",
+						"distractors": [
+							"soit",
+							"être",
+							"sois"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-2",
+						"text": "Je ne pense pas que ce film soit trop long.",
+						"translation": "Saya tidak rasa filem ini terlalu panjang.",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-3",
+						"text": "Je doute qu'ils puissent arriver à l'heure avec cette neige.",
+						"translation": "Saya ragu mereka dapat tiba tepat pada masanya dalam salji begini.",
+						"focus": "puissent",
+						"distractors": [
+							"peuvent",
+							"pouvoir",
+							"puisse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-4",
+						"text": "Crois-tu qu'elle soit vraiment malade ?",
+						"translation": "Adakah awak percaya dia benar-benar sakit? (dia: perempuan)",
+						"focus": "soit",
+						"distractors": [
+							"sois",
+							"être",
+							"soient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-5",
+						"text": "Je suis sûr que tu vas réussir ton examen.",
+						"translation": "Saya yakin awak akan lulus peperiksaan.",
+						"focus": "vas",
+						"distractors": [
+							"ailles",
+							"aller",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-6",
+						"text": "Il est possible que le train ait du retard ce soir.",
+						"translation": "Mungkin kereta api itu lewat malam ini.",
+						"focus": "ait",
+						"distractors": [
+							"a",
+							"aie",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-7",
+						"text": "Je trouve que ton frère a changé.",
+						"translation": "Saya rasa abang awak sudah berubah.",
+						"focus": "a changé",
+						"distractors": [
+							"ait changé",
+							"aie changé",
+							"avoir changé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjonctif-opinion-8",
+						"text": "Je ne suis pas sûr qu'il comprenne la question.",
+						"translation": "Saya tidak pasti dia faham soalan itu.",
+						"focus": "comprenne",
+						"distractors": [
+							"comprendre",
+							"comprennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"croire",
+					"trouver",
+					"douter",
+					"sûr",
+					"possible",
+					"probable",
+					"sembler"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conditionnel présent: hypotheses",
+			"lesson": {
+				"id": "b1-conditionnel",
+				"level": "b1",
+				"title": "Conditionnel présent: andaian",
+				"summary": "Conditionnel présent (je voudrais, tu pourrais, nous irions) ialah kata dasar futur + akhiran imparfait. Bentuk ini menyatakan apa yang akan berlaku dalam andaian, permintaan sopan, nasihat dan hasrat, berita yang belum disahkan, serta masa depan yang dilihat dari masa lampau.",
+				"pattern": [
+					"kata dasar futur + -ais, -ais, -ait, -ions, -iez, -aient: parler → je parlerais",
+					"kata dasar tidak teratur sama seperti futur: je serais, j'aurais, j'irais, je ferais, je pourrais",
+					"Je voudrais un café. Tu devrais te reposer. Pourriez-vous m'aider ?"
+				],
+				"body": [
+					"Conditionnel dibina seperti futur, tetapi dengan akhiran imparfait dan bukan akhiran futur. Ambil infinitif (buang e akhir bagi kata kerja -re) dan tambah -ais, -ais, -ait, -ions, -iez, -aient: je parlerais, tu finirais, il prendrait, nous parlerions, vous finiriez, ils prendraient. Kata kerja tidak teratur menggunakan kata dasar futurnya: être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-, falloir faudr-. Maka je serais, j'irais, il faudrait, nous viendrions. Ramai penutur menyebut je parlerai dan je parlerais dengan bunyi yang sama, jadi ejaan dan konteks yang membezakannya.",
+					"Kegunaan harian didahulukan. Kesopanan: je voudrais, j'aimerais, pourriez-vous, auriez-vous, ça vous dérangerait de... ? Nasihat: tu devrais, vous pourriez, à ta place je + conditionnel. Hasrat: j'aimerais bien vivre au bord de la mer; on irait bien au restaurant ce soir. Keadaan yang dibayangkan: avec plus d'argent, nous achèterions une maison. Ayat syarat yang lengkap, si + imparfait + conditionnel, ada pelajarannya sendiri selepas ini; ingatlah dari sekarang bahawa conditionnel tidak pernah mengikuti si dalam syarat.",
+					"Dua kegunaan kurang jelas pada pandangan pertama. Dalam berita, conditionnel menandakan maklumat yang dilaporkan tetapi belum disahkan: selon la presse, le ministre serait sur le point de démissionner (menteri itu dikatakan akan meletakkan jawatan tidak lama lagi). Selepas kata kerja kala lampau pula, conditionnel ialah masa depan bagi masa lampau itu: elle dit qu'elle viendra menjadi elle a dit qu'elle viendrait, dia berkata dia akan datang. Dalam bahasa Melayu, akan digunakan dalam kedua-dua ayat itu, maka jangan lupa menukar futur kepada conditionnel.",
+					"Conditionnel tidak digunakan untuk tabiat pada masa lampau. Semasa saya kecil, saya bermain bola setiap hari ialah quand j'étais petit, je jouais au foot tous les jours, dengan imparfait. Kegunaan dalam berita sepadan dengan dikatakan, dilaporkan atau khabarnya dalam bahasa Melayu (le ministre aurait démissionné, menteri itu dikatakan telah meletakkan jawatan); bahasa Perancis cukup dengan mengubah bentuk kata kerja."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-1",
+						"text": "Je voudrais un café et un croissant, s'il vous plaît.",
+						"translation": "Saya mahu secawan kopi dan sebiji croissant, ya. (permintaan sopan)",
+						"focus": "voudrais",
+						"distractors": [
+							"voudrai",
+							"vouloir",
+							"voudrait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-2",
+						"text": "Tu devrais te coucher plus tôt.",
+						"translation": "Awak patut tidur lebih awal.",
+						"focus": "devrais",
+						"distractors": [
+							"devrai",
+							"devrait",
+							"devoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-3",
+						"text": "Pourriez-vous fermer la fenêtre, s'il vous plaît ?",
+						"translation": "Bolehkah anda tolong tutup tingkap itu? (permintaan sopan)",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pourrais",
+							"Pourrions",
+							"Pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-4",
+						"text": "Avec plus de temps, nous voyagerions davantage.",
+						"translation": "Kalaulah ada lebih banyak masa, kami tentu akan lebih kerap mengembara.",
+						"focus": "voyagerions",
+						"distractors": [
+							"voyagerait",
+							"voyager",
+							"voyagez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-5",
+						"text": "Selon la presse, le ministre serait sur le point de démissionner.",
+						"translation": "Menurut akhbar, menteri itu dikatakan akan meletakkan jawatan tidak lama lagi.",
+						"focus": "serait",
+						"distractors": [
+							"serais",
+							"soit",
+							"être"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-6",
+						"text": "Elle m'a dit qu'elle viendrait demain.",
+						"translation": "Dia memberitahu saya bahawa dia akan datang esok. (dia: perempuan)",
+						"focus": "viendrait",
+						"distractors": [
+							"viendrais",
+							"vienne",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-7",
+						"text": "À ta place, j'accepterais ce travail.",
+						"translation": "Kalau saya di tempat awak, saya akan terima kerja itu.",
+						"focus": "accepterais",
+						"distractors": [
+							"accepterai",
+							"accepterait",
+							"accepter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-8",
+						"text": "Quand j'étais petit, je jouais au foot tous les jours.",
+						"translation": "Semasa saya kecil, saya bermain bola sepak setiap hari.",
+						"focus": "jouais",
+						"distractors": [
+							"jouerais",
+							"jouerai",
+							"jouer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"devoir",
+					"aimer",
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"place",
+					"selon"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Si + imparfait, conditionnel",
+			"lesson": {
+				"id": "b1-si-imparfait",
+				"level": "b1",
+				"title": "Si + imparfait, conditionnel",
+				"summary": "Untuk syarat yang tidak benar atau kecil kemungkinannya pada masa kini atau masa depan, bahasa Perancis menggunakan imparfait selepas si dan conditionnel dalam klausa yang satu lagi: Si j'avais le temps, je t'aiderais. Conditionnel tidak pernah terus mengikuti si.",
+				"pattern": [
+					"si + imparfait, conditionnel: Si j'avais le temps, je t'aiderais.",
+					"kedua-dua klausa boleh bertukar tempat: Je t'aiderais si j'avais le temps.",
+					"jangan si + conditionnel (si j'aurais salah); s'il, s'ils, tetapi si elle, si on"
+				],
+				"body": [
+					"Ayat syarat bahasa Perancis ada tiga jenis. Si + présent dengan présent atau futur ialah kemungkinan yang nyata (si tu viens, on ira au cinéma; A2). Si + imparfait dengan conditionnel présent, iaitu isi pelajaran ini, ialah keadaan yang dibayangkan: tidak benar sekarang (si j'étais riche, j'achèterais une maison) atau kurang berkemungkinan pada masa depan (si tu venais demain, on irait au cinéma). Si + plus-que-parfait dengan conditionnel passé ialah andaian tentang masa lampau yang tidak berlaku, dan diajarkan dua pelajaran selepas ini. Pilihan antara si tu viens dengan si tu venais terletak pada penutur: yang kedua terdengar lebih seperti andaian.",
+					"Peraturan yang perlu diingat: conditionnel berada dalam klausa akibat, tidak pernah selepas si. Murid sekolah di Perancis menghafalnya sebagai les si n'aiment pas les -rais. Si j'aurais su ialah kesalahan terkenal dalam bahasa pertuturan rakyat dan digunakan untuk kesan lucu. Kedua-dua klausa boleh disusun mengikut mana-mana urutan, dengan koma apabila si berada di hadapan: si j'avais une voiture, je viendrais / je viendrais si j'avais une voiture. Si hanya disingkatkan sebelum il dan ils: s'il faisait beau, s'ils venaient, tetapi si elle, si on, si un jour.",
+					"Beberapa kegunaan tetap elok dipelajari sebagai satu unit. Nasihat: si j'étais toi, si j'étais à ta place, je + conditionnel. Cadangan: si + imparfait sahaja, sebagai soalan, bermaksud apa kata: Si on allait au cinéma ? Si on commandait une pizza ? Hasrat dan sesalan: si seulement j'avais plus de temps ! (kalaulah). Imparfait selepas si di sini langsung tidak bercakap tentang masa lampau: si j'avais le temps merujuk kepada sekarang. Jangan kelirukan si ini dengan si dalam soalan cakap pindah (je me demandais si elle viendrait), yang bermaksud sama ada dan boleh diikuti futur dan conditionnel.",
+					"Dalam bahasa Melayu, kata kerja tidak berubah selepas kalau atau jika; kalaulah, seandainya atau konteks yang menunjukkan bahawa sesuatu itu hanya andaian: kalau saya jadi awak, si j'étais toi. Dalam bahasa Perancis, bentuk kata kerja yang membawa makna itu, dalam kedua-dua klausa."
+				],
+				"examples": [
+					{
+						"id": "b1-si-imparfait-1",
+						"text": "Si j'avais plus de temps, j'apprendrais le piano.",
+						"translation": "Kalaulah saya ada lebih banyak masa, saya akan belajar bermain piano.",
+						"focus": "avais",
+						"distractors": [
+							"aurais",
+							"ai",
+							"aurai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-2",
+						"text": "Si j'étais toi, je ne dirais rien.",
+						"translation": "Kalau saya jadi awak, saya tidak akan kata apa-apa.",
+						"focus": "dirais",
+						"distractors": [
+							"dirai",
+							"dis",
+							"dirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-3",
+						"text": "Nous irions à la plage s'il faisait beau.",
+						"translation": "Kami tentu akan pergi ke pantai kalaulah cuaca baik. (sebenarnya cuaca tidak baik)",
+						"focus": "faisait",
+						"distractors": [
+							"ferait",
+							"fait",
+							"fasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-4",
+						"text": "Que ferais-tu si tu gagnais au loto ?",
+						"translation": "Apa yang akan awak buat seandainya awak menang loteri?",
+						"focus": "gagnais",
+						"distractors": [
+							"gagnerais",
+							"gagnes",
+							"gagnerai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-5",
+						"text": "Si elle parlait français, elle trouverait du travail plus facilement.",
+						"translation": "Kalaulah dia pandai berbahasa Perancis, dia tentu lebih mudah mendapat kerja. (dia: perempuan)",
+						"focus": "trouverait",
+						"distractors": [
+							"trouverais",
+							"trouvera",
+							"trouve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-6",
+						"text": "Si on allait au cinéma ce soir ?",
+						"translation": "Apa kata kita pergi menonton wayang malam ini?",
+						"focus": "allait",
+						"distractors": [
+							"irait",
+							"aille",
+							"aller"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-7",
+						"text": "S'il pleuvait demain, le match serait annulé.",
+						"translation": "Seandainya hujan esok, perlawanan itu akan dibatalkan.",
+						"focus": "pleuvait",
+						"distractors": [
+							"pleuvrait",
+							"pleut",
+							"pleuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-imparfait-8",
+						"text": "Je serais ravie si vous pouviez venir.",
+						"translation": "Saya tentu gembira sekali seandainya anda dapat datang. (penutur: perempuan)",
+						"focus": "pouviez",
+						"distractors": [
+							"pourriez",
+							"pouvez",
+							"puissiez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"être",
+					"avoir",
+					"faire",
+					"aller",
+					"pouvoir",
+					"gagner",
+					"place"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plus-que-parfait",
+			"lesson": {
+				"id": "b1-plus-que-parfait",
+				"level": "b1",
+				"title": "Plus-que-parfait",
+				"summary": "Plus-que-parfait (j'avais fini, elle était partie) meletakkan satu peristiwa lampau sebelum peristiwa lampau yang lain: quand nous sommes arrivés, le film avait déjà commencé. Bentuknya seperti passé composé, dengan kata kerja bantu dalam imparfait.",
+				"pattern": [
+					"imparfait bagi avoir atau être + partisipel: j'avais fini, tu étais parti, nous nous étions levés",
+					"Quand je suis arrivé, elle était déjà partie. (mula-mula partie, kemudian arrivé)",
+					"déjà, jamais, pas encore di antara dua bahagian: je n'avais jamais vu la mer"
+				],
+				"body": [
+					"Plus-que-parfait ialah passé composé yang diundurkan setapak. Ambil kata kerja bantu yang anda gunakan dalam passé composé, letakkannya dalam imparfait, dan tambah partisipel: j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient + fini; j'étais, tu étais, il était, nous étions, vous étiez, ils étaient + parti. Peraturan passé composé masih terpakai. Kata kerja seperti aller, venir, partir, arriver, rester, naître dan semua kata kerja pronominal mengambil être, dan partisipelnya biasanya bersesuaian dengan subjek: elles étaient sorties, je m'étais trompée. Dengan avoir, partisipel bersesuaian dengan objek langsung yang terletak sebelumnya: la lettre qu'il avait écrite.",
+					"Gunakannya untuk peristiwa yang sudah selesai pada saat lampau yang sedang diceritakan. Quand nous sommes arrivés, le film avait déjà commencé: filem bermula dahulu, kemudian kami tiba. Bandingkan dengan quand nous sommes arrivés, le film a commencé, yang bermaksud filem itu bermula sebaik sahaja kami tiba. Plus-que-parfait juga memberikan sebab di sebalik keadaan lampau (j'étais épuisée parce que je n'avais pas dormi), pengalaman pertama kali (je n'avais jamais vu la mer avant ce voyage), kata-kata seseorang tentang peristiwa yang lebih awal (il m'a dit qu'il avait perdu ses clés) dan sesalan dengan si seulement: si seulement j'avais su !",
+					"Adverba pendek terletak di antara kata kerja bantu dengan partisipel, seperti dalam passé composé: j'avais déjà mangé, il n'était pas encore rentré, je n'avais jamais entendu ça, elle avait bien dormi. Kata ganti nama terletak sebelum kata kerja bantu: je l'avais déjà vu, nous y étions allés l'année précédente. Dalam novel, anda juga akan menemui passé antérieur, il eut fini, elle fut partie, yang digunakan selepas quand, lorsque, dès que dan après que bersama passé simple; anda hanya perlu mengenalinya.",
+					"Dalam bahasa Melayu, sudah atau telah tidak membezakan passé composé dengan plus-que-parfait, dan urutan masa sering difahami daripada konteks: saya sedar saya tertinggal dompet. Bahasa Perancis menandakannya pada kata kerja, dan jika anda kekal dalam passé composé, urutan peristiwa menjadi kabur: je me suis rendu compte que j'avais oublié mon portefeuille. Anda juga perlu memilih kata kerja bantu: j'avais nagé, j'avais couru, tetapi j'étais parti. Pilihlah seperti untuk passé composé."
+				],
+				"examples": [
+					{
+						"id": "b1-plus-que-parfait-1",
+						"text": "Quand nous sommes arrivés à la gare, le train était déjà parti.",
+						"translation": "Semasa kami sampai di stesen, kereta api sudah pun bertolak.",
+						"focus": "était",
+						"distractors": [
+							"avait",
+							"est",
+							"soit"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-2",
+						"text": "J'étais épuisée parce que je n'avais pas dormi la nuit précédente.",
+						"translation": "Saya keletihan kerana tidak tidur pada malam sebelumnya. (penutur: perempuan)",
+						"focus": "dormi",
+						"distractors": [
+							"dormie",
+							"dormir",
+							"dormé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-3",
+						"text": "Marc m'a dit qu'il avait perdu ses clés.",
+						"translation": "Marc memberitahu saya bahawa dia telah kehilangan kuncinya.",
+						"focus": "avait perdu",
+						"distractors": [
+							"était perdu",
+							"avait perdre",
+							"avais perdu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-4",
+						"text": "Je n'avais jamais vu la mer avant ce voyage.",
+						"translation": "Saya tidak pernah melihat laut sebelum perjalanan itu.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"aucun",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-5",
+						"text": "Les filles étaient déjà sorties quand j'ai appelé.",
+						"translation": "Budak-budak perempuan itu sudah pun keluar semasa saya menelefon.",
+						"focus": "sorties",
+						"distractors": [
+							"sorti",
+							"sortie",
+							"sortis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-6",
+						"text": "Je me suis rendu compte que j'avais oublié mon portefeuille.",
+						"translation": "Saya sedar bahawa saya telah tertinggal dompet saya.",
+						"focus": "avais oublié",
+						"distractors": [
+							"étais oublié",
+							"avais oubliée",
+							"avais oublier"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-7",
+						"text": "J'avais déjà lu ce livre, donc je ne l'ai pas acheté.",
+						"translation": "Saya sudah pernah membaca buku itu, jadi saya tidak membelinya.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"aie",
+							"aurais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plus-que-parfait-8",
+						"text": "La lettre qu'il avait écrite est arrivée trop tard.",
+						"translation": "Surat yang telah ditulisnya tiba terlalu lewat.",
+						"focus": "écrite",
+						"distractors": [
+							"écrit",
+							"écrits",
+							"écrites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"déjà",
+					"jamais",
+					"encore",
+					"partir",
+					"perdre",
+					"oublier"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Conditionnel passé and si + plus-que-parfait",
+			"lesson": {
+				"id": "b1-conditionnel-passe",
+				"level": "b1",
+				"title": "Conditionnel passé dan si + plus-que-parfait",
+				"summary": "Conditionnel passé (j'aurais aimé, elle serait venue) menyatakan apa yang tentu sudah berlaku dalam andaian. Dengan si + plus-que-parfait: andaian tentang masa lampau, si j'avais su, je serais venu. Juga untuk sesalan dan teguran (j'aurais dû, tu aurais pu) serta berita lampau yang belum disahkan.",
+				"pattern": [
+					"conditionnel bagi avoir atau être + partisipel: j'aurais fini, elle serait partie",
+					"si + plus-que-parfait, conditionnel passé: Si tu m'avais appelé, je serais venu.",
+					"sesalan dan teguran: J'aurais dû partir plus tôt. Tu aurais pu me le dire !"
+				],
+				"body": [
+					"Conditionnel passé ialah conditionnel bagi kata kerja bantu serta partisipel: j'aurais, tu aurais, il aurait, nous aurions, vous auriez, ils auraient + fini; je serais, tu serais, il serait, nous serions, vous seriez, ils seraient + venu. Pilihan kata kerja bantu dan kesesuaian partisipel mengikut passé composé: elle serait partie, nous nous serions perdus. Bentuk ini menggambarkan sesuatu yang boleh berlaku dahulu tetapi tidak berlaku: sans toi, je ne serais jamais arrivé à l'heure.",
+					"Andaian tentang masa lampau meletakkan plus-que-parfait selepas si dan conditionnel passé dalam klausa akibat: si j'avais su, je serais venu plus tôt; si tu m'avais prévenu, je t'aurais attendu. Seperti biasa, conditionnel tidak pernah mengikuti si dalam syarat. Kala boleh dicampurkan apabila syarat lampau mempunyai akibat sekarang: si j'avais pris le train de huit heures, je serais déjà à Paris (syarat lampau, akibat sekarang, conditionnel présent). Sebaliknya pun boleh: si j'étais plus organisé, j'aurais fini hier.",
+					"Sesalan dan teguran ialah kegunaannya yang paling kerap. J'aurais aimé, j'aurais voulu, j'aurais préféré menyatakan rasa terkilan: j'aurais aimé te voir avant ton départ. Dengan devoir dan pouvoir: j'aurais dû prendre un parapluie (saya sepatutnya membawa payung), tu aurais pu me le dire ! (awak boleh sahaja beritahu saya). Dalam berita, bentuk ini melaporkan peristiwa lampau yang belum disahkan, seperti conditionnel présent untuk masa kini: selon les témoins, l'incendie aurait commencé vers minuit.",
+					"Dalam bahasa Melayu, sepatutnya dan boleh sahaja menyampaikan makna ini tanpa mengubah kata kerja. Bahasa Perancis meletakkan masa lampau pada kata kerja modal dan mengekalkan infinitif biasa: j'aurais dû prendre, tu aurais pu dire. Untuk sesalan, jangan katakan je devrais avoir pris; bentuk itu hanya menyatakan jangkaan (il devrait avoir fini maintenant, dia sepatutnya sudah selesai sekarang). Kata sepatutnya boleh membawa kedua-dua makna, jadi berhati-hatilah. Satu lagi pilihan yang perlu dijaga ialah antara aurais dengan serais, yang dibuat seperti untuk passé composé: je serais venu, bukan j'aurais venu."
+				],
+				"examples": [
+					{
+						"id": "b1-conditionnel-passe-1",
+						"text": "Si j'avais su, je serais venu plus tôt.",
+						"translation": "Kalaulah saya tahu ketika itu, saya tentu sudah datang lebih awal.",
+						"focus": "serais venu",
+						"distractors": [
+							"aurais venu",
+							"serai venu",
+							"étais venu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-2",
+						"text": "Si tu m'avais prévenu, je t'aurais attendu.",
+						"translation": "Kalaulah awak beritahu saya lebih awal, saya tentu sudah menunggu awak.",
+						"focus": "avais prévenu",
+						"distractors": [
+							"aurais prévenu",
+							"as prévenu",
+							"avais prévenir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-3",
+						"text": "J'aurais dû prendre un parapluie.",
+						"translation": "Saya sepatutnya membawa payung tadi.",
+						"focus": "aurais dû",
+						"distractors": [
+							"aurais devoir",
+							"aurais devu",
+							"serais dû"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-4",
+						"text": "Tu aurais pu me le dire !",
+						"translation": "Awak boleh sahaja beritahu saya hal itu dahulu!",
+						"focus": "aurais pu",
+						"distractors": [
+							"pourrais avoir",
+							"aurais pouvoir",
+							"serais pu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-5",
+						"text": "Nous serions partis en vacances si nous avions eu assez d'argent.",
+						"translation": "Kami tentu sudah pergi bercuti kalaulah kami ada cukup wang ketika itu.",
+						"focus": "serions partis",
+						"distractors": [
+							"aurions partis",
+							"serions parti",
+							"sommes partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-6",
+						"text": "Selon les témoins, l'incendie aurait commencé vers minuit.",
+						"translation": "Menurut saksi, kebakaran itu dikatakan bermula sekitar tengah malam.",
+						"focus": "aurait commencé",
+						"distractors": [
+							"aurait commencée",
+							"aurait commencer",
+							"aurais commencé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-7",
+						"text": "Si j'avais pris le train de huit heures, je serais déjà à Paris.",
+						"translation": "Kalaulah saya naik kereta api pukul lapan tadi, saya tentu sudah berada di Paris sekarang.",
+						"focus": "serais",
+						"distractors": [
+							"aurais",
+							"serait",
+							"serai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditionnel-passe-8",
+						"text": "J'aurais aimé te voir avant ton départ.",
+						"translation": "Saya memang ingin berjumpa awak sebelum awak bertolak dahulu. (tetapi tidak sempat)",
+						"focus": "aurais aimé",
+						"distractors": [
+							"serais aimé",
+							"aurais aimer",
+							"aurai aimé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"devoir",
+					"pouvoir",
+					"aimer",
+					"savoir",
+					"si",
+					"avoir",
+					"être",
+					"regretter"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Futur antérieur",
+			"lesson": {
+				"id": "b1-futur-anterieur",
+				"level": "b1",
+				"title": "Futur antérieur",
+				"summary": "Futur antérieur (j'aurai fini, elle sera partie) menandakan peristiwa akan datang yang akan selesai sebelum satu saat lain pada masa depan: quand tu rentreras, j'aurai fini. Bentuk ini juga menyatakan tekaan tentang masa lampau: il n'est pas là ? Il aura oublié.",
+				"pattern": [
+					"futur bagi avoir atau être + partisipel: j'aurai fini, nous serons arrivés",
+					"quand, lorsque, dès que, une fois que + futur antérieur: Dès que j'aurai fini, je t'appellerai.",
+					"tarikh akhir dan tekaan: D'ici lundi, j'aurai terminé. Il n'est pas là ? Il aura oublié."
+				],
+				"body": [
+					"Futur antérieur ialah futur bagi kata kerja bantu serta partisipel: j'aurai, tu auras, il aura, nous aurons, vous aurez, ils auront + fini; je serai, tu seras, il sera, nous serons, vous serez, ils seront + parti. Kata kerja bantu dan kesesuaian partisipel sama seperti dalam passé composé: elles seront rentrées, nous nous serons couchés. Bezakan j'aurai fini /ʒɔʁe fini/ dengan conditionnel passé j'aurais fini /ʒɔʁɛ fini/: satu -s sahaja mengubah akan sudah selesai menjadi andaian yang tidak berlaku.",
+					"Kegunaan utamanya adalah dalam klausa masa tentang masa depan. Selepas quand, lorsque, dès que, aussitôt que, une fois que dan après que, bahasa Perancis menggunakan kala futur, sedangkan bahasa Melayu biasanya tidak memakai akan di situ: apabila saya sudah selesai, saya akan telefon awak ialah quand j'aurai fini, je t'appellerai. Futur antérieur dalam klausa masa menunjukkan bahawa perbuatan itu berlaku dahulu. Jika kedua-dua perbuatan berlaku serentak, futur simple sudah memadai: quand tu seras à Paris, appelle-moi.",
+					"Bentuk ini juga menandakan apa yang akan siap menjelang sesuatu tarikh atau waktu, dengan d'ici, avant atau dans: d'ici vendredi, nous aurons terminé les travaux; dans une heure, les invités seront partis. Selain itu, bentuk ini menyatakan tekaan tentang masa lampau, sebagai penjelasan yang mungkin: Paul n'est pas encore là ; il aura raté son bus (dia mesti terlepas bas). Dalam kegunaan ini, maknanya sama dengan il a dû rater son bus, cuma sedikit lebih formal.",
+					"Oleh sebab sudah dalam bahasa Melayu tidak menunjukkan sama ada peristiwa itu lampau atau akan datang (sebaik sahaja saya sudah sampai), penutur bahasa Melayu mudah menggunakan passé composé selepas quand dan dès que. Dès que je suis arrivé, je t'appellerai ialah kesalahan pelajar yang lazim; bahasa Perancis menghendaki dès que je serai arrivé. Untuk tekaan tentang masa lampau, bahasa Melayu menggunakan mesti atau agaknya, sedangkan bahasa Perancis boleh menggunakan kala ini sahaja: il aura raté son bus."
+				],
+				"examples": [
+					{
+						"id": "b1-futur-anterieur-1",
+						"text": "Quand tu rentreras, j'aurai fini le ménage.",
+						"translation": "Apabila awak pulang nanti, saya sudah pun siap mengemas rumah.",
+						"focus": "aurai fini",
+						"distractors": [
+							"aurais fini",
+							"ai fini",
+							"avais fini"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-2",
+						"text": "Je t'appellerai dès que je serai arrivé.",
+						"translation": "Saya akan telefon awak sebaik sahaja saya sampai nanti. (penutur: lelaki)",
+						"focus": "serai arrivé",
+						"distractors": [
+							"suis arrivé",
+							"aurai arrivé",
+							"serais arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-3",
+						"text": "D'ici vendredi, nous aurons terminé les travaux.",
+						"translation": "Menjelang hari Jumaat nanti, kami sudah pun menyiapkan kerja-kerja itu.",
+						"focus": "aurons",
+						"distractors": [
+							"serons",
+							"avons",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-4",
+						"text": "Paul n'est pas encore là : il aura raté son bus.",
+						"translation": "Paul belum sampai lagi: dia mesti terlepas bas.",
+						"focus": "aura raté",
+						"distractors": [
+							"sera raté",
+							"aura rater",
+							"aurai raté"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-5",
+						"text": "Une fois que vous aurez lu le contrat, vous pourrez le signer.",
+						"translation": "Setelah anda membaca kontrak itu nanti, anda boleh menandatanganinya.",
+						"focus": "aurez lu",
+						"distractors": [
+							"aurez lire",
+							"serez lu",
+							"auriez lu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-6",
+						"text": "Dans une heure, les invités seront partis.",
+						"translation": "Dalam masa sejam lagi, para tetamu sudah pun pulang.",
+						"focus": "seront partis",
+						"distractors": [
+							"auront partis",
+							"seront parti",
+							"étaient partis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-7",
+						"text": "Elle pourra sortir quand elle aura fait ses devoirs.",
+						"translation": "Dia boleh keluar apabila dia sudah menyiapkan kerja rumahnya nanti. (dia: perempuan)",
+						"focus": "aura fait",
+						"distractors": [
+							"aura faite",
+							"sera fait",
+							"aurait fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futur-anterieur-8",
+						"text": "Tu verras, dans dix ans, tout aura changé.",
+						"translation": "Awak tengoklah, sepuluh tahun lagi semuanya sudah berubah.",
+						"focus": "aura changé",
+						"distractors": [
+							"aurait changé",
+							"aura changer",
+							"aurai changé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"être",
+					"quand",
+					"lorsque",
+					"dès",
+					"finir",
+					"terminer",
+					"arriver"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Gérondif: en + -ant",
+			"lesson": {
+				"id": "b1-gerondif",
+				"level": "b1",
+				"title": "Gérondif: en + -ant",
+				"summary": "Gérondif, iaitu en + partisipel kini (en marchant, en faisant), menghubungkan perbuatan dengan kata kerja utama yang sama subjeknya. Maknanya sambil (je chante en cuisinant), dengan cara (il a appris l'anglais en regardant des séries) atau jika (en partant tôt, tu éviteras les bouchons).",
+				"pattern": [
+					"en + kata dasar nous + -ant: nous parlons → en parlant, nous finissons → en finissant",
+					"tiga tidak teratur: en étant, en ayant, en sachant",
+					"sambil, dengan cara, jika: Il s'est blessé en jouant. Tout en souriant, elle a refusé."
+				],
+				"body": [
+					"Partisipel kini dibina daripada bentuk nous kala présent: buang -ons dan tambah -ant. Parler: nous parlons, parlant; finir: nous finissons, finissant; faire: nous faisons, faisant; prendre: nous prenons, prenant; voir: nous voyons, voyant. Perubahan ejaan dikekalkan: nous mangeons, mangeant; nous commençons, commençant. Hanya tiga kata kerja tidak teratur: être étant, avoir ayant, savoir sachant. Gérondif ialah en + partisipel ini, dan bentuknya tidak pernah berubah: en parlant, en faisant, en étant.",
+					"Gérondif menggambarkan perbuatan subjek kata kerja utama yang mengiringi perbuatan utama. Maknanya boleh jadi sambil atau semasa, untuk dua perkara serentak (je chante souvent en cuisinant; ne téléphone pas en conduisant), dengan, untuk alat atau cara (il a appris l'anglais en regardant des séries; c'est en forgeant qu'on devient forgeron, alah bisa tegal biasa), jika, untuk syarat (en prenant le métro, tu arriveras plus vite), atau sebab bagi sesuatu yang berlaku (elle s'est fait mal en tombant). Tout en menambah makna serentak atau pertentangan: tout en étant fatigué, il a terminé son travail, walaupun dia letih.",
+					"Subjek gérondif mestilah subjek kata kerja utama. En sortant du cinéma, il pleuvait salah dalam bahasa Perancis yang cermat, kerana bukan hujan yang keluar dari pawagam; katakan quand nous sommes sortis du cinéma, il pleuvait. Gérondif boleh terletak sebelum atau selepas klausa utama, dan boleh dinafikan: en ne disant rien, tu as évité une dispute. Selepas sans, bahasa Perancis menggunakan infinitif, bukan partisipel: il est parti sans dire au revoir.",
+					"Dalam bahasa Melayu, bentuk membaca kekal sama dalam sambil membaca, suka membaca dan sedang membaca. Bahasa Perancis menggunakan bentuk yang berlainan. Selepas kata kerja lain, gunakan infinitif: saya suka membaca, j'aime lire; saya bercadang untuk pergi, je pense partir. Untuk perbuatan yang sedang berlangsung, gunakan présent atau être en train de: saya sedang membaca, je lis. Simpan en + -ant untuk makna sambil, dengan cara dan jika."
+				],
+				"examples": [
+					{
+						"id": "b1-gerondif-1",
+						"text": "Je chante souvent en cuisinant.",
+						"translation": "Saya selalu menyanyi sambil memasak.",
+						"focus": "en cuisinant",
+						"distractors": [
+							"en cuisiner",
+							"cuisinant",
+							"à cuisinant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-2",
+						"text": "Il a appris l'anglais en regardant des séries.",
+						"translation": "Dia belajar bahasa Inggeris dengan menonton drama bersiri.",
+						"focus": "regardant",
+						"distractors": [
+							"regarder",
+							"regardé",
+							"regardent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-3",
+						"text": "Ne téléphone pas en conduisant !",
+						"translation": "Jangan bertelefon sambil memandu!",
+						"focus": "conduisant",
+						"distractors": [
+							"conduire",
+							"conduisent",
+							"conduitant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-4",
+						"text": "En prenant le métro, tu arriveras plus vite.",
+						"translation": "Dengan menaiki metro, awak akan sampai lebih cepat.",
+						"focus": "prenant",
+						"distractors": [
+							"prendant",
+							"prendre",
+							"prenons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-5",
+						"text": "Elle s'est fait mal au dos en faisant du jardinage.",
+						"translation": "Belakangnya tercedera semasa dia berkebun. (dia: perempuan)",
+						"focus": "faisant",
+						"distractors": [
+							"fesant",
+							"faire",
+							"fait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-6",
+						"text": "Tout en étant très fatigué, il a terminé son travail.",
+						"translation": "Walaupun sangat letih, dia menyiapkan kerjanya.",
+						"focus": "étant",
+						"distractors": [
+							"ayant",
+							"être",
+							"été"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-7",
+						"text": "J'aime lire dans le train.",
+						"translation": "Saya suka membaca di dalam kereta api.",
+						"focus": "lire",
+						"distractors": [
+							"en lisant",
+							"lisant",
+							"lis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerondif-8",
+						"text": "Il est parti sans dire au revoir.",
+						"translation": "Dia pergi tanpa mengucapkan selamat tinggal.",
+						"focus": "dire",
+						"distractors": [
+							"disant",
+							"en disant",
+							"dit"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"tout",
+					"sans",
+					"faire",
+					"être",
+					"avoir",
+					"savoir"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Present participle and the verbal adjective",
+			"lesson": {
+				"id": "b1-participe-present",
+				"level": "b1",
+				"title": "Partisipel kini dan adjektif verbal",
+				"summary": "Partisipel kini tanpa en (parlant, ayant) kebanyakannya untuk tulisan: menggantikan klausa relatif (des étudiants parlant italien) atau memberikan sebab (étant malade, il est resté chez lui), tanpa kesesuaian. Adjektif verbal (une soirée amusante) bersesuaian; ada yang berlainan ejaan: fatigant.",
+				"pattern": [
+					"partisipel = qui + kata kerja, tidak berubah: Nous cherchons un vendeur parlant anglais.",
+					"sebab, gaya tulisan: Étant en retard, j'ai pris un taxi. Ayant fini, il est sorti.",
+					"adjektif verbal bersesuaian: des films amusants; ejaan: fatigant, convaincant, différent"
+				],
+				"body": [
+					"Bentuk partisipel kini sudah anda temui bersama gérondif (parlant, finissant, étant, ayant, sachant), tetapi di sini tanpa en. Bentuk ini terutamanya digunakan dalam tulisan dan gaya formal. Partisipel boleh menggantikan klausa relatif dengan qui: nous cherchons un vendeur parlant anglais (qui parle anglais), les voyageurs ayant un billet électronique peuvent monter directement. Iklan jawatan, notis dan arahan penuh dengan bentuk ini. Partisipel juga boleh memberikan sebab atau latar: étant malade, Sophie n'est pas venue; ne sachant pas quoi répondre, je me suis tu. Dalam pertuturan, orang berkata comme elle était malade, parce que je ne savais pas quoi répondre.",
+					"Bentuk majmuknya, ayant atau étant + partisipel lampau, bermaksud setelah melakukan sesuatu: ayant fini son travail, il est rentré chez lui; étant arrivés en avance, nous avons pris un café. Dengan étant, partisipel lampau bersesuaian seperti dalam passé composé (étant arrivée, elle...). Partisipel kini itu sendiri tidak pernah bersesuaian: des enfants jouant dans la rue, une femme parlant trois langues.",
+					"Adjektif verbal kelihatan seperti partisipel, tetapi sebenarnya kata adjektif biasa: ia menggambarkan sifat yang kekal dan bersesuaian dengan kata namanya. Une soirée amusante, des enfants obéissants, une couleur brillante. Cara mengujinya: partisipel berfungsi sebagai kata kerja, selalunya dengan objek atau pelengkap (des enfants obéissant à leurs parents), manakala adjektif menggambarkan sifat. Sebilangan kecil adjektif verbal dieja berlainan daripada partisipelnya: fatigant (partisipel fatiguant), convaincant (convainquant), provocant (provoquant), communicant (communiquant), négligent (négligeant), différent (différant), précédent (précédant), excellent (excellant). Ce voyage était fatigant, tetapi en fatiguant ses élèves.",
+					"Jangan gunakan partisipel ini untuk perbuatan yang sedang berlangsung: saya sedang membaca ialah je lis. Untuk kanak-kanak yang ketawa, bahasa Perancis juga biasanya memilih klausa relatif seperti yang dalam bahasa Melayu: des enfants qui rient. Kata adjektif bahasa Melayu tidak berubah mengikut jantina atau bilangan, maka ingatlah bahawa adjektif verbal bersesuaian, termasuk selepas être: la soirée était passionnante."
+				],
+				"examples": [
+					{
+						"id": "b1-participe-present-1",
+						"text": "Nous cherchons un vendeur parlant anglais et espagnol.",
+						"translation": "Kami mencari jurujual yang boleh bertutur dalam bahasa Inggeris dan bahasa Sepanyol.",
+						"focus": "parlant",
+						"distractors": [
+							"parlante",
+							"parlants",
+							"parlé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-2",
+						"text": "Étant malade, Sophie n'est pas venue au cours.",
+						"translation": "Oleh sebab sakit, Sophie tidak datang ke kelas.",
+						"focus": "Étant",
+						"distractors": [
+							"Été",
+							"Être",
+							"Ayant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-3",
+						"text": "Ayant fini son travail, il est rentré chez lui.",
+						"translation": "Setelah menyiapkan kerjanya, dia pulang ke rumah.",
+						"focus": "Ayant",
+						"distractors": [
+							"Étant",
+							"Avant",
+							"Avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-4",
+						"text": "C'était une soirée vraiment amusante.",
+						"translation": "Malam itu sungguh menyeronokkan.",
+						"focus": "amusante",
+						"distractors": [
+							"amusant",
+							"amusantes",
+							"amusants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-5",
+						"text": "Ce voyage en bus était très fatigant.",
+						"translation": "Perjalanan dengan bas itu sangat memenatkan.",
+						"focus": "fatigant",
+						"distractors": [
+							"fatiguant",
+							"fatigants",
+							"fatigante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-6",
+						"text": "Il m'a donné un argument convaincant.",
+						"translation": "Dia memberi saya satu hujah yang meyakinkan.",
+						"focus": "convaincant",
+						"distractors": [
+							"convainquant",
+							"convaincante",
+							"convaincu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-7",
+						"text": "Les voyageurs ayant un billet électronique peuvent monter directement.",
+						"translation": "Penumpang yang mempunyai tiket elektronik boleh terus naik.",
+						"focus": "ayant",
+						"distractors": [
+							"ayants",
+							"étant",
+							"avant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-participe-present-8",
+						"text": "Ne sachant pas quoi répondre, je me suis tu.",
+						"translation": "Kerana tidak tahu hendak menjawab apa, saya berdiam diri.",
+						"focus": "sachant",
+						"distractors": [
+							"savant",
+							"savoir",
+							"sachants"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"savoir",
+					"parler",
+					"amusant",
+					"fatigant",
+					"convaincant",
+					"intéressant"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Passive voice (être + participle, par/de); on instead of the passive",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Ayat pasif (être + partisipel, par/de); on sebagai ganti pasif",
+				"summary": "Pasif dibina dengan être + partisipel lampau yang bersesuaian dengan subjek: la maison a été construite en 1920. Pelaku didahului par, atau de selepas kata kerja perasaan dan pemerian (respecté de tous, couvert de neige). Pertuturan sering memilih on: on m'a volé mon vélo.",
+				"pattern": [
+					"être dalam mana-mana kala + partisipel (bersesuaian): Les lettres ont été envoyées hier.",
+					"pelaku dengan par (perbuatan) atau de (perasaan, keadaan): Il est respecté de tous.",
+					"pertuturan: on + kata kerja aktif: On m'a volé mon portefeuille. On m'a demandé de venir."
+				],
+				"body": [
+					"Pasif dibentuk dengan être dalam kala yang diperlukan dan partisipel lampau, yang bersesuaian dengan subjek: le musée est fermé le lundi, l'église a été construite au douzième siècle, les résultats seront publiés lundi, la route était bloquée. Kala ditunjukkan oleh être: a été construite ialah peristiwa lampau, sera construite peristiwa akan datang. Biasanya hanya kata kerja yang mempunyai objek langsung boleh dipasifkan: on a arrêté le voleur menjadi le voleur a été arrêté.",
+					"Pelaku, iaitu orang yang melakukan perbuatan, didahului par: le voleur a été arrêté par la police. Selepas kata kerja perasaan dan pemerian, de lazim digunakan: il est aimé de tous, respecté de ses élèves, connu de tout le monde; le sommet était couvert de neige, la maison est entourée d'arbres, il était accompagné de sa femme. Dengan kata kerja ini, par juga boleh digunakan, terutamanya untuk perbuatan yang khusus dan berlaku sekali sahaja. Kebanyakan ayat pasif langsung tidak menyebut pelaku, dan itulah sering menjadi sebab pasif dipilih.",
+					"Bahasa Perancis pertuturan kurang menggunakan pasif, sedangkan ayat dengan di- amat biasa dalam bahasa Melayu. Pengganti yang paling lazim ialah on dengan kata kerja aktif: on a volé mon vélo, on parle français ici, on a annulé la réunion. Kata kerja pronominal juga boleh membawa makna pasif (ça se vend bien, ce mot ne se dit plus; lihat pelajaran tentang kata kerja pronominal), dan se faire + infinitif menggambarkan sesuatu yang menimpa subjek: il s'est fait renverser par une voiture.",
+					"Dalam bahasa Melayu, penerima boleh menjadi subjek pasif: saya diminta mengisi borang ini, dia diberi hadiah, kami disuruh menunggu. Bahasa Perancis biasanya tidak boleh: penerima kekal sebagai objek tak langsung, dan ayat menggunakan on: on m'a demandé de remplir ce formulaire, on lui a donné un prix, on nous a dit d'attendre. Jangan katakan j'ai été demandé. Bahasa Perancis menggunakan être untuk perbuatan dan juga keadaan, dan kala biasanya membezakannya: la porte a été fermée à minuit (ditutup pada tengah malam), la porte est fermée (dalam keadaan tertutup)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Cette église a été construite au douzième siècle.",
+						"translation": "Gereja ini dibina pada abad kedua belas.",
+						"focus": "construite",
+						"distractors": [
+							"construit",
+							"construites",
+							"construits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Le voleur a été arrêté par la police.",
+						"translation": "Pencuri itu telah ditangkap oleh polis.",
+						"focus": "par",
+						"distractors": [
+							"de",
+							"pour",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Ce professeur est respecté de tous ses élèves.",
+						"translation": "Guru ini dihormati oleh semua muridnya.",
+						"focus": "de",
+						"distractors": [
+							"pour",
+							"à",
+							"avec"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Hier soir, on m'a volé mon vélo.",
+						"translation": "Malam tadi, basikal saya dicuri orang.",
+						"focus": "m'a volé",
+						"distractors": [
+							"j'ai été volé",
+							"suis volé",
+							"m'est volé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Les résultats seront publiés la semaine prochaine.",
+						"translation": "Keputusan akan diumumkan minggu depan.",
+						"focus": "seront publiés",
+						"distractors": [
+							"seront publié",
+							"auront publiés",
+							"seront publiées"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Le sommet de la montagne était couvert de neige.",
+						"translation": "Puncak gunung itu diliputi salji.",
+						"focus": "couvert",
+						"distractors": [
+							"couverte",
+							"couverts",
+							"couvrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "La réunion a été annulée à cause de la grève.",
+						"translation": "Mesyuarat itu telah dibatalkan kerana mogok.",
+						"focus": "a été annulée",
+						"distractors": [
+							"a annulée",
+							"est été annulée",
+							"a été annulé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Le blessé a été transporté à l'hôpital.",
+						"translation": "Lelaki yang cedera itu telah dibawa ke hospital.",
+						"focus": "transporté",
+						"distractors": [
+							"transportée",
+							"transporter",
+							"transportés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"par",
+					"de",
+					"on",
+					"construire",
+					"arrêter",
+					"respecter",
+					"couvrir",
+					"voler"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Reported speech: statements and the tense shift",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "Cakap pindah: ayat penyata dan peralihan kala",
+				"summary": "Cakap pindah menukar Il dit : « Je suis fatigué » kepada il dit qu'il est fatigué. Selepas kata kerja pelaporan dalam kala lampau, kala berundur: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel. Ayat perintah menjadi de + infinitif.",
+				"pattern": [
+					"Elle dit qu'elle est fatiguée. (kata kerja pelaporan dalam présent: tiada peralihan)",
+					"Elle a dit qu'elle était fatiguée, qu'elle avait fini, qu'elle viendrait.",
+					"perintah → de + infinitif: Il m'a dit de l'attendre. que tidak pernah digugurkan"
+				],
+				"body": [
+					"Cakap pindah (le discours indirect) meletakkan kata-kata seseorang dalam klausa que. Kata ganti nama dan kata milik berubah mengikut penutur baharu: « Je suis prête » menjadi elle dit qu'elle est prête; « C'est mon livre » menjadi il dit que c'est son livre. Que wajib ada, sedangkan dalam bahasa Melayu bahawa boleh digugurkan: dia kata dia letih, il dit qu'il est fatigué. Kata kerja pelaporan yang biasa ialah dire, répondre, expliquer, annoncer, affirmer, ajouter, promettre, raconter. Apabila kata kerja pelaporan dalam présent atau futur, kala tidak berubah: ma sœur dit qu'elle n'aime pas le poisson.",
+					"Apabila kata kerja pelaporan dalam kala lampau, kala berundur setapak. Présent menjadi imparfait: « Je suis fatiguée » → elle a dit qu'elle était fatiguée. Passé composé menjadi plus-que-parfait: « J'ai vu ce film » → il a dit qu'il avait vu ce film. Futur menjadi conditionnel présent: « Je vous appellerai » → elle a promis qu'elle nous appellerait; futur antérieur menjadi conditionnel passé. Imparfait, plus-que-parfait, conditionnel dan subjonctif tidak berubah. Apabila isinya masih benar hari ini, pertuturan sering mengekalkan présent: il m'a dit qu'il habite à Lyon.",
+					"Kata-kata masa dan tempat turut berubah mengikut sudut pandangan: aujourd'hui menjadi ce jour-là, demain menjadi le lendemain, hier menjadi la veille, la semaine prochaine menjadi la semaine suivante, ici menjadi là. « Je partirai demain » → il a dit qu'il partirait le lendemain. Perintah atau permintaan dalam bentuk imperatif menjadi de + infinitif: « Restez ensemble ! » → le guide nous a demandé de rester ensemble; « Ne m'attends pas » → elle m'a dit de ne pas l'attendre.",
+					"Dalam bahasa Melayu, kata kerja tidak berubah dalam cakap pindah (dia berkata dia letih), jadi peralihan kala ini perlu dilatih. Dua perangkap lain ialah que yang wajib dan infinitif dengan de untuk perintah (dia suruh saya tunggu, il m'a dit d'attendre). Bahasa Perancis tidak mempunyai modus khas untuk cakap pindah, hanya peralihan kala dalam indikatif, dan que sentiasa kekal: il a dit qu'il était fatigué."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "Il m'a dit qu'il avait vu ce film la veille.",
+						"translation": "Dia memberitahu saya bahawa dia telah menonton filem itu sehari sebelumnya. (dia: lelaki)",
+						"focus": "avait vu",
+						"distractors": [
+							"avait vue",
+							"avais vu",
+							"avait voir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "Elle a promis qu'elle nous appellerait le lendemain.",
+						"translation": "Dia berjanji bahawa dia akan menelefon kami keesokan harinya. (dia: perempuan)",
+						"focus": "appellerait",
+						"distractors": [
+							"appellera",
+							"appellerais",
+							"appeler"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "Paul a expliqué qu'il ne pouvait pas venir ce jour-là.",
+						"translation": "Paul menjelaskan bahawa dia tidak dapat datang pada hari itu.",
+						"focus": "pouvait",
+						"distractors": [
+							"peut",
+							"puisse",
+							"pouvoir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Le guide nous a demandé de rester ensemble.",
+						"translation": "Pemandu pelancong meminta kami supaya terus bersama-sama.",
+						"focus": "de rester",
+						"distractors": [
+							"que rester",
+							"rester",
+							"à rester"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "Ma sœur dit qu'elle n'aime pas le poisson.",
+						"translation": "Adik perempuan saya kata dia tidak suka ikan.",
+						"focus": "aime",
+						"distractors": [
+							"aimer",
+							"aimes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "Il a annoncé qu'il partirait à la retraite en juin.",
+						"translation": "Dia mengumumkan bahawa dia akan bersara pada bulan Jun.",
+						"focus": "partirait",
+						"distractors": [
+							"partirais",
+							"partir",
+							"parte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-7",
+						"text": "Tu m'as dit que tu avais déjà réservé l'hôtel.",
+						"translation": "Awak beritahu saya yang awak sudah pun menempah hotel.",
+						"focus": "avais",
+						"distractors": [
+							"étais",
+							"avait",
+							"aies"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-8",
+						"text": "Il a répondu que ce n'était pas sa faute.",
+						"translation": "Dia menjawab bahawa itu bukan salahnya.",
+						"focus": "sa",
+						"distractors": [
+							"son",
+							"mon",
+							"ses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dire",
+					"répondre",
+					"expliquer",
+					"demander",
+					"promettre",
+					"annoncer",
+					"lendemain",
+					"veille"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Reported questions (si, ce que, ce qui)",
+			"lesson": {
+				"id": "b1-reported-questions",
+				"level": "b1",
+				"title": "Soalan dalam cakap pindah (si, ce que, ce qui)",
+				"summary": "Soalan dalam cakap pindah tiada songsangan dan tiada est-ce que. Soalan ya/tidak mengambil si (il me demande si je viens); kata tanya kekal (où, quand, pourquoi); qu'est-ce que menjadi ce que dan qu'est-ce qui menjadi ce qui.",
+				"pattern": [
+					"Tu viens ? → Il me demande si je viens. (s'il, tetapi si elle)",
+					"Qu'est-ce que tu veux ? → ce que tu veux; Qu'est-ce qui se passe ? → ce qui se passe",
+					"Où vas-tu ? → Il me demande où je vais. Peralihan kala sama seperti ayat penyata"
+				],
+				"body": [
+					"Soalan dalam cakap pindah (l'interrogation indirecte) mengikuti kata kerja seperti demander, se demander, vouloir savoir, ne pas savoir, dire (dis-moi...), expliquer. Susunan biasa subjek + kata kerja dikekalkan, tanpa songsangan, tanpa est-ce que dan tanpa tanda soal, kecuali jika seluruh ayat itu ialah soalan. Soalan ya/tidak dimulakan dengan si, yang hanya disingkatkan sebelum il dan ils: « Tu as faim ? » → elle m'a demandé si j'avais faim; je me demande s'il va pleuvoir.",
+					"Kata tanya tidak berubah: où, quand, comment, pourquoi, combien, qui, quel, lequel. « Où habite-t-il ? » → je ne sais pas où il habite; « Pourquoi êtes-vous en retard ? » → le professeur nous a demandé pourquoi nous étions en retard. Jika subjeknya kata nama, kata kerja yang pendek boleh terletak sebelumnya: je ne sais pas où habite Paul betul, tetapi tidak boleh begitu dengan kata ganti nama (où habite-t-il hanya untuk soalan langsung).",
+					"Bentuk dengan qu'est-ce berubah. Qu'est-ce que (apa, sebagai objek) menjadi ce que: « Qu'est-ce qu'il veut dire ? » → je me demande ce qu'il veut dire. Qu'est-ce qui (apa, sebagai subjek) menjadi ce qui: « Qu'est-ce qui ne va pas ? » → dis-moi ce qui ne va pas. Sebelum infinitif, bahasa Perancis menggunakan quoi, atau que dalam gaya yang cermat: je ne sais pas quoi faire, je ne savais plus que dire. Peralihan kala bagi ayat penyata dalam cakap pindah juga berlaku apabila kata kerja utama dalam kala lampau: il voulait savoir quand le magasin ouvrait.",
+					"Si di sini sepadan dengan sama ada dalam bahasa Melayu, manakala apa yang meliputi ce que dan juga ce qui; pilih ce qui apabila apa yang ialah subjek kata kerja berikutnya. Pelajar sering mengekalkan bentuk soalan langsung di dalam ayat: je me demande qu'est-ce qu'il veut memang kedengaran dalam pertuturan santai, tetapi bukan bahasa baku. Oleh sebab si ini bermaksud sama ada, si boleh diikuti futur atau conditionnel, tidak seperti si untuk syarat: je me demande s'il viendra."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-questions-1",
+						"text": "Elle m'a demandé si j'avais faim.",
+						"translation": "Dia bertanya kepada saya sama ada saya lapar.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"est-ce que",
+							"ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-2",
+						"text": "Je me demande ce qu'il veut dire.",
+						"translation": "Saya tertanya-tanya apa yang dia maksudkan.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"qu'est-ce qu'il",
+							"quoi il",
+							"qu'il"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-3",
+						"text": "Dis-moi ce qui ne va pas.",
+						"translation": "Beritahulah saya apa yang tidak kena.",
+						"focus": "ce qui",
+						"distractors": [
+							"qu'est-ce qui",
+							"ce que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-4",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Saya tidak tahu di mana dia tinggal.",
+						"focus": "il habite",
+						"distractors": [
+							"habite-t-il",
+							"est-ce qu'il habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-5",
+						"text": "Le client voulait savoir quand le magasin ouvrait.",
+						"translation": "Pelanggan itu ingin tahu bila kedai itu dibuka.",
+						"focus": "ouvrait",
+						"distractors": [
+							"ouvert",
+							"ouvrir",
+							"ouvrais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-6",
+						"text": "Ils se demandent s'il va pleuvoir demain.",
+						"translation": "Mereka tertanya-tanya sama ada hujan akan turun esok.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"qu'il",
+							"s'ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-7",
+						"text": "Je ne sais pas quoi faire ce week-end.",
+						"translation": "Saya tidak tahu hendak buat apa hujung minggu ini.",
+						"focus": "quoi",
+						"distractors": [
+							"ce que",
+							"qu'est-ce que",
+							"quel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-questions-8",
+						"text": "Le professeur nous a demandé pourquoi nous étions en retard.",
+						"translation": "Guru bertanya kepada kami mengapa kami lewat.",
+						"focus": "nous étions",
+						"distractors": [
+							"étions-nous",
+							"est-ce que nous étions"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"demander",
+					"savoir",
+					"si",
+					"ce",
+					"quoi",
+					"où",
+					"pourquoi",
+					"comment"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Relative pronouns lequel, auquel, duquel",
+			"lesson": {
+				"id": "b1-relative-lequel",
+				"level": "b1",
+				"title": "Kata ganti nama relatif lequel, auquel, duquel",
+				"summary": "Selepas kata sendi nama, kata ganti nama relatif untuk benda ialah lequel, laquelle, lesquels, lesquelles: la raison pour laquelle. Dengan à, bentuknya auquel, auxquels, auxquelles (à laquelle kekal); dengan de, duquel, selepas frasa seperti près de atau à côté de.",
+				"pattern": [
+					"kata sendi + lequel (bersesuaian): le stylo avec lequel j'écris, la raison pour laquelle",
+					"à + lequel → auquel, auxquels, auxquelles (tetapi à laquelle): le projet auquel je pense",
+					"de + lequel → duquel selepas près de, à côté de: le parc près duquel nous habitons"
+				],
+				"body": [
+					"Apabila klausa relatif bergantung pada kata sendi nama (avec, pour, dans, sur, sans, entre...), kata ganti nama untuk benda ialah lequel, yang bersesuaian dengan kata nama yang digantikannya: lequel (maskulin tunggal), laquelle (feminin tunggal), lesquels (maskulin jamak), lesquelles (feminin jamak). Le stylo avec lequel j'ai signé, la raison pour laquelle je suis parti, les outils sans lesquels on ne peut rien faire, la maison dans laquelle j'ai grandi. Untuk tempat, où juga lazim sebagai ganti dans + lequel: la maison où j'ai grandi.",
+					"Dengan à, bentuk maskulin dan bentuk jamak bergabung seperti kata sandang: auquel, auxquels, auxquelles; hanya à laquelle kekal sebagai dua kata. Anda memerlukannya dengan kata kerja dan ungkapan yang mengambil à: penser à, participer à, assister à, s'intéresser à, répondre à. Le concours auquel j'ai participé, les questions auxquelles tu dois répondre, la conférence à laquelle j'ai assisté. Dengan de, bentuknya ialah duquel, desquels, desquelles (de laquelle kekal), yang digunakan selepas frasa sendi yang berakhir dengan de: près de, à côté de, au milieu de, en face de, au bord de, à cause de. Le parc près duquel nous habitons, la rivière au bord de laquelle on a pique-niqué.",
+					"Untuk orang, bahasa Perancis lebih suka qui selepas kata sendi nama: la collègue avec qui je travaille, l'ami à qui j'ai prêté ma voiture; lequel boleh digunakan (avec laquelle) dan memang digunakan selepas parmi dan entre: les candidats parmi lesquels... Selepas de sahaja, gunakan dont, bukan duquel: le livre dont je parle, l'ami dont je t'ai parlé. Tetapi dont tidak pernah mengikuti frasa seperti près de: bukan le parc près dont, sebaliknya le parc près duquel.",
+					"Dalam bahasa Melayu, klausa dengan yang biasanya tidak bermula dengan kata sendi nama; kita menyusun ayat dengan cara lain, misalnya pen yang saya gunakan untuk menandatangani kontrak, atau menggugurkan kata sendi itu, seperti sebab saya pergi. Dalam bahasa Perancis, kata sendi nama tidak boleh digugurkan dan tidak boleh ditinggalkan di hujung klausa; ia mesti berada di hadapan: le stylo avec lequel j'ai signé."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-lequel-1",
+						"text": "Voici la raison pour laquelle je suis parti.",
+						"translation": "Inilah sebabnya saya pergi.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"que",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-2",
+						"text": "C'est le stylo avec lequel j'ai signé le contrat.",
+						"translation": "Itulah pen yang saya gunakan untuk menandatangani kontrak itu.",
+						"focus": "lequel",
+						"distractors": [
+							"laquelle",
+							"que",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-3",
+						"text": "Le concours auquel j'ai participé était très difficile.",
+						"translation": "Pertandingan yang saya sertai itu sangat sukar.",
+						"focus": "auquel",
+						"distractors": [
+							"à lequel",
+							"duquel",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-4",
+						"text": "Les questions auxquelles tu dois répondre sont au verso.",
+						"translation": "Soalan-soalan yang mesti awak jawab ada di halaman belakang.",
+						"focus": "auxquelles",
+						"distractors": [
+							"auxquels",
+							"à lesquelles",
+							"desquelles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-5",
+						"text": "La conférence à laquelle j'ai assisté était passionnante.",
+						"translation": "Syarahan yang saya hadiri itu sungguh menarik.",
+						"focus": "à laquelle",
+						"distractors": [
+							"auquelle",
+							"à lequel",
+							"à quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-6",
+						"text": "Le parc près duquel nous habitons est très calme.",
+						"translation": "Taman yang berdekatan dengan tempat tinggal kami sangat tenang.",
+						"focus": "duquel",
+						"distractors": [
+							"dont",
+							"lequel",
+							"auquel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-7",
+						"text": "C'est une collègue avec qui je m'entends très bien.",
+						"translation": "Dia rakan sekerja yang sangat serasi dengan saya. (rakan sekerja: perempuan)",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-lequel-8",
+						"text": "La maison dans laquelle j'ai grandi a été vendue.",
+						"translation": "Rumah tempat saya membesar telah dijual.",
+						"focus": "laquelle",
+						"distractors": [
+							"lequel",
+							"quoi",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lequel",
+					"auquel",
+					"duquel",
+					"qui",
+					"dont",
+					"raison",
+					"près",
+					"côté"
+				]
+			}
+		}
+	]
+}

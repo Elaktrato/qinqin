@@ -1,0 +1,2177 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Passato prossimo with essere and agreement",
+			"lesson": {
+				"id": "a2-passato-prossimo-essere",
+				"level": "a2",
+				"title": "Passato prossimo dengan essere: sono andata, siamo partiti",
+				"summary": "Kata kerja pergerakan, keberadaan dan perubahan, serta essere sendiri, membentuk passato prossimo dengan essere: sono andato, è nata, siamo rimasti. Dengan essere, partisipel bersesuaian dengan subjek seperti kata adjektif: -o, -a, -i, -e.",
+				"pattern": [
+					"sono, sei, è, siamo, siete, sono + partisipel: andato, partito, venuto, stato",
+					"Marco è andato, Anna è andata, i ragazzi sono andati, le ragazze sono andate",
+					"andare, venire, arrivare, partire, uscire, entrare, tornare, restare, nascere, morire"
+				],
+				"body": [
+					"Anda sudah mengenal passato prossimo dengan avere: ho mangiato, hai visto. Sekumpulan besar kata kerja memakai essere. Kebanyakannya menyatakan pergerakan dari satu tempat ke tempat lain (andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere, cadere), keadaan tinggal di sesuatu tempat (restare, rimanere, stare) atau perubahan keadaan (nascere, morire, diventare, crescere). Essere sendiri juga memakai essere, dan partisipelnya ialah stato: sono stato a Roma (saya pernah pergi ke Rom / saya berada di Rom). Stare mempunyai partisipel yang sama, maka sono stata a casa boleh bermaksud saya berada di rumah atau saya tinggal sahaja di rumah.",
+					"Dengan essere, partisipel berkelakuan seperti kata adjektif: bentuknya bersesuaian dengan subjek dari segi jantina tatabahasa dan bilangan. Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite. Kumpulan campuran memakai bentuk maskulin jamak: Giulia e Marco sono partiti. Oleh itu, perempuan berkata sono andata dan lelaki berkata sono andato, dan dengan Lei yang formal akhirannya mengikut orang sebenar yang anda sapa: Signora, è arrivata bene? Dengan avere pula, partisipel biasanya kekal dengan -o: Giulia ha mangiato, bukan ha mangiata.",
+					"Kedua-dua bahagian kata kerja ini membentuk satu blok. Non terletak sebelum kata kerja bantu (non sono uscito), dan hanya adverba pendek seperti già, appena, mai, ancora dan sempre terletak antara kata kerja bantu dengan partisipel: sono già partiti, è appena arrivata, non sono mai stato a Bari. Unsur lain, misalnya masa atau tempat, terletak selepas partisipel atau pada awal ayat: ieri sono andata al mare, sono andata al mare ieri.",
+					"Dalam bahasa Melayu, sudah atau telah tidak berubah mengikut kata kerja: sudah makan, sudah pergi. Oleh itu, pelajar mudah memakai avere untuk semua kata kerja dan berkata ho andato, yang salah: saya telah pergi ialah sono andato atau sono andata. Namun begitu, bukan semua kata kerja yang anda sangka memakai essere memang memakainya, dan pelajaran berikutnya menunjukkan bila panduan mudah ini tidak berlaku. Kesilapan yang paling lazim, apa pun bahasa ibunda pelajar, ialah lupa akan kesesuaian: perempuan yang berkata sono andato atau sono stato akan dibetulkan oleh guru bahasa Itali, maka semaklah akhiran setiap kali anda memakai essere."
+				],
+				"examples": [
+					{
+						"id": "a2-passato-prossimo-essere-1",
+						"text": "Ieri sera Giulia è andata al cinema con le amiche.",
+						"translation": "Malam tadi Giulia pergi ke pawagam bersama kawan-kawan perempuannya.",
+						"focus": "è andata",
+						"distractors": [
+							"ha andata",
+							"è andato",
+							"ha andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-2",
+						"text": "Siamo arrivati a Napoli alle dieci di sera.",
+						"translation": "Kami tiba di Naples pada pukul sepuluh malam.",
+						"focus": "arrivati",
+						"distractors": [
+							"arrivato",
+							"arrivare",
+							"arrivando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-3",
+						"text": "Signora, è mai stata a Venezia?",
+						"translation": "Puan, pernahkah puan pergi ke Venice?",
+						"focus": "stata",
+						"distractors": [
+							"stato",
+							"essuta",
+							"avuta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-4",
+						"text": "Mia nonna è nata a Perugia.",
+						"translation": "Nenek saya dilahirkan di Perugia.",
+						"focus": "è nata",
+						"distractors": [
+							"ha nata",
+							"è nato",
+							"ha nato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-5",
+						"text": "Sono andata a piedi, ma mio marito ha preso l'autobus.",
+						"translation": "Saya pergi dengan berjalan kaki, tetapi suami saya naik bas.",
+						"focus": "Sono andata",
+						"distractors": [
+							"Ho andata",
+							"Ho andato",
+							"Sono andare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-6",
+						"text": "I ragazzi sono usciti alle otto e sono tornati a mezzanotte.",
+						"translation": "Budak-budak lelaki itu keluar pada pukul lapan dan pulang pada tengah malam.",
+						"focus": "sono tornati",
+						"distractors": [
+							"hanno tornato",
+							"sono tornato",
+							"sono tornate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-7",
+						"text": "Le mie sorelle sono rimaste a casa tutto il giorno.",
+						"translation": "Adik-beradik perempuan saya tinggal di rumah sepanjang hari.",
+						"focus": "rimaste",
+						"distractors": [
+							"rimasti",
+							"rimasto",
+							"rimanute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Irregular participles",
+			"lesson": {
+				"id": "a2-irregular-participles",
+				"level": "a2",
+				"title": "Partisipel tak sekata: fatto, detto, preso, visto, scritto, venuto",
+				"summary": "Banyak kata kerja lazim, kebanyakannya kata kerja -ere, mempunyai partisipel tak sekata: fare → fatto, dire → detto, prendere → preso, vedere → visto, scrivere → scritto, venire → venuto. Cara pemakaiannya sama dengan yang sekata: ho fatto, è venuta.",
+				"pattern": [
+					"fare → fatto, dire → detto, leggere → letto, scrivere → scritto, rompere → rotto",
+					"prendere → preso, mettere → messo, chiudere → chiuso, decidere → deciso, spendere → speso",
+					"vedere → visto, chiedere → chiesto, rispondere → risposto, aprire → aperto, venire → venuto"
+				],
+				"body": [
+					"Partisipel sekata berakhir dengan -ato (parlare → parlato), -uto (vendere → venduto) dan -ito (dormire → dormito). Hampir semua kata kerja -are dan kebanyakan kata kerja -ire mengikut peraturan ini, tetapi banyak kata kerja harian -ere, terutamanya yang bertekanan pada kata dasar (prèndere, lèggere, scrìvere), mempunyai partisipel tak sekata. Bentuk ini terbahagi kepada beberapa keluarga mengikut akhirannya: -tto (fatto, detto, letto, scritto, rotto, tradotto daripada tradurre), -so (preso, messo, chiuso, deciso, acceso, speso, perso), -sto (visto, chiesto, risposto, rimasto) dan -rto (aperto, offerto, coperto, morto). Beberapa bentuk lagi patut dipelajari satu demi satu: bere → bevuto, vivere → vissuto, nascere → nato, scegliere → scelto, venire → venuto, essere → stato.",
+					"Kata kerja yang dibina daripada kata kerja lain mengekalkan partisipelnya: rifare → rifatto, riprendere → ripreso, promettere → promesso, permettere → permesso, descrivere → descritto, sorprendere → sorpreso, rivedere → rivisto. Beberapa kata kerja mempunyai dua bentuk: perdere → perso atau perduto, dan vedere → visto atau veduto. Dalam kedua-dua kes, bentuk pendek ialah bentuk harian; perduto berbunyi formal dan veduto berbunyi kuno, maka gunakan perso dan visto.",
+					"Partisipel tak sekata mengikut peraturan yang sama dengan partisipel sekata. Dengan avere, bentuknya biasanya kekal dengan -o: Anna ha letto il libro, abbiamo preso un caffè (kami minum kopi). Dengan essere, bentuknya bersesuaian dengan subjek: Anna è venuta, i ragazzi sono rimasti, Luca è nato a Bari. Ingat bahawa konsonan berganda benar-benar panjang: fatto, detto, letto, scritto, rotto. Fato dengan satu t ialah kata lain (takdir), maka pastikan t berganda itu kedengaran.",
+					"Pelajar sering menjadikan kata kerja ini sekata lalu berkata prenduto, chiuduto, mettuto, aprito atau vedduto. Kanak-kanak Itali juga berbuat demikian, tetapi orang dewasa segera mendengarnya sebagai kesalahan. Kata kerja Melayu tidak mempunyai bentuk partisipel seperti ini, maka hafallah setiap bentuk bersama-sama infinitifnya sebagai satu pasangan. Sebahagian besarnya memang kerja hafalan: sebutkan pasangan itu dengan kuat, prendere preso, mettere messo, chiedere chiesto, scrivere scritto, aprire aperto, sehingga partisipelnya keluar tanpa perlu difikirkan."
+				],
+				"examples": [
+					{
+						"id": "a2-irregular-participles-1",
+						"text": "Che cosa hai fatto domenica?",
+						"translation": "Apa yang awak buat pada hari Ahad lalu?",
+						"focus": "fatto",
+						"distractors": [
+							"fatuto",
+							"faciuto",
+							"fato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-2",
+						"text": "Ho chiesto un'informazione al vigile.",
+						"translation": "Saya telah meminta maklumat daripada pegawai polis trafik.",
+						"focus": "chiesto",
+						"distractors": [
+							"chieduto",
+							"chiedito",
+							"chiesta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-3",
+						"text": "Ieri sera abbiamo visto un film di Fellini.",
+						"translation": "Malam tadi kami menonton sebuah filem Fellini.",
+						"focus": "visto",
+						"distractors": [
+							"vedito",
+							"vedduto",
+							"visti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-4",
+						"text": "Chi ha aperto la finestra?",
+						"translation": "Siapa yang membuka tingkap itu?",
+						"focus": "aperto",
+						"distractors": [
+							"aprito",
+							"apruto",
+							"aperta"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-5",
+						"text": "Luca ha preso il treno delle sette.",
+						"translation": "Luca telah menaiki kereta api pukul tujuh.",
+						"focus": "preso",
+						"distractors": [
+							"prenduto",
+							"presto",
+							"prendito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-6",
+						"text": "Mia sorella è venuta a trovarmi.",
+						"translation": "Kakak saya datang menjenguk saya.",
+						"focus": "venuta",
+						"distractors": [
+							"venita",
+							"venuto",
+							"vienuta"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-7",
+						"text": "Non ho ancora scritto la mail al professore.",
+						"translation": "Saya masih belum menulis e-mel kepada guru itu.",
+						"focus": "scritto",
+						"distractors": [
+							"scrivuto",
+							"scrivito",
+							"scritta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Avere or essere?",
+			"lesson": {
+				"id": "a2-avere-or-essere",
+				"level": "a2",
+				"title": "Avere atau essere? Pergerakan, perubahan, refleksif dan kata kerja yang menerima kedua-duanya",
+				"summary": "Kata kerja dengan objek langsung memakai avere. Essere dipakai dengan kebanyakan kata kerja pergerakan dan perubahan, kata kerja refleksif (mi sono alzato) serta costare, durare, bastare. Ada yang menerima kedua-duanya: ho cominciato il lavoro, tetapi il film è cominciato.",
+				"pattern": [
+					"dengan objek → avere: ho finito il libro; subjek sendiri berubah → essere: la lezione è finita",
+					"kata kerja refleksif → essere: mi sono alzato, ci siamo divertiti, si è vestita",
+					"kedua-duanya: cominciare, finire, cambiare, passare, aumentare, salire, scendere, correre"
+				],
+				"body": [
+					"Satu panduan mudah merangkumi kebanyakan kata kerja. Kata kerja dengan objek langsung memakai avere, kecuali jika kata kerja itu refleksif: ho mangiato una pizza, ho visto Marco, ho comprato il pane. Banyak kata kerja tanpa objek juga memakai avere, terutamanya yang menyatakan kegiatan: ho dormito, ho lavorato, ho camminato, ho viaggiato, ho telefonato, ho riso. Essere dipakai dengan kata kerja yang subjeknya bergerak ke arah atau meninggalkan sesuatu tempat, tinggal di sesuatu tempat atau berubah (sono andato, è rimasta, è diventato), dan dengan kata kerja yang subjeknya ialah benda dan yang terkesan ialah orang: è costato, è durato, è bastato, è successo, mi è piaciuto. Contohnya: Quanto è costato? (Berapa harganya?), Il concerto è durato tre ore (Konsert itu berlangsung selama tiga jam).",
+					"Kata kerja refleksif dan kata kerja berkata ganti nama sentiasa memakai essere, dan partisipelnya bersesuaian dengan subjek: mi sono svegliata (penutur perempuan), ti sei divertito?, ci siamo sposati nel 2010, si sono seduti. Hal ini benar walaupun ada objek juga: mi sono lavato le mani. Kata ganti nama terletak dahulu, kemudian barulah bentuk essere: mi sono, bukan ho mi atau mi ho.",
+					"Sesetengah kata kerja menerima kedua-duanya, dengan perubahan makna. Cominciare, iniziare, finire, cambiare, passare, aumentare, diminuire dan migliorare memakai avere apabila seseorang melakukan perbuatan itu terhadap sesuatu (Il professore ha cominciato la lezione, Ho cambiato casa) dan essere apabila benda itu sendiri bermula, berakhir atau berubah (La lezione è cominciata alle nove, Marco è cambiato molto). Salire, scendere dan correre memakai essere untuk pergerakan ke sesuatu tempat (Sono sceso dal treno, È corso a casa) dan avere apabila ada objek atau tiada tempat tujuan (Ho sceso le scale, Ho corso per un'ora). Kata kerja cuaca menerima kedua-duanya: è piovuto dan ha piovuto sama-sama betul.",
+					"Dalam bahasa Melayu, sudah dan telah sesuai dengan semua kata kerja ini, maka tiada petunjuk daripada bahasa kita. Dua kesilapan yang lazim ialah ho andato dan mi ho alzato. Beberapa kata kerja mengejutkan semua pelajar: il film è cominciato, ho nuotato (tiada tempat tujuan, maka avere), è costato molto, mi è piaciuto. Bagi kata kerja yang menerima kedua-duanya, tanyalah diri anda sama ada terdapat objek: il film è cominciato (tiada objek, essere), tetapi ho cominciato il lavoro (ada objek, avere)."
+				],
+				"examples": [
+					{
+						"id": "a2-avere-or-essere-1",
+						"text": "Il film è cominciato con mezz'ora di ritardo.",
+						"translation": "Filem itu bermula lewat setengah jam.",
+						"focus": "è cominciato",
+						"distractors": [
+							"ha cominciato",
+							"è cominciata",
+							"ha cominciata"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-2",
+						"text": "Abbiamo cominciato il corso d'italiano a settembre.",
+						"translation": "Kami memulakan kursus bahasa Itali pada bulan September.",
+						"focus": "Abbiamo cominciato",
+						"distractors": [
+							"Siamo cominciati",
+							"Abbiamo cominciati",
+							"Siamo cominciato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-3",
+						"text": "Stamattina mi sono svegliata alle sei.",
+						"translation": "Pagi tadi saya terjaga pada pukul enam. (penutur perempuan)",
+						"focus": "mi sono svegliata",
+						"distractors": [
+							"mi ho svegliata",
+							"ho mi svegliato",
+							"mi ho svegliato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-4",
+						"text": "Ieri ho camminato per tre ore.",
+						"translation": "Semalam saya berjalan kaki selama tiga jam.",
+						"focus": "ho camminato",
+						"distractors": [
+							"sono camminato",
+							"sono camminata",
+							"ho camminata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-5",
+						"text": "Quanto è costato il biglietto?",
+						"translation": "Berapakah harga tiket itu? (tiket sudah dibeli)",
+						"focus": "è costato",
+						"distractors": [
+							"ha costato",
+							"è costata",
+							"ha costata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-6",
+						"text": "Siamo scesi dal treno a Firenze.",
+						"translation": "Kami turun dari kereta api di Florence.",
+						"focus": "Siamo scesi",
+						"distractors": [
+							"Abbiamo sceso",
+							"Siamo sceso",
+							"Abbiamo scesi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-7",
+						"text": "I prezzi sono aumentati molto quest'anno.",
+						"translation": "Harga barang telah banyak naik tahun ini.",
+						"focus": "sono aumentati",
+						"distractors": [
+							"hanno aumentato",
+							"sono aumentato",
+							"hanno aumentati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Già, ancora, non ancora, appena, mai",
+			"lesson": {
+				"id": "a2-gia-ancora",
+				"level": "a2",
+				"title": "Già, ancora, non ancora, appena, mai: sudah, masih, belum, baru sahaja, pernah",
+				"summary": "Già (sudah), appena (baru sahaja), mai (pernah), non... ancora (belum) dan non... mai (tidak pernah) terletak antara kata kerja bantu dengan partisipel: ho già mangiato, è appena arrivata, non sono ancora partiti. Ancora sahaja bermaksud masih, lagi atau tambah lagi.",
+				"pattern": [
+					"avere / essere + già / appena / mai + partisipel: ho già visto, è appena uscito, sei mai stato?",
+					"non + kata kerja bantu + ancora / mai + partisipel: non ho ancora finito, non sono mai stato a Bari",
+					"ancora = masih / lagi / tambah lagi: abita ancora qui, hai perso ancora le chiavi?, ancora un caffè"
+				],
+				"body": [
+					"Dalam passato prossimo, adverba pendek ini terletak antara kata kerja bantu dengan partisipel: Ho già mangiato (Saya sudah makan), È appena arrivata (Dia baru sahaja sampai), Sei mai stato in Sicilia? (Pernahkah awak pergi ke Sicily?). Dalam ayat nafi, non terletak sebelum kata kerja bantu, dan ancora atau mai selepasnya: Non ho ancora mangiato (Saya belum makan), Non sono mai stato in Sicilia (Saya tidak pernah pergi ke Sicily). Penafian dalam bahasa Itali terdiri daripada dua bahagian: non... ancora, non... mai. Mai pada awal ayat tanpa non hanya untuk penegasan: Mai visto una cosa del genere! (Tak pernah saya tengok benda macam ini!).",
+					"Ancora sahaja mempunyai tiga makna: masih (Abiti ancora a Bologna? Awak masih tinggal di Bologna?), lagi dalam erti sekali lagi (Hai perso ancora le chiavi? Awak hilang kunci lagi?) dan tambah lagi (Vuoi ancora un po' di pane? Awak mahu roti sedikit lagi?). Lawan bagi masih ialah non... più, iaitu tidak lagi: Non abito più a Bologna (Saya tidak lagi tinggal di Bologna). Già dalam soalan sering menunjukkan rasa hairan: Sei già qui? (Awak sudah sampai?), dan Già! sahaja ialah cara yang lazim untuk bersetuju: Betul! Memang!",
+					"Bahasa Itali tidak mempunyai kala khas untuk baru sahaja: appena + passato prossimo sudah memadai (È appena uscito, Dia baru sahaja keluar). Pada awal klausa, appena bermaksud sebaik sahaja: Appena arrivo, ti chiamo (Sebaik sahaja saya sampai, saya akan telefon awak). Mai dalam soalan bermaksud pernah: Hai mai mangiato il lampredotto? (Pernahkah awak makan lampredotto?), dan jawapannya ialah No, mai atau No, non l'ho mai mangiato.",
+					"Bahasa Melayu memakai satu kata, belum, sedangkan bahasa Itali memerlukan dua: non dan ancora. Sesetengah pelajar meletakkan ancora di hujung dan berkata non ho mangiato ancora. Anda akan mendengarnya dalam pertuturan, tetapi kedudukan biasa ialah di tengah: non ho ancora mangiato. Kesilapan yang lebih besar ialah menggugurkan non: ho mai visto Roma salah untuk Saya tidak pernah melihat Rom; katakan non ho mai visto Roma. Padanannya dengan bahasa Melayu: già sudah, non... ancora belum, non... mai tidak pernah, mai (dalam soalan) pernah, ancora masih atau lagi, non... più tidak lagi."
+				],
+				"examples": [
+					{
+						"id": "a2-gia-ancora-1",
+						"text": "Grazie, ma ho già mangiato.",
+						"translation": "Terima kasih, tetapi saya sudah makan.",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"più",
+							"neanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-2",
+						"text": "Non ho ancora finito i compiti.",
+						"translation": "Saya belum menyiapkan kerja rumah.",
+						"focus": "Non ho ancora finito",
+						"distractors": [
+							"Ho ancora non finito",
+							"Non ho finito già",
+							"Ancora non finito ho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-3",
+						"text": "Sei mai stata a Matera?",
+						"translation": "Pernahkah awak pergi ke Matera?",
+						"focus": "mai",
+						"distractors": [
+							"nessuno",
+							"niente",
+							"neanche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-4",
+						"text": "Il treno è appena partito.",
+						"translation": "Kereta api itu baru sahaja bertolak.",
+						"focus": "è appena partito",
+						"distractors": [
+							"ha appena partito",
+							"è appena partita",
+							"ha appena partita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-5",
+						"text": "Non abito più a Milano, ma i miei genitori abitano ancora lì.",
+						"translation": "Saya tidak lagi tinggal di Milan, tetapi ibu bapa saya masih tinggal di sana.",
+						"focus": "ancora",
+						"distractors": [
+							"più",
+							"mai",
+							"non ancora"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-6",
+						"text": "Non sono mai stato in Puglia.",
+						"translation": "Saya tidak pernah pergi ke Puglia.",
+						"focus": "Non sono mai stato",
+						"distractors": [
+							"Sono mai stato",
+							"Mai non sono stato",
+							"Non mai sono stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-7",
+						"text": "Vuoi ancora un po' di vino?",
+						"translation": "Awak mahu wain sedikit lagi?",
+						"focus": "ancora",
+						"distractors": [
+							"più",
+							"altro",
+							"mai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"già",
+					"ancora",
+					"appena",
+					"mai"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Direct object pronouns: lo, la, li, le",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama objek langsung: lo, la, li, le (dan l'ho vista)",
+				"summary": "Lo, la, li, le menggantikan objek langsung: Il pane? Lo compro io. Biasanya kata ini terletak sebelum kata kerja yang ditasrifkan dan bercantum pada infinitif. Dalam passato prossimo, lo dan la menjadi l', dan partisipel bersesuaian: l'ho vista, li ho visti.",
+				"pattern": [
+					"mi, ti, lo, la, La, ci, vi, li, le + kata kerja: lo compro, la conosco, non li vedo",
+					"dengan infinitif: voglio comprarlo = lo voglio comprare",
+					"passato prossimo: l'ho visto, l'ho vista, li ho visti, le ho viste"
+				],
+				"body": [
+					"Kata ganti nama objek langsung ialah mi, ti, lo (dia lelaki, benda maskulin), la (dia perempuan, benda feminin), La (sapaan formal), ci, vi, li (mereka atau benda jamak, maskulin atau campuran) dan le (mereka atau benda jamak, feminin). Bahasa Itali tidak mempunyai bentuk neuter untuk benda: anda memilih mengikut jantina tatabahasa kata nama. Il libro? Lo leggo stasera. La pizza? La mangio io. I biscotti? Li compro io. Le chiavi? Le ho io. Lo juga boleh mewakili seluruh gagasan atau ayat: Lo so (Saya tahu), Non lo so (Saya tidak tahu), Lo dico sempre (Saya selalu kata begitu).",
+					"Kata ganti nama terletak sebelum kata kerja yang ditasrifkan, selepas non: Non la conosco. Dengan ayat perintah positif bagi tu, noi dan voi, kata itu bercantum di hujung: Chiamalo! Dengan infinitif, kata itu juga bercantum di hujung, dan infinitif kehilangan -e akhirnya: Devo chiamarlo. Dengan dovere, potere, volere dan sapere, anda juga boleh meletakkannya sebelum seluruh kumpulan: Lo devo chiamare. Kedua-duanya betul dan sama lazim. Dengan kebanyakan kata kerja lain, hanya bentuk bercantum yang boleh dipakai: Ho deciso di comprarlo. Ecco juga menerima kata ganti nama di hujungnya: Eccolo! (Itu pun dia!), Eccole! (Itu pun mereka! atau Ini pun dia! untuk benda jamak feminin).",
+					"Dalam passato prossimo, lo dan la biasanya kehilangan vokalnya sebelum bentuk avere: l'ho visto, l'ha chiamata, l'abbiamo vista. Li dan le tidak begitu: li ho visti, le ho viste. Partisipel bersesuaian dengan lo, la, li dan le: Hai visto Maria? Sì, l'ho vista. I ragazzi? Li ho visti ieri. Le foto? Le ho già mandate. Tanpa akhiran ini, l' sahaja tidak menunjukkan sama ada yang dimaksudkan lelaki atau perempuan, maka kesesuaian itu penting. Dengan mi, ti, ci dan vi, kesesuaian tidak wajib: Mi hai visto? dan Mi hai vista? sama-sama betul apabila penuturnya perempuan.",
+					"Dalam bahasa Melayu, objek biasanya terletak selepas kata kerja, seperti saya kenal dia, maka pelajar berkata conosco lo. Itu salah: lo conosco. Dalam ayat penyata seperti ini, bahasa Itali hanya memakai bentuk bertekanan lui, lei, loro selepas kata kerja, dan hanya untuk menunjukkan pertentangan: Vedo lui, non lei. Perangkap kedua ialah jantina tatabahasa: dia dan -nya dalam bahasa Melayu tidak membezakannya, lalu pelajar memilih lo sahaja, sedangkan la porta ialah feminin, maka la chiudo. Akhir sekali, orang sering lupa akan kesesuaian dengan li dan le: le ho visto untuk kunci adalah salah; yang betul ialah le ho viste."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "Il pane? Lo compro io.",
+						"translation": "Roti itu? Biar saya yang beli.",
+						"focus": "Lo",
+						"distractors": [
+							"La",
+							"Li",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "Conosci Chiara? No, non la conosco.",
+						"translation": "Awak kenal Chiara? Tidak, saya tidak kenal dia.",
+						"focus": "la",
+						"distractors": [
+							"lo",
+							"le",
+							"lei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Mia madre? Devo chiamarla stasera.",
+						"translation": "Emak saya? Saya perlu menelefonnya malam ini.",
+						"focus": "chiamarla",
+						"distractors": [
+							"chiamare la",
+							"chiamarlo",
+							"chiamarle"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "Le chiavi? Le ho lasciate sul tavolo.",
+						"translation": "Kunci-kunci itu? Saya tinggalkan di atas meja.",
+						"focus": "lasciate",
+						"distractors": [
+							"lasciato",
+							"lasciati",
+							"lasciata"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Hai visto Marco? Sì, l'ho visto al bar.",
+						"translation": "Awak ada nampak Marco? Ya, saya nampak dia di bar.",
+						"focus": "l'ho",
+						"distractors": [
+							"gli ho",
+							"li ho",
+							"lo sono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Questi biscotti sono buonissimi: li ha fatti mia nonna.",
+						"translation": "Biskut-biskut ini sedap sekali: nenek saya yang membuatnya.",
+						"focus": "li",
+						"distractors": [
+							"le",
+							"gli",
+							"lo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "Dov'è Marta? Non lo so.",
+						"translation": "Marta di mana? Saya tidak tahu.",
+						"focus": "lo",
+						"distractors": [
+							"gli",
+							"si",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Indirect object pronouns: mi, ti, gli, le",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama objek tak langsung: mi, ti, gli, le, Le, ci, vi, gli / loro",
+				"summary": "Kata ganti nama tak langsung menggantikan a + orang: a Marco → gli, a Sara → le, a Lei → Le. Mi, ti, ci, vi sama rupa dengan bentuk langsung. Untuk kepada mereka, bahasa harian memakai gli; loro selepas kata kerja adalah formal. Partisipel tidak bersesuaian dengannya.",
+				"pattern": [
+					"mi, ti, gli (lelaki), le (perempuan), Le (formal), ci, vi, gli (mereka; formal: loro selepas kata kerja)",
+					"dare, dire, scrivere, regalare, chiedere, rispondere, telefonare a: gli telefono, le scrivo",
+					"passato prossimo: le ho scritto, gli abbiamo risposto (tiada kesesuaian)"
+				],
+				"body": [
+					"Objek tak langsung ialah orang yang diberi, diberitahu atau dikirimi sesuatu. Banyak kata kerja menerimanya dengan a: dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare. Kata ganti nama menggantikan a + orang: a Marco → gli (Gli scrivo una mail), a Giulia → le (Le regalo un libro), a Lei yang formal → Le (Le posso offrire un caffè?). Untuk kepada mereka, penutur memakai gli: Ho visto i ragazzi e gli ho dato le chiavi. Bentuk loro yang lebih lama, yang terletak selepas kata kerja, masih betul dan berbunyi formal atau seperti bahasa tulisan: Ho dato loro le chiavi.",
+					"Kedudukannya sama dengan kata ganti nama langsung: sebelum kata kerja yang ditasrifkan, atau bercantum pada infinitif atau pada ayat perintah positif bagi tu, noi atau voi (Scrivigli!). Gli devo telefonare = Devo telefonargli. Loro ialah pengecualian: kata ini sentiasa terletak selepas kata kerja (Devo telefonare loro). Dalam passato prossimo, partisipel tidak bersesuaian dengan kata ganti nama tak langsung, dan le tidak kehilangan vokalnya: Le ho telefonato (Saya telah membuat panggilan kepadanya), berbanding dengan L'ho chiamata (Saya telah menghubunginya), yang memakai la langsung dan partisipelnya bersesuaian.",
+					"Bahagian yang sukar ialah mengetahui kata kerja mana yang memerlukan a. Telefonare a qualcuno menerima objek tak langsung (gli telefono), tetapi chiamare qualcuno menerima objek langsung (lo chiamo). Chiedere, domandare dan rispondere adalah tak langsung (le chiedo, gli rispondo), manakala aiutare, ringraziare, ascoltare dan aspettare adalah langsung (la aiuto, lo ringrazio, li ascolto, ti aspetto). Pelajari setiap kata kerja bersama kata ganti namanya, seperti yang ditunjukkan dalam kamus: telefonare a qualcuno, aiutare qualcuno.",
+					"Dalam bahasa Melayu, -nya boleh dipakai dalam menelefonnya, membantunya dan memberinya, untuk lelaki dan perempuan, maka pelajar mengelirukan la dengan le: menghubunginya (seorang perempuan) ialah l'ho chiamata, tetapi dengan telefonare bentuknya le ho telefonato, dan saya memberinya buku ialah le ho dato un libro. Berhati-hatilah dengan kata kerja yang tidak sepadan: menelefon seseorang tidak memerlukan kata sendi nama dalam bahasa Melayu, tetapi telefonare memerlukan a: gli telefono. Aiutare pula menerima objek langsung (la aiuto, saya membantunya), manakala chiedere tak langsung: le chiedo. Sebagai kata ganti nama tak langsung, le hanya bermaksud kepada dia perempuan (atau Le, sapaan formal): untuk lelaki sentiasa gli."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Domani Sara compie gli anni: le regalo un libro.",
+						"translation": "Esok hari jadi Sara: saya akan menghadiahkan sebuah buku kepadanya.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"gli",
+							"lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "Ho visto Paolo e gli ho dato le chiavi.",
+						"translation": "Saya berjumpa Paolo dan memberikan kunci kepadanya.",
+						"focus": "gli",
+						"distractors": [
+							"lo",
+							"le",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Signor Rossi, Le posso offrire un caffè?",
+						"translation": "Encik Rossi, boleh saya belanja encik secawan kopi?",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lei",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Giulia? L'ho chiamata ieri e le ho spiegato tutto.",
+						"translation": "Giulia? Saya menelefonnya semalam dan menerangkan segala-galanya kepadanya.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"lei",
+							"lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "Il professore aspetta una risposta: devo scrivergli entro stasera.",
+						"translation": "Profesor itu menunggu jawapan: saya mesti menulis kepadanya selewat-lewatnya malam ini. (profesor lelaki)",
+						"focus": "scrivergli",
+						"distractors": [
+							"scriverlo",
+							"scriverle",
+							"scrivere gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "I bambini hanno fame: gli preparo un panino.",
+						"translation": "Budak-budak itu lapar: saya akan menyediakan sandwic untuk mereka.",
+						"focus": "gli",
+						"distractors": [
+							"li",
+							"le",
+							"loro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "Il direttore ha mandato loro una lettera di scuse.",
+						"translation": "Pengarah itu telah menghantar surat permohonan maaf kepada mereka. (gaya formal)",
+						"focus": "loro",
+						"distractors": [
+							"gli",
+							"li",
+							"le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Combined pronouns: me lo, glielo, ce ne",
+			"lesson": {
+				"id": "a2-combined-pronouns",
+				"level": "a2",
+				"title": "Gabungan kata ganti nama: me lo, te la, glielo, ce ne",
+				"summary": "Apabila kata ganti nama tak langsung bertemu yang langsung, yang tak langsung terletak dahulu, dan mi, ti, ci, vi menjadi me, te, ce, ve: me lo dai? Gli dan le menjadi glie- dan bercantum menjadi satu kata: glielo, gliela, gliene. Ne bergabung dengan cara yang sama: ce ne.",
+				"pattern": [
+					"me, te, ce, ve + lo, la, li, le, ne: me lo dai, te la presto, ce ne sono",
+					"gli / le / Le + lo, la, li, le, ne → glielo, gliela, glieli, gliele, gliene",
+					"infinitif: posso dartelo = te lo posso dare; passato: te l'ho detto, gliel'ho data"
+				],
+				"body": [
+					"Apabila dua kata ganti nama hadir bersama, yang tak langsung terletak dahulu dan vokalnya berubah: mi, ti, ci, vi menjadi me, te, ce, ve. Mi presti la penna? Sì, te la presto (Ya, saya pinjamkan kepada awak). Ci mandi le foto? Ve le mando domani. Kata refleksif si juga begitu dan menjadi se: Si mette il cappotto → Se lo mette (Dia memakainya). Kata ne bergabung seperti lo: Me ne dai un po'? (Boleh beri saya sedikit?), Ce ne sono tanti (Ada banyak).",
+					"Gli (kepada dia lelaki, kepada mereka) dan le (kepada dia perempuan, atau sapaan formal) kedua-duanya menjadi glie- dan bercantum dengan kata ganti nama kedua menjadi satu kata: glielo, gliela, glieli, gliele, gliene. Il libro per Marco? Glielo do domani. La lettera per Sara? Gliela scrivo stasera. Oleh itu, glielo boleh bermaksud benda itu kepada dia lelaki, kepada dia perempuan, kepada mereka atau kepada anda, dan konteks yang menentukannya. Hal ini jarang menjadi masalah, malah anda tidak perlu memilih antara gli dengan le.",
+					"Pasangan ini terletak di tempat kata ganti nama tunggal: sebelum kata kerja yang ditasrifkan, atau bercantum pada infinitif atau pada ayat perintah positif bagi tu, noi atau voi (Dammelo!), semuanya dalam satu kata: Te lo posso dare = Posso dartelo; Voglio regalargliela. Dalam passato prossimo, lo dan la kehilangan vokalnya dan partisipel bersesuaian dengannya: Te l'ho già detto (Saya sudah beritahu awak), Gliel'ho data ieri (Saya sudah memberikannya, la chiave, kepadanya semalam), Le foto? Te le ho mandate. Satu ungkapan tetap yang sangat lazim ialah ce l'ho, saya ada (benda itu): Hai la patente? Sì, ce l'ho.",
+					"Dalam bahasa Melayu, bendanya disebut sebelum orangnya dalam berikannya kepada saya, maka pelajar mudah berkata lo mi dai atau mi lo dai. Dalam bahasa Itali, yang tak langsung sentiasa dahulu, dengan vokal yang berubah: me lo dai. Gli lo dan le lo tidak wujud; kedua-duanya glielo, ditulis sebagai satu kata. Pelajar mahu mengekalkan le untuk perempuan, tetapi kepada perempuan pun bentuknya glielo atau gliela. Ejaan: me lo, te la, ce ne ditulis sebagai dua kata sebelum kata kerja, tetapi glielo sentiasa satu kata, dan apabila bercantum pada infinitif semuanya menjadi satu kata: dirglielo, dartelo."
+				],
+				"examples": [
+					{
+						"id": "a2-combined-pronouns-1",
+						"text": "Mi presti la bicicletta? Sì, te la presto volentieri.",
+						"translation": "Boleh pinjamkan basikal awak kepada saya? Ya, dengan senang hati saya pinjamkannya kepada awak.",
+						"focus": "te la",
+						"distractors": [
+							"ti la",
+							"la ti",
+							"te lo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-2",
+						"text": "Il regalo per Marco? Glielo do stasera.",
+						"translation": "Hadiah untuk Marco? Saya akan memberikannya kepadanya malam ini.",
+						"focus": "Glielo",
+						"distractors": [
+							"Gli lo",
+							"Lo gli",
+							"Gliela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-3",
+						"text": "Perché non mi hai detto niente? Te l'ho detto ieri!",
+						"translation": "Kenapa awak tak beritahu saya apa-apa? Saya sudah beritahu awak semalam!",
+						"focus": "Te l'ho",
+						"distractors": [
+							"Ti l'ho",
+							"Ti ho lo",
+							"L'ho te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-4",
+						"text": "Questa maglietta è di Anna: gliela restituisco domani.",
+						"translation": "Baju-T ini kepunyaan Anna: saya akan memulangkannya kepadanya esok.",
+						"focus": "gliela",
+						"distractors": [
+							"le la",
+							"la le",
+							"glielo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-5",
+						"text": "Ci sono ancora biscotti? Sì, ce ne sono tanti.",
+						"translation": "Biskut masih ada? Ya, ada banyak lagi.",
+						"focus": "ce ne",
+						"distractors": [
+							"ci ne",
+							"ne ci",
+							"ce li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-6",
+						"text": "Posso dartelo domani, se vuoi.",
+						"translation": "Saya boleh memberikannya kepada awak esok, kalau awak mahu.",
+						"focus": "dartelo",
+						"distractors": [
+							"darlo ti",
+							"darti lo",
+							"dartilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-7",
+						"text": "Sara mi ha chiesto il tuo numero, ma non gliel'ho dato.",
+						"translation": "Sara meminta nombor telefon awak daripada saya, tetapi saya tidak memberikannya kepadanya.",
+						"focus": "gliel'ho",
+						"distractors": [
+							"le l'ho",
+							"l'ho le",
+							"gli lo ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Imperfetto: habits, descriptions, background",
+			"lesson": {
+				"id": "a2-imperfetto",
+				"level": "a2",
+				"title": "Imperfetto: kebiasaan, gambaran dan latar",
+				"summary": "Imperfetto menggambarkan keadaan dan kebiasaan pada masa lampau: Da bambino giocavo a calcio. Akhirannya -avo, -evo, -ivo; essere tak sekata (ero), manakala fare, dire, bere dibina daripada kata dasar yang lebih panjang: facevo, dicevo, bevevo.",
+				"pattern": [
+					"parlavo, parlavi, parlava, parlavamo, parlavate, parlavano; prendevo...; dormivo...",
+					"essere: ero, eri, era, eravamo, eravate, erano",
+					"fare → facevo, dire → dicevo, bere → bevevo, tradurre → traducevo"
+				],
+				"body": [
+					"Imperfetto ialah kala yang paling sekata dalam bahasa Itali. Ambil infinitif, buang -re dan tambah -vo, -vi, -va, -vamo, -vate, -vano: parlavo, prendevo, dormivo, finivo (tanpa -isc-). Tekanan kekal pada suku kata yang sama dalam bentuk tunggal dan dalam orang ketiga jamak: parlàvo, parlàva, parlàvano, dan beralih ke hadapan hanya dalam parlavàmo dan parlavàte. Essere ialah satu-satunya kata kerja yang benar-benar tak sekata: ero, eri, era, eravamo, eravate, erano. Fare, dire, bere dan kata kerja -durre memakai kata dasar lama yang lebih panjang: facevo, dicevo, bevevo, traducevo.",
+					"Imperfetto mempunyai tiga kegunaan utama. Pertama, kebiasaan dan perbuatan berulang pada masa lampau: Da piccola andavo al mare con i nonni (Semasa kecil, saya selalu pergi ke tepi laut bersama datuk dan nenek). Kedua, gambaran orang, tempat, cuaca, umur, waktu dan perasaan: Era una bella giornata, Avevo dieci anni, Erano le otto, Ero stanca. Ketiga, perbuatan yang sedang berlangsung, yang sering diganggu oleh hal lain: Mentre cucinavo, è suonato il telefono. Kata seperti da bambino, di solito, sempre, ogni estate, mentre dan una volta (pada zaman dahulu) sering hadir bersamanya.",
+					"Ayat Melayu dengan dahulu, dulu selalu atau ketika itu sedang biasanya sepadan dengan imperfetto: dahulu saya tinggal, ketika itu saya sedang tinggal dan dulu setiap Ahad saya pergi semuanya menjadi bentuk imperfetto. Namun begitu, bukan setiap ayat tentang masa lampau memakai imperfetto: peristiwa yang sudah selesai, walaupun lama, memakai passato prossimo (Ho abitato a Roma per tre anni). Untuk perbuatan yang sedang berlangsung, anda juga boleh memakai stare + gerund: stavo mangiando (ketika itu saya sedang makan) menekankan bahawa perbuatan itu berlangsung tepat pada saat tersebut.",
+					"Dalam bahasa Itali, pilihan antara imperfetto dengan passato prossimo bergantung pada makna, bukan gaya. Semalam saya pergi ke pawagam, diceritakan sebagai peristiwa yang selesai, ialah Ieri sono stato al cinema; ero al cinema hanya menyediakan latar untuk hal lain: Ero al cinema quando mi hai chiamato. Kata kerja Melayu tidak berubah untuk menunjukkan perbezaan ini, maka pelajar sering menulis Quando ero bambino, ho giocato a calcio ogni giorno: kebiasaan memerlukan imperfetto, jadi giocavo a calcio ogni giorno."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfetto-1",
+						"text": "Da bambino giocavo a calcio tutti i giorni.",
+						"translation": "Semasa kecil, saya bermain bola sepak setiap hari.",
+						"focus": "giocavo",
+						"distractors": [
+							"giocevo",
+							"giocato",
+							"giochiavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-2",
+						"text": "Quando avevo vent'anni abitavo a Bologna.",
+						"translation": "Semasa saya berumur dua puluh tahun, saya tinggal di Bologna.",
+						"focus": "avevo",
+						"distractors": [
+							"aveo",
+							"avuto",
+							"avvevo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-3",
+						"text": "Era una sera d'estate e faceva molto caldo.",
+						"translation": "Ketika itu malam musim panas dan cuacanya sangat panas.",
+						"focus": "faceva",
+						"distractors": [
+							"fava",
+							"fasceva",
+							"fareva"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-4",
+						"text": "La casa dei nonni era grande e aveva un giardino.",
+						"translation": "Rumah datuk dan nenek besar dan ada taman.",
+						"focus": "era",
+						"distractors": [
+							"essava",
+							"erava",
+							"stava"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-5",
+						"text": "Di solito dopo cena guardavamo la televisione.",
+						"translation": "Dahulu, selepas makan malam kami biasanya menonton televisyen.",
+						"focus": "guardavamo",
+						"distractors": [
+							"guardevamo",
+							"guardavimo",
+							"guardavammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-6",
+						"text": "Mentre facevo la doccia, è arrivato un messaggio.",
+						"translation": "Ketika saya sedang mandi, satu mesej masuk.",
+						"focus": "facevo",
+						"distractors": [
+							"ho fatto",
+							"faccio",
+							"facivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-7",
+						"text": "Quando ero piccola, i miei genitori dicevano sempre di no.",
+						"translation": "Semasa saya kecil, ibu bapa saya selalu berkata tidak.",
+						"focus": "dicevano",
+						"distractors": [
+							"dievano",
+							"dicivano",
+							"direvano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Imperfetto or passato prossimo in stories",
+			"lesson": {
+				"id": "a2-imperfetto-vs-passato",
+				"level": "a2",
+				"title": "Imperfetto atau passato prossimo dalam cerita",
+				"summary": "Dalam cerita, passato prossimo menggerakkan peristiwa (apa yang berlaku selepas itu?) dan imperfetto melukis latar (bagaimana keadaannya, apa yang sedang berlaku?). Mentre + imperfetto, kemudian peristiwa dalam passato prossimo: Mentre dormivo, è suonato il telefono.",
+				"pattern": [
+					"peristiwa, selesai, terbilang atau ada tempoh → passato prossimo: sono uscita, ho vissuto lì due anni",
+					"latar, gambaran, kebiasaan, sedang berlangsung → imperfetto: pioveva, ero stanca, uscivo spesso",
+					"mentre + imperfetto ... passato prossimo: mentre aspettavo, è arrivato Luca"
+				],
+				"body": [
+					"Bayangkan sebuah filem. Passato prossimo menceritakan apa yang berlaku, satu peristiwa demi satu peristiwa: Sono uscita, ho preso l'autobus e sono arrivata in centro. Imperfetto ialah pemandangan dan keadaan semasa semua itu berlaku: Era sera, pioveva, c'era poca gente. Ujian ringkas: jika ayat itu menjawab soalan Kemudian apa yang berlaku?, gunakan passato prossimo; jika ayat itu menjawab Bagaimana keadaannya? atau Apa yang sedang berlaku?, gunakan imperfetto.",
+					"Perbuatan yang sedang berlangsung (imperfetto) sering diganggu oleh satu peristiwa (passato prossimo): Mentre cucinavo, è andata via la luce (Ketika saya sedang memasak, bekalan elektrik terputus). Dua perbuatan yang berlangsung serentak kedua-duanya memakai imperfetto: Mentre io cucinavo, Luca apparecchiava la tavola. Kebiasaan memakai imperfetto, satu kejadian tunggal memakai passato prossimo: Ogni estate andavamo in montagna, ma quell'estate siamo andati in Grecia.",
+					"Tempoh masa yang sudah berakhir memakai passato prossimo, walau berapa lama pun: Ho abitato a Londra per cinque anni, Ieri ho dormito dieci ore. Sesetengah kata kerja berubah makna mengikut kala: sapevo (saya sudah sedia tahu) tetapi ho saputo (saya mendapat tahu), conoscevo Marco (saya sudah kenal Marco) tetapi ho conosciuto Marco (saya berkenalan dengan Marco), dovevo partire (saya sepatutnya bertolak, mungkin tidak jadi) tetapi sono dovuto partire (saya terpaksa bertolak, dan memang bertolak).",
+					"Kata kerja Melayu mempunyai bentuk yang sama dalam kedua-dua keadaan, maka anda perlu membuat pilihan setiap kali. Saya tinggal di London selama lima tahun, lalu berpindah ialah ho abitato, bukan abitavo, kerana lima tahun itu sudah tamat; saya sedang tinggal di London ketika bertemu dengannya ialah abitavo. Pelajar cenderung memakai imperfetto untuk semua keadaan pada masa lampau, dan selalunya betul (Ero stanco), tetapi Saya berada di Rom selama dua minggu ialah Sono stato due settimane a Roma: tempohnya tertutup, maka passato prossimo."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfetto-vs-passato-1",
+						"text": "Mentre aspettavo l'autobus, ho incontrato Paola.",
+						"translation": "Ketika saya sedang menunggu bas, saya terserempak dengan Paola.",
+						"focus": "ho incontrato",
+						"distractors": [
+							"incontrando",
+							"ho incontrata",
+							"sono incontrato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-2",
+						"text": "Ieri pioveva, così sono rimasta a casa.",
+						"translation": "Semalam hujan, jadi saya tinggal sahaja di rumah.",
+						"focus": "pioveva",
+						"distractors": [
+							"piovevo",
+							"piova",
+							"pioviva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-3",
+						"text": "Ho abitato a Londra per cinque anni.",
+						"translation": "Saya pernah tinggal di London selama lima tahun.",
+						"focus": "Ho abitato",
+						"distractors": [
+							"Abitavo",
+							"Sono abitato",
+							"Abitato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-4",
+						"text": "Da ragazzi andavamo in montagna ogni estate, ma quell'anno siamo andati al mare.",
+						"translation": "Semasa remaja, kami pergi ke gunung setiap musim panas, tetapi pada tahun itu kami pergi ke tepi laut.",
+						"focus": "siamo andati",
+						"distractors": [
+							"abbiamo andato",
+							"siamo andato",
+							"andiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-5",
+						"text": "Ieri sera ero stanchissima e sono andata a letto presto.",
+						"translation": "Malam tadi saya letih sekali dan masuk tidur awal.",
+						"focus": "ero",
+						"distractors": [
+							"sono",
+							"ho",
+							"avevo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-6",
+						"text": "Ho conosciuto mio marito a una festa.",
+						"translation": "Saya berkenalan dengan suami saya di sebuah majlis.",
+						"focus": "Ho conosciuto",
+						"distractors": [
+							"Conoscevo",
+							"Sono conosciuto",
+							"Ho conosciuta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-7",
+						"text": "Mentre i bambini dormivano, abbiamo guardato un film.",
+						"translation": "Ketika anak-anak sedang tidur, kami menonton filem.",
+						"focus": "dormivano",
+						"distractors": [
+							"dormevano",
+							"dormono",
+							"dormiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Time expressions: fa, da, per, durante",
+			"lesson": {
+				"id": "a2-time-past",
+				"level": "a2",
+				"title": "Ungkapan masa: fa, da, per, durante (da tre anni dengan kala kini)",
+				"summary": "Fa terletak selepas tempoh masa dan mengira ke belakang dari sekarang: due anni fa (dua tahun yang lalu). Da + kala kini menyatakan sudah berapa lama sesuatu berlangsung: Studio italiano da tre anni. Per memberikan tempoh tertutup (per due ore); durante menamakan waktu sesuatu berlaku.",
+				"pattern": [
+					"masa + fa: sono arrivato tre giorni fa",
+					"kala kini + da + tempoh atau tarikh: abito qui da due anni, lavoro qui dal 2020",
+					"per + tempoh (sering digugurkan): ho dormito (per) otto ore; durante + kata nama: durante il film"
+				],
+				"body": [
+					"Fa bermaksud yang lalu, dan seperti yang lalu, kata ini terletak selepas tempoh masa: tre giorni fa (tiga hari yang lalu), un'ora fa (sejam yang lalu), molto tempo fa (lama dahulu), poco fa (sebentar tadi). Soalannya ialah Quanto tempo fa? (Berapa lama yang lalu?). Fa tidak pernah terletak di hadapan: fa tre giorni adalah salah, dan kesilapan ini sering dibuat oleh pelajar yang mengenal hace tres días dalam bahasa Sepanyol atau il y a trois jours dalam bahasa Perancis.",
+					"Da dengan kala kini menyatakan sesuatu yang bermula pada masa lampau dan masih berlangsung: Abito a Roma da cinque anni (Saya sudah lima tahun tinggal di Rom), Ti aspetto da mezz'ora (Sudah setengah jam saya menunggu awak), Da quanto tempo studi l'italiano? Dengan titik masa, da bermaksud sejak: dal 2019, da lunedì, da quando ero bambino. Di sini bahasa Melayu sering memakai sudah, tetapi bahasa Itali memakai kala kini: abito qui da cinque anni (saya sudah lima tahun tinggal di sini). Dalam ayat nafi, kedua-dua kala betul: Non lo vedo da anni dan Non l'ho visto da anni.",
+					"Per memberikan tempoh yang sudah berakhir atau yang dirancang: Ho vissuto a Londra per tre anni, Vado in Spagna per due settimane. Dengan kata kerja kala lampau, per sering digugurkan: Ho dormito dieci ore. Durante (semasa, sepanjang) diikuti kata nama, bukan bilangan: durante la lezione, durante l'estate, durante il viaggio; untuk selama tiga tahun, katakan per tre anni. Untuk masa hadapan, tra atau fra + masa bermaksud dalam tempoh sekian dari sekarang: Parto tra due giorni (Saya akan bertolak dua hari lagi).",
+					"Kata selama dalam bahasa Melayu boleh sepadan dengan da atau per, dan inilah perangkap utamanya. Saya sudah belajar bahasa Itali selama tiga tahun, dan masih belajar, ialah Studio l'italiano da tre anni, kala kini + da; ho studiato l'italiano da tre anni adalah salah, dan studio l'italiano per tre anni kedengaran seperti rancangan untuk masa hadapan. Jangan terpengaruh oleh kata sudah lalu memakai passato prossimo. Ingat juga bahawa da + artikel bercantum: dal 2018, dalla settimana scorsa."
+				],
+				"examples": [
+					{
+						"id": "a2-time-past-1",
+						"text": "Sono arrivato in Italia tre mesi fa.",
+						"translation": "Saya tiba di Itali tiga bulan yang lalu.",
+						"focus": "fa",
+						"distractors": [
+							"da",
+							"per",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-2",
+						"text": "Studio l'italiano da due anni.",
+						"translation": "Sudah dua tahun saya belajar bahasa Itali. (masih belajar)",
+						"focus": "Studio",
+						"distractors": [
+							"Ho studiato",
+							"Sono studiato",
+							"Studiato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-3",
+						"text": "Abito in questa casa dal 2018.",
+						"translation": "Saya tinggal di rumah ini sejak tahun 2018.",
+						"focus": "dal",
+						"distractors": [
+							"dalla",
+							"fa",
+							"nel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-4",
+						"text": "Ieri ho dormito per dieci ore.",
+						"translation": "Semalam saya tidur selama sepuluh jam.",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"durante",
+							"fa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-5",
+						"text": "Durante la lezione il telefono di Marco ha squillato tre volte.",
+						"translation": "Semasa kelas, telefon Marco berdering tiga kali.",
+						"focus": "Durante",
+						"distractors": [
+							"Per",
+							"Da",
+							"Fa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-6",
+						"text": "Da quanto tempo aspetti?",
+						"translation": "Sudah berapa lama awak menunggu?",
+						"focus": "Da",
+						"distractors": [
+							"Fa",
+							"Durante",
+							"Dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-7",
+						"text": "Non vedo Giorgio da molto tempo.",
+						"translation": "Sudah lama saya tidak berjumpa Giorgio.",
+						"focus": "da",
+						"distractors": [
+							"fa",
+							"durante",
+							"dal"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fa",
+					"da",
+					"per",
+					"durante"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Comparatives: più... di/che, come, quanto",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Perbandingan: più... di / che, meno, (così) come, tanto quanto",
+				"summary": "Più dan meno membentuk perbandingan: Roma è più grande di Firenze. Di terletak sebelum kata nama dan kata ganti nama; che antara dua kata adjektif, dua kata kerja atau dua frasa sendi nama. Untuk persamaan, katakan (così)... come atau (tanto)... quanto.",
+				"pattern": [
+					"più / meno + kata adjektif + di + kata nama atau kata ganti nama: Luca è più alto di me",
+					"che antara kata adjektif, kata kerja, frasa sendi: più bello che utile, meglio a Roma che a Milano",
+					"(così) ... come / (tanto) ... quanto: è alta come te, lavora quanto me"
+				],
+				"body": [
+					"Più (lebih) dan meno (kurang) terletak sebelum kata adjektif, adverba atau kata nama, dan unsur kedua mengikuti di: Milano è più grande di Bologna, Marco è meno simpatico di suo fratello, Ho più tempo di te. Di bercantum dengan artikel: più alto del padre, più cara della mia. Selepas di, gunakan kata ganti nama bertekanan: di me, di te, di lui, di lei, di noi. Sebelum bilangan, lebih daripada ialah più di: più di cento persone, meno di dieci euro.",
+					"Che menggantikan di apabila anda membandingkan dua kata adjektif, dua kata kerja, dua adverba atau dua frasa sendi nama, semuanya tentang subjek yang sama: È più bello che utile (Benda itu lebih cantik daripada berguna), Mi piace più leggere che guardare la TV, Si mangia meglio a Bologna che a Milano. Che juga dipakai untuk dua kata nama selepas kata kerja yang sama: Bevo più tè che caffè, Ho più amici che parenti.",
+					"Untuk persamaan, gunakan (così)... come atau (tanto)... quanto; così dan tanto biasanya digugurkan: Anna è (così) alta come sua madre, Lavoro (tanto) quanto te. Buono dan bene mempunyai bentuk khas: migliore (lebih baik, kata adjektif: un lavoro migliore) dan meglio (dengan lebih baik, adverba: parli meglio di me); begitu juga peggiore dan peggio. Più buono juga betul, terutamanya untuk makanan dan orang yang baik hati: questa torta è più buona. Maggiore dan minore bermaksud lebih tua dan lebih muda bagi adik-beradik: mio fratello maggiore (abang saya).",
+					"Kata daripada dalam bahasa Melayu menjadi di atau che, dan pelajar sering tersalah memakai che: più alto che me adalah salah, katakan più alto di me. Dalam bahasa Melayu kita berkata lebih baik, dengan kata lebih, maka pelajar mudah menambah più pada migliore atau meglio, tetapi makna lebih sudah ada di dalamnya: più migliore dan più meglio tidak wujud. Gunakan migliore untuk kata nama dan meglio untuk kata kerja: Il mio italiano è migliore, tetapi Parlo meglio. È meglio + infinitif bermaksud lebih baik jika: È meglio partire presto (Lebih baik bertolak awal)."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Roma è più grande di Firenze.",
+						"translation": "Rom lebih besar daripada Florence.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"come",
+							"del"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "Questo telefono costa meno di cento euro.",
+						"translation": "Harga telefon ini kurang daripada seratus euro.",
+						"focus": "meno di",
+						"distractors": [
+							"meno che",
+							"più che",
+							"meno come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "A Bologna si mangia meglio che a Milano.",
+						"translation": "Makanan di Bologna lebih sedap daripada di Milan.",
+						"focus": "che",
+						"distractors": [
+							"di",
+							"come",
+							"del"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Mi piace più leggere che guardare la televisione.",
+						"translation": "Saya lebih suka membaca daripada menonton televisyen.",
+						"focus": "che",
+						"distractors": [
+							"di",
+							"come",
+							"quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Carla è simpatica come sua sorella.",
+						"translation": "Carla peramah seperti kakaknya.",
+						"focus": "come",
+						"distractors": [
+							"di",
+							"che",
+							"tanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Il tuo italiano è migliore del mio.",
+						"translation": "Bahasa Itali awak lebih baik daripada bahasa Itali saya.",
+						"focus": "migliore",
+						"distractors": [
+							"più migliore",
+							"più meglio",
+							"migliora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Lavoro tanto quanto te, ma guadagno di meno.",
+						"translation": "Saya bekerja sebanyak awak, tetapi pendapatan saya kurang.",
+						"focus": "quanto",
+						"distractors": [
+							"di",
+							"che",
+							"quanta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"più",
+					"meno",
+					"come",
+					"quanto"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Superlatives: il più, -issimo, migliore",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Superlatif: il più, -issimo, migliore, peggiore, ottimo",
+				"summary": "Superlatif relatif ialah bentuk perbandingan dengan artikel: il ristorante più caro della città, la più brava della classe. Akhiran -issimo bermaksud sangat: buonissimo, bellissima. Buono juga mempunyai il migliore dan ottimo, cattivo mempunyai il peggiore dan pessimo.",
+				"pattern": [
+					"artikel + kata nama + più / meno + kata adjektif + di: il ristorante più caro della città",
+					"kata adjektif tanpa vokal akhir + -issimo, -issima, -issimi, -issime: bellissimo, carissime",
+					"buono → migliore, il migliore, ottimo; cattivo → peggiore, il peggiore, pessimo"
+				],
+				"body": [
+					"Superlatif relatif (paling, paling kurang) ialah bentuk perbandingan dengan artikel takrif. Artikel terletak sebelum kata nama dan tidak diulang selepasnya: il palazzo più alto di Milano, bukan il palazzo il più alto. Kata di atau dalam selepas superlatif ialah di dalam bahasa Itali, dengan artikel jika perlu: la ragazza più simpatica della classe, la città più bella d'Italia. Tanpa kata nama, artikel terletak sebelum più: È la più brava di tutti (Dia yang paling pandai antara semua).",
+					"Superlatif mutlak bermaksud sangat dan dibentuk dengan -issimo, yang bersesuaian seperti kata adjektif lain: buono → buonissimo, bello → bellissima, facile → facilissimi, caro → carissime. Kata adjektif -co dan -go mengikut bentuk maskulin jamaknya: lungo (lunghi) → lunghissimo, ricco (ricchi) → ricchissimo, tetapi simpatico (simpatici) → simpaticissimo. Akhiran ini juga dipakai dengan adverba: benissimo, malissimo, prestissimo, tantissimo. Molto + kata adjektif sama maksudnya: molto bello = bellissimo. Dalam pertuturan, orang Itali juga mengulang kata adjektif: un caffè caldo caldo (kopi yang betul-betul panas).",
+					"Beberapa kata adjektif mempunyai bentuk khas di samping bentuk sekata. Buono: migliore (lebih baik), il migliore (yang terbaik), ottimo (sangat baik). Cattivo: peggiore, il peggiore, pessimo (teruk sekali). Grande: maggiore, il maggiore, massimo; piccolo: minore, il minore, minimo. Bentuk sekata buonissimo dan cattivissimo sama betulnya. Migliore dan peggiore sering terletak sebelum kata nama: il mio migliore amico, il peggior film dell'anno. Bagi adverba, ada bene → meglio, benissimo dan male → peggio, malissimo.",
+					"Bandar paling cantik di Itali memakai di dalam bahasa Melayu, yang bermaksud tempat, tetapi jangan terjemahkannya sebagai in Italia; bahasa Itali biasanya memakai kata sendi nama di: la città più bella d'Italia. Jangan ulang artikel selepas kata nama seperti dalam bahasa Perancis (la ville la plus belle): la città più bella. Ottimo, pessimo, migliore dan peggiore sudah pun bentuk superlatif atau perbandingan, maka più ottimo dan più migliore adalah salah, begitu juga molto bellissimo. Sebagai adverba, paling atau lebih ialah di più: Questa canzone mi piace di più (Saya paling suka lagu ini)."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "È il ristorante più caro della città.",
+						"translation": "Itulah restoran paling mahal di bandar ini.",
+						"focus": "della",
+						"distractors": [
+							"di la",
+							"che la",
+							"in la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Questa pizza è buonissima!",
+						"translation": "Piza ini sedap sekali!",
+						"focus": "buonissima",
+						"distractors": [
+							"buonissimo",
+							"molto buonissima",
+							"più buonissima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Sara è la più brava della classe.",
+						"translation": "Sara paling pandai di dalam kelas.",
+						"focus": "la più brava",
+						"distractors": [
+							"la più bravissima",
+							"la brava più",
+							"la più migliore"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Marco è il mio migliore amico.",
+						"translation": "Marco ialah sahabat terbaik saya.",
+						"focus": "migliore",
+						"distractors": [
+							"meglio",
+							"più migliore",
+							"bene"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Questo è il palazzo più alto di Milano.",
+						"translation": "Ini ialah bangunan paling tinggi di Milan.",
+						"focus": "il palazzo più alto",
+						"distractors": [
+							"il palazzo il più alto",
+							"il più palazzo alto",
+							"il palazzo alto più"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Il tempo era pessimo e siamo rimasti in albergo.",
+						"translation": "Cuaca teruk sekali dan kami tinggal sahaja di hotel.",
+						"focus": "pessimo",
+						"distractors": [
+							"più pessimo",
+							"pessimissimo",
+							"molto pessimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Oggi sto benissimo, grazie.",
+						"translation": "Hari ini saya sihat sekali, terima kasih.",
+						"focus": "benissimo",
+						"distractors": [
+							"buonissimo",
+							"molto benissimo",
+							"bellissimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"migliore",
+					"peggiore",
+					"ottimo",
+					"pessimo"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Possessive pronouns: il mio, la tua, i suoi",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama milik: il mio, la tua, i suoi",
+				"summary": "Kata milik dengan artikelnya boleh berdiri sendiri untuk kata nama yang sudah disebut: La mia macchina è rossa, e la tua? Bentuknya mengikut benda yang dimiliki, bukan pemiliknya: la sua boleh merujuk pemilik lelaki atau perempuan. Selepas essere, artikel sering digugurkan: È mio.",
+				"pattern": [
+					"il mio, la mia, i miei, le mie; il tuo...; il suo, la sua, i suoi, le sue; il nostro...; il loro",
+					"La mia casa è piccola, la tua è grande. — Di chi è? È mio.",
+					"i miei (ibu bapa saya), un mio amico (seorang kawan saya)"
+				],
+				"body": [
+					"Kata ganti nama milik mempunyai bentuk yang sama dengan kata adjektif milik, tetapi berdiri tanpa kata nama: Il mio telefono è scarico, mi presti il tuo? (Telefon saya habis bateri, boleh pinjamkan telefon awak?). Kata ini memerlukan artikel dan bersesuaian dengan benda yang dimiliki: Marco ha perso la sua penna, gli presto la mia. Loro tidak pernah berubah: il loro, la loro, i loro, le loro. Untuk sapaan formal, anda boleh menulis Suo dengan huruf besar: Questa è la Sua, signora?",
+					"Selepas essere, apabila anda sekadar menyatakan siapa pemilik sesuatu, artikel biasanya digugurkan: Di chi è questa borsa? È mia. Dengan artikel, kata milik memilih satu daripada beberapa benda: Qual è la tua? La mia è quella rossa (Yang mana satu milik awak? Milik saya yang merah itu). Artikel bercantum dengan kata sendi nama seperti biasa: Ho parlato con mio padre, e tu con il tuo? Il tuo è più vecchio del mio.",
+					"Beberapa ungkapan tetap sangat lazim. I miei, i tuoi, i suoi bermaksud ibu bapa atau keluarga saya, awak, dia: Vivo ancora con i miei (Saya masih tinggal bersama ibu bapa saya). Seorang kawan saya ialah un mio amico, dengan kata milik antara artikel tak takrif dengan kata nama; un amico mio juga betul. Apabila anda mengangkat gelas untuk minum ucap selamat, Alla tua! atau Alla nostra! bermaksud untuk awak, untuk kita.",
+					"Pelajar sering menyangka il suo untuk milik lelaki dan la sua untuk milik perempuan. Dalam bahasa Itali, kata nama yang menentukannya: il suo libro ialah bukunya, la sua casa ialah rumahnya, sama ada pemiliknya lelaki atau perempuan, seperti -nya dalam bahasa Melayu yang juga tidak menunjukkan jantina pemilik. Bezanya, bentuk Itali berubah mengikut bendanya. Milik saya atau awak punya tidak memerlukan artikel, tetapi kata ganti nama Itali memerlukannya (posso usare la tua?), kecuali selepas essere. Seorang kawan saya pula tidak boleh menjadi un amico di me."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "La mia macchina è dal meccanico: posso usare la tua?",
+						"translation": "Kereta saya di bengkel: boleh saya guna kereta awak?",
+						"focus": "la tua",
+						"distractors": [
+							"tua",
+							"la tuo",
+							"il tuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Di chi è questo ombrello? È mio.",
+						"translation": "Payung ini milik siapa? Milik saya.",
+						"focus": "mio",
+						"distractors": [
+							"mia",
+							"il mia",
+							"me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Luca ha dimenticato il libro, ma Giulia gli presta il suo.",
+						"translation": "Luca terlupa membawa bukunya, tetapi Giulia meminjamkan buku miliknya sendiri kepada Luca.",
+						"focus": "il suo",
+						"distractors": [
+							"la sua",
+							"il lui",
+							"il suoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Le nostre camere sono al primo piano; le vostre sono al secondo.",
+						"translation": "Bilik kami di tingkat satu; bilik kamu semua di tingkat dua.",
+						"focus": "le vostre",
+						"distractors": [
+							"le vostri",
+							"i vostri",
+							"vostre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Abito ancora con i miei, ma cerco un appartamento.",
+						"translation": "Saya masih tinggal bersama ibu bapa saya, tetapi saya sedang mencari pangsapuri.",
+						"focus": "i miei",
+						"distractors": [
+							"le mie",
+							"il mio",
+							"mie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Stasera viene a cena un mio collega.",
+						"translation": "Malam ini seorang rakan sekerja saya akan datang makan malam.",
+						"focus": "un mio collega",
+						"distractors": [
+							"un collega di me",
+							"uno mio collega",
+							"un mio di collega"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "I miei figli vanno a scuola a piedi, e i loro?",
+						"translation": "Anak-anak saya berjalan kaki ke sekolah; anak-anak mereka pula bagaimana?",
+						"focus": "i loro",
+						"distractors": [
+							"i lori",
+							"il loro",
+							"le loro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Indefinites: qualche, qualcuno, ogni, nessuno",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Kata tak tentu: qualche, qualcuno, qualcosa, ogni, ognuno, nessuno, alcuni",
+				"summary": "Qualche dan ogni diikuti kata nama tunggal walaupun maknanya jamak: qualche giorno, ogni giorno. Alcuni dan alcune diikuti bentuk jamak. Qualcuno, qualcosa dan ognuno berdiri sendiri; nessuno berdiri sendiri atau sebelum kata nama, dan selepas kata kerja memerlukan non: non c'è nessuno.",
+				"pattern": [
+					"qualche / ogni + kata nama tunggal: qualche amico, ogni settimana; alcuni / alcune + jamak: alcuni amici",
+					"qualcuno, qualcosa, ognuno, nessuno, niente: c'è qualcuno? ognuno paga il suo",
+					"non + kata kerja + nessuno / niente; nessuno / niente + kata kerja tanpa non: nessuno è venuto"
+				],
+				"body": [
+					"Qualche bermaksud beberapa, sentiasa diikuti kata nama tunggal dan tidak pernah berubah: qualche giorno fa (beberapa hari yang lalu), Ho qualche domanda (Saya ada beberapa soalan). Alcuni dan alcune sama maksudnya tetapi diikuti kata nama jamak: alcuni giorni, alcune domande. Alcuni juga boleh berdiri sendiri: Alcuni sono rimasti (Sebahagiannya tidak pergi). Ogni bermaksud setiap dan juga diikuti kata nama tunggal: ogni giorno, ogni settimana, dan dengan bilangan ogni tre ore (setiap tiga jam). Tutti i giorni sama maksudnya dengan ogni giorno.",
+					"Qualcuno bermaksud seseorang, atau sesiapa dalam soalan; qualcosa bermaksud sesuatu atau apa-apa: C'è qualcuno? (Ada sesiapa di sini?), Vuoi qualcosa da bere? (Awak mahu minum apa-apa?). Sebelum kata adjektif, letakkan di: qualcosa di buono (sesuatu yang sedap), dan sebelum infinitif, letakkan da: qualcosa da mangiare (sesuatu untuk dimakan). Ognuno bermaksud setiap orang atau masing-masing dan diikuti kata kerja tunggal: Ognuno ha i suoi problemi (Setiap orang ada masalah masing-masing).",
+					"Nessuno bermaksud tiada sesiapa atau tiada satu pun, dan niente atau nulla bermaksud tiada apa-apa. Jika kata ini terletak selepas kata kerja, bahasa Itali mengekalkan non: Non c'è nessuno, Non ho visto niente, Non ho nessun problema. Sebelum kata kerja, tiada non: Nessuno mi ha chiamato, Niente è impossibile. Sebagai kata adjektif, akhiran nessuno berubah seperti artikel un dan kata ini hanya ada bentuk tunggal: nessun problema, nessuno studente, nessuna idea.",
+					"Kerana maknanya beberapa hari, pelajar mudah membentuk qualche giorni, yang salah: qualche giorno, atau alcuni giorni. Ogni giorni salah dengan cara yang sama. Untuk nessuno, ingat ayat Saya tidak nampak sesiapa: bahasa Melayu juga memerlukan kata nafi sebelum kata kerja. Jika anda menganggap nessuno sudah cukup untuk menafikan ayat, anda akan tersilap berkata ho visto nessuno; dalam bahasa Itali mesti non ho visto nessuno."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Sono stata a Parigi qualche anno fa.",
+						"translation": "Saya pergi ke Paris beberapa tahun yang lalu.",
+						"focus": "qualche anno",
+						"distractors": [
+							"qualche anni",
+							"qualchi anni",
+							"alcuni anno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "Prendo l'autobus ogni mattina alle sette.",
+						"translation": "Saya naik bas setiap pagi pada pukul tujuh.",
+						"focus": "ogni",
+						"distractors": [
+							"ognuno",
+							"tutti",
+							"ogne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "C'è qualcuno in casa?",
+						"translation": "Ada sesiapa di rumah?",
+						"focus": "qualcuno",
+						"distractors": [
+							"qualche",
+							"qualcuni",
+							"ognuno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Non ho visto nessuno alla festa.",
+						"translation": "Saya tidak nampak sesiapa di majlis itu.",
+						"focus": "Non ho visto nessuno",
+						"distractors": [
+							"Ho visto nessuno",
+							"Non ho visto nessun",
+							"Nessuno non ho visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Hai qualcosa da mangiare?",
+						"translation": "Awak ada apa-apa untuk dimakan?",
+						"focus": "qualcosa",
+						"distractors": [
+							"qualche",
+							"qualcose",
+							"ogni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Alcuni studenti sono arrivati in ritardo.",
+						"translation": "Beberapa orang pelajar tiba lewat.",
+						"focus": "Alcuni",
+						"distractors": [
+							"Qualche",
+							"Alcune",
+							"Ogni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Ognuno paga il suo caffè.",
+						"translation": "Masing-masing membayar kopi sendiri.",
+						"focus": "Ognuno",
+						"distractors": [
+							"Ogni",
+							"Tutti",
+							"Qualche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qualche",
+					"qualcuno",
+					"qualcosa",
+					"ogni",
+					"ognuno",
+					"nessuno",
+					"alcuni"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "More verbs like piacere; mi è piaciuto",
+			"lesson": {
+				"id": "a2-piacere-type",
+				"level": "a2",
+				"title": "Kata kerja lain seperti piacere: mancare, servire, sembrare, bastare; mi è piaciuto",
+				"summary": "Mancare, servire, sembrare, bastare dan interessare berfungsi seperti piacere: bendanya ialah subjek dan orangnya objek tak langsung. Mi manchi (Saya rindu awak), Mi serve una penna (Saya perlukan pen). Dalam kala lampau, semuanya memakai essere dan mengikut bendanya: mi è piaciuta la festa.",
+				"pattern": [
+					"mi / ti / gli / le / ci / vi + piace, manca, serve, basta + tunggal; piacciono, mancano, servono + jamak",
+					"a + kata nama atau kata ganti nama bertekanan: a Marco piace, a me serve, anche a te?",
+					"kala lampau dengan essere, mengikut bendanya: mi è piaciuto il film, mi sono piaciute le foto"
+				],
+				"body": [
+					"Dengan piacere, benda yang anda suka ialah subjek dan orangnya ialah objek tak langsung: Mi piace il gelato, Mi piacciono le olive. Beberapa kata kerja lazim berfungsi dengan cara yang sama: mancare (tiada, dirindui), servire (diperlukan), sembrare (nampaknya, rasanya), bastare (cukup), interessare (menarik minat), dispiacere (berasa kesal, berkeberatan) dan restare (berbaki). Mi manca la mia famiglia (Saya rindu keluarga saya; secara harfiah, keluarga saya tiada bagi saya). Mi manchi (Saya rindu awak). Ci servono due uova (Kami perlukan dua biji telur). Ti sembra giusto? (Pada pendapat awak, adilkah begitu?). Basta un'ora (Sejam sudah cukup).",
+					"Oleh sebab bendanya ialah subjek, kata kerja mengikut benda itu: tunggal dengan satu benda atau infinitif (mi serve una penna, mi piace viaggiare), jamak dengan beberapa benda (mi servono due penne). Dengan kata nama, anda memakai a: A Paolo piace il calcio = Gli piace il calcio. Menyebut kedua-duanya, A Paolo gli piace, lazim dalam pertuturan tetapi dielakkan dalam tulisan. Untuk pertentangan, gunakan kata ganti nama bertekanan: A me piace, e a te? (Saya suka, awak pula?). Anche a me (Saya pun). Neanche a me (Saya pun tidak).",
+					"Dalam kala lampau, kata kerja ini memakai essere, dan partisipelnya bersesuaian dengan subjek, iaitu dengan bendanya: Ti è piaciuto il film? Mi è piaciuta la cena. Ci sono piaciuti i musei. Mi è mancata molto mia madre. Dengan infinitif, partisipelnya maskulin tunggal: Mi è piaciuto viaggiare con te. Mi dispiace ialah cara harian untuk berkata saya minta maaf atau saya bersimpati.",
+					"Ayat Saya rindu awak terbalik dalam bahasa Itali: orang yang dirindui ialah subjek, maka bentuknya mi manchi, bukan io manco te, yang tidak membawa apa-apa makna. Saya perlukan pen ialah mi serve una penna (atau ho bisogno di una penna). Berhati-hatilah dengan bentuk jamak: mi piace le olive dan ci serve tre uova ialah kesilapan yang lazim, juga dalam kalangan orang Itali, tetapi bentuk bakunya ialah mi piacciono le olive dan ci servono tre uova. Dalam kala lampau, mi ha piaciuto adalah salah: mi è piaciuto."
+				],
+				"examples": [
+					{
+						"id": "a2-piacere-type-1",
+						"text": "Mi manchi tanto, quando torni?",
+						"translation": "Saya rindu sangat pada awak, bila awak akan balik?",
+						"focus": "manchi",
+						"distractors": [
+							"manco",
+							"mancare",
+							"mancato"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-2",
+						"text": "Per la torta ci servono tre uova.",
+						"translation": "Untuk kek itu, kami memerlukan tiga biji telur.",
+						"focus": "servono",
+						"distractors": [
+							"serve",
+							"serviamo",
+							"servite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-3",
+						"text": "Ti è piaciuta la festa di ieri?",
+						"translation": "Awak suka majlis semalam?",
+						"focus": "è piaciuta",
+						"distractors": [
+							"ha piaciuto",
+							"è piaciuto",
+							"hai piaciuto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-4",
+						"text": "Questo esercizio mi sembra troppo difficile.",
+						"translation": "Pada saya, latihan ini nampaknya terlalu susah.",
+						"focus": "sembra",
+						"distractors": [
+							"sembro",
+							"sembrano",
+							"sembri"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-5",
+						"text": "A Marco piacciono molto i film gialli.",
+						"translation": "Marco sangat suka filem jenayah.",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piacio",
+							"piacono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-6",
+						"text": "Bastano dieci minuti per arrivare in centro.",
+						"translation": "Sepuluh minit sudah cukup untuk sampai ke pusat bandar.",
+						"focus": "Bastano",
+						"distractors": [
+							"Basta",
+							"Bastiamo",
+							"Bastate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-7",
+						"text": "Ci sono piaciuti molto i musei di Firenze.",
+						"translation": "Kami sangat suka muzium-muzium di Florence semasa melawatnya.",
+						"focus": "sono piaciuti",
+						"distractors": [
+							"è piaciuto",
+							"abbiamo piaciuto",
+							"sono piaciute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"piacere",
+					"mancare",
+					"servire",
+					"sembrare",
+					"bastare"
+				]
+			}
+		}
+	]
+}

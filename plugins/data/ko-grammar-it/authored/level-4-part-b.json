@@ -268,7 +268,7 @@
 					"grado: 밤새도록, 목이 아프도록"
 				],
 				"body": [
-					"-도록 esprime lo scopo di un'azione, spesso con un soggetto diverso: 뒤에 있는 사람도 들리도록 크게 말해 주세요 (Parli forte, per favore, in modo che sentano anche le persone in fondo), 잊어버리지 않도록 메모했어요 (Ho preso nota per non dimenticarmene). In italiano la scelta è tra «per» + infinito e «in modo che» + congiuntivo; in coreano -도록 resta uguale nei due casi.",
+					"-도록 esprime lo scopo di un'azione, spesso con un soggetto diverso: 뒤에 있는 사람도 들리도록 크게 말해 주세요 (Parli forte, per favore, in modo che sentano anche le persone in fondo), 잊어버리지 않도록 메모했어요 (Ho preso nota per non dimenticarmene). In italiano la scelta è tra «per» + infinito e «in modo che» + congiuntivo; in coreano -도록 è possibile in entrambi i casi, ma per dire semplicemente con quale intenzione si fa qualcosa si usa di solito -(으)려고.",
 					"-도록 하세요 è un'istruzione cortese, frequente negli annunci: 내일까지 서류를 내도록 하세요 (Faccia in modo di consegnare i documenti entro domani). -도록 esprime anche un grado o un limite di tempo: 밤이 새도록 이야기했어요 (Abbiamo parlato per tutta la notte). Confrontalo con -게, che è simile ma più colloquiale."
 				],
 				"examples": [
@@ -721,7 +721,7 @@
 				"id": "l4-pyeonida",
 				"level": "level-4",
 				"title": "Piuttosto, tendere a: -는 편이다",
-				"summary": "Una forma attributiva (quella che precede un nome) + 편이다 dice che qualcosa è «piuttosto, nel complesso» così: 저는 매운 음식을 잘 먹는 편이에요 (Il cibo piccante lo mangio abbastanza bene), 이 동네는 조용한 편이에요 (Questo quartiere è piuttosto tranquillo).",
+				"summary": "Una forma attributiva (quella che precede un nome) + 편이다 dice che qualcosa è «piuttosto, nel complesso» così: 저는 매운 음식을 잘 먹는 편이에요 (Il cibo piccante lo reggo piuttosto bene), 이 동네는 조용한 편이에요 (Questo quartiere è piuttosto tranquillo).",
 				"pattern": [
 					"verbi + 는 편이다: 자주 가는 편이에요",
 					"aggettivi + (으)ㄴ 편이다: 큰 편이에요, 작은 편이에요",
@@ -736,7 +736,7 @@
 						"id": "l4-pyeonida-1",
 						"text": "저는 매운 음식을 잘 먹는 편이에요.",
 						"reading": "저는 매운 음시글 잘 멍는 펴니에요.",
-						"translation": "Il cibo piccante lo mangio abbastanza bene.",
+						"translation": "Il cibo piccante lo reggo piuttosto bene.",
 						"focus": "먹는",
 						"distractors": [
 							"먹은",
@@ -835,7 +835,7 @@
 				],
 				"body": [
 					"Con la prima persona -(으)ㄹ 테니까 annuncia che cosa farà chi parla, perché chi ascolta possa regolarsi: 제가 표를 살 테니까 커피를 사세요 (I biglietti li compro io, quindi Lei compri il caffè), 금방 갈 테니까 조금만 기다려 (Arrivo subito, quindi aspetta un attimo).",
-					"Con una terza persona o una situazione esprime una supposizione sicura: 길이 막힐 테니까 지하철을 타세요 (Le strade saranno intasate, quindi prenda la metropolitana), 많이 피곤할 테니까 일찍 자요 (Sarà molto stanco, quindi vada a dormire presto). In italiano questa supposizione si rende bene con il futuro: «saranno intasate», «sarà stanco»."
+					"Con un altro soggetto o una situazione esprime una supposizione sicura: 길이 막힐 테니까 지하철을 타세요 (Le strade saranno intasate, quindi prenda la metropolitana), 많이 피곤할 테니까 일찍 자요 (Sarà molto stanco, quindi vada a dormire presto). In italiano questa supposizione si rende bene con il futuro: «saranno intasate», «sarà stanco»."
 				],
 				"examples": [
 					{
@@ -1206,7 +1206,7 @@
 						"id": "l4-bakke-3",
 						"text": "저는 한국어를 조금밖에 몰라요.",
 						"reading": "저는 한구거를 조금바께 몰라요.",
-						"translation": "Non so che un po' di coreano.",
+						"translation": "So solo un po' di coreano.",
 						"focus": "조금밖에",
 						"distractors": [
 							"조금만",

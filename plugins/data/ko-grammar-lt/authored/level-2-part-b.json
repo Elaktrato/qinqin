@@ -1096,14 +1096,14 @@
 				"id": "l2-eupsida",
 				"level": "level-2",
 				"title": "Siūlymas veikti kartu: -(으)ㅂ시다 ir -아요/어요",
-				"summary": "-(으)ㅂ시다 oficialiuoju stiliumi reiškia „darykime“: 갑시다 (eikime), 먹읍시다 (valgykime). Kasdienėje mandagioje kalboje tą patį atlieka 해요 forma: 같이 가요! (Eikime kartu!)",
+				"summary": "-(으)ㅂ시다 oficialiuoju stiliumi reiškia „darykime“: 갑시다 (eikime), 먹읍시다 (valgykime). Kasdienėje mandagioje kalboje tam pačiam tikslui vartojama 해요 forma: 같이 가요! (Eikime kartu!)",
 				"pattern": [
 					"kamienas (balsis/ㄹ) + ㅂ시다: 갑시다, 만듭시다",
 					"kamienas (priebalsis) + 읍시다: 먹읍시다, 앉읍시다",
 					"kasdienė mandagi forma: 가요! 먹어요!; neigiama: -지 맙시다"
 				],
 				"body": [
-					"-(으)ㅂ시다 siūlo veiksmą, kuriame dalyvauja ir kalbėtojas, kaip lietuvių liepiamosios nuosakos forma su -kime: 자, 시작합시다 (Na, pradėkime), 여기에서 잠깐 쉽시다 (Trumpam čia pailsėkime). Taip kalba tarsi grupės vadovas, todėl nemandagu taip kreiptis į aiškiai vyresnį ar aukštesnės padėties žmogų; jam sakykite -(으)시지요 arba klauskite su -(으)ㄹ까요?.",
+					"-(으)ㅂ시다 siūlo veiksmą, kuriame dalyvauja ir kalbėtojas, kaip lietuvių liepiamosios nuosakos forma su -kime: 자, 시작합시다 (Na, pradėkime), 여기에서 잠깐 쉽시다 (Trumpam čia pailsėkime). Taip kalba tarsi grupės vadovas, todėl nemandagu taip kreiptis į aiškiai vyresnį ar aukštesnės padėties žmogų; jam sakykite -(으)시지요 arba klauskite vartodami formą -(으)ㄹ까요?.",
 					"Tarp draugų ir kasdienėje mandagioje kalboje įprastas „darykime“ yra 해요 forma, tariama krintančia, kviečiančia intonacija: 우리 같이 가요! (Eikime kartu!). Kamienai su ㄹ šį priebalsį praranda (만들다 → 만듭시다). „Nedarykime“ yra -지 맙시다: 늦지 맙시다 (Nevėluokime). Neformali forma yra -자 (vėlesnė pamoka)."
 				],
 				"examples": [

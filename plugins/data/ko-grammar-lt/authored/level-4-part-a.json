@@ -59,7 +59,7 @@
 						"id": "l4-dago-hada-3",
 						"text": "동생이 지금 밥을 먹는다고 해요.",
 						"reading": "동생이 지금 바블 멍는다고 해요.",
-						"translation": "Brolis sako, kad dabar valgo.",
+						"translation": "Jaunesnysis brolis sako, kad dabar valgo.",
 						"focus": "먹는다고",
 						"distractors": [
 							"먹다고",
@@ -137,7 +137,7 @@
 				"pattern": [
 					"veiksmažodis / būdvardis + 냐고: 가냐고, 먹냐고, 바쁘냐고",
 					"būtasis laikas: -았/었냐고; daiktavardis: -(이)냐고: 학생이냐고",
-					"rūpestingas stilius: veiksmažodžiai -느냐고, būdvardžiai -(으)냐고"
+					"vadovėlinis ir oficialus stilius: veiksmažodžiai -느냐고, būdvardžiai -(으)냐고"
 				],
 				"body": [
 					"Kasdienėje kalboje prie bet kurio kamieno tiesiog pridedama -냐고: 선생님이 숙제를 했냐고 물어보셨어요 (Mokytoja paklausė, ar padariau namų darbus), 엄마가 배고프냐고 했어요 (Mama paklausė, ar esu alkanas), 직원이 학생이냐고 물었어요 (Darbuotojas paklausė, ar esu studentas). Atskiro žodžio, atitinkančio lietuvių „ar“, čia nereikia: klausimą rodo pati -냐고.",
@@ -352,7 +352,7 @@
 					"pasiūlymas: 가재요; familiariai: 온대, 가래"
 				],
 				"body": [
-					"Šios sutrauktos formos labai dažnos, kai perduodamos naujienos ir tai, kas išgirsta iš kitų: 뉴스에서 내일 춥대요 (Per žinias sako, kad rytoj bus šalta), 민지 씨가 결혼한대요 (Girdėjau, kad Minji tuokiasi), 선생님이 내일까지 숙제 내래요 (Mokytoja sako iki rytojaus atiduoti namų darbus). Lietuviškai tam tinka „sako, kad“, „girdėjau, kad“ arba „esą“.",
+					"Šios sutrauktos formos labai dažnos, kai perduodamos naujienos ir tai, kas išgirsta iš kitų: 뉴스에서 내일 춥대요 (Per žinias sako, kad rytoj bus šalta), 민지 씨가 결혼한대요 (Girdėjau, kad Minji tuokiasi), 선생님이 내일까지 숙제 내래요 (Mokytoja sako, kad iki rytojaus atiduotume namų darbus). Lietuviškai tam tinka „sako, kad“, „girdėjau, kad“ arba „esą“.",
 					"Atkreipkite dėmesį į daiktavardžių formą 이래요 / 래요: 그 사람 가수래요 (Sako, kad jis dainininkas). Taip pat skambanti 래요 reiškia ir perpasakotą liepimą, todėl prasmę lemia kontekstas. Nepainiokite -대요 (išgirsta iš kitų) su -데요 (pats mačiau; ši forma gimininga -더라고요)."
 				],
 				"examples": [
@@ -1356,7 +1356,7 @@
 				"pattern": [
 					"-아/어 두다: 사 두다, 적어 두다, 알아 두다",
 					"-아/어 놓다: 열어 놓다, 켜 놓다, 만들어 놓다",
-					"veiksmo sukelta būsena: -아/어 있다 (greta neveikiamosios rūšies)"
+					"veiksmo sukelta būsena: -아/어 있다 (dažnai su neveikiamosios rūšies veiksmažodžiais)"
 				],
 				"body": [
 					"Abi formos reiškia „padaryti ir taip palikti“: 손님이 오기 전에 음식을 만들어 놓았어요 (Maistą pagaminau prieš ateinant svečiams), 이 단어는 꼭 알아 두세요 (Šį žodį būtinai įsidėmėkite), 에어컨을 켜 놓고 나갔어요 (Išėjau palikęs įjungtą oro kondicionierių).",

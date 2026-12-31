@@ -889,7 +889,7 @@
 				],
 				"body": [
 					"-(으)러 indica lo scopo di un movimento, come «a» + infinito in «vado a mangiare»: 영화 보러 가요 (Vado a vedere un film), 친구가 놀러 왔어요 (Un amico è venuto a trovarmi), 책을 빌리러 도서관에 가요 (Vado in biblioteca a prendere in prestito dei libri). Dopo vocale o ㄹ si aggiunge -러 (놀다 → 놀러), dopo consonante -으러.",
-					"A differenza di -(으)려고, può stare davanti a una proposta o a un ordine: 같이 점심 먹으러 가요! (Andiamo a pranzo insieme!). Deve seguire un verbo di movimento; con gli altri verbi usa -(으)려고: 한국어를 배우려고 책을 샀어요 (Ho comprato un libro per imparare il coreano), non 배우러 샀어요."
+					"A differenza di -(으)려고, può stare davanti a una proposta o a un ordine: 같이 점심 먹으러 가요! (Andiamo a pranzo insieme!). Dopo -(으)러 deve venire un verbo di movimento; con gli altri verbi usa -(으)려고: 한국어를 배우려고 책을 샀어요 (Ho comprato un libro per imparare il coreano), non 배우러 샀어요."
 				],
 				"examples": [
 					{
@@ -996,7 +996,7 @@
 					"radici in ㄹ: 만들까요"
 				],
 				"body": [
-					"Con «noi» o senza soggetto, -(으)ㄹ까요? è una proposta delicata o chiede il parere di chi ascolta: 뭐 먹을까요? (Che cosa mangiamo?), 커피 한잔할까요? (Prendiamo un caffè?). Con «io» offre aiuto: 창문을 열까요? (Apro la finestra?). In questi casi l'italiano usa spesso il semplice presente in una domanda; in coreano serve la forma apposita. Le risposte abituali sono in -아요/어요 (네, 그래요) o in -(으)ㅂ시다.",
+					"Con «noi» o senza soggetto, -(으)ㄹ까요? è una proposta delicata o chiede il parere di chi ascolta: 뭐 먹을까요? (Che cosa mangiamo?), 커피 한잔할까요? (Prendiamo un caffè?). Con «io» offre aiuto: 창문을 열까요? (Apro la finestra?). In questi casi l'italiano usa spesso il semplice presente in una domanda; il coreano ha per questo una forma apposita. Le risposte abituali sono in -아요/어요 (네, 그래요) o in -(으)ㅂ시다.",
 					"Con una terza persona o una situazione significa «chissà se, secondo te» e invita chi ascolta a fare un'ipotesi: 그 사람이 올까요? (Secondo te verrà?), 이게 맞을까요? (Sarà giusto così?). La forma confidenziale è -(으)ㄹ까?."
 				],
 				"examples": [
@@ -1095,8 +1095,8 @@
 			"lesson": {
 				"id": "l2-eupsida",
 				"level": "level-2",
-				"title": "Facciamo!: -(으)ㅂ시다 e -아요/어요",
-				"summary": "-(으)ㅂ시다 corrisponde all'esortazione con «noi» nello stile formale: 갑시다 (andiamo), 먹읍시다 (mangiamo). Nel parlato cortese di tutti i giorni la forma in 해요 fa lo stesso lavoro: 같이 가요! (Andiamo insieme!)",
+				"title": "Proporre di fare insieme: -(으)ㅂ시다 e -아요/어요",
+				"summary": "-(으)ㅂ시다 corrisponde all'esortazione con «noi» nello stile formale: 갑시다 (andiamo), 먹읍시다 (mangiamo). Nel parlato cortese di tutti i giorni la forma in 해요 fa lo stesso lavoro: 같이 가요! (Andiamo insieme!).",
 				"pattern": [
 					"radice (vocale/ㄹ) + ㅂ시다: 갑시다, 만듭시다",
 					"radice (consonante) + 읍시다: 먹읍시다, 앉읍시다",
@@ -1271,7 +1271,7 @@
 						"id": "l2-before-after-4",
 						"text": "수업이 끝난 다음에 만나요.",
 						"reading": "수어비 끈난 다으메 만나요.",
-						"translation": "Vediamoci dopo che la lezione è finita.",
+						"translation": "Vediamoci dopo la fine della lezione.",
 						"focus": "끝난",
 						"distractors": [
 							"끝나는",

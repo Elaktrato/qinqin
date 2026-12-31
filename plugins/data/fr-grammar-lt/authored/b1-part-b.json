@@ -1,0 +1,2311 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Ce qui, ce que, ce dont",
+			"lesson": {
+				"id": "b1-ce-qui-ce-que",
+				"level": "b1",
+				"title": "Ce qui, ce que, ce dont: tai, kas; tai, ką; tai, ko",
+				"summary": "Kai sakote „tai, kas“ arba „tai, ką“, prancūziškai reikia ce ir santykinio įvardžio: ce qui, kai jis yra kito veiksmažodžio veiksnys, ce que, kai jis yra papildinys, ce dont, kai veiksmažodis reikalauja de (avoir besoin de, parler de).",
+				"pattern": [
+					"ce qui + veiksmažodis: Ce qui compte, c'est la santé. (veiksnys)",
+					"ce que + veiksnys + veiksmažodis: Je fais ce que je veux. (papildinys)",
+					"ce dont + veiksmažodis su de: ce dont j'ai besoin, ce dont on parle"
+				],
+				"body": [
+					"Sakiniuose „Žinau, ko nori“ ar „Svarbu tai, kas tikra“ žodis kas nieko neklausia, o prancūzų kalboje čia netinka nei quoi, nei qu'est-ce que. Vartojamas ce („tai“) ir santykinis įvardis, kurio reikia šalutiniam sakiniui. Renkamasi lygiai taip, kaip tarp qui, que ir dont po daiktavardžio (la chose qui, la chose que, la chose dont): ce qui yra po jo einančio veiksmažodžio veiksnys (ce qui m'intéresse: tas dalykas mane domina), ce que yra papildinys, o po jo eina atskiras veiksnys (ce que tu dis: tu tai sakai), ce dont pakeičia de + daiktą prie veiksmažodžių ir posakių su de (avoir besoin de, parler de, se souvenir de, avoir envie de). Prieš balsį que virsta qu': ce qu'il veut, ce qu'elle pense.",
+					"Šios formos labai dažnai pradeda sakinį, kai norima ką nors iškelti: Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. Atkreipkite dėmesį į kablelį ir į c'est, kuris mintį pratęsia. Po tout jos reiškia „viskas, kas“, „viskas, ką“, „ką tik“: tout ce qui brille, tout ce que tu veux. O po kablelio ce qui ir ce que gali apibendrinti visą ankstesnį sakinį, kur lietuviškai sakome „o tai“: Il est parti sans rien dire, ce qui m'a surpris. Vienas qui nurodytų tik kurį nors daiktavardį, todėl ce čia būtinas.",
+					"Šnekant ce qu'il ir ce qui skamba beveik vienodai (/skil/ ir /ski/), todėl klausykitės, kas yra veiksnys: ce qu'il veut (jis to nori), bet ce qui va arriver (tai, kas nutiks). Besimokantieji čia dažnai įterpia quoi arba qu'est-ce que. Je ne sais pas quoi tu veux yra klaida, o Dis-moi qu'est-ce que tu veux girdima šnekamojoje kalboje, bet nėra bendrinės kalbos norma; rašykite ce que. Lietuviškai linksniuojame kas: kas, ko, ką, apie ką. Tačiau linksnis ne visada parodo prancūzišką formą: sakome „ko nori“ ir „ko nesuprantu“, o prancūziškai abu kartus yra ce que, nes vouloir ir comprendre turi tiesioginį papildinį. Žiūrėkite, ar prancūzų veiksmažodis reikalauja de."
+				],
+				"examples": [
+					{
+						"id": "b1-ce-qui-ce-que-1",
+						"text": "Ce qui m'intéresse, c'est l'histoire.",
+						"translation": "Kas mane domina, tai istorija.",
+						"focus": "Ce qui",
+						"distractors": [
+							"Ce que",
+							"Ce dont",
+							"Qu'est-ce qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-2",
+						"text": "Je ne comprends pas ce que tu dis.",
+						"translation": "Nesuprantu, ką tu sakai.",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-3",
+						"text": "Dis-moi ce dont tu as besoin.",
+						"translation": "Pasakyk man, ko tau reikia.",
+						"focus": "ce dont",
+						"distractors": [
+							"ce que",
+							"ce qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-4",
+						"text": "Tout ce qui brille n'est pas or.",
+						"translation": "Ne viskas auksas, kas auksu žiba.",
+						"focus": "ce qui",
+						"distractors": [
+							"ce que",
+							"ce dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-5",
+						"text": "Prends tout ce que tu veux.",
+						"translation": "Imk viską, ką tik nori.",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-6",
+						"text": "Il est parti sans prévenir, ce qui m'a beaucoup surpris.",
+						"translation": "Jis išvyko neįspėjęs, o tai mane labai nustebino.",
+						"focus": "ce qui",
+						"distractors": [
+							"qui",
+							"ce que",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-7",
+						"text": "Ce dont je me souviens, c'est son sourire.",
+						"translation": "Ką aš prisimenu, tai jos šypseną.",
+						"focus": "Ce dont",
+						"distractors": [
+							"Ce que",
+							"Ce qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-8",
+						"text": "Je sais exactement ce qu'il veut.",
+						"translation": "Tiksliai žinau, ko jis nori.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"ce qui",
+							"qu'il",
+							"ce dont il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"qui",
+					"que",
+					"dont",
+					"tout",
+					"besoin",
+					"souvenir"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Pronominal verbs: reciprocal and passive meanings",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "Įvardiniai veiksmažodžiai: ils se parlent, ça se dit",
+				"summary": "Įvardinis veiksmažodis ne visada reiškia į patį veikėją grįžtantį veiksmą. Kai veiksnys daugiskaitos, se gali reikšti „vienas kitą“ (ils se parlent), o kai veiksnys yra daiktas, prasmė dažnai neveikiamoji: ça se dit, ce vin se boit frais, les billets se vendent en ligne.",
+				"pattern": [
+					"tarpusavio veiksmas: nous nous voyons, ils s'écrivent, elles se sont rencontrées",
+					"neveikiamoji reikšmė: Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
+					"passé composé su être; dalyvis nederinamas, jei se yra netiesioginis papildinys"
+				],
+				"body": [
+					"Jau pažįstate sangrąžinius veiksmažodžius, tokius kaip se laver ir se lever, kurių veiksmas grįžta į patį veikėją. Kai veiksnys daugiskaitos, ta pati forma gali reikšti tai, ką žmonės daro vienas kitam: Ils se téléphonent tous les soirs (jie skambina vienas kitam), Nous nous voyons le samedi, Marc et Julie s'aiment. Jei prasmė gali būti neaiški, pridedama l'un l'autre arba mutuellement: Ils se regardent l'un l'autre. Lietuvių kalba kartais irgi tenkinasi sangrąža (susitikti, matytis), bet dažnai reikia „vienas kitą“ ar „vienas kitam“; prancūzams paprastai užtenka įvardžio. Taip vartojama daug veiksmažodžių, kurių papildinys yra asmuo, tiesiogiai arba su à: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
+					"Kai veiksnys yra daiktas, įvardinė forma dažnai atstoja neveikiamąją rūšį be nurodyto veikėjo ir pasako, kas paprastai daroma ar galioja: Ce mot ne se dit plus (taip nebesakoma), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (taip nedaroma). Lietuviškai čia dažniausiai tinka neveikiamasis dalyvis: „sakoma“, „geriamas“, „parduodami“. Ši konstrukcija labai dažna instrukcijose, taisyklėse ir kalbant apie įpročius, ir neretai ji natūralesnė už être + dalyvį (Ce vin est bu frais skamba keistai). Veiksmažodis derinamas su daiktu: les billets se vendent, ne se vend.",
+					"Passé composé visi įvardiniai veiksmažodžiai sudaro su être: Nous nous sommes rencontrés à Lyon, niekada nous nous avons rencontrés. Kai se yra papildinys, dalyvis su juo derinamas tik tada, kai tas papildinys tiesioginis. Se rencontrer, se voir, s'aimer turi tiesioginį papildinį (rencontrer quelqu'un), todėl: elles se sont rencontrées, ils se sont vus. Tačiau écrire, parler, téléphoner, dire reikalauja à + asmens, tad se yra netiesioginis ir dalyvis nederinamas: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. Kai reikšmė neveikiamoji, taip pat prie tokių veiksmažodžių kaip se souvenir, kur se savo reikšmės neturi, dalyvis derinamas su veiksniu: Les billets se sont bien vendus, Elle s'est souvenue de moi. Neverskite lietuviško neveikiamojo dalyvio pažodžiui: „taip nesakoma“ yra ça ne se dit pas."
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "Ils se téléphonent tous les soirs.",
+						"translation": "Jie kas vakarą skambina vienas kitam.",
+						"focus": "se téléphonent",
+						"distractors": [
+							"se téléphone",
+							"se téléphonons",
+							"nous téléphonent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Nous nous sommes rencontrés à Lyon.",
+						"translation": "Mes susitikome Lione.",
+						"focus": "sommes rencontrés",
+						"distractors": [
+							"avons rencontrés",
+							"avons rencontré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Ce mot ne se dit plus.",
+						"translation": "Šis žodis nebevartojamas (taip nebesakoma).",
+						"focus": "se dit",
+						"distractors": [
+							"se disent",
+							"se dis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Ce vin se boit frais.",
+						"translation": "Šis vynas geriamas atvėsintas.",
+						"focus": "se boit",
+						"distractors": [
+							"se boivent",
+							"boit",
+							"se bois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Les billets se vendent en ligne.",
+						"translation": "Bilietai parduodami internetu.",
+						"focus": "se vendent",
+						"distractors": [
+							"se vend",
+							"vendent",
+							"se vendant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Ça ne se fait pas !",
+						"translation": "Taip nedaroma!",
+						"focus": "se fait",
+						"distractors": [
+							"se font",
+							"se faire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Elles se sont écrit pendant toute la guerre.",
+						"translation": "Jos rašė viena kitai per visą karą.",
+						"focus": "écrit",
+						"distractors": [
+							"écrites",
+							"écrite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Marc et Julie s'aiment depuis le lycée.",
+						"translation": "Markas ir Žiuli myli vienas kitą nuo licėjaus laikų.",
+						"focus": "s'aiment",
+						"distractors": [
+							"s'aime",
+							"se aiment",
+							"aiment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"se",
+					"parler",
+					"téléphoner",
+					"rencontrer",
+					"écrire",
+					"dire",
+					"vendre",
+					"boire",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Connectors of cause and consequence",
+			"lesson": {
+				"id": "b1-cause-consequence",
+				"level": "b1",
+				"title": "Priežastis ir pasekmė: car, puisque, comme, grâce à, donc",
+				"summary": "Priežastį šalutiniame sakinyje reiškia parce que, car, puisque ir comme, o prieš daiktavardį vartojama grâce à ir à cause de. Pasekmę reiškia donc, alors ir c'est pourquoi. Comme pradeda sakinį, car niekada.",
+				"pattern": [
+					"priežastis + sakinys: parce que, car (rašto kalba), puisque (žinoma), Comme... (pradžioje)",
+					"priežastis + daiktavardis: grâce à (geras rezultatas), à cause de (blogas rezultatas)",
+					"pasekmė: donc, alors, c'est pourquoi"
+				],
+				"body": [
+					"Parce que yra įprastas atsakymas į pourquoi ir gali eiti vienas: Pourquoi tu ris ? – Parce que c'est drôle. Car reiškia tą patį, bet būdingas rašto ir rūpestingai šnekamajai kalbai; jis visada eina po pagrindinio sakinio, po kablelio, ir negali nei pradėti sakinio, nei atsakyti į klausimą: Je prends un parapluie, car il va pleuvoir. Puisque nurodo priežastį, kurią pašnekovas jau žino arba kurios negali paneigti, panašiai kaip „juk“ ar „jeigu jau“: Puisque tu es là, aide-moi. Comme irgi reiškia „kadangi“, bet eina pirmas, prieš pagrindinį sakinį: Comme il pleuvait, nous sommes restés à la maison. Car šioje vietoje neįmanomas, o parce que pradžioje retesnis ir labai pabrėžia priežastį. Que ir puisque prieš balsį trumpėja: parce qu'il, puisqu'elle.",
+					"Prieš daiktavardį ar įvardį reikia prielinksnio, ne jungtuko: grâce à, kai priežasties rezultatas geras (Grâce à toi, j'ai réussi), à cause de, kai blogas (Le match a été annulé à cause de la pluie). Nepamirškite sutrauktinių formų: à cause du bruit, grâce au soleil, à cause des grèves. Lietuviškai „dėl“ tinka abiem atvejais, o „dėka“ sakome tik apie gerus dalykus, kaip ir grâce à. Grâce à, pasakyta apie blogą dalyką, skamba ironiškai, o à cause de apie gerą rezultatą skamba kaip priekaištas. Parce que + daiktavardis (parce que la pluie) yra klaida; sakykite à cause de la pluie.",
+					"Reiškiant pasekmę, donc yra neutralus ir eina po kablelio arba po veiksmažodžio (Il était malade, donc il n'est pas venu; Il n'est donc pas venu; Je pense, donc je suis). Šnekamojoje kalboje mėgstamiausias yra alors: J'avais faim, alors j'ai mangé une pomme. C'est pourquoi („štai kodėl“) kiek oficialesnis ir tinka rašto kalbai. Nesupainiokite krypties: car įveda priežastį, donc įveda pasekmę, tad sukeitus juos sakinio prasmė apsiverčia. Car panašus į lietuvių „nes“ (sakinio juo nepradedame), parce que į „nes“ arba „todėl, kad“, o comme į „kadangi“: Comme il pleuvait... (Kadangi lijo...)"
+				],
+				"examples": [
+					{
+						"id": "b1-cause-consequence-1",
+						"text": "Comme il pleuvait, nous sommes restés à la maison.",
+						"translation": "Kadangi lijo, likome namie.",
+						"focus": "Comme",
+						"distractors": [
+							"Car",
+							"Donc",
+							"Alors"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-2",
+						"text": "Je prends un parapluie, car il va pleuvoir.",
+						"translation": "Pasiimu skėtį, nes tuoj lis.",
+						"focus": "car",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"pourquoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-3",
+						"text": "Puisque tu es là, aide-moi un peu.",
+						"translation": "Jeigu jau esi čia, truputį man padėk.",
+						"focus": "Puisque",
+						"distractors": [
+							"Car",
+							"À cause",
+							"Grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-4",
+						"text": "Grâce à toi, j'ai réussi mon examen.",
+						"translation": "Tavo dėka išlaikiau egzaminą.",
+						"focus": "Grâce à",
+						"distractors": [
+							"Car",
+							"Puisque",
+							"Parce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-5",
+						"text": "Le match a été annulé à cause de la pluie.",
+						"translation": "Rungtynės buvo atšauktos dėl lietaus.",
+						"focus": "à cause de",
+						"distractors": [
+							"car",
+							"parce que",
+							"puisque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-6",
+						"text": "Il était malade, donc il n'est pas venu.",
+						"translation": "Jis sirgo, taigi neatėjo.",
+						"focus": "donc",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"comme"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-7",
+						"text": "Le train avait du retard, c'est pourquoi je suis arrivé tard.",
+						"translation": "Traukinys vėlavo, štai kodėl atvykau vėlai.",
+						"focus": "pourquoi",
+						"distractors": [
+							"pour",
+							"parce",
+							"car"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-8",
+						"text": "J'avais faim, alors j'ai mangé une pomme.",
+						"translation": "Buvau alkanas, tai suvalgiau obuolį.",
+						"focus": "alors",
+						"distractors": [
+							"à cause",
+							"parce",
+							"grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parce que",
+					"car",
+					"puisque",
+					"comme",
+					"grâce",
+					"cause",
+					"donc",
+					"alors",
+					"pourquoi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Connectors of contrast and concession",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "Priešprieša ir nuolaida: pourtant, cependant, bien que, même si",
+				"summary": "Pourtant ir cependant („vis dėlto, tačiau“) sieja du sakinius. Po bien que („nors“) eina subjonctif, po même si („net jei“) eina indicatif, alors que („o, tuo tarpu“) supriešina du faktus, o malgré („nepaisant“) vartojamas prieš daiktavardį.",
+				"pattern": [
+					"..., pourtant / cependant + sakinys (vis dėlto, tačiau)",
+					"bien que + subjonctif · même si + indicatif (po si niekada futur ar conditionnel)",
+					"alors que + indicatif (o, tuo tarpu) · malgré + daiktavardis (nepaisant)"
+				],
+				"body": [
+					"Pourtant ir cependant yra prieveiksmiai: jie prijungia antrą teiginį prie pirmojo ir parodo, kad po pirmojo jis netikėtas. Pourtant yra kasdienis žodis (Il a beaucoup travaillé, pourtant il a raté son examen), cependant oficialesnis, dažnai eina po kabliataškio ar taško ir atskiriamas kableliais: Le projet est intéressant ; cependant, il coûte trop cher. Paprasčiausia jungtis yra mais; pourtant prideda atspalvį „o vis dėlto“. Alors que sugretina du faktus kaip priešpriešą, panašiai kaip lietuvių „o“ ar „tuo tarpu“: Elle adore la mer, alors que son mari préfère la montagne. Po jo eina indicatif. Alors que gali reikšti ir laiką, „kai, kaip tik tuo metu, kai“: Il est arrivé alors que je partais.",
+					"Bien que (taip pat oficialesnis quoique) reiškia „nors“, ir po jo eina subjonctif: Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. Même si reiškia „net jei“ arba „nors ir“, po jo eina indicatif, o laikai vartojami kaip po si: apie ateitį sakomas esamasis laikas (Même s'il pleut, nous sortirons), iškart po si niekada neina nei futur, nei conditionnel. Lietuviškai sakome „net jei lis“, būsimuoju laiku, todėl čia lengva suklysti. Abiejų jungtukų reikšmės artimos, tad pavojingiausia nuosaka: bien qu'il est fatigué ir même s'il soit fatigué yra klaidos.",
+					"Prieš daiktavardį nė vienas iš jų netinka; vartokite malgré, „nepaisant“: Malgré la pluie, nous sommes allés à la plage. Malgré que + subjonctif šnekamojoje kalboje pasitaiko, bet rūpestinga vartosena jo vis dar vengia; geriau rinkitės bien que. Trumpai: pourtant yra „vis dėlto“, bien que yra „nors“, même si yra „net jei“, malgré yra „nepaisant“. Lietuviškai po „nors“ eina paprasta tiesioginė nuosaka („nors jis pavargęs“, „nors užsisakėme“), o bien que reikalauja subjonctif, todėl čia gera proga įtvirtinti soit, ait, fasse, puisse."
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Bien qu'il soit fatigué, il continue à travailler.",
+						"translation": "Nors yra pavargęs, jis toliau dirba.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"était",
+							"serait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Même s'il pleut, nous sortirons.",
+						"translation": "Net jei lis, mes eisime į lauką.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuve",
+							"pleuvra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "Il a beaucoup travaillé, pourtant il a raté son examen.",
+						"translation": "Jis daug dirbo, vis dėlto egzamino neišlaikė.",
+						"focus": "pourtant",
+						"distractors": [
+							"malgré",
+							"à cause",
+							"bien que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "Le projet est intéressant ; cependant, il coûte trop cher.",
+						"translation": "Projektas įdomus; tačiau jis per brangiai kainuoja.",
+						"focus": "cependant",
+						"distractors": [
+							"malgré",
+							"bien que",
+							"puisque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Elle adore la mer, alors que son mari préfère la montagne.",
+						"translation": "Ji dievina jūrą, o jos vyrui labiau patinka kalnai.",
+						"focus": "alors que",
+						"distractors": [
+							"malgré",
+							"pourtant que",
+							"donc que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Malgré la pluie, nous sommes allés à la plage.",
+						"translation": "Nepaisant lietaus, nuėjome į paplūdimį.",
+						"focus": "Malgré",
+						"distractors": [
+							"Bien que",
+							"Même si",
+							"Pourtant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "Nous partirons demain, même si le temps est mauvais.",
+						"translation": "Išvyksime rytoj, net jei oras bus blogas.",
+						"focus": "même si",
+						"distractors": [
+							"bien que",
+							"malgré",
+							"quoique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "Bien que nous ayons réservé, il n'y avait plus de table.",
+						"translation": "Nors buvome užsisakę, laisvų staliukų nebebuvo.",
+						"focus": "ayons",
+						"distractors": [
+							"avons",
+							"avions",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pourtant",
+					"cependant",
+					"bien que",
+					"même",
+					"si",
+					"alors que",
+					"malgré",
+					"quoique"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Expressing purpose: pour, afin de, pour que, afin que",
+			"lesson": {
+				"id": "b1-purpose",
+				"level": "b1",
+				"title": "Tikslas: pour + bendratis, pour que + subjonctif",
+				"summary": "Kai sakote, kuriam tikslui kas daroma, vartokite pour arba afin de + bendratį, jei veiksnys lieka tas pats (Je travaille pour gagner ma vie), ir pour que arba afin que + subjonctif, jei veiksnys keičiasi (Je t'explique pour que tu comprennes).",
+				"pattern": [
+					"tas pats veiksnys: pour / afin de + bendratis (pour ne pas + bendratis)",
+					"kitas veiksnys: pour que / afin que + subjonctif",
+					"Je parle fort pour que tu m'entendes. · Je me dépêche pour arriver à l'heure."
+				],
+				"body": [
+					"Prancūzų kalboje tikslas reiškiamas dviem būdais, ir viskas priklauso nuo to, kas atlieka antrąjį veiksmą. Jei tas pats asmuo kaip pagrindiniame sakinyje, vartokite pour + bendratį: Je travaille pour gagner ma vie, Je me dépêche pour arriver à l'heure. Afin de reiškia tą patį, tik oficialiau: Elle économise afin de partir en voyage (prieš balsį afin d'). Neigiama forma yra pour ne pas + bendratis, abi neiginio dalys eina priekyje: pour ne pas avoir froid, afin de ne pas déranger. Lietuviškai sakome „kad“ + tariamoji nuosaka net tada, kai veiksnys tas pats („skubu, kad nepavėluočiau“), o kartais užtenka vienos bendraties („einu pirkti“). Todėl saugokitės praleisti pour ten, kur prancūzų veiksmažodis plikos bendraties neprisijungia: Je travaille pour gagner, ne Je travaille gagner.",
+					"Jei antrąjį veiksmą atlieka kitas asmuo, reikia viso šalutinio sakinio su pour que arba afin que, o jo veiksmažodis visada yra subjonctif, nes tikslas dar nėra faktas: Je t'explique pour que tu comprennes, Parle plus fort pour que tout le monde t'entende, Je te prête ma voiture pour que tu puisses venir. Prieš il, elle, on žodis que virsta qu': pour qu'il m'appelle. Daugelio -er veiksmažodžių indicatif ir subjonctif formos sutampa (qu'il appelle, qu'il réveille), todėl pratinkitės su tais, kurių formos skiriasi: comprennes, puisses, fasse, aille, soit.",
+					"Nevartokite pour que, kai veiksnys tas pats: Je me dépêche pour que j'arrive à l'heure yra klaida; sakykite pour arriver. Lietuviškas „kad“ čia klaidina, nes tinka abiem atvejais. Taip pat nevartokite pour + bendraties kito asmens veiksmui: Je t'explique pour comprendre reiškia, kad suprasti noriu aš pats. Oficialiuose tekstuose rasite ir de peur que bei de crainte que („kad tik ne, bijant, kad“) su subjonctif ir dažnai su ne, kuris nėra neiginys: de peur qu'il ne se perde. Taigi pour (+ bendratis) skirtas tam pačiam veiksniui, pour que (+ subjonctif) naujam: pour partir, pour qu'il parte."
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-1",
+						"text": "Nous avons fermé la fenêtre pour ne pas avoir froid.",
+						"translation": "Uždarėme langą, kad nesušaltume.",
+						"focus": "ne pas avoir",
+						"distractors": [
+							"n'avons pas",
+							"ne avoir pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-2",
+						"text": "Je t'explique pour que tu comprennes.",
+						"translation": "Aiškinu tau, kad suprastum.",
+						"focus": "comprennes",
+						"distractors": [
+							"comprends",
+							"comprendras",
+							"comprendre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-3",
+						"text": "Parle plus fort pour que tout le monde t'entende.",
+						"translation": "Kalbėk garsiau, kad visi tave girdėtų.",
+						"focus": "entende",
+						"distractors": [
+							"entend",
+							"entendra",
+							"entendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-4",
+						"text": "Elle économise afin de partir en voyage.",
+						"translation": "Ji taupo, kad galėtų iškeliauti.",
+						"focus": "afin de",
+						"distractors": [
+							"afin que",
+							"pour que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-5",
+						"text": "Nous parlons bas afin que le bébé ne se réveille pas.",
+						"translation": "Kalbame tyliai, kad kūdikis nepabustų.",
+						"focus": "afin que",
+						"distractors": [
+							"afin de",
+							"pour",
+							"de peur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-6",
+						"text": "Je te prête ma voiture pour que tu puisses venir.",
+						"translation": "Skolinu tau savo automobilį, kad galėtum atvažiuoti.",
+						"focus": "puisses",
+						"distractors": [
+							"peux",
+							"pourras",
+							"pouvoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-7",
+						"text": "Je me dépêche pour arriver à l'heure.",
+						"translation": "Skubu, kad atvykčiau laiku.",
+						"focus": "pour",
+						"distractors": [
+							"pour que",
+							"afin que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-8",
+						"text": "Je lui ai donné mon numéro pour qu'il m'appelle.",
+						"translation": "Daviau jam savo numerį, kad jis man paskambintų.",
+						"focus": "pour qu'il",
+						"distractors": [
+							"pour il",
+							"pour lui",
+							"afin d'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pour",
+					"afin",
+					"que",
+					"comprendre",
+					"pouvoir",
+					"entendre",
+					"gagner"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Time clauses: quand, lorsque, dès que, avant que, après que",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "Laiko sakiniai: quand, dès que, avant que, après que",
+				"summary": "Po quand, lorsque ir dès que apie ateitį vartojamas futur (Quand tu arriveras, appelle-moi). Po avant que ir jusqu'à ce que eina subjonctif, po après que eina indicatif. Kai veiksnys tas pats, vartokite avant de + bendratį ir après + būtąją bendratį.",
+				"pattern": [
+					"quand / lorsque / dès que / aussitôt que + futur, kai kalbama apie ateitį",
+					"avant que, jusqu'à ce que, en attendant que + subjonctif",
+					"après que + indicatif · avant de + bendratis · après avoir / être + dalyvis"
+				],
+				"body": [
+					"Quand ir lorsque (oficialesnis) reiškia „kai“, dès que ir aussitôt que reiškia „kai tik“. Lietuviams čia lengviau: kai veiksmas bus ateityje, prancūzai, kaip ir mes, laiko sakinyje vartoja būsimąjį laiką: Quand tu arriveras, appelle-moi (kai atvyksi), Je t'écrirai dès que j'aurai des nouvelles. Jei vienas būsimas veiksmas baigsis anksčiau už kitą, vartojamas futur antérieur: Dès que j'aurai fini, je t'appellerai. Kalbant apie praeitį, po lorsque ir quand įvykis reiškiamas passé composé, o fonas imparfait: Lorsque nous sommes entrés, tout le monde s'est tu.",
+					"Avant que („prieš, kol dar ne“), jusqu'à ce que („iki tol, kol“) ir en attendant que („laukiant, kol“) nukreipti į tai, kas dar neįvyko, todėl po jų eina subjonctif: Rentrons avant qu'il ne pleuve, Attendez jusqu'à ce que le feu soit vert, Lis un livre en attendant que je revienne. Rūpestingoje kalboje po avant que dažnai pridedamas ne, kuris nėra neiginys (ne explétif): avant qu'il ne pleuve reiškia „prieš prasidedant lietui“. Après que („po to, kai“) žvelgia atgal į faktą, todėl po jo eina indicatif: Après qu'il est parti, nous avons rangé la cuisine. Après qu'il soit parti šnekamojoje kalboje labai paplitęs pagal avant que pavyzdį, bet gramatikos tai tebelaiko klaida.",
+					"Kai abiejų sakinių veiksnys tas pats, prancūzai renkasi bendratį: avant de partir (ne avant que je parte, jei je yra ir pagrindinio sakinio veiksnys), après avoir mangé, après être sortis. Po après reikia būtosios bendraties (avoir arba être + dalyvis), ne paprastos: Après avoir mangé, ils sont sortis. Lietuviškai tai atitinka dalyvis („pavalgę jie išėjo“), o kai veiksniai skirtingi, padalyvis („jam išėjus“). Rašto kalboje po quand apie ateitį reikia arriveras (quand tu arrives šnekant girdima dažnai, bet rašant taisyklė yra futur). Pendant que reiškia „kol, tuo metu, kai“, po jo eina indicatif: pendant que tu dors."
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Quand tu arriveras, appelle-moi.",
+						"translation": "Kai atvyksi, paskambink man.",
+						"focus": "arriveras",
+						"distractors": [
+							"arriverais",
+							"arrivais",
+							"arriverez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Lorsque nous sommes entrés, tout le monde s'est tu.",
+						"translation": "Kai įėjome, visi nutilo.",
+						"focus": "Lorsque",
+						"distractors": [
+							"Pendant",
+							"Dès",
+							"Avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Je t'écrirai dès que j'aurai des nouvelles.",
+						"translation": "Parašysiu tau, kai tik turėsiu naujienų.",
+						"focus": "aurai",
+						"distractors": [
+							"aurais",
+							"aie",
+							"avais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Rentrons avant qu'il ne pleuve.",
+						"translation": "Grįžkime namo, kol nepradėjo lyti.",
+						"focus": "pleuve",
+						"distractors": [
+							"pleut",
+							"pleuvra",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Après qu'il est parti, nous avons rangé la cuisine.",
+						"translation": "Kai jis išėjo, mes sutvarkėme virtuvę.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Lis un livre en attendant que je revienne.",
+						"translation": "Paskaityk knygą, kol grįšiu.",
+						"focus": "revienne",
+						"distractors": [
+							"reviens",
+							"reviendrai",
+							"revenir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Après avoir mangé, ils sont sortis.",
+						"translation": "Pavalgę jie išėjo.",
+						"focus": "avoir mangé",
+						"distractors": [
+							"mangeant",
+							"avoir manger",
+							"mangé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Attendez jusqu'à ce que le feu soit vert.",
+						"translation": "Palaukite, kol užsidegs žalia šviesa.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"sera"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"lorsque",
+					"dès",
+					"avant",
+					"après",
+					"attendre",
+					"jusque",
+					"pendant"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Faire + infinitive: causative",
+			"lesson": {
+				"id": "b1-faire-causatif",
+				"level": "b1",
+				"title": "Faire + bendratis: je fais réparer ma voiture",
+				"summary": "Faire + bendratis reiškia, kad ką nors pavedate padaryti kitam arba priverčiate ką nors daryti: Je fais réparer ma voiture (duodu pataisyti automobilį), Ce film m'a fait pleurer. Bendratis eina iškart po faire, o fait passé composé nederinamas.",
+				"pattern": [
+					"faire + bendratis: Je fais réparer ma voiture. Il fait lire les élèves.",
+					"se faire + bendratis: Elle s'est fait couper les cheveux.",
+					"įvardžiai paprastai prieš faire: Je les fais entrer. Je leur ai fait visiter la ville."
+				],
+				"body": [
+					"Kai darbą atlieka kitas, lietuviškai sakome „duodu pataisyti“, „statydinu“ arba tiesiog „taisausi automobilį“, ir iš konteksto aišku, kad taiso meistras. Prancūziškai tai reikia pasakyti aiškiai, faire + bendratimi: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. Je répare ma voiture reikštų, kad taisau pats. Ta pati konstrukcija reiškia ir „priversti, liepti ką nors daryti“: Ce film m'a fait pleurer, Le professeur fait lire les élèves. Faire ir bendratis sudaro vieną junginį, o daiktavardis eina po jų abiejų: je fais réparer ma voiture, niekada je fais ma voiture réparer. Faire faire yra visiškai taisyklinga: Je fais faire une robe (siūdinuosi suknelę).",
+					"Kai kas nors daroma jums patiems, vartokite se faire: Elle s'est fait couper les cheveux (ji nusikirpo plaukus kirpykloje), Je me suis fait voler mon portable (iš manęs pavogė telefoną). Papildinio įvardžiai eina prieš faire, ne prieš bendratį: Je les fais entrer, Je l'ai fait réparer. Tik teigiamajame liepime jie eina po faire: Fais-les entrer ! Jei bendratis jau turi savo papildinį, veiksmo atlikėjas tampa netiesioginiu papildiniu su à arba įvardžiu lui ar leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
+					"Dalyvis fait, po kurio eina bendratis, niekada nederinamas: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. Čia rašydami dažnai klysta ir patys prancūzai (s'est faite couper). Laisser + bendratis („leisti“) sudaroma labai panašiai, tik daiktavardis gali eiti ir prieš bendratį (laisser jouer les enfants arba laisser les enfants jouer): Laisse-moi parler, Je les ai laissé partir (kitaip nei fait, laissé čia gali būti ir derinamas: laissés yra tradicinė rašyba, laissé rekomenduojama nuo 1990 metų). Lietuviškai tą patį reiškia įvairūs veiksmažodžiai: Ce film m'a fait pleurer (šis filmas mane pravirkdė), Je fais réparer ma voiture (duodu pataisyti automobilį), Laisse-moi parler (leisk man kalbėti)."
+				],
+				"examples": [
+					{
+						"id": "b1-faire-causatif-1",
+						"text": "Je fais réparer ma voiture.",
+						"translation": "Duodu pataisyti savo automobilį (taiso meistras).",
+						"focus": "réparer",
+						"distractors": [
+							"réparé",
+							"réparée",
+							"répare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-2",
+						"text": "Elle s'est fait couper les cheveux.",
+						"translation": "Ji nusikirpo plaukus (pas kirpėją).",
+						"focus": "fait",
+						"distractors": [
+							"faite",
+							"faits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-3",
+						"text": "Le professeur fait lire les élèves.",
+						"translation": "Mokytojas liepia mokiniams skaityti.",
+						"focus": "lire",
+						"distractors": [
+							"lu",
+							"lisent",
+							"lit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-4",
+						"text": "Je les ai fait entrer.",
+						"translation": "Paprašiau juos įeiti.",
+						"focus": "les",
+						"distractors": [
+							"leur",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-5",
+						"text": "Je leur ai fait visiter la ville.",
+						"translation": "Aprodžiau jiems miestą.",
+						"focus": "leur",
+						"distractors": [
+							"les",
+							"leurs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-6",
+						"text": "Ce film m'a fait pleurer.",
+						"translation": "Šis filmas mane pravirkdė.",
+						"focus": "pleurer",
+						"distractors": [
+							"pleuré",
+							"pleure",
+							"pleurant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-7",
+						"text": "Tu devrais faire vérifier tes freins.",
+						"translation": "Tau reikėtų duoti patikrinti stabdžius.",
+						"focus": "faire vérifier",
+						"distractors": [
+							"faire vérifié",
+							"fais vérifier",
+							"faire vérifiés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-8",
+						"text": "Nous allons faire construire une maison.",
+						"translation": "Ketiname statydintis namą (statys kiti).",
+						"focus": "construire",
+						"distractors": [
+							"construite",
+							"construit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"laisser",
+					"réparer",
+					"couper",
+					"entrer",
+					"visiter",
+					"pleurer",
+					"construire",
+					"vérifier"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Emphasis: c'est... qui, c'est... que; dislocation",
+			"lesson": {
+				"id": "b1-mise-en-relief",
+				"level": "b1",
+				"title": "Pabrėžimas: c'est moi qui..., moi, je...",
+				"summary": "Žodis prancūziškai paprastai pabrėžiamas ne balsu, o sakinio sandara: c'est... qui veiksniui (C'est moi qui ai payé), c'est... que visa kam kitam (C'est demain que je pars), arba žodis iškeliamas į pradžią ar pabaigą ir pakartojamas įvardžiu (Ce film, je l'ai vu).",
+				"pattern": [
+					"c'est + veiksnys + qui + su juo derinamas veiksmažodis: C'est nous qui avons gagné.",
+					"c'est + kita sakinio dalis + que: C'est à Paris qu'ils se sont rencontrés.",
+					"iškėlimas: Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
+				],
+				"body": [
+					"Lietuviškai žodį galime pabrėžti balsu, žodžių tvarka arba žodeliu „būtent“: „Sumokėjau aš“. Prancūzų kalboje kirtis paprastai tenka žodžių grupės pabaigai, o žodžių tvarka gana pastovi, todėl dažniausiai keičiama sakinio sandara. Konstrukcija c'est... qui išskiria veiksnį: C'est moi qui ai payé („sumokėjau būtent aš“). Veiksmažodis po qui derinamas su išskirtu asmeniu, ne su c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes. Su eux ir elles rūpestingoje kalboje vartojama ce sont: Ce sont eux qui ont raison (šnekant įprasta c'est eux).",
+					"Visa, kas nėra veiksnys, išskiriama su c'est... que: papildinys (C'est ce livre que je veux), laikas (C'est demain que je pars), vieta (C'est à Paris qu'ils se sont rencontrés), priežastis ar tikslas (C'est pour toi que je le fais). Prielinksnį palikite išskirtoje dalyje. Po vietos ar laiko kartais girdimas où (c'est demain où...), bet tai ne bendrinė kalba; rašykite que. Panašiai veikia ce qui ir ce que sakinio pradžioje: Ce qui me plaît, c'est le calme.",
+					"Kita svarbi priemonė, ypač šnekant, yra iškėlimas (dislocation): sakinio dalis perkeliama į pradžią arba pabaigą, o sakinyje pakartojama įvardžiu. Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. Kirčiuotieji įvardžiai yra moi, toi, lui, elle, nous, vous, eux, elles; je, il ir le vieni eiti negali. Iškėlimas nėra nerūpestinga kalba: jis natūralus pokalbyje ir neoficialiame rašte. Lietuviškai papildinį tiesiog iškeliame į priekį ir galūnė parodo jo vaidmenį („šį filmą jau mačiau“), o prancūziškai dar būtinas įvardis l'."
+				],
+				"examples": [
+					{
+						"id": "b1-mise-en-relief-1",
+						"text": "C'est moi qui ai payé.",
+						"translation": "Tai aš sumokėjau.",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-2",
+						"text": "C'est nous qui avons gagné.",
+						"translation": "Tai mes laimėjome.",
+						"focus": "avons",
+						"distractors": [
+							"ont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-3",
+						"text": "C'est demain que je pars.",
+						"translation": "Išvykstu būtent rytoj.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-4",
+						"text": "C'est à Paris qu'ils se sont rencontrés.",
+						"translation": "Jie susitiko būtent Paryžiuje.",
+						"focus": "qu'ils",
+						"distractors": [
+							"qui",
+							"dont ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-5",
+						"text": "Moi, je préfère le thé.",
+						"translation": "O aš labiau mėgstu arbatą.",
+						"focus": "Moi",
+						"distractors": [
+							"Je",
+							"Me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-6",
+						"text": "Ce film, je l'ai déjà vu.",
+						"translation": "Šį filmą aš jau mačiau.",
+						"focus": "l'ai",
+						"distractors": [
+							"ai",
+							"lui ai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-7",
+						"text": "Ce qui me plaît, c'est le calme.",
+						"translation": "Kas man patinka, tai ramybė.",
+						"focus": "c'est",
+						"distractors": [
+							"il est",
+							"elle est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-8",
+						"text": "Lui, il ne dit jamais rien.",
+						"translation": "O jis niekada nieko nesako.",
+						"focus": "Lui",
+						"distractors": [
+							"Il",
+							"Le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"être",
+					"qui",
+					"que",
+					"moi",
+					"toi",
+					"lui",
+					"eux"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Passé simple: recognising it in written narration",
+			"lesson": {
+				"id": "b1-passe-simple",
+				"level": "b1",
+				"title": "Passé simple: il fut, elle vint, ils prirent",
+				"summary": "Passé simple yra rašytinio pasakojimo būtasis laikas: romanų, pasakų, istorijos knygų. Jį reikia atpažinti, o ne vartoti šnekant, nes ten jį pakeičia passé composé. Dažniausiai pasitaiko trečiasis asmuo: il parla, elle vint, ils prirent.",
+				"pattern": [
+					"-er: il parla, ils parlèrent · -ir / -re: il finit, il prit, ils prirent",
+					"être: il fut, ils furent · avoir: il eut, ils eurent · faire: il fit",
+					"venir: il vint, ils vinrent · voir: il vit · mourir: il mourut"
+				],
+				"body": [
+					"Atsivertę prancūzų romaną ar istorijos knygą pamatysite, kad įvykiai pasakojami passé simple, o fonas imparfait: Il faisait nuit. Elle ouvrit la porte et sortit. Pokalbyje ar laiške tas pats įvykis būtų passé composé (elle a ouvert la porte). B1 lygiu tikslas yra atpažinti formas ir žinoti, iš kurio veiksmažodžio jos kilusios; rašyti jų prireiks retai. Pasakojama dažniausiai apie jį, ją ir juos, todėl svarbiausios trečiojo asmens formos: il, elle -a / -it / -ut / -int ir ils, elles -èrent / -irent / -urent / -inrent. Formos su nous ir vous (nous eûmes, vous fûtes) retos ir šiandien skamba literatūriškai arba juokingai.",
+					"Yra trys pagrindiniai tipai. Veiksmažodžiai su -er, tarp jų ir aller, vienaskaitoje gauna -a, daugiskaitoje -èrent: il parla, il alla, ils arrivèrent. Dauguma -ir ir -re veiksmažodžių gauna -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; taip pat ir voir: il vit. Daugelis veiksmažodžių, kurių dalyvis baigiasi -u, gauna -ut, -urent: il eut (avoir), il put, il voulut, il lut; prie jų dera ir être bei mourir: il fut, il mourut. Venir, tenir ir jų vediniai sudaro atskirą tipą: il vint, ils vinrent, il tint, il devint. Įsidėmėkite: fut yra être, o eut yra avoir. Besimokantieji juos dažnai painioja, nes formos panašios, nors dalyviai été ir eu visai skirtingi.",
+					"Kai kurios passé simple formos panašios į kitų laikų formas. Il finit ir il dit yra ir esamasis laikas; kuris tai laikas, parodo pasakojimo apie praeitį kontekstas. Su stogeliu (accent circonflexe) fût, eût, vînt, fît yra subjonctif imparfait, literatūrinė forma po que: „prieš jam ateinant“ klasikiniuose tekstuose yra avant qu'il vînt. Be stogelio tai passé simple. Lietuvių būtasis kartinis laikas („atidarė“, „išėjo“) tinka ir romane, ir pokalbyje, o prancūzai čia turi dvi formas: rašytiniame pasakojime passé simple, šnekamojoje kalboje passé composé."
+				],
+				"examples": [
+					{
+						"id": "b1-passe-simple-1",
+						"text": "Le roi mourut en 1715.",
+						"translation": "Karalius mirė 1715 metais.",
+						"focus": "mourut",
+						"distractors": [
+							"mourit",
+							"mourrut",
+							"mourat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-2",
+						"text": "Elle ouvrit la porte et sortit.",
+						"translation": "Ji atidarė duris ir išėjo.",
+						"focus": "ouvrit",
+						"distractors": [
+							"ouvra",
+							"ouvrut"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-3",
+						"text": "Ils arrivèrent au village à la tombée de la nuit.",
+						"translation": "Jie pasiekė kaimą temstant.",
+						"focus": "arrivèrent",
+						"distractors": [
+							"arrivirent",
+							"arrivâmes",
+							"arriva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-4",
+						"text": "Il fut très surpris.",
+						"translation": "Jis buvo labai nustebęs.",
+						"focus": "fut",
+						"distractors": [
+							"eut",
+							"fit",
+							"fût"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-5",
+						"text": "Nous eûmes peur.",
+						"translation": "Mes išsigandome (pažodžiui: pajutome baimę).",
+						"focus": "eûmes",
+						"distractors": [
+							"fûmes",
+							"avâmes",
+							"eurent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-6",
+						"text": "Il fit un grand sourire.",
+						"translation": "Jis plačiai nusišypsojo.",
+						"focus": "fit",
+						"distractors": [
+							"faisa",
+							"fut",
+							"fît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-7",
+						"text": "Elle vint me voir le lendemain.",
+						"translation": "Kitą dieną ji atėjo manęs aplankyti.",
+						"focus": "vint",
+						"distractors": [
+							"venit",
+							"vina",
+							"vînt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-8",
+						"text": "Ils prirent le premier train.",
+						"translation": "Jie išvažiavo pirmuoju traukiniu.",
+						"focus": "prirent",
+						"distractors": [
+							"prenèrent",
+							"prendirent",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"venir",
+					"prendre",
+					"ouvrir",
+					"arriver",
+					"mourir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Nouns and adjectives: irregular feminines and plurals",
+			"lesson": {
+				"id": "b1-irregular-forms",
+				"level": "b1",
+				"title": "Netaisyklingos formos: gentille, blanche, vieil, journaux, yeux",
+				"summary": "Ne visada užtenka pridėti -e ir -s, daug formų turi savo modelius: gentil → gentille, blanc → blanche, actif → active, acteur → actrice; journal → journaux, bet festival → festivals; œil → yeux. Beau, nouveau ir vieux prieš balsį turi atskirą formą: un vieil ami.",
+				"pattern": [
+					"mot. g.: -el → -elle, gentil → gentille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
+					"daugiskaita: -al → -aux (bet festivals, bals, carnavals), -eau → -eaux, œil → yeux",
+					"prieš balsį: un bel homme, un nouvel ami, un vieil ami"
+				],
+				"body": [
+					"Moteriškosios giminės būdvardžiuose galinis priebalsis dažnai dvigubinamas: gentil → gentille, bon → bonne, cruel → cruelle, ancien → ancienne, gros → grosse. Kartais jis pakinta: actif → active, neuf → neuve, heureux → heureuse, blanc → blanche, frais → fraîche, long → longue. Daug daiktavardžių su -teur gauna -trice (acteur → actrice, directeur → directrice), bet kiti gauna -euse, kaip dauguma daiktavardžių su -eur (chanteur → chanteuse, vendeur → vendeuse). Šiuos pokyčius dažnai ir girdime: gentil /ʒɑ̃ti/, bet gentille /ʒɑ̃tij/, actif /aktif/, bet active /aktiv/, blanc /blɑ̃/, bet blanche /blɑ̃ʃ/.",
+					"Dauguma daiktavardžių ir būdvardžių su -al daugiskaitoje gauna -aux: un journal, des journaux; un animal, des animaux; social, sociaux. Keli dažni žodžiai išlaiko -als: festivals, bals, carnavals, récitals ir būdvardžiai banals, fatals, navals. Žodžiai su -eau ir -eu gauna -x: des bateaux, de beaux jeux, des cheveux (bet pneus, bleus). Septyni daiktavardžiai su -ou gauna -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux). Un œil turi netaisyklingą daugiskaitą des yeux, tariamą /jø/, su garsų susiejimu (liaison): les‿yeux /lez‿jø/.",
+					"Beau, nouveau ir vieux turi antrą vyriškosios giminės formą, bel, nouvel ir vieil. Ji vartojama prieš vyriškosios giminės vienaskaitos daiktavardį, kuris prasideda balsiu arba nebyliąja h: un bel homme, un nouvel appartement, un vieil ami. Ji skamba lygiai taip pat kaip moteriškosios giminės forma (vieil ir vieille abu tariami /vjɛj/), tad un vieux ami yra klaida, nors ir suprantama. Daugiskaitoje grįžta įprastos formos: de vieux amis, de beaux arbres."
+				],
+				"examples": [
+					{
+						"id": "b1-irregular-forms-1",
+						"text": "Ma voisine est très gentille.",
+						"translation": "Mano kaimynė labai maloni.",
+						"focus": "gentille",
+						"distractors": [
+							"gentile",
+							"gentil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-2",
+						"text": "Elle porte une robe blanche.",
+						"translation": "Ji vilki baltą suknelę.",
+						"focus": "blanche",
+						"distractors": [
+							"blanc",
+							"blance",
+							"blanque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-3",
+						"text": "Je dîne ce soir avec un vieil ami.",
+						"translation": "Šį vakarą vakarieniauju su senu draugu.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-4",
+						"text": "Les journaux parlent de cette affaire.",
+						"translation": "Laikraščiai rašo apie šią bylą.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journeaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-5",
+						"text": "Il a de beaux yeux bleus.",
+						"translation": "Jo akys gražios, mėlynos.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"yeuxs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-6",
+						"text": "Les festivals d'été attirent beaucoup de monde.",
+						"translation": "Vasaros festivaliai pritraukia daug žmonių.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festivales"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-7",
+						"text": "C'est une nouvelle actrice.",
+						"translation": "Tai nauja aktorė.",
+						"focus": "actrice",
+						"distractors": [
+							"acteuse",
+							"actrise",
+							"acteure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-8",
+						"text": "Ma grand-mère est encore très active.",
+						"translation": "Mano močiutė dar labai aktyvi.",
+						"focus": "active",
+						"distractors": [
+							"actif",
+							"actife"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gentil",
+					"blanc",
+					"vieux",
+					"journal",
+					"œil",
+					"festival",
+					"acteur",
+					"actif",
+					"beau",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Indefinites and negatives: aucun, nul, n'importe qui/quoi/où",
+			"lesson": {
+				"id": "b1-indefinites-more",
+				"level": "b1",
+				"title": "Aucun, nul, n'importe qui, n'importe quoi",
+				"summary": "Aucun(e) reiškia „joks, nė vienas“ ir vartojamas su ne: Je n'ai aucune idée. Nul yra oficialesnis jo giminaitis: Nul ne sait. N'importe qui, quoi, où, quand, comment reiškia „bet kas, bet kas (daiktas), bet kur, bet kada, bet kaip“ su atspalviu „nesvarbu, kuris“.",
+				"pattern": [
+					"ne... aucun(e) + daiktavardis: Je n'ai aucune idée. · Aucun élève n'a répondu.",
+					"nul ne + veiksmažodis (oficialu) · ne... nulle part (niekur)",
+					"n'importe qui / quoi / où / quand / comment / lequel"
+				],
+				"body": [
+					"Aucun yra stipresnis neiginys, „joks, nė vienas“; paprastai jis vienaskaitos ir derinamas su daiktavardžiu: Je n'ai aucune idée, Il n'y a aucun problème. Kaip ir personne bei rien, jis reikalauja ne prieš veiksmažodį ir pakeičia pas: niekada ne... pas aucun. Lietuviams tai pažįstama: po „joks“ ar „niekas“ veiksmažodis irgi neigiamas („neturiu jokio supratimo“). Kai aucun yra veiksnys, jis eina pirmas, ir ne vis tiek lieka: Aucun élève n'a répondu (neatsakė nė vienas mokinys). Be daiktavardžio jis gali eiti vienas kaip įvardis: Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. Daugiskaita aucuns vartojama tik su keliais daugiskaitiniais daiktavardžiais (aucuns frais), tad jos beveik neprireiks.",
+					"Nul reiškia tą patį kaip aucun, bet yra oficialus arba literatūrinis: nul ne sait (niekas nežino), sans nul doute (be jokios abejonės). Kasdienėje kalboje nul yra būdvardis „niekam tikęs, prastas“: Ce film est nul, Je suis nul en maths. Nulle part reiškia „niekur“ ir taip pat reikalauja ne: Je ne l'ai vu nulle part. Šnekamojoje prancūzų kalboje ne iškrinta (J'ai aucune idée), bet rašant jis būtinas, ir egzamino tekste jo praleidimas laikomas klaida.",
+					"N'importe + klausiamasis žodis reiškia „bet kuris, nesvarbu, kuris“: n'importe qui (bet kas, apie žmogų), n'importe quoi (bet kas, apie daiktą), n'importe où (bet kur), n'importe quand (bet kada), n'importe comment (bet kaip), n'importe lequel (bet kuris iš jų). Dažnai jie išreiškia ir vertinimą: Il dit n'importe quoi (jis šneka niekus), Ne parle pas à n'importe qui (nekalbėk su bet kuo), C'est fait n'importe comment (padaryta atmestinai). Tai ne neiginiai, ir papildomo ne jiems nereikia: sakinyje Ne parle pas à n'importe qui žodis ne priklauso prie pas."
+				],
+				"examples": [
+					{
+						"id": "b1-indefinites-more-1",
+						"text": "Je n'ai aucune idée.",
+						"translation": "Neturiu jokio supratimo.",
+						"focus": "aucune",
+						"distractors": [
+							"aucun",
+							"aucunes",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-2",
+						"text": "Aucun élève n'a répondu.",
+						"translation": "Neatsakė nė vienas mokinys.",
+						"focus": "n'a",
+						"distractors": [
+							"n'a pas",
+							"n'ont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-3",
+						"text": "Tu peux m'appeler n'importe quand.",
+						"translation": "Gali man skambinti bet kada.",
+						"focus": "n'importe quand",
+						"distractors": [
+							"importe quand",
+							"n'importe qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-4",
+						"text": "Il dit n'importe quoi.",
+						"translation": "Jis šneka niekus.",
+						"focus": "n'importe quoi",
+						"distractors": [
+							"n'importe qui",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-5",
+						"text": "Ne parle pas à n'importe qui.",
+						"translation": "Nekalbėk su bet kuo (su bet kokiu žmogumi).",
+						"focus": "n'importe qui",
+						"distractors": [
+							"n'importe où",
+							"n'importe quand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-6",
+						"text": "On peut s'asseoir n'importe où.",
+						"translation": "Galima sėstis bet kur.",
+						"focus": "n'importe où",
+						"distractors": [
+							"n'importe qui",
+							"n'importe quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-7",
+						"text": "Nul ne sait ce qui va se passer.",
+						"translation": "Niekas nežino, kas bus.",
+						"focus": "Nul",
+						"distractors": [
+							"Non",
+							"Pas",
+							"Jamais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-8",
+						"text": "Je ne l'ai vu nulle part.",
+						"translation": "Niekur jo nemačiau.",
+						"focus": "nulle part",
+						"distractors": [
+							"nul part",
+							"nulles parts",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aucun",
+					"nul",
+					"importer",
+					"qui",
+					"quoi",
+					"où",
+					"quand",
+					"part"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Adverbs and adverbial phrases",
+			"lesson": {
+				"id": "b1-adverbs-nuance",
+				"level": "b1",
+				"title": "Atspalvių žodeliai: tout à fait, plutôt, à peine, d'ailleurs",
+				"summary": "Maži prieveiksmiai suteikia sakiniui toną: tout à fait (visiškai), plutôt (gana, veikiau), à peine (vos), d'ailleurs (be to), quand même (vis tiek), en fait (iš tikrųjų). Nepainiokite plutôt su plus tôt, o en fait su actuellement.",
+				"pattern": [
+					"tout à fait (visiškai; pas tout à fait = ne visai) · plutôt (gana) ≠ plus tôt (anksčiau)",
+					"à peine (vos; à peine... que = vos tik... kai) · d'ailleurs (be to, beje)",
+					"quand même (vis tiek, vis dėlto) · en fait (iš tikrųjų) ≠ actuellement (šiuo metu)"
+				],
+				"body": [
+					"Tout à fait reiškia „visiškai, be abejo“, be to, tai mandagus ir tvirtas „taip“: Vous avez tout à fait raison. – Tout à fait. Su neiginiu jis sušvelnina teiginį: Ce n'est pas tout à fait fini (dar ne visai baigta). Plutôt reiškia „gana, veikiau“ (Il fait plutôt froid) arba „verčiau“ (Prends plutôt le train); plutôt que reiškia „verčiau nei“. Jis tariamas lygiai taip pat kaip plus tôt, „anksčiau“ (/plyto/), tad skiria tik rašyba: Je préfère partir plus tôt. Greitas patikrinimas: jei vietoj jo galite pasakyti plus tard, rašykite plus tôt.",
+					"À peine reiškia „vos, beveik ne“: Il parle à peine français. Su būtuoju laiku ir que jis reiškia „vos tik..., kai“: J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs prideda dar vieną argumentą, „be to, beje“: Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs oficialesnis, „be to, kita vertus“. Vienas ailleurs reiškia „kitur“. Quand même reiškia „vis tiek, vis dėlto“: Il était malade, mais il est venu quand même. Juo reiškiama ir nuostaba ar pasipiktinimas: Tu exagères quand même ! Rašyba comme même yra dažna klaida.",
+					"En fait (/ɑ̃ fɛt/, t tariamas) reiškia „iš tikrųjų, tiesą sakant“ ir ką nors pataiso ar papildo: En fait, je ne suis pas d'accord. Nesupainiokite jo su actuellement, kuris reiškia „šiuo metu, dabar“: Actuellement, il vit à Lyon. Jis primena lietuvių „aktualiai“ ir anglų actually, bet nereiškia nei vieno, nei kito: „iš tikrųjų“ yra en fait arba en réalité, niekada actuellement. Sudėtiniuose laikuose šie žodeliai paprastai eina po asmenuojamojo veiksmažodžio (j'ai à peine dormi, il est quand même venu) arba sakinio pradžioje; quand même labai dažnas ir pabaigoje (il est venu quand même)."
+				],
+				"examples": [
+					{
+						"id": "b1-adverbs-nuance-1",
+						"text": "Vous avez tout à fait raison.",
+						"translation": "Jūs visiškai teisus.",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait",
+							"à tout fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-2",
+						"text": "Il fait plutôt froid aujourd'hui.",
+						"translation": "Šiandien gana šalta.",
+						"focus": "plutôt",
+						"distractors": [
+							"plus tôt",
+							"plu tôt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-3",
+						"text": "J'avais à peine fermé les yeux que le téléphone a sonné.",
+						"translation": "Vos buvau užmerkęs akis, kai suskambo telefonas.",
+						"focus": "à peine",
+						"distractors": [
+							"à pein",
+							"de peine",
+							"peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-4",
+						"text": "Il parle à peine français.",
+						"translation": "Jis vos kalba prancūziškai.",
+						"focus": "à peine",
+						"distractors": [
+							"de peine",
+							"en peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-5",
+						"text": "Je n'ai pas envie de sortir ; d'ailleurs, il pleut.",
+						"translation": "Nenoriu niekur eiti; be to, lyja.",
+						"focus": "d'ailleurs",
+						"distractors": [
+							"à ailleurs",
+							"de ailleurs",
+							"d'ailleur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-6",
+						"text": "Il était malade, mais il est venu quand même.",
+						"translation": "Jis sirgo, bet vis tiek atėjo.",
+						"focus": "quand même",
+						"distractors": [
+							"comme même",
+							"même quand",
+							"quand"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-7",
+						"text": "En fait, je ne suis pas d'accord.",
+						"translation": "Tiesą sakant, aš nesutinku.",
+						"focus": "En fait",
+						"distractors": [
+							"En fais",
+							"En faite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-8",
+						"text": "Ce n'est pas tout à fait fini.",
+						"translation": "Dar ne visai baigta.",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tout",
+					"fait",
+					"plutôt",
+					"peine",
+					"ailleurs",
+					"quand",
+					"même",
+					"actuellement"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Prepositions with verbs and adjectives",
+			"lesson": {
+				"id": "b1-prepositions-verbs",
+				"level": "b1",
+				"title": "Veiksmažodžiai ir būdvardžiai su à arba de: penser à, content de",
+				"summary": "Daug veiksmažodžių ir būdvardžių prieš daiktavardį ar bendratį reikalauja à arba de, ir prielinksnį reikia išmokti kartu su žodžiu: penser à (galvoti apie), penser de (turėti nuomonę), content de, prêt à, décider de, réussir à, oublier de, se souvenir de.",
+				"pattern": [
+					"penser à qqn / qqch (galvoti apie) · penser qqch de (nuomonė): Qu'est-ce que tu penses de... ?",
+					"+ à: prêt à, réussir à, commencer à, s'intéresser à, ressembler à",
+					"+ de: content de, décider de, oublier de, essayer de, se souvenir de, avoir besoin de"
+				],
+				"body": [
+					"Ten, kur prancūzams reikia à arba de, lietuviškai dažnai užtenka linksnio ar plikos bendraties, o jei prielinksnis ir yra, jis kitoks. Todėl kiekvieną veiksmažodį mokykitės kartu su prielinksniu kaip vieną junginį: penser à, décider de, réussir à. Penser turi dvi reikšmes. Penser à reiškia „galvoti apie, turėti mintyse“: Je pense souvent à mes grands-parents, Pense à acheter du pain (nepamiršk nupirkti). Penser de vartojama tik klausiant nuomonės arba ją sakant: Qu'est-ce que tu penses de ce film ? – J'en pense du bien. Lietuviškai abiem atvejais sakome „apie“, todėl čia ypač lengva suklysti. Penser sur šia reikšme nevartojama, taigi „apie tai galvoju“ yra j'y pense, o „ką apie tai manai?“ yra qu'est-ce que tu en penses ?",
+					"Prieš bendratį daug veiksmažodžių reikalauja de: décider de, essayer de, oublier de, refuser de, finir de, arrêter de, avoir envie de. Kiti reikalauja à: réussir à, commencer à, apprendre à, hésiter à, s'habituer à, continuer à. Panašiai ir būdvardžiai: content de, fier de, triste de, sûr de, bet prêt à, habitué à, difficile à (c'est difficile à dire, bet il est difficile de dire la vérité). De ir à su artikeliu susitraukia kaip įprasta (content du résultat, penser aux vacances), o de trumpėja prieš balsį: N'oublie pas d'acheter du pain.",
+					"Nuo prielinksnio priklauso, kurį įvardį vartosite: à + daiktas virsta y (J'y pense), de + daiktas virsta en (Je m'en souviens, J'en ai besoin), o à + asmuo paprastai virsta lui arba leur (Il lui ressemble), bet po penser lieka à lui, à elle (Je pense à elle). Se souvenir de ir se rappeler reiškia tą patį, tačiau bendrinėje kalboje se rappeler turi tiesioginį papildinį: Je me souviens de cette soirée, Je me rappelle cette soirée. Lietuviškai „prisiminti“ jungiamas su galininku be prielinksnio, todėl nepamirškite de po se souvenir; à čia netinka."
+				],
+				"examples": [
+					{
+						"id": "b1-prepositions-verbs-1",
+						"text": "Je pense souvent à mes grands-parents.",
+						"translation": "Dažnai galvoju apie savo senelius.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"sur"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-2",
+						"text": "Qu'est-ce que tu penses de ce film ?",
+						"translation": "Ką manai apie šį filmą?",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-3",
+						"text": "Je suis très content de te voir.",
+						"translation": "Labai džiaugiuosi tave matydamas.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-4",
+						"text": "Nous sommes prêts à partir.",
+						"translation": "Mes pasiruošę išvykti.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-5",
+						"text": "Elle a décidé de changer de travail.",
+						"translation": "Ji nusprendė pakeisti darbą.",
+						"focus": "décidé de",
+						"distractors": [
+							"décidé à",
+							"décidé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-6",
+						"text": "J'ai réussi à trouver un appartement.",
+						"translation": "Man pavyko rasti butą.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-7",
+						"text": "N'oublie pas d'acheter du pain.",
+						"translation": "Nepamiršk nupirkti duonos.",
+						"focus": "d'acheter",
+						"distractors": [
+							"à acheter",
+							"acheter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-8",
+						"text": "Je me souviens de cette soirée.",
+						"translation": "Prisimenu tą vakarą.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"content",
+					"prêt",
+					"décider",
+					"réussir",
+					"oublier",
+					"souvenir",
+					"de",
+					"à"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Register: spoken and written French",
+			"lesson": {
+				"id": "b1-register",
+				"level": "b1",
+				"title": "Registras: on vietoj nous, praleistas ne, tu ir vous, ça ir cela",
+				"summary": "Šnekamoji prancūzų kalba nuo rašytinės skiriasi keliais dėsningais bruožais: on pakeičia nous (on va), ne praleidžiamas (je sais pas), ça pakeičia cela, klausiama intonacija, ne inversija. Tu ir vous rodo santykius. Mokėkite abu registrus ir jų nemaišykite.",
+				"pattern": [
+					"šnekant: on va, je sais pas, ça, Tu viens ?",
+					"rašant / kalbant rūpestingai: nous allons, je ne sais pas, cela, Venez-vous ?",
+					"tu (šeima, draugai, vaikai) · vous (nepažįstami, darbas, mandagumas, daugiskaita)"
+				],
+				"body": [
+					"Pokalbyje on beveik visada pakeičia nous: On va au cinéma ce soir ? On est allés au marché. Veiksmažodis yra vienaskaitos trečiojo asmens (on va, on est), bet būdvardžiai ir dalyviai paprastai derinami su tikraisiais veikėjais (on est allés, on est contentes). Rašant tikimasi nous, nors neoficialiuose laiškuose on tinka. Neiginio ne šnekant labai dažnai iškrinta: je sais pas, c'est pas grave, il y a pas de problème, neretai trumpinama dar labiau: j'sais pas /ʃepa/ ir y a pas. Tai įprasta kalba, ne žargonas, bet rašant ir kalbant oficialiai ne būtinas: Je ne sais pas où il habite. Lietuviams tai neįprasta, nes mūsų „ne“ praleisti negalima: šnekamojoje prancūzų kalboje neigimą rodo vien pas.",
+					"Ça yra šnekamoji cela (ir ceci) forma: Ça me paraît difficile šnekant, Cela me paraît difficile rašant. Taip pat skiriasi ir klausimai. Kasdien klausiama intonacija (Tu viens avec nous ?) arba su est-ce que (Est-ce que tu viens ?), o inversija (Viens-tu ? Avez-vous réservé une table ?) skamba knygiškai ar oficialiai; prieš il ir elle po balsio įterpiama -t-: A-t-il compris ? Parle-t-elle anglais ? Kirčiuotieji įvardžiai šnekant jungiami su on: Nous, on préfère rester ici.",
+					"Tu ir vous rodo ne tik gramatiką, bet ir santykius. Tu sakykite šeimai, draugams, vaikams ir paprastai bendraamžiams neoficialioje aplinkoje; vous sakykite nepažįstamiems, darbe, kol nepasiūloma pereiti prie tu, vyresniems žmonėms ir parduotuvėse. Tai panašu į lietuvių „tu“ ir „jūs“, nors riba ne visur ta pati. Vous visada yra ir daugiskaita. Būkite nuoseklūs: su vous sakykite s'il vous plaît, su tu sakykite s'il te plaît. Pereiti nuo vous prie tu dažnai pasiūloma tiesiai: On se tutoie ?"
+				],
+				"examples": [
+					{
+						"id": "b1-register-1",
+						"text": "On va au cinéma ce soir ?",
+						"translation": "Einam šįvakar į kiną?",
+						"focus": "va",
+						"distractors": [
+							"allons",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-2",
+						"text": "On est allés au marché ce matin.",
+						"translation": "Šįryt buvome nuėję į turgų.",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-3",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Nežinau, kur jis gyvena.",
+						"focus": "ne",
+						"distractors": [
+							"pas",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-4",
+						"text": "Vous pouvez m'aider, s'il vous plaît ?",
+						"translation": "Prašau, ar galite man padėti?",
+						"focus": "s'il vous plaît",
+						"distractors": [
+							"s'il te plaît",
+							"s'il vous plaisez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-5",
+						"text": "Cela me paraît difficile.",
+						"translation": "Man tai atrodo sunku.",
+						"focus": "Cela",
+						"distractors": [
+							"Celle",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-6",
+						"text": "Avez-vous réservé une table ?",
+						"translation": "Ar užsisakėte staliuką?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Vous-avez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-7",
+						"text": "A-t-il compris ?",
+						"translation": "Ar jis suprato?",
+						"focus": "A-t-il",
+						"distractors": [
+							"A-il",
+							"Il a-t-il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-8",
+						"text": "Nous, on préfère rester ici.",
+						"translation": "O mes mieliau liekame čia.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"on",
+					"nous",
+					"ne",
+					"ça",
+					"cela",
+					"tu",
+					"vous",
+					"tutoyer",
+					"vouvoyer"
+				]
+			}
+		}
+	]
+}

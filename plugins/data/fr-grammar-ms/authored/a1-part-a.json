@@ -1,0 +1,2725 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Subject pronouns: je, tu, il, elle, on, nous, vous, ils, elles; tu or vous",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Kata ganti nama subjek: je, tu, il, elle, on, nous, vous, ils, elles; tu atau vous",
+				"summary": "Ayat penyata dan ayat tanya bahasa Perancis menyebut subjeknya: je parle, bukan parle sahaja. Kepada seorang: tu (mesra) atau vous (sopan); beberapa orang: sentiasa vous. On bermaksud orang secara umum dan, dalam pertuturan, kita. Ils untuk lelaki dan kumpulan campuran; elles semuanya feminin.",
+				"pattern": [
+					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
+					"seorang: tu (mesra) atau vous (sopan); beberapa orang: vous",
+					"Je suis anglais. (dalam ayat penyata, kata ganti nama tidak digugurkan)"
+				],
+				"body": [
+					"Kata ganti nama subjek ialah je (saya, aku), tu (awak, kamu), il (dia, lelaki), elle (dia, perempuan), on (orang, kita), nous (kita, kami), vous (anda, kamu semua) dan ils, elles (mereka). Je menjadi j' di depan vokal atau h bisu: j'aime, j'habite. Dalam bahasa Melayu subjek sering digugurkan jika sudah jelas, tetapi dalam ayat penyata dan ayat tanya bahasa Perancis kata ganti nama subjek tidak digugurkan, kerana banyak bentuk kata kerja sama bunyinya: je parle, tu parles, il parle dan ils parlent semuanya /paʁl/, dan hanya kata ganti nama menunjukkan siapa yang dimaksudkan. Il dan elle juga digunakan untuk benda, mengikut jantina tatabahasanya: le livre → il est sur la table; la voiture → elle est rouge. Tiada kata khas untuk benda seperti ia.",
+					"Ils digunakan untuk lelaki, untuk kumpulan campuran (seorang lelaki antara sepuluh perempuan sudah memadai) dan untuk benda maskulin; elles hanya untuk kumpulan yang semuanya feminin: Marie et Sophie? Elles sont au travail. Bahasa Melayu menggunakan mereka untuk kedua-duanya, jadi perbezaan ini perlu dilatih. Dalam pertuturan laju, il dan ils sering berbunyi /i/ di depan konsonan (il vient /i vjɛ̃/); tulislah bentuk penuhnya.",
+					"Kepada seorang, anda perlu memilih antara tu dengan vous. Tu digunakan untuk keluarga, kawan, kanak-kanak, haiwan, orang muda sesama mereka dan ramai rakan sekerja. Vous digunakan untuk orang dewasa yang tidak dikenali, pekerja kedai, pegawai, doktor, jiran yang lebih tua atau pensyarah universiti. Kepada beberapa orang, vous sentiasa betul, sama ada sopan atau mesra: Vous venez, les enfants? Vous mengambil kata kerja jamak walaupun untuk seorang (vous êtes), tetapi kata adjektif mengikut orang yang sebenar: Vous êtes prêt, monsieur? Vous êtes prête, madame? Orang Perancis menyebutnya tutoyer (menggunakan tu) dan vouvoyer (menggunakan vous), dan biasanya orang yang lebih tua atau ketua yang mengajak bertukar kepada tu: On se tutoie? Penutur bahasa Melayu juga memilih antara awak, anda, encik atau puan, tetapi dalam bahasa Perancis pilihan itu turut mengubah kata kerja.",
+					"On mengambil bentuk kata kerja yang sama dengan il. Dalam kenyataan umum, maksudnya orang: En France, on dîne tard. Dalam pertuturan harian, on menggantikan nous hampir di mana-mana sahaja: On va au cinéma ce soir? (Kita pergi menonton wayang malam ini?) Kata kerjanya kekal tunggal: on est, bukan on sommes. Nous masih menjadi kebiasaan dalam tulisan dan pertuturan yang teliti. On dan nous tidak membezakan kita dengan kami. Untuk kata ganti nama yang berdiri sendiri atau diberi tekanan, bahasa Perancis menggunakan moi, toi, lui: Qui parle allemand? Moi! Untuk mengatakan ini saya, sebutlah C'est moi, bukan C'est je (lihat pelajaran tentang kata ganti nama bertekanan)."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Je suis anglais, mais j'habite à Lyon.",
+						"translation": "Saya orang Inggeris, tetapi saya tinggal di Lyon.",
+						"focus": "Je",
+						"distractors": [
+							"Moi",
+							"Me",
+							"J'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Vous êtes française, madame ?",
+						"translation": "Adakah puan orang Perancis?",
+						"focus": "Vous",
+						"distractors": [
+							"Tu",
+							"On",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Salut, Léa ! Tu viens avec nous ?",
+						"translation": "Hai, Léa! Awak nak ikut kami?",
+						"focus": "Tu",
+						"distractors": [
+							"Vous",
+							"Te",
+							"Toi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "Paul est mon frère. Il habite à Paris.",
+						"translation": "Paul ialah abang saya. Dia tinggal di Paris.",
+						"focus": "Il",
+						"distractors": [
+							"Elle",
+							"Le",
+							"Ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Où est la voiture ? Elle est devant la maison.",
+						"translation": "Di manakah kereta itu? Ia ada di depan rumah.",
+						"focus": "Elle",
+						"distractors": [
+							"Il",
+							"La",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ce soir, on va au cinéma.",
+						"translation": "Malam ini, kita pergi menonton wayang.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"vous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "Marie et Sophie ? Elles sont au travail.",
+						"translation": "Marie dan Sophie? Mereka berada di tempat kerja.",
+						"focus": "Elles",
+						"distractors": [
+							"Ils",
+							"Elle",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Pierre et Julie sont mariés. Ils habitent à Nantes.",
+						"translation": "Pierre dan Julie sudah berkahwin. Mereka tinggal di Nantes.",
+						"focus": "Ils",
+						"distractors": [
+							"Elles",
+							"Il",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"tu",
+					"il",
+					"elle",
+					"on",
+					"nous",
+					"vous",
+					"ils",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Être: who and where you are",
+			"lesson": {
+				"id": "a1-etre",
+				"level": "a1",
+				"title": "Être: siapa anda, di mana anda berada dan bagaimana keadaan anda",
+				"summary": "Être (ialah, adalah, berada) tidak teratur: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Ia menyatakan kewarganegaraan, pekerjaan, tempat dan sifat. Pekerjaan selepas être tidak mengambil kata sandang: je suis professeur. Untuk menunjuk orang atau benda, gunakan c'est: c'est mon frère.",
+				"pattern": [
+					"je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont",
+					"Je suis médecin. Elle est italienne. Nous sommes à Paris.",
+					"c'est + nama orang atau kata nama dengan kata sandangnya: C'est Marc. C'est un ami."
+				],
+				"body": [
+					"Être ialah kata kerja yang paling tidak teratur dalam bahasa Perancis, dan anda memerlukan semua bentuknya dari awal: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Tu es dan il est sama bunyinya, /ɛ/. Vous êtes disebut dengan liaison (konsonan akhir disambungkan dengan vokal berikutnya), /vuz‿ɛt/. Dengarlah perbezaan antara ils sont /il sɔ̃/ (mereka ialah, mereka berada) dengan ils ont /ilz‿ɔ̃/ (mereka mempunyai, daripada avoir): hanya bunyi s atau z yang membezakannya. C'est ialah ce + est, /sɛ/.",
+					"Être menyatakan kewarganegaraan dan asal (Je suis anglaise. Il est de Lyon.), pekerjaan (Elle est avocate.), tempat seseorang atau sesuatu berada (Nous sommes à la gare. Où est la poste?) dan sifat seseorang atau sesuatu (Le café est chaud. Ils sont fatigués.). Dalam bahasa Melayu, saya letih sudah lengkap tanpa kata kerja; dalam bahasa Perancis, être tidak boleh ditinggalkan. Kata adjektif mengikut subjek: il est content, elle est contente. Selepas être, pekerjaan, kewarganegaraan atau agama tidak mengambil kata sandang: Mon frère est médecin, bukan est un médecin.",
+					"Untuk memperkenalkan seseorang atau menunjuk sesuatu, gunakan c'est dengan nama orang atau dengan kata nama yang mempunyai kata sandang atau penentu lain: C'est Paul. C'est un bon médecin. C'est ma voiture. Il est dan elle est digunakan dengan kata adjektif sahaja atau nama pekerjaan sahaja: Il est médecin, il est sympa. Jadi dia doktor ialah il est médecin, tetapi dia doktor yang bagus ialah c'est un bon médecin. C'est + kata adjektif maskulin juga memberikan komen tentang sesuatu keadaan: C'est beau! C'est cher. Dalam bentuk jamak, bahasa Perancis yang teliti menggunakan ce sont (ce sont mes parents); dalam pertuturan, c'est sering dikekalkan.",
+					"Sesetengah keadaan tidak menggunakan être, tetapi kata kerja lain. Umur, lapar, dahaga, rasa panas dan rasa sejuk mengambil avoir: j'ai vingt ans, j'ai faim, j'ai froid. Cuaca mengambil faire: il fait beau, il fait froid."
+				],
+				"examples": [
+					{
+						"id": "a1-etre-1",
+						"text": "Nous sommes à la gare.",
+						"translation": "Kami berada di stesen kereta api.",
+						"focus": "sommes",
+						"distractors": [
+							"sont",
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-2",
+						"text": "Vous êtes français ?",
+						"translation": "Adakah encik orang Perancis?",
+						"focus": "êtes",
+						"distractors": [
+							"est",
+							"sommes",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-3",
+						"text": "Mes parents sont à Marseille.",
+						"translation": "Ibu bapa saya berada di Marseille.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"est",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-4",
+						"text": "Tu es de Bordeaux ?",
+						"translation": "Awak berasal dari Bordeaux?",
+						"focus": "es",
+						"distractors": [
+							"est",
+							"suis",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-5",
+						"text": "Mon frère est médecin.",
+						"translation": "Abang saya seorang doktor.",
+						"focus": "est",
+						"distractors": [
+							"es",
+							"a",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-6",
+						"text": "C'est mon ami Paul.",
+						"translation": "Ini kawan saya, Paul.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce sont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-7",
+						"text": "La soupe est trop chaude.",
+						"translation": "Sup itu terlalu panas.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"es",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-8",
+						"text": "On est en retard !",
+						"translation": "Kita sudah lambat!",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"sont",
+							"es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gender of nouns: masculine and feminine, clues from endings",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Jantina tatabahasa kata nama: maskulin atau feminin, dan akhiran yang membantu",
+				"summary": "Setiap kata nama bahasa Perancis maskulin atau feminin, termasuk benda: le livre, la table. Tiada neuter. Pelajari setiap kata nama bersama un atau une. Sesetengah akhiran memberikan petunjuk: -age, -ment, -eau biasanya maskulin; -tion, -sion, -té, -ure, -ette biasanya feminin.",
+				"pattern": [
+					"maskulin: le / un livre; feminin: la / une table (pelajari kata nama bersama un atau une)",
+					"sering maskulin: -age, -ment, -eau, -isme; sering feminin: -tion, -sion, -té, -ure, -ette, -ie",
+					"orang: un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
+				],
+				"body": [
+					"Bahasa Perancis mempunyai dua jantina tatabahasa, maskulin dan feminin, tanpa neuter: setiap kata nama tergolong dalam salah satunya, sama ada kata itu merujuk orang, haiwan, benda atau idea. Hal ini baharu bagi penutur bahasa Melayu, kerana kata nama Melayu tidak mempunyai jantina tatabahasa. Jantina itu milik perkataan, bukan milik bendanya: la table, le bureau; la personne, walaupun untuk lelaki. Jantina menentukan kata sandang (le, la, un, une), bentuk kata adjektif dan kata ganti nama yang menggantikan kata nama itu (il, elle). Pelajari setiap kata nama bersama un atau une, bukan le atau la, kerana l' menyembunyikan jantina: l'école feminin, l'hôtel maskulin. Jangan teka jantina daripada makna: la table, la voiture, le soleil dan la lune perlu dihafal bersama kata sandangnya.",
+					"Akhiran dapat membantu. Biasanya maskulin: -age (le fromage, le voyage), -ment (le moment, l'appartement), -eau (le bureau, le gâteau), -isme (le tourisme), -ier (le cahier). Biasanya feminin: -tion dan -sion (la question, la télévision), -té (la santé, la liberté), -ure (la voiture, la culture), -ette (la baguette), -ance dan -ence (la chance, la France), -ie (la boulangerie). Setiap petua mempunyai beberapa kekecualian lazim yang patut dipelajari: la plage, la page, l'image (feminin); l'eau, la peau (feminin); l'été, le côté (maskulin); le silence. Akhiran -e sahaja tidak menunjukkan apa-apa: le livre, le musée, le lycée ialah maskulin.",
+					"Sesetengah kumpulan mempunyai jantina yang tetap. Hari, bulan, musim dan bahasa ialah maskulin: le lundi, le printemps, le français. Kebanyakan nama negara yang berakhir dengan -e ialah feminin (la France, la Chine) dan yang lain maskulin (le Japon, le Canada), dengan kekecualian seperti le Mexique.",
+					"Untuk orang dan banyak haiwan, bentuk feminin sering dibentuk daripada maskulin dengan tambahan -e: un ami, une amie (sama bunyi); un étudiant, une étudiante (t kedengaran). Pola lain: -eur → -euse (un vendeur, une vendeuse), -teur → -trice (un acteur, une actrice), -ien → -ienne (un musicien, une musicienne), -er → -ère (un boulanger, une boulangère). Sesetengah kata nama hanya menukar kata sandang: un atau une élève, un atau une journaliste, un atau une enfant. Ada juga pasangan yang terdiri daripada perkataan berbeza: un homme, une femme; un garçon, une fille; le père, la mère."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "J'ai une question.",
+						"translation": "Saya ada satu soalan.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "Le fromage est sur la table.",
+						"translation": "Keju itu ada di atas meja.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "La voiture de Marc est rouge.",
+						"translation": "Kereta Marc berwarna merah.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Le musée est fermé le lundi.",
+						"translation": "Muzium itu tutup pada hari Isnin.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Une"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "C'est une belle plage.",
+						"translation": "Ini pantai yang cantik.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "Ma sœur est vendeuse dans une boulangerie.",
+						"translation": "Kakak saya bekerja sebagai jurujual di sebuah kedai roti.",
+						"focus": "vendeuse",
+						"distractors": [
+							"vendeur",
+							"vendrice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Julie est actrice.",
+						"translation": "Julie seorang pelakon wanita.",
+						"focus": "actrice",
+						"distractors": [
+							"acteur",
+							"acteuse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "La télévision est dans le salon.",
+						"translation": "Televisyen itu ada di ruang tamu.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"question",
+					"fromage",
+					"voiture",
+					"musée",
+					"plage",
+					"vendeur",
+					"acteur",
+					"télévision"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Definite articles: le, la, l', les",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Kata sandang takrif: le, la, l', les",
+				"summary": "Kata sandang takrif ialah le (maskulin), la (feminin), l' di depan vokal atau h bisu, dan les untuk semua jamak. Bahasa Melayu tiada kata sandang seperti ini. Ia juga digunakan untuk hal umum, kesukaan, bahasa dan negara: j'aime le café, le français, la France.",
+				"pattern": [
+					"le livre, la table, l'ami, l'école, l'hôtel; les livres, les tables",
+					"les amis /lez‿ami/: liaison di depan vokal",
+					"makna umum: J'aime le chocolat. Les chats sont curieux."
+				],
+				"body": [
+					"Kata sandang takrif mempunyai tiga bentuk tunggal dan satu bentuk jamak. Le digunakan dengan kata nama maskulin (le livre), la dengan kata nama feminin (la table), dan kedua-duanya menjadi l' di depan vokal atau h bisu: l'ami, l'amie, l'école, l'hôtel, l'heure. Les ialah jamak bagi semuanya: les livres, les tables, les écoles. Beberapa perkataan yang bermula dengan h menghalang elisi (pengguguran vokal) dan liaison; h ini dipanggil h aspirat: le héros, le haricot, la honte, les héros /le eʁo/. Kamus menandakannya; jumlahnya tidak banyak pada tahap ini.",
+					"Oleh sebab -s jamak pada kata nama tidak berbunyi, kata sandang sering menjadi satu-satunya petunjuk yang kedengaran: le livre /lə livʁ/, les livres /le livʁ/. Sebutlah le dengan /ə/ yang pendek dan ringan, dan les dengan /e/ yang jelas. Di depan vokal, les mempunyai liaison: les‿enfants /lez‿ɑ̃fɑ̃/. Dengan à dan de, kata sandang le dan les bercantum: au, aux, du, des (lihat pelajaran tentang bentuk cantuman).",
+					"Bahasa Perancis menggunakan le, la, les dalam banyak ayat yang tidak memerlukan apa-apa dalam bahasa Melayu. Untuk hal secara umum: Le sucre est mauvais pour la santé. Les Français aiment le pain. Selepas kata kerja suka dan tidak suka: J'aime le café, je déteste les épinards, bukan j'aime café. Untuk bahasa dan negara: Le français est beau. La Suisse est petite. Untuk anggota badan: Il a les yeux bleus (dia bermata biru). Dengan gelaran: le docteur Martin. Dengan nama hari, maksudnya biasanya setiap: le lundi, setiap hari Isnin. Jangan samakan le dengan itu: j'aime le café boleh bermaksud saya suka kopi secara umum, bukan hanya kopi itu.",
+					"Dengan parler dan nama bahasa, kata sandang biasanya digugurkan: je parle français. Jangan kelirukan le yang bermakna umum dengan partitif du (sedikit, sejumlah): j'aime le pain (roti secara umum), tetapi j'achète du pain (sejumlah roti)."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "L'école est à côté de la gare.",
+						"translation": "Sekolah itu terletak di sebelah stesen kereta api.",
+						"focus": "L'école",
+						"distractors": [
+							"La école",
+							"Le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Les enfants sont dans le jardin.",
+						"translation": "Anak-anak berada di taman.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "J'aime beaucoup le chocolat.",
+						"translation": "Saya sangat suka coklat.",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Le français n'est pas difficile.",
+						"translation": "Bahasa Perancis tidak susah.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "L'hôtel est près de la mer.",
+						"translation": "Hotel itu dekat dengan laut.",
+						"focus": "L'hôtel",
+						"distractors": [
+							"Le hôtel",
+							"La hôtel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Les Français mangent beaucoup de pain.",
+						"translation": "Orang Perancis makan banyak roti.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "Mon frère a les yeux bleus.",
+						"translation": "Abang saya bermata biru.",
+						"focus": "les",
+						"distractors": [
+							"le",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "La Suisse est un beau pays.",
+						"translation": "Switzerland ialah sebuah negara yang indah.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Indefinite articles: un, une, des",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Kata sandang tak takrif: un, une, des",
+				"summary": "Un (maskulin) dan une (feminin) bermaksud satu, seorang, sebuah dan sebagainya; des ialah jamaknya, beberapa: j'ai des amis à Lyon. Des tidak boleh digugurkan, walaupun bahasa Melayu sering tidak menyebut apa-apa. Selepas penafian, un, une dan des menjadi de: je n'ai pas de voiture.",
+				"pattern": [
+					"un livre, une table; des livres, des tables",
+					"un ami /œ̃n‿ami/, des amis /dez‿ami/",
+					"Il y a des pommes. Je n'ai pas de pommes."
+				],
+				"body": [
+					"Un digunakan dengan kata nama maskulin dan une dengan kata nama feminin: un livre, une table, un hôtel, une école. Bahasa Melayu memilih penjodoh bilangan mengikut jenis benda (sebuah, seekor, sebatang); bahasa Perancis hanya melihat jantina tatabahasa. Un juga ialah angka satu: un café et deux croissants. Dalam kamus, un disebut /œ̃/, tetapi kini kebanyakan penutur di Perancis menyebut /ɛ̃/; une ialah /yn/. Di depan vokal terdapat liaison: un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/.",
+					"Des ialah jamak bagi un dan une, dan tidak boleh digugurkan. Dalam bahasa Melayu kita boleh berkata saya ada anak, tetapi bahasa Perancis berkata J'ai des enfants. Il y a des pommes sur la table: ada epal di atas meja. Des bermaksud beberapa, bukan yang tertentu; les bermaksud yang tertentu itu, atau semuanya secara umum: J'achète des pommes (beberapa biji epal), tetapi J'aime les pommes (epal secara umum).",
+					"Selepas être, pekerjaan atau kewarganegaraan tidak mengambil kata sandang (Elle est avocate), tetapi un atau une muncul semula dengan kata adjektif atau selepas c'est: C'est une avocate. C'est un très bon médecin. Dalam bahasa Perancis tulisan yang teliti, des menjadi de di depan kata adjektif yang mendahului kata nama: de bons amis; dalam pertuturan, des lazim digunakan.",
+					"Selepas penafian, un, une dan des menjadi de, atau d' di depan vokal: J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. Dengan être, kata sandang dikekalkan: C'est un problème → Ce n'est pas un problème (lihat pelajaran tentang penafian)."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Je voudrais un café, s'il vous plaît.",
+						"translation": "Tolong beri saya secawan kopi.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Il y a une pharmacie dans la rue.",
+						"translation": "Ada sebuah farmasi di jalan itu.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "J'ai des amis à Lyon.",
+						"translation": "Saya ada beberapa orang kawan di Lyon.",
+						"focus": "des",
+						"distractors": [
+							"de",
+							"un"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Elle a un frère et une sœur.",
+						"translation": "Dia ada seorang abang dan seorang kakak.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Nous achetons des pommes au marché.",
+						"translation": "Kami membeli beberapa biji epal di pasar.",
+						"focus": "des",
+						"distractors": [
+							"une",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Je n'ai pas de voiture.",
+						"translation": "Saya tidak ada kereta.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "C'est un hôtel très calme.",
+						"translation": "Ini sebuah hotel yang sangat tenang.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Tu as un stylo ?",
+						"translation": "Awak ada pen?",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"un",
+					"une",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Plural of nouns: -s, -x, -aux; the plural you hear",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Jamak kata nama: -s, -x, -aux, dan jamak yang kedengaran pada kata sandang",
+				"summary": "Kebanyakan kata nama ditambah -s: un livre, des livres. Akhiran -eau dan -eu ditambah -x; kebanyakan akhiran -al menjadi -aux. Yang berakhir dengan -s, -x, -z tidak berubah. Akhiran biasanya tidak berbunyi, jadi jamak didengar pada kata sandang: le livre /lə livʁ/, les livres /le livʁ/.",
+				"pattern": [
+					"un livre, des livres; un gâteau, des gâteaux; un journal, des journaux",
+					"tidak berubah: un bus, des bus; un prix, des prix; un nez, des nez",
+					"kedengaran pada kata sandang: le chat /lə ʃa/, les chats /le ʃa/"
+				],
+				"body": [
+					"Kebanyakan kata nama bahasa Perancis membentuk jamak dengan tambahan -s: un livre, des livres; une table, des tables; un enfant, des enfants. Dalam bahasa Melayu, kata nama tidak berubah selepas bilangan (dua buah buku); dalam bahasa Perancis, tanda jamak tetap ditulis: deux livres. Akhiran -s ini tidak berbunyi, jadi livre dan livres sama bunyinya. Dalam pertuturan, jamak didengar pada kata sandang (le atau la /lə, la/ berbanding les /le/, un atau une berbanding des), pada liaison (les‿enfants /lez‿ɑ̃fɑ̃/) dan kadang-kadang pada kata kerja. Dengarlah kata kecil di depan kata nama.",
+					"Kata nama berakhiran -eau dan -eu ditambah -x: un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux (tetapi un pneu, des pneus). Kebanyakan kata nama berakhiran -ou ditambah -s (des trous), tetapi tujuh yang lazim mengambil -x: bijou, caillou, chou, genou, hibou, joujou, pou. Kebanyakan kata nama berakhiran -al bertukar kepada -aux, dan kali ini perubahannya kedengaran: un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux. Beberapa kata mengekalkan -als: des festivals, des bals, des carnavals. Sesetengah kata nama berakhiran -ail juga mengambil -aux: le travail, les travaux.",
+					"Kata nama yang sudah berakhir dengan -s, -x atau -z tidak berubah: un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez. Beberapa bentuk jamak tidak teratur: un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames. Nama keluarga tidak mengambil -s: les Martin.",
+					"Sesetengah kata nama lazimnya digunakan dalam bentuk jamak dalam bahasa Perancis, sedangkan bahasa Melayu menggunakan kata biasa tanpa penggandaan: les cheveux (rambut), les vacances (cuti), les gens (orang ramai). Gens mengambil kata kerja jamak: les gens sont sympas."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "J'ai deux enfants.",
+						"translation": "Saya ada dua orang anak.",
+						"focus": "enfants",
+						"distractors": [
+							"enfant",
+							"enfantes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Les gâteaux sont délicieux.",
+						"translation": "Kek-kek itu sangat sedap.",
+						"focus": "gâteaux",
+						"distractors": [
+							"gâteaus",
+							"gâteau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Il lit deux journaux par jour.",
+						"translation": "Dia membaca dua buah surat khabar sehari.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Il y a beaucoup d'animaux à la ferme.",
+						"translation": "Ada banyak haiwan di ladang itu.",
+						"focus": "animaux",
+						"distractors": [
+							"animals",
+							"animal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Elle a les yeux verts.",
+						"translation": "Dia bermata hijau.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"œil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Il y a trois bus par heure.",
+						"translation": "Ada tiga buah bas setiap jam.",
+						"focus": "bus",
+						"distractors": [
+							"buss",
+							"buses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Les festivals d'été commencent en juin.",
+						"translation": "Festival-festival musim panas bermula pada bulan Jun.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festival"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Mes cheveux sont longs.",
+						"translation": "Rambut saya panjang.",
+						"focus": "cheveux",
+						"distractors": [
+							"cheveus",
+							"cheveu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"gâteau",
+					"journal",
+					"animal",
+					"œil",
+					"bus",
+					"festival",
+					"cheveu"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Adjectives: agreement in gender and number",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Kata adjektif: penyesuaian jantina dan bilangan (petit, petite, petits, petites)",
+				"summary": "Kata adjektif bahasa Perancis mengikut kata namanya: -e untuk feminin, -s untuk jamak: un livre vert, une robe verte, des livres verts, des robes vertes. Yang sudah berakhir dengan -e tidak ditambah satu lagi. Ada yang berubah lebih banyak: heureux, heureuse; gentil, gentille; blanc, blanche.",
+				"pattern": [
+					"vert, verte, verts, vertes; jeune, jeune, jeunes, jeunes",
+					"-eux → -euse, -if → -ive, -el → -elle, -en → -enne, -on → -onne, -er → -ère",
+					"kumpulan campuran mengambil jamak maskulin: Paul et Marie sont contents."
+				],
+				"body": [
+					"Kata adjektif mengikut jantina dan bilangan kata namanya, sama ada berada di sebelah kata nama itu atau selepas être: un petit garçon, une petite fille; la maison est grande; elles sont fatiguées. Petua asasnya ialah -e untuk feminin dan -s untuk jamak, -es untuk jamak feminin. Akhiran -s tidak berbunyi, tetapi -e sering mengubah bunyi, kerana konsonan di depannya menjadi kedengaran: petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/. Selepas vokal atau konsonan yang memang disebut, bunyinya tidak berubah: vrai, vraie; noir, noire.",
+					"Kata adjektif yang sudah berakhir dengan -e tidak ditambah satu lagi: un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme. Kata adjektif yang berakhir dengan -s atau -x tidak ditambah -s dalam jamak maskulin: un homme heureux, des hommes heureux; des vins français. Perubahan feminin lain yang teratur: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). Kebanyakan kata adjektif berakhiran -al menjadi -aux dalam jamak maskulin: un problème national, des problèmes nationaux (tetapi nationales).",
+					"Sesetengah bentuk feminin tidak teratur dan perlu dihafal: blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille (lihat pelajaran tentang kedudukan kata adjektif). Beberapa kata warna yang berasal daripada kata nama tidak berubah: des chaussures orange, des yeux marron.",
+					"Apabila kata adjektif menerangkan kumpulan campuran, bentuknya jamak maskulin, walaupun hanya seorang ahlinya maskulin: Paul et Marie sont contents. Dengan vous yang ditujukan kepada seorang, kata adjektif itu tunggal dan mengikut orang tersebut: Vous êtes prête, madame? Kata adjektif bahasa Melayu tidak berubah mengikut jantina kata nama, jadi penutur bahasa Melayu sering terlupa akan penyesuaian ini, terutamanya selepas être."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Ma sœur est petite et blonde.",
+						"translation": "Adik perempuan saya rendah dan berambut keemasan.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"petits"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Les chaussures sont vertes.",
+						"translation": "Kasut itu berwarna hijau.",
+						"focus": "vertes",
+						"distractors": [
+							"verts",
+							"verte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "Elle est très heureuse aujourd'hui.",
+						"translation": "Dia sangat gembira hari ini. (dia = perempuan)",
+						"focus": "heureuse",
+						"distractors": [
+							"heureux",
+							"heureuxe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "C'est une ville italienne.",
+						"translation": "Ini sebuah bandar Itali.",
+						"focus": "italienne",
+						"distractors": [
+							"italien",
+							"italiene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Mes parents sont très gentils.",
+						"translation": "Ibu bapa saya sangat baik hati.",
+						"focus": "gentils",
+						"distractors": [
+							"gentil",
+							"gentilles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Paul et Marie sont fatigués.",
+						"translation": "Paul dan Marie letih.",
+						"focus": "fatigués",
+						"distractors": [
+							"fatiguées",
+							"fatigué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "J'aime les chemises blanches.",
+						"translation": "Saya suka kemeja putih.",
+						"focus": "blanches",
+						"distractors": [
+							"blancs",
+							"blanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Ma fille est encore jeune.",
+						"translation": "Anak perempuan saya masih muda.",
+						"focus": "jeune",
+						"distractors": [
+							"jeunes",
+							"jeunee"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"vert",
+					"heureux",
+					"italien",
+					"gentil",
+					"fatigué",
+					"blanc",
+					"jeune"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Adjective position: after the noun, and the short ones before (beau, petit, grand, bon...)",
+			"lesson": {
+				"id": "a1-adjective-position",
+				"level": "a1",
+				"title": "Kedudukan kata adjektif: selepas kata nama, dan yang pendek di depan (beau, petit, grand, bon)",
+				"summary": "Kebanyakan kata adjektif bahasa Perancis berada selepas kata nama: une voiture rouge, un film intéressant. Sekumpulan kecil di depan: beau, joli, bon, mauvais, grand, petit, gros, jeune, vieux, nouveau. Di depan vokal, beau, nouveau dan vieux menjadi bel, nouvel, vieil: un bel appartement.",
+				"pattern": [
+					"selepas: un livre intéressant, une robe noire, un restaurant italien",
+					"di depan: un petit chat, une belle maison, un bon repas, une jeune femme",
+					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
+				],
+				"body": [
+					"Dalam bahasa Perancis, kata adjektif biasanya mengikuti kata nama: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Warna, bentuk, kewarganegaraan dan participe passé (bentuk kata kerja yang digunakan sebagai kata adjektif, seperti fatigué) berada selepas kata nama, begitu juga kebanyakan kata adjektif yang panjang. Susunan ini mudah bagi penutur bahasa Melayu, kerana kereta merah juga meletakkan warna selepas kata nama. Une rouge voiture salah.",
+					"Senarai pendek kata adjektif yang sangat lazim berada di depan kata nama; di sinilah penutur bahasa Melayu perlu berhati-hati. Cara mudah mengingatinya ialah kecantikan, umur, kebaikan dan saiz: beau dan joli; jeune, vieux dan nouveau; bon dan mauvais; grand, petit dan gros. Jadi: une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement. Di depan vokal, kata ini bersambung dengan kata nama: un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/. Satu kata nama boleh mempunyai kata adjektif di kedua-dua belah: une belle voiture rouge; atau dua yang pendek di depan: une jolie petite maison.",
+					"Beau, nouveau dan vieux mempunyai bentuk tunggal maskulin kedua yang digunakan di depan vokal atau h bisu, supaya sebutan bersambung lancar: un bel appartement, un nouvel ami, un vieil homme. Bel, nouvel dan vieil sama bunyinya dengan bentuk feminin belle, nouvelle dan vieille. Bentuk jamaknya teratur: de beaux appartements, de nouveaux amis, de vieux amis. Dalam bahasa Perancis tulisan yang teliti, des menjadi de di depan kata adjektif yang mendahului kata nama: de beaux jardins; dalam pertuturan, anda akan mendengar des beaux jardins juga.",
+					"Beberapa kata adjektif berubah makna mengikut kedudukannya. Un grand homme ialah tokoh yang agung, un homme grand ialah lelaki yang tinggi; mon ancien professeur ialah bekas guru saya, une maison ancienne ialah rumah lama; un pauvre homme ialah lelaki yang kita kasihani, un homme pauvre ialah lelaki yang tidak berduit. Pada tahap ini, ikutlah petua biasa dan pelajari kata-kata ini sebagai pasangan."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-position-1",
+						"text": "J'habite dans un petit appartement.",
+						"translation": "Saya tinggal di sebuah pangsapuri kecil.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-2",
+						"text": "Elle porte une robe noire.",
+						"translation": "Dia memakai gaun hitam.",
+						"focus": "noire",
+						"distractors": [
+							"noir",
+							"noires"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-3",
+						"text": "Paris est une belle ville.",
+						"translation": "Paris ialah sebuah bandar yang indah.",
+						"focus": "belle",
+						"distractors": [
+							"beau",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-4",
+						"text": "Il a un bel appartement.",
+						"translation": "Dia ada sebuah pangsapuri yang cantik.",
+						"focus": "bel",
+						"distractors": [
+							"beau",
+							"belle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-5",
+						"text": "C'est un vieil ami.",
+						"translation": "Dia seorang kawan lama.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-6",
+						"text": "J'ai un nouveau vélo.",
+						"translation": "Saya ada basikal baharu.",
+						"focus": "nouveau",
+						"distractors": [
+							"nouvel",
+							"nouvelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-7",
+						"text": "On regarde un film intéressant.",
+						"translation": "Kami sedang menonton filem yang menarik.",
+						"focus": "intéressant",
+						"distractors": [
+							"intéressante",
+							"intéressants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-8",
+						"text": "Ils ont une jolie maison blanche.",
+						"translation": "Mereka ada sebuah rumah putih yang cantik.",
+						"focus": "jolie",
+						"distractors": [
+							"joli",
+							"jolis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beau",
+					"joli",
+					"bon",
+					"mauvais",
+					"grand",
+					"petit",
+					"jeune",
+					"vieux",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Avoir: having, age, hunger, cold (avoir faim, avoir 20 ans)",
+			"lesson": {
+				"id": "a1-avoir",
+				"level": "a1",
+				"title": "Avoir: mempunyai, umur, lapar, dahaga, panas dan sejuk",
+				"summary": "Avoir (mempunyai, ada) tidak teratur: j'ai, tu as, il a, nous avons, vous avez, ils ont. Selain pemilikan, ia menyatakan umur (j'ai vingt ans) dan banyak keadaan yang dalam bahasa Melayu tidak memerlukan kata kerja ada: avoir faim, soif, chaud, froid, peur, raison, sommeil.",
+				"pattern": [
+					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
+					"J'ai vingt ans. (bukan je suis vingt)",
+					"avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, mal à"
+				],
+				"body": [
+					"Avoir tidak teratur: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as dan il a kedua-duanya berbunyi /a/. Nous avons dan vous avez mempunyai liaison: /nuz‿avɔ̃/, /vuz‿ave/. Pasangan paling penting yang perlu dibezakan oleh telinga ialah ils ont /ilz‿ɔ̃/ (mereka mempunyai) dengan ils sont /il sɔ̃/ (mereka ialah, mereka berada, daripada être): bunyi z daripada liaison itulah satu-satunya perbezaan. Jangan kelirukan il a (dia mempunyai) dengan il y a (terdapat); dalam bahasa Melayu, ada boleh digunakan untuk kedua-duanya.",
+					"Avoir bermaksud mempunyai: J'ai deux frères. Tu as un stylo? Elle a une grande maison. Dalam ayat nafi, un, une dan des menjadi de: Je n'ai pas de voiture. Avoir menyatakan umur, sentiasa dengan ans: Quel âge as-tu? J'ai trente ans. Je suis trente ialah kesalahan biasa, dan ans juga tidak boleh digugurkan, walaupun dalam bahasa Melayu kita boleh berkata umur saya tiga puluh.",
+					"Banyak keadaan badan dan fikiran dinyatakan dengan avoir + kata nama tanpa kata sandang: avoir faim (lapar), avoir soif (dahaga), avoir chaud (kepanasan), avoir froid (kesejukan), avoir peur (takut), avoir sommeil (mengantuk), avoir raison (betul), avoir tort (salah), avoir besoin de (memerlukan), avoir mal à (sakit di bahagian badan): J'ai mal à la tête. Walaupun faim dan soif ialah kata nama, sangat ialah très: j'ai très faim, bukan beaucoup.",
+					"Avoir chaud dan avoir froid menyatakan apa yang dirasai oleh seseorang. Untuk cuaca, gunakan faire (il fait froid); untuk benda, gunakan être (la soupe est froide). Avoir juga ialah kata kerja bantu bagi kebanyakan kata kerja dalam passé composé (sejenis kala lampau): j'ai mangé (lihat pelajaran tersebut)."
+				],
+				"examples": [
+					{
+						"id": "a1-avoir-1",
+						"text": "Nous avons une maison à la campagne.",
+						"translation": "Kami mempunyai sebuah rumah di luar bandar.",
+						"focus": "avons",
+						"distractors": [
+							"avez",
+							"sommes",
+							"ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-2",
+						"text": "J'ai trente ans.",
+						"translation": "Umur saya tiga puluh tahun.",
+						"focus": "J'ai",
+						"distractors": [
+							"Je suis",
+							"Je as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-3",
+						"text": "Tu as faim ?",
+						"translation": "Awak lapar?",
+						"focus": "as",
+						"distractors": [
+							"es",
+							"a",
+							"ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-4",
+						"text": "Les enfants ont froid.",
+						"translation": "Anak-anak itu kesejukan.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-5",
+						"text": "Vous avez raison.",
+						"translation": "Anda betul.",
+						"focus": "avez",
+						"distractors": [
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-6",
+						"text": "Elle a très soif.",
+						"translation": "Dia sangat dahaga.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-7",
+						"text": "On a sommeil.",
+						"translation": "Kami mengantuk.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"ont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-8",
+						"text": "Tu as mal à la tête ?",
+						"translation": "Awak sakit kepala?",
+						"focus": "mal",
+						"distractors": [
+							"faim",
+							"soif"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"faim",
+					"soif",
+					"froid",
+					"chaud",
+					"peur",
+					"raison",
+					"sommeil",
+					"besoin",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Present tense of -er verbs (parler); spelling changes (manger, commencer)",
+			"lesson": {
+				"id": "a1-present-er",
+				"level": "a1",
+				"title": "Kala kini kata kerja -er (parler), dan perubahan ejaan (manger, commencer, acheter)",
+				"summary": "Kebanyakan kata kerja berakhir dengan -er dan mengikut parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Empat bentuk sama bunyinya. Kala kini merangkumi bercakap dan sedang bercakap. Ada ejaan berubah demi bunyi: nous mangeons, nous commençons, j'achète.",
+				"pattern": [
+					"je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+					"parle, parles, parlent: semuanya /paʁl/",
+					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
+				],
+				"body": [
+					"Sembilan daripada sepuluh kata kerja bahasa Perancis berakhir dengan -er, dan hampir semuanya teratur; dalam kala kini, aller ialah satu-satunya kekecualian yang sebenar. Buang -er dan tambahkan -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Kata kerja bahasa Melayu tidak berubah mengikut subjek, jadi biasakan diri dengan akhiran ini. Akhiran -ent dalam ils parlent tidak berbunyi, maka parle, parles dan parlent semuanya berbunyi /paʁl/: hanya bentuk nous dan vous mempunyai akhiran yang kedengaran. Je menjadi j' di depan vokal atau h bisu: j'aime, j'habite. Di depan vokal terdapat liaison: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
+					"Satu kala kini sudah memadai untuk kebiasaan dan untuk perbuatan yang sedang berlaku: je travaille bermaksud saya bekerja dan juga saya sedang bekerja; tu regardes la télé? bermaksud awak menonton TV? atau awak sedang menonton TV? Jangan menterjemahkan sedang dengan être: je suis travaille salah.",
+					"Sesetengah kata kerja berubah ejaan untuk mengekalkan bunyi batang katanya. Kata kerja berakhiran -ger mengekalkan e di depan -ons supaya g kekal lembut: nous mangeons, nous voyageons. Kata kerja berakhiran -cer ditulis dengan ç di depan -ons: nous commençons. Kata kerja yang mempunyai e atau é dalam suku kata terakhir batang katanya menukarnya kepada è apabila akhirannya tidak berbunyi: acheter → j'achète, ils achètent, tetapi nous achetons; préférer → je préfère, tetapi vous préférez. Appeler dan jeter pula menggandakan konsonan: j'appelle, je jette, tetapi nous appelons.",
+					"Kata kerja berakhiran -yer menukar y kepada i di depan akhiran yang tidak berbunyi: payer → je paie, envoyer → j'envoie, nettoyer → je nettoie, tetapi nous payons. Untuk payer, je paye juga betul."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-1",
+						"text": "Je parle anglais et un peu français.",
+						"translation": "Saya bercakap bahasa Inggeris dan sedikit bahasa Perancis.",
+						"focus": "parle",
+						"distractors": [
+							"parles",
+							"parlons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-2",
+						"text": "Vous habitez à Lille ?",
+						"translation": "Adakah anda tinggal di Lille?",
+						"focus": "habitez",
+						"distractors": [
+							"habitons",
+							"habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-3",
+						"text": "Nous mangeons à midi.",
+						"translation": "Kami makan pada tengah hari.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-4",
+						"text": "Mes amis travaillent dans un hôpital.",
+						"translation": "Kawan-kawan saya bekerja di sebuah hospital.",
+						"focus": "travaillent",
+						"distractors": [
+							"travaille",
+							"travaillons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-5",
+						"text": "Tu regardes la télé ?",
+						"translation": "Awak sedang menonton TV?",
+						"focus": "regardes",
+						"distractors": [
+							"regarde",
+							"regardez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-6",
+						"text": "Nous commençons à neuf heures.",
+						"translation": "Kami mula pada pukul sembilan.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commencez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-7",
+						"text": "J'achète du pain tous les matins.",
+						"translation": "Saya membeli roti setiap pagi.",
+						"focus": "achète",
+						"distractors": [
+							"achete",
+							"achètons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-8",
+						"text": "Elle aime beaucoup danser.",
+						"translation": "Dia sangat suka menari.",
+						"focus": "aime",
+						"distractors": [
+							"aimes",
+							"aiment"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"habiter",
+					"manger",
+					"travailler",
+					"regarder",
+					"commencer",
+					"acheter",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Negation: ne... pas; pas de after a negative",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Penafian: ne... pas, dan pas de sebagai ganti un, une, des",
+				"summary": "Penafian bahasa Perancis ada dua bahagian yang mengapit kata kerja: ne di depan, pas di belakang: je ne parle pas. Ne menjadi n' di depan vokal. Selepas penafian, un, une, des dan du, de la menjadi de (d'): je n'ai pas de voiture. Dalam pertuturan harian, ne sering digugurkan: je sais pas.",
+				"pattern": [
+					"Je ne travaille pas. Il n'aime pas le café.",
+					"J'ai une voiture. → Je n'ai pas de voiture.",
+					"tetapi dengan être: C'est un problème. → Ce n'est pas un problème."
+				],
+				"body": [
+					"Ayat nafi meletakkan ne di depan kata kerja yang ditasrifkan (diubah mengikut subjek) dan pas selepasnya: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Ne menjadi n' di depan vokal atau h bisu: Il n'habite pas ici. Elle n'aime pas le froid. Apabila kata kerja itu diikuti infinitif, ne dan pas mengapit kata kerja yang ditasrifkan: Je ne vais pas sortir. Dalam c'est, ne... pas mengapit est: ce n'est pas. Bahasa Melayu menggunakan satu kata di depan, tidak atau bukan; bahasa Perancis memerlukan dua kata, dan ne... pas digunakan baik untuk tidak mahupun untuk bukan.",
+					"Selepas penafian, un, une, des dan partitif du, de la, de l' menjadi de, atau d' di depan vokal, apabila maksudnya tiada atau tidak ada langsung: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. Kata sandang takrif tidak berubah: Je n'aime pas le poisson (ikan secara umum). Selepas être, un dan une juga dikekalkan, kerana kewujudan sesuatu tidak dinafikan: Ce n'est pas un problème.",
+					"Dalam pertuturan harian, orang daripada semua peringkat umur dan golongan menggugurkan ne: Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. Anda akan sentiasa mendengarnya dan boleh menggunakannya dalam perbualan santai, tetapi tulislah ne dan kekalkannya dalam pertuturan yang teliti. Pas juga boleh digunakan tanpa kata kerja: pas moi (bukan saya), pas encore (belum), pas du tout (tidak langsung), pas de problème (tiada masalah).",
+					"Untuk membantah soalan nafi dan mengatakan bahawa sebaliknya yang benar, bahasa Perancis menggunakan si, bukan oui: Tu ne viens pas? Si, je viens. Penafian lain seperti ne... jamais, ne... rien dan ne... plus mengikut pola yang sama (lihat pelajaran A2)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Je ne parle pas allemand.",
+						"translation": "Saya tidak bercakap bahasa Jerman.",
+						"focus": "pas",
+						"distractors": [
+							"non",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Il n'habite pas à Paris.",
+						"translation": "Dia tidak tinggal di Paris.",
+						"focus": "n'habite",
+						"distractors": [
+							"ne habite",
+							"n'habites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Nous n'avons pas d'enfants.",
+						"translation": "Kami tidak mempunyai anak.",
+						"focus": "d'enfants",
+						"distractors": [
+							"des enfants",
+							"un enfants"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Il n'y a pas de lait dans le frigo.",
+						"translation": "Tiada susu di dalam peti sejuk.",
+						"focus": "de",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Ce n'est pas un problème.",
+						"translation": "Itu bukan satu masalah.",
+						"focus": "un",
+						"distractors": [
+							"de",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Je n'aime pas le poisson.",
+						"translation": "Saya tidak suka ikan.",
+						"focus": "le",
+						"distractors": [
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Tu ne travailles pas demain ?",
+						"translation": "Awak tidak bekerja esok?",
+						"focus": "ne",
+						"distractors": [
+							"n'",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Elle ne mange pas d'œufs.",
+						"translation": "Dia tidak makan telur.",
+						"focus": "d'œufs",
+						"distractors": [
+							"des œufs",
+							"de œufs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Questions: intonation, est-ce que, inversion",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Soalan ya atau tidak: intonasi, est-ce que, penyongsangan",
+				"summary": "Bahasa Perancis bertanya dengan tiga cara: intonasi menaik (Tu viens ?), est-ce que di depan (Est-ce que tu viens ?) atau penyongsangan kata ganti nama dan kata kerja (Viens-tu ?). Yang pertama untuk pertuturan harian, yang kedua neutral, yang ketiga formal. Untuk membantah soalan nafi, jawab si.",
+				"pattern": [
+					"Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?",
+					"est-ce qu' di depan vokal; penyongsangan dengan -t-: a-t-il, parle-t-elle",
+					"Tu ne viens pas ? — Si ! (ya, saya datang: jawapan kepada soalan nafi)"
+				],
+				"body": [
+					"Soalan yang paling mudah mengekalkan susunan ayat penyata dan menaikkan suara pada akhir ayat, seperti dalam pertuturan bahasa Melayu: Tu parles anglais? Vous avez une chambre? Inilah soalan biasa dalam perbualan, mesej teks dan e-mel tidak rasmi. Dalam tulisan, bahasa Perancis meletakkan ruang kosong sebelum tanda soal.",
+					"Est-ce que (secara harfiah adakah hal itu bahawa, disebut /ɛskə/) diletakkan di depan ayat penyata tanpa mengubah apa-apa yang lain, hampir seperti adakah: Est-ce que tu parles anglais? Di depan vokal, bentuknya menjadi est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? Bentuk ini sesuai dalam semua keadaan, dari pasar hingga ke pejabat, dan merupakan pilihan paling selamat bagi pelajar.",
+					"Penyongsangan meletakkan kata ganti nama subjek selepas kata kerja, dihubungkan dengan tanda sempang: Parlez-vous français? Avez-vous une chambre? Apabila kata kerja berakhir dengan vokal dan kata ganti namanya il, elle atau on, -t- ditambah demi kelancaran bunyi: Parle-t-il anglais? A-t-elle des enfants? Jika subjeknya kata nama, kata nama itu kekal di depan dan kata ganti nama ditambah selepas kata kerja: Marie est-elle à la maison? Je jarang disongsangkan. Penyongsangan bersifat formal dan lazim dalam tulisan, tetapi masih hidup dalam ungkapan harian yang tetap: Comment allez-vous? Quelle heure est-il?",
+					"Jawapannya ialah oui dan non, tetapi untuk menyatakan bahawa yang benar ialah kebalikan soalan nafi, sebutlah si: Tu n'as pas faim? Si, un peu (Ya, lapar sedikit). Bahasa Melayu tiada kata khas seperti si, jadi jangan jawab oui di sini. Untuk mendapatkan kepastian, tambahkan n'est-ce pas? pada akhir ayat (Tu aimes le jazz, n'est-ce pas?), seperti kan? dalam bahasa Melayu; dalam pertuturan, orang lebih kerap berkata non? atau hein?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Est-ce que tu parles anglais ?",
+						"translation": "Adakah awak bercakap bahasa Inggeris?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Qu'est-ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Est-ce qu'il pleut ?",
+						"translation": "Adakah hujan sedang turun?",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Parlez-vous français ?",
+						"translation": "Adakah anda bercakap bahasa Perancis?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez-tu",
+							"Vous-parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Parle-t-elle italien ?",
+						"translation": "Adakah dia bercakap bahasa Itali? (dia = perempuan)",
+						"focus": "Parle-t-elle",
+						"distractors": [
+							"Parle-elle",
+							"Parlet-elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "— Tu n'as pas faim ? — Si, un peu.",
+						"translation": "“Awak tidak lapar?” “Ya, lapar sedikit.”",
+						"focus": "Si",
+						"distractors": [
+							"Oui",
+							"Ouais"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Marie est-elle à la maison ?",
+						"translation": "Adakah Marie berada di rumah?",
+						"focus": "est-elle",
+						"distractors": [
+							"est-il",
+							"est-Marie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Avez-vous une chambre pour ce soir ?",
+						"translation": "Adakah anda mempunyai bilik untuk malam ini?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Avons-vous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Tu aimes le jazz, n'est-ce pas ?",
+						"translation": "Awak suka jazz, kan?",
+						"focus": "n'est-ce pas",
+						"distractors": [
+							"est-ce pas",
+							"n'est pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"est-ce que",
+					"si",
+					"oui",
+					"non"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Question words: qui, que/quoi, où, quand, comment, combien, pourquoi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Kata tanya: qui, que / quoi, où, quand, comment, combien, pourquoi",
+				"summary": "Kata tanya memulakan soalan dengan est-ce que atau penyongsangan (Où est-ce que tu habites ? Où habites-tu ?) atau, dalam pertuturan, sering di hujung (Tu habites où ?). Apa biasanya qu'est-ce que di depan dan quoi di hujung: Tu fais quoi ? Pourquoi dijawab dengan parce que.",
+				"pattern": [
+					"qui (siapa), que / quoi (apa), où (di mana), quand (bila), comment (bagaimana), combien (berapa), pourquoi (mengapa)",
+					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
+					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
+				],
+				"body": [
+					"Kata tanya ialah qui (siapa), que dan quoi (apa), où (di mana, ke mana), quand (bila), comment (bagaimana), combien (berapa, berapa banyak) dan pourquoi (mengapa). Combien mengambil de di depan kata nama: Combien de frères avez-vous? Combien ça coûte? Pourquoi dijawab dengan parce que (kerana): Pourquoi tu ris? Parce que c'est drôle. Où ditulis dengan aksen grave; tanpanya, ou bermaksud atau. Comment? sahaja meminta seseorang mengulangi kata-katanya; Pardon? lebih sopan.",
+					"Kata tanya boleh digunakan dengan tiga cara, seperti soalan ya atau tidak. Neutral: kata tanya + est-ce que + susunan biasa: Où est-ce que tu habites? Quand est-ce que le train arrive? Formal: kata tanya + penyongsangan: Où habites-tu? Quand arrive le train? Pertuturan harian: susunan biasa dengan kata tanya di hujung, Tu habites où? Tu pars quand?, atau di depan tanpa est-ce que, Où tu habites? Apabila hanya subjek kata nama yang mengikuti kata kerja, penyongsangan mudah adalah biasa dalam semua gaya: Où est la gare? Comment va ta mère?",
+					"Apa mempunyai beberapa bentuk. Di depan, bentuknya qu'est-ce que jika menjadi objek (Qu'est-ce que tu fais?), qu'est-ce qui jika menjadi subjek (Qu'est-ce qui se passe?) atau, dengan penyongsangan, que (Que fais-tu?). Di hujung soalan dan selepas kata sendi nama, bentuknya quoi: Tu fais quoi? De quoi tu parles? Quoi? sahaja kedengaran kasar. Siapa ialah qui di semua kedudukan: Qui est-ce? Qui parle? Tu cherches qui? Untuk yang mana atau apa + kata nama, bahasa Perancis menggunakan quel: Quelle heure est-il? (lihat pelajaran A2 tentang quel).",
+					"Tu habites où? sama susunannya dengan awak tinggal di mana?, jadi pola ini mudah bagi penutur bahasa Melayu. Jika kata tanya berada di depan, jangan lupa pilihan neutral dengan est-ce que: Où est-ce que tu travailles? (Di manakah awak bekerja?)"
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Où est-ce que tu habites ?",
+						"translation": "Di manakah awak tinggal?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Qu'est-ce que tu fais ce week-end ?",
+						"translation": "Apakah yang awak buat hujung minggu ini?",
+						"focus": "Qu'est-ce que",
+						"distractors": [
+							"Quoi est-ce que",
+							"Que est-ce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Tu fais quoi ce soir ?",
+						"translation": "Awak buat apa malam ini?",
+						"focus": "quoi",
+						"distractors": [
+							"que",
+							"qu'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Quand est-ce que le train arrive ?",
+						"translation": "Bilakah kereta api itu tiba?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Comment allez-vous ?",
+						"translation": "Apa khabar? (secara harfiah: bagaimana keadaan anda?)",
+						"focus": "Comment",
+						"distractors": [
+							"Que",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Combien de frères avez-vous ?",
+						"translation": "Berapa orangkah adik-beradik lelaki anda?",
+						"focus": "Combien de",
+						"distractors": [
+							"Combien",
+							"Combien des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Pourquoi est-ce que vous étudiez le français ?",
+						"translation": "Mengapakah anda belajar bahasa Perancis?",
+						"focus": "Pourquoi",
+						"distractors": [
+							"Parce que",
+							"Quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Siapakah itu? Itu jiran saya.",
+						"focus": "Qui",
+						"distractors": [
+							"Que",
+							"Quoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que",
+					"quoi",
+					"où",
+					"quand",
+					"comment",
+					"combien",
+					"pourquoi",
+					"parce que"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Numbers 0–100 (soixante-dix, quatre-vingts) and beyond",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Nombor 0–100 (soixante-dix, quatre-vingts) dan seterusnya",
+				"summary": "Bahasa Perancis mengira dalam puluhan hingga 69, kemudian dalam kumpulan dua puluh: 70 ialah soixante-dix (enam puluh sepuluh), 80 quatre-vingts (empat dua puluh), 90 quatre-vingt-dix. 21, 31... 71 mengambil et: vingt et un. Di Belgium dan Switzerland: septante, nonante; tidak digunakan di Perancis.",
+				"pattern": [
+					"17 dix-sept, 21 vingt et un, 22 vingt-deux, 31 trente et un",
+					"70 soixante-dix, 71 soixante et onze, 80 quatre-vingts, 81 quatre-vingt-un, 90 quatre-vingt-dix",
+					"100 cent, 200 deux cents, 250 deux cent cinquante, 1000 mille, 3000 trois mille"
+				],
+				"body": [
+					"Dari 0 hingga 16, setiap nombor mempunyai nama sendiri: zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize. Kemudian dix-sept, dix-huit, dix-neuf, vingt. Perhatikan konsonan akhir: six dan dix ialah /sis/ dan /dis/ jika sendirian, /si/ dan /di/ di depan konsonan (six livres) serta /siz/, /diz/ di depan vokal (six‿amis); huit ialah /ɥit/ tetapi /ɥi/ di depan konsonan (huit jours); vingt ialah /vɛ̃/ jika sendirian, /vɛ̃t/ dalam vingt-deux; neuf ans ialah /nœv‿ɑ̃/.",
+					"Puluhan ialah vingt, trente, quarante, cinquante, soixante. Dalam setiap puluhan ini, 1 dihubungkan dengan et dan yang lain dengan tanda sempang: vingt et un, vingt-deux, trente et un, trente-cinq. Dari 70, bahasa Perancis mengira dalam kumpulan dua puluh, tidak seperti tujuh puluh, lapan puluh, sembilan puluh yang teratur dalam bahasa Melayu: soixante-dix (70), soixante et onze (71), soixante-douze (72) hingga soixante-dix-neuf; quatre-vingts (80, dengan s), quatre-vingt-un (81, tanpa s dan tanpa et), quatre-vingt-dix (90), quatre-vingt-onze (91) hingga quatre-vingt-dix-neuf. Belgium dan Switzerland menggunakan septante (70) dan nonante (90), dan sebahagian Switzerland huitante (80); di Perancis, bentuk ini bersifat kedaerahan dan anda patut menyebut soixante-dix. Sejak pembaharuan ejaan 1990, semua nombor majmuk juga boleh ditulis dengan tanda sempang (vingt-et-un).",
+					"Cent ialah 100 dan mengambil s hanya apabila didarab dan berada di hujung nombor: deux cents, tetapi deux cent trois. Cent dan mille digunakan tanpa un, walaupun kita berkata seratus dan seribu. Mille (1000) tidak pernah mengambil s: deux mille, trois mille. Un million dan un milliard ialah kata nama dan mengambil de di depan kata nama: un million d'habitants. Tahun dibaca seperti nombor biasa: deux mille vingt-cinq. Un mengikut kata nama feminin: vingt et une personnes.",
+					"Dalam tulisan, bahasa Perancis menggunakan koma untuk perpuluhan dan ruang kosong antara ribuan, sedangkan di Malaysia kita menulis 2.5 dan 10,000: 2,5 (deux virgule cinq), 10 000. Nombor telefon dibaca dua angka demi dua angka: 06 12 34 56 78 ialah zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mon grand-père a quatre-vingts ans.",
+						"translation": "Datuk saya berumur lapan puluh tahun.",
+						"focus": "quatre-vingts",
+						"distractors": [
+							"quatre-vingt",
+							"quatre-vingtes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "J'ai vingt et un ans.",
+						"translation": "Umur saya dua puluh satu tahun.",
+						"focus": "vingt et un",
+						"distractors": [
+							"vingt-un",
+							"vingt et une"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
+						"translation": "Semuanya tujuh puluh euro, ya.",
+						"focus": "soixante-dix",
+						"distractors": [
+							"sept-dix",
+							"soixante-et-dix"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Il y a trente et une personnes dans la salle.",
+						"translation": "Ada tiga puluh satu orang di dalam dewan itu.",
+						"focus": "trente et une",
+						"distractors": [
+							"trente et un",
+							"trente-une"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Elle habite au numéro soixante-quinze.",
+						"translation": "Dia tinggal di rumah nombor tujuh puluh lima.",
+						"focus": "soixante-quinze",
+						"distractors": [
+							"sept-cinq",
+							"soixante-et-quinze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "La maison a deux cents ans.",
+						"translation": "Rumah itu berusia dua ratus tahun.",
+						"focus": "deux cents",
+						"distractors": [
+							"deux cent",
+							"deux centes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Paris est à quatre cent cinquante kilomètres.",
+						"translation": "Paris terletak empat ratus lima puluh kilometer dari sini.",
+						"focus": "cent",
+						"distractors": [
+							"cents",
+							"centes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Il y a trois mille habitants dans le village.",
+						"translation": "Ada tiga ribu orang penduduk di kampung itu.",
+						"focus": "mille",
+						"distractors": [
+							"milles",
+							"millier"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vingt",
+					"trente",
+					"soixante",
+					"soixante-dix",
+					"quatre-vingts",
+					"cent",
+					"mille"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Il y a",
+			"lesson": {
+				"id": "a1-il-y-a",
+				"level": "a1",
+				"title": "Il y a: ada, terdapat",
+				"summary": "Il y a bermaksud ada atau terdapat dan tidak berubah untuk jamak: il y a un problème, il y a deux problèmes. Bentuk nafinya il n'y a pas de; soalannya est-ce qu'il y a atau y a-t-il. Dengan tempoh masa, il y a bermaksud yang lalu: il y a deux ans.",
+				"pattern": [
+					"Il y a une banque. Il y a des banques.",
+					"Il n'y a pas de banque. Est-ce qu'il y a une banque ? Y a-t-il une banque ?",
+					"il y a deux ans (dua tahun yang lalu)"
+				],
+				"body": [
+					"Il y a ialah ungkapan tetap: il ialah subjek kosong, y bermaksud di situ dan a berasal daripada avoir. Ungkapan ini tidak berubah mengikut bilangan: Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. Dalam hal ini, il y a sama seperti ada, jadi jangan mencari bentuk jamaknya. Tetapi ada juga boleh bermaksud mempunyai, dan untuk makna itu bahasa Perancis menggunakan avoir dengan subjek sebenar: j'ai, tu as. Dalam pertuturan laju, il y a sering dipendekkan menjadi /ja/ (y a pas de problème); tulislah il y a.",
+					"Dalam ayat nafi, ne... pas mengapit y a, dan un, une, des atau du menjadi de: Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. Soalannya boleh berbentuk Il y a un parking? (pertuturan), Est-ce qu'il y a un parking? (neutral) atau Y a-t-il un parking? (formal, dengan -t-). Qu'est-ce qu'il y a? bermaksud ada apa?, sama ada untuk bertanya apa yang terdapat di situ atau apa masalahnya. Combien de... est-ce qu'il y a? menanyakan bilangan.",
+					"Il y a memperkenalkan sesuatu yang baharu dalam perbualan. Apabila benda itu sudah diketahui, gunakan être dengan benda itu sebagai subjek: Il y a un chat dans le jardin (ada seekor kucing), tetapi Le chat est dans le jardin (kucing itu berada di taman). Il y a berbeza daripada voilà, yang menunjuk sesuatu yang dapat dilihat: Voilà le bus! (Itu pun bas!)",
+					"Jika diikuti tempoh masa, il y a bermaksud yang lalu: il y a dix minutes, il y a deux ans. Biasanya ungkapan ini digunakan dengan kala lampau: Le film a commencé il y a dix minutes. Perhatikan susunannya: dalam dua tahun yang lalu, yang lalu berada di belakang, tetapi il y a berada di depan tempoh masa. Jangan kelirukan ungkapan ini dengan depuis (sejak, selama), yang diajarkan pada tahap A2."
+				],
+				"examples": [
+					{
+						"id": "a1-il-y-a-1",
+						"text": "Il y a une boulangerie au coin de la rue.",
+						"translation": "Ada sebuah kedai roti di sudut jalan itu.",
+						"focus": "y",
+						"distractors": [
+							"là",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-2",
+						"text": "Il y a trois chambres dans l'appartement.",
+						"translation": "Ada tiga buah bilik tidur di dalam pangsapuri itu.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Il y sont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-3",
+						"text": "Il n'y a pas de bus le dimanche.",
+						"translation": "Tiada bas pada hari Ahad.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-4",
+						"text": "Est-ce qu'il y a une pharmacie près d'ici ?",
+						"translation": "Adakah terdapat farmasi berdekatan sini?",
+						"focus": "il y a",
+						"distractors": [
+							"il y est",
+							"il y ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-5",
+						"text": "Y a-t-il un restaurant dans l'hôtel ?",
+						"translation": "Adakah terdapat restoran di dalam hotel ini?",
+						"focus": "Y a-t-il",
+						"distractors": [
+							"Y a-il",
+							"Il y a-t"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-6",
+						"text": "Le chat est dans le jardin.",
+						"translation": "Kucing itu berada di taman.",
+						"focus": "est",
+						"distractors": [
+							"il y a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-7",
+						"text": "Le film a commencé il y a dix minutes.",
+						"translation": "Filem itu sudah bermula sepuluh minit yang lalu.",
+						"focus": "il y a",
+						"distractors": [
+							"pendant",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-8",
+						"text": "Il y a beaucoup de monde aujourd'hui.",
+						"translation": "Ada ramai orang hari ini.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Y est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"il y a",
+					"y"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Aller: going places, and aller + infinitive for the near future",
+			"lesson": {
+				"id": "a1-aller-futur-proche",
+				"level": "a1",
+				"title": "Aller: pergi ke sesuatu tempat, dan aller + infinitif untuk masa depan yang dekat",
+				"summary": "Aller (pergi) tidak teratur: je vais, tu vas, il va, nous allons, vous allez, ils vont. Kita pergi à sesuatu tempat (je vais à Paris, au cinéma) atau chez seseorang. Aller + infinitif menyatakan masa depan dalam bahasa harian: je vais travailler, saya akan bekerja. Ça va? juga menggunakan aller.",
+				"pattern": [
+					"je vais, tu vas, il / elle / on va, nous allons, vous allez, ils / elles vont",
+					"Je vais à Rome / au marché / à la plage / chez Paul.",
+					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
+				],
+				"body": [
+					"Aller ialah satu-satunya kata kerja -er yang benar-benar tidak teratur dalam kala kini, dan sangat lazim: je vais, tu vas, il va, nous allons, vous allez, ils vont. Nous allons dan vous allez mempunyai liaison: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont tidak boleh menjadi ils allent. Kata kerja ini juga digunakan untuk bertanya khabar: Comment allez-vous? Ça va? Ça va bien, merci.",
+					"Aller memerlukan destinasi: bahasa Perancis tidak menyebut je vais sahaja, walaupun saya pergi boleh berdiri sendiri dalam bahasa Melayu. Dengan tempat, gunakan à (je vais à Paris, à la plage, à l'école), dan à + le menjadi au (au cinéma, au marché); dengan orang, untuk rumah, kedai atau kliniknya, gunakan chez (je vais chez Julie, chez le médecin). Negara feminin mengambil en: je vais en France (lihat pelajaran tentang bentuk cantuman dan tentang tempat). Apabila tempat itu baru sahaja disebut, y menggantikannya: On y va? (Jom, kita pergi?) Allons-y! Cara perjalanan: à pied, à vélo, en voiture, en train.",
+					"Aller dalam kala kini + infinitif ialah futur proche (masa depan yang dekat), cara harian untuk menyatakan apa yang akan berlaku: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! Dalam pertuturan, bentuk ini jauh lebih kerap digunakan daripada futur simple. Dalam ayat nafi, ne... pas mengapit aller, bukan infinitif: Je ne vais pas sortir. Je vais aller (saya akan pergi) ialah bahasa Perancis yang betul.",
+					"Fungsinya hampir dengan akan atau hendak di depan kata kerja, tetapi aller berubah mengikut subjek. Infinitif selepas aller berakhir dengan -er, -ir, -oir atau -re (pleuvoir, faire); jangan tulis bentuk yang ditasrifkan: je vais regarder, bukan je vais regarde."
+				],
+				"examples": [
+					{
+						"id": "a1-aller-futur-proche-1",
+						"text": "Je vais à la piscine le samedi.",
+						"translation": "Saya pergi ke kolam renang setiap hari Sabtu.",
+						"focus": "vais",
+						"distractors": [
+							"vas",
+							"va",
+							"allons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-2",
+						"text": "Nous allons au cinéma ce soir.",
+						"translation": "Kami pergi ke pawagam malam ini.",
+						"focus": "allons",
+						"distractors": [
+							"allez",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-3",
+						"text": "Mes parents vont en Espagne cet été.",
+						"translation": "Ibu bapa saya pergi ke Sepanyol pada musim panas ini.",
+						"focus": "vont",
+						"distractors": [
+							"vas",
+							"allent"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-4",
+						"text": "Tu vas chez Julie ?",
+						"translation": "Awak pergi ke rumah Julie?",
+						"focus": "chez",
+						"distractors": [
+							"à",
+							"au"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-5",
+						"text": "Ce soir, je vais regarder un film.",
+						"translation": "Malam ini, saya akan menonton filem.",
+						"focus": "regarder",
+						"distractors": [
+							"regarde",
+							"regardé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-6",
+						"text": "Attention, tu vas tomber !",
+						"translation": "Hati-hati, nanti awak jatuh!",
+						"focus": "vas",
+						"distractors": [
+							"va",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-7",
+						"text": "Il ne va pas pleuvoir demain.",
+						"translation": "Hujan tidak akan turun esok.",
+						"focus": "va",
+						"distractors": [
+							"vais",
+							"est"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-8",
+						"text": "— Comment allez-vous ? — Très bien, merci.",
+						"translation": "“Apa khabar?” “Sangat baik, terima kasih.”",
+						"focus": "allez-vous",
+						"distractors": [
+							"allons-vous",
+							"vas-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"chez"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Faire: doing, weather, activities (faire du sport, il fait beau)",
+			"lesson": {
+				"id": "a1-faire",
+				"level": "a1",
+				"title": "Faire: melakukan, membuat, cuaca dan aktiviti (faire du sport, il fait beau)",
+				"summary": "Faire (melakukan, membuat) tidak teratur: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Ia terdapat dalam banyak ungkapan harian: faire les courses, faire la cuisine, faire du sport, faire du vélo. Cuaca menggunakan il fait: il fait beau, il fait froid.",
+				"pattern": [
+					"je fais, tu fais, il / elle / on fait, nous faisons, vous faites, ils / elles font",
+					"faire du sport, du vélo, de la natation, du piano; faire les courses, la cuisine",
+					"Il fait beau / chaud / froid / vingt degrés. Quel temps fait-il ?"
+				],
+				"body": [
+					"Faire tidak teratur: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Tiga yang pertama sama bunyinya, /fɛ/. Dalam nous faisons, ai disebut seperti e bisu, /fəzɔ̃/. Vous faites, seperti vous êtes dan vous dites, tidak berakhir dengan -ez: vous faisez ialah kesalahan biasa. Faire merangkumi melakukan dan membuat: Je fais mes devoirs (Saya sedang membuat kerja sekolah). Elle fait un gâteau (Dia sedang membuat kek). Qu'est-ce que tu fais? menanyakan apa yang sedang anda lakukan, dan Qu'est-ce que tu fais dans la vie? menanyakan pekerjaan anda.",
+					"Sukan dan aktiviti mengambil faire + du, de la, de l' atau des: faire du sport, du foot, du vélo, de la natation, de la danse, du piano. Untuk permainan dan alat muzik, bahasa Perancis juga menggunakan jouer au foot, jouer du piano. Dalam ayat nafi, kata sandang ini menjadi de: Je ne fais pas de sport. Bahasa Melayu sering memakai satu kata kerja sahaja (bersukan, berbasikal, menari); faire de la natation bermaksud berenang.",
+					"Banyak kerja rumah dan urusan harian berbentuk faire + kata nama: faire les courses (membeli barang keperluan), faire la cuisine (memasak), faire le ménage (mengemas rumah), faire la vaisselle (mencuci pinggan mangkuk), faire une promenade (bersiar-siar), faire la queue (beratur), faire attention (berhati-hati). Faire juga menyatakan jumlah: Ça fait dix euros (Semuanya sepuluh euro).",
+					"Cuaca dinyatakan dengan il fait + kata adjektif: il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux, dan juga il fait vingt degrés. Quel temps fait-il? menanyakan keadaan cuaca. Dalam bahasa Melayu, sejuk boleh digunakan untuk cuaca dan juga untuk kopi, tetapi dalam bahasa Perancis c'est froid atau il est froid menerangkan benda, misalnya kopi. Hujan dan salji mempunyai kata kerja sendiri: il pleut, il neige; angin dan cahaya matahari mengambil il y a: il y a du vent, il y a du soleil."
+				],
+				"examples": [
+					{
+						"id": "a1-faire-1",
+						"text": "Qu'est-ce que tu fais dans la vie ?",
+						"translation": "Awak bekerja sebagai apa?",
+						"focus": "fais",
+						"distractors": [
+							"fait",
+							"faites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-2",
+						"text": "Nous faisons les courses le samedi.",
+						"translation": "Kami membeli barang keperluan setiap hari Sabtu.",
+						"focus": "faisons",
+						"distractors": [
+							"faites",
+							"fesons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-3",
+						"text": "Vous faites du sport ?",
+						"translation": "Adakah anda bersukan?",
+						"focus": "faites",
+						"distractors": [
+							"faisez",
+							"faisons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-4",
+						"text": "Aujourd'hui, il fait très beau.",
+						"translation": "Cuaca sangat baik hari ini.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"font"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-5",
+						"text": "Mes enfants font du judo.",
+						"translation": "Anak-anak saya berlatih judo.",
+						"focus": "font",
+						"distractors": [
+							"faisent",
+							"fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-6",
+						"text": "Je fais de la natation le mardi.",
+						"translation": "Saya berenang setiap hari Selasa.",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-7",
+						"text": "Il fait vingt-cinq degrés à Nice.",
+						"translation": "Suhu di Nice dua puluh lima darjah.",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"fais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-8",
+						"text": "Elle fait un gâteau pour ton anniversaire.",
+						"translation": "Dia sedang membuat kek untuk hari jadi awak.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"faite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"sport",
+					"cuisine",
+					"temps",
+					"beau"
+				]
+			}
+		}
+	]
+}

@@ -140,7 +140,7 @@
 				],
 				"body": [
 					"이다 (« être ») relie un nom à ce qu’il est et s’écrit attaché au nom, comme une terminaison. Dans le style poli, il devient 이에요 après un nom terminé par une consonne (선생님이에요, 한국 사람이에요) et 예요 après un nom terminé par une voyelle (친구예요, 가수예요). Avec un point d’interrogation et une intonation montante, la même forme pose une question : 이거 뭐예요? (« Qu’est-ce que c’est ? »).",
-					"Deux erreurs fréquentes : 이에요 ne s’emploie pas avec les adjectifs, qui portent leurs propres terminaisons (예뻐요, et non 예쁘이에요), et il ne veut pas dire « il y a », qui se dit 있어요. Notez aussi que la consonne finale s’enchaîne sur 이 : 책이에요 (prononcé 채기에요), 집이에요 (prononcé 지비에요). On écrit 이에요 et 예요, jamais 이예요 (학생이에요, et non 학생이예요). La négation est 아니에요 (leçon suivante)."
+					"Deux erreurs fréquentes : 이에요 ne s’emploie pas avec les adjectifs, qui portent leurs propres terminaisons (예뻐요, et non 예쁘이에요), et il ne veut pas dire « il y a », qui se dit 있어요. Notez aussi que la consonne finale s’enchaîne sur 이 : 책이에요 (prononcé 채기에요), 집이에요 (prononcé 지비에요). On écrit 이에요 et 예요, jamais 이예요 après une consonne (학생이에요, et non 학생이예요). La négation est 아니에요 (leçon suivante)."
 				],
 				"examples": [
 					{
@@ -578,7 +578,7 @@
 				],
 				"body": [
 					"L’ordre des mots en coréen est sujet, objet, verbe : 저는 사과를 먹어요 (« Je mange une pomme »). L’objet prend 을 après une consonne (물을 마셔요, « Je bois de l’eau ») et 를 après une voyelle (영화를 봐요, « Je regarde un film »). Comme les particules indiquent les rôles, l’ordre du sujet et de l’objet peut changer sans que le sens change : 사과를 저는 먹어요 est inhabituel, mais compréhensible.",
-					"Certains verbes prennent 을/를 là où l’on n’attend pas forcément un objet : 버스를 타요 (« Je prends le bus », mais aussi « Je monte dans le bus »), 친구를 만나요 (« Je rencontre un ami », ce qui se dit aussi quand on a rendez-vous avec lui). Dans la conversation familière, la particule tombe souvent : 밥 먹었어요? (« Vous avez mangé ? »). Après une voyelle, 를 se réduit parfois à ㄹ à l’oral : 날 (= 나를, « me »)."
+					"Certains verbes prennent 을/를 là où le français peut employer une préposition : 친구를 만나요 (« Je vois un ami » ou « J’ai rendez-vous avec un ami »), 버스를 타요 (« Je prends le bus » ou « Je monte dans le bus »). Dans la conversation familière, la particule tombe souvent : 밥 먹었어요? (« Vous avez mangé ? »). Après une voyelle, 를 se réduit parfois à ㄹ à l’oral : 날 (= 나를, « me »)."
 				],
 				"examples": [
 					{
@@ -791,7 +791,7 @@
 				],
 				"body": [
 					"에 marque un lieu dans deux situations : l’endroit où se trouve quelqu’un ou quelque chose, avec 있다 et 없다 (책이 가방에 있어요, « le livre est dans le sac »), et le but d’un déplacement, avec des verbes comme 가다 (« aller »), 오다 (« venir »), 다니다 (« fréquenter ») et 도착하다 (« arriver ») : 내일 부산에 가요 (« Demain, je vais à Busan »). 에 ne change ni après une consonne ni après une voyelle.",
-					"Quand une action se déroule dans un lieu, le coréen emploie 에서 (voir la leçon sur 에서) : 도서관에 가요 (« Je vais à la bibliothèque »), mais 도서관에서 공부해요 (« J’étudie à la bibliothèque »). Le français dit « à » dans les deux cas ; il faut donc se demander s’il s’agit d’une destination ou du lieu d’une action. Les mots de position se combinent avec 에 : 책상 위에 (« sur le bureau »), 집 앞에 (« devant la maison »), 가방 안에 (« dans le sac »). À l’oral, 어디에 se réduit souvent à 어디 : 어디 가요?"
+					"Quand une action se déroule dans un lieu, le coréen emploie 에서 (voir la leçon sur 에서) : 도서관에 가요 (« Je vais à la bibliothèque »), mais 도서관에서 공부해요 (« J’étudie à la bibliothèque »). Le français dit « à » dans ces deux phrases ; il faut donc se demander s’il s’agit d’une destination ou du lieu d’une action. Les mots de position se combinent avec 에 : 책상 위에 (« sur le bureau »), 집 앞에 (« devant la maison »), 가방 안에 (« dans le sac »). À l’oral, 어디에 se réduit souvent à 어디 : 어디 가요?"
 				],
 				"examples": [
 					{
@@ -995,7 +995,7 @@
 			"lesson": {
 				"id": "l1-e-time",
 				"level": "level-1",
-				"title": "Quand cela se passe : 에 après un moment",
+				"title": "Quand cela se passe : 에 après un mot de temps",
 				"summary": "에 après un mot de temps dit quand : 세 시에 (« à trois heures »), 월요일에 (« lundi »), 아침에 (« le matin »). Quelques mots de temps ne prennent pas 에 : 오늘, 내일, 어제, 지금, 매일.",
 				"pattern": [
 					"temps + 에 : 일곱 시에, 주말에, 2025년에",
@@ -1222,7 +1222,7 @@
 				"id": "l1-man",
 				"level": "level-1",
 				"title": "Seulement : 만",
-				"summary": "만 après un nom veut dire « seulement, ne… que ». Comme 도, il remplace 이/가 et 을/를, et les autres particules restent devant lui : 물만 마셔요 (« je ne bois que de l’eau »), 주말에만 (« seulement le week-end »).",
+				"summary": "만 après un nom veut dire « seulement, ne… que ». Comme 도, il remplace 이/가 et 을/를, et les particules de lieu et de personne restent devant lui : 물만 마셔요 (« je ne bois que de l’eau »), 주말에만 (« seulement le week-end »).",
 				"pattern": [
 					"nom + 만 : 물만, 저만",
 					"particule + 만 : 집에서만, 친구에게만",

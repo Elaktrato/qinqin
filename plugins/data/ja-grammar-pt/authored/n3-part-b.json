@@ -1,0 +1,3771 @@
+{
+	"level": {
+		"id": "n3"
+	},
+	"rows": [
+		{
+			"row": 29,
+			"label": "ばかり (nothing but)",
+			"lesson": {
+				"id": "n3-bakari",
+				"level": "n3",
+				"title": "ばかり: só, nada mais do que",
+				"summary": "N + ばかり diz que tudo é do mesmo tipo ou que alguém faz só uma coisa, muitas vezes com um tom de crítica.",
+				"pattern": [
+					"N ばかり V",
+					"N ばかり だ"
+				],
+				"body": [
+					"ばかり vem depois de um nome e significa «só», «nada mais do que» ou «tudo». Pode ocupar o lugar de を ou が (甘いものばかり食べる) e pode ser seguido de outras partículas (猫にばかり話しかける). Com だ no fim, descreve um grupo em que todos são do mesmo tipo: このクラスは女の子ばかりだ. Em geral, quem fala acha que a quantidade é excessiva ou desequilibrada, e por isso ばかり soa muitas vezes a queixa.",
+					"O exemplo de contraste usa だけ, que significa «só» de forma neutra, para limitar: 参加したのは私だけだった (só eu é que participei). ばかり não serve aí, porque descreve uma grande quantidade da mesma coisa e não um limite único. Atenção: o «só» português cobre os dois casos.",
+					"Um erro frequente é usar しか com um verbo na afirmativa. しか exige uma forma negativa a seguir (甘いものしか食べない), um pouco como «não come senão doces»; neste padrão, ばかり usa-se com a afirmativa (甘いものばかり食べる)."
+				],
+				"examples": [
+					{
+						"id": "n3-bakari-1",
+						"text": "弟は甘いものばかり食べている。",
+						"reading": "おとうとはあまいものばかりたべている。",
+						"translation": "O meu irmão mais novo só come doces, não quer outra coisa.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ので",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-bakari-2",
+						"text": "このクラスは女の子ばかりだ。",
+						"reading": "このクラスはおんなのこばかりだ。",
+						"translation": "Esta turma é só raparigas.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ずつ",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-bakari-3",
+						"text": "最近は雨の日ばかりで、洗濯ができない。",
+						"reading": "さいきんはあめのひばかりで、せんたくができない。",
+						"translation": "Ultimamente são só dias de chuva e não consigo lavar a roupa.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ずつ",
+							"さえ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-bakari-4",
+						"text": "彼はいつも文句ばかり言う。",
+						"reading": "かれはいつももんくばかりいう。",
+						"translation": "Ele passa a vida a queixar-se, não faz outra coisa.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ずつ",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-bakari-5",
+						"text": "彼女は自分のことばかり話す。",
+						"reading": "かのじょはじぶんのことばかりはなす。",
+						"translation": "Ela só fala de si própria, é sempre a mesma coisa.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ずつ",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-bakari-6",
+						"text": "参加したのは私だけだった。",
+						"reading": "さんかしたのはわたしだけだった。",
+						"translation": "Fui a única pessoa a participar.",
+						"focus": "だけ",
+						"distractors": [
+							"ばかり",
+							"しか",
+							"ほど"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ばかり"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "てばかりいる (always doing)",
+			"lesson": {
+				"id": "n3-te-bakari-iru",
+				"level": "n3",
+				"title": "てばかりいる: não fazer outra coisa senão",
+				"summary": "V-て + ばかりいる diz que alguém está sempre a fazer a mesma coisa, geralmente com crítica.",
+				"pattern": [
+					"V-て ばかり いる",
+					"V-て ばかり だ"
+				],
+				"body": [
+					"Junta-se ばかりいる à forma em て do verbo: 寝てばかりいる, 遊んでばかりいる. いる conjuga-se como habitualmente (ばかりいた, ばかりいないで), e também se usa a forma curta ばかりだ. A frase significa que a pessoa só faz isso, uma e outra vez, e que quem fala não está contente com a situação. Corresponde bem a «passar a vida a» + infinitivo.",
+					"O exemplo de contraste usa たばかり (acabar de fazer), que se junta à forma em た: 来たばかり (acabado de chegar). Os dois são parecidos, mas têm sentidos diferentes: 来たばかり fala de tempo, 寝てばかりいる fala de repetição.",
+					"Um erro frequente é juntar ばかりいる à forma em た ou à forma de dicionário. 泣いたばかりいた e 泣くばかりいた estão errados; tem de ser 泣いてばかりいた."
+				],
+				"examples": [
+					{
+						"id": "n3-te-bakari-iru-1",
+						"text": "兄は毎日ゲームをしてばかりいる。",
+						"reading": "あにはまいにちゲームをしてばかりいる。",
+						"translation": "O meu irmão mais velho passa os dias a jogar, não faz outra coisa.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ほど",
+							"から"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-te-bakari-iru-2",
+						"text": "寝てばかりいないで、少し手伝って。",
+						"reading": "ねてばかりいないで、すこしてつだって。",
+						"translation": "Não passes o tempo todo a dormir e ajuda-me um bocadinho.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ほど",
+							"まま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-bakari-iru-3",
+						"text": "彼女は泣いてばかりいた。",
+						"reading": "かのじょはないてばかりいた。",
+						"translation": "Ela não fazia outra coisa senão chorar.",
+						"focus": "泣いて",
+						"distractors": [
+							"泣いた",
+							"泣く",
+							"泣き"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-bakari-iru-4",
+						"text": "遊んでばかりだと、試験に落ちるよ。",
+						"reading": "あそんでばかりだと、しけんにおちるよ。",
+						"translation": "Se só pensares em brincar, vais chumbar no exame.",
+						"focus": "ばかり",
+						"distractors": [
+							"しか",
+							"ほど",
+							"まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-bakari-iru-5",
+						"text": "山口さんは会議中、スマホを見てばかりいた。",
+						"reading": "やまぐちさんはかいぎちゅう、スマホをみてばかりいた。",
+						"translation": "O Sr. Yamaguchi passou a reunião toda a olhar para o telemóvel.",
+						"focus": "ばかりいた",
+						"distractors": [
+							"ばかりした",
+							"しかいた",
+							"ほどいた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-te-bakari-iru-6",
+						"text": "日本に来たばかりで、まだ友達がいない。",
+						"reading": "にほんにきたばかりで、まだともだちがいない。",
+						"translation": "Acabei de chegar ao Japão e ainda não tenho amigos.",
+						"focus": "来た",
+						"distractors": [
+							"来て",
+							"来る",
+							"来"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "まま (unchanged state)",
+			"lesson": {
+				"id": "n3-mama",
+				"level": "n3",
+				"title": "まま: tal como está, ainda com",
+				"summary": "まま diz que um estado se mantém sem alteração enquanto acontece outra coisa: com a janela aberta, com os sapatos calçados, cru.",
+				"pattern": [
+					"V-た / V-ない まま",
+					"N の まま",
+					"Adj. い まま / Adj. な な まま"
+				],
+				"body": [
+					"まま vem depois da forma em た (開けたまま), da forma em ない (言わないまま), de um nome com の (生のまま) ou de um adjetivo (熱いまま, きれいなまま). Descreve um estado que se deixa como está enquanto decorre a ação principal, muitas vezes quando isso é invulgar ou inesperado: 窓を開けたまま寝てしまった. ままにする significa deixar alguma coisa nesse estado.",
+					"O exemplo de contraste usa ながら, que une duas ações feitas ao mesmo tempo pela mesma pessoa (歌を歌いながら料理をする). まま fala de um estado que continua e não de uma segunda ação, e não se junta ao radical em ます.",
+					"Um erro frequente é usar a forma em て ou a forma de dicionário: 靴をはいてまま e 靴をはくまま estão errados; diz-se 靴をはいたまま."
+				],
+				"examples": [
+					{
+						"id": "n3-mama-1",
+						"text": "窓を開けたまま寝てしまった。",
+						"reading": "まどをあけたままねてしまった。",
+						"translation": "Adormeci com a janela aberta.",
+						"focus": "まま",
+						"distractors": [
+							"ながら",
+							"ばかり",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mama-2",
+						"text": "靴をはいたまま部屋に入らないでください。",
+						"reading": "くつをはいたままへやにはいらないでください。",
+						"translation": "Por favor, não entre na sala com os sapatos calçados.",
+						"focus": "はいた",
+						"distractors": [
+							"はいて",
+							"はく",
+							"はき"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mama-3",
+						"text": "野菜は生のまま食べてもおいしい。",
+						"reading": "やさいはなまのままたべてもおいしい。",
+						"translation": "Os legumes são bons mesmo comidos crus.",
+						"focus": "のまま",
+						"distractors": [
+							"なまま",
+							"でまま",
+							"にまま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mama-4",
+						"text": "部屋はきれいなままにしておいてね。",
+						"reading": "へやはきれいなままにしておいてね。",
+						"translation": "Deixa o quarto limpo como está, está bem?",
+						"focus": "なまま",
+						"distractors": [
+							"だまま",
+							"でまま",
+							"いまま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mama-5",
+						"text": "彼は何も言わないまま帰っていった。",
+						"reading": "かれはなにもいわないままかえっていった。",
+						"translation": "Ele foi-se embora sem dizer nada.",
+						"focus": "まま",
+						"distractors": [
+							"ながら",
+							"ばかり",
+							"しか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mama-6",
+						"text": "歌を歌いながら料理をする。",
+						"reading": "うたをうたいながらりょうりをする。",
+						"translation": "Cozinho a cantar.",
+						"focus": "ながら",
+						"distractors": [
+							"まま",
+							"ばかり",
+							"たまま"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"まま"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "ずに and ないで (without doing)",
+			"lesson": {
+				"id": "n3-zuni-naide",
+				"level": "n3",
+				"title": "ずに e ないで: sem fazer",
+				"summary": "Radical de V-ない + ずに e V-ない + で significam ambos «sem fazer»; ずに é um pouco mais próprio da escrita e só ないで serve para fazer pedidos.",
+				"pattern": [
+					"Radical de V-ない + ずに (する → せずに)",
+					"V-ない + で"
+				],
+				"body": [
+					"Parte-se da forma em ない, tira-se ない e acrescenta-se ずに: 食べない → 食べずに, 使わない → 使わずに. A única exceção é する, que passa a せずに. ないで é a forma em ない mais で: 持たないで. Ambos dizem que se faz a ação principal sem fazer a primeira, como «sem» + infinitivo: 朝ご飯を食べずに家を出た. ずに soa um pouco mais escrito ou formal; ないで é da linguagem do dia a dia. Só ないで pode formar um pedido: 吸わないでください.",
+					"O exemplo de contraste usa なくて, que indica uma razão ou um estado que se segue e que também se junta a adjetivos: 難しくなくて、安心した. ずに e ないで não se podem juntar a um adjetivo e significam «sem fazer», não «por não ser assim».",
+					"Um erro frequente é usar しずに para する. A forma correta é せずに: 宿題をせずに寝た."
+				],
+				"examples": [
+					{
+						"id": "n3-zuni-naide-1",
+						"text": "朝ご飯を食べずに家を出た。",
+						"reading": "あさごはんをたべずにいえをでた。",
+						"translation": "Saí de casa sem tomar o pequeno-almoço.",
+						"focus": "ずに",
+						"distractors": [
+							"ないに",
+							"ずで",
+							"ばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-zuni-naide-2",
+						"text": "辞書を使わずに読んでみてください。",
+						"reading": "じしょをつかわずによんでみてください。",
+						"translation": "Tente ler sem usar o dicionário.",
+						"focus": "使わず",
+						"distractors": [
+							"使いず",
+							"使わなず",
+							"使うず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-zuni-naide-3",
+						"text": "宿題をせずに寝てしまった。",
+						"reading": "しゅくだいをせずにねてしまった。",
+						"translation": "Acabei por ir dormir sem fazer os trabalhos de casa.",
+						"focus": "せずに",
+						"distractors": [
+							"しずに",
+							"さずに",
+							"すずに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-zuni-naide-4",
+						"text": "傘を持たないで出かけた。",
+						"reading": "かさをもたないででかけた。",
+						"translation": "Saí sem levar guarda-chuva.",
+						"focus": "ないで",
+						"distractors": [
+							"ないに",
+							"なくで",
+							"ずで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-zuni-naide-5",
+						"text": "ここで大きな声を出さないでください。",
+						"reading": "ここでおおきなこえをださないでください。",
+						"translation": "Por favor, não fale alto aqui.",
+						"focus": "ないで",
+						"distractors": [
+							"ずに",
+							"なくて",
+							"ずで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-zuni-naide-6",
+						"text": "テストは難しくなくて、安心した。",
+						"reading": "テストはむずかしくなくて、あんしんした。",
+						"translation": "O teste não era difícil e fiquei aliviado.",
+						"focus": "なくて",
+						"distractors": [
+							"ずに",
+							"なくで",
+							"ないに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ずに",
+					"ないで"
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "代わりに (instead of)",
+			"lesson": {
+				"id": "n3-kawari-ni",
+				"level": "n3",
+				"title": "代わりに: em vez de, em troca de",
+				"summary": "代わりに diz que uma coisa ou pessoa ocupa o lugar de outra, ou que um facto é compensado por outro.",
+				"pattern": [
+					"N の 代わりに",
+					"V (forma de dicionário) / Adj. 代わりに"
+				],
+				"body": [
+					"Depois de um nome usa-se の代わりに: 部長の代わりに (em vez do chefe de departamento), 米の代わりに (em vez de arroz). Depois de um verbo ou adjetivo na forma simples, 代わりに significa «em vez de fazer» (電話する代わりに、メールを送った) ou «em troca de» (英語を教える代わりに、日本語を教えてもらった). Com adjetivos, serve muitas vezes para compensar um ponto mau com um bom: 駅から遠い代わりに、家賃が安い.",
+					"O exemplo de contraste usa ために, que indica uma finalidade: 試験に合格するために、毎晩勉強している. ために diz para que serve uma coisa; 代わりに diz o que uma coisa substitui.",
+					"Um erro frequente é esquecer の depois de um nome. 部長代わりに não é a forma habitual; diz-se 部長の代わりに."
+				],
+				"examples": [
+					{
+						"id": "n3-kawari-ni-1",
+						"text": "部長の代わりに私が会議に出ます。",
+						"reading": "ぶちょうのかわりにわたしがかいぎにでます。",
+						"translation": "Vou eu à reunião em vez do chefe de departamento.",
+						"focus": "代わりに",
+						"distractors": [
+							"ついでに",
+							"とおりに",
+							"くせに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-kawari-ni-2",
+						"text": "米の代わりにパンを食べた。",
+						"reading": "こめのかわりにパンをたべた。",
+						"translation": "Comi pão em vez de arroz.",
+						"focus": "代わりに",
+						"distractors": [
+							"とおりに",
+							"ついでに",
+							"うちに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kawari-ni-3",
+						"text": "英語を教える代わりに、日本語を教えてもらった。",
+						"reading": "えいごをおしえるかわりに、にほんごをおしえてもらった。",
+						"translation": "Em troca de ensinar inglês, deram-me aulas de japonês.",
+						"focus": "教える",
+						"distractors": [
+							"教えて",
+							"教え",
+							"教えに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kawari-ni-4",
+						"text": "このアパートは駅から遠い代わりに、家賃が安い。",
+						"reading": "このアパートはえきからとおいかわりに、やちんがやすい。",
+						"translation": "Este apartamento fica longe da estação, mas em compensação a renda é barata.",
+						"focus": "代わりに",
+						"distractors": [
+							"ついでに",
+							"とおりに",
+							"までに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kawari-ni-5",
+						"text": "電話する代わりに、メールを送った。",
+						"reading": "でんわするかわりに、メールをおくった。",
+						"translation": "Em vez de telefonar, mandei um e-mail.",
+						"focus": "代わりに",
+						"distractors": [
+							"とおりに",
+							"くせに",
+							"ばかりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kawari-ni-6",
+						"text": "試験に合格するために、毎晩勉強している。",
+						"reading": "しけんにごうかくするために、まいばんべんきょうしている。",
+						"translation": "Estudo todas as noites para passar no exame.",
+						"focus": "ために",
+						"distractors": [
+							"ついでに",
+							"とおりに",
+							"ばかりに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"代わりに"
+				]
+			}
+		},
+		{
+			"row": 34,
+			"label": "ついでに (while at it)",
+			"lesson": {
+				"id": "n3-tsuideni",
+				"level": "n3",
+				"title": "ついでに: já que se está a fazer isso",
+				"summary": "ついでに diz que se aproveita uma atividade para fazer também outra coisa.",
+				"pattern": [
+					"V (forma de dicionário) / V-た ついでに",
+					"N の ついでに"
+				],
+				"body": [
+					"ついでに vem depois de um verbo na forma de dicionário ou na forma em た (駅へ行くついでに, 散歩したついでに) ou de um nome com の (買い物のついでに). A primeira parte é a atividade principal; a segunda é uma coisa extra, que se faz porque já se está a fazer a primeira: 買い物のついでに、郵便局に寄った. É frequente em pedidos: 行くついでに、これを出してくれる.",
+					"O exemplo de contraste usa ながら, que une duas ações feitas exatamente ao mesmo tempo (テレビを見ながらご飯を食べる). Com ついでに trata-se de aproveitar uma oportunidade, e em geral as duas ações acontecem uma depois da outra.",
+					"Um erro frequente é esquecer の depois de um nome: 買い物ついでに existe como expressão fixa, mas no padrão normal diz-se 買い物のついでに. Nunca se usa ついでに com o radical em ます: 見ついでに está errado."
+				],
+				"examples": [
+					{
+						"id": "n3-tsuideni-1",
+						"text": "買い物のついでに、郵便局に寄った。",
+						"reading": "かいもののついでに、ゆうびんきょくによった。",
+						"translation": "Aproveitei a ida às compras para passar pelos correios.",
+						"focus": "ついでに",
+						"distractors": [
+							"ながら",
+							"まま",
+							"ばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tsuideni-2",
+						"text": "駅へ行くついでに、この手紙を出してくれる？",
+						"reading": "えきへいくついでに、このてがみをだしてくれる？",
+						"translation": "Já que vais à estação, pões-me esta carta no correio?",
+						"focus": "行く",
+						"distractors": [
+							"行き",
+							"行って",
+							"行こう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tsuideni-3",
+						"text": "散歩したついでに、パンを買ってきた。",
+						"reading": "さんぽしたついでに、パンをかってきた。",
+						"translation": "Aproveitei que tinha ido dar um passeio e comprei pão.",
+						"focus": "した",
+						"distractors": [
+							"して",
+							"しよう",
+							"し"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tsuideni-4",
+						"text": "京都旅行のついでに、大阪にも行った。",
+						"reading": "きょうとりょこうのついでに、おおさかにもいった。",
+						"translation": "Aproveitei a viagem a Quioto para ir também a Osaka.",
+						"focus": "の",
+						"distractors": [
+							"な",
+							"に",
+							"を"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tsuideni-5",
+						"text": "掃除のついでに、窓もふいた。",
+						"reading": "そうじのついでに、まどもふいた。",
+						"translation": "Aproveitei as limpezas para limpar também as janelas.",
+						"focus": "ついでに",
+						"distractors": [
+							"ながら",
+							"うちに",
+							"ままに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tsuideni-6",
+						"text": "テレビを見ながらご飯を食べる。",
+						"reading": "テレビをみながらごはんをたべる。",
+						"translation": "Como a ver televisão.",
+						"focus": "ながら",
+						"distractors": [
+							"ついでに",
+							"まま",
+							"ばかり"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ついでに"
+				]
+			}
+		},
+		{
+			"row": 35,
+			"label": "とおり(に) (as, in the way)",
+			"lesson": {
+				"id": "n3-toori-ni",
+				"level": "n3",
+				"title": "とおり(に): tal como, conforme",
+				"summary": "とおり(に) diz que uma coisa se faz ou acontece exatamente como foi dita, escrita, planeada ou pensada.",
+				"pattern": [
+					"V (forma de dicionário) / V-た とおり(に)",
+					"N の とおり(に)",
+					"N どおり(に)"
+				],
+				"body": [
+					"とおり vem depois de um verbo na forma de dicionário ou na forma em た (書いてあるとおりに, 言ったとおり) ou de um nome com の (地図のとおりに). Diretamente depois de um nome passa a どおり: 計画どおり, 予定どおり. Com に descreve a maneira como se faz uma ação (説明書のとおりに組み立てる); com だ confirma que o resultado correspondeu (先生の言ったとおりだった). No início da frase, 思ったとおり significa «tal como eu pensava».",
+					"O exemplo de contraste usa ように para indicar uma finalidade: 遅れないように、早く出た. ように também pode significar «como» (言ったように), mas só ように exprime «para que»; とおりに significa sempre «exatamente dessa maneira».",
+					"Um erro frequente é 計画とおり, sem の. Depois de um nome sem partícula o som muda: 計画どおり, ou então 計画のとおり."
+				],
+				"examples": [
+					{
+						"id": "n3-toori-ni-1",
+						"text": "説明書に書いてあるとおりに組み立てた。",
+						"reading": "せつめいしょにかいてあるとおりにくみたてた。",
+						"translation": "Montei-o exatamente como está escrito no manual.",
+						"focus": "とおりに",
+						"distractors": [
+							"ついでに",
+							"代わりに",
+							"までに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toori-ni-2",
+						"text": "先生の言ったとおりだった。",
+						"reading": "せんせいのいったとおりだった。",
+						"translation": "Foi tal como o professor tinha dito.",
+						"focus": "とおり",
+						"distractors": [
+							"ついで",
+							"代わり",
+							"うち"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toori-ni-3",
+						"text": "地図のとおりに行けば、すぐ着きます。",
+						"reading": "ちずのとおりにいけば、すぐつきます。",
+						"translation": "Se seguir o mapa tal como está, chega lá num instante.",
+						"focus": "の",
+						"distractors": [
+							"な",
+							"が",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toori-ni-4",
+						"text": "計画どおりに進んでいる。",
+						"reading": "けいかくどおりにすすんでいる。",
+						"translation": "Está tudo a avançar conforme o plano.",
+						"focus": "どおり",
+						"distractors": [
+							"とおり",
+							"ばかり",
+							"しか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toori-ni-5",
+						"text": "思ったとおり、彼は来なかった。",
+						"reading": "おもったとおり、かれはこなかった。",
+						"translation": "Tal como eu pensava, ele não veio.",
+						"focus": "思った",
+						"distractors": [
+							"思って",
+							"思わ",
+							"思おう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toori-ni-6",
+						"text": "遅れないように、早く出た。",
+						"reading": "おくれないように、はやくでた。",
+						"translation": "Saí cedo para não me atrasar.",
+						"focus": "ように",
+						"distractors": [
+							"とおりに",
+							"ついでに",
+							"最中に"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 36,
+			"label": "っけ (asking to recall)",
+			"lesson": {
+				"id": "n3-kke",
+				"level": "n3",
+				"title": "っけ: como é que era mesmo?",
+				"summary": "っけ no fim de uma frase informal pede a alguém que confirme uma coisa de que nos esquecemos, ou recorda o passado com saudade.",
+				"pattern": [
+					"Forma simples (だ / だった) + っけ",
+					"V-た っけ",
+					"〜でしたっけ (cortês)"
+				],
+				"body": [
+					"Acrescenta-se っけ a uma frase na forma simples, geralmente depois de だ, だった ou de uma forma em た: 何時からだっけ, 何だったっけ, どこに置いたっけ. Na linguagem cortês usa-se でしたっけ ou ましたっけ. Significa «eu sabia, mas esqueci-me; podes lembrar-me?» e é próprio da fala, não da escrita. O português consegue um efeito parecido com o imperfeito: «A que horas era a reunião?». Com um verbo no passado e sem pergunta, também pode ser uma recordação saudosa: よくこの公園で遊んだっけ.",
+					"O exemplo de contraste usa かな, com que nos interrogamos sobre uma coisa desconhecida, muitas vezes futura: 明日は晴れるかな. っけ só serve para factos que já soubemos e esquecemos; para uma coisa que nunca soubemos, usa-se かな.",
+					"Um erro frequente é acrescentar っけ a uma suposição como だろう ou でしょう. 何だろうっけ está errado; diz-se 何だっけ ou 何でしたっけ."
+				],
+				"examples": [
+					{
+						"id": "n3-kke-1",
+						"text": "会議は何時からだっけ？",
+						"reading": "かいぎはなんじからだっけ？",
+						"translation": "A que horas é que era mesmo a reunião?",
+						"focus": "っけ",
+						"distractors": [
+							"ぞ",
+							"わけ",
+							"さ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kke-2",
+						"text": "あの人、名前は何だったっけ？",
+						"reading": "あのひと、なまえはなんだったっけ？",
+						"translation": "Aquela pessoa, como é que se chamava mesmo?",
+						"focus": "だった",
+						"distractors": [
+							"だろう",
+							"でしょう",
+							"なの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kke-3",
+						"text": "山口さんも来るんでしたっけ？",
+						"reading": "やまぐちさんもくるんでしたっけ？",
+						"translation": "O Sr. Yamaguchi também vem? É que já não me lembro.",
+						"focus": "っけ",
+						"distractors": [
+							"ぞ",
+							"さ",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kke-4",
+						"text": "子どもの頃、よくこの公園で遊んだっけ。",
+						"reading": "こどものころ、よくこのこうえんであそんだっけ。",
+						"translation": "Em criança, quantas vezes brinquei neste parque! (recordação saudosa)",
+						"focus": "遊んだ",
+						"distractors": [
+							"遊ぶ",
+							"遊ぼう",
+							"遊んで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kke-5",
+						"text": "宿題、どこに置いたっけ。",
+						"reading": "しゅくだい、どこにおいたっけ。",
+						"translation": "Onde é que eu pus mesmo os trabalhos de casa?",
+						"focus": "っけ",
+						"distractors": [
+							"ぞ",
+							"さ",
+							"わけ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kke-6",
+						"text": "明日は晴れるかな。",
+						"reading": "あしたははれるかな。",
+						"translation": "Será que amanhã vai estar sol?",
+						"focus": "かな",
+						"distractors": [
+							"だっけ",
+							"だろうっけ",
+							"ほど"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"っけ"
+				]
+			}
+		},
+		{
+			"row": 37,
+			"label": "って (quoting and topic in speech)",
+			"lesson": {
+				"id": "n3-tte",
+				"level": "n3",
+				"title": "って: diz que, e quanto a",
+				"summary": "Na fala informal, って substitui と nas citações (休むって = diz que hoje não vem) e は ou というのは para apresentar um tema.",
+				"pattern": [
+					"Forma simples + って (言っていた)",
+					"N って 〜 (tema)"
+				],
+				"body": [
+					"Como marca de citação, って vem depois de uma frase na forma simples e está em vez de と ou de と言っていた: 明日は雨が降るって言ってたよ. No fim da frase, relata o que alguém disse: 山口さん、今日は休むって. Como marca de tema, って vem depois de um nome e significa «quanto a» ou «o que é»: 日本の夏って、本当に暑いね, 「ハンコ」って何ですか. Em 中島さんって人 significa «uma pessoa chamada Nakajima».",
+					"O exemplo de contraste usa と, a marca de citação neutra da escrita e da linguagem cortês: 部長は明日来ると言いました. って significa o mesmo, mas é informal, e por isso evita-se em textos formais.",
+					"Um erro frequente é usar って num relatório ou numa composição formal. Aí usa-se と ou というのは."
+				],
+				"examples": [
+					{
+						"id": "n3-tte-1",
+						"text": "山口さん、今日は休むって。",
+						"reading": "やまぐちさん、きょうはやすむって。",
+						"translation": "O Yamaguchi diz que hoje não vem trabalhar.",
+						"focus": "って",
+						"distractors": [
+							"ほど",
+							"ばかり",
+							"まま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tte-2",
+						"text": "明日は雨が降るって言ってたよ。",
+						"reading": "あしたはあめがふるっていってたよ。",
+						"translation": "Disseram que amanhã vai chover.",
+						"focus": "降るって",
+						"distractors": [
+							"降るを",
+							"降るが",
+							"降るに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tte-3",
+						"text": "「ハンコ」って何ですか？",
+						"reading": "「ハンコ」ってなんですか？",
+						"translation": "O que é um «hanko»?",
+						"focus": "って",
+						"distractors": [
+							"を",
+							"に",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tte-4",
+						"text": "日本の夏って、本当に暑いね。",
+						"reading": "にほんのなつって、ほんとうにあついね。",
+						"translation": "O verão no Japão é mesmo quente, não é?",
+						"focus": "って",
+						"distractors": [
+							"を",
+							"の",
+							"と"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tte-5",
+						"text": "中島さんって人から電話があったよ。",
+						"reading": "なかじまさんってひとからでんわがあったよ。",
+						"translation": "Telefonou uma pessoa chamada Nakajima.",
+						"focus": "って",
+						"distractors": [
+							"を",
+							"が",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-tte-6",
+						"text": "部長は明日来ると言いました。",
+						"reading": "ぶちょうはあしたくるといいました。",
+						"translation": "O chefe de departamento disse que vinha amanhã.",
+						"focus": "と",
+						"distractors": [
+							"を",
+							"が",
+							"に"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"って"
+				]
+			}
+		},
+		{
+			"row": 38,
+			"label": "とか (listing examples)",
+			"lesson": {
+				"id": "n3-toka",
+				"level": "n3",
+				"title": "とか: coisas como, ou assim",
+				"summary": "とか dá um ou mais exemplos entre muitos, na linguagem informal; no fim da frase também pode transmitir uma coisa que se ouviu dizer.",
+				"pattern": [
+					"N とか (N とか)",
+					"V (forma de dicionário) とか V (forma de dicionário) とか する",
+					"Forma simples + とか (ouvi dizer que)"
+				],
+				"body": [
+					"とか vem depois de nomes (野菜とか果物とか) e também de verbos na forma simples (お風呂に入るとか、早く寝るとか), o que や não permite. Diz que são apenas exemplos e que há outros. O último とか mantém-se muitas vezes antes de uma partícula ou de する. No fim da frase, a forma simples + とか significa «ouvi dizer qualquer coisa como»: 来月結婚するとか.",
+					"O exemplo de contraste usa や, que enumera nomes na escrita e na linguagem neutra: 本やノートがある. や só liga nomes; とか é mais informal e também liga verbos e citações.",
+					"Um erro frequente é usar とか numa composição formal. Na escrita, usa-se や para nomes e たり para ações."
+				],
+				"examples": [
+					{
+						"id": "n3-toka-1",
+						"text": "休みの日は映画とか見ています。",
+						"reading": "やすみのひはえいがとかみています。",
+						"translation": "Nos dias de folga vejo filmes e coisas assim.",
+						"focus": "とか",
+						"distractors": [
+							"ほど",
+							"ずつ",
+							"の"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toka-2",
+						"text": "野菜とか果物とか、もっと食べたほうがいいよ。",
+						"reading": "やさいとかくだものとか、もっとたべたほうがいいよ。",
+						"translation": "Devias comer mais coisas como legumes e fruta.",
+						"focus": "果物とか",
+						"distractors": [
+							"果物ほど",
+							"果物まま",
+							"果物ずつ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-toka-3",
+						"text": "疲れたときは、お風呂に入るとか、早く寝るとかしたら？",
+						"reading": "つかれたときは、おふろにはいるとか、はやくねるとかしたら？",
+						"translation": "Quando estás cansado, porque não tomas um banho, ou te deitas cedo, ou assim?",
+						"focus": "寝るとか",
+						"distractors": [
+							"寝ても",
+							"寝るほど",
+							"寝るまで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-toka-4",
+						"text": "青木さん、来月結婚するとか。",
+						"reading": "あおきさん、らいげつけっこんするとか。",
+						"translation": "Parece que a Aoki se casa no próximo mês, ou coisa assim. (ouvi dizer)",
+						"focus": "とか",
+						"distractors": [
+							"ほど",
+							"ずつ",
+							"ながら"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toka-5",
+						"text": "「すみません」とか言えばいいのに。",
+						"reading": "「すみません」とかいえばいいのに。",
+						"translation": "Bem que podias dizer «desculpe» ou qualquer coisa do género.",
+						"focus": "とか",
+						"distractors": [
+							"ほど",
+							"ずつ",
+							"まま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-toka-6",
+						"text": "机の上に本やノートがある。",
+						"reading": "つくえのうえにほんやノートがある。",
+						"translation": "Em cima da secretária há livros, cadernos e outras coisas.",
+						"focus": "や",
+						"distractors": [
+							"を",
+							"で",
+							"が"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"とか"
+				]
+			}
+		},
+		{
+			"row": 39,
+			"label": "わりに (considering)",
+			"lesson": {
+				"id": "n3-wari-ni",
+				"level": "n3",
+				"title": "わりに: para, tendo em conta",
+				"summary": "わりに diz que o resultado não é o que se esperaria de um certo grau: saboroso para o preço, enérgico para a idade.",
+				"pattern": [
+					"Forma simples + わりに",
+					"N の わりに / Adj. な な わりに"
+				],
+				"body": [
+					"わりに (ou わりには) vem depois de um verbo ou de um adjetivo em い na forma simples (勉強したわりに, 細いわりに), de um nome com の (値段のわりに, 年のわりに) ou de um adjetivo em な com な (丈夫なわりに). A primeira parte indica um grau ou uma quantidade, e a segunda é melhor ou pior do que esse grau faria esperar. Pode elogiar (値段のわりにおいしい) ou exprimir uma queixa (勉強したわりに点数が悪かった).",
+					"O exemplo de contraste usa のに, que exprime um simples «embora» com surpresa ou pena: 約束したのに、彼は来なかった. のに funciona com qualquer facto; わりに precisa de uma coisa que tenha um grau e que se possa comparar com o resultado.",
+					"Um erro frequente é esquecer の depois de um nome: 年わりに está errado; diz-se 年のわりに."
+				],
+				"examples": [
+					{
+						"id": "n3-wari-ni-1",
+						"text": "この店は値段のわりにおいしい。",
+						"reading": "このみせはねだんのわりにおいしい。",
+						"translation": "Neste restaurante come-se bem para o preço.",
+						"focus": "わりに",
+						"distractors": [
+							"ついでに",
+							"代わりに",
+							"とおりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-wari-ni-2",
+						"text": "祖父は年のわりに元気だ。",
+						"reading": "そふはとしのわりにげんきだ。",
+						"translation": "O meu avô está cheio de energia para a idade que tem.",
+						"focus": "の",
+						"distractors": [
+							"な",
+							"が",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-wari-ni-3",
+						"text": "よく勉強したわりに、点数が悪かった。",
+						"reading": "よくべんきょうしたわりに、てんすうがわるかった。",
+						"translation": "Para o muito que estudei, tive má nota.",
+						"focus": "わりに",
+						"distractors": [
+							"代わりに",
+							"とおりに",
+							"ついでに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-wari-ni-4",
+						"text": "彼は細いわりに、よく食べる。",
+						"reading": "かれはほそいわりに、よくたべる。",
+						"translation": "Para uma pessoa tão magra, ele come muito.",
+						"focus": "細い",
+						"distractors": [
+							"細く",
+							"細くて",
+							"細さ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-wari-ni-5",
+						"text": "このかばんは丈夫なわりに軽い。",
+						"reading": "このかばんはじょうぶなわりにかるい。",
+						"translation": "Esta mala é leve para a resistência que tem.",
+						"focus": "なわりに",
+						"distractors": [
+							"のわりに",
+							"でわりに",
+							"だわりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-wari-ni-6",
+						"text": "約束したのに、彼は来なかった。",
+						"reading": "やくそくしたのに、かれはこなかった。",
+						"translation": "Ele prometeu, mas não veio.",
+						"focus": "のに",
+						"distractors": [
+							"ついでに",
+							"うちに",
+							"最中に"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 40,
+			"label": "一方だ (keeps on …ing)",
+			"lesson": {
+				"id": "n3-ippou-da",
+				"level": "n3",
+				"title": "一方だ: cada vez mais, não para de",
+				"summary": "V (forma de dicionário) + 一方だ diz que uma mudança continua sempre na mesma direção e não para, geralmente para pior.",
+				"pattern": [
+					"V (forma de dicionário) 一方だ",
+					"〜くなる / 〜になる 一方だ"
+				],
+				"body": [
+					"一方だ vem depois da forma de dicionário de um verbo de mudança: 増える, 減る, 上がる, 悪くなる, 強くなる. Significa que a mudança vai só num sentido e não dá sinais de parar: 物の値段は上がる一方だ. Usa-se muitas vezes para problemas (stress, preços, doença) e também pode ser seguido de なのに ou なので.",
+					"O exemplo de contraste usa ようになる para uma mudança de capacidade ou de hábito: 自転車に乗れるようになった. ようになる informa que se chegou a um novo estado; 一方だ descreve uma tendência que ainda continua.",
+					"Um erro frequente é juntar 一方だ a uma forma do passado ou à forma em て: 増えた一方 e 増えて一方 estão errados; diz-se 増える一方だ."
+				],
+				"examples": [
+					{
+						"id": "n3-ippou-da-1",
+						"text": "物の値段は上がる一方だ。",
+						"reading": "もののねだんはあがるいっぽうだ。",
+						"translation": "Os preços não param de subir.",
+						"focus": "一方",
+						"distractors": [
+							"まま",
+							"ほど",
+							"うち"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ippou-da-2",
+						"text": "東京の人口は増える一方です。",
+						"reading": "とうきょうのじんこうはふえるいっぽうです。",
+						"translation": "A população de Tóquio não para de aumentar.",
+						"focus": "増える",
+						"distractors": [
+							"増えた",
+							"増えて",
+							"増え"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ippou-da-3",
+						"text": "彼の病気は悪くなる一方だった。",
+						"reading": "かれのびょうきはわるくなるいっぽうだった。",
+						"translation": "A doença dele não parava de se agravar.",
+						"focus": "なる一方",
+						"distractors": [
+							"なった一方",
+							"なって一方",
+							"なり一方"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ippou-da-4",
+						"text": "最近、ストレスがたまる一方だ。",
+						"reading": "さいきん、ストレスがたまるいっぽうだ。",
+						"translation": "Ultimamente, o meu stress não para de se acumular.",
+						"focus": "一方だ",
+						"distractors": [
+							"ままだ",
+							"うちだ",
+							"ほどだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-ippou-da-5",
+						"text": "雨が強くなる一方なので、早く帰ろう。",
+						"reading": "あめがつよくなるいっぽうなので、はやくかえろう。",
+						"translation": "A chuva está cada vez mais forte, por isso vamos para casa cedo.",
+						"focus": "一方",
+						"distractors": [
+							"まま",
+							"うち",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ippou-da-6",
+						"text": "やっと自転車に乗れるようになった。",
+						"reading": "やっとじてんしゃにのれるようになった。",
+						"translation": "Finalmente já consigo andar de bicicleta.",
+						"focus": "ように",
+						"distractors": [
+							"一方に",
+							"ままに",
+							"とおりに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 41,
+			"label": "ことはない (no need to)",
+			"lesson": {
+				"id": "n3-koto-wa-nai",
+				"level": "n3",
+				"title": "ことはない: não é preciso",
+				"summary": "V (forma de dicionário) + ことはない diz a alguém que não é preciso fazer uma coisa, muitas vezes para tranquilizar.",
+				"pattern": [
+					"V (forma de dicionário) ことはない",
+					"V (forma de dicionário) ことはなかった (não era preciso)"
+				],
+				"body": [
+					"ことはない vem depois da forma de dicionário: 心配することはない, 急ぐことはない. É mais suave do que してはいけない; tranquiliza ou aconselha, não proíbe. No passado, ことはなかった significa que não era necessário, muitas vezes com uma ligeira queixa: わざわざ来ることはなかったのに.",
+					"O exemplo de contraste usa たことがない (nunca ter feito), que se junta à forma em た: 富士山に登ったことがない. Os dois diferem na forma (forma de dicionário ou forma em た) e no sentido (falta de necessidade ou falta de experiência).",
+					"Um erro frequente é usar a forma em た quando se quer dizer que não é preciso: 急いだことはない significa «nunca me apressei» e não «não é preciso ter pressa»."
+				],
+				"examples": [
+					{
+						"id": "n3-koto-wa-nai-1",
+						"text": "そんなに心配することはないよ。",
+						"reading": "そんなにしんぱいすることはないよ。",
+						"translation": "Não precisas de te preocupar tanto.",
+						"focus": "ことは",
+						"distractors": [
+							"ものは",
+							"ためは",
+							"ままは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-wa-nai-2",
+						"text": "時間はあるから、急ぐことはない。",
+						"reading": "じかんはあるから、いそぐことはない。",
+						"translation": "Temos tempo, não é preciso ter pressa.",
+						"focus": "急ぐ",
+						"distractors": [
+							"急いで",
+							"急ぎ",
+							"急ご"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-wa-nai-3",
+						"text": "わざわざ来ることはなかったのに。",
+						"reading": "わざわざくることはなかったのに。",
+						"translation": "Não era preciso teres-te dado ao trabalho de vir.",
+						"focus": "来る",
+						"distractors": [
+							"来て",
+							"来よう",
+							"来い"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-wa-nai-4",
+						"text": "一回失敗しても、あきらめることはない。",
+						"reading": "いっかいしっぱいしても、あきらめることはない。",
+						"translation": "Mesmo que falhes uma vez, não é preciso desistir.",
+						"focus": "ことはない",
+						"distractors": [
+							"ためはない",
+							"ままはない",
+							"ものはない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-wa-nai-5",
+						"text": "君が謝ることはないよ。",
+						"reading": "きみがあやまることはないよ。",
+						"translation": "Não és tu que tens de pedir desculpa, não é preciso.",
+						"focus": "ことは",
+						"distractors": [
+							"ものは",
+							"ためは",
+							"ままは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-wa-nai-6",
+						"text": "私は富士山に登ったことがない。",
+						"reading": "わたしはふじさんにのぼったことがない。",
+						"translation": "Nunca subi ao monte Fuji.",
+						"focus": "ことが",
+						"distractors": [
+							"ものが",
+							"ほどが",
+							"ためが"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ことはない"
+				]
+			}
+		},
+		{
+			"row": 42,
+			"label": "しかない (no choice but)",
+			"lesson": {
+				"id": "n3-shika-nai",
+				"level": "n3",
+				"title": "しかない: não há outro remédio senão",
+				"summary": "V (forma de dicionário) + しかない diz que só resta uma coisa a fazer e que, por isso, tem de se fazer.",
+				"pattern": [
+					"V (forma de dicionário) しかない",
+					"V (forma de dicionário) しかなかった"
+				],
+				"body": [
+					"しかない vem depois da forma de dicionário do verbo: 歩いて帰るしかない, 謝るしかない. Significa que não há outra opção. O tom é muitas vezes resignado, mas também pode ser determinado (頑張るしかない). No passado, しかなかった significa «só me restava» ou «não tive outro remédio senão».",
+					"O exemplo de contraste usa N しか com um verbo na negativa: 朝はコーヒーしか飲まない (só bebo café). Esse padrão limita um nome; V (forma de dicionário) + しかない limita as ações possíveis, e aí ない aparece sozinho.",
+					"Um erro frequente é usar outra forma antes de しかない: 決めたしかない e 決めてしかない estão errados; diz-se 決めるしかない."
+				],
+				"examples": [
+					{
+						"id": "n3-shika-nai-1",
+						"text": "電車がないから、歩いて帰るしかない。",
+						"reading": "でんしゃがないから、あるいてかえるしかない。",
+						"translation": "Não há comboios, por isso não tenho outro remédio senão voltar a pé.",
+						"focus": "しか",
+						"distractors": [
+							"だけ",
+							"ばかり",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-shika-nai-2",
+						"text": "自分で決めるしかないよ。",
+						"reading": "じぶんできめるしかないよ。",
+						"translation": "Não há outra solução: tens de ser tu a decidir.",
+						"focus": "決める",
+						"distractors": [
+							"決めて",
+							"決め",
+							"決めた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-shika-nai-3",
+						"text": "誰も手伝ってくれないなら、一人でやるしかない。",
+						"reading": "だれもてつだってくれないなら、ひとりでやるしかない。",
+						"translation": "Se ninguém me ajuda, não tenho outro remédio senão fazê-lo sozinho.",
+						"focus": "しかない",
+						"distractors": [
+							"しかある",
+							"だけない",
+							"ほどない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-shika-nai-4",
+						"text": "こうなったら、謝るしかない。",
+						"reading": "こうなったら、あやまるしかない。",
+						"translation": "Chegados a este ponto, só nos resta pedir desculpa.",
+						"focus": "しか",
+						"distractors": [
+							"だけ",
+							"ほど",
+							"ばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-shika-nai-5",
+						"text": "薬を飲んで寝るしかなかった。",
+						"reading": "くすりをのんでねるしかなかった。",
+						"translation": "Só me restava tomar um medicamento e dormir.",
+						"focus": "しかなかった",
+						"distractors": [
+							"しかあった",
+							"だけなかった",
+							"ままなかった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-shika-nai-6",
+						"text": "朝はコーヒーしか飲まない。",
+						"reading": "あさはコーヒーしかのまない。",
+						"translation": "De manhã não bebo senão café.",
+						"focus": "しか",
+						"distractors": [
+							"ので",
+							"ずつ",
+							"の"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 43,
+			"label": "べきだ and べきではない (should)",
+			"lesson": {
+				"id": "n3-beki-da",
+				"level": "n3",
+				"title": "べきだ / べきではない: dever, não dever",
+				"summary": "V (forma de dicionário) + べきだ diz o que é certo ou correto fazer; べきではない diz o que não se deve fazer.",
+				"pattern": [
+					"V (forma de dicionário) べきだ (する → すべき / するべき)",
+					"V (forma de dicionário) べきではない",
+					"N / Adj. な であるべきだ"
+				],
+				"body": [
+					"べき vem depois da forma de dicionário: 守るべきだ, 行くべきだった (devia ter ido). Com する usam-se tanto するべき como すべき. Depois de um nome ou de um adjetivo em な, usa-se であるべきだ: 公平であるべきだ. A negativa é べきではない, nunca べきない. べきだ é uma afirmação forte sobre o dever ou sobre o que é certo, e por isso pode soar a sermão quando se dá um conselho diretamente a alguém.",
+					"O exemplo de contraste usa ほうがいい, que é um conselho prático e amigável: 夜遅いから、タクシーで帰ったほうがいい. ほうがいい vem geralmente depois da forma em た; べきだ nunca.",
+					"Um erro frequente é しべき para する. As formas são すべき ou するべき."
+				],
+				"examples": [
+					{
+						"id": "n3-beki-da-1",
+						"text": "約束は守るべきだ。",
+						"reading": "やくそくはまもるべきだ。",
+						"translation": "As promessas devem ser cumpridas.",
+						"focus": "べき",
+						"distractors": [
+							"まま",
+							"うち",
+							"ついで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-beki-da-2",
+						"text": "困ったときは、先生に相談すべきだ。",
+						"reading": "こまったときは、せんせいにそうだんすべきだ。",
+						"translation": "Quando se tem um problema, deve-se falar com o professor.",
+						"focus": "すべき",
+						"distractors": [
+							"しべき",
+							"さべき",
+							"すれべき"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-beki-da-3",
+						"text": "人の悪口を言うべきではない。",
+						"reading": "ひとのわるぐちをいうべきではない。",
+						"translation": "Não se deve dizer mal dos outros.",
+						"focus": "べきではない",
+						"distractors": [
+							"べきくない",
+							"べきない",
+							"べくない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-beki-da-4",
+						"text": "もっと早く病院に行くべきだった。",
+						"reading": "もっとはやくびょういんにいくべきだった。",
+						"translation": "Devia ter ido mais cedo ao hospital.",
+						"focus": "行く",
+						"distractors": [
+							"行った",
+							"行って",
+							"行か"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-beki-da-5",
+						"text": "リーダーは公平であるべきだ。",
+						"reading": "リーダーはこうへいであるべきだ。",
+						"translation": "Um líder deve ser justo.",
+						"focus": "である",
+						"distractors": [
+							"だ",
+							"な",
+							"の"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-beki-da-6",
+						"text": "夜遅いから、タクシーで帰ったほうがいい。",
+						"reading": "よるおそいから、タクシーでかえったほうがいい。",
+						"translation": "Já é tarde, é melhor ires para casa de táxi.",
+						"focus": "ほうが",
+						"distractors": [
+							"べきが",
+							"はずが",
+							"ためが"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 44,
+			"label": "ようとする and ようとしない (try to, refuse to)",
+			"lesson": {
+				"id": "n3-you-to-suru",
+				"level": "n3",
+				"title": "ようとする / ようとしない: tentar, estar prestes a, recusar-se a",
+				"summary": "A forma volitiva + とする significa «tentar» ou «estar prestes a»; ようとしない significa que alguém não quer fazer uma coisa, que se recusa.",
+				"pattern": [
+					"V (forma volitiva) とする",
+					"V (forma volitiva) としない",
+					"V (forma volitiva) としたとき (no momento em que ia)"
+				],
+				"body": [
+					"Usa-se a forma volitiva (食べよう, 話そう, しよう) mais とする. Quando há esforço, significa «tentar» (寝ようとしたが、眠れなかった); com ときに ou とした瞬間 significa «estar mesmo a ponto de» (家を出ようとしたとき、電話が鳴った). ようとして descreve uma tentativa que tem uma consequência (持ち上げようとして、腰を痛めた). ようとしない descreve a recusa de outra pessoa: 弟は野菜を食べようとしない.",
+					"O exemplo de contraste usa てみる (experimentar uma coisa para ver como é): 新しいパン屋のパンを食べてみた. てみる fala de ter uma experiência; ようとする fala de uma tentativa que pode falhar ou de uma ação prestes a começar.",
+					"Um erro frequente é formar mal a forma volitiva dos verbos em う (godan): 話よう e 話しよう estão errados; a forma é 話そう."
+				],
+				"examples": [
+					{
+						"id": "n3-you-to-suru-1",
+						"text": "家を出ようとしたとき、電話が鳴った。",
+						"reading": "いえをでようとしたとき、でんわがなった。",
+						"translation": "Quando ia mesmo a sair de casa, o telefone tocou.",
+						"focus": "よう",
+						"distractors": [
+							"ます",
+							"ろう",
+							"て"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-you-to-suru-2",
+						"text": "弟は野菜を食べようとしない。",
+						"reading": "おとうとはやさいをたべようとしない。",
+						"translation": "O meu irmão mais novo recusa-se a comer legumes.",
+						"focus": "としない",
+						"distractors": [
+							"としなく",
+							"にしない",
+							"をしない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-you-to-suru-3",
+						"text": "寝ようとしたが、なかなか眠れなかった。",
+						"reading": "ねようとしたが、なかなかねむれなかった。",
+						"translation": "Tentei dormir, mas não havia maneira de adormecer.",
+						"focus": "寝よう",
+						"distractors": [
+							"寝る",
+							"寝て",
+							"寝た"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-you-to-suru-4",
+						"text": "彼は何度聞いても、理由を話そうとしなかった。",
+						"reading": "かれはなんどきいても、りゆうをはなそうとしなかった。",
+						"translation": "Por mais que lhe perguntasse, ele recusava-se a dizer o motivo.",
+						"focus": "話そう",
+						"distractors": [
+							"話よう",
+							"話しよう",
+							"話すよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-you-to-suru-5",
+						"text": "重い荷物を持ち上げようとして、腰を痛めた。",
+						"reading": "おもいにもつをもちあげようとして、こしをいためた。",
+						"translation": "Magoei-me nas costas ao tentar levantar uma carga pesada.",
+						"focus": "として",
+						"distractors": [
+							"にして",
+							"とみて",
+							"をして"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-you-to-suru-6",
+						"text": "新しいパン屋のパンを食べてみた。",
+						"reading": "あたらしいパンやのパンをたべてみた。",
+						"translation": "Provei o pão da padaria nova.",
+						"focus": "みた",
+						"distractors": [
+							"とした",
+							"ようとした",
+							"みった"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 45,
+			"label": "かける and かけの (half-done)",
+			"lesson": {
+				"id": "n3-kakeru",
+				"level": "n3",
+				"title": "かける / かけの: a meio, quase",
+				"summary": "Radical em ます + かける significa começar uma coisa sem a acabar, ou quase a fazer; かけの + N é uma coisa que ficou a meio.",
+				"pattern": [
+					"V (radical em ます) + かける",
+					"V (radical em ます) + かけの N / かけた N"
+				],
+				"body": [
+					"Junta-se かける ao radical em ます: 読みかける, 言いかける, 死にかける. Significa que uma ação começou e não está acabada (宿題をやりかけたまま), ou que uma coisa esteve quase a acontecer (死にかけた). Conjuga-se como um verbo em -ru (ichidan): かけて, かけた. Antes de um nome, かけの ou かけた diz que a coisa está a meio: 読みかけの本, 食べかけのケーキ.",
+					"O exemplo de contraste usa ところだ para uma coisa que está prestes a acontecer: これから晩ご飯を作るところです. Neste sentido, ところだ vem depois da forma de dicionário completa e fala do momento; かける junta-se a um radical e fala de uma ação inacabada.",
+					"Um erro frequente é juntar かける à forma de dicionário ou à forma em て: 食べるかけ e 食べてかけ estão errados; diz-se 食べかけ."
+				],
+				"examples": [
+					{
+						"id": "n3-kakeru-1",
+						"text": "読みかけの本が机の上にある。",
+						"reading": "よみかけのほんがつくえのうえにある。",
+						"translation": "Há um livro meio lido em cima da secretária.",
+						"focus": "かけの",
+						"distractors": [
+							"かけな",
+							"かけて",
+							"かけに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-kakeru-2",
+						"text": "彼は何か言いかけて、やめた。",
+						"reading": "かれはなにかいいかけて、やめた。",
+						"translation": "Ele começou a dizer qualquer coisa, mas calou-se.",
+						"focus": "かけて",
+						"distractors": [
+							"かけの",
+							"かけな",
+							"かけに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kakeru-3",
+						"text": "食べかけのケーキを冷蔵庫に入れた。",
+						"reading": "たべかけのケーキをれいぞうこにいれた。",
+						"translation": "Pus no frigorífico o bolo que estava meio comido.",
+						"focus": "食べ",
+						"distractors": [
+							"食べる",
+							"食べて",
+							"食べた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kakeru-4",
+						"text": "事故で死にかけたことがある。",
+						"reading": "じこでしにかけたことがある。",
+						"translation": "Uma vez estive quase a morrer num acidente.",
+						"focus": "かけた",
+						"distractors": [
+							"かけの",
+							"かけな",
+							"かけて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kakeru-5",
+						"text": "宿題をやりかけたまま、寝てしまった。",
+						"reading": "しゅくだいをやりかけたまま、ねてしまった。",
+						"translation": "Adormeci com os trabalhos de casa a meio.",
+						"focus": "やり",
+						"distractors": [
+							"やる",
+							"やって",
+							"やった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kakeru-6",
+						"text": "これから晩ご飯を作るところです。",
+						"reading": "これからばんごはんをつくるところです。",
+						"translation": "Vou agora mesmo fazer o jantar.",
+						"focus": "ところ",
+						"distractors": [
+							"かけ",
+							"まま",
+							"うち"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 46,
+			"label": "きる and きれない (completely, cannot finish)",
+			"lesson": {
+				"id": "n3-kiru",
+				"level": "n3",
+				"title": "きる / きれない: até ao fim, demasiado para",
+				"summary": "Radical em ます + きる significa fazer uma coisa por completo; きれない significa que não se consegue acabar, porque é demasiado.",
+				"pattern": [
+					"V (radical em ます) + きる",
+					"V (radical em ます) + きれない / きれる"
+				],
+				"body": [
+					"Junta-se きる ao radical em ます: 読みきる (ler até ao fim), 疲れきる (ficar completamente esgotado), 言いきる (afirmar categoricamente). Conjuga-se como um verbo godan: きった, きって. A forma potencial きれる / きれない diz se se consegue fazer tudo: 一人では食べきれない, 星が多すぎて数えきれない. きれない é muito frequente para dizer que uma coisa é demasiada.",
+					"O exemplo de contraste usa てしまう, que marca, com a forma em て, uma ação consumada ou o arrependimento: 傘を電車に忘れてしまった. てしまう diz que uma coisa está feita (muitas vezes sem querer); きる diz que está feita por inteiro, até ao fim.",
+					"Um erro frequente é juntar きる à forma em て ou à forma de dicionário: 食べてきれない e 食べるきれない estão errados; diz-se 食べきれない."
+				],
+				"examples": [
+					{
+						"id": "n3-kiru-1",
+						"text": "一晩でこの本を読みきった。",
+						"reading": "ひとばんでこのほんをよみきった。",
+						"translation": "Li este livro até ao fim numa só noite.",
+						"focus": "きった",
+						"distractors": [
+							"きりた",
+							"きり",
+							"きいた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-kiru-2",
+						"text": "こんなにたくさん、一人では食べきれない。",
+						"reading": "こんなにたくさん、ひとりではたべきれない。",
+						"translation": "Sozinho não consigo comer isto tudo, é demasiado.",
+						"focus": "きれない",
+						"distractors": [
+							"かけない",
+							"きて",
+							"きりない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kiru-3",
+						"text": "マラソンの後、疲れきって動けなかった。",
+						"reading": "マラソンのあと、つかれきってうごけなかった。",
+						"translation": "Depois da maratona estava tão esgotado que não me conseguia mexer.",
+						"focus": "疲れ",
+						"distractors": [
+							"疲れて",
+							"疲れる",
+							"疲れた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kiru-4",
+						"text": "星が多すぎて、数えきれない。",
+						"reading": "ほしがおおすぎて、かぞえきれない。",
+						"translation": "Há tantas estrelas que é impossível contá-las todas.",
+						"focus": "きれない",
+						"distractors": [
+							"きない",
+							"きれる",
+							"きらず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kiru-5",
+						"text": "彼は「絶対に勝つ」と言いきった。",
+						"reading": "かれは「ぜったいにかつ」といいきった。",
+						"translation": "Ele afirmou categoricamente: «Vamos ganhar, sem dúvida nenhuma.»",
+						"focus": "言い",
+						"distractors": [
+							"言う",
+							"言って",
+							"言った"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kiru-6",
+						"text": "傘を電車に忘れてしまった。",
+						"reading": "かさをでんしゃにわすれてしまった。",
+						"translation": "Esqueci-me do guarda-chuva no comboio.",
+						"focus": "しまった",
+						"distractors": [
+							"きった",
+							"かけた",
+							"きれた"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"きれない"
+				]
+			}
+		},
+		{
+			"row": 47,
+			"label": "出す, 始める, 続ける, 終わる (compound verbs of phase)",
+			"lesson": {
+				"id": "n3-phase-verbs",
+				"level": "n3",
+				"title": "出す, 始める, 続ける, 終わる: começar, continuar, acabar",
+				"summary": "Quatro verbos juntam-se ao radical em ます para marcar a fase de uma ação: 出す (desatar a), 始める (começar a), 続ける (continuar a), 終わる (acabar de).",
+				"pattern": [
+					"V (radical em ます) + 出す / 始める",
+					"V (radical em ます) + 続ける",
+					"V (radical em ます) + 終わる"
+				],
+				"body": [
+					"Os quatro juntam-se ao radical em ます: 降り出す, 書き始める, 話し続ける, 読み終わる. 始める é o «começar» neutro; 出す é um começo repentino ou descontrolado, como «desatar a», e por isso aparece muitas vezes com 急に (急に雨が降り出した, 笑い出した). 続ける significa continuar a fazer, também durante muito tempo (十年間通い続けている). 終わる (ou 終える) significa acabar de fazer, no sentido de chegar ao fim da ação.",
+					"Nestes compostos usam-se as formas transitivas 始める e 続ける, mesmo quando o sujeito é a chuva ou um sentimento: 書き始めた, não 書き始まった; 話し続けた, não 話し続いた. Há uma exceção: com fenómenos naturais, 続く também é correto: 雨が降り続いている é tão frequente como 降り続けている.",
+					"O exemplo de contraste usa ている para um estado em curso: 朝からずっと雨が降っている. ている usa a forma em て e diz apenas que a ação está a decorrer; 続ける vem depois do radical e sublinha que ela continua sem parar."
+				],
+				"examples": [
+					{
+						"id": "n3-phase-verbs-1",
+						"text": "急に雨が降り出した。",
+						"reading": "きゅうにあめがふりだした。",
+						"translation": "De repente, desatou a chover.",
+						"focus": "出した",
+						"distractors": [
+							"出る",
+							"出った",
+							"出かけた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-phase-verbs-2",
+						"text": "去年から日記を書き始めた。",
+						"reading": "きょねんからにっきをかきはじめた。",
+						"translation": "Comecei a escrever um diário no ano passado.",
+						"focus": "始めた",
+						"distractors": [
+							"始まった",
+							"出た",
+							"始めって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-phase-verbs-3",
+						"text": "彼は三時間も話し続けた。",
+						"reading": "かれはさんじかんもはなしつづけた。",
+						"translation": "Ele continuou a falar durante três horas inteiras.",
+						"focus": "続けた",
+						"distractors": [
+							"続いた",
+							"始まった",
+							"出た"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-phase-verbs-4",
+						"text": "その本、読み終わったら貸してね。",
+						"reading": "そのほん、よみおわったらかしてね。",
+						"translation": "Quando acabares de ler esse livro, empresta-mo.",
+						"focus": "終わった",
+						"distractors": [
+							"終えった",
+							"終わして",
+							"始まった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-phase-verbs-5",
+						"text": "映画の途中で、隣の人が笑い出した。",
+						"reading": "えいがのとちゅうで、となりのひとがわらいだした。",
+						"translation": "A meio do filme, a pessoa ao meu lado desatou a rir.",
+						"focus": "笑い",
+						"distractors": [
+							"笑って",
+							"笑う",
+							"笑った"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-phase-verbs-6",
+						"text": "十年間、同じ店に通い続けている。",
+						"reading": "じゅうねんかん、おなじみせにかよいつづけている。",
+						"translation": "Há dez anos que continuo a ir à mesma loja.",
+						"focus": "通い",
+						"distractors": [
+							"通って",
+							"通う",
+							"通った"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-phase-verbs-7",
+						"text": "朝からずっと雨が降っている。",
+						"reading": "あさからずっとあめがふっている。",
+						"translation": "Está a chover desde manhã.",
+						"focus": "いる",
+						"distractors": [
+							"続ける",
+							"出す",
+							"始める"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 48,
+			"label": "たとたん(に) (the moment)",
+			"lesson": {
+				"id": "n3-totan-ni",
+				"level": "n3",
+				"title": "たとたん(に): mal, no preciso momento em que",
+				"summary": "V-た + とたん(に) diz que aconteceu uma coisa inesperada no preciso momento de outra ação.",
+				"pattern": [
+					"V-た とたん(に)"
+				],
+				"body": [
+					"とたん vem sempre depois da forma em た: 立ち上がったとたん, 窓を開けたとたんに. に é facultativo. A segunda parte é uma coisa que aconteceu de imediato e sem ser planeada, muitas vezes uma surpresa: バスを降りたとたん、財布がないことに気づいた. Como o segundo acontecimento é uma surpresa, não resulta da intenção de quem fala, e a frase está no passado.",
+					"O exemplo de contraste usa たら + すぐ para uma coisa que se vai fazer de propósito logo a seguir a outra ação: 家に帰ったら、すぐお風呂に入りなさい. As ordens, os pedidos e os planos pedem たら ou てすぐ; com eles não se pode usar とたん. O «mal» português é menos restrito: também se diz «mal chegues, telefona-me».",
+					"Um erro frequente é usar a forma de dicionário: 開けるとたん está errado; diz-se 開けたとたん."
+				],
+				"examples": [
+					{
+						"id": "n3-totan-ni-1",
+						"text": "立ち上がったとたん、めまいがした。",
+						"reading": "たちあがったとたん、めまいがした。",
+						"translation": "Mal me levantei, senti uma tontura.",
+						"focus": "とたん",
+						"distractors": [
+							"ついでに",
+							"うちに",
+							"わりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-totan-ni-2",
+						"text": "窓を開けたとたんに、虫が入ってきた。",
+						"reading": "まどをあけたとたんに、むしがはいってきた。",
+						"translation": "Mal abri a janela, entrou um inseto.",
+						"focus": "開けた",
+						"distractors": [
+							"開ける",
+							"開けて",
+							"開け"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-totan-ni-3",
+						"text": "バスを降りたとたん、財布がないことに気づいた。",
+						"reading": "バスをおりたとたん、さいふがないことにきづいた。",
+						"translation": "No momento em que saí do autocarro, reparei que não tinha a carteira.",
+						"focus": "とたん",
+						"distractors": [
+							"ばかり",
+							"ほど",
+							"くせ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-totan-ni-4",
+						"text": "彼女は僕の顔を見たとたんに、泣き出した。",
+						"reading": "かのじょはぼくのかおをみたとたんに、なきだした。",
+						"translation": "Mal viu a minha cara, ela desatou a chorar.",
+						"focus": "とたんに",
+						"distractors": [
+							"うちに",
+							"ついでに",
+							"とおりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-totan-ni-5",
+						"text": "有名になったとたん、友達が増えた。",
+						"reading": "ゆうめいになったとたん、ともだちがふえた。",
+						"translation": "Mal ficou famoso, passou a ter mais amigos.",
+						"focus": "なった",
+						"distractors": [
+							"なる",
+							"なって",
+							"なり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-totan-ni-6",
+						"text": "家に帰ったら、すぐお風呂に入りなさい。",
+						"reading": "いえにかえったら、すぐおふろにはいりなさい。",
+						"translation": "Quando chegares a casa, vai logo tomar banho.",
+						"focus": "たら",
+						"distractors": [
+							"たとたん",
+							"たうちに",
+							"たまま"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 49,
+			"label": "てからでないと (not until)",
+			"lesson": {
+				"id": "n3-te-kara-de-nai-to",
+				"level": "n3",
+				"title": "てからでないと: só depois de, não antes de",
+				"summary": "V-て + からでないと / からでなければ diz que uma coisa não pode acontecer enquanto não se fizer outra primeiro.",
+				"pattern": [
+					"V-て からでないと 〜ない",
+					"V-て からでなければ 〜ない"
+				],
+				"body": [
+					"Junta-se からでないと ou からでなければ à forma em て: 相談してからでないと, 見てからでなければ. A segunda parte é negativa ou exprime uma dificuldade: 決められません, 入れない, だめだ, 何とも言えない. A frase significa que primeiro vem A e que só depois B é possível. からでなければ é um pouco mais formal.",
+					"O exemplo de contraste usa てから sozinho, que se limita a ordenar duas ações: 宿題をしてから遊びに行く. てから diz o que vem primeiro; てからでないと acrescenta que a segunda parte é impossível sem a primeira.",
+					"Um erro frequente é acabar com um predicado positivo: 払ってからでないと、入れます está errado. Em português tanto se diz «só pode entrar depois de pagar» como «não pode entrar sem pagar primeiro», mas em japonês o fim tem de ser negativo ou significar que não é possível."
+				],
+				"examples": [
+					{
+						"id": "n3-te-kara-de-nai-to-1",
+						"text": "親と相談してからでないと、決められません。",
+						"reading": "おやとそうだんしてからでないと、きめられません。",
+						"translation": "Não posso decidir sem falar primeiro com os meus pais.",
+						"focus": "からでないと",
+						"distractors": [
+							"からないと",
+							"ばかりでないと",
+							"まででないと"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-kara-de-nai-to-2",
+						"text": "お金を払ってからでないと、入れません。",
+						"reading": "おかねをはらってからでないと、はいれません。",
+						"translation": "Não pode entrar sem pagar primeiro.",
+						"focus": "払って",
+						"distractors": [
+							"払う",
+							"払った",
+							"払い"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-kara-de-nai-to-3",
+						"text": "実際に見てからでなければ、何とも言えない。",
+						"reading": "じっさいにみてからでなければ、なんともいえない。",
+						"translation": "Enquanto não vir com os meus próprios olhos, não posso dizer nada.",
+						"focus": "でなければ",
+						"distractors": [
+							"ないと",
+							"でなくて",
+							"でなけれ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-kara-de-nai-to-4",
+						"text": "手を洗ってからでないと、おやつはだめよ。",
+						"reading": "てをあらってからでないと、おやつはだめよ。",
+						"translation": "Não há lanche enquanto não lavares as mãos.",
+						"focus": "から",
+						"distractors": [
+							"まで",
+							"ばかり",
+							"まま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-kara-de-nai-to-5",
+						"text": "熱が下がってからでないと、学校に行ってはいけない。",
+						"reading": "ねつがさがってからでないと、がっこうにいってはいけない。",
+						"translation": "Não podes ir à escola enquanto a febre não baixar.",
+						"focus": "下がって",
+						"distractors": [
+							"下がる",
+							"下がった",
+							"下がり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-te-kara-de-nai-to-6",
+						"text": "宿題をしてから遊びに行く。",
+						"reading": "しゅくだいをしてからあそびにいく。",
+						"translation": "Vou brincar depois de fazer os trabalhos de casa.",
+						"focus": "てから",
+						"distractors": [
+							"てからでないと",
+							"てばかり",
+							"てまま"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 50,
+			"label": "に違いない (must be)",
+			"lesson": {
+				"id": "n3-ni-chigai-nai",
+				"level": "n3",
+				"title": "に違いない: deve ser, de certeza que",
+				"summary": "Forma simples + に違いない diz que quem fala tem a certeza de uma coisa, por indícios ou por uma forte convicção.",
+				"pattern": [
+					"Forma simples + に違いない",
+					"N / Adj. な + に違いない (sem だ)"
+				],
+				"body": [
+					"に違いない vem depois da forma simples dos verbos e dos adjetivos em い (いるに違いない, おいしいに違いない, 高かったに違いない). Depois de um nome ou de um adjetivo em な, tira-se だ: 犯人に違いない, 元気に違いない. Exprime uma forte convicção, mais forte do que だろう e próxima de きっと. É um pouco próprio da escrita; na fala diz-se muitas vezes きっと〜だ.",
+					"O exemplo de contraste usa かもしれない (talvez, é possível que), que é uma suposição fraca: もしかしたら、明日は雪が降るかもしれない. Com もしかしたら só serve かもしれない, porque に違いない diz que se tem a certeza.",
+					"Um erro frequente é manter だ depois de um nome: 犯人だに違いない está errado; diz-se 犯人に違いない."
+				],
+				"examples": [
+					{
+						"id": "n3-ni-chigai-nai-1",
+						"text": "電気がついているから、彼は家にいるに違いない。",
+						"reading": "でんきがついているから、かれはいえにいるにちがいない。",
+						"translation": "As luzes estão acesas, por isso ele está em casa de certeza.",
+						"focus": "違いない",
+						"distractors": [
+							"違わない",
+							"違う",
+							"ちがえない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ni-chigai-nai-2",
+						"text": "あの人は犯人に違いない。",
+						"reading": "あのひとははんにんにちがいない。",
+						"translation": "Aquela pessoa é o culpado, não há dúvida.",
+						"focus": "に",
+						"distractors": [
+							"だに",
+							"なに",
+							"のに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ni-chigai-nai-3",
+						"text": "彼女の料理だから、おいしいに違いない。",
+						"reading": "かのじょのりょうりだから、おいしいにちがいない。",
+						"translation": "Foi ela que cozinhou, por isso está delicioso de certeza.",
+						"focus": "おいしい",
+						"distractors": [
+							"おいしく",
+							"おいしくて",
+							"おいしさ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ni-chigai-nai-4",
+						"text": "このかばんは高かったに違いない。",
+						"reading": "このかばんはたかかったにちがいない。",
+						"translation": "Esta mala foi cara de certeza.",
+						"focus": "高かった",
+						"distractors": [
+							"高く",
+							"高くて",
+							"高かっ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ni-chigai-nai-5",
+						"text": "山口さんはもう空港に着いたに違いない。",
+						"reading": "やまぐちさんはもうくうこうについたにちがいない。",
+						"translation": "O Sr. Yamaguchi já chegou ao aeroporto, com toda a certeza.",
+						"focus": "着いた",
+						"distractors": [
+							"着いて",
+							"着き",
+							"着こう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-ni-chigai-nai-6",
+						"text": "もしかしたら、明日は雪が降るかもしれない。",
+						"reading": "もしかしたら、あしたはゆきがふるかもしれない。",
+						"translation": "Talvez neve amanhã.",
+						"focus": "かもしれない",
+						"distractors": [
+							"に違いない",
+							"はずがない",
+							"わけだ"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 51,
+			"label": "とは限らない (not necessarily)",
+			"lesson": {
+				"id": "n3-towa-kagiranai",
+				"level": "n3",
+				"title": "とは限らない: não necessariamente, nem sempre",
+				"summary": "Forma simples + とは限らない diz que uma coisa nem sempre é verdade, mesmo que as pessoas contem com isso.",
+				"pattern": [
+					"Forma simples + とは限らない",
+					"必ずしも / いつも 〜 とは限らない"
+				],
+				"body": [
+					"とは限らない vem depois de uma frase na forma simples: いい物とは限らない, 当たるとは限らない, 好きだとは限らない. Nega uma expectativa geral: não é verdade que A se verifique sempre. Palavras como 必ずしも, いつも, 必ず e みんな aparecem muitas vezes antes, na mesma frase, e tornam o sentido mais claro.",
+					"O exemplo de contraste usa はずがない (é impossível que), que nega uma coisa por completo: あんなに練習したのだから、負けるはずがない. とは限らない deixa espaço para exceções; はずがない não admite nenhuma.",
+					"Um erro frequente é usar um advérbio de negação total como 決して ou 全然 antes de とは限らない. Em vez disso, usa-se 必ずしも, いつも ou 必ず."
+				],
+				"examples": [
+					{
+						"id": "n3-towa-kagiranai-1",
+						"text": "高い物がいい物とは限らない。",
+						"reading": "たかいものがいいものとはかぎらない。",
+						"translation": "As coisas caras não são necessariamente boas.",
+						"focus": "とは",
+						"distractors": [
+							"では",
+							"がは",
+							"をは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-towa-kagiranai-2",
+						"text": "若い人がみんなスマホに詳しいとは限らない。",
+						"reading": "わかいひとがみんなスマホにくわしいとはかぎらない。",
+						"translation": "Nem todos os jovens percebem de smartphones.",
+						"focus": "限らない",
+						"distractors": [
+							"限る",
+							"限れない",
+							"限らず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-towa-kagiranai-3",
+						"text": "天気予報が必ず当たるとは限らない。",
+						"reading": "てんきよほうがかならずあたるとはかぎらない。",
+						"translation": "A previsão do tempo nem sempre acerta.",
+						"focus": "必ず",
+						"distractors": [
+							"決して",
+							"全然",
+							"少しも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-towa-kagiranai-4",
+						"text": "先生の言うことがいつも正しいとは限らない。",
+						"reading": "せんせいのいうことがいつもただしいとはかぎらない。",
+						"translation": "O que o professor diz nem sempre está certo.",
+						"focus": "正しい",
+						"distractors": [
+							"正しく",
+							"正しくて",
+							"正しさ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-towa-kagiranai-5",
+						"text": "毎日練習しても、勝てるとは限らない。",
+						"reading": "まいにちれんしゅうしても、かてるとはかぎらない。",
+						"translation": "Mesmo treinando todos os dias, não é garantido que se consiga ganhar.",
+						"focus": "勝てる",
+						"distractors": [
+							"勝て",
+							"勝って",
+							"勝てて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-towa-kagiranai-6",
+						"text": "あんなに練習したのだから、負けるはずがない。",
+						"reading": "あんなにれんしゅうしたのだから、まけるはずがない。",
+						"translation": "Depois de tanto treino, é impossível perdermos.",
+						"focus": "はず",
+						"distractors": [
+							"ため",
+							"まま",
+							"ほど"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 52,
+			"label": "くせに (even though, with blame)",
+			"lesson": {
+				"id": "n3-kuse-ni",
+				"level": "n3",
+				"title": "くせに: apesar de (com crítica)",
+				"summary": "Forma simples + くせに significa «embora», mas censura ou despreza a pessoa pela contradição entre A e B.",
+				"pattern": [
+					"Forma simples + くせに",
+					"N の くせに / Adj. な な くせに"
+				],
+				"body": [
+					"くせに vem depois de um verbo ou de um adjetivo em い na forma simples (知っているくせに, 大きいくせに), de um nome com の (子どものくせに) ou de um adjetivo em な com な (下手なくせに). As duas partes falam da mesma pessoa, e quem fala critica ou está irritado: tu sabes e, mesmo assim, não me dizes. É emotivo e informal, e por isso pode soar mal-educado; não se usa de forma neutra para falar de si próprio.",
+					"O exemplo de contraste usa のに, um «embora» neutro que também funciona com coisas e com sujeitos diferentes: 雨が降っているのに、試合は続いた. くせに precisa de uma pessoa a quem apontar o dedo, e por isso não serve para a chuva nem para um jogo.",
+					"Um erro frequente é usar くせに na linguagem cortês ou formal, ao falar com um superior. Aí usa-se のに."
+				],
+				"examples": [
+					{
+						"id": "n3-kuse-ni-1",
+						"text": "知っているくせに、教えてくれない。",
+						"reading": "しっているくせに、おしえてくれない。",
+						"translation": "Ele sabe muito bem e, mesmo assim, não me diz!",
+						"focus": "くせに",
+						"distractors": [
+							"ついでに",
+							"代わりに",
+							"最中に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kuse-ni-2",
+						"text": "子どものくせに、生意気なことを言うな。",
+						"reading": "こどものくせに、なまいきなことをいうな。",
+						"translation": "Não passas de uma criança, não sejas insolente!",
+						"focus": "のくせに",
+						"distractors": [
+							"なくせに",
+							"だくせに",
+							"でくせに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kuse-ni-3",
+						"text": "下手なくせに、いつも歌いたがる。",
+						"reading": "へたなくせに、いつもうたいたがる。",
+						"translation": "Canta mal e, ainda por cima, quer sempre cantar!",
+						"focus": "な",
+						"distractors": [
+							"だ",
+							"で",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kuse-ni-4",
+						"text": "自分でやるって言ったくせに、何もしていない。",
+						"reading": "じぶんでやるっていったくせに、なにもしていない。",
+						"translation": "Disseste que fazias tu e afinal não fizeste nada!",
+						"focus": "言った",
+						"distractors": [
+							"言って",
+							"言い",
+							"言おう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kuse-ni-5",
+						"text": "弟は体が大きいくせに、虫が怖い。",
+						"reading": "おとうとはからだがおおきいくせに、むしがこわい。",
+						"translation": "O meu irmão mais novo, com aquele tamanho todo, tem medo de insetos!",
+						"focus": "くせに",
+						"distractors": [
+							"ついでに",
+							"とおりに",
+							"最中に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-kuse-ni-6",
+						"text": "雨が降っているのに、試合は続いた。",
+						"reading": "あめがふっているのに、しあいはつづいた。",
+						"translation": "Embora estivesse a chover, o jogo continuou.",
+						"focus": "のに",
+						"distractors": [
+							"くせに",
+							"とおりに",
+							"ついでに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"くせに"
+				]
+			}
+		},
+		{
+			"row": 53,
+			"label": "ほど〜ない (not as … as)",
+			"lesson": {
+				"id": "n3-hodo-nai",
+				"level": "n3",
+				"title": "ほど〜ない: não tão … como",
+				"summary": "A は B ほど〜ない diz que A não chega ao nível de B: este verão não está tão quente como o do ano passado.",
+				"pattern": [
+					"A は B ほど 〜ない",
+					"V (forma de dicionário) / V-た ほど 〜ない"
+				],
+				"body": [
+					"ほど vem depois do termo de comparação (去年ほど, 父ほど) ou de uma oração (思ったほど, 店の人が言うほど), e o predicado tem de ser negativo: 暑くない, 難しくなかった, 見ない. O sentido é que A é menos do que B. 思ったほど〜ない é uma maneira muito frequente de dizer que uma coisa não foi tão … como se esperava.",
+					"O exemplo de contraste usa より com um predicado afirmativo: 今日は昨日より寒い. より compara em qualquer dos sentidos; neste padrão, ほど precisa de uma negativa.",
+					"Um erro frequente é usar ほど com um adjetivo na afirmativa para dizer «mais do que»: 昨日ほど寒い não significa «mais frio do que ontem». Para isso usa-se より."
+				],
+				"examples": [
+					{
+						"id": "n3-hodo-nai-1",
+						"text": "今年の夏は去年ほど暑くない。",
+						"reading": "ことしのなつはきょねんほどあつくない。",
+						"translation": "Este verão não está tão quente como o do ano passado.",
+						"focus": "ほど",
+						"distractors": [
+							"まで",
+							"しか",
+							"ばかり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-hodo-nai-2",
+						"text": "試験は思ったほど難しくなかった。",
+						"reading": "しけんはおもったほどむずかしくなかった。",
+						"translation": "O exame não foi tão difícil como eu pensava.",
+						"focus": "思った",
+						"distractors": [
+							"思って",
+							"思い",
+							"思おう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-hodo-nai-3",
+						"text": "兄は父ほど背が高くない。",
+						"reading": "あにはちちほどせがたかくない。",
+						"translation": "O meu irmão mais velho não é tão alto como o meu pai.",
+						"focus": "父ほど",
+						"distractors": [
+							"父しか",
+							"父ずつ",
+							"父まで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-hodo-nai-4",
+						"text": "このラーメンは、店の人が言うほど辛くない。",
+						"reading": "このラーメンは、みせのひとがいうほどからくない。",
+						"translation": "Este ramen não é tão picante como diz o empregado.",
+						"focus": "ほど",
+						"distractors": [
+							"まで",
+							"しか",
+							"ずつ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-hodo-nai-5",
+						"text": "最近は前ほどテレビを見ない。",
+						"reading": "さいきんはまえほどテレビをみない。",
+						"translation": "Ultimamente não vejo tanta televisão como antes.",
+						"focus": "見ない",
+						"distractors": [
+							"見る",
+							"見た",
+							"見て"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-hodo-nai-6",
+						"text": "今日は昨日より寒い。",
+						"reading": "きょうはきのうよりさむい。",
+						"translation": "Hoje está mais frio do que ontem.",
+						"focus": "より",
+						"distractors": [
+							"ほど",
+							"まで",
+							"しか"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ほど"
+				]
+			}
+		},
+		{
+			"row": 54,
+			"label": "っぽい and らしい (-ish, typical of)",
+			"lesson": {
+				"id": "n3-ppoi-rashii",
+				"level": "n3",
+				"title": "っぽい / らしい: com ar de, próprio de",
+				"summary": "っぽい significa «com ar de», «a puxar para» ou «com tendência para» (白っぽい, 忘れっぽい, 子どもっぽい); N + らしい significa ter as qualidades típicas e próprias de N (春らしい, 君らしい).",
+				"pattern": [
+					"N / V (radical em ます) / radical do adjetivo + っぽい",
+					"N らしい / らしくない"
+				],
+				"body": [
+					"っぽい junta-se a nomes (子どもっぽい, 白っぽい) e ao radical em ます de alguns verbos (忘れっぽい, 怒りっぽい), e conjuga-se como um adjetivo em い (忘れっぽくなった). É informal e muitas vezes negativo: uma coisa parece o que não devia parecer, ou alguém tem tendência para fazer uma coisa. N + らしい diz que uma coisa tem as qualidades que se esperam de N, geralmente como elogio: 春らしい暖かい日; e らしくない diz que não é próprio da pessoa: 君らしくない.",
+					"O exemplo de contraste usa そうだ para a aparência, depois do radical de um adjetivo: このケーキはおいしそうだ. そうだ é uma suposição a partir do aspeto que uma coisa tem nesse momento; っぽい e らしい descrevem uma qualidade ou uma tendência.",
+					"Um erro frequente é confundir 子どもっぽい (infantil, crítica a um adulto) com 子どもらしい (como uma criança deve ser, elogio a uma criança)."
+				],
+				"examples": [
+					{
+						"id": "n3-ppoi-rashii-1",
+						"text": "最近、忘れっぽくなった。",
+						"reading": "さいきん、わすれっぽくなった。",
+						"translation": "Ultimamente ando muito esquecido.",
+						"focus": "っぽく",
+						"distractors": [
+							"らしく",
+							"みたいに",
+							"っぽい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ppoi-rashii-2",
+						"text": "彼は三十歳なのに、考え方が子どもっぽい。",
+						"reading": "かれはさんじゅっさいなのに、かんがえかたがこどもっぽい。",
+						"translation": "Ele tem trinta anos, mas tem uma maneira de pensar infantil.",
+						"focus": "っぽい",
+						"distractors": [
+							"っぽく",
+							"そう",
+							"やすい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ppoi-rashii-3",
+						"text": "白っぽいシャツを着ている人が山口さんです。",
+						"reading": "しろっぽいシャツをきているひとがやまぐちさんです。",
+						"translation": "A pessoa com a camisa esbranquiçada é o Sr. Yamaguchi.",
+						"focus": "っぽい",
+						"distractors": [
+							"らしい",
+							"そうな",
+							"やすい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ppoi-rashii-4",
+						"text": "今日は春らしい暖かい日だ。",
+						"reading": "きょうははるらしいあたたかいひだ。",
+						"translation": "Hoje está um dia ameno, mesmo de primavera.",
+						"focus": "らしい",
+						"distractors": [
+							"そうな",
+							"やすい",
+							"ような"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ppoi-rashii-5",
+						"text": "文句を言うなんて、君らしくないね。",
+						"reading": "もんくをいうなんて、きみらしくないね。",
+						"translation": "Queixares-te assim não é nada teu.",
+						"focus": "らしく",
+						"distractors": [
+							"そうで",
+							"やすく",
+							"ように"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ppoi-rashii-6",
+						"text": "このケーキはおいしそうだ。",
+						"reading": "このケーキはおいしそうだ。",
+						"translation": "Este bolo tem um aspeto delicioso.",
+						"focus": "そう",
+						"distractors": [
+							"っぽい",
+							"らしい",
+							"やすい"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"っぽい",
+					"らしい"
+				]
+			}
+		},
+		{
+			"row": 55,
+			"label": "気がする and 感じがする (feel that)",
+			"lesson": {
+				"id": "n3-ki-ga-suru",
+				"level": "n3",
+				"title": "気がする / 感じがする: ter a sensação de que, dar a impressão",
+				"summary": "Forma simples + 気がする diz «tenho a sensação de que»; 感じがする diz que uma coisa dá uma certa impressão.",
+				"pattern": [
+					"Forma simples + 気がする / 気がしない",
+					"Forma simples / N の / Adj. な な + 感じがする"
+				],
+				"body": [
+					"気がする vem depois de uma frase na forma simples: 見られている気がする, 聞いたことがある気がする. É uma sensação vaga, sem provas claras, mais suave do que と思う. A negativa 気がしない significa «não me parece que», «não tenho a sensação de que»: 初めて会った気がしない. 感じがする descreve a impressão que dá uma coisa, um lugar ou uma pessoa: 明るい感じがする, 高級な感じがする. Antes de 感じ, os adjetivos em な mantêm な e os nomes levam の.",
+					"O exemplo de contraste usa 気になる (não sair da cabeça, preocupar): テストの結果が気になる. 気がする leva が e する; 気になる leva に e なる e significa que uma coisa nos inquieta.",
+					"Um erro frequente é usar 気にする em vez de 気がする: 見られている気にする está errado."
+				],
+				"examples": [
+					{
+						"id": "n3-ki-ga-suru-1",
+						"text": "誰かに見られている気がする。",
+						"reading": "だれかにみられているきがする。",
+						"translation": "Tenho a sensação de que alguém me está a observar.",
+						"focus": "気が",
+						"distractors": [
+							"気に",
+							"気を",
+							"気で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ki-ga-suru-2",
+						"text": "この曲、どこかで聞いたことがある気がする。",
+						"reading": "このきょく、どこかできいたことがあるきがする。",
+						"translation": "Tenho a sensação de que já ouvi esta música em algum lado.",
+						"focus": "ある",
+						"distractors": [
+							"あって",
+							"あり",
+							"あろう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ki-ga-suru-3",
+						"text": "彼とは初めて会った気がしない。",
+						"reading": "かれとははじめてあったきがしない。",
+						"translation": "Não tenho a sensação de o estar a ver pela primeira vez.",
+						"focus": "しない",
+						"distractors": [
+							"しなく",
+							"させない",
+							"されない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ki-ga-suru-4",
+						"text": "この部屋は明るい感じがする。",
+						"reading": "このへやはあかるいかんじがする。",
+						"translation": "Esta sala dá uma impressão de luminosidade.",
+						"focus": "感じ",
+						"distractors": [
+							"感じる",
+							"感じて",
+							"感じた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ki-ga-suru-5",
+						"text": "あの店は高級な感じがして、入りにくい。",
+						"reading": "あのみせはこうきゅうなかんじがして、はいりにくい。",
+						"translation": "Aquela loja tem um ar tão luxuoso que custa entrar.",
+						"focus": "な",
+						"distractors": [
+							"だ",
+							"で",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-ki-ga-suru-6",
+						"text": "テストの結果が気になる。",
+						"reading": "テストのけっかがきになる。",
+						"translation": "O resultado do teste não me sai da cabeça.",
+						"focus": "気に",
+						"distractors": [
+							"気が",
+							"気を",
+							"気で"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 56,
+			"label": "まるで〜ようだ (as if, just like)",
+			"lesson": {
+				"id": "n3-marude-you-da",
+				"level": "n3",
+				"title": "まるで〜ようだ: tal e qual, como se",
+				"summary": "まるで + forma simples + ようだ / みたいだ compara uma coisa com outra que ela não é: frio como gelo, como um sonho.",
+				"pattern": [
+					"まるで N の ようだ / N みたいだ",
+					"まるで + forma simples + ようだ",
+					"ような N / ように V"
+				],
+				"body": [
+					"ようだ vem depois de um nome com の (氷のようだ) ou de um verbo na forma simples (知らないようだ); みたいだ é a forma informal e vem diretamente depois do nome (夏みたいだ). Antes de um nome usa-se ような / みたいな (知らないような顔), antes de um verbo ou de um adjetivo usa-se ように / みたいに (氷のように冷たかった). まるで no início deixa claro que se trata de uma comparação e não de uma suposição: é como X, embora na realidade não seja X.",
+					"O exemplo de contraste usa そうだ depois do radical de um verbo: 今にも雨が降りそうだ. そうだ é uma suposição sobre o que está prestes a acontecer, a partir do que se vê; まるで〜ようだ é uma imagem ou comparação.",
+					"Um erro frequente é esquecer の antes de ようだ: 氷ように está errado; diz-se 氷のように, ou então 氷みたいに."
+				],
+				"examples": [
+					{
+						"id": "n3-marude-you-da-1",
+						"text": "彼女の手は、まるで氷のように冷たかった。",
+						"reading": "かのじょのては、まるでこおりのようにつめたかった。",
+						"translation": "As mãos dela estavam frias como gelo.",
+						"focus": "のように",
+						"distractors": [
+							"なように",
+							"そうに",
+							"らしく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-marude-you-da-2",
+						"text": "今日はまるで夏みたいだ。",
+						"reading": "きょうはまるでなつみたいだ。",
+						"translation": "Hoje parece mesmo verão.",
+						"focus": "みたい",
+						"distractors": [
+							"そう",
+							"よう",
+							"ほど"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-marude-you-da-3",
+						"text": "彼は、まるで何も知らないような顔をしていた。",
+						"reading": "かれは、まるでなにもしらないようなかおをしていた。",
+						"translation": "Ele estava com cara de quem não sabia absolutamente nada.",
+						"focus": "ような",
+						"distractors": [
+							"ように",
+							"ようだ",
+							"そうな"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-marude-you-da-4",
+						"text": "夢を見ているみたいで、信じられない。",
+						"reading": "ゆめをみているみたいで、しんじられない。",
+						"translation": "É como se estivesse a sonhar, nem acredito.",
+						"focus": "みたいで",
+						"distractors": [
+							"みたいな",
+							"らしいで",
+							"みたいの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-marude-you-da-5",
+						"text": "まるで子どものように、はしゃいでいた。",
+						"reading": "まるでこどものように、はしゃいでいた。",
+						"translation": "Andava aos saltos de alegria, tal e qual uma criança.",
+						"focus": "まるで",
+						"distractors": [
+							"決して",
+							"全然",
+							"少しも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-marude-you-da-6",
+						"text": "今にも雨が降りそうだ。",
+						"reading": "いまにもあめがふりそうだ。",
+						"translation": "Parece que vai começar a chover a qualquer momento.",
+						"focus": "そう",
+						"distractors": [
+							"よう",
+							"みたい",
+							"らしい"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"まるで"
+				]
+			}
+		},
+		{
+			"row": 57,
+			"label": "ことか (how …!)",
+			"lesson": {
+				"id": "n3-koto-ka",
+				"level": "n3",
+				"title": "ことか: como …!, quantas vezes …!",
+				"summary": "Palavra interrogativa + forma simples + ことか é uma exclamação de sentimento forte: como fiquei feliz, quantas vezes telefonei.",
+				"pattern": [
+					"どんなに / なんと / どれだけ + forma simples + ことか",
+					"何度 V-た ことか"
+				],
+				"body": [
+					"ことか vem depois de um verbo ou de um adjetivo em い na forma simples (長いことか, うれしかったことか); um adjetivo em な leva な ou である. Aparece quase sempre com uma palavra de grau como どんなに, なんと, どれだけ, どれほど ou 何度. Não é uma pergunta verdadeira: significa que o sentimento foi tão forte que não há palavras para o exprimir. O tom é um pouco literário ou dramático.",
+					"O exemplo de contraste usa ことがある (acontecer às vezes): たまに朝ご飯を食べないことがある. Ambos usam o nome こと, mas ことがある limita-se a informar que uma coisa acontece de vez em quando, sem emoção.",
+					"Um erro frequente é deixar de fora a palavra de grau. うれしかったことか, sozinho, soa incompleto; diz-se どんなにうれしかったことか."
+				],
+				"examples": [
+					{
+						"id": "n3-koto-ka-1",
+						"text": "合格の知らせを聞いて、どんなにうれしかったことか。",
+						"reading": "ごうかくのしらせをきいて、どんなにうれしかったことか。",
+						"translation": "Como fiquei feliz ao saber que tinha passado!",
+						"focus": "ことか",
+						"distractors": [
+							"ことが",
+							"わけか",
+							"ことに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-ka-2",
+						"text": "一人で過ごす夜は、なんと長いことか。",
+						"reading": "ひとりですごすよるは、なんとながいことか。",
+						"translation": "Como são longas as noites que se passam sozinho!",
+						"focus": "長い",
+						"distractors": [
+							"長く",
+							"長さ",
+							"長くて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-ka-3",
+						"text": "何度電話したことか。",
+						"reading": "なんどでんわしたことか。",
+						"translation": "Quantas vezes eu telefonei!",
+						"focus": "何度",
+						"distractors": [
+							"一度",
+							"少し",
+							"全然"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-koto-ka-4",
+						"text": "家族の笑顔に、どれだけ助けられたことか。",
+						"reading": "かぞくのえがおに、どれだけたすけられたことか。",
+						"translation": "Quanto me ajudaram os sorrisos da minha família!",
+						"focus": "どれだけ",
+						"distractors": [
+							"少しも",
+							"決して",
+							"まったく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n3-koto-ka-5",
+						"text": "たまに朝ご飯を食べないことがある。",
+						"reading": "たまにあさごはんをたべないことがある。",
+						"translation": "Às vezes acontece não tomar o pequeno-almoço.",
+						"focus": "ことが",
+						"distractors": [
+							"ことか",
+							"ものか",
+							"わけか"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 57,
+			"label": "ものか (no way!)",
+			"lesson": {
+				"id": "n3-mono-ka",
+				"level": "n3",
+				"title": "ものか: nem pensar, era o que faltava",
+				"summary": "V (forma de dicionário) / forma simples + ものか (informal もんか, cortês ものですか) é uma negação forte: nunca na vida, era o que faltava!",
+				"pattern": [
+					"V (forma de dicionário) ものか / もんか",
+					"Forma simples + ものですか (cortês)",
+					"誰が 〜 ものか"
+				],
+				"body": [
+					"ものか vem depois da forma simples de um verbo ou de um adjetivo em い (行くものか, 信じるものか); um nome ou um adjetivo em な leva な (平気なものか). Parece uma pergunta, mas significa, com força, o contrário: 二度と行くものか quer dizer «nunca mais lá volto». É um efeito próximo do «lá» português em «eu lá acredito nisso!». もんか é mais informal; ものですか (muitas vezes もんですか) é cortês, mas continua a ser emotivo. Com 誰が significa que ninguém o faria: 誰がそんなことをするものですか. Quando se nega um adjetivo em い com なんか, acrescenta-se ある antes de ものか: 寂しくなんかあるものか.",
+					"O exemplo de contraste usa もの no fim de uma frase informal para dar uma desculpa ou uma razão, muitas vezes com だって: だって、知らなかったんだもの. Sem か, もの explica; com か, nega.",
+					"Um erro frequente é usar a forma volitiva ou a forma em て antes de ものか: 信じようものか está errado; diz-se 信じるものか."
+				],
+				"examples": [
+					{
+						"id": "n3-mono-ka-1",
+						"text": "あんな店、二度と行くものか。",
+						"reading": "あんなみせ、にどといくものか。",
+						"translation": "Àquela loja nunca mais volto, era o que faltava!",
+						"focus": "ものか",
+						"distractors": [
+							"ことか",
+							"わけか",
+							"ものが"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mono-ka-2",
+						"text": "あんなやつに、負けるもんか。",
+						"reading": "あんなやつに、まけるもんか。",
+						"translation": "Eu, perder contra um tipo daqueles? Nem pensar!",
+						"focus": "もんか",
+						"distractors": [
+							"もんが",
+							"ことか",
+							"もんに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mono-ka-3",
+						"text": "彼の言うことなんか、信じるものか。",
+						"reading": "かれのいうことなんか、しんじるものか。",
+						"translation": "Eu lá acredito no que ele diz!",
+						"focus": "信じる",
+						"distractors": [
+							"信じて",
+							"信じ",
+							"信じよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mono-ka-4",
+						"text": "寂しくなんかあるものか。",
+						"reading": "さびしくなんかあるものか。",
+						"translation": "Sentir-me sozinho, eu? Nem pensar!",
+						"focus": "ある",
+						"distractors": [
+							"いる",
+							"です",
+							"だ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mono-ka-5",
+						"text": "誰がそんなことをするものですか。",
+						"reading": "だれがそんなことをするものですか。",
+						"translation": "Quem é que faria uma coisa dessas?! (ou seja, ninguém)",
+						"focus": "ものですか",
+						"distractors": [
+							"ことですか",
+							"ものがですか",
+							"ものにですか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n3-mono-ka-6",
+						"text": "だって、知らなかったんだもの。",
+						"reading": "だって、しらなかったんだもの。",
+						"translation": "Mas é que eu não sabia!",
+						"focus": "もの",
+						"distractors": [
+							"こと",
+							"わけ",
+							"はず"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ものか"
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2215 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Congiuntivo imperfetto: forms",
+			"lesson": {
+				"id": "b1-subjunctive-imperfect-forms",
+				"level": "b1",
+				"title": "Congiuntivo imperfetto: che parlassi, che fossi",
+				"summary": "Congiuntivo imperfetto dibina daripada kata dasar imperfetto: parlavo → parlassi, facevo → facessi, dicevo → dicessi. Akhirannya -ssi, -ssi, -sse, -ssimo, -ste, -ssero. Hanya essere (fossi), dare (dessi) dan stare (stessi) tidak sekata.",
+				"pattern": [
+					"-are: parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero",
+					"-ere: prendessi... · -ire: dormissi... · facevo → facessi, bevevo → bevessi",
+					"essere: fossi, fossi, fosse, fossimo, foste, fossero · dare: dessi · stare: stessi"
+				],
+				"body": [
+					"Congiuntivo imperfetto ialah bentuk subjunktif yang diperlukan selepas kata kerja utama dalam kala lampau atau kondisional (Volevo che tu venissi, Vorrei che tu venissi), selepas se dalam syarat andaian (Se avessi tempo...) dan selepas come se. Bentuknya sangat sekata. Ambil kata dasar infinitif -are, -ere atau -ire, kekalkan vokal konjugasinya dan tambahkan -ssi, -ssi, -sse, -ssimo, -ste, -ssero: parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero; prendessi, prendesse, prendessimo; dormissi, dormisse, dormissero. Avere sekata: avessi, avesse, avessimo, aveste, avessero. Bentuk io dan tu sama (che io parlassi, che tu parlassi), jadi tambahkan kata ganti nama jika orangnya tidak jelas daripada konteks.",
+					"Kata kerja yang mempunyai kata dasar panjang dalam imperfetto mengekalkan kata dasar itu di sini juga, dan ini sangat membantu: fare (facevo) → facessi, dire (dicevo) → dicessi, bere (bevevo) → bevessi, porre (ponevo) → ponessi, tradurre (traducevo) → traducessi. Jadi, jika anda tahu imperfetto, anda tahu congiuntivo imperfetto. Yang benar-benar tidak sekata hanyalah essere (fossi, fossi, fosse, fossimo, foste, fossero), dare (dessi, dessi, desse, dessimo, deste, dessero) dan stare (stessi, stessi, stesse, stessimo, steste, stessero). Tekanan suara kekal pada vokal sebelum -ss-, termasuk dalam bentuk yang panjang: parlàssimo, parlàssero, fóssero (aksen ini tidak ditulis).",
+					"Pelajar sering berkata dassi dan stassi kerana meniru parlassi; bentuk bakunya ialah dessi dan stessi. Jangan kelirukan kala ini dengan passato remoto: parlaste ialah bentuk voi bagi kedua-duanya, tetapi tu parlasti (passato remoto) bukan che tu parlassi, dan venisti bukan venissi. Dalam pertuturan harian anda akan mendengar imperfetto indikatif sebagai gantinya (volevo che venivi); ini sangat lazim tetapi tidak baku, jadi pakailah subjunktif dalam tulisan dan pertuturan yang cermat. Kata kerja bahasa Melayu tidak mempunyai bentuk subjunktif (Saya mahu awak datang), maka penutur bahasa Melayu perlu melatih telinga untuk menangkap akhiran-akhiran ini."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-imperfect-forms-1",
+						"text": "Volevo che tu venissi alla festa.",
+						"translation": "Saya mahu awak datang ke parti itu. (kemahuan pada masa lampau)",
+						"focus": "venissi",
+						"distractors": [
+							"venisti",
+							"venga",
+							"venivi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-2",
+						"text": "Speravamo che il treno arrivasse in orario.",
+						"translation": "Kami berharap kereta api itu tiba tepat pada masanya. (harapan pada masa lampau)",
+						"focus": "arrivasse",
+						"distractors": [
+							"arrivassi",
+							"arrivi",
+							"arrivava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-3",
+						"text": "Se fossi in te, accetterei subito.",
+						"translation": "Kalau saya jadi awak, saya akan terima terus.",
+						"focus": "fossi",
+						"distractors": [
+							"sarei",
+							"ero",
+							"sia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-4",
+						"text": "Il medico voleva che io bevessi più acqua.",
+						"translation": "Doktor mahu saya minum lebih banyak air. (pada masa lampau)",
+						"focus": "bevessi",
+						"distractors": [
+							"bevassi",
+							"bevesse",
+							"bevvi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-5",
+						"text": "Pensavano che noi facessimo tardi.",
+						"translation": "Mereka sangka kami akan lewat.",
+						"focus": "facessimo",
+						"distractors": [
+							"fassimo",
+							"facciamo",
+							"facessero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-6",
+						"text": "Vorrei che mi dessi una mano.",
+						"translation": "Saya harap awak dapat menghulurkan bantuan kepada saya. (permintaan sopan dengan vorrei)",
+						"focus": "dessi",
+						"distractors": [
+							"dassi",
+							"dai",
+							"daresti"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-7",
+						"text": "Avevo paura che i bambini stessero male.",
+						"translation": "Saya takut kanak-kanak itu sakit. (ketakutan pada masa lampau)",
+						"focus": "stessero",
+						"distractors": [
+							"stassero",
+							"stiano",
+							"starebbero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-8",
+						"text": "Era necessario che voi diceste la verità.",
+						"translation": "Ketika itu, kamu semua perlu bercakap benar.",
+						"focus": "diceste",
+						"distractors": [
+							"dicessi",
+							"dite",
+							"dicevate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Congiuntivo imperfetto and trapassato: concordance of tenses",
+			"lesson": {
+				"id": "b1-subjunctive-imperfect-uses",
+				"level": "b1",
+				"title": "Keselarasan kala: pensavo che fosse, credevo che fosse partito",
+				"summary": "Selepas kata kerja utama kala kini, pakai congiuntivo presente untuk masa yang sama (penso che sia) dan passato untuk yang lebih awal (sia partito). Selepas kala lampau atau kondisional, pakai imperfetto untuk masa yang sama (pensavo che fosse) dan trapassato untuk yang lebih awal (fosse partito).",
+				"pattern": [
+					"kata kerja utama kala kini: Penso che sia a casa. / Penso che sia già partito.",
+					"kata kerja utama kala lampau: Pensavo che fosse a casa. / Pensavo che fosse già partito.",
+					"peristiwa kemudian: Pensavo che sarebbe venuto. · Vorrei che tu venissi."
+				],
+				"body": [
+					"Bahasa Itali menyelaraskan kala subjunktif dengan kala kata kerja utama. Inilah consecutio temporum. Apabila kata kerja utama dalam kala kini (penso, credo, è strano), pakai congiuntivo presente untuk sesuatu yang berlaku pada masa yang sama dan congiuntivo passato untuk sesuatu yang lebih awal: Penso che Marco sia a casa; Penso che sia già partito. Apabila kata kerja utama dalam kala lampau (pensavo, ho pensato, credevo, avevo paura), seluruh sistem berundur: congiuntivo imperfetto untuk masa yang sama dan congiuntivo trapassato (avessi atau fossi + partisipel lampau) untuk masa yang lebih awal: Pensavo che Marco fosse a casa (Saya sangka Marco ada di rumah); Pensavo che fosse già partito (Saya sangka dia sudah bertolak). Non pensavo che avessero già venduto la casa.",
+					"Untuk sesuatu yang berlaku selepas kata kerja utama kala lampau, bahasa Itali memakai condizionale passato, iaitu masa depan dilihat dari masa lampau: Ero sicuro che sarebbe arrivata in tempo (Saya yakin dia akan tiba tepat pada masanya); Pensavo che mi avresti chiamato. Kata kerja utama kondisional yang menyatakan keinginan (vorrei, preferirei, mi piacerebbe) diikuti oleh congiuntivo imperfetto, walaupun maksudnya tentang masa kini: Vorrei che tu mi ascoltassi; Preferirei che non fumaste in casa. Ungkapan tak peribadi mengikut peraturan yang sama: È meglio che tu non glielo dica (sekarang), tetapi Era meglio che tu non glielo dicessi (ketika itu).",
+					"Dalam bahasa Melayu, kata kerja dalam klausa selepas bahawa tidak berubah mengikut kata kerja utama, maka pelajar mudah menulis Vorrei che tu mi ascolti atau Pensavo che lui sia stanco; selepas vorrei dan selepas kata kerja utama kala lampau, subjunktif mesti dalam imperfetto: Vorrei che tu mi ascoltassi, Pensavo che fosse stanco. Pelajar juga menterjemahkan akan tiba dengan kondisional kala kini (Ero sicuro che arriverebbe); bahasa Itali memerlukan condizionale passato, sarebbe arrivata, walaupun peristiwa itu belum berlaku. Ada juga yang langsung lupa akan subjunktif selepas kata kerja berfikir (Pensavo che è a casa); dalam bahasa Itali, kata kerja pendapat dan kepercayaan memerlukan subjunktif: Pensavo che fosse a casa. Dalam pertuturan, imperfetto indikatif sering kedengaran (pensavo che era a casa); itu bahasa basahan, bukan bahasa baku."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-imperfect-uses-1",
+						"text": "Pensavo che Marco fosse a casa.",
+						"translation": "Saya sangka Marco ada di rumah. (tadi saya menyangka begitu)",
+						"focus": "fosse",
+						"distractors": [
+							"sia",
+							"sarà",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-2",
+						"text": "Credevo che tu fossi già partito.",
+						"translation": "Saya sangka awak sudah bertolak. (tadi saya menyangka begitu)",
+						"focus": "fossi",
+						"distractors": [
+							"sei",
+							"sia",
+							"sarai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-3",
+						"text": "Non pensavo che avessero già venduto la casa.",
+						"translation": "Saya tidak sangka mereka sudah menjual rumah itu.",
+						"focus": "avessero",
+						"distractors": [
+							"abbiano",
+							"hanno",
+							"avessimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-4",
+						"text": "Ero sicuro che sarebbe arrivata in tempo.",
+						"translation": "Ketika itu saya yakin dia (perempuan) akan tiba tepat pada masanya.",
+						"focus": "sarebbe arrivata",
+						"distractors": [
+							"arriverebbe",
+							"sarà arrivata",
+							"sia arrivata"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-5",
+						"text": "Vorrei che tu mi ascoltassi.",
+						"translation": "Alangkah baiknya kalau awak mendengar kata-kata saya. (keinginan dengan vorrei)",
+						"focus": "ascoltassi",
+						"distractors": [
+							"ascolti",
+							"ascolterai",
+							"ascoltavi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-6",
+						"text": "Mi sembra che adesso tu sia stanco.",
+						"translation": "Nampaknya awak letih sekarang.",
+						"focus": "sia",
+						"distractors": [
+							"fossi",
+							"sarai",
+							"saresti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-7",
+						"text": "Era meglio che tu non glielo dicessi.",
+						"translation": "Ketika itu, lebih baik awak tidak memberitahu dia tentang hal itu.",
+						"focus": "dicessi",
+						"distractors": [
+							"dica",
+							"dici",
+							"diresti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-8",
+						"text": "Speravo che voi aveste già trovato casa.",
+						"translation": "Saya berharap kamu semua sudah mendapat rumah. (harapan pada masa lampau)",
+						"focus": "aveste",
+						"distractors": [
+							"abbiate",
+							"avete",
+							"avessimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Periodo ipotetico: real",
+			"lesson": {
+				"id": "b1-if-clauses-real",
+				"level": "b1",
+				"title": "Syarat nyata: se piove, resto a casa",
+				"summary": "Syarat nyata ialah syarat yang memang boleh berlaku: se + presente, kemudian presente atau imperatif (se piove, resto a casa; se finisci, chiamami), atau se + futuro, kemudian futuro (se domani farà bello, andremo al mare). Jangan pakai kondisional atau subjunktif selepas se di sini.",
+				"pattern": [
+					"se + presente → presente atau imperatif: Se piove, resto a casa. / Se finisci presto, chiamami.",
+					"se + futuro → futuro: Se domani farà bel tempo, andremo al mare.",
+					"se + kala lampau → presente: Se hai finito, puoi andare. · Sbrigati, altrimenti perdi il treno."
+				],
+				"body": [
+					"Periodo ipotetico della realtà menyatakan syarat yang mungkin benar atau mungkin menjadi kenyataan. Kata kerja selepas se dalam bentuk indikatif. Untuk kebenaran umum dan masa depan yang dekat, pakai presente dalam kedua-dua bahagian: Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. Bahagian kedua boleh juga berupa imperatif: Se finisci presto, chiamami. Klausa se boleh berada di depan atau di belakang: Resto a casa se piove. Untuk sesuatu pada masa lampau yang mungkin benar, pakai kala lampau selepas se: Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. Untuk kebiasaan pada masa lampau, pakai imperfetto dalam kedua-dua bahagian: Quando ero piccolo, se pioveva restavamo a casa.",
+					"Bahasa Itali boleh memakai futuro selepas se apabila kedua-dua bahagian tentang masa depan: Se domani farà bel tempo, andremo al mare. Dalam bahasa Melayu, akan biasanya cukup dalam bahagian kedua (Jika cuaca baik esok, kita akan ke pantai), tetapi di sini futuro muncul dalam kedua-dua bahagian. Ini betul dan agak lazim, terutamanya dalam tulisan; dalam pertuturan, presente lebih kerap dipakai dalam kedua-dua bahagian (Se domani fa bel tempo, andiamo al mare). Jika bahagian se dalam futuro, bahagian yang satu lagi juga dalam futuro (atau imperatif: Se verrai a Roma, chiamami); selepas presente, bahagian yang satu lagi boleh dalam presente atau futuro (Se domani piove, resto a casa atau resterò a casa). Untuk menyatakan kalau tidak, pakai altrimenti atau se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+					"Kesilapan yang paling kerap ialah memakai kondisional atau subjunktif dalam syarat nyata (se pioverebbe, se piova). Dalam syarat nyata, se diikuti oleh indikatif. Untuk sesuatu yang pasti berlaku, bahasa Itali memakai quando, bukan se, seperti beza antara apabila dengan jika: Quando arrivo a casa, ti scrivo (saya pasti sampai di rumah), tetapi Se arrivo in tempo, ti chiamo (mungkin saya tidak sempat). Kalau dalam pertuturan bahasa Melayu boleh dipakai untuk kedua-duanya, jadi fikirkan dahulu maksud yang mana. Syarat yang sukar atau mustahil berlaku (se avessi tempo, se avessi saputo) dibincangkan dalam pelajaran seterusnya."
+				],
+				"examples": [
+					{
+						"id": "b1-if-clauses-real-1",
+						"text": "Se piove, resto a casa.",
+						"translation": "Jika hujan turun, saya duduk di rumah.",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovesse",
+							"pioverebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-2",
+						"text": "Se finisci presto, chiamami.",
+						"translation": "Kalau awak habis awal, telefon saya.",
+						"focus": "chiamami",
+						"distractors": [
+							"chiamarmi",
+							"chiameresti",
+							"chiamassi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-3",
+						"text": "Se domani farà bel tempo, andremo al mare.",
+						"translation": "Jika cuaca baik esok, kita akan pergi ke pantai.",
+						"focus": "andremo",
+						"distractors": [
+							"andremmo",
+							"andassimo",
+							"andati"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-4",
+						"text": "Quando ero piccolo, se pioveva restavamo a casa.",
+						"translation": "Semasa saya kecil, jika hujan turun kami duduk di rumah.",
+						"focus": "pioveva",
+						"distractors": [
+							"piovesse",
+							"piova",
+							"pioverebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-5",
+						"text": "Se hai fame, c'è della pasta in frigo.",
+						"translation": "Kalau awak lapar, ada pasta di dalam peti sejuk.",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"avresti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-6",
+						"text": "Se non ti sbrighi, perdi il treno.",
+						"translation": "Kalau awak tidak cepat, awak akan terlepas kereta api.",
+						"focus": "perdi",
+						"distractors": [
+							"perdessi",
+							"perda",
+							"perso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-7",
+						"text": "Se avete già mangiato, possiamo partire.",
+						"translation": "Kalau kamu semua sudah makan, kita boleh bertolak.",
+						"focus": "avete",
+						"distractors": [
+							"abbiate",
+							"aveste",
+							"avreste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-8",
+						"text": "Mangia qualcosa, altrimenti ti viene fame.",
+						"translation": "Makanlah sesuatu, kalau tidak nanti awak lapar.",
+						"focus": "altrimenti",
+						"distractors": [
+							"invece",
+							"anzi",
+							"dunque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Periodo ipotetico: possible and impossible",
+			"lesson": {
+				"id": "b1-if-clauses-hypothetical",
+				"level": "b1",
+				"title": "Syarat andaian: se avessi tempo, verrei; se avessi saputo, sarei venuto",
+				"summary": "Sukar berlaku atau tidak benar sekarang: se + congiuntivo imperfetto, kemudian condizionale presente (se avessi tempo, verrei). Tidak berlaku dahulu: se + congiuntivo trapassato, kemudian condizionale passato (se avessi saputo, sarei venuto). Jangan pakai kondisional selepas se dalam syarat.",
+				"pattern": [
+					"kini atau nanti, sukar berlaku: se + cong. imperfetto → condizionale: Se avessi tempo, verrei.",
+					"lampau, tidak berlaku: se + cong. trapassato → cond. passato: Se avessi saputo, sarei venuto.",
+					"campuran: Se mi avessi ascoltato, adesso non saresti in questa situazione."
+				],
+				"body": [
+					"Apabila sesuatu syarat sukar berlaku atau bertentangan dengan kenyataan sekarang, kata kerja selepas se memakai congiuntivo imperfetto dan bahagian yang satu lagi memakai condizionale presente: Se avessi tempo, verrei con voi (saya tidak ada masa). Se fossi ricco, comprerei una casa al mare. Che cosa faresti se vincessi alla lotteria? Se fossi in te ialah cara biasa untuk memberi nasihat: Se fossi in te, ci penserei due volte. Bandingkan Se ho tempo, vengo (itu mungkin) dengan Se avessi tempo, verrei (saya rasa saya tidak akan ada masa). Bentuknya kelihatan seperti kala lampau, tetapi maksudnya tentang masa kini atau masa depan.",
+					"Apabila syarat itu tentang masa lampau dan tidak berlaku, pakai congiuntivo trapassato selepas se (avessi atau fossi + partisipel) dan condizionale passato dalam bahagian yang satu lagi: Se avessi saputo, sarei venuto (saya tidak tahu, jadi saya tidak datang). Se fossimo partiti prima, non avremmo perso il treno. Kedua-dua bahagian boleh juga merujuk kepada masa yang berlainan: syarat lampau yang tidak berlaku dengan akibat pada masa kini memakai condizionale presente: Se mi avessi ascoltato, adesso non saresti in questa situazione. Dalam pertuturan santai, orang Itali sangat kerap memakai imperfetto indikatif dalam kedua-dua bahagian untuk masa lampau (Se lo sapevo, venivo); anda akan mendengarnya di mana-mana, tetapi dalam bahasa Itali yang cermat, tulis dan sebutlah Se l'avessi saputo, sarei venuto.",
+					"Se io sarei ialah kesilapan yang paling ketara bagi orang Itali; dalam syarat, kondisional tidak boleh dipakai selepas se. Sebut se fossi, se avessi, se potessi; kondisional hanya dipakai dalam bahagian yang satu lagi. Dalam bahasa Melayu, kalau tidak mengubah kata kerja: Kalau saya tahu, saya datang boleh merujuk kepada syarat nyata atau andaian, dan hanya konteks atau kata seperti dahulu dan tentu menjelaskannya. Dalam bahasa Itali anda mesti memilih bentuknya. Pelajar juga mengelirukan bentuk lampau: kalaulah saya tahu ketika itu ialah se avessi saputo, bukan se ho saputo atau se avrei saputo. Bina ayat Kalaulah saya tahu ketika itu, tentu saya sudah datang sebahagian demi sebahagian: syarat = avessi saputo, akibat = sarei venuto, dengan pilihan antara avere dengan essere yang sama seperti dalam passato prossimo."
+				],
+				"examples": [
+					{
+						"id": "b1-if-clauses-hypothetical-1",
+						"text": "Se avessi tempo, verrei con voi.",
+						"translation": "Kalaulah saya ada masa, tentu saya ikut kamu semua. (tetapi saya tidak ada masa)",
+						"focus": "avessi",
+						"distractors": [
+							"avrei",
+							"abbia",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-2",
+						"text": "Se fossi ricco, comprerei una casa al mare.",
+						"translation": "Kalaulah saya kaya, saya akan membeli rumah di tepi laut.",
+						"focus": "comprerei",
+						"distractors": [
+							"comprassi",
+							"compro",
+							"comprerò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-3",
+						"text": "Se avessi saputo, sarei venuto.",
+						"translation": "Kalaulah saya tahu ketika itu, tentu saya sudah datang.",
+						"focus": "avessi saputo",
+						"distractors": [
+							"avrei saputo",
+							"ho saputo",
+							"avessi sapere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-4",
+						"text": "Se fossimo partiti prima, non avremmo perso il treno.",
+						"translation": "Kalaulah kami bertolak lebih awal tadi, tentu kami tidak terlepas kereta api.",
+						"focus": "avremmo perso",
+						"distractors": [
+							"avessimo perso",
+							"abbiamo perso",
+							"perderemo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-5",
+						"text": "Se mi avessi ascoltato, adesso non saresti in questa situazione.",
+						"translation": "Kalaulah awak mendengar kata saya dahulu, tentu awak tidak berada dalam keadaan ini sekarang.",
+						"focus": "saresti",
+						"distractors": [
+							"saresti stato",
+							"fossi",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-6",
+						"text": "Che cosa faresti se vincessi alla lotteria?",
+						"translation": "Apakah yang akan awak lakukan seandainya awak menang loteri?",
+						"focus": "vincessi",
+						"distractors": [
+							"vinceresti",
+							"vinca",
+							"vinto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-7",
+						"text": "Se fosse stato più attento, non sarebbe caduto.",
+						"translation": "Kalaulah dia lebih berhati-hati tadi, tentu dia tidak jatuh.",
+						"focus": "fosse stato",
+						"distractors": [
+							"sarebbe stato",
+							"sia stato",
+							"era stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-8",
+						"text": "Se fossi in te, ci penserei due volte.",
+						"translation": "Kalau saya jadi awak, saya akan fikir dua kali.",
+						"focus": "fossi",
+						"distractors": [
+							"sarei",
+							"sono",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Come se + congiuntivo imperfetto; magari",
+			"lesson": {
+				"id": "b1-come-se",
+				"level": "b1",
+				"title": "Come se fosse, magari fosse vero",
+				"summary": "Come se (seolah-olah) selalu diikuti oleh subjunktif: imperfetto untuk masa yang sama (parla come se fosse il capo), trapassato untuk yang lebih awal (come se avessi detto una stupidaggine). Magari + congiuntivo imperfetto ialah harapan (magari fosse vero!); magari + indikatif bermaksud mungkin.",
+				"pattern": [
+					"come se + cong. imperfetto: Parla come se fosse il capo.",
+					"come se + cong. trapassato: Mi guardava come se avessi detto una stupidaggine.",
+					"harapan: Magari fosse vero! Se solo mi avessi chiamato! · mungkin: Magari domani viene."
+				],
+				"body": [
+					"Come se membandingkan keadaan sebenar dengan keadaan yang dibayangkan. Ungkapan ini selalu diikuti oleh subjunktif, dan kalanya tidak bergantung pada kata kerja utama: pakai congiuntivo imperfetto apabila perkara yang dibayangkan itu berlaku pada masa yang sama (Parla come se fosse il capo; Parlava come se fosse il capo) dan congiuntivo trapassato apabila perkara itu berlaku lebih awal (Mi guardava come se avessi detto una stupidaggine). Si comportava come se ci conoscessimo da anni. Satu frasa tetap yang sangat lazim ialah come se niente fosse, seolah-olah tiada apa-apa yang berlaku: Ha continuato a lavorare come se niente fosse.",
+					"Magari mempunyai dua kegunaan. Apabila diikuti oleh congiuntivo imperfetto atau trapassato, kata ini menyatakan harapan yang sukar atau mustahil tercapai, seperti kalaulah atau alangkah baiknya jika: Magari fosse vero! Magari avessi più tempo! Magari l'avessi saputo prima! Bersendirian sebagai jawapan, Magari! bermaksud Alangkah baiknya! Se solo mempunyai fungsi yang sama: Se solo mi avessi chiamato! Apabila diikuti oleh indikatif, magari ialah adverba harian yang bermaksud mungkin atau barangkali: Magari domani viene anche Paolo. Magari ci vediamo stasera. Jadi Magari viene (mungkin dia datang) dan Magari venisse! (kalaulah dia datang!) ialah dua ayat yang sangat berbeza.",
+					"Selepas seolah-olah atau seperti, kata kerja bahasa Melayu tidak berubah (dia bercakap seolah-olah dia ketua), maka pelajar mudah menulis come se è il capo; bahasa Itali memerlukan come se fosse. Kondisional salah selepas come se, sama seperti selepas se dalam syarat: come se fosse, bukan come se sarebbe. Jangan pakai congiuntivo presente selepas come se atau selepas magari yang menyatakan harapan (magari sia vero ✗). Harapan dengan magari ialah sebahagian daripada pertuturan harian di seluruh Itali; dalam tulisan formal anda mungkin juga menemui volesse il cielo che, yang kedengaran kuno."
+				],
+				"examples": [
+					{
+						"id": "b1-come-se-1",
+						"text": "Parla come se fosse il capo.",
+						"translation": "Dia bercakap seolah-olah dia ketua.",
+						"focus": "fosse",
+						"distractors": [
+							"è",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-2",
+						"text": "Mi guardava come se avessi detto una stupidaggine.",
+						"translation": "Dia memandang saya seolah-olah saya telah berkata sesuatu yang bodoh.",
+						"focus": "avessi detto",
+						"distractors": [
+							"avrei detto",
+							"ho detto",
+							"abbia detto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-3",
+						"text": "Fa freddo come se fossimo a gennaio.",
+						"translation": "Cuaca sejuk seolah-olah kita berada dalam bulan Januari.",
+						"focus": "fossimo",
+						"distractors": [
+							"siamo",
+							"saremmo",
+							"siamo stati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-4",
+						"text": "Magari fosse vero!",
+						"translation": "Kalaulah itu benar!",
+						"focus": "fosse",
+						"distractors": [
+							"fossi",
+							"sia",
+							"foste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-5",
+						"text": "Ha continuato a lavorare come se niente fosse.",
+						"translation": "Dia terus bekerja seolah-olah tiada apa-apa yang berlaku.",
+						"focus": "fosse",
+						"distractors": [
+							"era",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-6",
+						"text": "Magari domani viene anche Paolo.",
+						"translation": "Mungkin esok Paolo datang juga.",
+						"focus": "Magari",
+						"distractors": [
+							"Come se",
+							"Se solo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-7",
+						"text": "Se solo mi avessi chiamato!",
+						"translation": "Kalaulah awak menelefon saya hari itu!",
+						"focus": "avessi chiamato",
+						"distractors": [
+							"avresti chiamato",
+							"hai chiamato",
+							"abbia chiamato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-8",
+						"text": "Si comportava come se ci conoscessimo da anni.",
+						"translation": "Dia berkelakuan seolah-olah kami sudah bertahun-tahun saling mengenali.",
+						"focus": "conoscessimo",
+						"distractors": [
+							"conosciamo",
+							"conosceremmo",
+							"conoscevamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Reported speech: dice che, chiede se",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "Cakap pindah: dice che, chiede se, dice di",
+				"summary": "Dengan kata kerja pelapor dalam kala kini, kala tidak berubah: “Sono stanca” → Dice che è stanca. Soalan ya atau tidak memakai se (mi chiede se ho fame), soalan lain mengekalkan kata tanyanya; perintah menjadi di + infinitif (dice di aspettare). Orang dan kata ganti nama berubah.",
+				"pattern": [
+					"penyata: “Arrivo domani.” → Scrive che arriva domani.",
+					"soalan: “Hai fame?” → Mi chiede se ho fame. · “Dove abitate?” → Vuole sapere dove abitiamo.",
+					"perintah: “Aspettate qui!” → Dice di aspettare qui."
+				],
+				"body": [
+					"Untuk melaporkan apa yang dikatakan, difikirkan atau ditanya oleh seseorang sekarang, pakai kata kerja pelapor dalam kala kini (dice, scrive, racconta, chiede, domanda, vuole sapere) dan kekalkan kala kata-kata asal: “Arriverò domani sera” → Marco scrive che arriverà domani sera. “Il museo chiude alle sei” → La guida ci dice che il museo chiude alle sei. Yang berubah ialah orangnya: kata kerja, kata ganti nama dan kata milik beralih kepada sudut pandangan orang yang melaporkan. “Non mi piace il pesce” → Anna dice che non le piace il pesce. “Questa è mia sorella” → Dice che quella è sua sorella. Selepas dire dengan indikatif, che tidak boleh digugurkan, sedangkan bahawa dalam bahasa Melayu sering digugurkan: Dice che è stanca, bukan Dice è stanca.",
+					"Soalan ya atau tidak dimulakan dengan se (sama ada): “Hai fame?” → Mi chiede se ho fame. “Puoi aiutarmi?” → Ti chiedo se puoi aiutarmi. Soalan dengan kata tanya mengekalkan kata tanya itu, tanpa che: Vogliono sapere dove abitiamo; Gli domando quanto costa il biglietto; Mi chiede perché sono in ritardo. Dalam tulisan bahasa Itali yang cermat, kata kerja soalan tak langsung boleh juga dalam bentuk subjunktif (Mi chiede dove io abiti); dalam pertuturan, indikatif adalah biasa dan betul sepenuhnya. Perintah atau permintaan menjadi di + infinitif: “Aspettate qui!” → Il capo dice di aspettare qui. “Non toccare!” → Mi dice di non toccare.",
+					"Penutur bahasa Melayu mudah meninggalkan che selepas dice, kerana Dia kata dia letih sudah lengkap tanpa bahawa. Dalam soalan pula, pelajar sering melakukan yang sebaliknya dan menambah che (chiede che se, vuole sapere che dove); se dan kata tanya berdiri sendiri. Bahasa Itali mengekalkan susunan kata biasa selepas se: mi chiede se ho fame. Pelajar menterjemahkan menyuruh kami tunggu sebagai dice aspettare atau dice che aspettare; perintah memerlukan di: dice di aspettare. Ingat untuk menukar kata ganti nama: “mi piace” yang dilaporkan tentang Anna menjadi le piace (gli piace untuk lelaki); gli untuk perempuan ialah bahasa basahan, bukan bahasa baku."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Mi chiede se ho fame.",
+						"translation": "Dia bertanya kepada saya sama ada saya lapar.",
+						"focus": "se",
+						"distractors": [
+							"che",
+							"cosa",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Il capo dice di aspettare qui.",
+						"translation": "Ketua menyuruh tunggu di sini.",
+						"focus": "di aspettare",
+						"distractors": [
+							"aspettare",
+							"che aspettare",
+							"di aspetta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Marco scrive che arriverà domani sera.",
+						"translation": "Marco menulis bahawa dia akan tiba malam esok.",
+						"focus": "arriverà",
+						"distractors": [
+							"arrivasse",
+							"arrivato",
+							"arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Vogliono sapere dove abitiamo.",
+						"translation": "Mereka ingin tahu di mana kami tinggal.",
+						"focus": "dove",
+						"distractors": [
+							"che dove",
+							"dove che",
+							"se dove"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Ti chiedo se puoi aiutarmi.",
+						"translation": "Saya bertanya sama ada awak boleh membantu saya.",
+						"focus": "puoi",
+						"distractors": [
+							"possi",
+							"potere",
+							"potuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Anna dice che non le piace il pesce.",
+						"translation": "Anna berkata bahawa dia tidak suka ikan. (Anna sendiri yang tidak suka)",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"lei",
+							"li"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Gli domando quanto costa il biglietto.",
+						"translation": "Saya bertanya kepadanya berapa harga tiket itu.",
+						"focus": "quanto",
+						"distractors": [
+							"che quanto",
+							"se quanto",
+							"quanti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-8",
+						"text": "La guida ci dice che il museo chiude alle sei.",
+						"translation": "Pemandu pelancong memberitahu kami bahawa muzium itu tutup pada pukul enam.",
+						"focus": "chiude",
+						"distractors": [
+							"chiudesse",
+							"chiuso",
+							"chiudere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Reported speech in the past: ha detto che... tense changes",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "Cakap pindah pada masa lampau: ha detto che sarebbe venuto",
+				"summary": "Selepas kata kerja pelapor kala lampau, kala berundur: presente → imperfetto, passato prossimo → trapassato prossimo, futuro → condizionale passato (ha detto che sarebbe venuto). Perintah menjadi di + infinitif; kata keterangan masa berubah (domani → il giorno dopo).",
+				"pattern": [
+					"“Sono stanca.” → Ha detto che era stanca. · “Ho perso le chiavi.” → Ha detto che aveva perso le chiavi.",
+					"“Verrò domani.” → Ha detto che sarebbe venuto il giorno dopo.",
+					"“Non copiate!” → Ci ha detto di non copiare. · oggi → quel giorno, ieri → il giorno prima"
+				],
+				"body": [
+					"Apabila kata kerja pelapor dalam kala lampau (ha detto, disse, aveva scritto, mi ha chiesto), kala kata-kata asal berundur satu langkah. Presente menjadi imperfetto: “Sono stanca” → Mi ha detto che quel giorno era stanca. Passato prossimo menjadi trapassato prossimo: “Ho perso le chiavi ieri” → Luca ha raccontato che aveva perso le chiavi il giorno prima. Futuro menjadi condizionale passato, iaitu masa depan dilihat dari masa lampau: “Verrò domani” → Ha detto che sarebbe venuto il giorno dopo. “Ti chiamerò” → Mi aveva promesso che mi avrebbe chiamato. Imperfetto dan trapassato tidak berubah.",
+					"Soalan mengikut peraturan yang sama: “Vuoi un caffè?” → Mi ha chiesto se volevo un caffè; “Dove hai parcheggiato?” → Gli ho chiesto dove aveva parcheggiato. Dalam bahasa Itali yang lebih formal, subjunktif juga betul dalam soalan yang dilaporkan: Gli ho chiesto dove avesse parcheggiato. Perintah menjadi di + infinitif: “Non copiate!” → Il professore ci ha detto di non copiare. Kata keterangan masa dan tempat berubah mengikut sudut pandangan: oggi → quel giorno, domani → il giorno dopo, ieri → il giorno prima, adesso → allora, qui → lì, questo → quello. Jika sesuatu masih benar semasa anda melaporkannya, anda boleh mengekalkan presente: Ha detto che è stanco (dan dia masih letih).",
+					"Dalam bahasa Melayu, akan tidak berubah: Dia akan datang menjadi Dia berkata bahawa dia akan datang. Maka pelajar mudah tersalah memilih bentuk, contohnya kondisional kala kini: ha detto che verrebbe. Dalam bahasa Itali, masa depan yang dilihat dari masa lampau ialah condizionale passato: ha detto che sarebbe venuto, walaupun kedatangan itu belum berlaku (ha detto che verrà juga kedengaran apabila peristiwa itu masih di hadapan, tetapi sarebbe venuto selalu betul). Pelajar cenderung berkata ha detto che è stanco; itu hanya mungkin jika keadaan itu masih benar, dan imperfetto ialah pilihan yang selamat. Jangan pakai subjunktif selepas dire, raccontare, annunciare atau promettere dalam ayat penyata positif yang biasa: ha detto che era stanca, bukan che fosse stanca."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ha detto che sarebbe venuto il giorno dopo.",
+						"translation": "Dia berkata bahawa dia akan datang keesokan harinya.",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"verrà",
+							"venisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Mi ha detto che quel giorno era stanca.",
+						"translation": "Dia (perempuan) memberitahu saya bahawa dia letih pada hari itu.",
+						"focus": "era",
+						"distractors": [
+							"è",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Luca ha raccontato che aveva perso le chiavi il giorno prima.",
+						"translation": "Luca bercerita bahawa dia telah kehilangan kunci pada hari sebelumnya.",
+						"focus": "aveva perso",
+						"distractors": [
+							"avrebbe perso",
+							"avesse perso",
+							"perderà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi ha chiesto se volevo un caffè.",
+						"translation": "Dia bertanya kepada saya tadi sama ada saya mahu kopi.",
+						"focus": "volevo",
+						"distractors": [
+							"vorrò",
+							"voluto",
+							"volere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "Il professore ci ha detto di non copiare.",
+						"translation": "Guru telah menyuruh kami supaya tidak meniru.",
+						"focus": "di non copiare",
+						"distractors": [
+							"non copiare",
+							"di non copiate",
+							"che non copiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "Gli ho chiesto dove avesse parcheggiato.",
+						"translation": "Saya telah bertanya kepadanya di mana dia meletakkan keretanya.",
+						"focus": "avesse parcheggiato",
+						"distractors": [
+							"abbia parcheggiato",
+							"avrà parcheggiato",
+							"parcheggiato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi aveva promesso che mi avrebbe chiamato.",
+						"translation": "Dia telah berjanji kepada saya bahawa dia akan menelefon saya.",
+						"focus": "avrebbe chiamato",
+						"distractors": [
+							"chiamerebbe",
+							"chiamerà",
+							"chiamasse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Hanno annunciato che il volo era stato cancellato.",
+						"translation": "Mereka mengumumkan bahawa penerbangan itu telah dibatalkan.",
+						"focus": "era stato",
+						"distractors": [
+							"fosse stato",
+							"sarà stato",
+							"sia stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The passive: essere, venire and andare + participle (va fatto)",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Ayat pasif: è stato costruito, viene consegnata, va fatto",
+				"summary": "Pasif ialah essere + partisipel lampau, dalam semua kala (il ponte è stato costruito); venire + partisipel dalam kala tunggal sahaja, untuk perbuatan (la posta viene consegnata); andare + partisipel untuk yang mesti dilakukan (va fatto, vanno firmati). Pelaku memakai da.",
+				"pattern": [
+					"essere + partisipel: Il ponte è stato costruito nel 1960 da un ingegnere.",
+					"venire + partisipel (kala tunggal): La posta viene consegnata ogni mattina.",
+					"andare + partisipel = mesti di-: Questi documenti vanno firmati. · sono andati persi"
+				],
+				"body": [
+					"Pasif bahasa Itali dibentuk dengan essere dan partisipel lampau, yang bersesuaian dengan subjek seperti kata adjektif: Il ponte è stato costruito nel 1960; Le finestre sono state chiuse; La lettera sarà spedita domani. Orang yang melakukan perbuatan itu, iaitu pelaku, diperkenalkan oleh da (bergabung dengan artikel: dal, dalla): Questo libro è stato scritto da una giornalista. Dalam kala majmuk ada dua partisipel, stato dan partisipel utama, dan kedua-duanya mengikut subjek: La casa è stata venduta.",
+					"Dalam kala tunggal (presente, imperfetto, futuro, passato remoto, condizionale) anda boleh memakai venire sebagai ganti essere: La posta viene consegnata ogni mattina; Il vincitore verrà annunciato domani. Venire menjelaskan bahawa yang dimaksudkan ialah perbuatan, bukan keadaan: la porta viene chiusa alle otto (ada orang yang menutupnya) berbanding la porta è chiusa (pintu itu bertutup). Venire tidak boleh dipakai dalam kala majmuk: è stato costruito, bukan è venuto costruito. Andare + partisipel menyatakan kewajipan, seperti mesti atau perlu di-: Questi documenti vanno firmati entro venerdì; Il caffè va servito caldo; Va fatto subito. Dengan kata kerja yang bermaksud hilang atau musnah, andare hanyalah pasif biasa: Tutti i dati sono andati persi.",
+					"Kata oleh dalam ayat pasif bahasa Melayu menggoda pelajar untuk memakai per dan berkata scritto per una giornalista, yang bermaksud ditulis untuk seorang wartawan; pelaku memerlukan da. Dalam bahasa Melayu oleh boleh digugurkan jika pelaku mengikut terus kata kerja di- (ditulis wartawan), tetapi da tidak boleh digugurkan. Pelajar yang baru mengenal venire suka memakainya di mana-mana, tetapi kala majmuk dengan venire (è venuto costruito) adalah salah: pakai essere, è stato costruito. Pelajar juga lupa akan kesesuaian partisipel, kerana kata kerja di- tidak berubah mengikut subjek: le finestre sono state chiuse, i dati sono andati persi. Dalam bahasa Itali harian, pasif tidak begitu kerap dipakai; si passivante dan ayat aktif dengan subjek umum sering menggantikannya (pelajaran seterusnya)."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Il ponte è stato costruito nel 1960.",
+						"translation": "Jambatan itu dibina pada tahun 1960.",
+						"focus": "è stato costruito",
+						"distractors": [
+							"è venuto costruito",
+							"ha stato costruito",
+							"è costruito stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "La posta viene consegnata ogni mattina.",
+						"translation": "Surat-menyurat dihantar setiap pagi.",
+						"focus": "viene",
+						"distractors": [
+							"vengono",
+							"ha",
+							"viene stata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Questo libro è stato scritto da una giornalista.",
+						"translation": "Buku ini ditulis oleh seorang wartawan.",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"di",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Questi documenti vanno firmati entro venerdì.",
+						"translation": "Dokumen-dokumen ini mesti ditandatangani selewat-lewatnya pada hari Jumaat.",
+						"focus": "vanno",
+						"distractors": [
+							"va",
+							"hanno",
+							"vanno stati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Le finestre sono state chiuse.",
+						"translation": "Tingkap-tingkap itu telah ditutup.",
+						"focus": "chiuse",
+						"distractors": [
+							"chiuso",
+							"chiusi",
+							"chiusa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Tutti i dati sono andati persi.",
+						"translation": "Semua data itu telah hilang.",
+						"focus": "persi",
+						"distractors": [
+							"perso",
+							"perse",
+							"persa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Il vincitore verrà annunciato domani.",
+						"translation": "Pemenang akan diumumkan esok.",
+						"focus": "verrà",
+						"distractors": [
+							"verranno",
+							"avrà",
+							"sarà venuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Il caffè va servito caldo.",
+						"translation": "Kopi mesti dihidangkan panas-panas.",
+						"focus": "va servito",
+						"distractors": [
+							"va servita",
+							"ha servito",
+							"va servire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Si passivante and si impersonale with reflexive verbs (ci si alza presto)",
+			"lesson": {
+				"id": "b1-si-passivante",
+				"level": "b1",
+				"title": "Si passivante dan si impersonale: si vendono case, ci si alza presto",
+				"summary": "Si + kata kerja orang ketiga menyatakan subjek umum: orang, kita, anda. Dengan objek jamak, kata kerjanya jamak (si vendono libri usati). Kala majmuk memakai essere (si è parlato). Dengan kata kerja refleksif, si si menjadi ci si (ci si alza presto).",
+				"pattern": [
+					"si + kata kerja yang mengikut objek: Si vende la casa. / Si vendono libri usati.",
+					"tanpa objek: Si dorme male. · adjektif jamak: Quando si è stanchi... · Si è parlato di politica.",
+					"kata kerja refleksif: ci si: In vacanza ci si alza tardi."
+				],
+				"body": [
+					"Bahasa Itali sering menyatakan subjek umum (orang, kita, anda) dengan si dan kata kerja orang ketiga. Jika ada objek langsung, maksud binaan ini pasif dan kata kerjanya mengikut objek itu: Si vende la casa, tetapi Si vendono libri usati; Le tasse si pagano entro giugno; Da qui si vede il mare. Inilah si passivante. Tanpa objek langsung, dengan kata kerja tak transitif atau kata kerja yang dipakai tanpa objek, kata kerjanya tunggal: Con questo caldo non si dorme; Si va in centro a piedi; In questo ristorante si mangia bene. Inilah si impersonale.",
+					"Dalam kala majmuk, kedua-duanya memakai essere: Si è parlato molto di politica; Si sono vendute tutte le case (partisipel mengikut objek jamak). Kata adjektif atau kata nama yang merujuk kepada subjek umum itu berbentuk jamak: Quando si è stanchi, si lavora male; Da giovani si è più ottimisti. Dengan kata kerja refleksif, sepatutnya ada dua si, tetapi bahasa Itali mengelakkannya: si yang pertama menjadi ci. In vacanza ci si alza tardi; In Italia ci si saluta con due baci; Non ci si annoia mai. Kata ganti nama objek berada sebelum si (lo si fa, la si vede), dan si menjadi se sebelum ne: Se ne parla molto.",
+					"Kesilapan yang paling lazim, juga dalam kalangan orang Itali semasa bercakap santai, ialah kata kerja tunggal dengan objek jamak: si vende libri. Dalam bahasa Itali baku, sebut si vendono libri. Penutur bahasa Melayu cenderung menterjemahkan kita, anda atau mereka secara harfiah (tu dormi male con questo caldo, loro parlano italiano qui), sedangkan si lebih wajar. Pelajar juga suka menterjemahkan seseorang dengan uno (uno non sa mai); bentuk itu wujud, tetapi si ialah bentuk yang biasa. Jangan tulis si si alza: bentuk tak peribadi alzarsi ialah ci si alza, dan bagi annoiarsi ialah ci si annoia."
+				],
+				"examples": [
+					{
+						"id": "b1-si-passivante-1",
+						"text": "In questo negozio si vendono libri usati.",
+						"translation": "Di kedai ini dijual buku-buku terpakai.",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"venduti",
+							"vendano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-2",
+						"text": "In vacanza ci si alza tardi.",
+						"translation": "Semasa bercuti, orang bangun lewat.",
+						"focus": "ci si alza",
+						"distractors": [
+							"si si alza",
+							"si ci alza",
+							"ci si alzano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-3",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "Apabila kita letih, kerja kita tidak menjadi. (kita = orang pada umumnya)",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stancati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-4",
+						"text": "Ieri sera si è parlato molto di politica.",
+						"translation": "Malam tadi orang banyak bercakap tentang politik.",
+						"focus": "si è parlato",
+						"distractors": [
+							"si ha parlato",
+							"si è parlata",
+							"si parlato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-5",
+						"text": "Da qui si vede il mare.",
+						"translation": "Dari sini kelihatan laut.",
+						"focus": "vede",
+						"distractors": [
+							"vedono",
+							"vista",
+							"veda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-6",
+						"text": "Con questo caldo non si dorme.",
+						"translation": "Dalam cuaca panas begini, orang tidak dapat tidur.",
+						"focus": "si dorme",
+						"distractors": [
+							"si dormono",
+							"si dormire",
+							"dorme si"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-7",
+						"text": "Le tasse si pagano entro giugno.",
+						"translation": "Cukai dibayar selewat-lewatnya pada bulan Jun.",
+						"focus": "pagano",
+						"distractors": [
+							"paga",
+							"pagate",
+							"pagati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-8",
+						"text": "Si sono vendute tutte le case del quartiere.",
+						"translation": "Semua rumah di kawasan kejiranan itu telah dijual.",
+						"focus": "vendute",
+						"distractors": [
+							"venduto",
+							"venduti",
+							"vendita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Fare + infinitive: farsi tagliare i capelli, far vedere",
+			"lesson": {
+				"id": "b1-fare-causativo",
+				"level": "b1",
+				"title": "Fare + infinitif: faccio riparare la macchina, mi faccio tagliare i capelli",
+				"summary": "Fare + infinitif bermaksud menyuruh orang membuat sesuatu atau menyebabkan sesuatu: faccio riparare la macchina, il film mi ha fatto ridere. Farsi + infinitif: untuk diri sendiri (mi sono fatta tagliare i capelli). Kata ganti nama ikut fare (glielo faccio vedere); orang memakai a jika ada objek.",
+				"pattern": [
+					"menyuruh orang membuat sesuatu: Domani faccio riparare la macchina. · untuk diri: Mi faccio tagliare i capelli.",
+					"menyebabkan orang berbuat: Il film mi ha fatto ridere. · Ho fatto venire l'idraulico.",
+					"jika ada objek, orang memakai a: Ho fatto vedere le foto a Maria. → Gliele ho fatte vedere."
+				],
+				"body": [
+					"Fare yang diikuti terus oleh infinitif, tanpa kata sendi nama, bermaksud meminta orang lain membuat sesuatu atau menyebabkan seseorang berbuat sesuatu: Domani faccio riparare la macchina (mekanik yang akan membaikinya); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare dan infinitif membentuk satu blok: objek berada selepas infinitif, bukan di antara dua kata kerja itu (hanya adverba pendek boleh berada di situ: mi fa sempre ridere), dan kata ganti nama ikut fare (farmi sapere). Sebelum infinitif, fare sering kehilangan e akhirnya: far vedere, far sapere. Apabila sesuatu dibuat oleh orang lain untuk diri anda, pakai bentuk refleksif farsi, dengan essere dalam kala majmuk: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
+					"Orang yang melakukan perbuatan itu ialah objek langsung apabila infinitif tidak mempunyai objek sendiri (L'ho fatto venire; Li faccio entrare), tetapi objek tak langsung, dengan a, apabila ada objek: Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. Kata ganti nama objek berada sebelum fare, atau dicantumkan padanya dalam infinitif dan imperatif positif tu, noi dan voi, bukan pada kata kerja kedua: Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + infinitif bermaksud membiarkan atau membenarkan, bukan menyebabkan: Non mi lasciano uscire la sera; Lasciami dormire!",
+					"Dalam bahasa Melayu, kita berkata Saya potong rambut walaupun tukang gunting yang memotongnya, dan Saya baiki kereta di bengkel. Dalam bahasa Itali, faccio riparare la macchina menjelaskan bahawa orang lain yang membuat kerja itu. Ho avuto i capelli tagliati bukan bahasa Itali: bentuk bakunya ialah mi sono fatto (atau fatta) tagliare i capelli. Dalam pertuturan harian, mi sono tagliato (atau tagliata) i capelli juga sangat lazim untuk kunjungan ke kedai gunting rambut. Bezakan juga menyuruh dengan membiarkan: meminta kereta dibaiki ialah faccio riparare la macchina, biarkan saya tidur ialah lasciami dormire. Pelajar cenderung mencantumkan kata ganti nama pada infinitif (faccio vederlo ✗); kata ganti nama ikut fare: lo faccio vedere."
+				],
+				"examples": [
+					{
+						"id": "b1-fare-causativo-1",
+						"text": "Domani faccio riparare la macchina.",
+						"translation": "Esok saya akan menghantar kereta untuk dibaiki.",
+						"focus": "faccio riparare",
+						"distractors": [
+							"faccio a riparare",
+							"faccio riparata",
+							"faccio riparo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-2",
+						"text": "Mi sono fatta tagliare i capelli.",
+						"translation": "Saya sudah pergi menggunting rambut di salun. (penutur perempuan)",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-3",
+						"text": "Le ho fatto vedere le foto delle vacanze.",
+						"translation": "Saya telah menunjukkan gambar-gambar percutian itu kepadanya (perempuan).",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lei",
+							"Si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-4",
+						"text": "Il film mi ha fatto ridere tantissimo.",
+						"translation": "Filem itu membuat saya ketawa besar.",
+						"focus": "fatto ridere",
+						"distractors": [
+							"fatto a ridere",
+							"fatto riso",
+							"fare ridere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-5",
+						"text": "Puoi farmi sapere quando arrivi?",
+						"translation": "Boleh awak beritahu saya bila awak akan tiba?",
+						"focus": "farmi sapere",
+						"distractors": [
+							"mi fare sapere",
+							"farmi a sapere",
+							"fami sapere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-6",
+						"text": "Glielo faccio vedere subito.",
+						"translation": "Saya akan menunjukkannya kepada dia sekarang juga.",
+						"focus": "Glielo",
+						"distractors": [
+							"Gli lo",
+							"Lo gli",
+							"Le lo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-7",
+						"text": "Lasciami dormire ancora un po'!",
+						"translation": "Biarkan saya tidur sekejap lagi!",
+						"focus": "Lasciami",
+						"distractors": [
+							"Lasciarmi",
+							"Lascia mi",
+							"Mi lasciami"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-8",
+						"text": "Ho fatto venire l'idraulico.",
+						"translation": "Saya telah memanggil tukang paip datang.",
+						"focus": "fatto venire",
+						"distractors": [
+							"fatto a venire",
+							"fatto venuto",
+							"venuto fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Infinitive as a noun, after prepositions, and instructions (non fumare, il mangiare)",
+			"lesson": {
+				"id": "b1-infinitive-uses",
+				"level": "b1",
+				"title": "Infinitif: fumare fa male, prima di uscire, non toccare",
+				"summary": "Infinitif bahasa Itali dipakai sebagai subjek (fumare fa male), selepas kata sendi nama (prima di uscire, senza salutare, dopo aver mangiato) dan dalam arahan (tagliare le cipolle). Non + infinitif ialah imperatif negatif untuk tu (non toccare!).",
+				"pattern": [
+					"subjek: Fumare fa male. · Il mangiare è importante.",
+					"selepas kata sendi nama: prima di uscire, senza dire niente, invece di lavorare, dopo aver mangiato",
+					"larangan: Non toccare! (tu) · arahan: Tagliare le cipolle. · decidere di, cominciare a"
+				],
+				"body": [
+					"Infinitif boleh menjadi subjek ayat, seperti kata kerja merokok dalam Merokok membahayakan kesihatan: Fumare fa male alla salute (merokok tidak baik untuk kesihatan); Viaggiare apre la mente. Dengan artikel, infinitif menjadi kata nama yang sebenar: il mangiare (makanan, hal makan), il bere (minuman, hal minum), il sapere (pengetahuan), il dovere (kewajipan), il piacere (keseronokan); sebahagiannya ialah kata tetap dalam kamus. Apabila kata kerja mengikuti kata sendi nama, bahasa Itali memakai infinitif: prima di uscire (sebelum keluar), senza salutare nessuno, invece di lamentarti, per imparare. Untuk sesuatu yang sudah selesai sebelumnya, pakai infinitif lampau, avere atau essere + partisipel: dopo aver mangiato, dopo essere arrivati. Avere sering kehilangan e akhirnya: aver mangiato.",
+					"Imperatif negatif untuk tu ialah non + infinitif: Non toccare, è caldo! Non preoccuparti! (atau non ti preoccupare). Untuk Lei dan voi, non diletakkan sebelum imperatif biasa: non tocchi, non toccate. Arahan untuk sesiapa sahaja, seperti pada papan tanda, dalam resipi dan buku panduan, juga diberikan dalam infinitif: Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. Banyak kata kerja diikuti oleh infinitif dengan di (decidere di, finire di, cercare di), dengan a (cominciare a, imparare a, riuscire a) atau tanpa kata sendi nama (dovere, potere, volere, piacere): Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
+					"Pelajar sering memakai gerund dan berkata fumando fa male atau prima di uscendo; selepas kata sendi nama dan sebagai subjek, bahasa Itali memakai infinitif, bukan gerund. Pelajar juga cenderung berkata non tocca! untuk jangan sentuh!, dengan meletakkan non sebelum imperatif positif tocca!, seperti jangan diletakkan sebelum sentuh; untuk tu, bentuk negatifnya ialah non toccare. Dalam bahasa Melayu, dua kata kerja boleh berturutan tanpa kata penghubung (mula belajar, cuba faham); dalam bahasa Itali, kata kerja pertama yang menentukannya: decidere di, cominciare a, volere tanpa apa-apa. Sebagai subjek umum, infinitif biasanya tidak memakai artikel: Fumare fa male, bukan Il fumare fa male, yang kedengaran seperti bahasa buku."
+				],
+				"examples": [
+					{
+						"id": "b1-infinitive-uses-1",
+						"text": "Fumare fa male alla salute.",
+						"translation": "Merokok membahayakan kesihatan.",
+						"focus": "Fumare",
+						"distractors": [
+							"Fumando",
+							"Fumo",
+							"Fumato"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-2",
+						"text": "Prima di uscire, chiudi la finestra.",
+						"translation": "Sebelum keluar, tutup tingkap.",
+						"focus": "di uscire",
+						"distractors": [
+							"di uscendo",
+							"uscire",
+							"che uscire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-3",
+						"text": "Se n'è andato senza salutare nessuno.",
+						"translation": "Dia pergi tanpa mengucapkan selamat tinggal kepada sesiapa pun.",
+						"focus": "salutare",
+						"distractors": [
+							"salutando",
+							"salutato",
+							"saluta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-4",
+						"text": "Non toccare, è caldo!",
+						"translation": "Jangan sentuh, panas!",
+						"focus": "toccare",
+						"distractors": [
+							"toccato",
+							"toccando",
+							"toccavi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-5",
+						"text": "Dopo aver mangiato, facciamo una passeggiata.",
+						"translation": "Selepas makan, mari kita berjalan-jalan.",
+						"focus": "aver mangiato",
+						"distractors": [
+							"essere mangiato",
+							"avendo mangiato",
+							"aver mangiando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-6",
+						"text": "Invece di lamentarti, aiutami!",
+						"translation": "Daripada merungut, lebih baik awak tolong saya!",
+						"focus": "lamentarti",
+						"distractors": [
+							"lamentandoti",
+							"ti lamentare",
+							"lamenti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-7",
+						"text": "Tagliare le cipolle e farle rosolare nell'olio.",
+						"translation": "Potong bawang dan tumis dalam minyak sehingga keperangan. (arahan resipi)",
+						"focus": "Tagliare",
+						"distractors": [
+							"Tagliando",
+							"Tagliato",
+							"Tagliati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-8",
+						"text": "Ho deciso di cambiare lavoro.",
+						"translation": "Saya telah membuat keputusan untuk bertukar kerja.",
+						"focus": "di cambiare",
+						"distractors": [
+							"cambiare",
+							"a cambiare",
+							"per cambiare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Pronominal verbs: andarsene, farcela, cavarsela, prendersela",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "Kata kerja pronominal: me ne vado, ce la faccio, me la cavo, te la prendi",
+				"summary": "Beberapa kata kerja harian ada kata ganti nama tetap yang mengubah maknanya: andarsene (pergi: me ne vado), farcela (berjaya: ce la faccio), cavarsela (boleh tahan: me la cavo), prendersela (tersinggung). Kala majmuk: essere (me ne sono andato) atau avere + kesesuaian dengan la (ce l'ho fatta).",
+				"pattern": [
+					"andarsene: me ne vado, te ne vai, se ne va · me ne sono andato · vattene!",
+					"farcela: ce la faccio, non ce la faccio più · ce l'ho fatta",
+					"cavarsela: me la cavo · prendersela: te la prendi, se l'è presa · avercela con qualcuno"
+				],
+				"body": [
+					"Sekumpulan kata kerja yang sangat lazim terdiri daripada satu kata kerja dan satu atau dua kata ganti nama tetap, dan kata ganti nama itu mengubah maknanya. Andarsene bermaksud beredar, pergi dari situ: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. Kata ganti nama refleksif menjadi me, te, se, ce, ve sebelum ne. Dalam kala majmuk, kata kerja ini memakai essere: me ne sono andato, Marco se n'è andato a mezzanotte. Dalam imperatif, kata ganti nama dicantumkan: vattene! andiamocene! Farcela bermaksud berjaya melakukan sesuatu, berdaya: ce la faccio, ce la fai, ce la fa; Non ce la faccio più (saya tidak tahan lagi); Alla fine ce l'abbiamo fatta. Oleh sebab la berada sebelum partisipel, partisipel mengikutnya: fatta.",
+					"Cavarsela bermaksud boleh tahan, dapat mengatasi sesuatu: Con l'inglese me la cavo abbastanza bene; Te la sei cavata bene all'esame. Prendersela bermaksud mengambil hati, tersinggung: Non prendertela, scherzavo!; Paola se l'è presa per una battuta. Avercela con qualcuno bermaksud marah akan seseorang: Perché ce l'hai con me? Antara yang lain yang akan anda dengar setiap hari ialah smetterla (Smettila! Sudahlah!), sentirsela (Non me la sento, saya rasa tidak sanggup) dan, dalam pertuturan tidak formal, fregarsene (langsung tidak peduli), yang terlalu kasar untuk situasi formal. Dalam kala majmuk dengan la, partisipel berakhir dengan -a: me la sono cavata, se l'è presa, ce l'ho fatta.",
+					"Pelajar sering berkata mi ne vado atau ci la faccio; sebelum ne, lo, la, li dan le, bentuk mi, ti, si, ci, vi menjadi me, te, se, ce, ve. Jangan gugurkan kata ganti nama itu: vado bermaksud saya pergi (ke suatu tempat), me ne vado bermaksud saya beredar dari sini; faccio bermaksud saya buat, ce la faccio bermaksud saya mampu. Dalam bahasa Melayu, pergi boleh membawa kedua-dua makna, jadi tentukan dahulu maksud anda. Dalam imperatif negatif untuk tu, pakai infinitif dengan kata ganti nama yang dicantumkan: non prendertela (atau non te la prendere), bukan non prenditela. Saya berjaya bukan l'ho fatto, yang bermaksud saya telah melakukannya, tetapi ce l'ho fatta. Untuk mengingatinya, kaitkan farcela dengan berjaya atau larat, dan prendersela dengan ambil hati."
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "È tardi, me ne vado.",
+						"translation": "Sudah lewat, saya beredar dulu.",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"ne me vado",
+							"me ne vada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Non ce la faccio più!",
+						"translation": "Saya sudah tidak tahan lagi!",
+						"focus": "ce la faccio",
+						"distractors": [
+							"ci la faccio",
+							"ce lo faccio",
+							"la ce faccio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Alla fine ce l'abbiamo fatta.",
+						"translation": "Akhirnya kami berjaya juga.",
+						"focus": "fatta",
+						"distractors": [
+							"fatto",
+							"fatti",
+							"fatte"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Con l'inglese me la cavo abbastanza bene.",
+						"translation": "Bahasa Inggeris saya boleh tahan juga.",
+						"focus": "me la cavo",
+						"distractors": [
+							"mi la cavo",
+							"me lo cavo",
+							"me la cava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Non prendertela, scherzavo!",
+						"translation": "Jangan ambil hati, saya bergurau saja!",
+						"focus": "prendertela",
+						"distractors": [
+							"prenditela",
+							"prendersela",
+							"ti la prendere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Marco se n'è andato a mezzanotte.",
+						"translation": "Marco beredar pada tengah malam.",
+						"focus": "se n'è andato",
+						"distractors": [
+							"si n'è andato",
+							"se n'ha andato",
+							"se ne ha andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Perché ce l'hai con me?",
+						"translation": "Kenapa awak marah akan saya?",
+						"focus": "ce l'hai",
+						"distractors": [
+							"ci l'hai",
+							"ce lo hai",
+							"la ci hai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Paola se l'è presa per una battuta.",
+						"translation": "Paola tersinggung kerana satu gurauan.",
+						"focus": "presa",
+						"distractors": [
+							"preso",
+							"presi",
+							"prese"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Altered nouns: -ino, -etto, -one, -accio (gattino, librone, tempaccio)",
+			"lesson": {
+				"id": "b1-suffixes",
+				"level": "b1",
+				"title": "Kata nama berakhiran khas: gattino, casetta, librone, tempaccio",
+				"summary": "Akhiran memberi kata nama saiz atau perasaan: -ino, -etto, -ello untuk yang kecil atau disayangi (gattino, casetta), -one untuk yang besar (librone), -accio untuk yang buruk (tempaccio, parolaccia). Jantina kekal, kecuali dengan -one, yang sering menjadikan feminin maskulin (la porta → il portone).",
+				"pattern": [
+					"kecil atau disayangi: -ino, -etto, -ello: gatto → gattino, casa → casetta, sorella → sorellina",
+					"besar: -one: libro → librone, porta → il portone · buruk: -accio: tempo → tempaccio",
+					"jangan terkeliru: il postino, il bottone, il mattone, la focaccia ialah kata tersendiri"
+				],
+				"body": [
+					"Bahasa Itali boleh menambah akhiran pada kata nama untuk menyatakan bahawa sesuatu itu kecil, besar, disayangi atau buruk. Kata nama itu mengekalkan jantina dan bilangannya, dan akhirannya berubah seperti biasa: -ino, -ina, -ini, -ine. Kecil atau mesra: -ino (gatto → gattino, ragazzo → ragazzino, sorella → sorellina), -etto (casa → casetta, libro → libretto) dan -ello (paese → paesello). Besar: -one (libro → librone, naso → nasone). Buruk atau hodoh: -accio (tempo → tempaccio, parola → parolaccia, kata kesat). Kata nama yang berakhir dengan -co dan -go mengekalkan bunyi keras dengan h sebelum e dan i: amico → amichetto, lago → laghetto (tetapi amicone). Bentuk jamak -accia ialah -acce, tanpa i: le parolacce, le ragazzacce.",
+					"Dengan -one, banyak kata nama feminin menjadi maskulin: la porta → il portone (pintu utama bangunan), la donna → il donnone (perempuan yang besar), la palla → il pallone (bola sepak). Ada kata berakhiran yang sudah menjadi kata tersendiri dengan makna baharu: il tavolino (meja kopi), il libretto (buku kecil, juga teks opera), il telefonino (telefon bimbit). Ada pula yang hanya kelihatan berakhiran dan tiada kaitan dengan makna kata dasar yang disangka: il postino (posmen) bukan posto (tempat) yang kecil, dan il bottone (butang), il mattone (bata), il burrone (gaung), la focaccia (sejenis roti leper) dan il tacchino (ayam belanda) hanyalah kata biasa. Anda tidak boleh menambah sebarang akhiran pada sebarang kata nama: pakai yang pernah anda dengar, dan semak kamus.",
+					"Dalam bahasa Melayu, saiz biasanya dinyatakan dengan kata seperti kecil dan besar, dan anak kucing dinyatakan dengan dua kata. Oleh itu pelajar cenderung memakai piccolo dan grande untuk semuanya; itu betul, tetapi kata berakhiran khas kedengaran jauh lebih wajar dalam pertuturan harian, terutamanya -ino dan -etto. Jantina kekal dengan akhiran pengecil (la casa → la casetta), dan hanya -one yang sering mengubahnya. Akhiran yang kedengaran paling wajar sebahagiannya bergantung pada daerah: -ino dan -etto dipakai di mana-mana, manakala -uccio (casuccia, mesra atau sedikit berasa kasihan) lebih khas untuk Itali tengah dan selatan."
+				],
+				"examples": [
+					{
+						"id": "b1-suffixes-1",
+						"text": "Abbiamo trovato un gattino in giardino.",
+						"translation": "Kami menjumpai seekor anak kucing di taman.",
+						"focus": "gattino",
+						"distractors": [
+							"gattina",
+							"gattini",
+							"gatino"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-2",
+						"text": "Che tempaccio oggi!",
+						"translation": "Teruknya cuaca hari ini!",
+						"focus": "tempaccio",
+						"distractors": [
+							"tempaccia",
+							"tempoaccio",
+							"tempaccie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-3",
+						"text": "Mi ha regalato un librone di ricette.",
+						"translation": "Dia menghadiahi saya sebuah buku resipi yang sangat tebal.",
+						"focus": "librone",
+						"distractors": [
+							"librona",
+							"libroone",
+							"libroni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-4",
+						"text": "Entrate dal portone principale.",
+						"translation": "Silakan masuk melalui pintu utama bangunan.",
+						"focus": "portone",
+						"distractors": [
+							"portona",
+							"portoni",
+							"portono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-5",
+						"text": "La mia sorellina ha sei anni.",
+						"translation": "Adik perempuan saya berumur enam tahun.",
+						"focus": "sorellina",
+						"distractors": [
+							"sorellino",
+							"sorellini",
+							"sorelline"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-6",
+						"text": "Non dire parolacce davanti ai bambini!",
+						"translation": "Jangan sebut kata-kata kesat di hadapan kanak-kanak!",
+						"focus": "parolacce",
+						"distractors": [
+							"parolaccie",
+							"parolacci",
+							"parolaccia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-7",
+						"text": "Abitano in una casetta in montagna.",
+						"translation": "Mereka tinggal di sebuah rumah kecil di kawasan pergunungan.",
+						"focus": "casetta",
+						"distractors": [
+							"casetto",
+							"casette",
+							"caseta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-8",
+						"text": "Il postino passa alle dieci.",
+						"translation": "Posmen datang pada pukul sepuluh.",
+						"focus": "postino",
+						"distractors": [
+							"postina",
+							"postini",
+							"postetto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Connectors for opinions and arguments (comunque, invece, quindi, infatti, tuttavia, anzi)",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "Penanda wacana: comunque, invece, quindi, infatti, tuttavia, anzi",
+				"summary": "Penanda wacana menghubungkan idea: quindi (jadi), invece (sebaliknya), tuttavia dan però (namun, tetapi), comunque (apa-apa pun), anzi (malah, atau lebih tepat), siccome (oleh sebab). Infatti mengesahkan apa yang telah dikatakan (memang benar); kata ini tidak membetulkannya.",
+				"pattern": [
+					"akibat: quindi, perciò, dunque · pertentangan: però, tuttavia, invece, mentre · apa-apa pun: comunque",
+					"pengesahan: infatti (memang benar) · pembetulan: anzi (malah, sebaliknya), in realtà",
+					"sebab di depan: Siccome pioveva, siamo rimasti a casa. · pendapat: secondo me, per me"
+				],
+				"body": [
+					"Untuk membina hujah, anda memerlukan kata yang menunjukkan hubungan antara idea. Untuk akibat, pakai quindi, perciò atau dunque (jadi, oleh itu): Il treno era in ritardo, quindi ho preso un taxi. Untuk pertentangan, pakai però (tetapi; sangat lazim dalam pertuturan), tuttavia (namun; lebih formal) dan invece (sebaliknya): Il progetto è interessante; tuttavia costa troppo. Pensavo di uscire; invece sono rimasto a casa. Mentre (manakala) mempertentangkan dua fakta: Io lavoro, mentre tu dormi. Comunque bermaksud apa-apa pun atau walau bagaimanapun, sering selepas keraguan: Non so se ti piacerà; comunque, provalo. Untuk sebab yang berada di depan ayat, pakai siccome (oleh sebab), bukan perché: Siccome pioveva, siamo rimasti a casa.",
+					"Dua penanda wacana mudah mengelirukan. Infatti mengesahkan apa yang baru dikatakan atau dijangka, seperti memang atau memang benar: Aveva detto che avrebbe piovuto, e infatti è piovuto tutto il giorno. Anzi membetulkan atau menguatkan apa yang disebut sebelumnya, sering selepas penafian: Non è antipatico, anzi, è molto gentile (malah sebaliknya); Ci vediamo domani, anzi, stasera (atau lebih tepat). Untuk memulakan pendapat, pakai secondo me atau per me (pada pendapat saya): Secondo me, hai ragione tu. Untuk menambah hujah, pakai inoltre (tambahan pula); untuk menimbang dua sisi, da un lato... dall'altro.",
+					"Pelajar sering memakai infatti apabila maksudnya sebenarnya atau sebaliknya; untuk itu pakai anzi atau in realtà: Non è caro, anzi (bukan infatti). Awas juga dengan eventualmente, yang bermaksud jika perlu; akhirnya ialah alla fine. Pelajar menterjemahkan jadi dengan allora di mana-mana; untuk akibat yang logik, bahasa Itali lebih suka quindi, dan allora lebih sesuai untuk membuka bicara atau bermaksud kalau begitu dalam perbualan. Klausa siccome berada di depan: Siccome ero stanco, sono andato a letto; untuk sebab di belakang, pakai perché: Sono andato a letto perché ero stanco. Kata kerana dalam bahasa Melayu boleh dipakai di kedua-dua tempat, jadi perhatikan perbezaan ini. Secondo me memakai kata ganti nama me, bukan secondo io."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Non è antipatico, anzi, è molto gentile.",
+						"translation": "Dia bukan orang yang menjengkelkan, malah sebaliknya, dia sangat baik hati.",
+						"focus": "anzi",
+						"distractors": [
+							"tuttavia",
+							"eppure"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "Aveva detto che avrebbe piovuto, e infatti è piovuto tutto il giorno.",
+						"translation": "Dia sudah kata hujan akan turun, dan memang benar hujan turun sepanjang hari.",
+						"focus": "infatti",
+						"distractors": [
+							"invece",
+							"tuttavia"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Pensavo di uscire; invece sono rimasto a casa.",
+						"translation": "Saya bercadang untuk keluar; sebaliknya, saya duduk di rumah sahaja.",
+						"focus": "invece",
+						"distractors": [
+							"infatti",
+							"quindi",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Il treno era in ritardo, quindi ho preso un taxi.",
+						"translation": "Kereta api itu lewat, jadi saya menaiki teksi.",
+						"focus": "quindi",
+						"distractors": [
+							"tuttavia",
+							"invece",
+							"anzi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "Non so se ti piacerà; comunque, provalo.",
+						"translation": "Saya tidak tahu sama ada awak akan menyukainya; apa-apa pun, cubalah.",
+						"focus": "comunque",
+						"distractors": [
+							"infatti",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "Il progetto è interessante; tuttavia costa troppo.",
+						"translation": "Projek itu menarik; namun, kosnya terlalu tinggi.",
+						"focus": "tuttavia",
+						"distractors": [
+							"infatti",
+							"quindi",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "Siccome pioveva, siamo rimasti a casa.",
+						"translation": "Oleh sebab hujan turun, kami duduk di rumah.",
+						"focus": "Siccome",
+						"distractors": [
+							"Quindi",
+							"Anzi",
+							"Invece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Secondo me, hai ragione tu.",
+						"translation": "Pada pendapat saya, awaklah yang betul.",
+						"focus": "Secondo me",
+						"distractors": [
+							"Secondo io",
+							"Secondo a me",
+							"Seconda me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

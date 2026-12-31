@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The seven vowels and the written accent",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Septyni balsiai: atviri ir uždari e bei o, rašomasis kirčio ženklas",
+				"summary": "Italų kalboje yra penkios balsių raidės, bet septyni balsiai: e ir o gali būti uždari (/e/, /o/) arba atviri (/ɛ/, /ɔ/), pvz., pésca (žvejyba) ir pèsca (persikas). Kirčio ženklas rašomas tik ant kirčiuoto galinio balsio, kairinis arba dešininis: città, caffè, perché.",
+				"pattern": [
+					"a /a/, i /i/, u /u/; e: uždaras /e/ (sera) arba atviras /ɛ/ (bene); o: uždaras /o/ (sole) arba atviras /ɔ/ (nove)",
+					"kiekvienas balsis tariamas grynai ir aiškiai, kirčiuotas ar ne: pomodoro /pomoˈdɔro/",
+					"ženklas ant kirčiuoto galinio balsio: à ì ò ù, è (atviras), é (uždaras): città, caffè, perché; è (yra) ≠ e (ir)"
+				],
+				"body": [
+					"Italų kalboje yra penkios balsių raidės ir septyni balsiai. Šioje programėlėje bendrinis tarimas užrašomas IPA ženklais tarp pasvirųjų brūkšnių, o ženklas ˈ rašomas prieš pat kirčiuotą skiemenį. /a/ yra atviras a, panašus į lietuvių a, tik neištęstas: casa (namas) /ˈkasa/. /i/ tariamas įtemptai, kaip y žodyje „lyja“, o /u/ kaip ū žodyje „jūra“, tik abu trumpesni. Raidė e žymi du garsus: uždarą /e/, panašų į lietuvių ė, tik trumpesnį, pvz., sera (vakaras) /ˈsera/, ir atvirą /ɛ/, panašų į e žodyje „bet“, pvz., bene (gerai) /ˈbɛne/. Raidė o taip pat žymi du garsus: uždarą /o/, panašų į o žodyje „oras“, tik trumpesnį, pvz., sole (saulė) /ˈsole/, ir atvirą /ɔ/, panašų į trumpąjį o žodyje „opera“, pvz., nove (devyni) /ˈnɔve/. Šis skirtumas yra tik kirčiuotuose skiemenyse; nekirčiuoti e ir o visada uždari. Kelias žodžių poras skiria tik jis: pésca (žvejyba) /ˈpeska/ ir pèsca (persikas) /ˈpɛska/, vénti (dvidešimt) /ˈventi/ ir vènti (vėjai) /ˈvɛnti/. Įprastoje rašyboje jo nematyti; žodynuose jis žymimas é/è ir ó/ò. Kirčiuotas balsis atvirajame skiemenyje, jei šis nėra paskutinis žodžio skiemuo, tariamas truputį ilgiau (casa); transkripcijoje šis ilgumas nežymimas.",
+					"Bendrinis tarimas kilęs iš Toskanos, ir geriausiai jį išlaikė Italijos vidurys. Šiaurėje ir pietuose daug žodžių tariama su kitokiu e arba o (milanietis dažnai taria perché su atviru e, o bene su uždaru), taip kalba ir daug išsilavinusių žmonių. Tai regioninis tarimas, o ne klaida, ir nesusipratimų dėl jo kyla retai. Bendrinį balsį mokykitės kartu su kiekvienu dažnu žodžiu: atviras yra è, bene, sette, bello, nove, otto, buono, uždaras yra perché, sera, sole, nome, molto. Naudinga taisyklė: kirčiuotuose dvibalsiuose ie ir uo balsis beveik visada atviras: piede (pėda) /ˈpjɛde/, buono (geras) /ˈbwɔno/.",
+					"Lietuviams padeda tai, kad jie skiria e ir ė, bet kelių įpročių reikia atsisakyti. Pirma, lietuvių kalboje priebalsiai prieš e, ė ir i minkštinami, o italų bene ar sera priebalsiai lieka kieti. Antra, savuose lietuvių žodžiuose o visada ilgas, o itališki nekirčiuoti o trumpi, bet aiškūs: pomodoro (pomidoras) /pomoˈdɔro/ turi keturis ryškius balsius. Trečia, itališkuose ie ir uo ryškesnė antroji dalis, todėl buono neskamba kaip lietuviškas uo žodyje „duona“. Me ir no baigiasi grynu balsiu, be jokio priegarsio. Galinis balsis svarbus gramatikai: amico, amica, amici, amiche. Neprarykite galinio e: bene baigiasi aiškiu /e/.",
+					"Kirčio ženklas rašomas tik ant dviejų ar daugiau skiemenų žodžio kirčiuoto galinio balsio, vienskiemeniuose žodžiuose, kurie baigiasi dviem balsių raidėmis ir kurių kirčiuojama antroji (può, già, più, giù; bet qui ir qua jo neturi, o mai, poi, lui, kurių kirčiuojama pirmoji, jo nereikia), ir keliuose vienskiemeniuose žodžiuose, kad jie skirtųsi nuo vienodai skambančių ar panašių: è (yra) ir e (ir), sì (taip) ir si, là (ten) ir la, dà (duoda) ir da, né ir ne, tè (arbata) ir te. Ant a, i, o ir u įprastai rašomas kairinis ženklas: città, lunedì, però, virtù. Ant e ženklas rodo garsą: kairinis žymi atvirą e (è, caffè, cioè), dešininis – uždarą e (perché, poiché, benché, né, ventitré). Perchè arba caffé yra dažna klaida, ją daro ir patys italai. Didžioji raidė yra È, o ne E su apostrofu."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "Važiuoju į miestą.",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "Kodėl gi ne?",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "Kava paruošta.",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "Ji yra italė.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "Markas ir Ana yra čia.",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "Šis persikas saldus.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "Mano senelis mėgsta žvejybą.",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "Dabar devinta valanda.",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Where the stress falls",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kur krinta kirtis: parole piane, sdrucciole ir tronche",
+				"summary": "Dauguma italų kalbos žodžių kirčiuojami priešpaskutiniame skiemenyje (parlo), daug – trečiajame nuo galo (tavolo, parlano), o kai kurie – galiniame balsyje, ant kurio tada rašomas kirčio ženklas (città). Žodžio viduje kirtis nežymimas, todėl jo mokykitės kartu su žodžiu.",
+				"pattern": [
+					"piana, kirčiuojamas priešpaskutinis skiemuo (dauguma žodžių): parlo, amico, ragazza",
+					"sdrucciola, trečiasis skiemuo nuo galo: tavolo, telefono, macchina; parla → parlano, abita → abitano",
+					"tronca, galinis balsis, visada su ženklu: città, perché, lunedì; žodžio viduje ženklo nėra: tavolo, ne tàvolo"
+				],
+				"body": [
+					"Vienos kirčiavimo taisyklės italų kalboje nėra, bet yra stiprus polinkis. Dauguma žodžių yra parole piane, kirčiuojami priešpaskutiniame skiemenyje: parlo (kalbu) /ˈparlo/, amico /aˈmiko/, ragazza /raˈɡatt͡sa/. Daug dažnų žodžių yra parole sdrucciole, kirčiuojami trečiajame skiemenyje nuo galo: tavolo (stalas) /ˈtavolo/, telefono /teˈlɛfono/, macchina (automobilis) /ˈmakkina/, piccolo /ˈpikkolo/. Parole tronche yra dviejų ar daugiau skiemenų žodžiai, kirčiuojami paskutiniame skiemenyje; jei jie baigiasi balsiu, ant jo visada rašomas kirčio ženklas: città /t͡ʃitˈta/, perché, caffè, lunedì /luneˈdi/. Esamojo laiko loro forma išlaiko vienaskaitos kirčio vietą, todėl kirtis atsiduria vienu skiemeniu toliau nuo galo: parla /ˈparla/, bet parlano /ˈparlano/, abita, bet abitano /ˈabitano/, o telefona, bet telefonano /teˈlɛfonano/, kirčiuojama ketvirtajame skiemenyje nuo galo.",
+					"Kitaip nei ispanų kalboje, žodžio viduje kirčio ženklas nerašomas: tavolo, telefono ir macchina rašomi be ženklo, o kirčio vietos mokomasi kartu su žodžiu. Taip daro ir patys italai, o lietuviams tai pažįstama: ir lietuviškame tekste kirtis paprastai nežymimas. Žodynai kirtį rodo, be to, rašantysis gali pridėti ženklą, kad atskirtų du žodžius, jei to neparodo kontekstas: àncora (inkaras) /ˈankora/ ir ancora (dar, vėl) /anˈkora/, prìncipi (princai) ir princìpi (principai). Kasdieniuose tekstuose net ir jie rašomi be ženklo. O ženklas ant parola tronca galinio balsio yra rašybos dalis ir jo praleisti negalima: citta yra klaida, teisingas žodis yra città.",
+					"Lietuviai linkę panašius žodžius kirčiuoti kaip savo kalboje. Telefono kirčiuojamas ne kaip lietuvių „telefonas“ (te-le-FO-nas), o te-LE-fo-no. Milano yra mi-LA-no, o Napoli – NA-po-li. Dažniausia klaida – veiksmažodžių loro formos: parlano, abitano, lavorano kirčiuojami kaip parlo, abito, lavoro, niekada parLAno ar abiTAno. Kirtis gali pakeisti žodį: papa (popiežius) /ˈpapa/ ir papà (tėtis) /paˈpa/, parlo (kalbu) ir parlò (jis kalbėjo; būtojo laiko forma, vartojama daugiausia rašte), ancora ir àncora. Nekirčiuoti balsiai skamba aiškiai, todėl kirtis reiškiamas ilgesniu, garsesniu ir aukštesniu kirčiuotu balsiu, o ne kitų balsių prarijimu."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "Aš kalbu itališkai.",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "Staliukas laisvas.",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "Jie kalba angliškai.",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "Gyvenu mažame mieste.",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "Skamba telefonas.",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "Pirmadienį dirbu.",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "Ar nori dar duonos?",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "Kur jie gyvena?",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c and g: hard and soft",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c ir g: kietas ir minkštas tarimas, ch ir gh, netariamas i",
+				"summary": "c ir g tariami kietai (/k/, /ɡ/) prieš a, o, u ir minkštai (/t͡ʃ/, /d͡ʒ/) prieš e ir i: casa, cena, gatto, gelato. Raidė h išlaiko kietą tarimą prieš e ir i (chi, ghiaccio), o netariamas i rodo minkštą tarimą prieš a, o, u (ciao, giallo).",
+				"pattern": [
+					"c, g + a, o, u arba priebalsis (ne gli, gn) → kietai /k/, /ɡ/: casa, cuore, classe; gatto, gola, grande",
+					"c, g + e, i → minkštai /t͡ʃ/, /d͡ʒ/: cena, cinema; gelato, giro",
+					"ch, gh + e, i → kietai: chi, che, ghiaccio; ci, gi + a, o, u → minkštai, i netariamas: ciao, giallo, giorno"
+				],
+				"body": [
+					"Raidės c ir g žymi po du garsus, ir tai, kurį tarti, lemia kita raidė. „Kietas“ ir „minkštas“ čia yra italų gramatikos pavadinimai: minkštas c yra č, minkštas g yra dž, tai nėra lietuvių kalbos priebalsių minkštumas. Prieš a, o, u ir prieš priebalsį jie kieti: c yra /k/, pvz., casa (namas) /ˈkasa/, cosa, classe, o g yra /ɡ/, pvz., gatto (katė) /ˈɡatto/, gola, grande; tik gli ir gn tariami savaip. Prieš e ir i jie minkšti: c yra /t͡ʃ/, panašus į lietuvių č, pvz., cena (vakarienė) /ˈt͡ʃena/ ir cinema /ˈt͡ʃinema/, o g yra /d͡ʒ/, panašus į lietuvių dž, pvz., gelato /d͡ʒeˈlato/ ir giro /ˈd͡ʒiro/. To paties žodžio formose ta pati raidė gali skambėti skirtingai: amico /aˈmiko/, bet amici /aˈmit͡ʃi/.",
+					"Taisyklę pakeičia du rašybos būdai. Kad c ir g prieš e arba i liktų kieti, po jų rašoma h: chi (kas) /ki/, che /ke/, chiave (raktas) /ˈkjave/, ghiaccio (ledas) /ˈɡjatt͡ʃo/, spaghetti /spaˈɡetti/. Pati h garso nežymi. Kad c ir g prieš a, o arba u būtų minkšti, rašoma i, kuri netariama: ciao /ˈt͡ʃao/, cioccolato /t͡ʃokkoˈlato/, giallo (geltonas) /ˈd͡ʒallo/, giorno (diena) /ˈd͡ʒorno/, giugno. Panašiai ir lietuviškuose žodžiuose „čia“ ar „džiaugsmas“ i atskirai netariama. Ciao turi du skiemenis, o ne tris, giorno – taip pat du. Paprastai i girdima tik tada, kai ji kirčiuota: farmacia (vaistinė) /farmaˈt͡ʃia/, bugia (melas) /buˈd͡ʒia/.",
+					"Lietuvius klaidina pažįstamos raidės. Itališkas ch visada yra /k/, o ne lietuvių ch: Chianti tariama /ˈkjanti/, Michele – /miˈkɛle/. Garsas č rašomas c arba ci. Itališkas c prieš e ir i yra /t͡ʃ/, niekada ne lietuvių c (ts) ir ne s, o g prieš e ir i yra /d͡ʒ/: gelato prasideda garsu dž, ne g. Dvigubi šie garsai tariami ilgiau: faccia (veidas) /ˈfatt͡ʃa/, oggi (šiandien) /ˈɔdd͡ʒi/.",
+					"Verta žinoti dvi regionines ypatybes, bet mėgdžioti jų nereikia. Toskanoje c tarp balsių dažnai virsta iškvėpimu, todėl la casa skamba beveik kaip la hasa, o Romoje ir didelėje vidurio Italijos dalyje viengubas minkštas c tarp balsių virsta š: la cena skamba kaip la šena. Abu tarimai regioniniai; bendrinėje kalboje lieka /k/ ir /t͡ʃ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "Namas geltonas.",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "Vakarienė paruošta.",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "Labas, kaip sekasi?",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "Kas ten?",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "Katinas miega.",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "Prašom vieną porciją ledų.",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "Kokia šiandien diena?",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "Ledas šaltas.",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn and sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn ir sc: trys garsai, užrašomi raidžių junginiais",
+				"summary": "gli yra vienas garsas /ʎ/ (figlio), gn yra /ɲ/, panašus į minkštąjį n (bagno), o sc prieš e arba i yra /ʃ/, lietuvių š (pesce, sciarpa). Prieš a, o, u ir h junginys sc lieka /sk/ (scuola, schiena). Tarp balsių šie trys garsai visada ilgi.",
+				"pattern": [
+					"gli /ʎ/: gli, figlio, famiglia; gl + a, e, o, u yra /ɡl/: gloria, inglese",
+					"gn /ɲ/: bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/: pesce, sci; sci + a, o, u → /ʃ/, i paprastai nebyli: sciarpa; sc + a, o, u, h → /sk/: scuola, schiena"
+				],
+				"body": [
+					"gli žymi vieną garsą /ʎ/: liežuvis plokščiai priglunda prie kietojo gomurio, o oras teka pro jo šonus. Garsas artimas lietuvių minkštajam l žodyje „valia“, tik tariamas liežuvio viduriu. Jį girdite artikelyje ir įvardyje gli /ʎi/, žodžiuose figlio (sūnus) /ˈfiʎʎo/, famiglia (šeima) /faˈmiʎʎa/ ir aglio (česnakas) /ˈaʎʎo/. Prieš kitą balsį i yra tik rašybos ženklas: figlio turi du skiemenis, fi-glio. Be i junginys gl yra paprasti g ir l: gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/, o keliuose knyginiuose žodžiuose /ɡl/ lieka net prieš i, pvz., glicine (visterija).",
+					"gn yra /ɲ/, kaip ispanų ñ ar prancūzų gn žodyje champagne. Jis artimas lietuvių minkštajam n žodyje „žinia“, bet tariamas liežuvio viduriu, vienu judesiu: bagno (vonios kambarys) /ˈbaɲɲo/, signora /siɲˈɲora/, montagna (kalnas) /monˈtaɲɲa/, gnocchi /ˈɲɔkki/. Niekada netarkite g, o po jo n, kaip lietuvių žodyje „signalas“. sc prieš e arba i yra /ʃ/, lietuvių š: pesce (žuvis) /ˈpeʃʃe/, scena /ˈʃɛna/, uscire (išeiti) /uʃˈʃire/. Prieš a, o, u rašoma dar ir netariama i: sciarpa (šalikas) /ˈʃarpa/, lasciare /laʃˈʃare/. (Žodyje sciare, slidinėti, padarytame iš sci, i girdima.) Kitur sc yra s ir k: scuola /ˈskwɔla/, scala, o prieš e ir i rašoma su h: schiena (nugara) /ˈskjɛna/, scherzo (pokštas) /ˈskert͡so/.",
+					"Itališkas sch nėra š: schiena prasideda garsais sk. Bruschetta, žinoma iš valgiaraščių, tariama /bruˈsketta/, su sk, o ne su š. Gli ir gn taip pat tarkite kaip vieną garsą: famiglia nėra fa-mig-lia, o lasagne baigiasi /ɲe/, ne -nija kaip lietuvių „lazanija“.",
+					"Tarp dviejų balsių šie trys garsai visada ilgi, tariami truputį ilgiau nei kiti viengubi priebalsiai, nors rašomas tik vienas raidžių junginys. Transkripcijoje jie žymimi dvigubai: /ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/. Kai kur šiaurėje jie tariami trumpai; tai regioninis tarimas."
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "Mano sūnui dešimt metų.",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "Atvyksta draugai.",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "Vonios kambarys laisvas.",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "Kalnas aukštas.",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "Žuvis šviežia.",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "Einu į mokyklą.",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "Turiu raudoną šaliką.",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "Man skauda nugarą.",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Double consonants",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Dvigubieji priebalsiai: tariami ilgiau ir keičia žodį",
+				"summary": "Dvigubasis priebalsis tariamas ilgai ir keičia žodį: caro (brangus) ir carro (vežimas), sete (troškulys) ir sette (septyni), nono (devintas) ir nonno (senelis). Priebalsį akimirką palaikykite, o balsį prieš jį tarkite trumpai.",
+				"pattern": [
+					"dvigubasis priebalsis tariamas ilgiau: sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"jis keičia žodį: caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"balsis prieš dvigubąjį priebalsį trumpas, prieš viengubąjį ilgesnis: casa, cassa"
+				],
+				"body": [
+					"Dauguma italų kalbos priebalsių gali būti viengubi arba dvigubi, ir dvigubasis iš tikrųjų tariamas ilgai. Tariant p, t, k, b, d, g uždaroma ir akimirką palaukiama, tik tada atveriama: sette (septyni) /ˈsɛtte/, lyg tarp dviejų t trumpam sustotumėte. Tariant l, m, n, r, s, f, v tęsiamas pats garsas: palla (kamuolys) /ˈpalla/, mamma, nonno (senelis) /ˈnɔnno/, rosso, caffè. Kirčiuotas balsis prieš dvigubąjį priebalsį trumpas, o prieš viengubąjį truputį ilgesnis, todėl casa (namas) ir cassa (kasa) skiriasi dviem požymiais. Transkripcijoje dvigubasis priebalsis rašomas dvigubai: /ˈpalla/.",
+					"Ilgumas nėra puošmena: jis skiria žodžius. Pala (kastuvas) ir palla (kamuolys), caro (mielas, brangus) ir carro (vežimas), sete (troškulys) ir sette (septyni; čia skiriasi ir balsis e), nono (devintas) ir nonno (senelis), fato (likimas) ir fatto (padarytas, faktas), camino (židinys) ir cammino (einu pėsčiomis), papa (popiežius) ir pappa (kūdikių košelė). Kai kurios poros nepatogios: anno (metai), ištartas su trumpu n, virsta žodžiu, kurio prie stalo sakyti nenorėtumėte, todėl klausdami apie amžių n tarkite ilgai.",
+					"Lietuviams tai sunku, nes dvigubos raidės, kurių pasitaiko žodžių dalių sandūroje (pvz., „pusseserė“), bendrinėje kalboje tariamos kaip vienas garsas. Italų kalboje ilgiau trunka pats priebalsis, todėl dvigubą raidę skaitykite kaip pratęstą garsą. Klausykitės jo ir iš pradžių perdėkite: tut-ta, pal-la, non-no. Kai kurie garsai tarp balsių visada ilgi, nors rašomi vieną kartą: gli, gn ir sc (figlio, bagno, pesce) bei z (azione). Kai kur šiaurėje dvigubieji priebalsiai šiek tiek trumpinami; tai regioninis tarimas, o porų skirtumas išlaikomas."
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "Mano senelis malonus.",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "Šiandien devinta diena.",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "Tai labai brangu.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "Esame labai ištroškę.",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "Savaitė turi septynias dienas.",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "Mes apsipirkome.",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "Kasdien vaikštau pėsčiomis.",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "Suvalgėme visą tortą.",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s and z: voiceless and voiced",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s ir z: duslieji ir skardieji, bendrinis ir regioninis tarimas",
+				"summary": "s yra duslusis /s/ (sole, rosso, scuola), o prieš skardųjį priebalsį – /z/ (sbaglio); tarp balsių tarimas Italijoje įvairuoja (casa, rosa). z yra /t͡s/ arba /d͡z/ (zio, zero), o tarp balsių visada ilgas (pizza).",
+				"pattern": [
+					"s /s/: pradžioje prieš balsį, dvigubas, prieš duslųjį priebalsį, po priebalsio: sole, rosso, scuola, penso",
+					"s /z/ prieš b, d, g, l, m, n, r, v: sbaglio, smettere, sveglia; tarp balsių: casa /s/, rosa /z/, žr. apie regionus",
+					"z /t͡s/ (zio, grazie) arba /d͡z/ (zero, mezzo); tarp balsių visada ilgas: pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"Raidė s žymi du garsus: duslųjį /s/, kaip žodyje „sala“, ir skardųjį /z/, kaip žodyje „zona“. Ji dusli žodžio pradžioje prieš balsį (sole /ˈsole/, sera), kai yra dviguba (rosso, passo), prieš duslųjį priebalsį (scuola, spesa, studio) ir po priebalsio (penso /ˈpɛnso/, borsa /ˈborsa/). Ji skardi prieš skardžiuosius priebalsius b, d, g, l, m, n, r, v, taip pat ir žodžio pradžioje: sbaglio (klaida) /ˈzbaʎʎo/, smettere /ˈzmettere/, sveglia (žadintuvas) /ˈzveʎʎa/. Prieš b, d, g s suskardėja ir lietuvių kalboje („kasdien“), bet prieš l, m, n, r, v lieka duslus („smagus“, „svečias“), todėl smettere ir sveglia reikia pasimokyti atskirai. Be to, garsas /z/ itališkai visada rašomas s, niekada z: raidė z žymi /t͡s/ arba /d͡z/.",
+					"Dėl viengubo s tarp balsių Italija nesutaria. Tradicinė norma, kilusi iš Toskanos, kiekvieną žodį sprendžia atskirai: duslus jis yra casa /ˈkasa/, cosa, così, mese, naso ir baigmenyse -oso bei -ese (famoso, inglese; bet keli žodžiai su -ese, pvz., francese ir cortese, turi /z/), skardus – rosa /ˈrɔza/, chiesa, viso, musica. Šiaurėje beveik kiekvienas toks s skardus (casa skamba kaip kaza), o vidurio Italijoje ir pietuose dauguma duslūs (rosa su /s/). Abu tarimai girdimi per nacionalinę televiziją ir abu priimtini; transkripcijoje laikomasi tradicinės normos. Svarbu, kad skirtųsi s ir ss: rosa (rožė) turi trumpą s, rossa (raudona) – ilgą.",
+					"Raidė z taip pat žymi du garsus: duslųjį /t͡s/, kaip lietuvių c žodyje „cukrus“, ir skardųjį /d͡z/, kaip dz žodyje „dzūkas“. Ji niekada nėra paprastas lietuvių z. Paprastos taisyklės nėra, todėl mokykitės kartu su žodžiu: /t͡s/ yra zio (dėdė) /ˈt͡sio/, zucca, grazie /ˈɡratt͡sje/, stazione ir visi žodžiai su -zione; /d͡z/ yra zero /ˈd͡zɛro/, zaino, zona, mezzo (pusė) /ˈmɛdd͡zo/. Žodžio pradžioje dauguma šiandien taria /d͡z/, išskyrus kelis žodžius, tokius kaip zio, zucca ir zitto. Tarp balsių z visada ilgas, nesvarbu, ar rašoma zz, ar ne: pizza /ˈpitt͡sa/, ragazzo /raˈɡatt͡so/, azione /atˈt͡sjone/.",
+					"Du regioniniai įpročiai: didelėje vidurio Italijos dalyje ir pietuose s po n, l arba r virsta ts (pentso vietoj penso, intsalata vietoj insalata), o šiaurėje z tarp balsių gali būti trumpas. Abu regioniniai; bendrinėje kalboje po priebalsio lieka /s/, o z tarp balsių ilgas."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "Saulė karšta.",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "Raudona rožė.",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "Mes padarėme klaidą.",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "Namas naujas.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "Mano dėdė gyvena Romoje.",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "Prašom vieną picą.",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "Šiandien nulis laipsnių.",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "Vaikinas aukštas.",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "The rolled r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Virpamasis r: r tarp balsių, rr ir r priebalsių junginiuose",
+				"summary": "Itališkas r tariamas liežuvio galiuku: viengubas r – vienas ar du greiti dūžiai (caro), rr – ilgesnis virpėjimas (carro), priebalsių junginyje – trumpas dūžis (treno). Jis tariamas visada, taip pat prieš priebalsį ir žodžio gale: porta, per.",
+				"pattern": [
+					"viengubas r: vienas ar du greiti liežuvio galiuko dūžiai: caro, mare, Roma",
+					"rr: ilgesnis virpėjimas, kuris keičia žodį: carro, ferro, terra; caro ≠ carro",
+					"r junginiuose ir prieš priebalsį, tariamas visada: treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"Itališkas r yra virpamasis garsas: liežuvio galiukas dūžta į kauburėlį tuoj už viršutinių dantų. Viengubas r trumpas, vienas ar du greiti dūžiai: caro (brangus) /ˈkaro/, mare (jūra) /ˈmare/, Roma /ˈroma/. Lietuvių r taip pat tariamas liežuvio galiuku, todėl galite pradėti nuo jo. Dvigubas rr – ilgesnis kelių dūžių virpėjimas: carro (vežimas) /ˈkarro/, ferro (geležis) /ˈfɛrro/, terra (žemė) /ˈtɛrra/. Ilgumas keičia žodį, todėl caro ir carro turi skambėti skirtingai. Transkripcijoje viengubas r žymimas /r/, o dvigubas /rr/.",
+					"Priebalsių junginiuose r yra vienas greitas dūžis, be įterpto balsio: treno (traukinys) /ˈtrɛno/, tre, prendo, grazie. Prieš priebalsį ir žodžio gale jis visada tariamas: porta (durys) /ˈpɔrta/, parlare, per. Lietuviams pats garsas paprastai nesunkus, sunkiau kas kita: lietuvių r prieš e ir i minkštinamas, o itališkuose treno, tre, prendo jis lieka kietas, be to, rr reikia tarti aiškiai ilgiau nei r. Visur r tarkite liežuvio galiuku ir jo nepraleiskite: per neturi baigtis neaiškiu balsiu, o porta neturi skambėti kaip poata. Jei virpėjimas nepavyksta, kelis kartus labai greitai ištarkite d (dddd) arba vis kartokite tre ir pre: dūžis po t ir p dažnai pavyksta pirmiausia.",
+					"Kai kurie italai r taria burnos gilumoje. Tai erre moscia, girdimas kai kuriose Pjemonto vietose, Parmos apylinkėse ir pavienėse šeimose visoje Italijoje. Toks tarimas regioninis arba asmeninis, ne bendrinis; jis puikiai suprantamas, bet besimokantieji turėtų siekti liežuvio galiuku tariamo r."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "Roma graži.",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "Traukinys išvyksta.",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "Jūra rami.",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "Šis vynas brangus.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "Vežimas šieno.",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "Ačiū už viską.",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "Durys atidarytos.",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "Geležis kieta.",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "The silent h; qu and cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Netariama h (ho, ha, hanno) ir garsai /kw/: qu bei cu",
+				"summary": "h niekada netariama: ho, hai, ha, hanno ji tik skiria nuo o, ai, a, anno. qu yra /kw/ (quando, quattro); keliuose žodžiuose tie patys garsai rašomi cu (cuore, scuola), o ilgas /kkw/ rašomas cqu (acqua).",
+				"pattern": [
+					"h netariama: ho /ɔ/, hai, ha /a/, hanno /ˈanno/; ha (turi) ≠ a (į), hanno (jie turi) ≠ anno (metai)",
+					"qu /kw/: quando, quattro, questo, qui; cu /kw/ žodžiuose cuore, cuoco, scuola",
+					"ilgas /kkw/ rašomas cqu: acqua, acquistare; qual è be apostrofo"
+				],
+				"body": [
+					"Italų kalboje raidė h niekada netariama. Ji atlieka tris vaidmenis. Junginiuose ch ir gh ji rodo, kad c ir g kieti (chi, ghiaccio). Keturiose avere formose ji skiria žodžius rašte: ho (turiu) /ɔ/, hai /ai/, ha /a/ ir hanno /ˈanno/ skamba kaip o (arba), ai (prielinksnis a su artikeliu), a (į) ir anno (metai); h jokio garso neprideda (bendriniame tarime ho turi atvirą o, o jungtukas o – uždarą). Be to, ji rašoma jaustukuose (ah, oh, eh, ahi) ir skoliniuose, tokiuose kaip hotel /oˈtɛl/ ir hobby, kur dauguma italų jos taip pat netaria. Lietuviai h taria („herbas“, „hobis“), bet ištarta h žodyje hanno ar ho iškart skamba svetimai: ho yra tiesiog atviras o.",
+					"Rašte ha ir a yra klasikiniai spąstai, į juos pakliūva ir italų mokiniai. Ha yra veiksmažodis (Lei ha un cane, ji turi šunį), a yra prielinksnis (Vado a Roma, važiuoju į Romą). Jei žodį galite pakeisti forma aveva, rašykite ha, jei ne – a. Taip pat skiriami hanno (jie turi) ir anno (metai), ho (turiu) ir o (arba).",
+					"Po q beveik visada eina u, ir qu tariamas /kw/: quando (kada) /ˈkwando/, quattro /ˈkwattro/, questo, qui /kwi/. Lietuviai linkę tarti kv, kaip žodyje „kvadratas“, bet čia reikia ne v, o trumpo u suapvalintomis lūpomis: quello. Mokantys ispanų ar prancūzų kalbą, kur qu dažnai yra tik /k/ (que, qui), turėtų išgirsti u: qui yra /kwi/, o ne /ki/. Keliuose dažnuose žodžiuose tas pats /kw/ rašomas cu, daugiausia junginyje cuo: cuore (širdis) /ˈkwɔre/, cuoco (virėjas), scuola, cuocere. Quore ir squola yra klasikinės klaidos. Ilgas /kkw/ rašomas cqu: acqua (vanduo) /ˈakkwa/, acquistare, nacque; iš dažnesnių žodžių tik soqquadro turi qq. Nerašykite aqua, tai lotyniška rašyba.",
+					"Qual è rašoma be apostrofo: qual yra sutrumpinta forma, vartojama ir prieš priebalsį (qual buon vento), o ne elizija. Qual'è yra viena dažniausių italų rašybos klaidų."
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "Aš alkanas.",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "Ji turi šunį.",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "Važiuoju į Romą.",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "Jie turi du vaikus.",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "Kada atvyksti?",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "Širdis plaka.",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "Geriu daug vandens.",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "Koks tavo vardas?",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Linking, elision, raddoppiamento and intonation",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Žodžių jungimas ir elizija, raddoppiamento sintattico ir klausimo intonacija",
+				"summary": "Kalbant žodžiai jungiami: nekirčiuotas balsis prieš kitą balsį iškrinta (l'amico, c'è), o po a, che, è ir panašių žodžių kitas priebalsis dvigubinamas, nors rašomas viengubas (a casa /akˈkasa/). Bendrojo klausimo žodžiai tokie pat kaip teiginio, o balsas gale kyla.",
+				"pattern": [
+					"elizija: l'amico, un'amica, c'è, dov'è; trumpinimas: un po' (su apostrofu), qual è (be jo)",
+					"raddoppiamento: po a, da, e, è, che, chi, ma, o, tre, ho, ha ir galinio kirčio: a casa /akˈkasa/",
+					"bendrasis klausimas = teiginys + kylanti pabaiga: Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"Italų šneka liejasi ištisa grandine: balsiu pasibaigęs žodis be pertraukos pereina į kitą. Prieš balsį daugelis trumpų žodžių netenka nekirčiuoto balsio, ir rašte tai rodo apostrofas: l'amico /laˈmiko/ (ne lo amico), un'amica, c'è /t͡ʃɛ/, dov'è /doˈvɛ/, anch'io /aŋˈkio/. Šnekoje balsiai iškrinta dar dažniau nei rašte, bet pirmiausia išmokite rašomąsias formas. Un po' (truputis) yra kas kita: tai sutrumpintas poco, ir apostrofas žymi praleistą skiemenį, todėl rašykite po', ne pò. Qual è rašoma visai be apostrofo.",
+					"Bendriniame tarime po tam tikrų žodžių pirmasis kito žodžio priebalsis dvigubinamas, nors rašomas viengubas: tai raddoppiamento sintattico. Jis atsiranda po a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche ir po kiekvieno žodžio, kirčiuojamo paskutiniame skiemenyje (città, perché, caffè). Todėl a casa tariama /akˈkasa/, che cosa /kekˈkɔsa/, è vero /ɛvˈvero/, o perché no – su ilgu n. Kai kuriuose sudurtiniuose žodžiuose tai matyti ir rašyboje: davvero (da vero), soprattutto, appena, chissà. Taip kalbama Toskanoje, Romoje ir pietuose; dauguma šiauriečių priebalsio nedvigubina, ir tai taip pat priimtina. Šios pamokos transkripcijoje dvigubinimas rodomas; kitur kiekvienas žodis užrašytas taip, kaip tariamas atskirai.",
+					"Klausimo, į kurį galima atsakyti „taip“ arba „ne“, žodžiai ir jų tvarka tokie pat kaip teiginio, keičiasi tik melodija. Parli italiano. gale leidžiasi, o Parli italiano? kyla ties paskutiniu kirčiuotu skiemeniu. Lietuviai tokį klausimą dažnai pradeda dalelyte „ar“, bet itališkai jos atitikmens nereikia ieškoti: Marco parla italiano? jau yra klausimas. Viską atlieka balsas. Klausimai su klausiamuoju žodžiu (dove, quando, che cosa) paprastai prasideda aukštai ir leidžiasi. Pridėtiniai klausimėliai kyla: Sei di Roma, vero? Klausimo melodija regionuose labai skiriasi (Neapolyje ar Baryje klausimas gale gali leistis), ir italai iš jos atpažįsta, iš kur žmogus kilęs."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "Ar pažįsti Marko draugą?",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "Yra viena problema.",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "Kur yra stotis?",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "Einu namo.",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "Ką veiki?",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "Tai tikrai skanu.",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Ar kalbi itališkai?",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "Tu kalbi itališkai.",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

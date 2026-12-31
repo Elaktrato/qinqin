@@ -10,7 +10,7 @@
 				"id": "l2-hamnida",
 				"level": "level-2",
 				"title": "O estilo formal: -습니다, -ㅂ니다",
-				"summary": "O estilo formal de cortesia usa-se em anúncios, notícias, apresentações, no exército e com clientes. As afirmações terminam em -습니다 depois de consoante e em -ㅂ니다 depois de vogal; as perguntas, em -습니까 e -ㅂ니까.",
+				"summary": "O estilo formal de cortesia usa-se em avisos ao público, notícias, apresentações, no exército e com clientes. As afirmações terminam em -습니다 depois de consoante e em -ㅂ니다 depois de vogal; as perguntas, em -습니까 e -ㅂ니까.",
 				"pattern": [
 					"radical (consoante) + 습니다/습니까: 먹습니다, 있습니까?",
 					"radical (vogal) + ㅂ니다/ㅂ니까: 갑니다, 학생입니다",
@@ -140,7 +140,7 @@
 					"radicais em ㄹ: 살다 → 살 거예요"
 				],
 				"body": [
-					"-(으)ㄹ 거예요 é o futuro do dia a dia. Com ações do próprio falante, exprime um plano, como «ir» + infinitivo em português: 이번 주말에 영화를 볼 거예요 (Este fim de semana vou ver um filme), 내년에 한국에 갈 거예요 (No próximo ano vou à Coreia). Com outras pessoas, com adjetivos ou com o tempo, é uma previsão, muitas vezes traduzida por «dever»: 내일은 비가 올 거예요 (Amanhã deve chover), 아마 바쁠 거예요 (Ele deve estar ocupado).",
+					"-(으)ㄹ 거예요 é o futuro do dia a dia. Com ações do próprio falante, exprime um plano, como «ir» + infinitivo em português: 이번 주말에 영화를 볼 거예요 (Este fim de semana vou ver um filme), 내년에 한국에 갈 거예요 (No próximo ano vou à Coreia). Com outras pessoas, com adjetivos ou com o estado do tempo, é uma previsão, muitas vezes traduzida por «dever»: 내일은 비가 올 거예요 (Amanhã deve chover), 아마 바쁠 거예요 (Ele deve estar ocupado).",
 					"Depois de vogal junta-se -ㄹ 거예요; depois de consoante, -을 거예요; a um radical terminado em ㄹ junta-se apenas 거예요 (만들 거예요). Depois de -(으)ㄹ, o 거 pronuncia-se tenso (diz-se 꺼예요) e, por isso, é muitas vezes escrito assim por engano; a grafia correta é 거예요. A forma formal é -(으)ㄹ 것입니다 ou -(으)ㄹ 겁니다. Para uma promessa rápida a quem ouve, o coreano prefere -(으)ㄹ게요 (numa lição posterior)."
 				],
 				"examples": [
@@ -250,7 +250,7 @@
 				],
 				"body": [
 					"-겠- fica entre o radical e a terminação e não muda, quer o radical termine em consoante quer em vogal. Com «eu», é uma intenção firme, frequente na fala formal: 열심히 하겠습니다 (Vou esforçar-me), 다음 주에 연락하겠습니다 (Entro em contacto consigo na próxima semana). Com aquilo que se percebe no momento, é uma suposição, como «deve» em português: 와, 맛있겠어요! (Uau, deve ser delicioso!), 많이 피곤하겠어요 (Deve estar muito cansado).",
-					"Muitas frases feitas de cortesia usam esta forma: 알겠습니다 (entendido, assim farei), 모르겠어요 (não sei, mais suave do que 몰라요), 잘 먹겠습니다 (diz-se antes de comer), 처음 뵙겠습니다 (muito prazer em conhecê-lo). Em anúncios, descreve o que está prestes a acontecer: 곧 출발하겠습니다 (Vamos partir dentro de momentos)."
+					"Muitas frases feitas de cortesia usam esta forma: 알겠습니다 (entendido, assim farei), 모르겠어요 (não sei, mais suave do que 몰라요), 잘 먹겠습니다 (diz-se antes de comer), 처음 뵙겠습니다 (muito prazer em conhecê-lo). Em avisos ao público, descreve o que está prestes a acontecer: 곧 출발하겠습니다 (Vamos partir dentro de momentos)."
 				],
 				"examples": [
 					{
@@ -523,7 +523,7 @@
 						"id": "l2-ji-mothada-3",
 						"text": "밤새 자지 못했어요.",
 						"reading": "밤새 자지 모태써요.",
-						"translation": "Não consegui dormir toda a noite.",
+						"translation": "Passei a noite toda sem conseguir dormir.",
 						"focus": "자지",
 						"distractors": [
 							"자고",
@@ -1258,7 +1258,7 @@
 					"o passado é possível: 늦었으니까 택시를 타요"
 				],
 				"body": [
-					"-(으)니까 junta -니까 depois de vogal e -으니까 depois de consoante; os radicais terminados em ㄹ perdem-no (멀다 → 머니까). Realça a razão e é a forma a usar antes de uma ordem, sugestão ou promessa, um pouco como «já que» ou «como»: 시간이 없으니까 빨리 가요 (Não temos tempo, por isso vamos depressa), 추우니까 창문을 닫아 주세요 (Está frio, por isso feche a janela, por favor).",
+					"-(으)니까 tem a forma -니까 depois de vogal e -으니까 depois de consoante; os radicais terminados em ㄹ perdem-no (멀다 → 머니까). Realça a razão e é a forma a usar antes de uma ordem, sugestão ou promessa, um pouco como «já que» ou «como»: 시간이 없으니까 빨리 가요 (Não temos tempo, por isso vamos depressa), 추우니까 창문을 닫아 주세요 (Está frio, por isso feche a janela, por favor).",
 					"Ao contrário de -아서/-어서, pode levar a marca do passado: 어제 많이 걸었으니까 오늘은 쉬어요 (Ontem andei muito, por isso hoje descanso). Não se usa em fórmulas de cortesia como desculpas e agradecimentos; aí o correto é -아서: 도와줘서 고마워요. Um segundo sentido é a descoberta, «quando fiz …, vi que …»: 집에 가니까 아무도 없었어요 (Quando cheguei a casa, não estava lá ninguém)."
 				],
 				"examples": [
@@ -1384,7 +1384,7 @@
 				],
 				"body": [
 					"-지만 junta-se a qualquer radical e opõe duas orações: 한국어는 어렵지만 재미있어요 (O coreano é difícil, mas divertido), 그 식당은 비싸지만 맛있어요 (Esse restaurante é caro, mas a comida é boa). Enquanto «mas» abre a segunda oração, -지만 fica no fim da primeira, colado ao verbo ou adjetivo. A primeira oração pode levar o passado: 열심히 공부했지만 시험을 못 봤어요 (Estudei muito, mas o exame correu-me mal). Depois de um radical terminado em consoante que não seja ㄹ, pronuncia-se com ㅉ tenso: 작지만 (diz-se 작찌만); depois de ㅎ, é aspirado: 좋지만 (diz-se 조치만).",
-					"죄송하지만 e 실례지만 são formas corteses de iniciar uma frase, «peço desculpa, mas» e «com licença, mas»: 실례지만 성함이 어떻게 되세요? (Desculpe, como se chama?). No início de uma frase, 하지만 ou 그렇지만 significam «mas»: 맛있어요. 하지만 너무 비싸요 (É saboroso. Mas é demasiado caro)."
+					"죄송하지만 e 실례지만 são formas corteses de iniciar uma frase, «peço desculpa, mas» e «com licença, mas»: 실례지만 성함이 어떻게 되세요? (Desculpe a pergunta, mas como se chama?). No início de uma frase, 하지만 ou 그렇지만 significam «mas»: 맛있어요. 하지만 너무 비싸요 (É saboroso. Mas é demasiado caro)."
 				],
 				"examples": [
 					{
@@ -1442,7 +1442,7 @@
 						"id": "l2-jiman-4",
 						"text": "실례지만 성함이 어떻게 되세요?",
 						"reading": "실례지만 성하미 어떠케 되세요?",
-						"translation": "Desculpe, como se chama?",
+						"translation": "Desculpe a pergunta, mas como se chama?",
 						"focus": "실례지만",
 						"distractors": [
 							"실례해서",

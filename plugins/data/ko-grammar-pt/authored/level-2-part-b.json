@@ -17,7 +17,7 @@
 					"N(consoante)이면 / N(vogal)면: 학생이면, 친구면"
 				],
 				"body": [
-					"-(으)면 introduz uma condição: 시간이 있으면 같이 가요 (Se tiveres tempo, vamos juntos), 이 버튼을 누르면 문이 열려요 (Se se carregar neste botão, a porta abre-se). Também serve para «sempre que», ao falar de hábitos: 피곤하면 커피를 마셔요 (Quando estou cansado, bebo café). Em português escolhe-se entre formas como «se tiver» e «se tenho»; em coreano basta -(으)면 nos dois casos. Os radicais em ㄹ juntam simplesmente -면 (만들면, 알면).",
+					"-(으)면 introduz uma condição: 시간이 있으면 같이 가요 (Se tiver tempo, vamos juntos), 이 버튼을 누르면 문이 열려요 (Se se carregar neste botão, a porta abre-se). Também serve para «sempre que», ao falar de hábitos: 피곤하면 커피를 마셔요 (Quando estou cansado, bebo café). Em português escolhe-se entre formas como «se tiver» e «se tenho»; em coreano basta -(으)면 nos dois casos. Os radicais em ㄹ juntam simplesmente -면 (만들면, 알면).",
 					"Para uma condição imaginada ou passada, acrescenta-se o passado: 돈이 많았으면 좋겠어요 (Quem me dera ter muito dinheiro). A construção -(으)면 좋겠어요 é uma maneira muito comum de exprimir um desejo: 내일 날씨가 좋으면 좋겠어요 (Espero que amanhã esteja bom tempo). Na fala, põe-se muitas vezes 만약 (se, caso) no início para deixar clara a condição: 만약 늦으면 전화하세요 (Se se atrasar, telefone)."
 				],
 				"examples": [
@@ -25,7 +25,7 @@
 						"id": "l2-myeon-1",
 						"text": "시간이 있으면 같이 가요.",
 						"reading": "시가니 이쓰면 가치 가요.",
-						"translation": "Se tiveres tempo, vamos juntos.",
+						"translation": "Se tiver tempo, vamos juntos.",
 						"focus": "있으면",
 						"distractors": [
 							"있면",
@@ -1104,7 +1104,7 @@
 				],
 				"body": [
 					"-(으)ㅂ시다 faz uma sugestão que inclui quem fala: 자, 시작합시다 (Bem, vamos começar), 여기에서 잠깐 쉽시다 (Vamos descansar aqui um bocadinho). Soa a alguém que conduz um grupo e, por isso, não é cortês para com uma pessoa claramente mais velha ou de posição superior; a essa pessoa diz-se -(으)시지요 ou faz-se uma pergunta com -(으)ㄹ까요?.",
-					"Entre amigos e na fala cortês do dia a dia, a maneira habitual de dizer «vamos» é a forma 해요 (해요체, o estilo cortês em -요), com uma entoação descendente e convidativa: 우리 같이 가요! (Vamos juntos!). Os radicais em ㄹ perdem o ㄹ (만들다 → 만듭시다). «Não vamos» diz-se -지 맙시다: 늦지 맙시다 (Não nos atrasemos). A forma informal (반말) é -자 (numa lição posterior)."
+					"Entre amigos e na fala cortês do dia a dia, a maneira habitual de dizer «vamos» é a forma 해요 (해요체, o estilo cortês em -요), com uma entoação descendente e convidativa: 우리 같이 가요! (Vamos juntos!). Os radicais em ㄹ perdem o ㄹ (만들다 → 만듭시다). A sugestão negativa («não» + conjuntivo) faz-se com -지 맙시다: 늦지 맙시다 (Não nos atrasemos). A forma informal (반말) é -자 (numa lição posterior)."
 				],
 				"examples": [
 					{
