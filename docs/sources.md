@@ -654,6 +654,11 @@ unverified facts marked unverified) must stay the same in both places.
   4.0", https://github.com/Elaktrato/qinqin; each pack with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Every part
   was **reviewed by agents acting as teachers of the language who speak the reader's language**, in rounds and with
   a sweep for study-language words left unquoted; **not yet by a person**; errors are possible (`REVIEW.md`).
+- **Grammar in more languages (2026-12-31)** (`ko-grammar-fr`, `ko-grammar-it`, `ko-grammar-lt`, `ko-grammar-ms`, `ko-grammar-pt`; type `grammar`; bundled): the lessons
+  and examples of the first grammar pack of each language, explained in one more language (`translationOf`; each pack in
+  `plugins/data/<id>` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). **Written by an AI model and reviewed in rounds by agents
+  acting as teachers who speak the explanation language, not yet by a person.** CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0",
+  https://github.com/Elaktrato/qinqin.
 - **Spanish, European Portuguese, French and Italian grammar in more languages** (`es-grammar-ru`, `pt-grammar-ru`, `fr-grammar-ru`, `it-grammar-ru`, `es-grammar-zh`, `pt-grammar-zh`, `fr-grammar-zh`, `it-grammar-zh`, `es-grammar-ja`, `es-grammar-ko`, `pt-grammar-ja`, `pt-grammar-ko`, `fr-grammar-ja`, `fr-grammar-ko`, `it-grammar-ja`, `it-grammar-ko`, type `grammar`;
   bundled): the lessons of `es-grammar`, `pt-grammar`, `fr-grammar` and `it-grammar` under the same ids and with the
   same study-language examples, explained for speakers of another interface language (the reader's language: Russian, Chinese, Japanese, Korean)

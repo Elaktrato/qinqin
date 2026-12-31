@@ -18,7 +18,7 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 		"ja": {"ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko", "ja-grammar-es", "ja-grammar-ru"},
 		"ru": {"ru-grammar", "ru-grammar-de", "ru-grammar-hr", "ru-grammar-zh", "ru-grammar-lt", "ru-grammar-es", "ru-grammar-fr", "ru-grammar-it", "ru-grammar-pt"},
 		"pt": {"pt-grammar", "pt-grammar-de", "pt-grammar-hr", "pt-grammar-es", "pt-grammar-fr", "pt-grammar-it", "pt-grammar-ru", "pt-grammar-zh", "pt-grammar-ja", "pt-grammar-ko"},
-		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es", "ko-grammar-ru"},
+		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es", "ko-grammar-ms", "ko-grammar-lt", "ko-grammar-pt", "ko-grammar-it", "ko-grammar-fr", "ko-grammar-ru"},
 		"es": {"es-grammar", "es-grammar-de", "es-grammar-hr", "es-grammar-fr", "es-grammar-it", "es-grammar-pt", "es-grammar-ru", "es-grammar-zh", "es-grammar-ja", "es-grammar-ko"},
 		"ms": {"ms-grammar", "ms-grammar-de", "ms-grammar-hr", "ms-grammar-zh", "ms-grammar-es", "ms-grammar-fr", "ms-grammar-it", "ms-grammar-pt"},
 		"lt": {"lt-grammar", "lt-grammar-de", "lt-grammar-hr", "lt-grammar-es", "lt-grammar-fr", "lt-grammar-it", "lt-grammar-pt"},

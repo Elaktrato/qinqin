@@ -673,7 +673,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 		}
 		return data
 	}
-	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es", "ko-grammar-ru"}
+	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es", "ko-grammar-ms", "ko-grammar-lt", "ko-grammar-pt", "ko-grammar-it", "ko-grammar-fr", "ko-grammar-ru"}
 	all := make([]grammar.Data, len(ids))
 	for i, id := range ids {
 		all[i] = read(id)
@@ -760,6 +760,11 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 	checkSameExamples(t, "ko-grammar", "ko-grammar-ja")
 	checkSameExamples(t, "ko-grammar", "ko-grammar-zh")
 	checkSameExamples(t, "ko-grammar", "ko-grammar-es")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-ms")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-lt")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-pt")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-it")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-fr")
 	checkSameExamples(t, "ko-grammar", "ko-grammar-ru")
 }
 

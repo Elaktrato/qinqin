@@ -139,7 +139,6 @@ The build refuses a lesson whose {S} differs from the source and writes `lessons
     if s in ('zh', 'ja'): after(b, f'"{s}-grammar-ko", "{sib}"', f', "{pack}"')
     after('LICENSING.md', f'`{sib}`', f', `{pack}`')
     q = 'docs/wiki/Data-and-licences.md'
-    dup(q, 'x', 'x', None, 0)
     L = rd(q).split('\n'); i = [k for k, l in enumerate(L) if l.startswith('|') and f'(`{sib}`)' in l]; assert len(i) == 1, i
     L.insert(i[0] + 1, f'| {m["name"]} (`{pack}`) | The lessons and {S} examples of `{base}` explained in {T}, for {sp} speakers; reviewed by agents acting as {T}-speaking teachers of {S}, not yet by a person | CC BY-SA 4.0 |')
     wr(q, '\n'.join(L))
