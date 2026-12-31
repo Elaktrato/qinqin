@@ -1,0 +1,2217 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Object pronouns: o, a, os, as",
+			"lesson": {
+				"id": "a2-direct-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama objek: o, a, os, as (serta lo, no)",
+				"summary": "Kata ganti nama objek langsung menggantikan orang atau benda yang dikenai perbuatan: me, te, o, a, nos, vos, os, as. Dalam ayat penyata biasa, letaknya selepas kata kerja dengan tanda sempang; o, a, os, as boleh menjadi lo, la, los, las atau no, na, nos, nas selepas akhiran tertentu.",
+				"pattern": [
+					"me, te, o / a, nos, vos, os / as",
+					"kata kerja + tanda sempang + kata ganti nama: Conheço-o. Vejo-as amanhã.",
+					"comprar + o = comprá-lo; comemos + o = comemo-lo; compram + o = compram-no"
+				],
+				"body": [
+					"Objek langsung ialah orang atau benda yang dikenai perbuatan: dalam Vejo a Ana (Saya nampak Ana), a Ana ialah objek langsung. Untuk mengelakkan ulangan, gunakan kata ganti nama: Vejo-a (Saya nampak dia). Bentuknya ialah me (saya), te (awak, bagi tu), o (dia lelaki, benda, atau anda bagi o senhor dan você), a (dia perempuan, benda, atau anda bagi a senhora dan você), nos (kami atau kita), vos (kamu semua: di Portugal, inilah bentuk objek harian bagi vocês: Vejo-vos amanhã, Saya jumpa kamu semua esok; bentuk Brazil ialah Vejo vocês), os (mereka, lelaki atau campuran, atau anda semua bagi os senhores dan, secara lebih formal, vocês) dan as (mereka, perempuan, atau anda semua bagi as senhoras dan, secara lebih formal, vocês). Bahasa Melayu memakai dia untuk lelaki dan perempuan, tetapi di sini anda mesti memilih antara o dengan a. Bagi benda pun, pilihan itu mengikut jantina tatabahasa kata nama: o livro menjadi o, a mala menjadi a. Dalam ayat penyata biasa, kata ganti nama terletak selepas kata kerja dan disambung dengan tanda sempang: Conheço-o (Saya kenal dia), Vejo-as amanhã (Saya jumpa mereka esok).",
+					"Kata ganti nama o, a, os, as berubah selepas akhiran tertentu. Jika kata kerja berakhir dengan -r, -s atau -z, huruf itu gugur dan kata ganti nama menjadi lo, la, los, las: comprar + o menjadi comprá-lo (Vou comprá-lo, Saya akan membelinya). Satu kekecualian: quer + o biasanya menjadi quere-o (dia mahukannya). Aksen mengikut satu peraturan: jika kata kerja kini berakhir dengan a, e atau o yang bertekanan, tulislah aksen, akut pada a dan sirkumfleks pada e dan o: comprá-lo, vendê-lo, fazê-lo, pô-lo, dan juga bentuk pendek seperti faz → fá-lo, traz → trá-lo, fez → fê-lo. Huruf i akhir yang bertekanan tidak menerima aksen: abri-lo, pedi-lo, diz → di-lo, fiz → fi-lo. Hanya kata kerja -air dan -uir, yang i-nya mengikuti vokal lain, ditulis dengan í: construí-lo, traí-lo. Akhiran tanpa tekanan juga tidak menerima aksen: comemos + o = comemo-lo, compras + o = compra-lo (daripada tu compras; comprá-lo pula daripada infinitif comprar). Jika kata kerja berakhir dengan bunyi sengau (-am, -em, -ão, -õe), kata ganti nama menjadi no, na, nos, nas: Compram-no (Mereka membelinya), Dão-na (Mereka memberikannya). Awas: no, na, nos, nas ini hanyalah o, a, os, as dalam rupa lain, maka Compram-nos boleh bermaksud mereka membeli barang-barang itu atau mereka membeli kami; konteks yang menentukannya. Me, te, nos dan vos tidak berubah, tetapi sebelum nos, kata kerja berakhiran -mos kehilangan -s: Vemo-nos amanhã (Kita jumpa esok), bukan Vemos-nos.",
+					"Dua kesilapan sangat lazim. Yang pertama ialah mengekalkan -r dan menulis comprar-o: selepas infinitif, o menjadi lo dan kata kerja kehilangan -r, maka Vou comprá-lo. Yang kedua ialah memakai ele atau ela sebagai objek. Dalam bahasa Melayu, dia boleh menjadi subjek dan juga objek (dia kenal saya, saya kenal dia), tetapi ele dan ela tidak begitu. Di Brazil, orang sering berkata Eu vi ele dalam pertuturan harian, tetapi di Portugal ini memang salah: katakan Conheço-a (Saya kenal dia), jangan sekali-kali Conheço ela."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-pronouns-1",
+						"text": "O Tiago espera-te à porta.",
+						"translation": "Tiago akan menunggu awak di pintu.",
+						"focus": "espera-te",
+						"distractors": [
+							"espera-tu",
+							"espera-ti",
+							"espera-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-2",
+						"text": "As tuas amigas? Vejo-as amanhã.",
+						"translation": "Kawan-kawan perempuan awak? Saya akan berjumpa dengan mereka esok.",
+						"focus": "Vejo-as",
+						"distractors": [
+							"Vejo-os",
+							"Vejo-a",
+							"Vejo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-3",
+						"text": "Este bolo parece ótimo. Vou comprá-lo.",
+						"translation": "Kek ini nampak sedap. Saya akan membelinya.",
+						"focus": "comprá-lo",
+						"distractors": [
+							"comprar-o",
+							"comprá-o",
+							"comprar-lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-4",
+						"text": "O peixe? Comemo-lo amanhã ao jantar.",
+						"translation": "Ikan itu? Kita akan memakannya esok untuk makan malam.",
+						"focus": "Comemo-lo",
+						"distractors": [
+							"Comemos-o",
+							"Comemos-lo",
+							"Comemo-la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-5",
+						"text": "O jornal? Os meus pais compram-no todos os dias.",
+						"translation": "Surat khabar itu? Ibu bapa saya membelinya setiap hari.",
+						"focus": "compram-no",
+						"distractors": [
+							"compram-o",
+							"compram-lo",
+							"compram-na"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-6",
+						"text": "A Inês? Eu conheço-a da escola.",
+						"translation": "Inês? Saya kenal dia dari sekolah.",
+						"focus": "conheço-a",
+						"distractors": [
+							"conheço ela",
+							"conheço-o",
+							"conheço-la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Indirect objects: lhe, lhes",
+			"lesson": {
+				"id": "a2-indirect-pronouns",
+				"level": "a2",
+				"title": "Objek tak langsung: lhe, lhes (kepadanya, kepada anda, kepada mereka)",
+				"summary": "Kata ganti nama objek tak langsung menyatakan kepada siapa atau untuk siapa sesuatu dilakukan: me, te, lhe, nos, vos, lhes. Lhe bermaksud kepadanya atau kepada anda (o senhor, a senhora, você), dan dalam ayat penyata biasa letaknya selepas kata kerja dengan tanda sempang.",
+				"pattern": [
+					"me, te, lhe, nos, vos, lhes",
+					"Dou o livro à Ana. → Dou-lhe o livro. (Saya memberikan buku itu kepadanya.)",
+					"dar, dizer, perguntar, mostrar, escrever, telefonar + a alguém"
+				],
+				"body": [
+					"Objek tak langsung ialah orang yang menerima sesuatu atau yang diberitahu sesuatu: dalam Dou o livro à Ana (Saya memberikan buku itu kepada Ana), à Ana ialah objek tak langsung. Sebagai kata ganti nama, à Ana menjadi lhe: Dou-lhe o livro (Saya memberikan buku itu kepadanya). Bentuknya ialah me (kepada saya), te (kepada awak, bagi tu), lhe (kepadanya, lelaki atau perempuan, atau kepada anda), nos (kepada kami atau kita), vos (kepada kamu semua: di Portugal, inilah bentuk harian bagi vocês: Mostro-vos a casa, Saya akan tunjukkan rumah ini kepada kamu semua) dan lhes (kepada mereka, atau kepada anda semua apabila bercakap dengan os senhores / as senhoras). Lhe dan lhes tidak membezakan jantina, sama seperti kepadanya dalam bahasa Melayu, dan lhe juga dipakai untuk menyapa dengan sopan: O senhor está perdido? Eu mostro-lhe o caminho (Encik sesat? Saya akan tunjukkan jalannya). Seperti kata ganti nama objek langsung, semuanya terletak selepas kata kerja dengan tanda sempang dalam ayat penyata biasa.",
+					"Banyak kata kerja harian memerlukan a sebelum orang: dar (memberi), dizer (berkata, memberitahu), perguntar (bertanya), mostrar (menunjukkan), escrever (menulis) dan telefonar (menelefon). Telefonar ialah perangkap bagi penutur bahasa Melayu: kita menelefon seseorang tanpa kata sendi nama, tetapi bahasa Portugis berkata telefonar a alguém (atau ligar a alguém, sinonim hariannya), maka kata ganti namanya ialah lhe: Telefono-lhe amanhã (Saya akan menelefonnya esok). Lhe dan lhes tidak mengubah kata kerja: -r dan -s kekal, seperti dalam Vou dar-lhe o livro (Saya akan memberikan buku itu kepadanya) dan Telefonamos-lhes (Kami menelefon mereka), berbeza daripada comprá-lo dan comemo-lo. Oleh sebab lhe boleh merujuk kepada lelaki, perempuan atau orang yang disapa, anda boleh menambah a ele atau a ela untuk kejelasan atau penegasan, dan lhe tetap kekal: Dou-lhe o livro a ele, não a ela. Bagi o senhor atau a senhora, gunakan sama ada lhe atau ao senhor / à senhora, bukan kedua-duanya: Dou-lhe o livro atau Dou o livro ao senhor.",
+					"Kata kerja gostar memerlukan kata sendi nama de sebelum orang atau benda yang disukai, maka kata kerja ini tidak menerima kata ganti nama objek langsung (o, a) dan tidak juga lhe (walaupun bahasa Sepanyol mempunyai le gusta). Katakan Gosto dele (Saya suka dia, lelaki) dan Gosto dela (Saya suka dia, perempuan); dele dan dela ialah de + ele dan de + ela. Gosto-o, Gosto-lhe dan Gosto ele semuanya salah. Ingat juga bahawa lazimnya lhe dipakai dengan kata kerja yang memerlukan a sebelum orang. Kata kerja seperti ajudar, ver, conhecer dan convidar mengambil objek langsung, maka bagi o senhor atau a senhora pun anda memakai o atau a: Posso ajudá-lo? / Posso ajudá-la? (Boleh saya bantu encik / puan?), bukan Posso ajudar-lhe?"
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-pronouns-7",
+						"text": "A Sofia está em Paris. Escrevo-lhe uma carta.",
+						"translation": "Sofia berada di Paris. Saya akan menulis surat kepadanya.",
+						"focus": "Escrevo-lhe",
+						"distractors": [
+							"Escrevo-a",
+							"Escrevo-la",
+							"Escrevo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-2",
+						"text": "O senhor está perdido? Eu mostro-lhe o caminho.",
+						"translation": "Encik sesat? Saya akan tunjukkan jalannya kepada encik.",
+						"focus": "mostro-lhe",
+						"distractors": [
+							"mostro-o",
+							"mostro-lhes",
+							"mostro-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-3",
+						"text": "Os avós? Telefonamos-lhes ao domingo.",
+						"translation": "Datuk dan nenek? Kami menelefon mereka setiap hari Ahad.",
+						"focus": "Telefonamos-lhes",
+						"distractors": [
+							"Telefonamo-lhes",
+							"Telefonamos-os",
+							"Telefonamos-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-4",
+						"text": "A minha mãe? Telefono-lhe amanhã.",
+						"translation": "Ibu saya? Saya akan menelefonnya esok.",
+						"focus": "Telefono-lhe",
+						"distractors": [
+							"Telefono-a",
+							"Telefono-la",
+							"Telefono-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-5",
+						"text": "Dou-lhe o livro a ele, não a ela.",
+						"translation": "Saya memberikan buku itu kepada dia (lelaki), bukan kepada dia (perempuan).",
+						"focus": "a ele",
+						"distractors": [
+							"lhe",
+							"ele",
+							"a lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-6",
+						"text": "O Rui é simpático. Gosto muito dele.",
+						"translation": "Rui baik orangnya. Saya sangat suka dia.",
+						"focus": "dele",
+						"distractors": [
+							"lhe",
+							"o",
+							"ele"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Before or after the verb: where the pronoun goes",
+			"lesson": {
+				"id": "a2-clitic-placement",
+				"level": "a2",
+				"title": "Sebelum atau selepas kata kerja: kedudukan kata ganti nama",
+				"summary": "Dalam bahasa Portugis Eropah, kata ganti nama objek biasanya terletak selepas kata kerja dengan tanda sempang (Chamo-me Rui). Sesetengah kata menariknya ke hadapan: não dan kata nafi lain, kata tanya, adverba seperti já dan também, serta que, quando, se (sama ada, jika), porque.",
+				"pattern": [
+					"Ayat penyata biasa: Chamo-me Rui. O João conhece-me. Dua kata kerja: Quero ver-te / Quero-te ver.",
+					"Kata nafi dan kata tanya: não, nunca, nada, ninguém, quem, onde, como + kata ganti nama + kata kerja",
+					"Juga: já, também, ainda, sempre, só, alguém, todos, tudo, que, quando, se (jika), porque + kata ganti nama + kata kerja"
+				],
+				"body": [
+					"Peraturan asas di Portugal mudah: dalam ayat penyata biasa, kata ganti nama terletak selepas kata kerja dan disambung dengan tanda sempang. Hal ini berlaku sama ada terdapat subjek biasa (nama orang, kata nama, eu, tu, ele dan sebagainya) sebelum kata kerja atau tidak: Chamo-me Beatriz, O João conhece-me (João kenal saya), Eu dou-te o livro. Hanya beberapa subjek, seperti alguém, todos dan tudo, berkelakuan lain (lihat di bawah). Hal yang sama berlaku dalam soalan ya atau tidak: Ajudas-me? (Boleh awak tolong saya?).",
+					"Namun begitu, sesetengah kata menarik kata ganti nama ke hadapan kata kerja, tanpa tanda sempang. Kata itu ialah kata nafi (não, nunca, ninguém, nada: Não o conheço, Saya tidak kenal dia), kata tanya (quem, onde, como, quando, o que: Quem te ajuda?, Siapa yang menolong awak?), beberapa adverba sebelum kata kerja (já, também, ainda, sempre, só: Já te digo, Sekejap lagi saya beritahu awak; Também me lembro, Saya pun ingat), subjek seperti alguém, todos dan tudo (Alguém me ajuda?, Ada sesiapa boleh tolong saya?; Todos o conhecem, Semua orang kenal dia) dan kata yang memulakan klausa kedua (que, quando, se yang bermaksud jika atau sama ada, porque: Acho que se chama Rui, Saya rasa namanya Rui). Kata ganti nama itu kemudian terletak betul-betul sebelum kata kerja. Dalam contoh terakhir, kata yang menariknya ialah que; se sebelum chama ialah kata ganti nama bagi chamar-se.",
+					"Dengan dua kata kerja, misalnya querer, poder atau ir diikuti infinitif, anda boleh memilih: kata ganti nama boleh bersambung pada infinitif atau pada kata kerja pertama. Quero ver-te dan Quero-te ver kedua-duanya bermaksud saya mahu berjumpa dengan awak. Jika kata seperti não mendahuluinya, kata ganti nama ditarik ke hadapan kata kerja pertama, atau kekal pada infinitif: Não te quero ver atau Não quero ver-te. Perhatikan tanda sempang: Quero-te ver. Quero te ver, dengan kata ganti nama yang terlepas di antara dua kata kerja, ialah pola Brazil.",
+					"Pelajar sering lupa bahawa não mengubah kedudukan kata ganti nama lalu berkata Não conheço-o; dalam bahasa Melayu, saya kenal dia dan saya tidak kenal dia memang mempunyai susunan yang sama. Bentuk yang betul ialah Não o conheço. Apabila berpindah ke hadapan kata kerja, kata ganti nama sentiasa berbentuk biasa o, a, os, as: Vou comprá-lo, tetapi Não o compro dan Não o vou comprar. Satu lagi perangkap datang daripada bahasa Portugis Brazil, yang meletakkan kata ganti nama sebelum kata kerja hampir di mana-mana sahaja: di Brazil, orang berkata Me chamo Ana atau Ele me conhece. Di Portugal, ayat tidak bermula dengan kata ganti nama objek, dan ayat penyata biasa mengekalkannya selepas kata kerja, maka katakan Chamo-me Beatriz dan Ele conhece-me, dengan tanda sempang."
+				],
+				"examples": [
+					{
+						"id": "a2-clitic-placement-1",
+						"text": "Chamo-me Beatriz e sou de Braga.",
+						"translation": "Nama saya Beatriz dan saya berasal dari Braga.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Chamo-mim"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-2",
+						"text": "O Pedro? Não o conheço.",
+						"translation": "Pedro? Saya tidak kenal dia.",
+						"focus": "o conheço",
+						"distractors": [
+							"conheço-o",
+							"conheço o",
+							"lhe conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-8",
+						"text": "Quem te ensina português?",
+						"translation": "Siapa yang mengajar awak bahasa Portugis?",
+						"focus": "te ensina",
+						"distractors": [
+							"ensina-te",
+							"ti ensina",
+							"te ensinas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-4",
+						"text": "Já te digo.",
+						"translation": "Sekejap lagi saya beritahu awak.",
+						"focus": "te digo",
+						"distractors": [
+							"digo-te",
+							"tu digo",
+							"ti digo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-5",
+						"text": "Acho que se chama Rui.",
+						"translation": "Saya rasa namanya Rui.",
+						"focus": "se chama",
+						"distractors": [
+							"chama-se",
+							"chama-me",
+							"se chamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-6",
+						"text": "Ninguém me telefona ao domingo.",
+						"translation": "Tiada sesiapa yang menelefon saya pada hari Ahad.",
+						"focus": "me telefona",
+						"distractors": [
+							"telefona-me",
+							"mim telefona",
+							"me telefonas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-7",
+						"text": "Sofia, não te quero ver triste.",
+						"translation": "Sofia, saya tidak mahu melihat awak sedih.",
+						"focus": "te quero",
+						"distractors": [
+							"quero-te",
+							"ti quero",
+							"lhe quero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Pronouns after prepositions: mim, ti, comigo",
+			"lesson": {
+				"id": "a2-prepositional-pronouns",
+				"level": "a2",
+				"title": "Kata ganti nama selepas kata sendi nama: mim, ti, comigo, connosco",
+				"summary": "Selepas kata sendi nama, eu dan tu menjadi mim dan ti, dan sapaan sopan (o senhor, a senhora) menjadi si; yang lain mengekalkan bentuk subjek (para ele, para nós). Dengan com: comigo, contigo, consigo, connosco, convosco, tetapi com ele, com ela, com eles, com elas.",
+				"pattern": [
+					"para mim, para ti, para si (sapaan sopan), para ele / ela, para nós, para vocês, para eles / elas",
+					"com: comigo, contigo, connosco, convosco, consigo (sapaan sopan; dirinya sendiri), com ele / ela / eles / elas",
+					"de + ele = dele, em + ela = nela"
+				],
+				"body": [
+					"Selepas kata sendi nama seperti para (untuk), de (daripada, dari, tentang), sem (tanpa), a (kepada) atau por (oleh, demi), kata ganti nama bagi saya dan awak (tu) mempunyai bentuk khas: mim dan ti. Isto é para ti (Ini untuk awak), Gosto muito de ti (Saya sangat suka awak), Não saio sem ti (Saya tidak akan keluar tanpa awak). Untuk sapaan sopan (o senhor, a senhora, você), Portugal memakai si: Isto é para si (Ini untuk anda). Para você biasa di Brazil; di Portugal bentuk ini juga kedengaran, tetapi boleh terasa kasar, maka pertuturan sopan lebih mengutamakan para si. Anda juga boleh mengulang o senhor atau a senhora: para o senhor. Semua yang lain mengekalkan bentuk subjek: para ele, sem ela, a nós (perhatikan aksennya: selepas kata sendi nama, bentuknya nós, bukan nos, iaitu kata ganti nama objek dalam Ela vê-nos, Dia nampak kami), para vocês, por eles. Satu kekecualian: selepas menos, exceto dan salvo (kecuali), gunakan eu dan tu: Foram todos menos eu (Semua orang pergi kecuali saya). Ingat bahawa de dan em bercantum dengan ele, ela, eles, elas: dele, dela, nele, nela.",
+					"Kata sendi nama com (dengan) bercantum dengan beberapa kata ganti nama menjadi satu kata: comigo (dengan saya), contigo (dengan awak, tu), connosco (dengan kami atau kita), convosco (dengan kamu semua; com vocês juga lazim dalam pertuturan harian di Portugal). Connosco dieja dengan dua n di Portugal; di Brazil, ejaannya conosco. Consigo mempunyai dua kegunaan: kata ini bermaksud dengan anda apabila anda bercakap dengan o senhor, a senhora atau você (Posso ir consigo? Boleh saya pergi dengan anda?), dan juga bermaksud dengan dirinya sendiri atau dengan diri mereka sendiri (O Rui traz o livro consigo, Rui membawa buku itu bersamanya). Untuk dia dan mereka yang merujuk kepada orang lain, katakan sahaja com ele, com ela, com eles, com elas. Jangan kelirukan consigo ini dengan bentuk kata kerja consigo (saya berjaya, saya dapat) daripada conseguir: Não consigo abrir a porta (Saya tidak dapat membuka pintu itu).",
+					"Dalam bahasa Melayu, saya tidak berubah selepas kata sendi nama (untuk saya, dengan saya). Oleh itu, pelajar mudah memakai bentuk subjek dan berkata para eu, atau memakai bentuk objek dan berkata para me. Selepas kata sendi nama, bentuk yang betul ialah mim: Este presente é para mim? (Hadiah ini untuk saya?), bukan para me atau para eu. (Para eu betul hanya apabila eu ialah subjek bagi infinitif yang mengikutinya: Dá-me o livro para eu ler, Berikan buku itu kepada saya supaya saya dapat membacanya. Hal ini akan anda pelajari kemudian.) Dengan com pula, bentuknya sentiasa comigo (dan contigo bagi tu): Vens comigo? (Awak ikut saya?), bukan com mim atau com eu."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositional-pronouns-1",
+						"text": "Este presente é para mim?",
+						"translation": "Hadiah ini untuk saya?",
+						"focus": "mim",
+						"distractors": [
+							"eu",
+							"me",
+							"migo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-2",
+						"text": "Vens ao cinema comigo?",
+						"translation": "Awak hendak pergi ke pawagam dengan saya?",
+						"focus": "comigo",
+						"distractors": [
+							"com mim",
+							"com eu",
+							"contigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-3",
+						"text": "A Rita vai ao Porto connosco.",
+						"translation": "Rita akan pergi ke Porto dengan kami.",
+						"focus": "connosco",
+						"distractors": [
+							"com nos",
+							"com nós",
+							"connós"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-4",
+						"text": "Gosto muito de ti.",
+						"translation": "Saya sangat suka awak.",
+						"focus": "ti",
+						"distractors": [
+							"tu",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-5",
+						"text": "Não vou sem ela.",
+						"translation": "Saya tidak akan pergi tanpa dia (perempuan).",
+						"focus": "ela",
+						"distractors": [
+							"lhe",
+							"a",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-6",
+						"text": "Senhor Costa, posso ir consigo?",
+						"translation": "Encik Costa, boleh saya pergi dengan encik?",
+						"focus": "consigo",
+						"distractors": [
+							"com si",
+							"com se",
+							"comigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-7",
+						"text": "Dona Teresa, este café é para si.",
+						"translation": "Puan Teresa, kopi ini untuk puan.",
+						"focus": "si",
+						"distractors": [
+							"se",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Past tense: pretérito perfeito, regular verbs",
+			"lesson": {
+				"id": "a2-perfeito-regular",
+				"level": "a2",
+				"title": "Pretérito perfeito: falei, comi, parti",
+				"summary": "Pretérito perfeito (kala lampau ringkas) menyatakan perkara yang telah berlaku dan sudah selesai: Ontem comi peixe (Semalam saya makan ikan). Kata kerja sekata memakai satu set akhiran untuk kata kerja -ar, dan satu set masing-masing untuk kata kerja -er dan -ir.",
+				"pattern": [
+					"falar: falei, falaste, falou, falámos, falaram",
+					"comer: comi, comeste, comeu, comemos, comeram",
+					"partir: parti, partiste, partiu, partimos, partiram"
+				],
+				"body": [
+					"Pretérito perfeito (kala lampau ringkas) ialah kala untuk perkara yang telah berlaku dan sudah selesai. Untuk membentuknya, gugurkan -ar, -er atau -ir daripada infinitif dan tambahkan akhirannya. Falar: falei, falaste, falou, falámos, falaram. Comer: comi, comeste, comeu, comemos, comeram. Partir: parti, partiste, partiu, partimos, partiram. Ele, ela, o senhor, a senhora dan você semuanya mengambil bentuk orang ketiga tunggal (falou, comeu, partiu), manakala eles, elas dan vocês mengambil falaram, comeram, partiram. Bentuk eu sentiasa bertekanan pada suku kata terakhir: falei, comi, parti.",
+					"Semua kata kerja yang berakhir dengan -car, -gar dan -çar berubah ejaannya dalam bentuk eu supaya bunyi konsonannya kekal sebelum -ei: chegar menjadi cheguei dan pagar menjadi paguei (g → gu), ficar menjadi fiquei dan tocar menjadi toquei (c → qu), dan começar menjadi comecei dan almoçar menjadi almocei (ç → c). Bentuk yang lain semuanya sekata: chegaste, ficou, pagámos, começaram. Gunakan pretérito perfeito dengan kata waktu seperti ontem (semalam), ontem à noite (malam tadi), no sábado (pada hari Sabtu), na semana passada (minggu lepas) dan em 2019. Dalam bahasa Melayu, kata kerja tidak berubah dan waktu sering cukup ditunjukkan oleh kata seperti semalam; dalam bahasa Portugis, kata kerja tetap mesti berubah walaupun ada ontem. Kala ini juga sesuai untuk banyak ayat dengan sudah atau telah yang merujuk kepada satu perbuatan yang selesai: Já almocei (Saya sudah makan tengah hari). Jangan terjemahkan saya sudah makan sebagai tenho comido: bentuk itu lain maksudnya dan akan anda temui kemudian.",
+					"Perhatikan bentuk nós bagi kata kerja -ar. Dalam bahasa Portugis Eropah, falamos tanpa aksen ialah presente (kala kini), disebut dengan a tertutup: /fɐˈlɐmuʃ/ (kami bercakap, sekarang). Falámos dengan aksen ialah pretérito perfeito, disebut dengan a terbuka: /fɐˈlamuʃ/ (kami bercakap, waktu lampau). Oleh itu, Ontem nós falámos com o professor ditulis dengan aksen: inilah norma di Portugal, dan pemeriksa mengharapkannya. Di Brazil, falamos disebut sama dalam kedua-dua kala, maka ditulis tanpa aksen dalam kedua-duanya (perjanjian ejaan 1990 menjadikan aksen ini pilihan; Portugal mengekalkannya, dan tanpa aksen kata itu dibaca sebagai kala kini). Bagi kata kerja -er dan -ir tiada perbezaan begini: comemos dan partimos sama dalam presente dan pretérito perfeito, dan kata seperti ontem menunjukkan kala yang dimaksudkan."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-regular-1",
+						"text": "Eu falei com a Rita ontem à noite.",
+						"translation": "Saya bercakap dengan Rita malam tadi.",
+						"focus": "falei",
+						"distractors": [
+							"falou",
+							"falaste",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-2",
+						"text": "Ontem o João comeu peixe ao almoço.",
+						"translation": "Semalam João makan ikan untuk makan tengah hari.",
+						"focus": "comeu",
+						"distractors": [
+							"comi",
+							"comeram",
+							"comeste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-3",
+						"text": "Os meus amigos partiram para o Porto no sábado.",
+						"translation": "Kawan-kawan saya bertolak ke Porto pada hari Sabtu lepas.",
+						"focus": "partiram",
+						"distractors": [
+							"partiu",
+							"partimos",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-4",
+						"text": "Ontem eu cheguei a casa muito tarde.",
+						"translation": "Semalam saya sampai di rumah lewat sekali.",
+						"focus": "cheguei",
+						"distractors": [
+							"chegei",
+							"chegou",
+							"chego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-5",
+						"text": "Tu compraste os bilhetes para o comboio?",
+						"translation": "Awak sudah beli tiket kereta api?",
+						"focus": "compraste",
+						"distractors": [
+							"comprou",
+							"comprei",
+							"compraram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-6",
+						"text": "Ontem nós falámos com o professor.",
+						"reading": "/ˈõtɐ̃j̃ ˈnɔʃ fɐˈlamuʃ kõ u pɾufɨˈsoɾ/",
+						"translation": "Semalam kami bercakap dengan cikgu itu.",
+						"focus": "falámos",
+						"distractors": [
+							"falamos",
+							"falaram",
+							"falei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Past tense: irregular pretérito perfeito",
+			"lesson": {
+				"id": "a2-perfeito-irregular",
+				"level": "a2",
+				"title": "Pretérito perfeito tak sekata: fui, tive, fiz, disse",
+				"summary": "Banyak kata kerja harian mempunyai pretérito perfeito tak sekata: fui, tive, estive, fiz, disse, vim, vi. Ser dan ir berkongsi bentuk yang sama, maka fui boleh bermaksud saya dahulu ialah (ser) dan juga saya telah pergi (ir).",
+				"pattern": [
+					"ser dan ir: fui, foste, foi, fomos, foram",
+					"ter: tive, tiveste, teve, tivemos, tiveram; estar: estive, estiveste, esteve",
+					"fazer: fiz, fez; dizer: disse; poder: pude, pôde; vir: vim, veio, vieram; ver: vi, viu, viram"
+				],
+				"body": [
+					"Banyak daripada kata kerja yang paling lazim adalah tak sekata dalam pretérito perfeito (kala lampau ringkas), maka elok dihafal sebagai satu senarai. Ser (ialah, adalah) dan ir (pergi) mempunyai bentuk yang betul-betul sama: fui, foste, foi, fomos, foram. Fui ao Porto bermaksud saya pergi ke Porto, dan Fui professor bermaksud saya dahulu seorang guru; bahagian lain dalam ayat menunjukkan kata kerja yang mana satu. Kebanyakan kata kerja tak sekata yang lain mempunyai kata dasar khas. Berbeza daripada falei atau comi, bentuk eu bertekanan pada kata dasar, bukan pada akhiran (tive /ˈtivɨ/, pude /ˈpudɨ/), dan bentuk ele sering mempunyai vokal yang lain: tive, ele teve (ter); estive, ele esteve (estar); fiz, ele fez (fazer); pude, ele pôde (poder); pus, ele pôs (pôr); vim, ele veio (vir).",
+					"Bagi sesetengah kata kerja, bentuk eu dan ele sama: disse (dizer), quis (querer), soube (saber), trouxe (trazer). Trouxe disebut /ˈtɾosɨ/, dengan bunyi s. Bentuk yang lain menambahkan -este, -emos dan -eram pada kata dasar: tiveste, tivemos, tiveram; fizeste, fizemos, fizeram; disseste, dissemos, disseram. Di Portugal, e dalam akhiran ini terbuka: fizeram /fiˈzɛɾɐ̃w̃/, tiveste /tiˈvɛʃtɨ/, berbeza daripada bentuk sekata comeram /kuˈmeɾɐ̃w̃/. Vir mengikut peraturan yang sama: vim, vieste, veio, viemos, vieram. Jangan kelirukannya dengan ver, yang pendek: vi, viste, viu, vimos, viram. Jadi vieram bermaksud mereka datang, dan viram bermaksud mereka nampak. Dar mempunyai dei dalam bentuk eu dan akhiran -er dalam bentuk yang lain: deste, deu, demos, deram. Houve (ada, waktu lampau) ialah bentuk lampau há. Pelajar sering tersilap membina bentuk sekata (fazi, dizeu, trazeu): bentuk ini tidak wujud. Bezakan juga estive dengan fui untuk tempat: Estive no Porto (Saya berada di Porto, saya meluangkan masa di sana), tetapi Fui ao Porto (Saya pergi ke Porto).",
+					"Poder mempunyai sepasang bentuk yang hampir serupa. Pôde, dengan sirkumfleks, ialah pretérito perfeito: ele pôde /ˈpodɨ/ (dia dapat melakukannya pada ketika itu). Pode, tanpa aksen, ialah presente (kala kini): ele pode /ˈpɔdɨ/ (dia boleh). Aksen itu menandakan o tertutup bagi kala lampau. Dalam Ontem o Pedro não pôde vir à festa, kata ontem memerlukan kala lampau, maka tulislah pôde; pode bermaksud dia boleh sekarang, dan pude ialah bentuk eu (saya dapat, waktu lampau)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-irregular-1",
+						"text": "No sábado, a Rita foi ao cinema.",
+						"translation": "Pada hari Sabtu lepas, Rita pergi ke pawagam.",
+						"focus": "foi",
+						"distractors": [
+							"fui",
+							"foram",
+							"foste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-2",
+						"text": "Ontem eu fiz o jantar para os meus pais.",
+						"translation": "Semalam saya memasak makan malam untuk ibu bapa saya.",
+						"focus": "fiz",
+						"distractors": [
+							"fez",
+							"fazi",
+							"faço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-3",
+						"text": "O João não disse nada.",
+						"translation": "João tidak berkata apa-apa.",
+						"focus": "disse",
+						"distractors": [
+							"dizeu",
+							"dissemos",
+							"disseram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-4",
+						"text": "Nós estivemos em Coimbra no fim de semana passado.",
+						"translation": "Kami berada di Coimbra pada hujung minggu lepas.",
+						"focus": "estivemos",
+						"distractors": [
+							"esteve",
+							"estiveram",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-5",
+						"text": "Os meus tios vieram de Braga de comboio.",
+						"translation": "Pak cik dan mak cik saya datang dari Braga dengan kereta api.",
+						"focus": "vieram",
+						"distractors": [
+							"veio",
+							"viemos",
+							"viram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-6",
+						"text": "A Inês trouxe um bolo de chocolate.",
+						"reading": "/ɐ iˈneʃ ˈtɾosɨ ũ ˈbolu dɨ ʃukuˈlatɨ/",
+						"translation": "Inês membawa sebiji kek coklat.",
+						"focus": "trouxe",
+						"distractors": [
+							"trazeu",
+							"trouxeram",
+							"trouxemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-7",
+						"text": "Ontem o Pedro não pôde vir à festa.",
+						"reading": "/ˈõtɐ̃j̃ u ˈpedɾu ˈnɐ̃w̃ ˈpodɨ ˈviɾ a ˈfɛʃtɐ/",
+						"translation": "Semalam Pedro tidak dapat datang ke majlis itu.",
+						"focus": "pôde",
+						"distractors": [
+							"pode",
+							"pude",
+							"podeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Past tense: pretérito imperfeito",
+			"lesson": {
+				"id": "a2-imperfeito",
+				"level": "a2",
+				"title": "Pretérito imperfeito: falava, comia, era",
+				"summary": "Pretérito imperfeito (kala lampau tak sempurna) menggambarkan masa lampau: kebiasaan dahulu, orang dan tempat, umur dan waktu, serta perkara yang sedang berlaku. Quando era criança, ia à praia todos os dias (Semasa kecil, saya pergi ke pantai setiap hari).",
+				"pattern": [
+					"-ar: falava, falavas, falava, falávamos, falavam",
+					"-er dan -ir: comia, comias, comia, comíamos, comiam",
+					"tak sekata: ser era, ter tinha, pôr punha, vir vinha"
+				],
+				"body": [
+					"Pretérito imperfeito (kala lampau tak sempurna) ialah kala lampau yang paling mudah dibentuk. Bagi kata kerja -ar, gugurkan -ar dan tambahkan -ava: falava, falavas, falava, falávamos, falavam. Bagi kata kerja -er dan -ir, gugurkan -er atau -ir dan tambahkan -ia: comia, comias, comia, comíamos, comiam; partia, partias, partia, partíamos, partiam. Bentuk nós mempunyai aksen: falávamos, comíamos. Bentuk eu dan ele sama (eu falava, ele falava), maka tambahkan subjek apabila maksudnya tidak jelas. Ir adalah sekata di sini: ia, ias, ia, íamos, iam. Hanya empat kata kerja tak sekata, bersama-sama kata kerja yang terbina daripadanya (manter → mantinha): ser (era, eras, era, éramos, eram), ter (tinha, tinhas, tinha, tínhamos, tinham), pôr (punha, punhas, punha, púnhamos, punham) dan vir (vinha, vinhas, vinha, vínhamos, vinham).",
+					"Gunakan pretérito imperfeito untuk menggambarkan masa lampau, bukan untuk menceritakan peristiwa yang berlaku. Inilah kala untuk kebiasaan: Quando era pequena, ia à praia todos os dias (Semasa kecil, saya pergi ke pantai setiap hari; lelaki berkata pequeno). Kala ini menggambarkan orang, tempat dan cuaca: A casa era grande (Rumah itu besar), Estava frio (Cuaca sejuk ketika itu). Kala ini menyatakan umur dan waktu: Tinha dez anos (Umur saya sepuluh tahun ketika itu), Eram cinco horas (Ketika itu pukul lima). Dengan estar a + infinitif pula, kala ini menyatakan perkara yang sedang berlaku: Estava a ler (Saya sedang membaca ketika itu). Ayat Melayu dengan dahulu selalu, dahulu biasanya atau ketika itu sedang hampir selalu menjadi pretérito imperfeito. Di Brazil (dan dalam sesetengah loghat di selatan Portugal dan di Azores), orang berkata estava lendo; bahasa Portugis Eropah baku memakai estava a ler.",
+					"Untuk waktu, ser bersesuaian dengan bilangan jam, sama seperti dalam kala kini. Dalam bahasa Melayu, pukul satu dan pukul lima disebut dengan cara yang sama, tetapi Eram cinco horas (Ketika itu pukul lima) berbentuk jamak kerana ada lima jam; hanya waktu dengan uma (satu), meio-dia (tengah hari) atau meia-noite (tengah malam) berbentuk tunggal: Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite. Oleh itu, dalam Eram cinco horas quando o Rui chegou, era adalah salah. Perhatikan juga cara dua kala lampau ini membahagikan tugas: waktu ialah latar dan mengambil pretérito imperfeito (eram), manakala peristiwa mengambil pretérito perfeito (chegou)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfeito-1",
+						"text": "Quando era pequena, a Sofia brincava na rua todos os dias.",
+						"translation": "Semasa kecil, Sofia bermain di jalan setiap hari.",
+						"focus": "brincava",
+						"distractors": [
+							"brincavam",
+							"brinca",
+							"brincávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-2",
+						"text": "Antigamente nós morávamos no Porto.",
+						"translation": "Dahulu kami tinggal di Porto.",
+						"focus": "morávamos",
+						"distractors": [
+							"moravamos",
+							"moramos",
+							"moravam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-3",
+						"text": "A casa dos meus avós era muito grande.",
+						"translation": "Rumah datuk dan nenek saya dahulu sangat besar.",
+						"focus": "era",
+						"distractors": [
+							"eram",
+							"éramos",
+							"eras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-4",
+						"text": "Em 2015, o Tiago tinha vinte anos.",
+						"translation": "Pada tahun 2015, Tiago berumur dua puluh tahun.",
+						"focus": "tinha",
+						"distractors": [
+							"tinham",
+							"tinhas",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-5",
+						"text": "O Miguel estava a ler quando a Ana ligou.",
+						"translation": "Miguel sedang membaca ketika Ana menelefon.",
+						"focus": "estava a ler",
+						"distractors": [
+							"está a ler",
+							"estavam a ler",
+							"era a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-6",
+						"text": "Os meus pais vinham sempre a Lisboa no verão.",
+						"translation": "Dahulu ibu bapa saya selalu datang ke Lisbon pada musim panas.",
+						"focus": "vinham",
+						"distractors": [
+							"vinha",
+							"vínhamos",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-7",
+						"text": "Eram cinco horas quando o Rui chegou.",
+						"translation": "Ketika Rui sampai, waktu itu pukul lima.",
+						"focus": "Eram",
+						"distractors": [
+							"Era",
+							"Foram",
+							"Estavam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Perfeito or imperfeito?",
+			"lesson": {
+				"id": "a2-perfeito-imperfeito",
+				"level": "a2",
+				"title": "Perfeito atau imperfeito? Peristiwa dan latar",
+				"summary": "Gunakan pretérito perfeito untuk peristiwa yang selesai: Ontem jantei fora (Semalam saya makan malam di luar). Gunakan pretérito imperfeito untuk latar, seperti kebiasaan, gambaran dan hal yang sedang berlaku: Estava a ler quando o telefone tocou (Saya sedang membaca ketika telefon berdering).",
+				"pattern": [
+					"peristiwa (perfeito): Ontem fui ao cinema.",
+					"kebiasaan (imperfeito): Antigamente ia ao cinema todos os sábados.",
+					"latar + peristiwa: Estava a ler quando o telefone tocou."
+				],
+				"body": [
+					"Apabila anda bercerita tentang masa lampau, anda memerlukan kedua-dua kala. Pretérito perfeito (kala lampau ringkas) menyampaikan peristiwa: perkara yang berlaku dan selesai, yang menggerakkan cerita. Pretérito imperfeito (kala lampau tak sempurna) melukis latar: keadaan ketika itu, kebiasaan orang, dan hal yang sedang berlaku apabila sesuatu terjadi. Estava a ler quando o telefone tocou (Saya sedang membaca ketika telefon berdering): estava a ler ialah latar, tocou ialah peristiwa yang mencelahnya. Ontem jantei fora (Semalam saya makan malam di luar) ialah satu peristiwa; Antigamente jantava fora todos os sábados (Dahulu saya makan malam di luar setiap hari Sabtu) ialah kebiasaan.",
+					"Sesetengah kata waktu cenderung kepada satu kala. Ontem (semalam), no ano passado (tahun lepas), em 2019, uma vez (sekali) dan de repente (tiba-tiba) biasanya dipakai dengan pretérito perfeito. Antigamente (dahulu), todos os dias (setiap hari), sempre (selalu, sentiasa), normalmente (biasanya) dan quando era pequeno (semasa saya kecil) biasanya dipakai dengan pretérito imperfeito. Kata-kata ini membantu, tetapi maksudlah yang menentukan: Ontem estava cansado (Semalam saya letih) menggambarkan keadaan, maka biasanya mengambil pretérito imperfeito, tetapi Sempre vivi em Lisboa (Selama ini saya tinggal di Lisbon) merangkum seluruh tempoh hingga sekarang sebagai satu blok, maka mengambil pretérito perfeito, walaupun anda masih tinggal di sana. Kata kerja bahasa Melayu tidak menunjukkan perbezaan ini. Dahulu saya tinggal di Porto boleh menjadi Morava no Porto (latar: begitulah hidup saya ketika itu) atau, dengan tempohnya, Morei três anos no Porto (satu tempoh yang selesai, dilihat secara keseluruhan). Ungkapan seperti dahulu selalu dan ketika itu sedang hampir selalu menunjukkan pretérito imperfeito.",
+					"Beberapa kata kerja berubah maksud mengikut kala. Conheci a Ana em 2020 bermaksud saya mula berkenalan dengan Ana pada tahun 2020: pertemuan pertama ialah satu peristiwa. Conhecia a Ana bermaksud saya kenal Ana ketika itu: ini satu keadaan, sesuatu yang memang sudah benar. Oleh itu, dalam Eu conheci a Ana numa festa em 2020 anda memerlukan conheci, dan dalam Quando cheguei a Lisboa, eu já conhecia a Ana anda memerlukan conhecia, kerana anda sudah kenal dia sebelum anda tiba. Saber berfungsi dengan cara yang sama: Soube a notícia ontem (Saya mendapat tahu berita itu semalam), tetapi Já sabia (Saya memang sudah tahu)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-imperfeito-1",
+						"text": "O Pedro estava a ler quando o telefone tocou.",
+						"translation": "Pedro sedang membaca ketika telefon berdering.",
+						"focus": "estava a ler",
+						"distractors": [
+							"esteve a ler",
+							"está a ler",
+							"estiveram a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-2",
+						"text": "Ontem a Inês jantou num restaurante italiano e depois foi ao cinema.",
+						"translation": "Semalam Inês makan malam di sebuah restoran Itali dan kemudian pergi ke pawagam.",
+						"focus": "jantou",
+						"distractors": [
+							"jantava",
+							"janta",
+							"jantei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-3",
+						"text": "Antigamente, o meu avô ia sempre a pé para o trabalho.",
+						"translation": "Dahulu, datuk saya selalu berjalan kaki ke tempat kerja.",
+						"focus": "ia",
+						"distractors": [
+							"vai",
+							"iam",
+							"fui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-4",
+						"text": "De repente, começou a chover.",
+						"translation": "Tiba-tiba hujan mula turun.",
+						"focus": "começou",
+						"distractors": [
+							"começava",
+							"comecei",
+							"começaram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-5",
+						"text": "Eu conheci a Ana numa festa em 2020.",
+						"translation": "Saya mula berkenalan dengan Ana di sebuah majlis pada tahun 2020.",
+						"focus": "conheci",
+						"distractors": [
+							"conhecia",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-6",
+						"text": "Quando cheguei a Lisboa, eu já conhecia a Ana.",
+						"translation": "Ketika saya tiba di Lisbon, saya memang sudah kenal Ana.",
+						"focus": "conhecia",
+						"distractors": [
+							"conheci",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Tenho feito: the pretérito perfeito composto",
+			"lesson": {
+				"id": "a2-perfeito-composto",
+				"level": "a2",
+				"title": "Tenho feito: pretérito perfeito composto (hal yang berterusan kebelakangan ini)",
+				"summary": "Ter dalam presente bersama partisipel lampau (tenho trabalhado) menyatakan hal yang berulang-ulang atau berterusan dari masa lampau hingga sekarang. Bentuk ini tidak sama dengan sudah atau pernah: untuk satu peristiwa yang selesai, gunakan pretérito perfeito simples (comi, estive).",
+				"pattern": [
+					"ter (presente) + partisipel lampau: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado",
+					"partisipel tidak berubah: a Rita tem estudado, os meus pais têm viajado",
+					"ultimamente, nos últimos dias, esta semana, este mês + tenho ...ado / ...ido"
+				],
+				"body": [
+					"Pretérito perfeito composto (kala perfek majmuk) dibentuk dengan ter dalam presente (kala kini) dan partisipel lampau kata kerja itu: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado. Hanya ter yang berubah mengikut orang. Partisipelnya sentiasa berakhir dengan -o dan tidak berubah, walau siapa pun subjeknya: a Rita tem estudado, os meus pais têm viajado. Di Portugal, tem dan têm berbeza bunyinya: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/ (bunyi sengau itu disebut dua kali). Partisipel sekata berakhir dengan -ado bagi kata kerja -ar (trabalhado) dan -ido bagi kata kerja -er dan -ir (comido). Apabila ada bunyi vokal betul-betul sebelum -ido, huruf i menerima aksen supaya disebut sebagai suku kata tersendiri yang bertekanan: sair → saído (sa-í-do), cair → caído, construir → construído. Dalam seguido tiada aksen, kerana u dalam gu tidak disebut. Beberapa kata kerja lazim mempunyai partisipel tak sekata, seperti feito (dibuat, daripada fazer) dan visto (dilihat, daripada ver): tenho feito, tenho visto. Pelajaran seterusnya menyenaraikannya.",
+					"Dalam bahasa Portugis Eropah, kala ini menggambarkan sesuatu yang berulang-ulang atau berterusan, dari satu ketika pada masa lampau hingga sekarang, dan mungkin masih berlaku: Tenho trabalhado muito (Kebelakangan ini saya banyak bekerja). Tem chovido todos os dias (Sejak kebelakangan ini hujan turun setiap hari). Dalam bahasa Melayu, maksud ini biasanya dinyatakan dengan kata seperti kebelakangan ini, kerap atau asyik, bukan dengan bentuk kata kerja. Sebab itulah kala ini sesuai dengan kata waktu yang sampai ke masa kini: ultimamente (kebelakangan ini), nos últimos dias (beberapa hari ini), esta semana (minggu ini), este mês (bulan ini). Gunakannya untuk kebiasaan atau keadaan dalam tempoh terkini, bukan untuk satu peristiwa tunggal.",
+					"Perangkap bagi penutur bahasa Melayu ialah kata sudah dan pernah. Apabila anda maksudkan satu perbuatan yang selesai, atau pengalaman dalam hidup, bahasa Portugis memakai pretérito perfeito yang ringkas, walaupun ada sudah, pernah atau tidak pernah: Já comeste? Sim, já comi. (Awak sudah makan? Ya, sudah.) Nunca estive em Paris. (Saya tidak pernah pergi ke Paris.) Já tenho comido atau nunca tenho estado em Paris adalah salah di sini: tenho comido bermaksud kebelakangan ini saya kerap makan, seperti dalam Tenho comido muita fruta. Jadi tanyalah diri sendiri: satu peristiwa, atau sesuatu yang berulang hingga sekarang? Hanya yang kedua mengambil tenho + partisipel. Satu lagi perangkap: untuk menyatakan sudah berapa lama sesuatu berlangsung hingga sekarang, bahasa Portugis memakai presente dengan há, bukan tenho + partisipel: Moro em Lisboa há dois anos (Sudah dua tahun saya tinggal di Lisbon)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-composto-1",
+						"text": "Tenho trabalhado muito ultimamente.",
+						"translation": "Kebelakangan ini saya banyak bekerja.",
+						"focus": "trabalhado",
+						"distractors": [
+							"trabalhada",
+							"trabalhar",
+							"trabalhando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-2",
+						"text": "Tem chovido muito este mês.",
+						"translation": "Hujan kerap turun bulan ini.",
+						"focus": "Tem chovido",
+						"distractors": [
+							"Tem chovida",
+							"Têm chovido",
+							"Tenho chovido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-3",
+						"text": "A Rita tem estudado todas as noites.",
+						"translation": "Kebelakangan ini Rita belajar setiap malam.",
+						"focus": "tem estudado",
+						"distractors": [
+							"têm estudado",
+							"tenho estudado",
+							"tem estudada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-4",
+						"text": "Nos últimos dias, temos saído pouco.",
+						"translation": "Beberapa hari ini, kami jarang keluar.",
+						"focus": "temos saído",
+						"distractors": [
+							"temos saídos",
+							"temos sair",
+							"temos saindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-5",
+						"text": "Os meus pais têm viajado muito.",
+						"reading": "/uʒ ˈmewʃ ˈpajʃ ˈtɐ̃j̃ɐ̃j̃ viɐˈʒadu ˈmũj̃tu/",
+						"translation": "Kebelakangan ini ibu bapa saya kerap mengembara.",
+						"focus": "têm viajado",
+						"distractors": [
+							"tem viajado",
+							"têm viajados",
+							"temos viajado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-6",
+						"text": "Já comeste? Sim, já comi.",
+						"translation": "Awak sudah makan? Ya, saya sudah makan.",
+						"focus": "comi",
+						"distractors": [
+							"tenho comido",
+							"comeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-7",
+						"text": "Eu nunca estive em Paris.",
+						"translation": "Saya tidak pernah pergi ke Paris.",
+						"focus": "estive",
+						"distractors": [
+							"tenho estado",
+							"esteve",
+							"estiveste"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Past participles",
+			"lesson": {
+				"id": "a2-participles",
+				"level": "a2",
+				"title": "Partisipel lampau: falado, comido, feito, aberto",
+				"summary": "Partisipel lampau ialah bentuk -ado atau -ido kata kerja (falado, comido); beberapa kata kerja lazim mempunyai bentuk tak sekata (feito, visto, aberto). Selepas estar, partisipel menggambarkan hasil dan bersesuaian dengan kata nama; betul-betul selepas ter, partisipel tidak berubah.",
+				"pattern": [
+					"-ar → -ado (falado), -er dan -ir → -ido (comido, partido)",
+					"tak sekata: feito, dito, escrito, visto, posto, aberto, vindo, ganho, gasto, pago",
+					"estar + partisipel bersesuaian: a porta está aberta; selepas ter tidak berubah: a Inês tem escrito muitas cartas"
+				],
+				"body": [
+					"Partisipel lampau ialah bentuk kata kerja yang bermaksud (sudah) dibuat, dimakan, dibuka. Kata kerja sekata mudah: kata kerja -ar mengambil -ado (falar → falado, fechar → fechado), kata kerja -er dan -ir mengambil -ido (comer → comido, partir → partido). Sekumpulan kecil kata kerja lazim mempunyai partisipel tak sekata, dan lebih baik dihafal sebagai perkataan: fazer → feito (dibuat), dizer → dito (dikatakan), escrever → escrito (ditulis), ver → visto (dilihat), pôr → posto (diletakkan), abrir → aberto (dibuka, terbuka), vir → vindo (datang), ganhar → ganho (dimenangi, diperoleh), gastar → gasto (dibelanjakan), pagar → pago (dibayar). Hati-hati dengan vindo: bagi vir, partisipel dan gerund ialah kata yang sama, vindo. Selepas ter, kata itu ialah partisipel: Tenho vindo cá muitas vezes (Kebelakangan ini saya kerap datang ke sini).",
+					"Dengan estar, partisipel menggambarkan keadaan, iaitu hasil sesuatu perbuatan: A porta está aberta (Pintu itu terbuka). As janelas estão fechadas (Tingkap-tingkap itu tertutup). A cama está feita (Katil itu sudah dikemas). Di sini partisipel berfungsi seperti kata adjektif, maka bersesuaian dengan kata nama dari segi jantina dan bilangan: aberto, aberta, abertos, abertas; pago, paga, pagos, pagas. Dengan ter, dalam pretérito perfeito composto (kala perfek majmuk) dari pelajaran lepas, partisipel tidak berubah: tenho feito, temos visto, têm gasto. Di Portugal, ganho, gasto dan pago ialah bentuk yang biasa selepas ter juga.",
+					"Pelajar sering mencampuradukkan dua pola ini. Dalam bahasa Melayu, terbuka atau tertulis tidak berubah mengikut kata nama, tetapi selepas estar partisipel mesti disesuaikan: as cartas estão escritas, bukan as cartas estão escrito. Betul-betul selepas ter, kekalkan bentuk -o walaupun objeknya feminin atau jamak: A Inês tem escrito muitas cartas (Kebelakangan ini Inês banyak menulis surat), bukan tem escritas. Anda juga akan mendengar ter dengan kata nama sebelum partisipel, seperti dalam Já tenho as malas feitas (Beg-beg saya sudah siap dikemas). Itu binaan yang lain: ayat itu menggambarkan hasil yang anda miliki, maka partisipel bersesuaian dengan kata nama, seperti selepas estar. Perhatikan juga kata kerja tak sekata: pelajar sering berkata fazido atau escrevido, tetapi hanya feito dan escrito yang wujud."
+				],
+				"examples": [
+					{
+						"id": "a2-participles-1",
+						"text": "A porta está aberta.",
+						"translation": "Pintu itu terbuka.",
+						"focus": "aberta",
+						"distractors": [
+							"aberto",
+							"abrida",
+							"abertas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-2",
+						"text": "As janelas estão fechadas.",
+						"translation": "Tingkap-tingkap itu tertutup.",
+						"focus": "fechadas",
+						"distractors": [
+							"fechado",
+							"fechada",
+							"fechados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-3",
+						"text": "A cama está feita.",
+						"translation": "Katil itu sudah dikemas.",
+						"focus": "feita",
+						"distractors": [
+							"fazido",
+							"feito",
+							"feitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-4",
+						"text": "Os bilhetes estão pagos.",
+						"translation": "Tiket-tiket itu sudah dibayar.",
+						"focus": "pagos",
+						"distractors": [
+							"pago",
+							"pagados",
+							"pagas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-5",
+						"text": "Tenho visto o Pedro no café.",
+						"translation": "Kebelakangan ini saya kerap nampak Pedro di kafe.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-6",
+						"text": "Eles têm gasto muito dinheiro.",
+						"translation": "Kebelakangan ini mereka membelanjakan banyak wang.",
+						"focus": "gasto",
+						"distractors": [
+							"gastos",
+							"gastido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-7",
+						"text": "A Inês tem escrito muitas cartas.",
+						"translation": "Kebelakangan ini Inês banyak menulis surat.",
+						"focus": "escrito",
+						"distractors": [
+							"escritas",
+							"escrevido"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Já, ainda, ainda não, já não",
+			"lesson": {
+				"id": "a2-ja-ainda",
+				"level": "a2",
+				"title": "Já, ainda, ainda não, já não: sudah, masih, belum, tidak lagi",
+				"summary": "Já bermaksud sudah (dalam soalan juga pernah; dalam Já vou, sekarang juga) dan ainda bermaksud masih; ainda não bermaksud belum dan já não bermaksud tidak lagi. Semuanya biasanya terletak sebelum kata kerja dan juga menjadi jawapan pendek: Já. Ainda não.",
+				"pattern": [
+					"já + kata kerja = sudah (dalam soalan juga: pernah); ainda + kata kerja = masih",
+					"ainda não + kata kerja = belum; já não + kata kerja = tidak lagi",
+					"Já comeste? Já. / Ainda não. — Esse filme? Já o vi."
+				],
+				"body": [
+					"Já dan ainda ialah dua kata pendek yang akan sentiasa anda dengar. Já bermaksud sudah: Já almocei (Saya sudah makan tengah hari). Dalam soalan dengan pretérito perfeito (kala lampau ringkas), já bermaksud pernah atau sudah: Já estiveste no Porto? (Awak pernah pergi ke Porto?) Já jantaste? (Awak sudah makan malam?) Ainda bermaksud masih: Ainda moro em Braga (Saya masih tinggal di Braga). Kedua-duanya biasanya terletak sebelum kata kerja.",
+					"Tambahkan não dan anda mendapat dua maksud yang berlainan. Ainda não bermaksud belum, iaitu sesuatu yang anda jangka akan berlaku kemudian: Ainda não jantei (Saya belum makan malam). Já não bermaksud tidak lagi, iaitu sesuatu yang dahulu benar dan sudah berhenti: Já não moro em Lisboa (Saya tidak lagi tinggal di Lisbon). Kata-kata ini juga menjadi jawapan yang paling pendek: Já jantaste? Já. atau Ainda não. Ainda vives em Faro? Ainda vivo. atau Já não. Apabila orang memanggil anda pula, Já vou! bermaksud Saya datang! (sekarang juga).",
+					"Dua perkara sering mengelirukan pelajar. Pertama, belum dan tidak lagi: bahasa Melayu mempunyai kata khas belum, tetapi bahasa Portugis membinanya daripada ainda (masih) dan não. Ainda não memandang ke hadapan (belum berlaku, tetapi akan berlaku), já não memandang ke belakang (dahulu benar, kini sudah berhenti): O Pedro fumava, mas já não fuma (Dahulu Pedro merokok, tetapi sekarang tidak lagi). Apabila kedua-duanya berdampingan, urutannya ialah ainda não dan já não, dengan não di tempat kedua: não ainda dan não já salah di sini. (Ainda juga boleh terletak selepas kata kerja, seperti dalam Não jantei ainda, tetapi di Portugal ainda não jantei ialah urutan yang biasa.) Anda mungkin juga mendengar Não fumo mais untuk saya tidak merokok lagi: itu kebanyakannya bentuk Brazil. Di Portugal, katakan Já não fumo. Kedua, kata ganti nama objek. Dalam ayat penyata biasa, kata ganti nama terletak selepas kata kerja (Vi-o ontem), tetapi já menariknya ke hadapan kata kerja: Esse filme? Já o vi. (Filem itu? Saya sudah menontonnya.) Já vi-o ialah kesilapan yang lazim. Ainda juga begitu, dengan atau tanpa não, dan já não pun sama: Ainda me lembro dele (Saya masih ingat dia). Ainda não o vi (Saya belum menontonnya). Já não a vejo (Saya tidak berjumpa dengannya lagi)."
+				],
+				"examples": [
+					{
+						"id": "a2-ja-ainda-1",
+						"text": "Já jantaste? Ainda não, vou jantar agora.",
+						"translation": "Awak sudah makan malam? Belum, saya hendak makan sekarang.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda",
+							"Já"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-2",
+						"text": "O Pedro fumava, mas já não fuma.",
+						"translation": "Dahulu Pedro merokok, tetapi sekarang dia tidak merokok lagi.",
+						"focus": "já não",
+						"distractors": [
+							"ainda não",
+							"não já"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-3",
+						"text": "A minha avó tem noventa anos, mas ainda trabalha.",
+						"translation": "Nenek saya berumur sembilan puluh tahun, tetapi dia masih bekerja.",
+						"focus": "ainda",
+						"distractors": [
+							"ainda não",
+							"não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-4",
+						"text": "Ainda vives em Faro? Já não, agora moro em Lisboa.",
+						"translation": "Awak masih tinggal di Faro? Tidak lagi, sekarang saya tinggal di Lisbon.",
+						"focus": "Já não",
+						"distractors": [
+							"Ainda não",
+							"Ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-5",
+						"text": "— O jantar está pronto, Rui! — Já vou!",
+						"translation": "— Makan malam sudah siap, Rui! — Saya datang sekarang!",
+						"focus": "Já vou",
+						"distractors": [
+							"Ainda vou",
+							"Não já vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-6",
+						"text": "Esse filme? Já o vi.",
+						"translation": "Filem itu? Saya sudah menontonnya.",
+						"focus": "o vi",
+						"distractors": [
+							"vi-o",
+							"a vi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já",
+					"ainda"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "The future: futuro simples",
+			"lesson": {
+				"id": "a2-futuro",
+				"level": "a2",
+				"title": "Kala depan: futuro simples (falarei, farei, estará)",
+				"summary": "Futuro simples menambahkan -ei, -ás, -á, -emos, -ão pada infinitif (falarei, falará). Anda menemuinya dalam tulisan, berita dan ramalan, serta dalam tekaan tentang masa kini (Onde estará o Rui?); dalam perbualan, ir + infinitif lebih biasa.",
+				"pattern": [
+					"infinitif + -ei, -ás, -á, -emos, -ão: falarei, falarás, falará, falaremos, falarão",
+					"tak sekata: fazer → farei, dizer → direi, trazer → trarei",
+					"Onde estará o Rui? = Di mana agaknya Rui?"
+				],
+				"body": [
+					"Futuro simples (kala depan ringkas) ialah antara kala yang paling mudah dibentuk: ambil keseluruhan infinitif dan tambahkan -ei, -ás, -á, -emos, -ão. Akhirannya sama bagi kata kerja -ar, -er dan -ir: falarei, comerás, partirá, abriremos, ficarão. Hanya fazer, dizer dan trazer (serta kata kerja yang terbina daripadanya, seperti desfazer → desfarei) berubah kata dasarnya: fazer → farei, dizer → direi, trazer → trarei. Yang lain, termasuk ser, ter dan ir, semuanya sekata: serei, terá, iremos. Pôr hanya kehilangan aksennya: porei, porá. Tekanan jatuh pada akhiran, maka falarão /fɐlɐˈɾɐ̃w̃/ (mereka akan bercakap) berbeza bunyinya daripada bentuk lampau falaram /fɐˈlaɾɐ̃w̃/ (mereka telah bercakap).",
+					"Dalam perbualan harian, orang di Portugal jarang memakai kala ini untuk rancangan: mereka berkata Vou jantar fora (Saya akan makan malam di luar) dengan ir + infinitif, atau memakai presente sahaja (Amanhã trabalho). Anda menemui futuro simples dalam tulisan, berita, pengumuman dan pertuturan formal: Amanhã choverá no norte (Esok hujan akan turun di utara). O comboio partirá às dez (Kereta api akan bertolak pada pukul sepuluh). Dengan kata ganti nama objek, tulisan formal meletakkannya di tengah-tengah kata kerja (dir-lhe-ei, saya akan memberitahunya atau memberitahu anda); selepas não dan kata lain yang menarik kata ganti nama ke hadapan, letaknya sebelum kata kerja: não lhe direi. Buat masa ini anda hanya perlu mengenalinya; dalam pertuturan anda akan berkata vou dizer-lhe atau vou-lhe dizer.",
+					"Dalam perbualan, futuro simples mempunyai satu lagi tugas yang sangat lazim: meneka atau tertanya-tanya tentang masa kini. Onde estará o Rui agora? tidak bertanya di mana Rui akan berada, tetapi bermaksud Di mana agaknya Rui sekarang? Begitu juga, Que horas serão? bermaksud Pukul berapa agaknya sekarang? Jadi, apabila anda mendengar kala depan dalam soalan tentang saat ini, fikirkan agaknya, bukan akan. Anda juga akan kerap mendengar Será que…? untuk maksud yang sama: Será que o Rui está em casa? (Agaknya Rui ada di rumah?)"
+				],
+				"examples": [
+					{
+						"id": "a2-futuro-1",
+						"text": "Amanhã choverá no norte do país.",
+						"translation": "Esok hujan akan turun di utara negara ini.",
+						"focus": "choverá",
+						"distractors": [
+							"choverão",
+							"choverei",
+							"chovará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-2",
+						"text": "O comboio para o Porto partirá às dez.",
+						"translation": "Kereta api ke Porto akan bertolak pada pukul sepuluh.",
+						"focus": "partirá",
+						"distractors": [
+							"partirão",
+							"partirei",
+							"partará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-3",
+						"text": "O ministro fará uma visita ao Porto.",
+						"translation": "Menteri itu akan mengadakan lawatan ke Porto.",
+						"focus": "fará",
+						"distractors": [
+							"fazerá",
+							"farão",
+							"farei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-8",
+						"text": "O festival trará muitos turistas a Lisboa.",
+						"translation": "Pesta itu akan membawa ramai pelancong ke Lisbon.",
+						"focus": "trará",
+						"distractors": [
+							"trazerá",
+							"trarão",
+							"trarei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-5",
+						"text": "Os alunos falarão com o diretor.",
+						"reading": "/uz‿ɐˈlunuʃ fɐlɐˈɾɐ̃w̃ kõ u diɾɛˈtoɾ/",
+						"translation": "Para pelajar akan bercakap dengan pengetua.",
+						"focus": "falarão",
+						"distractors": [
+							"falarem",
+							"falará",
+							"falarei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-6",
+						"text": "Onde estará o Rui agora?",
+						"translation": "Di mana agaknya Rui sekarang?",
+						"focus": "estará",
+						"distractors": [
+							"estarão",
+							"estarei",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-7",
+						"text": "Que horas serão?",
+						"translation": "Pukul berapa agaknya sekarang?",
+						"focus": "serão",
+						"distractors": [
+							"seremos",
+							"serei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Polite requests: queria, podia, gostava",
+			"lesson": {
+				"id": "a2-polite-requests",
+				"level": "a2",
+				"title": "Permintaan sopan: queria, podia, gostava",
+				"summary": "Untuk meminta sesuatu dengan sopan di Portugal, gunakan pretérito imperfeito bagi querer, poder dan gostar: Queria um café, Podia ajudar-me?, Gostava de reservar uma mesa. Tambahkan por favor atau se faz favor, dan katakan Faz favor untuk memanggil pelayan.",
+				"pattern": [
+					"Queria + kata nama atau infinitif: Queria um café, por favor.",
+					"Podia + infinitif: Podia ajudar-me?",
+					"Gostava de + infinitif: Gostava de reservar uma mesa."
+				],
+				"body": [
+					"Di kafe atau kedai di Portugal, orang biasanya berkata Queria (saya ingin, saya hendak minta) dan bukan Quero (saya mahu). Queria ialah pretérito imperfeito (kala lampau tak sempurna) bagi querer. Di sini bentuk ini tidak merujuk kepada masa lampau. Bentuk ini melembutkan permintaan, lebih kurang seperti “boleh saya minta” atau “boleh tolong” dalam bahasa Melayu. Poder dan gostar berfungsi dengan cara yang sama: Podia ajudar-me? (Boleh tolong saya?), Gostava de reservar uma mesa (Saya ingin menempah meja). Bentuknya sama untuk eu dan untuk o senhor, a senhora atau você: queria, podia, gostava. Dengan tu, tambahkan -s: Podias abrir a porta? (Boleh awak tolong buka pintu?). Quero tidak salah, tetapi dalam permintaan boleh kedengaran kasar.",
+					"Queria mengambil kata nama atau infinitif (Queria um galão, kopi susu dalam gelas tinggi; Queria pagar). Podia mengambil infinitif. Gostava de mengambil infinitif (Gostava de reservar uma mesa). Untuk meminta sesuatu benda, gunakan Queria, atau Queríamos apabila anda memesan untuk dua orang atau lebih: Queríamos uma mesa perto da janela, se faz favor. Tambahkan por favor atau se faz favor (kedua-duanya ungkapan sopan seperti “tolong” atau “minta”), biasanya di hujung tetapi juga di awal: Por favor, queria a conta. Presente bagi poder juga sopan dan sangat lazim: Pode ajudar-me? Di kafe anda juga akan mendengar Era um galão, se faz favor, dengan era, iaitu imperfeito bagi ser. Untuk memanggil pelayan atau menarik perhatian seseorang di kaunter, katakan Faz favor! Untuk memulakan perbualan dengan orang yang tidak dikenali, mulakan dengan Desculpe (Maaf): Desculpe, sabe onde é a farmácia? Anda juga akan mendengar condicional (bentuk bersyarat): gostaria, poderia. Bentuk ini betul dan sopan, tetapi di Portugal kedengaran lebih formal atau seperti bahasa tulisan, dan jauh lebih lazim di Brazil. Dalam bahasa Portugis Eropah harian, queria, podia dan gostava ialah pilihan yang biasa.",
+					"Semua ini memang bentuk imperfeito yang sebenar, maka boleh juga membawa maksud lampaunya yang biasa. Quando era pequena, a Rita queria ser médica bermaksud “Semasa kecil, Rita mahu menjadi doktor.” Di sini queria menyatakan kemahuan seseorang sepanjang satu tempoh pada masa lampau. Itu bukan permintaan sopan. Gostava juga begitu: Quando era pequeno, o Rui gostava de futebol bermaksud “Semasa kecil, Rui suka bola sepak.” Konteks menunjukkan maksud yang mana satu. Ungkapan waktu lampau seperti quando era pequena atau ontem menunjukkan masa lampau. Permintaan kepada orang di hadapan anda, sering dengan por favor, ialah kegunaan sopan."
+				],
+				"examples": [
+					{
+						"id": "a2-polite-requests-1",
+						"text": "Queria um café, por favor.",
+						"translation": "Saya ingin minta secawan kopi espreso.",
+						"focus": "Queria",
+						"distractors": [
+							"Querer",
+							"Quis",
+							"Querendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-2",
+						"text": "Podia ajudar-me, se faz favor?",
+						"translation": "Boleh encik tolong saya?",
+						"focus": "Podia",
+						"distractors": [
+							"Poder",
+							"Pude",
+							"Podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-3",
+						"text": "Gostava de reservar uma mesa para quatro.",
+						"translation": "Saya ingin menempah meja untuk empat orang.",
+						"focus": "Gostava de",
+						"distractors": [
+							"Gostava a",
+							"Gostava em",
+							"Gostar de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-4",
+						"text": "Faz favor, podia trazer-me a conta?",
+						"translation": "Maaf, boleh tolong bawakan bil kepada saya?",
+						"focus": "podia",
+						"distractors": [
+							"poder",
+							"pude",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-5",
+						"text": "Rita, podias emprestar-me o teu livro?",
+						"translation": "Rita, boleh awak pinjamkan buku awak kepada saya?",
+						"focus": "podias",
+						"distractors": [
+							"podia",
+							"poder",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-6",
+						"text": "Quando era pequena, a Rita queria ser médica.",
+						"translation": "Semasa kecil, Rita mahu menjadi doktor.",
+						"focus": "queria",
+						"distractors": [
+							"quer",
+							"querer",
+							"queres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"querer",
+					"poder",
+					"gostar"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "The conditional: faria, diria",
+			"lesson": {
+				"id": "a2-condicional",
+				"level": "a2",
+				"title": "Condicional (bentuk bersyarat): falaria, faria, diria",
+				"summary": "Condicional menyatakan hal yang akan berlaku dalam keadaan andaian: infinitif + -ia (falaria, comeria), manakala faria, diria dan traria tak sekata. Gunakannya untuk situasi yang dibayangkan, untuk nasihat dan untuk masa depan yang dilihat dari masa lampau (Disse que viria).",
+				"pattern": [
+					"infinitif + -ia: falaria, comeria, partiria",
+					"eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam",
+					"fazer → faria, dizer → diria, trazer → traria"
+				],
+				"body": [
+					"Condicional (bentuk bersyarat) menyatakan andaian: falaria (saya atau dia akan bercakap, sekiranya keadaannya begitu). Ambil keseluruhan infinitif dan tambahkan -ia, -ias, -ia, -íamos, -iam: eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam. Begitu juga comeria dan partiria. Tekanan jatuh pada i dalam akhiran: falaria /fɐlɐˈɾiɐ/. Hanya tiga kata kerja lazim yang tak sekata. Seperti dalam futuro (kala depan), kata kerja ini kehilangan -ze- daripada infinitif: fazer → faria, dizer → diria, trazer → traria (bandingkan farei, direi, trarei). Pôr juga mengikut peraturan, tetapi kehilangan aksennya: poria, porias, poríamos. Eu dan ele mempunyai bentuk yang sama, maka tambahkan subjek atau nama apabila maksudnya tidak jelas.",
+					"Gunakannya untuk hal yang dibayangkan, bukan yang nyata. Bentuk ini menyatakan apa yang akan anda lakukan (No lugar dela, eu faria o mesmo) atau apa yang akan berlaku dalam keadaan lain (Com mais tempo, a Sofia aprenderia alemão). Dalam ayat “kalau” yang lengkap, condicional kekal dalam bahagian utama, tetapi bahagian se memerlukan bentuk lain, iaitu conjuntivo (subjunktif), yang akan anda pelajari kemudian: Se eu tivesse tempo, aprenderia alemão. Buat masa ini, gunakan frasa seperti com mais tempo, no teu lugar atau no lugar dela. Condicional juga memberikan nasihat: Eu, no teu lugar, falaria com ele (Kalau saya di tempat awak, saya akan bercakap dengannya). Dengan diria que, bentuk ini melembutkan pendapat: Eu diria que o Pedro tem razão (Pada pendapat saya, Pedro betul). Bentuk ini boleh menyatakan masa depan yang dilihat dari masa lampau, sering selepas disse que, pensava que atau sabia que: O Tiago disse que viria à festa (Tiago berkata dia akan datang ke majlis itu). Bahasa Melayu memakai akan di sini juga, sama seperti untuk kala depan biasa, maka perhatikan kata kerja lampau di hadapannya. Bentuk ini juga menjadikan permintaan sangat sopan dan formal: Gostaria de falar com o diretor.",
+					"Dengan kata ganti nama objek, jangan letakkan kata ganti nama di hujung condicional: bukan falaria-lhe atau diria-lhe. Jika tiada apa-apa di hadapan kata kerja yang menarik kata ganti nama ke hadapan, tulisan yang teliti meletakkannya di dalam kata kerja, antara infinitif (atau bentuk pendek far-, dir-, trar-) dengan akhiran: falar-lhe-ia, dir-lhe-ia (saya akan bercakap dengannya, saya akan memberitahunya, sekiranya keadaannya begitu). Bentuk ini kedengaran sangat formal, maka dalam pertuturan orang memakai imperfeito, seperti yang diterangkan dalam perenggan seterusnya: Eu falava-lhe. Selepas não, selepas que, dan selepas kata seperti também, já atau nunca, kata ganti nama terletak di hadapan: Eu não lhe diria nada. O Tiago disse que me telefonaria.",
+					"Dalam pertuturan harian di Portugal, pretérito imperfeito (kala lampau tak sempurna) sangat kerap menggantikan condicional: Eu, no teu lugar, ia ao médico (Kalau saya di tempat awak, saya akan pergi berjumpa doktor), Ela disse que vinha. Kedua-duanya betul. Condicional kedengaran lebih teliti dan merupakan pilihan biasa dalam tulisan. Penggantian ini berlaku sehala sahaja: untuk kebiasaan pada masa lampau, bahasa Portugis hanya memakai imperfeito, bukan condicional. “Semasa kecil, Rui bermain bola setiap hari” ialah Em criança, o Rui jogava à bola todos os dias. Jogaria bermaksud permainan yang dibayangkan sahaja, maka salah di sini."
+				],
+				"examples": [
+					{
+						"id": "a2-condicional-1",
+						"text": "Eu, no teu lugar, falaria com ele.",
+						"reading": "/ˈew nu ˈtew luˈɡaɾ fɐlɐˈɾiɐ kõ ˈelɨ/",
+						"translation": "Kalau saya di tempat awak, saya akan bercakap dengannya.",
+						"focus": "falaria",
+						"distractors": [
+							"falarias",
+							"falaste",
+							"falar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-2",
+						"text": "No lugar dela, eu faria o mesmo.",
+						"translation": "Kalau saya di tempat dia, saya akan berbuat begitu juga.",
+						"focus": "faria",
+						"distractors": [
+							"fazeria",
+							"farias",
+							"faríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-3",
+						"text": "Com mais tempo, a Sofia aprenderia alemão.",
+						"translation": "Kalau ada lebih banyak masa, Sofia akan belajar bahasa Jerman.",
+						"focus": "aprenderia",
+						"distractors": [
+							"aprenderiam",
+							"aprender",
+							"aprenderias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-4",
+						"text": "O Tiago disse que viria à festa.",
+						"translation": "Tiago berkata bahawa dia akan datang ke majlis itu.",
+						"focus": "viria",
+						"distractors": [
+							"vieria",
+							"vir",
+							"vindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-5",
+						"text": "A Inês disse que traria o bolo.",
+						"translation": "Inês berkata bahawa dia akan membawa kek itu.",
+						"focus": "traria",
+						"distractors": [
+							"trazeria",
+							"trazer",
+							"trazendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-6",
+						"text": "Eu diria que o Pedro tem razão.",
+						"translation": "Pada pendapat saya, boleh dikatakan Pedro betul.",
+						"focus": "diria",
+						"distractors": [
+							"dizeria",
+							"diriam",
+							"dirias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-7",
+						"text": "Eu, no teu lugar, ia ao médico.",
+						"translation": "Kalau saya di tempat awak, saya akan pergi berjumpa doktor.",
+						"focus": "ia",
+						"distractors": [
+							"vais",
+							"foste",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-8",
+						"text": "Em criança, o Rui jogava à bola todos os dias.",
+						"translation": "Semasa kecil, Rui bermain bola sepak setiap hari.",
+						"focus": "jogava",
+						"distractors": [
+							"jogaria",
+							"joga",
+							"jogar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Commands with tu",
+			"lesson": {
+				"id": "a2-imperative-tu",
+				"level": "a2",
+				"title": "Perintah dengan tu: fala, come, abre",
+				"summary": "Untuk menyuruh orang yang anda sapa dengan tu, gunakan bentuk ele bagi presente, dengan kata ganti nama selepas tanda sempang: Fala!, Abre!, Senta-te! Larangan memakai bentuk lain, dengan kata ganti nama di hadapan: Não fales, Não te sentes.",
+				"pattern": [
+					"fala, come, abre = bentuk ele bagi presente",
+					"faz, diz, traz, vai, vem, tem, põe, dá, vê; tetapi ser → sê",
+					"Fala! tetapi Não fales! Senta-te! tetapi Não te sentes!"
+				],
+				"body": [
+					"Untuk menyuruh kawan, kanak-kanak atau sesiapa sahaja yang anda sapa dengan tu, gunakan imperativo (bentuk perintah). Bentuk tu untuk suruhan sama dengan bentuk ele bagi presente (kala kini): falar → fala, comer → come, abrir → abre. Fala mais devagar! bermaksud “Cakap perlahan sikit!”. Situasi dan nada suara anda menunjukkan bahawa itu perintah, bukan ayat penyata. Kebanyakan kata kerja tak sekata juga memakai bentuk ele sahaja: faz, diz, traz, vai, vem, tem, põe, dá, vê. Satu-satunya kekecualian sebenar ialah ser, yang bentuk perintahnya sê (jadilah, bersikaplah): Sê simpático!",
+					"Kata ganti nama objek dan kata ganti nama refleksif terletak selepas kata perintah dan disambung dengan tanda sempang, seperti dalam ayat penyata biasa: Diz-me (Beritahu saya), Dá-me isso (Berikan itu kepada saya), Ajuda-me (Tolong saya), Senta-te (Duduk), Levanta-te (Bangun). Dengan o, a, os dan as, kata ganti nama berubah selepas bentuk tertentu. Selepas z, huruf z gugur dan o menjadi lo: faz + o → fá-lo, diz + o → di-lo, traz + o → trá-lo. Selepas bunyi sengau, o menjadi no: põe + o → põe-no. Selepas vokal oral, tiada apa-apa yang berubah: Compra-o, Abre-a, Dá-o. Di Portugal, suruhan tidak bermula dengan kata ganti nama: Me diz dan Te senta ialah bentuk Brazil. Kata ganti nama refleksif bagi tu ialah te, maka katakan Senta-te dan jangan Senta-se, yang bermaksud “dia duduk” (atau “anda duduk”, sebagai ayat penyata kepada o senhor atau você). Perintah semata-mata boleh kedengaran seperti mengarah-arah. Tambahkan por favor, atau bertanyalah dengan podes atau podias: Podes fechar a porta?",
+					"Larangan tidak memakai bentuk ele. Dalam bahasa Melayu, larangan memakai jangan dan kata kerjanya kekal; bahasa Portugis memakai não yang biasa, tetapi kata kerjanya berubah. Selepas não anda memerlukan bentuk lain, iaitu conjuntivo (subjunktif), yang akan anda pelajari kemudian. Buat masa ini, pelajari polanya: kata kerja -ar berakhir dengan -es, dan kata kerja -er dan -ir berakhir dengan -as. Jadi katakan fala tetapi não fales, come tetapi não comas, abre tetapi não abras. Bentuk ini terbit daripada bentuk eu bagi presente: faço → não faças, digo → não digas, ponho → não ponhas, venho → não venhas, tenho → não tenhas. Sesetengah kata kerja berubah ejaannya untuk mengekalkan bunyi: ficar → não fiques, pagar → não pagues, chegar → não chegues, começar → não comeces. Beberapa bentuk perlu dihafal sahaja: não vás, não sejas, não estejas, não dês. Selepas não, kata ganti nama juga berpindah ke hadapan kata kerja: Levanta-te! tetapi Não te levantes! Contohnya: Não te preocupes, eu ajudo-te (Jangan risau, saya tolong awak). Não fala tão alto kedengaran dalam bahasa Portugis Brazil yang santai, tetapi di Portugal tidak berfungsi sebagai perintah. Kepada kawan, katakan Não fales tão alto."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-1",
+						"text": "Fala mais devagar, por favor.",
+						"translation": "Tolong cakap perlahan sikit.",
+						"focus": "Fala",
+						"distractors": [
+							"Falo",
+							"Falei",
+							"Falaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-2",
+						"text": "Rita, abre a janela, por favor.",
+						"translation": "Rita, tolong buka tingkap.",
+						"focus": "abre",
+						"distractors": [
+							"abriu",
+							"abrir",
+							"abriste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-3",
+						"text": "Diz-me o teu número de telemóvel.",
+						"translation": "Beritahu saya nombor telefon bimbit awak.",
+						"focus": "Diz-me",
+						"distractors": [
+							"Me diz",
+							"Diz-te",
+							"Dizer-me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-4",
+						"text": "Pedro, senta-te aqui ao pé da tua irmã.",
+						"translation": "Pedro, duduk di sini, di sebelah adik perempuan awak.",
+						"focus": "senta-te",
+						"distractors": [
+							"te senta",
+							"senta-se",
+							"sentar-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-5",
+						"text": "Põe o casaco, está frio lá fora.",
+						"translation": "Pakai kot awak, di luar sejuk.",
+						"focus": "Põe",
+						"distractors": [
+							"Pôr",
+							"Ponhe",
+							"Pondo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-6",
+						"text": "Tiago, sê simpático com a tua irmã.",
+						"translation": "Tiago, bersikap baiklah terhadap adik perempuan awak.",
+						"focus": "sê",
+						"distractors": [
+							"sejas",
+							"ser",
+							"sês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-7",
+						"text": "Não fales tão alto, o bebé está a dormir.",
+						"translation": "Jangan cakap kuat sangat, bayi sedang tidur.",
+						"focus": "fales",
+						"distractors": [
+							"fala",
+							"falares",
+							"falando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-8",
+						"text": "Não te preocupes, eu ajudo-te.",
+						"translation": "Jangan risau, saya tolong awak.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocupa-te",
+							"preocupes-te",
+							"te preocupar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Commands for o senhor, você and vocês",
+			"lesson": {
+				"id": "a2-imperative-polite",
+				"level": "a2",
+				"title": "Perintah untuk o senhor, você dan vocês: fale, coma, abra",
+				"summary": "Untuk o senhor, a senhora, você dan vocês, kata perintah menukar vokalnya (fale, coma, abra; falem, comam, abram), dan banyak yang terbit daripada bentuk eu: faço → faça. Kata ganti nama terletak selepas kata kerja (Sente-se), tetapi sebelumnya selepas não (Não se preocupe).",
+				"pattern": [
+					"fale, coma, abra (o senhor, a senhora, você); falem, comam, abram (vocês)",
+					"faço → faça, digo → diga, venho → venha, tenho → tenha, ponho → ponha",
+					"vá, seja, esteja, dê; Sente-se! tetapi Não se preocupe!"
+				],
+				"body": [
+					"Apabila anda bercakap dengan seseorang sebagai o senhor, a senhora atau você, atau dengan beberapa orang sebagai vocês, kata perintah mempunyai bentuk tersendiri: fale, coma, abra untuk seorang dan falem, comam, abram untuk lebih daripada seorang. Caranya ialah menukar vokal: kata kerja -ar mengambil e, dan kata kerja -er dan -ir mengambil a. Kebanyakan bentuk ini terbit daripada bentuk eu bagi presente (kala kini): falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja. Sesetengah kata kerja berubah ejaannya untuk mengekalkan bunyi: ficar → fique, pagar → pague, chegar → chegue, começar → comece. Beberapa bentuk perlu dihafal sahaja: ir → vá (vão), ser → seja, estar → esteja, dar → dê (deem). Semua ini ialah bentuk conjuntivo (subjunktif), yang akan anda temui kemudian. Di sini bentuk ini berfungsi sebagai imperativo (bentuk perintah).",
+					"Gunakannya di kedai, di klinik, untuk menunjukkan jalan dan dalam arahan. Di Portugal, vocês ialah sapaan jamak biasa, untuk kawan dan orang asing: Meninos, abram os livros. Dalam situasi formal, misalnya di kedai dan pejabat, anda juga akan mendengar os senhores atau as senhoras, dengan bentuk kata kerja yang sama: Os senhores façam favor de entrar. Kepada seorang, orang di Portugal biasanya menggugurkan você dan memakai kata kerja sahaja, atau berkata o senhor atau a senhora. Você kepada orang asing boleh kedengaran biadab. Kata ganti nama terletak selepas kata kerja dengan tanda sempang: Sente-se (Sila duduk), Diga-me (Beritahu saya). Selepas não, letaknya sebelum kata kerja: Não se preocupe (Jangan risau), Não me diga! (Biar betul!). Berbeza daripada tu, bentuk kata kerja tidak berubah dengan não: Fale! dan Não fale! Faça favor kedengaran di mana-mana. Maksudnya “Silakan”, dan Faça favor de entrar bermaksud “Sila masuk”. Faça favor sering diucapkan oleh pelayan atau pembantu kedai kepada anda. Jangan kelirukannya dengan Faz favor atau Se faz favor, yang anda ucapkan untuk memanggil pelayan atau tambahkan pada permintaan sebagai “tolong”. Di sini faz ialah presente bagi você (se faz favor secara harfiah “jika anda membuat jasa itu”), bukan perintah tu, maka ungkapan sopan tetap ini boleh dipakai dengan sesiapa sahaja. Anda juga akan mendengar Diga! (Ya, boleh saya bantu?) di kaunter atau apabila orang menjawab telefon.",
+					"Pelajar sering mengekalkan vokal infinitif. Fala mais devagar sesuai untuk kawan, tetapi sebagai perintah kepada orang yang tidak dikenali anda memerlukan fale. (Untuk meminta dan bukan menyuruh, gunakan poder: Pode falar mais devagar, por favor?) Desculpe sendiri ialah bentuk ini, maka kedua-duanya sepadan: Desculpe, fale mais devagar, por favor. Begitu juga, “Sila duduk” yang sopan ialah Sente-se dan bukan Senta-se. Senta-se ialah presente: “dia duduk”, atau “anda duduk” sebagai ayat penyata, bukan perintah. Awas: sente-se juga ialah presente bagi sentir-se (berasa): Ele sente-se cansado (Dia berasa letih). Konteks menunjukkan yang mana satu. Ingat: kata kerja -ar mengambil e, dan kata kerja -er dan -ir mengambil a."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-polite-1",
+						"text": "Desculpe, fale mais devagar, por favor.",
+						"translation": "Maaf encik, tolong bercakap lebih perlahan.",
+						"focus": "fale",
+						"distractors": [
+							"fala",
+							"falas",
+							"falou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-2",
+						"text": "Meninos, abram os livros na página dez.",
+						"translation": "Murid-murid, buka buku kamu semua pada halaman sepuluh.",
+						"focus": "abram",
+						"distractors": [
+							"abriu",
+							"abre",
+							"abras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-3",
+						"text": "Diga-me o seu nome, por favor.",
+						"translation": "Tolong beritahu saya nama encik.",
+						"focus": "Diga-me",
+						"distractors": [
+							"Me diga",
+							"Digas-me",
+							"Diga-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-4",
+						"text": "Vá sempre em frente e vire à esquerda.",
+						"translation": "Jalan terus dan belok ke kiri, encik.",
+						"focus": "Vá",
+						"distractors": [
+							"Vais",
+							"Vás",
+							"Ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-5",
+						"text": "Não se preocupe, está tudo bem.",
+						"translation": "Jangan risau, puan, semuanya baik-baik sahaja.",
+						"focus": "se preocupe",
+						"distractors": [
+							"preocupe-se",
+							"preocupa-se",
+							"lhe preocupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-6",
+						"text": "Faça favor de entrar.",
+						"translation": "Sila masuk.",
+						"focus": "Faça",
+						"distractors": [
+							"Fazer",
+							"Fiz",
+							"Faço"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-7",
+						"text": "Esteja à vontade, a casa é sua.",
+						"translation": "Buatlah macam rumah sendiri, puan.",
+						"focus": "Esteja",
+						"distractors": [
+							"Esteje",
+							"Seja",
+							"Estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-8",
+						"text": "Sente-se, por favor, o médico já vem.",
+						"translation": "Sila duduk, puan, sebentar lagi doktor datang.",
+						"focus": "Sente-se",
+						"distractors": [
+							"Senta-se",
+							"Se sente",
+							"Sente-te"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

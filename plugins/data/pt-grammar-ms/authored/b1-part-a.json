@@ -1,0 +1,2226 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Presente do conjuntivo: the forms",
+			"lesson": {
+				"id": "b1-conjuntivo-forms",
+				"level": "b1",
+				"title": "Presente do conjuntivo: bentuk-bentuknya (fale, coma, parta)",
+				"summary": "Presente do conjuntivo (subjunktif kala kini) ialah set kedua bentuk kala kini, digunakan selepas ungkapan seperti espero que dan quero que. Bentuknya dibina daripada bentuk eu dalam presente dengan menukar vokal: falo → fale, como → coma, faço → faça.",
+				"pattern": [
+					"eu falo → fale, eu como → coma, eu parto → parta (buang -o, tambah vokal yang satu lagi)",
+					"fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês); coma, comas, coma, comamos, comam",
+					"tujuh kata kerja tak sekata: seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+				],
+				"body": [
+					"Presente do conjuntivo (subjunktif kala kini) ialah bentuk kata kerja yang digunakan dalam bahasa Portugis selepas ungkapan seperti espero que (saya harap), quero que (saya mahu ...) dan é preciso que (perlu). Pelajaran seterusnya menunjukkan bila bentuk ini digunakan; pelajaran ini menunjukkan cara membinanya. Ambil bentuk eu dalam presente, buang -o di hujung dan tambah vokal yang “satu lagi”: kata kerja -ar mengambil e, manakala kata kerja -er dan -ir mengambil a. Jadi falo menjadi fale, como menjadi coma dan parto menjadi parta. Kemudian tambah akhiran orang yang sudah anda kenal: fale, fales, fale, falemos, falem; coma, comas, coma, comamos, comam. Bentuk eu dan bentuk ele (juga untuk você dan o senhor) sentiasa serupa: É preciso que eu fale com ela, É preciso que ele fale com ela.",
+					"Oleh sebab anda bermula daripada bentuk eu, kata kerja yang bentuk eunya tak sekata mengekalkan bentuk itu: faço → faça, digo → diga, tenho → tenha, venho → venha, ponho → ponha, vejo → veja, posso → possa, durmo → durma, peço → peça, ouço → ouça, perco → perca, saio → saia. Dasar baharu ini kekal untuk semua orang, termasuk nós: façamos, tenhamos, durmamos, peçamos (bukan “fazamos”, “dormamos”). Hanya tujuh kata kerja melanggar peraturan ini, dan anda perlu menghafalnya: ser (seja), estar (esteja), ir (vá), haver (haja), saber (saiba), querer (queira), dar (dê). Beri perhatian kepada bentuk nós dan eles bagi ir dan dar: vá, vás, vá, vamos, vão; dê, dês, dê, demos, deem (deem tidak bertanda aksen sejak perjanjian ejaan 1990). Haver dengan makna “ada” mempunyai satu bentuk sahaja: haja lugares, bukan “hajam”. Berita baiknya, anda sudah mengenali bentuk-bentuk ini: perintah sopan (Fale mais devagar, Venha cá) dan perintah negatif untuk tu (Não fales, Não venhas) ialah conjuntivo. Perhatikan ejaan, yang berubah supaya bunyi konsonan kekal: chegar → chegue, cheguemos; ficar → fique, fiquemos; começar → comece, comecemos.",
+					"Kata kerja bahasa Melayu tidak berubah mengikut orang atau modus, maka dua perangkap ini perlu diawasi. Pertama, akhirannya bertukar: dalam conjuntivo, kata kerja -er dan -ir berakhir dengan -a dan -am, jadi rupanya seperti presente kata kerja -ar, manakala kata kerja -ar berakhir dengan -e dan -em dan rupanya seperti kata kerja -er. Espero que comam bem menggunakan comam (conjuntivo bagi comer), bukan comem (presente). Perbezaannya juga dapat didengar: comam /ˈkomɐ̃w̃/ mengekalkan o tertutup seperti dalam como /ˈkomu/ dan berakhir dengan /ɐ̃w̃/, manakala comem /ˈkɔmɐ̃j̃/ mempunyai o terbuka dan berakhir dengan /ɐ̃j̃/. Jadi semak dahulu kumpulan kata kerja itu (-ar → e; -er/-ir → a), kemudian tukar vokalnya. Kedua, bina bentuk ini daripada bentuk eu, bukan daripada infinitif: ter memberikan tenho, jadi Espero que o Pedro tenha tempo; dizer memberikan digo, jadi diga, bukan “diza”; fazer memberikan faço, jadi faças, bukan “fazas”."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-forms-1",
+						"text": "Espero que a Ana goste da prenda.",
+						"translation": "Saya harap Ana suka hadiah itu.",
+						"focus": "goste",
+						"distractors": [
+							"gosta",
+							"gostas",
+							"gostes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-2",
+						"text": "Quero que faças o jantar hoje.",
+						"translation": "Saya mahu awak memasak makan malam hari ini.",
+						"focus": "faças",
+						"distractors": [
+							"fazes",
+							"fazas",
+							"fazer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-3",
+						"text": "Espero que comam bem no Porto.",
+						"translation": "Saya harap kamu semua makan enak di Porto.",
+						"focus": "comam",
+						"distractors": [
+							"comem",
+							"come",
+							"comer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/"
+					},
+					{
+						"id": "b1-conjuntivo-forms-4",
+						"text": "Espero que haja lugares no comboio das oito.",
+						"translation": "Saya harap ada tempat duduk dalam kereta api pukul lapan.",
+						"focus": "haja",
+						"distractors": [
+							"há",
+							"haje",
+							"hajam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-5",
+						"text": "É preciso que sejas paciente com os alunos.",
+						"translation": "Awak perlu bersabar dengan para pelajar.",
+						"focus": "sejas",
+						"distractors": [
+							"és",
+							"sejes",
+							"seres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-6",
+						"text": "Espero que chegues a horas ao trabalho.",
+						"translation": "Saya harap awak sampai di tempat kerja tepat pada waktunya.",
+						"focus": "chegues",
+						"distractors": [
+							"chegas",
+							"cheges",
+							"chegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-7",
+						"text": "Espero que o Pedro tenha tempo amanhã.",
+						"translation": "Saya harap Pedro ada masa esok.",
+						"focus": "tenha",
+						"distractors": [
+							"tem",
+							"tena",
+							"tenhe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Conjuntivo after wishes and requests",
+			"lesson": {
+				"id": "b1-conjuntivo-wishes",
+				"level": "b1",
+				"title": "Conjuntivo selepas kemahuan dan permintaan: quero que, espero que",
+				"summary": "Apabila anda mahu, berharap, meminta atau lebih suka orang lain melakukan sesuatu, kata kerja kedua mengambil conjuntivo selepas que: Quero que venhas. Apabila orang yang mahu dan yang bertindak itu sama, gunakan infinitif: Quero ir.",
+				"pattern": [
+					"querer / esperar / pedir / preferir que + conjuntivo: Quero que venhas. Oxalá + conjuntivo: Oxalá faça sol!",
+					"orang yang sama → infinitif: Quero ir. (bukan Quero que eu vá)",
+					"deixar + orang + infinitif (lazim) atau deixar que + conjuntivo: Não me deixam sair."
+				],
+				"body": [
+					"Apabila anda mahu, berharap, meminta atau lebih suka orang lain melakukan sesuatu, bahasa Portugis menghubungkan dua idea itu dengan que dan meletakkan kata kerja kedua dalam conjuntivo (modus subjunktif). Dalam ayat-ayat ini kata kerja pertama ialah presente, maka yang kedua mengambil presente do conjuntivo (subjunktif kala kini): Quero que venhas (saya mahu awak datang), Espero que estejas bem (saya harap awak sihat), Prefiro que fiques em casa (saya lebih suka awak tinggal di rumah). Kata kerja yang berfungsi begini termasuk querer que (mahu), esperar que (berharap), pedir que (meminta), preferir que (lebih suka) dan deixar que (membiarkan, membenarkan). Dengan pedir, orang yang diminta biasanya disebut dahulu dengan a: O professor pede aos alunos que desliguem os telemóveis.",
+					"Dalam bahasa Melayu kita berkata “saya mahu awak datang” tanpa kata hubung, dan “datang” tidak berubah. Dengan querer, esperar dan preferir, ayat bahasa Portugis tidak boleh dibina begitu: “Quero-te vir” salah. Sebaliknya, orang itu menjadi subjek klausa baharu, dan akhiran conjuntivo menunjukkan siapa dia: Quero que venhas (tu), Quero que venha (ele, ela, você, o senhor), Quero que venham (eles, elas, vocês). Dengan pedir, orang itu kekal sebagai objek dengan a (atau me, te, lhe), tetapi kata kerja selepas que tetap dalam conjuntivo: Peço-te que venhas. Dalam pertuturan harian anda juga akan mendengar pedir para + infinitif: Pedi-lhe para vir. Deixar berbeza: selain deixar que + conjuntivo, kata kerja ini juga mengambil orang itu sebagai objek berserta infinitif, dan inilah pilihan yang lazim dalam pertuturan harian: Os meus pais não me deixam sair à noite. Anda juga akan bertemu Oxalá (harap-harap, mudah-mudahan), kata lama daripada bahasa Arab yang sentiasa diikuti conjuntivo: Oxalá faça sol no fim de semana! Kata ini kerap didengar di Portugal; Espero que mempunyai fungsi yang sama dan lebih neutral.",
+					"Conjuntivo memerlukan dua orang yang berbeza: seorang yang mahu dan seorang yang bertindak. Apabila orangnya sama, gunakan infinitif terus selepas kata kerja, seperti “saya mahu pergi” dalam bahasa Melayu: Quero ir ao cinema (saya mahu pergi ke pawagam), Espero chegar a horas (saya harap saya sampai tepat pada waktunya), Prefiro ficar em casa. Pelajar kadang-kadang berkata “Quero que eu vá”, tetapi itu salah: dengan querer dan preferir, sebaik sahaja subjeknya sama, que dan conjuntivo hilang. Dengan esperar, infinitif juga pilihan biasa untuk orang yang sama: bandingkan Espero chegar a horas (saya harap saya sampai tepat pada waktunya) dengan Espero que chegues a horas (saya harap awak sampai tepat pada waktunya)."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-wishes-1",
+						"text": "Quero que venhas jantar connosco no sábado.",
+						"translation": "Saya mahu awak datang makan malam bersama kami pada hari Sabtu.",
+						"focus": "venhas",
+						"distractors": [
+							"vens",
+							"vir",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-2",
+						"text": "Espero que estejas melhor da constipação.",
+						"translation": "Saya harap selesema awak sudah bertambah baik.",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estares"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-3",
+						"text": "O professor pede aos alunos que desliguem os telemóveis.",
+						"translation": "Guru meminta para pelajar mematikan telefon bimbit mereka.",
+						"focus": "desliguem",
+						"distractors": [
+							"desligam",
+							"desligar",
+							"desligem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-4",
+						"text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+						"translation": "Saya lebih suka awak tinggal di rumah hari ini kerana cuaca sangat sejuk.",
+						"focus": "fiques",
+						"distractors": [
+							"ficas",
+							"ficar",
+							"ficavas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-5",
+						"text": "Quero ir ao cinema contigo amanhã.",
+						"translation": "Saya mahu pergi ke pawagam dengan awak esok.",
+						"focus": "ir",
+						"distractors": [
+							"que eu vá",
+							"vá",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-6",
+						"text": "Os meus pais não querem que eu saia à noite.",
+						"translation": "Ibu bapa saya tidak mahu saya keluar pada waktu malam.",
+						"focus": "saia",
+						"distractors": [
+							"saio",
+							"sair",
+							"sais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-7",
+						"text": "Oxalá faça sol no fim de semana!",
+						"translation": "Mudah-mudahan cuaca cerah pada hujung minggu!",
+						"focus": "faça",
+						"distractors": [
+							"faz",
+							"fazer",
+							"faças"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-8",
+						"text": "Os meus pais não me deixam sair à noite.",
+						"translation": "Ibu bapa saya tidak membenarkan saya keluar pada waktu malam.",
+						"focus": "sair",
+						"distractors": [
+							"saia",
+							"saio",
+							"saiam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Conjuntivo after feelings and doubt",
+			"lesson": {
+				"id": "b1-conjuntivo-doubt",
+				"level": "b1",
+				"title": "Conjuntivo selepas perasaan dan keraguan: tenho pena que, duvido que, talvez",
+				"summary": "Selepas ungkapan perasaan (Tenho pena que, Estou contente que, Lamento que) dan keraguan (Duvido que, Não acho que, Talvez), gunakan conjuntivo. Acho que dan Penso que, yang menyatakan apa yang anda percaya, mengambil indicativo.",
+				"pattern": [
+					"Tenho pena que / Estou contente que / Lamento que / Duvido que + conjuntivo",
+					"Acho que / Penso que + indicativo; Não acho que / Não creio que + conjuntivo",
+					"Talvez + conjuntivo: Talvez chova amanhã."
+				],
+				"body": [
+					"Apabila anda memberikan reaksi perasaan terhadap sesuatu, kata kerja selepas que mengambil presente do conjuntivo (subjunktif kala kini). Yang penting bukan faktanya, tetapi perasaan anda terhadapnya. Tenho pena que não possas vir (sayangnya awak tidak dapat datang), Estou contente que estejas aqui (saya gembira awak ada di sini), Lamento que a loja esteja fechada (saya kesal kedai itu tutup). Lamento sedikit lebih formal daripada Tenho pena. Seperti dengan kemahuan, anda memerlukan dua orang yang berbeza. Apabila orangnya sama, gunakan infinitif: selepas ter pena dan estar contente, tambah de atau por (Tenho pena de não poder ir, Estou contente por estar aqui); lamentar mengambil infinitif secara langsung (Lamento não poder ir).",
+					"Keraguan berfungsi dengan cara yang sama. Duvido que (saya ragu) sentiasa diikuti conjuntivo: Duvido que o Rui saiba a resposta. Talvez (mungkin, barangkali) juga mengambil conjuntivo apabila terletak sebelum kata kerja, iaitu tempatnya yang biasa: Talvez chova amanhã (mungkin esok hujan), Talvez o Tiago tenha razão. Jangan gunakan indicativo di sini (chove, vai chover): “Talvez chove” kedengaran salah di telinga orang Portugal. Anda tidak memerlukan ir + infinitif selepas talvez, kerana presente do conjuntivo sudah merangkumi masa depan: Talvez venham amanhã (mungkin mereka datang esok). Dalam pertuturan harian anda juga akan mendengar se calhar (mungkin), yang mengambil indicativo: Se calhar chove amanhã.",
+					"Kata kerja pendapat memerlukan perhatian, kerana dalam bahasa Melayu kata kerja selepas “saya rasa” dan “saya tidak rasa” tidak berubah. Dalam bahasa Portugis, Acho que, Penso que dan Creio que (saya rasa, saya percaya) mengemukakan pendapat anda sebagai benar, maka ungkapan ini mengambil indicativo (modus indikatif): Acho que a Sofia tem razão. Jangan berkata “Acho que tenha razão”. Apabila não diletakkan di hadapan, pendapat menjadi keraguan dan kata kerja bertukar kepada conjuntivo: Não acho que seja boa ideia sair agora, Não creio que ele venha. Jadi achar memerlukan modus yang berbeza bergantung pada sama ada achar itu sendiri dinafikan. Awas: dalam pertuturan harian não biasanya terletak selepas acho que. Ketika itu não hanya menafikan kata kerja kedua, yang kekal dalam indicativo: Acho que não é boa ideia sair agora. Ini lebih lazim daripada Não acho que seja boa ideia."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-doubt-1",
+						"text": "Tenho pena que não possas vir à festa.",
+						"translation": "Sayangnya awak tidak dapat datang ke majlis itu.",
+						"focus": "possas",
+						"distractors": [
+							"podes",
+							"pode",
+							"poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-2",
+						"text": "Estou contente que estejas aqui connosco.",
+						"translation": "Saya gembira awak ada di sini bersama kami.",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-3",
+						"text": "Lamento que a loja esteja fechada hoje.",
+						"translation": "Saya kesal kedai itu tutup hari ini.",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estejam",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-4",
+						"text": "Duvido que o Rui saiba a resposta.",
+						"translation": "Saya ragu Rui tahu jawapannya.",
+						"focus": "saiba",
+						"distractors": [
+							"sabe",
+							"saibe",
+							"saber"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-5",
+						"text": "Acho que a Sofia tem razão.",
+						"translation": "Saya rasa Sofia betul.",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"tens",
+							"ter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-6",
+						"text": "Não acho que seja boa ideia sair agora.",
+						"translation": "Saya tidak rasa keluar sekarang idea yang baik.",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"seje",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-7",
+						"text": "Talvez chova amanhã à tarde.",
+						"translation": "Mungkin hujan akan turun petang esok.",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"chovam",
+							"chover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"talvez",
+					"duvidar"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conjuntivo after é importante que, é preciso que",
+			"lesson": {
+				"id": "b1-conjuntivo-impersonal",
+				"level": "b1",
+				"title": "Conjuntivo selepas é importante que, é preciso que",
+				"summary": "Ungkapan tak peribadi tentang keperluan, nasihat, kemungkinan atau penilaian, seperti É importante que, É preciso que dan É possível que, mengambil conjuntivo; jika tiada orang disebut, gunakan infinitif. É verdade que dan É claro que menyatakan fakta dan mengambil indicativo.",
+				"pattern": [
+					"É importante / melhor / preciso / possível que + conjuntivo; Convém que + conjuntivo",
+					"É verdade que / É claro que + indicativo",
+					"tiada orang disebut → infinitif: É importante dormir bem."
+				],
+				"body": [
+					"Banyak ayat bahasa Portugis bermula dengan ungkapan tak peribadi: é, kata adjektif, kemudian que. Apabila ungkapan itu menyatakan keperluan, nasihat atau kemungkinan, kata kerja selepas que mengambil presente do conjuntivo (subjunktif kala kini). É importante que bebas muita água (penting untuk awak minum banyak air), É melhor que leves um guarda-chuva (lebih baik awak bawa payung), É preciso que façamos as reservas (kita perlu membuat tempahan), É possível que o voo chegue atrasado (penerbangan itu mungkin tiba lewat). Convém que (elok jika, daripada convir) sedikit lebih formal dan berfungsi dengan cara yang sama: Convém que vás ao médico. Ungkapan yang menilai atau memberikan reaksi terhadap sesuatu juga begitu: É pena que não possas vir, É normal que estejas cansado.",
+					"Dalam bahasa Melayu kita biasanya menyebut orangnya dan menambah “perlu”, “lebih baik” atau “mungkin”, sedangkan kata kerja tidak berubah. Dalam bahasa Portugis, orangnya masuk ke dalam akhiran conjuntivo, jadi semak siapa yang melakukan perbuatan itu dan pilih bentuk yang sepadan: É preciso que vás (awak), É preciso que vamos (kita; bentuknya sama dengan presente), É preciso que vão (mereka, vocês; juga sama dengan presente). Bentuk negatif juga boleh: Não é preciso que venhas (awak tidak perlu datang). É possível que hampir sama maknanya dengan talvez, dan kedua-duanya mengambil conjuntivo.",
+					"Dua keadaan tidak mengambil conjuntivo. Pertama, É verdade que, É claro que dan É certo que mengemukakan sesuatu sebagai fakta, maka ungkapan ini mengambil indicativo (modus indikatif), seperti Acho que: É verdade que o Miguel vive em Braga. Dengan não di hadapan, ungkapan ini menjadi keraguan dan mengambil conjuntivo: Não é verdade que ele viva em Braga. Kedua, apabila anda bercakap secara umum dan tidak menyebut sesiapa, buang que dan gunakan infinitif: É importante dormir bem antes de um exame, É preciso ter paciência. Tambah que dan conjuntivo hanya apabila anda memaksudkan orang tertentu: É importante que durmas bem. Anda juga akan mendengar dan membaca infinitif peribadi dengan makna yang sama; bentuk ini sangat lazim di Portugal: É importante dormires bem, É melhor levares um guarda-chuva. Kedua-duanya betul; pelajaran ini melatih conjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-impersonal-1",
+						"text": "É importante que bebas muita água no verão.",
+						"translation": "Penting untuk awak minum banyak air pada musim panas.",
+						"focus": "bebas",
+						"distractors": [
+							"bebes",
+							"beber",
+							"bebias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-2",
+						"text": "É melhor que leves um guarda-chuva.",
+						"translation": "Lebih baik awak bawa payung.",
+						"focus": "leves",
+						"distractors": [
+							"levas",
+							"levar",
+							"levaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-3",
+						"text": "É preciso que façamos as reservas hoje.",
+						"translation": "Kita perlu membuat tempahan hari ini.",
+						"focus": "façamos",
+						"distractors": [
+							"fazemos",
+							"fazamos",
+							"fizemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-4",
+						"text": "É possível que o voo chegue atrasado.",
+						"translation": "Penerbangan itu mungkin tiba lewat.",
+						"focus": "chegue",
+						"distractors": [
+							"chega",
+							"chegar",
+							"chegou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-5",
+						"text": "Convém que vás ao médico esta semana.",
+						"translation": "Elok awak pergi berjumpa doktor minggu ini.",
+						"focus": "vás",
+						"distractors": [
+							"vais",
+							"ir",
+							"fores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-6",
+						"text": "É verdade que o Miguel vive em Braga.",
+						"translation": "Memang benar Miguel tinggal di Braga.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivas",
+							"viver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-7",
+						"text": "É importante dormir bem antes de um exame.",
+						"translation": "Tidur yang cukup sebelum peperiksaan itu penting. (umum, tiada orang tertentu)",
+						"focus": "dormir",
+						"distractors": [
+							"durmas",
+							"dormes",
+							"dorme"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Conjuntivo after para que, embora, antes que, até que",
+			"lesson": {
+				"id": "b1-conjuntivo-conjunctions",
+				"level": "b1",
+				"title": "Para que, embora, antes que: kata hubung dengan conjuntivo",
+				"summary": "Para que, embora, antes que, até que, sem que dan caso mengambil conjuntivo (di sini, presente). Jika subjeknya sama, gunakan para, antes de, sem atau até + infinitif (Estudo para aprender); sebelum kata kerja, depois de sentiasa mengambil infinitif (Depois de jantar).",
+				"pattern": [
+					"para que, embora, antes que, até que, sem que, caso + conjuntivo: Explico outra vez para que percebas.",
+					"subjek sama: para, antes de, sem, até + infinitif: Estudo para aprender.",
+					"depois de + infinitif: Depois de jantar, vamos sair."
+				],
+				"body": [
+					"Sesetengah kata hubung diikuti conjuntivo. Apabila kata kerja utama dalam kala kini, kala depan atau imperatif, seperti dalam pelajaran ini, bentuknya ialah presente do conjuntivo (subjunktif kala kini); selepas kata kerja utama dalam kala lampau atau condicional, anda memerlukan imperfeito do conjuntivo, yang akan ditemui dalam pelajaran kemudian. Yang paling berguna ialah para que (supaya), embora (walaupun), antes que (sebelum), até que (sehingga), sem que (tanpa) dan caso (jika, sekiranya). Vou falar devagar para que todos percebam (saya akan bercakap perlahan-lahan supaya semua orang faham). Caso precises de ajuda, liga-me (jika awak perlukan bantuan, telefon saya). Awas: caso mengambil presente do conjuntivo, caso precises. Futuro do conjuntivo, se precisares, digunakan dengan se, seperti dalam pelajaran kemudian, jadi caso precisares salah. Embora mungkin mengejutkan anda: walaupun anda bercakap tentang fakta yang nyata, kata kerjanya dalam conjuntivo. Embora esteja a chover, vamos sair (walaupun hujan, kami akan keluar). Embora está a chover salah. Satu pengecualian akan anda temui dalam cerita: apabila até que menceritakan apa yang benar-benar berlaku pada masa lampau, kata hubung ini mengambil indicativo: Andou, andou, até que encontrou uma casa (dia berjalan dan terus berjalan sehingga menemukan sebuah rumah).",
+					"Para que, antes que, sem que dan até que biasanya menghubungkan dua bahagian dengan subjek berbeza: saya bercakap, semua orang faham. Jika subjeknya sama, bahasa Portugis biasanya memakai kata sendi nama + infinitif: para (untuk), antes de (sebelum; de, bukan que), sem (tanpa), até (sehingga). Estudo para aprender (saya belajar untuk tahu), bukan para que eu aprenda. Saí sem dizer nada (saya keluar tanpa berkata apa-apa). Lava as mãos antes de comer (basuh tangan sebelum makan). Fico aqui até acabar o trabalho (saya di sini sehingga kerja siap). Depois de (selepas) juga diikuti infinitif: Depois de jantar, vamos ver um filme. Tidak seperti antes de, ungkapan ini tiada pasangan dengan que + presente do conjuntivo; jika subjeknya berbeza, bahasa Portugis Eropah memakai depois de dengan infinitivo pessoal (lihat di bawah). Embora dan caso tidak berubah: conjuntivo kekal walaupun subjeknya sama. Embora esteja cansado, vou ao ginásio (walaupun letih, saya pergi ke gim). Caso precises de ajuda, liga-me: awak perlu, awak telefon. Boleh juga apesar de (walaupun) + infinitif: Apesar de estar cansado, vou ao ginásio; Apesar de estar a chover, vamos sair. Dengan subjek berbeza, bahasa Portugis Eropah sangat kerap memakai para, antes de, sem dan até dengan infinitivo pessoal: para todos perceberem (= para que todos percebam), até eu voltar (= até que eu volte). Dengan depois de, inilah cara biasa: depois de eles chegarem. Infinitivo pessoal diajarkan dalam pelajaran kemudian.",
+					"Contoh dengan para passar dan Antes de sair menunjukkan perangkapnya. Setelah mengenali para que dan antes que, anda mungkin tergoda untuk menggunakannya setiap kali anda memaksudkan “supaya” atau “sebelum”, lebih-lebih lagi kerana “sebelum” dalam bahasa Melayu sesuai untuk kedua-dua keadaan: “sebelum keluar” dan “sebelum hujan turun”. Tetapi dalam A Rita estuda muito para passar no exame, Rita belajar dan Rita lulus: satu subjek, maka para + infinitif. Dalam Antes de sair, fecho sempre as janelas, saya keluar dan saya menutup tingkap: sekali lagi satu subjek. Simpan para que dan antes que untuk dua subjek berbeza: Explico outra vez para que percebas; Fecha a janela antes que chova. (Dengan antes que anda kadang-kadang akan mendengar satu subjek, seperti dalam Vou-me embora antes que me arrependa atau antes que me esqueça. Para que dengan satu subjek juga muncul, terutamanya dalam tulisan formal, tetapi dalam pertuturan harian gunakan para + infinitif: Estudo para que eu aprenda kedengaran janggal di telinga orang Portugal.) Ingat juga kata kecilnya: antes que memerlukan que dan conjuntivo, antes de memerlukan de dan infinitif. Antes sair dan antes que sair kedua-duanya salah."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-conjunctions-1",
+						"text": "Vou falar devagar para que todos percebam.",
+						"translation": "Saya akan bercakap perlahan-lahan supaya semua orang faham.",
+						"focus": "percebam",
+						"distractors": [
+							"percebem",
+							"perceberam",
+							"percebe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-2",
+						"text": "Embora esteja a chover, vamos dar um passeio.",
+						"translation": "Walaupun sekarang hujan, kami akan pergi bersiar-siar.",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estar",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-3",
+						"text": "Caso precises de ajuda, liga-me.",
+						"translation": "Sekiranya awak perlukan bantuan, telefon saya.",
+						"focus": "precises",
+						"distractors": [
+							"precisas",
+							"precisares",
+							"precisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-4",
+						"text": "Espera aqui até que eu volte.",
+						"translation": "Tunggu di sini sehingga saya kembali.",
+						"focus": "volte",
+						"distractors": [
+							"volto",
+							"voltava",
+							"voltei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-5",
+						"text": "O Pedro sai à noite sem que os pais saibam.",
+						"translation": "Pedro keluar pada waktu malam tanpa pengetahuan ibu bapanya.",
+						"focus": "saibam",
+						"distractors": [
+							"sabem",
+							"saber",
+							"souberam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-6",
+						"text": "A Rita estuda muito para passar no exame.",
+						"translation": "Rita belajar bersungguh-sungguh untuk lulus peperiksaan.",
+						"focus": "passar",
+						"distractors": [
+							"passe",
+							"passa",
+							"passou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-7",
+						"text": "Antes de sair, fecho sempre as janelas.",
+						"translation": "Sebelum keluar, saya selalu menutup tingkap.",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes que",
+							"Antes",
+							"Antes da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-8",
+						"text": "Depois de jantar, vamos ver um filme.",
+						"translation": "Selepas makan malam, kami akan menonton filem.",
+						"focus": "Depois de",
+						"distractors": [
+							"Depois a",
+							"Depois",
+							"Depois da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"para que",
+					"embora",
+					"antes que",
+					"até que",
+					"sem que",
+					"caso"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Conjuntivo in relative clauses: alguém que saiba",
+			"lesson": {
+				"id": "b1-conjuntivo-relative",
+				"level": "b1",
+				"title": "Alguém que saiba: conjuntivo dalam klausa relatif",
+				"summary": "Apabila anda menggambarkan orang atau benda yang belum dikenal pasti (sesiapa atau apa-apa yang sesuai, atau yang mungkin tidak wujud), kata kerja selepas que mengambil conjuntivo: Procuro uma casa que tenha jardim. Jika anda tahu ia wujud, gunakan indicativo: Tenho uma casa que tem jardim.",
+				"pattern": [
+					"procuro / quero / preciso de + um, uma, alguém + que + conjuntivo: uma casa que tenha jardim",
+					"Há alguém que...? / não há nada que... / não conheço ninguém que + conjuntivo",
+					"orang atau benda yang nyata dan dikenali + que + indicativo: Tenho uma casa que tem jardim."
+				],
+				"body": [
+					"Anda sudah mengenali klausa relatif dengan que: O homem que vive aqui é médico. Kata kerja selepas que mengambil indicativo apabila orang atau benda itu benar-benar wujud dan anda mengetahuinya. Apabila anda menggambarkan orang atau benda yang masih dicari, dikehendaki atau diperlukan, dan anda tidak tahu sama ada ia wujud, kata kerjanya mengambil presente do conjuntivo (subjunktif kala kini). Procuro um apartamento que tenha varanda (saya mencari pangsapuri yang ada balkoni: mana-mana pangsapuri, asalkan ada balkoni). Hal ini kerap berlaku selepas procurar, querer, precisar de dan preferir yang diikuti um, uma, algum atau alguém, asalkan anda tidak memaksudkan yang tertentu yang anda tahu: Procuro um livro que deixei aqui ontem adalah tentang buku yang nyata, jadi deixei kekal dalam indicativo. Hal ini juga berlaku dalam soalan seperti Há alguém que fale alemão? atau Conheces algum restaurante que abra ao domingo? Dalam soalan begini anda juga akan mendengar indicativo (Há alguém que fala alemão?); conjuntivo sentiasa betul, jadi gunakanlah. Dengan kata kerja utama kala lampau, gunakan imperfeito do conjuntivo: Procurava um apartamento que tivesse varanda. Anda akan mempelajarinya dalam pelajaran kemudian.",
+					"Ayat negatif berfungsi dengan cara yang sama. Apabila anda mengatakan bahawa sesuatu tidak wujud, kata kerja selepas que mengambil conjuntivo: Não conheço ninguém que viva no Algarve; Não há nada que eu possa fazer. Onde mengikut peraturan yang sama: Quero viver numa cidade onde haja praia. Lihat juga kata yang memperkenalkan orang atau benda itu. Um, uma, algum dan alguém sering menunjuk kepada sesuatu yang belum dapat anda kenal pasti, jadi kata-kata ini sering membawa conjuntivo. O dan a biasanya menunjuk kepada yang dapat anda kenal pasti: Procuro a rapariga que trabalha aqui bermaksud gadis yang nyata yang bekerja di sini; anda cuma tidak menjumpainya, jadi kata kerjanya kekal dalam indicativo.",
+					"Bandingkan Tenho uma casa que tem jardim dengan Procuro uma casa que tenha jardim. Rumah yang anda miliki itu nyata, maka tem; rumah yang anda cari mungkin tidak wujud, maka tenha. Begitu juga, Conheço uma rapariga que fala alemão menggunakan fala, kerana anda mengenalinya dan dia memang bertutur dalam bahasa Jerman. Dalam bahasa Melayu, “yang ada taman” sesuai untuk kedua-dua rumah itu, jadi tanya diri anda satu soalan: adakah saya tahu orang atau benda ini wujud? Jika ya, indicativo. Jika tidak, atau jika anda mengatakan ia tidak wujud, conjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-relative-1",
+						"text": "Procuro um apartamento que tenha varanda.",
+						"translation": "Saya sedang mencari pangsapuri yang ada balkoni.",
+						"focus": "tenha",
+						"distractors": [
+							"tenhas",
+							"tenham",
+							"ter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-2",
+						"text": "Há aqui alguém que fale alemão?",
+						"translation": "Ada sesiapa di sini yang boleh bertutur dalam bahasa Jerman?",
+						"focus": "fale",
+						"distractors": [
+							"falem",
+							"falar",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-3",
+						"text": "Não conheço ninguém que viva no Algarve.",
+						"translation": "Saya tidak kenal sesiapa yang tinggal di Algarve.",
+						"focus": "viva",
+						"distractors": [
+							"vive",
+							"vivam",
+							"viver"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-4",
+						"text": "Não há nada que eu possa fazer.",
+						"translation": "Tidak ada apa-apa yang dapat saya lakukan.",
+						"focus": "possa",
+						"distractors": [
+							"posso",
+							"possas",
+							"poder"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-5",
+						"text": "A Inês precisa de alguém que a ajude nas mudanças.",
+						"translation": "Inês memerlukan seseorang yang dapat membantunya berpindah rumah.",
+						"focus": "ajude",
+						"distractors": [
+							"ajudem",
+							"ajudar",
+							"ajuda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-6",
+						"text": "Quero viver numa cidade onde haja praia.",
+						"translation": "Saya mahu tinggal di bandar yang ada pantai.",
+						"focus": "haja",
+						"distractors": [
+							"hajam",
+							"haver",
+							"houvesse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-7",
+						"text": "Tenho uma casa que tem jardim.",
+						"translation": "Saya mempunyai rumah yang ada taman.",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"têm",
+							"tenho"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-8",
+						"text": "Conheço uma rapariga que fala alemão.",
+						"translation": "Saya kenal seorang gadis yang bertutur dalam bahasa Jerman.",
+						"focus": "fala",
+						"distractors": [
+							"fale",
+							"falam",
+							"falar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Futuro do conjuntivo: quando puderes, se quiseres",
+			"lesson": {
+				"id": "b1-futuro-conjuntivo",
+				"level": "b1",
+				"title": "Futuro do conjuntivo: quando puderes, se quiseres",
+				"summary": "Futuro do conjuntivo menyatakan sesuatu yang mungkin berlaku kemudian, selepas quando, se, assim que, enquanto, como, quem dan onde: Quando puderes, liga-me. Bentuk ini sangat lazim di Portugal, dan bagi kata kerja sekata bentuk eu dan ele serupa dengan infinitif.",
+				"pattern": [
+					"eles falaram → falar, falares, falar, falarmos, falarem",
+					"fizer, tiver, puder, quiser, for (ser/ir), vier (vir), vir (ver), disser, houver, estiver, souber, der, puser",
+					"quando / se / assim que / enquanto / como / quem / onde + futuro do conjuntivo: Se quiseres, vamos."
+				],
+				"body": [
+					"Futuro do conjuntivo (subjunktif kala depan) mudah dibina. Ambil bentuk eles dalam pretérito perfeito, buang -ram, tambah -r, -res, -r, -rmos, -rem: falaram memberikan falar, falares, falar, falarmos, falarem; comeram memberikan comer; abriram memberikan abrir. Bagi kata kerja sekata, bentuk eu dan ele serupa dengan infinitif, dan kelima-lima bentuknya sama dengan infinitivo pessoal dalam para todos perceberem dan depois de eles chegarem. Kata di hadapannya membezakannya: selepas kata sendi nama seperti para atau depois de, itu infinitivo pessoal; selepas quando, se dan kata lain dalam pelajaran ini, itu futuro do conjuntivo. Kata kerja tak sekata menunjukkan bentuk ini dengan jelas: fizeram, fizer; tiveram, tiver; puderam, puder; quiseram, quiser; vieram, vier; disseram, disser; estiveram, estiver; souberam, souber; deram, der; puseram, puser. Haver memberikan houver; dengan makna “ada”, hanya bentuk tunggal digunakan: houve problemas (bukan houveram problemas), se houver problemas (bukan se houverem problemas). Ser dan ir berkongsi satu bentuk, daripada foram: se eu for bermaksud “jika saya ialah” atau “jika saya pergi”. Awas dengan ver dan vir: viram memberikan vir (jika melihat), vieram memberikan vier (jika datang). Bagi kata kerja tak sekata, jangan ambil infinitif: quando puderes, bukan quando poderes; se fores, bukan se ires; quando estiveres, bukan quando estares. Ver dan vir mengelirukan penutur asli juga: se eu vier (jika saya datang), bukan se eu vir, yang bermaksud “jika saya melihat”; dan se eu vir (jika saya melihat), bukan se eu ver.",
+					"Gunakannya apabila klausa menyatakan sesuatu yang mungkin berlaku pada masa depan: selepas quando (apabila), se (jika), assim que dan logo que (sebaik sahaja), enquanto (selama, selagi), dan selepas como, quem, o que dan onde dengan makna “bagaimana pun”, “sesiapa”, “apa-apa” dan “di mana-mana”. Quando puderes, liga-me. Se quiseres, vamos ao cinema. Quem tiver bilhete pode entrar. Faz como quiseres. Kata kerja yang satu lagi biasanya dalam presente, futuro, ir + infinitif atau imperativo. Dalam bahasa Melayu kata kerja tidak berubah selepas “apabila” dan “jika”, jadi pelajar mudah berkata quando podes. Di Portugal quando puderes sentiasa kedengaran, dalam pertuturan harian dan juga tulisan, jadi biasakanlah. Dua perangkap: dalam soalan, langsung atau tidak langsung, quando mengambil indicativo (Quando vens? Não sei quando ele vem), begitu juga se yang bermaksud “sama ada” (Não sei se ele vem). Dan apabila se merujuk kepada sesuatu yang sudah anda tahu atau anggap benar (anda nampak, atau seseorang baru mengatakannya), presente adalah biasa: Se estás cansado, vai deitar-te (“memandangkan awak kata awak letih”). Jika anda hanya mengandaikan, futuro do conjuntivo juga betul: Se estiveres cansado, vai deitar-te.",
+					"Quando chove, costumo ir de autocarro para o trabalho menggunakan presente, bukan futuro do conjuntivo. Ini kebiasaan, sesuatu yang berlaku setiap kali hujan, dan untuk kebiasaan serta kebenaran umum quando, se dan sempre que mengambil presente: Se chove, fico em casa. Begitu juga enquanto apabila anda memaksudkan sekarang atau biasanya: Enquanto o jantar está no forno, ponho a mesa. Quando chover, levo o guarda-chuva berbeza: ayat ini tentang satu hari hujan yang belum tiba. Peraturan dan arahan juga memandang ke depan, kepada setiap kes yang mungkin berlaku, jadi mengambil futuro do conjuntivo: Quem chegar atrasado não pode entrar; Quando a água ferver, junta o arroz. Jadi tanya diri anda: adakah saya bercakap tentang apa yang biasanya berlaku, atau tentang sesuatu yang belum tiba? Kebiasaan: presente (Quando chove..., Se chove...). Masa depan, peraturan dan arahan: futuro do conjuntivo (Quando chover..., Se chover...)."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-conjuntivo-1",
+						"text": "Quando puderes, liga-me.",
+						"translation": "Telefon saya apabila awak ada masa nanti.",
+						"focus": "puderes",
+						"distractors": [
+							"poderes",
+							"pudesses",
+							"podias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-2",
+						"text": "Se quiseres, vamos ao cinema no sábado.",
+						"translation": "Kalau awak mahu, kita pergi ke pawagam pada hari Sabtu.",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-3",
+						"text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+						"translation": "Sebaik sahaja kami tiba di Lisbon nanti, kami akan menghantar mesej kepada awak.",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegaríamos",
+							"chegássemos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-4",
+						"text": "Faz como quiseres.",
+						"translation": "Buatlah ikut suka awak.",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-5",
+						"text": "Quem tiver bilhete pode entrar já.",
+						"translation": "Sesiapa yang ada tiket boleh masuk sekarang.",
+						"focus": "tiver",
+						"distractors": [
+							"tiveres",
+							"terá",
+							"tivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-6",
+						"text": "Enquanto estiveres em Faro, fica na nossa casa.",
+						"translation": "Selama awak berada di Faro nanti, tinggallah di rumah kami.",
+						"focus": "estiveres",
+						"distractors": [
+							"estivesses",
+							"estiveste",
+							"estares"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-7",
+						"text": "Se fores ao Porto, visita a Ribeira.",
+						"translation": "Kalau awak pergi ke Porto nanti, lawatlah Ribeira.",
+						"focus": "fores",
+						"distractors": [
+							"ires",
+							"fosses",
+							"vás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-8",
+						"text": "Quando chove, costumo ir de autocarro para o trabalho.",
+						"translation": "Apabila hujan, saya biasanya naik bas ke tempat kerja.",
+						"focus": "chove",
+						"distractors": [
+							"chovesse",
+							"chova",
+							"choveu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Pretérito imperfeito do conjuntivo",
+			"lesson": {
+				"id": "b1-imperfeito-conjuntivo",
+				"level": "b1",
+				"title": "Pretérito imperfeito do conjuntivo: queria que viesses",
+				"summary": "Pretérito imperfeito do conjuntivo ialah conjuntivo yang digunakan selepas kata kerja utama dalam kala lampau atau condicional: Queria que viesses, Pedi-lhe que esperasse. Anda juga memerlukannya selepas como se dan dalam syarat tidak nyata dengan se.",
+				"pattern": [
+					"eles falaram → falasse, falasses, falasse, falássemos, falassem",
+					"fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+					"kala lampau atau condicional + que + imperfeito do conjuntivo: Pedi-lhe que esperasse."
+				],
+				"body": [
+					"Pretérito imperfeito do conjuntivo (subjunktif imperfek) juga dibina daripada bentuk eles dalam pretérito perfeito: buang -ram dan tambah -sse, -sses, -sse, -ssemos, -ssem. Falaram memberikan falasse, falasses, falasse, falássemos, falassem; comeram memberikan comesse; partiram memberikan partisse; saíram memberikan saísse. Bentuk nós mengambil tanda aksen pada vokal sebelum -ssemos, dan aksen itu mengikut bunyi vokal tersebut dalam bentuk eles: falaram → falássemos, partiram → partíssemos, comeram (e tertutup) → comêssemos (juga lêssemos), fizeram (e terbuka) → fizéssemos (juga tivéssemos, estivéssemos, viéssemos, déssemos), viram → víssemos, foram (o tertutup) → fôssemos. Kata kerja tak sekata mengikut peraturan yang sama, jadi jika anda tahu pretérito perfeito, anda tahu bentuk ini: fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse. Foram memberikan fosse, untuk ser dan juga ir.",
+					"Anda memerlukannya dalam situasi yang sama seperti presente do conjuntivo (kemahuan, permintaan, perasaan, keraguan, é importante que, para que, embora), tetapi apabila kata kerja utama dalam kala lampau atau condicional. Quero que venhas menjadi Queria que viesses (dahulu saya mahu awak datang, atau, secara sopan, saya ingin awak datang). Peço ao Rui que espere menjadi Pedi ao Rui que esperasse. Era importante que todos estivessem a horas. Gostava que me dissesses a verdade. Di Portugal, imperfeito (queria, gostava, ia) biasanya menggantikan condicional (quereria, gostaria, iria) dalam pertuturan, terutamanya untuk hasrat yang sopan; dalam kedua-dua keadaan, kata kerja selepas que mengambil imperfeito do conjuntivo: Gostava que viesses, Gostaria que viesses. Bentuk ini juga biasa selepas como se (seolah-olah), walaupun tentang masa kini: O Tiago fala como se fosse o chefe. Bentuk ini muncul juga selepas se dalam syarat tidak nyata, Se tivesse tempo, ia contigo (ia = iria), yang akan anda latih dalam pelajaran seterusnya.",
+					"Contoh A Sofia quer que eu vá com ela menunjukkan sisi yang satu lagi. Quer ialah presente, jadi conjuntivo kekal dalam presente: vá, bukan fosse. Secara umum, kala kata kerja utama yang menentukan. Presente, futuro atau imperativo dalam klausa utama: presente do conjuntivo. Pretérito perfeito, imperfeito atau condicional dalam klausa utama: biasanya imperfeito do conjuntivo. Pelajar sering mencampurkannya (queria que venhas, quer que eu fosse), dan dalam bahasa Melayu kata kerja kedua memang tidak berubah: “dia mahu saya pergi” sesuai untuk hari ini dan juga semalam. Semak kata kerja pertama sebelum memilih yang kedua. (Dua pengecualian yang akan anda temui kemudian: selepas pretérito perfeito anda boleh mengekalkan presente do conjuntivo apabila tujuannya masih di hadapan sekarang, Trouxe-te este livro para que o leias; dan kata kerja utama presente boleh mengambil imperfeito apabila conjuntivo itu tentang keadaan lampau, Duvido que ele soubesse a resposta.)"
+				],
+				"examples": [
+					{
+						"id": "b1-imperfeito-conjuntivo-1",
+						"text": "Queria que viesses jantar connosco.",
+						"translation": "Saya ingin awak datang makan malam bersama kami. (hasrat yang sopan)",
+						"focus": "viesses",
+						"distractors": [
+							"venhas",
+							"vieste",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-2",
+						"text": "Pedi ao Rui que esperasse uns minutos.",
+						"translation": "Saya telah meminta Rui menunggu beberapa minit.",
+						"focus": "esperasse",
+						"distractors": [
+							"esperou",
+							"esperava",
+							"esperar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-3",
+						"text": "O Tiago fala como se fosse o chefe.",
+						"translation": "Tiago bercakap seolah-olah dia bos.",
+						"focus": "fosse",
+						"distractors": [
+							"é",
+							"seja",
+							"foi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-4",
+						"text": "Era importante que todos estivessem a horas.",
+						"translation": "Ketika itu, penting untuk semua orang hadir tepat pada waktunya.",
+						"focus": "estivessem",
+						"distractors": [
+							"estejam",
+							"estavam",
+							"estivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-5",
+						"text": "Gostava que me dissesses a verdade.",
+						"translation": "Saya ingin awak memberitahu saya perkara yang sebenar. (hasrat yang sopan)",
+						"focus": "dissesses",
+						"distractors": [
+							"digas",
+							"disseste",
+							"dizias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-6",
+						"text": "Os meus pais não queriam que eu saísse sozinho.",
+						"translation": "Dahulu ibu bapa saya tidak mahu saya keluar seorang diri.",
+						"focus": "saísse",
+						"distractors": [
+							"saia",
+							"saí",
+							"saíssem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-7",
+						"text": "A professora explicou tudo outra vez para que percebêssemos.",
+						"translation": "Guru itu telah menerangkan semuanya sekali lagi supaya kami faham.",
+						"focus": "percebêssemos",
+						"distractors": [
+							"percebíamos",
+							"percebemos",
+							"perceberíamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-8",
+						"text": "A Sofia quer que eu vá com ela.",
+						"translation": "Sofia mahu saya pergi dengannya.",
+						"focus": "vá",
+						"distractors": [
+							"fosse",
+							"vou",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Se: real and unreal conditions",
+			"lesson": {
+				"id": "b1-conditions",
+				"level": "b1",
+				"title": "Se: syarat nyata dan tidak nyata (se chover, se tivesse)",
+				"summary": "Syarat masa depan yang nyata atau mungkin: se + futuro do conjuntivo (Se chover, fico em casa); syarat tentang masa kini: se + presente (Se estás cansada, vai deitar-te). Syarat tidak nyata atau kecil kemungkinannya: se + imperfeito do conjuntivo (Se tivesse tempo, ia contigo).",
+				"pattern": [
+					"se + futuro do conjuntivo, kemudian presente, futuro atau imperativo: Se chover, fico em casa.",
+					"se + imperfeito do conjuntivo, kemudian condicional (lisan: imperfeito): Se tivesse tempo, ia contigo.",
+					"se = sama ada, + indicativo: Não sei se ele vem."
+				],
+				"body": [
+					"Se (jika, kalau) menyatakan syarat. Apabila syarat itu nyata atau mungkin dan tentang masa depan, kata kerja selepas se mengambil futuro do conjuntivo (subjunktif kala depan), yang sudah anda temui dalam pelajaran terdahulu: se chover (jika hujan), se puderes (jika awak boleh), se tivermos tempo (jika kita ada masa). Dalam bahasa Melayu kata kerja tidak berubah selepas “jika”, jadi pelajar sering menulis se chove apabila memaksudkan esok. Dalam bahasa Portugis Eropah yang cermat, itu kedengaran salah. Bahagian ayat yang satu lagi mengambil presente, futuro atau imperativo: Se chover, fico em casa. Se puderes, liga-me. Apabila syarat itu tentang masa kini (sesuatu yang mungkin benar sekarang, atau yang baru diberitahukan kepada anda), se mengambil presente: Se estás cansada, vai deitar-te. Untuk peraturan umum, kedua-duanya digunakan: Se misturas azul e amarelo, dá verde, atau Se misturares azul e amarelo, dá verde (jika biru dicampur dengan kuning, hasilnya hijau). Syarat tentang masa lampau yang mungkin benar mengambil kala lampau indicativo: Se ele disse isso, enganou-se (jika dia berkata begitu, dia silap). Syarat tidak nyata tentang masa lampau (se tivesse sabido, kalaulah saya tahu dahulu) menggunakan kala majmuk dan tidak dibincangkan di sini.",
+					"Apabila syarat itu tidak nyata atau kecil kemungkinannya (sesuatu yang anda bayangkan: tidak benar sekarang, atau tidak dijangka berlaku), gunakan se + pretérito imperfeito do conjuntivo (subjunktif imperfek): se tivesse, se fosse, se pudesse, se soubesse. Bandingkan Se ganharmos a lotaria (mungkin berlaku) dengan Se ganhássemos a lotaria (kita tidak menjangkakannya). Dalam tulisan, bahagian yang satu lagi mengambil condicional (kondisional): Se tivesse tempo, iria contigo. Dalam pertuturan harian di Portugal, orang sangat kerap menggunakan pretérito imperfeito (imperfek) di situ: Se tivesse tempo, ia contigo. Kedua-duanya betul, cuma imperfeito kedengaran lebih santai. Hafal ungkapan tetap Se eu fosse a ti (kalau saya jadi awak). Tiga bentuk tidak pernah terletak terus selepas se dalam syarat: futuro (bukan se choverá), condicional (bukan se teria) dan presente do conjuntivo (bukan se tenha). Jangan juga campurkan dua pola itu: se tiver berpasangan dengan fico atau ficarei, dan se tivesse berpasangan dengan ficava atau ficaria.",
+					"Bukan setiap se bermaksud “jika”. Selepas saber, perguntar, ver atau não ter a certeza, se bermaksud “sama ada” dan memperkenalkan soalan tidak langsung, bukan syarat. Kata kerjanya dalam indicativo (modus indikatif), sama seperti dalam soalan langsung. Ele vem? menjadi Não sei se ele vem (saya tidak tahu sama ada dia akan datang). Pergunta-lhe se ela já chegou (tanya dia sama ada perempuan itu sudah sampai). Tidak seperti se dalam syarat, se yang bermaksud “sama ada” juga boleh diikuti futuro atau condicional: Não sei se ele virá, Perguntei se ele viria. Ini ujian yang cepat. Jika dalam bahasa Melayu anda boleh berkata “sama ada”, itu soalan tidak langsung dan mengambil indicativo. Jika hanya “jika” atau “kalau” yang sesuai, itu syarat dan peraturan di atas terpakai: futuro do conjuntivo untuk masa depan yang mungkin (se chover), presente untuk sesuatu yang benar sekarang (se estás cansada), kala lampau indicativo untuk masa lampau yang nyata (se ele disse), dan imperfeito do conjuntivo untuk sesuatu yang dibayangkan (se chovesse)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditions-1",
+						"text": "Se chover amanhã, fico em casa a ler.",
+						"translation": "Kalau esok hujan, saya akan duduk di rumah dan membaca.",
+						"focus": "chover",
+						"distractors": [
+							"chovesse",
+							"choverá",
+							"chova"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-2",
+						"text": "Se puderes, liga-me logo à noite.",
+						"translation": "Kalau awak boleh, telefon saya malam nanti.",
+						"focus": "puderes",
+						"distractors": [
+							"pudesses",
+							"poderes",
+							"possas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-3",
+						"text": "Se tivesse mais tempo, ia contigo ao Porto.",
+						"translation": "Kalaulah saya ada lebih banyak masa, saya akan pergi ke Porto dengan awak. (tidak nyata: sebenarnya saya tiada masa)",
+						"focus": "tivesse",
+						"distractors": [
+							"tiver",
+							"tenho",
+							"teria"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-4",
+						"text": "Se eu fosse a ti, falava com a diretora.",
+						"translation": "Kalau saya jadi awak, saya akan bercakap dengan pengarah itu.",
+						"focus": "fosse",
+						"distractors": [
+							"for",
+							"seria",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-5",
+						"text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+						"translation": "Kalaulah kami menang loteri, kami akan membeli rumah di Algarve. (sekadar bayangan)",
+						"focus": "compraríamos",
+						"distractors": [
+							"compramos",
+							"compraremos",
+							"comprássemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-6",
+						"text": "Se estás cansada, vai deitar-te mais cedo.",
+						"translation": "Kalau awak letih, pergilah tidur lebih awal. (kepada seorang perempuan yang memang letih sekarang)",
+						"focus": "estás",
+						"distractors": [
+							"estivesses",
+							"estejas",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-7",
+						"text": "Não sei se o Pedro vem ao jantar.",
+						"translation": "Saya tidak tahu sama ada Pedro akan datang ke majlis makan malam itu.",
+						"focus": "vem",
+						"distractors": [
+							"vier",
+							"viesse",
+							"venha"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Infinitivo pessoal: para fazermos",
+			"lesson": {
+				"id": "b1-personal-infinitive",
+				"level": "b1",
+				"title": "Infinitivo pessoal: para fazermos, antes de chegarem",
+				"summary": "Infinitif bahasa Portugis boleh membawa akhiran orang: falares, falarmos, falarem. Infinitivo pessoal ini digunakan apabila infinitif mempunyai subjeknya sendiri, terutamanya selepas kata sendi nama dan é melhor: para tu perceberes, antes de eles chegarem, é melhor irmos.",
+				"pattern": [
+					"falar, falares, falar, falarmos, falarem (eu dan ele/ela: tanpa akhiran)",
+					"kata sendi nama + (subjek) + infinitivo pessoal: para tu perceberes, antes de eles chegarem, ao chegarmos",
+					"para que percebas = para perceberes; É melhor irmos."
+				],
+				"body": [
+					"Bahasa Portugis mempunyai sesuatu yang tidak ada dalam kebanyakan bahasa: infinitif dengan akhiran orang, iaitu infinitivo pessoal (infinitif peribadi). Untuk membinanya, ambil infinitif dan tambah -es untuk tu, -mos untuk nós dan -em untuk eles, elas dan vocês: falar, falares, falar, falarmos, falarem. Untuk eu, ele, ela, você dan o senhor tiada apa-apa ditambah, jadi rupanya sama dengan infinitif biasa. Tiada bentuk tak sekata: sermos, termos, fazermos, irem, porem. Hanya bentuk asas pôr bertanda aksen, jadi tulis pores, pormos, porem tanpa aksen. Kata kerja seperti sair dan construir, yang ada bunyi vokal sebelum -ir, memerlukan aksen pada i sebelum -es dan -em: saíres, saírem, construíres, construírem (tetapi sairmos, construirmos). Berhati-hati supaya tidak mengelirukannya dengan futuro do conjuntivo (subjunktif kala depan). Kedua-duanya serupa bagi kata kerja sekata (se falarmos) dan bagi kata kerja yang tak sekata hanya dalam presente (se pedirmos, se ouvirmos), tetapi tidak bagi kata kerja dengan pretérito perfeito yang tak sekata (fiz, tive, fui): para fazermos tetapi se fizermos, para termos tetapi se tivermos, é melhor irmos tetapi se formos. Awas terutamanya dengan ver dan vir: para vermos tetapi se virmos, para virmos tetapi se viermos.",
+					"Anda menggunakannya apabila infinitif mempunyai subjeknya sendiri, terutamanya apabila subjek itu berbeza daripada subjek kata kerja utama, atau apabila anda mahu menjelaskan siapa yang melakukan perbuatan itu. Bentuk ini paling lazim selepas kata sendi nama seperti para (supaya), antes de, depois de, sem, até dan ao (ketika, apabila): para tu perceberes, antes de eles chegarem, ao chegarmos (ketika kami tiba). Bentuk ini juga mengikuti é melhor, é importante dan é preciso: É melhor irmos. Bentuk ini sering menggantikan klausa dengan que dan conjuntivo, dan penutur menyukainya kerana lebih pendek: para que percebas = para perceberes, antes que eles cheguem = antes de eles chegarem. Dalam tulisan yang cermat, de tidak bercantum dengan artikel subjek: antes de os alunos chegarem. Dalam pertuturan anda juga mendengar antes dos alunos chegarem.",
+					"Jangan tambah akhiran di mana-mana sahaja. Apabila infinitif melengkapkan suatu kata kerja dan berkongsi subjek dengannya, gunakan infinitif biasa. Ini meliputi kata kerja yang terus diikuti infinitif (querer, poder, saber, ir) dan kata kerja dengan kata sendi nama tetap (gostar de, ter de, começar a, acabar de): Queremos sair cedo, bukan queremos sairmos; Temos de sair, bukan temos de sairmos. Vocês podem entrar. Tempat akhiran ini ialah apabila infinitif mempunyai subjeknya sendiri, terutamanya selepas kata sendi nama seperti para, antes de, depois de, sem dan ao, serta selepas é melhor. Selepas kata sendi nama itu, apabila subjeknya sama dengan subjek kata kerja utama, kedua-dua bentuk boleh digunakan: Lavámos as mãos antes de comer, atau antes de comermos."
+				],
+				"examples": [
+					{
+						"id": "b1-personal-infinitive-1",
+						"text": "Vou explicar outra vez para tu perceberes melhor.",
+						"translation": "Saya akan menerangkannya sekali lagi supaya awak lebih faham.",
+						"focus": "perceberes",
+						"distractors": [
+							"perceber",
+							"percebes",
+							"perceberem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-2",
+						"text": "Temos de sair antes de eles chegarem.",
+						"translation": "Kita mesti bertolak sebelum mereka tiba.",
+						"focus": "chegarem",
+						"distractors": [
+							"chegar",
+							"chegam",
+							"chegamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-3",
+						"text": "É melhor irmos de comboio para o Porto.",
+						"translation": "Lebih baik kita naik kereta api ke Porto.",
+						"focus": "irmos",
+						"distractors": [
+							"vamos",
+							"iremos",
+							"formos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-4",
+						"text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+						"translation": "Ketika kami tiba di Coimbra, kami menelefon Rita.",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegamos",
+							"chegámos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-5",
+						"text": "Obrigado por me ajudares com as malas.",
+						"translation": "Terima kasih kerana awak menolong saya dengan beg-beg ini.",
+						"focus": "ajudares",
+						"distractors": [
+							"ajudas",
+							"ajudaste",
+							"ajudasses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-6",
+						"text": "Fechei a janela para as crianças não terem frio.",
+						"translation": "Saya menutup tingkap supaya anak-anak tidak kesejukan.",
+						"focus": "terem",
+						"distractors": [
+							"ter",
+							"tenham",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-7",
+						"text": "Nós queremos sair cedo amanhã.",
+						"translation": "Kami mahu bertolak awal esok.",
+						"focus": "sair",
+						"distractors": [
+							"sairmos",
+							"saímos",
+							"sairemos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Two pronouns together: mo, lho",
+			"lesson": {
+				"id": "b1-clitic-contractions",
+				"level": "b1",
+				"title": "Dua kata ganti nama bersama: mo, to, lho",
+				"summary": "Apabila kata ganti nama tak langsung bertemu yang langsung, bahasa Portugis Eropah mencantumkannya menjadi satu kata: me + o = mo, te + a = ta, lhe + os = lhos. Di Portugal bentuk ini biasa dalam tulisan dan lazim dalam pertuturan harian: Dá-mo. Ela deu-ma. Já lho disse.",
+				"pattern": [
+					"me + o, a, os, as = mo, ma, mos, mas; te + o, a, os, as = to, ta, tos, tas",
+					"lhe atau lhes + o, a, os, as = lho, lha, lhos, lhas",
+					"Dá-mo. Ela deu-ma. Já lho disse."
+				],
+				"body": [
+					"Kadang-kadang satu kata kerja mempunyai dua kata ganti nama objek: yang tak langsung (me, te, lhe, lhes) dan yang langsung (o, a, os, as). Bahasa Portugis Eropah mencantumkannya menjadi satu kata. Kata ganti nama tak langsung datang dahulu dan kehilangan e, kemudian yang langsung ditambah: me + o = mo, te + a = ta, lhe + os = lhos. Hasilnya mo, ma, mos, mas; to, ta, tos, tas; dan lho, lha, lhos, lhas. Lhes juga menjadi lho, jadi Dei-lho boleh bermaksud saya memberikannya kepada dia (lelaki atau perempuan), kepada anda atau kepada mereka. Bahagian akhir bersesuaian dengan bendanya, bukan orangnya: buku (o livro) memberikan mo, kunci (a chave) memberikan ma, tiket-tiket (os bilhetes) memberikan mos. Dengan nos dan vos, s gugur dan kata ganti nama langsung menjadi lo: no-lo, vo-las. Bentuk ini formal, jadi anda hanya perlu mengenalinya.",
+					"Pasangan ini mengambil tempat kata ganti nama tunggal. Dalam pernyataan biasa atau perintah, pasangan ini mengikuti kata kerja dengan tanda sempang: Dá-mo (berikannya kepada saya), Ela deu-ma (dia memberikannya kepada saya), Podes dar-lhos? Oleh sebab mo, to, lho dan yang lain bermula dengan konsonan, kata kerja mengekalkan r atau s akhirnya di hadapannya, tidak seperti di hadapan o, a, os, as sahaja (dá-los, damo-lo): dar-lhos, bukan dá-lhos; damos-lho, bukan damo-lho. Selepas não, já, nunca, também, que, quem dan kata pencetus yang lain, pasangan ini berpindah ke hadapan kata kerja, tanpa tanda sempang: Já lho disse (saya sudah memberitahunya hal itu), Não ta dou (saya tidak akan memberikannya kepada awak). Jangan biarkan kedua-dua kata ganti nama itu terpisah: dá-me-o dan lhe-o salah dalam bahasa Portugis Eropah. Di Brazil cantuman ini hampir tidak pernah digunakan, tetapi di Portugal bentuk ini biasa dalam tulisan dan lazim dalam pertuturan harian, terutamanya mo dan lho.",
+					"Cantumkan hanya apabila memang ada kata ganti nama objek langsung. Selepas dizer, perguntar atau pedir, perkara yang dikatakan sering berupa satu klausa penuh dengan que, dan ketika itu anda hanya menggunakan lhe: Disse-lhe que não podia ir (saya memberitahunya bahawa saya tidak dapat pergi), bukan disse-lho que. Dalam pertuturan harian yang santai, orang juga sering menggugurkan kata ganti nama langsung apabila maksudnya jelas: Já lhe disse, Dás-me? (boleh berikannya kepada saya?), Empresto-te. Hal itu biasa, dan bahasa Melayu juga sering menggugurkan objek yang sudah jelas (“nanti saya beri”), tetapi dalam tulisan yang cermat bentuk bercantum ialah norma Eropah."
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-contractions-1",
+						"text": "Esse livro é meu. Dá-mo, por favor.",
+						"translation": "Buku itu milik saya. Tolong berikannya kepada saya.",
+						"focus": "Dá-mo",
+						"distractors": [
+							"Dá-me-o",
+							"Dá-ma",
+							"Mo dá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-2",
+						"text": "A Rita pediu-me a chave e eu dei-lha logo.",
+						"translation": "Rita meminta kunci daripada saya dan saya terus memberikannya kepada dia.",
+						"focus": "dei-lha",
+						"distractors": [
+							"dei-lho",
+							"dei-ma",
+							"dei-lhe-a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-3",
+						"text": "Deste o recado à Sofia? Sim, já lho dei.",
+						"translation": "Awak sudah sampaikan pesan itu kepada Sofia? Ya, saya sudah menyampaikannya kepada dia.",
+						"focus": "lho",
+						"distractors": [
+							"lha",
+							"mo",
+							"lhe-o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-4",
+						"text": "Pedi a receita à avó e ela deu-ma.",
+						"translation": "Saya meminta resipi itu daripada nenek dan dia memberikannya kepada saya.",
+						"focus": "deu-ma",
+						"distractors": [
+							"deu-mo",
+							"deu-me-a",
+							"ma deu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-5",
+						"text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+						"translation": "Tiago memerlukan tiket-tiket itu. Boleh awak berikan semuanya kepada dia?",
+						"focus": "dar-lhos",
+						"distractors": [
+							"dar-lhe-os",
+							"dar-lho",
+							"dar-lha",
+							"dá-lhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-6",
+						"text": "Se precisares do meu carro, eu empresto-to.",
+						"translation": "Kalau awak perlukan kereta saya, saya akan meminjamkannya kepada awak.",
+						"focus": "empresto-to",
+						"distractors": [
+							"empresto-ta",
+							"empresto-te-o",
+							"to empresto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-7",
+						"text": "Disse-lhe que não podia ir à festa.",
+						"translation": "Saya memberitahunya bahawa saya tidak dapat pergi ke majlis itu.",
+						"focus": "Disse-lhe",
+						"distractors": [
+							"Disse-lho",
+							"Disse-o",
+							"Lhe disse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Pronouns inside the verb: dar-lhe-ei",
+			"lesson": {
+				"id": "b1-mesoclisis",
+				"level": "b1",
+				"title": "Kata ganti nama di dalam kata kerja: dar-lhe-ei, dir-te-ia",
+				"summary": "Dalam futuro dan condicional, kata ganti nama yang mengikuti kata kerja masuk ke dalamnya: dar-lhe-ei, dir-te-ia. Ini bahasa Portugis Eropah tulisan formal, jadi cukup mengenalinya; dalam pertuturan katakan Vou dizer-te, atau letakkan kata ganti nama di hadapan selepas não.",
+				"pattern": [
+					"dasar + kata ganti nama + akhiran: dar-lhe-ei, dir-te-ia, far-se-á",
+					"dengan o, a, os, as huruf r gugur: fá-lo-ei, comprá-la-ia, vê-los-emos",
+					"lisan: Vou dizer-te. Selepas pencetus: Não te direi."
+				],
+				"body": [
+					"Futuro (kala depan) dan condicional (kondisional) dibina atas infinitif: dar + ei = darei, dar + ia = daria. Dizer, fazer dan trazer menggunakan dir-, far- dan trar-: direi, faria, trarei. Apabila kata ganti nama sepatutnya datang selepas salah satu bentuk ini, bahasa Portugis Eropah meletakkannya di dalam kata kerja, antara dasar dengan akhiran, dengan dua tanda sempang: dar-lhe-ei (saya akan memberi dia atau anda), dir-te-ia (saya akan memberitahu awak, jika ...), far-se-á (akan dilakukan), ver-nos-emos (kita akan berjumpa). Dengan o, a, os dan as, r pada dasar gugur dan kata ganti nama menjadi lo, la, los, las. Huruf a di hujung kemudian mengambil aksen akut dan e di hujung mengambil sirkumfleks: fá-lo-ei (saya akan melakukannya), comprá-la-ia (saya akan membelinya, jika ...), vê-los-emos (kita akan melihat mereka). Huruf o di hujung mengambil sirkumfleks: pô-lo-ei (saya akan meletakkannya). Huruf i di hujung biasanya tidak bertanda aksen: di-lo-ei (saya akan mengatakannya), parti-lo-ei (saya akan memecahkannya). Kata kerja -uir dan -air ialah pengecualian, kerana i mendapat tekanan betul-betul selepas vokal lain: construí-lo-emos (kita akan membinanya), incluí-la-ia (saya akan memasukkannya, jika ...). Gejala ini disebut mesoklisis.",
+					"Mesoklisis tergolong dalam bahasa Portugis Eropah tulisan formal: surat rasmi, undang-undang, akhbar, buku dan sesetengah ucapan. Anda perlu mengenalinya ketika membaca, tetapi tidak perlu menghasilkannya. Dalam pertuturan harian tiada orang berkata dar-lhe-ei. Sebaliknya, gunakan ir + infinitif (Vou dizer-te, atau dalam pertuturan sangat kerap Vou-te dizer), presente untuk masa depan (Amanhã dou-lhe a resposta), atau imperfeito sebagai ganti condicional (Se pudesse, dizia-te). Jangan letakkan kata ganti nama selepas keseluruhan kata kerja (darei-lhe, diria-te): dalam bahasa Portugis Eropah itu memang salah. Memulakan ayat dengan kata ganti nama (Lhe darei) ialah gaya Brazil dan juga salah di Portugal.",
+					"Mesoklisis hanya berlaku di tempat kata ganti nama sepatutnya mengikuti kata kerja. Jika ada kata pencetus sebelum kata kerja (não, nunca, já, também, que, quem atau se), kata ganti nama terletak di hadapan keseluruhan kata kerja, dan futuro atau condicional kekal utuh: Não lhe direi nada (saya tidak akan memberitahunya apa-apa), Disse que te telefonaria (dia berkata dia akan menelefon awak). Subjek di hadapan kata kerja bukan pencetus: Eu dar-lhe-ei a resposta, A reunião realizar-se-á amanhã (bukan eu lhe darei, yang bergaya Brazil). Pengecualiannya ialah subjek seperti ninguém, alguém atau tudo, yang merupakan pencetus: Ninguém lhe dirá nada. Se menjadi pencetus hanya di dalam klausanya sendiri: Não sei se lhe direi (saya tidak tahu sama ada saya akan memberitahunya). Klausa utama yang mengikuti klausa se mengekalkan susunan biasa: Se pudesse, dir-te-ia a verdade (lisan: dizia-te). Dengan pencetus tiada apa-apa yang perlu dipisahkan, jadi kedudukan kata ganti nama sama dalam pertuturan dan tulisan. Namun dalam pertuturan harian, lebih kerap orang berkata Não lhe vou dizer nada atau Não lhe digo nada."
+				],
+				"examples": [
+					{
+						"id": "b1-mesoclisis-1",
+						"text": "Dar-lhe-ei uma resposta até sexta-feira.",
+						"translation": "Saya akan memberi anda jawapan selewat-lewatnya pada hari Jumaat.",
+						"focus": "Dar-lhe-ei",
+						"distractors": [
+							"Darei-lhe",
+							"Lhe darei",
+							"Dar-ei-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-2",
+						"text": "A reunião realizar-se-á no gabinete do diretor.",
+						"translation": "Mesyuarat itu akan diadakan di pejabat pengarah.",
+						"focus": "realizar-se-á",
+						"distractors": [
+							"realizará-se",
+							"realizar-se-ão",
+							"realizar-se-ei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-3",
+						"text": "Se pudesse, dir-te-ia a verdade.",
+						"translation": "Kalaulah saya boleh, saya akan memberitahu awak perkara yang sebenar. (tetapi saya tidak boleh)",
+						"focus": "dir-te-ia",
+						"distractors": [
+							"diria-te",
+							"dir-te-ei",
+							"dizer-te-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-4",
+						"text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+						"translation": "Mengenai dokumen-dokumen itu, kami akan mengirimkannya melalui pos esok.",
+						"focus": "enviá-los-emos",
+						"distractors": [
+							"enviaremo-los",
+							"enviar-os-emos",
+							"enviá-las-emos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-5",
+						"text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+						"translation": "Saya sangat suka rumah ini. Saya akan membelinya kalau harganya tidak begitu tinggi.",
+						"focus": "Comprá-la-ia",
+						"distractors": [
+							"Compraria-a",
+							"Comprar-a-ia",
+							"Comprá-lo-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-6",
+						"text": "Logo à noite vou dizer-te o que aconteceu.",
+						"translation": "Malam nanti saya akan memberitahu awak apa yang telah berlaku.",
+						"focus": "dizer-te",
+						"distractors": [
+							"dir-te",
+							"dir-te-ei",
+							"direi-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-7",
+						"text": "Não lhe direi nada sem falar com o advogado.",
+						"translation": "Saya tidak akan memberitahunya apa-apa tanpa berbincang dengan peguam.",
+						"focus": "lhe direi",
+						"distractors": [
+							"dir-lhe-ei",
+							"direi-lhe",
+							"lhe-direi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "More on pronoun placement",
+			"lesson": {
+				"id": "b1-clitic-placement-2",
+				"level": "b1",
+				"title": "Lagi tentang kedudukan kata ganti nama: alguém me ligou, estou a vê-lo",
+				"summary": "Alguém, ninguém, toda a gente, também, só, até dan harapan seperti Deus te ajude menarik kata ganti nama ke hadapan kata kerja. Dengan estar a ia melekat pada estar atau infinitif; selepas para, de, sem ia sebelum atau selepas infinitif; tetapi tidak pernah di awal ayat.",
+				"pattern": [
+					"alguém, ninguém, toda a gente, todos + kata ganti nama + kata kerja: Alguém me ligou. Ninguém o viu.",
+					"também, só, até, já + kata ganti nama + kata kerja: Também te vi. Harapan: Deus te ajude!",
+					"Estou a vê-lo = Estou-o a ver; para te ver = para ver-te"
+				],
+				"body": [
+					"Anda sudah tahu bahawa dalam pernyataan biasa kata ganti nama objek terletak selepas kata kerja dengan tanda sempang (Vejo-te amanhã), dan bahawa não, nunca, kata tanya dan que menariknya ke hadapan kata kerja. Ada lagi kata yang berbuat demikian. Apabila subjeknya alguém (seseorang), ninguém (tiada sesiapa), toda a gente atau todos (semua orang), tudo (segala-galanya) atau nada (tiada apa-apa), kata ganti nama terletak sebelum kata kerja: Alguém me ligou (seseorang menelefon saya), Ninguém o viu (tiada sesiapa melihatnya), Toda a gente a conhece (semua orang mengenalinya). Toda a gente ialah kata harian untuk “semua orang” dan mengambil kata kerja tunggal (di Brazil: todo mundo); todos lebih formal dan berfungsi sama: Todos a conhecem. Dengan toda a gente dan todos anda juga akan mendengar kata ganti nama selepas kata kerja, tetapi sebelum kata kerja ialah pilihan yang selamat. Beberapa adverba pendek sebelum kata kerja juga menariknya: também (juga), só (hanya), até (malah), já (sudah), ainda (masih) dan sempre (selalu). Jadi: Eu também te vi (saya pun nampak awak), Só nos falta o pão (kita cuma kurang roti), Já lhe disse (saya sudah memberitahunya), Sempre te disse que ele era assim (saya selalu kata kepada awak dia memang begitu). Hal ini juga berlaku apabila só atau até mendahului subjek kata nama: Até o meu pai se riu (ayah saya pun ketawa), Só a Rita me ligou (hanya Rita menelefon saya). Di sini até atau só yang menarik kata ganti nama, bukan o meu pai atau a Rita. Adverba lain, seperti ontem, hoje, amanhã atau depois, tidak menariknya: Ontem vi-te na rua, Depois disse-lhe a verdade.",
+					"Harapan dan seruan juga meletakkan kata ganti nama sebelum kata kerja apabila ada sesuatu di hadapannya. Harapan menggunakan presente do conjuntivo (subjunktif kala kini): Deus te ajude! (semoga Tuhan membantu awak!), Que tudo lhe corra bem! (semoga semuanya berjalan lancar untuknya!). Jika kata kerja datang dahulu, seperti dalam Valha-me Deus! (ya Tuhan, tolonglah!), kata ganti nama mengikutinya. Seruan dengan que atau como juga begitu: Que bem te fica esse casaco! (kot itu memang padan dengan awak!). Dengan estar a + infinitif ada dua pilihan: lekatkan kata ganti nama pada infinitif, Estou a vê-lo, atau pada estar, Estou-o a ver. Dengan não, ia terletak sebelum estar atau kekal pada infinitif: Não o estou a ver, Não estou a vê-lo. Di Portugal kata ganti nama tidak pernah terletak antara a dengan infinitif, baik dalam estar a mahupun selepas kata kerja lain + a (começar a, voltar a, aprender a): Comecei a conhecer-te, Voltei a ver-te, bukan Comecei a te conhecer atau Voltei a te ver (Brazil). Seperti dengan estar a, kata ganti nama juga boleh melekat pada kata kerja pertama: Voltei-o a ver, Nunca mais o voltei a ver. Selepas kata sendi nama lain dengan infinitif (para, de, sem), kedua-dua susunan betul: para te ver atau para ver-te, Gosto de te ouvir atau Gosto de ouvir-te. Yang pertama lebih lazim dalam pertuturan.",
+					"Satu peraturan tiada pengecualian: dalam bahasa Portugis Eropah, ayat tidak pernah bermula dengan kata ganti nama tanpa tekanan. Me chamo Rita ialah gaya Brazil; di Portugal orang berkata Chamo-me Rita. Lihat juga subjeknya dengan teliti: hanya kata seperti alguém, ninguém dan toda a gente menarik kata ganti nama. Subjek biasa, iaitu nama orang atau kata nama, tidak menariknya dengan sendirinya. Jadi anda berkata Alguém me ligou ontem à noite, tetapi A Rita ligou-me ontem à noite. Pelajar sering belajar Alguém me ligou lalu menulis A Rita me ligou: nama orang itu tidak mengubah apa-apa, dan kata ganti nama kekal selepas kata kerja. Begitu juga dengan kata ganti nama diri sebagai subjek: Ele ligou-me, Eu amo-te, bukan Ele me ligou, Eu te amo (Brazil)."
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-placement-2-1",
+						"text": "Alguém me ligou enquanto eu tomava banho.",
+						"translation": "Seseorang menelefon saya semasa saya sedang mandi.",
+						"focus": "me ligou",
+						"distractors": [
+							"ligou-me",
+							"me liguei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-2",
+						"text": "Ninguém nos disse que a reunião era hoje.",
+						"translation": "Tiada sesiapa memberitahu kami bahawa mesyuarat itu hari ini.",
+						"focus": "nos disse",
+						"distractors": [
+							"disse-nos",
+							"nos disseram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-3",
+						"text": "Aqui no bairro, toda a gente a conhece.",
+						"translation": "Di kawasan kejiranan ini, semua orang mengenalinya. (seorang perempuan)",
+						"focus": "a conhece",
+						"distractors": [
+							"lhe conhece",
+							"a conhecem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-4",
+						"text": "Eu também te vi na festa da Sofia.",
+						"translation": "Saya juga nampak awak di majlis Sofia.",
+						"focus": "te vi",
+						"distractors": [
+							"vi-te",
+							"te viu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-5",
+						"text": "Deus te ajude no exame de amanhã!",
+						"translation": "Semoga Tuhan membantu awak dalam peperiksaan esok!",
+						"focus": "te ajude",
+						"distractors": [
+							"ajude-te",
+							"te ajudes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-10",
+						"text": "Estou à procura da Rita, mas não a estou a ver.",
+						"translation": "Saya sedang mencari Rita, tetapi saya tidak nampak dia.",
+						"focus": "a estou",
+						"distractors": [
+							"estou-a",
+							"lhe estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-9",
+						"text": "Voltei a ver-te ontem no café.",
+						"translation": "Saya berjumpa awak sekali lagi semalam di kafe.",
+						"focus": "ver-te",
+						"distractors": [
+							"te ver",
+							"vê-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-8",
+						"text": "A Rita ligou-me ontem à noite.",
+						"translation": "Rita menelefon saya malam tadi.",
+						"focus": "ligou-me",
+						"distractors": [
+							"me ligou",
+							"liguei-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Mais-que-perfeito: tinha feito",
+			"lesson": {
+				"id": "b1-mais-que-perfeito",
+				"level": "b1",
+				"title": "Mais-que-perfeito: tinha feito, masa lampau sebelum masa lampau",
+				"summary": "Tinha + partisipel lampau menyatakan bahawa sesuatu sudah berlaku sebelum satu saat lain pada masa lampau: Quando cheguei, ele já tinha saído. Bentuk satu kata (fizera, dissera) ialah bahasa buku; anda hanya perlu mengenalinya.",
+				"pattern": [
+					"ter dalam imperfeito + partisipel lampau: eu tinha falado, tu tinhas comido, ele tinha saído",
+					"nós tínhamos feito, eles tinham visto",
+					"dalam buku: falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+				],
+				"body": [
+					"Pretérito mais-que-perfeito (pluskuamperfek) menyatakan apa yang “ketika itu sudah” berlaku. Bentuk ini dibina dengan pretérito imperfeito (imperfek) bagi ter dan partisipel lampau: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. Partisipel tidak pernah berubah selepas ter: A Ana tinha saído, As raparigas tinham chegado. Partisipel tak sekata ialah yang sudah anda kenal: feito, dito, visto, escrito, aberto, posto, vindo. Kata ganti nama objek terletak selepas tinha dalam pernyataan biasa (Tinha-lhe dito) dan sebelumnya selepas kata seperti já, não dan nunca (Ela já o tinha comprado), tetapi tidak pernah pada partisipel: bukan Tinha dito-lhe. Dalam tulisan formal anda juga akan melihat haver sebagai ganti ter: havia feito = tinha feito.",
+					"Gunakannya untuk sesuatu yang berlaku sebelum satu saat lain pada masa lampau: Quando cheguei à estação, o comboio já tinha partido (kereta api bertolak dahulu, kemudian saya sampai). Bentuk ini sangat sesuai dengan já (sudah), ainda não (belum) dan nunca (tidak pernah sebelum itu): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Bandingkan: Quando cheguei, ele saiu bermaksud dia keluar ketika saya sampai; Quando cheguei, ele já tinha saído bermaksud dia sudah tiada sebelum saya datang. Bentuk ini juga digunakan dalam cakap pindah apabila kata-kata asal dalam pretérito perfeito: “Já li o livro” menjadi O Miguel disse-me que já tinha lido o livro. Dalam novel, akhbar dan tulisan formal anda juga akan bertemu bentuk satu kata: fizera, dissera, chegara, falara. Bentuk ini berasal daripada bentuk eles dalam pretérito perfeito (perfek), dengan -ram ditukar kepada -ra: fizeram, fizera; disseram, dissera. Maknanya sama dengan tinha feito, tinha dito. Perhatikan aksen: falara (ketika itu sudah bercakap) bukan falará (akan bercakap). Anda hanya perlu mengenalinya; ketika bercakap, gunakan tinha + partisipel. Pengecualiannya ialah beberapa ungkapan tetap yang lazim dalam pertuturan harian, yang sudah hilang makna “ketika itu sudah”: Quem me dera! (alangkah baiknya!) dan Pudera! (patutlah!).",
+					"Dalam bahasa Melayu “sudah” dan “telah” sesuai untuk kedua-dua keadaan: “kereta api sudah bertolak” boleh dilihat dari sekarang atau dari satu saat lampau. Bahasa Portugis membezakannya. Jika sesuatu sudah selesai dan penting sekarang, gunakan pretérito perfeito dengan já, bukan tinha. Pada pukul lapan lima minit anda berkata O comboio das oito já partiu, por isso temos de apanhar o próximo (kereta api pukul lapan sudah bertolak). Tinha partido memerlukan saat kedua pada masa lampau, seperti Quando cheguei. Dan jangan gunakan tenho + partisipel untuk “sudah melakukan”: tenho feito, pretérito perfeito composto, adalah untuk sesuatu yang berulang atau berterusan hingga sekarang (“kebelakangan ini asyik”), seperti dalam Tenho trabalhado muito (kebelakangan ini saya banyak bekerja) atau Tenho estado doente (kebelakangan ini saya sakit)."
+				],
+				"examples": [
+					{
+						"id": "b1-mais-que-perfeito-1",
+						"text": "Quando chegámos ao cinema, o filme já tinha começado.",
+						"translation": "Ketika kami tiba di pawagam, filem itu sudah pun bermula.",
+						"focus": "tinha começado",
+						"distractors": [
+							"tinha começada",
+							"tem começado",
+							"tinham começado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-2",
+						"text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+						"translation": "Sofia tidak pernah melihat laut sebelum perjalanan itu.",
+						"focus": "tinha visto",
+						"distractors": [
+							"tinha vido",
+							"tinha vista",
+							"tenho visto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-3",
+						"text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+						"translation": "Kami belum makan malam lagi ketika João menelefon.",
+						"focus": "tínhamos jantado",
+						"distractors": [
+							"tinham jantado",
+							"tínhamos jantar",
+							"temos jantado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-4",
+						"text": "O Miguel disse-me que já tinha lido o livro.",
+						"translation": "Miguel memberitahu saya bahawa dia sudah membaca buku itu.",
+						"focus": "tinha lido",
+						"distractors": [
+							"tinha lida",
+							"tem lido",
+							"tinha ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-5",
+						"text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+						"translation": "Saya menghadiahkan buku itu kepadanya, tetapi dia sudah pun membelinya sebelum itu.",
+						"focus": "tinha comprado",
+						"distractors": [
+							"tinha comprada",
+							"tinha comprar",
+							"tem comprado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-6",
+						"text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+						"translation": "Dia tidak pernah menceritakan kepada sesiapa apa yang telah dilakukannya pada malam itu.",
+						"focus": "fizera",
+						"distractors": [
+							"fazera",
+							"fezera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-7",
+						"text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+						"translation": "Sekarang pukul lapan lima minit: kereta api pukul lapan sudah bertolak, jadi kita terpaksa naik yang berikutnya.",
+						"focus": "partiu",
+						"distractors": [
+							"tinha partido",
+							"tem partido"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "The passive: ser + participle",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Ayat pasif: foi escrito, foram vendidas",
+				"summary": "Gunakan ser + partisipel lampau untuk menonjolkan bendanya, bukan pelakunya: O livro foi escrito em 1990. Partisipel bersesuaian dengan subjek, pelaku datang dengan por (pelo, pela), dan estar + partisipel menggambarkan keadaan yang terhasil.",
+				"pattern": [
+					"ser + partisipel (bersesuaian); pelaku: por + artikel: As casas foram vendidas pela Câmara.",
+					"keadaan: estar + partisipel: A porta está fechada.",
+					"harian: se + kata kerja: A casa já se vendeu. Vendem-se casas."
+				],
+				"body": [
+					"Dalam ayat pasif, benda yang dikenai perbuatan menjadi subjek. Ayat ini dibina dengan ser dan partisipel lampau, dan partisipel bersesuaian dengan subjek seperti kata adjektif: O livro foi escrito em 1990, A ponte foi construída nos anos sessenta, As casas foram vendidas, Os resultados serão publicados amanhã. Ser boleh dalam mana-mana kala: é feito, foi feito, era feito, será feito. Untuk menyebut pelakunya, gunakan por dengan artikel: pelo arquiteto, pela Câmara (majlis bandar raya), pelos alunos, pelas autoridades. Nama pertama orang yang anda kenal mengambil artikel di Portugal: pelo Pedro, pela Rita. Dengan nama penuh orang terkenal, seperti dalam berita dan buku, artikel biasanya digugurkan: escrito por José Saramago. Selalunya pelaku tidak disebut langsung, kerana tiada orang mengetahuinya atau hal itu tidak penting. Hanya objek langsung boleh menjadi subjek. Ayat bahasa Melayu “saya diberi sebuah buku” tidak boleh ditiru: katakan Deram-me um livro (atau, dalam tulisan formal, Foi-me dado um livro), bukan Eu fui dado um livro.",
+					"Pasif dengan ser khas untuk berita, sejarah, notis dan tulisan formal. Dalam perbualan, orang di Portugal lebih kerap menggunakan se dengan kata kerja orang ketiga: A casa vendeu-se (rumah itu sudah dijual), Alugam-se quartos (bilik untuk disewa). Dengan se, kata kerja bersesuaian dengan bendanya: Vende-se casa, Vendem-se casas. Anda akan sering melihat papan tanda seperti Vende-se apartamentos, tetapi bentuk bakunya ialah Vendem-se apartamentos. Satu lagi cara harian ialah bentuk eles tanpa subjek: Roubaram-me a carteira (dompet saya dicuri). Peraturan kata ganti nama yang biasa terpakai: A casa vendeu-se, tetapi A casa já se vendeu. Dengan se anda tidak boleh menyebut pelakunya: jika anda memerlukan pelaku, gunakan ser: A casa foi vendida pela Câmara, bukan A casa vendeu-se pela Câmara.",
+					"Dalam bahasa Melayu, “ditutup” boleh menyatakan perbuatan dan juga keadaan (papan tanda “jalan ditutup”), tetapi bahasa Portugis memisahkan kedua-duanya. Ser + partisipel ialah perbuatan: A farmácia foi fechada pela Câmara (seseorang menutupnya, mungkin untuk selama-lamanya). Estar + partisipel ialah keadaan yang terhasil: Desculpe, a farmácia já está fechada (farmasi itu tidak buka sekarang), Quando lá cheguei, a farmácia estava fechada (farmasi itu tidak buka ketika itu). Jadi untuk pintu, kedai atau tingkap yang anda dapati terbuka atau tertutup, gunakan estar: A janela está aberta, As lojas estão fechadas. A farmácia é fechada bermaksud seseorang menutupnya (sebagai perbuatan berulang), bukan keadaannya sekarang. Untuk menyatakan bila kedai tutup, gunakan fechar: A farmácia fecha às oito."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Este livro foi escrito por uma professora de Coimbra.",
+						"translation": "Buku ini ditulis oleh seorang guru perempuan dari Coimbra.",
+						"focus": "foi escrito",
+						"distractors": [
+							"foi escrita",
+							"foi escrevido",
+							"foram escritos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "As casas da aldeia foram vendidas no ano passado.",
+						"translation": "Rumah-rumah di kampung itu telah dijual pada tahun lepas.",
+						"focus": "foram vendidas",
+						"distractors": [
+							"foram vendidos",
+							"foi vendidas",
+							"foram vendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "O jardim foi renovado pela Câmara.",
+						"translation": "Taman itu telah diubah suai oleh majlis bandar raya.",
+						"focus": "pela Câmara",
+						"distractors": [
+							"pelo Câmara",
+							"por a Câmara",
+							"pelas Câmara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Os resultados serão publicados na próxima semana.",
+						"translation": "Keputusannya akan diumumkan minggu depan.",
+						"focus": "serão publicados",
+						"distractors": [
+							"serão publicadas",
+							"serão publicado",
+							"estarão publicado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "A casa vendeu-se em menos de um mês.",
+						"translation": "Rumah itu terjual dalam masa kurang daripada sebulan.",
+						"focus": "vendeu-se",
+						"distractors": [
+							"se vendeu",
+							"venderam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "A carta foi enviada ontem, mas ainda não chegou.",
+						"translation": "Surat itu telah dihantar semalam, tetapi masih belum sampai.",
+						"focus": "foi enviada",
+						"distractors": [
+							"foi enviado",
+							"está enviada",
+							"foi enviar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Desculpe, a farmácia já está fechada.",
+						"translation": "Maaf, farmasi sudah tutup. (keadaannya sekarang)",
+						"focus": "está fechada",
+						"distractors": [
+							"é fechada",
+							"está fechado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

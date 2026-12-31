@@ -1,0 +1,2155 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Aspect: imperfective and perfective",
+			"lesson": {
+				"id": "a2-aspect",
+				"level": "a2",
+				"title": "Aspek: imperfektif dan perfektif (де́лать / сде́лать)",
+				"summary": "Kebanyakan kata kerja Rusia berpasangan. Imperfektif (де́лать) digunakan untuk proses, kebiasaan atau perbuatan itu sendiri; perfektif (сде́лать) untuk satu perbuatan lengkap yang ada hasilnya, dan tidak mempunyai kala kini.",
+				"pattern": [
+					"imperfektif: де́лать, чита́ть, писа́ть (proses, ulangan, perbuatan itu sendiri)",
+					"perfektif: сде́лать, прочита́ть, написа́ть (satu perbuatan yang selesai dan ada hasilnya)",
+					"я пишу́ (saya menulis, sedang menulis) / я напишу́ (saya akan menulis): perfektif tiada kala kini"
+				],
+				"body": [
+					"Hampir setiap kata kerja Rusia sama ada imperfektif atau perfektif, dan kebanyakannya berpasangan dengan makna asas yang sama: де́лать / сде́лать (melakukan, membuat), чита́ть / прочита́ть (membaca), писа́ть / написа́ть (menulis), смотре́ть / посмотре́ть (menonton). Selalunya perfektif hanyalah imperfektif yang ditambah awalan. Kadang-kadang akhiran pembentuk katanya yang berubah (реша́ть / реши́ть, memutuskan, menyelesaikan), dan beberapa pasangan yang sangat lazim kelihatan berlainan dan perlu dihafal sahaja: покупа́ть / купи́ть (membeli), говори́ть / сказа́ть (berkata, memberitahu; говори́ть dengan makna “bercakap” tidak mempunyai pasangan seperti ini), брать / взять (mengambil). Kamus biasanya memberikan bentuk imperfektif dahulu. Mulai sekarang, cubalah belajar kata kerja baharu secara berpasangan, kerana anda akan memerlukan kedua-duanya.",
+					"Gunakan imperfektif untuk proses (sesuatu yang sedang berlangsung), untuk sesuatu yang berulang atau menjadi kebiasaan, dan untuk perbuatan itu sendiri apabila hasilnya tidak penting: Я чита́ю (Saya sedang membaca), Ка́ждый ве́чер я смотрю́ но́вости, Я люблю́ писа́ть пи́сьма. Gunakan perfektif untuk satu perbuatan yang selesai dan ada hasilnya: Я хочу́ прочита́ть э́ту кни́гу за неде́лю (sampai habis, dalam masa seminggu). Selepas хоте́ть, мочь, на́до atau ну́жно, anda memilih mengikut makna: Мне на́до ка́ждый день чита́ть (kebiasaan), tetapi Мне на́до прочита́ть э́тот текст (satu teks, sampai habis). Selepas люби́ть, yang berkisar pada kebiasaan dan kegiatan itu sendiri, gunakan imperfektif: Я люблю́ писа́ть, bukan написа́ть. Selepas начина́ть / нача́ть (mula) dan конча́ть / ко́нчить (menghabiskan) juga, sentiasa gunakan imperfektif: Я на́чал чита́ть, bukan прочита́ть.",
+					"Kata kerja perfektif tidak mempunyai kala kini, kerana hasil yang sudah selesai tidak mungkin sedang berlangsung. Apabila anda mengkonjugasikan kata kerja perfektif, anda mendapat kala depan: я сде́лаю (saya akan melakukannya), я напишу́ (saya akan menulis), она́ прочита́ет (dia akan membacanya). Inilah penjelasan bagi contoh kontras. Bagi soalan Что ты сейча́с де́лаешь? (Awak sedang buat apa sekarang?), jawapannya ialah Я пишу́ письмо́ (Saya sedang menulis surat), dengan imperfektif. Я напишу́ письмо́ bermaksud “saya akan menulis surat”, jadi ayat itu tidak menjawab soalan tersebut. Begitu juga dengan perbuatan yang masih berterusan: А́нна уже́ час чита́ет кни́гу memerlukan imperfektif. Imperfektif juga ada kala depan, yang dibentuk dengan бу́ду: я бу́ду писа́ть (saya akan menulis, sebagai proses atau kebiasaan). Dalam bahasa Melayu, akan boleh digunakan untuk kedua-duanya, maka berhati-hatilah: jangan letakkan бу́ду di hadapan kata kerja perfektif. Katakan я напишу́ atau я бу́ду писа́ть, tetapi bukan я бу́ду написа́ть."
+				],
+				"examples": [
+					{
+						"id": "a2-aspect-1",
+						"text": "Я люблю писать письма.",
+						"reading": "Я люблю́ писа́ть пи́сьма.",
+						"translation": "Saya suka menulis surat.",
+						"focus": "писать",
+						"distractors": [
+							"написать",
+							"пишу",
+							"напишу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-2",
+						"text": "Каждый вечер я смотрю новости.",
+						"reading": "Ка́ждый ве́чер я смотрю́ но́вости.",
+						"translation": "Setiap malam saya menonton berita.",
+						"focus": "смотрю",
+						"distractors": [
+							"посмотрю",
+							"посмотреть",
+							"смотреть"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-3",
+						"text": "Анна уже час читает книгу.",
+						"reading": "А́нна уже́ час чита́ет кни́гу.",
+						"translation": "Anna sudah sejam membaca buku itu (dan masih membaca).",
+						"focus": "читает",
+						"distractors": [
+							"прочитает",
+							"прочитать",
+							"читать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-4",
+						"text": "Я хочу прочитать эту книгу за неделю.",
+						"reading": "Я хочу́ прочита́ть э́ту кни́гу за неде́лю.",
+						"translation": "Saya mahu membaca buku ini sampai habis dalam masa seminggu.",
+						"focus": "прочитать",
+						"distractors": [
+							"читать",
+							"прочитаю",
+							"прочитал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-5",
+						"text": "Я напишу тебе завтра.",
+						"reading": "Я напишу́ тебе́ за́втра.",
+						"translation": "Saya akan menulis kepada awak esok.",
+						"focus": "напишу",
+						"distractors": [
+							"буду написать",
+							"написал",
+							"написать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-6",
+						"text": "— Что ты сейчас делаешь? — Я пишу письмо.",
+						"reading": "— Что ты сейча́с де́лаешь? — Я пишу́ письмо́.",
+						"translation": "— Awak sedang buat apa sekarang? — Saya sedang menulis surat.",
+						"focus": "пишу",
+						"distractors": [
+							"напишу",
+							"написать"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Aspect in the past",
+			"lesson": {
+				"id": "a2-aspect-past",
+				"level": "a2",
+				"title": "Aspek dalam kala lampau: чита́л atau прочита́л",
+				"summary": "Dalam kala lampau, imperfektif (чита́л) menyebut perbuatan, proses atau kebiasaan, manakala perfektif (прочита́л) menyatakan bahawa satu perbuatan sudah selesai dan ada hasilnya. Ungkapan seperti ка́ждый день atau за час membantu anda memilih.",
+				"pattern": [
+					"Я чита́л кни́гу. (sedang / pernah membacanya) / Я прочита́л кни́гу. (sudah habis membacanya)",
+					"ка́ждый день, ча́сто, до́лго, весь ве́чер → imperfektif; за час, наконе́ц → perfektif (untuk satu kejadian)",
+					"Она́ прочита́ла письмо́ и позвони́ла ма́ме. (kejadian satu demi satu: perfektif)"
+				],
+				"body": [
+					"Kedua-dua aspek membentuk kala lampau dengan cara yang sama, iaitu dengan -л, -ла, -ло, -ли: чита́л dan прочита́л, де́лала dan сде́лала. Perbezaannya terletak pada makna. Я чита́л кни́гу menyatakan apa yang anda lakukan ketika itu, atau sekadar bahawa anda pernah membaca buku itu; ayat ini tidak memberitahu sama ada anda membacanya sampai habis. Я прочита́л кни́гу menyatakan bahawa perbuatan itu selesai: buku itu sudah habis dibaca. Apabila anda bertanya tentang kegiatan itu sendiri, gunakan imperfektif: Что ты де́лал вчера́? (Apa yang awak buat semalam?). Dalam jawapannya, gunakan perfektif untuk sesuatu yang sudah anda siapkan: Я написа́л письмо́ (Saya sudah menulis surat itu, sudah siap).",
+					"Sesetengah kata menandakan imperfektif. Ulangan: ка́ждый день, ча́сто, обы́чно, всегда́, иногда́ (В де́тстве я ча́сто чита́л ска́зки). Tempoh, iaitu berapa lama sesuatu berlangsung: до́лго, весь ве́чер, два часа́ (Мы весь ве́чер смотре́ли фи́льмы). Kata lain menandakan perfektif: за час atau за два дня (masa yang diperlukan untuk menyiapkan sesuatu), dan наконе́ц (akhirnya). Namun jika perbuatan itu berulang, ulangan lebih diutamakan, walaupun ada за час: Ка́ждый день он де́лал э́ту рабо́ту за час. Bagi satu kejadian sahaja, misalnya dengan вчера́ atau в суббо́ту, tanyalah diri anda sama ada anda memaksudkan hasilnya: Вчера́ я прочита́л статью́ (saya membacanya sampai habis), tetapi Вчера́ я чита́л статью́ (itulah yang saya lakukan; mungkin tidak habis).",
+					"Dalam cerita, rangkaian kejadian yang berlaku satu demi satu menggunakan perfektif, kerana setiap perbuatan selesai sebelum yang berikutnya bermula: Макси́м поза́втракал и позвони́л дру́гу. Dua perbuatan yang berlangsung serentak menggunakan imperfektif: Ма́ма гото́вила у́жин, а па́па чита́л. Contoh kontras menunjukkan kesilapan yang paling lazim. Dalam bahasa Melayu, kata kerja “membuat” tidak berubah sama ada Anna membuat kerja rumah sekali atau setiap hari, jadi pelajar mudah tersilap memilih сде́лала. Akan tetapi, ка́ждый день bermaksud perbuatan itu berulang, dan ulangan memerlukan imperfektif: Ка́ждый день А́нна де́лала уро́ки. Simpan perfektif untuk satu ketika tertentu yang ada hasilnya: Вчера́ А́нна сде́лала уро́ки за час."
+				],
+				"examples": [
+					{
+						"id": "a2-aspect-past-1",
+						"text": "Вчера Иван сделал эту работу за час.",
+						"reading": "Вчера́ Ива́н сде́лал э́ту рабо́ту за час.",
+						"translation": "Semalam Ivan menyiapkan kerja ini dalam masa sejam.",
+						"focus": "сделал",
+						"distractors": [
+							"делал",
+							"сделать",
+							"сделала"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-past-2",
+						"text": "В детстве я часто читал сказки.",
+						"reading": "В де́тстве я ча́сто чита́л ска́зки.",
+						"translation": "Semasa kecil, saya kerap membaca cerita dongeng.",
+						"focus": "читал",
+						"distractors": [
+							"прочитал",
+							"прочитать",
+							"читаю"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-past-3",
+						"text": "Вчера мы весь вечер смотрели фильмы.",
+						"reading": "Вчера́ мы весь ве́чер смотре́ли фи́льмы.",
+						"translation": "Semalam kami menonton filem sepanjang malam.",
+						"focus": "смотрели",
+						"distractors": [
+							"посмотрели",
+							"смотреть",
+							"смотрел"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-past-4",
+						"text": "Максим позавтракал и сразу позвонил другу.",
+						"reading": "Макси́м поза́втракал и сра́зу позвони́л дру́гу.",
+						"translation": "Maksim bersarapan lalu terus menelefon kawannya.",
+						"focus": "позвонил",
+						"distractors": [
+							"звонил",
+							"позвонить",
+							"позвонила"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-past-5",
+						"text": "Мария долго писала письмо и наконец его написала.",
+						"reading": "Мари́я до́лго писа́ла письмо́ и наконе́ц его́ написа́ла.",
+						"translation": "Maria lama menulis surat itu dan akhirnya siap juga.",
+						"focus": "написала",
+						"distractors": [
+							"писала",
+							"написать",
+							"написал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-past-6",
+						"text": "Каждый день Анна делала уроки.",
+						"reading": "Ка́ждый день А́нна де́лала уро́ки.",
+						"translation": "Dahulu Anna membuat kerja rumah setiap hari.",
+						"focus": "делала",
+						"distractors": [
+							"сделала",
+							"сделать",
+							"сделал"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Aspect in the future",
+			"lesson": {
+				"id": "a2-aspect-future",
+				"level": "a2",
+				"title": "Aspek dalam kala depan: бу́ду чита́ть dan прочита́ю",
+				"summary": "Bahasa Rusia ada dua cara untuk menyatakan masa depan. Бу́ду + infinitif imperfektif menyatakan proses atau kebiasaan pada masa depan; kata kerja perfektif dengan akhiran kala kini menyatakan satu perbuatan lengkap: прочита́ю (saya akan membacanya sampai habis).",
+				"pattern": [
+					"бу́ду, бу́дешь, бу́дет… + infinitif imperfektif: я бу́ду чита́ть",
+					"kata kerja perfektif dengan akhiran kala kini = kala depan: я прочита́ю, ты прочита́ешь",
+					"jangan sekali-kali бу́ду + perfektif: прочита́ю, bukan бу́ду прочита́ть"
+				],
+				"body": [
+					"Anda sudah mengenali kala depan dengan бу́ду: я бу́ду рабо́тать (saya akan bekerja). Bentuk ini hanya boleh digunakan dengan kata kerja imperfektif. Kata kerja perfektif tidak mempunyai kala kini, maka akhiran yang pada kata kerja lain menandakan kala kini memberinya makna masa depan: я прочита́ю, ты прочита́ешь, они́ прочита́ют (saya, awak, mereka akan membacanya sampai habis). Akhirannya ialah akhiran yang sudah anda kenal daripada kala kini: сде́лать (melakukan) menjadi я сде́лаю, мы сде́лаем; написа́ть menjadi я напишу́, ты напи́шешь; позвони́ть menjadi я позвоню́, ты позвони́шь; купи́ть menjadi я куплю́, ты ку́пишь.",
+					"Pilih бу́ду + imperfektif apabila anda melihat perbuatan itu sebagai proses, sebagai sesuatu yang akan berlangsung agak lama, atau sebagai sesuatu yang akan anda lakukan berulang kali: За́втра я бу́ду весь день отдыха́ть (Esok saya akan berehat sepanjang hari). Ле́том я бу́ду ка́ждый день пла́вать (Pada musim panas saya akan berenang setiap hari). Gunakannya juga apabila anda sekadar menyatakan apa yang akan anda buat, tanpa memikirkan hasil: Что ты бу́дешь де́лать ве́чером? — Бу́ду смотре́ть фильм (Awak nak buat apa malam ini? — Nak tonton filem). Pilih perfektif apabila anda berjanji atau merancang satu perbuatan lengkap yang ada hasilnya: Я позвоню́ тебе́ ве́чером (Saya akan menelefon awak malam ini). Я куплю́ хлеб (Saya akan membeli roti). Soalan tentang bila sesuatu akan siap biasanya memerlukan perfektif: Когда́ ты сде́лаешь дома́шнее зада́ние? (Bila awak akan siapkan kerja rumah?)",
+					"Kata akan dalam bahasa Melayu merangkumi kedua-duanya, maka pelajar mudah berkata бу́ду прочита́ть atau бу́ду сказа́ть. Itu sentiasa salah: бу́ду tidak pernah digabungkan dengan infinitif perfektif. Satu lagi perangkap: прочита́ю kelihatan seperti kala kini, tetapi maknanya “saya akan membaca”; untuk apa yang sedang anda lakukan sekarang, anda memerlukan imperfektif, я чита́ю. Bandingkan pasangan kontras ini: Весь ве́чер я бу́ду писа́ть письмо́ (Saya akan menulis surat sepanjang malam: prosesnya, mungkin tidak sampai siap) dan За́втра я напишу́ тебе́ письмо́ (Esok saya akan menulis surat kepada awak, dan surat itu akan siap). Kedua-duanya betul, tetapi menjawab soalan yang berlainan: apa yang akan anda lakukan? dan adakah perkara itu akan siap?"
+				],
+				"examples": [
+					{
+						"id": "a2-aspect-future-1",
+						"text": "Я прочитаю эту книгу в субботу.",
+						"reading": "Я прочита́ю э́ту кни́гу в суббо́ту.",
+						"translation": "Saya akan membaca buku ini sampai habis pada hari Sabtu.",
+						"focus": "прочитаю",
+						"distractors": [
+							"прочитать",
+							"прочитаешь",
+							"буду прочитать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-future-2",
+						"text": "Вечером я буду смотреть фильм.",
+						"reading": "Ве́чером я бу́ду смотре́ть фильм.",
+						"translation": "Malam ini saya akan menonton filem.",
+						"focus": "смотреть",
+						"distractors": [
+							"посмотреть",
+							"смотрю",
+							"смотрел"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-future-3",
+						"text": "Я позвоню тебе завтра.",
+						"reading": "Я позвоню́ тебе́ за́втра.",
+						"translation": "Saya akan menelefon awak esok.",
+						"focus": "позвоню",
+						"distractors": [
+							"позвонить",
+							"позвонил",
+							"буду позвонить"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-future-4",
+						"text": "Когда ты сделаешь домашнее задание?",
+						"reading": "Когда́ ты сде́лаешь дома́шнее зада́ние?",
+						"translation": "Bila awak akan siapkan kerja rumah?",
+						"focus": "сделаешь",
+						"distractors": [
+							"сделаю",
+							"будешь сделать",
+							"сделать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-future-5",
+						"text": "Летом мы будем жить на даче.",
+						"reading": "Ле́том мы бу́дем жить на да́че.",
+						"translation": "Pada musim panas, kami akan tinggal di dacha (rumah desa).",
+						"focus": "жить",
+						"distractors": [
+							"пожить",
+							"живём",
+							"жили"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-future-6",
+						"text": "Весь вечер я буду писать письмо.",
+						"reading": "Весь ве́чер я бу́ду писа́ть письмо́.",
+						"translation": "Saya akan menulis surat sepanjang malam.",
+						"focus": "писать",
+						"distractors": [
+							"написать",
+							"пишу",
+							"писал"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-future-7",
+						"text": "Завтра я напишу тебе письмо.",
+						"reading": "За́втра я напишу́ тебе́ письмо́.",
+						"translation": "Esok saya akan menulis surat kepada awak.",
+						"focus": "напишу",
+						"distractors": [
+							"написать",
+							"написал",
+							"буду написать"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "How aspect pairs are formed",
+			"lesson": {
+				"id": "a2-aspect-pairs",
+				"level": "a2",
+				"title": "Cara pasangan aspek dibentuk: писа́ть — написа́ть, дава́ть — дать, брать — взять",
+				"summary": "Kebanyakan kata kerja Rusia berpasangan dengan satu makna: imperfektif dan perfektif. Perfektif mungkin mendapat awalan (написа́ть), pasangan itu mungkin berbeza pada akhiran pembentuk kata (дава́ть — дать), atau terdiri daripada dua kata kerja yang berlainan (брать — взять).",
+				"pattern": [
+					"awalan: писа́ть — написа́ть, чита́ть — прочита́ть, де́лать — сде́лать",
+					"akhiran lain: дава́ть — дать, встава́ть — встать, расска́зывать — рассказа́ть, покупа́ть — купи́ть (tak sekata)",
+					"kata kerja berlainan: брать — взять, говори́ть — сказа́ть, класть — положи́ть"
+				],
+				"body": [
+					"Pasangan aspek ialah dua kata kerja dengan satu makna: imperfektif untuk proses atau perbuatan berulang, perfektif untuk satu perbuatan lengkap. Cara yang paling lazim untuk membentuk perfektif ialah menambah awalan: писа́ть — написа́ть (menulis), чита́ть — прочита́ть (membaca), де́лать — сде́лать (melakukan, membuat), смотре́ть — посмотре́ть (menonton), звони́ть — позвони́ть (menelefon), гото́вить — пригото́вить (memasak). Tiada peraturan yang memberitahu awalan mana yang diambil oleh sesuatu kata kerja, jadi pelajari kedua-dua kata kerja itu bersama-sama, seperti satu entri kamus. Namun, bukan setiap awalan sekadar membentuk perfektif: переписа́ть bermaksud “menulis semula” dan подписа́ть “menandatangani”; ini kata kerja baharu, bukan pasangan писа́ть.",
+					"Dalam jenis kedua, kedua-dua kata kerja berbeza pada bahagian sebelum -ть (akhiran pembentuk kata), dan imperfektif biasanya lebih panjang: дава́ть — дать (memberi), встава́ть — встать (bangun), расска́зывать — рассказа́ть (menceritakan), пока́зывать — показа́ть (menunjukkan). Dalam kala kini, дава́ть dan встава́ть kehilangan -ва-: я даю́, ты даёшь, они́ даю́т; я встаю́, ты встаёшь, они́ встаю́т. Selalunya perfektif ialah kata kerja yang ada и: реша́ть — реши́ть (memutuskan, menyelesaikan), отвеча́ть — отве́тить (menjawab). Покупа́ть — купи́ть (membeli) tidak sekata. Awas: покупа́ть bermula dengan по-, seperti посмотре́ть, tetapi di sini по- bukan awalan perfektif; покупа́ть ialah imperfektif, dan perfektifnya купи́ть. Beberapa pasangan hanyalah dua kata kerja yang berlainan: брать — взять (mengambil), говори́ть — сказа́ть (berkata, memberitahu; говори́ть dengan makna “bercakap, berbual” tidak berpasangan dengan сказа́ть), класть — положи́ть (meletakkan). Sesetengah perfektif mempunyai bentuk tersendiri: дать menjadi я дам, ты дашь; взять menjadi я возьму́, ты возьмёшь.",
+					"Perhatikan tekanan, yang boleh berpindah dalam satu pasangan: расска́зывать tetapi рассказа́ть, пока́зывать tetapi показа́ть, отвеча́ть tetapi отве́тить. Kemudian perhatikan anggota pasangan yang anda pilih: kedua-dua kata kerja itu tidak boleh ditukar ganti, dan dengan обы́чно, ча́сто atau ка́ждый день anda memerlukan imperfektif: Обы́чно я покупа́ю проду́кты по суббо́там (Saya biasanya membeli barang dapur pada hari Sabtu). Pelajar mudah memilih kata kerja yang lebih pendek di sini, tetapi куплю́ ialah kala depan perfektif, “saya akan membeli”, dan tidak sesuai untuk kebiasaan. Selepas начина́ть / нача́ть (mula), зака́нчивать / зако́нчить (menghabiskan) dan перестава́ть / переста́ть (berhenti) juga, anda memerlukan infinitif imperfektif: Я на́чал писа́ть письмо́ (Saya mula menulis surat itu), bukan на́чал написа́ть; Я зако́нчил рабо́тать в шесть (Saya habis bekerja pukul enam)."
+				],
+				"examples": [
+					{
+						"id": "a2-aspect-pairs-1",
+						"text": "Завтра я дам тебе книгу.",
+						"reading": "За́втра я дам тебе́ кни́гу.",
+						"translation": "Esok saya akan beri awak buku itu.",
+						"focus": "дам",
+						"distractors": [
+							"дать",
+							"давать",
+							"дал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-pairs-2",
+						"text": "Каждое утро я встаю в семь часов.",
+						"reading": "Ка́ждое у́тро я встаю́ в семь часо́в.",
+						"translation": "Setiap pagi saya bangun pukul tujuh.",
+						"focus": "встаю",
+						"distractors": [
+							"встать",
+							"вставать",
+							"встал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-pairs-3",
+						"text": "Он взял мою ручку.",
+						"reading": "Он взял мою́ ру́чку.",
+						"translation": "Dia (lelaki) mengambil pen saya.",
+						"focus": "взял",
+						"distractors": [
+							"взять",
+							"брать",
+							"взяла"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-pairs-4",
+						"text": "Мама рассказала нам интересную историю.",
+						"reading": "Ма́ма рассказа́ла нам интере́сную исто́рию.",
+						"translation": "Emak menceritakan kisah yang menarik kepada kami.",
+						"focus": "рассказала",
+						"distractors": [
+							"рассказать",
+							"рассказал",
+							"рассказывать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-pairs-5",
+						"text": "Я хочу купить новый телефон.",
+						"reading": "Я хочу́ купи́ть но́вый телефо́н.",
+						"translation": "Saya mahu membeli telefon baharu.",
+						"focus": "купить",
+						"distractors": [
+							"куплю",
+							"покупаю",
+							"купил"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-pairs-6",
+						"text": "Я начал писать письмо.",
+						"reading": "Я на́чал писа́ть письмо́.",
+						"translation": "Saya sudah mula menulis surat itu.",
+						"focus": "писать",
+						"distractors": [
+							"написать",
+							"пишу",
+							"написал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-aspect-pairs-7",
+						"text": "Обычно я покупаю продукты по субботам.",
+						"reading": "Обы́чно я покупа́ю проду́кты по суббо́там.",
+						"translation": "Saya biasanya membeli barang dapur pada hari Sabtu.",
+						"focus": "покупаю",
+						"distractors": [
+							"куплю",
+							"купил",
+							"покупать"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Imperative",
+			"lesson": {
+				"id": "a2-imperative",
+				"level": "a2",
+				"title": "Imperatif: чита́й(те), говори́(те), сядь(те)",
+				"summary": "Imperatif ialah bentuk untuk permintaan, nasihat dan pelawaan. Bentuknya dibina daripada bentuk они́ (kala kini, atau kala depan ringkas bagi perfektif). Tambah -те untuk bersopan atau untuk beberapa orang, dan pilih aspek mengikut jenis permintaan.",
+				"pattern": [
+					"pangkal bentuk они́ berakhir dengan vokal + й: чита́ют → чита́й, чита́йте",
+					"konsonan + и jika tekanan bentuk я pada akhiran: говоря́т (говорю́) → говори́(те); ку́пят (куплю́) → купи́(те)",
+					"konsonan + ь jika tekanan bentuk я pada pangkal kata: ся́дут (ся́ду) → сядь, ся́дьте"
+				],
+				"body": [
+					"Ambil bentuk они́ dan buang akhirannya. Jika pangkalnya berakhir dengan vokal, tambah й: чита́ют → чита́й (baca), де́лают → де́лай (buat), отдыха́ют → отдыха́й (rehat). Jika berakhir dengan konsonan dan bentuk я bertekanan pada akhiran, tambah и: говоря́т → говори́ (cakap), пи́шут (я пишу́) → пиши́ (tulis), смо́трят (я смотрю́) → смотри́ (tengok), ку́пят (я куплю́) → купи́ (beli). Jika berakhir dengan konsonan dan bentuk я bertekanan pada pangkal, tambah ь: ся́дут (я ся́ду) → сядь (duduk), гото́вят (я гото́влю) → гото́вь (masak). Kemudian tambah -те untuk bersopan atau untuk beberapa orang: чита́йте, говори́те, ся́дьте. Awas: говори́те boleh bermaksud “cakaplah!” dan “anda bercakap”. Kadang-kadang hanya tekanan membezakannya: купи́те (belilah!) tetapi вы ку́пите (anda akan membeli), смотри́те (tengoklah!) tetapi вы смо́трите (anda menonton). Kata kerja -ся berakhir dengan -сь selepas vokal: сади́сь, сади́тесь; selepas й atau ь kekal -ся: одева́йся (pakai baju), не волну́йся (jangan risau), гото́вься (bersedialah). Kata kerja -ава́ть mendapat semula -ва- dalam imperatif, walaupun hilang dalam kala kini: встава́ть (встаю́т) → встава́й (bangun), дава́ть (даю́т) → дава́й (beri). Selepas dua konsonan, akhirannya и walaupun pangkal bertekanan: по́мнят (я по́мню) → по́мни (ingat). Hafal beberapa bentuk: дай (beri, daripada perfektif дать), ешь (makan), пей (minum, daripada пить), будь, бу́дьте (jadilah), seperti dalam Бу́дьте добры́… (Boleh tolong…).",
+					"Aspek yang mana? Untuk satu permintaan yang khusus, atau nasihat tentang satu perbuatan yang khusus, gunakan perfektif: Позвони́ мне, пожа́луйста, ве́чером (Tolong telefon saya malam ini). Купи́те, пожа́луйста, молоко́ (Tolong beli susu). Посмотри́те э́тот фильм (Tontonlah filem ini). Gunakan imperfektif untuk nasihat umum tentang kebiasaan (Чита́йте ка́ждый день, Bacalah setiap hari), untuk cara melakukan sesuatu yang sedang dilakukan (Говори́те, пожа́луйста, поме́дленнее), dan untuk pelawaan yang sopan: Сади́тесь! (Jemput duduk!) Проходи́те! (Jemput masuk!) Раздева́йтесь! (Silakan buka kot!). Dengan не, biasanya gunakan imperfektif: Не опа́здывайте! (Jangan lewat!) Pengecualian yang lazim ialah amaran tentang sesuatu yang mungkin berlaku secara tidak sengaja: Не забу́дьте па́спорт! (Jangan terlupa pasport!) Tambahkan пожа́луйста pada permintaan supaya bunyinya sopan, bukan seperti mengarah.",
+					"Сади́тесь berasal daripada сади́ться (imperfektif), ся́дьте daripada perfektifnya сесть (я ся́ду); скажи́те berasal daripada сказа́ть, pasangan perfektif говори́ть. Pelajar mudah menyangka perfektif ialah bentuk yang selamat dan sopan, lalu menggunakannya di mana-mana sahaja. Akan tetapi, apabila anda mempelawa tetamu, perbuatan itu memang dijangka dan dialu-alukan, maka orang Rusia menggunakan imperfektif: Сади́тесь, пожа́луйста! (Jemput duduk!) Ся́дьте! ialah satu arahan, sesuai daripada doktor atau guru, tetapi kepada tetamu bunyinya seperti perintah. Bezanya seperti “Jemput duduk” dengan “Duduk!” dalam bahasa Melayu. Kesilapan yang sebaliknya berlaku pada satu permintaan: untuk bertanya sesuatu kepada orang yang tidak dikenali, katakan Скажи́те, пожа́луйста, где здесь метро́? Говори́те bermaksud “bercakaplah” atau “teruskan bercakap” dan tidak sesuai di sini."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-1",
+						"text": "Говорите, пожалуйста, помедленнее.",
+						"reading": "Говори́те, пожа́луйста, поме́дленнее.",
+						"translation": "Tolong bercakap perlahan sedikit.",
+						"focus": "Говорите",
+						"distractors": [
+							"Говорят",
+							"Говорил",
+							"Говоришь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-2",
+						"text": "Позвони мне, пожалуйста, вечером.",
+						"reading": "Позвони́ мне, пожа́луйста, ве́чером.",
+						"translation": "Tolong telefon saya malam ini.",
+						"focus": "Позвони",
+						"distractors": [
+							"Позвонить",
+							"Позвоню",
+							"Позвонил"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-3",
+						"text": "Дай мне, пожалуйста, ручку.",
+						"reading": "Дай мне, пожа́луйста, ру́чку.",
+						"translation": "Tolong beri saya pen.",
+						"focus": "Дай",
+						"distractors": [
+							"Дать",
+							"Даю",
+							"Дам"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-4",
+						"text": "Купите, пожалуйста, молоко.",
+						"reading": "Купи́те, пожа́луйста, молоко́.",
+						"translation": "Tolong beli susu.",
+						"focus": "Купите",
+						"distractors": [
+							"Купить",
+							"Куплю",
+							"Купили"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-5",
+						"text": "Садитесь, пожалуйста!",
+						"reading": "Сади́тесь, пожа́луйста!",
+						"translation": "Jemput duduk!",
+						"focus": "Садитесь",
+						"distractors": [
+							"Садятся",
+							"Садишься",
+							"Садились"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-6",
+						"text": "Скажите, пожалуйста, где здесь метро?",
+						"reading": "Скажи́те, пожа́луйста, где здесь метро́?",
+						"translation": "Tumpang tanya, di mana stesen metro di sini?",
+						"focus": "Скажите",
+						"distractors": [
+							"Говорите",
+							"Скажу",
+							"Сказать"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Going on foot: идти and ходить",
+			"lesson": {
+				"id": "a2-idti-hodit",
+				"level": "a2",
+				"title": "Pergi dengan berjalan kaki: идти́ dan ходи́ть",
+				"summary": "Bahasa Rusia ada dua kata kerja untuk “pergi berjalan kaki”. Идти́ ialah satu perjalanan ke satu arah, biasanya sekarang; ходи́ть ialah pergi ke sesuatu tempat secara tetap atau berjalan secara umum, dan kala lampaunya ходи́л boleh bermaksud sekali pergi dan balik.",
+				"pattern": [
+					"идти́: иду́, идёшь, идёт, идём, идёте, иду́т; lampau шёл, шла, шли",
+					"ходи́ть: хожу́, хо́дишь, хо́дит, хо́дим, хо́дите, хо́дят; lampau ходи́л, ходи́ла",
+					"Я иду́ в магази́н (sekarang) / Я хожу́ в спортза́л (secara tetap)"
+				],
+				"body": [
+					"Kedua-duanya bermaksud “pergi berjalan kaki” atau “berjalan”, dan mengambil в/на + akusatif untuk tempat tujuan (куда́?): в магази́н, на рабо́ту. Kala kini идти́ sekata dengan akhiran bertekanan, kebanyakannya dengan ё (я иду́, ты идёшь, они́ иду́т), tetapi kala lampaunya tidak sekata: он шёл, она́ шла, они́ шли. Ходи́ть ialah kata kerja konjugasi kedua, dan д menjadi ж dalam bentuk я: я хожу́, ты хо́дишь, они́ хо́дят; lampau ходи́л, ходи́ла, ходи́ли. Perhatikan tekanan: хожу́, tetapi хо́дишь, хо́дит. Bagi manusia, kedua-duanya biasanya bermaksud berjalan kaki; untuk perjalanan berkenderaan, orang Rusia menggunakan е́хать dan е́здить dalam pelajaran berikutnya. Satu pengecualian yang kerap didengar: untuk rancangan atau kunjungan tetap ke tempat acara atau kegiatan (в кино́, в теа́тр, в го́сти, в шко́лу, в спортза́л), orang Rusia biasanya berkata идти́ / ходи́ть walaupun mereka naik bas atau metro, kerana yang penting ialah kunjungannya, bukan cara ke sana: Сего́дня мы идём в теа́тр. Я хожу́ в шко́лу. Namun, sebaik sahaja anda menyebut kenderaan, atau ketika anda berada di dalam bas, gunakan е́хать: Я е́ду в теа́тр на метро́. Идти́ juga ada kegunaan tetap yang sudah anda kenal: Идёт дождь (Hujan turun), Авто́бус идёт (Bas datang).",
+					"Gunakan идти́ untuk satu pergerakan ke satu arah, sekarang atau pada ketika yang anda gambarkan, dan juga untuk rancangan dalam masa terdekat: Я иду́ домо́й (Saya dalam perjalanan pulang). Куда́ ты идёшь? (Awak hendak ke mana?) Сего́дня ве́чером мы идём в кино́ (Malam ini kami pergi ke pawagam). Gunakan ходи́ть untuk pergerakan yang berulang dan untuk berjalan sebagai kebolehan atau kegiatan: Я хожу́ в спортза́л три ра́за в неде́лю (Saya pergi ke gim tiga kali seminggu). Наш сын уже́ хо́дит (Anak lelaki kami sudah pandai berjalan). Мы мно́го хо́дим (Kami banyak berjalan kaki). Ungkapan seperti ка́ждый день, ча́сто, обы́чно dan иногда́ menandakan ходи́ть.",
+					"Kata pergi dalam bahasa Melayu tidak membezakan kedua-dua kata kerja ini. “Saya pergi ke kedai” (sedang dalam perjalanan) ialah Я иду́ в магази́н. Namun kebiasaan memerlukan ходи́ть: pelajar sering berkata Я иду́ в спортза́л три ра́за в неде́лю, dan itu salah; katakan Я хожу́ в спортза́л три ра́за в неде́лю. Dalam kala lampau, шёл dan шла menggambarkan seseorang yang sedang dalam perjalanan: Вчера́ я шла домо́й и встре́тила О́льгу (Semalam, ketika berjalan pulang, saya terserempak dengan Olga). Untuk sekali pergi dan balik yang sudah selesai, orang Rusia menggunakan ходи́л: Вчера́ я ходи́л в кино́ (Semalam saya pergi ke pawagam). Anda akan berlatih menggunakannya dalam pelajaran kemudian."
+				],
+				"examples": [
+					{
+						"id": "a2-idti-hodit-1",
+						"text": "Не могу говорить, я иду на работу.",
+						"reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+						"translation": "Saya tak boleh bercakap, saya sedang berjalan ke tempat kerja.",
+						"focus": "иду",
+						"distractors": [
+							"хожу",
+							"идёт",
+							"идти"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-idti-hodit-2",
+						"text": "Куда ты идёшь?",
+						"reading": "Куда́ ты идёшь?",
+						"translation": "Awak hendak ke mana?",
+						"focus": "идёшь",
+						"distractors": [
+							"иду",
+							"идёт",
+							"идёте"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-idti-hodit-3",
+						"text": "Я хожу в спортзал три раза в неделю.",
+						"reading": "Я хожу́ в спортза́л три ра́за в неде́лю.",
+						"translation": "Saya pergi ke gim tiga kali seminggu.",
+						"focus": "хожу",
+						"distractors": [
+							"иду",
+							"ходит",
+							"ходишь"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-idti-hodit-4",
+						"text": "Наш сын уже ходит.",
+						"reading": "Наш сын уже́ хо́дит.",
+						"translation": "Anak lelaki kami sudah pandai berjalan.",
+						"focus": "ходит",
+						"distractors": [
+							"хожу",
+							"ходишь",
+							"ходят"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-idti-hodit-5",
+						"text": "Вчера я шла домой и встретила Ольгу.",
+						"reading": "Вчера́ я шла домо́й и встре́тила О́льгу.",
+						"translation": "Semalam, ketika berjalan pulang, saya terserempak dengan Olga (penutur perempuan).",
+						"focus": "шла",
+						"distractors": [
+							"шёл",
+							"шли",
+							"иду"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-idti-hodit-6",
+						"text": "Мы часто ходим в парк.",
+						"reading": "Мы ча́сто хо́дим в парк.",
+						"translation": "Kami kerap pergi ke taman.",
+						"focus": "ходим",
+						"distractors": [
+							"хожу",
+							"ходят",
+							"идём"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"идти",
+					"ходить"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Going by transport: ехать and ездить",
+			"lesson": {
+				"id": "a2-ehat-ezdit",
+				"level": "a2",
+				"title": "Pergi dengan kenderaan: е́хать dan е́здить",
+				"summary": "е́хать dan е́здить digunakan untuk pergi dengan bas, kereta, kereta api atau basikal: е́хать ialah satu perjalanan sehala, sekarang atau pada masa tertentu. е́здить ialah perjalanan tetap dan mengembara secara umum, dan dalam kala lampau (е́здил) juga sekali pergi dan balik.",
+				"pattern": [
+					"е́хать: я е́ду, ты е́дешь, они́ е́дут — е́здить: я е́зжу, ты е́здишь, они́ е́здят",
+					"куда́? в/на + akusatif: е́ду на рабо́ту, е́здим на мо́ре",
+					"на чём? на + preposisional: на авто́бусе, на по́езде, на маши́не"
+				],
+				"body": [
+					"Bahasa Rusia ada dua kata kerja untuk pergi dengan kenderaan, sebagaimana идти́ dan ходи́ть untuk berjalan kaki. е́хать (sedang pergi, sehala) mempunyai pangkal kala kini ед-: я е́ду, ты е́дешь, он е́дет, мы е́дем, вы е́дете, они́ е́дут. е́здить (pergi secara tetap atau pergi dan balik) ialah konjugasi kedua, dan д bertukar menjadi ж dalam bentuk я: я е́зжу, ты е́здишь, он е́здит, мы е́здим, вы е́здите, они́ е́здят. Gunakan kedua-duanya untuk perjalanan darat: dengan bas, kereta, kereta api, trem atau basikal. Perjalanan ke bandar lain juga memerlukannya, kerana tiada orang berjalan kaki ke sana. Penerbangan ada pasangannya sendiri, лете́ть dan лета́ть: Я лечу́ в Москву́ (Saya terbang ke Moscow). Namun, apabila anda memaksudkan perjalanan itu secara keseluruhan dan bukan penerbangannya, orang Rusia juga menggunakan е́хать dan е́здить, apa pun kenderaannya: Ле́том мы е́здили в Ита́лию; Ка́ждый год мы е́здим в Испа́нию; За́втра мы е́дем в о́тпуск в Ту́рцию.",
+					"Pilih е́хать untuk satu perjalanan sehala: sedang berlaku (Я е́ду домо́й, Saya dalam perjalanan pulang) atau dirancang (За́втра мы е́дем на да́чу, Esok kami pergi ke dacha). Pilih е́здить untuk perjalanan berulang, kebiasaan dan mengembara secara umum: Ка́ждое ле́то мы е́здим на мо́ре (Setiap musim panas kami pergi ke tepi laut), Она́ мно́го е́здит (Dia kerap mengembara). Dalam kala lampau, е́здил juga boleh bermaksud sekali pergi dan balik: Вчера́ я е́здил в Москву́ (Saya pergi ke Moscow dan sudah balik). Tempat tujuan menjawab куда́? dan mengambil в/на + akusatif: в Москву́, на рабо́ту. домо́й (pulang ke rumah) tidak memerlukan kata sendi nama: Я е́ду домо́й. Untuk pergi kepada seseorang, gunakan к + datif: Я е́ду к ба́бушке. Kenderaan menjawab на чём? dan mengambil на + preposisional: на авто́бусе, на по́езде, на маши́не, на велосипе́де. метро́ dan такси́ tidak pernah berubah: на метро́, на такси́. Jika anda menyatakan di mana anda berada ketika itu, bukan cara anda pergi, gunakan в: Я в авто́бусе (Saya di dalam bas).",
+					"Ada dua kesilapan yang lazim. Pertama, “pergi” tidak semestinya идти́. Jika anda naik bas, kereta api atau kereta, katakan Мы е́дем в Петербу́рг на авто́бусе. Jangan gunakan идём atau хо́дим di sini, kerana bunyinya seolah-olah anda berjalan kaki sepanjang jalan. Namun, apabila anda hanya menyatakan tempat yang selalu anda pergi di bandar sendiri (tempat kerja, sekolah, kedai) tanpa menyebut kenderaan, orang Rusia sering tetap berkata ходи́ть: Я хожу́ на рабо́ту к девяти́. Sebaik sahaja anda menyebut kenderaan (на авто́бусе) atau keluar dari bandar, anda memerlukan е́хать atau е́здить. Semua ini tentang manusia. Bagi bas, trem atau kereta api sebagai subjek, orang Rusia sering menggunakan идти́, terutamanya untuk laluan atau ketibaannya: Вот идёт наш авто́бус, Э́тот авто́бус идёт в центр. Anda juga akan mendengar е́дет. Kereta mengambil е́хать: Маши́на е́дет. Kedua, “dia kerap mengembara” atau “dia kerap ke sana” ialah kebiasaan, maka perlu е́здить: Моя́ сестра́ мно́го е́здит. е́дет menggambarkan satu perjalanan yang sedang berlaku, dan itu tidak sesuai dengan мно́го. Ungkapan seperti ча́сто, обы́чно, ка́ждый год dan мно́го ialah petanda baik bahawa anda memerlukan е́здить."
+				],
+				"examples": [
+					{
+						"id": "a2-ehat-ezdit-1",
+						"text": "Мама, я в автобусе, еду домой.",
+						"reading": "Ма́ма, я в авто́бусе, е́ду домо́й.",
+						"translation": "Mak, saya di dalam bas, dalam perjalanan pulang.",
+						"focus": "еду",
+						"distractors": [
+							"езжу",
+							"едет",
+							"едут"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ehat-ezdit-2",
+						"text": "Завтра мы едем на дачу.",
+						"reading": "За́втра мы е́дем на да́чу.",
+						"translation": "Esok kami pergi ke dacha.",
+						"focus": "едем",
+						"distractors": [
+							"ездим",
+							"едут",
+							"едете"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ehat-ezdit-3",
+						"text": "Каждое лето мы ездим на море.",
+						"reading": "Ка́ждое ле́то мы е́здим на мо́ре.",
+						"translation": "Setiap musim panas kami pergi ke tepi laut.",
+						"focus": "ездим",
+						"distractors": [
+							"ездите",
+							"ездят",
+							"ездит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ehat-ezdit-4",
+						"text": "Отец ездит на работу на машине.",
+						"reading": "Оте́ц е́здит на рабо́ту на маши́не.",
+						"translation": "Ayah pergi kerja dengan kereta.",
+						"focus": "машине",
+						"distractors": [
+							"машину",
+							"машины",
+							"машина"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ehat-ezdit-5",
+						"text": "Анна едет в Москву на поезде.",
+						"reading": "А́нна е́дет в Москву́ на по́езде.",
+						"translation": "Anna sedang dalam perjalanan ke Moscow dengan kereta api.",
+						"focus": "поезде",
+						"distractors": [
+							"поезд",
+							"поезду",
+							"поезда"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ehat-ezdit-6",
+						"text": "Мы едем в Петербург на автобусе.",
+						"reading": "Мы е́дем в Петербу́рг на авто́бусе.",
+						"translation": "Kami pergi ke St. Petersburg dengan bas.",
+						"focus": "едем",
+						"distractors": [
+							"идём",
+							"ходим",
+							"едут"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ehat-ezdit-7",
+						"text": "Моя сестра много ездит.",
+						"reading": "Моя́ сестра́ мно́го е́здит.",
+						"translation": "Kakak saya kerap mengembara.",
+						"focus": "ездит",
+						"distractors": [
+							"едет",
+							"ездят",
+							"ездишь"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ехать",
+					"ездить"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Went and came back: ходил and был",
+			"lesson": {
+				"id": "a2-hodil-byl",
+				"level": "a2",
+				"title": "Pergi dan sudah balik: ходи́л dan был",
+				"summary": "Untuk menyatakan bahawa anda pergi ke sesuatu tempat dan sudah balik, gunakan kala lampau ходи́ть atau е́здить, atau был sahaja: Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре. Untuk seseorang yang sedang dalam perjalanan ketika itu, gunakan шёл atau е́хал.",
+				"pattern": [
+					"Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре",
+					"ходи́л, е́здил + куда́? (в/на + akusatif) — был + где? (в/на + preposisional)",
+					"шёл, шла, шли; е́хал, е́хала, е́хали = sedang dalam perjalanan ketika itu"
+				],
+				"body": [
+					"Kala lampau ходи́ть dan е́здить menggambarkan perjalanan pergi dan balik: anda pergi ke sesuatu tempat dan sekarang sudah kembali. Вчера́ я ходи́л в кино́ bermaksud “semalam saya pergi ke pawagam” (dan sudah pulang). Bentuk ini juga menggambarkan perjalanan yang berulang: Ра́ньше я ча́сто ходи́л в бассе́йн (Dahulu saya kerap pergi ke kolam renang). Bentuknya sekata: ходи́л, ходи́ла, ходи́ли; е́здил, е́здила, е́здили. Gunakan е́здить apabila kenderaan menjadi sebahagian daripada perjalanan, terutamanya ke luar bandar (на мо́ре, на да́чу, в друго́й го́род): Ле́том мы е́здили на мо́ре (Pada musim panas kami pergi ke tepi laut). Bagi tempat di bandar sendiri, seperti pawagam, teater, klinik atau kedai, orang Rusia biasanya berkata ходи́л walaupun mereka naik bas atau metro, kerana yang penting ialah kunjungannya, bukan cara ke sana: Вчера́ я ходи́л в теа́тр. Bahasa Rusia sangat kerap menyatakan hal yang sama dengan был: Вчера́ я был в теа́тре. Untuk satu perjalanan, kedua-dua ayat itu sama maknanya, dan anda akan selalu mendengar kedua-duanya. Untuk kebiasaan, dengan ungkapan seperti ча́сто, ка́ждый день atau ра́ньше, kekalkan ходи́л atau е́здил, seperti dalam ayat tentang kolam renang, dan jangan gantikan dengan был. Apabila anda mengira bilangan kunjungan, был juga boleh: Я был в Москве́ два ра́за (Saya pernah ke Moscow dua kali).",
+					"Kedua-dua cara ini memerlukan soalan dan kasus yang berlainan. ходи́л dan е́здил ialah kata kerja gerakan, jadi menjawab куда́? dan mengambil в/на + akusatif: ходи́л в теа́тр, е́здила на да́чу. был hanya memberitahu di mana anda berada, jadi menjawab где? dan mengambil в/на + preposisional: был в теа́тре, была́ на да́че. Ingat bentuk был: он был, она́ была́, оно́ бы́ло, они́ бы́ли, dan sentiasa вы бы́ли. Dengan не, tekanan berpindah kepada не dalam bentuk maskulin, neuter dan jamak: я не был в Москве́ disebut seperti satu kata, NE-byl, dan begitu juga neuter dan jamak berbunyi NE-bylo dan NE-byli. Bentuk feminin mengekalkan tekanan pada akhiran: она́ не была́ там. Soalannya juga ada dua: Где ты был? atau Куда́ ты ходи́л? Dengan orang, kata sendi namanya turut berubah: ходи́л к врачу́ (к + datif), tetapi был у врача́ (у + genitif). Rumah ada dua kata sendiri: домо́й menjawab куда́? (Я иду́ домо́й), до́ма menjawab где? (Я был до́ма). Perhatikan bahawa Вчера́ я был до́ма bermaksud “semalam saya berada di rumah”, bukan “saya pulang ke rumah lalu datang balik”.",
+					"Kala lampau идти́ dan е́хать berfungsi secara berlainan. шёл, шла, шли dan е́хал, е́хала, е́хали menggambarkan perjalanan yang masih berlangsung ketika itu, selalunya sebagai latar untuk perkara lain: Ива́н шёл домо́й и слу́шал му́зыку (Ivan berjalan pulang sambil mendengar muzik). Bentuk ini tidak memberitahu bahawa orang itu sudah balik. Kata pergi dalam bahasa Melayu boleh membawa tiga makna ini, jadi tanyalah diri anda apa yang anda maksudkan. Perjalanan pergi dan balik yang sudah selesai ialah ходи́л, е́здил atau был, dan perjalanan yang sedang berlangsung ialah шёл atau е́хал. Jika orang itu sudah bertolak dan belum balik (mungkin masih dalam perjalanan atau sudah sampai), bahasa Rusia menggunakan пошёл atau пое́хал: Он пое́хал в Москву́ (dia sudah bertolak ke Moscow). Anda akan mempelajari kata kerja ini dalam pelajaran berikutnya. Kesilapan yang paling lazim ialah mencampuradukkan kasus: Вчера́ Макси́м ходи́л в теа́тр, tetapi Вчера́ А́нна была́ в теа́тре. Jangan sekali-kali berkata был в теа́тр, kerana был memerlukan где? dan preposisional."
+				],
+				"examples": [
+					{
+						"id": "a2-hodil-byl-1",
+						"text": "Летом мы ездили на море.",
+						"reading": "Ле́том мы е́здили на мо́ре.",
+						"translation": "Pada musim panas kami pergi ke tepi laut (dan sudah balik).",
+						"focus": "ездили",
+						"distractors": [
+							"ездил",
+							"ездила",
+							"ездят"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-hodil-byl-2",
+						"text": "Вчера Ольга ездила на дачу.",
+						"reading": "Вчера́ О́льга е́здила на да́чу.",
+						"translation": "Semalam Olga pergi ke dacha (dan sudah balik).",
+						"focus": "ездила",
+						"distractors": [
+							"была",
+							"ездил",
+							"ездит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-hodil-byl-3",
+						"text": "Иван шёл домой и слушал музыку.",
+						"reading": "Ива́н шёл домо́й и слу́шал му́зыку.",
+						"translation": "Ivan berjalan pulang sambil mendengar muzik.",
+						"focus": "шёл",
+						"distractors": [
+							"шла",
+							"шли",
+							"идёт"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-hodil-byl-4",
+						"text": "Мы ехали в Москву и смотрели в окно.",
+						"reading": "Мы е́хали в Москву́ и смотре́ли в окно́.",
+						"translation": "Kami dalam perjalanan ke Moscow dan memandang ke luar tingkap.",
+						"focus": "ехали",
+						"distractors": [
+							"ехал",
+							"ехала",
+							"едем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-hodil-byl-5",
+						"text": "Вчера Максим ходил в театр.",
+						"reading": "Вчера́ Макси́м ходи́л в теа́тр.",
+						"translation": "Semalam Maksim pergi ke teater.",
+						"focus": "ходил",
+						"distractors": [
+							"был",
+							"ходила",
+							"ходит"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-hodil-byl-6",
+						"text": "Вчера Анна была в театре.",
+						"reading": "Вчера́ А́нна была́ в теа́тре.",
+						"translation": "Semalam Anna berada di teater.",
+						"focus": "театре",
+						"distractors": [
+							"театр",
+							"театра",
+							"театру"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ходить",
+					"ездить"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Setting off and arriving: пойти, прийти, уйти",
+			"lesson": {
+				"id": "a2-motion-prefixes",
+				"level": "a2",
+				"title": "Bertolak dan tiba: пойти́, прийти́, уйти́",
+				"summary": "Awalan pada идти́ dan е́хать membentuk kata kerja perfektif untuk satu pergerakan lengkap: по- bertolak, при- tiba, у- pergi meninggalkan, в(о)- masuk, вы- keluar. Kata kerja ini tiada kala kini; bentuk konjugasinya bermakna masa depan: я пойду́, он придёт.",
+				"pattern": [
+					"пойти́ (я пойду́), пое́хать (я пое́ду) — bertolak, pergi",
+					"прийти́ (я приду́) — tiba, datang; уйти́ (я уйду́) — pergi meninggalkan",
+					"войти́ (я войду́) — masuk; вы́йти (я вы́йду) — keluar"
+				],
+				"body": [
+					"Letakkan awalan di hadapan идти́ (yang menjadi -йти, manakala в- menjadi во-) dan anda mendapat kata kerja perfektif untuk satu pergerakan lengkap dengan berjalan kaki: пойти́ (bertolak, pergi), прийти́ (tiba, datang), уйти́ (pergi meninggalkan), войти́ (masuk) dan вы́йти (keluar). Awalan yang sama digunakan pada е́хать untuk kenderaan: пое́хать, прие́хать, уе́хать. Dalam pertuturan harian, прийти́ dan уйти́ juga digunakan untuk tiba di atau meninggalkan tempat kerja, sekolah atau rumah di bandar sendiri, walaupun anda naik bas atau metro: Я пришёл на рабо́ту в де́вять. Seperti semua kata kerja perfektif, kata kerja ini tidak mempunyai kala kini. Bentuk yang dikonjugasikan bermakna masa depan: Я пойду́ домо́й (Saya akan pulang), Макси́м придёт в семь (Maksim akan datang pukul tujuh), За́втра мы пое́дем на да́чу (Esok kami akan pergi ke dacha). Anda juga sudah melihat За́втра мы е́дем на да́чу. Itu pun betul: kala kini е́хать boleh digunakan untuk perjalanan yang sudah diatur, seperti “esok kami pergi” tanpa akan dalam bahasa Melayu, manakala пое́дем sekadar menyatakan apa yang akan berlaku.",
+					"Akhirannya sama seperti идти́: приду́, придёшь, придёт, приду́т; уйду́, уйдёшь; войду́, войдёшь. Dalam perfektif вы́йти, tekanan sentiasa pada вы-, maka ё menjadi е: вы́йду, вы́йдешь, вы́йдет, вы́шел. Imperfektif выходи́ть bertekanan seperti ходи́ть: выхожу́, выхо́дишь. Perhatikan ejaan: прийти́ ada й, tetapi приду́ tiada. Dalam kala lampau, kata kerja идти́ dibina daripada шёл: пошёл, пошла́, пошли́; пришёл, пришла́; ушёл, ушла́; вошёл, вошла́; вы́шел, вы́шла. Kata kerja е́хать sekata: пое́хал, прие́хала, уе́хали. Semuanya boleh menyatakan tujuan (куда́?) dengan в/на + akusatif: пойти́ в кино́, прийти́ на рабо́ту, войти́ в класс, вы́йти на у́лицу; домо́й tidak memerlukan kata sendi nama: уйти́ домо́й. Untuk pergi kepada seseorang, gunakan к + datif: прийти́ к дру́гу. уйти́ dan вы́йти juga sering menyatakan dari mana (отку́да?) dengan из atau с + genitif: Дми́трий вы́шел из до́ма в во́семь, ушла́ с конце́рта. Untuk meninggalkan seseorang, gunakan от + genitif: ушла́ от подру́ги. Bagi pergerakan berulang ada pasangan imperfektif: приходи́ть, уходи́ть, входи́ть, выходи́ть, dan untuk kenderaan приезжа́ть, уезжа́ть (dieja dengan -езжа́ть, bukan -е́здить). пойти́ dan пое́хать tidak mempunyai pasangan seperti ini.",
+					"Kata pergi dan datang dalam bahasa Melayu tidak sepadan satu lawan satu dengan kata kerja ini, jadi fikirkan bahagian perjalanan yang anda maksudkan. пойти́ ialah permulaan perjalanan, dan прийти́ ialah penghujungnya. Он пошёл домо́й bermaksud dia sudah bertolak pulang dan mungkin masih dalam perjalanan. Он пришёл домо́й bermaksud dia sudah sampai. Sebab itulah Ива́н уже́ пришёл, он сейча́с до́ма memerlukan пришёл: dengan пошёл, ayat itu bermaksud dia baru bertolak. уйти́ dan вы́йти juga berbeza. вы́йти bermaksud melangkah keluar dari bilik atau bangunan, selalunya sekejap sahaja. Kata ini juga digunakan untuk turun dari bas atau kereta api: Я вы́йду на сле́дующей остано́вке (Saya akan turun di hentian berikutnya). вы́йти из до́ма juga cara biasa untuk menyatakan “keluar rumah” pada waktu pagi: Дми́трий вы́шел из до́ма в во́семь. Ungkapan itu menggambarkan saat dia melangkah keluar, bukan di mana dia berada sekarang. уйти́ bermaksud pergi dan tiada lagi di situ, seperti dalam А́нны нет: она́ ушла́."
+				],
+				"examples": [
+					{
+						"id": "a2-motion-prefixes-1",
+						"text": "Уже поздно, я пойду домой.",
+						"reading": "Уже́ по́здно, я пойду́ домо́й.",
+						"translation": "Sudah lewat, saya akan pulang.",
+						"focus": "пойду",
+						"distractors": [
+							"пойдёт",
+							"пойдут",
+							"пойдёшь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-prefixes-2",
+						"text": "Завтра мы поедем на дачу.",
+						"reading": "За́втра мы пое́дем на да́чу.",
+						"translation": "Esok kami akan pergi ke dacha.",
+						"focus": "поедем",
+						"distractors": [
+							"поедут",
+							"поедешь",
+							"поедет"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-prefixes-3",
+						"text": "Максим придёт в семь часов.",
+						"reading": "Макси́м придёт в семь часо́в.",
+						"translation": "Maksim akan datang pukul tujuh.",
+						"focus": "придёт",
+						"distractors": [
+							"приду",
+							"придут",
+							"прийти"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-prefixes-4",
+						"text": "Учитель вошёл в класс.",
+						"reading": "Учи́тель вошёл в класс.",
+						"translation": "Guru itu masuk ke dalam kelas.",
+						"focus": "вошёл",
+						"distractors": [
+							"вошли",
+							"войти",
+							"войду"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-prefixes-5",
+						"text": "Дмитрий вышел из дома в восемь.",
+						"reading": "Дми́трий вы́шел из до́ма в во́семь.",
+						"translation": "Dmitri keluar dari rumah pukul lapan.",
+						"focus": "вышел",
+						"distractors": [
+							"вышла",
+							"вышли",
+							"вошёл"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-prefixes-6",
+						"text": "Анны нет: она ушла.",
+						"reading": "А́нны нет: она́ ушла́.",
+						"translation": "Anna tiada di sini: dia sudah pergi.",
+						"focus": "ушла",
+						"distractors": [
+							"пришла",
+							"ушёл",
+							"ушли"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-prefixes-7",
+						"text": "Иван уже пришёл, он сейчас дома.",
+						"reading": "Ива́н уже́ пришёл, он сейча́с до́ма.",
+						"translation": "Ivan sudah sampai, dia ada di rumah sekarang.",
+						"focus": "пришёл",
+						"distractors": [
+							"пошёл",
+							"пришла",
+							"пришли"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"пойти",
+					"поехать",
+					"прийти",
+					"уйти",
+					"войти",
+					"выйти"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Short adjectives: рад, готов, занят, должен",
+			"lesson": {
+				"id": "a2-short-adj",
+				"level": "a2",
+				"title": "Kata adjektif pendek: рад, гото́в, за́нят, до́лжен",
+				"summary": "Kata adjektif pendek seperti рад, гото́в, за́нят dan до́лжен hanya digunakan sebagai predikat (Ма́ма занята́), tidak pernah sebagai penerang yang melekat pada kata nama. Bentuknya berubah mengikut jantina tatabahasa dan bilangan, bukan mengikut kasus.",
+				"pattern": [
+					"рад, ра́да, ра́ды; гото́в, гото́ва, гото́вы; за́нят, занята́, за́няты",
+					"бо́лен, больна́, больны́; согла́сен, согла́сна, согла́сны",
+					"до́лжен, должна́, должны́ + infinitif: Я до́лжен рабо́тать."
+				],
+				"body": [
+					"Kata adjektif pendek mempunyai akhiran yang sangat pendek: tiada akhiran untuk maskulin, -а untuk feminin dan -ы untuk jamak (-и selepas к, г, х, ж, ш, ч, щ, seperti dalam хороши́), dan -о untuk neuter. Yang lazim ialah рад (gembira), гото́в (bersedia), за́нят (sibuk), бо́лен (sakit), согла́сен (setuju; Я согла́сен = saya setuju) dan до́лжен (mesti, perlu). Pelajari tekanan bersama-sama bentuknya, kerana dalam sesetengah kata tekanan berpindah ke akhiran: за́нят, занята́, за́няты; бо́лен, больна́, больны́; до́лжен, должна́, должны́. Perhatikan juga bahawa е dalam бо́лен, согла́сен dan до́лжен hanya muncul dalam bentuk maskulin: больна́, согла́сна, должна́.",
+					"Kata adjektif pendek bersesuai dengan subjek dari segi jantina dan bilangan. Dengan я dan ты, bentuknya bergantung pada siapa yang bercakap atau mendengar: lelaki berkata Я рад, dan perempuan berkata Я ра́да. Вы sentiasa mengambil bentuk jamak: Вы гото́вы? Dalam kala kini tiada kata kerja, tetapi dalam kala lampau dan kala depan anda menambah быть: Мари́я была́ больна́, За́втра я бу́ду за́нят. до́лжен diikuti infinitif: Ива́н до́лжен рабо́тать (Ivan perlu bekerja). Dengan до́лжен, bentuk быть biasanya datang selepasnya: Я до́лжен был рабо́тать (Saya terpaksa bekerja ketika itu), Она́ должна́ была́ позвони́ть (Dia sepatutnya menelefon), Я до́лжен бу́ду рабо́тать (Saya akan perlu bekerja). рад juga sering digabungkan dengan infinitif: Мы ра́ды вас ви́деть (Kami gembira berjumpa anda). Kata ini juga mengambil datif: Я рад тебе́ (Saya gembira awak ada di sini), Мы ра́ды пода́рку (Kami gembira dengan hadiah itu). согла́сен mengambil с + instrumental: Мы согла́сны с ва́ми (Kami setuju dengan anda).",
+					"Kata adjektif pendek sentiasa menjadi predikat: ia menyatakan keadaan subjek (Ма́ма больна́ = Emak sakit). Dalam ungkapan tetap, subjeknya sering digugurkan: Рад вас ви́деть! Рад познако́миться! Kata adjektif pendek tidak boleh melekat pada kata nama sebagai penerang, seperti “yang sakit” dalam “emak yang sakit”, dan tidak mempunyai akhiran kasus. Jadi больна́ ма́ма dengan makna “emak yang sakit” adalah salah, dan begitu juga для больна́ ма́мы. Untuk menerangkan kata nama, dan dalam mana-mana kasus selain nominatif, anda memerlukan kata adjektif penuh: О́льга купи́ла лека́рство для больно́й ма́мы (Olga membeli ubat untuk emaknya yang sakit). Bandingkan Ма́ма больна́ (Emak sakit) dengan больна́я ма́ма (emak yang sakit). Berhati-hati dengan за́нят: orang yang sibuk ialah занято́й челове́к; за́нятый bermaksud “sudah diduduki, sudah diambil”, seperti dalam за́нятое ме́сто (tempat duduk yang sudah ada orang). рад dan до́лжен langsung tidak mempunyai bentuk penuh dengan makna ini, jadi hanya muncul sebagai predikat."
+				],
+				"examples": [
+					{
+						"id": "a2-short-adj-1",
+						"text": "Мы очень рады вас видеть.",
+						"reading": "Мы о́чень ра́ды вас ви́деть.",
+						"translation": "Kami sangat gembira berjumpa anda.",
+						"focus": "рады",
+						"distractors": [
+							"рад",
+							"рада"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-short-adj-2",
+						"text": "Мама сегодня занята.",
+						"reading": "Ма́ма сего́дня занята́.",
+						"translation": "Emak sibuk hari ini.",
+						"focus": "занята",
+						"distractors": [
+							"занят",
+							"заняты",
+							"занято"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-short-adj-3",
+						"text": "Анна, ты готова?",
+						"reading": "А́нна, ты гото́ва?",
+						"translation": "Anna, awak sudah bersedia?",
+						"focus": "готова",
+						"distractors": [
+							"готов",
+							"готовы",
+							"готово"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-short-adj-4",
+						"text": "Завтра Иван должен работать.",
+						"reading": "За́втра Ива́н до́лжен рабо́тать.",
+						"translation": "Esok Ivan perlu bekerja.",
+						"focus": "должен",
+						"distractors": [
+							"должна",
+							"должны",
+							"должно"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-short-adj-5",
+						"text": "Вчера Мария была больна.",
+						"reading": "Вчера́ Мари́я была́ больна́.",
+						"translation": "Semalam Maria sakit.",
+						"focus": "больна",
+						"distractors": [
+							"болен",
+							"больны",
+							"больно"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-short-adj-6",
+						"text": "Мы согласны с вами.",
+						"reading": "Мы согла́сны с ва́ми.",
+						"translation": "Kami setuju dengan anda.",
+						"focus": "согласны",
+						"distractors": [
+							"согласен",
+							"согласна"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-short-adj-7",
+						"text": "Ольга купила лекарство для больной мамы.",
+						"reading": "О́льга купи́ла лека́рство для больно́й ма́мы.",
+						"translation": "Olga membeli ubat untuk emaknya yang sakit.",
+						"focus": "больной",
+						"distractors": [
+							"больна",
+							"больная",
+							"болен"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"рад",
+					"готов",
+					"занят",
+					"должен",
+					"болен",
+					"согласен"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Comparative: больше, лучше, интереснее",
+			"lesson": {
+				"id": "a2-comparative",
+				"level": "a2",
+				"title": "Darjah perbandingan: бо́льше, лу́чше, интере́снее",
+				"summary": "Darjah perbandingan menyatakan bahawa sesuatu lebih besar, lebih baik atau lebih menarik daripada yang lain. Anda menggunakannya setiap kali membandingkan dua orang, benda atau tempat.",
+				"pattern": [
+					"интере́сный → интере́снее, бы́стрый → быстре́е",
+					"Москва́ бо́льше, чем Петербу́рг. / Москва́ бо́льше Петербу́рга.",
+					"гора́здо лу́чше, намно́го доро́же (jauh lebih baik, jauh lebih mahal)"
+				],
+				"body": [
+					"Dalam bahasa Melayu kita menambah kata lebih; dalam bahasa Rusia kata adjektif itu sendiri berubah. Kebanyakannya membentuk darjah perbandingan dengan -ее pada pangkal kata: интере́сный (menarik) → интере́снее, бы́стрый (cepat) → быстре́е, тёплый (hangat) → тепле́е, ме́дленный (perlahan) → ме́дленнее. Dalam pertuturan harian anda juga mendengar -ей (быстре́й), tetapi -ее ialah bentuk tulisan yang biasa. Bagi banyak kata adjektif dua suku kata, tekanan berpindah ke akhiran (быстре́е, тепле́е, нове́е). Yang lebih panjang biasanya mengekalkan tekanannya (интере́снее, краси́вее), tetapi beberapa kata yang sangat lazim turut memindahkannya: холо́дный → холодне́е, весёлый → веселе́е, тяжёлый → тяжеле́е. Akhiran bentuk perbandingan ini tidak pernah berubah. Bentuknya sama untuk он, она́, оно́ dan они́, dan kata yang sama juga berfungsi sebagai kata adverba: Он говори́т быстре́е (Dia bercakap lebih cepat). Bentuk pendek ini tidak diletakkan di hadapan kata nama. Gunakannya untuk menyatakan sesuatu tentang kata nama itu, biasanya selepasnya: Э́тот фильм интере́снее (Filem ini lebih menarik). Untuk “filem yang lebih menarik”, gunakan бо́лее + kata adjektif biasa: бо́лее интере́сный фильм.",
+					"Beberapa kata adjektif yang sangat lazim mempunyai bentuk sendiri yang perlu dihafal: хоро́ший → лу́чше (lebih baik), плохо́й → ху́же (lebih buruk), большо́й → бо́льше (lebih besar, lebih banyak), ма́ленький → ме́ньше (lebih kecil, kurang), дешёвый → деше́вле (lebih murah), дорого́й → доро́же (lebih mahal), ста́рый → ста́рше (lebih tua), молодо́й → моло́же (lebih muda). Yang lain menukar konsonan terakhir dan juga berakhir dengan -е: бли́зкий → бли́же (lebih dekat), далёкий → да́льше (lebih jauh), высо́кий → вы́ше (lebih tinggi), лёгкий → ле́гче (lebih mudah, lebih ringan), просто́й → про́ще (lebih ringkas), коро́ткий → коро́че (lebih pendek). Dengan kata nama, бо́льше dan ме́ньше bermaksud “lebih banyak” dan “kurang”, dan kata nama itu dalam genitif: бо́льше вре́мени (lebih banyak masa), ме́ньше книг (kurang buku). Gunakan ста́рше untuk usia orang dan juga bangunan atau bandar: Э́тот дом ста́рше того́. Untuk “lebih muda”, anda boleh berkata моло́же atau мла́дше: Оле́г мла́дше А́нны. Untuk benda, “lebih baharu” ialah нове́е, bukan моло́же: Мой телефо́н нове́е, чем твой. Jika maksudnya lebih lusuh atau lama dipakai, bukan usia, katakan старе́е: Э́то пальто́ старе́е, чем то. Untuk “jauh lebih” baik atau murah, letakkan гора́здо atau намно́го di hadapannya: гора́здо лу́чше, намно́го деше́вле. Jangan gunakan о́чень di sini. “О́чень лу́чше” salah, sama seperti “sangat lebih baik” dalam bahasa Melayu.",
+					"Untuk “daripada”, ada dua pilihan. Yang pertama ialah чем, dengan koma di hadapannya. Selepas чем, benda kedua berada dalam kasus yang sama dengan yang pertama, jadi apabila anda membandingkan dua subjek, kedua-duanya dalam nominatif: А́нна ста́рше, чем Оле́г. Begitu juga: У А́нны бо́льше книг, чем у Оле́га. Pilihan kedua ialah menggugurkan чем dan meletakkan benda kedua dalam genitif (кого́? чего́?): А́нна ста́рше Оле́га, Москва́ бо́льше Петербу́рга, мой брат ста́рше меня́. Genitif ini pendek dan sangat lazim apabila anda membandingkan dua benda dalam nominatif. Jika benda yang dibandingkan disertai kata sendi nama (у Оле́га, в Москве́), anda mesti menggunakan чем: katakan У А́нны бо́льше книг, чем у Оле́га, bukan “У А́нны бо́льше книг Оле́га” (bunyinya seperti “Anna ada lebih banyak buku Oleg”). Anda juga memerlukan чем selepas бо́лее + kata adjektif: Э́то бо́лее интере́сный фильм, чем тот. Dengan kata yang tidak mempunyai genitif, seperti вчера́ atau здесь, anda hanya boleh menggunakan чем: Сего́дня пого́да лу́чше, чем вчера́. Pelajar sering mencampurkan kedua-duanya lalu berkata “чем Оле́га”. Jangan buat begitu: katakan sama ada ста́рше, чем Оле́г atau ста́рше Оле́га."
+				],
+				"examples": [
+					{
+						"id": "a2-comparative-1",
+						"text": "Этот фильм интереснее, чем книга.",
+						"reading": "Э́тот фильм интере́снее, чем кни́га.",
+						"translation": "Filem ini lebih menarik daripada bukunya.",
+						"focus": "интереснее",
+						"distractors": [
+							"интересный",
+							"интересно"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-2",
+						"text": "Сегодня погода лучше, чем вчера.",
+						"reading": "Сего́дня пого́да лу́чше, чем вчера́.",
+						"translation": "Cuaca hari ini lebih baik daripada semalam.",
+						"focus": "лучше",
+						"distractors": [
+							"хорошая",
+							"хороший",
+							"хорошо"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-3",
+						"text": "Мой брат старше меня.",
+						"reading": "Мой брат ста́рше меня́.",
+						"translation": "Saudara lelaki saya lebih tua daripada saya.",
+						"focus": "меня",
+						"distractors": [
+							"я",
+							"мне",
+							"мной"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-4",
+						"text": "Такси гораздо дороже автобуса.",
+						"reading": "Такси́ гора́здо доро́же авто́буса.",
+						"translation": "Teksi jauh lebih mahal daripada bas.",
+						"focus": "гораздо",
+						"distractors": [
+							"очень",
+							"такой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-5",
+						"text": "Москва больше Петербурга.",
+						"reading": "Москва́ бо́льше Петербу́рга.",
+						"translation": "Moscow lebih besar daripada St. Petersburg.",
+						"focus": "Петербурга",
+						"distractors": [
+							"Петербург",
+							"Петербурге"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-6",
+						"text": "Говорите, пожалуйста, медленнее.",
+						"reading": "Говори́те, пожа́луйста, ме́дленнее.",
+						"translation": "Tolong bercakap lebih perlahan.",
+						"focus": "медленнее",
+						"distractors": [
+							"медленный",
+							"медленная"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-7",
+						"text": "Анна старше, чем Олег.",
+						"reading": "А́нна ста́рше, чем Оле́г.",
+						"translation": "Anna lebih tua daripada Oleg.",
+						"focus": "Олег",
+						"distractors": [
+							"Олега",
+							"Олегу"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"чем",
+					"гораздо",
+					"намного"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Superlative: самый",
+			"lesson": {
+				"id": "a2-superlative",
+				"level": "a2",
+				"title": "Darjah penghabisan: са́мый + kata adjektif",
+				"summary": "Untuk menyatakan “yang paling besar” atau “yang paling cantik”, letakkan са́мый di hadapan kata adjektif. Kedua-dua kata itu bersesuai dengan kata nama dari segi jantina tatabahasa, bilangan dan kasus.",
+				"pattern": [
+					"са́мый большо́й го́род / са́мая краси́вая у́лица",
+					"са́мое ста́рое зда́ние / са́мые интере́сные кни́ги",
+					"… в ми́ре, в го́роде, в Росси́и"
+				],
+				"body": [
+					"Cara paling mudah untuk membentuk darjah penghabisan ialah meletakkan са́мый (paling) di hadapan kata adjektif biasa. Berbeza dengan paling, yang tidak berubah, са́мый sendiri ialah kata adjektif dengan akhiran yang sama seperti но́вый, maka ia bersesuai dengan kata nama sama seperti kata adjektif yang kedua: са́мый большо́й го́род (bandar yang paling besar), са́мая краси́вая у́лица (jalan yang paling cantik), са́мое ста́рое зда́ние (bangunan yang paling lama), са́мые интере́сные кни́ги (buku-buku yang paling menarik). Kata adjektif itu sendiri mengekalkan bentuk panjangnya yang biasa. Tiada akhiran khas di sini, hanya dua kata adjektif sebelah-menyebelah dalam jantina, bilangan dan kasus yang sama (ejaan akhirannya boleh berbeza, seperti dalam са́мый большо́й).",
+					"Kedua-dua kata itu juga berubah kasus bersama-sama, jadi anda akan bertemu са́мый dalam setiap kasus: Мы живём в са́мом ста́ром до́ме (Kami tinggal di rumah yang paling lama), Я покажу́ тебе́ са́мую краси́вую у́лицу (Saya akan tunjukkan kepada awak jalan yang paling cantik). Untuk menyatakan di mana sesuatu itu paling besar, paling baik dan sebagainya, tambah в atau на + preposisional: в ми́ре (di dunia), в го́роде (di bandar), в Росси́и (di Rusia), в на́шей семье́ (dalam keluarga kami), на на́шей у́лице (di jalan kami). Contohnya: Байка́л — са́мое глубо́кое о́зеро в ми́ре. Untuk memilih satu daripada sekumpulan, anda juga boleh menggunakan из + genitif: са́мый высо́кий из нас (yang paling tinggi antara kami). Kata adjektif лу́чший sendiri sudah bermaksud “terbaik”: мой лу́чший друг (kawan baik saya). Dalam pertuturan harian anda juga akan mendengar са́мый лу́чший друг. Jangan kelirukan лу́чший (terbaik, kata adjektif biasa) dengan bentuk perbandingan лу́чше (lebih baik): “са́мый лу́чше” salah.",
+					"Jangan campuradukkan darjah penghabisan dengan darjah perbandingan. Apabila anda membandingkan dua benda, gunakan darjah perbandingan dan чем: Мой дом бо́льше, чем твой (Rumah saya lebih besar daripada rumah awak). Apabila satu benda menonjol dalam seluruh kumpulan, gunakan са́мый: Мой дом са́мый большо́й на на́шей у́лице (Rumah saya paling besar di jalan kami). Jadi са́мый tidak pernah digabungkan dengan чем, dan tidak pernah juga dengan bentuk perbandingan: “са́мый бо́льше” salah. Са́мый juga hanya digabungkan dengan kata adjektif, tidak pernah dengan kata kerja atau kata adverba. Untuk menyatakan bahawa seseorang melakukan sesuatu paling baik, gunakan bentuk perbandingan + всех (daripada semua orang) atau всего́ (daripada segala-galanya): Она́ поёт лу́чше всех (Dia menyanyi paling baik), Я бо́льше всего́ люблю́ чай (Saya paling suka teh)."
+				],
+				"examples": [
+					{
+						"id": "a2-superlative-1",
+						"text": "Это самый большой город в стране.",
+						"reading": "Э́то са́мый большо́й го́род в стране́.",
+						"translation": "Ini bandar yang paling besar di negara ini.",
+						"focus": "самый",
+						"distractors": [
+							"самая",
+							"самое",
+							"самые"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-2",
+						"text": "Это самая красивая улица в городе.",
+						"reading": "Э́то са́мая краси́вая у́лица в го́роде.",
+						"translation": "Ini jalan yang paling cantik di bandar ini.",
+						"focus": "красивая",
+						"distractors": [
+							"красивый",
+							"красивое",
+							"красивее"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-3",
+						"text": "Байкал — самое глубокое озеро в мире.",
+						"reading": "Байка́л — са́мое глубо́кое о́зеро в ми́ре.",
+						"translation": "Baikal ialah tasik yang paling dalam di dunia.",
+						"focus": "самое",
+						"distractors": [
+							"самый",
+							"самая",
+							"самые"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-4",
+						"text": "Мы живём в самом старом доме на нашей улице.",
+						"reading": "Мы живём в са́мом ста́ром до́ме на на́шей у́лице.",
+						"translation": "Kami tinggal di rumah yang paling lama di jalan kami.",
+						"focus": "самом",
+						"distractors": [
+							"самый",
+							"самого",
+							"самым"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-5",
+						"text": "Анна — самая умная студентка в группе.",
+						"reading": "А́нна — са́мая у́мная студе́нтка в гру́ппе.",
+						"translation": "Anna ialah pelajar yang paling pandai dalam kumpulan itu.",
+						"focus": "умная",
+						"distractors": [
+							"умный",
+							"умнее",
+							"умное"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-6",
+						"text": "Какие самые интересные места в Москве?",
+						"reading": "Каки́е са́мые интере́сные места́ в Москве́?",
+						"translation": "Apakah tempat-tempat yang paling menarik di Moscow?",
+						"focus": "самые",
+						"distractors": [
+							"самый",
+							"самая",
+							"самое"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-7",
+						"text": "Мой дом больше, чем твой.",
+						"reading": "Мой дом бо́льше, чем твой.",
+						"translation": "Rumah saya lebih besar daripada rumah awak.",
+						"focus": "больше",
+						"distractors": [
+							"самый большой",
+							"большой"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"самый"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Relative clauses: который",
+			"lesson": {
+				"id": "a2-kotoryi",
+				"level": "a2",
+				"title": "Klausa relatif: кото́рый (yang)",
+				"summary": "Кото́рый menggabungkan dua ayat dan bermaksud “yang”. Jantina tatabahasa dan bilangannya mengikut kata nama yang dirujuk, tetapi kasusnya mengikut klausanya sendiri.",
+				"pattern": [
+					"дом, кото́рый стои́т в це́нтре",
+					"де́вушка, кото́рую я ви́жу",
+					"друг, с кото́рым я рабо́таю"
+				],
+				"body": [
+					"Кото́рый berfungsi seperti yang dalam bahasa Melayu: kata ini memulakan klausa baharu yang menerangkan kata nama. Bezanya, yang tidak pernah berubah, manakala кото́рый mempunyai akhiran kata adjektif biasa seperti но́вый: кото́рый (maskulin), кото́рая (feminin), кото́рое (neuter), кото́рые (jamak). Jantina dan bilangannya sentiasa mengikut kata nama yang dirujuk: дом, кото́рый…, у́лица, кото́рая…, письмо́, кото́рое…, кни́ги, кото́рые… Bahasa Rusia sentiasa meletakkan koma sebelum klausa кото́рый (sebelum kata sendi nama, jika ada: друг, с кото́рым…), dan satu koma lagi selepas klausa itu jika ayat bersambung: Дом, кото́рый стои́т в це́нтре, о́чень ста́рый (Rumah yang terletak di pusat bandar itu sangat lama).",
+					"Kasus кото́рый ialah soal lain, dan di sinilah anda perlu berfikir. Tanyalah apa peranan кото́рый dalam klausanya sendiri. Jika menjadi subjek, kasusnya nominatif: де́вушка, кото́рая живёт здесь (gadis yang tinggal di sini). Jika menjadi objek, kasusnya akusatif: де́вушка, кото́рую я ви́жу (gadis yang saya nampak). Seperti pada kata adjektif, akusatif maskulin dan jamak serupa dengan nominatif bagi benda (дом, кото́рый я купи́л; кни́ги, кото́рые ты купи́л) dan serupa dengan genitif bagi manusia dan haiwan (друг, кото́рого я зна́ю; друзья́, кото́рых я зна́ю). Sesetengah kata kerja memerlukan kasus lain, dan кото́рый mengambilnya: друг, кото́рому я звоню́ (kawan yang saya telefon). Selepas kata sendi nama, кото́рый mengambil kasus yang diperlukan oleh kata sendi nama itu: друг, с кото́рым я рабо́таю (kawan yang bekerja dengan saya), го́род, в кото́ром я живу́ (bandar tempat saya tinggal). Dalam bahasa Melayu, kita boleh berkata “bandar tempat saya tinggal” tanpa yang dan tanpa kata sendi nama. Bahasa Rusia tidak boleh begitu: кото́рый tidak pernah digugurkan, dan kata sendi nama sentiasa datang tepat di hadapannya.",
+					"Kesilapan yang paling lazim ialah menyalin kasus kata nama utama. Dalam Я зна́ю де́вушку, кото́рая живёт здесь, kata де́вушку dalam akusatif kerana menjadi objek зна́ю. Namun di dalam klausa itu, gadis itulah yang tinggal di sini, iaitu subjek, maka кото́рая dalam nominatif. Hal yang sebaliknya juga berlaku: dalam Вот де́вушка, кото́рую я ви́жу, kata nama utama dalam nominatif tetapi кото́рую dalam akusatif. Sentiasa cari kata kerja klausa kedua dan ajukan soalan sekali lagi: кто? что? кого́? кому́? с кем? в чём? Jawapannya memberitahu anda kasus кото́рый."
+				],
+				"examples": [
+					{
+						"id": "a2-kotoryi-1",
+						"text": "Я живу в доме, который стоит в центре.",
+						"reading": "Я живу́ в до́ме, кото́рый стои́т в це́нтре.",
+						"translation": "Saya tinggal di rumah yang terletak di pusat bandar.",
+						"focus": "который",
+						"distractors": [
+							"котором",
+							"которая",
+							"которого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kotoryi-2",
+						"text": "Вот девушка, которую я вижу каждый день.",
+						"reading": "Вот де́вушка, кото́рую я ви́жу ка́ждый день.",
+						"translation": "Itulah gadis yang saya nampak setiap hari.",
+						"focus": "которую",
+						"distractors": [
+							"которая",
+							"которой",
+							"который"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kotoryi-3",
+						"text": "Это мой друг, с которым я работаю.",
+						"reading": "Э́то мой друг, с кото́рым я рабо́таю.",
+						"translation": "Ini kawan saya yang bekerja dengan saya.",
+						"focus": "которым",
+						"distractors": [
+							"который",
+							"которого",
+							"которой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kotoryi-4",
+						"text": "Город, в котором я живу, очень красивый.",
+						"reading": "Го́род, в кото́ром я живу́, о́чень краси́вый.",
+						"translation": "Bandar tempat saya tinggal sangat cantik.",
+						"focus": "котором",
+						"distractors": [
+							"который",
+							"которой",
+							"которым"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kotoryi-5",
+						"text": "Где книги, которые ты купил?",
+						"reading": "Где кни́ги, кото́рые ты купи́л?",
+						"translation": "Mana buku-buku yang awak beli?",
+						"focus": "которые",
+						"distractors": [
+							"которая",
+							"которую",
+							"который"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kotoryi-6",
+						"text": "Я знаю девушку, которая живёт здесь.",
+						"reading": "Я зна́ю де́вушку, кото́рая живёт здесь.",
+						"translation": "Saya kenal gadis yang tinggal di sini.",
+						"focus": "которая",
+						"distractors": [
+							"которую",
+							"которой"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-kotoryi-7",
+						"text": "Это письмо, которое пришло вчера.",
+						"reading": "Э́то письмо́, кото́рое пришло́ вчера́.",
+						"translation": "Ini surat yang sampai semalam.",
+						"focus": "которое",
+						"distractors": [
+							"который",
+							"которая",
+							"которого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"который"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Ordinal numbers and dates",
+			"lesson": {
+				"id": "a2-dates",
+				"level": "a2",
+				"title": "Nombor ordinal dan tarikh: пе́рвое ма́я, пе́рвого ма́я",
+				"summary": "Nombor ordinal (pertama, kedua, ketiga) ialah kata adjektif dalam bahasa Rusia. Anda menggunakannya untuk tarikh: Сего́дня пе́рвое ма́я (hari ini 1 Mei), tetapi пе́рвого ма́я (pada 1 Mei).",
+				"pattern": [
+					"пе́рвый, второ́й, тре́тий, четвёртый, пя́тый…",
+					"Како́е сего́дня число́? — Сего́дня пе́рвое ма́я.",
+					"пе́рвого ма́я (pada 1 Mei) / в две ты́сячи два́дцать четвёртом году́ (pada tahun 2024)"
+				],
+				"body": [
+					"Nombor ordinal ialah kata adjektif dan mengambil akhiran kata adjektif biasa: пе́рвый (pertama), второ́й (kedua), тре́тий (ketiga), четвёртый (keempat), пя́тый (kelima), шесто́й (keenam), седьмо́й (ketujuh), восьмо́й (kelapan), девя́тый (kesembilan), деся́тый (kesepuluh). Kata ini bersesuai dengan kata namanya: второ́й день (hari kedua), пе́рвая неде́ля (minggu pertama), тре́тье упражне́ние (latihan ketiga). Тре́тий agak tidak sekata: semua bentuknya yang lain ada ь sebelum akhiran: тре́тья, тре́тье, тре́тьи, тре́тьего, тре́тьему, тре́тьем (на тре́тьем ку́рсе, pada tahun ketiga di universiti). Dalam nombor gabungan, hanya kata terakhir berbentuk ordinal: два́дцать пе́рвый (kedua puluh satu), две ты́сячи два́дцать четвёртый. Untuk tarikh, anda juga memerlukan nombor ke-11 hingga ke-20 dan ke-30: оди́ннадцатый, двена́дцатый, трина́дцатый, четы́рнадцатый, пятна́дцатый, шестна́дцатый, семна́дцатый, восемна́дцатый, девятна́дцатый, двадца́тый, тридца́тый. Perhatikan tekanan: два́дцать tetapi двадца́тый, три́дцать tetapi тридца́тый. Orang Rusia mengira tingkat dari aras tanah: пе́рвый эта́ж ialah tingkat bawah, jadi тре́тий эта́ж ialah tingkat dua mengikut kiraan yang biasa di Malaysia (tingkat bawah, tingkat satu, tingkat dua).",
+					"Tarikh ialah nombor ordinal neuter (bersesuai dengan kata число́, “hari bulan”) diikuti nama bulan dalam genitif: Сего́дня пе́рвое ма́я (Hari ini 1 Mei), Сего́дня двена́дцатое ию́ня. Untuk bertanya tarikh, katakan Како́е сего́дня число́? Apabila sesuatu berlaku pada sesuatu tarikh, seluruh tarikh itu masuk ke dalam genitif, tanpa kata sendi nama: пе́рвого ма́я (pada 1 Mei), Мой день рожде́ния восьмо́го ма́рта. Untuk bertanya pada tarikh berapa sesuatu berlaku, katakan Како́го числа́? (Pada berapa hari bulan?) Nama bulan dalam genitif ialah: января́, февраля́, ма́рта, апре́ля, ма́я, ию́ня, ию́ля, а́вгуста, сентября́, октября́, ноября́, декабря́.",
+					"Untuk tahun, gunakan в + preposisional. Sekali lagi, hanya kata terakhir berbentuk ordinal, kini dalam preposisional: в две ты́сячи два́дцать четвёртом году́ (pada tahun 2024). Perhatikan bentuk khas году́ selepas в. Tahun sebelum 2000 berfungsi dengan cara yang sama, dan ты́сяча tidak berubah: в ты́сяча девятьсо́т девяно́сто пя́том году́ (pada tahun 1995). Tarikh penuh dengan tahun meletakkan tahun dalam genitif: пе́рвого ма́я две ты́сячи два́дцать четвёртого го́да. Dalam tulisan, anda boleh menggunakan angka sahaja: в 2024 году́.",
+					"Dalam bahasa Melayu, tarikh itu sendiri tidak berubah (“Hari ini 5 Mac”, “pada 5 Mac”), tetapi bahasa Rusia mengubah kasusnya. Apabila anda menyebut tarikh hari itu, gunakan nominatif neuter: Сего́дня пя́тое ма́рта, Како́е сего́дня число́? (Dalam pertuturan anda juga akan mendengar Сего́дня пя́того ма́рта, tetapi pelajarilah nominatif.) Apabila anda menyatakan bila sesuatu berlaku, gunakan genitif: Мы встре́тимся пя́того ма́рта (Kita akan berjumpa pada 5 Mac). Jangan terjemahkan “pada” dengan в atau на di hadapan tarikh yang ada hari bulan: пя́того ма́рта sahaja sudah bermaksud “pada 5 Mac”. Jika anda menyebut bulan sahaja, gunakan в + preposisional: в ма́рте (pada bulan Mac), в сентябре́ (pada bulan September)."
+				],
+				"examples": [
+					{
+						"id": "a2-dates-1",
+						"text": "Я учусь на третьем курсе.",
+						"reading": "Я учу́сь на тре́тьем ку́рсе.",
+						"translation": "Saya belajar di universiti, tahun ketiga.",
+						"focus": "третьем",
+						"distractors": [
+							"третий",
+							"третьего",
+							"третья"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dates-2",
+						"text": "Анна приедет восьмого марта.",
+						"reading": "А́нна прие́дет восьмо́го ма́рта.",
+						"translation": "Anna akan datang pada 8 Mac.",
+						"focus": "восьмого",
+						"distractors": [
+							"восьмое",
+							"восьмой",
+							"восьмом"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dates-3",
+						"text": "Сегодня пятое марта.",
+						"reading": "Сего́дня пя́тое ма́рта.",
+						"translation": "Hari ini 5 Mac.",
+						"focus": "пятое",
+						"distractors": [
+							"пятый",
+							"пятая",
+							"пятым"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dates-4",
+						"text": "Занятия начинаются первого сентября.",
+						"reading": "Заня́тия начина́ются пе́рвого сентября́.",
+						"translation": "Kelas bermula pada 1 September.",
+						"focus": "первого",
+						"distractors": [
+							"первое",
+							"первый",
+							"первом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dates-5",
+						"text": "Мы познакомились в две тысячи двадцатом году.",
+						"reading": "Мы познако́мились в две ты́сячи двадца́том году́.",
+						"translation": "Kami berkenalan pada tahun 2020.",
+						"focus": "двадцатом",
+						"distractors": [
+							"двадцатый",
+							"двадцатого",
+							"двадцать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dates-6",
+						"text": "Это мой первый урок русского языка.",
+						"reading": "Э́то мой пе́рвый уро́к ру́сского языка́.",
+						"translation": "Ini pelajaran bahasa Rusia saya yang pertama.",
+						"focus": "первый",
+						"distractors": [
+							"первая",
+							"первое",
+							"первого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Time expressions: через, назад, на, с … до",
+			"lesson": {
+				"id": "a2-time-expr",
+				"level": "a2",
+				"title": "Ungkapan masa: че́рез, наза́д, на, с … до",
+				"summary": "Frasa pendek yang menentukan masa sesuatu perbuatan: че́рез час (sejam lagi), два го́да наза́д (dua tahun lalu), на неде́лю (untuk seminggu, dirancang lebih awal), с девяти́ до пяти́ (dari pukul sembilan hingga lima), в тече́ние дня (dalam masa sehari itu) dan ка́ждый день (setiap hari).",
+				"pattern": [
+					"че́рез + akusatif: че́рез час, че́рез неде́лю; akusatif + наза́д: год наза́д",
+					"на + akusatif, tempoh dirancang: на неде́лю, на ме́сяц; ка́ждый день (akusatif, tanpa kata sendi nama)",
+					"с + genitif … до + genitif: с девяти́ до пяти́; в тече́ние + genitif: в тече́ние дня"
+				],
+				"body": [
+					"Че́рез dengan akusatif bermaksud “… lagi” apabila anda mengira ke hadapan dari sekarang: че́рез час (sejam lagi), че́рез мину́ту (seminit lagi), че́рез неде́лю (seminggu lagi), че́рез два го́да (dua tahun lagi). Dalam cerita, че́рез juga boleh dikira dari satu ketika dalam cerita itu, “… kemudian”: Он уе́хал и че́рез неде́лю верну́лся (Dia pergi dan kembali seminggu kemudian). Наза́д bermaksud “… lalu” dan, seperti dalam bahasa Melayu, datang selepas frasa masa: неде́лю наза́д (seminggu lalu), два го́да наза́д (dua tahun lalu), пять лет наза́д (lima tahun lalu). Dalam kedua-dua hal, frasa masa itu dalam akusatif, yang hanya kelihatan pada kata berakhiran -а atau -я dan pada kata adjektif yang menyertainya: мину́та menjadi мину́ту, неде́ля menjadi неде́лю, ка́ждая неде́ля menjadi ка́ждую неде́лю, manakala kata seperti час atau год tidak berubah (че́рез час, че́рез год). Dengan nombor, gunakan bentuk yang sudah anda tahu: два дня, две неде́ли, пять мину́т. Awas dengan че́рез день: boleh bermaksud “sehari kemudian”, tetapi sangat kerap bermaksud “selang sehari” (Я хожу́ в бассе́йн че́рез день, Saya pergi ke kolam renang selang sehari). Untuk sehari dari sekarang, orang Rusia biasanya berkata за́втра (esok) sahaja. Jangan gunakan в untuk “seminggu lagi”: в неде́лю bermaksud “setiap minggu”, seperti раз в неде́лю (sekali seminggu). Untuk masa yang diperlukan bagi menyelesaikan sesuatu, bahasa Rusia menggunakan за: Я прочита́л кни́гу за неде́лю (Saya habis membaca buku itu dalam masa seminggu).",
+					"На dengan akusatif menyatakan tempoh yang dirancang atau dipersetujui lebih awal, biasanya dengan kata kerja seperti е́хать, приходи́ть, брать atau дава́ть: Мы е́дем на да́чу на неде́лю (Kami pergi ke dacha untuk seminggu), Да́йте мне кни́гу на ме́сяц (Pinjamkan saya buku itu untuk sebulan). Untuk permulaan dan penghujung, gunakan с dan до, kedua-duanya dengan genitif: с девяти́ до пяти́ (dari pukul sembilan hingga lima), с утра́ до ве́чера (dari pagi sampai malam), с понеде́льника до пя́тницы (dari Isnin hingga Jumaat). Dengan hari dan tarikh, anda juga akan sering melihat по dengan akusatif, yang merangkumi hari terakhir: с понеде́льника по пя́тницу (dari Isnin hingga Jumaat, termasuk Jumaat). В тече́ние dengan genitif bermaksud “sepanjang” atau “dalam masa” dan bunyinya agak formal, lazim dalam urusan kerja, ramalan dan teks rasmi: в тече́ние дня (dalam masa sehari itu), в тече́ние неде́ли (dalam masa seminggu). Ejaannya berakhir dengan -е, bukan -и. Dalam percakapan harian, orang Rusia sering berkata днём (pada waktu siang) atau сего́дня (hari ini) sahaja: Я позвоню́ вам сего́дня (Saya akan menelefon anda hari ini). Jangan kelirukan в тече́ние дня dengan весь день, yang bermaksud “sepanjang hari tanpa henti”: Он рабо́тал весь день (Dia bekerja sepanjang hari). Akhir sekali, “setiap” ialah ка́ждый, dan seluruh frasa itu dalam akusatif tanpa kata sendi nama: ка́ждый день (setiap hari), ка́ждое у́тро (setiap pagi), ка́ждую суббо́ту (setiap Sabtu).",
+					"Dalam bahasa Melayu, “selama setahun” boleh digunakan untuk dua maksud, dan bahasa Rusia membezakannya. Untuk berapa lama sesuatu benar-benar berlangsung, gunakan akusatif sahaja tanpa kata sendi nama: А́нна жила́ в Ло́ндоне год (Anna tinggal di London selama setahun), Мы жда́ли час (Kami menunggu selama sejam). На hanya untuk tempoh yang dirancang, yang ditentukan pada permulaan, biasanya dengan kata kerja pergi, memberi atau mengambil: А́нна е́дет в Ло́ндон на ме́сяц (Anna pergi ke London untuk sebulan). Jadi jangan letakkan на selepas жить atau ждать untuk menyatakan berapa lama: gunakan kata masa itu sahaja. Namun оста́ться (tinggal, tidak pergi) boleh mengambil на apabila tempohnya dirancang: Я оста́нусь у вас на неде́лю (Saya akan tinggal di rumah anda untuk seminggu). Ujian ringkas: jika tempoh itu menyatakan berapa lama perbuatan itu sendiri berlangsung, jangan gunakan kata sendi nama; biasanya kata kerjanya imperfektif: жил, ждал, рабо́тал. Jika tempoh itu menyatakan berapa lama hasilnya dirancang untuk bertahan, gunakan на. Dengan kata kerja seperti уе́хать, дать atau взять, sentiasa gunakan на: Он уе́хал на год (Dia pergi untuk setahun), bukan Он уе́хал год."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expr-1",
+						"text": "Я позвоню тебе через минуту.",
+						"reading": "Я позвоню́ тебе́ че́рез мину́ту.",
+						"translation": "Saya akan menelefon awak seminit lagi.",
+						"focus": "минуту",
+						"distractors": [
+							"минута",
+							"минуты",
+							"минутой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-2",
+						"text": "Иван приехал в Москву три года назад.",
+						"reading": "Ива́н прие́хал в Москву́ три го́да наза́д.",
+						"translation": "Ivan datang ke Moscow tiga tahun lalu.",
+						"focus": "назад",
+						"distractors": [
+							"через",
+							"после",
+							"до"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-3",
+						"text": "Мама дала мне машину на неделю.",
+						"reading": "Ма́ма дала́ мне маши́ну на неде́лю.",
+						"translation": "Emak meminjamkan keretanya kepada saya untuk seminggu.",
+						"focus": "на неделю",
+						"distractors": [
+							"неделю",
+							"в неделю",
+							"неделей"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-4",
+						"text": "Я работаю с девяти до пяти.",
+						"reading": "Я рабо́таю с девяти́ до пяти́.",
+						"translation": "Saya bekerja dari pukul sembilan hingga pukul lima.",
+						"focus": "девяти",
+						"distractors": [
+							"девять",
+							"девятью",
+							"девятом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-5",
+						"text": "Я позвоню вам в течение дня.",
+						"reading": "Я позвоню́ вам в тече́ние дня.",
+						"translation": "Saya akan menelefon anda dalam masa sehari ini.",
+						"focus": "дня",
+						"distractors": [
+							"день",
+							"днём",
+							"дню"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-6",
+						"text": "Каждую субботу мы ходим в бассейн.",
+						"reading": "Ка́ждую суббо́ту мы хо́дим в бассе́йн.",
+						"translation": "Setiap Sabtu kami pergi ke kolam renang.",
+						"focus": "Каждую",
+						"distractors": [
+							"Каждая",
+							"Каждой",
+							"Каждый"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-7",
+						"text": "Анна жила в Лондоне год.",
+						"reading": "А́нна жила́ в Ло́ндоне год.",
+						"translation": "Anna pernah tinggal di London selama setahun.",
+						"focus": "год",
+						"distractors": [
+							"на год",
+							"года",
+							"годом"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"через",
+					"назад",
+					"в течение",
+					"каждый"
+				]
+			}
+		}
+	]
+}

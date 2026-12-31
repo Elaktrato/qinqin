@@ -1,0 +1,1162 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading English: spelling and the IPA",
+			"lesson": {
+				"id": "sounds-reading-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Membaca bahasa Inggeris: ejaan dan lambang sebutan (IPA)",
+				"summary": "Ejaan bahasa Inggeris sering tidak menunjukkan sebutannya: though, through dan cough berbunyi jauh berbeza. Oleh itu, pelajaran sebutan memaparkan sebutan British bagi setiap contoh dalam IPA di antara garis condong, dengan ː untuk vokal panjang dan ˈ sebelum suku kata yang bertekanan.",
+				"pattern": [
+					"though /ðəʊ/, through /θɹuː/, cough /kɒf/: huruf yang sama, bunyi yang jauh berbeza",
+					"ː = vokal panjang: sheep /ʃiːp/; ˈ terletak sebelum suku kata yang bertekanan: mother /ˈmʌðə/",
+					"lambang yang perlu dikenali: æ ʌ ɒ ə ɜː θ ð ŋ w ɹ; sebutan Amerika diberi label US"
+				],
+				"body": [
+					"Dalam bahasa Melayu, anda hampir selalu dapat membaca dengan betul perkataan yang belum pernah anda lihat; yang meragukan biasanya hanya huruf e, sama ada pepet atau taling. Dalam bahasa Inggeris, hal ini sering tidak dapat dilakukan, kerana ejaannya mencerminkan keadaan lebih 500 tahun dahulu, sedangkan sebutannya telah banyak berubah sejak itu. Gabungan huruf ough berbunyi /əʊ/ dalam though (walaupun), /uː/ dalam through (melalui), /ɒf/ dalam cough (batuk) dan /ʌf/ dalam enough (cukup). Sebaliknya, satu bunyi ditulis dengan banyak cara: /ʌ/ terdapat dalam cup (cawan), mother (ibu) dan country (negara). Oleh itu, pelajari sebutan bersama-sama setiap perkataan baharu, dan jangan bergantung pada hurufnya.",
+					"Untuk itu, dalam pelajaran sebutan, aplikasi ini menunjukkan sebutan setiap contoh dalam IPA, iaitu Abjad Fonetik Antarabangsa, di antara dua garis condong, seperti yang ditulis oleh kamus aplikasi. Sebutan yang dipaparkan ialah bahasa Inggeris British baku (sering dipanggil RP, Received Pronunciation, iaitu sebutan neutral di selatan England). Dua tanda sentiasa anda perlukan. Tanda ː memanjangkan vokal: ship (kapal) /ʃɪp/ mempunyai i pendek, manakala sheep (biri-biri) /ʃiːp/ mempunyai i panjang. Garis tegak kecil ˈ terletak sebelum suku kata yang bertekanan: mother /ˈmʌðə/ bertekanan di depan, sedangkan weekend (hujung minggu) /ˌwiːkˈɛnd/ bertekanan di belakang dalam bahasa Inggeris British; garis rendah ˌ menunjukkan tekanan sekunder. Dalam ayat, perkataan pendek yang hanya mempunyai satu suku kata biasanya diberi ˈ hanya apabila bertekanan.",
+					"Sebahagian lambang ini mungkin baharu bagi anda. /æ/ ialah e taling yang sangat terbuka, hampir menjadi a, seperti dalam cat (kucing) /kæt/. /ʌ/ ialah a yang pendek, seperti dalam cup /kʌp/. /ɒ/ ialah o yang pendek dan terbuka, seperti dalam hot (panas) /hɒt/. /ə/, yang dipanggil schwa, ialah bunyi lemah seperti e pepet dalam emas; inilah vokal yang paling kerap dalam bahasa Inggeris. /ɜː/ ialah bunyi panjang yang dekat dengan e pepet, tanpa membundarkan bibir, seperti dalam bird (burung) /bɜːd/. /θ/ dan /ð/ ialah dua bunyi th, yang disebut dengan lidah di antara gigi: think (berfikir) /θɪŋk/, this (ini) /ðɪs/. /ŋ/ ialah ng dalam abang, tanpa bunyi g selepasnya. /w/ disebut dengan bibir bundar seperti u yang pendek, seperti w dalam wang. /ɹ/ pula ialah r bahasa Inggeris, yang tidak digetarkan dan tidak disebut di kerongkong. Kebanyakan bunyi ini mempunyai pelajaran sendiri pada tahap ini.",
+					"Bahasa Inggeris Amerika berbunyi lain dalam banyak perkataan, dan anda akan sering mendengarnya dalam filem dan di Internet. Apabila aplikasi menunjukkan sebutan Amerika, sebutan itu diberi label US. Dalam bahasa Inggeris British baku, glass (gelas, kaca) mempunyai /ɑː/ panjang, iaitu /ɡlɑːs/, manakala dalam bahasa Inggeris Amerika vokalnya /æ/. Selain itu, dalam sebutan British baku, r selepas vokal tidak disebut selagi tiada vokal yang mengikutinya: water (air) ialah /ˈwɔːtə/, tanpa r di hujung. Lambang sebutan dalam aplikasi ini sentiasa British, selagi tiada label US."
+				],
+				"words": [
+					"through",
+					"though",
+					"cough",
+					"enough",
+					"mother",
+					"glass",
+					"water"
+				],
+				"examples": [
+					{
+						"id": "sounds-reading-ipa-1",
+						"text": "We walked through the park.",
+						"reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+						"translation": "Kami telah berjalan merentasi taman itu.",
+						"focus": "through",
+						"distractors": [
+							"throw",
+							"threw"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-2",
+						"text": "I've got a bad cough.",
+						"reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+						"translation": "Saya batuk teruk.",
+						"focus": "cough",
+						"distractors": [
+							"coff",
+							"cought"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-3",
+						"text": "It was cold, though.",
+						"reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+						"translation": "Tapi cuaca sejuk waktu itu.",
+						"focus": "though",
+						"distractors": [
+							"through",
+							"thought"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-4",
+						"text": "My mother comes on Sundays.",
+						"reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+						"translation": "Ibu saya datang pada setiap hari Ahad.",
+						"focus": "mother",
+						"distractors": [
+							"muther",
+							"mather"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-5",
+						"text": "Thank you for the photos.",
+						"reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+						"translation": "Terima kasih atas gambar-gambar itu.",
+						"focus": "Thank",
+						"distractors": [
+							"Sank",
+							"Tank"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-6",
+						"text": "She's learning German.",
+						"reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+						"translation": "Dia sedang belajar bahasa Jerman.",
+						"focus": "learning",
+						"distractors": [
+							"lerning",
+							"leaning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-7",
+						"text": "We had a lovely weekend.",
+						"reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+						"translation": "Kami telah menikmati hujung minggu yang menyeronokkan.",
+						"focus": "weekend",
+						"distractors": [
+							"weakend",
+							"wiikend"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-8",
+						"text": "Can I have a glass of water?",
+						"reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+						"translation": "Boleh saya dapatkan segelas air?",
+						"focus": "glass",
+						"distractors": [
+							"grass",
+							"glas"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The two th sounds",
+			"lesson": {
+				"id": "sounds-th",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Dua bunyi th: /θ/ dalam think dan /ð/ dalam this",
+				"summary": "Huruf th mempunyai dua bunyi: /θ/ tidak bersuara seperti dalam think, three, bath dan /ð/ bersuara seperti dalam this, the, mother. Bagi kedua-duanya, hujung lidah berada di antara gigi. Jika diganti dengan t, d, s, z atau f, sering terhasil perkataan lain: three menjadi tree.",
+				"pattern": [
+					"/θ/ tidak bersuara: think, three, bath; /ð/ bersuara: this, the, mother, then",
+					"letakkan hujung lidah sedikit di antara gigi dan biarkan udara mengalir di atasnya",
+					"bukan s, z, f, t atau d: think/sink, three/tree, then/den, thin/fin"
+				],
+				"body": [
+					"Bunyi th sukar bagi ramai penutur bahasa Melayu kerana bunyi ini tiada dalam kata asli bahasa Melayu. Jika anda pernah belajar membaca al-Quran, anda mungkin sudah mengenalinya: /θ/ seperti huruf tha (ث) dan /ð/ seperti huruf dhal (ذ). Cara menyebutnya mudah: letakkan hujung lidah dengan longgar di antara gigi kacip atas dan bawah, atau pada bahagian belakang gigi atas, dan biarkan udara mengalir keluar di antara lidah dengan gigi. Lidah boleh kelihatan sedikit. Jika pita suara tidak bergetar, anda mendengar /θ/ seperti dalam think (berfikir) /θɪŋk/, three (tiga) /θɹiː/ dan bath (tab mandi) /bɑːθ/. Jika anda menambah suara sehingga berdengung, anda mendengar /ð/ seperti dalam this (ini) /ðɪs/, the (kata sandang tentu) /ðə/ dan mother (ibu) /ˈmʌðə/. Letakkan jari pada leher: anda merasa getaran semasa menyebut /ð/, tetapi tidak semasa menyebut /θ/.",
+					"Ejaan tidak menunjukkan bunyi th yang mana dipakai, tetapi ada panduan mudah. Kata tugas yang pendek dan kerap mempunyai /ð/: the, this, that (itu), they (mereka), then (kemudian), there (di sana), with (dengan). Di antara dua vokal, bunyinya biasanya juga /ð/: mother, father (bapa), brother (saudara lelaki), weather (cuaca). Kebanyakan perkataan lain mempunyai /θ/, terutama di awal kata: think, three, thin (nipis, kurus), thank (berterima kasih), dan di akhir kata: bath, month (bulan), north (utara). Jika ragu-ragu, lihat lambang sebutan dalam aplikasi.",
+					"Ramai pelajar menggantikan th dengan bunyi yang sudah biasa, dan hal ini boleh menyebabkan perkataan disalah faham. Think menjadi sink (tenggelam), thin menjadi sin (dosa) atau fin (sirip), three menjadi tree (pokok) atau free (bebas), dan then menjadi den (sarang binatang) atau zen. Penutur bahasa Melayu selalunya memakai t dan d: tree dan bukan three, den dan bukan then. Ada juga pelajar yang memakai s, seperti I sink so dan bukan I think so (saya rasa begitu). Elakkan kedua-duanya. Latih pasangan think dan sink, three dan tree, then dan den, thin dan fin perlahan-lahan satu demi satu, dan pastikan lidah benar-benar menyentuh gigi semasa menyebut th.",
+					"Di beberapa kawasan di England, penutur jati menyebut f dan v sebagai ganti th, misalnya fink untuk think. Namun, sebutan itu dianggap dialek dan bukan contoh untuk anda ikuti. Dengan /θ/ dan /ð/ yang jelas, sebutan anda terus kedengaran lebih semula jadi, dan tiada sesiapa perlu meneka sama ada anda berfikir atau tenggelam."
+				],
+				"words": [
+					"think",
+					"three",
+					"thin",
+					"bath",
+					"this",
+					"mother",
+					"then"
+				],
+				"examples": [
+					{
+						"id": "sounds-th-1",
+						"text": "I think it's going to rain.",
+						"reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+						"translation": "Saya rasa hujan akan turun.",
+						"focus": "think",
+						"distractors": [
+							"sink",
+							"fink",
+							"tink"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-2",
+						"text": "We've got three children.",
+						"reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+						"translation": "Kami mempunyai tiga orang anak.",
+						"focus": "three",
+						"distractors": [
+							"tree",
+							"sree"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-3",
+						"text": "This is my mother.",
+						"reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+						"translation": "Ini ibu saya.",
+						"focus": "mother",
+						"distractors": [
+							"mudder",
+							"muzzer"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-4",
+						"text": "The bath is full of water.",
+						"reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+						"translation": "Tab mandi itu penuh dengan air.",
+						"focus": "bath",
+						"distractors": [
+							"bass",
+							"baff"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-5",
+						"text": "We had dinner, and then we watched a film.",
+						"reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+						"translation": "Kami makan malam, kemudian kami menonton filem.",
+						"focus": "then",
+						"distractors": [
+							"den",
+							"zen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-6",
+						"text": "The soup is too thin.",
+						"reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+						"translation": "Sup ini terlalu cair.",
+						"focus": "thin",
+						"distractors": [
+							"fin",
+							"sin",
+							"tin"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-7",
+						"text": "I think the sink is blocked.",
+						"reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+						"translation": "Saya rasa singki itu tersumbat.",
+						"focus": "think",
+						"distractors": [
+							"sink",
+							"fink"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "w, v and the English r",
+			"lesson": {
+				"id": "sounds-w-v-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "w, v dan r bahasa Inggeris",
+				"summary": "/w/ disebut dengan bibir bundar seperti u pendek (wine, we), manakala /v/ dengan gigi atas pada bibir bawah (vine, very). Bunyi r /ɹ/ tidak digetarkan dan tidak disebut di kerongkong. Selepas vokal, r gugur dalam sebutan British baku (car, hard), kecuali jika diikuti vokal.",
+				"pattern": [
+					"/w/ bibir bundar, tanpa gigi: wine, we, west; /v/ gigi pada bibir: vine, very, vest",
+					"/ɹ/: hujung lidah naik tetapi tidak menyentuh apa-apa; jangan digetarkan, jangan di kerongkong",
+					"tiada r selepas vokal: car /kɑː/, hard /hɑːd/; r sebelum vokal: far away /ˈfɑːɹ əˈweɪ/"
+				],
+				"body": [
+					"Bunyi /w/ dalam bahasa Inggeris dekat dengan w dalam wang atau warna. Sebenarnya bunyi ini ialah u pendek yang terus meluncur ke vokal berikutnya: bundarkan bibir seperti hendak mencium, kemudian bukakannya. Gigi tidak menyentuh bibir. Begitulah bunyi we (kami, kita) /wiː/, wine (wain) /waɪn/ dan west (barat) /wɛst/. Bunyi /v/ pula lain: gigi atas terletak ringan pada bibir bawah dan pita suara bergetar, seperti dalam very (sangat) /ˈvɛɹi/, vine (pokok anggur) /vaɪn/ dan vest (baju dalam) /vɛst/. Dalam bahasa Melayu, v hanya terdapat dalam kata pinjaman seperti universiti dan vitamin, maka ada penutur yang menyebutnya seperti w atau f. Akibatnya, very menjadi wery atau fery. Ada pula yang terlalu berhati-hati lalu menyebut vine dan bukan wine, atau vest dan bukan west. Latih pasangan wine dan vine, west dan vest di hadapan cermin: semasa menyebut w, gigi tidak kelihatan; semasa menyebut v, gigi kelihatan pada bibir.",
+					"Bunyi r bahasa Inggeris, yang ditulis /ɹ/, bukan r yang digetarkan dengan hujung lidah seperti dalam rumah, dan bukan juga r kerongkong seperti dalam beberapa dialek Melayu. Angkat hujung lidah ke arah lelangit di belakang gigi atas tanpa menyentuh apa-apa, dan bundarkan bibir sedikit. Terhasillah bunyi lembut yang hampir seperti vokal, seperti dalam red (merah) /ɹɛd/, rain (hujan) /ɹeɪn/ dan very /ˈvɛɹi/. Lidah tidak boleh bergetar, dan tiada geseran di kerongkong.",
+					"Dalam sebutan British baku, r disebut hanya apabila diikuti vokal. Selepas vokal dan sebelum konsonan atau jeda, r tidak disebut, tetapi vokal sebelumnya sering menjadi panjang: car (kereta) /kɑː/, hard (sukar, keras) /hɑːd/, more (lebih) /mɔː/, work (kerja) /wɜːk/. Hal ini sedikit serupa dengan besar atau pasar dalam pertuturan ramai orang Malaysia, yang r akhirnya juga tidak kedengaran. Namun, jika perkataan berikutnya bermula dengan vokal, r muncul semula dan menghubungkan kedua-dua perkataan: far (jauh) sendirian ialah /fɑː/, tetapi far away (jauh dari sini) ialah /ˈfɑːɹ əˈweɪ/. Ini dipanggil linking r (r penghubung). Dalam bahasa Inggeris Amerika pula, r biasanya disebut di semua kedudukan, termasuk dalam car dan hard. Sebutan itu betul di sana, tetapi bukan sebutan British yang ditunjukkan oleh aplikasi ini."
+				],
+				"words": [
+					"wine",
+					"vine",
+					"west",
+					"very",
+					"car",
+					"far",
+					"more",
+					"hard"
+				],
+				"examples": [
+					{
+						"id": "sounds-w-v-r-1",
+						"text": "Would you like a glass of wine?",
+						"reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+						"translation": "Anda mahu segelas wain?",
+						"focus": "wine",
+						"distractors": [
+							"vine",
+							"vain"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-2",
+						"text": "We were very tired.",
+						"reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+						"translation": "Kami sangat letih waktu itu.",
+						"focus": "very",
+						"distractors": [
+							"wery",
+							"fery"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-3",
+						"text": "She lives in the west of England.",
+						"reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+						"translation": "Dia tinggal di bahagian barat England.",
+						"focus": "west",
+						"distractors": [
+							"vest",
+							"vets"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-4",
+						"text": "We went for a walk in the rain.",
+						"reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+						"translation": "Kami telah pergi berjalan-jalan dalam hujan.",
+						"focus": "went",
+						"distractors": [
+							"vent",
+							"want"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-5",
+						"text": "It was a hard day at work.",
+						"reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+						"translation": "Hari itu hari yang sukar di tempat kerja.",
+						"focus": "hard",
+						"distractors": [
+							"had",
+							"heart"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-6",
+						"text": "I'll have a bit more.",
+						"reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+						"translation": "Saya nak tambah sedikit lagi.",
+						"focus": "more",
+						"distractors": [
+							"mow",
+							"mower"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-7",
+						"text": "Is it far away?",
+						"reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+						"translation": "Jauhkah tempat itu?",
+						"focus": "far",
+						"distractors": [
+							"for",
+							"fur"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-8",
+						"text": "My brother's car is red.",
+						"reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+						"translation": "Kereta abang saya berwarna merah.",
+						"focus": "red",
+						"distractors": [
+							"led",
+							"wed"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Short and long vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Vokal pendek dan panjang: ship dan sheep",
+				"summary": "Bahasa Inggeris mempunyai banyak pasangan vokal yang berbeza dari segi kualiti bunyi dan sering juga panjangnya: ship/sheep, full/fool, cat/cut/cart, bed/bad, hot/heart, serta /ɜː/ panjang dalam bird. Jika tertukar, terhasil perkataan lain. Ejaan tidak menunjukkan vokal dengan pasti.",
+				"pattern": [
+					"ship /ɪ/ – sheep /iː/; full /ʊ/ – fool /uː/; bed /ɛ/ – bad /æ/",
+					"cat /æ/ – cut /ʌ/ – cart /ɑː/; hot /ɒ/ – heart /ɑː/; bird /ɜː/",
+					"panjang dan kualiti bunyi berubah bersama-sama: /ɪ/ lebih terbuka daripada /iː/"
+				],
+				"body": [
+					"Dalam bahasa Melayu, panjang pendek vokal tidak membezakan makna, maka pasangan ini perlu dilatih dengan sengaja. Dalam bahasa Inggeris, yang berubah bukan sahaja panjangnya tetapi juga kualiti bunyinya. /ɪ/ pendek dalam ship (kapal) /ʃɪp/ terbuka dan longgar, lebih kurang seperti i kedua dalam bilik, manakala /iː/ panjang dalam sheep (biri-biri) /ʃiːp/ tegang, seperti i dalam ibu yang dipanjangkan. Begitu juga, /ʊ/ dalam full (penuh) /fʊl/ pendek dan longgar, lebih kurang seperti u kedua dalam duduk, manakala /uː/ dalam fool (orang bodoh) /fuːl/ panjang, seperti u dalam buku yang dipanjangkan. Jadi, bunyi yang hampir serupa sudah anda kenali; anda cuma perlu memilih vokal yang betul bagi setiap perkataan Inggeris.",
+					"Yang lebih sukar ialah bunyi-bunyi a, kerana ejaan Melayu hanya mempunyai satu a yang jelas, seperti dalam mata pada suku kata pertama. /æ/ dalam cat (kucing) /kæt/ dan bad (buruk) /bæd/ sangat terbuka: sebut e taling dan buka mulut luas-luas, hampir sampai ke a. /ʌ/ dalam cut (memotong) /kʌt/ dan cup (cawan) /kʌp/ ialah a yang pendek, dekat dengan a pertama dalam makan, dengan rahang yang longgar. /ɑː/ dalam cart (kereta sorong) /kɑːt/ dan heart (jantung, hati) /hɑːt/ ialah a yang panjang dan dalam, dari bahagian belakang mulut. Selain itu, ada /ɒ/ dalam hot (panas) /hɒt/, iaitu o yang pendek dan terbuka, lebih terbuka daripada o dalam kotak. Penutur bahasa Melayu mudah menukar /æ/ menjadi /ɛ/, iaitu e taling biasa; akibatnya bad menjadi bed (katil) /bɛd/.",
+					"Vokal panjang /ɜː/ dalam bird (burung) /bɜːd/, work (kerja) dan learn (belajar) tiada padanan yang tepat dalam bahasa Melayu. Bunyi yang paling dekat ialah e pepet dalam emas, tetapi panjang dan lebih jelas, dengan bibir yang rata dan tidak dibundarkan. Bunyi r tidak disebut, walaupun hurufnya ditulis. Jangan pula menjadikannya e taling yang diikuti r.",
+					"Jangan bergantung pada ejaan bagi vokal-vokal ini. /iː/ terdapat dalam sheep, sea (laut), people (orang) dan machine (mesin); /ʌ/ dalam cut, son (anak lelaki) dan blood (darah); /ɜː/ dalam bird, word (perkataan), heard (telah mendengar) dan turn (memusing). Bagi perkataan baharu, lihat lambang sebutannya dan sebut pasangan ini kuat-kuat secara berselang-seli: ship dan sheep, full dan fool, cat, cut dan cart. Apabila anda sendiri dapat membezakannya, anda juga lebih mudah mendengar perbezaannya."
+				],
+				"words": [
+					"ship",
+					"sheep",
+					"full",
+					"fool",
+					"cat",
+					"cut",
+					"cart",
+					"bad",
+					"hot",
+					"heart",
+					"bird"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "I said ship, not sheep.",
+						"reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+						"translation": "Saya kata kapal, bukan biri-biri.",
+						"focus": "ship",
+						"distractors": [
+							"sheep",
+							"shep"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "The sheep are in the field.",
+						"reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+						"translation": "Biri-biri itu berada di padang ragut.",
+						"focus": "sheep",
+						"distractors": [
+							"ship",
+							"shape"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "This bottle is full.",
+						"reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+						"translation": "Botol ini penuh.",
+						"focus": "full",
+						"distractors": [
+							"fool",
+							"fall"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Don't be a fool!",
+						"reading": "/ˈdəʊnt bi ə ˈfuːl/",
+						"translation": "Janganlah jadi orang bodoh!",
+						"focus": "fool",
+						"distractors": [
+							"full",
+							"fall"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Can you cut the bread?",
+						"reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+						"translation": "Boleh awak potong roti itu?",
+						"focus": "cut",
+						"distractors": [
+							"cat",
+							"curt"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "I had a bad day.",
+						"reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+						"translation": "Hari saya teruk tadi.",
+						"focus": "bad",
+						"distractors": [
+							"bed",
+							"bud"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "It's too hot in here.",
+						"reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+						"translation": "Di dalam ini terlalu panas.",
+						"focus": "hot",
+						"distractors": [
+							"heart",
+							"hat",
+							"hut"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "The birds are singing.",
+						"reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+						"translation": "Burung-burung sedang berkicau.",
+						"focus": "birds",
+						"distractors": [
+							"boards",
+							"buds"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Voiced sounds at the end of a word",
+			"lesson": {
+				"id": "sounds-final-voicing",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Konsonan bersuara di akhir kata: dog bukan dock",
+				"summary": "Dalam bahasa Inggeris, b, d, g, v dan z kekal bersuara di akhir kata: dog bukan dock, eyes bukan ice, prize bukan price. Vokal sebelumnya juga lebih panjang. Jika bunyi akhir ini disebut tanpa suara, seperti yang biasa berlaku dalam bahasa Melayu, sering terhasil perkataan lain.",
+				"pattern": [
+					"bersuara di akhir kata: dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+					"eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, of /ɒv/ – off /ɒf/",
+					"vokal lebih panjang sebelum konsonan bersuara: bad lebih panjang daripada bat"
+				],
+				"body": [
+					"Dalam pertuturan bahasa Melayu, b, d dan g di akhir kata sering kehilangan suara: kita menulis sebab dan masjid, tetapi ramai yang menyebutnya seperti sebap dan masjit. Hal ini berlaku tanpa disedari. Dalam bahasa Inggeris, kebiasaan ini mengelirukan, kerana banyak perkataan hanya dibezakan oleh bunyi terakhir: dog (anjing) /dɒɡ/ dan dock (limbungan) /dɒk/, bad (buruk) /bæd/ dan bat (kelawar, kayu pemukul) /bæt/, eyes (mata) /aɪz/ dan ice (ais) /aɪs/, prize (hadiah) /pɹaɪz/ dan price (harga) /pɹaɪs/, leave (pergi, meninggalkan) /liːv/ dan leaf (daun) /liːf/. Jika anda menyebut t dan bukan d, atau s dan bukan z, pendengar akan mendengar perkataan yang lain.",
+					"Petunjuk terpenting bagi telinga sebenarnya bukan konsonan itu sendiri, tetapi vokal sebelumnya: vokal itu jauh lebih panjang sebelum bunyi bersuara. Vokal dalam bad lebih panjang daripada vokal dalam bat, dan /aɪ/ dalam eyes lebih panjang daripada dalam ice. Konsonan akhirnya pula lembut dan bersuara, tetapi tidak berlebihan: jangan tambah schwa, iaitu jangan sebut doggə. Berlatihlah begini: sebut vokal dengan tenang dan panjang, kekalkan suara hingga ke hujung, dan tutup dengan lembut dengan b, d, g, v atau z. Kemudian bandingkan dengan pasangannya yang pendek dan keras.",
+					"Perkataan of (daripada) /ɒv/ juga termasuk di sini: jika bunyi akhirnya tidak bersuara, terhasil off (tertutup, tanggal) /ɒf/, iaitu perkataan lain. Begitu juga, bentuk jamak sering berakhir dengan /z/, seperti dalam bags (beg) /bæɡz/ dan eyes; hal ini diterangkan dengan lebih lanjut dalam pelajaran tentang akhiran -s dan -ed. Oleh sebab kebiasaan daripada bahasa Melayu mudah terbawa-bawa, beri perhatian pada setiap akhir kata, terutama perkataan terakhir dalam ayat."
+				],
+				"words": [
+					"dog",
+					"dock",
+					"bad",
+					"bat",
+					"eye",
+					"ice",
+					"prize",
+					"price",
+					"leave",
+					"leaf"
+				],
+				"examples": [
+					{
+						"id": "sounds-final-voicing-1",
+						"text": "The dog is barking.",
+						"reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+						"translation": "Anjing itu sedang menyalak.",
+						"focus": "dog",
+						"distractors": [
+							"dock",
+							"dok"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-2",
+						"text": "I said bad, not bat.",
+						"reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+						"translation": "Saya kata bad (buruk), bukan bat (kelawar).",
+						"focus": "bad",
+						"distractors": [
+							"bat",
+							"badt"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-3",
+						"text": "My eyes are tired.",
+						"reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+						"translation": "Mata saya letih.",
+						"focus": "eyes",
+						"distractors": [
+							"ice",
+							"eye"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-4",
+						"text": "He won first prize.",
+						"reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+						"translation": "Dia telah memenangi hadiah pertama.",
+						"focus": "prize",
+						"distractors": [
+							"price",
+							"praise"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-5",
+						"text": "We must leave at ten.",
+						"reading": "/wiː məst ˈliːv ət ˈtɛn/",
+						"translation": "Kami mesti pergi pada pukul sepuluh.",
+						"focus": "leave",
+						"distractors": [
+							"leaf",
+							"leef"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-6",
+						"text": "I've got two bags.",
+						"reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+						"translation": "Saya ada dua buah beg.",
+						"focus": "bags",
+						"distractors": [
+							"backs",
+							"baks"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-7",
+						"text": "Stop! The lights are red.",
+						"reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+						"translation": "Berhenti! Lampu isyarat merah.",
+						"focus": "red",
+						"distractors": [
+							"ret",
+							"rat"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Saying the endings -s and -ed",
+			"lesson": {
+				"id": "sounds-endings",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Menyebut akhiran -s dan -ed dengan betul",
+				"summary": "Akhiran -s (jamak, he/she/it) berbunyi /s/ selepas bunyi tidak bersuara (cats), /z/ selepas bunyi bersuara (dogs) dan /ɪz/ selepas bunyi desis (buses, watches). Akhiran -ed berbunyi /t/ (walked), /d/ (played) atau /ɪd/ selepas t dan d (wanted). Hanya /ɪz/ dan /ɪd/ menambah satu suku kata.",
+				"pattern": [
+					"-s: /s/ selepas p t k f θ (cats, works), /z/ selepas bunyi bersuara (dogs, plays), /ɪz/ selepas s z ʃ ʒ t͡ʃ d͡ʒ",
+					"-ed: /t/ selepas p k f s ʃ t͡ʃ (walked), /d/ selepas bunyi bersuara (played), /ɪd/ selepas t dan d",
+					"tambah satu suku kata hanya dengan /ɪz/ dan /ɪd/: buses, wanted; walked satu suku kata"
+				],
+				"body": [
+					"Dalam bahasa Inggeris, akhiran -s dipakai pada bentuk jamak (cats, kucing-kucing) dan pada kata kerja kala kini bagi orang ketiga tunggal (he works, dia bekerja). Ejaannya hampir selalu sama, tetapi sebutannya ada tiga, dan pilihannya bergantung pada bunyi terakhir sebelumnya. Selepas bunyi tidak bersuara seperti p, t, k, f atau /θ/, bunyinya /s/: cats /kæts/, works /wɜːks/. Selepas bunyi bersuara, iaitu b, d, g, v, ð, l, m, n, ŋ atau vokal, bunyinya /z/: dogs (anjing-anjing) /dɒɡz/, plays (bermain) /pleɪz/. Selepas bunyi desis, iaitu /s z ʃ ʒ t͡ʃ d͡ʒ/, akhiran ini mendapat vokal sendiri dan berbunyi /ɪz/: buses (bas-bas) /ˈbʌsɪz/, watches (menonton, jam-jam tangan) /ˈwɒt͡ʃɪz/, boxes (kotak-kotak) /ˈbɒksɪz/. Bagi penutur bahasa Melayu, /z/ di akhir kata memerlukan latihan: dogs mudah tersebut seperti docks. Kekalkan suara hingga ke hujung.",
+					"Akhiran -ed membentuk past simple (kala lampau mudah) dan participle bagi kata kerja biasa. Akhiran ini juga mempunyai tiga sebutan mengikut prinsip yang sama. Selepas bunyi tidak bersuara selain t, bunyinya /t/: walked (telah berjalan) /wɔːkt/, watched /wɒt͡ʃt/. Selepas bunyi bersuara selain d, bunyinya /d/: played (telah bermain) /pleɪd/, lived (telah tinggal) /lɪvd/. Hanya selepas t dan d akhiran ini mendapat vokal dan menjadi suku kata sendiri: wanted (telah mahu) /ˈwɒntɪd/, needed (telah memerlukan) /ˈniːdɪd/.",
+					"Satu kesilapan yang kerap ialah menambah suku kata, kerana huruf e turut dibaca: walked menjadi “walk-ed” dengan dua suku kata, atau played menjadi “play-ed”. Itu salah. Walked mempunyai satu suku kata, /wɔːkt/, begitu juga played, /pleɪd/; huruf e tidak disebut. Suku kata bertambah hanya dengan /ɪd/ selepas t dan d, dan dengan /ɪz/ selepas bunyi desis. Ingat pasangan box dan boxes: satu suku kata dan dua suku kata. Jangan sekali-kali menggugurkan akhiran ini, kerana akhiran inilah yang membawa makna: he work dan we walk yesterday salah. Berhati-hatilah, kerana kata kerja Melayu tidak berubah mengikut orang atau kala, dan gugusan konsonan seperti /kt/ di akhir kata bukan kebiasaan dalam bahasa Melayu."
+				],
+				"words": [
+					"work",
+					"dog",
+					"watch",
+					"bus",
+					"box",
+					"walk",
+					"play",
+					"need"
+				],
+				"examples": [
+					{
+						"id": "sounds-endings-1",
+						"text": "He works in a bank.",
+						"reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+						"translation": "Dia bekerja di bank.",
+						"focus": "works",
+						"distractors": [
+							"work",
+							"workes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-2",
+						"text": "My dogs love the park.",
+						"reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+						"translation": "Anjing-anjing saya suka akan taman itu.",
+						"focus": "dogs",
+						"distractors": [
+							"dog",
+							"dogz"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-3",
+						"text": "He watches TV every evening.",
+						"reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+						"translation": "Dia menonton TV setiap malam.",
+						"focus": "watches",
+						"distractors": [
+							"watch",
+							"watchs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-4",
+						"text": "The buses are late.",
+						"reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+						"translation": "Bas-bas itu lewat.",
+						"focus": "buses",
+						"distractors": [
+							"bus",
+							"buss"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-5",
+						"text": "We walked home yesterday.",
+						"reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+						"translation": "Kami berjalan kaki pulang ke rumah semalam.",
+						"focus": "walked",
+						"distractors": [
+							"walk",
+							"walks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-6",
+						"text": "They played tennis last night.",
+						"reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+						"translation": "Mereka bermain tenis malam tadi.",
+						"focus": "played",
+						"distractors": [
+							"play",
+							"plays"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-7",
+						"text": "Last year we needed a bigger flat.",
+						"reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+						"translation": "Tahun lepas kami memerlukan rumah pangsa yang lebih besar.",
+						"focus": "needed",
+						"distractors": [
+							"need",
+							"needs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-8",
+						"text": "I can carry one box, but not ten boxes.",
+						"reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+						"translation": "Saya boleh mengangkat satu kotak, tetapi bukan sepuluh kotak.",
+						"focus": "boxes",
+						"distractors": [
+							"box",
+							"boxs"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Stress, schwa and weak forms",
+			"lesson": {
+				"id": "sounds-stress-schwa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Tekanan suara, schwa dan bentuk lemah",
+				"summary": "Kata Inggeris bersuku kata banyak mempunyai satu tekanan utama (ˈphotograph, phoˈtography), dan vokal tanpa tekanan sering menjadi schwa /ə/. Kata kecil seperti a, the, to, of, and, can, for, was ada bentuk lemah (/tə/, /əv/, /ən/, /kən/); bentuk kuat hanya apabila ditekankan atau di akhir ayat.",
+				"pattern": [
+					"satu tekanan utama setiap kata: ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+					"tanpa tekanan sering /ə/; lemah: to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+					"kuat jika ditekankan atau di akhir: Yes, I can. /ˈkæn/; Who are you waiting for? /ˈfɔː/"
+				],
+				"body": [
+					"Setiap kata Inggeris yang mempunyai lebih daripada satu suku kata mempunyai tepat satu tekanan utama, yang kedengaran lebih kuat, lebih panjang dan lebih tinggi daripada suku kata lain. Ejaan tidak menunjukkan tempatnya, dan dalam kata yang berkaitan, tekanan itu boleh berpindah: photograph (gambar foto) /ˈfəʊtəˌɡɹɑːf/ bertekanan di depan, photography (fotografi) /fəˈtɒɡɹəfi/ pada suku kata kedua, begitu juga photographer (jurugambar). Pelajari tekanan bersama-sama setiap perkataan; dalam lambang sebutan, tanda ˈ terletak sebelum suku kata yang bertekanan. Dalam bahasa Melayu, tekanan tidak membezakan makna kata, dan suku kata disebut dengan kekuatan yang hampir sama. Oleh itu, penutur bahasa Melayu mudah menyebut photograph dan photography dengan rata seperti fotograf dan fotografi, sehingga tekanannya tidak kedengaran.",
+					"Yang istimewa dalam bahasa Inggeris ialah apa yang berlaku pada suku kata tanpa tekanan: vokalnya biasanya menjadi schwa /ə/, iaitu bunyi pendek dan lemah seperti e pepet dalam emas. Perhatikan photograph dan photography: o yang pertama berbunyi /əʊ/ dalam satu kata dan /ə/ dalam kata yang lain, bergantung pada sama ada suku kata itu bertekanan. Huruf a dalam about (tentang) /əˈbaʊt/ dan er dalam mother /ˈmʌðə/ juga schwa. Penutur bahasa Melayu sudah biasa dengan bunyi ini, tetapi terlalu jarang memakainya dalam bahasa Inggeris, kerana dalam ejaan Melayu bunyi ini ditulis dengan e, sedangkan dalam bahasa Inggeris apa-apa huruf vokal boleh berbunyi begitu. Jika semua vokal disebut penuh, pertuturan kedengaran terputus-putus seperti mengeja.",
+					"Kata tugas yang kecil juga disebut tanpa tekanan dalam ayat biasa dan mempunyai bentuk lemah dengan schwa: a /ə/, the /ðə/, to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/. Jadi, a cup of tea (secawan teh) berbunyi /ə ˈkʌp əv ˈtiː/, fish and chips (ikan dengan kentang goreng) /ˈfɪʃ ən ˈt͡ʃɪps/, I'm going to the station (saya hendak pergi ke stesen) /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/. Ini bukan sebutan yang malas, tetapi bahasa Inggeris yang biasa dan baik. Kata isi yang bertekanan membawa irama, manakala kata-kata kecil di antaranya disebut dengan cepat dan ringan.",
+					"Bentuk kuat dengan vokal penuh dipakai apabila kata itu ditekankan atau berada di akhir ayat. Kepada soalan Can you swim? (Bolehkah awak berenang?), anda menjawab Yes, I can. dengan /kæn/, dan dalam Who are you waiting for? (Awak menunggu siapa?), for di akhir ayat disebut /fɔː/. Apabila anda hendak menonjolkan sesuatu kata, kata itu juga menjadi kuat: I can do it, but I don't want to (saya boleh melakukannya, tetapi saya tidak mahu) dengan can yang ditekankan. Tulisannya tidak berubah; hanya sebutan yang menunjukkan perbezaannya."
+				],
+				"words": [
+					"photograph",
+					"photography",
+					"to",
+					"of",
+					"and",
+					"can",
+					"for"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-schwa-1",
+						"text": "I'm going to the station.",
+						"reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+						"translation": "Saya hendak pergi ke stesen.",
+						"focus": "to",
+						"distractors": [
+							"too",
+							"two"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-2",
+						"text": "A cup of tea, please.",
+						"reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+						"translation": "Tolong beri saya secawan teh.",
+						"focus": "of",
+						"distractors": [
+							"off",
+							"a"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-3",
+						"text": "Fish and chips for two.",
+						"reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+						"translation": "Ikan dengan kentang goreng untuk dua orang.",
+						"focus": "and",
+						"distractors": [
+							"an",
+							"end"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-4",
+						"text": "Yes, I can.",
+						"reading": "/ˈjɛs aɪ ˈkæn/",
+						"translation": "Ya, saya boleh.",
+						"focus": "can",
+						"distractors": [
+							"can't",
+							"kan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-5",
+						"text": "Who are you waiting for?",
+						"reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+						"translation": "Awak menunggu siapa?",
+						"focus": "for",
+						"distractors": [
+							"four",
+							"fore"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-6",
+						"text": "Here's a photograph of my family.",
+						"reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+						"translation": "Ini gambar foto keluarga saya.",
+						"focus": "photograph",
+						"distractors": [
+							"photography",
+							"fotograf"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-7",
+						"text": "She's studying photography.",
+						"reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+						"translation": "Dia belajar dalam bidang fotografi.",
+						"focus": "photography",
+						"distractors": [
+							"photograph",
+							"fotografy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

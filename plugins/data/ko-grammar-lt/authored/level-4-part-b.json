@@ -17,7 +17,7 @@
 					"-리-: 열리다, 팔리다, 들리다; -기-: 끊기다, 안기다"
 				],
 				"body": [
-					"Kiekvienas veiksmažodis turi savo neveikiamosios rūšies priesagą, todėl ją reikia išmokti kartu su veiksmažodžiu: 문이 닫혔어요 (Durys užsidarė), 창문이 열려 있어요 (Langas atidarytas), 멀리 산이 보여요 (Tolumoje matyti kalnai), 이 책이 많이 팔렸어요 (Šios knygos parduota labai daug), 음악 소리가 들려요 (Girdėti muzika).",
+					"Kuri neveikiamosios rūšies priesaga vartojama, priklauso nuo veiksmažodžio, todėl ją reikia išmokti kartu su veiksmažodžiu: 문이 닫혔어요 (Durys užsidarė), 창문이 열려 있어요 (Langas atidarytas), 멀리 산이 보여요 (Tolumoje matyti kalnai), 이 책이 많이 팔렸어요 (Šios knygos parduota labai daug), 음악 소리가 들려요 (Girdėti muzika).",
 					"Korėjiečių kalboje neveikiamoji rūšis daugiausia vartojama tada, kai kas nors vyksta savaime arba kai veikėjas nesvarbus. Lietuviškai tokiais atvejais dažnai sakome sangrąžinį veiksmažodį (užsidarė, atsidarė) arba „matyti“, „girdėti“, todėl nesistenkite kiekvieno tokio sakinio versti dalyviu. Pasiekta būsena reiškiama pridedant -아/어 있다: 문이 열려 있어요. Veiksmažodžiams, kurie priesagos neturi, tinka -아/어지다 arba 되다: 만들어지다, 사용되다 (būti vartojamam). Kasdienis pavyzdys – 길이 막혀요 (Keliai užsikimšę). Jei veikėjas yra žmogus arba gyvūnas, prie jo dedama 에게 arba 한테: 모기한테 물렸어요 (Man įkando uodas)."
 				],
 				"examples": [
@@ -260,7 +260,7 @@
 			"lesson": {
 				"id": "l4-dorok",
 				"level": "level-4",
-				"title": "Kad, tiek, kad; iki: -도록",
+				"title": "Kad; tiek, kad; iki: -도록",
 				"summary": "Veiksmažodžio kamienas + -도록 reiškia „kad“ (tikslas) arba „tiek, kad“: 감기에 걸리지 않도록 조심하세요 (Saugokitės, kad neperšaltumėte). Su 하다 reiškia „pasistenkite, pasirūpinkite, kad“: 늦지 않도록 하세요.",
 				"pattern": [
 					"kamienas + 도록: 잊지 않도록, 잘 들리도록",
@@ -623,7 +623,7 @@
 				],
 				"body": [
 					"-(으)ㄹ지도 모르다 reiškia galimybę, dažnai nuogąstavimą arba atsargumą: 길이 막힐지도 모르니까 일찍 출발해요 (Keliai gali būti užsikimšę, tad išvykime anksti), 그 사람이 벌써 집에 갔을지도 몰라요 (Galbūt jis jau išėjo namo). Paprastai sakomas esamasis laikas 몰라요, net kai kalbama apie ateitį.",
-					"Ši konstrukcija susijusi su -(으)ㄹ지 (ar), vartojamu netiesioginiuose klausimuose: 내일 올지 안 올지 모르겠어요 (Nežinau, ar jis rytoj ateis, ar ne). Dėl 도 (net) galimybė skamba reali, bet netikra."
+					"Ši konstrukcija susijusi su -(으)ㄹ지 (ar), vartojamu netiesioginiuose klausimuose: 내일 올지 안 올지 모르겠어요 (Nežinau, ar jis rytoj ateis, ar ne). Dėl 도 (net) galimybė skamba reali, bet neužtikrinta."
 				],
 				"examples": [
 					{
@@ -1257,7 +1257,7 @@
 						"id": "l4-bakke-6",
 						"text": "하나밖에 없어요.",
 						"reading": "하나바께 업써요.",
-						"translation": "Tėra tik vienas.",
+						"translation": "Tėra vienas.",
 						"focus": "없어요",
 						"distractors": [
 							"있어요",

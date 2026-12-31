@@ -1,0 +1,3584 @@
+{
+	"level": {
+		"id": "n2"
+	},
+	"rows": [
+		{
+			"row": 28,
+			"label": "てしょうがない, てたまらない, てならない (unbearably, can’t help)",
+			"lesson": {
+				"id": "n2-te-tamaranai",
+				"level": "n2",
+				"title": "てしょうがない / てたまらない / てならない: nepakeliamai, negaliu nesijausti",
+				"summary": "Pridėtos prie jausmą ar pojūtį reiškiančio žodžio て formos, šios trys pabaigos rodo, kad jausmas toks stiprus, jog kalbėtojas negali jo nei pakelti, nei nuslopinti.",
+				"pattern": [
+					"V-て / A-くて / Na-で + しょうがない (しかたがない)",
+					"V-て / A-くて / Na-で + たまらない",
+					"V-て / A-くて / Na-で + ならない (rašytinė kalba)"
+				],
+				"body": [
+					"Visos trys eina po て formos: veiksmažodis baigiasi て (気になって), い būdvardis – くて (寂しくて, 痛くて), な būdvardis – で (心配で). Veiksnys yra pats kalbėtojas; kalbant apie trečiąjį asmenį, pridedama そうだ arba ようだ. しょうがない (ir kiek tvarkingesnis jos variantas しかたがない) labiausiai būdinga šnekamajai kalbai. たまらない yra stipri ir tinka taip pat fiziniams pojūčiams: skausmui, karščiui, alkiui. ならない yra rašytinė ir oficiali, paprastai vartojama su jausmais, kurie kyla savaime: 思えてならない, 気がしてならない, 心配でならない.",
+					"Šios pabaigos sustabarėjusios neigiamąja forma: たまる ar しょうがある čia negalimos. Dažna klaida – netinkama jungtis prieš jas, pavyzdžiui, 痛いてたまらない arba 心配くてならない; pirmiausia pasitikrinkite, kokia tai kalbos dalis.",
+					"Priešpriešos pavyzdyje pavartota ずにはいられない (一緒に歌わずにはいられない): ji reiškia, kad kalbėtojas negali susilaikyti ko nors nedaręs. てたまらない nusako jausmo stiprumą, o ne nesuvaldomą veiksmą."
+				],
+				"examples": [
+					{
+						"id": "n2-te-tamaranai-1",
+						"text": "試験の結果が気になってしょうがない。",
+						"reading": "しけんのけっかがきになってしょうがない。",
+						"translation": "Negaliu nustoti galvoti apie egzamino rezultatus, taip man neramu.",
+						"focus": "しょうがない",
+						"distractors": [
+							"しょうがある",
+							"たまる",
+							"ほかない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-te-tamaranai-2",
+						"text": "一人暮らしを始めた頃は寂しくてたまらなかった。",
+						"reading": "ひとりぐらしをはじめたころはさびしくてたまらなかった。",
+						"translation": "Kai pradėjau gyventi vienas, buvo nepakeliamai liūdna ir vieniša.",
+						"focus": "てたまらなかった",
+						"distractors": [
+							"でたまらなかった",
+							"てたまった",
+							"にたまらなかった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-te-tamaranai-3",
+						"text": "彼の言葉が嘘のように思えてならない。",
+						"reading": "かれのことばがうそのようにおもえてならない。",
+						"translation": "Niekaip negaliu atsikratyti jausmo, kad jo žodžiai – melas.",
+						"focus": "ならない",
+						"distractors": [
+							"なる",
+							"たまる",
+							"しょうがある"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-te-tamaranai-4",
+						"text": "歯が痛くてたまらない。",
+						"reading": "はがいたくてたまらない。",
+						"translation": "Nepakeliamai skauda dantį.",
+						"focus": "痛くて",
+						"distractors": [
+							"痛くで",
+							"痛いて",
+							"痛で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-te-tamaranai-5",
+						"text": "母の病気が心配でならない。",
+						"reading": "ははのびょうきがしんぱいでならない。",
+						"translation": "Be galo nerimauju dėl mamos ligos.",
+						"focus": "心配で",
+						"distractors": [
+							"心配て",
+							"心配くて",
+							"心配な"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-te-tamaranai-6",
+						"text": "その曲を聞くと、一緒に歌わずにはいられない。",
+						"reading": "そのきょくをきくと、いっしょにうたわずにはいられない。",
+						"translation": "Kai girdžiu tą dainą, negaliu susilaikyti nedainavęs kartu.",
+						"focus": "ずにはいられない",
+						"distractors": [
+							"てたまらない",
+							"ないにはいられない",
+							"ずにはならない"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "というより (rather than)",
+			"lesson": {
+				"id": "n2-to-iu-yori",
+				"level": "n2",
+				"title": "というより: veikiau B nei A",
+				"summary": "というより patikslina apibūdinimą: A nėra visai tinkamas žodis, B padėtį nusako geriau.",
+				"pattern": [
+					"A というより (むしろ) B",
+					"N / Na / paprastoji forma + というより"
+				],
+				"body": [
+					"というより dedama po žodžio, kuris ne visai tinka, o tada pasakomas tinkamesnis: 暖かいというより暑い. Daiktavardžiai ir な būdvardžiai dažniausiai jungiami tiesiogiai (友人というより, 節約というより), o veiksmažodžiai ir い būdvardžiai eina paprastąja forma. Antrojoje dalyje dažnai pasirodo むしろ, pabrėžianti, kad B tinka labiau. Posakis neutralus, dažnas ir šnekamojoje, ir rašytinėje kalboje. Lietuviškai jį atitinka „veikiau … nei …“ arba „ne tiek …, kiek …“.",
+					"Dažna klaida – vartoti というより paprastam palyginimui (daugiau už ką nors). Čia lyginami ne du dalykai, o du būdai apibūdinti tą patį dalyką.",
+					"Priešpriešos pavyzdyje pavartota というと (kalbant apie, paminėjus): ji įveda temą ir tai, ką ši primena: 日本の夏というと、花火を思い出す. Žodžio ji netaiso."
+				],
+				"examples": [
+					{
+						"id": "n2-to-iu-yori-1",
+						"text": "今日は暖かいというより暑いくらいだ。",
+						"reading": "きょうはあたたかいというよりあついくらいだ。",
+						"translation": "Šiandien ne tiek šilta, kiek tiesiog karšta.",
+						"focus": "というより",
+						"distractors": [
+							"というと",
+							"にしては",
+							"わりに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-iu-yori-2",
+						"text": "彼は友人というより兄のような存在だ。",
+						"reading": "かれはゆうじんというよりあにのようなそんざいだ。",
+						"translation": "Jis man veikiau kaip vyresnis brolis nei draugas.",
+						"focus": "というより",
+						"distractors": [
+							"に反して",
+							"をはじめ",
+							"というなら"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-iu-yori-3",
+						"text": "この映画は怖いというより悲しかった。",
+						"reading": "このえいがはこわいというよりかなしかった。",
+						"translation": "Šis filmas buvo veikiau liūdnas nei baisus.",
+						"focus": "という",
+						"distractors": [
+							"として",
+							"だという",
+							"ように"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-iu-yori-4",
+						"text": "節約というより、ただのけちだと思う。",
+						"reading": "せつやくというより、ただのけちだとおもう。",
+						"translation": "Manau, kad tai ne tiek taupumas, kiek paprasčiausias šykštumas.",
+						"focus": "というより",
+						"distractors": [
+							"に応じて",
+							"ことから",
+							"にかけては"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-iu-yori-5",
+						"text": "走るというよりむしろ歩くような速さだった。",
+						"reading": "はしるというよりむしろあるくようなはやさだった。",
+						"translation": "Tai buvo ne tiek bėgimas, kiek greičiau ėjimo tempas.",
+						"focus": "むしろ",
+						"distractors": [
+							"まさか",
+							"せっかく",
+							"ちっとも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-iu-yori-6",
+						"text": "日本の夏というと、花火を思い出す。",
+						"reading": "にほんのなつというと、はなびをおもいだす。",
+						"translation": "Kai kalbama apie vasarą Japonijoje, prisimenu fejerverkus.",
+						"focus": "というと",
+						"distractors": [
+							"というより",
+							"をめぐって",
+							"に反して"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"というより"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "といっても (although I say)",
+			"lesson": {
+				"id": "n2-to-ittemo",
+				"level": "n2",
+				"title": "といっても: nors ir sakau A, tai nedaug",
+				"summary": "といっても pripažįsta teiginį ir iš karto jį susiaurina: tai tiesa, bet mažiau, negu galima suprasti iš pasakyto žodžio.",
+				"pattern": [
+					"N / Na + といっても",
+					"paprastoji forma + といっても"
+				],
+				"body": [
+					"Daiktavardžiai ir な būdvardžiai dažnai jungiami tiesiogiai (休みといっても, 社長といっても), veiksmažodžiai ir い būdvardžiai eina paprastąja forma (料理ができるといっても, 雪が降ったといっても). Antroji dalis sumažina pirmosios sukeltus lūkesčius: tik dvi dienos, tik trys darbuotojai, tik truputis sniego. Posakis dažnas ir šnekamojoje, ir rašytinėje kalboje.",
+					"Dažna klaida – といっても vartoti paprastai dviejų skirtingų faktų priešpriešai. Ji visada patikslina ką tik pasakytą žodį ar teiginį.",
+					"Priešpriešos pavyzdyje pavartota からといって (vien iš to, kad A, dar neišplaukia B): 有名な大学を出たからといって、仕事ができるとは限らない. からといって atmeta išvadą, o といっても susiaurina patį pirmąjį teiginį."
+				],
+				"examples": [
+					{
+						"id": "n2-to-ittemo-1",
+						"text": "料理ができるといっても、簡単なものだけです。",
+						"reading": "りょうりができるといっても、かんたんなものだけです。",
+						"translation": "Gaminti moku, bet tik paprastus patiekalus.",
+						"focus": "といっても",
+						"distractors": [
+							"というより",
+							"からこそ",
+							"にわたって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-ittemo-2",
+						"text": "休みといっても、二日しかない。",
+						"reading": "やすみといっても、ふつかしかない。",
+						"translation": "Atostogų turime, bet tik dvi dienas.",
+						"focus": "といっても",
+						"distractors": [
+							"というより",
+							"次第",
+							"に沿って"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-ittemo-3",
+						"text": "社長といっても、社員は三人だけの会社だ。",
+						"reading": "しゃちょうといっても、しゃいんはさんにんだけのかいしゃだ。",
+						"translation": "Nors jis ir bendrovės vadovas, joje dirba tik trys žmonės.",
+						"focus": "といっても",
+						"distractors": [
+							"にかけては",
+							"をめぐって",
+							"というのは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-ittemo-4",
+						"text": "英語が話せるといっても、日常会話程度だ。",
+						"reading": "えいごがはなせるといっても、にちじょうかいわていどだ。",
+						"translation": "Angliškai kalbu, bet tik kasdienio pokalbio lygiu.",
+						"focus": "といっても",
+						"distractors": [
+							"からこそ",
+							"ばかりか",
+							"うえに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-ittemo-5",
+						"text": "雪が降ったといっても、少し積もっただけだ。",
+						"reading": "ゆきがふったといっても、すこしつもっただけだ。",
+						"translation": "Nors ir snigo, sniego prikrito tik truputį.",
+						"focus": "といっても",
+						"distractors": [
+							"にあたって",
+							"ものなら",
+							"をきっかけに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-to-ittemo-6",
+						"text": "有名な大学を出たからといって、仕事ができるとは限らない。",
+						"reading": "ゆうめいなだいがくをでたからといって、しごとができるとはかぎらない。",
+						"translation": "Vien tai, kad žmogus baigė garsų universitetą, dar nereiškia, kad jis gerai dirba.",
+						"focus": "からといって",
+						"distractors": [
+							"次第",
+							"にあたって",
+							"どころか"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"といっても"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "どころか (far from, let alone)",
+			"lesson": {
+				"id": "n2-dokoroka",
+				"level": "n2",
+				"title": "どころか: toli gražu ne A; ne tik A, bet net B",
+				"summary": "どころか atmeta A kaip visiškai neatitinkantį tikrovės: iš tiesų yra priešingai arba dar kraštutiniau.",
+				"pattern": [
+					"N / Na / paprastoji forma + どころか、B",
+					"A どころか B も / まで / さえ"
+				],
+				"body": [
+					"Daiktavardžiai ir な būdvardžiai jungiami tiesiogiai (貯金どころか, 雨どころか), veiksmažodžiai ir い būdvardžiai eina paprastąja forma (良くなるどころか). Vartosenos yra dvi. Pirmoji: B yra priešinga tam, ko tikimasi iš A: 良くなるどころか悪化した, 感謝されるどころか文句を言われた. Antroji: B eina dar toliau už A, dažniausiai su も, まで arba さえ: 漢字どころか、ひらがなもまだ書けない (nemoka net hiraganos, ką jau kalbėti apie kandži).",
+					"Kalbėtojas dažnai nustebęs arba nepatenkintas. Dažna klaida – どころか vartoti kaip neutralų „ne tik …, bet ir …“; paprastam papildymui tinka ばかりか arba だけでなく.",
+					"Priešpriešos pavyzdyje pavartota ばかりか (歌ばかりか、ダンスも上手だ): ji tiesiog prideda antrą tos pačios krypties faktą ir neatmeta pirmojo kaip per menko ar klaidingo."
+				],
+				"examples": [
+					{
+						"id": "n2-dokoroka-1",
+						"text": "貯金どころか、借金が増えてしまった。",
+						"reading": "ちょきんどころか、しゃっきんがふえてしまった。",
+						"translation": "Ne tik nesutaupiau, bet dar ir skolų padaugėjo.",
+						"focus": "どころか",
+						"distractors": [
+							"からには",
+							"ついでに",
+							"にわたって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoroka-2",
+						"text": "彼は漢字どころか、ひらがなもまだ書けない。",
+						"reading": "かれはかんじどころか、ひらがなもまだかけない。",
+						"translation": "Jis dar nemoka rašyti net hiraganos, ką jau kalbėti apie kandži.",
+						"focus": "どころか",
+						"distractors": [
+							"として",
+							"につれて",
+							"からこそ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoroka-3",
+						"text": "薬を飲んだのに、良くなるどころか悪化した。",
+						"reading": "くすりをのんだのに、よくなるどころかあっかした。",
+						"translation": "Išgėriau vaistų, bet užuot pasveikęs pasijutau dar blogiau.",
+						"focus": "なるどころか",
+						"distractors": [
+							"なるところか",
+							"なりどころか",
+							"なるどころで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoroka-4",
+						"text": "雨どころか、雪まで降ってきた。",
+						"reading": "あめどころか、ゆきまでふってきた。",
+						"translation": "Ką ten lietus – pradėjo net snigti.",
+						"focus": "まで",
+						"distractors": [
+							"しか",
+							"ほど",
+							"より"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoroka-5",
+						"text": "感謝されるどころか、文句を言われた。",
+						"reading": "かんしゃされるどころか、もんくをいわれた。",
+						"translation": "Užuot sulaukęs padėkos, sulaukiau priekaištų.",
+						"focus": "どころか",
+						"distractors": [
+							"ことから",
+							"をめぐって",
+							"にしたがって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoroka-6",
+						"text": "彼女は歌ばかりか、ダンスも上手だ。",
+						"reading": "かのじょはうたばかりか、ダンスもじょうずだ。",
+						"translation": "Ji ne tik gerai dainuoja, bet ir gerai šoka.",
+						"focus": "ばかりか",
+						"distractors": [
+							"どころではなく",
+							"に反して",
+							"次第"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"どころか"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "どころではない (no time for, out of the question)",
+			"lesson": {
+				"id": "n2-dokoro-dewanai",
+				"level": "n2",
+				"title": "どころではない: dabar ne laikas A",
+				"summary": "どころではない reiškia, kad padėtis nepalieka vietos A: žmogus tam pernelyg užsiėmęs, susirūpinęs ar prislėgtas bėdų.",
+				"pattern": [
+					"N / V-žodyninė forma + どころではない",
+					"それどころではない; šnekamojoje kalboje どころじゃない"
+				],
+				"body": [
+					"どころではない dedama po daiktavardžio (旅行どころではない) arba po žodyninės veiksmažodžio formos (勉強するどころではない). Priežastis dažniausiai pasakoma pirma, neretai て forma: 忙しくて, 頭が痛くて. それどころではない yra nusistovėjęs atsakymas „man dabar ne tas galvoje“. Šnekant sakoma どころじゃない, būtojo laiko forma – どころではなかった.",
+					"Dažna klaida – painioti ją su ところではない; ši konstrukcija yra どころ su skardžiuoju ど.",
+					"Priešpriešos pavyzdyje pavartota どころか (反省するどころか、また同じミスをした): ji jungia su antruoju sakiniu, kuriame sakoma, kad įvyko priešingai. どころではない užbaigia sakinį ir atmeta A."
+				],
+				"examples": [
+					{
+						"id": "n2-dokoro-dewanai-1",
+						"text": "忙しくて、旅行どころではない。",
+						"reading": "いそがしくて、りょこうどころではない。",
+						"translation": "Esu toks užsiėmęs, kad kelionė man dabar visai ne galvoje.",
+						"focus": "どころではない",
+						"distractors": [
+							"どころか",
+							"ことではない",
+							"わけがある"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoro-dewanai-2",
+						"text": "頭が痛くて、勉強するどころじゃなかった。",
+						"reading": "あたまがいたくて、べんきょうするどころじゃなかった。",
+						"translation": "Taip skaudėjo galvą, kad buvo ne iki mokslų.",
+						"focus": "どころじゃなかった",
+						"distractors": [
+							"どころかった",
+							"どころにいなかった",
+							"どころをしなかった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoro-dewanai-3",
+						"text": "引っ越しの準備で、それどころではない。",
+						"reading": "ひっこしのじゅんびで、それどころではない。",
+						"translation": "Ruošiuosi kraustytis, tad man dabar visai ne tas galvoje.",
+						"focus": "それ",
+						"distractors": [
+							"あれは",
+							"こんな",
+							"どれ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoro-dewanai-4",
+						"text": "店が混んでいて、ゆっくり食事するどころではなかった。",
+						"reading": "みせがこんでいて、ゆっくりしょくじするどころではなかった。",
+						"translation": "Restorane buvo tiek žmonių, kad apie ramų pavalgymą nebuvo nė kalbos.",
+						"focus": "どころでは",
+						"distractors": [
+							"どころか",
+							"どころが",
+							"どころに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoro-dewanai-5",
+						"text": "試験が近いんだから、遊ぶどころではないでしょう。",
+						"reading": "しけんがちかいんだから、あそぶどころではないでしょう。",
+						"translation": "Juk egzaminas jau arti, tad dabar tikrai ne laikas pramogauti, ar ne?",
+						"focus": "遊ぶ",
+						"distractors": [
+							"遊んで",
+							"遊ば",
+							"遊べば"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-dokoro-dewanai-6",
+						"text": "彼は反省するどころか、また同じミスをした。",
+						"reading": "かれははんせいするどころか、またおなじミスをした。",
+						"translation": "Užuot pasimokęs iš klaidos, jis vėl padarė tą pačią.",
+						"focus": "どころか",
+						"distractors": [
+							"どころではなく",
+							"からには",
+							"ほど"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"どころではない"
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "ないことはない (it is not that … not)",
+			"lesson": {
+				"id": "n2-nai-koto-wa-nai",
+				"level": "n2",
+				"title": "ないことはない: negalima sakyti, kad ne, bet …",
+				"summary": "ないことはない (arba švelnesnė ないこともない) yra dvigubas neiginys: kas nors įmanoma arba iš dalies tiesa, bet kalbėtojas tai sako be entuziazmo.",
+				"pattern": [
+					"V-ない + ことはない / こともない",
+					"A-くない / N・Na でない + ことはない"
+				],
+				"body": [
+					"Imama veiksmažodžio ない forma (食べられない, 歩けない, 分からない), い būdvardžių くない, daiktavardžių ir な būdvardžių でない, o tada pridedama ことはない. Dvigubas neiginys reiškia nenorų „taip“: padaryti galima, suprasti galiu, bet… Po jo dažnai eina sakinys su が arba けど, kuriame pasakoma išlyga. こともない skamba dar dvejojamiau. Lietuviškai dvigubas neiginys dažnai neiginį tik sustiprina („niekas neatėjo“), o čia vienas neiginys panaikina kitą.",
+					"Dažna klaida – praleisti ない ir parašyti 食べられることはない: tai reiškia visai ką kita (nėra jokios galimybės, kad pavyks suvalgyti).",
+					"Priešpriešos pavyzdyje pavartota vien ことはない po žodyninės formos (心配することはない): ji reiškia „nėra reikalo“. Tik tada, kai prieš ją eina ない forma, posakis reiškia „negalima sakyti, kad ne“."
+				],
+				"examples": [
+					{
+						"id": "n2-nai-koto-wa-nai-1",
+						"text": "刺身は食べられないことはないが、あまり好きではない。",
+						"reading": "さしみはたべられないことはないが、あまりすきではない。",
+						"translation": "Negaliu sakyti, kad sašimio nevalgau, bet nelabai jį mėgstu.",
+						"focus": "ないことはない",
+						"distractors": [
+							"ることはない",
+							"ないものはない",
+							"ないことにする"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-wa-nai-2",
+						"text": "駅まで歩けないこともないけど、バスで行こう。",
+						"reading": "えきまであるけないこともないけど、バスでいこう。",
+						"translation": "Iki stoties gal ir galėtume nueiti pėsčiomis, bet važiuokime autobusu.",
+						"focus": "歩けない",
+						"distractors": [
+							"歩ける",
+							"歩け",
+							"歩いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-wa-nai-3",
+						"text": "その値段なら、買えないこともない。",
+						"reading": "そのねだんなら、かえないこともない。",
+						"translation": "Už tokią kainą gal ir galėčiau nupirkti.",
+						"focus": "買えない",
+						"distractors": [
+							"買え",
+							"買って",
+							"買い"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-wa-nai-4",
+						"text": "彼の気持ちも分からないことはない。",
+						"reading": "かれのきもちもわからないことはない。",
+						"translation": "Negaliu sakyti, kad jo jausmų visai nesuprantu.",
+						"focus": "分からない",
+						"distractors": [
+							"分かり",
+							"分かって",
+							"分かれ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-wa-nai-5",
+						"text": "車の運転はできないことはないが、自信はない。",
+						"reading": "くるまのうんてんはできないことはないが、じしんはない。",
+						"translation": "Negaliu sakyti, kad nemoku vairuoti, bet savimi nepasitikiu.",
+						"focus": "ことはない",
+						"distractors": [
+							"ものがない",
+							"ことにはない",
+							"ようがない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-wa-nai-6",
+						"text": "まだ時間があるから、急ぐことはないよ。",
+						"reading": "まだじかんがあるから、いそぐことはないよ。",
+						"translation": "Dar yra laiko, tad nėra reikalo skubėti.",
+						"focus": "ことはない",
+						"distractors": [
+							"ないことはない",
+							"ことにはない",
+							"ことのはない"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 34,
+			"label": "ないことには (unless)",
+			"lesson": {
+				"id": "n2-nai-koto-ni-wa",
+				"level": "n2",
+				"title": "ないことには: kol ne A, tol B neįmanoma",
+				"summary": "ないことには nusako būtiną sąlygą: be A rezultatas B neįmanomas, todėl antroji sakinio dalis yra neigiama.",
+				"pattern": [
+					"V-ない + ことには + neiginys",
+					"A-くない / N・Na でない + ことには + neiginys"
+				],
+				"body": [
+					"Imama ない forma (会ってみない, そろわない), い būdvardžių くない, daiktavardžių ir な būdvardžių でない (丈夫でない), o tada pridedama ことには. Pagrindinis sakinys turi būti neigiamas arba reikšti negalimumą: 分からない, 始められない, 続けられない. Posakis skamba kiek oficialiai ir pabrėžia, kad pirmiausia reikia A.",
+					"Dažna klaida – teigiamas pagrindinis sakinys: ちゃんと謝らないことには、彼女は許してくれる yra neteisinga. Kita klaida – pamiršti ない: sąlyga reiškiama neigiamai, kaip ir lietuvių kalbos sakiniuose su „kol ne…“.",
+					"Priešpriešos pavyzdyje pavartota ないことはない (間に合わないことはない), reiškianti „nėra taip, kad neįmanoma“. Abi prasideda ないこと, bet po ことには būtinas neigiamas sakinys, o ことはない užbaigia sakinį nenoriu „taip“."
+				],
+				"examples": [
+					{
+						"id": "n2-nai-koto-ni-wa-1",
+						"text": "実際に会ってみないことには、どんな人か分からない。",
+						"reading": "じっさいにあってみないことには、どんなひとかわからない。",
+						"translation": "Kol su žmogumi nesusitiksi gyvai, nesuprasi, koks jis.",
+						"focus": "ないことには",
+						"distractors": [
+							"ないことは",
+							"ることには",
+							"ないことに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-ni-wa-2",
+						"text": "社長の許可がないことには、何も始められない。",
+						"reading": "しゃちょうのきょかがないことには、なにもはじめられない。",
+						"translation": "Kol nėra bendrovės vadovo leidimo, nieko negalime pradėti.",
+						"focus": "がない",
+						"distractors": [
+							"がある",
+							"がなくて",
+							"がなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-ni-wa-3",
+						"text": "ちゃんと謝らないことには、彼女は許してくれないだろう。",
+						"reading": "ちゃんとあやまらないことには、かのじょはゆるしてくれないだろう。",
+						"translation": "Jei deramai neatsiprašysi, ji tau tikriausiai neatleis.",
+						"focus": "くれない",
+						"distractors": [
+							"くれる",
+							"くれた",
+							"くれよう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-ni-wa-4",
+						"text": "体が丈夫でないことには、この仕事は続けられない。",
+						"reading": "からだがじょうぶでないことには、このしごとはつづけられない。",
+						"translation": "Jei nesi tvirtos sveikatos, šio darbo ilgai nedirbsi.",
+						"focus": "でない",
+						"distractors": [
+							"くない",
+							"じゃなく",
+							"だない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-ni-wa-5",
+						"text": "材料がそろわないことには、料理は作れない。",
+						"reading": "ざいりょうがそろわないことには、りょうりはつくれない。",
+						"translation": "Kol nėra visų produktų, patiekalo pagaminti neįmanoma.",
+						"focus": "ことには",
+						"distractors": [
+							"ものには",
+							"わけには",
+							"ことにも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-nai-koto-ni-wa-6",
+						"text": "急げば、間に合わないことはない。",
+						"reading": "いそげば、まにあわないことはない。",
+						"translation": "Jei paskubėsime, gal dar ir suspėsime.",
+						"focus": "ことはない",
+						"distractors": [
+							"ことには",
+							"ことでない",
+							"ものにはない"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ないことには"
+				]
+			}
+		},
+		{
+			"row": 35,
+			"label": "にあたって (on the occasion of)",
+			"lesson": {
+				"id": "n2-ni-atatte",
+				"level": "n2",
+				"title": "にあたって: ta proga, prieš pradedant",
+				"summary": "にあたって nurodo svarbų įvykį ar žingsnį, kuris tuoj prasidės, ir tai, kas dėl jo daroma; posakis oficialus.",
+				"pattern": [
+					"N / V-žodyninė forma + にあたって (にあたり)",
+					"N / V-žodyninė forma + にあたっての + N"
+				],
+				"body": [
+					"にあたって dedama po daiktavardžio (開会, 契約) arba po žodyninės veiksmažodžio formos (留学する, 引っ越す). Įvykis yra reikšminga pradžia, pavyzdžiui, naujas verslas, iškilmės ar persikraustymas, o pagrindinis sakinys pasako, kas daroma ruošiantis arba tuo metu. にあたり dar oficialesnė, o にあたっての jungia su daiktavardžiu (契約にあたっての注意点). Posakis būdingas kalboms, pranešimams ir dalykiniams raštams.",
+					"Dažna klaida – vartoti jį su būtojo laiko forma (引っ越したにあたって) arba kalbant apie smulkius kasdienius veiksmus; jis nurodo artėjantį reikšmingą įvykį.",
+					"Priešpriešos pavyzdyje pavartota 最中に (食事の最中に、友だちが来た), reiškianti „pačiame vykstančio veiksmo įkarštyje“, dažnai kai kas nors jį pertraukia. にあたって žiūri į ko nors pradžią ir su pertraukimu nesusijusi."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-atatte-1",
+						"text": "留学するにあたって、両親に相談した。",
+						"reading": "りゅうがくするにあたって、りょうしんにそうだんした。",
+						"translation": "Prieš išvykdamas studijuoti į užsienį, pasitariau su tėvais.",
+						"focus": "にあたって",
+						"distractors": [
+							"に反して",
+							"をめぐって",
+							"にかけては"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-atatte-2",
+						"text": "新しい事業を始めるにあたり、市場調査を行った。",
+						"reading": "あたらしいじぎょうをはじめるにあたり、しじょうちょうさをおこなった。",
+						"translation": "Prieš pradėdami naują verslą, atlikome rinkos tyrimą.",
+						"focus": "にあたり",
+						"distractors": [
+							"にわたり",
+							"をはじめ",
+							"に沿い"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-atatte-3",
+						"text": "新年を迎えるにあたって、今年の目標を立てた。",
+						"reading": "しんねんをむかえるにあたって、ことしのもくひょうをたてた。",
+						"translation": "Pasitikdama Naujuosius, išsikėliau šių metų tikslus.",
+						"focus": "にあたって",
+						"distractors": [
+							"にとって",
+							"に応じて",
+							"向けに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-atatte-4",
+						"text": "契約にあたっての注意点を説明します。",
+						"reading": "けいやくにあたってのちゅういてんをせつめいします。",
+						"translation": "Paaiškinsiu, į ką reikia atkreipti dėmesį sudarant sutartį.",
+						"focus": "にあたっての",
+						"distractors": [
+							"にあたるの",
+							"にあたりの",
+							"にあたっでの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-atatte-5",
+						"text": "引っ越すにあたって、不要な家具を処分した。",
+						"reading": "ひっこすにあたって、ふようなかぐをしょぶんした。",
+						"translation": "Ruošdamasis kraustytis, atsikračiau nereikalingų baldų.",
+						"focus": "引っ越す",
+						"distractors": [
+							"引っ越した",
+							"引っ越して",
+							"引っ越せ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-atatte-6",
+						"text": "食事の最中に、友だちが来た。",
+						"reading": "しょくじのさいちゅうに、ともだちがきた。",
+						"translation": "Pačiame valgymo įkarštyje atėjo draugas.",
+						"focus": "最中に",
+						"distractors": [
+							"にあたって",
+							"以来",
+							"次第"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"にあたって"
+				]
+			}
+		},
+		{
+			"row": 36,
+			"label": "に応じて (according to, in response to)",
+			"lesson": {
+				"id": "n2-ni-ojite",
+				"level": "n2",
+				"title": "に応じて: pagal, atsižvelgiant į",
+				"summary": "に応じて reiškia, kad kas nors pritaikoma prie kintančio veiksnio: biudžeto, amžiaus, poreikių ar aplinkybių.",
+				"pattern": [
+					"N + に応じて + V",
+					"N + に応じた + N"
+				],
+				"body": [
+					"に応じて dedama po daiktavardžio, reiškiančio tai, kas gali kisti, arba prašymą: 予算, 年齢, 状況, 要望, 働いた時間. Pagrindinis sakinys pasako, kas prie to pritaikoma ar pagal tai pasirenkama. Prieš daiktavardį vartojama に応じた (要望に応じたサービス). Posakis dažnas paaiškinimuose, taisyklėse ir dalykinėje japonų kalboje.",
+					"Dažna klaida – vartoti jį kalbant apie pastovų, nekintantį dalyką; に応じて reikia to, kas kinta, o kartu kinta ir rezultatas.",
+					"Priešpriešos pavyzdyje pavartota によって (地域によって、言葉が少し違う): ji tik praneša, kad įvairiais atvejais būna skirtingai. に応じて leidžia suprasti, kad kas nors sąmoningai prisitaiko prie to veiksnio. Lietuviškas „pagal“ šio skirtumo neparodo."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-ojite-1",
+						"text": "予算に応じて、プランを選べます。",
+						"reading": "よさんにおうじて、プランをえらべます。",
+						"translation": "Planą galima pasirinkti pagal savo biudžetą.",
+						"focus": "に応じて",
+						"distractors": [
+							"に反して",
+							"にかけては",
+							"ばかりか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-ojite-2",
+						"text": "客の要望に応じたサービスを提供する。",
+						"reading": "きゃくのようぼうにおうじたサービスをていきょうする。",
+						"translation": "Teikiame klientų pageidavimus atitinkančias paslaugas.",
+						"focus": "に応じた",
+						"distractors": [
+							"を応じた",
+							"で応じた",
+							"に応じで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-ojite-3",
+						"text": "年齢に応じて、料金が変わる。",
+						"reading": "ねんれいにおうじて、りょうきんがかわる。",
+						"translation": "Kaina keičiasi pagal amžių.",
+						"focus": "に応じて",
+						"distractors": [
+							"に際して",
+							"をはじめ",
+							"にわたって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-ojite-4",
+						"text": "状況に応じて、柔軟に対応してください。",
+						"reading": "じょうきょうにおうじて、じゅうなんにたいおうしてください。",
+						"translation": "Prašome lanksčiai reaguoti atsižvelgiant į aplinkybes.",
+						"focus": "に応じて",
+						"distractors": [
+							"を応じて",
+							"に応じで",
+							"が応じて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-ojite-5",
+						"text": "働いた時間に応じて給料が支払われる。",
+						"reading": "はたらいたじかんにおうじてきゅうりょうがしはらわれる。",
+						"translation": "Atlyginimas mokamas pagal dirbtas valandas.",
+						"focus": "応じて",
+						"distractors": [
+							"応じで",
+							"応じって",
+							"応えて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-ojite-6",
+						"text": "地域によって、言葉が少し違う。",
+						"reading": "ちいきによって、ことばがすこしちがう。",
+						"translation": "Įvairiuose regionuose kalba šiek tiek skiriasi.",
+						"focus": "によって",
+						"distractors": [
+							"にあたって",
+							"をめぐって",
+							"にかけては"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"に応じて"
+				]
+			}
+		},
+		{
+			"row": 37,
+			"label": "にかかわらず and を問わず (regardless of)",
+			"lesson": {
+				"id": "n2-ni-kakawarazu",
+				"level": "n2",
+				"title": "にかかわらず / を問わず: nepaisant skirtumų, nesvarbu, koks",
+				"summary": "にかかわらず ir を問わず reiškia, kad toks skirtumas kaip amžius, oras ar patirtis rezultatui įtakos neturi.",
+				"pattern": [
+					"N / V-žodyninė forma V-ない / A-い A-くない + にかかわらず",
+					"N + を問わず"
+				],
+				"body": [
+					"にかかわらず eina po daiktavardžio, apimančio įvairias galimybes (天候, 経験の有無), arba po priešybių poros (参加するしない, 好き嫌い). を問わず eina po daiktavardžio, ypač reiškiančio įvairovę ar porą: 年齢, 国籍, 昼夜, 男女. Abi oficialios, dažnos skelbimuose, darbo pasiūlymuose ir taisyklėse; pagrindinis sakinys dažniausiai nusako tai, kas galioja visiems.",
+					"Atkreipkite dėmesį į dalelytes: su かかわらず vartojama に, su 問わず – を. Dažna klaida – 年齢に問わず arba 天候をかかわらず.",
+					"Priešpriešos pavyzdyje pavartota にもかかわらず (雨にもかかわらず、大勢の人が集まった), reiškianti „nors ir“: A yra faktas, kuris paprastai sutrukdytų B. Be も forma にかかわらず reiškia „nesvarbu, koks“, o ne „nors ir“. Lietuviškas „nepaisant“ tinka abiem, todėl jas lengva supainioti."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-kakawarazu-1",
+						"text": "経験の有無にかかわらず、応募できます。",
+						"reading": "けいけんのうむにかかわらず、おうぼできます。",
+						"translation": "Kandidatuoti galima nesvarbu, ar turite patirties, ar ne.",
+						"focus": "にかかわらず",
+						"distractors": [
+							"に反して",
+							"にあたって",
+							"のもとで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakawarazu-2",
+						"text": "年齢を問わず、誰でも参加できる。",
+						"reading": "ねんれいをとわず、だれでもさんかできる。",
+						"translation": "Dalyvauti gali kiekvienas, nesvarbu, kokio amžiaus.",
+						"focus": "を問わず",
+						"distractors": [
+							"に問わず",
+							"を問って",
+							"を問わない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakawarazu-3",
+						"text": "参加するしないにかかわらず、返事をください。",
+						"reading": "さんかするしないにかかわらず、へんじをください。",
+						"translation": "Prašome atsakyti nesvarbu, ar dalyvausite, ar ne.",
+						"focus": "しない",
+						"distractors": [
+							"して",
+							"すれ",
+							"する"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakawarazu-4",
+						"text": "この店は昼夜を問わず、客でにぎわっている。",
+						"reading": "このみせはちゅうやをとわず、きゃくでにぎわっている。",
+						"translation": "Šioje parduotuvėje ir dieną, ir naktį pilna klientų.",
+						"focus": "問わず",
+						"distractors": [
+							"問わない",
+							"問いず",
+							"問わなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakawarazu-5",
+						"text": "天候にかかわらず、イベントは予定どおり開催される。",
+						"reading": "てんこうにかかわらず、イベントはよていどおりかいさいされる。",
+						"translation": "Renginys vyks kaip numatyta, nesvarbu, koks bus oras.",
+						"focus": "にかかわらず",
+						"distractors": [
+							"にかかわって",
+							"にかかわり",
+							"をかかわらず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakawarazu-6",
+						"text": "国籍を問わず、優秀な人材を採用する。",
+						"reading": "こくせきをとわず、ゆうしゅうなじんざいをさいようする。",
+						"translation": "Priimame į darbą gabius žmones, nesvarbu, kokia jų pilietybė.",
+						"focus": "国籍を",
+						"distractors": [
+							"国籍に",
+							"国籍が",
+							"国籍で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakawarazu-7",
+						"text": "雨にもかかわらず、大勢の人が集まった。",
+						"reading": "あめにもかかわらず、おおぜいのひとがあつまった。",
+						"translation": "Nors ir lijo, susirinko daug žmonių.",
+						"focus": "にもかかわらず",
+						"distractors": [
+							"にあたって",
+							"に応じて",
+							"向けに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 38,
+			"label": "にかけては (when it comes to)",
+			"lesson": {
+				"id": "n2-ni-kakete-wa",
+				"level": "n2",
+				"title": "にかけては: kai kalbama apie (gebėjimą)",
+				"summary": "にかけては nurodo sritį, kurioje kas nors itin pranašus: kalbant apie A, jo niekas nepralenkia.",
+				"pattern": [
+					"N + にかけては + (pagyrimas, pirmoji vieta)"
+				],
+				"body": [
+					"にかけては dedama po daiktavardžio, reiškiančio gebėjimą ar savybę: 料理, 足の速さ, 交渉, 記憶力. Pagrindiniame sakinyje giriama arba skelbiama pirmoji vieta: 誰にも負けない, クラスで一番だ, 自信がある, 右に出る者はいない. Posakis vartojamas teigiamai vertinant, dažnai kitus žmones, o su 自信がある – ir save.",
+					"Dažna klaida – vartoti jį kalbant apie silpnybes ar neutralią temą; 交渉にかけては一番下手だ skamba netaisyklingai. Neutraliai temai tinka について.",
+					"Priešpriešos pavyzdyje pavartota にとって (学生にとって、試験は大事だ): ji nurodo, kieno požiūriu kas nors vertinama. にかけては įvardija gebėjimo sritį, o ne žmogaus požiūrį."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-kakete-wa-1",
+						"text": "料理にかけては、彼女の右に出る者はいない。",
+						"reading": "りょうりにかけては、かのじょのみぎにでるものはいない。",
+						"translation": "Kai kalbama apie maisto gaminimą, jos niekas nepralenkia.",
+						"focus": "にかけては",
+						"distractors": [
+							"にわたっては",
+							"にかかわらず",
+							"に応じては"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakete-wa-2",
+						"text": "足の速さにかけては、クラスで一番だ。",
+						"reading": "あしのはやさにかけては、クラスでいちばんだ。",
+						"translation": "Kai kalbama apie bėgimo greitį, esu pirmas klasėje.",
+						"focus": "かけては",
+						"distractors": [
+							"かけるは",
+							"かけでは",
+							"かけたら"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakete-wa-3",
+						"text": "交渉にかけては、中島さんが社内で一番うまい。",
+						"reading": "こうしょうにかけては、なかじまさんがしゃないでいちばんうまい。",
+						"translation": "Kai kalbama apie derybas, Nakajima mūsų įmonėje – geriausias.",
+						"focus": "うまい",
+						"distractors": [
+							"下手だ",
+							"うまく",
+							"うまさ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakete-wa-4",
+						"text": "彼は数字にかけては誰にも負けない。",
+						"reading": "かれはすうじにかけてはだれにもまけない。",
+						"translation": "Kai kalbama apie skaičius, jis niekam nenusileidžia.",
+						"focus": "数字にかけては",
+						"distractors": [
+							"数字をかけては",
+							"数字にかけるは",
+							"数字にかけたは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-ni-kakete-wa-5",
+						"text": "記憶力にかけては、自信がある。",
+						"reading": "きおくりょくにかけては、じしんがある。",
+						"translation": "Kai kalbama apie atmintį, savimi pasitikiu.",
+						"focus": "にかけては",
+						"distractors": [
+							"にとっては",
+							"をめぐっては",
+							"に反しては"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-kakete-wa-6",
+						"text": "学生にとって、試験は大事だ。",
+						"reading": "がくせいにとって、しけんはだいじだ。",
+						"translation": "Studentams egzaminai yra svarbūs.",
+						"focus": "にとって",
+						"distractors": [
+							"にかけては",
+							"にわたって",
+							"をめぐって"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"にかけては"
+				]
+			}
+		},
+		{
+			"row": 39,
+			"label": "に沿って and に基づいて (along, based on)",
+			"lesson": {
+				"id": "n2-ni-sotte",
+				"level": "n2",
+				"title": "に沿って / に基づいて: palei, laikantis; remiantis",
+				"summary": "に沿って reiškia „palei liniją“ arba „laikantis plano ar pageidavimo“; に基づいて reiškia „remiantis faktais, duomenimis ar taisyklėmis“, kurie yra pagrindas.",
+				"pattern": [
+					"N + に沿って / に沿った + N",
+					"N + に基づいて / に基づいた + N"
+				],
+				"body": [
+					"に沿って eina po daiktavardžio, reiškiančio ką nors ilgo (川, 道), arba po plano, politikos ar pageidavimo, kurio laikomasi: 計画に沿って, ご要望に沿って. に基づいて eina po šaltinį ar pagrindą reiškiančio daiktavardžio: 調査の結果, 事実, 法律, 実話. Prieš daiktavardį jos virsta に沿った ir に基づいた (事実に基づいた記事). に基づいている nusako, kuo kas nors paremta. Abi dažnos oficialiuose tekstuose.",
+					"Kalbant apie planus ir taisykles, jų vartosena iš dalies sutampa, bet tikrai linijai tinka tik に沿って: 川に基づいて yra klaida. Dažnai klystama dėl dalelytės: čia visada に, niekada を.",
+					"Priešpriešos pavyzdyje pavartota にわたって (この調査は全国にわたって行われた): ji apima visą laikotarpio ar teritorijos ilgį. に沿って eina palei liniją ar pagal planą ir trukmės nereiškia."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-sotte-1",
+						"text": "川に沿って、桜が咲いている。",
+						"reading": "かわにそって、さくらがさいている。",
+						"translation": "Palei upę žydi vyšnios.",
+						"focus": "に沿って",
+						"distractors": [
+							"に基づいて",
+							"をめぐって",
+							"にかけては"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-sotte-2",
+						"text": "調査の結果に基づいて、報告書を作成した。",
+						"reading": "ちょうさのけっかにもとづいて、ほうこくしょをさくせいした。",
+						"translation": "Ataskaitą parengėme remdamiesi tyrimo rezultatais.",
+						"focus": "に基づいて",
+						"distractors": [
+							"にかけては",
+							"にあたって",
+							"を基づいて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-sotte-3",
+						"text": "お客様のご要望に沿って、プランを変更しました。",
+						"reading": "おきゃくさまのごようぼうにそって、プランをへんこうしました。",
+						"translation": "Pakeitėme planą pagal kliento pageidavimus.",
+						"focus": "沿って",
+						"distractors": [
+							"沿いて",
+							"沿んで",
+							"沿くて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-sotte-4",
+						"text": "事実に基づいた記事を書くべきだ。",
+						"reading": "じじつにもとづいたきじをかくべきだ。",
+						"translation": "Reikėtų rašyti faktais pagrįstus straipsnius.",
+						"focus": "基づいた",
+						"distractors": [
+							"基づけた",
+							"基づくた",
+							"基づいだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-sotte-5",
+						"text": "計画に沿って、作業を進めていく。",
+						"reading": "けいかくにそって、さぎょうをすすめていく。",
+						"translation": "Darbus tęsime laikydamiesi plano.",
+						"focus": "に沿って",
+						"distractors": [
+							"を沿って",
+							"に沿う",
+							"に沿いて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-sotte-6",
+						"text": "この映画は実話に基づいている。",
+						"reading": "このえいがはじつわにもとづいている。",
+						"translation": "Šis filmas paremtas tikra istorija.",
+						"focus": "基づいている",
+						"distractors": [
+							"基づかれている",
+							"基づけている",
+							"基づくている"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-sotte-7",
+						"text": "この調査は全国にわたって行われた。",
+						"reading": "このちょうさはぜんこくにわたっておこなわれた。",
+						"translation": "Šis tyrimas atliktas visoje šalyje.",
+						"focus": "にわたって",
+						"distractors": [
+							"に沿って",
+							"に基づいて",
+							"にかけては"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"に沿って",
+					"に基づいて"
+				]
+			}
+		},
+		{
+			"row": 40,
+			"label": "に反して (contrary to)",
+			"lesson": {
+				"id": "n2-ni-hanshite",
+				"level": "n2",
+				"title": "に反して: priešingai negu, prieš",
+				"summary": "に反して reiškia, kad rezultatas buvo priešingas lūkesčiams, prognozei ar norui arba kad veiksmas pažeidžia taisyklę.",
+				"pattern": [
+					"N + に反して / に反し",
+					"N + に反する / に反した + N"
+				],
+				"body": [
+					"に反して dedama po daiktavardžio, reiškiančio lūkestį ar normą: 予想, 期待, 天気予報, 規則, 意思. Su lūkesčiais ji praneša apie netikėtą rezultatą (予想に反して日本が勝った), su taisyklėmis ir norais reiškia jų pažeidimą (規則に反する行為). に反し yra rašytinė forma; prieš daiktavardį vartojama に反する arba に反した.",
+					"Dažnai klystama dėl dalelytės: sakoma 期待に反して, o ne 期待を反して.",
+					"Priešpriešos pavyzdyje pavartota に沿って (会社の方針に沿って), reiškianti „laikantis“. Jos kryptis priešinga: plano laikomasi, o ne einama prieš jį."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-hanshite-1",
+						"text": "予想に反して、試合は日本が勝った。",
+						"reading": "よそうにはんして、しあいはにほんがかった。",
+						"translation": "Priešingai negu tikėtasi, rungtynes laimėjo Japonija.",
+						"focus": "に反して",
+						"distractors": [
+							"にわたって",
+							"に際して",
+							"向けに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-ni-hanshite-2",
+						"text": "親の期待に反して、彼は大学をやめた。",
+						"reading": "おやのきたいにはんして、かれはだいがくをやめた。",
+						"translation": "Priešingai tėvų lūkesčiams, jis metė universitetą.",
+						"focus": "期待に",
+						"distractors": [
+							"期待を",
+							"期待が",
+							"期待で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-ni-hanshite-3",
+						"text": "規則に反する行為は許されない。",
+						"reading": "きそくにはんするこういはゆるされない。",
+						"translation": "Taisyklėms prieštaraujantys veiksmai neleistini.",
+						"focus": "反する",
+						"distractors": [
+							"反しる",
+							"反さる",
+							"反すり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hanshite-4",
+						"text": "天気予報に反して、一日中晴れていた。",
+						"reading": "てんきよほうにはんして、いちにちじゅうはれていた。",
+						"translation": "Priešingai orų prognozei, visą dieną buvo giedra.",
+						"focus": "反して",
+						"distractors": [
+							"反しで",
+							"反すて",
+							"反されて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hanshite-5",
+						"text": "本人の意思に反した決定だった。",
+						"reading": "ほんにんのいしにはんしたけっていだった。",
+						"translation": "Tai buvo sprendimas prieš paties žmogaus valią.",
+						"focus": "反した",
+						"distractors": [
+							"反して",
+							"反しで",
+							"反さた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hanshite-6",
+						"text": "会社の方針に沿って、計画を立てた。",
+						"reading": "かいしゃのほうしんにそって、けいかくをたてた。",
+						"translation": "Planą sudarėme laikydamiesi įmonės politikos.",
+						"focus": "に沿って",
+						"distractors": [
+							"を沿って",
+							"に沿う",
+							"沿いに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"に反して"
+				]
+			}
+		},
+		{
+			"row": 41,
+			"label": "にほかならない (nothing other than)",
+			"lesson": {
+				"id": "n2-ni-hoka-naranai",
+				"level": "n2",
+				"title": "にほかならない: ne kas kita, kaip; būtent",
+				"summary": "にほかならない tvirtai teigia, kad kas nors yra būtent A ir niekas kita; posakis rašytinis ir pabrėžiamasis.",
+				"pattern": [
+					"N + にほかならない",
+					"sakinys + から / ため + にほかならない"
+				],
+				"body": [
+					"にほかならない dedama po daiktavardžio (近道, 準備不足) arba po priežasties su から ar ため (君のためにほかならない). Ji dažnai užbaigia apibrėžimą (教育とは〜ことにほかならない) arba eina po temos su のは ir paaiškina tikrąją priežastį: 彼が厳しく言うのは、君のためにほかならない. Posakis būdingas rašiniams, kalboms ir rimtiems pareiškimams.",
+					"Dažna klaida – trumpinti iki にほかない; forma nekintama: ほか + ならない.",
+					"Priešpriešos pavyzdyje pavartota にすぎない (それは単なる噂にすぎない), reiškianti „tik, ne daugiau kaip“: ji A sumenkina. にほかならない parodo, kad A yra tikras ir svarbus."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-hoka-naranai-1",
+						"text": "成功したのは、皆さんの協力のおかげにほかならない。",
+						"reading": "せいこうしたのは、みなさんのきょうりょくのおかげにほかならない。",
+						"translation": "Pavyko ne dėl ko kito, o būtent dėl jūsų visų pagalbos.",
+						"focus": "にほかならない",
+						"distractors": [
+							"にほかない",
+							"にかぎらない",
+							"をほかならない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hoka-naranai-2",
+						"text": "彼が厳しく言うのは、君のためにほかならない。",
+						"reading": "かれがきびしくいうのは、きみのためにほかならない。",
+						"translation": "Griežtai jis kalba ne dėl ko kito, o būtent dėl tavęs.",
+						"focus": "ため",
+						"distractors": [
+							"はず",
+							"わけ",
+							"つもり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hoka-naranai-3",
+						"text": "努力こそが、成功への近道にほかならない。",
+						"reading": "どりょくこそが、せいこうへのちかみちにほかならない。",
+						"translation": "Būtent pastangos ir yra ne kas kita, kaip trumpiausias kelias į sėkmę.",
+						"focus": "ほかならない",
+						"distractors": [
+							"ほかない",
+							"ほかになる",
+							"ほかなる"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hoka-naranai-4",
+						"text": "教育とは、人を育てることにほかならない。",
+						"reading": "きょういくとは、ひとをそだてることにほかならない。",
+						"translation": "Švietimas yra ne kas kita, kaip žmonių ugdymas.",
+						"focus": "ことに",
+						"distractors": [
+							"ことが",
+							"ことを",
+							"ことで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hoka-naranai-5",
+						"text": "失敗の原因は、準備不足にほかならない。",
+						"reading": "しっぱいのげんいんは、じゅんびぶそくにほかならない。",
+						"translation": "Nesėkmės priežastis – ne kas kita, kaip prastas pasirengimas.",
+						"focus": "にほかならない",
+						"distractors": [
+							"に限る",
+							"次第だ",
+							"に反する"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-hoka-naranai-6",
+						"text": "それは単なる噂にすぎない。",
+						"reading": "それはたんなるうわさにすぎない。",
+						"translation": "Tai tėra paprasčiausias gandas.",
+						"focus": "にすぎない",
+						"distractors": [
+							"すぎない",
+							"にすぎる",
+							"をすぎない"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 42,
+			"label": "にわたって (over, throughout)",
+			"lesson": {
+				"id": "n2-ni-watatte",
+				"level": "n2",
+				"title": "にわたって: per visą (laikotarpį ar teritoriją)",
+				"summary": "にわたって reiškia, kad kas nors tęsiasi per visą laiko tarpą, plotą ar tam tikrą skaičių vienetų.",
+				"pattern": [
+					"N (laikotarpis / plotas / skaičius) + にわたって / にわたり",
+					"N + にわたる + N"
+				],
+				"body": [
+					"にわたって dedama po apimtį reiškiančio daiktavardžio: 五時間, 十年, 長年, 二日間, 九州全域. Pagrindinis sakinys nusako tai, kas trunka visą tą laiką ar apima visą tą plotą. にわたり yra rašytinė forma; prieš daiktavardį vartojama にわたる (十年にわたる研究). Posakis leidžia suprasti, kad trukmė ar plotas dideli.",
+					"Dažna klaida – vartoti jį su laiko momentu ar labai trumpa akimirka: 一瞬にわたって yra neteisinga.",
+					"Priešpriešos pavyzdyje pavartota から〜にかけて (今夜から明日にかけて), žyminti apytikslį tarpą tarp dviejų taškų. にわたって eina po vieno daiktavardžio, reiškiančio visą apimtį, ir pabrėžia jos dydį."
+				],
+				"examples": [
+					{
+						"id": "n2-ni-watatte-1",
+						"text": "会議は五時間にわたって続いた。",
+						"reading": "かいぎはごじかんにわたってつづいた。",
+						"translation": "Posėdis truko ištisas penkias valandas.",
+						"focus": "にわたって",
+						"distractors": [
+							"にかけては",
+							"に際して",
+							"をめぐって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-watatte-2",
+						"text": "その地震は関東全域にわたって被害をもたらした。",
+						"reading": "そのじしんはかんとうぜんいきにわたってひがいをもたらした。",
+						"translation": "Tas žemės drebėjimas padarė žalos visame Kanto regione.",
+						"focus": "わたって",
+						"distractors": [
+							"わたして",
+							"わたれて",
+							"わたるて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-watatte-3",
+						"text": "十年にわたる研究がついに実を結んだ。",
+						"reading": "じゅうねんにわたるけんきゅうがついにみをむすんだ。",
+						"translation": "Dešimt metų trukę tyrimai pagaliau davė vaisių.",
+						"focus": "わたる",
+						"distractors": [
+							"わたす",
+							"わたれ",
+							"わたろう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-watatte-4",
+						"text": "二日間にわたり、全国大会が開かれた。",
+						"reading": "ふつかかんにわたり、ぜんこくたいかいがひらかれた。",
+						"translation": "Šalies čempionatas vyko dvi dienas.",
+						"focus": "にわたり",
+						"distractors": [
+							"向けに",
+							"に際して",
+							"ばかりか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-ni-watatte-5",
+						"text": "彼は長年にわたって、この村で医者をしている。",
+						"reading": "かれはながねんにわたって、このむらでいしゃをしている。",
+						"translation": "Jis jau daugelį metų dirba gydytoju šiame kaime.",
+						"focus": "長年",
+						"distractors": [
+							"一瞬",
+							"昨日",
+							"今朝"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-ni-watatte-6",
+						"text": "今夜から明日にかけて、雪が降るでしょう。",
+						"reading": "こんやからあしたにかけて、ゆきがふるでしょう。",
+						"translation": "Nuo šio vakaro iki rytojaus tikriausiai snigs.",
+						"focus": "にかけて",
+						"distractors": [
+							"をめぐって",
+							"向けに",
+							"に沿って"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"にわたって"
+				]
+			}
+		},
+		{
+			"row": 43,
+			"label": "のもとで (under)",
+			"lesson": {
+				"id": "n2-no-moto-de",
+				"level": "n2",
+				"title": "のもとで: vadovaujant, globojant, esant (sąlygoms)",
+				"summary": "のもとで reiškia, kad veiksmas vyksta kam nors vadovaujant ar globojant arba esant tam tikroms sąlygoms ar taisyklėms.",
+				"pattern": [
+					"N (žmogus / sąlyga) + のもとで",
+					"N + のもとでは / のもとに"
+				],
+				"body": [
+					"のもとで dedama po žodžio, reiškiančio žmogų, kuris vadovauja ar globoja (先生, 監督, 祖父母), arba sąlygą ar sistemą (厳しい条件, 法). Ji dažnai rašoma kandži 下 (法の下で). のもとでは nurodo temą: prieš įstatymą visi lygūs. Posakis kiek oficialus.",
+					"Dažna klaida – suprasti jį kaip vietą (po stalu); tam vartojama 下(した)に. のもとで nusako įtaką ar sąlygas, o ne vietą.",
+					"Priešpriešos pavyzdyje pavartota をもとに (祖母のレシピをもとに), reiškianti „remiantis, naudojant kaip medžiagą“. のもとで nusako buvimą kieno nors ar ko nors valioje, をもとに – šaltinį."
+				],
+				"examples": [
+					{
+						"id": "n2-no-moto-de-1",
+						"text": "山口先生のもとで、研究を続けている。",
+						"reading": "やまぐちせんせいのもとで、けんきゅうをつづけている。",
+						"translation": "Tęsiu tyrimus vadovaujant profesoriui Yamaguchi.",
+						"focus": "のもとで",
+						"distractors": [
+							"にもとで",
+							"のもとを",
+							"のもとが"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-no-moto-de-2",
+						"text": "厳しい条件のもとで、実験が行われた。",
+						"reading": "きびしいじょうけんのもとで、じっけんがおこなわれた。",
+						"translation": "Bandymas atliktas griežtomis sąlygomis.",
+						"focus": "条件の",
+						"distractors": [
+							"条件に",
+							"条件が",
+							"条件を"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-no-moto-de-3",
+						"text": "祖父母のもとで育った。",
+						"reading": "そふぼのもとでそだった。",
+						"translation": "Užaugau globojamas senelių.",
+						"focus": "もとで",
+						"distractors": [
+							"もとを",
+							"もとが",
+							"もとへ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-no-moto-de-4",
+						"text": "新しい監督のもとで、チームは生まれ変わった。",
+						"reading": "あたらしいかんとくのもとで、チームはうまれかわった。",
+						"translation": "Vadovaujama naujo trenerio, komanda atgimė.",
+						"focus": "のもとで",
+						"distractors": [
+							"に基づいて",
+							"向けに",
+							"にかけては"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "n2-no-moto-de-5",
+						"text": "法のもとでは、すべての人が平等だ。",
+						"reading": "ほうのもとでは、すべてのひとがびょうどうだ。",
+						"translation": "Prieš įstatymą visi žmonės lygūs.",
+						"focus": "もとでは",
+						"distractors": [
+							"もとをは",
+							"もとがは",
+							"もとへは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-no-moto-de-6",
+						"text": "祖母のレシピをもとに、ケーキを焼いた。",
+						"reading": "そぼのレシピをもとに、ケーキをやいた。",
+						"translation": "Iškepiau pyragą pagal močiutės receptą.",
+						"focus": "をもとに",
+						"distractors": [
+							"のもとで",
+							"にもとに",
+							"をもとで"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 44,
+			"label": "ばかりか (not only … but also)",
+			"lesson": {
+				"id": "n2-bakarika",
+				"level": "n2",
+				"title": "ばかりか: ne tik A, bet ir B",
+				"summary": "ばかりか prie pirmojo fakto prideda antrą, dažnai dar įspūdingesnį: ne tik A, bet net ir B.",
+				"pattern": [
+					"N / paprastoji forma (Na な) + ばかりか、B も / まで / さえ"
+				],
+				"body": [
+					"Daiktavardžiai jungiami tiesiogiai (英語ばかりか), な būdvardžiai gauna な (親切なばかりか), veiksmažodžiai ir い būdvardžiai eina paprastąja forma (乗り遅れたばかりか, 軽いばかりか). Antrojoje dalyje dažniausiai būna も, まで arba さえ. Abi dalys yra tos pačios krypties: du geri arba du blogi dalykai. Posakis kiek oficialesnis ir raiškesnis už だけでなく.",
+					"Dažna klaida – užbaigti sakinį prašymu ar liepimu (夏ばかりか冬も来てください); ばかりか nusako faktus.",
+					"Priešpriešos pavyzdyje pavartota だけでなく (子どもだけでなく、大人も楽しめる) – kasdienė neutrali forma. Ji tinka beveik visuose sakiniuose, kuriuose vartojama ばかりか, taip pat ir su prašymais."
+				],
+				"examples": [
+					{
+						"id": "n2-bakarika-1",
+						"text": "この地域は夏ばかりか、冬も観光客が多い。",
+						"reading": "このちいきはなつばかりか、ふゆもかんこうきゃくがおおい。",
+						"translation": "Šiame krašte turistų gausu ne tik vasarą, bet ir žiemą.",
+						"focus": "ばかりか",
+						"distractors": [
+							"からには",
+							"ついでに",
+							"にわたって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-bakarika-2",
+						"text": "電車に乗り遅れたばかりか、財布までなくした。",
+						"reading": "でんしゃにのりおくれたばかりか、さいふまでなくした。",
+						"translation": "Ne tik pavėlavau į traukinį, bet dar ir piniginę pamečiau.",
+						"focus": "乗り遅れた",
+						"distractors": [
+							"乗り遅れて",
+							"乗り遅れよう",
+							"乗り遅れろ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-bakarika-3",
+						"text": "このパソコンは軽いばかりか、電池も長持ちする。",
+						"reading": "このパソコンはかるいばかりか、でんちもながもちする。",
+						"translation": "Šis kompiuteris ne tik lengvas, bet ir jo baterija ilgai laiko.",
+						"focus": "も",
+						"distractors": [
+							"しか",
+							"を",
+							"で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-bakarika-4",
+						"text": "彼は親切なばかりか、仕事もよくできる。",
+						"reading": "かれはしんせつなばかりか、しごともよくできる。",
+						"translation": "Jis ne tik malonus, bet ir puikiai dirba.",
+						"focus": "親切な",
+						"distractors": [
+							"親切だ",
+							"親切に",
+							"親切で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-bakarika-5",
+						"text": "その薬は効かなかったばかりか、副作用まであった。",
+						"reading": "そのくすりはきかなかったばかりか、ふくさようまであった。",
+						"translation": "Tas vaistas ne tik nepadėjo, bet dar ir sukėlė šalutinį poveikį.",
+						"focus": "ばかりか",
+						"distractors": [
+							"からには",
+							"次第",
+							"にわたって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-bakarika-6",
+						"text": "子どもだけでなく、大人も楽しめる。",
+						"reading": "こどもだけでなく、おとなもたのしめる。",
+						"translation": "Tai patiks ne tik vaikams, bet ir suaugusiesiems.",
+						"focus": "だけでなく",
+						"distractors": [
+							"だけで",
+							"しかなく",
+							"ほどなく"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ばかりか"
+				]
+			}
+		},
+		{
+			"row": 45,
+			"label": "はともかく (setting A aside)",
+			"lesson": {
+				"id": "n2-wa-tomokaku",
+				"level": "n2",
+				"title": "はともかく: palikime A nuošalyje, B",
+				"summary": "はともかく palieka A nuošalyje kaip dabar nesvarbų dalyką ir pereina prie B, kuris kalbėtojui svarbesnis.",
+				"pattern": [
+					"N + はともかく(として)、B",
+					"klausiamasis sakinys + かどうかはともかく"
+				],
+				"body": [
+					"はともかく dedama po daiktavardžio (味, 結果, 値段, 他の人) arba po klausiamojo šalutinio sakinio su かどうか. Antrojoje dalyje pasakoma tai, kas iš tikrųjų svarbu: porcijos dydis, pastangos, dizainas. Posakis neutralus ir dažnas pokalbiuose; はともかくとして kiek oficialesnė.",
+					"Dažna klaida – vietoj は vartoti を: forma はともかく yra nekintama.",
+					"Priešpriešos pavyzdyje pavartota はもちろん (週末はもちろん、平日も混んでいる), reiškianti „ką jau kalbėti apie“: A savaime aiškus, o B pridedamas su も. はともかく palieka A nuošalyje, はもちろん įtraukia A kaip savaime suprantamą."
+				],
+				"examples": [
+					{
+						"id": "n2-wa-tomokaku-1",
+						"text": "味はともかく、量は多い。",
+						"reading": "あじはともかく、りょうはおおい。",
+						"translation": "Skonį palikime nuošalyje, bet porcijos didelės.",
+						"focus": "はともかく",
+						"distractors": [
+							"をともかく",
+							"ばかりか",
+							"向けに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wa-tomokaku-2",
+						"text": "結果はともかく、最後までよく頑張った。",
+						"reading": "けっかはともかく、さいごまでよくがんばった。",
+						"translation": "Kad ir koks rezultatas, šaunuolis, kad stengeisi iki galo.",
+						"focus": "ともかく",
+						"distractors": [
+							"ともに",
+							"とうとう",
+							"ともなく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wa-tomokaku-3",
+						"text": "値段はともかく、デザインが気に入らない。",
+						"reading": "ねだんはともかく、デザインがきにいらない。",
+						"translation": "Kaina – atskira kalba, bet man nepatinka dizainas.",
+						"focus": "値段は",
+						"distractors": [
+							"値段に",
+							"値段で",
+							"値段を"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wa-tomokaku-4",
+						"text": "他の人はともかく、君だけは来てほしい。",
+						"reading": "ほかのひとはともかく、きみだけはきてほしい。",
+						"translation": "Kiti – kaip nori, bet noriu, kad bent tu ateitum.",
+						"focus": "はともかく",
+						"distractors": [
+							"はもちろん",
+							"ばかりか",
+							"どころか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wa-tomokaku-5",
+						"text": "うまくいくかどうかはともかく、やってみよう。",
+						"reading": "うまくいくかどうかはともかく、やってみよう。",
+						"translation": "Nesvarbu, pavyks ar ne, pabandykime.",
+						"focus": "かどうか",
+						"distractors": [
+							"かもしれない",
+							"のどうか",
+							"かどか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wa-tomokaku-6",
+						"text": "週末はもちろん、平日も混んでいる。",
+						"reading": "しゅうまつはもちろん、へいじつもこんでいる。",
+						"translation": "Savaitgaliais žmonių daug savaime suprantama, bet jų pilna ir darbo dienomis.",
+						"focus": "はもちろん",
+						"distractors": [
+							"をもちろん",
+							"はもちろんで",
+							"にもちろん"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 46,
+			"label": "反面 (on the other hand)",
+			"lesson": {
+				"id": "n2-hanmen",
+				"level": "n2",
+				"title": "反面: viena vertus A, kita vertus B",
+				"summary": "反面 parodo dvi priešingas to paties dalyko puses: jis turi privalumą A, bet, kita vertus, ir trūkumą B (arba atvirkščiai).",
+				"pattern": [
+					"paprastoji forma (Na な / である, N である) + 反面、B"
+				],
+				"body": [
+					"Veiksmažodžiai ir い būdvardžiai eina paprastąja forma (給料がいい反面, うれしい反面); な būdvardžiai gauna な arba である (便利な反面, 自由である反面), daiktavardžiai – である. Abi dalys apibūdina tą patį dalyką: viena pusė gera, kita bloga. Posakis kiek oficialus, dažnas rašiniuose ir reiškiant nuomonę.",
+					"Dažna klaida – 反面 vartoti dviem skirtingiems žmonėms ar daiktams priešinti; ji nusako dvi vieno dalyko puses.",
+					"Priešpriešos pavyzdyje pavartota 一方で (兄が社交的な一方で、弟はおとなしい), kuria galima priešinti du skirtingus veiksnius, čia – du brolius. Vartojant 反面, abi pusės turėtų priklausyti tam pačiam žmogui."
+				],
+				"examples": [
+					{
+						"id": "n2-hanmen-1",
+						"text": "都会の生活は便利な反面、ストレスも多い。",
+						"reading": "とかいのせいかつはべんりなはんめん、ストレスもおおい。",
+						"translation": "Gyvenimas mieste patogus, bet, kita vertus, jame daug streso.",
+						"focus": "反面",
+						"distractors": [
+							"次第",
+							"以来",
+							"向け"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-hanmen-2",
+						"text": "この仕事は給料がいい反面、休みが少ない。",
+						"reading": "このしごとはきゅうりょうがいいはんめん、やすみがすくない。",
+						"translation": "Už šį darbą gerai mokama, bet, kita vertus, mažai laisvadienių.",
+						"focus": "いい",
+						"distractors": [
+							"よく",
+							"いいな",
+							"よくて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-hanmen-3",
+						"text": "彼は厳しい反面、優しいところもある。",
+						"reading": "かれはきびしいはんめん、やさしいところもある。",
+						"translation": "Jis griežtas, bet, kita vertus, turi ir švelniąją pusę.",
+						"focus": "反面",
+						"distractors": [
+							"反して",
+							"正面",
+							"面で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-hanmen-4",
+						"text": "フリーランスは自由である反面、収入が安定しない。",
+						"reading": "フリーランスはじゆうであるはんめん、しゅうにゅうがあんていしない。",
+						"translation": "Laisvai samdomas žmogus yra laisvas, bet, kita vertus, jo pajamos nepastovios.",
+						"focus": "である",
+						"distractors": [
+							"だ",
+							"で",
+							"に"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-hanmen-5",
+						"text": "子どもが成長するのはうれしい反面、少し不安でもある。",
+						"reading": "こどもがせいちょうするのはうれしいはんめん、すこしふあんでもある。",
+						"translation": "Džiugu, kad vaikas auga, bet, kita vertus, ir šiek tiek neramu.",
+						"focus": "うれしい",
+						"distractors": [
+							"うれしく",
+							"うれしさ",
+							"うれしいの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-hanmen-6",
+						"text": "兄が社交的な一方で、弟はおとなしい。",
+						"reading": "あにがしゃこうてきないっぽうで、おとうとはおとなしい。",
+						"translation": "Vyresnysis brolis bendraujantis, o jaunesnysis – ramus.",
+						"focus": "一方で",
+						"distractors": [
+							"一方だ",
+							"一方に",
+							"以来"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"反面"
+				]
+			}
+		},
+		{
+			"row": 47,
+			"label": "ものだ (nature, nostalgia, advice)",
+			"lesson": {
+				"id": "n2-mono-da",
+				"level": "n2",
+				"title": "ものだ: tokia dalykų prigimtis; darydavome; dera",
+				"summary": "ものだ nusako dalykų prigimtį, po būtojo laiko veiksmažodžio su ilgesiu primena buvusius įpročius arba pataria, ką žmonėms paprastai dera daryti.",
+				"pattern": [
+					"V-žodyninė forma / A + ものだ (prigimtis, jausmas)",
+					"V-た + ものだ (ilgesys: darydavau)",
+					"V-žodyninė forma / V-ない + ものだ (dera, nedera)"
+				],
+				"body": [
+					"Po žodyninės formos ar būdvardžio ものだ reiškia bendrą tiesą arba pajaustą pastebėjimą: 人の心は変わりやすいものだ, 時間がたつのは早いものですね. Po būtojo laiko formos ji atsigręžia į tai, kas dažnai vykdavo: よくこの川で泳いだものだ; lietuviškai čia tinka būtasis dažninis laikas. Po žodyninės ar ない formos, kai kreipiamasi į ką nors, ji nusako visuomenės normą ir veikia kaip patarimas: 年上の人には敬語を使うものだ. Šnekant ji virsta もんだ.",
+					"Dažna klaida – su ilgesiu kalbėti apie vienkartinį įvykį: ものだ po た reiškia pasikartojusį įprotį arba ilgai trukusią būseną, o ne vieną kartą.",
+					"Priešpriešos pavyzdyje pavartota ことだ (まずは自分でよく考えることだ): ji duoda tiesioginį asmeninį patarimą konkrečiam tikslui. ものだ nusako bendrą elgesio taisyklę, ことだ sako šiam klausytojui, ką daryti."
+				],
+				"examples": [
+					{
+						"id": "n2-mono-da-1",
+						"text": "人の心は変わりやすいものだ。",
+						"reading": "ひとのこころはかわりやすいものだ。",
+						"translation": "Žmogaus širdis nepastovi – tokia jau jos prigimtis.",
+						"focus": "ものだ",
+						"distractors": [
+							"ものの",
+							"次第だ",
+							"向けだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-da-2",
+						"text": "子どもの頃は、よくこの川で泳いだものだ。",
+						"reading": "こどものころは、よくこのかわでおよいだものだ。",
+						"translation": "Vaikystėje dažnai maudydavausi šioje upėje.",
+						"focus": "泳いだ",
+						"distractors": [
+							"泳いで",
+							"泳ぎ",
+							"泳げ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-da-3",
+						"text": "年上の人には敬語を使うものだ。",
+						"reading": "としうえのひとにはけいごをつかうものだ。",
+						"translation": "Su vyresniais žmonėmis dera kalbėti mandagiąja kalba.",
+						"focus": "使う",
+						"distractors": [
+							"使い",
+							"使って",
+							"使え"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-da-4",
+						"text": "昔はこの辺りも静かだったものだ。",
+						"reading": "むかしはこのあたりもしずかだったものだ。",
+						"translation": "Seniau ir ši apylinkė būdavo rami.",
+						"focus": "ものだ",
+						"distractors": [
+							"ものの",
+							"ものなら",
+							"向けだ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-da-5",
+						"text": "人の話は最後まで聞くものですよ。",
+						"reading": "ひとのはなしはさいごまできくものですよ。",
+						"translation": "Žmogų dera išklausyti iki galo.",
+						"focus": "ものです",
+						"distractors": [
+							"ものの",
+							"ものなら",
+							"次第です"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-da-6",
+						"text": "時間がたつのは早いものですね。",
+						"reading": "じかんがたつのははやいものですね。",
+						"translation": "Kaip greitai bėga laikas, tiesa?",
+						"focus": "早い",
+						"distractors": [
+							"早く",
+							"早さ",
+							"早かれ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-da-7",
+						"text": "まずは自分でよく考えることだ。",
+						"reading": "まずはじぶんでよくかんがえることだ。",
+						"translation": "Pirmiausia reikia pačiam gerai pagalvoti. (patarimas konkrečiam klausytojui)",
+						"focus": "ことだ",
+						"distractors": [
+							"ものの",
+							"向けだ",
+							"ものなら"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 48,
+			"label": "ものの (although)",
+			"lesson": {
+				"id": "n2-monono",
+				"level": "n2",
+				"title": "ものの: nors A, bet",
+				"summary": "ものの pripažįsta, kad A yra tiesa, bet sako, jog tai, ko būtų galima iš to tikėtis, neįvyksta; posakis kiek rašytinis.",
+				"pattern": [
+					"paprastoji forma (Na な / である, N である) + ものの",
+					"とはいうものの"
+				],
+				"body": [
+					"Veiksmažodžiai ir い būdvardžiai eina paprastąja forma, dažnai būtojo laiko (取ったものの, 小さいものの); な būdvardžiai gauna な arba である, daiktavardžiai – である. Antrojoje dalyje pasakoma kas nors netikėta arba ko pritrūko: teises gavau, bet beveik nevairuoju, žinau, bet negaliu mesti. とはいうものの (春とはいうものの) reiškia „nors ir sakoma, kad A“.",
+					"Dažna klaida – antrojoje dalyje reikšti ateities planą ar prašymą; ものの jungia du faktus.",
+					"Priešpriešos pavyzdyje pavartota のに (せっかく作ったのに), kuri prideda nusivylimą ar priekaištą. ものの santūresnė ir neutralesnė, labiau tinka rašytinei kalbai negu stipriems jausmams. Lietuviškas „nors“ šio skirtumo neparodo."
+				],
+				"examples": [
+					{
+						"id": "n2-monono-1",
+						"text": "免許は取ったものの、ほとんど運転していない。",
+						"reading": "めんきょはとったものの、ほとんどうんてんしていない。",
+						"translation": "Nors vairuotojo pažymėjimą gavau, beveik nevairuoju.",
+						"focus": "ものの",
+						"distractors": [
+							"ものなら",
+							"ものだ",
+							"からこそ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-monono-2",
+						"text": "頭では分かっているものの、なかなかやめられない。",
+						"reading": "あたまではわかっているものの、なかなかやめられない。",
+						"translation": "Nors protu suprantu, niekaip negaliu mesti.",
+						"focus": "いる",
+						"distractors": [
+							"いて",
+							"い",
+							"いれ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-monono-3",
+						"text": "店は小さいものの、いつも客でいっぱいだ。",
+						"reading": "みせはちいさいものの、いつもきゃくでいっぱいだ。",
+						"translation": "Nors parduotuvė maža, joje visada pilna klientų.",
+						"focus": "小さい",
+						"distractors": [
+							"小さな",
+							"小さく",
+							"小さくて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-monono-4",
+						"text": "春とはいうものの、まだ寒い日が続いている。",
+						"reading": "はるとはいうものの、まださむいひがつづいている。",
+						"translation": "Nors ir sakoma, kad jau pavasaris, vis dar laikosi šaltos dienos.",
+						"focus": "とはいう",
+						"distractors": [
+							"とはいわ",
+							"にいう",
+							"とはいい"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-monono-5",
+						"text": "参加すると返事したものの、急に行けなくなった。",
+						"reading": "さんかするとへんじしたものの、きゅうにいけなくなった。",
+						"translation": "Nors atsakiau, kad dalyvausiu, staiga paaiškėjo, kad negaliu.",
+						"focus": "ものの",
+						"distractors": [
+							"ものなら",
+							"ものか",
+							"次第"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-monono-6",
+						"text": "せっかく作ったのに、誰も食べてくれなかった。",
+						"reading": "せっかくつくったのに、だれもたべてくれなかった。",
+						"translation": "Taip stengiausi, gaminau, o niekas nevalgė!",
+						"focus": "のに",
+						"distractors": [
+							"ので",
+							"から",
+							"ば"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ものの"
+				]
+			}
+		},
+		{
+			"row": 49,
+			"label": "ものなら (if one could; if you dare)",
+			"lesson": {
+				"id": "n2-mono-nara",
+				"level": "n2",
+				"title": "ものなら: jei tik būtų galima; jei tik išdrįstum",
+				"summary": "Po galimybės formos ものなら reiškia sunkiai įgyvendinamą norą; po valios formos (ようものなら) ji įspėja apie blogas pasekmes, jei kas išdrįstų taip pasielgti.",
+				"pattern": [
+					"V-galimybės forma + ものなら + noras / iššūkis",
+					"V-valios forma (よう / おう) + ものなら + blogos pasekmės"
+				],
+				"body": [
+					"Su galimybės forma (できる, 行ける, やれる) ものなら reiškia „jei tik būtų įmanoma“, o pagrindinis sakinys išsako norą: できるものなら、もう一度学生に戻りたい. やれるものなら、やってみろ yra iššūkis: pabandyk, jei manai, kad gali. Su valios forma (遅刻しよう, 嘘をつこう) ようものなら reiškia „jei tik taip padarytum“, o pagrindinis sakinys nusako rimtas pasekmes.",
+					"Dažna klaida – jungti ją prie paprastos žodyninės formos (行くものなら); vartokite galimybės arba valios formą.",
+					"Priešpriešos pavyzdyje pavartota なら (京都に行くなら、秋がいいですよ) – įprasta sąlyga patariant. ものなら tinka tik mažai tikėtiniems norams arba veiksmams, kurių pasekmių bijoma."
+				],
+				"examples": [
+					{
+						"id": "n2-mono-nara-1",
+						"text": "できるものなら、もう一度学生に戻りたい。",
+						"reading": "できるものなら、もういちどがくせいにもどりたい。",
+						"translation": "Jei tik būtų įmanoma, norėčiau vėl tapti studentu.",
+						"focus": "ものなら",
+						"distractors": [
+							"ものの",
+							"ものだ",
+							"ものか"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-nara-2",
+						"text": "行けるものなら、今すぐにでも会いに行きたい。",
+						"reading": "いけるものなら、いますぐにでもあいにいきたい。",
+						"translation": "Jei tik galėčiau nuvykti, kad ir dabar pat važiuočiau susitikti.",
+						"focus": "行ける",
+						"distractors": [
+							"行って",
+							"行き",
+							"行こう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-nara-3",
+						"text": "遅刻しようものなら、先生にひどく叱られる。",
+						"reading": "ちこくしようものなら、せんせいにひどくしかられる。",
+						"translation": "Pabandyk tik pavėluoti – mokytojas smarkiai išbars.",
+						"focus": "しよう",
+						"distractors": [
+							"して",
+							"しろ",
+							"しない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-nara-4",
+						"text": "一度でも嘘をつこうものなら、二度と信用されない。",
+						"reading": "いちどでもうそをつこうものなら、にどとしんようされない。",
+						"translation": "Jei bent kartą išdrįsi pameluoti, daugiau niekas tavimi nebetikės.",
+						"focus": "ものなら",
+						"distractors": [
+							"もので",
+							"ものの",
+							"ものを"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-nara-5",
+						"text": "やれるものなら、やってみろ。",
+						"reading": "やれるものなら、やってみろ。",
+						"translation": "Jei gali, tai pabandyk, padaryk!",
+						"focus": "やれる",
+						"distractors": [
+							"やらない",
+							"やって",
+							"やり"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-mono-nara-6",
+						"text": "京都に行くなら、秋がいいですよ。",
+						"reading": "きょうとにいくなら、あきがいいですよ。",
+						"translation": "Jei važiuosite į Kiotą, geriausia rudenį.",
+						"focus": "なら",
+						"distractors": [
+							"ものなら",
+							"ものの",
+							"ので"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ものなら"
+				]
+			}
+		},
+		{
+			"row": 50,
+			"label": "わけにはいかない (cannot, for moral or social reasons)",
+			"lesson": {
+				"id": "n2-wake-ni-wa-ikanai",
+				"level": "n2",
+				"title": "わけにはいかない: negalima (dėl moralinių ar socialinių priežasčių)",
+				"summary": "わけにはいかない reiškia, kad ko nors daryti negalima ne dėl gebėjimų stokos, o dėl pareigos, sveikos nuovokos ar aplinkybių; po ない formos ji reiškia, kad daryti privaloma.",
+				"pattern": [
+					"V-žodyninė forma + わけにはいかない (negalima)",
+					"V-ない + わけにはいかない (privaloma)"
+				],
+				"body": [
+					"Prie žodyninės formos ji jungiama, kai ko nors daryti nedera: 休むわけにはいかない (negaliu imti laisvadienio, tai svarbus posėdis). Prie ない formos – kai ko nors nedaryti neįmanoma: 助けないわけにはいかない (privalau padėti). わけにもいかない priduria, kad ir ši galimybė atkrinta. Priežastis dažniausiai pasakoma pirma.",
+					"Dažna klaida – vartoti ją kalbant apie fizinį negebėjimą; tam skirta galimybės forma (泳げない). わけにはいかない nusako įsipareigojimą. Lietuviškas „negaliu“ tinka abiem atvejams, todėl pagalvokite, ką norite pasakyti.",
+					"Priešpriešos pavyzdyje pavartota わけがない (負けるわけがない): ji reiškia sprendimą, kad kas nors neįmanoma, – niekaip nepralaimėsime. わけにはいかない nusako, kas leistina ar privaloma."
+				],
+				"examples": [
+					{
+						"id": "n2-wake-ni-wa-ikanai-1",
+						"text": "明日は試験だから、遊んでいるわけにはいかない。",
+						"reading": "あしたはしけんだから、あそんでいるわけにはいかない。",
+						"translation": "Rytoj egzaminas, tad negaliu sau leisti pramogauti.",
+						"focus": "わけにはいかない",
+						"distractors": [
+							"わけにいく",
+							"わけをいかない",
+							"わけにはならない"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wake-ni-wa-ikanai-2",
+						"text": "大事な会議なので、休むわけにはいかない。",
+						"reading": "だいじなかいぎなので、やすむわけにはいかない。",
+						"translation": "Tai svarbus posėdis, tad negaliu imti laisvadienio.",
+						"focus": "休む",
+						"distractors": [
+							"休んで",
+							"休み",
+							"休ま"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wake-ni-wa-ikanai-3",
+						"text": "上司に頼まれたら、断るわけにもいかない。",
+						"reading": "じょうしにたのまれたら、ことわるわけにもいかない。",
+						"translation": "Jei paprašo viršininkas, atsisakyti irgi negali.",
+						"focus": "わけにも",
+						"distractors": [
+							"わけをも",
+							"わけでも",
+							"わけがも"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wake-ni-wa-ikanai-4",
+						"text": "友達が困っているなら、助けないわけにはいかない。",
+						"reading": "ともだちがこまっているなら、たすけないわけにはいかない。",
+						"translation": "Jei draugas pateko į bėdą, negaliu jam nepadėti.",
+						"focus": "助けない",
+						"distractors": [
+							"助けず",
+							"助けなく",
+							"助けて"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wake-ni-wa-ikanai-5",
+						"text": "車で来たので、お酒を飲むわけにはいかない。",
+						"reading": "くるまできたので、おさけをのむわけにはいかない。",
+						"translation": "Atvažiavau automobiliu, tad gerti alkoholio negaliu.",
+						"focus": "わけには",
+						"distractors": [
+							"わけでは",
+							"わけとは",
+							"わけへは"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-wake-ni-wa-ikanai-6",
+						"text": "あんなに練習したのだから、負けるわけがない。",
+						"reading": "あんなにれんしゅうしたのだから、まけるわけがない。",
+						"translation": "Juk tiek treniravomės – niekaip negalime pralaimėti.",
+						"focus": "わけがない",
+						"distractors": [
+							"わけをない",
+							"わけがなく",
+							"わけになる"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"わけにはいかない"
+				]
+			}
+		},
+		{
+			"row": 51,
+			"label": "をきっかけに (taking A as the trigger)",
+			"lesson": {
+				"id": "n2-o-kikkake-ni",
+				"level": "n2",
+				"title": "をきっかけに: A davus postūmį, A paskatinus",
+				"summary": "をきっかけに įvardija įvykį, kuris paskatino permainą ar naują pradžią: po A ir dėl A kas nors prasidėjo.",
+				"pattern": [
+					"N + をきっかけに / をきっかけとして",
+					"N + がきっかけで"
+				],
+				"body": [
+					"をきっかけに dedama po įvykį reiškiančio daiktavardžio: 留学, 結婚, 病気, 震災. Pagrindinis sakinys nusako po to įvykusią permainą: pradėjo gaminti, grįžo į gimtąsias vietas, peržiūrėjo savo įpročius. をきっかけとして kiek oficialesnė; vartojant Nがきっかけで įvykis tampa veiksniu. Įvykis yra vienkartinis, o permaina dažnai ilgalaikė.",
+					"Dažnai klystama dėl dalelytės: sakoma をきっかけに arba がきっかけで, o ne をきっかけで.",
+					"Priešpriešos pavyzdyje pavartota を通して (ボランティア活動を通して), reiškianti „per, pasitelkiant“ tam tikrą laiką trunkančią patirtį. をきっかけに nurodo akimirką, nuo kurios viskas prasidėjo."
+				],
+				"examples": [
+					{
+						"id": "n2-o-kikkake-ni-1",
+						"text": "留学をきっかけに、料理を始めた。",
+						"reading": "りゅうがくをきっかけに、りょうりをはじめた。",
+						"translation": "Studijos užsienyje paskatino mane pradėti gaminti maistą.",
+						"focus": "をきっかけに",
+						"distractors": [
+							"に反して",
+							"にかけては",
+							"を問わず"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-kikkake-ni-2",
+						"text": "病気をきっかけとして、生活習慣を見直した。",
+						"reading": "びょうきをきっかけとして、せいかつしゅうかんをみなおした。",
+						"translation": "Liga tapo postūmiu peržiūrėti savo gyvenimo įpročius.",
+						"focus": "として",
+						"distractors": [
+							"とする",
+							"について",
+							"からして"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-kikkake-ni-3",
+						"text": "ある本との出会いがきっかけで、作家を目指すようになった。",
+						"reading": "あるほんとのであいがきっかけで、さっかをめざすようになった。",
+						"translation": "Pažintis su viena knyga paskatino mane siekti tapti rašytoju.",
+						"focus": "がきっかけで",
+						"distractors": [
+							"をきっかけで",
+							"にきっかけで",
+							"がきっかけを"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-kikkake-ni-4",
+						"text": "結婚をきっかけに、地元に戻った。",
+						"reading": "けっこんをきっかけに、じもとにもどった。",
+						"translation": "Vedybos tapo postūmiu grįžti į gimtąsias vietas.",
+						"focus": "結婚を",
+						"distractors": [
+							"結婚は",
+							"結婚に",
+							"結婚で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-kikkake-ni-5",
+						"text": "震災をきっかけに、防災への関心が高まった。",
+						"reading": "しんさいをきっかけに、ぼうさいへのかんしんがたかまった。",
+						"translation": "Žemės drebėjimas paskatino labiau domėtis pasirengimu nelaimėms.",
+						"focus": "きっかけに",
+						"distractors": [
+							"きっかけで",
+							"きっかけが",
+							"きっかけの"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-kikkake-ni-6",
+						"text": "ボランティア活動を通して、多くのことを学んだ。",
+						"reading": "ボランティアかつどうをとおして、おおくのことをまなんだ。",
+						"translation": "Per savanorišką veiklą daug ko išmokau.",
+						"focus": "を通して",
+						"distractors": [
+							"に通して",
+							"を通じで",
+							"を問わず"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 52,
+			"label": "をはじめ and を中心に (starting with, centred on)",
+			"lesson": {
+				"id": "n2-o-hajime",
+				"level": "n2",
+				"title": "をはじめ / を中心に: pradedant A; A esant centre",
+				"summary": "をはじめ įvardija svarbiausią pavyzdį ir leidžia suprasti, kad yra ir kitų tokių pat; を中心に įvardija centrą, aplink kurį kas nors telkiasi ar plinta.",
+				"pattern": [
+					"N + をはじめ(として)、B",
+					"N + を中心に / を中心として / を中心とした + N"
+				],
+				"body": [
+					"をはじめ eina po daiktavardžio, reiškiančio būdingiausią ar svarbiausią grupės narį, o antrojoje dalyje įvardijama visa grupė: 社長をはじめ、社員全員が出席した. をはじめとして yra pilnesnė forma. を中心に eina po daiktavardžio, reiškiančio vietovės, grupės ar diskusijos centrą: 駅を中心に, 若者を中心とした文化, 環境問題を中心に話し合う. Abi gana oficialios.",
+					"Dažna klaida – をはじめ suprasti kaip veiksmažodį „pradėti“; čia tai sustabarėjusi forma, o prieš ją einantis daiktavardis yra pavyzdys, ne pradedamas dalykas.",
+					"Priešpriešos pavyzdyje pavartota など (りんごやみかんなどの果物) – kasdienis būdas pateikti pavyzdžių. をはじめ išskiria vieną pavyzdį kaip svarbiausią, など tiesiog kelis išvardija."
+				],
+				"examples": [
+					{
+						"id": "n2-o-hajime-1",
+						"text": "社長をはじめ、社員全員が出席した。",
+						"reading": "しゃちょうをはじめ、しゃいんぜんいんがしゅっせきした。",
+						"translation": "Dalyvavo visi darbuotojai, pradedant bendrovės vadovu.",
+						"focus": "をはじめ",
+						"distractors": [
+							"にかけては",
+							"をめぐって",
+							"向けに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-hajime-2",
+						"text": "京都には金閣寺をはじめとして、有名な寺が多い。",
+						"reading": "きょうとにはきんかくじをはじめとして、ゆうめいなてらがおおい。",
+						"translation": "Kiote daug garsių šventyklų, pirmiausia – Kinkakuji.",
+						"focus": "として",
+						"distractors": [
+							"にして",
+							"について",
+							"からして"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-hajime-3",
+						"text": "駅を中心に、新しい店が増えている。",
+						"reading": "えきをちゅうしんに、あたらしいみせがふえている。",
+						"translation": "Daugėja naujų parduotuvių, daugiausia aplink stotį.",
+						"focus": "を中心に",
+						"distractors": [
+							"をもとに",
+							"にかけては",
+							"に反して"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-hajime-4",
+						"text": "若者を中心とした新しい文化が生まれた。",
+						"reading": "わかものをちゅうしんとしたあたらしいぶんかがうまれた。",
+						"translation": "Gimė nauja kultūra, kurios centre – jaunimas.",
+						"focus": "若者を",
+						"distractors": [
+							"若者が",
+							"若者に",
+							"若者で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-hajime-5",
+						"text": "今回の会議では、環境問題を中心に話し合われた。",
+						"reading": "こんかいのかいぎでは、かんきょうもんだいをちゅうしんにはなしあわれた。",
+						"translation": "Šiame posėdyje daugiausia kalbėta apie aplinkosaugos problemas.",
+						"focus": "中心に",
+						"distractors": [
+							"中心で",
+							"中心を",
+							"中心が"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-hajime-6",
+						"text": "日本の漫画は、アジアをはじめ世界中で読まれている。",
+						"reading": "にほんのまんがは、アジアをはじめせかいじゅうでよまれている。",
+						"translation": "Japonų mangos skaitomos visame pasaulyje, pirmiausia – Azijoje.",
+						"focus": "はじめ",
+						"distractors": [
+							"はじめて",
+							"はじまり",
+							"はじめる"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-hajime-7",
+						"text": "りんごやみかんなどの果物が好きだ。",
+						"reading": "りんごやみかんなどのくだものがすきだ。",
+						"translation": "Mėgstu tokius vaisius kaip obuoliai ir mandarinai.",
+						"focus": "など",
+						"distractors": [
+							"をはじめ",
+							"を中心に",
+							"だけに"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 53,
+			"label": "をめぐって (over, concerning a dispute)",
+			"lesson": {
+				"id": "n2-o-megutte",
+				"level": "n2",
+				"title": "をめぐって: dėl (ginčo ar diskusijos objekto)",
+				"summary": "をめぐって įvardija klausimą, dėl kurio žmonės ginčijasi, varžosi ar laikosi skirtingų nuomonių.",
+				"pattern": [
+					"N + をめぐって / をめぐり",
+					"N + をめぐる + N"
+				],
+				"body": [
+					"をめぐって dedama po ginčijamą dalyką reiškiančio daiktavardžio: 遺産, 空港の建設, 選挙制度, 事件; tai gali būti ir žmogus. Pagrindiniame sakinyje dažniausiai yra kelios šalys ir konfliktas ar diskusija: 争う, 意見が分かれる, 議論が続く, 対立する, 噂が広がる. をめぐり yra rašytinė forma; prieš daiktavardį vartojama をめぐる (選挙制度をめぐる議論). Posakis dažnas žiniose ir rašiniuose.",
+					"Dažna klaida – vartoti jį kaip について neutraliai temai, pavyzdžiui, pranešimo ar pristatymo; をめぐって reikia diskusijos ar varžymosi.",
+					"Priešpriešos pavyzdyje pavartota について (日本の文化について、発表した): ji tik įvardija kalbėjimo ar rašymo temą, be jokio ginčo."
+				],
+				"examples": [
+					{
+						"id": "n2-o-megutte-1",
+						"text": "遺産をめぐって、兄弟が争っている。",
+						"reading": "いさんをめぐって、きょうだいがあらそっている。",
+						"translation": "Broliai kovoja dėl palikimo.",
+						"focus": "をめぐって",
+						"distractors": [
+							"にかけては",
+							"に応じて",
+							"向けに"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-megutte-2",
+						"text": "新しい空港の建設をめぐり、住民の意見が分かれた。",
+						"reading": "あたらしいくうこうのけんせつをめぐり、じゅうみんのいけんがわかれた。",
+						"translation": "Gyventojų nuomonės dėl naujo oro uosto statybos išsiskyrė.",
+						"focus": "めぐり",
+						"distractors": [
+							"めぐれ",
+							"めぐらず",
+							"めぐろう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-megutte-3",
+						"text": "選挙制度をめぐる議論が続いている。",
+						"reading": "せんきょせいどをめぐるぎろんがつづいている。",
+						"translation": "Diskusijos dėl rinkimų sistemos tęsiasi.",
+						"focus": "めぐる",
+						"distractors": [
+							"めぐれ",
+							"めぐろう",
+							"めぐられ"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-megutte-4",
+						"text": "その事件をめぐって、さまざまな噂が広がった。",
+						"reading": "そのじけんをめぐって、さまざまなうわさがひろがった。",
+						"translation": "Dėl to įvykio pasklido įvairiausių gandų.",
+						"focus": "事件を",
+						"distractors": [
+							"事件に",
+							"事件が",
+							"事件で"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-megutte-5",
+						"text": "一人の女性をめぐって、二人の男が対立した。",
+						"reading": "ひとりのじょせいをめぐって、ふたりのおとこがたいりつした。",
+						"translation": "Du vyrai susikirto dėl vienos moters.",
+						"focus": "をめぐって",
+						"distractors": [
+							"をはじめ",
+							"に反して",
+							"にわたって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-o-megutte-6",
+						"text": "日本の文化について、発表した。",
+						"reading": "にほんのぶんかについて、はっぴょうした。",
+						"translation": "Skaičiau pranešimą apie Japonijos kultūrą.",
+						"focus": "について",
+						"distractors": [
+							"にかけては",
+							"にわたって",
+							"向けに"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"をめぐって"
+				]
+			}
+		},
+		{
+			"row": 54,
+			"label": "得る and 得ない (can, cannot possibly)",
+			"lesson": {
+				"id": "n2-uru",
+				"level": "n2",
+				"title": "得る / 得ない: gali būti; negali būti",
+				"summary": "V-ます kamienas + 得る reiškia, kad kas nors įmanoma, 得ない – kad neįmanoma. Jos nusako galimybę, o ne asmens gebėjimą.",
+				"pattern": [
+					"V-ます kamienas + 得る (うる / える)",
+					"V-ます kamienas + 得ない (えない)"
+				],
+				"body": [
+					"得る jungiama prie ます kamieno: 起こり得る, 考え得る, 予想し得る, あり得る. Žodyninė forma skaitoma うる (kartais える), visos kitos formos turi え: 得ない, 得なかった, 得ます. あり得ない labai dažna šnekamojoje kalboje ir reiškia „negali būti“, „neįtikėtina“. Stilius kiek oficialus, išskyrus あり得る ir あり得ない.",
+					"Dažna klaida – 得る vartoti kalbant apie žmogaus įgūdį (泳ぎ得る); gebėjimui reikšti skirta galimybės forma (泳げる).",
+					"Priešpriešos pavyzdyje pavartota かねる (契約しかねます): ji taip pat jungiama prie ます kamieno, bet mandagiai atsisako: „negalime to padaryti“. 得る kalba apie tai, ar kas nors gali įvykti, o ne apie kalbėtojo atsisakymą."
+				],
+				"examples": [
+					{
+						"id": "n2-uru-1",
+						"text": "そんなことは、誰にでも起こり得る。",
+						"reading": "そんなことは、だれにでもおこりうる。",
+						"translation": "Tokių dalykų gali nutikti bet kam.",
+						"focus": "得る",
+						"distractors": [
+							"得て",
+							"得られ",
+							"得り"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uru-2",
+						"text": "彼がそんな嘘をつくなんて、あり得ない。",
+						"reading": "かれがそんなうそをつくなんて、ありえない。",
+						"translation": "Negali būti, kad jis taip meluotų.",
+						"focus": "あり得ない",
+						"distractors": [
+							"ありない",
+							"あり得らない",
+							"あり得なく"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uru-3",
+						"text": "考え得る限りの方法を試した。",
+						"reading": "かんがえうるかぎりのほうほうをためした。",
+						"translation": "Išbandžiau visus įmanomus sugalvoti būdus.",
+						"focus": "考え",
+						"distractors": [
+							"考える",
+							"考えて",
+							"考えた"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uru-4",
+						"text": "彼の協力なしでは、成功はあり得なかった。",
+						"reading": "かれのきょうりょくなしでは、せいこうはありえなかった。",
+						"translation": "Be jo pagalbos sėkmė būtų buvusi neįmanoma.",
+						"focus": "得なかった",
+						"distractors": [
+							"得ないかった",
+							"得らなかった",
+							"得りなかった"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uru-5",
+						"text": "それは十分に予想し得る結果だった。",
+						"reading": "それはじゅうぶんによそうしうるけっかだった。",
+						"translation": "Tokį rezultatą buvo visiškai įmanoma numatyti.",
+						"focus": "し得る",
+						"distractors": [
+							"して得る",
+							"する得る",
+							"しる得る"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-uru-6",
+						"text": "この条件では、契約しかねます。",
+						"reading": "このじょうけんでは、けいやくしかねます。",
+						"translation": "Deja, tokiomis sąlygomis sutarties sudaryti negalime.",
+						"focus": "かねます",
+						"distractors": [
+							"かねです",
+							"かねらます",
+							"かねります"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"得る",
+					"得ない"
+				]
+			}
+		},
+		{
+			"row": 55,
+			"label": "向け and 向き (intended for, suited to)",
+			"lesson": {
+				"id": "n2-muke",
+				"level": "n2",
+				"title": "向け / 向き: skirta kam; tinka kam",
+				"summary": "向け reiškia, kad kas nors sukurta tam tikrai tikslinei grupei; 向き – kad kas nors kam nors tinka arba yra atsukta į tam tikrą pusę.",
+				"pattern": [
+					"N + 向け / 向けの + N / 向けに",
+					"N + 向き / 向きの + N / 向きではない"
+				],
+				"body": [
+					"向け eina po tikslinės grupės ar rinkos pavadinimo: 子ども向けの番組, 海外向けに作った, 高齢者向けのスマートフォン. Kūrėjas galvojo būtent apie tą grupę. 向き eina po žmogaus ar padėties, kuriai kas nors tinka (初心者向きではない), arba po pasaulio šalies (南向きの部屋). Prieš daiktavardį abi gauna の.",
+					"Kalbant apie žmones, jų vartosena dažnai sutampa, todėl įsiminkite aiškius atvejus: kai sakoma, į kurią pusę atsuktas kambarys ar namas, vartojama 向き, o tam tikrai rinkai sukurtas daiktas yra 向け. Dažna klaida – 南向けの部屋.",
+					"Priešpriešos pavyzdyje 駅に向かって歩いている (eiti stoties link) pavartotas veiksmažodis 向かう. Jis nusako judėjimą kuria nors kryptimi, o 向け ir 向き yra priesagos, dedamos prie daiktavardžio."
+				],
+				"examples": [
+					{
+						"id": "n2-muke-1",
+						"text": "これは子ども向けの番組だ。",
+						"reading": "これはこどもむけのばんぐみだ。",
+						"translation": "Tai vaikams skirta laida.",
+						"focus": "向け",
+						"distractors": [
+							"向かい",
+							"向こう",
+							"向かって"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-muke-2",
+						"text": "この部屋は南向きで、日当たりがいい。",
+						"reading": "このへやはみなみむきで、ひあたりがいい。",
+						"translation": "Šio kambario langai į pietus, tad jame daug saulės.",
+						"focus": "向き",
+						"distractors": [
+							"向け",
+							"向かって",
+							"向こう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-muke-3",
+						"text": "このコースは初心者向きではない。",
+						"reading": "このコースはしょしんしゃむきではない。",
+						"translation": "Šis kursas pradedantiesiems netinka.",
+						"focus": "向き",
+						"distractors": [
+							"向かい",
+							"向く",
+							"向かう"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-muke-4",
+						"text": "海外向けに、英語のパンフレットを作った。",
+						"reading": "かいがいむけに、えいごのパンフレットをつくった。",
+						"translation": "Parengėme anglišką lankstinuką užsienio klientams.",
+						"focus": "向けに",
+						"distractors": [
+							"向かって",
+							"向こうに",
+							"向けで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-muke-5",
+						"text": "高齢者向けのスマートフォンが売れている。",
+						"reading": "こうれいしゃむけのスマートフォンがうれている。",
+						"translation": "Vyresnio amžiaus žmonėms skirti išmanieji telefonai gerai perkami.",
+						"focus": "向けの",
+						"distractors": [
+							"向けな",
+							"向けを",
+							"向けで"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "n2-muke-6",
+						"text": "駅に向かって歩いている。",
+						"reading": "えきにむかってあるいている。",
+						"translation": "Einu stoties link.",
+						"focus": "向かって",
+						"distractors": [
+							"向き",
+							"向こう",
+							"向く"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"向け",
+					"向き"
+				]
+			}
+		}
+	]
+}

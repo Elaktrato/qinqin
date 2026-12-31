@@ -1,0 +1,1162 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading English: spelling and the IPA",
+			"lesson": {
+				"id": "sounds-reading-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kaip skaityti angliškai: rašyba ir fonetinė transkripcija (IPA)",
+				"summary": "Angliška rašyba dažnai neparodo tarimo: though, through ir cough skamba visai skirtingai. Todėl tarimo pamokose prie kiekvieno pavyzdžio pateikiamas britiškas tarimas IPA ženklais tarp pasvirųjų brūkšnių: ː žymi ilgąjį balsį, o ˈ rašomas prieš kirčiuotą skiemenį.",
+				"pattern": [
+					"though /ðəʊ/, through /θɹuː/, cough /kɒf/: tos pačios raidės, visai kiti garsai",
+					"ː = ilgasis balsis: sheep /ʃiːp/; ˈ rašomas prieš kirčiuotą skiemenį: mother /ˈmʌðə/",
+					"nauji ženklai: æ ʌ ɒ ə ɜː θ ð ŋ w ɹ; amerikietiškas tarimas pažymėtas US"
+				],
+				"body": [
+					"Lietuviškai niekada nematytą žodį beveik visada perskaitysite teisingai, nebent suabejosite dėl kirčio. Angliškai tai dažnai nepavyksta, nes rašyba iš esmės atspindi daugiau kaip 500 metų senumo kalbą, o tarimas nuo to laiko labai pasikeitė. Raidžių junginys ough žodyje though (nors, vis dėlto) skamba kaip /əʊ/, žodyje through (per, pro) – kaip /uː/, žodyje cough (kosulys) – kaip /ɒf/, o žodyje enough (pakankamai) – kaip /ʌf/. Ir atvirkščiai, tas pats garsas užrašomas įvairiai: /ʌ/ girdimas žodžiuose cup (puodelis), mother (motina) ir country (šalis). Todėl su kiekvienu nauju žodžiu mokykitės ir jo tarimo, o raidėmis nepasikliaukite.",
+					"Tam programėlė tarimo pamokose prie kiekvieno pavyzdžio pateikia tarimą IPA, tarptautinės fonetinės abėcėlės, ženklais tarp dviejų pasvirųjų brūkšnių – taip, kaip jis užrašytas programėlės žodyne. Rodomas britiškas standartinis tarimas (dažnai vadinamas RP, Received Pronunciation, – neutralus Pietų Anglijos tarimas). Dviejų ženklų reikės nuolat. Dvitaškis ː rodo, kad balsis ilgas: ship (laivas) /ʃɪp/ turi trumpąjį i, o sheep (avis) /ʃiːp/ – ilgąjį. Mažas vertikalus brūkšnelis ˈ rašomas prieš kirčiuotą skiemenį: mother /ˈmʌðə/ kirčiuojamas pradžioje, o weekend (savaitgalis) /ˌwiːkˈɛnd/ britų anglų kalboje – gale; apatinis brūkšnelis ˌ žymi šalutinį kirtį. Trumpi vienskiemeniai žodžiai sakinyje ženklą ˈ dažniausiai gauna tik tada, kai yra kirčiuoti.",
+					"Kai kurie ženklai jums bus nauji. /æ/ yra labai atviras e, beveik a, kaip žodyje cat (katė) /kæt/; jis panašus į e žodyje „senas“, tik trumpesnis. /ʌ/ yra trumpas a, kaip žodyje cup /kʌp/. /ɒ/ yra trumpas, atviras o, kaip žodyje hot (karštas) /hɒt/. /ə/, vadinamasis šva, yra silpnas, neaiškus murmamas garsas, kurio bendrinė lietuvių kalba neturi; tai dažniausias anglų kalbos balsis. /ɜː/ yra ilgas garsas, tariamas burnos viduryje nesuapvalintomis lūpomis, kaip žodyje bird (paukštis) /bɜːd/. /θ/ ir /ð/ yra du th garsai, tariami liežuvį laikant tarp dantų: think (galvoti) /θɪŋk/, this (šis) /ðɪs/. /ŋ/ yra toks n, kokį tariate žodyje „banga“, tik žodžio gale po jo negirdėti g. /w/ tariamas suapvalintomis lūpomis kaip trumpas u, o ne kaip lietuviškas v. O /ɹ/ yra angliškas r, kuris nevirpa. Daugumai šių garsų šiame lygyje skirta atskira pamoka.",
+					"Amerikiečių anglų kalboje daug žodžių skamba kitaip, ir filmuose bei internete tokį tarimą girdėsite dažnai. Kur programėlė rodo amerikietišką tarimą, jis pažymėtas US. Britų anglų kalboje žodis glass (stiklas, stiklinė) turi ilgąjį /ɑː/, taigi /ɡlɑːs/, o amerikiečių – /æ/. Be to, britai netaria po balsio einančio r, jei po jo nėra kito balsio: water (vanduo) yra /ˈwɔːtə/, be r gale. Šios programėlės transkripcija visada britiška, jei šalia neparašyta US."
+				],
+				"words": [
+					"through",
+					"though",
+					"cough",
+					"enough",
+					"mother",
+					"glass",
+					"water"
+				],
+				"examples": [
+					{
+						"id": "sounds-reading-ipa-1",
+						"text": "We walked through the park.",
+						"reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+						"translation": "Perėjome per parką.",
+						"focus": "through",
+						"distractors": [
+							"throw",
+							"threw"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-2",
+						"text": "I've got a bad cough.",
+						"reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+						"translation": "Mane kamuoja stiprus kosulys.",
+						"focus": "cough",
+						"distractors": [
+							"coff",
+							"cought"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-3",
+						"text": "It was cold, though.",
+						"reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+						"translation": "Vis dėlto buvo šalta.",
+						"focus": "though",
+						"distractors": [
+							"through",
+							"thought"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-4",
+						"text": "My mother comes on Sundays.",
+						"reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+						"translation": "Mano mama atvažiuoja sekmadieniais.",
+						"focus": "mother",
+						"distractors": [
+							"muther",
+							"mather"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-5",
+						"text": "Thank you for the photos.",
+						"reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+						"translation": "Ačiū už nuotraukas.",
+						"focus": "Thank",
+						"distractors": [
+							"Sank",
+							"Tank"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-6",
+						"text": "She's learning German.",
+						"reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+						"translation": "Ji mokosi vokiečių kalbos.",
+						"focus": "learning",
+						"distractors": [
+							"lerning",
+							"leaning"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-7",
+						"text": "We had a lovely weekend.",
+						"reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+						"translation": "Mūsų savaitgalis buvo nuostabus.",
+						"focus": "weekend",
+						"distractors": [
+							"weakend",
+							"wiikend"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-reading-ipa-8",
+						"text": "Can I have a glass of water?",
+						"reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+						"translation": "Ar galiu gauti stiklinę vandens?",
+						"focus": "glass",
+						"distractors": [
+							"grass",
+							"glas"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The two th sounds",
+			"lesson": {
+				"id": "sounds-th",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Du th garsai: /θ/ žodyje think ir /ð/ žodyje this",
+				"summary": "Angliškas th žymi du garsus: duslųjį /θ/, kaip think, three, bath, ir skardųjį /ð/, kaip this, the, mother. Tariant abu, liežuvio galiukas yra tarp dantų. Jei vietoj jų sakysite s, z, f, t ar d, dažnai išeis kitas žodis: think virs sink.",
+				"pattern": [
+					"duslusis /θ/: think, three, bath; skardusis /ð/: this, the, mother, then",
+					"liežuvio galiuką lengvai įkiškite tarp dantų ir pūskite orą virš jo",
+					"ne s, z, f, t ar d: think/sink, three/tree, then/den, thin/fin"
+				],
+				"body": [
+					"Garsas th daug kam yra didžiausias anglų kalbos tarimo kliuvinys, nes lietuvių kalba tokių garsų neturi. Tačiau ištarti jį paprasta: liežuvio galiuką laisvai padėkite tarp viršutinių ir apatinių priekinių dantų arba priglauskite prie viršutinių dantų vidinės pusės ir leiskite orui tekėti pro tarpą tarp liežuvio ir dantų. Liežuvis gali truputį matytis. Jei balso nėra, girdite /θ/, kaip žodžiuose think (galvoti) /θɪŋk/, three (trys) /θɹiː/ ir bath (vonia) /bɑːθ/. Jei pridedate balsą ir garsas ima zvimbti, girdite /ð/, kaip žodžiuose this (šis) /ðɪs/, the (žymimasis artikelis) /ðə/ ir mother (motina) /ˈmʌðə/. Pridėkite pirštus prie kaklo: tariant /ð/ juntama vibracija, o tariant /θ/ – ne.",
+					"Iš rašybos nematyti, kurį th turi žodis, bet yra apytikslė taisyklė. Trumpi, dažni tarnybiniai žodžiai, įvardžiai ir panašūs žodeliai turi /ð/: the, this, that (tas, tai), they (jie, jos), then (tada), there (ten), with (su). Tarp dviejų balsių irgi dažniausiai būna /ð/: mother, father (tėvas), brother (brolis), weather (oras). Dauguma kitų žodžių turi /θ/, ypač žodžio pradžioje: think, three, thin (plonas), thank (dėkoti), ir žodžio gale: bath, month (mėnuo), north (šiaurė). Jei abejojate, pasižiūrėkite į programėlės transkripciją.",
+					"Lietuviai th dažnai pakeičia pažįstamu garsu, ir būtent dėl to daug žodžių tampa nesuprantami. Think virsta sink (skęsti), thin – sin (nuodėmė) arba fin (pelekas), three – tree (medis) arba free (laisvas), then – den (urvas) arba zen (dzenas). Klasikinis pavyzdys yra I sink so vietoj I think so (manau, kad taip). Kiti vietoj th sako t ir d: tree vietoj three, den vietoj then. Venkite ir vieno, ir kito. Lėtai, vieną po kito, tarkite žodžių poras think ir sink, three ir tree, then ir den, thin ir fin ir stebėkite, kad tariant th liežuvis tikrai liestų dantis.",
+					"Kai kuriose Anglijos vietovėse gimtakalbiai vietoj th sako f ir v, pavyzdžiui, fink vietoj think. Tačiau tai laikoma tarmės ypatybe ir nėra jums sektinas pavyzdys. Aiškiai tardami /θ/ ir /ð/ iš karto skambėsite natūraliau, ir niekam nereikės spėlioti, ar jūs galvojate, ar skęstate."
+				],
+				"words": [
+					"think",
+					"three",
+					"thin",
+					"bath",
+					"this",
+					"mother",
+					"then"
+				],
+				"examples": [
+					{
+						"id": "sounds-th-1",
+						"text": "I think it's going to rain.",
+						"reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+						"translation": "Manau, kad lis.",
+						"focus": "think",
+						"distractors": [
+							"sink",
+							"fink",
+							"tink"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-2",
+						"text": "We've got three children.",
+						"reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+						"translation": "Turime tris vaikus.",
+						"focus": "three",
+						"distractors": [
+							"tree",
+							"sree"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-3",
+						"text": "This is my mother.",
+						"reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+						"translation": "Čia mano mama.",
+						"focus": "mother",
+						"distractors": [
+							"mudder",
+							"muzzer"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-4",
+						"text": "The bath is full of water.",
+						"reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+						"translation": "Vonia pilna vandens.",
+						"focus": "bath",
+						"distractors": [
+							"bass",
+							"baff"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-5",
+						"text": "We had dinner, and then we watched a film.",
+						"reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+						"translation": "Pavakarieniavome, o tada žiūrėjome filmą.",
+						"focus": "then",
+						"distractors": [
+							"den",
+							"zen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-6",
+						"text": "The soup is too thin.",
+						"reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+						"translation": "Sriuba per skysta.",
+						"focus": "thin",
+						"distractors": [
+							"fin",
+							"sin",
+							"tin"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-th-7",
+						"text": "I think the sink is blocked.",
+						"reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+						"translation": "Manau, kad kriauklė užsikimšo.",
+						"focus": "think",
+						"distractors": [
+							"sink",
+							"fink"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "w, v and the English r",
+			"lesson": {
+				"id": "sounds-w-v-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "w, v ir angliškas r",
+				"summary": "Angliškas /w/ tariamas suapvalintomis lūpomis kaip trumpas u (wine, we), o /v/ – viršutiniais dantimis liečiant apatinę lūpą, panašiai kaip lietuviškas v (vine, very). Garsas r /ɹ/ nevirpa, o po balsio britai jo netaria (car, hard), nebent toliau eina balsis.",
+				"pattern": [
+					"/w/ suapvalintos lūpos, be dantų: wine, we, west; /v/ dantys ant lūpos: vine, very, vest",
+					"/ɹ/: liežuvio galiukas pakyla, bet nieko neliečia; nevirpa, gerklėje nieko negirdėti",
+					"po balsio r netariamas: car /kɑː/, hard /hɑːd/; prieš balsį tariamas: far away /ˈfɑːɹ əˈweɪ/"
+				],
+				"body": [
+					"Raidės w lietuvių abėcėlėje nėra, ir jos žymimo garso negalima skaityti kaip v. Angliškas /w/ iš tikrųjų yra trumpas u, kuris iš karto pereina į kitą balsį: suapvalinkite lūpas lyg bučiniui ir tada jas atverkite. Dantys lūpos neliečia. Taip skamba we (mes) /wiː/, wine (vynas) /waɪn/ ir west (vakarai) /wɛst/. O angliškas /v/ panašus į lietuvišką v, tik tariamas su aiškesne trintimi: viršutiniai dantys lengvai liečia apatinę lūpą, kaip žodžiuose very (labai) /ˈvɛɹi/, vine (vynmedis) /vaɪn/ ir vest (apatiniai marškinėliai) /vɛst/. Lietuviai dažnai sako vine vietoj wine ir vest vietoj west, nes w perskaito kaip v. Kai kas paskui iš per didelio stropumo supainioja ir v su w ir sako wery vietoj very. Poras wine ir vine, west ir vest tarkite prieš veidrodį: tariant w dantų nematyti, o tariant v jie matomi ant lūpos.",
+					"Angliškas r, transkripcijoje žymimas /ɹ/, nėra nei lietuviškas virpamasis liežuvio galiuko r, nei gerklinis r, kokį girdime vokiečių ar prancūzų kalboje. Liežuvio galiuką pakelkite gomurio link už viršutinių dantų, bet nieko nelieskite, ir truputį suapvalinkite lūpas. Išeina minkštas, beveik balsiškas garsas, kaip žodžiuose red (raudonas) /ɹɛd/, rain (lietus) /ɹeɪn/ ir very /ˈvɛɹi/. Liežuvis neturi virpėti, o gerklėje niekas neturi gergžti.",
+					"Britų anglų kalboje r tariamas tik tada, kai po jo eina balsis. Po balsio, prieš priebalsį ar pauzę, jis netariamas, bet balsis prieš jį dažnai būna ilgas: car (automobilis) /kɑː/, hard (sunkus, kietas) /hɑːd/, more (daugiau) /mɔː/, work (darbas) /wɜːk/. Lietuviams tai neįprasta, nes lietuviškai r tariame ir tokiose vietose, pavyzdžiui, žodžiuose „darbas“ ir „dar“. Bet jei kitas žodis prasideda balsiu, r sugrįžta ir sujungia abu žodžius: vienas far (toli) yra /fɑː/, o far away (labai toli) yra /ˈfɑːɹ əˈweɪ/. Tai vadinama linking r (jungiamuoju r). Amerikiečių anglų kalboje r tariamas visur, taip pat žodžiuose car ir hard. Ten tai taisyklinga, bet nepriklauso britiškam tarimui, kurį rodo ši programėlė."
+				],
+				"words": [
+					"wine",
+					"vine",
+					"west",
+					"very",
+					"car",
+					"far",
+					"more",
+					"hard"
+				],
+				"examples": [
+					{
+						"id": "sounds-w-v-r-1",
+						"text": "Would you like a glass of wine?",
+						"reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+						"translation": "Ar norėtum taurės vyno?",
+						"focus": "wine",
+						"distractors": [
+							"vine",
+							"vain"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-2",
+						"text": "We were very tired.",
+						"reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+						"translation": "Buvome labai pavargę.",
+						"focus": "very",
+						"distractors": [
+							"wery",
+							"fery"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-3",
+						"text": "She lives in the west of England.",
+						"reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+						"translation": "Ji gyvena Anglijos vakaruose.",
+						"focus": "west",
+						"distractors": [
+							"vest",
+							"vets"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-4",
+						"text": "We went for a walk in the rain.",
+						"reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+						"translation": "Ėjome pasivaikščioti per lietų.",
+						"focus": "went",
+						"distractors": [
+							"vent",
+							"want"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-5",
+						"text": "It was a hard day at work.",
+						"reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+						"translation": "Tai buvo sunki diena darbe.",
+						"focus": "hard",
+						"distractors": [
+							"had",
+							"heart"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-6",
+						"text": "I'll have a bit more.",
+						"reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+						"translation": "Paimsiu dar truputį.",
+						"focus": "more",
+						"distractors": [
+							"mow",
+							"mower"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-7",
+						"text": "Is it far away?",
+						"reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+						"translation": "Ar tai toli?",
+						"focus": "far",
+						"distractors": [
+							"for",
+							"fur"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-w-v-r-8",
+						"text": "My brother's car is red.",
+						"reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+						"translation": "Mano brolio automobilis raudonas.",
+						"focus": "red",
+						"distractors": [
+							"led",
+							"wed"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Short and long vowels",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Trumpieji ir ilgieji balsiai: ship ir sheep",
+				"summary": "Anglų kalboje daug balsių porų, kurios skiriasi skambesiu, o dažnai ir ilgumu: ship/sheep, full/fool, cat/cut/cart, bed/bad, hot/heart, be to, yra ilgasis /ɜː/ žodyje bird. Sumaišius balsius išeina kitas žodis. Rašyba balsio patikimai neparodo.",
+				"pattern": [
+					"ship /ɪ/ – sheep /iː/; full /ʊ/ – fool /uː/; bed /ɛ/ – bad /æ/",
+					"cat /æ/ – cut /ʌ/ – cart /ɑː/; hot /ɒ/ – heart /ɑː/; bird /ɜː/",
+					"ilgumas ir skambesys kinta kartu: /ɪ/ atviresnis negu /iː/"
+				],
+				"body": [
+					"Lietuvių kalboje irgi yra trumpųjų ir ilgųjų balsių, pavyzdžiui, „ritas“ ir „rytas“, „butas“ ir „būtas“. Anglų kalboje šis skirtumas ne mažiau svarbus, o keičiasi ne tik balsio ilgumas, bet ir skambesys. Trumpasis /ɪ/ žodyje ship (laivas) /ʃɪp/ yra atviras ir neįtemptas, panašus į i žodyje „ritas“, o ilgasis /iː/ žodyje sheep (avis) /ʃiːp/ – įtemptas, kaip y žodyje „rytas“. Taip pat /ʊ/ žodyje full (pilnas) /fʊl/ yra trumpas ir neįtemptas, kaip žodyje „butas“, o /uː/ žodyje fool (kvailys) /fuːl/ – ilgas, kaip žodyje „būtas“. Taigi šias dvi poras jau pažįstate iš lietuvių kalbos; tereikia žiūrėti, kad angliškame žodyje pasirinktumėte tinkamą balsį.",
+					"Sunkesni yra į a panašūs garsai, nes anglų kalba jų skiria daugiau. /æ/ žodžiuose cat (katė) /kæt/ ir bad (blogas) /bæd/ yra labai atviras: tarkite e ir plačiai išsižiokite, beveik iki a. Panašiai skamba e žodyje „senas“, tik jis ilgesnis. /ʌ/ žodžiuose cut (pjauti) /kʌt/ ir cup (puodelis) /kʌp/ yra trumpas a, panašus į a žodyje „kas“, tariamas atpalaidavus žandikaulį. /ɑː/ žodžiuose cart (vežimas) /kɑːt/ ir heart (širdis) /hɑːt/ yra ilgas, žemas a, tariamas burnos gilumoje, panašus į a žodyje „namas“, tik tamsesnis. Greta jų yra /ɒ/ žodyje hot (karštas) /hɒt/ – trumpas, atviras o, panašus į o žodyje „choras“, tik dar atviresnis. Lietuviai vietoj /æ/ neretai ištaria siauresnį /ɛ/, panašų į e žodyje „mesti“; tada bad virsta žodžiu bed (lova) /bɛd/.",
+					"Ilgasis balsis /ɜː/ žodžiuose bird (paukštis) /bɜːd/, work (darbas) ir learn (mokytis) atitikmens lietuvių kalboje neturi. Liežuvis lieka burnos viduryje, o lūpos – plokščios ir nesuapvalintos. Garsas r čia netariamas, nors ir parašytas. Nesakykite šio balsio kaip lietuviško „er“ ar „ėr“.",
+					"Tardami šiuos balsius nepasikliaukite rašyba. /iː/ yra žodžiuose sheep, sea (jūra), people (žmonės) ir machine (mašina); /ʌ/ – žodžiuose cut, son (sūnus) ir blood (kraujas); /ɜː/ – žodžiuose bird, word (žodis), heard (girdėjo) ir turn (sukti). Išmokę naują žodį pasižiūrėkite į transkripciją ir garsiai tarkite poras greta: ship ir sheep, full ir fool, cat, cut ir cart. Kai patys mokėsite juos skirti, ir girdėsite geriau."
+				],
+				"words": [
+					"ship",
+					"sheep",
+					"full",
+					"fool",
+					"cat",
+					"cut",
+					"cart",
+					"bad",
+					"hot",
+					"heart",
+					"bird"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "I said ship, not sheep.",
+						"reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+						"translation": "Sakiau „laivas“, o ne „avis“.",
+						"focus": "ship",
+						"distractors": [
+							"sheep",
+							"shep"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "The sheep are in the field.",
+						"reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+						"translation": "Avys yra lauke, ganykloje.",
+						"focus": "sheep",
+						"distractors": [
+							"ship",
+							"shape"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "This bottle is full.",
+						"reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+						"translation": "Šis butelis pilnas.",
+						"focus": "full",
+						"distractors": [
+							"fool",
+							"fall"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Don't be a fool!",
+						"reading": "/ˈdəʊnt bi ə ˈfuːl/",
+						"translation": "Nebūk kvailys!",
+						"focus": "fool",
+						"distractors": [
+							"full",
+							"fall"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Can you cut the bread?",
+						"reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+						"translation": "Ar gali supjaustyti duoną?",
+						"focus": "cut",
+						"distractors": [
+							"cat",
+							"curt"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "I had a bad day.",
+						"reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+						"translation": "Mano diena buvo bloga.",
+						"focus": "bad",
+						"distractors": [
+							"bed",
+							"bud"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "It's too hot in here.",
+						"reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+						"translation": "Čia per karšta.",
+						"focus": "hot",
+						"distractors": [
+							"heart",
+							"hat",
+							"hut"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "The birds are singing.",
+						"reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+						"translation": "Paukščiai čiulba.",
+						"focus": "birds",
+						"distractors": [
+							"boards",
+							"buds"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Voiced sounds at the end of a word",
+			"lesson": {
+				"id": "sounds-final-voicing",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Skardieji garsai žodžio gale: dog nėra dock",
+				"summary": "Anglų kalboje b, d, g, v ir z lieka skardūs ir žodžio gale: dog nėra dock, eyes nėra ice, prize nėra price. Balsis prieš juos būna ilgesnis. Kas galą suduslina kaip lietuviškai, dažnai pasako kitą žodį.",
+				"pattern": [
+					"žodžio gale skardus garsas: dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+					"eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, of /ɒv/ – off /ɒf/",
+					"prieš skardųjį priebalsį balsis skamba ilgiau: bad ilgesnis negu bat"
+				],
+				"body": [
+					"Lietuvių kalboje žodžio gale prieš pauzę skardieji priebalsiai b, d, g, z, ž duslėja: rašome „daug“ ir „kad“, o tariame maždaug „dauk“ ir „kat“. Tai darote visai automatiškai. Anglų kalboje tokios taisyklės nėra. Joje daug žodžių skiriasi tik paskutiniu garsu: dog (šuo) /dɒɡ/ ir dock (dokas) /dɒk/, bad (blogas) /bæd/ ir bat (šikšnosparnis, lazda) /bæt/, eyes (akys) /aɪz/ ir ice (ledas) /aɪs/, prize (prizas) /pɹaɪz/ ir price (kaina) /pɹaɪs/, leave (išeiti, palikti) /liːv/ ir leaf (lapas) /liːf/. Jei gale vietoj d ištarsite t arba vietoj z – s, pašnekovas išgirs kitą žodį.",
+					"Svarbiausias ženklas ausiai yra net ne pats priebalsis, o balsis prieš jį: prieš skardųjį garsą jis aiškiai ilgesnis. Balsis žodyje bad trunka ilgiau negu žodyje bat, o dvibalsis žodyje eyes – ilgiau negu žodyje ice. Galinis priebalsis yra švelnus ir skardus, bet neperdėtas: nepridėkite po jo šva, taigi nesakykite doggə. Mokykitės taip: balsį tarkite ramiai ir ilgai, balsą išlaikykite iki pat galo ir švelniai užbaikite garsu b, d, g, v arba z. Tada palyginkite su trumpu, kietai užbaigtu poros žodžiu.",
+					"Čia tinka ir of (reiškia priklausymą ar dalį) /ɒv/: suduslinus galą išeina off (nuo, išjungta) /ɒf/, taigi kitas žodis. Daugiskaita irgi dažnai baigiasi garsu /z/, kaip bags (krepšiai) /bæɡz/ ir eyes; daugiau apie tai – pamokoje apie galūnes -s ir -ed. Kadangi lietuviškai prieš pauzę skardžiuosius priebalsius duslinate, stebėkite kiekvieno žodžio galą, ypač paskutinio sakinio žodžio."
+				],
+				"words": [
+					"dog",
+					"dock",
+					"bad",
+					"bat",
+					"eye",
+					"ice",
+					"prize",
+					"price",
+					"leave",
+					"leaf"
+				],
+				"examples": [
+					{
+						"id": "sounds-final-voicing-1",
+						"text": "The dog is barking.",
+						"reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+						"translation": "Šuo loja.",
+						"focus": "dog",
+						"distractors": [
+							"dock",
+							"dok"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-2",
+						"text": "I said bad, not bat.",
+						"reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+						"translation": "Aš pasakiau bad, o ne bat.",
+						"focus": "bad",
+						"distractors": [
+							"bat",
+							"badt"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-3",
+						"text": "My eyes are tired.",
+						"reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+						"translation": "Mano akys pavargusios.",
+						"focus": "eyes",
+						"distractors": [
+							"ice",
+							"eye"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-4",
+						"text": "He won first prize.",
+						"reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+						"translation": "Jis laimėjo pirmąjį prizą.",
+						"focus": "prize",
+						"distractors": [
+							"price",
+							"praise"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-5",
+						"text": "We must leave at ten.",
+						"reading": "/wiː məst ˈliːv ət ˈtɛn/",
+						"translation": "Turime išeiti dešimtą.",
+						"focus": "leave",
+						"distractors": [
+							"leaf",
+							"leef"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-6",
+						"text": "I've got two bags.",
+						"reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+						"translation": "Turiu du krepšius.",
+						"focus": "bags",
+						"distractors": [
+							"backs",
+							"baks"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-final-voicing-7",
+						"text": "Stop! The lights are red.",
+						"reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+						"translation": "Stok! Dega raudona šviesa.",
+						"focus": "red",
+						"distractors": [
+							"ret",
+							"rat"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Saying the endings -s and -ed",
+			"lesson": {
+				"id": "sounds-endings",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kaip tarti galūnes -s ir -ed",
+				"summary": "Galūnė -s (daugiskaita; he, she, it) po dusliųjų garsų tariama /s/ (cats), po skardžiųjų – /z/ (dogs), po švilpiamųjų ir šnypščiamųjų – /ɪz/ (buses, watches). Galūnė -ed tariama /t/ (walked), /d/ (played), o po t ir d – /ɪd/ (wanted). Skiemenį prideda tik /ɪz/ ir /ɪd/.",
+				"pattern": [
+					"-s: /s/ po p t k f θ (cats, works), /z/ po skardžiųjų garsų (dogs, plays), /ɪz/ po s z ʃ ʒ t͡ʃ d͡ʒ",
+					"-ed: /t/ po p k f s ʃ t͡ʃ (walked), /d/ po skardžiųjų garsų (played), /ɪd/ po t ir d",
+					"vienu skiemeniu daugiau tik su /ɪz/ ir /ɪd/: buses, wanted; walked turi vieną skiemenį"
+				],
+				"body": [
+					"Galūnė -s anglų kalboje dedama prie daugiskaitos (cats, katės) ir prie esamojo laiko vienaskaitos trečiojo asmens (he works, jis dirba). Rašoma ji beveik visada vienodai, bet tariama trejopai, ir tai priklauso nuo paskutinio garso prieš ją. Po dusliojo garso, pavyzdžiui, p, t, k, f arba /θ/, ji tariama /s/: cats /kæts/, works /wɜːks/. Po skardžiojo garso, tai yra po b, d, g, v, ð, l, m, n, ŋ arba balsio, ji tariama /z/: dogs (šunys) /dɒɡz/, plays (žaidžia) /pleɪz/. Po švilpiamojo ar šnypščiamojo garso, tai yra po /s z ʃ ʒ t͡ʃ d͡ʒ/, ji gauna savo balsį ir tariama /ɪz/: buses (autobusai) /ˈbʌsɪz/, watches (žiūri; laikrodžiai) /ˈwɒt͡ʃɪz/, boxes (dėžės) /ˈbɒksɪz/. Lietuviams sunkiausia ištarti /z/: lietuviškai priebalsis prieš s suduslėja (rašome „dirbs“, tariame „dirps“), todėl ir dogs ištariame kaip docks. Balsą išlaikykite iki pat galo.",
+					"Galūnė -ed sudaro taisyklingųjų veiksmažodžių past simple (paprastąjį būtąjį laiką) ir būtojo laiko dalyvį. Ji irgi tariama trejopai pagal tą patį principą. Po dusliojo garso, išskyrus t, ji tariama /t/: walked (ėjo pėsčiomis) /wɔːkt/, watched /wɒt͡ʃt/. Po skardžiojo garso, išskyrus d, ji tariama /d/: played (žaidė) /pleɪd/, lived (gyveno) /lɪvd/. Tik po t ir d ji gauna balsį ir sudaro atskirą skiemenį: wanted (norėjo) /ˈwɒntɪd/, needed (jam reikėjo) /ˈniːdɪd/.",
+					"Dažna klaida yra papildomas skiemuo, nes lietuviai įpratę perskaityti ir parašytą e: walked tariamas „walk-ed“, dviem skiemenimis, o played – „play-ed“. Tai neteisinga. Walked turi vieną skiemenį, /wɔːkt/, lygiai kaip ir played, /pleɪd/; raidė e netariama. Vienu skiemeniu daugiau būna tik tada, kai tariama /ɪd/ po t ir d arba /ɪz/ po švilpiamųjų ir šnypščiamųjų garsų. Įsidėmėkite porą box ir boxes: vienas skiemuo ir du skiemenys. Ir niekada nepraleiskite galūnės, nes ji turi reikšmę: he work ir we walk yesterday yra klaidos."
+				],
+				"words": [
+					"work",
+					"dog",
+					"watch",
+					"bus",
+					"box",
+					"walk",
+					"play",
+					"need"
+				],
+				"examples": [
+					{
+						"id": "sounds-endings-1",
+						"text": "He works in a bank.",
+						"reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+						"translation": "Jis dirba banke.",
+						"focus": "works",
+						"distractors": [
+							"work",
+							"workes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-2",
+						"text": "My dogs love the park.",
+						"reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+						"translation": "Mano šunys labai mėgsta parką.",
+						"focus": "dogs",
+						"distractors": [
+							"dog",
+							"dogz"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-3",
+						"text": "He watches TV every evening.",
+						"reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+						"translation": "Jis kas vakarą žiūri televizorių.",
+						"focus": "watches",
+						"distractors": [
+							"watch",
+							"watchs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-4",
+						"text": "The buses are late.",
+						"reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+						"translation": "Autobusai vėluoja.",
+						"focus": "buses",
+						"distractors": [
+							"bus",
+							"buss"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-5",
+						"text": "We walked home yesterday.",
+						"reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+						"translation": "Vakar namo ėjome pėsčiomis.",
+						"focus": "walked",
+						"distractors": [
+							"walk",
+							"walks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-6",
+						"text": "They played tennis last night.",
+						"reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+						"translation": "Vakar vakare jie žaidė tenisą.",
+						"focus": "played",
+						"distractors": [
+							"play",
+							"plays"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-7",
+						"text": "Last year we needed a bigger flat.",
+						"reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+						"translation": "Pernai mums reikėjo didesnio buto.",
+						"focus": "needed",
+						"distractors": [
+							"need",
+							"needs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-endings-8",
+						"text": "I can carry one box, but not ten boxes.",
+						"reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+						"translation": "Vieną dėžę panešti galiu, bet dešimties dėžių – ne.",
+						"focus": "boxes",
+						"distractors": [
+							"box",
+							"boxs"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Stress, schwa and weak forms",
+			"lesson": {
+				"id": "sounds-stress-schwa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kirtis, šva ir silpnosios formos",
+				"summary": "Kiekvienas daugiaskiemenis žodis turi pagrindinį kirtį (ˈphotograph, phoˈtography), o nekirčiuoti balsiai dažnai virsta šva /ə/. Žodeliai a, the, to, of, and, can, for, was sakinyje turi silpnąsias formas (/tə/, /əv/, /ən/, /kən/); stiprioji forma vartojama tik kirčiuojant arba sakinio gale.",
+				"pattern": [
+					"vienas pagrindinis kirtis žodyje: ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+					"be kirčio dažnai /ə/; silpnai: to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+					"stipriai, kai kirčiuota arba gale: Yes, I can. /ˈkæn/; Who are you waiting for? /ˈfɔː/"
+				],
+				"body": [
+					"Kiekvienas ilgesnis negu vieno skiemens anglų kalbos žodis turi vieną pagrindinį kirtį: tas skiemuo skamba garsiau, ilgiau ir aukščiau už kitus. Kaip ir lietuvių kalboje, rašyba kirčio vietos nerodo, o giminiškuose žodžiuose kirtis gali persikelti: photograph (nuotrauka) /ˈfəʊtəˌɡɹɑːf/ kirčiuojamas pradžioje, photography (fotografija, fotografavimas) /fəˈtɒɡɹəfi/ – antrajame skiemenyje, photographer (fotografas) – taip pat. Su kiekvienu žodžiu mokykitės ir kirčio; transkripcijoje ženklas ˈ rašomas prieš kirčiuotą skiemenį. Lietuviai linkę perkelti lietuviško žodžio kirtį: „fotografas“ ir „fotografija“ kirčiuojami trečiajame skiemenyje, o photographer ir photography – antrajame, photograph – pirmajame.",
+					"Anglų kalbos ypatybė yra tai, kas nutinka nekirčiuotiems skiemenims: jų balsis dažniausiai virsta šva /ə/ – trumpu, silpnu murmamu garsu. Palyginkite photograph ir photography: pirmoji o vienur tariama /əʊ/, kitur /ə/, nelygu ar skiemuo kirčiuotas. Šva yra ir raidė a žodyje about (apie) /əˈbaʊt/, ir er žodyje mother /ˈmʌðə/. Bendrinėje lietuvių kalboje šva nėra, nekirčiuoti balsiai išlaiko savo skambesį, todėl lietuviai angliškai šva vartoja per retai. Kas visus balsius taria pilnai, tas skamba kapotai, lyg skaitytų paraidžiui.",
+					"Trumpi tarnybiniai žodžiai įprastame sakinyje irgi nekirčiuojami ir turi silpnąją formą su šva: a /ə/, the /ðə/, to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/. Taigi a cup of tea (puodelis arbatos) skamba /ə ˈkʌp əv ˈtiː/, fish and chips (žuvis su bulvytėmis) – /ˈfɪʃ ən ˈt͡ʃɪps/, I'm going to the station (einu į stotį) – /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/. Tai ne neaiškus vapėjimas, o visai įprasta, taisyklinga anglų kalba. Ritmą kuria kirčiuoti savarankiškieji žodžiai, o trumpieji tarp jų ištariami greitai ir lengvai.",
+					"Stiprioji forma su pilnuoju balsiu vartojama, kai žodis kirčiuotas arba yra sakinio gale. Į klausimą Can you swim? (Ar moki plaukti?) atsakoma Yes, I can. tariant /kæn/, o klausimo Who are you waiting for? (Ko tu lauki?) gale for tariamas /fɔː/. Žodis tampa stiprus ir tada, kai norite jį pabrėžti: I can do it, but I don't want to (galiu tai padaryti, bet nenoriu) su kirčiuotu can. Rašyba nesikeičia, skirtumą rodo tik tarimas."
+				],
+				"words": [
+					"photograph",
+					"photography",
+					"to",
+					"of",
+					"and",
+					"can",
+					"for"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-schwa-1",
+						"text": "I'm going to the station.",
+						"reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+						"translation": "Einu į stotį.",
+						"focus": "to",
+						"distractors": [
+							"too",
+							"two"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-2",
+						"text": "A cup of tea, please.",
+						"reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+						"translation": "Puodelį arbatos, prašau.",
+						"focus": "of",
+						"distractors": [
+							"off",
+							"a"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-3",
+						"text": "Fish and chips for two.",
+						"reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+						"translation": "Žuvies ir bulvyčių dviem.",
+						"focus": "and",
+						"distractors": [
+							"an",
+							"end"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-4",
+						"text": "Yes, I can.",
+						"reading": "/ˈjɛs aɪ ˈkæn/",
+						"translation": "Taip, galiu.",
+						"focus": "can",
+						"distractors": [
+							"can't",
+							"kan"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-5",
+						"text": "Who are you waiting for?",
+						"reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+						"translation": "Ko tu lauki? (klausiama apie žmogų)",
+						"focus": "for",
+						"distractors": [
+							"four",
+							"fore"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-6",
+						"text": "Here's a photograph of my family.",
+						"reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+						"translation": "Štai mano šeimos nuotrauka.",
+						"focus": "photograph",
+						"distractors": [
+							"photography",
+							"fotograf"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-schwa-7",
+						"text": "She's studying photography.",
+						"reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+						"translation": "Ji studijuoja fotografiją.",
+						"focus": "photography",
+						"distractors": [
+							"photograph",
+							"fotografy"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

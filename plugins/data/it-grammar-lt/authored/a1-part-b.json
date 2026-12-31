@@ -1,0 +1,2440 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Modal verbs: potere, volere, dovere (+ sapere for skills)",
+			"lesson": {
+				"id": "a1-modal-verbs",
+				"level": "a1",
+				"title": "Potere, volere, dovere ir sapere: galėti, norėti, privalėti, mokėti",
+				"summary": "Potere (galėti), volere (norėti) ir dovere (turėti, privalėti) yra netaisyklingi ir jungiami su bendratimi be prielinksnio: posso venire, voglio mangiare, devo studiare. Apie išmoktą įgūdį sakoma sapere: so nuotare (moku plaukti).",
+				"pattern": [
+					"posso, puoi, può, possiamo, potete, possono; voglio, vuoi, vuole, vogliamo, volete, vogliono",
+					"devo, devi, deve, dobbiamo, dovete, devono; so, sai, sa, sappiamo, sapete, sanno",
+					"modalinis veiksmažodis + bendratis, be prielinksnio: posso entrare? devo farlo arba lo devo fare; vorrei un caffè"
+				],
+				"body": [
+					"Trys modaliniai veiksmažodžiai esamajame laike yra netaisyklingi, todėl mokykitės jų formų iš karto. Potere: posso, puoi, può, possiamo, potete, possono. Volere: voglio, vuoi, vuole, vogliamo, volete, vogliono. Dovere: devo, devi, deve, dobbiamo, dovete, devono. Atkreipkite dėmesį į kirčio ženklą žodyje può ir dvigubą b žodyje dobbiamo. Po visų trijų iš karto eina bendratis, be jokio prielinksnio, kaip ir lietuviškai: Posso aprire la finestra? (Ar galiu atidaryti langą?), Voglio imparare il tedesco (Noriu išmokti vokiečių kalbą), Domani dobbiamo partire presto (Rytoj turime anksti išvykti). Kadangi po kitų italų kalbos veiksmažodžių prieš bendratį dažnai būna di arba a, kyla pagunda juos įterpti ir čia: voglio di mangiare ar devo a studiare yra klaidos. Volere gali eiti ir su daiktavardžiu: Voglio un gelato. Potere negali, todėl Posso una domanda? yra neteisinga; sakykite Posso fare una domanda?",
+					"Potere reiškia ir sugebėjimą ar galimybę, ir leidimą: Non posso venire stasera (Šįvakar negaliu ateiti), Posso entrare? (Ar galiu įeiti?); beasmenis Qui non si può fumare (Čia rūkyti draudžiama) mokomasi A2 lygiu. Prašymas su voglio parduotuvėje ar bare skamba šiurkščiai; italai sako vorrei (norėčiau), tai volere tariamoji nuosaka: Vorrei un bicchiere d'acqua, per favore. Niekada nesudarykite čia formos volerei: ji priklauso veiksmažodžiui volare (skristi). Dovere atitinka „privalėti“ ir „turėti ką daryti“. Lietuviškai sakome „turiu dirbti“, bet bendrinėje italų kalboje avere šia reikšme su a nevartojamas, todėl ho a lavorare yra neteisinga. (Avere da + bendratis, pavyzdžiui, ho da fare, reiškia „turėti ką veikti, turėti darbo“; būtinybei reikšti sakykite devo lavorare.)",
+					"Apie išmoktą įgūdį, pavyzdžiui, plaukimą, vairavimą ar grojimą instrumentu, italai sako sapere, o ne potere. Lietuviškai taip pat skiriame „moku“ ir „galiu“: So nuotare (Moku plaukti), Mia figlia sa già leggere (Mano dukra jau moka skaityti). Posso nuotare reiškia, kad šiuo metu niekas netrukdo, pavyzdžiui, baseinas atidarytas arba gydytojas leidžia. Sapere taip pat netaisyklingas: so, sai, sa, sappiamo, sapete, sanno. Prieš bendratį negalima vartoti conoscere (pažinti žmogų ar vietą): conosco nuotare yra neteisinga.",
+					"Papildinio ir sangrąžiniai įvardžiai gali eiti prieš modalinį veiksmažodį arba būti prijungti prie bendraties, kuri tada netenka galinės -e: Lo devo fare oggi arba Devo farlo oggi (Turiu tai padaryti šiandien); Mi devo alzare arba Devo alzarmi. Abu variantai vienodai taisyklingi. Niekada nedėkite įvardžio į vidurį: devo lo fare yra neteisinga. Kontrastiniai pavyzdžiai rodo dvi svarbias vietas: sapere apie įgūdį (Mia figlia sa già nuotare) ir dovere, o ne avere, ten, kur lietuviškai sakome „turime“ (Domani dobbiamo partire presto)."
+				],
+				"examples": [
+					{
+						"id": "a1-modal-verbs-1",
+						"text": "Io stasera non posso uscire.",
+						"translation": "Aš šįvakar negaliu niekur išeiti.",
+						"focus": "posso",
+						"distractors": [
+							"puoi",
+							"poto",
+							"posso di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-2",
+						"text": "Mia figlia sa già nuotare.",
+						"translation": "Mano dukra jau moka plaukti.",
+						"focus": "sa",
+						"distractors": [
+							"sape",
+							"conosce",
+							"sapa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-3",
+						"text": "Vuoi venire al cinema con noi?",
+						"translation": "Ar nori eiti su mumis į kiną?",
+						"focus": "Vuoi",
+						"distractors": [
+							"Voi",
+							"Vuoli",
+							"Vuoi di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-4",
+						"text": "Domani dobbiamo partire presto.",
+						"translation": "Rytoj turime anksti išvykti.",
+						"focus": "dobbiamo",
+						"distractors": [
+							"doviamo",
+							"abbiamo",
+							"dobbiamo di"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-5",
+						"text": "I bambini non possono entrare.",
+						"translation": "Vaikai negali įeiti.",
+						"focus": "possono",
+						"distractors": [
+							"potono",
+							"può",
+							"possiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-6",
+						"text": "Vorrei un bicchiere d'acqua, per favore.",
+						"translation": "Norėčiau stiklinės vandens, prašau.",
+						"focus": "Vorrei",
+						"distractors": [
+							"Volerei",
+							"Volo",
+							"Voglio di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-7",
+						"text": "Devo farlo oggi.",
+						"translation": "Turiu tai padaryti šiandien.",
+						"focus": "farlo",
+						"distractors": [
+							"fare lo",
+							"lo fare",
+							"fallo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-modal-verbs-8",
+						"text": "Ragazzi, potete parlare più piano?",
+						"translation": "Draugai, ar galite kalbėti tyliau?",
+						"focus": "potete",
+						"distractors": [
+							"possete",
+							"potite",
+							"puoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"potere",
+					"volere",
+					"dovere",
+					"sapere"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Prepositions with articles: del, al, nel, sul, dal (and dell', all')",
+			"lesson": {
+				"id": "a1-articulated-prepositions",
+				"level": "a1",
+				"title": "Prielinksniai, susilieję su artikeliu: del, al, nel, sul, dal",
+				"summary": "Di, a, da, in ir su susilieja su žymimuoju artikeliu į vieną žodį: di + il = del, a + la = alla, in + il = nel, su + lo = sullo, da + l' = dall'. Artikelis parenkamas pagal įprastas taisykles (il, lo, l', la, i, gli, le). Con, per ir tra rašomi atskirai.",
+				"pattern": [
+					"il: del, al, dal, nel, sul; lo: dello, allo, dallo, nello, sullo; l': dell', all', dall', nell', sull'",
+					"la: della, alla, dalla, nella, sulla; i: dei, ai, dai, nei, sui",
+					"gli: degli, agli, dagli, negli, sugli; le: delle, alle, dalle, nelle, sulle; con il (col), per il"
+				],
+				"body": [
+					"Kai di, a, da, in arba su eina prieš žymimąjį artikelį, abu susilieja į vieną žodį, vadinamą preposizione articolata. In virsta ne-, o di virsta de-: di + il = del, in + il = nel, in + la = nella, di + i = dei. Artikelio dalis išlaiko įprastą formą, todėl pirmiausia parinkite artikelį, kuris tiktų be prielinksnio, ir tik tada junkite: il tavolo, taigi sul tavolo (ant stalo); lo studio, taigi nello studio; l'ufficio, taigi dall'ufficio; la borsa, taigi nella borsa; i nonni, taigi dei nonni; gli amici, taigi agli amici; le sei, taigi alle sei. Prieš la, lo, le ir l' raidė l dvigubinama: alla, dello, nelle, dell'. Prieš balsį formos trumpinamos kaip ir pats artikelis: all'università, dell'acqua, nell'armadio.",
+					"Rašyti abi dalis atskirai (a il, in la, di i) šiuolaikinėje italų kalboje yra klaida; susiliejusios formos privalomos. Lietuvių kalboje artikelių nėra, o vietą dažnai nusako vien linksnis („kine“, „krepšyje“), todėl lengva artikelį pamiršti ir pasakyti a cinema ar su tavolo. Italai vartoja susiliejusią formą visur, kur daiktavardžiui reikia artikelio: Vado al cinema (Einu į kiną), Il libro è sul tavolo. Kur italų kalboje artikelio nėra, pavyzdžiui, a casa, in Italia, a Roma, nėra ir ko jungti; šie atvejai aiškinami kitoje pamokoje.",
+					"Con gali susilieti su il į col (col treno), bet con il šiandien dažnesnis ir visada taisyklingas; tokios formos kaip collo ar colla yra pasenusios, jų vartoti nereikėtų. Per, tra ir fra šiandien nesusilieja: per il treno, tra le case. Susiliejimas nėra pasirenkamas: a il italų kalboje atskirai nelieka. Kontrastinis pavyzdys Vado al cinema stasera primena, kad artikelio praleisti negalima; antrasis, Do il regalo agli amici di Luca, rodo, kad prieš balsį gli virsta agli, o ne ai."
+				],
+				"examples": [
+					{
+						"id": "a1-articulated-prepositions-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "Knyga yra ant stalo.",
+						"focus": "sul",
+						"distractors": [
+							"su il",
+							"sullo",
+							"sulla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-2",
+						"text": "Vado al cinema stasera.",
+						"translation": "Šįvakar einu į kiną.",
+						"focus": "al",
+						"distractors": [
+							"a il",
+							"allo",
+							"alla"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-3",
+						"text": "Lavoro nello studio di un avvocato.",
+						"translation": "Dirbu advokato kontoroje.",
+						"focus": "nello",
+						"distractors": [
+							"nel",
+							"in lo",
+							"nella"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-4",
+						"text": "Torno dall'ufficio alle sei.",
+						"translation": "Iš biuro grįžtu šeštą valandą.",
+						"focus": "dall'ufficio",
+						"distractors": [
+							"dal ufficio",
+							"da l'ufficio",
+							"dallo ufficio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-5",
+						"text": "Questa è la casa dei miei nonni.",
+						"translation": "Čia mano senelių namas.",
+						"focus": "dei",
+						"distractors": [
+							"di i",
+							"degli",
+							"delle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-6",
+						"text": "Metto le chiavi nella borsa.",
+						"translation": "Dedu raktus į rankinę.",
+						"focus": "nella",
+						"distractors": [
+							"in la",
+							"nelle",
+							"nel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-7",
+						"text": "Do il regalo agli amici di Luca.",
+						"translation": "Įteikiu dovaną Lukos draugams.",
+						"focus": "agli",
+						"distractors": [
+							"ai",
+							"a gli",
+							"alli"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articulated-prepositions-8",
+						"text": "Parlo con il professore di storia.",
+						"translation": "Kalbuosi su istorijos mokytoju.",
+						"focus": "con il",
+						"distractors": [
+							"con lo",
+							"con la",
+							"col il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Prepositions of place and movement: a, in, da, di (a Roma, in Italia, a casa, da Maria)",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "A, in, da ir di vietai reikšti: a Roma, in Italia, a casa, da Maria",
+				"summary": "Italai tą patį prielinksnį vartoja ir ten, kur esama, ir ten, kur vykstama: a su miestais (a Roma), in su šalimis ir regionais (in Italia), da su žmogumi, pas kurį einama (da Maria), o di rodo kilmę (sono di Napoli). A casa, a scuola, in banca, in centro yra pastovūs.",
+				"pattern": [
+					"a + miestas: vivo a Torino, vado a Parigi; in + šalis, regionas, didelė sala: in Spagna, in Toscana",
+					"da + žmogus („pas“): vado da Maria, dal medico; di + gimtasis miestas: sono di Napoli (bet vengo da Napoli)",
+					"a casa, a scuola, a teatro, a letto; in banca, in centro, in ufficio, in montagna, in macchina"
+				],
+				"body": [
+					"Lietuviškai skiriame „Turine“ ir „į Turiną“, o italai buvimo vietos ir krypties neskiria: abiem atvejais į klausimą dove? (kur?) atsakoma su tuo pačiu prielinksniu. Ir Abito a Torino, ir Vado a Torino turi a. Su miestais ir mažomis salomis vartojamas a: a Roma, a Firenze, a Capri. Su šalimis, regionais, valstijomis ir didelėmis salomis vartojamas in: in Italia, in Germania, in Toscana, in Sicilia, in Sardegna. Jei šalies pavadinimas turi pažyminį arba yra daugiskaitos, atsiranda su artikeliu susiliejusi forma: negli Stati Uniti, nell'Italia del Nord. Lietuviškas vietininkas „Romoje“ ir „Italijoje“ yra vienodas, todėl lengva suklysti ir parašyti in Roma. Žiūrėkite ne į tai, ar judama, o į tai, kokia vieta: miestui a, šaliai in.",
+					"Da prieš žmogų reiškia „pas“, tai yra jo namuose, darbovietėje arba į juos: Stasera ceno da Maria (Šįvakar vakarieniauju pas Mariją), Domani vado dal dentista (Rytoj einu pas odontologą). Šia reikšme su žmogumi niekada nevartokite a: vado a Maria yra neteisinga. Di nurodo, iš kur žmogus kilęs: Di dove sei? Sono di Firenze. Su veiksmažodžiu venire kilmės vieta reiškiama prielinksniu da: Vengo da Firenze. Lietuviškai abiem atvejais sakome „iš“, todėl mokiniai dažnai pasako sono da Firenze, o tai klaida: reikia sono di Firenze.",
+					"Daugelis kasdienių vietų vartojamos su a arba in be artikelio, ir jas tiesiog reikia įsiminti: a casa, a scuola, a teatro, a letto (bet al cinema, al mare, su artikeliu); in banca, in centro, in ufficio, in palestra, in piscina, in biblioteca, in montagna, in campagna. Su transporto priemonėmis vartojamas in: in macchina, in treno, in autobus, bet a piedi (pėsčiomis). Artikelį pridėkite tik tada, kai vieta patikslinama: in banca, bet nella banca di mio zio. Yra ir pasakymas in casa, jis reiškia „namo viduje, namie“. Kontrastiniai pavyzdžiai L'estate prossima andiamo in Spagna ir Dopo la lezione vado da Maria rodo dvi dažniausias klaidų vietas: a su šalimi ir a su žmogumi."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "Sono di Napoli ma vivo a Torino.",
+						"translation": "Esu iš Neapolio, bet gyvenu Turine.",
+						"focus": "a Torino",
+						"distractors": [
+							"nel Torino",
+							"al Torino",
+							"da Torino"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "L'estate prossima andiamo in Spagna.",
+						"translation": "Kitą vasarą vyksime į Ispaniją.",
+						"focus": "in Spagna",
+						"distractors": [
+							"a Spagna",
+							"nella Spagna",
+							"alla Spagna"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Stasera resto a casa.",
+						"translation": "Šįvakar lieku namie.",
+						"focus": "a casa",
+						"distractors": [
+							"alla casa",
+							"a la casa",
+							"casa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "Dopo la lezione vado da Maria.",
+						"translation": "Po pamokos einu pas Mariją.",
+						"focus": "da Maria",
+						"distractors": [
+							"a Maria",
+							"in Maria",
+							"alla Maria"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "Mio padre lavora in banca.",
+						"translation": "Mano tėvas dirba banke.",
+						"focus": "in banca",
+						"distractors": [
+							"a banca",
+							"in la banca",
+							"nel banca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Domani i bambini non vanno a scuola.",
+						"translation": "Rytoj vaikai neina į mokyklą.",
+						"focus": "a scuola",
+						"distractors": [
+							"al scuola",
+							"in la scuola",
+							"da scuola"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Di dove sei? Sono di Firenze.",
+						"translation": "Iš kur tu esi? Aš iš Florencijos.",
+						"focus": "Sono di Firenze",
+						"distractors": [
+							"Sono da Firenze",
+							"Vengo di Firenze",
+							"Sono in Firenze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-8",
+						"text": "Andiamo in centro in macchina.",
+						"translation": "Važiuojame į centrą automobiliu.",
+						"focus": "in centro",
+						"distractors": [
+							"a centro",
+							"da centro",
+							"per centro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Possessives with the article (il mio libro) and without it for family (mia madre)",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Savybiniai įvardžiai: il mio libro, la tua casa, bet mia madre",
+				"summary": "Savybinis įvardis derinamas su turimu daiktu, ne su savininku, ir paprastai turi artikelį: il mio libro, la sua borsa, i nostri amici. Su vienu šeimos nariu artikelio nėra: mia madre, suo fratello; loro jį visada išlaiko: la loro figlia.",
+				"pattern": [
+					"il mio, la mia, i miei, le mie; il tuo, la tua, i tuoi, le tue; il suo, la sua, i suoi, le sue",
+					"il nostro, la nostra, i nostri, le nostre; il vostro...; il loro, la loro, i loro, le loro",
+					"šeima, vienaskaita, be artikelio: mia madre, suo padre; bet i miei fratelli, la loro madre, la mia sorellina"
+				],
+				"body": [
+					"Lietuviški „mano“, „tavo“, „mūsų“ nekinta, o italų savybinis įvardis elgiasi kaip būdvardis: jis derinamas su savo daiktavardžiu gimine ir skaičiumi ir paprastai eina po artikelio: il mio telefono, la mia macchina, i miei libri, le mie scarpe. Formos yra mio, tuo, suo, nostro, vostro, daugiskaita miei, tuoi, suoi (įsidėmėkite -ei ir -oi), o moteriškosios giminės formos baigiasi -a ir -e. Loro (jų) niekada nekinta: il loro cane, la loro casa, i loro figli. Lietuviškai artikelių nėra, todėl jį praleisti labai lengva: reikia Questa è la mia macchina, o ne questa è mia macchina. Po parodomojo įvardžio ar skaitvardžio artikelio nebūna: questo mio amico, due miei colleghi (du mano kolegos); bet i miei due colleghi (mano du kolegos).",
+					"Savybinis įvardis derinamas su turimu daiktu, o ne su žmogumi, kuriam jis priklauso. Todėl ir suo, ir sua reiškia tiek „jo“, tiek „jos“, o kai savininkas yra veiksnys, ir „savo“: Marco cerca la sua borsa (Markas ieško savo krepšio), Anna non trova il suo telefono (Ana neranda savo telefono). Nors kalbama apie moterį, vis tiek sakoma il suo telefono, nes telefono yra vyriškosios giminės. Atskiro žodžio „savo“, tinkamo visiems asmenims, čia nėra: rinkitės mio, tuo, suo ir taip toliau pagal veiksnio asmenį. Mandagiai kreipiantis tos pačios formos reiškia „Jūsų“ ir dažnai rašomos didžiąja raide: Signora, questo è il Suo ombrello?",
+					"Su vienu šeimos nariu artikelis praleidžiamas: mia madre, mio padre, tuo fratello, sua moglie, nostro zio, vostra cugina. Artikelis grįžta daugiskaitoje (i miei fratelli, le tue sorelle), su loro (la loro madre), su mažybine forma ar būdvardžiu (la mia sorellina, il mio fratello maggiore) ir dažnai su mamma ir papà (la mia mamma, nors mia mamma taip pat įprasta). Kontrastiniai pavyzdžiai Mia madre è insegnante ir Anna non trova il suo telefono rodo dvi sunkiausias taisykles: su šeimos nariu artikelio nėra, o įvardis derinamas su turimu daiktu."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Questa è la mia macchina.",
+						"translation": "Čia mano automobilis.",
+						"focus": "la mia",
+						"distractors": [
+							"mia",
+							"il mio",
+							"la mio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Mia madre è insegnante.",
+						"translation": "Mano mama yra mokytoja.",
+						"focus": "Mia madre",
+						"distractors": [
+							"La mia madre",
+							"Il mio madre",
+							"Mio madre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Marco viaggia sempre con sua moglie.",
+						"translation": "Markas visada keliauja su savo žmona.",
+						"focus": "sua moglie",
+						"distractors": [
+							"la sua moglie",
+							"suo moglie",
+							"sue moglie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Anna non trova il suo telefono.",
+						"translation": "Ana neranda savo telefono.",
+						"focus": "il suo",
+						"distractors": [
+							"la sua",
+							"il sua",
+							"suo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "I miei fratelli abitano a Bologna.",
+						"translation": "Mano broliai gyvena Bolonijoje.",
+						"focus": "I miei",
+						"distractors": [
+							"Miei",
+							"I mii",
+							"Le mie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Ragazzi, dove sono le vostre valigie?",
+						"translation": "Draugai, kur jūsų lagaminai?",
+						"focus": "le vostre",
+						"distractors": [
+							"le vostri",
+							"i vostri",
+							"vostre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Paolo e Lucia vivono con la loro nonna.",
+						"translation": "Paolas ir Lučija gyvena su savo močiute.",
+						"focus": "la loro",
+						"distractors": [
+							"loro",
+							"la lora",
+							"le loro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "Signora, questo è il Suo ombrello?",
+						"translation": "Ponia, ar čia Jūsų skėtis?",
+						"focus": "il Suo",
+						"distractors": [
+							"la Sua",
+							"il Suoi",
+							"Suo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Questo and quello (quel, quello, quell', quei, quegli)",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Questo ir quello: šis, tas ir formos quel, quello, quei, quegli",
+				"summary": "Questo (šis) turi keturias taisyklingas formas: questo, questa, questi, queste. Quello (tas, anas) prieš daiktavardį kinta kaip artikelis: quel ragazzo, quello zaino, quell'albero, quei libri, quegli studenti, quella casa, quelle case.",
+				"pattern": [
+					"questo, questa, questi, queste (quest' prieš balsį: quest'anno, quest'estate)",
+					"kaip il, lo, l', i, gli: quel libro, quello zaino, quell'albero, quei libri, quegli zaini, quegli alberi",
+					"moteriškoji giminė: quella, quell', quelle; be daiktavardžio (tas, anas): quello, quella, quelli, quelle"
+				],
+				"body": [
+					"Questo reiškia „šis, šitas“ ir „šie, šitie“, kai kalbama apie tai, kas arti kalbėtojo. Tai taisyklingai kintantis žodis: questo libro, questa città, questi ragazzi, queste scarpe. Prieš balsį vienaskaitos forma dažnai trumpinama: quest'anno, quest'estate, quest'amica. Quello reiškia „tas, anas“ ir „tie, anie“, kai kalbama apie tai, kas toliau. Prieš daiktavardį jis gauna tokias pačias galūnes kaip žymimasis artikelis, todėl pirmiausia pagalvokite, kokio artikelio reikia daiktavardžiui. Il libro virsta quel libro; lo zaino ir lo studente virsta quello zaino ir quello studente; l'albero virsta quell'albero; i libri virsta quei libri; gli studenti ir gli alberi virsta quegli studenti ir quegli alberi; la casa virsta quella casa, l'amica – quell'amica, le case – quelle case.",
+					"Kai questo arba quello pavartotas vienas, be daiktavardžio, jis reiškia „šitas“ arba „tas“ ir turi tik taisyklingas formas: quello, quella, quelli, quelle. Quale borsa preferisci, questa o quella? I libri? Prendo quelli. Taigi quelli yra savarankiškas įvardis, o quei ir quegli eina tik prieš daiktavardį: quei libri, bet quelli sono miei. Questo ir quello gali nurodyti ir mintį: Questo è vero (Tai tiesa), Quello che dici è giusto (Tai, ką sakai, teisinga). Toskanoje dar išgirsite codesto apie tai, kas arti klausytojo; tai regioninis žodis, jo jums nereikia.",
+					"Lietuviškas „tas“ yra vienodas, ar po jo eina daiktavardis, ar ne, ir nepriklauso nuo pirmojo daiktavardžio garso, todėl mokiniai linkę visur sakyti quello: quello ragazzo arba quelli studenti. Kontrastiniai pavyzdžiai Quel ragazzo è mio cugino ir Vedi quegli studenti? rodo, kad quello kinta lygiai taip, kaip kistų il ir gli. Greitas patikrinimas: jei sakytumėte il, sakykite quel; jei gli, sakykite quegli; jei i, sakykite quei."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Questa pizza è buonissima.",
+						"translation": "Ši pica labai skani.",
+						"focus": "Questa",
+						"distractors": [
+							"Questo",
+							"Questi",
+							"Queste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Quel ragazzo è mio cugino.",
+						"translation": "Tas berniukas yra mano pusbrolis.",
+						"focus": "Quel",
+						"distractors": [
+							"Quello",
+							"Quell'",
+							"Quei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Ti piace quello zaino?",
+						"translation": "Ar tau patinka ta kuprinė?",
+						"focus": "quello",
+						"distractors": [
+							"quel",
+							"quell'",
+							"quella"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Quell'albero è altissimo.",
+						"translation": "Tas medis labai aukštas.",
+						"focus": "Quell'albero",
+						"distractors": [
+							"Quel albero",
+							"Quello albero",
+							"Quella albero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Vedi quegli studenti?",
+						"translation": "Ar matai tuos studentus?",
+						"focus": "quegli",
+						"distractors": [
+							"quei",
+							"quelli",
+							"quelle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Quei libri sono di Paolo.",
+						"translation": "Tos knygos yra Paolo.",
+						"focus": "Quei",
+						"distractors": [
+							"Quegli",
+							"Quelli",
+							"Quelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Quale borsa preferisci, questa o quella?",
+						"translation": "Kuri rankinė tau labiau patinka, šita ar ta?",
+						"focus": "quella",
+						"distractors": [
+							"quel",
+							"quell'",
+							"quelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Quest'estate andiamo al mare.",
+						"translation": "Šią vasarą važiuosime prie jūros.",
+						"focus": "Quest'estate",
+						"distractors": [
+							"Questo estate",
+							"Queste estate",
+							"Quello estate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Telling the time (che ore sono? sono le tre, è l'una, mezzogiorno)",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Kiek valandų: che ore sono? sono le tre, è l'una",
+				"summary": "Klauskite che ore sono? arba che ora è? Atsakoma sono le + skaičius (sono le tre), bet è l'una, è mezzogiorno, è mezzanotte. E prideda minutes, meno atima: le tre e un quarto, le otto meno dieci. „Kelintą valandą“ reiškia alle: alle nove, all'una, a mezzogiorno.",
+				"pattern": [
+					"Che ore sono? / Che ora è? Sono le due, sono le tre e dieci; è l'una, è mezzogiorno, è mezzanotte",
+					"e un quarto, e mezza (arba e mezzo), meno un quarto, meno cinque: sono le sei meno un quarto",
+					"A che ora...? alle otto, all'una, a mezzogiorno; di mattina, del pomeriggio, di sera, di notte"
+				],
+				"body": [
+					"Norėdami sužinoti, kiek valandų, sakykite Che ore sono? arba Che ora è?; abu klausimai taisyklingi. Atsakyme vartojamas moteriškosios giminės artikelis, nes turimas omenyje žodis ore (valandos): Sono le due, sono le tre, sono le undici. Lietuviškai sakome „trečia valanda“, su kelintiniu skaitvardžiu ir vienaskaita, o itališkai reikia kiekinio skaitvardžio ir daugiskaitos, todėl veiksmažodis yra sono. Išimtis yra pirma valanda, nes ji vienaskaitos: È l'una. Vidurdienis ir vidurnaktis taip pat vienaskaitos ir artikelio neturi: È mezzogiorno, è mezzanotte. Minutės pridedamos su e ir atimamos su meno: le tre e dieci (dešimt po trijų), le otto meno venti (be dvidešimties aštuonios). Ketvirtis yra un quarto, pusė – e mezza arba e mezzo, abu variantai taisyklingi: sono le quattro e mezza (pusė penkių). Žodis ore po skaičiaus nepridedamas: sono le tre ore yra neteisinga.",
+					"Nurodant, kelintą valandą kas vyksta, a susilieja su artikeliu: alle nove, alle dieci e mezza, all'una, bet a mezzogiorno ir a mezzanotte. Klausiama A che ora...? Il film comincia alle nove. Paros metas nurodomas pridedant di mattina, del pomeriggio, di sera arba di notte: alle sei di mattina, alle quattro del pomeriggio. Tvarkaraščiuose, per radiją ir įstaigose vartojamas 24 valandų laikas: il treno parte alle 15.40, skaitoma le quindici e quaranta. Tarp valandų ir minučių italai rašo tašką arba dvitaškį.",
+					"Mokiniai dažnai sako è le tre, su vienaskaita kaip lietuviškame „yra trečia valanda“, arba praleidžia artikelį: sono tre. Didžiausi spąstai lietuviams yra pusvalandžiai: „pusė keturių“ skaičiuojama iki kitos valandos, o e mezza visada pridedama prie jau praėjusios valandos, todėl 3.30 yra le tre e mezza, niekada ne le quattro e mezza. Kontrastiniai pavyzdžiai Sono le tre e mezza ir È l'una e dieci rodo daugiskaitos veiksmažodį su valandomis ir vienaskaitą su pirma valanda."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Sono le tre e mezza.",
+						"translation": "Dabar pusė keturių (3.30).",
+						"focus": "Sono le tre",
+						"distractors": [
+							"È le tre",
+							"Sono tre",
+							"Sono le tre ore"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "È l'una e dieci.",
+						"translation": "Dabar dešimt minučių po pirmos.",
+						"focus": "È l'una",
+						"distractors": [
+							"Sono l'una",
+							"È una",
+							"Sono le una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "Il film comincia alle nove.",
+						"translation": "Filmas prasideda devintą valandą.",
+						"focus": "alle nove",
+						"distractors": [
+							"a nove",
+							"alle nove ore",
+							"a le nove"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Pranziamo a mezzogiorno.",
+						"translation": "Pietaujame vidurdienį.",
+						"focus": "a mezzogiorno",
+						"distractors": [
+							"al mezzogiorno",
+							"alle mezzogiorno",
+							"alle dodici ore"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "Sono le otto meno un quarto.",
+						"translation": "Dabar be ketvirčio aštuonios.",
+						"focus": "meno un quarto",
+						"distractors": [
+							"meno quarto",
+							"meno una quarta",
+							"meno il quarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "Ci vediamo all'una.",
+						"translation": "Susitinkame pirmą valandą.",
+						"focus": "all'una",
+						"distractors": [
+							"alle una",
+							"a l'una",
+							"all'uno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "Mi alzo alle sei di mattina.",
+						"translation": "Keliuosi šeštą valandą ryto.",
+						"focus": "di mattina",
+						"distractors": [
+							"in mattina",
+							"per mattina",
+							"a mattina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-8",
+						"text": "Scusi, che ore sono?",
+						"translation": "Atsiprašau, kiek dabar valandų?",
+						"focus": "che ore sono",
+						"distractors": [
+							"che ora sono",
+							"quale ora è",
+							"che ore è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Days, months, dates and years (il 3 maggio, nel 2025)",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Savaitės dienos, mėnesiai, datos ir metai: lunedì, il 3 maggio, nel 2025",
+				"summary": "Dienos ir mėnesiai rašomi mažąja raide. Lunedì be artikelio reiškia vieną konkretų pirmadienį, il lunedì – kiekvieną pirmadienį. Data yra il + skaičius + mėnuo, be di: il tre maggio, bet pirmoji diena – il primo. Metai vartojami su artikeliu: nel 1990, il 2025.",
+				"pattern": [
+					"lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica; lunedì (pirmadienį), il lunedì (pirmadieniais)",
+					"il + skaičius + mėnuo: il tre maggio, l'otto marzo, l'undici settembre; il primo gennaio",
+					"in arba a + mėnuo: in agosto, ad agosto; nel + metai: nel 1990, nel duemilaventicinque"
+				],
+				"body": [
+					"Savaitės dienos yra lunedì, martedì, mercoledì, giovedì, venerdì (su kirčiuota galine ì), sabato ir domenica. Visos vyriškosios giminės, išskyrus domenica. Dienos, kurios baigiasi -ì, daugiskaitoje nekinta (i lunedì, i venerdì), o sabato ir domenica virsta i sabati ir le domeniche. Kaip ir mėnesiai, jos rašomos mažąja raide, taip pat kaip lietuviškai: gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre. „Pirmadienį“ pasakoma vien dienos pavadinimu, be prielinksnio: Lunedì ho un esame (Pirmadienį turiu egzaminą). Su artikeliu tai reiškia kiekvieną savaitę ir atitinka mūsų įnagininką „pirmadieniais“: Il lunedì vado in palestra, La domenica dormo fino a tardi. Ogni lunedì ir di lunedì taip pat reiškia „pirmadieniais“.",
+					"Data sudaroma taip: il + skaičius + mėnuo, be di tarp jų: il tre maggio, il venticinque dicembre. Diena eina prieš mėnesį, ne kaip lietuviškoje „gegužės trečiojoje“. Prieš otto ir undici artikelis trumpinamas: l'otto marzo, l'undici settembre. Kelintinis skaitvardis vartojamas tik su pirmąja mėnesio diena: il primo gennaio, il primo maggio; visos kitos dienos sakomos kiekiniu skaitvardžiu, niekada il terzo maggio, nors lietuviškai sakome „trečioji“. Klausiama Che giorno è oggi? arba Quanti ne abbiamo oggi?, atsakoma Oggi è martedì arba È il tre maggio. Su mėnesiais sakoma in agosto arba ad agosto, abu variantai taisyklingi.",
+					"Metai vartojami su artikeliu: Il 2025 è un anno importante, o „tais metais“ yra nel: Sono nato nel 1990. Metai skaitomi kaip vienas kiekinis skaitvardis, žodžiais rašomas kartu: millenovecentonovanta, duemilaventicinque. Žodžio „metai“ pridėti nereikia. Mokiniai neretai pasako in 1990 be artikelio arba prieš dieną įterpia prielinksnį: in lunedì. Kontrastiniai pavyzdžiai Lunedì ho un esame ir Sono nato nel 1990 rodo dienos pavadinimą be nieko ir artikelį, slypintį žodyje nel."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Lunedì ho un esame.",
+						"translation": "Pirmadienį turiu egzaminą.",
+						"focus": "Lunedì",
+						"distractors": [
+							"In lunedì",
+							"Nel lunedì",
+							"Su lunedì"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "La domenica dormo fino a tardi.",
+						"translation": "Sekmadieniais miegu iki vėlumos.",
+						"focus": "La domenica",
+						"distractors": [
+							"Il domenica",
+							"In domenica",
+							"Nella domenica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Il mio compleanno è il tre maggio.",
+						"translation": "Mano gimtadienis – gegužės trečiąją.",
+						"focus": "il tre maggio",
+						"distractors": [
+							"il terzo maggio",
+							"tre del maggio",
+							"il tre Maggio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Il primo gennaio tutti i negozi sono chiusi.",
+						"translation": "Sausio pirmąją visos parduotuvės uždarytos.",
+						"focus": "primo",
+						"distractors": [
+							"uno",
+							"una",
+							"prima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Sono nato nel 1990.",
+						"translation": "Gimiau 1990 metais.",
+						"focus": "nel",
+						"distractors": [
+							"in",
+							"il",
+							"al"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "L'otto marzo è la festa della donna.",
+						"translation": "Kovo aštuntoji yra Tarptautinė moters diena.",
+						"focus": "L'otto marzo",
+						"distractors": [
+							"Il otto marzo",
+							"Lo otto marzo",
+							"L'ottavo marzo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "In agosto molti italiani vanno in vacanza.",
+						"translation": "Rugpjūtį daug italų išvyksta atostogauti.",
+						"focus": "In agosto",
+						"distractors": [
+							"Nel agosto",
+							"Il agosto",
+							"Su agosto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Che giorno è oggi?",
+						"translation": "Kokia šiandien diena?",
+						"focus": "Che giorno",
+						"distractors": [
+							"Cosa giorno",
+							"Quanto giorno",
+							"Chi giorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Piacere: mi piace, mi piacciono, ti piace?",
+			"lesson": {
+				"id": "a1-piacere",
+				"level": "a1",
+				"title": "Piacere: mi piace, mi piacciono, ti piace?",
+				"summary": "Su piacere veiksnys yra tai, kas patinka, o žmogus, kuriam patinka, yra mi, ti, gli, le, Le, ci, vi: mi piace il mare, mi piacciono i cani. Piace vartojamas su vienu daiktu ar bendratimi, piacciono – su daugiskaita. „Man irgi“ yra anche a me.",
+				"pattern": [
+					"mi, ti, gli, le, Le, ci, vi, gli + piace + vienaskaita ar bendratis: mi piace il caffè, ci piace ballare",
+					"mi, ti, gli, le, Le, ci, vi, gli + piacciono + daugiskaita: ti piacciono i film italiani?",
+					"a me piace, a te, a lui, a lei, a Marco piace; anche a me, neanche a me, a me sì, a me no"
+				],
+				"body": [
+					"Piacere sudaromas kaip lietuviškas „patikti“: mi piace il caffè pažodžiui yra „man patinka kava“. Veiksmažodis derinamas su tuo, kas patinka, o ne su žmogumi: piace su vienu daiktu ar bendratimi, piacciono su keliais. Mi piace la pizza. Mi piace leggere e cucinare (dvi bendratys, bet vis tiek piace). Mi piacciono le lasagne. Žmogus nurodomas naudininko įvardžiais mi, ti, gli (jam), le (jai), Le (Jums, mandagiai), ci, vi ir gli (jiems, joms; a loro oficialiau): Ti piace ballare? Signora, Le piace la cucina italiana? Su daiktavardžiu ar vardu vartojamas a, kur lietuviškai užtenka naudininko: A Marco piace il calcio (Markui patinka futbolas), Ai miei genitori piacciono i cani (Mano tėvams patinka šunys).",
+					"Pabrėžiant ar priešinant vartojamos kirčiuotos formos a me, a te, a lui, a lei, a noi, a voi, a loro, be trumpojo įvardžio: A me piace il mare, a lei la montagna. Nevartokite abiejų kartu: a me mi piace šnekamojoje kalboje dažnas, bet bendrinėje italų kalboje jo vengiama. Niekada nevartokite veiksnio formų: io piaccio reiškia „aš patinku (kitiems)“, o mi piaccio – „aš pats sau patinku“. Pritardami kitam, išlaikykite formą su a: Mi piace questo film. Anche a me (Man irgi). Non mi piace. Neanche a me (Man irgi ne). Nesutinkant sakoma: A me sì, a me no. Anch'io šia reikšme šnekamojoje kalboje girdimas dažnai, bet bendrinėje italų kalboje netaisyklingas, nes tada io būtų veiksnys.",
+					"Lietuviškas „patinka“ vienaskaitoje ir daugiskaitoje toks pats, todėl daugiskaitos forma lengvai pamirštama ir pasakoma mi piace le lasagne; kontrastiniame pavyzdyje Mi piacciono le lasagne reikia piacciono, nes lasagne yra daugiskaita. Kita klaida – io piace, kai veiksmažodis siejamas su žmogumi. Į pritarimą kartais atsakoma anche io; antrasis kontrastinis pavyzdys Anche a me rodo teisingą atsakymą, kuris atitinka mūsų naudininką „man irgi“. Piacere būtasis laikas (mi è piaciuto) ir panašūs veiksmažodžiai, pavyzdžiui, mancare, mokomi A2 lygiu."
+				],
+				"examples": [
+					{
+						"id": "a1-piacere-1",
+						"text": "Mi piacciono le lasagne.",
+						"translation": "Man patinka lazanija (itališkai čia daugiskaita).",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piaccio",
+							"piaci"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-2",
+						"text": "Ti piace ballare?",
+						"translation": "Ar tau patinka šokti?",
+						"focus": "Ti piace",
+						"distractors": [
+							"Tu piaci",
+							"Ti piacciono",
+							"Tu piace"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-3",
+						"text": "A Marco piace molto il calcio.",
+						"translation": "Markui labai patinka futbolas.",
+						"focus": "A Marco piace",
+						"distractors": [
+							"Marco piace",
+							"A Marco piacciono",
+							"A Marco piaci"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-4",
+						"text": "—Mi piace questo film. —Anche a me.",
+						"translation": "– Man patinka šis filmas. – Man irgi.",
+						"focus": "Anche a me",
+						"distractors": [
+							"Anche me",
+							"Anch'io mi",
+							"Me anche"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-5",
+						"text": "Ai miei genitori piacciono i cani.",
+						"translation": "Mano tėvams patinka šunys.",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piacciano",
+							"piaciono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-6",
+						"text": "Non mi piace alzarmi presto.",
+						"translation": "Man nepatinka anksti keltis.",
+						"focus": "mi piace",
+						"distractors": [
+							"mi piaccio",
+							"io piaccio",
+							"mi piacciono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-piacere-7",
+						"text": "Signora, Le piace la cucina italiana?",
+						"translation": "Ponia, ar Jums patinka italų virtuvė?",
+						"focus": "Le piace",
+						"distractors": [
+							"La piace",
+							"Lei piace",
+							"Le piacciono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"piacere"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Reflexive verbs and the daily routine (alzarsi, chiamarsi)",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Sangrąžiniai veiksmažodžiai ir dienos ritmas: mi alzo, ti chiami",
+				"summary": "Sangrąžinių veiksmažodžių bendratis baigiasi -rsi (alzarsi, chiamarsi), o prieš veiksmažodį eina mi, ti, si, ci, vi, si: mi alzo, ti chiami, si vestono. Su modaliniu veiksmažodžiu įvardis eina prieš jį arba prijungiamas prie bendraties: mi devo alzare, devo alzarmi.",
+				"pattern": [
+					"mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano",
+					"svegliarsi, alzarsi, lavarsi, vestirsi, chiamarsi, divertirsi, riposarsi, prepararsi",
+					"mi lavo i denti (ne i miei denti); devo svegliarmi arba mi devo svegliare"
+				],
+				"body": [
+					"Sangrąžinis veiksmažodis žodyne pateikiamas su -rsi: alzarsi (keltis), svegliarsi (pabusti), lavarsi (praustis), vestirsi (rengtis), chiamarsi (vadintis, būti vardu), divertirsi (linksmintis), riposarsi (ilsėtis). Atmeskite -rsi, asmenuokite veiksmažodį kaip įprasta ir prieš jį pridėkite tinkamą įvardį: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano. Lietuviška dalelytė -si visiems asmenims vienoda ir yra pačiame veiksmažodyje (keliuosi, keliesi), o italų įvardis keičiasi pagal asmenį ir čia rašomas atskirai. Jis privalomas: La mattina mi alzo alle sette, niekada alzo alle sette, nes vienas alzare reiškia „ką nors kelti“. Neiginys eina prieš įvardį: Non mi sveglio mai prima delle otto. Vardas pasakomas su chiamarsi: Come ti chiami? Mi chiamo Giulia. Come si chiama? yra mandagus klausimas.",
+					"Daug sangrąžinių veiksmažodžių abiejose kalbose sutampa (lavarsi – praustis, vestirsi – rengtis, alzarsi – keltis), bet ne visi: svegliarsi atitinka nesangrąžinį „pabusti“, o chiamarsi klausiant vardo – „būti vardu“. Todėl kiekvieną mokykitės kartu su -si. Kalbant apie kūno dalis ir drabužius, vartojamas sangrąžinis įvardis ir artikelis, o ne savybinis įvardis: Mi lavo i denti (Valausi dantis), Ti metti la giacca? Mi lavo i miei denti italams skamba neteisingai, nes mi jau pasako, kieno tie dantys.",
+					"Su potere, volere ir dovere įvardis eina prieš modalinį veiksmažodį arba prijungiamas prie bendraties, ir tada jis turi atitikti veiksnį: Domani mi devo svegliare presto arba Domani devo svegliarmi presto. Lietuviška bendratis visiems asmenims ta pati („turiu keltis“, „turi keltis“), todėl labai dažna klaida palikti žodyno formą: devo svegliarsi netinka, kai kalbama apie „aš“; pagal asmenį reikia svegliarmi, svegliarti, svegliarsi, svegliarci, svegliarvi. Kontrastiniai pavyzdžiai Mi lavo i denti dopo colazione ir Domani devo svegliarmi presto rodo šias dvi klaidų vietas. Sangrąžiniai veiksmažodžiai laike passato prossimo (mi sono alzato) mokomi A2 lygiu."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Come ti chiami?",
+						"translation": "Kuo tu vardu?",
+						"focus": "ti chiami",
+						"distractors": [
+							"chiami",
+							"si chiami",
+							"tu chiami"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "La mattina mi alzo alle sette.",
+						"translation": "Rytais keliuosi septintą valandą.",
+						"focus": "mi alzo",
+						"distractors": [
+							"alzo",
+							"si alzo",
+							"mi alza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi lavo i denti dopo colazione.",
+						"translation": "Po pusryčių valausi dantis.",
+						"focus": "i denti",
+						"distractors": [
+							"i miei denti",
+							"miei denti",
+							"il mio denti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "I bambini si divertono al parco.",
+						"translation": "Vaikai linksminasi parke.",
+						"focus": "si divertono",
+						"distractors": [
+							"divertono",
+							"si divertano",
+							"ci divertono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Domani devo svegliarmi presto.",
+						"translation": "Rytoj turiu anksti pabusti.",
+						"focus": "svegliarmi",
+						"distractors": [
+							"svegliarsi",
+							"svegliare",
+							"mi svegliare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "Ci vestiamo e usciamo.",
+						"translation": "Apsirengiame ir išeiname.",
+						"focus": "Ci vestiamo",
+						"distractors": [
+							"Vestiamo",
+							"Si vestiamo",
+							"Ci vestimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Vi riposate un po' dopo pranzo?",
+						"translation": "Ar po pietų truputį pailsite? (kreipiamasi į kelis žmones)",
+						"focus": "Vi riposate",
+						"distractors": [
+							"Si riposate",
+							"Vi riposiate",
+							"Ti riposate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "How often: sempre, spesso, a volte, mai",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Kaip dažnai: sempre, spesso, a volte, non... mai",
+				"summary": "Dažnumo prieveiksmiai paprastai eina iškart po veiksmažodžio: vado spesso in palestra, arriva sempre in ritardo. Teiginiuose su mai prieš veiksmažodį reikia non: non bevo mai il caffè. Di solito ir a volte dažnai pradeda sakinį. Una volta alla settimana pasako, kiek kartų.",
+				"pattern": [
+					"sempre, quasi sempre, di solito, spesso, a volte (qualche volta), raramente, quasi mai, non... mai",
+					"veiksmažodis + prieveiksmis: guardo spesso la TV; non + veiksmažodis + mai: non mangio mai la carne",
+					"ogni giorno, tutti i giorni, una volta alla settimana, due volte al mese, tre volte all'anno"
+				],
+				"body": [
+					"Nuo „visada“ iki „niekada“ pagrindiniai žodžiai yra sempre (visada), quasi sempre (beveik visada), di solito (paprastai), spesso (dažnai), a volte arba qualche volta (kartais), raramente (retai), quasi mai (beveik niekada) ir mai (niekada). Kai veiksmažodis yra vientisinės formos, jie paprastai eina iškart po jo: Vado spesso in palestra. Luca arriva sempre in ritardo. Di solito, a volte ir qualche volta dažnai būna ir sakinio pradžioje: Di solito prendo l'autobus. A volte guardo un film la sera. Spesso taip pat gali pradėti sakinį, o sempre pradžioje skamba pabrėžtinai, todėl iš pradžių to geriau vengti.",
+					"Mai elgiasi kaip kiti neigiamieji žodžiai, pavyzdžiui, niente ir nessuno: teiginiuose prieš veiksmažodį reikia non, o mai eina po jo. Non bevo mai il caffè (Niekada negeriu kavos). Mia nonna non usa quasi mai il telefono. Be non sakinys „niekada“ reikšme yra neteisingas, o vienas mai prieš veiksmažodį būdingas pabrėžtinam ar knyginiam stiliui arba vieno žodžio atsakymams: Vai in discoteca? Mai! Lietuviškai neiginys taip pat dvigubas („niekada negeriu“), tad pati mintis jums pažįstama; skiriasi tvarka, nes „niekada“ dažniausiai eina prieš veiksmažodį. Dėl to kyla pagunda sakyti mai bevo, o klaida yra ir bevo mai be non. Kontrastinis pavyzdys Non bevo mai il caffè rodo rėmą non + veiksmažodis + mai.",
+					"Skaičiuojant kartus vartojamas volta (kartas) su a arba su susiliejusia forma: una volta alla settimana arba una volta a settimana, due volte al mese, tre volte all'anno. Tempo čia niekada netinka: jis reiškia laiką kaip kiekį arba orą. „Kiekvieną dieną“ yra ogni giorno arba tutti i giorni; būkite atidūs, nes tutto il giorno reiškia „visą dieną“. Lietuviškai prieveiksmis dažniausiai eina prieš veiksmažodį („Luka visada vėluoja“), todėl mokiniai sako Luca sempre arriva in ritardo; antrasis kontrastinis pavyzdys rodo įprastą itališką tvarką: arriva sempre."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Non bevo mai il caffè.",
+						"translation": "Niekada negeriu kavos.",
+						"focus": "Non bevo mai",
+						"distractors": [
+							"Bevo mai",
+							"No bevo mai",
+							"Non mai bevo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Vado spesso in palestra.",
+						"translation": "Dažnai einu į sporto klubą.",
+						"focus": "spesso",
+						"distractors": [
+							"spessa",
+							"sempre di",
+							"spessamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Luca arriva sempre in ritardo.",
+						"translation": "Luka visada vėluoja.",
+						"focus": "sempre",
+						"distractors": [
+							"mai",
+							"sempra",
+							"sempremente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "Ceniamo fuori una volta alla settimana.",
+						"translation": "Kartą per savaitę vakarieniaujame ne namie.",
+						"focus": "una volta alla settimana",
+						"distractors": [
+							"un tempo alla settimana",
+							"una volte alla settimana",
+							"un volta alla settimana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Di solito prendo l'autobus.",
+						"translation": "Paprastai važiuoju autobusu.",
+						"focus": "Di solito",
+						"distractors": [
+							"Del solito",
+							"Da solito",
+							"In solito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A volte guardo un film la sera.",
+						"translation": "Kartais vakare žiūriu filmą.",
+						"focus": "A volte",
+						"distractors": [
+							"A volta",
+							"Le volte",
+							"In volte"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Mia nonna non usa quasi mai il telefono.",
+						"translation": "Mano močiutė beveik niekada nesinaudoja telefonu.",
+						"focus": "quasi mai",
+						"distractors": [
+							"mai quasi",
+							"qualche volta",
+							"spesso mai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Faccio la spesa tutti i giorni.",
+						"translation": "Kasdien perku maistą.",
+						"focus": "tutti i giorni",
+						"distractors": [
+							"tutti giorni",
+							"tutti le giorni",
+							"tutto i giorni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Molto, tanto, poco, troppo: adverb or adjective",
+			"lesson": {
+				"id": "a1-molto-tanto-poco",
+				"level": "a1",
+				"title": "Molto, tanto, poco, troppo: prieveiksmis ar būdvardis",
+				"summary": "Prieš daiktavardį molto, tanto, poco ir troppo yra būdvardžiai ir derinami: molti amici, troppa gente, poche ragazze. Su veiksmažodžiu, būdvardžiu ar prieveiksmiu jie yra prieveiksmiai ir niekada nekinta: lavoro troppo, è molto bella. „Truputis ko“ yra un po' di.",
+				"pattern": [
+					"būdvardis + daiktavardis: molto tempo, molta gente, molti amici, molte persone; taip pat poco, troppo, tanto",
+					"prieveiksmis nekinta: mangio poco, lavori troppo, le scarpe sono molto care, ti voglio tanto bene",
+					"un po' di + daiktavardis: un po' di zucchero, un po' di pazienza; vienas un po': sono un po' stanco"
+				],
+				"body": [
+					"Molto (daug, labai), tanto (tiek daug, labai), poco (mažai) ir troppo (per daug, pernelyg) atlieka du vaidmenis. Prieš daiktavardį jie yra būdvardžiai ir derinami su juo kaip bet kuris būdvardis su -o: molto tempo, molta acqua, molti amici, molte persone; poco pane, poca pazienza, pochi soldi, poche ragazze (atkreipkite dėmesį į h žodžiuose pochi ir poche); troppo rumore, troppa gente, troppi turisti, troppe cose. Gente (žmonės) yra moteriškosios giminės vienaskaita, todėl sakoma molta gente, troppa gente. Tanto yra kiek jausmingesnis ir labiau šnekamasis nei molto ir kalboje labai dažnas: Ho tanti amici.",
+					"Su veiksmažodžiu, būdvardžiu ar kitu prieveiksmiu jie yra prieveiksmiai ir niekada nekinta: Lavori troppo. Mangio poco. Queste scarpe sono molto care. Parli troppo velocemente. Ti voglio tanto bene. Taigi molto care (labai brangūs, prieveiksmis prieš būdvardį), bet molte scarpe (daug batų, būdvardis prieš daiktavardį). Molto eina ir po veiksmažodžio, kur lietuviškai „labai“ dažniausiai būna prieš jį: Mi piace molto (Man labai patinka). Nejunkite jo su kitu stiprinamuoju žodžiu: tanto molto ir molto troppo yra neteisinga, o molto molto tėra pabrėžiamasis kartojimas šnekamojoje kalboje.",
+					"Lietuviškai „daug“ su kilmininku nekinta („daug draugų“), o „labai“ yra atskiras žodis; italai abiem atvejais vartoja molto, todėl mokiniai parenka ne tą galūnę: molto amici vietoj molti amici arba molte care vietoj molto care. Kontrastiniai pavyzdžiai Ho molti amici a Roma ir Queste scarpe sono molto care rodo abu atvejus greta. Galiausiai poco reiškia „mažai“ ir skamba neigiamai, o „truputis, truputį“ yra un po' (sutrumpintas un poco), prieš daiktavardį su di: Vorrei un po' di zucchero, Sono un po' stanco."
+				],
+				"examples": [
+					{
+						"id": "a1-molto-tanto-poco-1",
+						"text": "Ho molti amici a Roma.",
+						"translation": "Romoje turiu daug draugų.",
+						"focus": "molti",
+						"distractors": [
+							"molto",
+							"molte",
+							"tanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-2",
+						"text": "Queste scarpe sono molto care.",
+						"translation": "Šie batai labai brangūs.",
+						"focus": "molto",
+						"distractors": [
+							"molte",
+							"molti",
+							"tante"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-3",
+						"text": "C'è troppa gente in centro.",
+						"translation": "Centre per daug žmonių.",
+						"focus": "troppa",
+						"distractors": [
+							"troppo",
+							"troppi",
+							"troppe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-4",
+						"text": "Lavori troppo, devi riposarti.",
+						"translation": "Per daug dirbi, tau reikia pailsėti.",
+						"focus": "troppo",
+						"distractors": [
+							"troppi",
+							"troppa",
+							"molto troppo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-5",
+						"text": "Abbiamo poco tempo.",
+						"translation": "Turime mažai laiko.",
+						"focus": "poco",
+						"distractors": [
+							"poca",
+							"pochi",
+							"un po'"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-6",
+						"text": "In questa classe ci sono poche ragazze.",
+						"translation": "Šioje klasėje mažai mergaičių.",
+						"focus": "poche",
+						"distractors": [
+							"poco",
+							"pochi",
+							"poca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-7",
+						"text": "Ti voglio tanto bene.",
+						"translation": "Aš tave labai labai myliu.",
+						"focus": "tanto",
+						"distractors": [
+							"tanta",
+							"tanti",
+							"troppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-molto-tanto-poco-8",
+						"text": "Vorrei un po' di zucchero.",
+						"translation": "Norėčiau truputį cukraus.",
+						"focus": "un po' di",
+						"distractors": [
+							"un poco zucchero",
+							"un po'",
+							"un po' del"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Stare + gerund: happening now (sto mangiando)",
+			"lesson": {
+				"id": "a1-stare-gerund",
+				"level": "a1",
+				"title": "Stare + gerundijus: sto mangiando, kas vyksta kaip tik dabar",
+				"summary": "Norint pabrėžti, kad veiksmas vyksta šią akimirką, vartojama stare + gerundijus: sto mangiando, stai leggendo, stanno dormendo. Gerundijus baigiasi -ando (-are veiksmažodžiai) arba -endo (-ere ir -ire). Planams jis nevartojamas: domani parto, ne domani sto partendo.",
+				"pattern": [
+					"sto, stai, sta, stiamo, state, stanno + gerundijus",
+					"-are: parlando, guidando; -ere, -ire: leggendo, dormendo, partendo; fare facendo, bere bevendo, dire dicendo",
+					"dabar: sto lavorando; planai ir įpročiai: paprastas esamasis laikas, domani parto, ogni giorno lavoro"
+				],
+				"body": [
+					"Eigos forma sudaroma iš stare esamojo laiko ir gerundijaus (gerundio) – nekaitomos veiksmažodžio formos, kiek panašios į lietuvišką padalyvį. Stare yra netaisyklingas: sto, stai, sta, stiamo, state, stanno. -are veiksmažodžių gerundijus baigiasi -ando (parlare, parlando; guidare, guidando), o -ere ir -ire veiksmažodžių -endo (leggere, leggendo; dormire, dormendo; finire, finendo). Trys dažni veiksmažodžiai jį sudaro iš senesnio kamieno: fare, facendo; bere, bevendo; dire, dicendo. Gerundijus niekada nekinta: Mia sorella sta studiando, I bambini stanno dormendo. Įvardžiai eina prieš stare arba prijungiami prie gerundijaus: Lo sto facendo arba Sto facendolo; pirmasis variantas dažnesnis.",
+					"Lietuviškai vien esamasis laikas pasako ir „skaitau dabar“, ir „skaitau kasdien“. Italų paprastas esamasis laikas taip pat tinka tam, kas vyksta dabar: Cosa fai? Leggo un libro skamba visiškai natūraliai. Stare + gerundijus pabrėžia, kad veiksmas vyksta kaip tik šią akimirką, ir dažnai ką nors paaiškina: Non posso parlare, sto guidando. Su essere ši forma niekada nesudaroma: sono guidando yra klaida, nors kaip pagalbinio veiksmažodžio ir norėtųsi žodžio „būti“. Išmokę šią formą, mokiniai linkę vartoti ją per dažnai: ji tinka tik vykstančiam veiksmui, dabar arba šiuo laikotarpiu (In questi giorni sto leggendo un romanzo).",
+					"Ateities planams ši forma netinka. Vartokite paprastą esamąjį laiką, kaip dažnai darome ir lietuviškai: Domani parto per Londra (Rytoj išvykstu į Londoną). Domani sto partendo italams skamba neteisingai. Tas pats pasakytina apie būsenas ir įpročius: Abito a Roma (Gyvenu Romoje) ir Ogni giorno lavoro fino alle sei (Kasdien dirbu iki šešių). Vidurio Italijoje išgirsite sto a guidare arba sto a mangià vietoj sto guidando; tai regioniniai, ne bendrinės kalbos pasakymai. Kontrastiniai pavyzdžiai Non posso parlare, sto guidando ir Domani parto per Londra rodo, kur ši forma tinka ir kur ne."
+				],
+				"examples": [
+					{
+						"id": "a1-stare-gerund-1",
+						"text": "Non posso parlare, sto guidando.",
+						"translation": "Negaliu kalbėti, dabar vairuoju.",
+						"focus": "sto guidando",
+						"distractors": [
+							"sono guidando",
+							"sto guidendo",
+							"sto guidare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-2",
+						"text": "Cosa stai facendo?",
+						"translation": "Ką tu dabar darai?",
+						"focus": "facendo",
+						"distractors": [
+							"fando",
+							"faciendo",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-3",
+						"text": "I bambini stanno dormendo.",
+						"translation": "Vaikai dabar miega.",
+						"focus": "stanno",
+						"distractors": [
+							"sono",
+							"stano",
+							"stiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-4",
+						"text": "Domani parto per Londra.",
+						"translation": "Rytoj išvykstu į Londoną.",
+						"focus": "parto",
+						"distractors": [
+							"sto partendo",
+							"sono partendo",
+							"partendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-5",
+						"text": "Stiamo bevendo un caffè al bar.",
+						"translation": "Mes dabar bare geriame kavą.",
+						"focus": "bevendo",
+						"distractors": [
+							"bendo",
+							"berendo",
+							"beviendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-6",
+						"text": "Che cosa state leggendo?",
+						"translation": "Ką jūs dabar skaitote? (kreipiamasi į kelis žmones)",
+						"focus": "state leggendo",
+						"distractors": [
+							"siete leggendo",
+							"state leggiando",
+							"state leggere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-gerund-7",
+						"text": "Mia sorella sta studiando in camera sua.",
+						"translation": "Mano sesuo dabar mokosi savo kambaryje.",
+						"focus": "sta studiando",
+						"distractors": [
+							"è studiando",
+							"sta studiendo",
+							"sta studiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Stare per and andare a: what is about to happen (no 'going to' with andare)",
+			"lesson": {
+				"id": "a1-stare-per",
+				"level": "a1",
+				"title": "Stare per ir andare a: tuoj įvyks ir eiti ko nors daryti",
+				"summary": "Stare per + bendratis reiškia „tuoj, tuojau pat“: il treno sta per partire. Andare a + bendratis reiškia eiti ar vykti ko nors daryti: vado a prendere il pane. Tai nėra būsimasis laikas; planams italai vartoja esamąjį: stasera guardiamo un film.",
+				"pattern": [
+					"sto, stai, sta, stiamo, state, stanno + per + bendratis: sto per uscire (tuoj išeisiu)",
+					"andare a (ad prieš kitą a) + bendratis, kai judama: vado a dormire, vado ad aprire",
+					"planai: paprastas esamasis laikas, domani compro una bici (rytoj pirksiu dviratį)"
+				],
+				"body": [
+					"Stare per + bendratis pasako, kad kažkas įvyks po akimirkos: Il treno sta per partire (Traukinys tuoj išvyks), Aspetta, sto per finire (Palauk, tuoj baigsiu). Stare asmenuojamas (sto, stai, sta, stiamo, state, stanno), per niekada nekinta, o po jo eina bendratis. Pasakymas vartojamas tik apie visai artimą ateitį, todėl su domani ar l'anno prossimo nedera. Lietuviškai tą pačią mintį dažniausiai reiškia „tuoj“ su būsimuoju laiku. Vidurio Italijoje galite išgirsti sto a partire vietoj stare per arba eigos formos; tai regioninis, ne bendrinės kalbos pasakymas.",
+					"Andare a + bendratis reiškia kur nors eiti ar vykti, kad ką nors padarytum, taigi iš tikrųjų judama: Vado a prendere il pane (Einu parnešti duonos), Stasera andiamo a mangiare la pizza (Šįvakar einame valgyti picos), I miei amici vanno a vivere in Spagna. Prieš žodį, kuris prasideda a, prielinksnis paprastai rašomas ad: Vado ad aprire la porta. Lietuviškai po „einu“ bendratis eina be prielinksnio („einu miegoti“), o itališkai jis būtinas: vado prendere yra neteisinga. Taip pat vartojamas venire a: Vieni a mangiare da noi? (Ateisi pas mus pavalgyti?)",
+					"Jei mokate anglų kalbą, neperkelkite going to į italų kalbą: su andare ketinimas ar spėjimas be judėjimo nereiškiamas, todėl va a piovere yra neteisinga. Lietuviškai planams dažnai vartojame būsimąjį laiką („žiūrėsime“), o itališkai čia užtenka paprasto esamojo: Stasera guardiamo un film (Šįvakar žiūrėsime filmą). Kai kas nors tuoj įvyks, sakykite stare per: Sta per piovere (Tuoj lis); būsimasis laikas futuro (pioverà) mokomas A2 lygiu. Kontrastiniai pavyzdžiai Il treno sta per partire ir Stasera guardiamo un film rodo du itališkus būdus kalbėti apie artimą ateitį."
+				],
+				"examples": [
+					{
+						"id": "a1-stare-per-1",
+						"text": "Il treno sta per partire.",
+						"translation": "Traukinys tuoj išvyks.",
+						"focus": "sta per",
+						"distractors": [
+							"va a",
+							"sta a",
+							"sta di"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-2",
+						"text": "Stasera guardiamo un film.",
+						"translation": "Šįvakar žiūrėsime filmą.",
+						"focus": "guardiamo",
+						"distractors": [
+							"andiamo guardare",
+							"guardando",
+							"andiamo a guardiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-3",
+						"text": "Vado a prendere il pane.",
+						"translation": "Einu parnešti duonos.",
+						"focus": "Vado a prendere",
+						"distractors": [
+							"Vado prendere",
+							"Vado di prendere",
+							"Sto a prendere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-4",
+						"text": "Aspetta, sto per finire.",
+						"translation": "Palauk, aš tuoj baigsiu.",
+						"focus": "sto per",
+						"distractors": [
+							"sto a",
+							"vado per",
+							"sto di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-5",
+						"text": "Vado ad aprire la porta.",
+						"translation": "Einu atidaryti durų.",
+						"focus": "ad aprire",
+						"distractors": [
+							"aprire",
+							"di aprire",
+							"ad aprendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-6",
+						"text": "Presto, il film sta per cominciare!",
+						"translation": "Greičiau, filmas tuoj prasidės!",
+						"focus": "sta per cominciare",
+						"distractors": [
+							"sta cominciare",
+							"va cominciare",
+							"sta di cominciare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stare-per-7",
+						"text": "I miei amici vanno a vivere in Spagna.",
+						"translation": "Mano draugai išvyksta gyventi į Ispaniją.",
+						"focus": "vanno a vivere",
+						"distractors": [
+							"vanno vivere",
+							"vanno di vivere",
+							"vanno a vivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Linking ideas: e, o, ma, perché, quindi, anche",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Minčių jungimas: e, o, ma, perché, quindi, anche",
+				"summary": "E (ir), o arba oppure (arba, ar), ma ir però (bet), perché (nes, kodėl), quindi (todėl). Anche (irgi, taip pat) eina prieš žodį, kuriam priklauso: anch'io, anche lui. Neigiamame sakinyje vartojamas neanche: neanch'io (aš irgi ne).",
+				"pattern": [
+					"e (prieš e- dažnai ed: Paolo ed Elena), o / oppure, ma / però, perché, quindi / allora",
+					"anche + žodis, kuriam jis priklauso: anch'io, anche a me, anche il fratello",
+					"neigiamai: neanche, nemmeno: neanch'io, non mangio carne e neanche pesce"
+				],
+				"body": [
+					"E jungia žodžius ir sakinius: pane e burro, Mangio e vado. Prieš žodį, kuris prasideda e, jis dažnai virsta ed: Paolo ed Elena; šiandien ed daugiausia vartojamas prieš e, o e Elena taip pat priimtina. O reiškia „arba“, o klausime „ar“; oppure yra kiek stipresnis „arba“: Vuoi un tè oppure un caffè? Ma reiškia „bet“ ir yra dažniausias: Il ristorante è piccolo ma molto buono. Però taip pat reiškia „bet, tačiau“ ir, kitaip nei ma, gali keisti vietą sakinyje: È piccolo, però è buono arba È piccolo, è buono però. Ma però girdimas šnekamojoje kalboje, bet raštu jo vengiama. Quindi (todėl, taigi) įveda pasekmę: Sono stanca, quindi vado a letto. Šnekamojoje kalboje ta pačia reikšme dažnas allora, o sakinio pradžioje jis reiškia ir „na“ arba „tada“.",
+					"Perché reiškia ir „nes“, ir „kodėl“: kur lietuviškai yra du žodžiai, itališkai vienas. Jis rašomas su akūtu (é): perché, niekada perchè ar per che. Perché non vieni? Perché sono stanco (Kodėl neateini? Nes esu pavargęs). Priežasties sakinys su perché paprastai eina po pagrindinio: Studio italiano perché lavoro a Roma. Jei priežastį norite pasakyti pirma, vartokite siccome (kadangi): Siccome lavoro a Roma, studio italiano. Prieš daiktavardį „dėl“ yra a causa di, o ne perché: a causa della pioggia (dėl lietaus).",
+					"Anche (irgi, taip pat, net) eina prieš pat žodį, kuriam priklauso: Anch'io sono di Milano (Aš irgi iš Milano), Parlo inglese e anche un po' di francese. Lietuviškai „irgi“ sakome po įvardžio („aš irgi“), o itališkai tvarka atvirkščia. Su įvardžiais sakoma anch'io, anche tu, anche lui, o po piacere – anche a me. Io anche yra neteisinga, kaip ir anche me, kai tai veiksnys (kaip papildinys jis tinka: hanno invitato anche me). Neigiamame sakinyje vartojamas neanche arba nemmeno: Non mangio carne e neanche pesce; —Non ho fame. —Neanch'io (Aš irgi ne). Pagal lietuvišką „aš irgi ne“ mokiniai bando sakyti anche io non; kontrastiniai pavyzdžiai Anch'io sono di Milano ir Neanch'io rodo itališkas formas."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Studio italiano perché lavoro a Roma.",
+						"translation": "Mokausi italų kalbos, nes dirbu Romoje.",
+						"focus": "perché",
+						"distractors": [
+							"per che",
+							"perchè",
+							"percè"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "Sono stanca, quindi vado a letto.",
+						"translation": "Esu pavargusi, todėl einu miegoti.",
+						"focus": "quindi",
+						"distractors": [
+							"quinde",
+							"quindi che",
+							"cuindi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "Anch'io sono di Milano.",
+						"translation": "Aš irgi iš Milano.",
+						"focus": "Anch'io",
+						"distractors": [
+							"Io anche",
+							"Anche me",
+							"Pure me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "Vuoi un tè oppure un caffè?",
+						"translation": "Nori arbatos ar kavos?",
+						"focus": "oppure",
+						"distractors": [
+							"o pure",
+							"oppuro",
+							"e oppure"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "Il ristorante è piccolo ma molto buono.",
+						"translation": "Restoranas mažas, bet labai geras.",
+						"focus": "ma",
+						"distractors": [
+							"mà",
+							"mai",
+							"mah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "—Non ho fame. —Neanch'io.",
+						"translation": "– Aš nenoriu valgyti. – Aš irgi nenoriu.",
+						"focus": "Neanch'io",
+						"distractors": [
+							"Anche io non",
+							"Neanche me",
+							"Io anche no"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-7",
+						"text": "Abito a Torino, però lavoro a Milano.",
+						"translation": "Gyvenu Turine, bet dirbu Milane.",
+						"focus": "però",
+						"distractors": [
+							"pero",
+							"però che",
+							"peró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"o",
+					"ma",
+					"perché",
+					"quindi",
+					"anche",
+					"però",
+					"oppure"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Passato prossimo with avere: regular participles",
+			"lesson": {
+				"id": "a1-passato-prossimo-avere",
+				"level": "a1",
+				"title": "Passato prossimo su avere: ho parlato, hai venduto, abbiamo dormito",
+				"summary": "Passato prossimo yra kasdienis būtasis laikas: avere esamasis laikas + būtojo laiko dalyvis. Taisyklingi dalyviai baigiasi -ato, -uto, -ito: ho parlato, ho venduto, ho dormito. Su avere dalyvis prie veiksnio nederinamas: Maria ha comprato.",
+				"pattern": [
+					"ho, hai, ha, abbiamo, avete, hanno + dalyvis",
+					"-are: parlato, comprato; -ere: venduto, avuto; -ire: dormito, finito, capito",
+					"non + avere + dalyvis: non ho dormito; papildinys eina po dalyvio: ho finito il libro"
+				],
+				"body": [
+					"Passato prossimo yra laikas, kurį italai dažniausiai vartoja baigtiems praeities veiksmams. Dauguma veiksmažodžių jį sudaro iš avere esamojo laiko (ho, hai, ha, abbiamo, avete, hanno) ir būtojo laiko dalyvio. Taisyklingi dalyviai lengvi: -are veiksmažodžiai gauna -ato (parlare, parlato; lavorare, lavorato), -ere veiksmažodžiai -uto (vendere, venduto; avere, avuto), o -ire veiksmažodžiai -ito (dormire, dormito; finire, finito; capire, capito). Ieri ho lavorato fino alle otto. Avete avuto problemi con il volo? Su avere dalyvis baigiasi -o, kad ir koks būtų veiksnys: Maria ha comprato, i ragazzi hanno giocato, niekada ha comprata (derinimas su prieš jį einančiu lo, la, li, le, kaip l'ha comprata, mokomas vėliau). Daug dažnų veiksmažodžių turi netaisyklingus dalyvius (fatto, visto, preso), o kai kurie vartojami su essere (sono andato); abu dalykai mokomi A2 lygiu.",
+					"Ten, kur lietuviškai užtenka vieno žodžio, būtojo kartinio laiko, italams reikia dviejų: Ieri ho lavorato yra „Vakar dirbau“. Passato prossimo vartojamas ir su ieri, la settimana scorsa ar due anni fa, ir tada, kai svarbus rezultatas dabar: Hai capito la domanda? (Ar supratai klausimą?) Kasdienėje kalboje vartokite jį viskam, kas baigta, nesvarbu, šiandien ar seniai; passato remoto, būdingas knygoms ir pietų Italijos kalbai, mokomas gerokai vėliau.",
+					"Neiginys non eina prieš avere: Stanotte non ho dormito bene. Dalyvis eina po avere, tarp jų įsiterpia tik trumpi žodžiai, pavyzdžiui, già (ho già mangiato), o papildinys eina po dalyvio: Ieri sera abbiamo mangiato una pizza. Lietuviškos sudurtinės formos („esu dirbęs“, „esu dirbusi“) sudaromos su „būti“, o dalyvis derinamas su veiksniu, todėl tipiškos klaidos yra essere vietoj avere (sono lavorato) ir su veiksniu suderintas dalyvis (ho lavorata). Neteisinga ir nukelti dalyvį į galą (abbiamo una pizza mangiato). Kontrastiniai pavyzdžiai Ieri ho lavorato fino alle otto ir Ieri sera abbiamo mangiato una pizza rodo laiką, vartojamą su „vakar“, ir itališką žodžių tvarką."
+				],
+				"examples": [
+					{
+						"id": "a1-passato-prossimo-avere-1",
+						"text": "Ieri ho lavorato fino alle otto.",
+						"translation": "Vakar dirbau iki aštuonių.",
+						"focus": "ho lavorato",
+						"distractors": [
+							"sono lavorato",
+							"ho lavorata",
+							"ho lavorare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-2",
+						"text": "Hai capito la domanda?",
+						"translation": "Ar supratai klausimą?",
+						"focus": "capito",
+						"distractors": [
+							"capisto",
+							"capiuto",
+							"capato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-3",
+						"text": "Abbiamo venduto la macchina vecchia.",
+						"translation": "Pardavėme seną automobilį.",
+						"focus": "venduto",
+						"distractors": [
+							"vendito",
+							"vendato",
+							"venduti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-4",
+						"text": "Stanotte non ho dormito bene.",
+						"translation": "Šiąnakt gerai nemiegojau.",
+						"focus": "non ho dormito",
+						"distractors": [
+							"ho non dormito",
+							"non dormito ho",
+							"ho dormito non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-5",
+						"text": "Ieri sera abbiamo mangiato una pizza.",
+						"translation": "Vakar vakare valgėme picą.",
+						"focus": "abbiamo mangiato una pizza",
+						"distractors": [
+							"abbiamo una pizza mangiato",
+							"abbiamo mangiare una pizza",
+							"siamo mangiato una pizza"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-6",
+						"text": "Avete avuto problemi con il volo?",
+						"translation": "Ar turėjote problemų dėl skrydžio?",
+						"focus": "avuto",
+						"distractors": [
+							"avito",
+							"auto",
+							"avuti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-passato-prossimo-avere-7",
+						"text": "I ragazzi hanno giocato a calcio tutto il pomeriggio.",
+						"translation": "Berniukai visą popietę žaidė futbolą.",
+						"focus": "hanno giocato",
+						"distractors": [
+							"sono giocati",
+							"hanno giocati",
+							"hanno giocare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Ci for places and ne for quantities: first uses (ci vado, ne voglio due)",
+			"lesson": {
+				"id": "a1-ne-ci-basics",
+				"level": "a1",
+				"title": "Ci vietai ir ne kiekiui: ci vado, ne voglio due",
+				"summary": "Ci pakeičia jau paminėtą vietą: Vai a Roma? Sì, ci vado domani. Ne pakeičia daiktavardį prie skaičiaus ar kiekio, o pats skaičius lieka: Quanti caffè? Ne voglio due. Abu eina prieš veiksmažodį, po non, ir prijungiami prie bendraties: vado a comprarne.",
+				"pattern": [
+					"ci = ten (jau paminėta vieta): Vai in piscina? Sì, ci vado; Non ci vengo",
+					"ne + skaičius ar kiekis: ne ho due, ne prendo un chilo, ne voglio un po', non ne ho",
+					"prieš veiksmažodį, po non: non ci vado, non ne ho; prie bendraties: devo andarci, vado a comprarne"
+				],
+				"body": [
+					"Ci pakeičia ką tik paminėtą vietą, dažniausiai tokią, prieš kurią eina a, in arba da: Vai spesso in piscina? Sì, ci vado ogni martedì. Roma è bellissima, ci torno ogni anno. Paprastai jis eina prieš asmenuojamąją veiksmažodžio formą ir po non: No, non ci vengo. Su bendratimi jis prijungiamas prie galo, o bendratis netenka -e: Devo andarci domani arba Ci devo andare domani. Tai tas pats ci, kurį pažįstate iš c'è ir ci sono. Lietuviškai galime atsakyti „Taip, einu kiekvieną antradienį“ be „ten“, bet italų kalboje tokiame atsakyme ci yra įprastas.",
+					"Ne pakeičia daiktavardį prie skaičiaus ar kiekį reiškiančio žodžio. Daiktavardis dingsta, skaičius lieka: Quanti fratelli hai? Ne ho due. Vorrei delle mele. Ne prendo un chilo. Quante pizze ordiniamo? Ne ordiniamo tre. Ne galima įsivaizduoti kaip lietuvišką kilmininką „jo, jos, jų“ (jų turiu du), tik lietuviškai jį dažnai praleidžiame ir sakome „turiu du“, o itališkai vienas ho due yra neteisingas: ne būtinas. Neigiamai „neturiu (jų)“ yra non ne ho: Hai delle sigarette? No, non ne ho. Nevartokite čia lo, la, li ar le: jie reiškia visą žinomą daiktą (Il caffè? Lo bevo amaro), o ne paima jo dalį ar tam tikrą skaičių.",
+					"Ne vieta sakinyje nustatoma pagal tas pačias taisykles kaip ci: prieš veiksmažodį, po non ir prijungiant prie bendraties: Il pane è finito, vado a comprarne un po'. Šnekamojoje kalboje išgirsite c'ho vietoj ho (c'ho fame); tai labai dažna, bet bendrinėje italų kalboje taip nerašoma. Ci ir ne turi dar daug vartosenos atvejų (ci penso, ne parliamo, ce l'ho), jie mokomi A2 ir B1 lygiais. Kontrastiniai pavyzdžiai Ne ho due ir No, non ne ho rodo ne, kurį lietuviai lengvai praleidžia."
+				],
+				"examples": [
+					{
+						"id": "a1-ne-ci-basics-1",
+						"text": "—Quanti fratelli hai? —Ne ho due.",
+						"translation": "– Kiek turi brolių ir seserų? – Turiu du.",
+						"focus": "Ne ho due",
+						"distractors": [
+							"Ho due",
+							"Li ho due",
+							"Ne ho di due"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-2",
+						"text": "—Vai spesso in piscina? —Sì, ci vado ogni martedì.",
+						"translation": "– Ar dažnai eini į baseiną? – Taip, einu ten kiekvieną antradienį.",
+						"focus": "ci vado",
+						"distractors": [
+							"vado ci",
+							"ne vado",
+							"lo vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-3",
+						"text": "Il pane è finito, vado a comprarne un po'.",
+						"translation": "Baigėsi duona, einu jos nupirkti.",
+						"focus": "comprarne",
+						"distractors": [
+							"ne comprare",
+							"comprare ne",
+							"comprarlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-4",
+						"text": "Roma è bellissima, ci torno ogni anno.",
+						"translation": "Roma nuostabi, kasmet ten grįžtu.",
+						"focus": "ci torno",
+						"distractors": [
+							"torno ci",
+							"la torno",
+							"ci tornio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-5",
+						"text": "—Hai delle sigarette? —No, non ne ho.",
+						"translation": "– Ar turi cigarečių? – Ne, neturiu.",
+						"focus": "non ne ho",
+						"distractors": [
+							"non ho",
+							"ne non ho",
+							"non ho ne"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-6",
+						"text": "Quante pizze ordiniamo? Ne ordiniamo tre.",
+						"translation": "Kiek picų užsisakome? Užsisakome tris.",
+						"focus": "Ne ordiniamo",
+						"distractors": [
+							"Le ordiniamo",
+							"Ordiniamo ne",
+							"Ci ordiniamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ne-ci-basics-7",
+						"text": "—Vieni al cinema? —No, non ci vengo, sono stanco.",
+						"translation": "– Ar eisi į kiną? – Ne, neisiu, esu pavargęs.",
+						"focus": "non ci vengo",
+						"distractors": [
+							"ci non vengo",
+							"non vengo ci",
+							"non ne vengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ci",
+					"ne"
+				]
+			}
+		}
+	]
+}

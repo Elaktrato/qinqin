@@ -394,7 +394,7 @@
 				],
 				"body": [
 					"-느라고 explica que uma atividade absorveu a pessoa e que, por isso, ela perdeu ou sofreu alguma coisa: 게임하느라고 전화를 못 받았어요 (Não atendi a chamada porque estava a jogar), 아침에 준비하느라 바빴어요 (De manhã estive ocupado a arranjar-me). As duas orações têm o mesmo sujeito, só se usam verbos de ação, e a segunda oração não pode ser uma ordem nem uma sugestão.",
-					"O verbo antes de -느라고 não leva a marca do passado; é o verbo principal que a leva. Atenção, porque em português ambos ficam no passado («não atendi porque estava a jogar»). É uma forma frequente de pedir desculpa: 길을 찾느라고 늦었어요 (Atrasei-me porque andei à procura do caminho). Para uma razão simples, usa-se -아서/어서 ou -기 때문에."
+					"O verbo antes de -느라고 não leva a marca do passado; é o verbo principal que a leva. Atenção, porque em português ambos ficam no passado («não atendi porque estava a jogar»). -느라고 é uma forma frequente de pedir desculpa: 길을 찾느라고 늦었어요 (Atrasei-me porque andei à procura do caminho). Para uma razão simples, usa-se -아서/어서 ou -기 때문에."
 				],
 				"examples": [
 					{
@@ -721,14 +721,14 @@
 				"id": "l4-pyeonida",
 				"level": "level-4",
 				"title": "Ser mais para, ter tendência para: -는 편이다",
-				"summary": "Uma forma adnominal + 편이다 diz que algo é «bastante, no geral» assim: 저는 매운 음식을 잘 먹는 편이에요 (No geral, como bem comida picante), 이 동네는 조용한 편이에요 (Este bairro é bastante sossegado).",
+				"summary": "Uma forma adnominal + 편이다 diz que algo é «bastante, no geral» assim: 저는 매운 음식을 잘 먹는 편이에요 (No geral, dou-me bem com comida picante), 이 동네는 조용한 편이에요 (Este bairro é bastante sossegado).",
 				"pattern": [
 					"verbos + 는 편이다: 자주 가는 편이에요",
 					"adjetivos + (으)ㄴ 편이다: 큰 편이에요, 작은 편이에요",
 					"um só facto passado: verbos -(으)ㄴ 편이다; uma tendência passada: -는 편이었다"
 				],
 				"body": [
-					"편 significa «lado», por isso -는 편이다 situa algo num dos lados de uma escala, sem ser absoluto: 저는 일찍 일어나는 편이에요 (Costumo levantar-me cedo), 그 사람은 키가 큰 편이에요 (Ele é mais para o alto), 한국어 발음은 쉬운 편이에요 (A pronúncia do coreano é relativamente fácil).",
+					"편 significa «lado», por isso -는 편이다 situa algo num dos lados de uma escala, sem ser absoluto: 저는 일찍 일어나는 편이에요 (Sou mais de me levantar cedo), 그 사람은 키가 큰 편이에요 (Ele é mais para o alto), 한국어 발음은 쉬운 편이에요 (A pronúncia do coreano é relativamente fácil).",
 					"Suaviza uma descrição e evita que ela soe demasiado direta, o que convém numa conversa cortês. Com os verbos aparecem muitas vezes advérbios como 잘, 자주 e 많이: 영화를 자주 보는 편이에요 (Vejo filmes com bastante frequência). Para um facto passado: 시험이 어려웠는데 잘 본 편이에요 (O exame era difícil, mas até me correu bastante bem)."
 				],
 				"examples": [
@@ -736,7 +736,7 @@
 						"id": "l4-pyeonida-1",
 						"text": "저는 매운 음식을 잘 먹는 편이에요.",
 						"reading": "저는 매운 음시글 잘 멍는 펴니에요.",
-						"translation": "No geral, como bem comida picante.",
+						"translation": "No geral, dou-me bem com comida picante.",
 						"focus": "먹는",
 						"distractors": [
 							"먹은",
@@ -787,7 +787,7 @@
 						"id": "l4-pyeonida-4",
 						"text": "저는 일찍 일어나는 편이에요.",
 						"reading": "저는 일찌기러나는 펴니에요.",
-						"translation": "Costumo levantar-me cedo.",
+						"translation": "Sou mais de me levantar cedo.",
 						"focus": "일어나는",
 						"distractors": [
 							"일어난",
@@ -937,7 +937,7 @@
 					"N(이)거든요: 생일이거든요"
 				],
 				"body": [
-					"-거든요 acrescenta-se depois da afirmação principal, para a explicar: 이 식당 자주 와요. 음식이 맛있거든요 (Venho muitas vezes a este restaurante. É que a comida é boa), 어제 못 왔어요. 아팠거든요 (Ontem não pude vir. É que estava doente). É muito frequente na conversa. Em português, «é que» vem no início da frase; em coreano, -거든요 vem no fim, preso ao verbo.",
+					"-거든요 acrescenta-se depois da afirmação principal, para a explicar: 이 식당 자주 와요. 음식이 맛있거든요 (Venho muitas vezes a este restaurante. É que a comida é boa), 어제 못 왔어요. 아팠거든요 (Ontem não pude vir. É que estava doente). É muito frequente na conversa. Em português, este «é que» de explicação vem no início da frase; em coreano, -거든요 vem no fim, preso ao predicado.",
 					"Pode também abrir uma história, preparando a informação que vem a seguir: 제가 어제 명동에 갔거든요. 그런데… (Ontem fui a Myeongdong, sabe? E então…). Na fala informal é -거든. Não se deve confundir com a terminação de ligação -거든, que significa «se» em instruções."
 				],
 				"examples": [
@@ -1282,7 +1282,7 @@
 			"lesson": {
 				"id": "l4-llaeyo",
 				"level": "level-4",
-				"title": "Quero, queres?: -(으)ㄹ래요",
+				"title": "Quero…, quer…?: -(으)ㄹ래요",
 				"summary": "Radical + -(으)ㄹ래요 diz o que quem fala quer fazer (저는 커피 마실래요, Eu quero um café) ou pergunta o que o ouvinte quer (뭐 먹을래요? O que quer comer?). É cortês, mas descontraído.",
 				"pattern": [
 					"radical (vogal/ㄹ) + ㄹ래요: 갈래요, 만들래요",

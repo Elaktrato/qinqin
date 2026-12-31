@@ -17,7 +17,7 @@
 					"soalan: kata dasar + 니? / 냐?: 어디 가니?, 뭐 먹냐?"
 				],
 				"body": [
-					"Bentuk ini tergolong dalam gaya biasa yang digunakan dengan kawan dan kanak-kanak serta dalam diari. -자 ialah ajakan santai, seperti “jom” dalam bahasa Melayu: 우리 영화 보자! (Jom kita tengok filem!), 오늘은 일찍 자자 (Malam ini kita tidur awal, ya). Bezanya, “jom” terletak di awal ayat, manakala -자 melekat pada kata kerja di akhir ayat. Perintah -아/어라 kedengaran tegas, seperti ibu bapa bercakap dengan anak: 숙제해라 (Buat kerja sekolah), 조심해라 (Hati-hati). Dalam 반말 (gaya santai tanpa akhiran sopan, untuk kawan rapat dan orang yang lebih muda) yang lebih lembut, orang selalunya hanya berkata 와 (mari sini), 먹어 (makanlah).",
+					"Bentuk ini tergolong dalam gaya biasa yang digunakan dengan kawan dan kanak-kanak serta dalam diari. -자 ialah ajakan santai, seperti “jom” dalam bahasa Melayu: 우리 영화 보자! (Jom kita tengok filem!), 오늘은 일찍 자자 (Malam ini kita tidur awal, ya). Bezanya, “jom” biasanya terletak di awal ayat atau sebelum “kita”, manakala -자 melekat pada kata kerja di akhir ayat. Perintah -아/어라 kedengaran tegas, seperti ibu bapa bercakap dengan anak: 숙제해라 (Buat kerja sekolah), 조심해라 (Hati-hati). Dalam 반말 (gaya santai tanpa akhiran sopan, untuk kawan rapat dan orang yang lebih muda) yang lebih lembut, orang selalunya hanya berkata 와 (mari sini), 먹어 (makanlah).",
 					"-니? ialah soalan santai yang lembut, lazim apabila orang dewasa bertanya kepada kanak-kanak: 밥 먹었니? (Sudah makan?). -냐? kedengaran lebih kasar dan digunakan antara kawan rapat. “Jangan” dalam 반말 ialah -지 마: 가지 마 (Jangan pergi). Perhatikan bahawa “jangan” mendahului kata kerja, tetapi -지 마 mengikutinya. Bentuk-bentuk ini juga menjadi asas cakap pindah (-자고, -(으)라고, -냐고) dalam pelajaran yang kemudian."
 				],
 				"examples": [
@@ -485,11 +485,11 @@
 				"summary": "Kata dasar kata kerja + -게 되다 menyatakan bahawa sesuatu berlaku kerana keadaan, bukan kerana keputusan anda sendiri: 한국에서 일하게 됐어요 (Saya akan bekerja di Korea, begitulah jadinya).",
 				"pattern": [
 					"kata dasar + 게 되다: 가게 되다, 알게 되다",
-					"lampau: -게 됐어요 (akhirnya jadi begitu, mula menjadi)",
+					"lampau: -게 됐어요 (akhirnya jadi begitu, lama-kelamaan jadi)",
 					"akan datang: -게 될 거예요"
 				],
 				"body": [
-					"-게 되다 menggambarkan perubahan atau hasil yang berlaku kepada anda: 회사 때문에 부산으로 이사하게 됐어요 (Atas urusan syarikat, saya terpaksa berpindah ke Busan), 그 사람을 좋아하게 됐어요 (Lama-kelamaan saya jadi suka kepadanya). Tiada satu kata Melayu yang selalu sepadan; bergantung pada ayat, “jadi”, “akhirnya”, “ditakdirkan” atau “terpaksa” mungkin sesuai. Bentuk ini ialah cara yang merendah diri untuk menyampaikan berita, kerana ia mengelakkan “saya memutuskan”: 다음 달에 결혼하게 됐어요 (Saya akan berkahwin bulan depan).",
+					"-게 되다 menggambarkan perubahan atau hasil yang berlaku kepada anda: 회사 때문에 부산으로 이사하게 됐어요 (Kerana urusan kerja, saya akan berpindah ke Busan), 그 사람을 좋아하게 됐어요 (Lama-kelamaan saya jadi suka kepadanya). Tiada satu kata Melayu yang selalu sepadan; bergantung pada ayat, “jadi”, “akhirnya” atau, jika keadaan memaksa, “terpaksa” mungkin sesuai. Bentuk ini ialah cara yang merendah diri untuk menyampaikan berita, kerana ia mengelakkan “saya memutuskan”: 다음 달에 결혼하게 됐어요 (Saya akan berkahwin bulan depan).",
 					"Dengan 알다 (tahu, kenal), maknanya “mendapat tahu, mula mengenali”: 친구 덕분에 한국 음식을 알게 됐어요 (Berkat kawan saya, saya mula mengenali makanan Korea). Bandingkan dengan -아/어지다 (pelajaran seterusnya), yang menggambarkan perubahan keadaan dengan kata adjektif."
 				],
 				"examples": [
@@ -497,7 +497,7 @@
 						"id": "l3-ge-doeda-1",
 						"text": "한국에서 일하게 됐어요.",
 						"reading": "한구게서 일하게 돼써요.",
-						"translation": "Akhirnya saya jadi bekerja di Korea. (kerana keadaan, bukan keputusan sendiri)",
+						"translation": "Saya akan bekerja di Korea, begitulah jadinya. (kerana keadaan, bukan keputusan sendiri)",
 						"focus": "일하게",
 						"distractors": [
 							"일해게",
@@ -514,7 +514,7 @@
 						"id": "l3-ge-doeda-2",
 						"text": "회사 때문에 부산으로 이사하게 됐어요.",
 						"reading": "회사 때무네 부사느로 이사하게 돼써요.",
-						"translation": "Atas urusan syarikat, saya terpaksa berpindah ke Busan.",
+						"translation": "Kerana urusan kerja, saya akan berpindah ke Busan. (kerana keadaan, bukan keputusan sendiri)",
 						"focus": "됐어요",
 						"distractors": [
 							"됬어요",
@@ -1258,7 +1258,7 @@
 					"permintaan: -아/어 주세요; lebih lembut: -아/어 주시겠어요?"
 				],
 				"body": [
-					"주다 (memberi) selepas bentuk -아/어 menunjukkan bahawa perbuatan itu memberikan manfaat kepada orang lain: 동생에게 책을 사 줬어요 (Saya membelikan adik saya buku), 친구가 한국어를 가르쳐 줬어요 (Kawan saya mengajar saya bahasa Korea). Kadang-kadang imbuhan -kan dalam bahasa Melayu mempunyai kesan yang serupa: “membeli” dan “membelikan”, “membaca” dan “membacakan”. Orang yang mendapat manfaat biasanya mengambil 에게/한테; dengan 도와주다 (menolong), orang itu ialah objek dan mengambil 를, seperti dalam 친구를 도와줬어요.",
+					"주다 (memberi) selepas bentuk -아/어 menunjukkan bahawa perbuatan itu memberikan manfaat kepada orang lain: 동생에게 책을 사 줬어요 (Saya membelikan adik saya buku), 친구가 한국어를 가르쳐 줬어요 (Kawan saya mengajar saya bahasa Korea). Kadang-kadang imbuhan -kan dalam bahasa Melayu mempunyai kesan yang serupa: “membeli” dan “membelikan”, “membaca” dan “membacakan”. Orang yang mendapat manfaat biasanya mengambil 에게/한테; dengan 도와주다 (menolong), orang itu ialah objek dan mengambil 을/를, seperti dalam 친구를 도와줬어요.",
 					"Apabila orang yang mendapat manfaat lebih tua atau lebih tinggi kedudukannya, gunakan bentuk merendah diri 드리다: 제가 도와드릴게요 (Biar saya tolong anda), 부모님께 편지를 써 드렸어요 (Saya menulis surat untuk ibu bapa saya). Permintaan -아/어 주세요 meminta pendengar melakukan sesuatu untuk anda, seperti “tolong ...”; -아/어 주시겠어요? lebih sopan: 창문 좀 열어 주시겠어요? (Bolehkah anda tolong bukakan tingkap?)."
 				],
 				"examples": [

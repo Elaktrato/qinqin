@@ -1,0 +1,2242 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "Possessives: o meu, a minha",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Kata milik: o meu, a minha, serta dele, dela untuk milik dia",
+				"summary": "Kata milik mengikut benda yang dimiliki, bukan pemiliknya, dan di Portugal biasanya didahului artikel: o meu carro (kereta saya), a minha casa (rumah saya). Untuk milik dia, letakkan dele atau dela selepas kata nama; kedua-duanya mengikut pemilik: o carro dela (kereta dia, perempuan).",
+				"pattern": [
+					"o meu, a minha, os meus, as minhas (saya); o teu, a tua, os teus, as tuas (awak, dengan tu)",
+					"o seu, a sua, os seus, as suas (anda: o senhor, a senhora, você); o nosso, a nossa, os nossos, as nossas (kami, kita)",
+					"o vosso, a vossa, os vossos, as vossas (kamu semua: vocês); selepas kata nama: dele, dela, deles, delas (dia, mereka)"
+				],
+				"body": [
+					"Kata milik menunjukkan siapa yang memiliki sesuatu. Dalam bahasa Melayu, saya dalam rumah saya tidak pernah berubah. Dalam bahasa Portugis, kata milik mengikut jantina tatabahasa dan bilangan benda yang dimiliki, bukan orang yang memilikinya: o meu carro (kereta saya), a minha casa (rumah saya), os meus livros (buku-buku saya), as minhas chaves (kunci-kunci saya). Jadi Pedro dan Rita sama-sama berkata a minha mãe (ibu saya) dan o meu pai (bapa saya). Begitu juga o teu, a tua, os teus, as tuas (milik awak, apabila anda memakai tu) dan o nosso, a nossa, os nossos, as nossas (milik kami atau kita). Ada juga o vosso, a vossa, os vossos, as vossas (milik kamu semua, apabila anda bercakap dengan beberapa orang sebagai vocês): a vossa casa (rumah kamu semua). Di Portugal inilah bentuk biasa dalam pertuturan harian; anda juga akan mendengar a casa de vocês. Di Brazil, vosso jarang dipakai.",
+					"Di Portugal, kata milik biasanya disertai artikel tentu: o meu irmão, a nossa casa. Tanpa artikel di hadapan kata nama, bunyinya biasanya seperti bahasa Portugis Brazil, jadi kekalkan artikel itu; kecualiannya ialah apabila memanggil seseorang (Meu amor!) dan ungkapan tetap (Meu Deus!). Dengan um atau uma, kata milik biasanya diletakkan selepas kata nama: um amigo meu (seorang kawan saya), uma colega minha (seorang rakan sekerja saya, perempuan). Artikel bergabung dengan de dan em seperti biasa: a casa do meu irmão (rumah abang atau adik lelaki saya), no meu quarto (di dalam bilik saya). Selepas ser, artikel biasanya digugurkan apabila anda menyatakan siapa pemiliknya: A mala é minha. (Beg itu milik saya.) Os livros são teus? (Buku-buku itu milik awak?) Dengan artikel, kata milik memilih satu benda antara beberapa benda, misalnya apabila anda menjawab Qual é a tua mala? (Yang mana satu beg awak?) dengan Esta é a minha. (Yang ini beg saya.)",
+					"Bentuk o seu, a sua, os seus, as suas juga boleh bermaksud milik dia atau mereka, terutama dalam tulisan (O Rui lava o seu carro memang betul), tetapi dalam pertuturan harian di Portugal, maksudnya kebanyakannya milik anda, kepada o senhor, a senhora atau você: A sua filha está em casa? (Anak perempuan puan ada di rumah?) Pertuturan sopan di Portugal biasanya mengelakkan kata você itu sendiri, yang boleh berbunyi terlalu langsung: pakai o senhor, a senhora atau nama orang itu, seperti Bom dia, Dona Inês (Dona ialah gelaran sopan di hadapan nama pertama wanita). Untuk milik dia dan mereka dalam pertuturan, letakkan dele, dela, deles, delas selepas kata nama: o carro dele (kereta dia, lelaki), a casa dela (rumah dia, perempuan), os filhos deles (anak-anak mereka). Jika pemiliknya ialah subjek dan maksudnya jelas, artikel sahaja sering memadai: Lavo as mãos (Saya membasuh tangan), O Rui lava o carro (Rui membasuh keretanya). Tambah dele atau dela untuk menjelaskan atau menekankan pemiliknya. Contoh kontras O Rui lava a bicicleta dele (Rui membasuh basikalnya) menunjukkan perangkapnya: dele mengikut pemilik (Rui, lelaki), bukan benda (bicicleta feminin), jadi a bicicleta dela ialah basikal milik seorang perempuan. Kata dia dan -nya tidak membezakan hal ini. Dele sentiasa datang selepas kata nama, dan dalam maksud milik ini de + ele sentiasa bergabung menjadi dele. A dele bicicleta dan a bicicleta de ele salah, begitu juga a seu bicicleta: seu dan sua mengikut benda, seperti meu dan minha."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "O meu irmão mora em Lisboa.",
+						"translation": "Adik lelaki saya tinggal di Lisbon.",
+						"focus": "meu",
+						"distractors": [
+							"minha",
+							"meus",
+							"minhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "A minha casa é pequena.",
+						"translation": "Rumah saya kecil.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Onde estão as tuas chaves?",
+						"translation": "Di mana kunci-kunci awak?",
+						"focus": "tuas",
+						"distractors": [
+							"teus",
+							"tua",
+							"teu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "A nossa professora é do Porto.",
+						"translation": "Guru kami (perempuan) berasal dari Porto.",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"nossos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "A mala azul é minha.",
+						"translation": "Beg biru itu milik saya.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Bom dia, Dona Inês. A sua filha está em casa?",
+						"translation": "Selamat pagi, Puan Inês. Anak perempuan puan ada di rumah?",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"suas",
+							"seus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "O Rui lava a bicicleta dele.",
+						"translation": "Rui membasuh basikalnya (basikal Rui sendiri).",
+						"focus": "a bicicleta dele",
+						"distractors": [
+							"a seu bicicleta",
+							"a dele bicicleta",
+							"a bicicleta de ele",
+							"o bicicleta dele"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "This and that: este, esse, aquele; isto, isso, aquilo",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Ini dan itu: este, esse, aquele; isto, isso, aquilo",
+				"summary": "Bahasa Portugis mempunyai tiga kata untuk ini dan itu: este (dekat saya), esse (dekat awak) dan aquele (jauh daripada kita berdua). Ketiga-tiganya mengikut kata nama, manakala isto, isso dan aquilo menunjuk benda yang tidak dinamakan: O que é isto?",
+				"pattern": [
+					"este, esta, estes, estas (dekat saya); esse, essa, esses, essas (dekat awak)",
+					"aquele, aquela, aqueles, aquelas (di sana); isto, isso, aquilo (benda ini, benda itu)",
+					"de + este = deste, de + aquele = daquele, em + este = neste, em + aquele = naquele, em + isso = nisso"
+				],
+				"body": [
+					"Bahasa Portugis membahagikan ini dan itu kepada tiga, mengikut jarak. Este dekat dengan saya, penutur: este livro (buku ini). Esse dekat dengan orang yang saya lawan bercakap: esse livro (buku itu, yang dekat awak). Aquele jauh daripada kedua-duanya: aquele livro (buku di sana itu). Tiga kata ini sepadan dengan aqui (sini), aí (situ, dekat awak) dan ali (sana): este livro aqui, esse livro aí, aquele livro ali. Setiap satu mengikut kata namanya: esta casa, estes livros, essas chaves, aquelas raparigas (rapariga ialah kata harian untuk gadis di Portugal; di Brazil kata itu boleh menyinggung, dan orang Brazil memakai menina atau moça). Letakkan kata ini terus di hadapan kata nama, tanpa artikel: este livro, bukan o este livro. Kata ini juga boleh dipakai tanpa kata nama jika maksudnya jelas: Este é o meu, e aquele é do Rui. (Yang ini milik saya, dan yang di sana itu milik Rui.) Esse dan isso juga merujuk kembali kepada sesuatu yang baru disebut: Isso é verdade. (Itu betul.) Di Brazil, esse dan isso sering menggantikan este dan isto, walaupun untuk benda dekat penutur; di Portugal, simpan este dan isto untuk benda dekat penutur, dan pakai esse dan isso untuk benda dekat lawan bicara: O que é isso que tens na mão? (Apa yang ada di tangan awak itu?)",
+					"Isto, isso dan aquilo menunjuk sesuatu yang tidak anda namakan, selalunya kerana anda tidak tahu apa benda itu: O que é isto? (Apa ini?) Ketiga-tiganya mengikut tiga jarak yang sama (isto di sini, isso dekat awak, aquilo di sana), tetapi akhirannya tidak pernah berubah dan tidak pernah berada di hadapan kata nama: isto livro salah, sebutlah este livro. Isso sangat kerap dalam pertuturan: Isso é ótimo! (Bagus sekali!) dan Isso! sahaja (Ya, betul!).",
+					"De dan em bergabung dengan semua kata ini, sama seperti dengan artikel: de + este = deste, de + aquele = daquele, de + isso = disso; em + este = neste, em + essa = nessa, em + aquele = naquele, em + isso = nisso. Jadi sebutlah Moramos naquele prédio (Kami tinggal di bangunan itu), neste momento (pada masa ini) dan Gosto disso (Saya suka itu), bukan em aquele, em este atau de isso. A + aquele juga bergabung: àquele, àquela, àquilo; tetapi a + este dan a + esse kekal terpisah: a este, a esse.",
+					"Bahasa Melayu hanya mempunyai ini dan itu, dan itu merangkumi esse serta aquele. Sini, situ dan sana lebih hampir dengan pembahagian Portugis: benda di sini este, di situ esse, di sana aquele. Fikirkan lawan bicara anda: benda di tangannya atau di sebelahnya ialah esse atau isso. Dalam contoh kontras O que é isso que tens na mão? (Apa yang ada di tangan awak itu?), benda itu dekat dengan lawan bicara, jadi isso betul. Isto akan meletakkannya di sebelah penutur, dan aquilo jauh daripada kedua-duanya. Esses juga tidak sesuai: bentuknya jamak, dan seperti esse ia menyertai kata nama atau menggantikan kata nama yang baru disebut (esses livros; Quero esses, Saya mahu yang itu), jadi O que é esses? mustahil. Selepas O que é, anda bertanya tentang benda yang belum dapat dinamakan, maka anda memerlukan isso yang tidak berubah."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Esta casa é muito bonita.",
+						"translation": "Rumah ini sangat cantik.",
+						"focus": "Esta",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Estes livros são do Pedro.",
+						"translation": "Buku-buku ini milik Pedro.",
+						"focus": "Estes",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Essa mala é tua?",
+						"translation": "Beg itu (yang dekat awak) milik awak?",
+						"focus": "Essa",
+						"distractors": [
+							"Esse",
+							"Essas",
+							"Isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Aquela rapariga é a irmã da Sofia.",
+						"translation": "Gadis di sana itu adik perempuan Sofia.",
+						"focus": "Aquela",
+						"distractors": [
+							"Aquele",
+							"Aquelas",
+							"Aquilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "O que é isto?",
+						"translation": "Apa ini?",
+						"focus": "isto",
+						"distractors": [
+							"estes",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Moramos naquele prédio amarelo.",
+						"translation": "Kami tinggal di bangunan kuning di sana itu.",
+						"focus": "naquele",
+						"distractors": [
+							"em aquele",
+							"naquela",
+							"daquele"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Neste momento, a Ana está em Braga.",
+						"translation": "Pada masa ini, Ana berada di Braga.",
+						"focus": "Neste",
+						"distractors": [
+							"Nesta",
+							"Em este",
+							"Deste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "O que é isso que tens na mão?",
+						"translation": "Apa yang ada di tangan awak itu?",
+						"focus": "isso",
+						"distractors": [
+							"isto",
+							"aquilo",
+							"esses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"este",
+					"esse",
+					"aquele",
+					"isto",
+					"isso",
+					"aquilo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Ter: have, age, ter de",
+			"lesson": {
+				"id": "a1-ter",
+				"level": "a1",
+				"title": "Ter: mempunyai sesuatu, umur anda dan ter de",
+				"summary": "Ter (mempunyai, ada) tidak sekata: tenho, tens, tem, temos, têm. Kata kerja ini dipakai untuk apa yang anda miliki, untuk umur (Tenho trinta anos), untuk rasa lapar, dahaga atau sejuk (ter fome), dan dengan de + infinitif untuk apa yang mesti anda lakukan.",
+				"pattern": [
+					"eu tenho, tu tens, ele / ela / você tem, nós temos, eles / elas / vocês têm",
+					"Tenho vinte anos. Tenho fome, sede, frio, calor, sono.",
+					"ter de + infinitif: Tenho de trabalhar. (Saya mesti bekerja.)"
+				],
+				"body": [
+					"Ter (mempunyai, ada) tidak sekata dalam presente (kala kini): eu tenho, tu tens, ele, ela atau você tem, nós temos, eles, elas atau vocês têm. Perhatikan tem dan têm: tanda sirkumfleks pada têm menandakan bentuk jamak, dan dalam sebutan Lisbon yang teliti perbezaannya kedengaran juga, kerana bunyi sengau itu muncul dua kali: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/. Dalam pertuturan laju, têm sering berbunyi sama seperti tem, jadi dengarlah subjeknya. Seperti ada dan mempunyai, ter dipakai untuk barang milik, keluarga dan kawan: Tenho um carro. (Saya ada kereta.) Tens irmãos? (Awak ada adik-beradik?)",
+					"Bahasa Portugis juga memakai ter di tempat bahasa Melayu memakai berumur atau kata adjektif sahaja. Umur ialah sesuatu yang anda miliki: Tenho trinta anos (Saya berumur tiga puluh tahun), dan soalannya Quantos anos tens? (Berapa umur awak?) Begitu juga rasa badan: ter fome (lapar), ter sede (dahaga), ter frio (kesejukan), ter calor (kepanasan), ter sono (mengantuk). Fome dan sede feminin, jadi sangat lapar ialah muita fome; frio, calor dan sono maskulin: muito frio. Anda juga akan mendengar estar com: Estou com fome, Estou com frio. Itu betul juga. Tetapi cuaca bukan sesuatu yang dimiliki: Está frio atau Faz frio (Cuaca sejuk); Tem frio bermaksud dia kesejukan (atau anda, kepada o senhor, a senhora atau você). Berhati-hati dengan ada: untuk ada yang menyatakan kewujudan, Portugal memakai haver, bukan ter: Há um café aqui perto (Ada sebuah kafe dekat sini). Tem um café aqui perto dalam maksud ini ialah bahasa Portugis Brazil.",
+					"Ter de + infinitif bermaksud mesti atau perlu: Tenho de sair. (Saya mesti keluar.) Hoje temos de trabalhar. (Hari ini kami mesti bekerja.) Di Portugal, ter de dan ter que sama-sama kerap kedengaran dalam pertuturan; ter de ialah bentuk yang disyorkan oleh buku tatabahasa dan pilihan yang selamat dalam tulisan dan peperiksaan. Ter que juga bentuk yang lazim di Brazil.",
+					"Dua contoh kontras menunjukkan perangkapnya. A minha filha tem dez anos (Anak perempuan saya berumur sepuluh tahun): umur memakai ter, jadi é dez anos dan está dez anos salah. As crianças têm fome (Kanak-kanak itu lapar): dalam bahasa Melayu lapar ialah kata adjektif, tetapi fome ialah kata nama, sesuatu yang dimiliki, jadi são fome dan estão fome salah (estão com fome betul), dan subjek jamak memerlukan têm dengan sirkumfleks, bukan tem."
+				],
+				"examples": [
+					{
+						"id": "a1-ter-1",
+						"text": "Eu tenho um irmão e uma irmã.",
+						"translation": "Saya ada seorang adik lelaki dan seorang adik perempuan.",
+						"focus": "tenho",
+						"distractors": [
+							"tem",
+							"tens",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-2",
+						"text": "O Pedro tem um carro novo.",
+						"translation": "Pedro ada kereta baharu.",
+						"focus": "tem",
+						"distractors": [
+							"têm",
+							"tens",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-3",
+						"text": "Nós temos uma casa no Algarve.",
+						"translation": "Kami ada sebuah rumah di Algarve.",
+						"focus": "temos",
+						"distractors": [
+							"têm",
+							"tenho",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-4",
+						"text": "A minha filha tem dez anos.",
+						"translation": "Anak perempuan saya berumur sepuluh tahun.",
+						"focus": "tem",
+						"distractors": [
+							"é",
+							"está",
+							"têm"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-5",
+						"text": "As crianças têm fome.",
+						"reading": "/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/",
+						"translation": "Kanak-kanak itu lapar. (beberapa orang)",
+						"focus": "têm",
+						"distractors": [
+							"tem",
+							"estão",
+							"são"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-6",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "Hari ini saya mesti bekerja sampai lewat.",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho",
+							"estou de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-7",
+						"text": "Quantos anos tens?",
+						"translation": "Berapa umur awak?",
+						"focus": "tens",
+						"distractors": [
+							"és",
+							"estás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Ir: going places",
+			"lesson": {
+				"id": "a1-ir",
+				"level": "a1",
+				"title": "Ir: pergi ke sesuatu tempat (vou, vais, vai, vamos, vão)",
+				"summary": "Ir (pergi) tidak sekata: vou, vais, vai, vamos, vão. Pakai ir a untuk lawatan atau urusan singkat dan ir para apabila anda pergi untuk tinggal di situ atau pulang; nyatakan cara perjalanan dengan a pé, de carro atau de comboio.",
+				"pattern": [
+					"eu vou, tu vais, ele / ela / você vai, nós vamos, eles / elas / vocês vão",
+					"ir a (ao, à, aos, às) + tempat: lawatan atau urusan; ir para + tempat: untuk tinggal, atau menuju ke situ",
+					"a pé, de carro, de autocarro, de comboio, de metro, de avião"
+				],
+				"body": [
+					"Ir (pergi) sangat tidak sekata dalam presente (kala kini): eu vou, tu vais, ele, ela atau você vai, nós vamos, eles, elas atau vocês vão. Vão berakhir dengan bunyi sengau /ɐ̃w̃/, seperti pão. Subjek biasanya digugurkan: Vou ao Porto. (Saya pergi ke Porto.) Vamos sahaja bermaksud jom atau mari: Vamos! atau Vamos embora! (Jom! Jom kita beredar!) Presente bagi ir juga sering menyatakan masa depan yang dekat: Amanhã vou a Faro. (Esok saya pergi ke Faro.)",
+					"Bahasa Melayu memakai satu kata sendi nama, ke, tetapi bahasa Portugis mempunyai dua selepas ir. Ir a adalah untuk lawatan singkat atau urusan, apabila anda pergi, melakukan sesuatu dan balik: Vou ao supermercado, Vamos à praia, Vou a Sintra. Ingat bahawa a bergabung dengan artikel: ao, à, aos, às. Ir para adalah untuk tempat anda pergi untuk tinggal atau menghabiskan masa, seperti rumah, tempat kerja atau sekolah: Vou para casa (Saya balik ke rumah), O Miguel vai para o trabalho, Os meus pais vão para o Algarve no verão (Ibu bapa saya pergi ke Algarve pada musim panas). Dalam pertuturan harian, para juga dipakai untuk destinasi hampir semua perjalanan. Casa (rumah sendiri) tidak memakai artikel selepas ir: Vou para casa bermaksud balik untuk tinggal di rumah, manakala Vou a casa (a + casa, tanpa artikel) ialah singgah sekejap di rumah lalu keluar semula: Vou a casa buscar o casaco (Saya balik sekejap untuk mengambil kot). Kebanyakan bandar tidak memakai artikel (a Lisboa, a Faro, a Sintra), tetapi beberapa tempat memakainya, seperti o Porto dan o Algarve, jadi sebutlah ao Porto dan para o Algarve.",
+					"Untuk menyatakan cara perjalanan, pakai de + kenderaan, tanpa artikel: de carro (dengan kereta), de autocarro (dengan bas), de comboio (dengan kereta api), de metro, de avião, de bicicleta. Berjalan kaki ialah a pé; de pé bermaksud berdiri (Vou de pé no autocarro: Saya berdiri di dalam bas), dan ao pé de bermaksud dekat (ao pé da escola: dekat sekolah). Autocarro dan comboio ialah kata yang dipakai di Portugal; ônibus dan trem ialah kata Brazil.",
+					"Dua contoh kontras menunjukkan tempat pelajar mudah tersilap. Dalam Amanhã vou ao médico (Esok saya pergi berjumpa doktor), anda pergi sekejap dan balik, jadi ao (a + o). Di Portugal, em tidak menandakan arah tujuan selepas ir (vou no médico ialah bahasa basahan Brazil), jadi no médico dan em o salah, dan à tidak sesuai dengan kata nama maskulin. Dalam Depois do trabalho, vou para casa (Selepas kerja, saya balik ke rumah), anda balik untuk tinggal di rumah, jadi para casa tanpa artikel: à casa, na casa dan em casa semuanya salah di sini. Jika pemiliknya disebut, anda boleh berkata Vou a casa da Rita, yang sangat lazim di Portugal, atau Vou à casa da Rita."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-1",
+						"text": "Nós vamos a Sintra de comboio.",
+						"translation": "Kami pergi ke Sintra dengan kereta api.",
+						"focus": "vamos",
+						"distractors": [
+							"vão",
+							"vai",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-2",
+						"text": "Tu vais à praia hoje?",
+						"translation": "Awak pergi ke pantai hari ini?",
+						"focus": "vais",
+						"distractors": [
+							"vai",
+							"vou",
+							"vão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-3",
+						"text": "Os meus pais vão para o Algarve no verão.",
+						"translation": "Ibu bapa saya pergi ke Algarve pada musim panas.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-4",
+						"text": "O Miguel vai para o trabalho de autocarro.",
+						"translation": "Miguel pergi ke tempat kerja dengan bas.",
+						"focus": "de autocarro",
+						"distractors": [
+							"a autocarro",
+							"com autocarro",
+							"do autocarro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-5",
+						"text": "A Rita vai a pé para a escola.",
+						"translation": "Rita berjalan kaki ke sekolah.",
+						"focus": "a pé",
+						"distractors": [
+							"ao pé",
+							"à pé",
+							"com pé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-6",
+						"text": "Amanhã vou ao médico.",
+						"translation": "Esok saya pergi berjumpa doktor.",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"no",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-7",
+						"text": "Depois do trabalho, vou para casa.",
+						"translation": "Selepas kerja, saya balik ke rumah.",
+						"focus": "para casa",
+						"distractors": [
+							"à casa",
+							"na casa",
+							"em casa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Irregular present: fazer, dizer, trazer, ver, vir",
+			"lesson": {
+				"id": "a1-irregular-1",
+				"level": "a1",
+				"title": "Faço, digo, trago, vejo, venho: bentuk kini tidak sekata bagi fazer, dizer, trazer, ver, vir",
+				"summary": "Fazer (membuat), dizer (berkata), trazer (membawa), ver (melihat) dan vir (datang) ialah kata kerja harian dengan presente yang tidak sekata. Hafal bentuk eu (faço, digo, trago, vejo, venho) dan bentuk ele (faz, diz, traz, vê, vem).",
+				"pattern": [
+					"fazer: faço, fazes, faz, fazemos, fazem (dizer: digo, diz; trazer: trago, traz)",
+					"ver: vejo, vês, vê, vemos, veem",
+					"vir: venho, vens, vem, vimos, vêm"
+				],
+				"body": [
+					"Dalam presente (kala kini), fazer (membuat, melakukan), dizer (berkata, memberitahu) dan trazer (membawa ke sini) mengikut pola yang sama. Bentuk eu tidak sekata: faço, digo, trago. Bentuk ele dan ela kehilangan -e di hujung: faz, diz, traz. Di hujung frasa dan di hadapan konsonan tak bersuara (p, t, c, qu, f, s, ch), z berbunyi /ʃ/, jadi faz ialah /ˈfaʃ/ dan Faz frio ialah /ˈfaʃ ˈfɾiu/; di hadapan konsonan bersuara (b, d, g, v, j, z, m, n, l, r) bunyinya /ʒ/: faz bem /ˈfaʒ ˈbɐ̃j̃/; di hadapan vokal bunyinya /z/: faz anos (dia menyambut hari jadi). S di hujung kata berkelakuan sama: os pais vêm ialah /uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃/. Semua bentuk lain ialah bentuk -er yang sekata: fazes, fazemos, fazem; dizes, dizemos, dizem; trazes, trazemos, trazem. Jadi apabila anda tahu bentuk eu dan ele (faço/faz, digo/diz, trago/traz), anda tahu seluruh presente bagi tiga kata kerja ini. Fazer ada di mana-mana: Faço o jantar (Saya memasak makan malam), Faz frio (Cuaca sejuk), O que fazes? (Apa pekerjaan awak? Untuk bertanya apa yang sedang dilakukan sekarang, sebutlah O que estás a fazer?).",
+					"Ver (melihat) dan vir (datang) ialah kata kerja pendek dengan bentuk tersendiri: vejo, vês, vê, vemos, veem dan venho, vens, vem, vimos, vêm. Hafal kedua-duanya; vejo, venho dan vimos (“kami datang”, bukan vemos) ialah bentuk yang paling kerap tersilap dipakai oleh pelajar. Perhatikan tandanya: vês dan vê memakai sirkumfleks, tetapi veem (mereka melihat) tidak lagi memakainya sejak perjanjian ejaan 1990. Vir bermaksud bergerak ke tempat penutur berada: A Ana vem hoje (Ana datang hari ini). Apabila anda bergerak ke arah lawan bicara, bahasa Portugis memakai ir, bukan vir: “Saya datang!” ialah Já vou! Asal atau cara perjalanan sering dinyatakan dengan de: Venho de Lisboa (Saya datang dari Lisbon), Vem de autocarro (Dia datang dengan bas). Untuk menyatakan anda orang mana, pakai ser: Sou de Lisboa (Saya berasal dari Lisbon).",
+					"Dua kumpulan bentuk sering mengelirukan pelajar. Dalam tulisan, vem (dia datang) dan vêm (mereka datang) hanya berbeza pada tanda aksen, tetapi bunyinya lain: vem satu suku kata, /ˈvɐ̃j̃/, manakala vêm mengulang bunyi sengau, /ˈvɐ̃j̃ɐ̃j̃/, sama seperti tem dan têm. Jangan pula kelirukan vêm (mereka datang, /ˈvɐ̃j̃ɐ̃j̃/) dengan veem (mereka melihat, /ˈveɐ̃j̃/). Pasangan kedua ialah vemos (kami melihat) dan vimos (kami datang). Vimos kelihatan seperti bentuk ver, dan kemudian anda akan belajar bahawa maksudnya juga “kami telah melihat”, tetapi dalam kala kini ia bentuk vir: Nós vimos sempre de comboio bermaksud “Kami selalu datang dengan kereta api”."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-1-1",
+						"text": "Eu faço o jantar todos os dias.",
+						"translation": "Saya memasak makan malam setiap hari.",
+						"focus": "faço",
+						"distractors": [
+							"fazo",
+							"faz",
+							"fazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-2",
+						"text": "O Rui diz sempre a verdade.",
+						"translation": "Rui sentiasa bercakap benar.",
+						"focus": "diz",
+						"distractors": [
+							"digo",
+							"dizes",
+							"dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-3",
+						"text": "Eu trago sempre o almoço de casa.",
+						"translation": "Saya selalu membawa makan tengah hari dari rumah.",
+						"focus": "trago",
+						"distractors": [
+							"trazo",
+							"traz",
+							"trazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-4",
+						"text": "Os meus avós veem televisão à noite.",
+						"translation": "Datuk dan nenek saya menonton televisyen pada waktu malam.",
+						"focus": "veem",
+						"distractors": [
+							"vêm",
+							"vê",
+							"vejo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-5",
+						"text": "O João vem de comboio e os pais vêm de carro.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈvɐ̃j̃ dɨ kõˈbɔju i uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃ dɨ ˈkaʁu/",
+						"translation": "João datang dengan kereta api dan ibu bapanya datang dengan kereta.",
+						"focus": "vêm",
+						"distractors": [
+							"vem",
+							"vens",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-6",
+						"text": "Nós vimos sempre de comboio.",
+						"translation": "Kami selalu datang dengan kereta api.",
+						"focus": "vimos",
+						"distractors": [
+							"vemos",
+							"vêm",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fazer",
+					"dizer",
+					"trazer",
+					"ver",
+					"vir"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Irregular present: poder, querer, saber, dar, pôr",
+			"lesson": {
+				"id": "a1-irregular-2",
+				"level": "a1",
+				"title": "Posso, quero, sei, dou, ponho: bentuk kini tidak sekata bagi poder, querer, saber, dar, pôr",
+				"summary": "Poder (boleh), querer (mahu), saber (tahu), dar (memberi) dan pôr (meletakkan) mempunyai bentuk kini tidak sekata yang sentiasa dipakai: posso, sei, dou, ponho dan quer (dia mahu). Pôr mengekalkan tanda aksennya supaya berbeza daripada por.",
+				"pattern": [
+					"posso, podes, pode, podemos, podem; quero, queres, quer, queremos, querem",
+					"sei, sabes, sabe, sabemos, sabem; dou, dás, dá, damos, dão",
+					"ponho, pões, põe, pomos, põem (pôr, meletakkan, mengekalkan tanda aksennya)"
+				],
+				"body": [
+					"Dalam presente (kala kini), poder (boleh, dapat) dan querer (mahu) masing-masing hanya mempunyai satu bentuk tidak sekata. Poder mempunyai posso untuk eu, kemudian podes, pode, podemos, podem; o bertekanan dalam posso, podes, pode dan podem ialah o terbuka, /ɔ/ (posso ialah /ˈpɔsu/), tetapi dalam podemos o itu tidak bertekanan dan berbunyi /u/: /puˈdemuʃ/. Querer mempunyai quero, queres, quer, queremos, querem: bentuk ele hanya quer, tanpa -e di hujung. Saber (tahu sesuatu fakta, tahu melakukan sesuatu) tidak sekata hanya untuk eu: sei. Yang lain sekata: sabes, sabe, sabemos, sabem. Berhati-hati dengan boleh, yang dalam bahasa Melayu merangkumi kebolehan dan kebenaran. Untuk kemahiran, bahasa Portugis memakai saber: Sei nadar (Saya pandai berenang). Posso nadar bermaksud anda dibenarkan berenang, atau dapat berenang sekarang. Untuk kenal seseorang atau sesuatu tempat, pakai conhecer: Conheço a Inês (Saya kenal Inês). Não sei (Saya tidak tahu) ialah antara ungkapan paling berguna yang akan anda pelajari. Dengan o senhor dan a senhora, poder memberi anda permintaan sopan yang paling diperlukan: Pode repetir, por favor? (Boleh encik ulang sekali lagi?)",
+					"Dar (memberi) pendek dan berpola seperti estar: dou, dás, dá, damos, dão. Pôr (meletakkan) mempunyai bentuk tersendiri: ponho, pões, põe, pomos, põem. Pões dan põe mempunyai bunyi sengau /õj̃/ (/ˈpõj̃ʃ/, /ˈpõj̃/), dan põem mempunyai dua suku kata sengau, /ˈpõj̃ɐ̃j̃/. Pôr juga dipakai untuk menyediakan meja makan: pôr a mesa.",
+					"Pôr mengekalkan sirkumfleksnya selepas perjanjian 1990 supaya dapat dibezakan daripada por (oleh, melalui, untuk). Bunyinya juga berbeza: pôr ialah /ˈpoɾ/ dengan o tertutup, por ialah /puɾ/ dengan bunyi u. Dalam Podes pôr a mala aqui? (Boleh awak letakkan beg di sini?) anda memerlukan kata kerja, jadi tulis tanda aksennya. Antara bentuk dalam pelajaran ini, hanya infinitif pôr memakai sirkumfleks: ponho dan pomos tidak bertanda, manakala pões, põe dan põem memakai tilde, bukan sirkumfleks. (Kemudian anda akan bertemu pôs, “dia telah meletakkan”, yang juga mengekalkan sirkumfleks.)"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-2-1",
+						"text": "O senhor pode repetir, por favor?",
+						"translation": "Boleh encik ulang sekali lagi?",
+						"focus": "pode",
+						"distractors": [
+							"posso",
+							"podes",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-2",
+						"text": "Eu não sei a morada da Inês.",
+						"translation": "Saya tidak tahu alamat Inês.",
+						"focus": "sei",
+						"distractors": [
+							"sabo",
+							"sabe",
+							"sabes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-3",
+						"text": "A Beatriz quer um sumo de laranja.",
+						"translation": "Beatriz mahu segelas jus oren.",
+						"focus": "quer",
+						"distractors": [
+							"quero",
+							"queres",
+							"querem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-4",
+						"text": "Eu dou o livro à Sofia.",
+						"translation": "Saya memberikan buku itu kepada Sofia.",
+						"focus": "dou",
+						"distractors": [
+							"do",
+							"dá",
+							"dás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-5",
+						"text": "Eu ponho o leite no frigorífico.",
+						"translation": "Saya meletakkan susu di dalam peti sejuk.",
+						"focus": "ponho",
+						"distractors": [
+							"pono",
+							"põe",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-6",
+						"text": "Podes pôr a mala aqui?",
+						"reading": "/ˈpɔdɨʃ ˈpoɾ ɐ ˈmalɐ ɐˈki/",
+						"translation": "Boleh awak letakkan beg di sini?",
+						"focus": "pôr",
+						"distractors": [
+							"por",
+							"pões",
+							"põe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"poder",
+					"querer",
+					"saber",
+					"dar",
+					"pôr"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Estar a + infinitive: what is happening now",
+			"lesson": {
+				"id": "a1-estar-a",
+				"level": "a1",
+				"title": "Estar a + infinitif: apa yang sedang berlaku sekarang",
+				"summary": "Untuk menyatakan apa yang sedang berlaku sekarang, bahasa Portugis Eropah memakai estar a + infinitif: Estou a trabalhar, Estamos a jantar. Kata kerja keadaan seperti querer dan saber kekal dalam bentuk kini mudah.",
+				"pattern": [
+					"estou, estás, está, estamos, estão + a + infinitif",
+					"Estou a trabalhar. A Rita está a ler. Os miúdos estão a brincar."
+				],
+				"body": [
+					"Untuk menyatakan apa yang sedang berlaku sekarang, bahasa Portugis Eropah memakai estar (estou, estás, está, estamos, estão), kemudian a, kemudian infinitif: Estou a trabalhar (Saya sedang bekerja), Estamos a jantar (Kami sedang makan malam). Fungsinya hampir dengan sedang dalam bahasa Melayu, tetapi estar berubah mengikut orang; a dan infinitif tetap sama: o Rui está a dormir, os miúdos estão a brincar. Kata a yang kecil itu tidak bertekanan, /ɐ/, dan mudah terlepas dengar apabila orang bercakap laju, tetapi anda sentiasa memerlukannya.",
+					"Pakai estar a untuk perbuatan yang sedang berjalan pada saat ini, atau sesuatu yang berlangsung kebelakangan ini: Estou a aprender português (Saya sedang belajar bahasa Portugis). Untuk perbuatan, tanya dan jawab dengan estar a: O que estás a fazer? Estou a ler o jornal. (Awak sedang buat apa? Saya sedang membaca surat khabar.) Tidak semua kata kerja memerlukannya. Dengan ir, presente mudah (kala kini) ialah bentuk biasa untuk sekarang: Onde vais? Vou ao supermercado. (Awak hendak ke mana? Saya hendak ke pasar raya.) Kata kerja keadaan seperti querer, saber dan conhecer, serta ter apabila bermaksud “memiliki”, biasanya kekal dalam presente mudah: Quero um café (Saya mahu secawan kopi), Não sei (Saya tidak tahu), Tenho um carro (Saya ada kereta). Gostar juga begitu apabila anda bercakap tentang kesukaan secara umum, Gosto de café (Saya suka kopi), tetapi untuk menikmati sesuatu sekarang, orang berkata estar a gostar: Estás a gostar do filme? (Awak seronok menonton filem ini?) Di Brazil, orang berkata estou trabalhando, dengan bentuk -ndo (gerund). Bentuk itu juga kedengaran di beberapa bahagian Alentejo dan Algarve, tetapi di Lisbon dan dalam bahasa Portugis Eropah baku, bentuknya ialah estar a + infinitif.",
+					"Seperti sedang, estar a biasanya tidak dipakai untuk rancangan. Untuk rancangan, pakai presente mudah, Amanhã eu janto com a Ana (Esok saya makan malam dengan Ana), atau ir + infinitif, yang dipelajari dalam pelajaran seterusnya. Simpan estar a untuk apa yang sedang berlangsung sekarang atau kebelakangan ini, atau untuk kegiatan yang akan sedang berjalan pada waktu tertentu: Amanhã não posso, estou a trabalhar (Esok saya tidak boleh, saya bekerja). Ingat juga bahawa kata kerjanya sentiasa estar, bukan ser: A Rita está a ler, bukan é a ler."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-a-1",
+						"text": "Estou a trabalhar agora.",
+						"translation": "Saya sedang bekerja sekarang.",
+						"focus": "a trabalhar",
+						"distractors": [
+							"trabalhar",
+							"a trabalho",
+							"de trabalhar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-2",
+						"text": "Nós estamos a jantar em casa.",
+						"translation": "Kami sedang makan malam di rumah.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-3",
+						"text": "A Rita está a ler um livro.",
+						"translation": "Rita sedang membaca buku.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estou",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-4",
+						"text": "O que estás a fazer?",
+						"translation": "Awak sedang buat apa?",
+						"focus": "a fazer",
+						"distractors": [
+							"fazer",
+							"a fazes",
+							"de fazer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-5",
+						"text": "Os miúdos estão a brincar no jardim.",
+						"translation": "Budak-budak itu sedang bermain di taman.",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"são",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-6",
+						"text": "Amanhã eu janto com a Ana.",
+						"translation": "Esok saya makan malam dengan Ana.",
+						"focus": "janto",
+						"distractors": [
+							"jantar",
+							"a jantar",
+							"jantas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Ir + infinitive: the near future",
+			"lesson": {
+				"id": "a1-ir-infinitive",
+				"level": "a1",
+				"title": "Ir + infinitif: vou jantar, masa depan yang dekat",
+				"summary": "Ir dalam kala kini dengan infinitif ialah cara harian untuk bercakap tentang masa depan: Vou jantar, Vamos sair. Untuk pergi ke sesuatu tempat, pakai ir sahaja: Vou ao cinema amanhã.",
+				"pattern": [
+					"vou, vais, vai, vamos, vão + infinitif",
+					"Vou jantar. Vamos sair. A Sofia vai estudar.",
+					"pergi ke suatu tempat: Vou ao cinema amanhã (bukan vou ir ao cinema)"
+				],
+				"body": [
+					"Cara biasa untuk bercakap tentang masa depan dalam bahasa Portugis lisan ialah ir dalam presente (kala kini), vou, vais, vai, vamos, vão, diikuti infinitif: Vou jantar (Saya akan makan malam), Vamos sair (Kami akan keluar). Bahasa Melayu memakai akan atau hendak, yang tidak berubah; dalam bahasa Portugis, ir berubah mengikut orang dan infinitif kekal. Untuk masa depan, tiada kata sendi nama di antara kedua-duanya: vou jantar, bukan vou a jantar. (Vou a conduzir, “saya sedang memandu”, ialah binaan lain yang akan anda temui kemudian.) Bentuk ini dipakai untuk rancangan dan niat, sama ada tidak lama lagi atau lebih jauh, dan untuk hal yang hampir berlaku: A Sofia vai estudar em Coimbra (Sofia akan belajar di Coimbra).",
+					"Untuk rancangan tetap atau jadual waktu, presente mudah juga sangat lazim, biasanya dengan kata waktu: O comboio para Faro sai amanhã às oito (Kereta api ke Faro bertolak esok pukul lapan), Amanhã trabalho (Esok saya bekerja). Vamos + infinitif juga cara untuk mengajak orang melakukan sesuatu bersama-sama: Vamos sair hoje à noite? (Jom keluar malam ini?)",
+					"Apabila anda akan pergi ke sesuatu tempat, jangan terjemahkan akan pergi kata demi kata menjadi vou ir ao cinema. Ir sudah memadai, dan kata waktu menunjukkan masa depan: Amanhã vou ao cinema (Esok saya akan pergi ke pawagam). Vou ir kedengaran di Brazil, tetapi di Portugal bunyinya salah. Ingat juga bahawa ir memakai a untuk tempat, digabungkan dengan artikel: ao cinema, à praia. Kebanyakan nama bandar tidak berartikel, jadi a sahaja: Vou a Lisboa; beberapa nama berartikel: Vou ao Porto. Di Brazil, orang sering berkata vou no cinema, tetapi di Portugal anda memerlukan ao. Untuk balik ke rumah, atau pergi ke suatu tempat untuk tinggal, pakai para: Vou para casa (Saya balik ke rumah). Vou a casa bermaksud balik sekejap lalu keluar semula: Vou a casa buscar o casaco (Saya balik sekejap untuk mengambil kot)."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-infinitive-1",
+						"text": "Eu vou jantar com a Inês.",
+						"translation": "Saya akan makan malam dengan Inês.",
+						"focus": "vou",
+						"distractors": [
+							"vai",
+							"vais",
+							"vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-2",
+						"text": "Vamos sair hoje à noite?",
+						"translation": "Jom keluar malam ini?",
+						"focus": "sair",
+						"distractors": [
+							"saímos",
+							"saem",
+							"de sair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-3",
+						"text": "A Sofia vai estudar em Coimbra.",
+						"translation": "Sofia akan belajar di Coimbra.",
+						"focus": "vai",
+						"distractors": [
+							"vou",
+							"vão",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-4",
+						"text": "Os meus pais vão visitar o Porto.",
+						"translation": "Ibu bapa saya akan melawat Porto.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-5",
+						"text": "Amanhã vou ao cinema.",
+						"translation": "Esok saya akan pergi ke pawagam.",
+						"focus": "ao cinema",
+						"distractors": [
+							"o cinema",
+							"no cinema",
+							"à cinema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-6",
+						"text": "O comboio para Faro sai amanhã às oito.",
+						"translation": "Kereta api ke Faro bertolak esok pukul lapan.",
+						"focus": "sai",
+						"distractors": [
+							"sais",
+							"saio",
+							"saem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-7",
+						"text": "A Inês vai ao cinema com o Rui.",
+						"translation": "Inês akan pergi ke pawagam dengan Rui.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"o",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Gostar de: saying what you like",
+			"lesson": {
+				"id": "a1-gostar-de",
+				"level": "a1",
+				"title": "Gostar de: menyatakan kesukaan (gosto do, gosto de ler)",
+				"summary": "Pakai gostar de untuk menyatakan kesukaan: de bergabung dengan artikel (gosto do Porto, gosto da Rita), tetapi benda secara umum tidak berartikel (gosto de café), dan kata kerja selepasnya ialah infinitif (gosto de ler). Adorar, detestar dan preferir tidak memakai de.",
+				"pattern": [
+					"gostar de + kata nama: Gosto do Porto. Gostas da Rita? Gosto de café (kopi secara umum).",
+					"gostar de + infinitif: Gosto de ler. Não gosto nada de cozinhar.",
+					"adorar, detestar, preferir + tanpa de: Adoro música. Prefiro o comboio."
+				],
+				"body": [
+					"Gostar (suka) ialah kata kerja -ar yang sekata: gosto, gostas, gosta, gostamos, gostam. Orang, tempat atau benda yang disukai sentiasa datang selepas de, tidak pernah terus selepas kata kerja. Jika kata nama itu berartikel, de bergabung dengannya: de + o = do, de + a = da, de + os = dos, de + as = das. Jadi sebutlah Gosto do Porto, Gostas da Rita? dan Gostamos das praias do Algarve. Selepas gostar de, makanan, minuman, muzik, sukan dan hal lain secara umum biasanya tidak berartikel, jadi de tidak berubah: Gosto de café (Saya suka kopi), Gostas de chocolate?, Não gosto de futebol. Dengan artikel, anda memaksudkan satu benda tertentu: Gosto do café daqui (Saya suka kopi di sini). Lisboa tidak berartikel, jadi Gosto de Lisboa sahaja. Pelajari setiap nama tempat bersama artikelnya, jika ada: o Porto, o Algarve dan o Brasil berartikel, tetapi Lisboa dan Portugal tidak (Gosto de Portugal). Di Portugal, nama pertama orang biasanya berartikel juga (a Rita, o Pedro), jadi sebutlah Gosto da Rita, bukan Gosto de Rita. Untuk kegiatan, letakkan infinitif selepas de: Gosto de ler, A Sofia gosta de cozinhar.",
+					"Untuk menguatkannya, tambah muito: Gosto muito de café (Saya sangat suka kopi). Untuk menyatakan anda langsung tidak suka, pakai não ... nada: Não gosto nada de futebol. Apabila orang bertanya Gostas de...?, jawapan pendek yang wajar mengulang kata kerja, bukan sim semata-mata: Gostas de chocolate? Gosto. atau Sim, gosto. (Ya, suka.) Untuk jawapan negatif: Não gosto. (Tidak suka.) Dengan o senhor atau a senhora, soalannya Gosta de...?, dan jawapannya sama: Gosto.",
+					"Tidak semua kata kerja kesukaan berkelakuan begini. Adorar (sangat suka), detestar (benci) dan preferir (lebih suka; eu prefiro, tu preferes) mengambil objek secara langsung, tanpa de: A Inês adora música, Detesto acordar cedo, Prefiro o comboio ao autocarro. Dengan kata kerja ini, artikel sering dipakai walaupun untuk hal secara umum, seperti Prefiro o comboio ao autocarro atau Detesto o frio, dan dengan adorar, Adoro música dan Adoro a música sama-sama betul. Apabila membandingkan dua benda dengan preferir, benda kedua datang selepas a, yang bergabung dengan artikel: a + o = ao, a + a = à, seperti ao autocarro di atas atau Prefiro a praia à montanha. Dalam bahasa Melayu harian, suka terus diikuti objek (suka kopi), jadi penuturnya mudah terlupa de selepas gostar (Gosto o Porto salah); selepas mempelajarinya, ada pula yang menambah de selepas adorar atau preferir (adora de música salah). Ingat sahaja: antara empat kata kerja ini, hanya gostar memakai de."
+				],
+				"examples": [
+					{
+						"id": "a1-gostar-de-1",
+						"text": "Gosto muito do Porto.",
+						"translation": "Saya sangat suka Porto.",
+						"focus": "do",
+						"distractors": [
+							"de",
+							"da",
+							"o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-2",
+						"text": "Gostas da Rita?",
+						"translation": "Awak suka Rita?",
+						"focus": "da",
+						"distractors": [
+							"do",
+							"a",
+							"de a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-3",
+						"text": "O Pedro gosta de ler à noite.",
+						"translation": "Pedro suka membaca pada waktu malam.",
+						"focus": "de",
+						"distractors": [
+							"do",
+							"da",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-4",
+						"text": "Gostas de café? Gosto.",
+						"translation": "Awak suka kopi? Suka.",
+						"focus": "Gosto",
+						"distractors": [
+							"Gostas",
+							"Gosta",
+							"Gosto de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-5",
+						"text": "Não gosto nada de acordar cedo.",
+						"translation": "Saya langsung tidak suka bangun awal.",
+						"focus": "nada de",
+						"distractors": [
+							"nada",
+							"de nada",
+							"nada da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-6",
+						"text": "A Inês adora música.",
+						"translation": "Inês sangat menggemari muzik.",
+						"focus": "adora",
+						"distractors": [
+							"adora de",
+							"gosta",
+							"adora da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-7",
+						"text": "Prefiro o comboio ao autocarro.",
+						"translation": "Saya lebih suka kereta api daripada bas.",
+						"focus": "Prefiro o",
+						"distractors": [
+							"Prefiro do",
+							"Prefiro de",
+							"Gosto o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gostar",
+					"adorar",
+					"detestar",
+					"preferir"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Há: there is, there are",
+			"lesson": {
+				"id": "a1-ha",
+				"level": "a1",
+				"title": "Há: ada (sesuatu di sesuatu tempat)",
+				"summary": "Há (daripada haver) menyatakan bahawa sesuatu ada atau wujud, dan tidak pernah berubah untuk bentuk jamak: há um café, há muitos turistas. Untuk tidak ada atau tiada, sebutlah não há.",
+				"pattern": [
+					"há + bentuk tunggal: Há um café aqui perto.",
+					"há + bentuk jamak: Há muitos turistas em Lisboa.",
+					"não há + kata nama, tanpa artikel: Não há pão."
+				],
+				"body": [
+					"Há bermaksud ada, dalam erti wujud. Ini bentuk kata kerja haver; h tidak berbunyi, jadi há disebut /a/, tepat seperti à (a + a), manakala artikel a ialah /ɐ/ yang lebih lemah. Seperti ada, há tidak berubah untuk tunggal atau jamak: Há um café aqui perto (Ada sebuah kafe dekat sini) dan Há muitos turistas em Lisboa (Ada ramai pelancong di Lisbon) memakai kata yang sama. Selepas há biasanya datang um atau uma, bilangan, muito, muita, muitos atau muitas (Há muita gente), atau kata nama tanpa sebarang artikel: Há leite? (Ada susu?)",
+					"Untuk bertanya, kekalkan kata yang sama dan naikkan nada suara di hujung: Há uma farmácia aqui? Jawapan pendek mengulang kata kerja: Há. (Ada.) atau Não há. (Tiada.) Untuk tiada, letakkan não di hadapan dan gugurkan artikel: Não há pão, Não há bilhetes. Di Brazil, tem sangat lazim dalam maksud ini (Tem um café aqui?), tetapi di Portugal bunyinya seperti “Adakah anda memiliki kafe di sini?”, jadi pakailah há. Anda juga akan bertemu há dengan tempoh masa, bermaksud “yang lalu” atau “selama”: há dois anos (dua tahun yang lalu), Moro em Lisboa há dois anos (Sudah dua tahun saya tinggal di Lisbon). Katanya sama, dan di situ pun tidak berubah untuk bentuk jamak: há três meses (tiga bulan yang lalu).",
+					"Dua kesilapan sering berlaku. Pertama, oleh sebab kata kerja Portugis lain berubah mengikut bilangan, pelajar cuba menjamakkan há: Hão muitos turistas salah; sentiasa Há muitos turistas. Kedua, há menyatakan bahawa sesuatu wujud di sesuatu tempat, biasanya sesuatu yang baru dalam perbualan (um, uma, muitos). Jika benda yang dimaksudkan sudah diketahui, dengan o, a, os, as atau nama, pakai estar atau, sangat kerap di Portugal untuk bangunan dan tempat, ficar untuk menyatakan kedudukannya: A farmácia está na praça atau A farmácia fica na praça (Farmasi itu terletak di dataran), bukan A farmácia há na praça. Bahasa Melayu boleh memakai ada juga di sini (Dia ada di rumah), jadi berhati-hatilah. Bandingkan: Há uma farmácia na praça? (Ada farmasi di dataran?) dan Onde fica a farmácia? (Di mana farmasi itu?)"
+				],
+				"examples": [
+					{
+						"id": "a1-ha-1",
+						"text": "Há um café aqui perto?",
+						"translation": "Ada kafe dekat sini?",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-2",
+						"text": "Há muitos turistas em Lisboa.",
+						"translation": "Ada ramai pelancong di Lisbon.",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Hás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-3",
+						"text": "Não há pão hoje.",
+						"translation": "Hari ini tiada roti.",
+						"focus": "Não há",
+						"distractors": [
+							"Não está",
+							"Não hão",
+							"Não haver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-4",
+						"text": "Na mochila há um livro e uma garrafa de água.",
+						"translation": "Di dalam beg galas ada sebuah buku dan sebotol air.",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"haver",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-5",
+						"text": "Desculpe, há casa de banho aqui?",
+						"translation": "Maaf, ada tandas di sini?",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"hás",
+							"está"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-6",
+						"text": "A farmácia está na praça.",
+						"translation": "Farmasi itu terletak di dataran.",
+						"focus": "está",
+						"distractors": [
+							"há",
+							"hão",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Numbers from 0 to 100",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Nombor dari 0 hingga 100: um, duas, dezasseis, vinte e um",
+				"summary": "Belajar membilang dari 0 hingga 100. Um dan dois menjadi uma dan duas di hadapan kata nama feminin (duas cervejas), 16, 17 dan 19 mempunyai ejaan Portugis Eropah (dezasseis, dezassete, dezanove), dan e menghubungkan puluh dengan sa: vinte e um.",
+				"pattern": [
+					"0–10: zero, um/uma, dois/duas, três, quatro, cinco, seis, sete, oito, nove, dez",
+					"11–19: onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove",
+					"vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem; vinte e um, trinta e dois"
+				],
+				"body": [
+					"Dari 0 hingga 10, nombornya ialah zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez. Dari 11 hingga 19, setiap nombor ialah satu kata: onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove. Perhatikan ejaan Portugis Eropah dezasseis /dɨzɐˈsɐjʃ/, dezassete dan dezanove, dengan a di tengah (dezoito tidak mempunyainya). Di Brazil ejaannya dezesseis, dezessete dan dezenove, jadi jangan pakai bentuk itu di Portugal.",
+					"Nombor puluhan ialah vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta dan noventa, dan 100 ialah cem. Dari 101 hingga 199, cem menjadi cento: cento e um, cento e vinte. Dari 21 hingga 99, e (dan) menghubungkan puluh dengan sa: vinte e um (21), trinta e cinco (35), noventa e nove (99). Bahasa Melayu berkata dua puluh satu tanpa dan, jadi jangan lupa e. Semuanya ditulis terpisah, tanpa tanda sempang. Berhati-hati dengan sessenta (60) dan setenta (70), yang bunyinya hampir sama: sessenta berasal daripada seis, setenta daripada sete. Anda memerlukan nombor setiap hari untuk umur (Tenho vinte e dois anos), harga (Custa cinco euros), nombor bas dan nombor rumah.",
+					"Kebanyakan nombor tidak pernah berubah, tetapi um dan dois berubah: di hadapan kata nama feminin, bentuknya uma dan duas. Sebab itu anda memesan duas cervejas (dua bir), bukan dois cervejas. Hal yang sama berlaku di hujung nombor yang lebih besar: vinte e dois livros tetapi vinte e duas pessoas, trinta e um alunos tetapi trinta e uma casas. Nombor bahasa Melayu tidak mengenal jantina, jadi sentiasa semak kata namanya: pessoa, cerveja, casa dan hora feminin. Sebaliknya, anda tidak memerlukan penjodoh bilangan: dua orang ialah duas pessoas sahaja."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Duas cervejas, por favor.",
+						"translation": "Tolong beri dua bir.",
+						"focus": "Duas",
+						"distractors": [
+							"Dois",
+							"Um",
+							"Uma"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "O João tem dezasseis anos.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈtɐ̃j̃ dɨzɐˈsɐjz‿ˈɐnuʃ/",
+						"translation": "João berumur enam belas tahun.",
+						"focus": "dezasseis",
+						"distractors": [
+							"dezesseis",
+							"dez e seis",
+							"dezaseis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "A Rita mora no número vinte e três.",
+						"translation": "Rita tinggal di rumah nombor dua puluh tiga.",
+						"focus": "vinte e três",
+						"distractors": [
+							"vinte três",
+							"vinte-e-três",
+							"vintetrês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Há trinta e duas pessoas na sala.",
+						"translation": "Ada tiga puluh dua orang di dalam bilik itu.",
+						"focus": "trinta e duas",
+						"distractors": [
+							"trinta e dois",
+							"trinta duas",
+							"trinta-e-duas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "O bilhete custa cem euros.",
+						"translation": "Harga tiket itu seratus euro.",
+						"focus": "cem",
+						"distractors": [
+							"cento",
+							"um cem",
+							"cens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Dez mais nove são dezanove.",
+						"translation": "Sepuluh tambah sembilan ialah sembilan belas.",
+						"focus": "dezanove",
+						"distractors": [
+							"dezenove",
+							"dez e nove",
+							"noventa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "O autocarro setenta e oito vai para o centro.",
+						"translation": "Bas nombor tujuh puluh lapan pergi ke pusat bandar.",
+						"focus": "setenta e oito",
+						"distractors": [
+							"setenta oito",
+							"sete e oito",
+							"setenta e oitenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Telling the time",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Menyatakan waktu: Que horas são?",
+				"summary": "Tanya Que horas são? dan jawab dengan é untuk pukul satu, tengah hari dan tengah malam, serta são untuk pukul yang lain. Tambah e um quarto, e meia atau menos um quarto, dan sebutlah à uma atau às duas untuk waktu sesuatu berlaku.",
+				"pattern": [
+					"Que horas são? É uma hora. É meio-dia. São duas horas.",
+					"São três e um quarto, três e meia, quatro menos um quarto (um quarto para as quatro).",
+					"à uma, às duas, ao meio-dia; de manhã, à tarde, à noite; às quinze horas"
+				],
+				"body": [
+					"Untuk bertanya waktu, sebutlah Que horas são? (Pukul berapa sekarang?). Untuk pukul satu, tengah hari dan tengah malam, jawapannya tunggal: É uma hora, É meio-dia, É meia-noite. Untuk semua pukul yang lain, jawapannya jamak: São duas horas, São dez horas. Horas boleh digugurkan: São duas. Tambah minit dengan e (dan): São duas e dez, São duas e um quarto (pukul dua suku), São duas e meia (pukul dua setengah). Meia mengikut hora, yang feminin, jadi e meia, bukan e meio, walaupun selepas meio-dia dan meia-noite: É meio-dia e meia (Pukul dua belas setengah tengah hari). Atas sebab yang sama, bilangan jam itu sendiri feminin: São duas (bukan dois), às vinte e uma, às vinte e duas. Minit pula maskulin (minutos), jadi São duas e vinte e um, bukan e vinte e uma.",
+					"Selepas setengah jam, kira ke belakang daripada jam berikutnya dengan menos (kurang): São três menos vinte (kurang dua puluh minit pukul tiga), São três menos um quarto (pukul tiga kurang suku). Anda juga akan mendengar um quarto para as três dan vinte para as três. Untuk bertanya pukul berapa sesuatu berlaku, sebutlah A que horas...?: A que horas começa a aula? Às duas. Dalam jawapan, pakai às untuk kebanyakan jam (às duas, às dez e meia), tetapi ao meio-dia dan à meia-noite. Untuk bahagian hari, sebutlah de manhã (pada waktu pagi), à tarde (pada waktu petang, sejak lepas tengah hari) dan à noite (pada waktu malam). Dengan waktu jam, pakai da: às oito da manhã, às três da tarde, às dez da noite. Jadual waktu, kedai dan radio sering memakai sistem 24 jam: O comboio parte às quinze horas, às vinte e uma e trinta.",
+					"Uma ialah nombor yang mengelirukan. Oleh sebab uma tunggal, pukul satu kekal tunggal sepenuhnya: É uma e meia (Pukul satu setengah), bukan São uma e meia. Bahasa Melayu memakai pukul untuk semua jam, jadi perbezaan ini perlu dilatih. Begitu juga, “pada pukul satu” ialah à uma (a + a), dengan à tunggal, manakala jam dari pukul dua ke atas memakai às: A aula começa à uma, tetapi A aula começa às duas. Dengan nombor, bentuk tunggal ini hanya untuk pukul satu: 21:00 jamak, seperti São vinte e uma horas dan O comboio parte às vinte e uma. Dengarkan juga bunyinya: é ialah /ɛ/ terbuka, manakala e yang menambah minit ialah /i/, hampir seperti i dalam ini. Begitu juga, à dan às mempunyai /a/ terbuka, tidak seperti /ɐ/ lemah pada artikel a: à uma /a ˈumɐ/, às duas /aʒ ˈduɐʃ/."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Que horas são? São duas e um quarto.",
+						"translation": "Pukul berapa sekarang? Pukul dua suku.",
+						"focus": "São duas",
+						"distractors": [
+							"É duas",
+							"Está duas",
+							"São dois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "É meio-dia. Vamos almoçar?",
+						"translation": "Sudah pukul dua belas tengah hari. Jom makan tengah hari?",
+						"focus": "É meio-dia",
+						"distractors": [
+							"São meio-dia",
+							"Está meio-dia",
+							"É meia-dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "O comboio parte às quinze horas.",
+						"translation": "Kereta api itu bertolak pada pukul tiga petang (15:00).",
+						"focus": "às quinze",
+						"distractors": [
+							"à quinze",
+							"as quinze",
+							"nas quinze"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Janto às nove menos um quarto.",
+						"translation": "Saya makan malam pada pukul sembilan kurang suku.",
+						"focus": "menos um quarto",
+						"distractors": [
+							"menos uma quarta",
+							"menos um quarta",
+							"um quarto menos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "De manhã estudo e à tarde trabalho.",
+						"translation": "Pada waktu pagi saya belajar dan pada waktu petang saya bekerja.",
+						"focus": "à tarde",
+						"distractors": [
+							"na tarde",
+							"às tarde",
+							"a tarde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "É uma e meia.",
+						"reading": "/ˈɛ ˈumɐ i ˈmɐjɐ/",
+						"translation": "Sekarang pukul satu setengah.",
+						"focus": "É uma",
+						"distractors": [
+							"São uma",
+							"Está uma",
+							"São umas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "A aula começa à uma.",
+						"translation": "Kelas bermula pada pukul satu.",
+						"focus": "à uma",
+						"distractors": [
+							"às uma",
+							"a uma",
+							"às umas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Days, months and dates",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Hari, bulan dan tarikh: segunda-feira, ao sábado, a 5 de maio",
+				"summary": "Nama hari dan bulan bahasa Portugis ditulis dengan huruf kecil. Pakai na atau no untuk satu hari tertentu (no sábado), à atau ao untuk kebiasaan mingguan (ao sábado), dan sebut tarikh sebagai a 5 de maio atau no dia 5 de maio.",
+				"pattern": [
+					"segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo",
+					"na segunda-feira, no sábado (satu hari) · à segunda-feira, ao sábado (setiap minggu)",
+					"a 5 de maio, no dia 5 de maio · em maio · a 1 de outubro (a um / a primeiro de outubro)"
+				],
+				"body": [
+					"Hari Isnin hingga Jumaat diberi nombor, dengan Ahad dikira sebagai hari pertama: segunda-feira (Isnin, “hari kedua”), terça-feira (Selasa), quarta-feira (Rabu), quinta-feira (Khamis) dan sexta-feira (Jumaat). Semuanya feminin, dan dalam pertuturan harian -feira sering digugurkan: segunda, terça, sexta. Hujung minggu ialah sábado (Sabtu) dan domingo (Ahad), kedua-duanya maskulin. Nama bulan juga maskulin: janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro. Berbeza daripada bahasa Melayu, Portugal menulis nama hari dengan huruf kecil, dan sejak perjanjian ejaan 1990 nama bulan juga, termasuk dalam tarikh: segunda-feira, 5 de maio.",
+					"Untuk menyatakan bila, letakkan satu kata kecil di hadapan nama hari. Na segunda-feira, no sábado (pada hari Isnin, pada hari Sabtu) bermaksud satu hari tertentu, yang akan datang atau yang lepas: No sábado vou a Sintra. Untuk sesuatu yang berlaku setiap minggu, bahasa Portugis Eropah memakai a dengan artikel: à segunda-feira, ao sábado (setiap hari Isnin, setiap hari Sabtu). Bentuk jamak dengan maksud yang sama juga kedengaran: às segundas-feiras, aos domingos. Untuk bulan, pakai em: em maio (pada bulan Mei). Untuk tarikh, harinya dahulu, kemudian de dan bulan: a 5 de maio atau no dia 5 de maio (pada 5 Mei). Hari pertama bulan sama sahaja: a 1 de outubro, disebut a um de outubro atau a primeiro de outubro, atau no dia 1 (dia um). Um dan primeiro sama-sama biasa di Portugal, dan nama hari cuti sentiasa memakai primeiro: o Primeiro de Maio, o Primeiro de Dezembro, biasanya ditulis 1.º de Maio, 1.º de Dezembro (nama hari cuti berhuruf besar). Di Brazil, primeiro ialah kebiasaannya. Untuk bertanya tarikh, sebutlah Que dia é hoje? dan jawab Hoje é dia 5. Anda juga akan mendengar A quantos estamos hoje? – Estamos a 5.",
+					"Dalam bahasa Melayu, pada hari Sabtu boleh bermaksud satu hari Sabtu atau setiap hari Sabtu, jadi pelajar cenderung memakai no sábado untuk kedua-duanya. Di Portugal kedua-duanya berbeza: no sábado ialah satu hari dalam diari anda, ao sábado ialah kebiasaan. Contoh kontras Ao sábado o Pedro trabalha, mas este sábado não (Pedro bekerja setiap hari Sabtu, tetapi tidak pada Sabtu ini) menunjukkan perbezaannya: ao sábado bermaksud setiap hari Sabtu, dan Sabtu yang satu ini ialah kecualian. Dengan no sábado, ayat itu akan bercanggah dengan dirinya sendiri, kerana no sábado sudah bermaksud satu hari Sabtu sahaja. Perhatikan juga jantinanya: na dan à untuk hari dengan -feira, no dan ao untuk sábado dan domingo, jadi na sábado atau à sábado sentiasa salah."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Hoje é sexta-feira.",
+						"translation": "Hari ini hari Jumaat.",
+						"focus": "sexta-feira",
+						"distractors": [
+							"na sexta-feira",
+							"à sexta-feira"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "No sábado vou a Sintra com a Rita.",
+						"translation": "Pada hari Sabtu ini saya pergi ke Sintra dengan Rita.",
+						"focus": "No sábado",
+						"distractors": [
+							"Na sábado",
+							"Em sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+						"translation": "Pedro bekerja setiap hari Sabtu, tetapi tidak pada Sabtu ini.",
+						"focus": "Ao sábado",
+						"distractors": [
+							"No sábado",
+							"Na sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "O meu aniversário é a 12 de março.",
+						"translation": "Hari jadi saya pada 12 Mac.",
+						"focus": "a 12",
+						"distractors": [
+							"no 12",
+							"na 12",
+							"ao 12"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "As aulas começam em setembro.",
+						"translation": "Kelas bermula pada bulan September.",
+						"focus": "em setembro",
+						"distractors": [
+							"no setembro",
+							"a setembro",
+							"de setembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "O curso começa no dia 1 de outubro.",
+						"translation": "Kursus itu bermula pada 1 Oktober.",
+						"focus": "no dia",
+						"distractors": [
+							"na dia",
+							"ao dia",
+							"em dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Where things are: em, ao lado de, perto de",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Kedudukan benda: em, ao lado de, perto de",
+				"summary": "Pakai em (di, di dalam, di atas) dan frasa seperti ao lado de, perto de dan em cima de untuk menyatakan kedudukan benda. Em dan de bergabung dengan artikel selepasnya: na mesa, ao lado do banco, perto da estação.",
+				"pattern": [
+					"em + o, a, os, as = no, na, nos, nas · em + um, uma = num, numa",
+					"em cima de, debaixo de, dentro de, ao lado de, à frente de / em frente de (em frente a), atrás de, perto de, longe de",
+					"de + o, a = do, da: ao lado do banco, perto da estação · entre o banco e o café"
+				],
+				"body": [
+					"Kata yang paling berguna untuk tempat ialah em. Kata ini hampir sama dengan di: em Lisboa (di Lisbon), em casa (di rumah). Em bergabung dengan artikel tentu: em + o = no, em + a = na, em + os = nos, em + as = nas. Jadi sebutlah no Porto, na mesa (di atas meja), na caixa (di dalam kotak), no trabalho (di tempat kerja). Di Portugal, em juga bergabung dengan um dan uma: num café, numa rua (di sebuah kafe, di sebatang jalan).",
+					"Untuk kedudukan yang lebih tepat, pakai frasa yang berakhir dengan de: em cima de (di atas), debaixo de (di bawah), dentro de (di dalam), ao lado de (di sebelah), à frente de (di hadapan), em frente de (bertentangan dengan; juga di hadapan), atrás de (di belakang), perto de (dekat dengan) dan longe de (jauh dari). De ini bergabung dengan artikel selepasnya, sama seperti em: em cima da mesa, debaixo do sofá, ao lado do banco, perto da estação. Di Portugal anda juga akan sering mendengar em frente a (em frente ao banco, em frente à escola) dan ao pé de (dekat, betul-betul di sebelah: ao pé da porta). Entre (di antara) berbeza: tiada de selepasnya, jadi sebutlah entre o banco e o café. Untuk menyatakan kedudukan benda, pakai estar: As chaves estão na mesa. Untuk bangunan, yang tidak berpindah, bahasa Portugis biasanya memakai fica, atau é dalam pertuturan harian: A farmácia fica ao lado do banco. Onde fica a estação? Untuk menyatakan bahawa ada sesuatu di suatu tempat, pakai há: Há um supermercado em frente da escola.",
+					"Dalam bahasa Melayu, di sebelah atau di belakang terus diikuti kata nama (di sebelah bank), jadi mudah terlupa de (perto a estação) atau membiarkan de dan artikel terpisah (perto de a estação): kedua-duanya salah. Namun, berhati-hati dengan nama tempat, seperti dalam contoh kontras. Lisboa, Coimbra, Braga, Faro dan Sintra tidak berartikel, jadi em dan de kekal sendiri: em Lisboa, perto de Lisboa. O Porto dan o Algarve berartikel, jadi bergabung: no Porto, perto do Porto. Sebab itu O Rui mora perto de Lisboa memakai de sahaja, dan perto da Lisboa salah."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "As chaves estão em cima da mesa.",
+						"translation": "Kunci-kunci itu ada di atas meja.",
+						"focus": "em cima da",
+						"distractors": [
+							"em cima do",
+							"em cima na",
+							"em cima a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "O gato está debaixo do sofá.",
+						"translation": "Kucing itu ada di bawah sofa.",
+						"focus": "debaixo do",
+						"distractors": [
+							"debaixo da",
+							"debaixo no",
+							"debaixo o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "A farmácia fica ao lado do banco.",
+						"translation": "Farmasi itu terletak di sebelah bank.",
+						"focus": "ao lado do",
+						"distractors": [
+							"ao lado da",
+							"ao lado o",
+							"à lado do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "O João está na casa de banho.",
+						"translation": "João ada di dalam bilik air.",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"à",
+							"em a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "O café fica entre a farmácia e o banco.",
+						"translation": "Kafe itu terletak di antara farmasi dengan bank.",
+						"focus": "entre a",
+						"distractors": [
+							"entre da",
+							"entre na",
+							"atrás a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Há um supermercado em frente da escola.",
+						"translation": "Ada sebuah pasar raya bertentangan dengan sekolah.",
+						"focus": "em frente da",
+						"distractors": [
+							"em frente do",
+							"em frente na",
+							"em frente o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "O Rui mora perto de Lisboa.",
+						"translation": "Rui tinggal dekat dengan Lisbon.",
+						"focus": "perto de",
+						"distractors": [
+							"perto da",
+							"perto a",
+							"perto em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Reflexive verbs: chamar-se, levantar-se",
+			"lesson": {
+				"id": "a1-reflexive",
+				"level": "a1",
+				"title": "Kata kerja refleksif: chamar-se, levantar-se (Chamo-me Ana)",
+				"summary": "Kata kerja refleksif membawa kata ganti nama (me, te, se, nos, se) yang merujuk kembali kepada subjek. Dalam penyataan biasa, letaknya selepas kata kerja dengan tanda sempang (Levanto-me às sete); selepas não atau kata tanya, letaknya di hadapan (Não me lembro).",
+				"pattern": [
+					"levanto-me, levantas-te, levanta-se, levantamo-nos, levantam-se",
+					"penyataan: Chamo-me Rui. · selepas não atau kata tanya: Não me lembro. Como te chamas?"
+				],
+				"body": [
+					"Kata kerja refleksif mempunyai kata ganti nama yang merujuk kembali kepada subjek: levantar-se (bangun, secara harfiah mengangkat diri), deitar-se (masuk tidur), sentar-se (duduk), lembrar-se de (ingat akan) dan chamar-se (bernama, secara harfiah memanggil diri). Kata ganti nama itu berubah mengikut orang: eu levanto-me, tu levantas-te, ele, ela, o senhor atau você levanta-se, nós levantamo-nos, eles, elas atau vocês levantam-se. Bangun dan duduk dalam bahasa Melayu tidak memerlukan kata ganti seperti ini (saya bangun, saya duduk), jadi mudah terlupa, tetapi bahasa Portugis memerlukannya.",
+					"Dalam penyataan biasa, kata ganti nama itu datang selepas kata kerja, disambung dengan tanda sempang: Chamo-me Pedro. Levanto-me às sete. A Sofia deita-se cedo. Dengan nós, kata kerja kehilangan -s di hujung sebelum nos: levantamos + nos menjadi levantamo-nos (bukan levantamos-nos). Kata ganti nama berpindah ke hadapan kata kerja, tanpa tanda sempang, selepas não dan selepas kata tanya seperti como, onde atau quando: Não me lembro. Como te chamas? Soalan ya/tidak, subjek atau frasa waktu seperti ao sábado di hadapan tidak memindahkannya: Levantas-te cedo? Eu levanto-me às sete. Ao sábado levantamo-nos tarde. Kepada orang yang anda sapa dengan o senhor atau a senhora, tanyalah Como se chama? Beberapa kata kecil lain, seperti também, já dan sempre, juga menariknya ke hadapan (Eu também me levanto cedo); anda akan menemuinya dalam pelajaran yang kemudian.",
+					"Dua contoh kontras menunjukkan lompatan ke hadapan ini. Como te chamas? (Siapa nama awak?) bermula dengan como, jadi te datang sebelum chamas; Como chamas-te? salah di Portugal. Não me lembro do nome (Saya tidak ingat nama itu) mengandungi não, jadi me datang sebelum lembro; Não lembro-me ialah kesilapan lazim pelajar. Kesilapan yang sebaliknya ialah memulakan ayat dengan kata ganti nama itu. Di Brazil, orang berkata Me chamo Ana, tetapi di Portugal ayat tidak pernah bermula dengan kata ganti nama me, te, se atau nos: sebutlah Chamo-me Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-1",
+						"text": "Chamo-me Pedro e sou do Porto.",
+						"translation": "Nama saya Pedro dan saya berasal dari Porto.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Se chamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-2",
+						"text": "Levanto-me às sete.",
+						"translation": "Saya bangun pada pukul tujuh.",
+						"focus": "Levanto-me",
+						"distractors": [
+							"Me levanto",
+							"Levanto-se",
+							"Se levanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-3",
+						"text": "Ao sábado levantamo-nos tarde.",
+						"translation": "Pada hari Sabtu kami bangun lewat.",
+						"focus": "levantamo-nos",
+						"distractors": [
+							"levantamos-nos",
+							"nos levantamos",
+							"levantamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-4",
+						"text": "A Sofia deita-se muito cedo.",
+						"translation": "Sofia masuk tidur sangat awal.",
+						"focus": "deita-se",
+						"distractors": [
+							"se deita",
+							"deitas-se",
+							"deitam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-5",
+						"text": "Eles sentam-se sempre à janela.",
+						"translation": "Mereka selalu duduk di tepi tingkap.",
+						"focus": "sentam-se",
+						"distractors": [
+							"se sentam",
+							"senta-se",
+							"sentamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-6",
+						"text": "Como te chamas?",
+						"translation": "Siapa nama awak?",
+						"focus": "te chamas",
+						"distractors": [
+							"chamas-te",
+							"se chamas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-7",
+						"text": "Não me lembro do nome.",
+						"translation": "Saya tidak ingat nama itu.",
+						"focus": "me lembro",
+						"distractors": [
+							"lembro-me",
+							"se lembro",
+							"me lembramos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Joining ideas: e, mas, ou, porque, também",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "Menghubungkan idea: e, mas, ou, porque, também",
+				"summary": "Pakai e (dan), mas (tetapi), ou (atau) dan porque (kerana) untuk menghubungkan idea. Porquê (mengapa) datang di hujung soalan; também (juga), também não dan nem dipakai untuk bersetuju, dan então atau por isso bermaksud jadi.",
+				"pattern": [
+					"e (dan) · mas (tetapi) · ou (atau) · porque (kerana) · então / por isso (jadi)",
+					"Porque é que...? (Mengapa...?) · ... porquê? (di hujung) · Porque... (Kerana...)",
+					"Eu também. (Saya juga.) · Eu também não. / Nem eu. (Saya pun tidak.)"
+				],
+				"body": [
+					"Tiga kata pendek menghubungkan idea sama seperti dalam bahasa Melayu: e (dan), mas (tetapi) dan ou (atau). O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? Kata e (dan) disebut /i/, seperti i dalam ini. Então (jadi) menyatakan akibat: Estou cansado, então vou para casa. Por isso (jadi, oleh sebab itu) sama lazimnya di Portugal dan menjadi pilihan biasa dalam tulisan: Estou cansado, por isso vou para casa. Letakkan koma sebelum mas, então dan por isso; sebelum e dan ou, koma biasanya tidak diperlukan.",
+					"Porque (kerana, ditulis sebagai satu kata) memberikan sebab: Não vou à praia porque está a chover. Di Portugal, kata yang sama juga memulakan soalan: Porque é que estás triste? (Mengapa awak sedih?). Di hujung soalan, atau bersendirian, kata itu mendapat tanda aksen dan tekanannya berpindah ke hujung: porquê /puɾˈke/. Estás triste porquê? Porquê? Di Brazil, kata tanya ini ditulis sebagai dua kata (por que, por quê), tetapi di Portugal tidak begitu dalam soalan seperti ini. Também (juga) menyetujui ayat positif: Gosto de café. Eu também. Untuk menyetujui ayat negatif, pakai também não atau nem: Não gosto de futebol. Eu também não. Nem eu.",
+					"Contoh-contoh kontras menunjukkan dua perangkap. Porque dan porquê kelihatan hampir sama tetapi tugasnya berbeza: porque /ˈpuɾkɨ/ bermaksud kerana atau memulakan soalan, manakala porquê, dengan tekanan di hujung, bermaksud mengapa di hujung soalan. Jadi Estás triste porquê? memerlukan tanda aksen. Selain itu, seperti saya juga dan saya pun tidak, bahasa Portugis membezakan também dengan também não: selepas ayat negatif, anda menambah não, seperti dalam O Rui não come carne e a Inês também não (Rui tidak makan daging dan Inês pun tidak). Kekalkan urutan itu: não também salah."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "O João e a Rita moram em Braga.",
+						"reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ ɐ̃j̃ ˈbɾaɡɐ/",
+						"translation": "João dan Rita tinggal di Braga.",
+						"focus": "e a Rita",
+						"distractors": [
+							"mas a Rita",
+							"porque a Rita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Gosto de peixe, mas não gosto de carne.",
+						"translation": "Saya suka ikan, tetapi saya tidak suka daging.",
+						"focus": "mas",
+						"distractors": [
+							"ou",
+							"nem",
+							"porquê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Queres chá ou café?",
+						"translation": "Awak mahu teh atau kopi?",
+						"focus": "ou",
+						"distractors": [
+							"mas",
+							"porque",
+							"nem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Não vou à praia porque está a chover.",
+						"translation": "Saya tidak pergi ke pantai kerana hujan sedang turun.",
+						"focus": "porque",
+						"distractors": [
+							"porquê",
+							"por que",
+							"então"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Estás triste porquê?",
+						"reading": "/ɨʃˈtaʃ ˈtɾiʃtɨ puɾˈke/",
+						"translation": "Mengapa awak sedih?",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Estou cansado, então vou para casa.",
+						"translation": "Saya letih, jadi saya balik ke rumah.",
+						"focus": "então",
+						"distractors": [
+							"ou",
+							"porquê",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "O Rui não come carne e a Inês também não.",
+						"translation": "Rui tidak makan daging dan Inês pun tidak.",
+						"focus": "também não",
+						"distractors": [
+							"não também",
+							"nem também"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"mas",
+					"ou",
+					"porque",
+					"porquê",
+					"também",
+					"nem",
+					"então",
+					"por isso"
+				]
+			}
+		}
+	]
+}

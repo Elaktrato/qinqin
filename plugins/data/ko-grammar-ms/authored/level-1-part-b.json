@@ -304,7 +304,7 @@
 					{
 						"id": "l1-an-4",
 						"text": "요즘 운동 안 해요.",
-						"translation": "Sekarang ini saya tidak bersenam.",
+						"translation": "Kebelakangan ini saya tidak bersenam.",
 						"focus": "운동 안 해요",
 						"distractors": [
 							"안 운동해요",
@@ -352,7 +352,7 @@
 				],
 				"body": [
 					"못 menafikan kebolehan atau kemungkinan: 오늘은 바빠서 못 가요 (hari ini saya sibuk, jadi saya tidak dapat pergi), 매운 음식을 못 먹어요 (saya tidak boleh makan makanan pedas). Bandingkan dengan 안 먹어요, yang hanya menyatakan bahawa anda tidak memakannya, mungkin atas pilihan sendiri. 못 dipakai dengan kata kerja, bukan dengan kata adjektif.",
-					"Seperti 안, 못 berada di tengah-tengah kata kerja yang dibentuk daripada kata nama dan 하다: 오늘은 수영 못 해요 (hari ini saya tidak dapat berenang), 숙제를 못 했어요 (saya tidak dapat membuat kerja rumah). Jika maksudnya kurang kemahiran, 못하다 ditulis sebagai satu perkataan, seperti “tidak pandai” dalam bahasa Melayu: 저는 수영을 못해요 (saya tidak pandai berenang, saya tidak pernah belajar), 노래를 못해요 (saya tidak pandai menyanyi). 못 mengubah bunyi yang mengikutinya: 못 가요 (disebut 몯 까요), 못 해요 (disebut 모태요) dan 못 먹어요 (disebut 몬 머거요). Bentuk yang lebih panjang, -지 못하다, sama maksudnya dan akan dipelajari kemudian."
+					"Seperti 안, 못 berada di tengah-tengah kata kerja yang dibentuk daripada kata nama dan 하다: 오늘은 수영 못 해요 (hari ini saya tidak dapat berenang), 숙제를 못 했어요 (saya tidak dapat membuat kerja rumah). Jika maksudnya kurang kemahiran (“tidak pandai” dalam bahasa Melayu), 못하다 ditulis sebagai satu perkataan: 저는 수영을 못해요 (saya tidak pandai berenang, saya tidak pernah belajar), 노래를 못해요 (saya tidak pandai menyanyi). 못 mengubah bunyi yang mengikutinya: 못 가요 (disebut 몯 까요), 못 해요 (disebut 모태요) dan 못 먹어요 (disebut 몬 머거요). Bentuk yang lebih panjang, -지 못하다, sama maksudnya dan akan dipelajari kemudian."
 				],
 				"examples": [
 					{
@@ -834,7 +834,7 @@
 						"id": "l1-question-words-3",
 						"text": "누가 전화했어요?",
 						"reading": "누가 전화해써요?",
-						"translation": "Siapa yang telefon tadi?",
+						"translation": "Siapa yang menelefon tadi?",
 						"focus": "누가",
 						"distractors": [
 							"누구가",
@@ -1037,7 +1037,7 @@
 					"minit dan saat: 십 분, 삼십 초; 층, 번, 호"
 				],
 				"body": [
-					"Angka Sino-Korea dibina seperti angka bahasa Cina: 십일 (11), 이십 (20), 이십삼 (23), 백 (100), 천 (1,000). Bahasa Melayu mengira nombor besar dengan ribu dan juta, tetapi bahasa Korea mengumpulkannya mengikut sepuluh ribu, 만: 만 원 (10,000 won), 십만 원 (100,000 won), 백만 (1,000,000). Pada permulaan nombor, angka satu biasanya tidak disebut sebelum 십, 백, 천 dan 만: 백 원, bukan 일백 원.",
+					"Angka Sino-Korea dibina seperti angka bahasa Cina: 십일 (11), 이십 (20), 이십삼 (23), 백 (100), 천 (1,000). Bahasa Melayu mengira nombor besar dengan ribu dan juta, tetapi bahasa Korea mengumpulkannya mengikut sepuluh ribu, 만: 만 원 (10,000 won), 십만 원 (100,000 won), 백만 (1,000,000). Angka satu biasanya tidak disebut sebelum 십, 백, 천 dan 만: 백 원, bukan 일백 원.",
 					"Gunakan angka ini untuk tahun, bulan dan hari (이천이십오 년 삼월 십오 일), harga (삼천오백 원), minit (사십 분), nombor telefon (공일공, 010, dengan 공 untuk sifar), tingkat bangunan (오 층) dan benda bernombor (삼 번 버스, bas nombor 3). Tingkat dikira dari tingkat bawah sebagai tingkat pertama, jadi 오 층 ialah tingkat empat jika tingkat bawah tidak dikira, seperti yang lazim di Malaysia. Dua bulan berubah bentuk: 6월 ialah 유월 dan 10월 ialah 시월. Jam memakai angka asli Korea, jadi 2.30 ialah 두 시 삼십 분."
 				],
 				"examples": [
@@ -1113,7 +1113,7 @@
 						"id": "l1-sino-numbers-5",
 						"text": "두 시 삼십 분에 만나요.",
 						"reading": "두 시 삼십 뿌네 만나요.",
-						"translation": "Jom jumpa pukul 2.30.",
+						"translation": "Mari kita berjumpa pukul 2.30.",
 						"focus": "두",
 						"distractors": [
 							"이",

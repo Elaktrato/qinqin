@@ -1,0 +1,2259 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Noun gender: o and a",
+			"lesson": {
+				"id": "a1-gender",
+				"level": "a1",
+				"title": "Jantina tatabahasa kata nama: o dan a, maskulin dan feminin",
+				"summary": "Setiap kata nama Portugis sama ada maskulin atau feminin, termasuk kata nama untuk benda. Akhiran sering membantu (-o biasanya maskulin, -a biasanya feminin), tetapi ada pengecualian. Oleh itu, pelajari setiap kata nama bersama artikelnya: o livro, a casa.",
+				"pattern": [
+					"o + kata nama maskulin: o livro, o carro, o dia",
+					"a + kata nama feminin: a casa, a mesa, a mão",
+					"-ção, -são, -dade, -gem: feminin (tetapi o coração); -or, -ema: biasanya maskulin"
+				],
+				"body": [
+					"Setiap kata nama Portugis sama ada maskulin atau feminin, dan hal ini berlaku untuk benda dan idea, bukan untuk orang sahaja. Artikel menunjukkan jantina itu: o digunakan dengan kata nama maskulin dan a dengan kata nama feminin: o livro (buku), a mesa (meja). Jantina penting kerana kata-kata di sekeliling kata nama turut berubah mengikutnya, seperti yang akan anda lihat dalam pelajaran-pelajaran seterusnya. Akhiran ialah petunjuk pertama yang baik: kebanyakan kata nama berakhiran -o adalah maskulin (o carro, o comboio, o quarto) dan kebanyakan kata nama berakhiran -a adalah feminin (a casa, a janela, a rapariga).",
+					"Beberapa akhiran lain juga boleh dipercayai. Kata nama berakhiran -ção, -são, -dade dan -gem adalah feminin: a estação (stesen), a televisão, a cidade (bandar), a viagem (perjalanan); satu-satunya pengecualian harian ialah o coração (jantung, hati). Kata nama berakhiran -or adalah maskulin: o computador, o elevador, o professor (guru wanita ialah professora: kebanyakan kata berakhiran -or untuk orang ditambah -a bagi wanita, tetapi o ator, a atriz). Tiga pengecualian yang lazim ialah a flor (bunga), a cor (warna) dan a dor (kesakitan). Kebanyakan kata nama berakhiran -ema adalah maskulin: o problema, o sistema, o tema. Kata nama berakhiran -e tidak memberikan petunjuk, jadi anda perlu menghafalnya: o leite (susu), o nome (nama), a noite (malam), a parte (bahagian). Banyak kata berakhiran -e untuk orang, dan semua kata berakhiran -ista untuk orang, sama bagi lelaki dan wanita, dan hanya artikelnya berubah: o estudante, a estudante; o artista, a artista. Kata-kata di sekeliling kata nama turut menunjukkan jantina: A estudante é portuguesa, O estudante é português.",
+					"Berhati-hati dengan beberapa kata lazim yang melanggar petunjuk -o dan -a. O dia (hari), o mapa (peta), o programa (program), o problema dan o sistema berakhir dengan -a tetapi maskulin. A foto (gambar foto) berakhir dengan -o tetapi feminin, kerana kata itu singkatan a fotografia. Kata nama berakhiran -ão yang bukan -ção atau -são biasanya maskulin (o pão, o cão, o avião), tetapi a mão (tangan) feminin, begitu juga beberapa kata untuk idea, seperti a opinião (pendapat) dan a razão (sebab). Itulah sebabnya kita berkata O problema é sério dan A foto é bonita. Bahasa Melayu tidak mempunyai jantina tatabahasa, jadi hal ini mudah terlupa: biasakan diri mempelajari setiap kata nama bersama artikelnya, bukan casa tetapi a casa, bukan dia tetapi o dia."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-1",
+						"text": "A casa é grande.",
+						"translation": "Rumah itu besar.",
+						"focus": "A casa",
+						"distractors": [
+							"O casa",
+							"Os casa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-2",
+						"text": "O carro é novo.",
+						"translation": "Kereta itu baharu.",
+						"focus": "O carro",
+						"distractors": [
+							"A carro",
+							"As carro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-3",
+						"text": "A estação é nova.",
+						"translation": "Stesen itu baharu.",
+						"focus": "A estação",
+						"distractors": [
+							"O estação",
+							"Os estação"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-4",
+						"text": "O computador é caro.",
+						"translation": "Komputer itu mahal.",
+						"focus": "O computador",
+						"distractors": [
+							"A computador",
+							"As computador"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-5",
+						"text": "A estudante é portuguesa.",
+						"translation": "Pelajar (perempuan) itu orang Portugal.",
+						"focus": "A estudante",
+						"distractors": [
+							"O estudante",
+							"Os estudante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-6",
+						"text": "O problema é sério.",
+						"translation": "Masalah itu serius.",
+						"focus": "O problema",
+						"distractors": [
+							"A problema",
+							"As problema"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-7",
+						"text": "A foto é bonita.",
+						"translation": "Gambar foto itu cantik.",
+						"focus": "A foto",
+						"distractors": [
+							"O foto",
+							"Os foto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "The definite article: o, a, os, as",
+			"lesson": {
+				"id": "a1-articles",
+				"level": "a1",
+				"title": "Artikel tentu: o, a, os, as",
+				"summary": "Artikel tentu mempunyai empat bentuk, iaitu o, a, os dan as, yang bersesuaian dengan kata nama. Bahasa Portugis kerap menggunakannya: untuk hal secara umum, dengan nama kebanyakan negara dan, di Portugal, sebelum nama pertama orang.",
+				"pattern": [
+					"o livro, a casa, os livros, as casas",
+					"O café é bom para acordar. (kopi secara umum)",
+					"O João não está. / o Brasil, a França, tetapi Portugal"
+				],
+				"body": [
+					"Artikel tentu mempunyai empat bentuk. Artikel ini bersesuaian dengan jantina dan bilangan kata nama: o untuk maskulin tunggal (o livro), a untuk feminin tunggal (a casa), os untuk maskulin jamak (os livros) dan as untuk feminin jamak (as casas). Kumpulan campuran menggunakan maskulin: os alunos (murid-murid, lelaki dan perempuan), os pais (ibu bapa). Artikel disebut pendek dan tanpa tekanan: o berbunyi /u/, a berbunyi /ɐ/, os /uʃ/ dan as /ɐʃ/. Sebelum konsonan bersuara, -s berbunyi /ʒ/: os livros /uʒ ˈlivɾuʃ/. Sebelum vokal, bunyinya bersambung sebagai /z/: os alunos /uz‿ɐˈlunuʃ/.",
+					"Bahasa Melayu tidak mempunyai artikel seperti ini. Kata itu dalam buku itu kadang-kadang sepadan dengannya, tetapi bahasa Portugis memerlukan artikel dalam banyak keadaan yang tidak memerlukan itu dalam bahasa Melayu. Apabila anda bercakap tentang sesuatu secara umum, gunakan artikel: O café é bom para acordar (Kopi bagus untuk menyegarkan mata), Os gatos são independentes (Kucing suka berdikari). Artikel juga digunakan dengan kata milik, o meu carro (kereta saya), yang akan anda pelajari tidak lama lagi. Nama kebanyakan negara juga memerlukan artikel: a França, a Espanha, o Brasil, o Japão, os Estados Unidos. Beberapa negara tidak memerlukannya, antaranya Portugal, Angola, Moçambique dan Cabo Verde. Selepas em (di), bahasa Portugis Eropah menggugurkan artikel bagi beberapa negara Eropah: Vivo em França (Saya tinggal di Perancis), em Espanha, em Itália, em Inglaterra. Kebanyakan negara lain mengekalkannya: na Alemanha, no Brasil, nos Estados Unidos. (Anda juga akan mendengar na França, dengan na = em + a; itulah bentuk biasa di Brazil, tetapi di Portugal bentuk yang patut dipelajari ialah em França.) Sebagai subjek ayat, artikel dikekalkan: A França é bonita. Nama bandar biasanya tanpa artikel (Lisboa, Paris, Londres), tetapi beberapa nama memerlukannya, yang paling penting o Porto: O Porto é bonito.",
+					"Dalam bahasa Portugis Eropah sehari-hari, orang juga meletakkan o atau a sebelum nama pertama apabila bercakap tentang seseorang: O João não está (João tiada di sini), A Rita é de Lisboa. Inilah cara yang biasa dan neutral untuk bercakap tentang orang yang dikenali; tanpa artikel, ayat itu terasa dingin atau janggal. (Di sesetengah tempat di Brazil, artikel ini digugurkan.) Akan tetapi, apabila anda memanggil atau menyapa seseorang dengan namanya, nama itu berdiri sendiri: Bom dia, Ana! Olá, João. (Anda juga akan mendengar A Ana quer um café? yang ditujukan terus kepada Ana; cara sopan untuk menyapa orang ini diterangkan dalam pelajaran kemudian.) Jadi, katakan O Brasil é grande tetapi Portugal é pequeno, dan A Ana é simpática tetapi Olá, Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-articles-1",
+						"text": "O café é bom para acordar.",
+						"translation": "Kopi bagus untuk menyegarkan mata.",
+						"focus": "O café",
+						"distractors": [
+							"A café",
+							"Os café",
+							"As café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-2",
+						"text": "Os livros são novos.",
+						"translation": "Buku-buku itu baharu.",
+						"focus": "Os livros",
+						"distractors": [
+							"As livros",
+							"O livros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-3",
+						"text": "As janelas são grandes.",
+						"translation": "Tingkap-tingkap itu besar.",
+						"focus": "As janelas",
+						"distractors": [
+							"Os janelas",
+							"A janelas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-4",
+						"text": "O Brasil é grande.",
+						"translation": "Brazil besar.",
+						"focus": "O Brasil",
+						"distractors": [
+							"Brasil",
+							"A Brasil",
+							"Os Brasil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-5",
+						"text": "O João não está.",
+						"translation": "João tiada di sini.",
+						"focus": "O João",
+						"distractors": [
+							"A João",
+							"Os João"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-6",
+						"text": "Portugal é pequeno.",
+						"translation": "Portugal kecil.",
+						"focus": "Portugal",
+						"distractors": [
+							"O Portugal",
+							"A Portugal"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-7",
+						"text": "Bom dia, Ana!",
+						"translation": "Selamat pagi, Ana!",
+						"focus": "Ana",
+						"distractors": [
+							"a Ana",
+							"o Ana"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "The indefinite article: um, uma, uns, umas",
+			"lesson": {
+				"id": "a1-indefinite",
+				"level": "a1",
+				"title": "Artikel tak tentu: um, uma, uns, umas",
+				"summary": "Um, uma, uns dan umas bermaksud satu (sebuah, seorang) atau beberapa dan bersesuaian dengan kata nama; sebelum angka, uns dan umas bermaksud lebih kurang. Dengan ser, artikel gugur sebelum pekerjaan (Sou enfermeira), tetapi biasanya kembali dengan kata adjektif (É um professor muito simpático).",
+				"pattern": [
+					"um livro, uma casa, uns livros, umas casas",
+					"uns dez minutos = lebih kurang sepuluh minit",
+					"Sou enfermeira. / É um professor muito simpático."
+				],
+				"body": [
+					"Artikel tak tentu mempunyai empat bentuk yang bersesuaian dengan kata nama: um untuk maskulin tunggal (um livro), uma untuk feminin tunggal (uma casa), uns untuk maskulin jamak (uns livros) dan umas untuk feminin jamak (umas casas). Um dan uma juga ialah angka satu, jadi Um café, por favor boleh bermaksud kopi atau satu kopi, dan Só um bilhete bermaksud satu tiket sahaja. Dalam bahasa Melayu, kita memilih penjodoh bilangan mengikut jenis benda (sebuah, seorang, sekuntum); dalam bahasa Portugis, yang menentukan bentuk hanyalah jantina dan bilangan kata nama.",
+					"Uns dan umas bermaksud beberapa: umas flores (beberapa kuntum bunga). Namun, bahasa Portugis sangat kerap tidak menggunakan sebarang artikel dalam bentuk jamak: Tenho amigos em Lisboa (Saya ada kawan di Lisbon), Há flores na mesa (Ada bunga di atas meja). Sebelum angka, uns dan umas bermaksud lebih kurang dan bersesuaian dengan kata nama: uns dez minutos (lebih kurang sepuluh minit), umas vinte pessoas (lebih kurang dua puluh orang). Cara memberikan angka anggaran ini sangat lazim di Portugal, jadi perhatikan apabila mendengarnya. Selepas em (di, dalam), artikel bercantum dengannya: num, numa, nuns, numas, seperti dalam Vivo numa casa grande (Saya tinggal di sebuah rumah besar). Inilah bentuk yang biasa di Portugal; em uma, yang mungkin anda lihat dalam teks Brazil, lazimnya tidak digunakan dalam bahasa Portugis Eropah.",
+					"Dalam bahasa Melayu, kita boleh berkata Saya jururawat atau Saya seorang jururawat. Dalam bahasa Portugis, artikel digugurkan apabila anda menyatakan pekerjaan seseorang dengan ser: Sou enfermeira (Saya jururawat), O Pedro é médico (Pedro doktor). Hal yang sama berlaku untuk kewarganegaraan: Sou português (Saya orang Portugal), Ela é alemã (Dia orang Jerman), dan Dia orang Amerika hanyalah É americano. Jangan terjemahkan kata seorang di sini; hafal Sou enfermeira sebagai satu ungkapan. Artikel biasanya muncul semula apabila kata adjektif menerangkan orang itu: A Rita é uma boa médica (Rita seorang doktor yang bagus), É um professor muito simpático (Dia seorang guru yang sangat peramah). Dengan bom atau boa, anda juga akan mendengarnya tanpa artikel: É boa médica."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-1",
+						"text": "É uma casa grande.",
+						"translation": "Itu sebuah rumah yang besar.",
+						"focus": "uma casa",
+						"distractors": [
+							"um casa",
+							"umas casa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-2",
+						"text": "Só um bilhete, por favor.",
+						"translation": "Satu tiket sahaja, ya.",
+						"focus": "um bilhete",
+						"distractors": [
+							"uma bilhete",
+							"uns bilhete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-3",
+						"text": "A viagem demora uns dez minutos.",
+						"translation": "Perjalanan itu mengambil masa lebih kurang sepuluh minit.",
+						"focus": "uns",
+						"distractors": [
+							"umas",
+							"um"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-4",
+						"text": "Tenho umas flores para ti.",
+						"translation": "Saya ada beberapa kuntum bunga untuk awak.",
+						"focus": "umas flores",
+						"distractors": [
+							"uns flores",
+							"uma flores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-5",
+						"text": "— O que é que faz na vida? — Sou enfermeira.",
+						"translation": "— Apakah pekerjaan puan? — Saya jururawat.",
+						"focus": "enfermeira",
+						"distractors": [
+							"uma enfermeira",
+							"um enfermeira"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-6",
+						"text": "O Pedro é um professor muito simpático.",
+						"translation": "Pedro seorang guru yang sangat peramah.",
+						"focus": "um professor",
+						"distractors": [
+							"professor",
+							"uma professor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Plural of nouns and adjectives",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Bentuk jamak kata nama dan kata adjektif: -s, -es, -ns, -ais, -ões",
+				"summary": "Biasanya tambah -s; kata berakhiran -r, -z atau -s bertekanan (país) ditambah -es, dan -m menjadi -ns. Dalam -al, -el, -ol, -ul, -l menjadi -is (animais, papéis); -il bertekanan menjadi -is (gentis), -il tanpa tekanan menjadi -eis (fáceis); -ão ada tiga bentuk jamak yang perlu dihafal.",
+				"pattern": [
+					"casa → casas; mulher → mulheres; luz → luzes; homem → homens",
+					"animal → animais; papel → papéis; espanhol → espanhóis; azul → azuis; agradável → agradáveis; fácil → fáceis",
+					"mão → mãos; pão → pães; avião → aviões"
+				],
+				"body": [
+					"Bahasa Melayu boleh menunjukkan jamak dengan kata ganda (buku-buku) atau membiarkannya kepada konteks; bahasa Portugis mengubah akhiran kata. Kebanyakan bentuk jamak hanya ditambah -s. Kata nama dan kata adjektif yang berakhir dengan vokal mendapat -s: casa, casas; livro, livros; café, cafés; grande, grandes (kata berakhiran -ão berbeza, lihat di bawah). Artikel dan kata adjektif turut menjadi jamak: o carro novo, os carros novos. Dalam sesetengah kata, o yang bertekanan menjadi terbuka dalam bentuk jamak, dan bagi kata adjektif juga dalam bentuk feminin: novo /ˈnovu/, nova /ˈnɔvɐ/, novos /ˈnɔvuʃ/, novas /ˈnɔvɐʃ/; ovo /ˈovu/, ovos /ˈɔvuʃ/. Banyak kata lain mengekalkan vokal tertutup: bolo /ˈbolu/, bolos /ˈboluʃ/. Dalam bahasa Portugis Eropah, -s di hujung kata berbunyi /ʃ/, seperti sy dalam syarikat. Sebelum konsonan bersuara, bunyinya /ʒ/, iaitu sy yang disebut dengan suara: os livros /uʒ ˈlivɾuʃ/; sebelum vokal, bunyinya bersambung dengan kata berikutnya sebagai /z/: os amigos /uz‿ɐˈmiɡuʃ/.",
+					"Kata yang berakhir dengan konsonan lebih banyak berubah. Selepas -r dan -z, dan selepas -s dalam suku kata akhir yang bertekanan, tambah -es: mulher, mulheres; flor, flores; luz, luzes; país, países (tanda aksen kekal kerana menunjukkan bahawa i yang bertekanan ialah suku kata tersendiri: pa-í-ses); português, portugueses; inglês, ingleses (tekanan tidak berpindah, tetapi bentuk jamak tidak memerlukan tanda aksen). -m di hujung kata menjadi -ns: homem, homens; jardim, jardins; bom, bons. Kata berakhiran -al, -el, -ol dan -ul menukar -l kepada -is: animal, animais; azul, azuis. Apabila e atau o dalam -el atau -ol bertekanan, huruf itu mendapat tanda aksen dalam bentuk jamak: papel, papéis; hotel, hotéis; espanhol, espanhóis. Apabila -el tidak bertekanan, e tidak mendapat tanda aksen: amável, amáveis; agradável, agradáveis; possível, possíveis. Kata berakhiran -il tanpa tekanan berakhir dengan -eis: fácil, fáceis; difícil, difíceis; -il yang bertekanan hanya menjadi -is: gentil, gentis.",
+					"Kata berakhiran -ão mempunyai tiga kemungkinan bentuk jamak, dan anda perlu mempelajarinya satu demi satu: mão, mãos (tangan); irmão, irmãos (adik-beradik lelaki); pão, pães (roti); cão, cães (anjing); alemão, alemães (orang Jerman); avião, aviões (kapal terbang); estação, estações (stesen); lição, lições (pelajaran). Kebanyakan kata mengambil -ões, termasuk setiap kata berakhiran -ção. Akhir sekali, jangan keliru antara -s akhir yang tidak bertekanan dengan yang bertekanan: dalam lápis (pensel), tekanan jatuh pada lá, jadi kata itu tidak berubah langsung, o lápis, os lápis, sedangkan país ditambah -es. Itulah sebabnya kita berkata Os lápis são azuis tetapi Os países são grandes."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "As mulheres são altas.",
+						"translation": "Wanita-wanita itu tinggi.",
+						"focus": "mulheres",
+						"distractors": [
+							"mulhers",
+							"mulher"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Os bolos são bons.",
+						"reading": "/uʒ ˈboluʃ ˈsɐ̃w̃ ˈbõʃ/",
+						"translation": "Kek-kek itu sedap.",
+						"focus": "bons",
+						"distractors": [
+							"bom",
+							"boms"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Os hotéis são caros.",
+						"translation": "Hotel-hotel itu mahal.",
+						"focus": "hotéis",
+						"distractors": [
+							"hotels",
+							"hoteles",
+							"hotel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Os pães estão frescos.",
+						"reading": "/uʃ ˈpɐ̃j̃z‿ɨʃˈtɐ̃w̃ ˈfɾeʃkuʃ/",
+						"translation": "Roti-roti itu masih segar.",
+						"focus": "pães",
+						"distractors": [
+							"pãos",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Os aviões são grandes.",
+						"reading": "/uz‿ɐˈvjõj̃ʃ ˈsɐ̃w̃ ˈɡɾɐ̃dɨʃ/",
+						"translation": "Kapal-kapal terbang itu besar.",
+						"focus": "aviões",
+						"distractors": [
+							"aviãos",
+							"aviães"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Os portugueses são simpáticos.",
+						"translation": "Orang Portugal peramah.",
+						"focus": "portugueses",
+						"distractors": [
+							"português",
+							"portuguêses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Os lápis são azuis.",
+						"translation": "Pensel-pensel itu berwarna biru.",
+						"focus": "lápis",
+						"distractors": [
+							"lápises",
+							"lápisses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Adjectives: agreement and place",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Kata adjektif: kesesuaian dan kedudukan (novo, nova, grande)",
+				"summary": "Kata adjektif Portugis bersesuaian dengan kata nama dari segi jantina dan bilangan (um carro novo, uma casa nova). Kebanyakan kata adjektif terletak selepas kata nama, tetapi beberapa yang sangat lazim, seperti bom, grande dan velho, sering terletak sebelumnya.",
+				"pattern": [
+					"um carro novo, uma casa nova, uns carros novos, umas casas novas",
+					"grande, feliz, azul: satu bentuk bagi dua jantina; português → portuguesa, trabalhador → trabalhadora",
+					"biasanya selepas kata nama (um carro novo); bom, grande, velho sering sebelumnya (um grande amigo)"
+				],
+				"body": [
+					"Kata adjektif dalam bahasa Portugis mengikut jantina dan bilangan kata nama yang diterangkannya. Kata adjektif berakhiran -o mempunyai empat bentuk: novo, nova, novos, novas (baharu). Perhatikan vokal bertekanan: tertutup dalam novo /ˈnovu/ tetapi terbuka dalam nova /ˈnɔvɐ/, novos /ˈnɔvuʃ/ dan novas /ˈnɔvɐʃ/. Kata adjektif berakhiran -oso juga begitu: famoso, famosa (terkenal). Tidak semua kata adjektif begini: gordo /ˈɡoɾdu/, gorda /ˈɡoɾdɐ/ (gemuk) mengekalkan vokal tertutup dalam keempat-empat bentuk, jadi pelajari bunyi setiap kata. Kata adjektif berakhiran -e, dan kebanyakan yang berakhir dengan konsonan, mempunyai satu bentuk bagi kedua-dua jantina dan hanya berubah dalam bentuk jamak: um carro grande, uma casa grande; feliz, felizes (gembira); azul, azuis (biru). Ada juga kata adjektif yang ditambah -a untuk feminin. -ês menjadi -esa (português, portuguesa; inglês, inglesa), dan tanda aksen hilang sebaik sahaja ada akhiran: portuguesa, portugueses. -or menjadi -ora (trabalhador, trabalhadora: rajin bekerja), tetapi melhor (lebih baik, terbaik), pior (lebih teruk, paling teruk), maior (lebih besar, terbesar) dan menor (lebih kecil, terkecil; dalam bahasa Portugis Eropah sehari-hari, mais pequeno lebih kerap didengar) mempunyai satu bentuk bagi kedua-dua jantina: a minha melhor amiga (kawan baik saya, perempuan), uma casa maior (rumah yang lebih besar). Begitu juga beberapa yang lain, seperti anterior (sebelumnya) dan superior (atas, lebih tinggi). Kewarganegaraan lain yang berakhir dengan konsonan atau -ão juga mempunyai bentuk feminin: espanhol, espanhola; alemão, alemã (Jerman). Untuk kumpulan campuran lelaki dan wanita, gunakan maskulin jamak: o Pedro e a Rita são simpáticos.",
+					"Kebanyakan kata adjektif terletak selepas kata nama, seperti dalam bahasa Melayu: um carro novo (kereta baharu), uma camisola azul (baju sejuk biru), um vinho português (wain Portugal). Warna dan kewarganegaraan sentiasa terletak selepas kata nama. Beberapa kata adjektif yang pendek dan sangat lazim sering terletak sebelumnya: bom, mau, grande, pequeno, velho (um bom vinho, uma pequena aldeia). Bentuk feminin bom ialah boa, dan bentuk feminin mau ialah má (jamak bons, boas; maus, más): uma boa ideia (idea yang bagus), uma má notícia (berita buruk). Bagi penutur bahasa Melayu, susunan biasa terasa semula jadi; yang perlu dibiasakan ialah kedudukan di hadapan seperti uma boa ideia. Namun, jangan pindahkan semua kata adjektif ke hadapan: katakan uma bicicleta azul, bukan uma azul bicicleta.",
+					"Sebahagian kata adjektif ini berubah makna mengikut kedudukannya, dan grande ialah yang pertama anda perlukan. Dengan orang, grande selepas kata nama bermaksud besar: um amigo grande ialah kawan yang bertubuh besar. Sebelum kata nama, maksudnya hebat atau sangat baik: O Tiago é um grande amigo (Tiago sahabat yang sangat baik). Dengan benda konkrit, grande sebelum kata nama masih boleh bermaksud besar, cuma lebih tegas: uma grande casa (rumah yang besar). Dengan kata nama abstrak dan karya seperti filem atau buku, maksudnya biasanya hebat atau penting: um grande problema (masalah besar), um grande filme (filem yang hebat). Dengan orang, velho berfungsi seperti grande: um velho amigo ialah kawan yang sudah lama dikenali, manakala um amigo velho ialah kawan yang sudah tua. Novo juga boleh terletak sebelum kata nama, terutamanya dalam berita, dan sering bermaksud yang terbaharu, yang menggantikan yang lama: o novo hospital (hospital baharu), a nova ministra (menteri baharu, wanita). Untuk barang sendiri, susunan biasa ialah o meu carro novo (kereta baharu saya), sama ada kereta itu benar-benar baharu atau baharu bagi anda sahaja. Dengan orang, novo selepas ser biasanya bermaksud muda: O Rui é muito novo (Rui sangat muda). Jika tidak pasti, letakkan kata adjektif selepas kata nama: itulah kedudukan yang neutral. Warna tidak berpindah begini: warna sentiasa mengikuti kata nama, jadi katakan O Rui tem uma camisola azul (Rui ada baju sejuk biru), bukan uma azul camisola."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "A Ana tem uma casa nova.",
+						"translation": "Ana ada sebuah rumah baharu.",
+						"focus": "nova",
+						"distractors": [
+							"novo",
+							"novas",
+							"novos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɐ ˈɐnɐ ˈtɐ̃j̃ ˈumɐ ˈkazɐ ˈnɔvɐ/"
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "O Miguel é português e a Inês é inglesa.",
+						"translation": "Miguel orang Portugal dan Inês orang Inggeris.",
+						"focus": "inglesa",
+						"distractors": [
+							"inglês",
+							"ingleses",
+							"inglesas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "As raparigas são muito simpáticas.",
+						"translation": "Gadis-gadis itu sangat peramah.",
+						"focus": "simpáticas",
+						"distractors": [
+							"simpáticos",
+							"simpática",
+							"simpático"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-9",
+						"text": "As bicicletas da Sofia são azuis.",
+						"translation": "Basikal-basikal Sofia berwarna biru.",
+						"focus": "azuis",
+						"distractors": [
+							"azul",
+							"azulas",
+							"azuls"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "A Beatriz é muito trabalhadora.",
+						"translation": "Beatriz sangat rajin bekerja.",
+						"focus": "trabalhadora",
+						"distractors": [
+							"trabalhador",
+							"trabalhadoras",
+							"trabalhadores"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "É uma boa ideia.",
+						"translation": "Itu idea yang bagus.",
+						"focus": "boa",
+						"distractors": [
+							"bom",
+							"boas",
+							"bons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "O Tiago é um grande amigo.",
+						"translation": "Tiago sahabat yang sangat baik.",
+						"focus": "um grande amigo",
+						"distractors": [
+							"um amigo grande",
+							"uma grande amiga",
+							"um grandes amigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "O Rui tem uma camisola azul.",
+						"translation": "Rui ada sehelai baju sejuk biru.",
+						"focus": "camisola azul",
+						"distractors": [
+							"azul camisola",
+							"camisola azula",
+							"camisolas azul"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Subject pronouns, and leaving them out",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Kata ganti nama subjek (eu, tu, ele, ela, nós…) dan bila boleh digugurkan",
+				"summary": "Kata ganti nama subjek (eu, tu, ele, ela, nós, eles, elas, você, vocês) menunjukkan siapa yang melakukan sesuatu. Oleh sebab akhiran kata kerja sudah menunjukkan orangnya, bahasa Portugis biasanya menggugurkan eu, tu dan nós.",
+				"pattern": [
+					"eu, tu, ele / ela / você, nós, eles / elas / vocês",
+					"Moro em Lisboa. Falamos inglês. (tanpa eu, tanpa nós: akhiran menunjukkan orangnya)",
+					"vocês + kata kerja orang ketiga jamak: vocês moram, eles moram"
+				],
+				"body": [
+					"Inilah kata ganti nama subjek bahasa Portugis Eropah: eu (saya), tu (awak, kepada seorang yang anda kenal rapat), ele (dia, lelaki), ela (dia, perempuan), nós (kami atau kita), eles (mereka, untuk lelaki atau kumpulan campuran), elas (mereka, perempuan sahaja), serta você (anda; di Portugal sering dielakkan ketika bersemuka, lihat pelajaran tentang bentuk sapaan) dan vocês (awak semua, lebih daripada seorang). Perhatikan dua perbezaan daripada bahasa Melayu: ele dan ela membezakan jantina, sedangkan dia tidak; sebaliknya, nós tidak membezakan kami dengan kita. Eles digunakan sebaik sahaja ada seorang lelaki dalam kumpulan: o Pedro e a Ana, eles. Anda mungkin menemukan vós (kamu semua) dalam teks lama, dalam doa dan di beberapa kawasan luar bandar di utara, tetapi kata ini tidak digunakan dalam bahasa Portugis Eropah sehari-hari. Vocês ialah bentuk jamak untuk semua orang, kawan atau orang yang tidak dikenali, dan mengambil bentuk kata kerja yang sama dengan eles: vocês moram, eles moram. Dalam pertuturan tidak formal, anda juga akan sering mendengar a gente (kami, kita) dengan kata kerja orang ketiga tunggal: A gente mora em Lisboa bermaksud Moramos em Lisboa. Cukup jika anda memahaminya, tetapi gunakan nós dalam pertuturan sendiri.",
+					"Dalam bahasa Portugis, akhiran kata kerja sudah memberitahu siapa yang melakukan sesuatu: moro (saya tinggal), moras (awak tinggal), moramos (kami tinggal). Itulah sebabnya eu, tu dan nós biasanya digugurkan: Moro em Lisboa (Saya tinggal di Lisbon). Falamos inglês (Kami bercakap bahasa Inggeris). Kata kerja Melayu tidak berubah mengikut orang, jadi penutur bahasa Melayu mudah terdorong untuk meletakkan eu dalam setiap ayat. Ini tidak salah, tetapi terasa berat, seolah-olah anda sentiasa menekankan kata saya. Eu kekal apabila menjadi sebahagian daripada subjek yang lebih panjang: O Rui e eu falamos inglês (Rui dan saya bercakap bahasa Inggeris). Tu juga agak kerap dikekalkan, terutamanya dalam pertanyaan: Tu falas inglês? dan Falas inglês? kedua-duanya biasa. Bahasa Portugis tidak mempunyai subjek kosong dalam ayat seperti É bom (Bagus), São três horas (Sekarang pukul tiga). Ele dan ela boleh merujuk kepada benda, tetapi sebagai subjek biasanya digugurkan: A casa? É nova.",
+					"Ele, ela, eles dan elas lebih kerap dikekalkan, kerana bentuk kata kerja orang ketiga sama bagi beberapa orang: é boleh merujuk kepada dia (lelaki atau perempuan), benda itu atau anda. Kekalkan kata ganti nama apabila tidak jelas siapa yang dimaksudkan, dan apabila anda membandingkan dua orang: Ela é médica e ele é professor (Dia, si perempuan, doktor dan dia, si lelaki, guru). Di sini kedua-dua kata ganti nama diperlukan kerana membawa perbandingan itu. Setelah orangnya jelas daripada ayat sebelumnya, kata ganti nama boleh digugurkan semula. Hal yang sama berlaku bagi eu, tu dan nós apabila dibandingkan dengan orang lain: dalam Eles moram em Faro e eu moro em Braga, eu dikekalkan kerana dibandingkan dengan eles."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ela é médica e ele é professor.",
+						"translation": "Dia (perempuan) seorang doktor dan dia (lelaki) seorang guru.",
+						"focus": "ele é",
+						"distractors": [
+							"é",
+							"ela é",
+							"ele és"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Sou a Rita e moro em Braga.",
+						"translation": "Saya Rita dan saya tinggal di Braga.",
+						"focus": "moro",
+						"distractors": [
+							"mora",
+							"moras",
+							"moramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Vocês moram em Faro?",
+						"translation": "Awak semua tinggal di Faro? (kepada beberapa orang)",
+						"focus": "Vocês",
+						"distractors": [
+							"Vós",
+							"Tu",
+							"Ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "O Pedro e a Ana? Eles moram em Faro e eu moro em Braga.",
+						"translation": "Pedro dan Ana? Mereka tinggal di Faro dan saya tinggal di Braga.",
+						"focus": "Eles",
+						"distractors": [
+							"Elas",
+							"Ela",
+							"Ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "O Rui e eu falamos inglês.",
+						"translation": "Rui dan saya bercakap bahasa Inggeris.",
+						"focus": "eu",
+						"distractors": [
+							"mim",
+							"ele",
+							"tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Tu falas inglês?",
+						"translation": "Awak boleh bercakap bahasa Inggeris? (kepada kawan atau ahli keluarga)",
+						"focus": "falas",
+						"distractors": [
+							"falam",
+							"falamos",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Forms of address: tu, o senhor, a senhora, você",
+			"lesson": {
+				"id": "a1-address",
+				"level": "a1",
+				"title": "Bentuk sapaan: tu, o senhor, a senhora, você",
+				"summary": "Bahasa Portugis mempunyai beberapa cara untuk menyapa orang. Gunakan tu dengan keluarga dan kawan, o senhor atau a senhora dengan orang dewasa yang disapa dengan sopan, dan di Portugal sering kali nama atau kata kerja sahaja, kerana você boleh terasa dingin.",
+				"pattern": [
+					"tu + kata kerja orang kedua: Tu moras aqui? / Moras aqui?",
+					"o senhor / a senhora / a Ana + kata kerja orang ketiga: O senhor mora aqui?",
+					"jamak: vocês moram (semua orang), os senhores / as senhoras moram (formal)"
+				],
+				"body": [
+					"Seperti dalam bahasa Melayu dengan awak, kamu, encik dan puan, pilihan kata sapaan di Portugal bergantung pada orang yang diajak bercakap. Dengan keluarga, kawan, kanak-kanak, orang muda yang sebaya dan sering kali rakan sekerja, gunakan tu dengan kata kerja orang kedua, yang dalam kala kini berakhir dengan -s: Tu moras aqui? (Awak tinggal di sini?). Oleh sebab akhiran itu sudah menunjukkan bahawa yang dimaksudkan ialah tu, kata ganti nama ini sering digugurkan: Moras aqui?",
+					"Untuk bercakap dengan sopan kepada orang dewasa yang tidak begitu anda kenali, orang yang lebih tua, atau seseorang di kedai, hotel atau pejabat, gunakan o senhor (kepada lelaki) atau a senhora (kepada wanita) dengan kata kerja orang ketiga, iaitu bentuk yang sama seperti untuk ele dan ela: O senhor é de cá? (Encik orang sini?), A senhora mora aqui perto? (Puan tinggal dekat sini?). Dalam bentuk jamak, vocês ialah sapaan biasa untuk mana-mana kumpulan, kawan atau orang yang tidak dikenali, dengan kata kerja orang ketiga jamak: Vocês são de Lisboa? Untuk nada yang sangat sopan, misalnya kepada pelanggan yang lebih berumur, katakan os senhores atau as senhoras: Os senhores falam inglês?",
+					"Você juga wujud dan juga mengambil kata kerja orang ketiga, tetapi di Portugal kata ini boleh terasa dingin atau malah biadab apabila diucapkan terus kepada seseorang, terutamanya orang yang lebih tua. Oleh itu, dengan orang yang dikenali tetapi tidak disapa dengan tu, orang Portugal sering menggunakan nama atau gelaran orang itu dengan kata kerja orang ketiga: A Ana quer um café? Ayat ini nampak seperti bercakap tentang Ana, tetapi maksudnya: Ana nak kopi? Penutur bahasa Melayu juga biasa menyapa orang dengan namanya, tetapi di sini artikel dan bentuk kata kerja penting. Jangan campurkannya dengan tu: selepas artikel, kata kerja sentiasa dalam bentuk orang ketiga. Jika anda menyapa Ana dengan tu, gunakan namanya tanpa artikel dan bentuk tu: Ana, queres um café? Campuran seperti A Ana queres um café? adalah salah. Bagi wanita yang lebih tua, gelaran biasa ialah Dona dengan nama pertamanya: A Dona Maria quer um café? Bagi lelaki yang lebih tua, gunakan o senhor dengan nama pertamanya: O senhor João quer um café? Banyak keluarga juga bercakap dengan ibu bapa dan datuk nenek dengan cara ini: A avó quer um café? (Nenek nak kopi?) Kepada orang yang berijazah universiti, misalnya doktor atau peguam, orang sering berkata o senhor doutor atau a senhora doutora: A senhora doutora pode ver-me hoje? (Bolehkah doktor memeriksa saya hari ini?) Sangat kerap tiada kata sapaan langsung: Quer um café? Masalah ini hanya melibatkan bentuk tunggal: bentuk jamak vocês ialah sapaan biasa untuk mana-mana kumpulan. Di Brazil, você ialah kata sapaan harian yang biasa, jadi anda akan sentiasa mendengarnya dalam filem dan lagu Brazil. Di Portugal, pilih tu, o senhor atau a senhora, nama orang itu, atau kata kerja sahaja."
+				],
+				"examples": [
+					{
+						"id": "a1-address-1",
+						"text": "Tu moras em Braga, Inês?",
+						"translation": "Awak tinggal di Braga, Inês?",
+						"focus": "moras",
+						"distractors": [
+							"mora",
+							"moram",
+							"moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-2",
+						"text": "O senhor é de cá?",
+						"translation": "Encik orang sini? (sopan, kepada seorang lelaki)",
+						"focus": "O senhor",
+						"distractors": [
+							"Tu",
+							"Vocês",
+							"Os senhores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-3",
+						"text": "A senhora mora aqui perto?",
+						"translation": "Puan tinggal dekat sini? (sopan, kepada seorang wanita)",
+						"focus": "mora",
+						"distractors": [
+							"moras",
+							"moram",
+							"moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-4",
+						"text": "A Ana quer um café?",
+						"translation": "Ana nak kopi? (kepada Ana sendiri, yang tidak disapa dengan tu)",
+						"focus": "quer",
+						"distractors": [
+							"queres",
+							"querem",
+							"quero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-5",
+						"text": "Vocês são de Lisboa?",
+						"translation": "Awak semua dari Lisbon? (kepada beberapa orang)",
+						"focus": "são",
+						"distractors": [
+							"és",
+							"é",
+							"somos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-6",
+						"text": "Os senhores falam inglês?",
+						"translation": "Tuan-tuan boleh bercakap bahasa Inggeris? (sopan, kepada beberapa orang)",
+						"focus": "falam",
+						"distractors": [
+							"falamos",
+							"fala",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Ser: who and what you are",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser: siapa dan apa (sou, és, é, somos, são)",
+				"summary": "Ser menyatakan siapa atau apa seseorang atau sesuatu itu (nama, pekerjaan, kewarganegaraan, asal, bahan, ciri yang kekal) serta waktu dan hari. Bentuk kala kininya ialah sou, és, é, somos dan são.",
+				"pattern": [
+					"eu sou, tu és, ele / ela / você é, nós somos, eles / elas / vocês são",
+					"Sou professora. Sou inglesa. Sou de Lisboa. Sou do Porto.",
+					"A Rita é alta. A mesa é de madeira."
+				],
+				"body": [
+					"Ser ialah kata kerja tidak sekata, dan anda memerlukan bentuk kala kininya sejak hari pertama: eu sou, tu és, ele / ela / você é, nós somos, eles / elas / vocês são. Dalam bahasa Melayu, ayat seperti Saya Rita atau Rita tinggi lengkap tanpa kata kerja; dalam bahasa Portugis, ser tidak boleh ditinggalkan. Seperti dengan setiap kata kerja, eu, tu dan nós biasanya digugurkan: Sou a Rita. Somos de Coimbra. Ser menyatakan siapa atau apa seseorang atau sesuatu itu: nama (Sou o Rui; di Portugal, nama pertama biasanya didahului o atau a, tetapi tidak selepas chamo-me, seperti dalam Chamo-me Rui, atau apabila memanggil seseorang dengan namanya, seperti dalam Tu és inglês, Rui?), kewarganegaraan (Sou inglesa: Saya orang Inggeris, penutur wanita), dan, dengan de, bahan sesuatu benda: A mesa é de madeira (Meja itu diperbuat daripada kayu). Ser juga menyatakan waktu dan hari: São três horas (Sekarang pukul tiga), tetapi untuk pukul satu, tengah hari dan tengah malam, kata kerjanya tunggal: É uma hora, É meio-dia (Sekarang tengah hari), É meia-noite (Sekarang tengah malam). Hoje é segunda-feira (Hari ini hari Isnin).",
+					"Ser juga menerangkan ciri yang memang ada pada seseorang atau sesuatu dan tidak berubah dari satu saat ke saat yang lain: A Rita é alta (Rita tinggi), O Pedro é simpático (Pedro peramah). Untuk pekerjaan, bahasa Portugis tidak menggunakan artikel, jadi kata seorang tidak diterjemahkan: Sou professor (Saya seorang guru), O Pedro é médico (Pedro seorang doktor). Jika anda berkata é um médico, bunyinya seolah-olah anda mahu menambah sesuatu, seperti dalam é um médico muito bom. Jangan pula gunakan ser untuk semua hal: untuk menyatakan di mana anda berada dan bagaimana perasaan anda sekarang, bahasa Portugis menggunakan estar, yang diterangkan dalam pelajaran seterusnya. Untuk lokasi bangunan atau tempat, bahasa Portugis paling kerap menggunakan ficar atau ser, bukan estar: Onde fica a estação? (Di manakah stesen?) Onde é a casa de banho? (Di manakah tandas?)",
+					"Untuk menyatakan asal, gunakan ser de: Sou de Lisboa (Saya berasal dari Lisbon). Kebanyakan bandar tidak mempunyai artikel, jadi katakan de Lisboa, de Coimbra, de Faro, de Braga. Beberapa tempat memang mempunyai artikel, lalu de bercantum dengannya: o Porto menjadi do Porto, dan o Algarve menjadi do Algarve. Itulah sebabnya kita berkata O Miguel e a Rita são do Porto, bukan de Porto. Bagi negara, keadaannya sebaliknya: kebanyakannya mempunyai artikel, jadi de bercantum dengannya: Sou do Brasil, Sou da Alemanha, Sou dos Estados Unidos. Portugal antara yang sedikit tanpa artikel: Sou de Portugal. Angola, Moçambique dan Cabo Verde juga tanpa artikel: Sou de Angola, Sou de Cabo Verde. Dalam bahasa Portugis Eropah, Inglaterra, França, Espanha dan Itália biasanya turut kehilangan artikel selepas de: Sou de Inglaterra, Sou de França (orang Brazil berkata da Inglaterra, da França). Anda akan mempelajari bentuk cantuman ini dalam pelajaran tentang de dan em dengan artikel."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "A Inês e eu somos de Coimbra.",
+						"translation": "Inês dan saya berasal dari Coimbra.",
+						"focus": "somos",
+						"distractors": [
+							"são",
+							"sou",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "O Pedro é médico.",
+						"translation": "Pedro seorang doktor.",
+						"focus": "é médico",
+						"distractors": [
+							"está médico",
+							"é médica",
+							"são médico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Tu és inglês, Rui?",
+						"translation": "Awak orang Inggeris, Rui?",
+						"focus": "és",
+						"distractors": [
+							"é",
+							"são",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "O Miguel e a Rita são do Porto.",
+						"translation": "Miguel dan Rita berasal dari Porto.",
+						"focus": "do Porto",
+						"distractors": [
+							"de Porto",
+							"da Porto",
+							"no Porto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "A Rita e o Tiago são altos.",
+						"translation": "Rita dan Tiago tinggi.",
+						"focus": "são altos",
+						"distractors": [
+							"são altas",
+							"é altos",
+							"é alto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "As cadeiras são de madeira.",
+						"translation": "Kerusi-kerusi itu diperbuat daripada kayu.",
+						"focus": "são",
+						"distractors": [
+							"é",
+							"somos",
+							"sou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Estar: where and how you are",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar: di mana dan bagaimana keadaannya (estou, está, estão)",
+				"summary": "Estar digunakan untuk menyatakan di mana seseorang atau benda yang boleh bergerak berada, dan untuk keadaan serta perasaan yang boleh berubah, seperti letih atau sakit. Estar juga digunakan dalam estar com fome (lapar; tenho fome sama lazim di Portugal) dan está bem (baiklah).",
+				"pattern": [
+					"eu estou, tu estás, ele/ela/você está, nós estamos, eles/elas/vocês estão",
+					"estar em + tempat: O Rui está em casa. / estar + keadaan: Estou cansada.",
+					"estar com fome, sede, frio, calor, sono"
+				],
+				"body": [
+					"Selain ser, estar ialah kata kerja kedua yang menghubungkan subjek dengan keterangannya. Bentuknya dalam presente (kala kini) ialah eu estou, tu estás, ele, ela, você, o senhor dan a senhora está, nós estamos, serta eles, elas dan vocês estão. Kata ganti nama biasanya digugurkan kerana akhiran sudah menunjukkan orangnya: Estou em Lisboa (Saya berada di Lisbon). Perhatikan tanda aksen: está (berada, dalam keadaan) mendapat tekanan di hujung, /ɨʃˈta/, dan berbeza daripada kata esta (ini), /ˈɛʃtɐ/.",
+					"Gunakan estar untuk menyatakan di mana seseorang, atau benda yang boleh bergerak, berada sekarang: O Rui está em casa (Rui berada di rumah), O carro está ali (Kereta itu ada di sana). Estar juga digunakan untuk keadaan dan perasaan pada saat ini, iaitu hal yang boleh berubah: Estou cansada (Saya letih), A Inês está doente (Inês sakit), Estamos contentes (Kami gembira). Dalam bahasa Melayu, kata adjektif seperti letih boleh terus mengikuti subjek; dalam bahasa Portugis, estar diperlukan. Kata adjektif bersesuaian dengan orangnya, jadi wanita berkata estou cansada dan lelaki berkata estou cansado. Dua ungkapan harian: está bem bermaksud baiklah, dan Estou? ialah cara ramai orang di Portugal menjawab telefon.",
+					"Lapar, dahaga, sejuk, panas dan mengantuk dinyatakan dengan estar com: estou com fome (saya lapar), estás com sede (awak dahaga), estamos com frio (kami kesejukan), ele está com sono (dia mengantuk). Di Portugal, anda akan sama kerap mendengar ter (mempunyai), dan ramai penutur lebih menyukainya: tenho fome, tenho sede, tenho frio, tenho calor, tenho sono. Anda akan mempelajari ter tidak lama lagi; kedua-duanya betul dan lazim. Dengan estar, jangan gugurkan com: estou com fome, bukan estou fome. Fome ialah kata nama (kelaparan), bukan kata adjektif seperti lapar. Jangan keliru dengan cuaca: Hoje está frio (hari ini sejuk) tidak mempunyai com dan tidak menyebut orang, dan ayat itu tentang cuaca; estou com frio (saya kesejukan) pula tentang perasaan anda.",
+					"Pelajar sering keliru antara asal seseorang dengan tempat dia berada. Asal ialah fakta yang kekal, jadi gunakan ser: O Tiago é de Lisboa (Tiago berasal dari Lisbon). Tempat dia berada sekarang memerlukan estar: O Tiago é de Lisboa, mas está em Faro. Tanya diri anda: adakah ini tempat asalnya, atau tempat dia berada hari ini?"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "O Rui está em casa.",
+						"translation": "Rui berada di rumah.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "Hoje estou muito cansada.",
+						"translation": "Hari ini saya sangat letih. (penutur wanita)",
+						"focus": "estou",
+						"distractors": [
+							"sou",
+							"estamos",
+							"estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "A Ana e o Pedro estão em Braga.",
+						"translation": "Ana dan Pedro berada di Braga.",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"estamos",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Estamos com muita fome.",
+						"translation": "Kami sangat lapar.",
+						"focus": "Estamos com",
+						"distractors": [
+							"Somos com",
+							"Estamos em",
+							"Estamos de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "Está bem, até logo.",
+						"translation": "Baiklah, jumpa lagi nanti.",
+						"focus": "Está",
+						"distractors": [
+							"É",
+							"Sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "O Tiago é de Lisboa, mas está em Faro.",
+						"translation": "Tiago berasal dari Lisbon, tetapi sekarang dia berada di Faro.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Ser or estar?",
+			"lesson": {
+				"id": "a1-ser-estar",
+				"level": "a1",
+				"title": "Ser atau estar? Sifat umum atau keadaan sekarang",
+				"summary": "Ser digunakan untuk sifat sesuatu secara umum dan tempat acara berlangsung; estar untuk keadaan sekarang dan tempat orang serta benda yang boleh bergerak berada. Bangunan dan bandar biasanya menggunakan ficar atau ser: Onde fica a estação?",
+				"pattern": [
+					"ser: sifat umum (A sopa é boa.) / estar: keadaan sekarang (A sopa está boa.)",
+					"orang, benda yang boleh bergerak: estar; bangunan: biasanya ficar atau ser (Onde fica / é a estação?)",
+					"acara: ser + tempat (A festa é em casa da Rita.)"
+				],
+				"body": [
+					"Dalam bahasa Melayu, Sup itu sedap tidak memerlukan kata kerja; dalam bahasa Portugis, anda mesti memilih antara dua kata kerja, dan pilihannya bergantung pada maksud anda. Ser menyatakan apa sesuatu itu atau bagaimana sifatnya secara umum: sifat semula jadi, perwatakan, pekerjaan (tanpa um atau uma: A Beatriz é professora, Beatriz seorang guru). Estar menyatakan bagaimana sesuatu itu pada saat ini, iaitu keadaan yang boleh berubah. Bandingkan A sopa é boa (sup itu sedap: memang sup yang bagus, sentiasa dimasak dengan baik) dengan A sopa está boa (sup ini sedap: sup yang ini, sekarang). Begitu juga, O Pedro é alegre bermaksud Pedro seorang yang periang, dan O Pedro está alegre bermaksud dia gembira hari ini.",
+					"Untuk tempat, fikirkan jenis perkara yang anda nyatakan lokasinya. Orang dan benda yang boleh bergerak menggunakan estar: Hoje o Rui está em Coimbra, O telemóvel está aqui. Bangunan, bandar dan hal lain yang tidak bergerak biasanya menggunakan ficar (terletak), yang sangat lazim di Portugal, atau ser: Onde fica a estação? dan Onde é a estação? kedua-duanya bermaksud Di manakah stesen? Anda juga akan mendengar Onde está a estação?, tetapi fica dan é ialah pilihan yang semula jadi. Acara, seperti majlis, kelas, mesyuarat atau konsert, menggunakan ser untuk tempat berlangsungnya: A festa é em casa da Rita (da ialah de campur a; akan diterangkan lagi tidak lama nanti).",
+					"Dua keadaan mudah mengelirukan. Pertama, sesetengah kata adjektif berubah makna: O Miguel é aborrecido bermaksud Miguel seorang yang membosankan, tetapi Hoje o Miguel está aborrecido com o irmão bermaksud hari ini dia jengkel atau marah dengan abangnya. Di Portugal, estou aborrecido tanpa com sering bermaksud saya bosan sahaja. Kedua, majlis bukan orang atau benda yang berada di sesuatu tempat: majlis ialah acara, jadi A festa é em casa da Rita menggunakan ser, walaupun anda bercakap tentang tempat dan bahasa Melayu menggunakan di seperti untuk orang. Estar terasa salah di sini."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-1",
+						"text": "A Beatriz é professora, mas hoje está doente.",
+						"translation": "Beatriz seorang guru, tetapi hari ini dia sakit.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-2",
+						"text": "Hoje o Rui está em Coimbra.",
+						"translation": "Hari ini Rui berada di Coimbra.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"são",
+							"estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-3",
+						"text": "O telemóvel está aqui.",
+						"translation": "Telefon bimbit itu ada di sini.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-4",
+						"text": "A estação fica longe, mas o Rui já está lá.",
+						"translation": "Stesen itu jauh, tetapi Rui sudah berada di sana.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-5",
+						"text": "Hoje o Miguel está aborrecido com o irmão.",
+						"translation": "Hari ini Miguel jengkel dengan abangnya.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-6",
+						"text": "A festa é em casa da Rita.",
+						"translation": "Majlis itu diadakan di rumah Rita.",
+						"focus": "é",
+						"distractors": [
+							"está",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-9",
+						"text": "A Rita é calma, mas hoje está nervosa.",
+						"translation": "Rita seorang yang tenang, tetapi hari ini dia gugup.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-8",
+						"text": "Hoje é segunda-feira.",
+						"translation": "Hari ini hari Isnin.",
+						"focus": "é",
+						"distractors": [
+							"está",
+							"estão",
+							"és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser",
+					"estar",
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Present tense: -ar verbs",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "Kala kini kata kerja -ar: falo, falas, fala",
+				"summary": "Dalam presente (kala kini), kata kerja -ar menggugurkan -ar lalu mendapat -o, -as, -a, -amos, -am: falo, falas, fala, falamos, falam. Gunakannya untuk tabiat, fakta, hal semasa (Moro em Lisboa) dan rancangan tetap; bagi perbuatan yang sedang berlaku, Portugal menggunakan estar a + infinitif.",
+				"pattern": [
+					"falar: eu falo, tu falas, ele/ela/você fala, nós falamos, eles/elas/vocês falam",
+					"o senhor / a senhora fala; os senhores / as senhoras falam",
+					"kata waktu + presente untuk rancangan: Amanhã trabalho em casa."
+				],
+				"body": [
+					"Kebanyakan kata kerja Portugis berakhir dengan -ar. Untuk membentuk presente (kala kini), gugurkan -ar dan tambah akhiran: falar menjadi eu falo, tu falas, ele fala, nós falamos, eles falam. Você, o senhor dan a senhora menggunakan bentuk yang sama dengan ele (O senhor fala inglês), dan vocês, os senhores dan as senhoras bentuk yang sama dengan eles. Di Portugal, você bukan sapaan sopan yang selamat: jika diucapkan terus kepada seseorang, kata ini boleh terasa dingin atau malah biadab. Untuk bersopan, gunakan o senhor / a senhora, nama orang itu (A Ana fala inglês?) atau kata kerja sahaja (Fala inglês?). Gunakan tu dengan kawan, keluarga dan kanak-kanak; vocês ialah sapaan biasa kepada beberapa orang. Oleh sebab setiap akhiran berbeza, eu, tu dan nós biasanya digugurkan: Moro em Lisboa (Saya tinggal di Lisbon). Dalam latihan, kata ganti nama sering dikekalkan supaya anda nampak siapa yang dimaksudkan; dalam perbualan, biasanya cukup berkata Moro em Lisboa. Perhatikan tekanan: falo, falas, fala dan falam bertekanan pada fa-, tetapi falamos pada -la-, /fɐˈlɐmuʃ/. Apabila tekanan berpindah, vokal kata dasar sering turut berubah: moro /ˈmɔɾu/ dan mora /ˈmɔɾɐ/, tetapi moramos /muˈɾɐmuʃ/. Akhiran -am ialah diftong sengau, /ɐ̃w̃/, iaitu bunyi dalam não: falam ialah /ˈfalɐ̃w̃/. Tidak semua kata kerja -ar mengikut pola ini: anda sudah mengenal estar (estou, estás, está, estamos, estão), dan dar (memberi) ialah dou, dás, dá, damos, dão. Di Portugal, bentuk kala lampau ditulis falámos, dengan a terbuka, /fɐˈlamuʃ/, yang membezakannya daripada kala kini falamos; Brazil menulis falamos untuk kedua-duanya.",
+					"Gunakan presente untuk tabiat (Trabalho em Braga, Saya bekerja di Braga), fakta (O comboio chega sempre tarde, Kereta api itu selalu lewat) dan hal yang benar sekarang (Moro com a Rita, Saya tinggal dengan Rita). Di Portugal, sempre (selalu) biasanya terletak selepas kata kerja dalam presente, seperti dalam chega sempre tarde. Sebelum kata kerja, maksudnya sering jadi juga atau akhirnya, terutamanya dalam pertanyaan: Sempre ficas? (Jadi juga awak tinggal di sini?). Kata kerja yang berguna: morar (tinggal, menetap), trabalhar (bekerja), estudar (belajar), chegar (tiba), ficar (tinggal, tidak pergi; juga terletak, seperti dalam Onde fica a estação?), falar (bercakap) dan gostar de (suka), yang memerlukan de sebelum hal yang disukai: Gosto de café, Gosto do Porto (do ialah de campur o). Dalam jawapan pendek, kata kerja ini berdiri sendiri: Gostas? Gosto! Seperti kata bercakap, falo tidak memerlukan kata bantu khas dalam pertanyaan atau penafian. Dengan kata waktu, presente juga boleh menyatakan rancangan (Amanhã falo com a Rita, Esok saya akan bercakap dengan Rita; lihat di bawah). Untuk perbuatan yang sedang berlaku pada saat ini, Portugal biasanya menggunakan estar a campur infinitif (estou a trabalhar, saya sedang bekerja), yang akan anda pelajari tidak lama lagi; Brazil pula menggunakan estou trabalhando.",
+					"Dalam bahasa Melayu, rancangan boleh dinyatakan dengan akan atau dengan kata waktu sahaja: Esok Sofia bekerja dari rumah. Bahasa Portugis juga begitu: gunakan sahaja presente dengan kata waktu: Amanhã a Sofia trabalha em casa. Kata waktu (amanhã, hoje, logo) menunjukkan bahawa ayat itu tentang masa depan, jadi anda tidak perlu mencari kata yang sepadan dengan akan. Gunakan cara ini untuk rancangan dan janji yang sudah tetap; kemudian anda juga akan mempelajari ir campur infinitif (vou trabalhar)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Eu moro em Lisboa.",
+						"translation": "Saya tinggal di Lisbon.",
+						"focus": "moro",
+						"distractors": [
+							"mora",
+							"moras",
+							"moram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "Tu trabalhas muito.",
+						"translation": "Awak banyak bekerja.",
+						"focus": "trabalhas",
+						"distractors": [
+							"trabalha",
+							"trabalho",
+							"trabalham"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "Nós falamos português em casa.",
+						"reading": "/ˈnɔʃ fɐˈlɐmuʃ puɾtuˈɡez‿ɐ̃j̃ ˈkazɐ/",
+						"translation": "Kami bercakap bahasa Portugis di rumah.",
+						"focus": "falamos",
+						"distractors": [
+							"falam",
+							"falo",
+							"fala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "O senhor fala muito bem português.",
+						"translation": "Encik bercakap bahasa Portugis dengan sangat baik.",
+						"focus": "fala",
+						"distractors": [
+							"falas",
+							"falo",
+							"falam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Hoje a Ana e o Rui ficam em casa.",
+						"translation": "Hari ini Ana dan Rui tinggal di rumah sahaja.",
+						"focus": "ficam",
+						"distractors": [
+							"fica",
+							"ficamos",
+							"fico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "O comboio chega sempre tarde.",
+						"translation": "Kereta api itu selalu tiba lewat.",
+						"focus": "chega",
+						"distractors": [
+							"chegas",
+							"chego",
+							"chegam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Amanhã a Sofia trabalha em casa.",
+						"translation": "Esok Sofia bekerja dari rumah.",
+						"focus": "trabalha",
+						"distractors": [
+							"trabalho",
+							"trabalhar",
+							"trabalham"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-8",
+						"text": "A Rita gosta de café.",
+						"translation": "Rita suka kopi.",
+						"focus": "gosta de",
+						"distractors": [
+							"gosta",
+							"gosta em",
+							"gostas de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Present tense: -er and -ir verbs",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "Kala kini kata kerja -er dan -ir: como, abro, durmo",
+				"summary": "Kata kerja -er dan -ir mendapat -o, -es, -e, -emos atau -imos, -em: como, comes, come, comemos, comem; abro, abres, abre, abrimos, abrem. Sesetengah kata kerja berubah hanya dalam bentuk eu, seperti conheço, sigo, durmo, sinto, prefiro.",
+				"pattern": [
+					"comer: como, comes, come, comemos, comem",
+					"abrir: abro, abres, abre, abrimos, abrem",
+					"bentuk eu sahaja: conheço, sigo, durmo, sinto, prefiro"
+				],
+				"body": [
+					"Kata kerja berakhiran -er dan -ir berfungsi seperti kata kerja -ar dalam presente (kala kini): gugurkan akhiran lama dan tambah yang baharu. Bagi kata kerja -er, comer menjadi como, comes, come, comemos, comem. Bagi kata kerja -ir, akhirannya sama kecuali untuk nós: abrir menjadi abro, abres, abre, abrimos, abrem. Seperti biasa, você dan o senhor mengambil bentuk ele (come, abre) dan vocês mengambil bentuk eles (comem, abrem). Akhiran -em disebut /ɐ̃j̃/, seperti kata em (di, dalam): comem ialah /ˈkɔmɐ̃j̃/. Perhatikan vokal: dalam banyak kata kerja -er, vokal bertekanan tertutup dalam bentuk eu dan terbuka dalam bentuk tu, ele dan eles: como /ˈkomu/ tetapi comes /ˈkɔmɨʃ/ dan come /ˈkɔmɨ/; bebo /ˈbebu/ tetapi bebes /ˈbɛbɨʃ/. Kata kerja yang lazim: beber (minum), viver (hidup, tinggal; untuk tempat tinggal, morar sama lazimnya: vivo em Braga atau moro em Braga), escrever (menulis), abrir (membuka), partir (bertolak, memecahkan) dan decidir (memutuskan).",
+					"Sesetengah kata kerja berubah hanya dalam bentuk eu. Dalam conhecer (mengenali seseorang atau sesuatu tempat), c menjadi ç dalam conheço supaya bunyi /s/ kekal; dan, seperti bebo dan bebes, e tertutup dalam conheço /kuˈɲesu/ tetapi terbuka dalam conheces /kuˈɲɛsɨʃ/. Yang lain menukar vokal kata dasar: dalam dormir (tidur), o menjadi u, durmo; dalam sentir (merasa), preferir (lebih suka) dan seguir (mengikut), e menjadi i: sinto, prefiro, sigo. Dalam sigo, u juga hilang kerana g sebelum o memang sudah berbunyi keras. Bentuk lain kekal sekata dari segi ejaan: conheces, segues, dormes, sentes, preferes. Dalam dormes /ˈdɔɾmɨʃ/, segues /ˈsɛɡɨʃ/ dan preferes /pɾɨˈfɛɾɨʃ/, vokal bertekanan terbuka, seperti dalam comes dan conheces. Beberapa kata kerja lazim lain juga berubah hanya dalam bentuk eu, misalnya pedir (meminta: peço, pedes) dan poder (boleh: posso, podes). Beberapa kata kerja yang sangat lazim, seperti ser, ter, fazer, ir, ver dan dizer, tidak sekata dalam beberapa bentuk dan mempunyai pelajaran tersendiri; querer sekata kecuali quer (ele quer, tanpa -e).",
+					"Dua kesilapan adalah biasa. Yang pertama ialah bentuk nós bagi kata kerja -ir: yang betul abrimos, partimos, decidimos, bukan abremos. Akhiran -emos hanya untuk kata kerja -er (comemos, bebemos). Yang kedua ialah bentuk eu bagi kata kerja seperti dormir: Eu durmo muito mal, bukan dormo, yang tidak wujud. Pelajari bentuk eu ini sebagai kata tersendiri, dan bandingkan O Rui prefere chá dengan eu prefiro café."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "Eu como muita fruta.",
+						"translation": "Saya banyak makan buah.",
+						"focus": "como",
+						"distractors": [
+							"come",
+							"comes",
+							"comem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "Tu bebes muito café.",
+						"translation": "Awak banyak minum kopi.",
+						"focus": "bebes",
+						"distractors": [
+							"bebe",
+							"bebo",
+							"bebem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "A Inês vive em Braga.",
+						"translation": "Inês tinggal di Braga.",
+						"focus": "vive",
+						"distractors": [
+							"vives",
+							"vivo",
+							"vivem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Nós abrimos a janela todas as manhãs.",
+						"translation": "Kami membuka tingkap setiap pagi.",
+						"focus": "abrimos",
+						"distractors": [
+							"abremos",
+							"abrem",
+							"abro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Os alunos escrevem muito bem.",
+						"reading": "/uz‿ɐˈlunuz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
+						"translation": "Murid-murid itu menulis dengan sangat baik.",
+						"focus": "escrevem",
+						"distractors": [
+							"escreve",
+							"escrevemos",
+							"escrevo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Eu conheço bem o Porto.",
+						"translation": "Saya mengenali Porto dengan baik.",
+						"focus": "conheço",
+						"distractors": [
+							"conheco",
+							"conhece",
+							"conheces"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Eu durmo muito mal.",
+						"translation": "Tidur saya sangat tidak lena.",
+						"focus": "durmo",
+						"distractors": [
+							"dormo",
+							"dorme",
+							"dormes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "O Rui prefere chá, mas eu prefiro café.",
+						"translation": "Rui lebih suka teh, tetapi saya lebih suka kopi.",
+						"focus": "prefiro",
+						"distractors": [
+							"prefero",
+							"prefere",
+							"preferes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Saying no: não, nada, ninguém, nunca",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Menyatakan penafian: não, nada, ninguém, nunca",
+				"summary": "Untuk menafikan ayat, letakkan não betul-betul sebelum kata kerja. Nada (tiada apa-apa), ninguém (tiada sesiapa) dan nunca (tidak pernah) selepas kata kerja masih memerlukan não sebelumnya, tetapi apabila nunca, ninguém atau nada terletak sebelum kata kerja, kata itu menggantikan não.",
+				"pattern": [
+					"não + kata kerja: Não falo alemão. Não me lembro.",
+					"não + kata kerja + nada / ninguém / nunca / nem ... nem: Não como nada. Não fumo nunca.",
+					"nunca / ninguém / nada + kata kerja, tanpa não: Nunca bebo café. Nada funciona."
+				],
+				"body": [
+					"Untuk menyatakan penafian dalam bahasa Portugis, letakkan não betul-betul sebelum kata kerja, seperti tidak dalam bahasa Melayu. Falo alemão (Saya bercakap bahasa Jerman) menjadi Não falo alemão (Saya tidak bercakap bahasa Jerman). Tiada kata bantu tambahan, dan kata kerja mengekalkan bentuk biasanya: A Ana não mora em Lisboa (Ana tidak tinggal di Lisbon). Bahasa Melayu membezakan tidak dengan bukan; di sini bahasa Portugis menggunakan não untuk kedua-duanya. Jika kata kerja disertai kata ganti nama kecil seperti me, não terletak di hadapan dan menarik kata ganti nama itu ke hadapan kata kerja: Lembro-me (Saya ingat), tetapi Não me lembro (Saya tidak ingat). Oleh sebab não juga digunakan sebagai jawapan tidak, jawapan pendek sering mengandunginya dua kali: És inglesa? Não, não sou. (Awak orang Inggeris? Tidak, bukan.) Não yang pertama menjawab soalan, yang kedua menafikan kata kerja. Untuk mengiakan, orang Portugal biasanya mengulangi kata kerja dan tidak hanya berkata sim: Falas inglês? – Falo. (Awak bercakap bahasa Inggeris? – Ya, saya bercakap.) Untuk menidakkan, Não. sahaja sudah memadai, begitu juga Não, não falo.",
+					"Nada (tiada apa-apa, apa-apa) dan ninguém (tiada sesiapa, sesiapa) sering terletak selepas kata kerja, dan nunca (tidak pernah) juga boleh, walaupun biasanya terletak di hadapan, seperti yang akan anda lihat di bawah. Dalam kedudukan itu, anda masih memerlukan não sebelum kata kerja: Não como nada (Saya tidak makan apa-apa), Não está ninguém em casa (Tiada sesiapa di rumah), Não fumo nunca (Saya tidak pernah merokok). Penafian berganda ini biasa dan betul dalam bahasa Portugis, bukan kesilapan. Bandingkan dengan tidak makan apa-apa: tidak juga mesti ada sebelum kata kerja. Jadi, O Rui come nada adalah salah: katakan O Rui não come nada. Hal yang sama berlaku bagi nem ... nem (tidak ... mahupun): Não bebo nem chá nem café (Saya tidak minum teh mahupun kopi), atau lebih ringkas Não bebo chá nem café.",
+					"Ada satu pengecualian, dan inilah yang sering mengelirukan pelajar. Apabila nunca atau ninguém terletak sebelum kata kerja, kata itu sudah menjadikan ayat bersifat nafi, jadi não hilang: Nunca bebo café (Saya tidak pernah minum kopi), Aqui ninguém fala inglês (Tiada sesiapa bercakap bahasa Inggeris di sini). Não nunca bebo dan ninguém não fala adalah salah. Hati-hati dengan tidak pernah: nunca di hadapan kata kerja sudah mengandungi makna tidak. Cara mudah untuk mengingatinya: lihat apa yang ada sebelum kata kerja. Jika nunca atau ninguém sudah ada di situ, jangan tambah não. Jika satu-satunya kata nafi terletak selepas kata kerja, não mesti diletakkan sebelumnya: Não fumo nunca, Não está ninguém em casa. Nada berfungsi dengan cara yang sama apabila menjadi subjek: Nada funciona (Tiada apa-apa yang berfungsi). Jadi, sebelum kata kerja, gunakan sama ada não atau kata nafi seperti nunca, ninguém atau nada, bukan não bersama-samanya. Seperti não, nunca dan ninguém juga menarik kata ganti nama kecil ke hadapan kata kerja: Nunca me lembro (Saya tidak pernah ingat), Ninguém me telefona (Tiada sesiapa menelefon saya). Ninguém adalah tunggal, seperti ele, jadi kata kerjanya fala, bukan falam."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "A Ana não mora em Lisboa.",
+						"translation": "Ana tidak tinggal di Lisbon.",
+						"focus": "não mora",
+						"distractors": [
+							"mora não",
+							"não moras",
+							"não moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Não, não sou inglesa.",
+						"translation": "Tidak, saya bukan orang Inggeris.",
+						"focus": "não sou",
+						"distractors": [
+							"sou não",
+							"não estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "O Rui não come nada.",
+						"translation": "Rui tidak makan apa-apa.",
+						"focus": "não come nada",
+						"distractors": [
+							"come nada",
+							"nada come não"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Não está ninguém em casa.",
+						"translation": "Tiada sesiapa di rumah.",
+						"focus": "Não está",
+						"distractors": [
+							"Está",
+							"Não estão",
+							"Não é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Não me lembro.",
+						"translation": "Saya tidak ingat.",
+						"focus": "Não me lembro",
+						"distractors": [
+							"Não lembro-me",
+							"Lembro-me não",
+							"Me não lembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Não bebo nem chá nem café.",
+						"translation": "Saya tidak minum teh mahupun kopi.",
+						"focus": "nem chá nem café",
+						"distractors": [
+							"ou chá ou café",
+							"nem chá ou café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Nunca bebo café.",
+						"translation": "Saya tidak pernah minum kopi.",
+						"focus": "Nunca bebo",
+						"distractors": [
+							"Nunca não bebo",
+							"Não nunca bebo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Aqui ninguém fala inglês.",
+						"translation": "Tiada sesiapa bercakap bahasa Inggeris di sini.",
+						"focus": "ninguém fala",
+						"distractors": [
+							"ninguém não fala",
+							"não ninguém fala",
+							"ninguém falam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"não",
+					"nada",
+					"ninguém",
+					"nunca",
+					"nem"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Asking questions",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Bertanya: Falas inglês? Onde é que moras?",
+				"summary": "Ubah ayat penyata menjadi soalan ya/tidak hanya dengan menaikkan nada di hujung: Falas inglês? Untuk soalan lain, mulakan dengan kata tanya (onde, quem, quando, como, quanto, qual, o que), yang di Portugal sangat kerap diikuti é que.",
+				"pattern": [
+					"ya/tidak: Falas inglês? (kata-kata sama seperti ayat penyata, nada naik)",
+					"kata tanya + kata kerja: Onde moras? Quantas línguas falas?",
+					"kata tanya + é que + kata kerja: Onde é que moras? Porque é que estudas português?"
+				],
+				"body": [
+					"Soalan ya/tidak menggunakan kata-kata yang sama seperti ayat penyata. Hanya nadanya berubah: suara naik di hujung, seperti dalam pertuturan Melayu (Awak tinggal di sini?). Falas inglês. (Awak bercakap bahasa Inggeris.) menjadi Falas inglês? (Awak bercakap bahasa Inggeris?). Anda tidak perlu menambah kata seperti adakah atau -kah, dan subjek dengan kata kerja tidak perlu ditukar tempat: A Rita mora em Braga? (Adakah Rita tinggal di Braga?). Untuk soalan yang sopan, gunakan o senhor (kepada lelaki) atau a senhora (kepada wanita) dengan kata kerja orang ketiga: O senhor fala inglês? (Encik bercakap bahasa Inggeris?). Sangat kerap o senhor atau a senhora digugurkan: Fala inglês? sama sopannya. Bentuk falas, moras, bebes dan estudas dalam pelajaran ini ialah bentuk tu (sapaan tidak formal), untuk kawan, keluarga dan kanak-kanak. Elakkan você dengan orang yang tidak dikenali di Portugal; kata ini boleh terasa kasar. Di Brazil, você ialah kata sapaan harian.",
+					"Untuk soalan lain, mulakan dengan kata tanya: o que, atau que sahaja (apa), quem (siapa), onde (di mana), quando (bila), como (bagaimana), quanto (berapa) dan qual (yang mana, apa). Quanto bersesuaian dengan kata nama selepasnya: quanto, quanta, quantos, quantas, seperti dalam Quantas línguas falas? (Berapa bahasa yang awak kuasai?). Apabila berdiri sendiri dan bermaksud berapa banyak atau berapa harga, bentuknya kekal quanto: Quanto custa? (Berapa harganya?) Qual, jamaknya quais, meminta anda memilih satu daripada satu set. Gunakannya sebelum é + kata nama apabila anda mahukan maklumat tertentu: Qual é a capital de Portugal? (Apakah ibu negara Portugal?) Qual é o teu número? (Apakah nombor awak?) Namun, untuk bertanya apa sesuatu itu, atau maksud sesuatu kata, gunakan o que: O que é isto? (Apakah ini?), bukan Qual é isto? Kedua-duanya boleh menjadi apakah dalam bahasa Melayu, jadi berhati-hati. Que juga boleh terletak terus sebelum kata nama: Que horas são? (Pukul berapa sekarang?), Que dia é hoje? (Hari ini hari apa?). Di Portugal, orang sangat kerap menambah é que selepas kata tanya, dalam pertuturan dan dalam tulisan harian: Onde é que moras? (Di mana awak tinggal?), O que é que bebes? (Awak nak minum apa?), Quando é que chegas? (Bila awak sampai?). É que tidak menambah makna; ungkapan ini cuma terdengar semula jadi. Selepas é que, subjek biasanya terletak sebelum kata kerja: Onde é que a Ana mora? (Onde é que mora a Ana? juga betul.) Tanpa é que, subjek biasanya terletak selepas kata kerja: Onde mora a Ana? (Onde a Ana mora? ialah bentuk Brazil.) Di hujung soalan, o que menjadi o quê, dengan tanda aksen: Bebes o quê? (Awak nak minum apa?)",
+					"Bertanya sebab memerlukan perhatian. Di awal soalan, katakan porque é que (porque sahaja juga betul, tetapi porque é que lebih lazim dalam pertuturan): Porque é que estudas português? (Kenapa awak belajar bahasa Portugis?). Di hujung soalan, atau apabila berdiri sendiri, katakan porquê, dengan tanda aksen (tekanan pada suku kata akhir, /puɾˈke/; porque bertekanan pada suku kata pertama, /ˈpuɾkɨ/): Estudas português porquê? atau Porquê? sahaja. Jawapannya bermula dengan porque (kerana): Porque moro em Lisboa. Jadi, bezakan tiga bentuk ini: porque é que (kenapa, di awal), porquê (kenapa, di hujung atau sendiri) dan porque (kerana). Di Brazil, kata tanya ini sering ditulis por que; di Portugal, tulis porque é que atau porque di awal dan porquê di hujung."
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "O senhor fala inglês?",
+						"translation": "Encik boleh bercakap bahasa Inggeris? (sopan, kepada seorang lelaki)",
+						"focus": "fala",
+						"distractors": [
+							"falas",
+							"falo",
+							"falam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Onde é que moras?",
+						"translation": "Di mana awak tinggal?",
+						"focus": "é que",
+						"distractors": [
+							"que é",
+							"é o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "O que é que bebes?",
+						"translation": "Awak nak minum apa?",
+						"focus": "O que é que",
+						"distractors": [
+							"O que é",
+							"Que é o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Quantas línguas falas?",
+						"translation": "Berapa bahasa yang awak kuasai?",
+						"focus": "Quantas",
+						"distractors": [
+							"Quantos",
+							"Quanto",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Qual é a capital de Portugal?",
+						"translation": "Apakah ibu negara Portugal?",
+						"focus": "Qual",
+						"distractors": [
+							"Quais",
+							"Quem",
+							"Quantos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Porque é que estudas português?",
+						"translation": "Kenapa awak belajar bahasa Portugis?",
+						"focus": "Porque é que",
+						"distractors": [
+							"Porquê é que",
+							"Porque é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Estudas português porquê?",
+						"reading": "/ɨʃˈtudɐʃ puɾtuˈɡeʃ puɾˈke/",
+						"translation": "Awak belajar bahasa Portugis kenapa?",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "de and em with the article: do, na, num",
+			"lesson": {
+				"id": "a1-contractions-de-em",
+				"level": "a1",
+				"title": "Cantuman de dan em: do, da, no, na, num, dele",
+				"summary": "De (dari, daripada, milik) dan em (di, dalam, pada) bercantum dengan artikel yang mengikutinya menjadi satu kata: do, da, no, na, num, numa. De juga bercantum dengan ele dan ela menjadi dele dan dela (miliknya).",
+				"pattern": [
+					"de + o, a, os, as = do, da, dos, das",
+					"em + o, a, os, as = no, na, nos, nas; em + um, uma = num, numa",
+					"de + ele, ela, eles, elas = dele, dela, deles, delas"
+				],
+				"body": [
+					"De (dari, daripada, milik) dan em (di, dalam, pada) bercantum dengan artikel tentu yang mengikutinya, dan kedua-duanya menjadi satu kata. Dalam ayat seperti ini, cantuman itu wajib: jangan sebut atau tulis de o atau em a. De + o = do, de + a = da, de + os = dos, de + as = das. Em + o = no, em + a = na, em + os = nos, em + as = nas. Jadi: Sou do Porto (Saya berasal dari Porto), as praias do Algarve (pantai-pantai di Algarve), O livro está na mesa (Buku itu ada di atas meja), Os livros estão nas malas (Buku-buku itu ada di dalam beg pakaian). Ingat bahawa kebanyakan nama bandar tidak mempunyai artikel, jadi tiada apa-apa yang bercantum: Sou de Lisboa, Moro em Faro. Namun, o Porto dan o Algarve mempunyainya, jadi katakan do Porto, no Algarve. Nama negara berbeza-beza: Sou da Alemanha, dos Estados Unidos, do Brasil, tetapi Sou de Portugal, Moro em Inglaterra. Di Portugal, Inglaterra, França dan Espanha biasanya tanpa artikel selepas em dan de: Moro em Espanha, Sou de França. Na Inglaterra dan na França ialah bentuk yang biasa di Brazil. Sebagai subjek ayat, nama-nama ini mengekalkan artikel: A Inglaterra é bonita.",
+					"Em juga bercantum dengan artikel tak tentu: em + um = num, em + uma = numa, dan dalam bentuk jamak nuns, numas. Di Portugal, num dan numa biasa dalam pertuturan dan tulisan: Moro num apartamento pequeno (Saya tinggal di sebuah apartmen kecil), Trabalho numa escola (Saya bekerja di sebuah sekolah). Di Brazil, em um dan em uma lazim dalam tulisan. De juga boleh bercantum dengan um dan uma (dum, duma). Dalam pertuturan, de um dan dum sama bunyinya; dalam tulisan, de um dan de uma ialah bentuk yang lazim: de um amigo (milik seorang kawan). De bercantum juga dengan ele, ela, eles dan elas: dele, dela, deles, delas. Inilah cara paling jelas untuk menyatakan milik dia atau milik mereka, dan cara yang lazim dalam pertuturan harian di Portugal. Seu dan sua juga boleh merujuk kepada milik dia, seperti dalam O João vendeu a sua casa (João menjual rumahnya), tetapi kedua-duanya juga kata milik untuk você dan o senhor / a senhora (anda, encik, puan), jadi o seu carro boleh mengelirukan; o carro dele tidak. Dele dan dela terletak selepas kata nama, seperti dia dalam rumah dia, dan mengikut pemilik, bukan benda yang dimiliki: a casa dela (rumah dia, milik perempuan), o carro dele (kereta dia, milik lelaki). Perhatikan vokalnya: dela dan delas mempunyai e terbuka, /ˈdɛlɐ/, manakala dele dan deles mempunyai e tertutup, /ˈdelɨ/. Artikel di hadapan tetap mengikut benda yang dimiliki: a casa dele (rumah dia, milik lelaki).",
+					"Berhati-hati dengan kata yang serupa. No (di, dalam + artikel) ialah kata pendek tanpa tekanan, /nu/, manakala não (tidak, bukan) sengau dan bertekanan, /ˈnɐ̃w̃/. Kedua-duanya boleh muncul berdekatan: Não moro no centro (Saya tidak tinggal di pusat bandar). Begitu juga, do (dari, milik + artikel), /du/, bukan dou (saya memberi), /ˈdo/, yang merupakan kata kerja. Ujian mudah: no dan do terletak sebelum kata nama, seperti dalam no centro dan do Porto, manakala não terletak sebelum kata kerja (não moro) dan dou sendiri ialah kata kerja."
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-de-em-1",
+						"text": "Sou do Porto.",
+						"translation": "Saya berasal dari Porto.",
+						"focus": "do",
+						"distractors": [
+							"da",
+							"de o",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-2",
+						"text": "O livro está na mesa.",
+						"translation": "Buku itu ada di atas meja.",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"em a",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-3",
+						"text": "Moro num apartamento pequeno.",
+						"translation": "Saya tinggal di sebuah apartmen kecil.",
+						"focus": "num",
+						"distractors": [
+							"numa",
+							"no um",
+							"dum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-4",
+						"text": "A casa dela é grande.",
+						"reading": "/ɐ ˈkazɐ ˈdɛlɐ ˈɛ ˈɡɾɐ̃dɨ/",
+						"translation": "Rumah dia besar. (dia: perempuan)",
+						"focus": "dela",
+						"distractors": [
+							"de ela",
+							"da ela",
+							"nela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-5",
+						"text": "As praias do Algarve são bonitas.",
+						"translation": "Pantai-pantai di Algarve cantik.",
+						"focus": "do",
+						"distractors": [
+							"da",
+							"dos",
+							"de o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-6",
+						"text": "Os livros estão nas malas.",
+						"translation": "Buku-buku itu ada di dalam beg-beg pakaian.",
+						"focus": "nas",
+						"distractors": [
+							"nos",
+							"na",
+							"em as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-7",
+						"text": "Não moro no centro.",
+						"reading": "/ˈnɐ̃w̃ ˈmɔɾu nu ˈsẽtɾu/",
+						"translation": "Saya tidak tinggal di pusat bandar.",
+						"focus": "no",
+						"distractors": [
+							"não",
+							"na",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "a and por with the article: ao, à, pelo",
+			"lesson": {
+				"id": "a1-contractions-a-por",
+				"level": "a1",
+				"title": "A dan por dengan artikel: ao, à, aos, às, pelo, pela",
+				"summary": "Kata sendi nama a (ke, kepada, pada) bercantum dengan artikel menjadi ao, à, aos, às, dan por (melalui, oleh, untuk) menjadi pelo, pela, pelos, pelas. Anda memerlukannya untuk menyatakan destinasi, menyebut waktu dan mengucapkan terima kasih.",
+				"pattern": [
+					"a + o, a, os, as = ao, à, aos, às",
+					"por + o, a, os, as = pelo, pela, pelos, pelas",
+					"Vou ao café. Vou à praia. A aula é às nove. Passo pelo parque."
+				],
+				"body": [
+					"Kata sendi nama a (ke, kepada, pada) bercantum dengan artikel tentu, sama seperti de dan em: a + o = ao, a + a = à, a + os = aos, a + as = às. Dalam frasa seperti ini, cantuman itu wajib: jangan gunakan a o atau a a. Vou ao café (Saya pergi ke kafe), Vou à praia (Saya pergi ke pantai), Amanhã telefono aos pais da Rita (Esok saya akan menelefon ibu bapa Rita). Tanda aksen grave pada à dan às menunjukkan dua hal: dua a telah bergabung menjadi satu, dan vokalnya terbuka, /a/, seperti a dalam makan. Artikel a biasa dan kata sendi nama a biasa ialah /ɐ/ yang pendek dan tertutup. Jadi, bunyi à praia berbeza daripada a praia (pantai itu). Às juga digunakan untuk menyebut waktu: A aula começa às nove (Kelas bermula pada pukul sembilan). Pukul satu, tengah hari dan tengah malam adalah tunggal: à uma (pada pukul satu), ao meio-dia (pada waktu tengah hari), à meia-noite (pada waktu tengah malam).",
+					"Por (melalui, sepanjang, oleh, untuk) juga bercantum dengan artikel, tetapi bentuknya berubah: por + o = pelo, por + a = pela, por + os = pelos, por + as = pelas. Dalam frasa seperti ini, jangan gunakan por o atau por a. Gunakannya untuk menyatakan laluan melalui atau melepasi sesuatu tempat, Passamos pelo parque (Kami lalu di taman), dan dalam ucapan terima kasih: Obrigado pela ajuda (Terima kasih atas bantuan itu). Wanita berkata Obrigada.",
+					"Hal yang sering mengelirukan pelajar ialah nama bandar. Kebanyakan nama bandar tidak mempunyai artikel, jadi tiada apa-apa untuk dicantumkan dengan a, dan anda menggunakan a biasa, dengan /ɐ/ tertutup: Amanhã vou a Lisboa (Esok saya akan pergi ke Lisbon). Hanya tempat yang mempunyai artikel mengambil ao atau à: Vou ao Porto, Vou ao Algarve, Vou à praia. Dalam bahasa Melayu, ke tidak berubah, jadi tanya diri anda sama ada tempat itu biasanya didahului o atau a: o café, a praia, o Porto, ya; Lisboa, Faro, Braga, tidak. Hal yang sama berlaku bagi negara: Vou à Alemanha, Vou ao Brasil, tetapi Vou a Portugal, Vou a Inglaterra. À Lisboa adalah salah. Di Brazil, anda mungkin mendengar vou na praia; di Portugal, katakan vou à praia. Anda juga akan mendengar para, terutamanya untuk tempoh yang lebih lama: vou para Lisboa (saya pergi ke Lisbon, untuk menetap). Casa yang bermaksud rumah sendiri tidak mempunyai artikel: vou para casa (saya balik ke rumah), estou em casa (saya di rumah). Di Portugal, hal ini sering kekal dengan nama seseorang: vou a casa da Ana (saya pergi ke rumah Ana), walaupun anda juga akan mendengar à casa da Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-a-por-1",
+						"text": "Vou ao café.",
+						"translation": "Saya pergi ke kafe.",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"a o",
+							"aos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-2",
+						"text": "Vou à praia amanhã.",
+						"reading": "/ˈvo a ˈpɾajɐ ɐmɐˈɲɐ̃/",
+						"translation": "Esok saya akan pergi ke pantai.",
+						"focus": "à praia",
+						"distractors": [
+							"a praia",
+							"ao praia",
+							"às praia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-3",
+						"text": "A aula começa às nove.",
+						"translation": "Kelas bermula pada pukul sembilan.",
+						"focus": "às",
+						"distractors": [
+							"as",
+							"à",
+							"aos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-4",
+						"text": "Amanhã telefono aos pais da Rita.",
+						"translation": "Esok saya akan menelefon ibu bapa Rita.",
+						"focus": "aos",
+						"distractors": [
+							"às",
+							"ao",
+							"a os"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-5",
+						"text": "Passamos pelo parque.",
+						"translation": "Kami lalu di taman.",
+						"focus": "pelo",
+						"distractors": [
+							"pela",
+							"por o",
+							"pelos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-6",
+						"text": "Obrigado pela ajuda.",
+						"translation": "Terima kasih atas bantuan itu.",
+						"focus": "pela",
+						"distractors": [
+							"pelo",
+							"por a",
+							"para a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-7",
+						"text": "Amanhã vou a Lisboa.",
+						"reading": "/ɐmɐˈɲɐ̃ ˈvo ɐ liʒˈboɐ/",
+						"translation": "Esok saya akan pergi ke Lisbon.",
+						"focus": "a Lisboa",
+						"distractors": [
+							"à Lisboa",
+							"ao Lisboa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1572 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The verb be: I am, you are, she is",
+			"lesson": {
+				"id": "a1-be",
+				"level": "a1",
+				"title": "Veiksmažodis be: I am, you are, she is",
+				"summary": "Be (būti) esamajame laike turi tris formas: am, are, is. Kalbant jos beveik visada sutraukiamos (I'm, you're, she's). Neigiama su not, klausiama sukeičiant žodžius (Are you tired?). Praleisti be negalima. Su be sakomas ir amžius, alkis, šaltis, teisumas.",
+				"pattern": [
+					"I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+					"Neiginys: I'm not, you aren't, she isn't; klausimas: Are you tired? Is she at home?",
+					"Teigiamas trumpasis atsakymas nesutraukiamas: Yes, I am. (ne Yes, I'm.)"
+				],
+				"body": [
+					"Be (būti) yra svarbiausias anglų kalbos veiksmažodis ir, kaip ir lietuviškas būti, netaisyklingas. Esamajame laike jis turi tik tris formas: I am (aš esu), he is, she is, it is (jis, ji yra) ir are visiems kitiems: you are (tu esi, jūs esate), we are (mes esame), they are (jie, jos yra). Lietuviškai esu ar yra dažnai praleidžiame (Aš pavargęs), o angliškai be būtinas: I'm tired, ne I tired. Šnekamojoje kalboje ir laisvo stiliaus tekstuose formos beveik visada sutraukiamos: I'm, you're, he's, she's, it's, we're, they're. Apostrofas rašomas ten, kur trūksta raidės. Todėl I am tired (aš esu pavargęs) skamba pabrėžtinai arba oficialiai; kasdien sakoma I'm tired. Atkreipkite dėmesį į rašybą: they're (jie yra) tariama taip pat kaip their (jų) ir there (ten), bet reiškia visai ką kita.",
+					"Neiginys sudaromas su not (ne) iškart po be: I'm not hungry (aš nealkanas). Su is ir are dar yra trumposios formos isn't ir aren't: She isn't at home (jos nėra namie), We aren't ready (mes nepasiruošę). I am tokios formos neturi; visada sakoma I'm not. Klausimui anglų kalboje nereikia žodelio, atitinkančio ar: tiesiog sukeičiami veiksnys ir be. You are tired virsta Are you tired? (Ar tu pavargęs?), She is a teacher virsta Is she a teacher? (Ar ji mokytoja?). Klausimuose ir neiginiuose be nereikia pagalbinio veiksmažodžio do; Do you be tired? yra klaida. Do vartojamas tik raginimuose: Don't be late! (Nevėluok!)",
+					"Į klausimą, į kurį atsakoma taip arba ne, anglai mėgsta atsakyti trumpuoju atsakymu, pakartojančiu veiksmažodį: Are you tired? Yes, I am. (Taip.) arba No, I'm not. (Ne.) Is it cold? Yes, it is. Teigiamame trumpajame atsakyme be sutraukti negalima, nes sakinio gale jis kirčiuojamas: Yes, I am, ne Yes, I'm; Yes, she is, ne Yes, she's. Neigiamame atsakyme trumposios formos įprastos: No, she isn't. Lietuviškai pakanka taip arba ne, o angliškai vien Yes ar No dažnai skamba šaltai, beveik nemandagiai.",
+					"Kai kuriuos dalykus, kuriuos lietuviškai sakome su naudininku ar kitu veiksmažodžiu, anglai sako su be. Amžius: I'm thirty (man trisdešimt) arba I'm thirty years old, bet niekada I have thirty. Alkis ir troškulys: I'm hungry (noriu valgyti, esu alkanas), I'm thirsty (noriu gerti). Šaltis ir karštis: I'm cold (man šalta), I'm hot (man karšta); veiksnys čia yra I, o I have cold yra klaida. Teisumas: You're right (tu teisus), You're wrong (tu klysti); You have right nesakoma. Čia priklauso ir I'm afraid (aš bijau). Įsiminkite šiuos posakius kaip pastovius junginius su be."
+				],
+				"examples": [
+					{
+						"id": "a1-be-1",
+						"text": "My daughter is six.",
+						"translation": "Mano dukrai šešeri metai.",
+						"focus": "is",
+						"distractors": [
+							"has",
+							"are",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-2",
+						"text": "Are you tired? – Yes, I am.",
+						"translation": "„Ar tu pavargęs?“ – „Taip.“",
+						"focus": "I am",
+						"distractors": [
+							"I'm",
+							"I are",
+							"I is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-3",
+						"text": "We aren't hungry, thanks.",
+						"translation": "Mes nealkani, ačiū.",
+						"focus": "aren't",
+						"distractors": [
+							"isn't",
+							"don't",
+							"not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-4",
+						"text": "I'm cold. Can you close the window?",
+						"translation": "Man šalta. Ar gali uždaryti langą?",
+						"focus": "I'm",
+						"distractors": [
+							"I have",
+							"I've",
+							"Me is"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-5",
+						"text": "She isn't at home. She's at work.",
+						"translation": "Jos nėra namie. Ji darbe.",
+						"focus": "isn't",
+						"distractors": [
+							"not",
+							"doesn't",
+							"aren't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-6",
+						"text": "Is your sister a teacher?",
+						"translation": "Ar tavo sesuo mokytoja?",
+						"focus": "Is",
+						"distractors": [
+							"Does",
+							"Are",
+							"Am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-7",
+						"text": "You're right, the shop is closed on Sundays.",
+						"translation": "Tu teisus, sekmadieniais parduotuvė uždaryta.",
+						"focus": "You're right",
+						"distractors": [
+							"You have right",
+							"You've right",
+							"Your right"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-8",
+						"text": "They're from Manchester.",
+						"translation": "Jie iš Mančesterio.",
+						"focus": "They're",
+						"distractors": [
+							"Their",
+							"They",
+							"There"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Personal pronouns: I and me, she and her",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Asmeniniai įvardžiai: I ir me, she ir her",
+				"summary": "Anglų kalboje yra veiksnio įvardžiai (I, you, he, she, it, we, they) ir papildinio įvardžiai (me, you, him, her, it, us, them). Veiksnys būtinas visada, net It's raining, išskyrus raginimus (Sit down!). You reiškia ir tu, ir jūs, it vartojamas daiktams ir gyvūnams, o I visada rašomas didžiąja raide.",
+				"pattern": [
+					"Veiksnys: I, you, he, she, it, we, they",
+					"Papildinys: me, you, him, her, it, us, them (She likes him. Can you help me?)",
+					"Daiktai ir gyvūnai: it (Where's my key? I can't find it.)"
+				],
+				"body": [
+					"Veikėjas yra veiksnys ir stovi prieš veiksmažodį: I (aš), you (tu, jūs), he (jis), she (ji), it (jis, ji, tai), we (mes), they (jie, jos). Jeigu asmuo yra papildinys (dažniausiai po veiksmažodžio) arba eina po prielinksnio, pavyzdžiui, with (su) ar for (dėl, skirta kam), vartojama papildinio forma: me (mane, man), you (tave, tau, jus, jums), him (jį, jam), her (ją, jai), it (jį, ją, jam, jai), us (mus, mums), them (juos, jas, jiems, joms). Taigi anglų kalba neskiria galininko ir naudininko: ir Can you help me? (Ar gali man padėti?), ir She knows me (Ji mane pažįsta) turi tą patį me. I (aš) visada rašomas didžiąja raide, net sakinio viduryje: Can I sit here? (Ar galiu čia atsisėsti?)",
+					"Angliškam sakiniui visada reikia veiksnio; be jo apsieina tik raginimai, pavyzdžiui, Sit down! (Sėskis!). Kalbant apie orą ir laiką veiksnys yra it, nors lietuviškai jokio įvardžio nėra: It's raining (lyja), It's late (vėlu). Lietuviams tai sunku, nes mes įvardį dažnai praleidžiame: asmenį rodo galūnė (einu, eini). Angliška veiksmažodžio forma apie asmenį beveik nieko nepasako, todėl Is raining arba Am tired yra klaida.",
+					"You yra vienintelis anglų kalbos kreipinys: jis reiškia ir tu, ir jūs, tiek keliems žmonėms, tiek mandagiai vienam. Mandagumą ar artumą rodo tokie žodžiai kaip please (prašau), Mr (ponas) arba vardas, o ne įvardis. Children, are you ready? (Vaikai, ar jūs pasiruošę?) ir Are you Mrs Brown? (Ar jūs ponia Brown?) turi tą patį you. Veiksmažodžio forma irgi ta pati: you are, nesvarbu, ar žmogus vienas, ar jų dvidešimt.",
+					"Lietuviškai kiekvienas daiktavardis turi giminę, todėl raktas yra jis, o rankinė – ji. Angliškai daiktas visada it: Where's my key? I can't find it. (Kur mano raktas? Negaliu jo rasti.) Kelis daiktus ar žmones nurodo they ir them. He (jis) ir she (ji) skirti žmonėms; gyvūnams vartojamas it, nebent kalbama apie savo augintinį, kuris dažnai vadinamas he arba she. Taigi jei lietuviškas jis ar ji reiškia daiktą, angliškai sakykite ne he ar she, o it."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Can you help me, please?",
+						"translation": "Ar gali man padėti, prašau?",
+						"focus": "me",
+						"distractors": [
+							"I",
+							"my",
+							"mine"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "It's raining again.",
+						"translation": "Vėl lyja.",
+						"focus": "It's",
+						"distractors": [
+							"Is",
+							"There's"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Where's my key? I can't find it.",
+						"translation": "Kur mano raktas? Negaliu jo rasti. (kalbama apie daiktą)",
+						"focus": "it",
+						"distractors": [
+							"him",
+							"he",
+							"them"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "This is my sister. She works in a hospital.",
+						"translation": "Tai mano sesuo. Ji dirba ligoninėje.",
+						"focus": "She",
+						"distractors": [
+							"Her",
+							"It",
+							"He"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Our neighbours are nice. We often see them in the garden.",
+						"translation": "Mūsų kaimynai malonūs. Dažnai matome juos sode.",
+						"focus": "them",
+						"distractors": [
+							"they",
+							"their",
+							"us"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Can I sit here?",
+						"translation": "Ar galiu čia atsisėsti?",
+						"focus": "I",
+						"distractors": [
+							"i",
+							"me",
+							"my"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Children, are you ready?",
+						"translation": "Vaikai, ar jūs pasiruošę?",
+						"focus": "you",
+						"distractors": [
+							"your",
+							"you're",
+							"yours"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-8",
+						"text": "I like Anna, but I don't know her very well.",
+						"translation": "Man patinka Ana, bet aš jos gerai nepažįstu.",
+						"focus": "her",
+						"distractors": [
+							"she",
+							"hers"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"I",
+					"me",
+					"you",
+					"he",
+					"him",
+					"she",
+					"her",
+					"it",
+					"we",
+					"us",
+					"they",
+					"them"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "a and an",
+			"lesson": {
+				"id": "a1-a-an",
+				"level": "a1",
+				"title": "Nežymimasis artikelis: a ir an",
+				"summary": "A ir an reiškia maždaug vienas, kažkoks; lietuvių kalba artikelių neturi. A rašomas prieš priebalsio garsą, an – prieš balsio garsą; svarbus tarimas, ne rašyba (an hour, a university). A būtinas ir prieš profesijas (She's a doctor). Daugiskaitoje jo nėra (cats).",
+				"pattern": [
+					"a + priebalsio garsas: a car, a university, a European; an + balsio garsas: an apple, an hour",
+					"Profesija ir apibūdinimas su a: She's a doctor. He's a nice man.",
+					"Daugiskaita be artikelio: a cat, bet cats (ne a cats)"
+				],
+				"body": [
+					"Nežymimasis artikelis yra a arba an. Lietuvių kalboje artikelių nėra, todėl jį lengva pamiršti: automobilis angliškai yra a car. Artikelis nesikeičia pagal giminę ar linksnį, nes anglų kalbos daiktavardžiai gramatinės giminės neturi ir nelinksniuojami taip kaip mūsų: a car (automobilis), a house (namas) ir a woman (moteris) turi tą patį artikelį. A reiškia vienas, bet beveik visada tariamas silpnai, kaip trumpas neaiškus garsas ə. Norint pabrėžti skaičių, sakoma one: one coffee, not two (viena kava, ne dvi).",
+					"Ar rinktis a, ar an, lemia pirmasis kito žodžio garsas, o ne raidė. Prieš priebalsio garsą vartojamas a, prieš balsio garsą – an: an apple (obuolys), an old house (senas namas), an egg (kiaušinis). Kai kurių žodžių rašyba klaidina. Hour (valanda) prasideda netariamu h, todėl an hour; taip pat an honest man (sąžiningas žmogus). O university (universitetas) ir European (europietiškas) prasideda garsu j, kaip lietuviškas jau, todėl a university ir a European city. A one-way ticket (bilietas į vieną pusę) irgi turi a, nes one prasideda garsu w. Visada svarbus žodis, einantis iškart po artikelio: an apple, bet a big apple.",
+					"Sakant profesiją ar apibūdinant žmogų ar daiktą, anglų kalboje reikia artikelio: She's a doctor (ji gydytoja), I'm a student (aš studentas), My brother is an engineer (mano brolis inžinierius). She's doctor yra tipiška klaida tų, kurių gimtojoje kalboje čia artikelio nėra. Tas pats galioja apibūdinimui su būdvardžiu: He's a nice man (jis malonus žmogus), It's an old car (tai senas automobilis).",
+					"Daugiskaitoje nežymimojo artikelio nėra: a cat (katė), bet two cats (dvi katės) arba tiesiog cats. A cats yra klaida, nes a reiškia vienas. Neapibrėžtam kiekiui pasakyti vartojamas some (keletas, šiek tiek), su kuriuo susipažinsite vėlesnėje pamokoje."
+				],
+				"examples": [
+					{
+						"id": "a1-a-an-1",
+						"text": "I'll be back in an hour.",
+						"translation": "Grįšiu po valandos.",
+						"focus": "an hour",
+						"distractors": [
+							"a hour",
+							"hour"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-2",
+						"text": "She's a doctor.",
+						"translation": "Ji gydytoja.",
+						"focus": "a doctor",
+						"distractors": [
+							"doctor",
+							"an doctor"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-3",
+						"text": "Would you like an apple?",
+						"translation": "Ar norėtum obuolio?",
+						"focus": "an apple",
+						"distractors": [
+							"a apple",
+							"an apples"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-4",
+						"text": "Oxford is a university town.",
+						"translation": "Oksfordas yra universitetinis miestas.",
+						"focus": "a university",
+						"distractors": [
+							"an university",
+							"university"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-5",
+						"text": "He's a nice man.",
+						"translation": "Jis malonus žmogus.",
+						"focus": "a nice man",
+						"distractors": [
+							"nice man",
+							"an nice man",
+							"a nice men"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-6",
+						"text": "My aunt has two cats and a dog.",
+						"translation": "Mano teta turi dvi kates ir šunį.",
+						"focus": "two cats",
+						"distractors": [
+							"two cat",
+							"two a cats"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-7",
+						"text": "It's an old house, but I love it.",
+						"translation": "Tai senas namas, bet aš jį myliu.",
+						"focus": "an old house",
+						"distractors": [
+							"a old house",
+							"old house"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-8",
+						"text": "She works for a European company.",
+						"translation": "Ji dirba Europos įmonėje. (vienoje iš daugelio)",
+						"focus": "a European",
+						"distractors": [
+							"an European",
+							"European"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"a",
+					"an"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "the: known things",
+			"lesson": {
+				"id": "a1-the",
+				"level": "a1",
+				"title": "Žymimasis artikelis the: kai abu žino, apie ką kalbama",
+				"summary": "The vartojamas su bet kuriuo daiktavardžiu, vienaskaitos ir daugiskaitos, kai abu pašnekovai žino, apie ką kalbama: daiktas jau paminėtas, jis vienintelis (the sun) arba tai aišku iš situacijos. Minint pirmą kartą vartojamas a.",
+				"pattern": [
+					"the + daiktavardis, kurį abu žino: the sun, the kitchen, the salt",
+					"pirma a, paskui the: There's a café in my street. The café is very small.",
+					"Tarimas: ðə prieš priebalsio garsą (the car), ði prieš balsio garsą (the apple)"
+				],
+				"body": [
+					"The yra žymimasis artikelis: the man (vyras), the woman (moteris), the house (namas), the children (vaikai). Jo forma viena visoms giminėms, visoms sakinio vietoms ir daugiskaitai, todėl derinti nieko nereikia. Lietuviams sunku kitkas: mūsų kalboje artikelio nėra, o tai, kad daiktas žinomas, paprastai aišku iš konteksto. Kartais panašią reikšmę perteikia žodis tas arba įvardžiuotinis būdvardis (senasis namas), bet the vartojamas daug dažniau.",
+					"The vartojamas tada, kai ir kalbantysis, ir klausytojas žino, kuris daiktas turimas galvoje. Taip yra, kai jis tik vienas: the sun (saulė), the sky (dangus). Arba kai tai aišku iš situacijos: Is your mother in the kitchen? (Ar tavo mama virtuvėje?), nes bute yra viena virtuvė; Can you pass the salt? (Ar gali paduoti druską?), nes druska stovi ant stalo. Arba kai daiktą tiksliai nusako papildomi žodžiai: the man in the blue coat (vyras mėlynu paltu).",
+					"Ką nors minint pirmą kartą vartojamas a; po to daiktas jau žinomas ir gauna the: There's a café in my street. The café is very small. (Mano gatvėje yra kavinė. Ta kavinė labai maža.) Angliškai prieš skaičiuojamąjį daiktavardį vienaskaitoje beveik visada reikia artikelio arba tokio žodžio kaip my (mano); Sun is hot arba I can't find key yra klaida, nors lietuviškai Saulė karšta ir Nerandu rakto yra taisyklingi sakiniai.",
+					"The dažniausiai tariamas silpnai. Prieš priebalsio garsą jis skamba ðə: the car, the university. Prieš balsio garsą tariama ði, su trumpu i: the apple, the hour. Th čia yra skardusis garsas ð, kurio lietuvių kalboje nėra: liežuvio galiukas švelniai įkišamas tarp dantų. Tai nei d, nei z."
+				],
+				"examples": [
+					{
+						"id": "a1-the-1",
+						"text": "The sun is very hot today.",
+						"translation": "Saulė šiandien labai karšta.",
+						"focus": "The sun",
+						"distractors": [
+							"A sun",
+							"Sun"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-2",
+						"text": "There's a café in my street. The café is very small.",
+						"translation": "Mano gatvėje yra kavinė. Ta kavinė labai maža.",
+						"focus": "The café",
+						"distractors": [
+							"A café",
+							"Café"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-3",
+						"text": "Is your mother in the kitchen?",
+						"translation": "Ar tavo mama virtuvėje? (namų virtuvė, aišku kuri)",
+						"focus": "the kitchen",
+						"distractors": [
+							"a kitchen",
+							"kitchen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-4",
+						"text": "We saw a film last night. The film was really good.",
+						"translation": "Vakar vakare žiūrėjome filmą. Tas filmas buvo tikrai geras.",
+						"focus": "The film",
+						"distractors": [
+							"A film",
+							"Film"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-5",
+						"text": "Who is the man in the blue coat?",
+						"translation": "Kas tas vyras mėlynu paltu?",
+						"focus": "the man",
+						"distractors": [
+							"a man",
+							"man"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-6",
+						"text": "Can you pass the salt, please?",
+						"translation": "Ar gali paduoti druską, prašau? (ji stovi ant stalo)",
+						"focus": "the salt",
+						"distractors": [
+							"a salt",
+							"salt"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"the"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Plural nouns",
+			"lesson": {
+				"id": "a1-plurals",
+				"level": "a1",
+				"title": "Daiktavardžių daugiskaita: cats, boxes, cities, children",
+				"summary": "Dažniausiai pridedama -s (cats). Po s, x, sh, ch rašoma -es (boxes, watches), priebalsis + y virsta -ies (cities, bet days), kai kurie žodžiai su -f gauna -ves (knives). Kai kurie daiktavardžiai netaisyklingi (children, feet, people), kiti nesikeičia (sheep, fish).",
+				"pattern": [
+					"-s: cat, cats; -es po s x sh ch: box, boxes; priebalsis + y: city, cities (bet day, days)",
+					"-f / -fe virsta -ves: knife, knives; leaf, leaves",
+					"netaisyklingi: man, men; child, children; foot, feet; person, people; nesikeičia: sheep, fish"
+				],
+				"body": [
+					"Daugiskaita anglų kalboje daug paprastesnė negu lietuvių: beveik visi daiktavardžiai tiesiog gauna -s. A car, two cars (du automobiliai); a book, three books (trys knygos). Lietuviškai po skaitvardžio kartais reikia kilmininko (dešimt knygų), o angliškai lieka ta pati daugiskaitos forma: ten books. Jei žodis baigiasi s, x, sh arba ch, pridedama -es, kad būtų galima ištarti, ir atsiranda atskiras skiemuo: bus, buses (autobusai); box, boxes (dėžės); dish, dishes (lėkštės, patiekalai); watch, watches (laikrodžiai). Artikelis the daugiskaitoje nesikeičia.",
+					"Jei žodis baigiasi priebalsiu + y, vietoj y rašoma -ies: city, cities (miestai); baby, babies (kūdikiai); country, countries (šalys). Jei prieš y yra balsis, y lieka: day, days (dienos); boy, boys (berniukai); key, keys (raktai). Daugelis žodžių su -f arba -fe daugiskaitoje turi -ves: knife, knives (peiliai); leaf, leaves (lapai); wife, wives (žmonos); half, halves (pusės). F čia virsta skardžiuoju v.",
+					"Kai kurie dažni žodžiai yra netaisyklingi, juos reikia išmokti: man, men (vyrai); woman, women (moterys), women tariama maždaug wimin; child, children (vaikai); foot, feet (pėdos, kojos); tooth, teeth (dantys); mouse, mice (pelės). Childrens arba feets yra klaida: daugiskaita čia pažymėta du kartus. Keli gyvūnų pavadinimai atskiros daugiskaitos formos neturi: one sheep, ten sheep (dešimt avių); one fish, two fish (dvi žuvys).",
+					"Person (žmogus, asmuo) daugiskaita dažniausiai yra people (žmonės). Šia reikšme people visada yra daugiskaita, nors ir be -s: The people here are very friendly (Žmonės čia labai draugiški), niekada people is. Lietuviškai irgi sakome daugiskaita: žmonės yra. Tik nepainiokite su kita šio žodžio reikšme – tauta."
+				],
+				"examples": [
+					{
+						"id": "a1-plurals-1",
+						"text": "I need two boxes for my books.",
+						"translation": "Man reikia dviejų dėžių knygoms.",
+						"focus": "boxes",
+						"distractors": [
+							"boxs",
+							"box",
+							"boxies"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-2",
+						"text": "There are three children in the park.",
+						"translation": "Parke yra trys vaikai.",
+						"focus": "children",
+						"distractors": [
+							"childs",
+							"childrens",
+							"child"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-3",
+						"text": "London and Paris are big cities.",
+						"translation": "Londonas ir Paryžius yra dideli miestai.",
+						"focus": "cities",
+						"distractors": [
+							"citys",
+							"cityes",
+							"city"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-4",
+						"text": "I'm on holiday for ten days.",
+						"translation": "Aš atostogauju dešimt dienų.",
+						"focus": "days",
+						"distractors": [
+							"daies",
+							"dayes",
+							"day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-5",
+						"text": "Be careful, the knives are very sharp.",
+						"translation": "Atsargiai, peiliai labai aštrūs.",
+						"focus": "knives",
+						"distractors": [
+							"knifes",
+							"knife"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-6",
+						"text": "My feet hurt after the long walk.",
+						"translation": "Po ilgo pasivaikščiojimo man skauda pėdas.",
+						"focus": "feet",
+						"distractors": [
+							"foots",
+							"feets"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-7",
+						"text": "The people here are very friendly.",
+						"translation": "Žmonės čia labai draugiški.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"was",
+							"has"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-8",
+						"text": "We saw lots of sheep on the farm.",
+						"translation": "Ūkyje matėme daug avių.",
+						"focus": "sheep",
+						"distractors": [
+							"sheeps",
+							"sheepes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"child",
+					"man",
+					"woman",
+					"foot",
+					"knife",
+					"city",
+					"box",
+					"person",
+					"people",
+					"sheep"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "this, that, these, those",
+			"lesson": {
+				"id": "a1-this-that",
+				"level": "a1",
+				"title": "Parodomieji įvardžiai: this, that, these, those",
+				"summary": "This (daugiskaita these) rodo tai, kas arti, that (daugiskaita those) – tai, kas toliau. Jie eina prieš daiktavardį (this book) arba vieni (This is my sister). Telefonu sakoma This is Anna, o į tai, kas pasakyta, atsiliepiama That's great. Prie jų dera here ir there.",
+				"pattern": [
+					"arti: this (vienaskaita), these (daugiskaita); toli: that (vienaskaita), those (daugiskaita)",
+					"prieš daiktavardį: this book, those shoes; vieni: This is my sister. That's great!",
+					"telefonu: Hello, this is Anna. (ne Here is Anna)"
+				],
+				"body": [
+					"This ir that atitinka lietuviškus šis, ši ir tas, ta (anas, ana). This (šis, šitas) rodo tai, kas yra arti jūsų; that (tas, anas) – tai, kas yra toliau. Daugiskaitoje jie virsta these (šie, šios) ir those (tie, tos, anie, anos): this book (ši knyga), these books (šios knygos), that house (tas namas), those houses (tie namai). Giminės ir linksnio šie žodžiai nerodo, tik skaičių. Prie jų dera here (čia) ir there (ten): Come here! (Ateik čia!), Look at those birds over there (Pažiūrėk į tuos paukščius ten).",
+					"Visi keturi žodžiai gali eiti prieš daiktavardį arba vieni: Is this seat free? (Ar ši vieta laisva?) arba This is my sister, Kate (Tai mano sesuo Keitė). Lietuviškas tai daugiskaitoje nesikeičia, o angliškas įvardis turi derėti su daugiskaita: These are my children (Tai mano vaikai), ne This are. Dažnos klaidos yra this shoes arba that birds; su daugiskaita reikia these arba those.",
+					"Telefonu prisistatoma su this: Hello, this is Anna (Sveiki, čia Ana). Lietuviškai sakome čia, bet Here is Anna arba Here speaks Anna yra pažodiniai vertimai ir skamba neteisingai. That dar vartojamas tam, kas ką tik buvo pasakyta ar įvyko: I've passed my driving test! That's great! (Išlaikiau vairavimo egzaminą! Tai puiku!) Čia galvojama apie tai, ką kitas jau papasakojo, todėl that, o ne this."
+				],
+				"examples": [
+					{
+						"id": "a1-this-that-1",
+						"text": "Hello, this is Anna. Is Tom there?",
+						"translation": "Sveiki, čia Ana. Ar Tomas yra?",
+						"focus": "this is Anna",
+						"distractors": [
+							"here is Anna",
+							"here speaks Anna"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-2",
+						"text": "These shoes are too small.",
+						"translation": "Šie batai per maži.",
+						"focus": "These",
+						"distractors": [
+							"This",
+							"That",
+							"Them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-3",
+						"text": "Look at those birds over there!",
+						"translation": "Pažiūrėk į tuos paukščius ten!",
+						"focus": "those",
+						"distractors": [
+							"that",
+							"this",
+							"them"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-4",
+						"text": "I've passed my driving test! – That's great!",
+						"translation": "„Išlaikiau vairavimo egzaminą!“ – „Tai puiku!“",
+						"focus": "That's",
+						"distractors": [
+							"These are",
+							"Those are"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-5",
+						"text": "This is my sister, Kate.",
+						"translation": "Tai mano sesuo Keitė.",
+						"focus": "This",
+						"distractors": [
+							"These",
+							"Those"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-6",
+						"text": "Is this seat free?",
+						"translation": "Ar ši vieta laisva?",
+						"focus": "this",
+						"distractors": [
+							"these",
+							"those"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-7",
+						"text": "Come here, please.",
+						"translation": "Ateik čia, prašau.",
+						"focus": "here",
+						"distractors": [
+							"there",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"this",
+					"that",
+					"here",
+					"there"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "my, your, his, her, its",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Savybiniai žodžiai: my, your, his, her, its ir mine, yours",
+				"summary": "Prieš daiktavardį vartojami my, your, his, her, its, our, their; be daiktavardžio – mine, yours, his, hers, ours, theirs. His ar her priklauso nuo savininko, ne nuo daikto. Its be apostrofo reiškia jo, jos (daikto, gyvūno), it's reiškia it is. Prieš my artikelio niekada nėra.",
+				"pattern": [
+					"my, your, his, her, its, our, their + daiktavardis: my car, her brother, their house",
+					"vieni: mine, yours, his, hers, ours, theirs (It's mine.)",
+					"its = jo, jos, savo (The dog is eating its dinner.); it's = it is"
+				],
+				"body": [
+					"Prieš daiktavardį vartojami my (mano), your (tavo, jūsų), his (jo, kai savininkas vyras), her (jos, kai savininkė moteris), its (jo, jos, kai savininkas daiktas ar gyvūnas), our (mūsų) ir their (jų). Jie turi tik šią vieną formą, kaip ir lietuviški mano, tavo: my car (mano automobilis), my keys (mano raktai), with my mother (su mano mama). Prieš juos niekada nėra artikelio: my keys, ne the my keys.",
+					"His ar her lemia tik savininkas, kaip ir lietuviškus jo ir jos. Sunkumas slypi kitur: anglų kalboje nėra bendro žodžio, atitinkančio savo, todėl kaskart reikia pasirinkti pagal savininką. Anna lives with her dad (Ana gyvena su savo tėčiu), Tom is cooking for his wife (Tomas gamina valgyti savo žmonai). Daikto giminė nesvarbi. Jei kas nors priklauso daiktui ar gyvūnui, vartojamas its: The dog is eating its dinner (Šuo ėda savo ėdalą). Lietuviškai šuo yra vyriškosios giminės, todėl norisi sakyti his, bet angliškai daiktai ir gyvūnai yra it (tik apie savo augintinį dažnai sakoma his arba her). Nepainiokite its su it's: its (be apostrofo) yra savybinis žodis, o it's yra it is arba it has trumpoji forma.",
+					"Jei daiktavardžio po to nėra, vartojami savybiniai įvardžiai mine (mano), yours (tavo, jūsų), his (jo), hers (jos), ours (mūsų) ir theirs (jų). Lietuviškai abiem atvejais sakome mano, o angliškai my ir mine skiriasi: Is this your umbrella? No, it isn't mine. (Ar tai tavo skėtis? Ne, jis ne mano.) These seats are ours (Šios vietos mūsų). Šios formos rašomos be apostrofo; our's arba your's yra klaida. Their (jų), there (ten) ir they're (jie yra) tariami vienodai, bet rašomi skirtingai."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Anna lives with her dad.",
+						"translation": "Ana gyvena su savo tėčiu.",
+						"focus": "her",
+						"distractors": [
+							"his",
+							"she",
+							"its"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Tom is cooking for his wife.",
+						"translation": "Tomas gamina valgyti savo žmonai.",
+						"focus": "his",
+						"distractors": [
+							"her",
+							"he's",
+							"him"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "The dog is eating its dinner.",
+						"translation": "Šuo ėda savo ėdalą.",
+						"focus": "its",
+						"distractors": [
+							"it's",
+							"it",
+							"its'"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Is this your umbrella? – No, it isn't mine.",
+						"translation": "„Ar tai tavo skėtis?“ – „Ne, jis ne mano.“",
+						"focus": "mine",
+						"distractors": [
+							"my",
+							"me",
+							"mine's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "We love our new flat.",
+						"translation": "Mes mylime savo naująjį butą.",
+						"focus": "our",
+						"distractors": [
+							"us",
+							"we",
+							"ours"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "My parents are selling their car.",
+						"translation": "Mano tėvai parduoda savo automobilį.",
+						"focus": "their",
+						"distractors": [
+							"there",
+							"they're",
+							"them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "I can't find my keys.",
+						"translation": "Negaliu rasti savo raktų.",
+						"focus": "my keys",
+						"distractors": [
+							"the my keys",
+							"mine keys",
+							"me keys"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "These seats are ours.",
+						"translation": "Šios vietos mūsų.",
+						"focus": "ours",
+						"distractors": [
+							"our",
+							"our's",
+							"us"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"my",
+					"your",
+					"his",
+					"her",
+					"its",
+					"our",
+					"their",
+					"mine",
+					"yours",
+					"hers",
+					"ours",
+					"theirs"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Tom's car: the possessive 's",
+			"lesson": {
+				"id": "a1-possessive-s",
+				"level": "a1",
+				"title": "Priklausymas su 's: Tom's car, my parents' house",
+				"summary": "Kam kas nors priklauso, sakoma su 's: Tom's car, my sister's room. Po daugiskaitos su -s rašomas tik apostrofas (my parents' house), po kitokios daugiskaitos – 's (the children's toys). Daiktams dažniausiai vartojamas of (the end of the film). Klausiama su whose.",
+				"pattern": [
+					"Asmuo + 's + daiktas: Tom's car, my sister's room, the children's toys",
+					"Daugiskaita su -s + ': my parents' house; daiktai su of: the end of the film",
+					"Klausimas: Whose bag is this?; a friend of mine (vienas iš mano draugų)"
+				],
+				"body": [
+					"Norint pasakyti, kam kas nors priklauso, prie savininko pridedama 's ir jis statomas prieš daiktą: Tom's car (Tomo automobilis), my sister's room (mano sesers kambarys). Žodžių tvarka tokia pati kaip lietuviško kilmininko, ir taip galima sakyti apie bet kurį asmenį, ne tik su vardais: my boss's office (mano viršininko kabinetas). Prieš patį daiktą artikelio tada nėra: Tom's car, ne the car of Tom ir ne the Tom's car. Jei daugiskaita baigiasi -s, rašomas tik apostrofas: my parents' house (mano tėvų namas), the students' books (mokinių knygos). Po netaisyklingos daugiskaitos be -s vėl rašoma 's: the children's toys (vaikų žaislai), the women's toilets (moterų tualetas).",
+					"Kalbant apie daiktus ir vietas, vietoj 's dažniausiai vartojamas of: the end of the film (filmo pabaiga), the top of the page (puslapio viršus), the name of the street (gatvės pavadinimas). Taigi daiktų kilmininką paprastai atitinka of, o žodžių tvarka yra priešinga negu lietuviškai: pirma pabaiga, paskui filmas. Kalbant apie žmones, atvirkščiai, the car of Tom skamba keistai; ten vartojama 's.",
+					"Savininko klausiama su whose (kieno): Whose bag is this? (Kieno tai rankinė?) Whose tariama lygiai taip pat kaip who's (kas yra), bet rašoma kitaip. O norint pasakyti, kad kažkas yra vienas iš jūsų draugų, sakoma a friend of mine (vienas mano draugas), a colleague of my sister's arba a cousin of ours; a friend of me yra klaida."
+				],
+				"examples": [
+					{
+						"id": "a1-possessive-s-1",
+						"text": "This is Tom's car.",
+						"translation": "Tai Tomo automobilis.",
+						"focus": "Tom's",
+						"distractors": [
+							"Toms",
+							"Tom",
+							"Toms'"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-2",
+						"text": "My sister's room is always tidy.",
+						"translation": "Mano sesers kambarys visada tvarkingas.",
+						"focus": "sister's",
+						"distractors": [
+							"sisters",
+							"sister",
+							"sisters's"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-3",
+						"text": "We're having lunch at my parents' house.",
+						"translation": "Mes pietaujame mano tėvų namuose.",
+						"focus": "parents' house",
+						"distractors": [
+							"parents's house",
+							"parents house",
+							"parent house"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-4",
+						"text": "The children's toys are everywhere.",
+						"translation": "Vaikų žaislai mėtosi visur.",
+						"focus": "children's",
+						"distractors": [
+							"childrens'",
+							"childrens",
+							"children"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-5",
+						"text": "I fell asleep before the end of the film.",
+						"translation": "Užmigau prieš filmo pabaigą.",
+						"focus": "the end of the film",
+						"distractors": [
+							"the films end",
+							"the end from the film",
+							"the film end"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-6",
+						"text": "Whose bag is this?",
+						"translation": "Kieno tai rankinė?",
+						"focus": "Whose",
+						"distractors": [
+							"Who's",
+							"Who",
+							"Whom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-7",
+						"text": "Ben is a friend of mine.",
+						"translation": "Benas yra vienas iš mano draugų.",
+						"focus": "of mine",
+						"distractors": [
+							"of me",
+							"from me",
+							"of my"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"whose",
+					"of",
+					"mine"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "there is and there are",
+			"lesson": {
+				"id": "a1-there-is",
+				"level": "a1",
+				"title": "There is ir there are: kas nors kur nors yra",
+				"summary": "Su there is (vienaskaita, neskaičiuojamieji daiktavardžiai) ir there are (daugiskaita) sakoma, kad kas nors egzistuoja ar kur nors yra: There's a bank near here. Tai atitinka lietuvišką yra, bet there praleisti negalima. Toliau apie tą daiktą kalbama su it arba they.",
+				"pattern": [
+					"There's (There is) + vienaskaita / neskaičiuojamasis: There's a bank near here. There's some milk.",
+					"There are + daugiskaita: There are two supermarkets in our street.",
+					"Neiginys / klausimas: There isn't, There aren't any; Is there...? Are there any...?"
+				],
+				"body": [
+					"Norint pasakyti, kad kas nors yra, egzistuoja ar kur nors stovi, guli, vartojama there is arba there are. There is eina prieš vienaskaitos daiktavardį arba prieš neskaičiuojamąjį daiktavardį, pavyzdžiui, milk (pienas) ar bread (duona): There's a bank near here (Netoliese yra bankas), There's some bread on the table (Ant stalo yra duonos). There are eina prieš daugiskaitą: There are two supermarkets in our street (Mūsų gatvėje yra dvi didelės maisto prekių parduotuvės). Kalbant there is sutraukiama į there's. Veiksmažodis derinamas su po jo einančiu daiktavardžiu.",
+					"Lietuviško yra negalima versti pažodžiui: Is a bank near here kaip teiginys yra klaida, nes trūksta there. It has šia reikšme anglų kalboje irgi nevartojama. Lietuviškas sakinys dažnai prasideda vieta, o angliškas – paprastai there is, vieta eina gale: Virtuvėje nėra kėdžių angliškai yra There aren't any chairs in the kitchen.",
+					"Neiginys yra there isn't (prieš vienaskaitą ir neskaičiuojamuosius daiktavardžius) ir there aren't (prieš daugiskaitą), abu reiškia nėra: There isn't a lift in this building (Šiame pastate nėra lifto). Klausimui žodžiai sukeičiami: Is there any milk? (Ar yra pieno?), Are there any good restaurants here? (Ar čia yra gerų restoranų?). Su there is teiginiuose dažnai vartojami a ir some (šiek tiek, keletas), o klausimuose ir neiginiuose – any (kiek nors, kokių nors): There's some milk, bet Is there any milk? ir There isn't any milk.",
+					"There is pristato ką nors nauja. Toliau kalbant apie tą patį daiktą vartojama it arba they: There's a new café in town. It's very small. (Mieste yra nauja kavinė. Ji labai maža.) Šių dviejų dalykų nepainiokite: pirmame sakinyje there's praneša, kad kavinė yra, o antrame kalbama apie konkrečią kavinę, todėl it. Lietuviškai apie kavinę sakome ji, bet angliškai čia tinka ne she, o it."
+				],
+				"examples": [
+					{
+						"id": "a1-there-is-1",
+						"text": "There's a bank near here.",
+						"translation": "Netoliese yra bankas.",
+						"focus": "There's",
+						"distractors": [
+							"Has",
+							"It has",
+							"Is"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-2",
+						"text": "There are two supermarkets in our street.",
+						"translation": "Mūsų gatvėje yra dvi didelės maisto prekių parduotuvės.",
+						"focus": "There are",
+						"distractors": [
+							"There is",
+							"It has",
+							"They are"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-3",
+						"text": "Is there any milk in the fridge?",
+						"translation": "Ar šaldytuve yra pieno?",
+						"focus": "Is there",
+						"distractors": [
+							"Are there",
+							"Is it",
+							"Has it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-4",
+						"text": "Are there any good restaurants here?",
+						"translation": "Ar čia yra gerų restoranų?",
+						"focus": "Are there",
+						"distractors": [
+							"Is there",
+							"Are they",
+							"Has it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-5",
+						"text": "There isn't a lift in this building.",
+						"translation": "Šiame pastate nėra lifto.",
+						"focus": "isn't",
+						"distractors": [
+							"aren't",
+							"doesn't",
+							"hasn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-6",
+						"text": "There's a new café in town. It's very small.",
+						"translation": "Mieste yra nauja kavinė. Ji labai maža.",
+						"focus": "It's",
+						"distractors": [
+							"There's",
+							"There is"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-7",
+						"text": "There's some bread on the table.",
+						"translation": "Ant stalo yra duonos.",
+						"focus": "some",
+						"distractors": [
+							"a",
+							"any"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-8",
+						"text": "There aren't any chairs in the kitchen.",
+						"translation": "Virtuvėje nėra kėdžių.",
+						"focus": "aren't any",
+						"distractors": [
+							"isn't any",
+							"aren't some",
+							"aren't no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"there",
+					"some",
+					"any"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "have got and have",
+			"lesson": {
+				"id": "a1-have-got",
+				"level": "a1",
+				"title": "Have got ir have: turėti britų anglų kalboje",
+				"summary": "Britų anglų kalboje apie nuosavybę, šeimą ir ligas dažnai sakoma have got: I've got a sister. Klausiama Have you got...?, neigiama haven't got; Do you have...? taip pat taisyklinga. Veiksmams (have breakfast) ir praeičiai (I had) got nevartojamas.",
+				"pattern": [
+					"I've / you've / we've / they've got, he's / she's / it's got + daiktas: I've got a sister.",
+					"Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+					"be got: have breakfast, have a shower; praeitis: I had a dog."
+				],
+				"body": [
+					"Reikšme turėti kasdienėje britų kalboje labai dažnai sakoma have got: I've got a sister (turiu seserį), We've got a big garden (turime didelį sodą), She's got a cold (jai sloga). Have got beveik visada sutraukiama: I've got, you've got, we've got, they've got, o trečiajame asmenyje he's got, she's got, it's got; 's čia yra has, ne is. Got čia savo reikšmės neturi; have got reiškia tiesiog turėti. I got a sister be have yra klaida ir skamba kaip amerikiečių šnekamoji kalba.",
+					"Klausiant have keliamas į priekį: Have you got a pen? (Ar turi rašiklį?), Has your flat got a balcony? (Ar tavo butas su balkonu?). Trumpajame atsakyme kartojamas tik have, be got: Yes, I have (taip) arba No, I haven't (ne). Neiginys yra haven't got ir hasn't got: We haven't got a car (mes neturime automobilio).",
+					"Taip pat taisyklinga, ir britų anglų kalboje, vartoti have be got, o klausimuose ir neiginiuose – su do: Do you have any children? (Ar turite vaikų?), I don't have a car (neturiu automobilio). Amerikiečių anglų kalboje tai įprasta forma. Šių dviejų būdų nemaišykite: Do you have got...? arba I don't have got yra klaida.",
+					"Have got tinka tik tada, kai turėti reiškia būseną: turėti nuosavybę, šeimą, susitikimą ar sirgti kokia liga (I've got a meeting at three). Jei have reiškia veiksmą, got niekada nevartojamas: have breakfast (pusryčiauti), have a shower (praustis po dušu), have a party (rengti vakarėlį). Lietuviškai šie posakiai dažnai yra vienas veiksmažodis be turėti, todėl verta juos išmokti ištisai. Kalbant apie praeitį got taip pat dingsta: When I was a child, I had a dog (Vaikystėje turėjau šunį)."
+				],
+				"examples": [
+					{
+						"id": "a1-have-got-1",
+						"text": "I've got a sister and two brothers.",
+						"translation": "Turiu seserį ir du brolius.",
+						"focus": "I've got",
+						"distractors": [
+							"I got",
+							"I'm got",
+							"I'm having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-2",
+						"text": "She's got a cold, so she's staying at home.",
+						"translation": "Jai sloga, todėl ji lieka namie.",
+						"focus": "She's got",
+						"distractors": [
+							"She's",
+							"She have got",
+							"She's having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-3",
+						"text": "Have you got a pen? – Yes, I have.",
+						"translation": "„Ar turi rašiklį?“ – „Taip.“",
+						"focus": "I have",
+						"distractors": [
+							"I've",
+							"I've got",
+							"I got"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-4",
+						"text": "We haven't got a car.",
+						"translation": "Mes neturime automobilio.",
+						"focus": "haven't got",
+						"distractors": [
+							"don't have got",
+							"hasn't got",
+							"not have got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-5",
+						"text": "Do you have any children?",
+						"translation": "Ar turite vaikų?",
+						"focus": "Do",
+						"distractors": [
+							"Are",
+							"Is",
+							"Does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-6",
+						"text": "I usually have breakfast at seven.",
+						"translation": "Paprastai pusryčiauju septintą valandą.",
+						"focus": "have breakfast",
+						"distractors": [
+							"have got breakfast",
+							"have a breakfast",
+							"have the breakfast"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-7",
+						"text": "When I was a child, I had a dog.",
+						"translation": "Vaikystėje turėjau šunį.",
+						"focus": "had",
+						"distractors": [
+							"have got",
+							"has got",
+							"having"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-8",
+						"text": "Has your flat got a balcony?",
+						"translation": "Ar tavo butas su balkonu?",
+						"focus": "Has",
+						"distractors": [
+							"Have",
+							"Does",
+							"Is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"got",
+					"breakfast"
+				]
+			}
+		}
+	]
+}

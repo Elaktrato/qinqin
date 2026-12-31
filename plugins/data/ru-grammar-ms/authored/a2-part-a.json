@@ -1,0 +1,2337 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Prepositional: adjectives and the plural",
+			"lesson": {
+				"id": "a2-prep-plural",
+				"level": "a2",
+				"title": "Kasus preposisional: kata adjektif dan bentuk jamak (в но́вом до́ме, в больши́х города́х)",
+				"summary": "Selepas в dan на (untuk tempat) serta о (tentang), kata adjektif mendapat akhiran preposisional bersama-sama kata namanya: в но́вом до́ме, в большо́й кварти́ре. Dalam bentuk jamak, kedua-dua kata juga berubah: в больши́х города́х, о на́ших пла́нах.",
+				"pattern": [
+					"maskulin dan neuter: в но́вом до́ме, в си́нем мо́ре (-ом/-ем)",
+					"feminin: в большо́й кварти́ре, в хоро́шей шко́ле (-ой/-ей)",
+					"jamak: в больши́х города́х, о на́ших друзья́х (-ых/-их, -ах/-ях)"
+				],
+				"body": [
+					"Anda sudah tahu bahawa kata nama mendapat -е selepas в, на dan о: в до́ме, в кварти́ре (tetapi -и bagi kata nama berakhiran -ий, -ия dan -ие serta kata nama feminin berakhiran -ь: о Дми́трии, в Росси́и, в зда́нии, на пло́щади; beberapa kata nama maskulin pula mendapat -у bertekanan selepas в dan на: в лесу́, в саду́, на полу́, в аэропорту́, sedangkan kata adjektifnya tetap berakhir dengan -ом: в большо́м саду́). Kata adjektif di hadapan kata nama turut berubah, dan menjawab soalan в како́м? atau в како́й? (di ... yang mana?). Kata adjektif maskulin dan neuter berakhir dengan -ом: в но́вом до́ме (di rumah baharu), в большо́м го́роде (di bandar besar). Kata adjektif feminin berakhir dengan -ой: в большо́й кварти́ре (di pangsapuri besar), на ста́рой у́лице (di jalan lama). Selepas pangkal lembut, dan selepas ж, ш, ч, щ apabila akhirannya tidak bertekanan, tulis -ем dan -ей: в си́нем мо́ре, в хоро́шей шко́ле. Kata ganti nama milik mengikut pola yang serupa: в моём до́ме, в мое́й ко́мнате, в на́шем до́ме, в на́шей шко́ле. Kata sendi nama о menjadi об di hadapan kata yang bermula dengan а, э, и, о atau у: об э́том, об интере́сных кни́гах.",
+					"Dalam bentuk jamak, kata nama semua jantina berakhir dengan -ах, atau -ях selepas pangkal lembut: го́род → в города́х, кварти́ра → в кварти́рах, мо́ре → в моря́х, дере́вня → в деревня́х. Kata adjektif jamak berakhir dengan -ых, atau -их selepas pangkal lembut dan selepas г, к, х, ж, ш, ч, щ: в но́вых дома́х, в больши́х города́х, в ру́сских деревня́х. Akhiran yang sama digunakan untuk ketiga-tiga jantina, jadi bentuk jamak sebenarnya lebih mudah daripada bentuk tunggal. Kata ganti nama milik dan э́тот juga begitu: в мои́х кни́гах, о на́ших пла́нах, в э́тих города́х. Kata nama dengan bentuk jamak tak sekata menggunakan bentuk jamak itu sebagai asas: де́ти → о де́тях, лю́ди → о лю́дях, друзья́ → о друзья́х. Perhatikan tekanan: kata nama yang akhiran jamaknya bertekanan, seperti города́ dan дома́, mengekalkannya di sini: в города́х, в дома́х. Sesetengah kata nama memindahkan tekanan ke akhiran walaupun nominatif jamaknya bertekanan pada pangkal: дере́вня, дере́вни → в деревня́х.",
+					"Berhati-hati dengan kata adjektif yang akhirannya bertekanan, seperti большо́й, молодо́й dan друго́й. Dalam nominatif, akhiran -ой ialah bentuk maskulin (большо́й дом), tetapi dalam preposisional, akhiran -ой yang sama ialah bentuk feminin: в большо́й кварти́ре. Kata nama maskulin dalam preposisional memerlukan -ом: в большо́м до́ме, bukan в большо́й до́ме. Jadi, lihat kata namanya dahulu. Jika maskulin atau neuter, kata adjektif berakhir dengan -ом atau -ем; jika feminin, dengan -ой atau -ей; jika jamak, dengan -ых atau -их. Dalam bahasa Melayu, “besar” tidak berubah dalam “di bandar besar” dan “di bandar-bandar besar”, jadi ingatlah untuk mengubah kedua-dua kata: в большо́м го́роде (di bandar besar), tetapi в больши́х города́х (di bandar-bandar besar)."
+				],
+				"examples": [
+					{
+						"id": "a2-prep-plural-1",
+						"text": "Мы живём в большом доме.",
+						"reading": "Мы живём в большо́м до́ме.",
+						"translation": "Kami tinggal di rumah yang besar.",
+						"focus": "большом",
+						"distractors": [
+							"большой",
+							"большая",
+							"большим"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prep-plural-2",
+						"text": "Ольга работает в новой школе.",
+						"reading": "О́льга рабо́тает в но́вой шко́ле.",
+						"translation": "Olga bekerja di sekolah baharu.",
+						"focus": "новой",
+						"distractors": [
+							"новом",
+							"новая",
+							"новую"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prep-plural-3",
+						"text": "В больших городах всегда шумно.",
+						"reading": "В больши́х города́х всегда́ шу́мно.",
+						"translation": "Di bandar-bandar besar, keadaannya sentiasa bising.",
+						"focus": "больших",
+						"distractors": [
+							"большие",
+							"большой",
+							"большом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prep-plural-4",
+						"text": "Мои друзья живут в разных странах.",
+						"reading": "Мои́ друзья́ живу́т в ра́зных стра́нах.",
+						"translation": "Kawan-kawan saya tinggal di negara yang berlainan.",
+						"focus": "странах",
+						"distractors": [
+							"страны",
+							"стране",
+							"странам"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prep-plural-5",
+						"text": "Мы долго говорили о наших планах.",
+						"reading": "Мы до́лго говори́ли о на́ших пла́нах.",
+						"translation": "Kami lama berbincang tentang rancangan-rancangan kami.",
+						"focus": "наших",
+						"distractors": [
+							"наши",
+							"нашей",
+							"нашим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prep-plural-6",
+						"text": "Мой брат живёт в соседнем доме.",
+						"reading": "Мой брат живёт в сосе́днем до́ме.",
+						"translation": "Abang saya tinggal di rumah sebelah.",
+						"focus": "соседнем",
+						"distractors": [
+							"соседний",
+							"соседней",
+							"соседнего"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Accusative of people and animals",
+			"lesson": {
+				"id": "a2-acc-people",
+				"level": "a2",
+				"title": "Akusatif untuk orang dan haiwan: ви́жу бра́та, ви́жу сестру́",
+				"summary": "Jika orang atau haiwan menjadi objek langsung (кого́?), kata nama maskulin berakhiran konsonan, -ь atau -й mendapat akhiran genitif: ви́жу бра́та. Kata nama feminin, dan maskulin berakhiran -а/-я seperti па́па, berubah seperti kata nama benda: ви́жу сестру́, ви́жу па́пу.",
+				"pattern": [
+					"брат → бра́та, учи́тель → учи́теля (кого́?)",
+					"но́вый учи́тель → Мы зна́ем но́вого учи́теля.",
+					"сестра́ → сестру́, па́па → па́пу, tetapi стол → стол"
+				],
+				"body": [
+					"Apabila orang atau haiwan menjadi objek langsung, bahasa Rusia bertanya кого́? (siapa?) dan bukannya что? (apa?). Bagi benda, kata nama maskulin tidak berubah dalam akusatif: Я ви́жу дом. Bagi orang dan haiwan (kata nama bernyawa), kata nama maskulin mendapat akhiran genitif: -я selepas -ь atau -й, dan -а selepas konsonan lain, termasuk ж, ш, ч, щ dan ц. Jadi брат menjadi бра́та, Ива́н menjadi Ива́на, кот menjadi кота́, врач menjadi врача́, учи́тель menjadi учи́теля, Андре́й menjadi Андре́я: Я ви́жу бра́та (Saya nampak abang saya), Ты зна́ешь Ива́на? (Awak kenal Ivan?). Dalam оте́ц, huruf е gugur: Я ви́жу отца́. Kata kerja berguna yang memerlukan objek langsung ialah ви́деть (nampak, melihat), знать (tahu, kenal), люби́ть (menyayangi, suka), понима́ть (memahami), встреча́ть (menjemput, bertemu) dan спра́шивать (bertanya).",
+					"Kata yang mengiringi kata nama maskulin bernyawa juga mendapat akhiran genitif. Kata adjektif berakhir dengan -ого atau -его, dan г disebut seperti в (но́вого berbunyi seperti “NO-va-va”): Мы зна́ем но́вого учи́теля. Kata ganti nama milik berubah dengan cara yang sama: мой → моего́, твой → твоего́, наш → на́шего, ваш → ва́шего, seperti dalam Де́ти лю́бят на́шего кота́. Kata nama feminin berubah tepat seperti kata nama benda: -а menjadi -у, -я menjadi -ю, dan -ь tidak berubah (мать, дочь). Kata adjektif berakhir dengan -ую, atau -юю bagi pangkal lembut seperti си́няя → си́нюю, dan kata ganti nama milik berubah: моя́ → мою́, на́ша → на́шу: Я ви́жу сестру́, Мы лю́бим на́шу но́вую учи́тельницу, Ты зна́ешь мою́ дочь? Kata nama maskulin berakhiran -а atau -я, seperti па́па, дя́дя dan Ми́ша, berubah seperti kata nama feminin (-а → -у, -я → -ю), tetapi kata yang mengiringinya kekal maskulin: Я встреча́ю па́пу. Ты зна́ешь моего́ дя́дю? Dalam bentuk jamak, semua kata nama bernyawa kelihatan sama dengan genitif jamak (Я ви́жу студе́нтов); anda akan menemui bentuk itu tidak lama lagi.",
+					"Soalan utamanya: adakah ia bernyawa? Dalam bahasa Melayu, nama orang tidak berubah apabila menjadi objek (“Saya kenal Ivan”), jadi kita mudah terlupa akan perubahan ini dan berkata Я зна́ю Ива́н, yang janggal di telinga orang Rusia; yang betul ialah Я зна́ю Ива́на. Kesalahan sebaliknya juga berlaku selepas peraturan ini dipelajari, iaitu menambahkan -а pada benda. Meja, rumah atau filem tidak bernyawa, jadi benda maskulin kekal seperti asalnya: Макси́м покупа́ет но́вый стол (Maksim membeli meja baharu), bukan но́вого стола́. Bandingkan Я ви́жу стол (benda, tiada perubahan) dengan Я ви́жу бра́та (orang, -а). Hanya maknanya yang menentukan, jadi кот (kucing) berubah menjadi кота́, sedangkan суп (sup) atau чай (teh) tidak pernah berubah."
+				],
+				"examples": [
+					{
+						"id": "a2-acc-people-1",
+						"text": "Я вижу брата.",
+						"reading": "Я ви́жу бра́та.",
+						"translation": "Saya nampak abang saya.",
+						"focus": "брата",
+						"distractors": [
+							"брат",
+							"брату",
+							"братом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-acc-people-2",
+						"text": "Мы знаем нового учителя.",
+						"reading": "Мы зна́ем но́вого учи́теля.",
+						"translation": "Kami kenal guru baharu itu.",
+						"focus": "нового учителя",
+						"distractors": [
+							"новый учитель",
+							"новому учителю",
+							"нового учителем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-acc-people-3",
+						"text": "Анна часто видит сестру.",
+						"reading": "А́нна ча́сто ви́дит сестру́.",
+						"translation": "Anna sering berjumpa kakaknya.",
+						"focus": "сестру",
+						"distractors": [
+							"сестра",
+							"сестры",
+							"сестре"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-acc-people-4",
+						"text": "Ты знаешь Ивана?",
+						"reading": "Ты зна́ешь Ива́на?",
+						"translation": "Awak kenal Ivan?",
+						"focus": "Ивана",
+						"distractors": [
+							"Иван",
+							"Ивану",
+							"Иваном"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-acc-people-5",
+						"text": "Дети любят нашего кота.",
+						"reading": "Де́ти лю́бят на́шего кота́.",
+						"translation": "Kanak-kanak itu sayang akan kucing kami.",
+						"focus": "нашего кота",
+						"distractors": [
+							"наш кот",
+							"нашего кот",
+							"наша кота"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-acc-people-6",
+						"text": "Я встречаю папу на вокзале.",
+						"reading": "Я встреча́ю па́пу на вокза́ле.",
+						"translation": "Saya menjemput ayah di stesen kereta api.",
+						"focus": "папу",
+						"distractors": [
+							"папа",
+							"папы",
+							"папе"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-acc-people-7",
+						"text": "Максим покупает новый стол.",
+						"reading": "Макси́м покупа́ет но́вый стол.",
+						"translation": "Maksim sedang membeli sebuah meja baharu.",
+						"focus": "новый стол",
+						"distractors": [
+							"нового стола",
+							"новую стол"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Genitive: of and whose",
+			"lesson": {
+				"id": "a2-gen-of",
+				"level": "a2",
+				"title": "Genitif untuk pemilikan dan bahagian: дом бра́та, центр го́рода",
+				"summary": "Kasus genitif menyatakan milik siapa sesuatu itu, sebahagian daripada apa, atau apa isi sesuatu bekas: дом бра́та (rumah abang saya), центр го́рода (pusat bandar), ча́шка ча́я (secawan teh). Kata nama genitif berada di tempat kedua.",
+				"pattern": [
+					"дом бра́та, центр го́рода, кни́га сестры́",
+					"-а/-я (брат → бра́та, мо́ре → мо́ря); -ы/-и (сестра́ → сестры́, кни́га → кни́ги)",
+					"но́вого/хоро́шего (г disebut в), но́вой/хоро́шей"
+				],
+				"body": [
+					"Untuk menyatakan milik siapa sesuatu itu, atau sebahagian daripada apa, bahasa Rusia meletakkan kata nama kedua dalam kasus genitif, selepas kata nama pertama. Susunannya sama seperti “rumah abang” dan “pusat bandar” dalam bahasa Melayu: дом бра́та, центр го́рода. Bezanya, kata nama kedua mesti berubah akhirannya. Genitif juga menamakan isi sesuatu bekas: ча́шка ча́я (secawan teh), буты́лка воды́ (sebotol air). Genitif menjawab soalan кого́? (siapa?) dan чего́? (apa?), dan biasanya juga menjadi jawapan bagi чей? (milik siapa?): Чей э́то дом? — Э́то дом бра́та. Kata nama maskulin dan neuter mendapat -а atau -я: брат → бра́та, го́род → го́рода, учи́тель → учи́теля, письмо́ → письма́, мо́ре → мо́ря. Sesetengah kata nama maskulin kehilangan е atau о pada suku kata terakhir: оте́ц → отца́, день → дня, пода́рок → пода́рка, seperti dalam маши́на отца́. Kata nama feminin mendapat -ы atau -и: сестра́ → сестры́, ко́мната → ко́мнаты, Та́ня → Та́ни, пло́щадь → пло́щади. Selepas к, г, х, ж, ш, ч dan щ, tulis -и: кни́га → кни́ги, Ма́ша → Ма́ши. Jadi кни́га сестры́ ialah “buku kakak saya”. Kata nama maskulin berakhiran -а atau -я, seperti па́па dan дя́дя, juga mendapat -ы/-и: маши́на па́пы, дом дя́ди. Perhatikan juga dua kata nama feminin yang tak sekata: мать → ма́тери, дочь → до́чери, seperti dalam ко́мната до́чери.",
+					"Kata adjektif dan kata ganti nama milik di hadapan kata nama genitif mesti bersesuaian dengannya. Bentuk maskulin dan neuter berakhir dengan -ого atau -его, bentuk feminin dengan -ой atau -ей: маши́на на́шего учи́теля (kereta guru kami), окно́ мое́й но́вой ко́мнаты (tingkap bilik baharu saya). Dalam akhiran -ого dan -его pada kata adjektif dan kata ganti nama milik, г disebut seperti в: но́вого, хоро́шего, моего́. Anda sudah kenal bunyi ini daripada его́ dan сего́дня. Dalam kata biasa yang kebetulan berakhir dengan -ого, seperti мно́го, г tetap berbunyi г. Perhatikan tekanan pada сестра́: genitif tunggalnya сестры́, tetapi nominatif jamaknya сёстры. Sesetengah kata pinjaman daripada bahasa lain, seperti ко́фе, метро́ dan кафе́, tidak pernah berubah: ча́шка ко́фе (secawan kopi), ста́нция метро́ (stesen metro). Kebanyakan minuman lain berubah seperti biasa: ча́шка ча́я (secawan teh), стака́н со́ка (segelas jus).",
+					"Jangan gunakan genitif untuk “saya”, “awak” atau “kami” sebagai pemilik. Kata ganti nama milik seperti мой, твой, наш dan ваш berada di hadapan kata nama (bukan di belakang seperti dalam “kereta kami”) dan bersesuaian dengannya, dalam kasus yang diperlukan oleh ayat: Э́то на́ша маши́на (Ini kereta kami), bukan на́шей atau на́шего. Dalam frasa seperti ini, genitif hanya muncul apabila ada kata nama kedua, iaitu pemiliknya: Э́то маши́на на́шего учи́теля. Di sini на́шего berada dalam genitif kerana mengiringi учи́теля, bukan маши́на. Kata ganti nama milik orang ketiga его́, её dan их tidak pernah berubah: Э́то маши́на его́ бра́та. Ingat juga susunannya: dalam pertuturan biasa, benda disebut dahulu dan pemiliknya kemudian: дом бра́та, bukan бра́та дом."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-of-1",
+						"text": "Это дом брата.",
+						"reading": "Э́то дом бра́та.",
+						"translation": "Ini rumah abang saya.",
+						"focus": "брата",
+						"distractors": [
+							"брат",
+							"брате",
+							"братом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-2",
+						"text": "Мы живём в центре города.",
+						"reading": "Мы живём в це́нтре го́рода.",
+						"translation": "Kami tinggal di pusat bandar.",
+						"focus": "города",
+						"distractors": [
+							"город",
+							"городе",
+							"городу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-3",
+						"text": "Вот чашка чая.",
+						"reading": "Вот ча́шка ча́я.",
+						"translation": "Ini dia secawan teh.",
+						"focus": "чая",
+						"distractors": [
+							"чай",
+							"чаем",
+							"чае"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-4",
+						"text": "Это книга сестры.",
+						"reading": "Э́то кни́га сестры́.",
+						"translation": "Ini buku kakak saya.",
+						"focus": "сестры",
+						"distractors": [
+							"сестра",
+							"сестру",
+							"сестрой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-5",
+						"text": "Где машина нашего учителя?",
+						"reading": "Где маши́на на́шего учи́теля?",
+						"translation": "Di manakah kereta guru kami?",
+						"focus": "нашего учителя",
+						"distractors": [
+							"наш учитель",
+							"нашим учителем",
+							"нашей учителя"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-6",
+						"text": "Это окно моей новой комнаты.",
+						"reading": "Э́то окно́ мое́й но́вой ко́мнаты.",
+						"translation": "Ini tingkap bilik baharu saya.",
+						"focus": "моей новой комнаты",
+						"distractors": [
+							"моя новая комната",
+							"мою новую комнату",
+							"моего нового комнаты"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-7",
+						"text": "Это наша машина.",
+						"reading": "Э́то на́ша маши́на.",
+						"translation": "Ini kereta kami.",
+						"focus": "наша",
+						"distractors": [
+							"нашей",
+							"нашего"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Genitive after prepositions",
+			"lesson": {
+				"id": "a2-gen-prepositions",
+				"level": "a2",
+				"title": "Genitif selepas kata sendi nama: у, из, с, от, до, по́сле, без",
+				"summary": "Banyak kata sendi nama memerlukan genitif: у (di tempat seseorang), из dan с (dari tempat), от (daripada orang), до (hingga, sebelum), по́сле (selepas), без (tanpa), о́коло (dekat), для (untuk), напро́тив (bertentangan). Hanya с boleh juga dengan kasus lain: с + instrumental bermaksud “dengan”.",
+				"pattern": [
+					"у бра́та, из Москвы́, с рабо́ты, от ма́мы, до ве́чера",
+					"по́сле уро́ка, без молока́, о́коло шко́лы, для сестры́, напро́тив па́рка",
+					"в шко́лу → из шко́лы, на рабо́ту → с рабо́ты"
+				],
+				"body": [
+					"Banyak kata sendi nama pendek yang digunakan setiap hari sentiasa diikuti genitif, dengan akhiran yang sudah anda kenal (-а/-я, -ы/-и). у bermaksud “di tempat seseorang” atau “di sebelah, di tepi”: Я живу́ у бра́та (Saya tinggal di rumah abang saya), Стол стои́т у окна́ (Meja itu di tepi tingkap). Inilah у yang sama seperti dalam У меня́ есть брат dan У бра́та есть маши́на (Abang saya ada kereta). до bermaksud “hingga”, “sebelum” atau “sampai ke”: до ве́чера (hingga petang), до уро́ка (sebelum pelajaran), до вокза́ла (sampai ke stesen). по́сле bermaksud “selepas”: по́сле уро́ка. без bermaksud “tanpa”: ко́фе без молока́. о́коло bermaksud “dekat”: о́коло шко́лы. для bermaksud “untuk”: пода́рок для ма́мы (hadiah untuk emak). напро́тив bermaksud “bertentangan dengan”: Апте́ка напро́тив па́рка. Kata ganti nama его́, её dan их (daripada он, она́, оно́ dan они́) mendapat н- selepas kata sendi nama ini: у него́, у неё, без них, для неё. Kata ganti nama lain tidak mendapat н-: у меня́, для тебя́, без нас. Tetapi apabila его́, её dan их menunjukkan milik, kata itu tidak pernah mendapat н-: у него́ (di tempatnya), tetapi у его́ бра́та (di tempat abangnya), для её ма́мы (untuk emaknya).",
+					"Tiga kata sendi nama bermaksud “dari” atau “daripada”, dan pilihannya mudah jika anda fikirkan di mana orang itu berada sebelumnya. Tempat yang menggunakan в memerlukan из: в шко́ле → из шко́лы, в Москве́ → из Москвы́. Tempat yang menggunakan на memerlukan с: на рабо́те → с рабо́ты, на по́чте → с по́чты, на конце́рте → с конце́рта. Jadi из dan с ialah pasangan bagi в dan на. Bagi orang, gunakan от, iaitu pasangan bagi у: Я был у врача́ → Я иду́ от врача́ (Saya datang dari tempat doktor); письмо́ от сестры́ (surat daripada kakak saya). Perhatikan bahawa с dengan genitif bermaksud “dari”, sedangkan с dengan instrumental bermaksud “dengan”: с рабо́ты (dari tempat kerja), tetapi с дру́гом (dengan kawan). с dengan genitif juga bermaksud “dari” untuk masa, sering bersama-sama до: Магази́н рабо́тает с утра́ до ве́чера (Kedai itu buka dari pagi hingga petang).",
+					"Kesalahan biasa ialah menterjemahkan “dari” dengan из setiap kali, kerana bahasa Melayu tidak membezakan jenis tempat. Tanya diri anda di mana orang itu berada tadi. Emak tadi на рабо́те, jadi dia pulang с рабо́ты: Ма́ма идёт с рабо́ты (Emak sedang pulang dari tempat kerja). Из рабо́ты janggal di telinga orang Rusia. Begitu juga, orang datang с конце́рта, с уро́ка dan с по́чты, tetapi из шко́лы, из магази́на dan из Москвы́. Jika “tempat” itu seorang manusia, jangan gunakan kedua-duanya: письмо́ от дру́га, bukan из дру́га. Di sini bahasa Melayu membantu: surat “daripada” kawan ialah от, manakala “dari” sekolah ialah из atau с."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-prepositions-1",
+						"text": "Я живу у брата.",
+						"reading": "Я живу́ у бра́та.",
+						"translation": "Saya tinggal di rumah abang saya.",
+						"focus": "у брата",
+						"distractors": [
+							"у брату",
+							"у брат",
+							"в брата"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-2",
+						"text": "Анна пьёт кофе без молока.",
+						"reading": "А́нна пьёт ко́фе без молока́.",
+						"translation": "Anna minum kopi tanpa susu.",
+						"focus": "без молока",
+						"distractors": [
+							"без молоко",
+							"без молоком",
+							"с молока"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-3",
+						"text": "После урока мы идём в кафе.",
+						"reading": "По́сле уро́ка мы идём в кафе́.",
+						"translation": "Selepas pelajaran, kami pergi ke kafe.",
+						"focus": "После урока",
+						"distractors": [
+							"После урок",
+							"После уроке",
+							"После уроком"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-4",
+						"text": "Это подарок для мамы.",
+						"reading": "Э́то пода́рок для ма́мы.",
+						"translation": "Ini hadiah untuk emak.",
+						"focus": "мамы",
+						"distractors": [
+							"мама",
+							"маме",
+							"маму"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-5",
+						"text": "Мария из Москвы.",
+						"reading": "Мари́я из Москвы́.",
+						"translation": "Maria berasal dari Moscow.",
+						"focus": "из Москвы",
+						"distractors": [
+							"с Москвы",
+							"из Москва",
+							"из Москве"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-6",
+						"text": "Я получил письмо от сестры.",
+						"reading": "Я получи́л письмо́ от сестры́.",
+						"translation": "Saya menerima sepucuk surat daripada kakak saya.",
+						"focus": "от сестры",
+						"distractors": [
+							"из сестры",
+							"от сестре",
+							"от сестра"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-7",
+						"text": "Магазин работает до вечера.",
+						"reading": "Магази́н рабо́тает до ве́чера.",
+						"translation": "Kedai itu buka hingga petang.",
+						"focus": "до вечера",
+						"distractors": [
+							"до вечер",
+							"до вечеру",
+							"до вечером"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-8",
+						"text": "Мама идёт с работы.",
+						"reading": "Ма́ма идёт с рабо́ты.",
+						"translation": "Emak sedang pulang dari tempat kerja.",
+						"focus": "с работы",
+						"distractors": [
+							"из работы",
+							"с работе",
+							"из работе"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"у",
+					"из",
+					"с",
+					"от",
+					"до",
+					"после",
+					"без",
+					"около",
+					"для",
+					"напротив"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Genitive plural",
+			"lesson": {
+				"id": "a2-gen-plural",
+				"level": "a2",
+				"title": "Genitif jamak: студе́нтов, друзе́й, книг",
+				"summary": "Genitif jamak digunakan selepas мно́го, ма́ло, ско́лько dan nombor пять hingga два́дцать bagi benda yang boleh dibilang (мно́го студе́нтов, ма́ло друзе́й, пять книг), serta нет bagi lebih daripada satu (нет оши́бок). Akhirannya -ов/-ев, -ей atau tiada akhiran langsung.",
+				"pattern": [
+					"-ов/-ев: студе́нт → студе́нтов, музе́й → музе́ев",
+					"-ей (selepas -ь, ж, ш, ч, щ): ночь → ноче́й, врач → враче́й; tak sekata: друг → друзе́й",
+					"tiada akhiran: кни́га → книг, ме́сто → мест, студе́нтка → студе́нток, оши́бка → оши́бок"
+				],
+				"body": [
+					"Genitif jamak diperlukan selepas мно́го (banyak), ма́ло (sedikit), ско́лько? (berapa?), nombor пять hingga два́дцать (пять студе́нтов, де́сять мину́т; tetapi selepas оди́н nominatif, оди́н студе́нт, dan selepas два, три, четы́ре genitif tunggal: два студе́нта, три мину́ты; dalam nombor besar kata terakhir menentukan: два́дцать оди́н студе́нт, два́дцать пять студе́нтов), нет bagi lebih daripada satu (нет оши́бок), dan di mana-mana sahaja genitif diperlukan dalam bentuk jamak, contohnya selepas у atau без: Я живу́ у друзе́й. Bagi satu benda sahaja, нет memerlukan genitif tunggal: У меня́ нет бра́та (Saya tiada saudara lelaki). Akhiran bergantung pada huruf terakhir nominatif tunggal. Kebanyakan kata nama maskulin berakhiran konsonan mendapat -ов: студе́нт → студе́нтов, магази́н → магази́нов, дом → домо́в. Yang berakhiran -й mendapat -ев: музе́й → музе́ев, трамва́й → трамва́ев; selepas ц, -ов jika bertekanan dan -ев jika tidak: оте́ц → отцо́в, ме́сяц → ме́сяцев. Yang berakhiran -ь atau ж, ш, ч, щ mendapat -ей, tanpa mengira jantina: учи́тель → учителе́й, врач → враче́й, каранда́ш → карандаше́й, ночь → ноче́й, пло́щадь → площаде́й. Beberapa kata lazim tak sekata: друг → друзе́й, брат → бра́тьев, ребёнок → дете́й, год → лет (ско́лько лет?). “Ramai orang” ialah мно́го люде́й, tetapi apabila membilang orang, biasanya челове́к: пять челове́к, Ско́лько челове́к в гру́ппе? Kata раз (kali) juga tiada akhiran: пять раз, мно́го раз.",
+					"Kata nama feminin berakhiran -а dan neuter berakhiran -о hanya menggugurkan akhirannya, jadi genitif jamaknya tiada akhiran langsung: кни́га → книг, ко́мната → ко́мнат, ме́сто → мест, сло́во → слов. Kadang-kadang bahasa Rusia menyisipkan -о- atau -е- di antara dua konsonan terakhir. Hal ini kebanyakannya berlaku pada kata nama berakhiran -ка (студе́нтка → студе́нток, оши́бка → оши́бок, ру́чка → ру́чек, де́вушка → де́вушек) dan beberapa kata lain: сестра́ → сестёр (dengan ё), окно́ → о́кон, письмо́ → пи́сем. Banyak kata berakhir begitu sahaja dengan dua konsonan: ме́сто → мест, ка́рта → карт. Kata nama berakhiran -я selepas konsonan biasanya mengekalkan bunyi lembut dengan ь: неде́ля → неде́ль (tetapi пе́сня → пе́сен). Kata kekeluargaan дя́дя dan тётя pula mendapat -ей: дя́дя → дя́дей, тётя → тётей (sama bentuknya dengan instrumental tunggal). Kata nama berakhiran -ия dan -ие berakhir dengan -ий: экску́рсия → экску́рсий, зда́ние → зда́ний. Dua kata nama neuter lazim berakhiran -е, iaitu мо́ре dan по́ле, mendapat -ей: мо́ре → море́й, по́ле → поле́й. Dengarkan perubahan tekanan, yang kerap berlaku dalam bentuk jamak: окно́ tetapi о́кон, письмо́ tetapi пи́сем.",
+					"Pelajar kadang-kadang menggunakan genitif jamak untuk semua kata selepas мно́го, tetapi bentuk ini hanya untuk benda yang boleh dibilang. Benda yang tidak boleh dibilang, seperti молоко́, вода́ atau суп, kekal tunggal dalam genitif: мно́го молока́ (banyak susu), ма́ло воды́ (sedikit air), tetapi мно́го книг, ма́ло друзе́й. Dalam bahasa Melayu, “banyak buku” dan “banyak susu” kelihatan serupa, jadi tanya diri anda sama ada benda itu boleh dibilang satu, dua: dua buah buku, boleh, jadi книг; susu itu sendiri tidak boleh, jadi молока́. Ско́лько berfungsi dengan cara yang sama: Ско́лько молока́? tetapi Ско́лько студе́нтов? Berhati-hati dengan де́ньги (wang): dalam bahasa Rusia kata ini hanya ada bentuk jamak, jadi мно́го де́нег, walaupun wang kelihatan seperti benda yang tidak dibilang."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-plural-1",
+						"text": "В нашем городе много музеев.",
+						"reading": "В на́шем го́роде мно́го музе́ев.",
+						"translation": "Di bandar kami ada banyak muzium.",
+						"focus": "музеев",
+						"distractors": [
+							"музеи",
+							"музей",
+							"музеям"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-2",
+						"text": "Сколько студентов в группе?",
+						"reading": "Ско́лько студе́нтов в гру́ппе?",
+						"translation": "Ada berapa orang pelajar dalam kumpulan itu?",
+						"focus": "студентов",
+						"distractors": [
+							"студенты",
+							"студента",
+							"студентах"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-3",
+						"text": "У меня мало друзей.",
+						"reading": "У меня́ ма́ло друзе́й.",
+						"translation": "Kawan saya tidak ramai.",
+						"focus": "друзей",
+						"distractors": [
+							"друзья",
+							"друга",
+							"друзьях"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-4",
+						"text": "На полке много книг.",
+						"reading": "На по́лке мно́го книг.",
+						"translation": "Ada banyak buku di atas rak.",
+						"focus": "книг",
+						"distractors": [
+							"книги",
+							"книга",
+							"книгах"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-5",
+						"text": "В тесте нет ошибок.",
+						"reading": "В те́сте нет оши́бок.",
+						"translation": "Tiada sebarang kesalahan dalam ujian itu. (kesalahan: jamak)",
+						"focus": "ошибок",
+						"distractors": [
+							"ошибка",
+							"ошибкам",
+							"ошибками"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-6",
+						"text": "Сколько у вас комнат?",
+						"reading": "Ско́лько у вас ко́мнат?",
+						"translation": "Rumah anda ada berapa bilik?",
+						"focus": "комнат",
+						"distractors": [
+							"комнаты",
+							"комната",
+							"комнатах"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-7",
+						"text": "На улице много людей.",
+						"reading": "На у́лице мно́го люде́й.",
+						"translation": "Ada ramai orang di jalan.",
+						"focus": "людей",
+						"distractors": [
+							"люди",
+							"людям",
+							"людях"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-8",
+						"text": "В холодильнике много молока.",
+						"reading": "В холоди́льнике мно́го молока́.",
+						"translation": "Ada banyak susu di dalam peti sejuk.",
+						"focus": "молока",
+						"distractors": [
+							"молоко",
+							"молоку",
+							"молоком"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Numbers, сколько and много with the right case",
+			"lesson": {
+				"id": "a2-quantity",
+				"level": "a2",
+				"title": "Kuantiti: оди́н стол, два стола́, пять столо́в; мно́го книг",
+				"summary": "Selepas nombor, kasus kata nama bergantung pada kata terakhir nombor itu: selepas 1 kata nama tunggal dan оди́н bersesuaian dengannya, 2 hingga 4 dengan genitif tunggal, 5 hingga 20 dengan genitif jamak. Ско́лько, мно́го, ма́ло dan не́сколько juga dengan genitif.",
+				"pattern": [
+					"1 (21, 31…) + tunggal, оди́н bersesuaian: оди́н биле́т, одна́ кни́га (objek: одну́ кни́гу)",
+					"2–4 (22, 33…) + genitif tunggal: два биле́та, три кни́ги; 5–20 (25–30, 35…) + genitif jamak: пять биле́тов",
+					"мно́го/ма́ло/ско́лько/не́сколько + gen. jamak: мно́го книг; tak dibilang (bukan не́сколько): gen. tgl.: ма́ло вре́мени"
+				],
+				"body": [
+					"Dalam bahasa Rusia, nombor menentukan kasus kata nama selepasnya. Selepas оди́н (одна́, одно́), kata nama berada dalam nominatif tunggal apabila menjadi subjek, dan оди́н bersesuaian dengannya seperti kata adjektif: оди́н брат, одна́ сестра́, одно́ окно́. Selepas два (две bagi kata nama feminin), три dan четы́ре, gunakan genitif tunggal: два бра́та, две сестры́, четы́ре биле́та. Dari пять hingga два́дцать, gunakan genitif jamak: пять бра́тьев, шесть сестёр, де́сять о́кон, двена́дцать биле́тов. Peraturan ini adalah untuk subjek dan, dari 2 ke atas, untuk objek juga (Я купи́л три биле́та, Я ви́жу пять бра́тьев); hanya orang dan haiwan selepas 2–4 yang berbeza (lihat di bawah). Selepas оди́н (juga dalam 21, 31…), kata nama mengambil kasus yang diperlukan oleh ayat, dan оди́н bersesuaian dengannya: Я купи́л одну́ кни́гу. Selepas kata sendi nama, dan apabila orang atau haiwan menjadi objek selepas 2–4 (Я ви́жу двух бра́тьев, двух ко́шек), nombor dan kata nama berubah dengan cara lain; anda akan mempelajarinya kemudian.",
+					"Bagi nombor yang lebih besar, hanya kata terakhir yang dikira. Два́дцать оди́н год berakhir dengan оди́н, jadi год kekal nominatif. Два́дцать два го́да berakhir dengan два, jadi genitif tunggal. Два́дцать пять лет berakhir dengan пять, jadi genitif jamak. Perhatikan genitif jamak khas bagi год, iaitu лет. Nombor yang berakhir dengan 0 (три́дцать, со́рок, сто…) juga dengan genitif jamak: со́рок лет, сто рубле́й. Nombor оди́ннадцать hingga четы́рнадцать tidak dikira sebagai “berakhir dengan 1 hingga 4”: semua nombor 11 hingga 19 memerlukan genitif jamak, seperti пять: оди́ннадцать лет, четы́рнадцать столо́в. Kata ско́лько (berapa), мно́го (banyak), ма́ло (sedikit, tidak banyak) dan не́сколько (beberapa) juga dengan genitif jamak: мно́го книг, ма́ло друзе́й, не́сколько дней. Bagi benda yang tidak boleh dibilang, seperti masa, air atau susu, gunakan genitif tunggal: мно́го вре́мени, ма́ло воды́, мно́го молока́. Не́сколько hanya untuk benda yang boleh dibilang; bagi “sedikit air”, sebut немно́го воды́. Де́ньги (wang) tiada bentuk tunggal, jadi genitif jamak: ско́лько де́нег, ма́ло де́нег. Челове́к juga istimewa: selepas nombor yang memerlukan genitif jamak (пять, де́сять, два́дцать пять…), sebut челове́к, bukan люде́й (пять челове́к); selepas 2–4 kata ini sekata (два челове́ка); tetapi selepas мно́го dan ма́ло, sebut люде́й (мно́го люде́й). Selepas ско́лько dan не́сколько, kedua-duanya boleh.",
+					"Dalam bahasa Melayu, kata nama tidak berubah selepas nombor: “satu tiket”, “tiga tiket”, “lima tiket”. Sebab itu kita mudah membiarkan bentuk asas (три биле́т) atau terus memilih bentuk jamak. Tetapi selepas два, три dan четы́ре, bahasa Rusia menggunakan genitif tunggal. Bagi banyak kata nama feminin, bentuk ini kelihatan seperti bentuk jamak (три кни́ги), walaupun tekanannya boleh berbeza: две сестры́, tetapi jamaknya сёстры. Bagi kebanyakan kata nama maskulin, bentuk ini tidak seperti bentuk jamak: tiga tiket ialah три биле́та, bukan три биле́ты dan bukan три биле́тов. (Bagi sesetengah kata nama, hanya tekanannya yang berbeza: два до́ма, tetapi jamaknya дома́; два окна́, tetapi jamaknya о́кна.) Contoh kontras, Я купи́л три биле́та, menunjukkan hal ini. Kesalahan lazim yang kedua ialah mengekalkan nominatif jamak selepas мно́го: sebut мно́го друзе́й, bukan мно́го друзья́."
+				],
+				"examples": [
+					{
+						"id": "a2-quantity-1",
+						"text": "В классе двадцать один ученик.",
+						"reading": "В кла́ссе два́дцать оди́н учени́к.",
+						"translation": "Ada dua puluh satu orang murid di dalam kelas itu.",
+						"focus": "ученик",
+						"distractors": [
+							"ученика",
+							"учеников"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-2",
+						"text": "В нашем доме двадцать две квартиры.",
+						"reading": "В на́шем до́ме два́дцать две кварти́ры.",
+						"translation": "Di bangunan kami ada dua puluh dua buah pangsapuri.",
+						"focus": "квартиры",
+						"distractors": [
+							"квартира",
+							"квартир"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-3",
+						"text": "Я купил три билета.",
+						"reading": "Я купи́л три биле́та.",
+						"translation": "Saya telah membeli tiga keping tiket.",
+						"focus": "билета",
+						"distractors": [
+							"билетов",
+							"билеты",
+							"билет"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-4",
+						"text": "Анна жила в Москве пять лет.",
+						"reading": "А́нна жила́ в Москве́ пять лет.",
+						"translation": "Anna pernah tinggal di Moscow selama lima tahun.",
+						"focus": "лет",
+						"distractors": [
+							"года",
+							"год"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-5",
+						"text": "В этом городе много музеев.",
+						"reading": "В э́том го́роде мно́го музе́ев.",
+						"translation": "Di bandar ini ada banyak muzium.",
+						"focus": "музеев",
+						"distractors": [
+							"музеи",
+							"музей",
+							"музея"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-6",
+						"text": "У нас мало времени.",
+						"reading": "У нас ма́ло вре́мени.",
+						"translation": "Kami tidak mempunyai banyak masa.",
+						"focus": "времени",
+						"distractors": [
+							"время",
+							"времена"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-7",
+						"text": "Я знаю несколько слов.",
+						"reading": "Я зна́ю не́сколько слов.",
+						"translation": "Saya tahu beberapa patah perkataan.",
+						"focus": "слов",
+						"distractors": [
+							"слова",
+							"слово"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quantity-8",
+						"text": "Сколько у тебя сегодня уроков?",
+						"reading": "Ско́лько у тебя́ сего́дня уро́ков?",
+						"translation": "Awak ada berapa pelajaran hari ini?",
+						"focus": "уроков",
+						"distractors": [
+							"урок",
+							"урока",
+							"уроки"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"сколько",
+					"много",
+					"мало",
+					"несколько"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Dative: to whom",
+			"lesson": {
+				"id": "a2-dative-to",
+				"level": "a2",
+				"title": "Datif: kepada siapa (звоню́ ма́ме, иду́ к врачу́)",
+				"summary": "Kasus datif menjawab кому́? (kepada siapa? untuk siapa?). Gunakannya untuk orang yang menerima sesuatu, atau yang anda telefon, bantu atau tulisi surat, dan selepas к apabila anda pergi berjumpa seseorang.",
+				"pattern": [
+					"-у/-ю (maskulin, neuter): бра́ту, учи́телю, окну́; -е (-а/-я): ма́ме, па́пе; -и (-ия, feminin -ь): Мари́и, две́ри",
+					"дать, сказа́ть, писа́ть, звони́ть, помога́ть + datif (кому́?): звоню́ ма́ме, помога́ю бра́ту",
+					"к + datif (ke tempat seseorang): иду́ к врачу́, иду́ к ба́бушке"
+				],
+				"body": [
+					"Kasus datif menjawab soalan кому́? (kepada siapa?), atau чему́? bagi benda. Kata nama maskulin mendapat -ю jika berakhir dengan -ь atau -й, dan -у selepas konsonan lain, termasuk ж, ч, ш dan щ: брат menjadi бра́ту, врач menjadi врачу́, учи́тель menjadi учи́телю, Андре́й menjadi Андре́ю. Perhatikan kata nama yang kehilangan vokal: оте́ц menjadi отцу́. Kata nama berakhiran -ия dan kata nama feminin berakhiran -ь mendapat -и: Мари́я menjadi Мари́и, дверь menjadi две́ри. Semua kata nama feminin dan maskulin lain yang berakhiran -а atau -я mendapat -е: ма́ма menjadi ма́ме, сестра́ menjadi сестре́, Та́ня menjadi Та́не, па́па menjadi па́пе, де́душка menjadi де́душке. Kata nama neuter berakhiran -о mendapat -у, dan yang berakhiran -е mendapat -ю: окно́ menjadi окну́, мо́ре menjadi мо́рю, зда́ние menjadi зда́нию. Selepas ц, akhirannya -у: со́лнце menjadi со́лнцу. Kata nama neuter berakhiran -мя berbeza: и́мя menjadi и́мени, вре́мя menjadi вре́мени. Hafal мать (ма́тери) dan дочь (до́чери) secara berasingan. Dalam bentuk jamak, akhirannya -ам atau -ям: друзья́м, роди́телям. Kata ganti nama datif ialah мне, тебе́, ему́, ей, нам, вам, им: Я звоню́ ей ка́ждый день.",
+					"Gunakan datif untuk orang yang menerima. Bahasa Melayu kadang-kadang menggunakan “kepada” (saya memberikan buku kepada Anna) dan kadang-kadang tidak (saya memberi Anna buku), tetapi bahasa Rusia tetap menggunakan datif: Я дал кни́гу А́нне. Begitu juga dengan сказа́ть (berkata, memberitahu), писа́ть (menulis), покупа́ть (membeli; orang yang dibelikan berada dalam datif) dan дари́ть (menghadiahkan). Dua kata kerja harian mudah mengelirukan kita, kerana dalam bahasa Melayu “menelefon emak” dan “membantu abang” tidak memerlukan “kepada”: звони́ть (menelefon) dan помога́ть (membantu) juga memerlukan datif, bukan akusatif. Perhatikan tekanan звони́ть: звоню́, звони́шь, звони́т, звоня́т. Jadi, sebut Я звоню́ ма́ме (Saya menelefon emak) dan Она́ помога́ет бра́ту (Dia membantu abangnya).",
+					"Kata sendi nama к juga memerlukan datif. Dengan orang, maksudnya pergi berjumpa orang itu, ke tempatnya: иду́ к врачу́ (saya pergi berjumpa doktor), иду́ к дру́гу (saya pergi ke rumah kawan). Inilah perangkap dalam contoh kontras. Bagi tempat, gunakan в atau на dengan akusatif (иду́ в шко́лу, иду́ на рабо́ту), tetapi apabila pergi berjumpa seseorang, jangan gunakan в atau на: gunakan к dengan datif. Jadi Ве́чером я иду́ к ба́бушке betul, manakala “в ба́бушку” atau “на ба́бушку” salah. Dengan kata ganti nama, к menjadi ко di hadapan мне, dan ему́, ей, им mendapat н-: ко мне, к тебе́, к нему́, к ней, к нам, к вам, к ним (Приходи́ ко мне!, Datanglah ke tempat saya!)."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-to-1",
+						"text": "Я звоню маме каждый день.",
+						"reading": "Я звоню́ ма́ме ка́ждый день.",
+						"translation": "Saya menelefon emak setiap hari.",
+						"focus": "маме",
+						"distractors": [
+							"маму",
+							"мама",
+							"мамой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-2",
+						"text": "Ольга помогает брату.",
+						"reading": "О́льга помога́ет бра́ту.",
+						"translation": "Olga membantu abangnya.",
+						"focus": "брату",
+						"distractors": [
+							"брата",
+							"брат",
+							"братом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-3",
+						"text": "Я пишу Марии письмо.",
+						"reading": "Я пишу́ Мари́и письмо́.",
+						"translation": "Saya sedang menulis surat kepada Maria.",
+						"focus": "Марии",
+						"distractors": [
+							"Марию",
+							"Мария",
+							"Марие"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-4",
+						"text": "Иван подарил сестре цветы.",
+						"reading": "Ива́н подари́л сестре́ цветы́.",
+						"translation": "Ivan menghadiahkan bunga kepada kakaknya.",
+						"focus": "сестре",
+						"distractors": [
+							"сестру",
+							"сестра",
+							"сестры"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-5",
+						"text": "Иногда мы звоним учителю.",
+						"reading": "Иногда́ мы звони́м учи́телю.",
+						"translation": "Kadang-kadang kami menelefon guru kami.",
+						"focus": "учителю",
+						"distractors": [
+							"учителя",
+							"учитель",
+							"учителе"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-6",
+						"text": "Что ты сказал другу?",
+						"reading": "Что ты сказа́л дру́гу?",
+						"translation": "Apakah yang awak beritahu kepada kawan awak?",
+						"focus": "другу",
+						"distractors": [
+							"друга",
+							"другом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-7",
+						"text": "Вечером я иду к бабушке.",
+						"reading": "Ве́чером я иду́ к ба́бушке.",
+						"translation": "Petang ini saya pergi ke rumah nenek.",
+						"focus": "к бабушке",
+						"distractors": [
+							"в бабушку",
+							"на бабушку",
+							"к бабушку"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-to-8",
+						"text": "Мы купили папе новый телефон.",
+						"reading": "Мы купи́ли па́пе но́вый телефо́н.",
+						"translation": "Kami telah membelikan ayah telefon baharu.",
+						"focus": "папе",
+						"distractors": [
+							"папу",
+							"папа",
+							"папы"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Dative for how someone feels and their age",
+			"lesson": {
+				"id": "a2-dative-feel",
+				"level": "a2",
+				"title": "Datif untuk perasaan, umur dan keperluan: мне хо́лодно, мне два́дцать лет, мне ну́жен слова́рь",
+				"summary": "Dengan kata berakhiran -о seperti хо́лодно dan ску́чно, orang yang merasa berada dalam datif, tanpa я atau он: мне хо́лодно (saya kesejukan), ему́ ску́чно (dia bosan). Umur (мне два́дцать лет) dan keperluan (мне на́до, мне ну́жен) juga memerlukan datif untuk orangnya.",
+				"pattern": [
+					"datif + kata berakhiran -о: мне хо́лодно, ему́ ску́чно, нам интере́сно",
+					"datif + nombor + год / го́да / лет: мне два́дцать лет, бра́ту три го́да",
+					"datif + ну́жен / нужна́ / ну́жно / нужны́ + nominatif: мне нужна́ ру́чка"
+				],
+				"body": [
+					"Dalam bahasa Melayu, orang yang merasa sesuatu menjadi subjek: “saya kesejukan”, “dia bosan”. Dalam bahasa Rusia, bagi perasaan seperti ini, orang itu berada dalam kasus datif, dan perasaannya ialah kata berakhiran -о: Мне хо́лодно. Ему́ ску́чно. Нам интере́сно. Tiada subjek dan tiada kata kerja. Kata yang berguna: хо́лодно (sejuk), жа́рко (panas), тепло́ (hangat), ску́чно (bosan), ве́село (seronok), гру́стно (sedih), интере́сно (berminat, rasa menarik), тру́дно (rasa susah), легко́ (rasa mudah). Tanpa orang, kata yang sama menerangkan cuaca atau tempat: На у́лице хо́лодно. Здесь ти́хо и тепло́. Anda boleh menambah infinitif untuk menyatakan apa yang susah, mudah atau menarik untuk dilakukan: Мне тру́дно говори́ть по-ру́сски. Ива́ну интере́сно чита́ть о Москве́. Kata ganti nama datif ialah мне, тебе́, ему́, ей, нам, вам, им; bagi kata nama, gunakan akhiran datif: Ма́ме хо́лодно, Ива́ну ску́чно. Untuk masa lampau tambahkan бы́ло, untuk masa depan бу́дет: Мне бы́ло ве́село. Вам бу́дет интере́сно. Dengan kata berakhiran -о ini, bentuknya sentiasa бы́ло, walaupun untuk perempuan: Ей бы́ло ве́село, bukan Ей была́ ве́село.",
+					"Umur berfungsi dengan cara yang sama: orangnya dalam datif, dan nombor diikuti год, го́да atau лет seperti dalam pelajaran tentang nombor: Мне два́дцать лет. Бра́ту три го́да. Ба́бушке во́семьдесят оди́н год. Untuk bertanya, sebut Ско́лько тебе́ лет? (Berapakah umur awak?). На́до dan ну́жно (perlu) juga digunakan dengan datif, ditambah infinitif: Мне на́до рабо́тать. Тебе́ ну́жно отдохну́ть. Dengan infinitif, на́до dan ну́жно tidak pernah berubah; untuk masa lampau tambahkan бы́ло, untuk masa depan бу́дет: Мне на́до бы́ло рабо́тать. Мне ну́жно бу́дет рабо́тать. Apabila anda memerlukan benda dan bukan perbuatan, gunakan ну́жен, нужна́, ну́жно atau нужны́. Kata ini bersesuaian dengan bendanya, yang berada dalam nominatif, bukan dengan orangnya: Мне ну́жен слова́рь. Мне нужна́ ру́чка. Мне ну́жно пальто́. Мне нужны́ де́ньги. Perhatikan bahawa ну́жно mempunyai dua tugas: Мне ну́жно рабо́тать (Saya perlu bekerja) dan Мне ну́жно пальто́ (Saya memerlukan kot). Dalam masa lampau, ну́жен dan kata kerjanya sama-sama bersesuaian dengan benda itu: Мне ну́жен был слова́рь. Мне нужна́ была́ ру́чка. Мне ну́жно бы́ло пальто́. Мне нужны́ бы́ли де́ньги.",
+					"Kesalahan biasa ialah menterjemahkan “saya bosan” kata demi kata dan bermula dengan я. Я холо́дный (perhatikan tekanannya: хо́лодно, tetapi холо́дный) bermaksud badan anda sejuk apabila disentuh atau anda seorang yang dingin, dan Я ску́чный bermaksud anda seorang yang membosankan. Untuk menyatakan perasaan anda sekarang dengan kata berakhiran -о ini, gunakan datif. (Sesetengah perasaan bukan kata berakhiran -о dan tetap menggunakan я: я рад (saya gembira), я уста́л (saya letih), я бо́лен (saya sakit).) Contoh kontras, Мне ску́чно на э́том уро́ке, bermaksud “Saya bosan dalam pelajaran ini”; dengan я sebagai ganti мне, ayat itu salah. Begitu juga dengan umur: sebut Мне два́дцать лет, bukan “Я два́дцать лет”. Я ну́жен pula bermaksud “saya diperlukan”, bukan “saya memerlukan”: untuk “saya memerlukan kamus”, sebut Мне ну́жен слова́рь."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-feel-1",
+						"text": "Мне холодно в этой комнате.",
+						"reading": "Мне хо́лодно в э́той ко́мнате.",
+						"translation": "Saya kesejukan di dalam bilik ini.",
+						"focus": "холодно",
+						"distractors": [
+							"холодный",
+							"холодная"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-2",
+						"text": "Ивану интересно читать о Москве.",
+						"reading": "Ива́ну интере́сно чита́ть о Москве́.",
+						"translation": "Bagi Ivan, membaca tentang Moscow itu menarik.",
+						"focus": "Ивану",
+						"distractors": [
+							"Иван",
+							"Иваном"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-3",
+						"text": "Моей сестре пять лет.",
+						"reading": "Мое́й сестре́ пять лет.",
+						"translation": "Adik perempuan saya berumur lima tahun.",
+						"focus": "сестре",
+						"distractors": [
+							"сестра",
+							"сестру",
+							"сестры"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-4",
+						"text": "Мне нужна новая сумка.",
+						"reading": "Мне нужна́ но́вая су́мка.",
+						"translation": "Saya memerlukan sebuah beg baharu.",
+						"focus": "нужна",
+						"distractors": [
+							"нужен",
+							"нужно",
+							"нужны"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-5",
+						"text": "Нам нужны билеты на поезд.",
+						"reading": "Нам нужны́ биле́ты на по́езд.",
+						"translation": "Kami memerlukan tiket kereta api. (beberapa keping)",
+						"focus": "нужны",
+						"distractors": [
+							"нужен",
+							"нужна"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-6",
+						"text": "Тебе надо отдохнуть.",
+						"reading": "Тебе́ на́до отдохну́ть.",
+						"translation": "Awak perlu berehat.",
+						"focus": "Тебе",
+						"distractors": [
+							"Ты",
+							"Тебя"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-7",
+						"text": "Мне скучно на этом уроке.",
+						"reading": "Мне ску́чно на э́том уро́ке.",
+						"translation": "Saya bosan dalam pelajaran ini.",
+						"focus": "Мне",
+						"distractors": [
+							"Я",
+							"Меня"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-8",
+						"text": "Мне нужно купить хлеб.",
+						"reading": "Мне ну́жно купи́ть хлеб.",
+						"translation": "Saya perlu membeli roti.",
+						"focus": "нужно",
+						"distractors": [
+							"нужен",
+							"нужна",
+							"нужны"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"надо",
+					"нужно",
+					"нужен"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "по + dative",
+			"lesson": {
+				"id": "a2-po",
+				"level": "a2",
+				"title": "по + datif: по у́лице, по телефо́ну, по суббо́там",
+				"summary": "Dalam pelajaran ini, kata sendi nama по memerlukan datif. Kata ini menyatakan kawasan pergerakan (по у́лице), saluran komunikasi (по телефо́ну), perkara yang berlaku secara tetap (по суббо́там, setiap Sabtu) dan mata pelajaran bagi peperiksaan atau buku teks (экза́мен по исто́рии).",
+				"pattern": [
+					"по + datif (bergerak di sesuatu kawasan): по у́лице, по го́роду, по па́рку",
+					"по + datif (saluran): по телефо́ну, по электро́нной по́чте, по ра́дио (ра́дио tidak berubah), по телеви́зору",
+					"по + datif jamak (setiap): по суббо́там, по утра́м; mata pelajaran: экза́мен по исто́рии"
+				],
+				"body": [
+					"Dalam empat kegunaan yang diajarkan di sini, по memerlukan kasus datif (кому́? чему́?). Maksud pertamanya ialah pergerakan di atas permukaan atau di sekitar sesuatu kawasan, selalunya tanpa satu tujuan yang tetap: Мы гуля́ем по па́рку (Kami bersiar-siar di taman). Маши́на е́дет по у́лице (Kereta itu bergerak di sepanjang jalan). Тури́сты хо́дят по го́роду (Para pelancong berjalan-jalan di sekitar bandar). Bahasa Melayu menggunakan “di”, “di sepanjang” atau “di sekitar”, tetapi bahasa Rusia ada satu kata sahaja, iaitu по. (Untuk merentas sesuatu tempat dari satu sisi ke sisi yang lain, bahasa Rusia menggunakan че́рез: че́рез парк.) Ingat akhiran datif: по па́рку, по у́лице, по пло́щади.",
+					"Kedua, по menyatakan saluran komunikasi: говори́ть по телефо́ну (bercakap melalui telefon), смотре́ть фильм по телеви́зору (menonton filem di televisyen), слу́шать но́вости по ра́дио (mendengar berita di radio), отпра́вить письмо́ по электро́нной по́чте (menghantar surat melalui e-mel). Ketiga, по dengan hari dalam minggu atau bahagian hari dalam datif jamak bermaksud sesuatu berlaku secara tetap: по суббо́там (pada hari Sabtu, setiap Sabtu), по утра́м (setiap pagi), по вечера́м (setiap petang atau malam). Akhir sekali, по menyatakan mata pelajaran bagi peperiksaan, buku atau kerja rumah: экза́мен по исто́рии (peperiksaan sejarah), уче́бник по фи́зике (buku teks fizik), дома́шнее зада́ние по ру́сскому языку́ (kerja rumah bahasa Rusia). (Untuk pelajaran di sekolah, orang Rusia biasanya menyebut уро́к ру́сского языка́.)",
+					"Perangkapnya ialah hari yang berulang. В суббо́ту (в + akusatif tunggal) biasanya bermaksud satu hari Sabtu tertentu, iaitu Sabtu ini: В суббо́ту я иду́ в кино́. Dengan kata kerja kebiasaan seperti хожу́, в суббо́ту boleh juga bermaksud setiap Sabtu, tetapi по суббо́там (по + datif jamak) menjelaskan bahawa itu kebiasaan: По суббо́там я хожу́ в бассе́йн. Dalam contoh kontras, anda memerlukan datif jamak суббо́там, bukan bentuk tunggal. Jangan juga keliru antara по у́лице (bergerak di sepanjang jalan) dengan на у́лице (berada di luar): Де́ти игра́ют на у́лице, tetapi Мы идём по у́лице. Satu lagi perangkap: dalam pola с … по … (dari … hingga …) dengan hari dan tarikh, по memerlukan akusatif dan bermaksud “hingga dan termasuk”: с понеде́льника по пя́тницу (dari Isnin hingga Jumaat), с пе́рвого по пя́тое ма́я (dari 1 hingga 5 Mei). Jangan keliru antara по пя́тницу dengan по пя́тницам (setiap Jumaat)."
+				],
+				"examples": [
+					{
+						"id": "a2-po-1",
+						"text": "Вечером мы гуляем по парку.",
+						"reading": "Ве́чером мы гуля́ем по па́рку.",
+						"translation": "Pada waktu petang kami bersiar-siar di sekitar taman.",
+						"focus": "парку",
+						"distractors": [
+							"парк",
+							"парке",
+							"парка"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-po-2",
+						"text": "Мама говорит по телефону.",
+						"reading": "Ма́ма говори́т по телефо́ну.",
+						"translation": "Emak sedang bercakap melalui telefon.",
+						"focus": "телефону",
+						"distractors": [
+							"телефон",
+							"телефоне",
+							"телефоном"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-po-3",
+						"text": "Мы часто смотрим футбол по телевизору.",
+						"reading": "Мы ча́сто смо́трим футбо́л по телеви́зору.",
+						"translation": "Kami sering menonton bola sepak di televisyen.",
+						"focus": "телевизору",
+						"distractors": [
+							"телевизор",
+							"телевизоре",
+							"телевизором"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-po-4",
+						"text": "По субботам я хожу в бассейн.",
+						"reading": "По суббо́там я хожу́ в бассе́йн.",
+						"translation": "Setiap hari Sabtu saya pergi ke kolam renang.",
+						"focus": "субботам",
+						"distractors": [
+							"субботе",
+							"субботах",
+							"суббота",
+							"субботами"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-po-5",
+						"text": "Завтра у нас экзамен по истории.",
+						"reading": "За́втра у нас экза́мен по исто́рии.",
+						"translation": "Esok kami ada peperiksaan sejarah.",
+						"focus": "истории",
+						"distractors": [
+							"историю",
+							"история",
+							"историей"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-po-6",
+						"text": "Мы долго ходили по городу.",
+						"reading": "Мы до́лго ходи́ли по го́роду.",
+						"translation": "Kami lama berjalan-jalan di sekitar bandar.",
+						"focus": "городу",
+						"distractors": [
+							"город",
+							"городе",
+							"города"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"по"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Instrumental: who you are, what you do",
+			"lesson": {
+				"id": "a2-instr-role",
+				"level": "a2",
+				"title": "Instrumental untuk pekerjaan dan peranan: рабо́тать врачо́м, стать инжене́ром",
+				"summary": "Selepas рабо́тать, стать dan быть (masa lampau, masa depan dan infinitif), pekerjaan atau peranan berada dalam kasus instrumental: Он стал инжене́ром. Kata kerja занима́ться dan интересова́ться juga memerlukan instrumental.",
+				"pattern": [
+					"рабо́тать + instrumental: Он рабо́тает врачо́м.",
+					"был / была́ / бу́дет / быть / стал + instrumental: Она́ ста́ла учи́тельницей.",
+					"занима́ться спо́ртом, интересова́ться му́зыкой"
+				],
+				"body": [
+					"Anda sudah kenal instrumental selepas с (dengan): с дру́гом, с ма́мой. Akhiran yang sama menjawab кем? dan чем?, iaitu instrumental bagi кто? (siapa?) dan что? (apa?): Кем он рабо́тает? bermaksud “Apakah pekerjaannya?”, dan Чем ты занима́ешься? “Apakah yang awak buat?” (sebagai kerja atau hobi). Kata nama maskulin dan neuter mendapat -ом: инжене́р — инжене́ром, врач — врачо́м. Selepas konsonan lembut atau й, -ем, atau -ём jika bertekanan: учи́тель — учи́телем, секрета́рь — секретарём. Selepas ж, ш, ч, щ, ц juga -ем jika tidak bertekanan: муж — му́жем (tetapi врачо́м, kerana akhirannya bertekanan). Kata nama feminin berakhiran -а mendapat -ой: студе́нтка — студе́нткой, медсестра́ — медсестро́й. Maskulin berakhiran -а, seperti па́па dan мужчи́на, juga: па́пой. Yang berakhiran -я mendapat -ей (неде́ля — неде́лей), atau -ёй jika bertekanan (семья́ — семьёй). Yang berakhiran -а selepas ж, ш, ч, щ, ц juga -ей jika tidak bertekanan: учи́тельница — учи́тельницей, да́ча — да́чей. Feminin bertanda lembut mendapat -ью: тетра́дь — тетра́дью; мать dan дочь ditambah -ер-: ма́терью, до́черью. Kata adjektif di hadapannya mendapat -ым (maskulin, neuter) atau -ой (feminin): но́вым врачо́м, но́вой медсестро́й. Peraturan ejaan mengubah sebahagiannya: selepas к, г, х, ж, ш, ч, щ akhiran maskulin dan neuter ialah -им (ру́сским, хоро́шим врачо́м), dan selepas ж, ш, ч, щ akhiran feminin tanpa tekanan ialah -ей (хоро́шей медсестро́й). Kata adjektif lembut seperti после́дний juga mendapat -им dan -ей: после́дним, после́дней.",
+					"Gunakan instrumental untuk pekerjaan atau peranan selepas рабо́тать (bekerja sebagai): Мой брат рабо́тает инжене́ром. Akhiran itu memainkan peranan “sebagai” dalam bahasa Melayu. Gunakannya selepas стать (menjadi; lampau стал, ста́ла, ста́ли; depan ста́ну, ста́нет): Он ста́нет музыка́нтом. Она́ ста́ла врачо́м. Kata seperti врач dan инжене́р mengekalkan akhiran maskulin -ом walaupun merujuk kepada perempuan. Gunakannya juga selepas быть dalam masa lampau, masa depan dan infinitif: Ра́ньше я была́ студе́нткой. Ско́ро он бу́дет учи́телем. Я хочу́ быть врачо́м. Infinitif стать berfungsi dengan cara yang sama: Она́ хо́чет стать инжене́ром. Dua kata kerja yang sangat lazim juga memerlukan instrumental: занима́ться (melakukan, belajar, bergiat dalam), seperti dalam занима́ться спо́ртом, му́зыкой, ру́сским языко́м, dan интересова́ться (berminat akan), seperti dalam Я интересу́юсь исто́рией.",
+					"Perangkapnya ialah ayat tanpa kata kerja. Dalam kala kini, bahasa Rusia tidak memerlukan kata seperti “ialah”, sama seperti “Ayah saya doktor”. Kata nama kekal nominatif, dan tanda pisah ditulis antara dua kata nama: Мой па́па — врач. Ма́ма — учи́тельница. Selepas kata ganti nama, tiada tanda pisah: Он врач. Sebaik sahaja salah satu kata kerja ini muncul (был, была́, бу́дет, быть, стал, рабо́тает), peranan itu menjadi instrumental: Па́па был врачо́м. Па́па рабо́тает врачо́м. Jadi врачо́м tanpa kata kerja salah, dan врач selepas рабо́тает atau стал juga salah. Dengan был dan была́, kadang-kadang ada juga nominatif, terutamanya dengan kata adjektif: Он был хоро́ший челове́к. Ini juga betul, tetapi instrumental pilihan yang lebih selamat: Он был хоро́шим челове́ком. Satu pengecualian: jika ayat bermula dengan э́то (ini, itu) dan kata kerjanya bentuk lampau быть, kata nama kekal nominatif, dan kata kerja bersesuaian dengan kata nama itu, bukan dengan э́то: Э́то был мой брат. Э́то была́ моя́ учи́тельница. Э́то бы́ли мои́ роди́тели. Dengan стать, kata nama tetap instrumental dan kata kerja bersesuaian dengan э́то (neuter ста́ло): Э́то ста́ло тради́цией (Hal ini sudah menjadi tradisi). Ingat juga: selepas занима́ться dan интересова́ться, kegiatan atau minat berada dalam instrumental, bukan akusatif dan tanpa kata sendi nama: занима́ться спо́ртом dan интересова́ться му́зыкой, bukan интересова́ться му́зыку atau интересова́ться в му́зыке."
+				],
+				"examples": [
+					{
+						"id": "a2-instr-role-1",
+						"text": "Мой брат работает инженером.",
+						"reading": "Мой брат рабо́тает инжене́ром.",
+						"translation": "Abang saya bekerja sebagai jurutera.",
+						"focus": "инженером",
+						"distractors": [
+							"инженер",
+							"инженера",
+							"инженеру"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-role-2",
+						"text": "Анна стала врачом.",
+						"reading": "А́нна ста́ла врачо́м.",
+						"translation": "Anna sudah menjadi doktor.",
+						"focus": "врачом",
+						"distractors": [
+							"врач",
+							"врача",
+							"врачу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-role-3",
+						"text": "Раньше я была студенткой.",
+						"reading": "Ра́ньше я была́ студе́нткой.",
+						"translation": "Dahulu saya seorang pelajar. (penuturnya perempuan)",
+						"focus": "студенткой",
+						"distractors": [
+							"студентку",
+							"студентке",
+							"студентки"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-role-4",
+						"text": "Мой сын занимается спортом.",
+						"reading": "Мой сын занима́ется спо́ртом.",
+						"translation": "Anak lelaki saya bergiat dalam sukan.",
+						"focus": "спортом",
+						"distractors": [
+							"спорт",
+							"спорта",
+							"спорту"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-role-5",
+						"text": "Ольга интересуется музыкой.",
+						"reading": "О́льга интересу́ется му́зыкой.",
+						"translation": "Olga berminat akan muzik.",
+						"focus": "музыкой",
+						"distractors": [
+							"музыку",
+							"музыка",
+							"музыке"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-role-6",
+						"text": "Скоро Максим будет учителем.",
+						"reading": "Ско́ро Макси́м бу́дет учи́телем.",
+						"translation": "Tidak lama lagi Maksim akan menjadi guru.",
+						"focus": "учителем",
+						"distractors": [
+							"учителя",
+							"учителю",
+							"учителе"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-role-7",
+						"text": "Мой папа — врач.",
+						"reading": "Мой па́па — врач.",
+						"translation": "Ayah saya doktor.",
+						"focus": "врач",
+						"distractors": [
+							"врачом",
+							"врача"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Instrumental: tools and seasons",
+			"lesson": {
+				"id": "a2-instr-means",
+				"level": "a2",
+				"title": "Instrumental untuk alat dan waktu: ру́чкой, ле́том, у́тром",
+				"summary": "Tanpa kata sendi nama, kasus instrumental menamakan alat yang digunakan: писа́ть ру́чкой (menulis dengan pen). Musim dan bahagian hari ialah bentuk instrumental yang menjawab когда́?: ле́том, зимо́й, у́тром, ве́чером.",
+				"pattern": [
+					"чем? писа́ть ру́чкой, есть суп ло́жкой (makan sup dengan sudu), ре́зать хлеб ножо́м (memotong roti dengan pisau)",
+					"когда́? у́тром, днём, ве́чером, но́чью",
+					"когда́? весно́й, ле́том, о́сенью, зимо́й"
+				],
+				"body": [
+					"Apabila anda melakukan sesuatu dengan alat, alat itu berada dalam kasus instrumental tanpa kata sendi nama. Soalannya ialah чем? (dengan apa?). Я пишу́ ру́чкой (Saya menulis dengan pen). Мы еди́м суп ло́жкой (Kami makan sup dengan sudu). Он ре́жет хлеб ножо́м (Dia memotong roti dengan pisau). Akhirannya ialah akhiran yang sudah anda kenal: -ом atau -ем bagi kata nama maskulin dan neuter (нож — ножо́м, каранда́ш — карандашо́м, полоте́нце — полоте́нцем), -ой atau -ей bagi kata nama feminin berakhiran -а atau -я (ру́чка — ру́чкой, ви́лка — ви́лкой), dan -ью bagi kata nama feminin yang berakhir dengan tanda lembut (кисть — ки́стью: рисова́ть ки́стью, melukis dengan berus).",
+					"Sesetengah bentuk instrumental telah menjadi kata waktu. Musim: весно́й (pada musim bunga), ле́том (pada musim panas), о́сенью (pada musim luruh), зимо́й (pada musim sejuk). Bahagian hari: у́тром (pada waktu pagi), днём (pada waktu siang, tengah hari), ве́чером (pada waktu petang atau awal malam), но́чью (pada waktu malam). Kata-kata ini menjawab когда́? (bila?) dan tidak memerlukan kata sendi nama: Ле́том мы живём на да́че. Ве́чером я чита́ю. Perhatikan bahawa о́сень dan ночь ialah kata nama feminin yang berakhir dengan tanda lembut, jadi mendapat -ью: о́сенью, но́чью. Tetapi день maskulin: kata ini mendapat akhiran bertekanan -ём, dan huruf е di dalamnya gugur: днём.",
+					"Kata “dengan” dalam bahasa Melayu merangkumi dua makna yang berbeza, dan bahasa Rusia membezakannya. Alat menggunakan instrumental sahaja, tanpa kata sendi nama: Я пишу́ ру́чкой. Orang yang melakukan sesuatu bersama-sama anda memerlukan с ditambah instrumental: Ве́чером я гуля́ю с дру́гом. Jadi jangan tambah с di hadapan alat (я пишу́ с ру́чкой berbunyi seolah-olah pen itu menemani anda), dan jangan tinggalkan с di hadapan orang (я гуля́ю дру́гом bukan bahasa Rusia). Dengan kata waktu ini pula, jangan terjemahkan “pada”: ле́том dan у́тром sudah menjadi jawapan lengkap bagi когда́?, jadi jangan sebut в ле́те atau в у́тре. Bulan dan hari dalam minggu berbeza: kedua-duanya memerlukan в, dengan preposisional bagi bulan (в ма́рте) dan akusatif bagi hari (в сре́ду)."
+				],
+				"examples": [
+					{
+						"id": "a2-instr-means-1",
+						"text": "Анна пишет письмо ручкой.",
+						"reading": "А́нна пи́шет письмо́ ру́чкой.",
+						"translation": "Anna sedang menulis surat dengan pen.",
+						"focus": "ручкой",
+						"distractors": [
+							"ручку",
+							"ручка",
+							"ручке"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-2",
+						"text": "Мы едим суп ложкой.",
+						"reading": "Мы еди́м суп ло́жкой.",
+						"translation": "Kami makan sup dengan sudu.",
+						"focus": "ложкой",
+						"distractors": [
+							"ложку",
+							"ложка",
+							"ложки"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-3",
+						"text": "Папа режет хлеб ножом.",
+						"reading": "Па́па ре́жет хлеб ножо́м.",
+						"translation": "Ayah sedang memotong roti dengan pisau.",
+						"focus": "ножом",
+						"distractors": [
+							"нож",
+							"ножа",
+							"ноже"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-4",
+						"text": "Летом мы живём на даче.",
+						"reading": "Ле́том мы живём на да́че.",
+						"translation": "Pada musim panas kami tinggal di dacha (rumah desa).",
+						"focus": "Летом",
+						"distractors": [
+							"Лету",
+							"Лета",
+							"В лете"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-5",
+						"text": "Зимой здесь очень холодно.",
+						"reading": "Зимо́й здесь о́чень хо́лодно.",
+						"translation": "Pada musim sejuk, cuaca di sini sangat sejuk.",
+						"focus": "Зимой",
+						"distractors": [
+							"Зима",
+							"Зиму",
+							"В зиме"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-6",
+						"text": "Утром я пью кофе.",
+						"reading": "У́тром я пью ко́фе.",
+						"translation": "Pada waktu pagi saya minum kopi.",
+						"focus": "Утром",
+						"distractors": [
+							"Утро",
+							"Утра",
+							"В утре"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-7",
+						"text": "Вечером я гуляю с другом.",
+						"reading": "Ве́чером я гуля́ю с дру́гом.",
+						"translation": "Pada waktu petang saya bersiar-siar dengan kawan.",
+						"focus": "с другом",
+						"distractors": [
+							"другом",
+							"с друга",
+							"с друг"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-means-8",
+						"text": "Осенью здесь часто идёт дождь.",
+						"reading": "О́сенью здесь ча́сто идёт дождь.",
+						"translation": "Pada musim luruh, hujan sering turun di sini.",
+						"focus": "Осенью",
+						"distractors": [
+							"Осень",
+							"Осени",
+							"В осени"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Instrumental after над, под, перед, за, между",
+			"lesson": {
+				"id": "a2-instr-place",
+				"level": "a2",
+				"title": "Di mana? над, под, пе́ред, за, ме́жду + instrumental",
+				"summary": "Untuk menyatakan bahawa sesuatu berada di atas, di bawah, di hadapan, di belakang atau di antara benda lain, gunakan над, под, пе́ред, за atau ме́жду dengan kasus instrumental. ря́дом с (di sebelah) juga memerlukan instrumental.",
+				"pattern": [
+					"над столо́м, под крова́тью, пе́ред до́мом, за до́мом",
+					"ме́жду окно́м и две́рью",
+					"ря́дом с ба́нком, ря́дом с метро́ (метро́ tidak pernah berubah)"
+				],
+				"body": [
+					"Kata sendi nama ini menjawab soalan где? (di mana?) dan diikuti kasus instrumental: над (di atas, tanpa bersentuhan), под (di bawah), пе́ред (di hadapan), за (di belakang), ме́жду (di antara). Ла́мпа виси́т над столо́м. Ко́шка спит под крова́тью. Маши́на стои́т пе́ред до́мом. За до́мом есть сад. Dengan meja, за bermaksud duduk menghadap meja itu: Мы сиди́м за столо́м (Kami duduk di meja). Akhirannya seperti biasa: -ом atau -ем bagi kata nama maskulin dan neuter, -ой atau -ей bagi kata nama feminin berakhiran -а atau -я, dan -ью bagi kata nama feminin yang berakhir dengan tanda lembut: крова́ть — крова́тью, дверь — две́рью. пе́ред boleh juga bermaksud “sebelum” untuk masa, sekali lagi dengan instrumental: пе́ред обе́дом (sebelum makan tengah hari), пе́ред сном (sebelum tidur).",
+					"ме́жду biasanya menghubungkan dua benda dengan и, dan kedua-duanya berada dalam instrumental: ме́жду окно́м и две́рью, ме́жду ба́нком и по́чтой. Kata ini juga boleh diikuti satu kata nama jamak atau kata ganti nama jamak: ме́жду дома́ми, ме́жду на́ми, ме́жду ни́ми. Untuk “di sebelah”, bahasa Rusia menggunakan ря́дом с ditambah instrumental: ря́дом с ба́нком, ря́дом с па́рком. Sesetengah kata nama pinjaman tidak pernah berubah, jadi selepas ря́дом с anda tetap menyebut метро́ dan кафе́: Наш дом ря́дом с метро́. Seperti с (со мной), над, под dan пе́ред mendapat tambahan о di hadapan мной: надо мной, подо мной, передо мной. Huruf о itu tidak pernah bertekanan: sebut setiap frasa sebagai satu kata, dengan tekanan pada мной: Ла́мпа виси́т надо мной. за dan ме́жду tidak berubah: за мной, ме́жду на́ми. Dengan kata ganti nama orang ketiga, kata sendi nama ini memerlukan н-: над ним, пе́ред ней, за ни́ми.",
+					"Dua daripada kata sendi nama ini, под dan за, boleh juga diikuti akusatif. Ketika itu, kata ini menjawab куда́? (ke mana?) dan menyatakan perpindahan sesuatu ke kedudukan itu, bukan kedudukan itu sendiri. (За + akusatif ada makna lain juga, seperti спаси́бо за по́мощь (terima kasih atas bantuan), tetapi di sini kita hanya melihat tempat.) Bandingkan: Су́мка стои́т под столо́м (di mana? instrumental) dengan Я ста́влю су́мку под стол (ke mana? akusatif). Logiknya sama dengan в шко́ле (di mana?) dan в шко́лу (ke mana?). Dengan kata kerja seperti стоя́ть, лежа́ть, висе́ть, сиде́ть dan жить, gunakan instrumental. Apabila sesuatu atau seseorang berpindah ke kedudukan itu (ста́вить, класть, сади́ться, atau bergerak ke situ: Ко́шка бежи́т под крова́ть), gunakan akusatif. Jadi: Мы сиди́м за столо́м, tetapi Сади́тесь за стол! (Silakan duduk di meja!) Satu pengecualian yang akan anda temui tidak lama lagi: selepas kata kerja pergerakan, за + instrumental bermaksud “pergi mendapatkan” atau “mengikut”: Я иду́ в магази́н за хле́бом (Saya pergi ke kedai untuk membeli roti). Иди́ за мной (Ikut saya). над, пе́ред dan ме́жду dalam makna tempat ini digunakan dengan instrumental sahaja."
+				],
+				"examples": [
+					{
+						"id": "a2-instr-place-1",
+						"text": "Лампа висит над столом.",
+						"reading": "Ла́мпа виси́т над столо́м.",
+						"translation": "Lampu itu tergantung di atas meja.",
+						"focus": "столом",
+						"distractors": [
+							"стол",
+							"столе",
+							"стола"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-2",
+						"text": "Кошка спит под кроватью.",
+						"reading": "Ко́шка спит под крова́тью.",
+						"translation": "Kucing itu sedang tidur di bawah katil.",
+						"focus": "кроватью",
+						"distractors": [
+							"кровать",
+							"кровати"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-3",
+						"text": "Машина стоит перед домом.",
+						"reading": "Маши́на стои́т пе́ред до́мом.",
+						"translation": "Kereta itu berada di hadapan rumah.",
+						"focus": "домом",
+						"distractors": [
+							"дом",
+							"доме",
+							"дома"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-4",
+						"text": "За школой есть большой сад.",
+						"reading": "За шко́лой есть большо́й сад.",
+						"translation": "Di belakang sekolah ada sebuah taman yang besar.",
+						"focus": "школой",
+						"distractors": [
+							"школа",
+							"школу",
+							"школе"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-5",
+						"text": "Стол стоит между окном и дверью.",
+						"reading": "Стол стои́т ме́жду окно́м и две́рью.",
+						"translation": "Meja itu terletak di antara tingkap dengan pintu.",
+						"focus": "дверью",
+						"distractors": [
+							"дверь",
+							"двери",
+							"дверей"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-6",
+						"text": "Аптека рядом с банком.",
+						"reading": "Апте́ка ря́дом с ба́нком.",
+						"translation": "Farmasi itu di sebelah bank.",
+						"focus": "банком",
+						"distractors": [
+							"банк",
+							"банка",
+							"банке"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-7",
+						"text": "Я ставлю сумку под стол.",
+						"reading": "Я ста́влю су́мку под стол.",
+						"translation": "Saya meletakkan beg ke bawah meja.",
+						"focus": "стол",
+						"distractors": [
+							"столом",
+							"столе",
+							"стола"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-place-8",
+						"text": "Садитесь за стол!",
+						"reading": "Сади́тесь за стол!",
+						"translation": "Silakan duduk di meja! (ajakan untuk mengambil tempat, jadi ke mana?)",
+						"focus": "стол",
+						"distractors": [
+							"столом",
+							"столе",
+							"стола"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"над",
+					"под",
+					"перед",
+					"за",
+					"между",
+					"рядом"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Personal pronouns in all cases",
+			"lesson": {
+				"id": "a2-pronoun-cases",
+				"level": "a2",
+				"title": "Kata ganti nama diri dalam semua kasus: меня́, мне, мной, у него́",
+				"summary": "Setiap kata ganti nama diri berubah mengikut kasus (я: меня́, мне, мной). Selepas kata sendi nama, bentuk он, она́, оно́ dan они́ bermula dengan н-: у него́, к ней, с ни́ми, tetapi kata ganti nama milik его́, её, их tidak pernah berubah.",
+				"pattern": [
+					"(gen./aku., dat., instr., prep.) я: меня́, мне, мной, мне; ты: тебя́, тебе́, тобо́й, тебе́; мы: нас, нам, на́ми, нас",
+					"вы: вас, вам, ва́ми, вас; он/оно́: его́, ему́, им, нём; она́: её, ей, ей, ней; они́: их, им, и́ми, них",
+					"selepas kata sendi nama: у него́, к ней, с ни́ми, о нём (tetapi у его́ бра́та)"
+				],
+				"body": [
+					"Kata ganti nama Rusia berubah mengikut kasus, sama seperti kata nama. Dalam bahasa Melayu, “saya” tetap “saya” sebagai subjek, objek atau selepas kata sendi nama, jadi bentuk ini perlu dihafal. Pelajarinya mengikut susunan ini: nominatif, genitif, datif, akusatif, instrumental, preposisional. Bagi я: я, меня́, мне, меня́, мной, мне. Bagi ты: ты, тебя́, тебе́, тебя́, тобо́й, тебе́. Bagi мы: мы, нас, нам, нас, на́ми, нас. Bagi вы: вы, вас, вам, вас, ва́ми, вас. Perhatikan bahawa genitif dan akusatif sentiasa sama. Dalam baris pola di atas, kedua-duanya diberikan sekali sahaja, sebagai gen./aku. Anda sudah kenal banyak bentuk ini: у меня́ есть (genitif), мне нра́вится (datif), Я люблю́ тебя́ (akusatif), со мной (instrumental). Sesetengah kata sendi nama mendapat tambahan -о di hadapan мне dan мной: sebut со мной dan ко мне, bukan с мной atau к мне. Kata sendi nama о (tentang) menjadi обо di hadapan мне: обо мне (tentang saya), seperti dalam Он ча́сто говори́т обо мне. Jangan sebut о мне. Huruf tambahan ini tidak pernah bertekanan: tekanan jatuh pada мне atau мной.",
+					"Sekarang orang ketiga. он dan оно́ menjadi его́, ему́, его́, им, нём. она́ menjadi её, ей, её, ей, ней. Dalam buku, anda juga akan menemui е́ю sebagai ganti instrumental ей (с не́ю); kedua-duanya betul. они́ menjadi их, им, их, и́ми, них. Perhatikan bahawa им mempunyai dua tugas: instrumental bagi он/оно́ (sentiasa ним selepas kata sendi nama: с ним) dan datif bagi они́ (Я звоню́ им; к ним). Kata его́ disebut dengan bunyi v di tengahnya. Selepas kata sendi nama, bentuk ini mendapat н- di awal: у него́ (dia ada), к ней (kepadanya, perempuan), с ни́ми (dengan mereka), о нём (tentangnya, lelaki), для них (untuk mereka). Hal ini juga berlaku pada kata sendi nama yang lebih panjang seperti по́сле, о́коло dan напро́тив: по́сле него́, о́коло неё. Hanya beberapa kata sendi nama yang terkecuali, seperti благодаря́ ему́ (berkat dia), tetapi anda jarang memerlukannya pada tahap ini. Tanpa kata sendi nama, tiada н-: Я ви́жу его́. Я звоню́ ей. Kasus preposisional hanya digunakan selepas kata sendi nama, jadi bentuknya sentiasa ada н-: нём, ней, них.",
+					"Berhati-hati: его́, её dan их juga ialah kata ganti nama milik (milik dia lelaki, milik dia perempuan, milik mereka). Sebagai kata ganti nama milik, kata ini tidak pernah berubah dan tidak pernah mendapat н-, walaupun selepas kata sendi nama: у его́ бра́та (abangnya ada), с её подру́гой (dengan kawan perempuannya), в их до́ме (di rumah mereka). Jadi tanya diri anda: adakah kata itu merujuk kepada orang itu sendiri, atau kepada sesuatu miliknya? у него́ bermaksud “dia ada”; у его́ бра́та bermaksud “abangnya ada”. Pelajar juga sering terlupa н- selepas kata sendi nama dan menyebut с им; bentuk yang betul ialah с ним."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-cases-1",
+						"text": "Мама мне часто звонит.",
+						"reading": "Ма́ма мне ча́сто звони́т.",
+						"translation": "Emak sering menelefon saya.",
+						"focus": "мне",
+						"distractors": [
+							"меня",
+							"мной",
+							"я"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-2",
+						"text": "Я давно тебя не видел.",
+						"reading": "Я давно́ тебя́ не ви́дел.",
+						"translation": "Sudah lama saya tidak berjumpa awak.",
+						"focus": "тебя",
+						"distractors": [
+							"тебе",
+							"тобой",
+							"ты"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-3",
+						"text": "Это мой брат. Я живу с ним.",
+						"reading": "Э́то мой брат. Я живу́ с ним.",
+						"translation": "Ini abang saya. Saya tinggal dengannya.",
+						"focus": "ним",
+						"distractors": [
+							"им",
+							"его",
+							"нему"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-4",
+						"text": "У неё есть собака.",
+						"reading": "У неё есть соба́ка.",
+						"translation": "Dia (perempuan) ada seekor anjing.",
+						"focus": "неё",
+						"distractors": [
+							"её",
+							"ей",
+							"она"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-5",
+						"text": "Мы часто говорим о них.",
+						"reading": "Мы ча́сто говори́м о них.",
+						"translation": "Kami sering bercakap tentang mereka.",
+						"focus": "них",
+						"distractors": [
+							"их",
+							"ними",
+							"им"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-6",
+						"text": "Иван работает с нами.",
+						"reading": "Ива́н рабо́тает с на́ми.",
+						"translation": "Ivan bekerja dengan kami.",
+						"focus": "нами",
+						"distractors": [
+							"нас",
+							"нам",
+							"мы"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-7",
+						"text": "У его брата есть машина.",
+						"reading": "У его́ бра́та есть маши́на.",
+						"translation": "Abangnya ada kereta. (abang kepada seorang lelaki)",
+						"focus": "его",
+						"distractors": [
+							"него",
+							"нему"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Adjectives in all singular cases",
+			"lesson": {
+				"id": "a2-adj-cases",
+				"level": "a2",
+				"title": "Kata adjektif dalam semua kasus tunggal: но́вого, но́вому, но́вым, но́вой, но́вую",
+				"summary": "Akhiran kata adjektif Rusia berubah mengikut kasus dan jantina kata namanya. Inilah semua akhiran tunggal, supaya anda boleh menyebut в но́вом до́ме, с но́вой подру́гой atau Я ви́жу но́вую маши́ну.",
+				"pattern": [
+					"mask./neut.: но́вого (gen.), но́вому (dat.), но́вым (instr.), о но́вом (prep.)",
+					"aku.: но́вый дом / но́вого врача́ (mask., benda / orang), но́вое окно́ (neut.), но́вую кни́гу (fem.)",
+					"feminin: но́вой (gen., dat., instr., prep.); pangkal lembut: си́него, си́нему, си́ним, о си́нем; си́ней, си́нюю"
+				],
+				"body": [
+					"Kata adjektif sentiasa mempunyai kasus, jantina dan bilangan yang sama dengan kata namanya. Dalam bentuk tunggal, hanya ada beberapa akhiran untuk dipelajari. Kata adjektif maskulin dan neuter mendapat -ого dalam genitif (но́вого), -ому dalam datif (но́вому), -ым dalam instrumental (но́вым) dan -ом dalam preposisional (о но́вом). Huruf г dalam -ого disebut seperti в. Dalam akusatif, kata adjektif maskulin kelihatan seperti nominatif bagi benda (Я ви́жу но́вый дом) tetapi seperti genitif bagi orang dan haiwan (Я ви́жу но́вого врача́). Bentuk neuter kekal sahaja (но́вое окно́). Feminin lebih mudah lagi: -ой dalam genitif, datif, instrumental dan preposisional (но́вой), dan -ую dalam akusatif (но́вую).",
+					"Kata adjektif dengan pangkal lembut, seperti си́ний (biru tua), ле́тний (musim panas) dan после́дний (terakhir), menggunakan akhiran lembut: -его, -ему, -им, -ем, serta -ей atau -юю bagi feminin (си́него, си́нему, си́ним, о си́нем; си́ней, си́нюю). Dua peraturan ejaan juga digunakan. Selepas к, г, х, ж, ш, ч, щ, tulis и, bukan ы (с ру́сским дру́гом). Selepas ж, ш, ч, щ, о yang tidak bertekanan menjadi е (хоро́шего, хоро́шей), sedangkan akhiran bertekanan mengekalkan о (большо́го, большо́й). Untuk bertanya tentang kata adjektif, ubah kata tanya dengan cara yang sama: како́й? како́го? како́му? каки́м? о како́м? Bagi feminin: кака́я? како́й? каку́ю?",
+					"Kata adjektif Melayu tidak berubah mengikut kasus atau jantina, jadi kita mudah terlupa akan akhirannya, atau menggunakan satu akhiran untuk semua keadaan. Dua kesalahan sangat lazim, dan contoh kontras menunjukkannya. Pertama, akusatif feminin ialah -ую, bukan -ой: Я люблю́ ру́сскую му́зыку. Dalam genitif, datif, instrumental dan preposisional, tulis -ой (с ру́сской подру́гой, в ру́сской кни́ге). Kedua, akusatif maskulin bergantung pada sama ada kata nama itu bernyawa (orang atau haiwan): Я зна́ю э́тот ста́рый го́род (benda, jadi kelihatan seperti nominatif), tetapi Я зна́ю но́вого учи́теля (orang, jadi kelihatan seperti genitif)."
+				],
+				"examples": [
+					{
+						"id": "a2-adj-cases-1",
+						"text": "Мы живём в большом доме.",
+						"reading": "Мы живём в большо́м до́ме.",
+						"translation": "Kami tinggal di rumah yang besar.",
+						"focus": "большом",
+						"distractors": [
+							"большой",
+							"большого",
+							"большим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-2",
+						"text": "У меня нет синего платья.",
+						"reading": "У меня́ нет си́него пла́тья.",
+						"translation": "Saya tiada gaun biru tua.",
+						"focus": "синего",
+						"distractors": [
+							"синий",
+							"синему",
+							"синим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-3",
+						"text": "Я знаю нового учителя.",
+						"reading": "Я зна́ю но́вого учи́теля.",
+						"translation": "Saya kenal guru baharu itu.",
+						"focus": "нового",
+						"distractors": [
+							"новый",
+							"новому",
+							"новым"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-4",
+						"text": "Анна гуляет с младшей сестрой.",
+						"reading": "А́нна гуля́ет с мла́дшей сестро́й.",
+						"translation": "Anna sedang bersiar-siar dengan adik perempuannya.",
+						"focus": "младшей",
+						"distractors": [
+							"младшая",
+							"младшую",
+							"младшим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-5",
+						"text": "Я люблю русскую музыку.",
+						"reading": "Я люблю́ ру́сскую му́зыку.",
+						"translation": "Saya suka muzik Rusia.",
+						"focus": "русскую",
+						"distractors": [
+							"русской",
+							"русская",
+							"русский"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-6",
+						"text": "Какому врачу ты звонишь?",
+						"reading": "Како́му врачу́ ты звони́шь?",
+						"translation": "Awak menelefon doktor yang mana?",
+						"focus": "Какому",
+						"distractors": [
+							"Какого",
+							"Каким",
+							"Какой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-7",
+						"text": "Я пишу красным карандашом.",
+						"reading": "Я пишу́ кра́сным карандашо́м.",
+						"translation": "Saya menulis dengan pensel merah.",
+						"focus": "красным",
+						"distractors": [
+							"красного",
+							"красному",
+							"красной"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "свой: one's own",
+			"lesson": {
+				"id": "a2-svoy",
+				"level": "a2",
+				"title": "свой: milik sendiri (Он лю́бит свою́ жену́)",
+				"summary": "свой bermaksud “milik sendiri” dan merujuk kembali kepada subjek ayat yang sama: Он лю́бит свою́ жену́. Kata ini berubah seperti мой; dengan он, она́ dan они́, maksudnya tidak sama dengan его́, её atau их.",
+				"pattern": [
+					"Он лю́бит свою́ жену́. (isterinya sendiri) / Он лю́бит его́ жену́. (isteri lelaki lain)",
+					"свой, своя́, своё, свои́; свою́; своего́, своему́, свои́м, о своём; свое́й; jamak: свои́х, свои́м, свои́ми, о свои́х",
+					"Его́ жена́ — врач. (жена́ ialah subjek di sini, jadi его́, bukan свой)"
+				],
+				"body": [
+					"свой bermaksud “milik sendiri”. Kata ini merujuk kembali kepada pelaku perbuatan, biasanya subjek ayat: orang yang melakukan perbuatan itu juga ialah pemiliknya. Kata ini berubah seperti мой dan bersesuaian dengan benda yang dimiliki, bukan dengan pemiliknya: свой, своя́, своё, свои́ dalam nominatif; свою́ dalam akusatif feminin; своего́, своему́, свои́м, о своём bagi maskulin dan neuter (dalam akusatif maskulin, свой bagi benda dan своего́ bagi orang dan haiwan: Он ви́дит свой дом, Он ви́дит своего́ бра́та); свое́й bagi kasus feminin yang lain; dan dalam bentuk jamak свои́х, свои́м, свои́ми, о свои́х (dalam akusatif, свои́ bagi benda dan свои́х bagi orang). Jadi sebut Ма́ша чита́ет свою́ кни́гу dan Макси́м чита́ет свою́ кни́гу: akhirannya bergantung pada кни́га, bukan pada orang yang membacanya.",
+					"Dengan он, она́ dan они́, pilihan ini mengubah makna, dan “-nya” dalam bahasa Melayu tidak menunjukkan perbezaannya, kecuali jika kita menambah “sendiri”. Ива́н лю́бит свою́ жену́ bermaksud dia mencintai isterinya sendiri. Ива́н лю́бит его́ жену́ bermaksud dia mencintai isteri lelaki lain, contohnya isteri kawannya. Begitu juga, Она́ звони́т свое́й ма́ме ialah emaknya sendiri, dan Она́ звони́т её ма́ме ialah emak orang lain. Ingat bahawa его́, её dan их tidak pernah berubah bentuk, dan sebagai kata ganti nama milik tidak pernah mendapat н- selepas kata sendi nama: с его́ жено́й, у её ма́мы. Dengan я, ты, мы dan вы, kedua-dua kata boleh digunakan dan maksudnya sama: Я ищу́ свои́ ключи́ dan Я ищу́ мои́ ключи́ (Saya sedang mencari kunci saya). Dalam pertuturan harian, свой lebih lazim di sini.",
+					"свой merujuk kembali kepada orang yang melakukan perbuatan, jadi biasanya tidak digunakan dalam subjek itu sendiri: di situ tiada pelaku lain untuk dirujuk. Contoh kontras menunjukkannya: Его́ жена́ — врач (Isterinya doktor). Di sini жена́ ialah subjek, jadi anda mesti menggunakan его́, dan свой salah. Begitu juga dengan Э́то Ива́н, а э́то его́ жена́: dalam bahagian kedua, Ivan tidak melakukan apa-apa, jadi tiada pelaku untuk dirujuk oleh свой, dan anda memerlukan его́. Pelajar yang baru mengenal свой kadang-kadang menggunakannya di mana-mana sahaja. Tanya diri anda: adakah pemiliknya orang yang melakukan perbuatan dalam ayat ini, dan adakah benda yang dimiliki itu bahagian lain dalam ayat? Jika ya, gunakan свой (dengan он, она́ dan они́ wajib; dengan я, ты, мы dan вы itulah pilihan biasa). Pelakunya biasanya subjek, tetapi tidak selalu: Мне на́до позвони́ть свое́й ма́ме (Saya perlu menelefon emak saya). Satu lagi kegunaan yang akan anda temui tidak lama lagi: У меня́ своя́ ко́мната (Saya ada bilik sendiri). Di sini свой hanya bermaksud “sendiri, berasingan”."
+				],
+				"examples": [
+					{
+						"id": "a2-svoy-1",
+						"text": "Иван любит свою жену.",
+						"reading": "Ива́н лю́бит свою́ жену́.",
+						"translation": "Ivan mencintai isterinya. (isterinya sendiri)",
+						"focus": "свою",
+						"distractors": [
+							"своя",
+							"своей",
+							"свой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-svoy-2",
+						"text": "Анна часто звонит своей маме.",
+						"reading": "А́нна ча́сто звони́т свое́й ма́ме.",
+						"translation": "Anna sering menelefon emaknya. (emaknya sendiri)",
+						"focus": "своей",
+						"distractors": [
+							"свою",
+							"своя",
+							"своего"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-svoy-3",
+						"text": "Максим рассказывает о своём брате.",
+						"reading": "Макси́м расска́зывает о своём бра́те.",
+						"translation": "Maksim sedang bercerita tentang abangnya. (abangnya sendiri)",
+						"focus": "своём",
+						"distractors": [
+							"свой",
+							"своему",
+							"своего"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-svoy-4",
+						"text": "Мы гуляем со своей собакой.",
+						"reading": "Мы гуля́ем со свое́й соба́кой.",
+						"translation": "Kami bersiar-siar dengan anjing kami.",
+						"focus": "своей",
+						"distractors": [
+							"своя",
+							"свою",
+							"своим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-svoy-5",
+						"text": "Студенты читают свои тексты.",
+						"reading": "Студе́нты чита́ют свои́ те́ксты.",
+						"translation": "Para pelajar sedang membaca teks masing-masing.",
+						"focus": "свои",
+						"distractors": [
+							"свой",
+							"своих",
+							"своя"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-svoy-6",
+						"text": "Его жена — врач.",
+						"reading": "Его́ жена́ — врач.",
+						"translation": "Isterinya doktor.",
+						"focus": "Его",
+						"distractors": [
+							"Своя",
+							"Свою"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-svoy-7",
+						"text": "Это Иван, а это его жена.",
+						"reading": "Э́то Ива́н, а э́то его́ жена́.",
+						"translation": "Ini Ivan, dan ini isterinya.",
+						"focus": "его",
+						"distractors": [
+							"своя",
+							"свою"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"свой"
+				]
+			}
+		}
+	]
+}

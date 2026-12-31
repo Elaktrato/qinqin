@@ -1,0 +1,1910 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Reading the IPA in this app",
+			"lesson": {
+				"id": "sounds-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kaip skaityti IPA: ženklai, kuriuos matysite",
+				"summary": "Prie daugelio šios programėlės pavyzdžių tarp pasvirųjų brūkšnių nurodytas lisabonietiškas tarimas IPA ženklais. Čia susipažinsite su maždaug tuzinu ypatingų ženklų, pavyzdžiui, /ɐ/, /ɨ/, /ʃ/, /ʎ/ ir nosinių garsų tilde, ir išmoksite juos derinti su garso mygtuku.",
+				"pattern": [
+					"silpnasis a → /ɐ/: casa; silpnasis e → /ɨ/: nome; silpnasis o → /u/: filho; atviri e, o → /ɛ/, /ɔ/: janela, porta",
+					"ch, dažnai x → /ʃ/: chá, peixe; j, g + e/i → /ʒ/: janela, gente; lh → /ʎ/: filho; nh → /ɲ/: vinho",
+					"r → /ɾ/: caro, porta; rr, r žodžio pradžioje ir po n/l/s → /ʁ/: carro, rua, honra; ão → /ɐ̃w̃/: pão; ˈ žymi kirtį"
+				],
+				"body": [
+					"Prie daugelio šios programėlės pavyzdžių tarimas užrašytas tarptautine fonetine abėcėle (IPA) tarp pasvirųjų brūkšnių: o pão (duona) yra /u ˈpɐ̃w̃/. IPA rodo Portugalijos tarimą, tokį, koks girdimas Lisabonoje. Europinė portugalų kalba skamba visai kitaip negu dauguma Brazilijos tarmių. Daug nekirčiuotų balsių susilpnėja arba išnyksta. Skiemens gale s arba z skamba kaip š, taip pat ir Rio de Žaneire: três (trys) /ˈtɾeʃ/. Prieš b, d, g, j, l, m, n, r, v arba z girdimas ž, pavyzdžiui, mesmo (tas pats) /ˈmeʒmu/. Kai kitas žodis prasideda balsiu, tariamas z, pavyzdžiui, os amigos (draugai) /uz ɐˈmiɡuʃ/. O skiemens gale l lieka kietas, tariamas pakėlus liežuvio užpakalinę dalį, panašiai kaip lietuviškas l žodyje balta; dauguma brazilų čia taria /w/: Portugal /puɾtuˈɡal/. Todėl čia pateiktas tarimas ne visada sutaps su Brazilijos žodynu ar vaizdo įrašu. IPA yra iš žodyno paimta pagalbinė priemonė, o garso mygtukas leidžia išgirsti tikrą žodį. Naudokitės abiem.",
+					"Daug ženklų yra įprastos raidės, bet sutiksite ir apie tuziną naujų. /ɐ/ yra silpnasis a, trumpas garsas, panašus į lietuvišką trumpąjį a žodyje kas; jį matysite ir vietoj kirčiuoto a prieš m, n arba nh, kuriais prasideda kitas skiemuo, pavyzdžiui, cama (lova) /ˈkɐmɐ/, o su tilde – žodyje pão. Lisabonoje /ɐ/ dažnai girdimas ir vietoj kirčiuoto e prieš lh, nh, ch arba j, pavyzdžiui, tenho (turiu) /ˈtɐɲu/; daugelis prideda silpną j, tad galite išgirsti maždaug /ˈtɐjɲu/. Taip būna ne kiekviename žodyje: velho (senas) yra /ˈvɛʎu/. Taip pat matysite /ɐj/ vietoj ei, pavyzdžiui, primeiro (pirmas) /pɾiˈmɐjɾu/. /ɨ/ yra silpnasis e, labai trumpas ir dažnai beveik negirdimas, kaip žodžio nome (vardas) /ˈnomɨ/ gale. /ɛ/ ir /ɔ/ yra atviri e ir o, panašūs į trumpuosius balsius žodžiuose medus ir opera: janela (langas), porta (durys). /e/ ir /o/ yra uždari e ir o, panašūs į ė žodyje tėvas ir o žodyje koja, tik trumpesni, pavyzdžiui, o žodyje nome. Atkreipkite dėmesį ir į kelias įprastai atrodančias raides. /u/ skamba kaip trumpai ištartas ū; taip paprastai tariamas nekirčiuotas o, taip pat artikelis o ir kiekvienas nekirčiuotas o žodžio gale: o filho (sūnus) /u ˈfiʎu/. /i/ skamba kaip trumpai ištartas y.",
+					"Ir kiti ženklai turi staigmenų. /j/ yra lietuviškas j, o /w/ – trumpas u, kaip dvigarsio au gale; abu slysta nuo kito balsio: pai (tėvas) /ˈpaj/, pão /ˈpɐ̃w̃/. /ʃ/ yra š, pavyzdžiui, chá (arbata); jis dažnai rašomas x, kaip žodyje peixe (žuvis) /ˈpɐjʃɨ/. /ʒ/ yra ž, rašomas j, o prieš e ir i – ir g: janela, gente (žmonės) /ˈʒẽtɨ/. /z/ yra z, taip tariamas ir vienas s tarp balsių: casa (namas) /ˈkazɐ/. /ʎ/ yra lh, panašus į minkštąjį l žodyje kelias: filho (sūnus). /ɲ/ yra nh, panašus į minkštąjį n žodyje žinios: vinho (vynas). Tildė virš balsio reiškia, kad jis nosinis, tariamas iš dalies pro nosį: pão /ˈpɐ̃w̃/, mãe (motina) /ˈmɐ̃j̃/. IPA tildę rodo ir ten, kur rašoma skiemenį užbaigianti m arba n: campo (laukas) /ˈkɐ̃pu/, bom (geras) /ˈbõ/; ši m ar n kaip priebalsis netariama. Mažas ženklas ˈ stovi prieš pat kirčiuotą skiemenį: /ʒɐˈnɛlɐ/.",
+					"Portugalų kalba turi du r garsus, ir IPA juos skiria. /ɾ/ yra vienas greitas liežuvio galiuko dūžis, panašus į trumpai ištartą lietuvišką r; jis rašomas viena r tarp balsių, po to paties skiemens priebalsio ir skiemens gale: caro (brangus) /ˈkaɾu/, três (trys) /ˈtɾeʃ/, porta /ˈpɔɾtɐ/. /ʁ/ yra gerklinis garsas, tariamas burnos gilumoje, šiek tiek panašus į prancūzišką r; tarp balsių jis rašomas rr, o žodžio pradžioje ir po n, l arba s – r: carro (automobilis) /ˈkaʁu/, rua (gatvė) /ˈʁuɐ/, honra (garbė) /ˈõʁɐ/. Kai kas, daugiausia vyresni žmonės šiaurėje ir kaimuose, šį r taria virpindami liežuvio galiuką; abu tarimai taisyklingi. Caro ir carro skiriasi tik šiuo vienu garsu, todėl klausykitės, ar girdite liežuvio dūžį, ar gerklinį garsą, ir pasitikrinkite, ar užrašyta /ɾ/, ar /ʁ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-ipa-1",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "durys",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"porda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-2",
+						"text": "o chá",
+						"reading": "/u ˈʃa/",
+						"translation": "arbata",
+						"focus": "chá",
+						"distractors": [
+							"cha",
+							"shá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-3",
+						"text": "a janela",
+						"reading": "/ɐ ʒɐˈnɛlɐ/",
+						"translation": "langas",
+						"focus": "janela",
+						"distractors": [
+							"janella",
+							"xanela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-4",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "sūnus",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-5",
+						"text": "o vinho",
+						"reading": "/u ˈviɲu/",
+						"translation": "vynas",
+						"focus": "vinho",
+						"distractors": [
+							"vino",
+							"vinio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-6",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "duona",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-7",
+						"text": "o nome",
+						"reading": "/u ˈnomɨ/",
+						"translation": "vardas",
+						"focus": "nome",
+						"distractors": [
+							"nom",
+							"nomi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-8",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "automobilis",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"carru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Where the stress falls, and the written accents",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kur krinta kirtis ir kada rašomi kirčio ženklai",
+				"summary": "Beveik kiekvienas dviejų ar daugiau skiemenų portugališkas žodis turi vieną kirčiuotą skiemenį, o rašyba parodo kurį. Išmoksite dvi pagrindines taisykles ir sužinosite, kaip rašomas ženklas pažymi jų nesilaikantį kirtį, pavyzdžiui, café ir médico.",
+				"pattern": [
+					"žodžio gale -a, -e, -o (+ -s), -am, -em, -ens → kirtis priešpaskutiniame skiemenyje: casa, livros, falam, homens",
+					"gale -i, -u, -im, -um, -om, -ã, -ão, jų daugiskaita arba -r, -l, -z → paskutinis skiemuo: falar, aqui, aviões",
+					"ženklas → kirtis, dažniausiai ne pagal taisykles: café, médico, ténis; á é ó atviri (bet ne -ém: também), â ê ô uždari"
+				],
+				"body": [
+					"Beveik kiekvienas dviejų ar daugiau skiemenų portugališkas žodis turi vieną kirčiuotą skiemenį, tariamą garsiau ir ilgiau už kitus; kirčio neturi tik keli tarnybiniai žodeliai, pavyzdžiui, para (kam, į). Europinėje portugalų kalboje kirtis labai svarbus, nes aplink jį esantys balsiai susilpnėja arba beveik išnyksta. Gera žinia: kitaip negu lietuviškame tekste, kirčio vietą čia parodo rašyba. Žodžiai, kurie baigiasi a, e arba o, su s ar be jos, ir žodžiai, kurie baigiasi -am, -em arba -ens, kirčiuojami priešpaskutiniame skiemenyje: casa (namas) /ˈkazɐ/, livros (knygos) /ˈlivɾuʃ/, falam (jie kalba) /ˈfalɐ̃w̃/, homens (vyrai) /ˈɔmɐ̃j̃ʃ/. Atkreipkite dėmesį, kad žodžio falam gale -am skamba kaip ão, bet yra nekirčiuotas.",
+					"Žodžiai, kurie baigiasi r, l arba z, i arba u, su s ar be jos, taip pat -im, -um, -om, -ã arba -ão ir jų daugiskaitos galūnėmis, pavyzdžiui, -ins, -uns, -ons, -ãs, -ãos, -ães ar -ões, kirčiuojami paskutiniame skiemenyje (minėtos nosinės galūnės -am, -em ir -ens – ne): falar (kalbėti) /fɐˈlaɾ/, papel (popierius) /pɐˈpɛl/, feliz (laimingas) /fɨˈliʃ/, aqui (čia) /ɐˈki/, irmã (sesuo) /iɾˈmɐ̃/, avião (lėktuvas) /ɐviˈɐ̃w̃/, aviões (lėktuvai) /ɐviˈõj̃ʃ/. Žodžių su r arba z gale daugiskaita daroma su -es, todėl jai galioja pirmoji taisyklė: flores (gėlės) /ˈfloɾɨʃ/, felizes (laimingi) /fɨˈlizɨʃ/. Kai žodis šių taisyklių nesilaiko, virš kirčiuoto balsio rašomas ženklas: café (kava) /kɐˈfɛ/, médico (gydytojas) /ˈmɛdiku/, lâmpada (lemputė) /ˈlɐ̃pɐdɐ/ ir ténis (tenisas) /ˈtɛniʃ/, kuris baigiasi -is ir kitaip būtų kirčiuojamas paskutiniame skiemenyje. Kiekvienas žodis, kurio kirčiuotas trečias skiemuo nuo galo, turi ženklą, kaip matyti iš médico ir lâmpada. Akūtas (á, é, ó) kartu rodo atvirą balsį, o cirkumfleksas (â, ê, ô) – uždarą. Portugalijoje ténis rašomas su akūtu, nes e atviras; Brazilijoje šis žodis rašomas su cirkumfleksu.",
+					"Yra viena dažna išimtis, kai akūtas nereiškia atviro balsio: galūnėse -ém ir -éns jis žymi tik kirtį, o tariamas nosinis /ɐ̃j̃/: também (taip pat) /tɐ̃ˈbɐ̃j̃/, parabéns (sveikinu) /pɐɾɐˈbɐ̃j̃ʃ/. Trumpi kirčiuoti vienskiemeniai žodžiai, kurie baigiasi a, e arba o (su s ar be jos), taip pat rašomi su ženklu: chá (arbata), pé (pėda), só (tik), nós (mes), é (yra). Akūtas virš i arba u, einančių iškart po kito balsio, rodo, kad tai atskiras skiemuo, o ne dvibalsio dalis: país (šalis) /pɐˈiʃ/, bet pais (tėvai) /ˈpajʃ/; saúde (sveikata) /sɐˈudɨ/. Ženklas gali žymėti atvirą balsį net tada, kai kirtis atitinka taisyklę, kaip žodyje falámos (mes kalbėjome) kitoje pamokoje. Tildė rodo nosinį balsį, o ne priegaidę, kaip lietuviškuose žodynuose. Žodis su -ã arba -ão gale laikosi minėtos taisyklės ir kirčiuojamas tame paskutiniame skiemenyje, kaip irmã ir avião. Todėl órfão (našlaitis) ir órgão (organas), kirčiuojamiems pirmame skiemenyje, reikia dar ir akūto.",
+					"Praleistas ženklas gali pakeisti žodį. Esta (ši) ženklo neturi, todėl laikosi taisyklės: kirtis krinta į pirmą skiemenį, /ˈɛʃtɐ/. Está (yra) rašomas su ženklu, nes kirtis krinta į paskutinį skiemenį, /ɨʃˈta/, pavyzdžiui, o livro está aqui (knyga yra čia). Tad šiai porai galioja paprastas patarimas: jei kirtį girdite gale, rašykite está, jei pirmame skiemenyje – esta. Klausykitės ir balsių: žodyje esta kirčiuotas e atviras, /ɛ/; žodyje está pirmasis e yra silpnasis /ɨ/ ir beveik išnyksta, todėl está gali skambėti kaip „šta“."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Os alunos falam.",
+						"reading": "/uz ɐˈlunuʃ ˈfalɐ̃w̃/",
+						"translation": "Studentai kalba.",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"fálam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "kalbėti",
+						"focus": "falar",
+						"distractors": [
+							"falár",
+							"falá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "o papel",
+						"reading": "/u pɐˈpɛl/",
+						"translation": "popierius",
+						"focus": "papel",
+						"distractors": [
+							"papél",
+							"papeu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "kava",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "o médico",
+						"reading": "/u ˈmɛdiku/",
+						"translation": "gydytojas",
+						"focus": "médico",
+						"distractors": [
+							"medíco",
+							"médicu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "o avião",
+						"reading": "/u ɐviˈɐ̃w̃/",
+						"translation": "lėktuvas",
+						"focus": "avião",
+						"distractors": [
+							"aviao",
+							"aviãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "esta casa",
+						"reading": "/ˈɛʃtɐ ˈkazɐ/",
+						"translation": "šis namas",
+						"focus": "esta",
+						"distractors": [
+							"está",
+							"ésta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Stressed and weak a: /a/ and /ɐ/",
+			"lesson": {
+				"id": "sounds-weak-a",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kirčiuotas ir silpnasis a: /a/ ir /ɐ/",
+				"summary": "Kirčiuotas a yra atviras ir aiškus, o nekirčiuotas a – silpnasis /ɐ/, panašus į lietuvišką trumpąjį a žodyje kas. Žodyje casa girdite abu, o prieš m, n arba nh, kuriais prasideda kitas skiemuo, net kirčiuotas a virsta /ɐ/.",
+				"pattern": [
+					"kirčiuotas a → /a/: casa, batata, falar",
+					"nekirčiuotas a ir artikelis a → /ɐ/: casa, a mesa (bet /a/ žodžiuose almoço, ação)",
+					"kirčiuotas a prieš m, n arba nh + balsį → /ɐ/: cama, ano, banho; à → /a/: à porta"
+				],
+				"body": [
+					"Kalbantiems lietuviškai norisi nekirčiuotą portugališką a tarti taip pat aiškiai kaip kirčiuotą. Portugalų kalboje jie skiriasi. Kirčiuotas a yra atviras ir aiškus, panašus į kirčiuotą a žodyje namas, tik trumpesnis: /a/. Nekirčiuotas paprastai virsta silpnuoju /ɐ/, trumpu, neįtemptu garsu, panašiu į a žodyje kas, bet dar silpnesniu. Žodyje casa (namas) /ˈkazɐ/ yra abu: pirma atviras a, paskui silpnas. Žodyje batata (bulvė) /bɐˈtatɐ/ yra trys a, bet atviras tik vidurinis. Artikelis a visada silpnas: a casa /ɐ ˈkazɐ/. Keli nekirčiuoti a lieka atviri, ir IPA tai parodo: prieš skiemenį užbaigiantį l, pavyzdžiui, almoço (pietūs) /alˈmosu/, ir kai kuriuose žodžiuose, kurie dėl 1990 m. rašybos neteko netariamos c arba p, pavyzdžiui, ação (veiksmas) /aˈsɐ̃w̃/.",
+					"Kai m, n arba nh pradeda kitą skiemenį, net kirčiuotas a užsidaro iki /ɐ/: cama (lova) /ˈkɐmɐ/, ano (metai) /ˈɐnu/, banana /bɐˈnɐnɐ/, banho (maudynės) /ˈbɐɲu/. Portugalijos šiaurėje daugelis čia išlaiko atvirą /a/; šios programėlės tarimas yra lisabonietiškas. Prieš m arba n, kuriais skiemuo baigiasi, a yra nosinis: campo (laukas) /ˈkɐ̃pu/. Kai kirčiuotam a prieš m, n arba nh reikia ženklo, rašomas cirkumfleksas, nes tai tas pats /ɐ/: câmara (kamera; taip pat miesto savivaldybė) /ˈkɐmɐɾɐ/. Akūtas čia rodo, kad a atviras, kaip toliau aprašytoje būtojo laiko galūnėje -ámos. Gravis raidėje à žymi a, kuris lieka atviras be kirčio. Jis atsiranda susiliejus a (prie, į) ir artikeliui a: à porta (prie durų) /a ˈpɔɾtɐ/. Jei mokate ir ispaniškai, būkite atidūs: ispanų kalboje a visur vienodai aiškus, ir su tokiu a jūsų portugalų kalba skambės per sunkiai. Brazilijoje, kaip ir ispanų kalboje, nekirčiuotas a prieš kirčiuotą skiemenį dažnai lieka atviras; Portugalijoje jis silpnas.",
+					"Šis skirtumas gali pakeisti veiksmažodžio reikšmę. Esamajame laike falamos (mes kalbame) prieš m tariamas uždaras /ɐ/: /fɐˈlɐmuʃ/. Būtajame laike falámos (mes kalbėjome) tariamas atviras /a/: /fɐˈlamuʃ/, ir Portugalijoje tai parodoma akūtu (Brazilijoje abi formos rašomos falamos). Tokią pačią porą turi kiekvienas taisyklingas -ar veiksmažodis, pavyzdžiui, moramos (mes gyvename) ir morámos (mes gyvenome). Klausykitės, ar viduryje girdite uždarą /ɐ/, ar atvirą /a/, ir ženklą rašykite tik tada, kai balsis atviras. Portugalijos šiaurėje daugelis abi formas taria su atviru /a/, kaip ir žodį cama; skirtumą girdėsite daugiausia Lisabonoje ir pietuose, bet rašo visi vienodai."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-a-1",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "namas",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cása"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-2",
+						"text": "a batata",
+						"reading": "/ɐ bɐˈtatɐ/",
+						"translation": "bulvė",
+						"focus": "batata",
+						"distractors": [
+							"bátata",
+							"batáta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-3",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "lova",
+						"focus": "cama",
+						"distractors": [
+							"câma",
+							"cáma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-4",
+						"text": "o ano",
+						"reading": "/u ˈɐnu/",
+						"translation": "metai",
+						"focus": "ano",
+						"distractors": [
+							"âno",
+							"anno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-5",
+						"text": "Estou à porta.",
+						"reading": "/ɨʃˈto a ˈpɔɾtɐ/",
+						"translation": "Esu prie durų.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-6",
+						"text": "Hoje em dia falamos português.",
+						"reading": "/ˈoʒɨ ɐ̃j̃ ˈdiɐ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+						"translation": "Šiais laikais mes kalbame portugališkai.",
+						"focus": "falamos",
+						"distractors": [
+							"falámos",
+							"falâmos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-7",
+						"text": "Ontem falámos muito.",
+						"reading": "/ˈõtɐ̃j̃ fɐˈlamuʒ ˈmũj̃tu/",
+						"translation": "Vakar mes daug kalbėjome.",
+						"focus": "falámos",
+						"distractors": [
+							"falâmos",
+							"fálamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "The weak e: /ɨ/ or nothing",
+			"lesson": {
+				"id": "sounds-weak-e",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Silpnasis e: /ɨ/ arba nieko",
+				"summary": "Portugalijoje nekirčiuotas e yra labai trumpas /ɨ/, kuris dažnai beveik išnyksta, todėl pequeno gali skambėti kaip „pkenu“. Žodelis e (ir) kitoks: jis tariamas /i/.",
+				"pattern": [
+					"nekirčiuotas e → /ɨ/ arba nieko: pequeno, telefone, semana, de, que; prieš balsį → /i/: teatro",
+					"silpni es- (estar) → /ɨ/, ex- (explicar) → /ɐjʃ/, en-, em- (entrar) → /ẽ/, visi prieš priebalsį; kiti e- → /i/",
+					"e (ir) → /i/: pai e mãe; é (yra) → /ɛ/: a Rita é fixe"
+				],
+				"body": [
+					"Dėl šio garso iš pradžių sunku suprasti europinę portugalų kalbą. Nekirčiuotas e neskamba kaip lietuviškas e. Jis virsta /ɨ/, labai trumpu balsiu, kurį tariant liežuvis pakeltas burnos viduryje, o lūpos ištemptos; lietuvių kalboje tokio garso nėra, o mokantiems rusiškai jis gali priminti labai trumpą ir silpną ы. Dažnai jis beveik išnyksta, ypač žodžio gale ir tarp priebalsių: pequeno (mažas) /pɨˈkenu/ dažnai skamba kaip „pkenu“, o telefone (telefonas) /tɨlɨˈfɔnɨ/ – kaip „tlfon“. Žodeliai de (iš, kieno), que (kad, kas) ir se (jei) yra /dɨ/, /kɨ/ ir /sɨ/ ir tariami taip silpnai, kad tarsi prilimpa prie kito žodžio.",
+					"Kadangi tiek daug balsių susilpnėja, portugališkas žodis gali skambėti daug trumpiau, negu atrodo parašytas, ir tai pagrindinė priežastis, kodėl europinė portugalų kalba taip skiriasi nuo brazilų. Brazilijoje nekirčiuotas e yra aiškus /i/ arba /e/, tad pequeno išlaiko visus balsius. Portugalijoje pasikliaukite rašyba: e rašomas net tada, kai jo beveik negirdėti. Kalbantys lietuviškai čia dažnai ištaria visavertį e ir suminkština priebalsį prieš jį (o mokantys ispaniškai linkę tarti aiškų ispanišką e); tarkite jį trumpai ir silpnai, o priebalsį palikite kietą. Žodžio pradžioje silpnasis e prieš s ir kitą priebalsį yra vos girdimas /ɨ/: estar (būti) /ɨʃˈtaɾ/ skamba beveik kaip „štar“, o escola (mokykla) /ɨʃˈkɔlɐ/ – kaip „škola“ (kirčiuotas e skamba visavertiškai: esta /ˈɛʃtɐ/, este /ˈeʃtɨ/). Kai žodis prasideda ex ir priebalsiu, Lisabonoje tariama /ɐjʃ/: explicar (aiškinti) /ɐjʃpliˈkaɾ/. Bet kuris kitas silpnasis e pačioje žodžio pradžioje yra /i/: educado (mandagus) /iduˈkadu/, išskyrus prieš m arba n, kuriais skiemuo baigiasi, – ten jis nosinis /ẽ/: entrar (įeiti) /ẽˈtɾaɾ/. Silpnasis e prieš kitą balsį irgi yra /i/: teatro (teatras) /tiˈatɾu/. O keli žodžiai, dėl 1990 m. rašybos netekę netariamos c arba p, išlaiko atvirą /ɛ/: receção (registratūra, priėmimas) /ʁɨsɛˈsɐ̃w̃/.",
+					"Du trumpi žodžiai atrodo beveik vienodai, bet skamba visai skirtingai. Žodis e (ir) nesusilpnėja: kaip ir silpnasis e žodžio educado pradžioje, jis yra /i/, tarsi trumpai ištartas y: pai e mãe (tėvas ir motina) /ˈpaj i ˈmɐ̃j̃/. Žodis é (yra) rašomas su akūtu ir yra atviras, kirčiuotas /ɛ/, panašus į e žodyje medus: a Rita é fixe (Rita yra šauni) /ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/. Jei tarp dviejų žodžių girdite /i/, rašykite e; jei girdite atvirą /ɛ/, rašykite é. Atkreipkite dėmesį ir į silpnąjį e žodžio fixe gale."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-e-1",
+						"text": "pequeno",
+						"reading": "/pɨˈkenu/",
+						"translation": "mažas",
+						"focus": "pequeno",
+						"distractors": [
+							"piqueno",
+							"pqueno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-2",
+						"text": "o telefone",
+						"reading": "/u tɨlɨˈfɔnɨ/",
+						"translation": "telefonas",
+						"focus": "telefone",
+						"distractors": [
+							"telefon",
+							"telifone"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-3",
+						"text": "a semana",
+						"reading": "/ɐ sɨˈmɐnɐ/",
+						"translation": "savaitė",
+						"focus": "semana",
+						"distractors": [
+							"simana",
+							"smana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-4",
+						"text": "Que bom!",
+						"reading": "/kɨ ˈbõ/",
+						"translation": "Kaip gerai!",
+						"focus": "Que",
+						"distractors": [
+							"Qui",
+							"Ke"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-5",
+						"text": "estar",
+						"reading": "/ɨʃˈtaɾ/",
+						"translation": "būti",
+						"focus": "estar",
+						"distractors": [
+							"star",
+							"istar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-6",
+						"text": "pai e filho",
+						"reading": "/ˈpaj i ˈfiʎu/",
+						"translation": "tėvas ir sūnus",
+						"focus": "e",
+						"distractors": [
+							"i",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-7",
+						"text": "A Rita é fixe.",
+						"reading": "/ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/",
+						"translation": "Rita yra šauni.",
+						"focus": "é",
+						"distractors": [
+							"e",
+							"ê"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Unstressed o: /u/",
+			"lesson": {
+				"id": "sounds-weak-o",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nekirčiuotas o: trumpas /u/",
+				"summary": "Kai o nekirčiuotas, paprastai girdite trumpą /u/, panašų į lietuvišką u. Dažniausiai jį girdėsite žodžių gale (livro, obrigado) ir artikelyje o, bet rašoma visada o.",
+				"pattern": [
+					"nekirčiuotas o žodžio gale → /u/: livro, gato, Porto, obrigado (kirčiuotas o gale nekinta: avô, avó, só)",
+					"o, os, do, no (trumpi žodeliai) → /u/, /uʃ/, /du/, /nu/",
+					"nekirčiuotas o žodžio viduje → dažniausiai /u/: comer, bonito, dormir"
+				],
+				"body": [
+					"Europinėje portugalų kalboje nekirčiuotas o paprastai virsta trumpu, silpnu /u/, panašiu į u žodyje butas, tik dar trumpesniu. Aiškiausiai jį girdite žodžių gale: livro (knyga) /ˈlivɾu/, gato (katinas) /ˈɡatu/, Porto /ˈpoɾtu/. Žodeliai o (artikelis), os (daugiskaitos artikelis), do (o kilmininkas; iš) ir no (viduje, ant) tariami /u/, /uʃ/, /du/ ir /nu/, tad o livro skamba maždaug kaip „u livru“. Prieš balsį žodžio os s susijungia su kitu žodžiu ir tariamas /z/: os amigos /uz‿ɐˈmiɡuʃ/. Prieš b, d, g, j, l, m, n, r, v arba z jis skamba /ʒ/, kaip ž: os livros /uʒ ˈlivɾuʃ/. Prieš p, t, f arba c, tariamą /k/, lieka /ʃ/. Tas pat galioja žodžio as s ir bet kuriam s žodžio gale. Kalbantys lietuviškai čia dažnai ištaria tikrą o, nes jį mato parašytą, ir tai iškart skamba svetimai. Tačiau rašant raidė lieka o: niekada nerašykite livru ar gatu. Brazilijoje o žodžio gale irgi skamba kaip /u/, bet žodžių viduje brazilai dažniau išlaiko o; Portugalijoje balsiai silpnėja daug labiau, o ši programėlė moko Portugalijos tarimo.",
+					"Žodžio viduje nekirčiuotas o irgi dažniausiai yra /u/: comer (valgyti) /kuˈmeɾ/, bonito (gražus) /buˈnitu/, dormir (miegoti) /duɾˈmiɾ/. Kai kurie žodžiai ir be kirčio išlaiko pilnesnį, atvirą /ɔ/ (panašų į o žodyje opera). Dažniausiai taip būna pačioje žodžio pradžioje, kur nekirčiuotas o beveik niekada nėra /u/: hotel /ɔˈtɛl/ (h netariama), ocupado (užsiėmęs) /ɔkuˈpadu/, olhar (žiūrėti) /ɔˈʎaɾ/, obrigado (ačiū). Dažnai taip būna ir prieš skiemenį užbaigiantį l, pavyzdžiui, voltar (grįžti) /vɔlˈtaɾ/. Lisabonoje obrigado paprastai tariamas /ɔbɾiˈɡadu/, o greitoje šnekamojoje kalboje pirmasis balsis gali beveik išnykti. Nekirčiuotas uždaras /o/ daugiausia pasitaiko ten, kur rašoma ou ir oi. Junginys ou yra uždaras /o/, ne /u/: ouvir (girdėti) /oˈviɾ/, outubro (spalis) /oˈtubɾu/; junginyje oi balsis o taip pat lieka uždaras: oitenta (aštuoniasdešimt) /ojˈtẽtɐ/. Kirčiuotas o gali būti uždaras /o/ (avô, todo) arba atviras /ɔ/ (avó, porta) – apie tai kita pamoka.",
+					"Portugališkas ačiū derinamas su tuo, kas jį sako. Vyras sako obrigado /ɔbɾiˈɡadu/, moteris – obrigada /ɔbɾiˈɡadɐ/. Kadangi o gale yra /u/, o a gale – silpnasis /ɐ/ (panašus į a žodyje kas, žr. a pamoką), visas skirtumas slypi paskutiniame balsyje: u arba silpnas a. Klausykitės žodžio galo ir garsą /u/ rašykite o. Atkreipkite dėmesį ir į pirmąjį o: abu žodžiai prasideda jau minėtu atviru /ɔ/, ne /u/, bet rašoma paprasta o be ženklo, todėl niekada nerašykite ubrigado ar óbrigado."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-o-1",
+						"text": "o livro",
+						"reading": "/u ˈlivɾu/",
+						"translation": "knyga",
+						"focus": "livro",
+						"distractors": [
+							"livru",
+							"libro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-2",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "draugai",
+						"focus": "amigos",
+						"distractors": [
+							"amigus",
+							"amigosh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-3",
+						"text": "do Porto",
+						"reading": "/du ˈpoɾtu/",
+						"translation": "iš Porto; Porto (kilmininkas)",
+						"focus": "Porto",
+						"distractors": [
+							"Portu",
+							"Purto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-4",
+						"text": "bonito",
+						"reading": "/buˈnitu/",
+						"translation": "gražus, dailus",
+						"focus": "bonito",
+						"distractors": [
+							"bunito",
+							"bonitu",
+							"boneeto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-5",
+						"text": "comer",
+						"reading": "/kuˈmeɾ/",
+						"translation": "valgyti",
+						"focus": "comer",
+						"distractors": [
+							"cumer",
+							"kumer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-8",
+						"text": "dormir",
+						"reading": "/duɾˈmiɾ/",
+						"translation": "miegoti",
+						"focus": "dormir",
+						"distractors": [
+							"durmir",
+							"dormer",
+							"dorrmir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-7",
+						"text": "obrigado",
+						"reading": "/ɔbɾiˈɡadu/",
+						"translation": "ačiū (sako vyras)",
+						"focus": "obrigado",
+						"distractors": [
+							"obrigadu",
+							"obrigada",
+							"óbrigado",
+							"ubrigado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-9",
+						"text": "obrigada",
+						"reading": "/ɔbɾiˈɡadɐ/",
+						"translation": "ačiū (sako moteris)",
+						"focus": "obrigada",
+						"distractors": [
+							"obrigado",
+							"ubrigada",
+							"obrigadã"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Open and closed e and o",
+			"lesson": {
+				"id": "sounds-open-closed",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Atviri ir uždari e ir o",
+				"summary": "Kirčiuoti e ir o gali būti atviri (/ɛ/, /ɔ/) arba uždari (/e/, /o/). Akūtas (é, ó) rodo atvirą balsį, cirkumfleksas (ê, ô) – uždarą, išskyrus prieš m arba ns žodžio gale (também); jei ženklo nėra, balsį išmokstate kartu su žodžiu.",
+				"pattern": [
+					"é, ó → atviri /ɛ/, /ɔ/: pé, café, avó, só (bet -ém, -éns žodžio gale nosiniai: também, parabéns)",
+					"ê, ô → uždari /e/, /o/: três, avô, pôr, português (bet -êm žodžio gale nosinis: têm)",
+					"be ženklo → išmokite su žodžiu: porta /ɔ/, todo /o/; novo /o/, bet nova /ɔ/"
+				],
+				"body": [
+					"Kirčiuotame skiemenyje e ir o turi po du pagrindinius garsus. Atviri tariami plačiau pravėrus burną: /ɛ/ panašus į e žodyje medus, o /ɔ/ – į trumpąjį o žodyje opera, tik lūpos truputį labiau suapvalintos. Uždari tariami mažiau pravėrus burną: /e/ panašus į ė žodyje tėvas, o /o/ – į o žodyje koja, tik abu trumpesni. Lietuvių kalba jums padeda: e ir ė skiriate ir taip, tik portugališkai abu garsai rašomi raide e. Ispanų kalboje yra tik vienas e ir vienas o, todėl kalbantys ispaniškai iš pradžių skirtumo dažnai negirdi. Nepamirškite, kad visa tai galioja kirčiuotiems skiemenims: nekirčiuoti e ir o paprastai susilpnėja (/ɨ/ ir /u/), kaip matėte dviejose ankstesnėse pamokose. Dar vienas Lisabonos tarimo bruožas: prieš lh, nh, ch arba j (ir prieš x ar g, kai jie skamba kaip ch ar j) kirčiuotas uždaras e paprastai skamba kaip /ɐ/, dažnai su silpnu j po jo: tenho (turiu) /ˈtɐɲu/, espelho (veidrodis) /ɨʃˈpɐʎu/, vejo (matau) /ˈvɐʒu/. Atviras e lieka atviras: velho (senas) /ˈvɛʎu/. Didelėje šiaurės dalyje, taip pat ir Porte, šiuose žodžiuose girdėsite /e/.",
+					"Padeda ženklai. Akūtas (é, ó) žymi kirčiuotą atvirą balsį: pé (pėda) /ˈpɛ/, café (kava) /kɐˈfɛ/, avó (močiutė) /ɐˈvɔ/, só (tik) /ˈsɔ/. Cirkumfleksas (ê, ô) žymi kirčiuotą uždarą balsį: três (trys) /ˈtɾeʃ/, avô (senelis) /ɐˈvo/, pôr (dėti) /ˈpoɾ/ (cirkumfleksas dar skiria jį nuo por (per, už), tariamo /puɾ/), português (portugalų) /puɾtuˈɡeʃ/. Viena išimtis: prieš m arba ns žodžio gale ženklas nerodo, ar balsis atviras, ar uždaras, nes tai nosinis dvibalsis. Žodžiuose também ir parabéns ženklas žymi kirtį; žodyje têm (jie turi) cirkumfleksas skiria daugiskaitą nuo tem (jis turi) (žr. nosinių dvibalsių pamoką). Dauguma žodžių ženklo neturi, tad balsį išmokstate kartu su žodžiu: porta (durys) /ˈpɔɾtɐ/ ir festa (šventė) /ˈfɛʃtɐ/ atviri, todo (visas) /ˈtodu/ ir mesa (stalas) /ˈmezɐ/ uždari. Du žodžiai gali būti net vienodai rašomi: sede /ˈsedɨ/ (troškulys) ir sede /ˈsɛdɨ/ (būstinė). Balsis gali keistis ir to paties žodžio formose ar giminiškuose žodžiuose: novo (naujas) /ˈnovu/ uždaras, bet nova ir novos /ˈnɔvɐ/, /ˈnɔvuʃ/ atviri; o olho (akis) /u ˈoʎu/ uždaras, bet eu olho (žiūriu) /ˈew ˈɔʎu/ atviras. Portugalijoje ir Brazilijoje tas pats žodis kartais rašomas su skirtingu ženklu, nes Portugalijoje balsis atviras: ténis, género, António (Brazilijoje tênis, gênero, Antônio). Rašykite portugališkas formas.",
+					"Svarbiausia pora yra avô ir avó. Avô (senelis) /ɐˈvo/ baigiasi uždaru, suapvalintu /o/, avó (močiutė) /ɐˈvɔ/ – atviru /ɔ/, tariamu plačiau pravėrus burną. Įsivaizduokite, kad cirkumfleksas yra stogelis, kuris balsį uždaro, o akūtas – brūkšnelis, kuris jį atveria. Padeda ir artikelis: o avô, a avó. Įprastoje kalboje du junginio a avó a susilieja į vieną atvirą a, kaip žodyje à, todėl girdite /aˈvɔ/. Tačiau daugiskaita os avós reiškia „seneliai“ (senelis ir močiutė), o os avôs – tik senelius vyrus. Atlikdami pratimą klausykitės paskutinio balsio: įtemptas, suapvalintas o, kaip žodyje koja, reiškia ô, o platus o, kaip žodyje opera, reiškia ó."
+				],
+				"examples": [
+					{
+						"id": "sounds-open-closed-1",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "kava; kavinė",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê",
+							"kafé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-2",
+						"text": "a avó",
+						"reading": "/ɐ ɐˈvɔ/",
+						"translation": "močiutė",
+						"focus": "avó",
+						"distractors": [
+							"avô",
+							"ávo",
+							"abó"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-3",
+						"text": "o avô",
+						"reading": "/u ɐˈvo/",
+						"translation": "senelis",
+						"focus": "avô",
+						"distractors": [
+							"avó",
+							"avou",
+							"abô"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-4",
+						"text": "três",
+						"reading": "/ˈtɾeʃ/",
+						"translation": "trys",
+						"focus": "três",
+						"distractors": [
+							"tres",
+							"trés",
+							"tresh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-5",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "durys",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"purta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-6",
+						"text": "a casa nova",
+						"reading": "/ɐ ˈkazɐ ˈnɔvɐ/",
+						"translation": "naujas namas",
+						"focus": "nova",
+						"distractors": [
+							"nóva",
+							"nouva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-7",
+						"text": "o português",
+						"reading": "/u puɾtuˈɡeʃ/",
+						"translation": "portugalų kalba; portugalas",
+						"focus": "português",
+						"distractors": [
+							"portugues",
+							"portugués",
+							"portuguêsh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-8",
+						"text": "a mesa",
+						"reading": "/ɐ ˈmezɐ/",
+						"translation": "stalas",
+						"focus": "mesa",
+						"distractors": [
+							"mésa",
+							"mêsa",
+							"meza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Nasal vowels",
+			"lesson": {
+				"id": "sounds-nasal",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nosiniai balsiai: am, em, im, om, um ir ã",
+				"summary": "Kai skiemuo baigiasi m arba n, balsis prieš ją tariamas pro nosį, o pati m ar n kaip visavertis priebalsis netariama: campo, tempo, sim, bom, um. Nosinį balsį žymi ir tildė raidėje ã; -am, -em ir -ens žodžio gale kitokie (kita pamoka).",
+				"pattern": [
+					"am, an prieš priebalsį ir ã → /ɐ̃/: campo, branco, irmã, lã",
+					"em, en → /ẽ/ ir im, in → /ĩ/ prieš priebalsį; -im gale → /ĩ/: tempo, cinco, sim (-em, -ens gale: kita pamoka)",
+					"om, on, um, un prieš priebalsį ir -om, -um žodžio gale → /õ/, /ũ/: onde, mundo, bom, um"
+				],
+				"body": [
+					"Tariant nosinį balsį oras eina ir pro nosį, ir pro burną. Lietuviškos raidės ą, ę, į, ų vadinamos nosinėmis, bet bendrinėje kalboje šiandien jos žymi ilguosius, o ne nosinius balsius, todėl šiuos garsus teks išmokti iš naujo. Gal nosinius balsius pažįstate iš prancūzų kalbos (bon), bet portugališki tariami truputį mažiau pravėrus burną. Portugališkai nosinis balsis rašomas su m arba n po jo tame pačiame skiemenyje: campo (kaimas, laukas) /ˈkɐ̃pu/, tempo (oras, laikas) /ˈtẽpu/, sim (taip) /ˈsĩ/, bom (geras) /ˈbõ/, um (vienas) /ˈũ/. IPA banguotas ženkliukas virš balsio (tildė) rodo, kad jis nosinis: /ɐ̃ ẽ ĩ õ ũ/. Rašybos taisyklė paprasta: m rašoma prieš p ir b ir žodžio gale (campo, sim), n – prieš kitus priebalsius (branco (baltas), cinco (penki), onde (kur), mundo (pasaulis)), todėl bom daugiskaita yra bons, o um – uns. Dvi galūnės kitokios: -am, -em arba -ens žodžio gale yra nosinis dvibalsis (falam, bem, homens), apie jį kita pamoka; o nosinis a žodžio gale rašomas ã, ne am: irmã, lã.",
+					"Svarbiausia: m ar n netariama kaip visavertis priebalsis. Kalbantys lietuviškai žodžių sim ir bom gale linkę suspausti lūpas, o žodžiuose pensar (galvoti) ar inverno (žiema) ištarti aiškų n, ir tai skamba netaisyklingai. Geriau palikite burną pravertą ir leiskite balsiui eiti pro nosį: sim yra tik vienas nosinis /ĩ/, be m gale. Prieš p, b, t, d arba prieš c ar g, tariamas /k/ ar /ɡ/ (campo, onde, cinco), burnai pereinant prie kito priebalsio gali įsiterpti labai trumpas nosinis priebalsis; tai normalu, jei pats balsis jau nosinis. Dar įsidėmėkite, kad am ir an skamba /ɐ̃/ – tai trumpas silpnasis a pro nosį, ne atviras a. Raidė ã su tilde žymi tą patį /ɐ̃/: irmã (sesuo) /iɾˈmɐ̃/, lã (vilna) /ˈlɐ̃/, amanhã (rytoj). Tačiau tarp dviejų balsių m ir n pradeda kitą skiemenį ir yra paprasti priebalsiai: cama (lova) /ˈkɐmɐ/, ano (metai) /ˈɐnu/. Lisabonoje kirčiuotas a prieš juos yra uždaras /ɐ/, gal kiek nosinis, bet po jo aiškiai girdite tikrą m arba n. Palyginkite campo /ˈkɐ̃pu/ ir cama /ˈkɐmɐ/. Vieną išimtį verta žinoti iš karto: Portugalijoje būtasis laikas falámos (mes kalbėjome) rašomas su ženklu ir tariamas su atviru a, /fɐˈlamuʃ/, kad skirtųsi nuo esamojo falamos (mes kalbame), /fɐˈlɐmuʃ/. Brazilijoje abi formos rašomos falamos.",
+					"Žiūrėkite į mažą ženkliuką virš a žodžio gale. Lá (ten) /ˈla/ turi akūtą: atviras, skaidrus a, tariamas tik pro burną. Lã (vilna) /ˈlɐ̃/ turi tildę: uždaras silpnasis a, tariamas pro nosį. Kai žodis baigiasi kirčiuotu a, rašykite ã, jei girdite nosinį garsą, ir á, jei girdite platų, aiškų a. Žodžio viduje prieš priebalsį nosinis a paprastai rašomas am arba an, ne ã: campo, branco. Daugiskaitoje tildė lieka: irmã → irmãs, maçã (obuolys) → maçãs."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-1",
+						"text": "o campo",
+						"reading": "/u ˈkɐ̃pu/",
+						"translation": "kaimas; laukas",
+						"focus": "campo",
+						"distractors": [
+							"canpo",
+							"campu",
+							"cãpo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-2",
+						"text": "o tempo",
+						"reading": "/u ˈtẽpu/",
+						"translation": "oras; laikas",
+						"focus": "tempo",
+						"distractors": [
+							"tenpo",
+							"tempu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-3",
+						"text": "sim",
+						"reading": "/ˈsĩ/",
+						"translation": "taip",
+						"focus": "sim",
+						"distractors": [
+							"sin",
+							"cim"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-4",
+						"text": "bom dia",
+						"reading": "/bõ ˈdiɐ/",
+						"translation": "labas rytas",
+						"focus": "bom",
+						"distractors": [
+							"bon",
+							"bõ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-5",
+						"text": "cinco",
+						"reading": "/ˈsĩku/",
+						"translation": "penki",
+						"focus": "cinco",
+						"distractors": [
+							"cimco",
+							"sinco",
+							"cinko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-6",
+						"text": "a irmã",
+						"reading": "/ɐ iɾˈmɐ̃/",
+						"translation": "sesuo",
+						"focus": "irmã",
+						"distractors": [
+							"irman",
+							"irma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-7",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "lova",
+						"focus": "cama",
+						"distractors": [
+							"cãma",
+							"kama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-8",
+						"text": "a lã",
+						"reading": "/ɐ ˈlɐ̃/",
+						"translation": "vilna",
+						"focus": "lã",
+						"distractors": [
+							"lá",
+							"lan",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Nasal diphthongs: ão, ãe, õe, -em, -am",
+			"lesson": {
+				"id": "sounds-nasal-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nosiniai dvibalsiai: ão, ãe, õe, -em, -am",
+				"summary": "Kai kurie nosiniai balsiai pereina į trumpą nosinį /w̃/ arba /j̃/: ão ir -am žodžio gale skamba /ɐ̃w̃/, ãe ir -em žodžio gale – /ɐ̃j̃/, o õe – /õj̃/. Lisabonoje mãe ir bem rimuojasi.",
+				"pattern": [
+					"ão, -am žodžio gale → /ɐ̃w̃/: pão, não, mão, falam",
+					"ãe, -em, -ém žodžio gale → /ɐ̃j̃/: mãe, pães, bem, também",
+					"õe → /õj̃/: põe, lições"
+				],
+				"body": [
+					"Nosinis dvibalsis yra nosinis balsis, kuris viename skiemenyje pereina į trumpą u arba j, ir visas tariamas pro nosį. Žinomiausias yra ão /ɐ̃w̃/: pão (duona) /ˈpɐ̃w̃/, não (ne) /ˈnɐ̃w̃/, mão (ranka) /ˈmɐ̃w̃/. Pradėkite silpnuoju /ɐ/ (panašiu į a žodyje kas), leiskite jį pro nosį ir suapvalinkite lūpas trumpam u. Tai šiek tiek panašu į lietuvišką au žodyje laukas, ištartą pro nosį. Pradžios netarkite kaip ilgo, atviro a ir neskaidykite garso į du skiemenis, pa-o. Tuo pačiu garsu, tik be kirčio, baigiasi veiksmažodžiai, rašomi su -am: falam (jie kalba) /ˈfalɐ̃w̃/, moram (jie gyvena) /ˈmɔɾɐ̃w̃/. Taigi veiksmažodžiuose kirčiuota galūnė rašoma ão, o nekirčiuota – -am: falaram (jie kalbėjo) /fɐˈlaɾɐ̃w̃/, bet falarão (jie kalbės) /fɐlɐˈɾɐ̃w̃/ – galinis garsas tas pats, tik kirtis ir rašyba skiriasi. Keli daiktavardžiai turi nekirčiuotą ão, ir tada kirčiuotas skiemuo visada pažymėtas ženklu: órgão (organas), sótão (palėpė).",
+					"Dvibalsyje ãe /ɐ̃j̃/ nosinis silpnasis a pereina į trumpą j: mãe (motina) /ˈmɐ̃j̃/, pães (bandelės, duonos kepalai; žodžio pão daugiskaita) /ˈpɐ̃j̃ʃ/. Dvibalsyje õe /õj̃/ į j pereina nosinis o: põe (deda) /ˈpõj̃/, lições (pamokos) /liˈsõj̃ʃ/. Atsargiai: žodžių su -ão daugiskaita gali baigtis -ães, -ões arba -ãos, ir ją išmokstate kartu su žodžiu: pão → pães, lição → lições, mão → mãos /ˈmɐ̃w̃ʃ/. O dabar staigmena: Lisabonoje -em arba -ém žodžio gale skamba taip pat kaip ãe: bem (gerai) /ˈbɐ̃j̃/, também (taip pat) /tɐ̃ˈbɐ̃j̃/, tem (turi) /ˈtɐ̃j̃/, homem (vyras) /ˈɔmɐ̃j̃/. Daugiskaitos -ens skamba taip pat, tik pridedamas /ʃ/: homens /ˈɔmɐ̃j̃ʃ/. Taigi mãe ir bem rimuojasi. Matydami bem lietuviai tikisi išgirsti e ir m, o kalbantys ispaniškai sako ben su n; abu tarimai netaisyklingi. Brazilijoje ir kai kur Portugalijos šiaurėje -em skamba panašiau į /ẽj̃/, bet ši programėlė moko lisabonietiško tarimo. Įsidėmėkite têm (jie turi) /ˈtɐ̃j̃ɐ̃j̃/: cirkumfleksas žymi daugiskaitą, ir rūpestingai tariant dvibalsis girdimas du kartus (greitoje kalboje dažnai skamba visai kaip tem); tem (jis ar ji turi) yra /ˈtɐ̃j̃/. Viename labai dažname žodyje yra nosinis dvibalsis, kurio rašyba nerodo: muito (labai, daug) /ˈmũj̃tu/.",
+					"Svarbiausia pora yra mão ir mãe. Mão (ranka) /ˈmɐ̃w̃/ ir mãe (motina) /ˈmɐ̃j̃/ prasideda vienodai, skiriasi tik slystamasis garsas gale. Tariant mão lūpos suapvalėja kaip tariant u, o tariant mãe liežuvis kyla kaip tariant j ir lūpos išsitempia. Abu žodžiai moteriškosios giminės (a mão, a mãe), todėl artikelis nepadeda: klausykitės žodžio galo. Rašyboje o rodo /w̃/, o e rodo /j̃/."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-diphthongs-1",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "duona",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu",
+							"pan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-2",
+						"text": "não",
+						"reading": "/ˈnɐ̃w̃/",
+						"translation": "ne",
+						"focus": "não",
+						"distractors": [
+							"nao",
+							"naum",
+							"nãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-3",
+						"text": "a mão",
+						"reading": "/ɐ ˈmɐ̃w̃/",
+						"translation": "ranka",
+						"focus": "mão",
+						"distractors": [
+							"mãe",
+							"mao",
+							"mãu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-4",
+						"text": "a mãe",
+						"reading": "/ɐ ˈmɐ̃j̃/",
+						"translation": "motina",
+						"focus": "mãe",
+						"distractors": [
+							"mão",
+							"mãi",
+							"mae"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-5",
+						"text": "as lições",
+						"reading": "/ɐʒ liˈsõj̃ʃ/",
+						"translation": "pamokos",
+						"focus": "lições",
+						"distractors": [
+							"licões",
+							"lissões",
+							"liçoes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-6",
+						"text": "também",
+						"reading": "/tɐ̃ˈbɐ̃j̃/",
+						"translation": "taip pat, irgi",
+						"focus": "também",
+						"distractors": [
+							"tambem",
+							"tambãe",
+							"tanbém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-7",
+						"text": "eles falam",
+						"reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
+						"translation": "jie kalba",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"falan",
+							"falaum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "The letters s, z and x",
+			"lesson": {
+				"id": "sounds-s-z-x",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Raidės s, z ir x: /s/, /z/, /ʃ/ ir /ʒ/",
+				"summary": "Portugalijoje raidė s, priklausomai nuo vietos žodyje, gali skambėti kaip s, z, š arba ž. Išmoksite paprastas s ir z taisykles ir pamatysite, kad x dažniausiai tenka įsiminti kartu su kiekvienu žodžiu.",
+				"pattern": [
+					"s žodžio pradžioje, po priebalsio prieš balsį ir ss → /s/: sopa, pensar, passar; vienas s tarp balsių → /z/: casa",
+					"s, z skiemens gale → /ʃ/: festa, luz; /ʒ/ prieš skardžiuosius: mesmo; /z/ prieš kito žodžio balsį: os amigos",
+					"x → /ʃ/: caixa, peixe; /z/: exame; /ks/: táxi; /s/: próximo (x išmokite su žodžiu)"
+				],
+				"body": [
+					"Europinėje portugalų kalboje raidė s turi kelis garsus, ir jie priklauso nuo jos vietos. Žodžio pradžioje, po priebalsio, kai toliau eina balsis, ir kai ji dviguba (ss), s yra aiškus /s/, kaip lietuviškai: sopa (sriuba), pensar (galvoti), passar (praeiti). Viena dažna išimtis: žodyje trânsito (eismas) /ˈtɾɐ̃zitu/ ir kituose žodžiuose, kur trans- eina prieš balsį, s yra /z/. O kai s po priebalsio užbaigia skiemenį, kaip žodyje constante (pastovus) /kõʃˈtɐ̃tɨ/, galioja kitos pastraipos taisyklės. Vienas s tarp dviejų balsių yra /z/: casa (namas), mesa (stalas). Lietuviškai tokioje vietoje, pavyzdžiui, žodyje rasa, tariame s, todėl čia lengva suklysti. Raidė z skiemens pradžioje taip pat yra /z/: zero (nulis), fazer (daryti).",
+					"Skiemens gale pakinta ir s, ir z. Prieš duslųjį priebalsį, pavyzdžiui, p, t, c ar f, ir frazės gale girdite /ʃ/, tai yra š: festa (šventė), gosto (man patinka), pais (tėvai), luz (šviesa), três (trys). Kadangi s ir z žodžio gale skamba vienodai, rašybą išmokite kartu su žodžiu; dažnai ją parodo daugiskaita: luz, luzes; mês, meses. Prieš skardųjį priebalsį, pavyzdžiui, b, d, g, l, m, n, r ar v, girdite /ʒ/, tai yra ž: mesmo (tas pats), Lisboa /liʒˈboɐ/. Lietuviškai s irgi suskardėja prieš b, d ar g, kaip žodyje kasdien, bet virsta z, ne ž, o prieš l, m, n, r ir v lieka duslus. Portugališkai taip būna ir žodžių sandūroje: os dias (dienos) /uʒ ˈdiɐʃ/, bet os pais (tėvai) /uʃ ˈpajʃ/. Kai kitas žodis prasideda balsiu, galinis s arba z susijungia su juo ir tariamas /z/: os amigos (draugai) /uz‿ɐˈmiɡuʃ/. Šis š garsas yra vienas ryškiausių Portugalijos tarimo požymių: didžiojoje Brazilijos dalyje s žodžio gale yra paprastas /s/, bet ši programėlė moko Portugalijos tarimo, tad festa tarkite /ˈfɛʃtɐ/.",
+					"Raidei x vienos taisyklės nėra, todėl jos tarimą išmokite su kiekvienu žodžiu. Dažniausiai tai /ʃ/: caixa (dėžė), xadrez (šachmatai), peixe (žuvis) /ˈpɐjʃɨ/; apie ei rašoma dvibalsių pamokoje. Po ai, ei ir ou garsas š beveik visada rašomas x: caixa, peixe, baixo (žemas). Prieš priebalsį x irgi yra /ʃ/, o Lisabonoje e prieš jį skamba kaip ei žodyje peixe: texto (tekstas) /ˈtɐjʃtu/. Junginyje ex- prieš balsį tai /z/: exame (egzaminas) /iˈzɐmɨ/, o nekirčiuotas e pradžioje skamba kaip /i/. Keliuose žodžiuose tai /ks/, pavyzdžiui, táxi (taksi), o keliuose – /s/, pavyzdžiui, próximo (kitas, artimiausias).",
+					"Klausykitės, kuo skiriasi casa (namas) /ˈkazɐ/ ir caça (medžioklė) /ˈkasɐ/. Vienas s tarp dviejų balsių žodžio viduje beveik visada skamba kaip z, todėl garsas /s/ tarp balsių rašomas ss arba ç (arba c prieš e ir i), o keliuose žodžiuose, pavyzdžiui, próximo, – x: passo (žingsnis), caça. Kai tarp balsių girdite /z/, rašykite vieną s, tokiuose žodžiuose kaip fazer – z, o keliuose žodžiuose, pavyzdžiui, exame, – x. Lietuviškai rašome z ten, kur girdime z, todėl vietoj casa norisi rašyti caza: prisiminkite, kad vienas s tarp balsių jau ir taip skamba kaip z. Mokantiems ispaniškai galioja priešingas patarimas: casa tarkite su /z/, ne su /s/, ir atminkite, kad ispaniškas caza (medžioklė) portugališkai yra caça."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-x-1",
+						"text": "pensar",
+						"reading": "/pẽˈsaɾ/",
+						"translation": "galvoti",
+						"focus": "pensar",
+						"distractors": [
+							"pençar",
+							"penssar",
+							"penzar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-2",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "namas",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa",
+							"caça"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-3",
+						"text": "a festa",
+						"reading": "/ɐ ˈfɛʃtɐ/",
+						"translation": "šventė, vakarėlis",
+						"focus": "festa",
+						"distractors": [
+							"fexta",
+							"fechta",
+							"fezta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-4",
+						"text": "a luz",
+						"reading": "/ɐ ˈluʃ/",
+						"translation": "šviesa",
+						"focus": "luz",
+						"distractors": [
+							"lus",
+							"luch",
+							"luj"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-5",
+						"text": "em Lisboa",
+						"reading": "/ɐ̃j̃ liʒˈboɐ/",
+						"translation": "Lisabonoje",
+						"focus": "Lisboa",
+						"distractors": [
+							"Lijboa",
+							"Lizboa",
+							"Lisbôa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-6",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "draugai",
+						"focus": "os amigos",
+						"distractors": [
+							"oz amigos",
+							"us amigos",
+							"uz amigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-7",
+						"text": "o peixe",
+						"reading": "/u ˈpɐjʃɨ/",
+						"translation": "žuvis",
+						"focus": "peixe",
+						"distractors": [
+							"peiche",
+							"peishe",
+							"pexe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-8",
+						"text": "o exame",
+						"reading": "/u iˈzɐmɨ/",
+						"translation": "egzaminas",
+						"focus": "exame",
+						"distractors": [
+							"ezame",
+							"esame",
+							"exami"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "lh, nh, ch, j and g",
+			"lesson": {
+				"id": "sounds-lh-nh-ch",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "lh, nh, ch, j ir g: ypatingi priebalsiai",
+				"summary": "Portugalų kalboje kai kurie vieno garso priebalsiai rašomi dviem raidėmis: lh, nh ir ch. Taip pat sužinosite, kaip tariama j, kada keičiasi c ir g garsas, kaip skaitomos qu, gu ir ç ir kad viena h netariama.",
+				"pattern": [
+					"lh → /ʎ/: filho, trabalho; nh → /ɲ/: vinho, senhor; ch → /ʃ/: chave, chá",
+					"j ir g prieš e, i → /ʒ/: janela, gente; g prieš a, o, u → /ɡ/: gato; gu prieš e, i → /ɡ/: guerra",
+					"c prieš e, i ir ç → /s/: cidade, praça; qu prieš e, i → /k/: aqui; viena h netariama: hoje, hotel"
+				],
+				"body": [
+					"Trys raidžių poros žymi po vieną garsą. Pora lh yra /ʎ/, minkštas l, tariamas liežuvio vidurį plačiai prispaudus prie gomurio; jis panašus į lietuvišką minkštąjį l žodyje kelias, tik dar minkštesnis: filho (sūnus), olhar (žiūrėti), trabalho (darbas). Pora nh yra /ɲ/, panaši į minkštąjį n žodyje žinios: vinho (vynas), amanhã (rytoj), senhor (ponas). Netarkite l ar n ir atskiro i, kaip filio, – tai turi būti vienas garsas. Mokantys ispaniškai nh jau pažįsta: tai ispaniška ñ. Pora ch yra /ʃ/, tai yra š, ir niekada netariama kaip lietuviška ch: chave (raktas), chá (arbata).",
+					"Raidė j yra /ʒ/, tai yra ž, o ne lietuviškas j: janela (langas), hoje (šiandien). Taip pat tariama g prieš e ir i: gente (žmonės), girafa (žirafa), gelado (ledai). Prieš a, o ir u raidė g yra /ɡ/, kaip lietuviškai: gato (katinas), gosto (man patinka). Kad g ir prieš e ar i liktų /ɡ/, portugališkai rašoma gu, ir u paprastai netariama: guerra (karas), guitarra (portugališka fado gitara; paprasta gitara Portugalijoje dažniausiai vadinama viola). Keliuose žodžiuose, pavyzdžiui, pinguim (pingvinas) ir aguentar (ištverti), u girdima; juos išmokite atskirai. Taigi prieš e ir i garsas /ʒ/ gali būti rašomas j arba g (hoje, gente), o garsas /ʃ/ skiemens pradžioje prieš bet kurį balsį – ch arba x (chave, xadrez, peixe). Išskyrus padėtį po ai, ei ir ou, kur beveik visada rašoma x (caixa, peixe), taisyklės nėra, todėl rašybą išmokite su kiekvienu žodžiu. Mokantiems ispaniškai: j ir g čia niekada nėra gerklinis ispaniškas garsas jota.",
+					"Raidė c elgiasi taip pat kaip g: prieš a, o ir u ji yra /k/ (casa, namas), bet prieš e ir i – /s/ (cidade, miestas). Lietuviško c garso ji nežymi. Kad prieš e ar i liktų /k/, portugališkai rašoma qu, ir u paprastai netariama: quero (noriu), aqui (čia); keliuose žodžiuose, pavyzdžiui, cinquenta (penkiasdešimt), ji girdima. Prieš a junginių qu ir gu u girdima visada: quando (kada) /ˈkwɐ̃du/, quatro (keturi), água (vanduo) /ˈaɡwɐ/, guarda (sargybinis). Raidė ç yra /s/ prieš a, o ir u (praça, aikštė; almoço, pietūs) ir niekada nerašoma prieš e ar i arba žodžio pradžioje. Galiausiai viena h visada netariama, nors lietuviškai ją ištartume: hoje skamba kaip /ˈoʒɨ/, o hotel prasideda balsiu o. Raidė h svarbi tik junginiuose lh, nh ir ch.",
+					"Klausykitės, kuo skiriasi sono (miegas) /ˈsonu/ ir sonho (sapnas) /ˈsoɲu/. Žodyje sono girdite paprastą kietą n, tariamą liežuvio galiuku; žodyje sonho liežuvio vidurys prisispaudžia prie gomurio, ir girdite /ɲ/. Toks pat mažas skirtumas skiria fila (eilė) /ˈfilɐ/ ir filha (duktė) /ˈfiʎɐ/. Kai girdite tą minkštą garsą, rašykite nh arba lh."
+				],
+				"examples": [
+					{
+						"id": "sounds-lh-nh-ch-1",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "sūnus",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"filyo",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-2",
+						"text": "a chave",
+						"reading": "/ɐ ˈʃavɨ/",
+						"translation": "raktas",
+						"focus": "chave",
+						"distractors": [
+							"xave",
+							"shave",
+							"chabe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-3",
+						"text": "hoje",
+						"reading": "/ˈoʒɨ/",
+						"translation": "šiandien",
+						"focus": "hoje",
+						"distractors": [
+							"oje",
+							"hoge",
+							"oge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-4",
+						"text": "o gelado",
+						"reading": "/u ʒɨˈladu/",
+						"translation": "ledai",
+						"focus": "gelado",
+						"distractors": [
+							"jelado",
+							"guelado",
+							"helado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-8",
+						"text": "a guerra",
+						"reading": "/ɐ ˈɡɛʁɐ/",
+						"translation": "karas",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"gherra",
+							"guera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-5",
+						"text": "aqui",
+						"reading": "/ɐˈki/",
+						"translation": "čia",
+						"focus": "aqui",
+						"distractors": [
+							"aki",
+							"acui",
+							"aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-6",
+						"text": "a praça",
+						"reading": "/ɐ ˈpɾasɐ/",
+						"translation": "aikštė",
+						"focus": "praça",
+						"distractors": [
+							"praca",
+							"prassa",
+							"prasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-7",
+						"text": "o sonho",
+						"reading": "/u ˈsoɲu/",
+						"translation": "sapnas",
+						"focus": "sonho",
+						"distractors": [
+							"sono",
+							"sonio",
+							"sonyo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "The l and the two r sounds",
+			"lesson": {
+				"id": "sounds-l-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Kietasis l ir du r garsai: /ɾ/ ir /ʁ/",
+				"summary": "Skiemens gale l yra kietas ir tamsus. Raidė r turi du garsus: greitą liežuvio dūžį, kaip žodyje caro, ir burnos gilumoje tariamą garsą, kaip žodžiuose rua ir carro.",
+				"pattern": [
+					"l skiemens gale → kietasis /l/: mal, Portugal, alto",
+					"viena r tarp balsių, po to paties skiemens priebalsio, skiemens gale → dūžis /ɾ/: caro, prato, porta, falar",
+					"r žodžio pradžioje, po n, l ar s ir rr → gerklinis /ʁ/: rua, carro, Henrique, honra, Israel"
+				],
+				"body": [
+					"Skiemens pradžioje l nėra toks tamsus kaip skiemens gale: lua (mėnulis), mala (lagaminas). Lietuviškai prieš e ir i raidę l tariame minkštai, o portugališkai l ir ten nesuminkštėja. Skiemens gale l tampa kietas ir tamsus, tariamas pakėlus liežuvio užpakalinę dalį, panašiai kaip lietuviškas l žodyje balta: mal (blogai), Portugal, alto (aukštas), papel (popierius). Tuo Portugalija tikrai skiriasi nuo Brazilijos, kur šis l skamba kaip u, tad Portugal ten skamba kaip „Portugau“. Portugalijoje l tariamas visada, o ši programėlė moko Portugalijos tarimo. Šios programėlės IPA abu l žymimi /l/.",
+					"Portugalų kalba turi du r garsus. Pirmasis yra dūžis /ɾ/: liežuvio galiukas vieną kartą greitai stukteli į dantenų kauburėlį už viršutinių dantų, panašiai kaip tariant trumpą lietuvišką r. Jį girdite, kai viena r stovi tarp balsių ir po to paties skiemens priebalsio (pr, br, tr, dr, cr, gr, fr, vr): caro (brangus), prato (lėkštė), três (trys), livro (knyga). Skiemens ar žodžio gale r irgi yra /ɾ/: porta (durys), Portugal, falar (kalbėti), comer (valgyti). Portugalijoje šis r tariamas visada, o frazės gale daugelis po jo prideda labai trumpą, silpną balsį. Praleisti r žodžio gale, kaip „falá“, būdinga Brazilijai, ne Europai. (Vėliau sutiksite formų, tokių kaip falá-lo (jį kalbėti), kur r iškrinta prieš -lo ir -la; tai gramatikos taisyklė, o ne tarimo įprotis.) Antrasis r yra /ʁ/, tariamas burnos gilumoje, artimas prancūziškam r ir šiek tiek panašus į tylų atsikrenkštimą; lietuvių kalboje tokio r nėra. Jį girdite, kai r stovi žodžio pradžioje (rua, gatvė; rio, upė), kai tarp balsių rašoma rr (carro, automobilis; terra, žemė) ir kai r eina po n, l arba s (Henrique, honra, garbė; melro, juodasis strazdas /ˈmɛlʁu/; Israel /iʒʁɐˈɛl/). Lietuviškas virpamasis r čia nėra įprastas Lisabonos tarimas: ten stiprusis r paprastai tariamas gerklėje; kai kas, daugiausia vyresni ar kaimo žmonės, jį virpina liežuvio galiuku, ir tai taip pat taisyklinga.",
+					"Svarbiausia pora yra caro (brangus) /ˈkaɾu/ ir carro (automobilis) /ˈkaʁu/. Kai tarp balsių viena r, girdite lengvą dūžį; kai rr – gerklinį /ʁ/. Ištarkite juos kartu: O carro é caro (Automobilis brangus) /u ˈkaʁu ˈɛ ˈkaɾu/. Jei turėdami omenyje automobilį parašysite caro, portugalas perskaitys „brangus“, todėl klausykitės gerklinio garso ir rašykite rr."
+				],
+				"examples": [
+					{
+						"id": "sounds-l-r-1",
+						"text": "Portugal",
+						"reading": "/puɾtuˈɡal/",
+						"translation": "Portugalija",
+						"focus": "Portugal",
+						"distractors": [
+							"Portugau",
+							"Purtugal",
+							"Portogal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-2",
+						"text": "alto",
+						"reading": "/ˈaltu/",
+						"translation": "aukštas",
+						"focus": "alto",
+						"distractors": [
+							"autu",
+							"altu",
+							"aulto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-3",
+						"text": "o prato",
+						"reading": "/u ˈpɾatu/",
+						"translation": "lėkštė",
+						"focus": "prato",
+						"distractors": [
+							"prrato",
+							"plato",
+							"pratu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-4",
+						"text": "a rua",
+						"reading": "/ɐ ˈʁuɐ/",
+						"translation": "gatvė",
+						"focus": "rua",
+						"distractors": [
+							"rrua",
+							"hrua",
+							"ruha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-5",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "automobilis",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"caru",
+							"cahro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-6",
+						"text": "é caro",
+						"reading": "/ˈɛ ˈkaɾu/",
+						"translation": "tai brangu",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"caru",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-7",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "kalbėti",
+						"focus": "falar",
+						"distractors": [
+							"falá",
+							"fallar",
+							"falarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-8",
+						"text": "Henrique",
+						"reading": "/ẽˈʁikɨ/",
+						"translation": "Henrique (vyro vardas)",
+						"focus": "Henrique",
+						"distractors": [
+							"Henrrique",
+							"Enrique",
+							"Henrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Oral diphthongs: ei, ou, ai, oi, eu",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Burniniai dvibalsiai: ei, ou, ai, oi, eu",
+				"summary": "Du balsiai, kurie viename skiemenyje pereina vienas į kitą, sudaro dvibalsį. Dauguma jų skamba taip, kaip rašomi, bet Lisabonoje ei skamba kaip /ɐj/, o ou paprastai yra tik /o/.",
+				"pattern": [
+					"ei → /ɐj/: primeiro, leite, sei; ou → /o/: pouco, ouro, falou",
+					"ai → /aj/: pai, mais; au → /aw/: mau, Paulo; oi → /oj/: oito, noite; ui → /uj/: fui; muito /ˈmũj̃tu/ nosinis",
+					"eu → /ew/: eu, meu; éu → /ɛw/: céu, chapéu; iu → /iw/: partiu; ói → /ɔj/: dói, herói; taip pat joia, dezoito"
+				],
+				"body": [
+					"Dvibalsis yra du balsiai, kurie viename skiemenyje pereina vienas į kitą, kaip lietuviškuose žodžiuose vaikas ir laukas. Dviem portugališkiems dvibalsiams reikia ypatingo dėmesio, nes Lisabonoje jie skamba ne taip, kaip atrodo. Junginys ei yra /ɐj/: jis prasideda trumpu silpnuoju a ir pereina į i, todėl labiau primena lietuvišką ai žodyje vaikas negu ei žodyje eiti: primeiro (pirmas), leite (pienas), sei (žinau). Brazilijoje ir didelėje Portugalijos dalyje už Lisabonos apylinkių girdėsite /ej/ arba tiesiog /e/, bet ši programėlė moko lisabonietiško tarimo. Junginys ou paprastai yra tik /o/, uždaras o, panašus į trumpai ištartą o žodyje koja: pouco (mažai), ouro (auksas), falou (jis ar ji kalbėjo). Girdite vieną balsį, bet vis tiek rašote ou. Šiaurėje ou girdėsite ir kaip /ow/, su trumpu u gale.",
+					"Kiti dvibalsiai skamba maždaug taip, kaip rašomi. Junginys ai yra /aj/ su atviru a pradžioje, panašiai kaip žodyje laimė: pai (tėvas), mais (daugiau). Junginys au yra /aw/: mau (blogas), Paulo. Portugalijoje mau (blogas) /ˈmaw/ ir mal (blogai) /ˈmal/ skamba skirtingai, nes l lieka l; Brazilijoje jie skamba vienodai. Junginys oi paprastai yra /oj/: uždaras o, kuris pereina į i, o ne atviras o, kaip žodyje boikotas: oito (aštuoni), noite (naktis). Su ženklu ói visada yra /ɔj/, su atviru o: dói (skauda), herói (didvyris); taip pat ir éi yra /ɛj/: papéis (popieriai). Tačiau po 1990 m. rašybos reformos kai kurie žodžiai su atviru /ɔj/ ženklo neturi, todėl juos įsiminkite: joia (brangenybė) /ˈʒɔjɐ/, heroico (didvyriškas). Kasdienis žodis comboio (traukinys) /kõˈbɔju/ taip pat turi atvirą o be ženklo. Atsargiai su dezoito (aštuoniolika) /dɨˈzɔjtu/: kitaip negu oito, jis turi atvirą o. Junginys ui yra /uj/: fui (nuėjau, buvau). Labai dažnas žodis muito (daug, labai) ypatingas: jis nosinis, /ˈmũj̃tu/, nors nėra nei tildės, nei m ar n po balsio. Junginys eu yra /ew/, uždaras e, kuris pereina į u: eu (aš), meu (mano). Su ženklu éu yra /ɛw/, su atviru e: céu (dangus), chapéu (skrybėlė). Junginys iu yra /iw/: partiu (jis ar ji išvyko). Lietuviškai iu po priebalsio dažnai skaitome kaip minkštumo ženklą ir u, o čia aiškiai girdimi abu garsai: pirma i, paskui trumpas u.",
+					"Dvi poras lengva supainioti. Kadangi Lisabonoje ei yra /ɐj/, sei (žinau) /ˈsɐj/ skamba panašiai kaip sai (jis ar ji išeina) /ˈsaj/; žodyje sei pirmasis balsis trumpesnis, tamsesnis ir uždaresnis, o rašoma e. Taigi eu sei yra „aš žinau“, o eu sai – klaida (su ženklu, eu saí /sɐˈi/, du skiemenys, kirčiuotas í, reiškia „aš išėjau“ ir yra kitas žodis). Antroji pora yra céu (dangus) /ˈsɛw/ ir seu (jūsų, kreipiantis mandagiai; taip pat jo, jos, jų, nors šiomis reikšmėmis dažniau vartojami dele ir dela) /ˈsew/: atviras e žodyje céu panašus į e žodyje medus, uždaras e žodyje seu artimesnis lietuviškai ė, o akūtas virš é rodo atvirą garsą."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "o leite",
+						"reading": "/u ˈlɐjtɨ/",
+						"translation": "pienas",
+						"focus": "leite",
+						"distractors": [
+							"laite",
+							"lete",
+							"leiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "pouco",
+						"reading": "/ˈpoku/",
+						"translation": "mažai, nedaug",
+						"focus": "pouco",
+						"distractors": [
+							"poco",
+							"pouko",
+							"puco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "o pai",
+						"reading": "/u ˈpaj/",
+						"translation": "tėvas",
+						"focus": "pai",
+						"distractors": [
+							"pay",
+							"pae",
+							"pái"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "oito",
+						"reading": "/ˈojtu/",
+						"translation": "aštuoni",
+						"focus": "oito",
+						"distractors": [
+							"oyto",
+							"oitu",
+							"oto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "muito",
+						"reading": "/ˈmũj̃tu/",
+						"translation": "daug, labai",
+						"focus": "muito",
+						"distractors": [
+							"muinto",
+							"munto",
+							"muyto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "o céu",
+						"reading": "/u ˈsɛw/",
+						"translation": "dangus",
+						"focus": "céu",
+						"distractors": [
+							"ceu",
+							"seu",
+							"séu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "eu sei",
+						"reading": "/ˈew ˈsɐj/",
+						"translation": "aš žinau",
+						"focus": "sei",
+						"distractors": [
+							"sai",
+							"sey",
+							"sêi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

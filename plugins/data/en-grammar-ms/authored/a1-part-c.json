@@ -1,0 +1,1695 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 21,
+			"label": "in, on, at: when things happen",
+			"lesson": {
+				"id": "a1-prepositions-time",
+				"level": "a1",
+				"title": "Kata sendi nama untuk masa: at, on, in",
+				"summary": "Untuk waktu jam gunakan at (at eight), untuk hari dan tarikh on (on Monday, on 3 May), untuk bulan, tahun, musim dan bahagian hari in (in July, in 2024, in the morning). Sebelum next, last, this, every, today dan tomorrow tiada kata sendi nama.",
+				"pattern": [
+					"at + waktu jam, at night, at the weekend, at Christmas",
+					"on + hari atau tarikh: on Monday, on 3 May, on Christmas Day",
+					"in + bulan, tahun, musim, bahagian hari: in July, in 2024, in the morning"
+				],
+				"body": [
+					"Dalam bahasa Melayu, satu kata sendi sahaja sudah memadai: pada pukul lapan, pada hari Isnin, pada bulan Julai. Dalam bahasa Inggeris ada tiga kata sendi nama untuk hal ini, dan setiap satunya mempunyai bidang yang tetap. At digunakan sebelum titik masa yang tepat, terutamanya waktu jam: at eight o'clock (pada pukul lapan), at half past six (pada pukul enam setengah). Kita juga menyebut at night (pada waktu malam), at the weekend (pada hujung minggu) dan at Christmas (pada musim Krismas). At the weekend ialah bentuk British; dalam bahasa Inggeris Amerika orang menyebut on the weekend, dan anda akan mendengarnya dalam filem. On digunakan sebelum hari atau tarikh tertentu: on Monday (pada hari Isnin), on Friday evening (pada Jumaat malam), on 3 May (pada 3 Mei), on Christmas Day (pada Hari Krismas, 25 Disember), on my birthday (pada hari jadi saya).",
+					"In digunakan sebelum tempoh yang lebih panjang, iaitu bulan, tahun, musim dan abad: in July (pada bulan Julai), in 2024 (pada tahun 2024), in summer atau in the summer (pada musim panas). Bahagian hari juga menggunakan in: in the morning (pada waktu pagi), in the afternoon (pada waktu tengah hari atau petang), in the evening (pada waktu petang atau awal malam). Di sinilah penutur bahasa Melayu mudah tersilap, kerana pada digunakan untuk hari dan juga untuk pagi: pada hari Isnin ialah on Monday, tetapi pada waktu pagi ialah in the morning, bukan on the morning. Malam pula terkecuali: at night. Sebelum angka tahun pun kata sendi nama diperlukan, jadi untuk tahun 2024 anda menyebut in 2024.",
+					"Sebelum next (depan, akan datang), last (lepas, lalu), this (ini), every (setiap) serta sebelum today (hari ini), tomorrow (esok) dan yesterday (semalam) tiada kata sendi nama: next summer (musim panas akan datang), last week (minggu lepas), this morning (pagi ini), every Sunday (setiap hari Ahad). Ungkapan pada hari Isnin depan mendorong orang menyebut on next Monday, tetapi yang betul hanyalah next Monday. Begitu juga see you tomorrow (jumpa esok), tanpa at atau on. Jika anda tidak pasti, tanya diri sendiri: waktu jam, at; hari atau tarikh, on; semua yang lebih panjang dan bahagian hari, in."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-time-1",
+						"text": "The film starts at eight o'clock.",
+						"translation": "Filem itu bermula pada pukul lapan.",
+						"focus": "at eight",
+						"distractors": [
+							"in eight",
+							"on eight"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-2",
+						"text": "We usually visit my grandparents at the weekend.",
+						"translation": "Kami biasanya melawat datuk dan nenek saya pada hujung minggu.",
+						"focus": "at the weekend",
+						"distractors": [
+							"in the weekend",
+							"on weekend"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-3",
+						"text": "My birthday is on 3 May.",
+						"translation": "Hari jadi saya pada 3 Mei.",
+						"focus": "on 3 May",
+						"distractors": [
+							"in 3 May",
+							"at 3 May"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-4",
+						"text": "I'll see you on Monday.",
+						"translation": "Kita jumpa pada hari Isnin.",
+						"focus": "on Monday",
+						"distractors": [
+							"in Monday",
+							"at Monday"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-5",
+						"text": "It's very cold here in January.",
+						"translation": "Cuaca di sini sangat sejuk pada bulan Januari.",
+						"focus": "in January",
+						"distractors": [
+							"on January",
+							"at January"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-6",
+						"text": "I always drink a coffee in the morning.",
+						"translation": "Saya selalu minum kopi pada waktu pagi.",
+						"focus": "in the morning",
+						"distractors": [
+							"on the morning",
+							"at the morning"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-7",
+						"text": "I don't like walking home alone at night.",
+						"translation": "Saya tidak suka berjalan pulang seorang diri pada waktu malam.",
+						"focus": "at night",
+						"distractors": [
+							"in night",
+							"on night"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-time-8",
+						"text": "We're going to Italy next summer.",
+						"translation": "Kami akan pergi ke Itali musim panas akan datang.",
+						"focus": "next summer",
+						"distractors": [
+							"in next summer",
+							"on next summer"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"at",
+					"on",
+					"in",
+					"weekend",
+					"night",
+					"morning",
+					"next"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Numbers, dates and the time",
+			"lesson": {
+				"id": "a1-numbers-time",
+				"level": "a1",
+				"title": "Nombor, tarikh dan waktu: the third of May, half past two",
+				"summary": "Nombor ordinal biasanya berakhir dengan -th, tetapi first, second, third. Tarikh British: 3 May, disebut the third of May; 03/05 ialah 3 Mei. Waktu: half past two (dua setengah), quarter to six, ten past nine. Nombor: two hundred and fifty, tahun: nineteen ninety-nine.",
+				"pattern": [
+					"Nombor ordinal: first, second, third, fourth ... twenty-first, twenty-second",
+					"Tarikh: 3 May, disebut the third of May; waktu: ten past nine, half past two, quarter to six",
+					"Nombor: two hundred and fifty; tahun: nineteen ninety-nine, twenty twenty-four"
+				],
+				"body": [
+					"Anda sudah mengenal nombor kardinal (cardinal numbers): one, two, three ... twenty, twenty-one. Seperti dalam bahasa Melayu, puluh disebut dahulu, tetapi nombor ini ditulis dengan tanda sempang: twenty-one (dua puluh satu), ninety-nine (sembilan puluh sembilan). Bagi nombor besar, bahasa Inggeris British menambah and selepas hundred: two hundred and fifty (dua ratus lima puluh), three thousand four hundred and twelve. Bahasa Melayu tidak memakai dan di sini, jadi kata and mudah tertinggal. Kebanyakan nombor ordinal (ordinal numbers) dibentuk dengan -th: fourth (keempat), seventh, tenth, twentieth. Yang tidak sekata ialah first (pertama), second (kedua) dan third (ketiga), termasuk dalam nombor majmuk: twenty-first (kedua puluh satu), thirty-second, forty-third. Tingkat bangunan disebut dengan nombor ordinal: on the third floor (di tingkat tiga).",
+					"Di Britain, tarikh biasanya ditulis 3 May atau 3rd May dan disebut the third of May (tiga hari bulan Mei) atau May the third. Urutan dalam angka sama seperti di Malaysia: hari, bulan, tahun. Jadi 03/05 ialah 3 Mei. Dalam bahasa Inggeris Amerika, bulan ditulis dahulu, dan di sana 03/05 ialah 5 Mac; berhati-hatilah dengan borang Amerika. Tahun dibaca dalam kumpulan dua angka: 1999 ialah nineteen ninety-nine, 1984 nineteen eighty-four, 2024 twenty twenty-four; untuk tahun 2000 hingga 2009 orang menyebut two thousand dan two thousand and five.",
+					"Untuk waktu tepat pada jamnya, sebut o'clock: at five o'clock (pada pukul lima). Minit selepas jam itu dikira dengan past (lepas), minit sebelumnya dengan to (lagi ... minit sebelum pukul ...): ten past nine (pukul sembilan sepuluh minit), quarter past four (pukul empat suku), quarter to six (lagi lima belas minit pukul enam), twenty to eight (lagi dua puluh minit pukul lapan). Perhatikan bahawa selepas to anda menyebut jam yang akan tiba. Setengah jam pula mudah bagi penutur bahasa Melayu: half past two ialah pukul dua setengah, dan kedua-duanya merujuk kepada jam yang sudah berlalu. Hanya susunannya berbeza, kerana half disebut dahulu. Dalam pertuturan di Britain anda sering mendengar bentuk pendek half two, dan maksudnya juga 2.30, bukan 1.30. Oleh itu, jangan sekali-kali menyebut half three jika maksud anda 2.30. Jadual perjalanan dan jam digital dibaca sebagai angka sahaja: 14.30 ialah fourteen thirty."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-time-1",
+						"text": "The train leaves at half past two.",
+						"translation": "Kereta api itu bertolak pada pukul dua setengah.",
+						"focus": "half past",
+						"distractors": [
+							"half to",
+							"half before"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-2",
+						"text": "It's quarter to six.",
+						"translation": "Sekarang lagi lima belas minit pukul enam.",
+						"focus": "quarter to",
+						"distractors": [
+							"quarter before",
+							"a quarter for"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-3",
+						"text": "The meeting is at ten past nine.",
+						"translation": "Mesyuarat itu pada pukul sembilan sepuluh minit.",
+						"focus": "ten past nine",
+						"distractors": [
+							"ten over nine",
+							"nine and ten"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-4",
+						"text": "The shop closes at five o'clock.",
+						"translation": "Kedai itu tutup pada pukul lima.",
+						"focus": "o'clock",
+						"distractors": [
+							"hours",
+							"clock",
+							"o'clocks"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-5",
+						"text": "My flat is on the third floor.",
+						"translation": "Pangsapuri saya di tingkat tiga.",
+						"focus": "third",
+						"distractors": [
+							"three",
+							"threeth",
+							"thirdth"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-6",
+						"text": "Her birthday is on the twenty-first of June.",
+						"translation": "Hari jadinya pada dua puluh satu hari bulan Jun.",
+						"focus": "twenty-first",
+						"distractors": [
+							"twenty-one",
+							"twenty-oneth",
+							"twenty-firsth"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-7",
+						"text": "The tickets cost two hundred and fifty pounds.",
+						"translation": "Harga tiket itu dua ratus lima puluh paun.",
+						"focus": "hundred and fifty",
+						"distractors": [
+							"hundreds and fifty",
+							"hundreds fifty"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-time-8",
+						"text": "In Britain, 03/05 is the third of May.",
+						"translation": "Di Britain, 03/05 ialah tiga hari bulan Mei.",
+						"focus": "third of May",
+						"distractors": [
+							"fifth of March",
+							"third of March"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hundred",
+					"first",
+					"third",
+					"half",
+					"past",
+					"quarter",
+					"o'clock"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Countable and uncountable nouns",
+			"lesson": {
+				"id": "a1-countable",
+				"level": "a1",
+				"title": "Kata nama boleh dikira dan tidak boleh dikira: some advice, bukan an advice",
+				"summary": "Kata nama boleh dikira ada a dan bentuk jamak (a chair, two chairs). Yang tidak boleh dikira, seperti water, money, information, advice, news, furniture, luggage, homework dan bread, tiada a dan tiada jamak: some advice, a piece of advice. News memakai kata kerja tunggal.",
+				"pattern": [
+					"boleh dikira: a chair, two chairs; tidak: water, some information (bukan an information, informations)",
+					"kuantiti: a piece of advice, a cup of tea, a bottle of water",
+					"news + kata kerja tunggal: The news is good."
+				],
+				"body": [
+					"Kata nama bahasa Inggeris sama ada boleh dikira (countable) atau tidak boleh dikira (uncountable); sesetengahnya seperti coffee boleh menjadi kedua-duanya (coffee, kopi sebagai minuman; a coffee, secawan kopi). Kata nama boleh dikira menamakan benda yang dapat dihitung satu demi satu; kata nama ini memakai a atau an dan mempunyai bentuk jamak: a chair (sebuah kerusi), two chairs (dua buah kerusi), an apple, three apples. Dalam bahasa Melayu, kata nama tidak berubah selepas bilangan, jadi akhiran -s dalam two chairs mudah tertinggal. Kata nama tidak boleh dikira menamakan bahan, cecair dan perkara abstrak yang tidak dihitung satu demi satu: water (air), money (wang), music (muzik), milk. Kata nama ini tiada a dan tiada bentuk jamak, dan kata kerjanya tunggal: The water is cold (Air itu sejuk). Di hadapannya terdapat kata seperti some (sedikit, beberapa), a lot of (banyak) atau tiada apa-apa.",
+					"Yang sukar ialah kata yang tidak kelihatan seperti bahan, tetapi tetap tidak boleh dikira dalam bahasa Inggeris. Yang paling penting: information (maklumat), advice (nasihat), news (berita), furniture (perabot), homework (kerja rumah), bread (roti), work (kerja) dan travel (perjalanan secara umum; satu perjalanan tertentu ialah a trip atau a journey, bukan a travel). Jadi sebutlah some information (beberapa maklumat), bukan an information atau informations, some good advice (beberapa nasihat yang baik), bukan an advice atau advices, dan some new furniture (perabot baharu), bukan furnitures. Kerja rumah juga kekal tunggal: a lot of homework. Apabila anda membeli sebuku roti di kedai, dalam bahasa Inggeris anda membeli a loaf of bread atau some bread sahaja, bukan a bread. Luggage (bagasi) juga tiada bentuk jamak; beg yang dikira satu demi satu ialah pieces of luggage atau bags, bukan luggages.",
+					"Jika anda hendak menghitung kuantiti, letakkan kata yang boleh dikira di hadapannya: a piece of advice (satu nasihat), a piece of information (satu maklumat), a piece of furniture (sebuah perabot), a cup of tea (secawan teh), a glass of water (segelas air), a bottle of milk (sebotol susu). Fungsinya mirip dengan secawan, segelas atau penjodoh bilangan dalam bahasa Melayu, tetapi bahasa Inggeris memerlukan of. Beri perhatian khusus kepada news: kata ini berakhir dengan -s, tetapi tunggal dan tidak boleh dikira. Yang betul ialah The news is good (Beritanya baik) dan The news isn't good, bukan sekali-kali The news are. Luggage juga tunggal: My luggage is heavy (Bagasi saya berat)."
+				],
+				"examples": [
+					{
+						"id": "a1-countable-1",
+						"text": "Can you give me some information about the trains?",
+						"translation": "Bolehkah awak beri saya sedikit maklumat tentang kereta api?",
+						"focus": "some information",
+						"distractors": [
+							"an information",
+							"some informations"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-2",
+						"text": "My dad gave me a good piece of advice.",
+						"translation": "Ayah saya memberi saya satu nasihat yang baik.",
+						"focus": "piece of advice",
+						"distractors": [
+							"advice",
+							"advices"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-3",
+						"text": "I'm afraid the news isn't good.",
+						"translation": "Malangnya, beritanya tidak baik.",
+						"focus": "news isn't",
+						"distractors": [
+							"news aren't",
+							"newses aren't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-4",
+						"text": "We need some new furniture for the living room.",
+						"translation": "Kami memerlukan perabot baharu untuk ruang tamu.",
+						"focus": "some new furniture",
+						"distractors": [
+							"a new furniture",
+							"some new furnitures"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-5",
+						"text": "My luggage is very heavy.",
+						"translation": "Bagasi saya sangat berat.",
+						"focus": "luggage is",
+						"distractors": [
+							"luggages are",
+							"luggage are"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-6",
+						"text": "Can you get some bread on the way home?",
+						"translation": "Boleh awak belikan roti dalam perjalanan pulang?",
+						"focus": "some bread",
+						"distractors": [
+							"a bread",
+							"some breads"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-7",
+						"text": "We've got a lot of homework this week.",
+						"translation": "Kami ada banyak kerja rumah minggu ini.",
+						"focus": "homework",
+						"distractors": [
+							"homeworks",
+							"a homework"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-countable-8",
+						"text": "There are three chairs in the kitchen.",
+						"translation": "Ada tiga buah kerusi di dapur.",
+						"focus": "chairs",
+						"distractors": [
+							"chair",
+							"chair's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"information",
+					"advice",
+					"news",
+					"furniture",
+					"luggage",
+					"homework",
+					"bread",
+					"piece"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "some and any",
+			"lesson": {
+				"id": "a1-some-any",
+				"level": "a1",
+				"title": "some dan any: I've got some eggs, I haven't got any milk",
+				"summary": "Some digunakan dalam ayat positif, any dalam ayat negatif dan soalan: I've got some eggs, I haven't got any milk, Have you got any brothers? Dalam tawaran dan permintaan, soalan pun memakai some: Would you like some tea? Kedua-duanya mendahului kata nama jamak dan yang tidak boleh dikira.",
+				"pattern": [
+					"positif: some + jamak atau tidak boleh dikira: I've got some eggs. There's some cheese.",
+					"negatif dan soalan: any: I haven't got any milk. Have you got any brothers?",
+					"tawaran dan permintaan: some: Would you like some tea? Can I have some water?"
+				],
+				"body": [
+					"Some dan any mendahului kata nama jamak atau kata nama tidak boleh dikira dan membawa maksud kuantiti yang tidak ditentukan, iaitu sedikit atau beberapa. Dalam bahasa Melayu kata ini sering tidak disebut (Saya ada telur di dalam peti sejuk), tetapi dalam bahasa Inggeris biasanya ada some atau any. Dalam ayat positif gunakan some: I've got some eggs (saya ada beberapa biji telur), There's some cheese on the table (ada keju di atas meja). Dalam ayat negatif dan soalan gunakan any: I haven't got any milk (saya tidak ada susu), There aren't any shops (tidak ada kedai), Have you got any brothers or sisters? (awak ada adik-beradik?). Dengan maksud ini, kedua-duanya tidak digunakan sebelum kata nama tunggal yang boleh dikira; di situ anda memerlukan a: I've got a sister.",
+					"Ada satu pengecualian penting: dalam tawaran dan permintaan, some digunakan juga dalam soalan, kerana anda menjangka atau mengharapkan jawapan ya. Would you like some tea? (awak mahu teh?) ialah tawaran, Can I have some water, please? (boleh saya minta sedikit air?) ialah permintaan. Any di sini akan berbunyi seolah-olah anda menjangka jawapan tidak.",
+					"Ingat bahawa dalam bahasa Inggeris satu penafian bagi setiap ayat sudah memadai. Tidak ada dalam bahasa Melayu dinyatakan dengan not + any: I haven't got any milk. Jika anda menggunakan no (tidak ada, tiada), kata kerjanya positif: There's no sugar in my coffee (tidak ada gula dalam kopi saya). I haven't got no milk salah kerana mengandungi dua penafian. None (tidak ada langsung) berdiri sendiri, tanpa kata nama selepasnya: Have you got any milk? No, none at all. No dan none akan diterangkan dengan lebih lanjut dalam pelajaran lain tentang kata kuantiti."
+				],
+				"examples": [
+					{
+						"id": "a1-some-any-1",
+						"text": "I've got some eggs in the fridge.",
+						"translation": "Saya ada beberapa biji telur di dalam peti sejuk.",
+						"focus": "some",
+						"distractors": [
+							"any",
+							"a"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-2",
+						"text": "I haven't got any milk.",
+						"translation": "Saya tidak ada susu.",
+						"focus": "any",
+						"distractors": [
+							"some",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-3",
+						"text": "Have you got any brothers or sisters?",
+						"translation": "Awak ada adik-beradik?",
+						"focus": "any",
+						"distractors": [
+							"a",
+							"one"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-4",
+						"text": "There aren't any shops in our village.",
+						"translation": "Tidak ada kedai di kampung kami.",
+						"focus": "any",
+						"distractors": [
+							"some",
+							"no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-5",
+						"text": "There's some cheese on the table.",
+						"translation": "Ada sedikit keju di atas meja.",
+						"focus": "some",
+						"distractors": [
+							"any",
+							"many"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-6",
+						"text": "Would you like some tea?",
+						"translation": "Awak mahu teh? (tawaran)",
+						"focus": "some",
+						"distractors": [
+							"many",
+							"an"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-7",
+						"text": "Can I have some water, please?",
+						"translation": "Boleh saya minta sedikit air?",
+						"focus": "some",
+						"distractors": [
+							"an",
+							"many"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-some-any-8",
+						"text": "There's no sugar in my coffee.",
+						"translation": "Tidak ada gula dalam kopi saya.",
+						"focus": "no",
+						"distractors": [
+							"not",
+							"none"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"some",
+					"any",
+					"no",
+					"none"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "much, many and a lot of",
+			"lesson": {
+				"id": "a1-much-many",
+				"level": "a1",
+				"title": "Kuantiti: much, many dan a lot of",
+				"summary": "Many digunakan sebelum jamak, much sebelum yang tidak boleh dikira, terutamanya dalam soalan dan ayat negatif: How many children? I don't drink much coffee. Dalam ayat positif sebut a lot of atau lots of: We've got a lot of time. A lot juga boleh berdiri sendiri: I like it a lot.",
+				"pattern": [
+					"many + jamak, much + tidak boleh dikira: How many children? How much money? not many people, not much coffee",
+					"positif: a lot of / lots of + jamak atau tidak boleh dikira: We've got a lot of time.",
+					"sendirian di hujung ayat: I like it a lot."
+				],
+				"body": [
+					"Kata banyak dan ramai dalam bahasa Melayu mempunyai tiga padanan dalam bahasa Inggeris. Pilihannya tidak bergantung pada orang atau benda, tetapi pada sama ada kata nama itu boleh dikira. Many digunakan sebelum kata nama jamak yang boleh dikira: many people (ramai orang), many children. Much digunakan sebelum kata nama tidak boleh dikira: much time (banyak masa), much money. Untuk bertanya tentang kuantiti ada bentuk yang tetap: How many children have they got? (berapa orang anak mereka?) dan How much money do you need? (berapa banyak wang yang awak perlukan?). Dengan How much anda juga bertanya harga: How much is it? (berapa harganya?).",
+					"Much dan many digunakan terutamanya dalam soalan dan ayat negatif: I don't drink much coffee (saya tidak minum banyak kopi), There aren't many people here (tidak ramai orang di sini). Dalam ayat positif, much khususnya berbunyi kaku atau salah; di situ sebut a lot of atau, lebih santai, lots of (banyak, ramai), baik sebelum jamak mahupun sebelum yang tidak boleh dikira: We've got a lot of time (kita ada banyak masa), bukan We've got much time; She's got lots of friends (dia ada ramai kawan). Jangan lupa of: a lot of coffee, bukan a lot coffee.",
+					"Tanpa kata nama, a lot berdiri sendiri, biasanya di hujung ayat: I like this song a lot (saya sangat suka lagu ini). Sangat di sini tidak diterjemahkan dengan very sebelum kata kerja; I very like it salah, tetapi I like it very much juga betul. Too much dan too many bermaksud terlalu banyak: too much sugar (terlalu banyak gula), too many sweets (terlalu banyak gula-gula). Hal ini akan diterangkan lagi dalam pelajaran lain."
+				],
+				"examples": [
+					{
+						"id": "a1-much-many-1",
+						"text": "How many children have they got?",
+						"translation": "Berapa orang anak mereka?",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-2",
+						"text": "How much money do you need?",
+						"translation": "Berapa banyak wang yang awak perlukan?",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-3",
+						"text": "We've got a lot of time.",
+						"translation": "Kita ada banyak masa.",
+						"focus": "a lot of",
+						"distractors": [
+							"much",
+							"many"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-4",
+						"text": "I don't drink much coffee.",
+						"translation": "Saya tidak minum banyak kopi.",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"a lot"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-5",
+						"text": "There aren't many people here today.",
+						"translation": "Tidak ramai orang di sini hari ini.",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"a lot"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-6",
+						"text": "She's got lots of friends in London.",
+						"translation": "Dia ada ramai kawan di London.",
+						"focus": "lots of",
+						"distractors": [
+							"much",
+							"lot of"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-7",
+						"text": "I like this song a lot.",
+						"translation": "Saya sangat suka lagu ini.",
+						"focus": "a lot",
+						"distractors": [
+							"much",
+							"very"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-much-many-8",
+						"text": "Don't eat too many sweets.",
+						"translation": "Jangan makan terlalu banyak gula-gula.",
+						"focus": "too many",
+						"distractors": [
+							"too much",
+							"to many"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"much",
+					"many",
+					"lot"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "I like and I would like",
+			"lesson": {
+				"id": "a1-like-would-like",
+				"level": "a1",
+				"title": "Kesukaan dan keinginan: I like swimming, I'd like a coffee",
+				"summary": "Dengan like, love, hate dan enjoy + -ing anda menyatakan apa yang anda suka atau tidak suka secara umum: I like swimming. Would like, singkatannya I'd like, menyatakan kemahuan sekarang: I'd like a coffee, I'd like to go. Would you like...? ialah tawaran, Do you like...? bertanya kesukaan.",
+				"pattern": [
+					"umum: like, love, hate, enjoy + -ing atau kata nama: I like swimming. Do you like football?",
+					"mahu sekarang: would like (I'd like) + kata nama atau to + kata kerja: I'd like a coffee. I'd like to go.",
+					"tawaran: Would you like a biscuit?"
+				],
+				"body": [
+					"Dengan like (suka), love (sangat suka), hate (benci, sangat tidak suka) dan enjoy (seronok melakukan) anda menyatakan apa yang anda suka atau tidak suka secara umum dan berulang kali. Selepasnya datang kata nama atau kata kerja dengan -ing: I like football (saya suka bola sepak), I like swimming (saya suka berenang), My brother hates getting up early (abang saya sangat tidak suka bangun awal). Selepas like, love dan hate, to + kata kerja juga boleh digunakan (I like to swim), tetapi selepas enjoy hanya -ing: We enjoy cooking (kami suka memasak), bukan enjoy to cook. Dalam bahasa Melayu, kata kerja terus mengikut suka, sebab itu I like swim ialah kesilapan biasa; jangan lupa -ing.",
+					"Would like, biasanya disingkatkan menjadi I'd like, ialah bentuk sopan yang bermaksud saya mahu atau saya ingin. Bentuk ini menyatakan keinginan sekarang, pada saat ini. Selepasnya datang kata nama atau to + bentuk dasar: I'd like a coffee, please (saya mahu secawan kopi), I'd like to go home (saya mahu pulang). Jadi di kafe jangan sebut I like a coffee, kerana like menyatakan kesukaan umum, bukan pesanan. I want juga boleh digunakan, tetapi sering berbunyi terlalu langsung.",
+					"Dalam soalan, perbezaan ini sama pentingnya. Do you like football? (awak suka bola sepak?) bertanya tentang kesukaan, dan jawapannya Yes, I do atau No, I don't. Would you like a biscuit? (awak mahu biskut?) ialah tawaran, dan jawapannya Yes, please atau No, thank you. Jadi awak mahu diterjemahkan dengan Would you like, dan awak suka dengan Do you like. Berhati-hatilah apabila anda menawarkan minuman: soalan Awak mahu kopi? ialah Would you like a coffee?, bukan Do you like a coffee?"
+				],
+				"examples": [
+					{
+						"id": "a1-like-would-like-1",
+						"text": "I like swimming in the sea.",
+						"translation": "Saya suka berenang di laut.",
+						"focus": "swimming",
+						"distractors": [
+							"swim",
+							"to swimming"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-2",
+						"text": "I'd like a coffee, please.",
+						"translation": "Saya mahu secawan kopi, ya. (pesanan yang sopan)",
+						"focus": "I'd like",
+						"distractors": [
+							"I like",
+							"I'm like"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-3",
+						"text": "I'd like to go home now.",
+						"translation": "Saya mahu pulang sekarang.",
+						"focus": "to go",
+						"distractors": [
+							"go",
+							"going"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-4",
+						"text": "Would you like a biscuit?",
+						"translation": "Awak mahu biskut? (tawaran)",
+						"focus": "Would you like",
+						"distractors": [
+							"Will you like",
+							"Are you like"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-5",
+						"text": "Do you like football?",
+						"translation": "Awak suka bola sepak?",
+						"focus": "Do you like",
+						"distractors": [
+							"Are you like",
+							"Like you"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-6",
+						"text": "My brother hates getting up early.",
+						"translation": "Abang saya sangat tidak suka bangun awal.",
+						"focus": "getting",
+						"distractors": [
+							"get",
+							"to getting"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-7",
+						"text": "We really enjoy cooking together.",
+						"translation": "Kami memang seronok memasak bersama-sama.",
+						"focus": "cooking",
+						"distractors": [
+							"to cook",
+							"cook"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-like-would-like-8",
+						"text": "She loves reading in bed.",
+						"translation": "Dia sangat suka membaca di atas katil.",
+						"focus": "reading",
+						"distractors": [
+							"read",
+							"reads"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"like",
+					"love",
+					"hate",
+					"enjoy",
+					"would"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Past of be: was and were",
+			"lesson": {
+				"id": "a1-past-be",
+				"level": "a1",
+				"title": "Bentuk lampau be: was dan were",
+				"summary": "Bentuk lampau be ialah was untuk I, he, she, it dan were untuk you, we, they. Bentuk negatif: wasn't, weren't. Dalam soalan, was atau were di hadapan: Were you at home? Yes, I was. Termasuk juga there was, there were dan Where were you born?",
+				"pattern": [
+					"I, he, she, it was / wasn't; you, we, they were / weren't",
+					"Soalan: Were you at home? Yes, I was. / No, I wasn't.",
+					"there was + tunggal, there were + jamak; Where were you born? I was born in Leeds."
+				],
+				"body": [
+					"Kata kerja be mempunyai dua bentuk dalam Past simple, iaitu kala lampau mudah: was untuk I, he, she dan it, were untuk you, we dan they. I was at home (saya di rumah), She was ill (dia sakit), We were tired (kami letih), They were in London. Dalam bahasa Melayu, ayat Saya letih semalam lengkap tanpa kata kerja, dan masa lampau dapat dilihat daripada semalam. Dalam bahasa Inggeris, was atau were wajib ada, dan bentuknya sendiri menunjukkan bahawa perkara itu sudah berlalu, misalnya dengan yesterday (semalam) atau last night (malam tadi). Bentuk negatif memakai not, yang dalam pertuturan hampir selalu disingkatkan: wasn't, weren't. The shops weren't open (kedai-kedai tidak dibuka), It wasn't my fault (itu bukan salah saya).",
+					"Dalam soalan, subjek dan kata kerja bertukar tempat, dan do tidak diperlukan: Were you at the party? (awak ada di majlis itu?), Was it expensive? (mahalkah harganya?). Jawapan pendek mengulang was atau were: Yes, I was. No, it wasn't. Untuk menyatakan ada pada masa lampau, gunakan there was sebelum kata nama tunggal atau tidak boleh dikira dan there were sebelum jamak: There was a problem (ada masalah), There were twenty people (ada dua puluh orang). Kata ada mendorong orang menggunakan have atau had di sini, tetapi untuk kewujudan sesuatu, yang betul ialah there was dan there were.",
+					"Dilahirkan dalam bahasa Inggeris dibentuk dengan be, dan kerana kelahiran sudah berlalu, bentuknya lampau: I was born in Leeds (saya dilahirkan di Leeds), Where were you born? (di manakah awak dilahirkan?). Ayat bahasa Melayu tidak menunjukkan kala, jadi Where are you born? ialah kesilapan yang mudah berlaku. Did juga tidak sesuai di sini: Where did you born? salah."
+				],
+				"examples": [
+					{
+						"id": "a1-past-be-1",
+						"text": "I was at home yesterday.",
+						"translation": "Saya di rumah semalam.",
+						"focus": "was",
+						"distractors": [
+							"were",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-2",
+						"text": "We were very tired after the trip.",
+						"translation": "Kami sangat letih selepas perjalanan itu. (perkara lampau)",
+						"focus": "were",
+						"distractors": [
+							"was",
+							"been"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-3",
+						"text": "The shops weren't open on Sunday.",
+						"translation": "Kedai-kedai tidak dibuka pada hari Ahad lepas.",
+						"focus": "weren't",
+						"distractors": [
+							"wasn't",
+							"not were"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-4",
+						"text": "Were you at the party last night? Yes, I was.",
+						"translation": "Awak ada di majlis itu malam tadi? Ya, ada.",
+						"focus": "Were",
+						"distractors": [
+							"Was",
+							"Did"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-5",
+						"text": "There were twenty people at the meeting.",
+						"translation": "Ada dua puluh orang di mesyuarat itu. (perkara lampau)",
+						"focus": "There were",
+						"distractors": [
+							"There was",
+							"It were"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-6",
+						"text": "Where were you born?",
+						"translation": "Di manakah awak dilahirkan?",
+						"focus": "were you born",
+						"distractors": [
+							"did you born",
+							"are you born"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-be-7",
+						"text": "It wasn't my fault.",
+						"translation": "Itu bukan salah saya. (perkara lampau)",
+						"focus": "wasn't",
+						"distractors": [
+							"weren't",
+							"didn't"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"born",
+					"there"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Past simple: I worked",
+			"lesson": {
+				"id": "a1-past-simple-regular",
+				"level": "a1",
+				"title": "Past simple bagi kata kerja sekata: I worked",
+				"summary": "Past simple bagi kata kerja sekata berakhir dengan -ed untuk semua orang: I worked, she lived, we stopped, they studied. Bentuk ini digunakan untuk masa lampau yang sudah selesai (yesterday, last week, in 2010, two days ago) dan merupakan kala biasa untuk bercerita.",
+				"pattern": [
+					"Kata kerja + -ed untuk semua orang: I worked, she worked, they worked",
+					"Ejaan: live → lived, stop → stopped, study → studied, play → played",
+					"dengan yesterday, last week, in 2010, two days ago: I worked late yesterday."
+				],
+				"body": [
+					"Past simple (kala lampau mudah) ialah bentuk biasa untuk perkara lampau dalam bahasa Inggeris. Kata kerja bahasa Melayu tidak berubah mengikut masa, tetapi dalam bahasa Inggeris perubahan ini wajib, walaupun ayat sudah mengandungi yesterday. Pada kata kerja sekata, tambahkan -ed, dan bentuknya sama untuk semua orang: I worked (saya bekerja, pada masa lampau), she worked, they worked. Tiada -s untuk he, she, it seperti dalam kala kini. Ejaannya mengikut beberapa peraturan. Jika kata kerja berakhir dengan -e, tambahkan -d sahaja: live (tinggal) menjadi lived, move (berpindah) menjadi moved. Jika kata kerja berakhir dengan satu vokal bertekanan dan satu konsonan (kecuali w, x dan y), konsonan itu digandakan: stop (berhenti) menjadi stopped, plan (merancang) menjadi planned. Dalam bahasa Inggeris British, l selepas vokal tanpa tekanan juga digandakan: travel (mengembara) menjadi travelled, dalam ejaan Amerika traveled. Selepas konsonan, -y menjadi -ied: study (belajar) menjadi studied. Selepas vokal, -y kekal: play (bermain) menjadi played.",
+					"Past simple digunakan apabila sesuatu perbuatan berlaku pada masa lampau yang sudah selesai. Kata penanda yang biasa ialah yesterday (semalam), last week (minggu lepas), last night (malam tadi), in 2010 (pada tahun 2010) dan ago (yang lalu): two days ago (dua hari yang lalu), a year ago (setahun yang lalu). Perhatikan kedudukan ago: kata ini datang selepas ungkapan masa, sama seperti yang lalu dalam contoh bahasa Melayu ini.",
+					"Di sini ada satu perangkap bagi penutur bahasa Melayu. Sudah dan telah boleh digunakan bersama-sama semalam: Saya telah menelefon ibu semalam. Oleh itu, orang mudah memilih present perfect (I have worked), kerana bentuk itu sering diterjemahkan dengan sudah atau telah. Namun, present perfect tidak boleh digunakan bersama-sama ungkapan masa yang sudah selesai. Dengan yesterday, last week atau ago, gunakan Past simple, bukan present perfect: I worked late yesterday, bukan I have worked late yesterday. Apabila bercerita pun, gunakan Past simple ayat demi ayat: I phoned my mum and we talked for an hour (saya menelefon ibu saya dan kami berbual selama sejam). Bila present perfect betul digunakan akan anda pelajari dalam pelajaran lain."
+				],
+				"examples": [
+					{
+						"id": "a1-past-simple-regular-1",
+						"text": "I worked late yesterday.",
+						"translation": "Saya bekerja sampai lewat semalam.",
+						"focus": "worked",
+						"distractors": [
+							"work",
+							"have worked"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-2",
+						"text": "We lived in Manchester for five years.",
+						"translation": "Dahulu kami tinggal di Manchester selama lima tahun.",
+						"focus": "lived",
+						"distractors": [
+							"liveed",
+							"livd"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-3",
+						"text": "The bus stopped outside the station.",
+						"translation": "Bas itu berhenti di luar stesen tadi.",
+						"focus": "stopped",
+						"distractors": [
+							"stoped",
+							"stopt"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-4",
+						"text": "She studied French at university.",
+						"translation": "Dia belajar bahasa Perancis di universiti dahulu.",
+						"focus": "studied",
+						"distractors": [
+							"studyed",
+							"studed"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-5",
+						"text": "The children played in the garden all afternoon.",
+						"translation": "Kanak-kanak itu bermain di taman sepanjang petang tadi.",
+						"focus": "played",
+						"distractors": [
+							"plaied",
+							"plaid"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-6",
+						"text": "My grandparents moved to Spain two years ago.",
+						"translation": "Datuk dan nenek saya berpindah ke Sepanyol dua tahun yang lalu.",
+						"focus": "moved",
+						"distractors": [
+							"have moved",
+							"move"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-regular-7",
+						"text": "I phoned my mum last night and we talked for an hour.",
+						"translation": "Saya menelefon ibu saya malam tadi dan kami berbual selama sejam.",
+						"focus": "talked",
+						"distractors": [
+							"have talked",
+							"talk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"work",
+					"live",
+					"stop",
+					"study",
+					"play",
+					"ago",
+					"yesterday"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Past simple: went, saw, did",
+			"lesson": {
+				"id": "a1-past-simple-irregular",
+				"level": "a1",
+				"title": "Past simple bagi kata kerja tidak sekata: went, saw, did",
+				"summary": "Banyak kata kerja lazim mempunyai bentuk lampau tidak sekata: go/went, have/had, see/saw, do/did, make/made, get/got, come/came, take/took, say/said, buy/bought. Soalan dan ayat negatif memakai did atau didn't dengan bentuk dasar: Did you go? I didn't see her.",
+				"pattern": [
+					"tidak sekata: go → went, see → saw, buy → bought, take → took, say → said",
+					"Soalan: Did + subjek + bentuk dasar: Did you buy any bread? Yes, I did.",
+					"Negatif: didn't + bentuk dasar: I didn't see her (bukan I didn't saw her)."
+				],
+				"body": [
+					"Kebanyakan kata kerja membentuk Past simple dengan -ed, tetapi kata kerja yang paling kerap digunakan justeru tidak sekata dan perlu dihafal. Yang paling penting: go (pergi) menjadi went, have (ada, mempunyai) had, see (nampak, melihat) saw, do (melakukan) did, make (membuat) made, get (mendapat) got, come (datang) came, take (mengambil) took, say (berkata) said dan buy (membeli) bought. Bentuk ini juga sama untuk semua orang: I went, she went, they went. We went to the beach on Saturday (kami pergi ke pantai pada hari Sabtu). Seperti kata kerja sekata, ungkapan masa yang sudah selesai memerlukan Past simple, walaupun dalam bahasa Melayu anda mungkin menyebut sudah atau telah; we have gone to the beach on Saturday salah.",
+					"Soalan dan ayat negatif dibentuk dengan did (bentuk lampau do) dan bentuk dasar, iaitu infinitif tanpa to. Masa lampau sudah terkandung dalam did, jadi kata kerja utama tidak berubah: Did you buy any bread? (awak ada membeli roti?), bukan Did you bought. I didn't see her (saya tidak nampak dia), bukan I didn't saw her. Kata kerja sekata pun begitu: Did you work? I didn't work. Penanda lampau yang berganda ini ialah kesilapan paling kerap dalam pelajaran ini; selepas did dan didn't, sentiasa periksa sama ada anda memakai bentuk dasar.",
+					"Jawapan pendek hanya mengulang did atau didn't: Did you have a nice weekend? Yes, I did (seronokkah hujung minggu awak? Ya). No, I didn't. Yes sahaja boleh digunakan, tetapi berbunyi terlalu ringkas; Yes, I had salah."
+				],
+				"examples": [
+					{
+						"id": "a1-past-simple-irregular-1",
+						"text": "We went to the beach on Saturday.",
+						"translation": "Kami pergi ke pantai pada hari Sabtu lepas.",
+						"focus": "went",
+						"distractors": [
+							"goed",
+							"have gone"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-2",
+						"text": "I saw your sister in town yesterday.",
+						"translation": "Saya nampak kakak awak di bandar semalam.",
+						"focus": "saw",
+						"distractors": [
+							"seed",
+							"seen"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-3",
+						"text": "Did you buy any bread?",
+						"translation": "Awak ada membeli roti tadi?",
+						"focus": "buy",
+						"distractors": [
+							"bought",
+							"buyed"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-4",
+						"text": "I didn't see her at the party.",
+						"translation": "Saya tidak nampak dia di majlis itu. (perkara lampau)",
+						"focus": "see",
+						"distractors": [
+							"saw",
+							"seen"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-5",
+						"text": "He made a cake for her birthday.",
+						"translation": "Dia (lelaki) telah membuat kek untuk hari jadi perempuan itu.",
+						"focus": "made",
+						"distractors": [
+							"maked",
+							"make"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-6",
+						"text": "She took the train to Glasgow.",
+						"translation": "Dia telah menaiki kereta api ke Glasgow.",
+						"focus": "took",
+						"distractors": [
+							"taked",
+							"take"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-7",
+						"text": "Did you have a nice weekend? Yes, I did.",
+						"translation": "Seronokkah hujung minggu awak yang lepas? Ya, seronok.",
+						"focus": "did",
+						"distractors": [
+							"had",
+							"do"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-past-simple-irregular-8",
+						"text": "They came home late and said nothing.",
+						"translation": "Mereka pulang lewat tadi dan tidak berkata apa-apa.",
+						"focus": "said",
+						"distractors": [
+							"sayed",
+							"sayd"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"go",
+					"see",
+					"buy",
+					"do",
+					"make",
+					"take",
+					"have",
+					"get",
+					"come",
+					"say"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Word order: subject, verb, object",
+			"lesson": {
+				"id": "a1-word-order",
+				"level": "a1",
+				"title": "Susunan kata: subjek, kata kerja, objek",
+				"summary": "Susunan ayat bahasa Inggeris tetap: subjek, kata kerja, objek: The dog bit the man. Selepas ungkapan masa di awal ayat pun susunannya kekal (Yesterday I went home), begitu juga dalam klausa (because I was tired). Keterangan cara, tempat dan masa biasanya di hujung ayat.",
+				"pattern": [
+					"Subjek + kata kerja + objek: She speaks English very well.",
+					"Masa di awal ayat, susunan tidak berubah: Yesterday I went home early.",
+					"Klausa bawahan seperti ayat utama: because I was tired; that he lives in Cardiff"
+				],
+				"body": [
+					"Susunan asas bahasa Inggeris sama seperti susunan biasa ayat aktif bahasa Melayu: subjek (subject), kata kerja (verb), objek (object). Susunan inilah yang menentukan makna: The dog bit the man (anjing itu menggigit lelaki itu) dan The man bit the dog (lelaki itu menggigit anjing itu) menyatakan perkara yang berbeza. Yang perlu dijaga ialah tempat keterangan. Antara kata kerja dengan objek, jangan selitkan keterangan seperti very well atau very much: She speaks English very well (dia bertutur dalam bahasa Inggeris dengan sangat baik), bukan She speaks very well English; I like football very much (saya sangat suka bola sepak), bukan I like very much football. Dalam bahasa Melayu sangat mendahului suka, tetapi dalam bahasa Inggeris very much datang selepas objek.",
+					"Ungkapan masa boleh mengawali ayat, dan subjek tetap berada sebelum kata kerja: Yesterday I went home early (semalam saya pulang awal), bukan Yesterday went I home. Hal ini berlaku juga selepas on Saturday, then (kemudian) atau in the evening: On Saturday we visited my aunt (pada hari Sabtu kami melawat mak cik saya). Subjek juga tidak boleh ditinggalkan, walaupun dalam pertuturan bahasa Melayu orang kadang-kadang menyebut Semalam balik awal sahaja. Pertukaran tempat subjek dengan kata kerja dalam bahasa Inggeris terdapat terutamanya dalam soalan.",
+					"Keterangan cara, tempat dan masa biasanya berada di hujung ayat, mengikut urutan ini: She sings well at home every day (dia menyanyi dengan baik di rumah setiap hari). Ungkapan masa boleh juga diletakkan di awal ayat. Dalam klausa bawahan, misalnya selepas because (kerana) atau that (bahawa), susunannya sama seperti ayat utama: I didn't go out because I was tired (saya tidak keluar kerana saya letih), I know that he lives in Cardiff (saya tahu bahawa dia tinggal di Cardiff). Kata kerja tidak berpindah ke hujung, jadi because I tired was dan that he in Cardiff lives salah. Kesilapan yang lebih biasa bagi penutur bahasa Melayu ialah because I tired, kerana dalam kerana saya letih tiada kata kerja; dalam bahasa Inggeris was mesti ada."
+				],
+				"examples": [
+					{
+						"id": "a1-word-order-1",
+						"text": "Yesterday I went home early.",
+						"translation": "Semalam saya pulang awal.",
+						"focus": "I went",
+						"distractors": [
+							"went I",
+							"I gone"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-2",
+						"text": "She speaks English very well.",
+						"translation": "Dia bertutur dalam bahasa Inggeris dengan sangat baik.",
+						"focus": "English very well",
+						"distractors": [
+							"very well English",
+							"well English very"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-3",
+						"text": "I like football very much.",
+						"translation": "Saya sangat suka bola sepak.",
+						"focus": "football very much",
+						"distractors": [
+							"very much football",
+							"very football much"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-4",
+						"text": "I didn't go out because I was tired.",
+						"translation": "Saya tidak keluar kerana saya letih. (perkara lampau)",
+						"focus": "because I was tired",
+						"distractors": [
+							"because I tired was",
+							"because tired I was"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-5",
+						"text": "We play tennis in the park every Sunday.",
+						"translation": "Kami bermain tenis di taman setiap hari Ahad.",
+						"focus": "We play tennis",
+						"distractors": [
+							"Tennis play we",
+							"We tennis play"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-6",
+						"text": "On Saturday we visited my aunt.",
+						"translation": "Pada hari Sabtu lepas kami melawat mak cik saya.",
+						"focus": "we visited",
+						"distractors": [
+							"visited we",
+							"did we visit"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-word-order-7",
+						"text": "I know that he lives in Cardiff.",
+						"translation": "Saya tahu bahawa dia tinggal di Cardiff.",
+						"focus": "he lives in Cardiff",
+						"distractors": [
+							"he in Cardiff lives",
+							"lives he in Cardiff"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"because",
+					"well"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "and, but, or, because, so",
+			"lesson": {
+				"id": "a1-and-but-because",
+				"level": "a1",
+				"title": "Menghubungkan ayat: and, but, or, because, so",
+				"summary": "Dengan and, but, or dan so anda menghubungkan dua ayat; so menyatakan akibat, because sebab: I was hungry, so I made a sandwich. I made a sandwich because I was hungry. Also diletakkan sebelum kata kerja utama, too di hujung ayat.",
+				"pattern": [
+					"Ayat + and / but / or / so + ayat: It's cold today, but it's sunny.",
+					"Akibat: I was hungry, so I made a sandwich. Sebab: I made a sandwich because I was hungry.",
+					"also sebelum kata kerja utama, too di hujung: She also speaks Italian. I like coffee too."
+				],
+				"body": [
+					"Dengan and (dan), but (tetapi) dan or (atau) anda menghubungkan dua ayat seperti dalam bahasa Melayu: She opened the door and said hello (dia membuka pintu dan mengucapkan helo), It's cold today, but it's sunny (hari ini sejuk, tetapi cerah), Would you like tea or coffee? (awak mahu teh atau kopi?). So (jadi, oleh itu) menyatakan akibat, because (kerana, sebab) menyatakan sebab. Keadaan yang sama boleh dinyatakan dengan dua cara: I was hungry, so I made a sandwich (saya lapar, jadi saya membuat sandwic) dan I made a sandwich because I was hungry (saya membuat sandwic kerana saya lapar). Selepas so dan because, susunan kata tetap seperti biasa: subjek, kemudian kata kerja.",
+					"Tentang tanda koma: sebelum but dan so biasanya ada koma, sebelum and dan or koma tidak diwajibkan dalam ayat pendek, dan sebelum because lazimnya tiada koma: I made a sandwich because I was hungry. Because menghubungkan ayat penuh yang mempunyai subjek dan kata kerja. Sebelum kata nama sahaja, gunakan because of: We stayed at home because of the rain (kami tinggal di rumah kerana hujan). Dalam bahasa Melayu, kerana boleh digunakan dalam kedua-dua keadaan (kerana saya lapar, kerana hujan), jadi of mudah tertinggal. Hal ini akan diterangkan lagi kemudian.",
+					"Kata juga mempunyai dua padanan yang lazim. Too diletakkan di hujung ayat: I like tea, and I like coffee too (saya suka teh, dan saya suka kopi juga). Also diletakkan sebelum kata kerja utama, tetapi selepas be: She also speaks Italian (dia juga bertutur dalam bahasa Itali), She is also a teacher. Meletakkan also selepas kata kerja utama, iaitu She speaks also Italian, ialah kesilapan biasa. Jangan juga keliru antara also dengan so: also bermaksud juga, manakala untuk jadi atau oleh itu gunakan so."
+				],
+				"examples": [
+					{
+						"id": "a1-and-but-because-1",
+						"text": "I was hungry, so I made a sandwich.",
+						"translation": "Saya lapar, jadi saya membuat sandwic.",
+						"focus": "so",
+						"distractors": [
+							"because",
+							"also"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-2",
+						"text": "I made a sandwich because I was hungry.",
+						"translation": "Saya membuat sandwic kerana saya lapar.",
+						"focus": "because",
+						"distractors": [
+							"so",
+							"because of"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-3",
+						"text": "It's cold today, but it's sunny.",
+						"translation": "Hari ini sejuk, tetapi cerah.",
+						"focus": "but",
+						"distractors": [
+							"so",
+							"or"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-4",
+						"text": "Would you like tea or coffee?",
+						"translation": "Awak mahu teh atau kopi?",
+						"focus": "or",
+						"distractors": [
+							"but",
+							"so"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-5",
+						"text": "She opened the door and said hello.",
+						"translation": "Dia membuka pintu dan mengucapkan helo.",
+						"focus": "and",
+						"distractors": [
+							"so",
+							"because"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-6",
+						"text": "We stayed at home because of the rain.",
+						"translation": "Kami tinggal di rumah kerana hujan.",
+						"focus": "because of",
+						"distractors": [
+							"because",
+							"so"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-7",
+						"text": "I like tea, and I like coffee too.",
+						"translation": "Saya suka teh, dan saya suka kopi juga.",
+						"focus": "too",
+						"distractors": [
+							"either",
+							"neither"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-and-but-because-8",
+						"text": "She also speaks Italian.",
+						"translation": "Dia juga bertutur dalam bahasa Itali.",
+						"focus": "also speaks",
+						"distractors": [
+							"speaks also",
+							"speaks too"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"and",
+					"but",
+					"or",
+					"because",
+					"so",
+					"also",
+					"too"
+				]
+			}
+		}
+	]
+}

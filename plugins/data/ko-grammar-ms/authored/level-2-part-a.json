@@ -242,7 +242,7 @@
 				"id": "l2-gesseoyo",
 				"level": "level-2",
 				"title": "Niat dan tekaan: -겠-",
-				"summary": "-겠- menambah niat (제가 하겠습니다, saya akan melakukannya) atau tekaan tentang sesuatu yang anda lihat atau dengar (맛있겠어요, nampak sedap). -겠- juga muncul dalam ungkapan sopan yang tetap: 알겠습니다 (baik, saya faham), 처음 뵙겠습니다.",
+				"summary": "-겠- menyatakan niat (제가 하겠습니다, saya akan melakukannya) atau tekaan tentang sesuatu yang anda lihat atau dengar (맛있겠어요, nampak sedap). -겠- juga muncul dalam ungkapan sopan yang tetap: 알겠습니다 (baik, saya faham), 처음 뵙겠습니다.",
 				"pattern": [
 					"kata dasar + 겠어요/겠습니다: 하겠어요, 가겠습니다",
 					"tekaan: 힘들겠어요, 바쁘시겠어요",
@@ -372,8 +372,8 @@
 					"= 안 + kata kerja: 안 먹어요"
 				],
 				"body": [
-					"-지 않다 melekat pada kata dasar kata kerja dan kata adjektif, sama ada berakhir dengan konsonan atau vokal, dan berubah seperti 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (saya tidak minum kopi), 그 영화는 재미있지 않았어요 (filem itu tidak menarik). Berbeza daripada “tidak”, penafian ini berada selepas kata kerja. Maksudnya sama dengan bentuk pendek 안, tetapi lebih kerap digunakan dalam tulisan, dalam pertuturan formal dan dengan kata kerja atau kata adjektif yang panjang. Dengan kata kerja kata nama + 하다, bentuk pendek meletakkan 안 di tengah: 공부하지 않아요 = 공부 안 해요.",
-					"Sebutannya tegang: 먹지 않아요 (disebut 먹찌 아나요). Dalam soalan, -지 않아요? meminta persetujuan, seperti “bukankah” atau “kan?”: 이거 좀 비싸지 않아요? (Bukankah ini agak mahal?). Untuk “tidak dapat”, bentuk panjangnya ialah -지 못하다 (pelajaran seterusnya), dan untuk “tolong jangan” -지 마세요."
+					"-지 않다 melekat pada kata dasar kata kerja dan kata adjektif, sama ada berakhir dengan konsonan atau vokal, dan berubah seperti 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (saya tidak minum kopi), 그 영화는 재미있지 않았어요 (filem itu tidak menarik). Berbeza daripada “tidak”, penafian ini berada selepas kata kerja. Maksudnya sama dengan bentuk pendek 안, tetapi lebih kerap digunakan dalam tulisan, dalam pertuturan formal dan dengan kata kerja atau kata adjektif yang panjang. Dengan kata kerja jenis kata nama + 하다, bentuk pendek meletakkan 안 di tengah: 공부하지 않아요 = 공부 안 해요.",
+					"Selepas konsonan seperti ㄱ, 지 disebut dengan bunyi tegang: 먹지 않아요 (disebut 먹찌 아나요). Dalam soalan, -지 않아요? meminta persetujuan, seperti “bukankah” atau “kan?”: 이거 좀 비싸지 않아요? (Bukankah ini agak mahal?). Untuk “tidak dapat”, bentuk panjangnya ialah -지 못하다 (pelajaran seterusnya), dan untuk “tolong jangan” -지 마세요."
 				],
 				"examples": [
 					{
@@ -1081,7 +1081,7 @@
 						"id": "l2-cheoreom-3",
 						"text": "영화 같은 이야기예요.",
 						"reading": "영화 가튼 이야기예요.",
-						"translation": "Ceritanya seperti filem. (secara harfiah: ini cerita yang seperti filem)",
+						"translation": "Ini cerita yang seperti filem.",
 						"focus": "같은",
 						"distractors": [
 							"같이",
@@ -1148,7 +1148,7 @@
 					"urutan: 친구를 만나서 영화를 봤어요"
 				],
 				"body": [
-					"-아서/-어서 dibentuk seperti akhiran sopan tanpa 요: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Sebagai sebab, inilah cara paling wajar untuk menyatakan “jadi” atau “kerana” dalam pertuturan sehari-hari: 배가 고파서 라면을 먹었어요 (saya lapar, jadi saya makan ramyeon), 늦어서 죄송합니다 (maaf, saya lewat). Klausa sebab biasanya mendahului klausa utama, sedangkan “kerana” dalam bahasa Melayu boleh berada di tengah ayat. Kala lampau hanya diletakkan pada kata kerja terakhir: jangan sekali-kali 늦었어서.",
+					"-아서/-어서 dibentuk seperti akhiran sopan tanpa 요: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Sebagai sebab, inilah cara yang paling semula jadi untuk menyatakan “jadi” atau “kerana” dalam pertuturan sehari-hari: 배가 고파서 라면을 먹었어요 (saya lapar, jadi saya makan ramyeon), 늦어서 죄송합니다 (maaf, saya lewat). Klausa sebab biasanya mendahului klausa utama, sedangkan “kerana” dalam bahasa Melayu boleh berada di tengah ayat. Kala lampau hanya diletakkan pada kata kerja terakhir: jangan sekali-kali 늦었어서.",
 					"Sebagai urutan, -아서 menyatakan bahawa perbuatan pertama menjadi asas bagi yang kedua, biasanya di tempat yang sama atau dengan objek yang sama: 학교에 가서 공부해요 (saya pergi ke sekolah dan belajar di sana), 사과를 씻어서 먹었어요 (saya membasuh epal lalu memakannya). Bandingkan dengan -고, yang hanya menyenaraikan. Satu batasan: sebab dengan -아서 tidak boleh diikuti suruhan atau ajakan; untuk itu gunakan -(으)니까 (pelajaran seterusnya)."
 				],
 				"examples": [
@@ -1258,7 +1258,7 @@
 					"kala lampau dibenarkan: 늦었으니까 택시를 타요"
 				],
 				"body": [
-					"-(으)니까 menjadi -니까 selepas vokal dan -으니까 selepas konsonan; kata dasar yang berakhir dengan ㄹ menggugurkannya (멀다 → 머니까). Bentuk ini menekankan sebab dan digunakan sebelum suruhan, ajakan atau janji: 시간이 없으니까 빨리 가요 (kita tidak ada masa, jadi marilah cepat), 추우니까 창문을 닫아 주세요 (cuaca sejuk, jadi tolong tutup tingkap). “Jadi” dan “kerana” dalam bahasa Melayu tidak membezakan -아서 dengan -(으)니까, maka lihat klausa kedua sebelum memilih.",
+					"-(으)니까 menjadi -니까 selepas vokal dan -으니까 selepas konsonan; kata dasar yang berakhir dengan ㄹ menggugurkannya (멀다 → 머니까). Bentuk ini menekankan sebab dan digunakan sebelum suruhan, ajakan atau janji: 시간이 없으니까 빨리 가요 (kita tidak ada masa, jadi marilah kita pergi cepat), 추우니까 창문을 닫아 주세요 (cuaca sejuk, jadi tolong tutup tingkap). “Jadi” dan “kerana” dalam bahasa Melayu tidak membezakan -아서 dengan -(으)니까, maka lihat klausa kedua sebelum memilih.",
 					"Berbeza daripada -아서/-어서, bentuk ini boleh mengambil kala lampau: 어제 많이 걸었으니까 오늘은 쉬어요 (semalam saya banyak berjalan, jadi hari ini saya berehat). Bentuk ini tidak digunakan dalam ungkapan sopan yang tetap seperti permohonan maaf dan ucapan terima kasih; di situ -아서 yang betul: 도와줘서 고마워요 (terima kasih kerana membantu saya). Maksud kedua ialah penemuan, “apabila saya berbuat ..., saya mendapati ...”: 집에 가니까 아무도 없었어요 (apabila saya sampai di rumah, tidak ada sesiapa di situ)."
 				],
 				"examples": [
@@ -1283,7 +1283,7 @@
 						"id": "l2-nikka-2",
 						"text": "시간이 없으니까 빨리 가요.",
 						"reading": "시가니 업쓰니까 빨리 가요.",
-						"translation": "Kita tidak ada masa, jadi marilah cepat.",
+						"translation": "Kita tidak ada masa, jadi marilah kita pergi cepat.",
 						"focus": "없으니까",
 						"distractors": [
 							"없니까",

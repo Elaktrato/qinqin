@@ -1,0 +1,2181 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Aspect in negative commands and with не",
+			"lesson": {
+				"id": "b1-aspect-negation",
+				"level": "b1",
+				"title": "Aspek dengan не: Не опа́здывай! Не забу́дь!",
+				"summary": "Selepas не, larangan memakai imperfektif (Не опа́здывай!), dan perfektif hanya sebagai amaran (Не забу́дь!). Dalam kala lampau, не + imperfektif: perbuatan itu tidak berlaku langsung (Я не чита́л э́ту кни́гу); не + perfektif: hasil yang dijangka tidak tercapai (Я не успе́л).",
+				"pattern": [
+					"Не + imperatif imperfektif = jangan: Не опа́здывай! Не говори́ ему́.",
+					"Не + imperatif perfektif = awas, jangan sampai terjadi: Не забу́дь! Не упади́!",
+					"не + kala lampau imperfektif = tidak berlaku langsung: Я не чита́л э́ту кни́гу."
+				],
+				"body": [
+					"Apabila anda melarang seseorang melakukan sesuatu, gunakan не dengan imperatif imperfektif: Не опа́здывай! (jangan lewat), Не говори́ ему́ (jangan beritahu dia), Не покупа́й э́тот телефо́н (jangan beli telefon itu), Не открыва́йте окно́ (jangan buka tingkap). Hal ini tetap benar walaupun suruhan positifnya perfektif: Скажи́ ему́! tetapi Не говори́ ему́! Купи́ хлеб! tetapi Не покупа́й хлеб! Perfektif selepas не bukan cara biasa untuk melarang, jadi Не купи́ хлеб kedengaran salah bagi orang Rusia.",
+					"Imperatif perfektif dengan не memang wujud, tetapi maksudnya amaran: hati-hati, jangan sampai hal ini terjadi secara tidak sengaja. Bentuk ini dipakai untuk hal yang tidak dilakukan orang dengan sengaja: Не забу́дь! (jangan lupa), Не упади́! (awas, jangan sampai jatuh), Не урони́ ча́шку! (jangan sampai cawan itu terjatuh), Не опозда́й на по́езд! (jangan sampai terlepas kereta api). Selalunya смотри́ atau осторо́жно datang dahulu: Смотри́, не потеря́й биле́т! Bandingkan Не опа́здывай! (permintaan atau peraturan: jangan lewat) dengan Не опозда́й! (amaran yang risau tentang kali ini sahaja). Dalam bahasa Melayu, “jangan” dipakai untuk kedua-duanya, jadi anda perlu memikirkan sendiri sama ada ayat itu larangan atau amaran.",
+					"Aspek selepas не penting juga dalam kala lampau. Apabila perbuatan itu tidak berlaku langsung, gunakan imperfektif: Я не чита́л э́ту кни́гу (saya tidak pernah membaca buku ini, saya belum membacanya). Kata kerja Melayu selepas “tidak” atau “belum” tidak menunjukkan aspek, jadi pelajar mudah tersalah pilih perfektif. Namun Я не прочита́л э́ту кни́гу (saya tidak habis membaca buku ini, tidak sempat membacanya) bermaksud lain: anda sudah mula membacanya atau sepatutnya membacanya, tetapi hasilnya tidak tercapai. Penggunaan perfektif ini sama lazimnya: Он не пришёл (dia tidak datang, walaupun kami menunggunya), Он обеща́л позвони́ть, но не позвони́л (dia berjanji akan menelefon, tetapi tidak menelefon), Я не успе́л (saya tidak sempat). Dalam kala lampau, никогда́ biasanya bersama imperfektif: Я никогда́ не чита́л э́ту кни́гу (saya tidak pernah membaca buku ini), bukan никогда́ не прочита́л. Perfektif muncul terutamanya dalam ungkapan tetap так никогда́ и не (“akhirnya tidak pernah juga”): Он так никогда́ и не позвони́л (akhirnya dia tidak pernah juga menelefon). Ayat dengan никогда́ не чита́л ialah contoh perbandingan."
+				],
+				"examples": [
+					{
+						"id": "b1-aspect-negation-1",
+						"text": "Не открывайте окно, здесь холодно.",
+						"reading": "Не открыва́йте окно́, здесь хо́лодно.",
+						"translation": "Jangan buka tingkap, di sini sejuk.",
+						"focus": "открывайте",
+						"distractors": [
+							"откройте",
+							"открой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-negation-2",
+						"text": "Не звони мне после десяти.",
+						"reading": "Не звони́ мне по́сле десяти́.",
+						"translation": "Jangan telefon saya selepas pukul sepuluh.",
+						"focus": "звони",
+						"distractors": [
+							"позвони",
+							"позвоните"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-negation-3",
+						"text": "Не покупай этот телефон, он плохой.",
+						"reading": "Не покупа́й э́тот телефо́н, он плохо́й.",
+						"translation": "Jangan beli telefon itu, telefon itu tidak bagus.",
+						"focus": "покупай",
+						"distractors": [
+							"купи",
+							"купите"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-negation-4",
+						"text": "Осторожно, не урони чашку!",
+						"reading": "Осторо́жно, не урони́ ча́шку!",
+						"translation": "Hati-hati, jangan sampai cawan itu terjatuh!",
+						"focus": "урони",
+						"distractors": [
+							"уронить",
+							"уроню"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-negation-5",
+						"text": "Смотри, не забудь паспорт!",
+						"reading": "Смотри́, не забу́дь па́спорт!",
+						"translation": "Ingat, jangan sampai terlupa pasport!",
+						"focus": "забудь",
+						"distractors": [
+							"забыть",
+							"забуду"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-negation-7",
+						"text": "Он обещал позвонить, но не позвонил.",
+						"reading": "Он обеща́л позвони́ть, но не позвони́л.",
+						"translation": "Dia berjanji akan menelefon, tetapi tidak menelefon.",
+						"focus": "позвонил",
+						"distractors": [
+							"позвонила",
+							"позвони"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-negation-6",
+						"text": "Я никогда не читал эту книгу.",
+						"reading": "Я никогда́ не чита́л э́ту кни́гу.",
+						"translation": "Saya tidak pernah membaca buku ini.",
+						"focus": "читал",
+						"distractors": [
+							"прочитал",
+							"читать"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Aspect in the infinitive",
+			"lesson": {
+				"id": "b1-aspect-infinitive",
+				"level": "b1",
+				"title": "Aspek pada infinitif: начина́ть чита́ть, нельзя́ откры́ть",
+				"summary": "Selepas начина́ть, зака́нчивать, продолжа́ть dan переста́ть infinitif sentiasa imperfektif; selepas люби́ть dan уме́ть biasanya imperfektif. Selepas нельзя́ dan на́до aspek mengubah makna: peraturan atau hal mustahil, kebiasaan atau satu tugas tertentu.",
+				"pattern": [
+					"начина́ть, зака́нчивать, продолжа́ть, переста́ть + imperfektif (sentiasa); люби́ть, уме́ть + imperfektif (biasanya)",
+					"нельзя́ + imperfektif = dilarang; нельзя́ + perfektif = biasanya mustahil",
+					"на́до, ну́жно + perfektif = satu tugas tertentu dengan hasil; не на́до, не ну́жно + imperfektif"
+				],
+				"body": [
+					"Apabila infinitif mengikuti perkataan lain, anda masih perlu memilih aspeknya, dan kadangkala kata kerja pertama yang menentukannya. Selepas начина́ть/нача́ть (mula), зака́нчивать/зако́нчить (selesai, menghabiskan), продолжа́ть (terus, menyambung), dan переста́ть (berhenti) atau бро́сить (meninggalkan sesuatu tabiat) infinitif sentiasa imperfektif, kerana kata kerja ini bercakap tentang proses: Я на́чал чита́ть (saya mula membaca), Мы зако́нчили обе́дать (kami selesai makan tengah hari), Он переста́л кури́ть (dia berhenti merokok). Begitu juga dengan стать apabila bermaksud “mula” (Он стал рабо́тать бо́льше, dia mula bekerja lebih banyak) dan dengan уста́ть, надое́сть serta привы́кнуть. Jangan sekali-kali meletakkan infinitif perfektif selepas kata kerja ini. Imperfektif juga pilihan biasa selepas люби́ть dan уме́ть, yang menyebut kegiatan secara umum: Я люблю́ гото́вить (saya suka memasak), Макси́м уме́ет пла́вать (Maxim pandai berenang).",
+					"Selepas на́до, ну́жно, мо́жно, хоте́ть dan мочь anda memilih aspek dengan cara biasa. Untuk satu tugas tertentu dengan hasil, gunakan perfektif: Мне на́до купи́ть хлеб (saya perlu membeli roti), Тебе́ ну́жно позвони́ть ма́ме (kamu perlu menelefon emak). Untuk kebiasaan, perbuatan berulang atau kegiatan itu sendiri, gunakan imperfektif: Ка́ждый день на́до гуля́ть (setiap hari kita patut bersiar-siar). Jadi Я хочу́ посмотре́ть э́тот фильм ialah tentang satu filem, manakala Я хочу́ смотре́ть фи́льмы на ру́сском ialah tentang kebiasaan yang ingin anda amalkan. Apabila anda maksudkan sudah tiba masanya untuk memulakan sesuatu sekarang juga, imperfektif lazim walaupun untuk satu perbuatan: Уже́ во́семь, на́до встава́ть! (sudah pukul lapan, masa untuk bangun!), Нам пора́ идти́ (sudah tiba masanya kami pergi). Namun selepas не на́до dan не ну́жно (jangan, tidak perlu) gunakan imperfektif, walaupun untuk satu perbuatan tertentu: Не на́до покупа́ть хлеб, у нас есть (tidak perlu beli roti, kita ada).",
+					"Kata нельзя́ mempunyai dua makna, dan aspek membezakannya. Dengan infinitif imperfektif, maksudnya peraturan, hal itu dilarang: Здесь нельзя́ переходи́ть у́лицу (dilarang melintas jalan di sini), В музе́е нельзя́ фотографи́ровать (dilarang mengambil gambar di muzium). Dengan infinitif perfektif, maksudnya mustahil, tidak dapat dilakukan: Ключа́ нет, поэ́тому дверь нельзя́ откры́ть (kunci tidak ada, jadi pintu tidak dapat dibuka). Ungkapan Melayu “tidak boleh” dapat membawa kedua-dua makna ini, maka penutur bahasa Melayu mudah memakai нельзя́ + perfektif untuk peraturan, lalu maknanya berubah: Здесь нельзя́ перейти́ у́лицу bermaksud jalan itu memang tidak dapat dilintasi di sini, kerana ada pagar atau lalu lintas sesak. Satu pengecualian: dengan kata kerja untuk hal yang tidak dilakukan orang dengan sengaja, seperti опозда́ть, забы́ть atau потеря́ть, нельзя́ + perfektif bermaksud “hal ini tidak boleh sampai terjadi”: Нам нельзя́ опозда́ть на по́езд (kami tidak boleh terlepas kereta api)."
+				],
+				"examples": [
+					{
+						"id": "b1-aspect-infinitive-1",
+						"text": "Анна начала учить русский язык в сентябре.",
+						"reading": "А́нна начала́ учи́ть ру́сский язы́к в сентябре́.",
+						"translation": "Anna mula belajar bahasa Rusia pada bulan September.",
+						"focus": "учить",
+						"distractors": [
+							"выучить",
+							"учит",
+							"учила"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-2",
+						"text": "Мы закончили обедать в два часа.",
+						"reading": "Мы зако́нчили обе́дать в два часа́.",
+						"translation": "Kami selesai makan tengah hari pada pukul dua.",
+						"focus": "обедать",
+						"distractors": [
+							"пообедать",
+							"обедаем",
+							"обедали"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-3",
+						"text": "Максим не умеет плавать.",
+						"reading": "Макси́м не уме́ет пла́вать.",
+						"translation": "Maxim tidak pandai berenang.",
+						"focus": "плавать",
+						"distractors": [
+							"поплавать",
+							"плавает",
+							"плавал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-4",
+						"text": "Он перестал курить два года назад.",
+						"reading": "Он переста́л кури́ть два го́да наза́д.",
+						"translation": "Dia berhenti merokok dua tahun yang lalu.",
+						"focus": "курить",
+						"distractors": [
+							"покурить",
+							"курит",
+							"курил"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-5",
+						"text": "Мне надо купить хлеб и молоко.",
+						"reading": "Мне на́до купи́ть хлеб и молоко́.",
+						"translation": "Saya perlu membeli roti dan susu.",
+						"focus": "купить",
+						"distractors": [
+							"куплю",
+							"купил",
+							"купит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-6",
+						"text": "Здесь нельзя переходить улицу, это опасно.",
+						"reading": "Здесь нельзя́ переходи́ть у́лицу, э́то опа́сно.",
+						"translation": "Dilarang melintas jalan di sini, bahaya.",
+						"focus": "переходить",
+						"distractors": [
+							"переходит",
+							"переходил",
+							"переходи"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-7",
+						"text": "Ключа нет, поэтому дверь нельзя открыть.",
+						"reading": "Ключа́ нет, поэ́тому дверь нельзя́ откры́ть.",
+						"translation": "Kunci tidak ada, jadi pintu ini tidak dapat dibuka.",
+						"focus": "открыть",
+						"distractors": [
+							"открывать",
+							"открыла",
+							"откроет"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-aspect-infinitive-8",
+						"text": "Не надо покупать хлеб, у нас есть.",
+						"reading": "Не на́до покупа́ть хлеб, у нас есть.",
+						"translation": "Tidak perlu beli roti, kita ada.",
+						"focus": "покупать",
+						"distractors": [
+							"купить",
+							"покупаю",
+							"покупал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Passive with -ся",
+			"lesson": {
+				"id": "b1-passive-sya",
+				"level": "b1",
+				"title": "Ayat pasif dengan -ся: Дом стро́ится",
+				"summary": "Kata kerja imperfektif dengan -ся boleh menggambarkan proses dari sudut benda yang mengalaminya: Дом стро́ится (rumah itu sedang dibina). Gunakannya apabila pelaku tidak diketahui atau tidak penting: dalam notis, arahan dan penerangan.",
+				"pattern": [
+					"Рабо́чие стро́ят дом. → Дом стро́ится.",
+					"benda dalam nominatif + kata kerja imperfektif dengan -ся: биле́ты продаю́тся, сло́во пи́шется",
+					"pelaku (jarang, formal) dalam instrumental: мост стро́ится иностра́нной компа́нией"
+				],
+				"body": [
+					"Ambil kata kerja imperfektif yang mempunyai objek langsung dan tambahkan -ся: стро́ить menjadi стро́иться, продава́ть menjadi продава́ться, писа́ть menjadi писа́ться. Benda yang tadinya objek kini menjadi subjek, dalam nominatif, dan kata kerja bersesuaian dengannya. Cara ini sesuai apabila subjeknya benda. Jika subjeknya orang, -ся biasanya bermaksud melakukan sesuatu pada diri sendiri: Ма́ма мо́ет ребёнка (emak memandikan anak), tetapi Ребёнок мо́ется bermaksud anak itu mandi sendiri, bukan anak itu dimandikan orang. Jadi -ся tidak seluas awalan pasif “di-” dalam bahasa Melayu. Dalam kala kini anda hampir selalu hanya memerlukan orang ketiga: Дом стро́ится (rumah itu sedang dibina), Дома́ стро́ятся (rumah-rumah sedang dibina). Dalam kala lampau gunakan akhiran lampau yang biasa dengan -ся, atau -сь selepas vokal: Мост стро́ился два го́да (jambatan itu mengambil masa dua tahun untuk dibina), Шко́ла стро́илась, Дома́ стро́ились.",
+					"Bentuk pasif ini menggambarkan proses, kebiasaan atau fakta umum, maka bentuk ini dibina daripada kata kerja imperfektif. Anda menemuinya pada papan tanda dan dalam penerangan: Здесь продаю́тся биле́ты (tiket dijual di sini), Как пи́шется э́то сло́во? (bagaimanakah perkataan ini dieja?), Э́тот суп гото́вится за час (sup ini mengambil masa sejam untuk dimasak). Biasanya pelaku tidak disebut langsung kerana tidak diketahui atau tidak penting. Jika anda benar-benar memerlukannya, letakkannya dalam instrumental; biasanya pelaku itu organisasi, bukan orang: Мост стро́ится иностра́нной компа́нией. Ayat ini kedengaran formal, seperti laporan atau berita; dalam perbualan lebih baik gunakan ayat aktif.",
+					"Bandingkan ayat aktif Рабо́чие стро́ят но́вый мост (para pekerja sedang membina jambatan baharu) dengan ayat pasif Но́вый мост стро́ится. Ayat aktif bercerita tentang para pekerja dan perbuatan mereka; ayat pasif mendahulukan jambatan dan bercerita tentang proses. Dalam pertuturan harian, orang Rusia sering menyembunyikan pelaku dengan cara lain: bentuk они́ kata kerja tanpa они́, seperti dalam Здесь продаю́т биле́ты. Jangan tambahkan -ся pada kata kerja perfektif untuk menyatakan bahawa sesuatu sudah dilakukan: untuk hasil yang sudah selesai bahasa Rusia mempunyai bentuk lain, Мост постро́ен, yang diajarkan dalam pelajaran seterusnya. Dalam bahasa Melayu “dibina” sesuai untuk proses dan juga untuk hasil, jadi berhati-hatilah di sini."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-sya-1",
+						"text": "На нашей улице строится новая школа.",
+						"reading": "На на́шей у́лице стро́ится но́вая шко́ла.",
+						"translation": "Sebuah sekolah baharu sedang dibina di jalan kami.",
+						"focus": "строится",
+						"distractors": [
+							"строятся",
+							"строит",
+							"строим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-sya-2",
+						"text": "Где здесь продаются билеты?",
+						"reading": "Где здесь продаю́тся биле́ты?",
+						"translation": "Di manakah tiket dijual di sini?",
+						"focus": "продаются",
+						"distractors": [
+							"продаётся",
+							"продаёмся",
+							"продаёшься"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-sya-3",
+						"text": "Как пишется это слово?",
+						"reading": "Как пи́шется э́то сло́во?",
+						"translation": "Bagaimanakah perkataan ini dieja?",
+						"focus": "пишется",
+						"distractors": [
+							"пишутся",
+							"пишет",
+							"пишешься"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-sya-4",
+						"text": "Этот суп готовится за сорок минут.",
+						"reading": "Э́тот суп гото́вится за со́рок мину́т.",
+						"translation": "Sup ini mengambil masa empat puluh minit untuk dimasak.",
+						"focus": "готовится",
+						"distractors": [
+							"готовятся",
+							"готовит",
+							"готовлюсь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-sya-5",
+						"text": "Такие вопросы решаются очень быстро.",
+						"reading": "Таки́е вопро́сы реша́ются о́чень бы́стро.",
+						"translation": "Masalah seperti ini diselesaikan dengan sangat cepat.",
+						"focus": "решаются",
+						"distractors": [
+							"решается",
+							"решаемся",
+							"решаешься"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-sya-6",
+						"text": "Рабочие строят новый мост.",
+						"reading": "Рабо́чие стро́ят но́вый мост.",
+						"translation": "Para pekerja sedang membina jambatan baharu.",
+						"focus": "строят",
+						"distractors": [
+							"строятся",
+							"строится",
+							"строит"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Short passive participles: закрыт, написано",
+			"lesson": {
+				"id": "b1-short-participles",
+				"level": "b1",
+				"title": "Partisipel pasif bentuk pendek: закры́т, напи́сано",
+				"summary": "Partisipel pasif pendek menyatakan bahawa sesuatu sudah dilakukan dan hasilnya ada sekarang: Магази́н закры́т (kedai itu tutup), Письмо́ напи́сано (surat itu sudah ditulis). Bentuknya bersesuaian dengan subjek; был, была́, бы́ло, бы́ли untuk kala lampau, бу́дет, бу́дут untuk kala depan.",
+				"pattern": [
+					"магази́н закры́т / дверь закры́та / окно́ закры́то / две́ри закры́ты",
+					"письмо́ напи́сано, зада́ча решена́, всё сде́лано",
+					"Магази́н был закры́т. Магази́н бу́дет закры́т."
+				],
+				"body": [
+					"Partisipel ini dibina daripada kata kerja perfektif. Kata kerja dengan -ать dan -ять biasanya mendapat -н: написа́ть menjadi напи́сан, сде́лать menjadi сде́лан, прочита́ть menjadi прочи́тан. Kata kerja dengan -ить dan -еть biasanya mendapat -ен (ditulis -ён apabila bertekanan), sering dengan perubahan konsonan yang sama seperti dalam bentuk я: реши́ть menjadi решён, купи́ть menjadi ку́плен (я куплю́), пригото́вить menjadi пригото́влен (я пригото́влю); tetapi уви́деть menjadi уви́ден, tanpa ж seperti dalam я уви́жу. Satu kumpulan kecil mendapat -т: закры́ть menjadi закры́т, откры́ть menjadi откры́т, забы́ть menjadi забы́т, dan juga приня́ть menjadi при́нят, поня́ть menjadi по́нят, заня́ть menjadi за́нят, нача́ть menjadi на́чат, взять menjadi взят. Kemudian tambahkan akhiran kata adjektif pendek, seperti dalam гото́в, гото́ва, гото́во, гото́вы: tiada akhiran untuk maskulin, -а untuk feminin, -о untuk neuter, -ы untuk jamak.",
+					"Partisipel pendek ialah predikat ayat: bentuk ini menyatakan keadaan sesuatu akibat perbuatan yang terdahulu. Магази́н закры́т (kedai itu tutup: seseorang telah menutupnya), Всё сде́лано (semuanya sudah siap), Биле́ты уже́ ку́плены (tiket sudah dibeli). Dalam kala kini tiada kata kerja, sama seperti kata adjektif pendek. Untuk kala lampau tambahkan был, была́, бы́ло, бы́ли, untuk kala depan бу́дет atau бу́дут: Музе́й был закры́т, Рабо́та бу́дет зако́нчена в пя́тницу. Perhatikan tekanan: jika infinitif berakhir dengan -ать atau -ять yang bertekanan, tekanan biasanya berundur satu suku kata: прочита́ть menjadi прочи́тан, написа́ть menjadi напи́сан, потеря́ть menjadi поте́рян. Untuk kata kerja -ить, lihat bentuk ты: jika tekanannya pada akhiran, partisipel berakhir dengan -ён bertekanan (реши́шь → решён); jika pada pangkal kata, partisipel biasanya bertekanan pada suku kata yang sama (ку́пишь → ку́плен, полу́чишь → полу́чен, пригото́вишь → пригото́влен). Dalam bentuk lain tekanan biasanya tidak berpindah (закры́т, закры́та; напи́сан, напи́сана), tetapi sesetengah partisipel memindahkannya ke akhiran dalam bentuk feminin, seperti при́нят, принята́, при́няты; dalam решён, решена́, решены́ tekanan jatuh pada akhiran dalam setiap bentuk.",
+					"Bandingkan Ива́н закры́л окно́ (Ivan menutup tingkap) dengan Окно́ закры́то (tingkap itu tertutup). Ayat pertama tentang Ivan dan perbuatannya; ayat kedua tentang tingkap dan keadaannya sekarang, dan tiada sesiapa disebut. Bezakan juga Магази́н закры́т (kedai itu tutup, suatu keadaan) daripada Магази́н закрыва́ется (kedai itu sedang ditutup, atau kedai itu ditutup pada waktu tertentu, suatu proses daripada pelajaran lepas). Perkataan Melayu “tutup” dalam “kedai tutup” boleh merangkumi kedua-duanya. Ada pelajar yang memakai bentuk panjang di sini (магази́н закры́тый); dalam ayat tentang keadaan, bentuk pendek ialah pilihan yang biasa."
+				],
+				"examples": [
+					{
+						"id": "b1-short-participles-1",
+						"text": "Извините, магазин уже закрыт.",
+						"reading": "Извини́те, магази́н уже́ закры́т.",
+						"translation": "Maaf, kedai sudah tutup.",
+						"focus": "закрыт",
+						"distractors": [
+							"закрыта",
+							"закрыто",
+							"закрыты"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-short-participles-2",
+						"text": "Письмо написано, его можно отправить.",
+						"reading": "Письмо́ напи́сано, его́ мо́жно отпра́вить.",
+						"translation": "Surat itu sudah ditulis, jadi boleh dihantar.",
+						"focus": "написано",
+						"distractors": [
+							"написан",
+							"написана",
+							"написаны"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-short-participles-3",
+						"text": "Все задачи решены, можно идти домой.",
+						"reading": "Все зада́чи решены́, мо́жно идти́ домо́й.",
+						"translation": "Semua masalah sudah diselesaikan, kita boleh pulang.",
+						"focus": "решены",
+						"distractors": [
+							"решён",
+							"решена",
+							"решено"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-short-participles-4",
+						"text": "Билеты уже куплены.",
+						"reading": "Биле́ты уже́ ку́плены.",
+						"translation": "Tiket sudah dibeli.",
+						"focus": "куплены",
+						"distractors": [
+							"куплен",
+							"куплена",
+							"куплено"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-short-participles-5",
+						"text": "Вчера музей был закрыт весь день.",
+						"reading": "Вчера́ музе́й был закры́т весь день.",
+						"translation": "Semalam muzium itu ditutup sepanjang hari.",
+						"focus": "был",
+						"distractors": [
+							"была",
+							"было",
+							"будет"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-short-participles-6",
+						"text": "Работа будет закончена в пятницу.",
+						"reading": "Рабо́та бу́дет зако́нчена в пя́тницу.",
+						"translation": "Kerja itu akan siap pada hari Jumaat.",
+						"focus": "закончена",
+						"distractors": [
+							"закончен",
+							"закончено",
+							"закончены"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-short-participles-7",
+						"text": "Иван закрыл окно, потому что было холодно.",
+						"reading": "Ива́н закры́л окно́, потому́ что бы́ло хо́лодно.",
+						"translation": "Ivan menutup tingkap kerana cuaca sejuk.",
+						"focus": "закрыл",
+						"distractors": [
+							"закрыт",
+							"закрыто",
+							"закрыта"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Long passive participles: прочитанная книга",
+			"lesson": {
+				"id": "b1-long-passive-participles",
+				"level": "b1",
+				"title": "Partisipel pasif bentuk panjang: прочи́танная кни́га, люби́мый",
+				"summary": "Partisipel pasif panjang ialah kata adjektif daripada kata kerja: прочи́танная кни́га (buku yang sudah dibaca), откры́тое окно́ (tingkap yang terbuka), люби́мый фильм (filem kegemaran). Kasusnya berubah seperti kata adjektif dan bentuk ini sering menggantikan klausa кото́рый.",
+				"pattern": [
+					"напи́сан → напи́санный, ку́плен → ку́пленный, закры́т → закры́тый",
+					"(мы) лю́бим → люби́мый, (мы) уважа́ем → уважа́емый",
+					"кни́га, кото́рую я прочита́л = прочи́танная мной кни́га"
+				],
+				"body": [
+					"Partisipel pasif lampau bentuk panjang ialah bentuk penuh partisipel daripada pelajaran lepas. Ambil bentuk pendek dan tambahkan -ный selepas н atau -ый selepas т: напи́сан menjadi напи́санный, ку́плен menjadi ку́пленный, решён menjadi решённый, закры́т menjadi закры́тый. Perhatikan н yang berganda. Tekanannya sama seperti bentuk pendek maskulin: прочи́танная кни́га, откры́тое окно́, ку́пленные биле́ты. Partisipel ini menggambarkan benda sebagai hasil perbuatan yang sudah selesai: Мы нашли́ поте́рянный ключ (kami menjumpai kunci yang hilang).",
+					"Partisipel pasif kini dibina daripada kata kerja imperfektif: ambil bentuk мы dan tambahkan -ый: (мы) лю́бим menjadi люби́мый, (мы) уважа́ем menjadi уважа́емый, (мы) изуча́ем menjadi изуча́емый. Bukan setiap kata kerja imperfektif mempunyai bentuk ini (tiada bentuk daripada писа́ть, пить atau брать), jadi hafallah yang lazim sebagai kosa kata. Kata kerja seperti продава́ть mengekalkan ва daripada infinitif: (мы) продаём, tetapi продава́емый. Perhatikan bahawa tekanan boleh berpindah, seperti лю́бим tetapi люби́мый. Partisipel ini menggambarkan hal yang dilakukan orang pada benda itu secara tetap atau pada masa ini. Beberapa daripadanya sudah menjadi kata adjektif biasa: люби́мый (kegemaran, tersayang), уважа́емый (dihormati; juga kata pembuka surat rasmi, dan cara biasa menyapa orang dalam pengumuman: Уважа́емые пассажи́ры, para penumpang yang dihormati). Kedua-dua jenis bersesuaian dengan kata namanya dari segi jantina tatabahasa, bilangan dan kasus, sama seperti kata adjektif: в откры́том окне́, с люби́мой ко́шкой, о прочи́танных кни́гах.",
+					"Partisipel panjang sering menjalankan tugas yang sama seperti klausa кото́рый: кни́га, кото́рую я прочита́л sama maksudnya dengan прочи́танная мной кни́га (buku yang telah saya baca); pelaku, jika disebut, berada dalam instrumental. Dalam bahasa Melayu kedua-duanya biasanya menjadi frasa dengan “yang”. Dalam perbualan orang Rusia biasanya memilih klausa кото́рый, manakala partisipel tergolong dalam buku, berita dan tulisan formal, jadi anda terutamanya perlu mengenalinya. Bezakan bentuk panjang daripada bentuk pendek: прочи́танная кни́га (buku yang sudah dibaca) ialah frasa, manakala Кни́га прочи́тана (buku itu sudah dibaca) ialah ayat yang lengkap."
+				],
+				"examples": [
+					{
+						"id": "b1-long-passive-participles-1",
+						"text": "Я поставил прочитанную книгу на полку.",
+						"reading": "Я поста́вил прочи́танную кни́гу на по́лку.",
+						"translation": "Saya meletakkan buku yang sudah dibaca itu di atas rak.",
+						"focus": "прочитанную",
+						"distractors": [
+							"прочитанная",
+							"прочитанной",
+							"прочитана"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-long-passive-participles-2",
+						"text": "В открытое окно влетела птица.",
+						"reading": "В откры́тое окно́ влете́ла пти́ца.",
+						"translation": "Seekor burung terbang masuk melalui tingkap yang terbuka.",
+						"focus": "открытое",
+						"distractors": [
+							"открытая",
+							"открытом",
+							"открыто"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-long-passive-participles-3",
+						"text": "Это мой любимый фильм.",
+						"reading": "Э́то мой люби́мый фильм.",
+						"translation": "Ini filem kegemaran saya.",
+						"focus": "любимый",
+						"distractors": [
+							"любимая",
+							"любимое",
+							"любимым"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-long-passive-participles-4",
+						"text": "Уважаемые пассажиры, поезд отправляется через пять минут.",
+						"reading": "Уважа́емые пассажи́ры, по́езд отправля́ется че́рез пять мину́т.",
+						"translation": "Para penumpang yang dihormati, kereta api akan bertolak lima minit lagi.",
+						"focus": "Уважаемые",
+						"distractors": [
+							"Уважаемый",
+							"Уважаемая",
+							"Уважаемых"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-long-passive-participles-5",
+						"text": "Мы долго искали потерянные ключи.",
+						"reading": "Мы до́лго иска́ли поте́рянные ключи́.",
+						"translation": "Lama kami mencari kunci-kunci yang hilang itu.",
+						"focus": "потерянные",
+						"distractors": [
+							"потерянный",
+							"потерянных",
+							"потеряны"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-long-passive-participles-6",
+						"text": "Купленные вчера билеты лежат на столе.",
+						"reading": "Ку́пленные вчера́ биле́ты лежа́т на столе́.",
+						"translation": "Tiket-tiket yang dibeli semalam ada di atas meja.",
+						"focus": "Купленные",
+						"distractors": [
+							"Куплены",
+							"Купленный",
+							"Купленных"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-long-passive-participles-7",
+						"text": "Книга, которую я прочитал, лежит на столе.",
+						"reading": "Кни́га, кото́рую я прочита́л, лежи́т на столе́.",
+						"translation": "Buku yang telah saya baca itu ada di atas meja.",
+						"focus": "которую",
+						"distractors": [
+							"которая",
+							"которой",
+							"который"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Active participles to recognise: читающий, читавший",
+			"lesson": {
+				"id": "b1-active-participles",
+				"level": "b1",
+				"title": "Partisipel aktif untuk dikenali: чита́ющий, чита́вший",
+				"summary": "Partisipel aktif ialah kata adjektif daripada kata kerja: чита́ющий (yang sedang membaca) dan чита́вший (yang tadinya membaca, yang telah membaca). Bentuk ini menggantikan кото́рый + kata kerja, kebanyakannya dalam bahasa Rusia tulisan, jadi anda terutamanya perlu mengenalinya.",
+				"pattern": [
+					"чита́ют → чита́ющий, говоря́т → говоря́щий (yang sedang melakukan)",
+					"чита́л → чита́вший, пришёл → прише́дший (yang telah melakukan, yang ketika itu melakukan)",
+					"студе́нт, кото́рый чита́ет = чита́ющий студе́нт"
+				],
+				"body": [
+					"Partisipel aktif ialah kata adjektif yang dibina daripada kata kerja. Bentuk ini menggambarkan orang atau benda melalui perbuatannya, dan memakai akhiran kata adjektif yang biasa, maka bersesuaian dengan kata namanya dari segi jantina tatabahasa, bilangan dan kasus. Partisipel aktif kini berasal daripada bentuk они́ kala kini: buang -т dan tambahkan -щий. Jadi чита́ют menjadi чита́ющий (yang membaca), пи́шут menjadi пи́шущий (yang menulis), говоря́т menjadi говоря́щий (yang bercakap), лежа́т menjadi лежа́щий (yang terbaring, yang terletak). Kata kerja konjugasi pertama berakhir dengan -ущий atau -ющий, konjugasi kedua dengan -ащий atau -ящий. Hanya kata kerja imperfektif mempunyai partisipel ini: прочита́ют ialah kala depan, jadi tiada прочита́ющий. Pada kata kerja konjugasi kedua tekanan boleh berpindah: хо́дят → ходя́щий, у́чатся → уча́щийся. Kata kerja dengan -ся mengekalkannya, sentiasa dalam bentuk -ся: занима́ющийся (yang belajar).",
+					"Partisipel aktif lampau berasal daripada kala lampau: buang -л dan tambahkan -вший. Jadi чита́л menjadi чита́вший, сказа́л menjadi сказа́вший, прочита́л menjadi прочита́вший. Идти́ dan kata kerja berawalan daripadanya memakai -ше́дший: прише́дший (yang telah datang), уше́дший (yang telah pergi). Jika bentuk lampau maskulin tiada -л, tambahkan -ший: принёс → принёсший, у́мер → уме́рший. Partisipel lampau dibina daripada kedua-dua aspek: чита́вший menyatakan perbuatan itu sedang berlangsung, прочита́вший menyatakan perbuatan itu sudah selesai. Partisipel boleh berada di hadapan kata namanya (чита́ющий студе́нт) atau di belakangnya, di antara koma, bersama perkataan yang bergantung padanya: студе́нт, чита́ющий газе́ту. Susunan kedua ini serupa dengan “pelajar yang membaca surat khabar”.",
+					"Anda selalu menemui partisipel dalam buku, berita dan notis, tetapi orang jarang memakainya dalam perbualan. Dalam pertuturan orang Rusia menggunakan кото́рый + kata kerja: де́вушка, кото́рая пришла́ sama maksudnya dengan прише́дшая де́вушка. Jadi apabila anda melihat perkataan dengan -щий, -вший atau -ший (прише́дший), tukarkannya dalam fikiran menjadi кото́рый + kata kerja. Kala itu penting: -щий menggambarkan perbuatan yang berlangsung serentak dengan kata kerja utama; -вший menggambarkan perbuatan lampau, sama ada yang berlaku sebelum kata kerja utama atau, jika kata kerja utama dalam kala lampau, yang berlangsung serentak: Я ви́дел де́вушку, сиде́вшую у окна́ (saya nampak seorang gadis yang duduk di tepi tingkap). Dalam contoh perbandingan, Де́вушка, сиде́вшая у окна́, уже́ ушла́, gadis itu tadinya duduk di tepi tingkap dan sekarang sudah pergi, jadi anda memerlukan partisipel lampau сиде́вшая. Сидя́щая akan bermaksud dia duduk di situ pada saat dia pergi, atau masih duduk di situ sekarang, dan itu tidak masuk akal."
+				],
+				"examples": [
+					{
+						"id": "b1-active-participles-1",
+						"text": "Мальчик, читающий газету, — мой брат.",
+						"reading": "Ма́льчик, чита́ющий газе́ту, — мой брат.",
+						"translation": "Budak lelaki yang sedang membaca surat khabar itu adik saya.",
+						"focus": "читающий",
+						"distractors": [
+							"читающая",
+							"читающее",
+							"читающим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-2",
+						"text": "Я не знаю людей, живущих в этом доме.",
+						"reading": "Я не зна́ю люде́й, живу́щих в э́том до́ме.",
+						"translation": "Saya tidak kenal orang yang tinggal di rumah ini.",
+						"focus": "живущих",
+						"distractors": [
+							"живущие",
+							"живущий",
+							"живущими"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-3",
+						"text": "На столе лежит письмо, пришедшее вчера.",
+						"reading": "На столе́ лежи́т письмо́, прише́дшее вчера́.",
+						"translation": "Di atas meja ada surat yang sampai semalam.",
+						"focus": "пришедшее",
+						"distractors": [
+							"приходящее",
+							"пришедший",
+							"пришедшую"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-4",
+						"text": "Девушка, сидевшая у окна, уже ушла.",
+						"reading": "Де́вушка, сиде́вшая у окна́, уже́ ушла́.",
+						"translation": "Gadis yang tadinya duduk di tepi tingkap itu sudah pergi.",
+						"focus": "сидевшая",
+						"distractors": [
+							"сидящая",
+							"сидевший",
+							"сидевшую"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-5",
+						"text": "Студенты, сдавшие экзамен, могут идти домой.",
+						"reading": "Студе́нты, сда́вшие экза́мен, мо́гут идти́ домо́й.",
+						"translation": "Para pelajar yang telah lulus peperiksaan boleh pulang.",
+						"focus": "сдавшие",
+						"distractors": [
+							"сдавший",
+							"сдавших",
+							"сдавшими"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-6",
+						"text": "Мы говорили с человеком, знающим пять языков.",
+						"reading": "Мы говори́ли с челове́ком, зна́ющим пять языко́в.",
+						"translation": "Kami bercakap dengan seorang yang tahu lima bahasa.",
+						"focus": "знающим",
+						"distractors": [
+							"знающий",
+							"знающего",
+							"знающем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Verbal adverbs: читая, прочитав",
+			"lesson": {
+				"id": "b1-gerunds",
+				"level": "b1",
+				"title": "Gerund: чита́я, прочита́в",
+				"summary": "Gerund menambahkan perbuatan kedua oleh subjek yang sama: чита́я bermaksud “sambil membaca”, прочита́в “setelah membaca”. Bentuk ini terutamanya milik bahasa Rusia tulisan; dalam perbualan orang biasanya memakai когда́ atau menghubungkan dua kata kerja dengan и.",
+				"pattern": [
+					"чита́ют → чита́я, говоря́т → говоря́ (sambil melakukan)",
+					"прочита́л → прочита́в, сде́лал → сде́лав (setelah melakukan)",
+					"Прочита́в письмо́, она́ улыбну́лась. = Она́ прочита́ла письмо́ и улыбну́лась."
+				],
+				"body": [
+					"Gerund (disebut juga adverba verbal) ialah bentuk kata kerja yang tidak pernah berubah. Bentuk ini menambahkan perbuatan kedua yang dilakukan oleh orang yang sama dengan pelaku kata kerja utama. Gerund imperfektif berasal daripada bentuk они́ kala kini: buang akhirannya dan tambahkan -я, atau -а selepas ж, ш, ч, щ. Jadi чита́ют menjadi чита́я (sambil membaca), говоря́т menjadi говоря́ (sambil bercakap), слы́шат menjadi слы́ша (sambil mendengar). Kata kerja refleksif berakhir dengan -ясь, atau -ась selepas ж, ш, ч, щ: улыба́ясь (sambil tersenyum), держа́сь (sambil berpegang). Kata kerja seperti дава́ть dan встава́ть mengekalkan -ва-: дава́я, встава́я. Perhatikan bahawa tekanan berpindah ke pangkal kata dalam лёжа (sambil berbaring; они́ лежа́т, dan е menjadi ё) dan си́дя (sambil duduk; они́ сидя́т). Bentuk imperfektif bermaksud “sambil melakukan”: kedua-dua perbuatan berlaku pada masa yang sama. Beberapa kata kerja harian, seperti писа́ть dan пить, langsung tidak mempunyai bentuk ini.",
+					"Gerund perfektif berasal daripada kala lampau: buang -л dan tambahkan -в. Jadi прочита́л menjadi прочита́в (setelah membaca), сде́лал menjadi сде́лав (setelah membuat), сказа́л menjadi сказа́в. Kata kerja refleksif berakhir dengan -вшись: верну́вшись (setelah kembali). Bentuk ini bermaksud perbuatan itu selesai sebelum perbuatan utama: Прочита́в письмо́, она́ улыбну́лась (Setelah membaca surat itu, dia tersenyum). Kata kerja gerakan berawalan dengan -йти membina bentuk ini daripada kala depan: приду́ menjadi придя́ (setelah datang), уйду́ menjadi уйдя́ (setelah pergi).",
+					"Ada dua perkara yang perlu diingat. Pertama, gerund dan kata kerja utama mesti mempunyai subjek yang sama: dalam Прочита́в письмо́, она́ позвони́ла ма́ме, dialah yang membaca dan dialah juga yang menelefon. Kedua, bentuk ini kedengaran seperti bahasa buku. Dalam perbualan orang Rusia biasanya memakai когда́ atau menghubungkan dua kata kerja dengan и: Когда́ она́ прочита́ла письмо́, она́ позвони́ла ма́ме, atau Она́ прочита́ла письмо́ и позвони́ла ма́ме. Contoh perbandingan adalah tentang aspek, yang sering dikelirukan pelajar. Dalam Прочита́в кни́гу, он верну́л её в библиоте́ку pembacaan selesai dahulu, jadi anda memerlukan bentuk perfektif прочита́в. Чита́я akan bermaksud dia masih membaca sambil memulangkan buku itu."
+				],
+				"examples": [
+					{
+						"id": "b1-gerunds-1",
+						"text": "Гуляя по парку, мы говорили о работе.",
+						"reading": "Гуля́я по па́рку, мы говори́ли о рабо́те.",
+						"translation": "Sambil bersiar-siar di taman, kami bercakap tentang kerja.",
+						"focus": "Гуляя",
+						"distractors": [
+							"Гуляли",
+							"Гулять",
+							"Гуляет"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerunds-2",
+						"text": "Он слушал музыку, лёжа на диване.",
+						"reading": "Он слу́шал му́зыку, лёжа на дива́не.",
+						"translation": "Dia mendengar muzik sambil berbaring di atas sofa.",
+						"focus": "лёжа",
+						"distractors": [
+							"лежать",
+							"лежащая",
+							"лежит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerunds-3",
+						"text": "Вернувшись домой, Анна сразу легла спать.",
+						"reading": "Верну́вшись домо́й, А́нна сра́зу легла́ спать.",
+						"translation": "Setelah pulang ke rumah, Anna terus masuk tidur.",
+						"focus": "Вернувшись",
+						"distractors": [
+							"Возвращаясь",
+							"Вернулась",
+							"Вернуться"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerunds-4",
+						"text": "Сделав уроки, дети пошли гулять.",
+						"reading": "Сде́лав уро́ки, де́ти пошли́ гуля́ть.",
+						"translation": "Setelah menyiapkan kerja rumah, anak-anak keluar bermain.",
+						"focus": "Сделав",
+						"distractors": [
+							"Делая",
+							"Сделали",
+							"Сделать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerunds-5",
+						"text": "Разговаривая по телефону, она готовила ужин.",
+						"reading": "Разгова́ривая по телефо́ну, она́ гото́вила у́жин.",
+						"translation": "Sambil bercakap di telefon, dia menyediakan makan malam.",
+						"focus": "Разговаривая",
+						"distractors": [
+							"Разговаривает",
+							"Разговаривать",
+							"Разговаривала"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerunds-6",
+						"text": "Прочитав книгу, он вернул её в библиотеку.",
+						"reading": "Прочита́в кни́гу, он верну́л её в библиоте́ку.",
+						"translation": "Setelah habis membaca buku itu, dia memulangkannya ke perpustakaan.",
+						"focus": "Прочитав",
+						"distractors": [
+							"Читая",
+							"Прочитать",
+							"Прочитал"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Nouns and adjectives in the plural cases",
+			"lesson": {
+				"id": "b1-plural-cases",
+				"level": "b1",
+				"title": "Kasus dalam bentuk jamak: но́вым студе́нтам, с но́выми студе́нтами, о но́вых студе́нтах",
+				"summary": "Dalam datif, instrumental dan preposisional jamak hampir semua kata nama berakhiran sama: -ам/-ям, -ами/-ями, -ах/-ях (tetapi с людьми́, с детьми́). Kata adjektif: -ым/-им, -ыми/-ими, -ых/-их. Untuk orang dan haiwan, akusatif jamak serupa dengan genitif jamak.",
+				"pattern": [
+					"datif -ам/-ям: но́вым студе́нтам; instrumental -ами/-ями: с но́выми студе́нтами",
+					"preposisional -ах/-ях: о но́вых студе́нтах; akusatif bernyawa = genitif: ви́жу но́вых студе́нтов",
+					"лю́ди → с людьми́, де́ти → с детьми́"
+				],
+				"body": [
+					"Berita baik: dalam datif, instrumental dan preposisional jamak, jantina tatabahasa tidak lagi penting. Kata nama maskulin, feminin dan neuter semuanya mendapat akhiran yang sama. Datif (кому́? чему́?): -ам atau -ям: студе́нтам, кни́гам, о́кнам, гостя́м. Instrumental (кем? чем?): -ами atau -ями: студе́нтами, кни́гами, гостя́ми. Preposisional (о ком? о чём? где?): -ах atau -ях: о студе́нтах, в кни́гах, о гостя́х. Gunakan -я- apabila pangkal kata berakhir dengan konsonan lembut atau й (гость, музе́й, неде́ля, пла́тье: гостя́м, музе́ям, неде́лям, пла́тьям) dan selepas bentuk jamak dengan -ья (друзья́м, бра́тьям); selainnya gunakan -а- (кни́гам). Selepas ж, ш, ч, щ, ц sentiasa -а-, walaupun kata nama itu berakhir dengan -ь: врача́м, ноча́м, веща́м. Tekanan biasanya kekal di tempatnya dalam nominatif jamak: города́, города́м; о́кна, о́кнам. Beberapa kata nama memindahkannya ke akhiran: го́сти, гостя́м; ве́щи, веща́м; две́ри, дверя́м.",
+					"Kata adjektif dalam kasus ini juga sama untuk semua jantina. Datif: -ым atau -им (но́вым, хоро́шим, ру́сским). Instrumental: -ыми atau -ими (но́выми, хоро́шими). Preposisional, seperti genitif: -ых atau -их (о но́вых, о хоро́ших). Tulis -и- selepas к, г, х, ж, ш, ч, щ dan selepas pangkal kata lembut: си́ним, ру́сскими, хоро́ших. Kata ganti milik dan э́тот mengikut pola yang sama: на́шим, мои́ми, э́тих. Dua kata nama yang sangat lazim tidak teratur dalam instrumental: лю́ди menjadi людьми́ dan де́ти menjadi детьми́ (с друзья́ми и детьми́). Datif dan preposisionalnya teratur: лю́дям, о лю́дях, де́тям, о де́тях. Дочь juga mendapat -ьми dalam instrumental: с дочерьми́.",
+					"Akusatif jamak mempunyai dua bentuk. Untuk benda, bentuknya seperti nominatif: Мы ви́дели ста́рые дома́. Untuk orang dan haiwan, apa-apa pun jantinanya, bentuknya sama dengan genitif jamak, dan kata adjektif mengikutnya: Я ви́жу но́вых студе́нтов, Она́ лю́бит ко́шек. Kata nama Melayu tidak berubah apabila menjadi objek, jadi pelajar mudah mengekalkan nominatif untuk orang. Dalam contoh perbandingan, На у́лице мы встре́тили ста́рых друзе́й, kawan ialah orang, maka anda memerlukan ста́рых друзе́й, bukan ста́рые друзья́. Tanyalah diri anda sama ada objek itu orang atau haiwan; jika ya, gunakan bentuk genitif."
+				],
+				"examples": [
+					{
+						"id": "b1-plural-cases-1",
+						"text": "Я часто пишу письма своим друзьям.",
+						"reading": "Я ча́сто пишу́ пи́сьма свои́м друзья́м.",
+						"translation": "Saya sering menulis surat kepada kawan-kawan saya.",
+						"focus": "своим друзьям",
+						"distractors": [
+							"своими друзьями",
+							"свои друзья",
+							"своих друзьях"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plural-cases-2",
+						"text": "Мы гуляли с детьми в парке.",
+						"reading": "Мы гуля́ли с детьми́ в па́рке.",
+						"translation": "Kami bersiar-siar dengan anak-anak di taman.",
+						"focus": "детьми",
+						"distractors": [
+							"детями",
+							"детям",
+							"детях"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plural-cases-3",
+						"text": "В больших городах много машин.",
+						"reading": "В больши́х города́х мно́го маши́н.",
+						"translation": "Di bandar-bandar besar ada banyak kereta.",
+						"focus": "больших городах",
+						"distractors": [
+							"большим городам",
+							"большие города",
+							"большими городами"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plural-cases-4",
+						"text": "Учитель объяснил правило новым ученикам.",
+						"reading": "Учи́тель объясни́л пра́вило но́вым ученика́м.",
+						"translation": "Guru menerangkan peraturan itu kepada murid-murid baharu.",
+						"focus": "новым ученикам",
+						"distractors": [
+							"новыми учениками",
+							"новых учениках",
+							"новые ученики"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plural-cases-5",
+						"text": "Мы долго говорили о русских писателях.",
+						"reading": "Мы до́лго говори́ли о ру́сских писа́телях.",
+						"translation": "Lama kami bercakap tentang para penulis Rusia.",
+						"focus": "русских писателях",
+						"distractors": [
+							"русским писателям",
+							"русские писатели",
+							"русскими писателями"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plural-cases-6",
+						"text": "Она интересуется современными художниками.",
+						"reading": "Она́ интересу́ется совреме́нными худо́жниками.",
+						"translation": "Dia berminat dengan para pelukis kontemporari.",
+						"focus": "современными художниками",
+						"distractors": [
+							"современным художникам",
+							"современных художниках",
+							"современные художники"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-plural-cases-7",
+						"text": "На улице мы встретили старых друзей.",
+						"reading": "На у́лице мы встре́тили ста́рых друзе́й.",
+						"translation": "Kami terserempak dengan kawan-kawan lama di jalan.",
+						"focus": "старых друзей",
+						"distractors": [
+							"старые друзья",
+							"старым друзьям",
+							"старыми друзьями"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Numbers in other cases",
+			"lesson": {
+				"id": "b1-numerals-cases",
+				"level": "b1",
+				"title": "Kata bilangan dalam kasus lain: с двумя́ друзья́ми, о пяти́ кни́гах",
+				"summary": "Dalam nominatif, dan dalam akusatif untuk benda, два, три, четы́ре diikuti genitif tunggal dan пять diikuti genitif jamak. Dalam kasus lain, kata bilangan dan kata nama berkongsi satu kasus dan kata nama itu jamak: с двумя́ друзья́ми, о пяти́ кни́гах.",
+				"pattern": [
+					"genitif dan preposisional: двух, трёх, четырёх, пяти́; datif: двум, трём, четырём, пяти́",
+					"instrumental: двумя́, тремя́, четырьмя́, пятью́ + kata nama jamak dalam kasus yang sama",
+					"с двумя́ друзья́ми, от трёх до пяти́, о пяти́ кни́гах"
+				],
+				"body": [
+					"Anda sudah tahu bahawa dalam nominatif dan akusatif, kata bilangan menentukan kasus kata nama: два студе́нта, пять студе́нтов. Berhati-hatilah dengan orang dan haiwan: dalam akusatif, два, три, четы́ре memakai bentuk genitifnya dan kata nama menjadi genitif jamak: Я ви́жу двух студе́нтов, tetapi Я ви́жу два до́ма. Mulai пять tiada apa-apa yang berubah: Я ви́жу пять студе́нтов. Dalam empat kasus yang lain, kata bilangan tidak lagi menentukan kasus. Dalam genitif, datif, instrumental dan preposisional, kata bilangan mengubah akhirannya sendiri dan kata nama mengambil kasus yang sama, sentiasa dalam bentuk jamak: у двух студе́нтов, к трём студе́нтам, с пятью́ студе́нтами, о шести́ студе́нтах. Kata adjektif juga menjadi jamak dalam kasus yang sama: с двумя́ но́выми друзья́ми. Dalam bahasa Melayu “dua” dan “kawan” tidak berubah selepas “dengan” atau “tentang”, jadi kedua-dua perubahan ini perlu dilatih.",
+					"Bentuk два (dan две), три, четы́ре serupa dengan akhiran kata adjektif jamak: двух, трёх, четырёх (genitif dan preposisional), двум, трём, четырём (datif), двумя́, тремя́, четырьмя́ (instrumental). Два dan две berkongsi bentuk ini: двух сестёр, с двумя́ сёстрами. Пять hingga два́дцать, dan juga три́дцать, berubah seperti kata nama feminin dengan -ь, misalnya тетра́дь: пяти́, десяти́, двадцати́ dalam genitif, datif dan preposisional, dan пятью́, десятью́, двадцатью́ dalam instrumental. Berbeza daripada тетра́ди, пять hingga де́сять, два́дцать dan три́дцать bertekanan pada akhiran, manakala 11 hingga 19 mengekalkannya pada pangkal kata: оди́ннадцати, пятна́дцати. Во́семь kehilangan е dalam genitif, datif dan preposisional: восьми́ (с восьми́ до пяти́); instrumentalnya восемью́ (kurang lazim восьмью́). Оди́н berubah seperti э́тот dan kekal dengan kata nama tunggal: с одни́м дру́гом, в одно́й ко́мнате. О́ба (dengan kata nama maskulin dan neuter) dan о́бе (dengan feminin) bermaksud “kedua-dua”: о́ба бра́та, о́бе сестры́; dalam kasus lain bentuknya обо́их, обо́им, обо́ими (maskulin, neuter) dan обе́их, обе́им, обе́ими (feminin): у обо́их бра́тьев, обе́им сёстрам, с обе́ими сёстрами.",
+					"Frasa masa dan jarak mengikut peraturan yang sama selepas kata sendi nama yang memerlukan kasus ini: с двух до четырёх (dari pukul dua hingga pukul empat), от трёх до пяти́ лет (dari umur tiga hingga lima tahun), к пяти́ часа́м (menjelang pukul lima), в двух киломе́трах от до́ма (dua kilometer dari rumah). Namun в dengan akusatif, seperti ketika anda menyatakan pukul berapa sesuatu berlaku, mengekalkan pola nominatif, dan itulah contoh perbandingan: По́езд прихо́дит в пять часо́в, bukan в пяти́ часа́х. Bandingkan до пяти́ часо́в, kerana до memerlukan genitif dan kata bilangan berubah. Ada pelajar yang membiarkan kata bilangan dalam bentuk dasar selepas setiap kata sendi nama, dan ada yang, setelah tahu peraturannya, mengubahnya selepas setiap kata sendi nama; semak dahulu kasus yang diminta oleh kata sendi nama itu."
+				],
+				"examples": [
+					{
+						"id": "b1-numerals-cases-1",
+						"text": "Я снимаю квартиру с двумя друзьями.",
+						"reading": "Я снима́ю кварти́ру с двумя́ друзья́ми.",
+						"translation": "Saya menyewa apartmen bersama dua orang kawan.",
+						"focus": "двумя друзьями",
+						"distractors": [
+							"два друга",
+							"двумя друзей",
+							"двух друзьях"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-numerals-cases-2",
+						"text": "Библиотека работает с десяти до шести.",
+						"reading": "Библиоте́ка рабо́тает с десяти́ до шести́.",
+						"translation": "Perpustakaan dibuka dari pukul sepuluh hingga pukul enam.",
+						"focus": "десяти",
+						"distractors": [
+							"десять",
+							"десятью"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-numerals-cases-3",
+						"text": "Мы говорили о трёх новых фильмах.",
+						"reading": "Мы говори́ли о трёх но́вых фи́льмах.",
+						"translation": "Kami bercakap tentang tiga buah filem baharu.",
+						"focus": "трёх новых фильмах",
+						"distractors": [
+							"три новых фильма",
+							"трём новым фильмам",
+							"трёх новых фильмов"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-numerals-cases-4",
+						"text": "Он помогает четырём студентам.",
+						"reading": "Он помога́ет четырём студе́нтам.",
+						"translation": "Dia membantu empat orang pelajar.",
+						"focus": "четырём студентам",
+						"distractors": [
+							"четыре студента",
+							"четырёх студентов",
+							"четырьмя студентами"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-numerals-cases-5",
+						"text": "Я позвонила обеим сёстрам.",
+						"reading": "Я позвони́ла обе́им сёстрам.",
+						"translation": "Saya menelefon kedua-dua adik-beradik perempuan saya.",
+						"focus": "обеим",
+						"distractors": [
+							"обе",
+							"обоим",
+							"обеих"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-numerals-cases-6",
+						"text": "Поезд приходит в пять часов.",
+						"reading": "По́езд прихо́дит в пять часо́в.",
+						"translation": "Kereta api tiba pada pukul lima.",
+						"focus": "пять часов",
+						"distractors": [
+							"пяти часах",
+							"пятью часами",
+							"пяти часов"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Time clauses: когда, пока, как только",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "Klausa masa: когда́, пока́, как то́лько, по́сле того́ как",
+				"summary": "Klausa masa menyatakan bila perbuatan utama berlaku: когда́ (apabila, ketika), пока́ (sementara), пока́ не (sehingga), как то́лько (sebaik sahaja), по́сле того́ как (selepas), пе́ред тем как (sebelum). Dengan когда́, aspek kata kerja menunjukkan urutan peristiwa.",
+				"pattern": [
+					"Когда́ я чита́л письмо́, … (serentak) / Когда́ я прочита́л письмо́, я позвони́л … (satu selepas yang lain)",
+					"Подожди́, пока́ я не приду́. (sehingga)",
+					"как то́лько / по́сле того́ как + perfektif (sekali sahaja); пе́ред тем как + infinitif (satu subjek) atau klausa"
+				],
+				"body": [
+					"Klausa masa memberitahu bila perbuatan utama berlaku. Kata hubung yang paling lazim ialah когда́ (apabila, ketika), dan dengannya aspek kedua-dua kata kerja menunjukkan urutan peristiwa. Dua kata kerja imperfektif dalam satu babak lampau bermaksud kedua-dua perbuatan berlangsung serentak: Когда́ я чита́л, брат смотре́л телеви́зор (ketika saya membaca, abang saya menonton televisyen). Untuk perbuatan berulang maksudnya “setiap kali”: Когда́ он приходи́л, мы пи́ли чай (setiap kali dia datang, kami minum teh). Dua kata kerja perfektif bermaksud satu perbuatan mengikuti yang lain: Когда́ я прочита́л письмо́, я позвони́л ма́ме (setelah membaca surat itu, saya menelefon emak). Perfektif selepas когда́ dengan imperfektif dalam klausa utama biasanya bermaksud perbuatan utama sudah sedang berlangsung: Когда́ я пришёл домо́й, ма́ма гото́вила у́жин (ketika saya sampai di rumah, emak sedang memasak makan malam). Boleh juga perbuatan panjang yang bermula selepas itu: Когда́ он пришёл, мы до́лго разгова́ривали (apabila dia sampai, kami berbual lama). Imperfektif selepas когда́ dengan perfektif dalam klausa utama bermaksud sesuatu terjadi di tengah-tengah perbuatan yang lebih panjang: Когда́ я шёл домо́й, я встре́тил дру́га (ketika saya berjalan pulang, saya terjumpa seorang kawan). Bahasa Melayu membezakannya dengan perkataan seperti “ketika”, “setelah” dan “sedang”; dalam bahasa Rusia aspeklah yang melakukan kerja itu.",
+					"Пока́ (sementara, semasa) berfungsi seperti когда́ dengan kata kerja imperfektif: Пока́ ты спал, я пригото́вил обе́д (semasa kamu tidur, saya menyediakan makan tengah hari). Tambahkan не dan anda mendapat пока́ не (sehingga): Подожди́, пока́ я не приду́ (tunggu sehingga saya datang). Kata не ini tidak menafikan apa-apa; kata ini hanya menandakan titik berakhirnya penantian, dan kata kerjanya biasanya perfektif. Bahasa Melayu tidak memerlukan “tidak” di sini, jadi jangan lupa не. Как то́лько (sebaik sahaja) dan по́сле того́ как (selepas) lazimnya diikuti kata kerja perfektif, kerana perbuatan pertama mesti selesai dahulu. Пе́ред тем как (sebelum, sering bermaksud sejurus sebelum) dan до того́ как (sebelum, pada bila-bila masa yang lebih awal) kedua-duanya diterjemahkan sebagai “sebelum”; apabila kedua-dua bahagian mempunyai subjek yang sama, letakkan infinitif selepasnya: Пе́ред тем как вы́йти, вы́ключи свет (sebelum keluar, tutup lampu). Dengan subjek yang berlainan gunakan klausa penuh: Пе́ред тем как ты уйдёшь, я тебе́ всё объясню́ (sebelum kamu pergi, saya akan menerangkan semuanya kepada kamu). По́сле того́ как tidak pernah diikuti infinitif: katakan по́сле того́ как мы поу́жинали, bukan по́сле того́ как поу́жинать.",
+					"Perangkap bagi penutur bahasa Melayu ialah masa depan. Dalam “apabila saya sampai”, “sebaik sahaja dia menelefon”, “sehingga saya datang”, kata kerja Melayu tidak menunjukkan masa depan, walaupun itulah maksudnya. Bahasa Rusia menunjukkannya: jika perbuatan itu pada masa depan, kata kerja selepas когда́, как то́лько atau пока́ не juga dalam kala depan, biasanya kala depan perfektif. Jadi anda berkata Когда́ я прие́ду в Москву́, я тебе́ позвоню́ (apabila saya sampai di Moscow nanti, saya akan menelefon kamu), dan jangan sekali-kali когда́ я приезжа́ю untuk satu ketibaan pada masa depan."
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Пока ты спал, я приготовил обед.",
+						"reading": "Пока́ ты спал, я пригото́вил обе́д.",
+						"translation": "Semasa kamu tidur tadi, saya menyediakan makan tengah hari.",
+						"focus": "спал",
+						"distractors": [
+							"спишь",
+							"будешь спать",
+							"спать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Как только Максим пришёл, мы начали обедать.",
+						"reading": "Как то́лько Макси́м пришёл, мы на́чали обе́дать.",
+						"translation": "Sebaik sahaja Maxim sampai, kami mula makan tengah hari.",
+						"focus": "пришёл",
+						"distractors": [
+							"приходил",
+							"придёт",
+							"приходит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Подожди, пока я не приду.",
+						"reading": "Подожди́, пока́ я не приду́.",
+						"translation": "Tunggu sehingga saya datang.",
+						"focus": "приду",
+						"distractors": [
+							"пришёл",
+							"прихожу",
+							"приходил"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Перед тем как выйти, выключи свет.",
+						"reading": "Пе́ред тем как вы́йти, вы́ключи свет.",
+						"translation": "Sebelum keluar, tutup lampu.",
+						"focus": "выйти",
+						"distractors": [
+							"вышел",
+							"выходи",
+							"выйдя"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "После того как мы поужинали, мы пошли гулять.",
+						"reading": "По́сле того́ как мы поу́жинали, мы пошли́ гуля́ть.",
+						"translation": "Selepas kami makan malam, kami pergi bersiar-siar.",
+						"focus": "поужинали",
+						"distractors": [
+							"ужинаем",
+							"поужинаем",
+							"поужинать"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Когда я приеду в Москву, я тебе позвоню.",
+						"reading": "Когда́ я прие́ду в Москву́, я тебе́ позвоню́.",
+						"translation": "Apabila saya sampai di Moscow nanti, saya akan menelefon kamu.",
+						"focus": "приеду",
+						"distractors": [
+							"приезжаю",
+							"приехал",
+							"приезжал"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Когда я пришёл домой, мама готовила ужин.",
+						"reading": "Когда́ я пришёл домо́й, ма́ма гото́вила у́жин.",
+						"translation": "Ketika saya sampai di rumah, emak sedang memasak makan malam.",
+						"focus": "готовила",
+						"distractors": [
+							"готовит",
+							"приготовит",
+							"готовлю"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"пока",
+					"как только",
+					"после того как",
+					"перед тем как",
+					"до того как"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Because of and although",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "Sebab dan pertentangan: потому́ что, из-за, благодаря́, хотя́, несмотря́ на",
+				"summary": "Untuk memberi sebab, gunakan потому́ что atau так как dengan klausa, dan из-за (biasanya akibat buruk) atau благодаря́ (akibat baik) dengan kata nama. Untuk “walaupun” dan “meskipun ada”, gunakan хотя́ dengan klausa dan несмотря́ на dengan kata nama.",
+				"pattern": [
+					"потому́ что / так как / из-за того́, что / благодаря́ тому́, что + klausa",
+					"из-за + genitif (biasanya akibat buruk); благодаря́ + datif (akibat baik)",
+					"хотя́ + klausa (но tidak perlu); несмотря́ на + akusatif; несмотря́ на то что + klausa"
+				],
+				"body": [
+					"Untuk memberi sebab dengan klausa penuh, gunakan потому́ что (kerana): Я не пришёл, потому́ что боле́л (saya tidak datang kerana saya sakit). Так как sama maksudnya tetapi kedengaran sedikit lebih formal, dan berbeza daripada потому́ что, ungkapan ini mudah memulakan ayat: Так как бы́ло по́здно, мы взя́ли такси́ (oleh sebab hari sudah lewat, kami naik teksi). Поэ́тому, yang sudah anda kenal, bergerak ke arah sebaliknya: kata ini memperkenalkan akibat, bukan sebab.",
+					"Apabila sebabnya hanya kata nama, gunakan kata sendi nama. Из-за diikuti genitif (из-за чего́?) dan dipakai terutamanya apabila akibatnya buruk atau tidak diingini: Из-за дождя́ мы оста́лись до́ма (disebabkan hujan, kami tinggal di rumah). Благодаря́ diikuti datif (благодаря́ кому́? чему́?) dan dipakai apabila akibatnya baik, seperti “berkat” dalam bahasa Melayu: Благодаря́ дру́гу я нашёл рабо́ту (berkat seorang kawan, saya mendapat kerja). Untuk “walaupun” dengan klausa, gunakan хотя́; dengan kata nama, gunakan несмотря́ на dan akusatif: Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть (walaupun cuaca buruk, kami pergi bersiar-siar). Jika satu klausa penuh mengikutinya, gunakan несмотря́ на то что: Несмотря́ на то что бы́ло хо́лодно, мы пошли́ гуля́ть (walaupun cuaca sejuk, kami pergi bersiar-siar). Cara yang sama berlaku untuk sebab: di hadapan klausa penuh katakan из-за того́, что atau благодаря́ тому́, что, jangan из-за sahaja: Мы опозда́ли из-за того́, что слома́лся авто́бус (kami lewat kerana bas rosak). “Kerana” dalam bahasa Melayu boleh diikuti kata nama atau klausa, jadi di sini anda perlu memilih.",
+					"Dua perkara sering mengelirukan pelajar. Pertama, хотя́ sudah bermaksud “walaupun”, jadi klausa utama tidak memerlukan kata tambahan: Хотя́ бы́ло хо́лодно, мы купа́лись (walaupun cuaca sejuk, kami mandi-manda). Anda juga akan mendengar хотя́…, но…: Хотя́ бы́ло хо́лодно, но мы купа́лись. Ini juga bahasa Rusia yang betul, dan но menambahkan penegasan (dalam buku anda sering menemui хотя́ и…, но…). Namun kata itu tidak pernah wajib, jadi anda boleh meninggalkannya dengan selamat. Dalam bahasa Melayu baku pula, “walaupun” tidak digandingkan dengan “tetapi”. Kedua, из-за dan благодаря́ berbeza dari segi kasus dan juga makna: Из-за Ива́на мы опозда́ли (disebabkan Ivan, kami lewat) memakai genitif dan menyalahkannya, manakala благодаря́ Ива́ну memakai datif dan menghargainya."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Я не пришёл, потому что болел.",
+						"reading": "Я не пришёл, потому́ что боле́л.",
+						"translation": "Saya tidak datang kerana saya sakit.",
+						"focus": "потому что",
+						"distractors": [
+							"поэтому",
+							"из-за",
+							"благодаря"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Из-за дождя мы остались дома.",
+						"reading": "Из-за дождя́ мы оста́лись до́ма.",
+						"translation": "Disebabkan hujan, kami tinggal di rumah.",
+						"focus": "дождя",
+						"distractors": [
+							"дождь",
+							"дождю",
+							"дожде"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Благодаря другу я нашёл работу.",
+						"reading": "Благодаря́ дру́гу я нашёл рабо́ту.",
+						"translation": "Berkat seorang kawan, saya mendapat kerja.",
+						"focus": "другу",
+						"distractors": [
+							"друга",
+							"друг",
+							"другом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Несмотря на плохую погоду, мы пошли гулять.",
+						"reading": "Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть.",
+						"translation": "Walaupun cuaca buruk, kami pergi bersiar-siar.",
+						"focus": "плохую погоду",
+						"distractors": [
+							"плохая погода",
+							"плохой погоды",
+							"плохой погоде"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Так как было поздно, мы взяли такси.",
+						"reading": "Так как бы́ло по́здно, мы взя́ли такси́.",
+						"translation": "Oleh sebab hari sudah lewat, kami naik teksi.",
+						"focus": "Так как",
+						"distractors": [
+							"Поэтому",
+							"Из-за",
+							"Несмотря на"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Хотя было холодно, мы купались.",
+						"reading": "Хотя́ бы́ло хо́лодно, мы купа́лись.",
+						"translation": "Walaupun cuaca sejuk, kami mandi-manda.",
+						"focus": "Хотя",
+						"distractors": [
+							"Потому что",
+							"Несмотря на",
+							"Из-за"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Из-за Ивана мы опоздали.",
+						"reading": "Из-за Ива́на мы опозда́ли.",
+						"translation": "Disebabkan Ivan, kami lewat. (Ivan dipersalahkan)",
+						"focus": "Из-за",
+						"distractors": [
+							"Благодаря",
+							"Потому что"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"так как",
+					"из-за",
+					"благодаря",
+					"хотя",
+					"несмотря на"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "More comparison: чем…, тем…; всё лучше",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "Lagi tentang perbandingan: чем бо́льше…, тем лу́чше; всё лу́чше; как мо́жно скоре́е",
+				"summary": "Чем бо́льше…, тем лу́чше bermaksud semakin banyak…, semakin baik. Всё dengan bentuk komparatif bermaksud makin lama makin, как мо́жно dengan komparatif bermaksud se… mungkin, dan по- melembutkan komparatif: подеше́вле (murah sedikit).",
+				"pattern": [
+					"Чем + komparatif…, тем + komparatif…",
+					"всё + komparatif: всё холодне́е; как мо́жно + komparatif: как мо́жно скоре́е",
+					"по- + komparatif: подеше́вле; -ейший: интере́снейший"
+				],
+				"body": [
+					"Untuk mengatakan “semakin…, semakin…”, bahasa Rusia memakai чем…, тем… dengan dua bentuk komparatif dan koma di antara kedua-dua bahagian: Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь (semakin banyak kamu membaca, semakin baik kamu menulis). Чем membuka bahagian pertama dan тем membuka bahagian kedua. Bahagiannya boleh sangat pendek: Чем ра́ньше, тем лу́чше (lebih awal, lebih baik). Pasangan “semakin… semakin…” hanya menjadi чем… тем…; anda tidak memerlukan perkataan lain untuknya.",
+					"Всё di hadapan komparatif bermaksud “makin lama makin”, biasanya dengan kata kerja seperti станови́ться (menjadi): Стано́вится всё холодне́е (cuaca makin lama makin sejuk). Как мо́жно dengan komparatif bermaksud “se… mungkin”: Приходи́ как мо́жно скоре́е (datanglah secepat mungkin). Awalan по- melembutkan komparatif, “sedikit lebih”, dan anda sentiasa mendengarnya di kedai: У вас есть что́-нибудь подеше́вле? (ada yang murah sedikit?). Akhir sekali, bentuk dengan -ейший, seperti интере́снейший (amat menarik), bermaksud “paling, amat”; pangkal kata dengan к, г, х menukarnya kepada ч, ж, ш dan mendapat -а́йший: высо́кий → высоча́йший, стро́гий → строжа́йший. Bentuk ini kedengaran tegas atau seperti bahasa tulisan, dan pada tahap ini anda terutamanya perlu mengenalinya: интере́снейшая кни́га. Satu bentuk yang patut dipelajari sekarang ialah ближа́йший (yang terdekat, daripada бли́зкий): Где ближа́йшая апте́ка? (di manakah farmasi yang terdekat?)",
+					"Pelajar sering mengulang чем dalam kedua-dua bahagian, kerana “semakin” diulang dalam bahasa Melayu dan kerana чем ini serupa dengan чем yang bermaksud “daripada”: Ле́том доро́же, чем зимо́й (pada musim panas lebih mahal daripada pada musim sejuk). Dalam pola “semakin…, semakin…” bahagian kedua sentiasa bermula dengan тем: Чем ра́ньше, тем лу́чше, jangan sekali-kali чем ра́ньше, чем лу́чше. Fikirkan begini: чем menetapkan syarat, тем memberikan hasil."
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Чем больше ты читаешь, тем лучше ты пишешь.",
+						"reading": "Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь.",
+						"translation": "Semakin banyak kamu membaca, semakin baik kamu menulis.",
+						"focus": "лучше",
+						"distractors": [
+							"хорошо",
+							"лучший",
+							"хороший"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "В ноябре становится всё холоднее.",
+						"reading": "В ноябре́ стано́вится всё холодне́е.",
+						"translation": "Pada bulan November cuaca makin lama makin sejuk.",
+						"focus": "холоднее",
+						"distractors": [
+							"холодно",
+							"холодный",
+							"холодная"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Приходи как можно скорее.",
+						"reading": "Приходи́ как мо́жно скоре́е.",
+						"translation": "Datanglah secepat mungkin.",
+						"focus": "скорее",
+						"distractors": [
+							"скоро",
+							"скорый",
+							"скорая"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "У вас есть что-нибудь подешевле?",
+						"reading": "У вас есть что́-нибудь подеше́вле?",
+						"translation": "Ada yang murah sedikit?",
+						"focus": "подешевле",
+						"distractors": [
+							"дёшево",
+							"дешёвый",
+							"дешёвая"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Это интереснейшая книга.",
+						"reading": "Э́то интере́снейшая кни́га.",
+						"translation": "Ini buku yang amat menarik.",
+						"focus": "интереснейшая",
+						"distractors": [
+							"интереснейший",
+							"интереснейшее",
+							"интереснее"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Чем раньше, тем лучше.",
+						"reading": "Чем ра́ньше, тем лу́чше.",
+						"translation": "Lebih awal, lebih baik.",
+						"focus": "тем",
+						"distractors": [
+							"чем",
+							"так",
+							"то"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Impersonal sentences",
+			"lesson": {
+				"id": "b1-impersonal",
+				"level": "b1",
+				"title": "Ayat tanpa subjek: мне хо́чется, стемне́ло, мне бы́ло хо́лодно",
+				"summary": "Ayat impersonal tiada subjek: kata kerjanya orang ketiga tunggal, atau neuter dalam kala lampau, dan orang yang merasakan sesuatu biasanya dalam datif. Gunakannya untuk cuaca, perasaan dan keadaan: Мне хо́лодно, Стемне́ло, Мне хо́чется спать.",
+				"pattern": [
+					"Мне хо́чется спать. / Мне не спи́тся.",
+					"мне хо́лодно / мне бы́ло хо́лодно / мне бу́дет хо́лодно",
+					"Стемне́ло. (impersonal) / Говоря́т, что… (tanpa subjek, kata kerja jamak: “kata orang”)"
+				],
+				"body": [
+					"Ayat impersonal tiada subjek dalam nominatif. Kata kerjanya dalam orang ketiga tunggal untuk kala kini dan kala depan, dan dalam neuter untuk kala lampau: Темне́ет (hari makin gelap), Стемне́ло (hari sudah gelap). Bahasa Rusia banyak memakai ayat ini untuk cuaca, waktu dan keadaan badan serta fikiran. Apabila ada orang yang terlibat, orang itu berada dalam datif (кому́?): Мне хо́чется спать (saya mengantuk, rasa hendak tidur). Мне хо́чется lebih lembut daripada я хочу́: maksudnya keinginan yang datang sendiri, bukan keputusan, lebih kurang “saya rasa hendak”. Beberapa kata kerja tentang badan memakai akusatif: Меня́ тошни́т (saya berasa loya). Dengan не dan kata kerja -ся anda mendapat pola yang sangat khas untuk sesuatu yang tidak menjadi juga bagi anda: Мне не спи́тся (saya tidak dapat tidur), Сего́дня мне не рабо́тается (hari ini saya tiada mood untuk bekerja).",
+					"Anda sudah mengenal predikat adverba seperti хо́лодно, ску́чно, на́до dan мо́жно: Мне хо́лодно (saya kesejukan). Dalam kala lampau dan kala depan anda menambahkan бы́ло dan бу́дет, dan bentuk ini tidak pernah berubah, tidak kira siapa orangnya: Мне бы́ло хо́лодно (saya kesejukan ketika itu), Ей бу́дет ску́чно (dia akan bosan), Мне на́до бу́дет уйти́ пора́ньше (saya perlu pulang awal sedikit nanti). Satu lagi ayat tanpa subjek memakai orang ketiga jamak tanpa они́: Говоря́т, что за́втра бу́дет снег (kata orang, esok salji akan turun). Tiada orang tertentu dimaksudkan di sini, hanya “orang” secara umum.",
+					"Kesalahan yang paling lazim ialah mengekalkan subjek “saya” daripada bahasa Melayu. “Saya kesejukan” bukan я хо́лодно, dan я холо́дный kedengaran seolah-olah badan anda sejuk apabila disentuh atau hati anda dingin. Orang itu berada dalam datif: Мне хо́лодно — закро́й окно́. Oleh sebab tiada subjek, kata kerja tidak dapat bersesuaian dengan apa-apa: dalam kala lampau sentiasa бы́ло, tidak pernah был atau была́, sama ada anda lelaki atau perempuan: Вчера́ мне бы́ло хо́лодно."
+				],
+				"examples": [
+					{
+						"id": "b1-impersonal-1",
+						"text": "Мне хочется спать.",
+						"reading": "Мне хо́чется спать.",
+						"translation": "Saya rasa hendak tidur.",
+						"focus": "хочется",
+						"distractors": [
+							"хочу",
+							"хочет",
+							"хочешь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-2",
+						"text": "Вечером быстро стемнело.",
+						"reading": "Ве́чером бы́стро стемне́ло.",
+						"translation": "Petang itu hari cepat menjadi gelap.",
+						"focus": "стемнело",
+						"distractors": [
+							"стемнел",
+							"стемнела",
+							"стемнели"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-3",
+						"text": "Сегодня мне не спится.",
+						"reading": "Сего́дня мне не спи́тся.",
+						"translation": "Hari ini saya tidak dapat tidur.",
+						"focus": "спится",
+						"distractors": [
+							"сплю",
+							"спит",
+							"спишь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-4",
+						"text": "Завтра мне надо будет уйти пораньше.",
+						"reading": "За́втра мне на́до бу́дет уйти́ пора́ньше.",
+						"translation": "Esok saya perlu pulang awal sedikit.",
+						"focus": "будет",
+						"distractors": [
+							"был",
+							"буду",
+							"будут"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-5",
+						"text": "Говорят, что завтра будет снег.",
+						"reading": "Говоря́т, что за́втра бу́дет снег.",
+						"translation": "Kata orang, esok salji akan turun.",
+						"focus": "Говорят",
+						"distractors": [
+							"Говоря",
+							"Говорить"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-6",
+						"text": "Мне холодно — закрой окно.",
+						"reading": "Мне хо́лодно — закро́й окно́.",
+						"translation": "Saya kesejukan — tutuplah tingkap.",
+						"focus": "Мне",
+						"distractors": [
+							"Я",
+							"Меня",
+							"Мой"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-7",
+						"text": "Вчера мне было холодно.",
+						"reading": "Вчера́ мне бы́ло хо́лодно.",
+						"translation": "Semalam saya kesejukan.",
+						"focus": "было",
+						"distractors": [
+							"был",
+							"была",
+							"будет"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Relative clauses with то, что and тот, кто",
+			"lesson": {
+				"id": "b1-tot-kto",
+				"level": "b1",
+				"title": "Klausa relatif dengan то, что dan тот, кто",
+				"summary": "Gunakan то, что (apa yang) dan тот, кто (orang yang) supaya klausa berfungsi seperti kata nama: то atau тот mengikut kasus klausa utama, что atau кто mengikut kasus klausanya sendiri. Так, как (seperti cara) dan тако́й, как (seperti) dibina serupa, tetapi как tidak berubah.",
+				"pattern": [
+					"Мне нра́вится то, что ты де́лаешь. / Я ду́маю о том, что ты сказа́л.",
+					"тот, кто… / те, кто… / все, кто… (orang yang, mereka yang, semua orang yang)",
+					"kasus то/тот: klausa utama; kasus что/кто: klausanya sendiri"
+				],
+				"body": [
+					"Kadangkala satu klausa penuh menjalankan tugas kata nama, seperti dalam “saya suka apa yang kamu buat” atau “orang yang datang dahulu”. Bahasa Rusia membinanya dengan kata penunjuk dan kata tanya: то, что (apa yang, hal yang) dan тот, кто (orang yang). Мне нра́вится то, что ты де́лаешь (saya suka apa yang kamu buat). Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й (sesiapa yang sudah menyiapkan tugasan boleh pulang). Untuk beberapa orang katakan те, кто (mereka yang) atau все, кто (semua orang yang). Kata kerja selepas кто biasanya tunggal: Все, кто хо́чет, мо́гут пойти́ с на́ми (semua orang yang mahu boleh pergi bersama kami). Dalam kala lampau biasanya maskulin, walaupun untuk kumpulan yang ada perempuan (те, кто не пришёл); hanya dengan та, кто bentuk feminin lazim: та, кто пришла́ пе́рвой (perempuan yang datang dahulu). Cara yang sama berlaku untuk cara dan jenis: так, как bermaksud “seperti cara” dan тако́й, как bermaksud “seperti, sejenis dengan”. Сде́лай так, как я сказа́л (buatlah seperti yang saya katakan). Она́ не така́я, как её сестра́ (dia tidak seperti kakaknya).",
+					"Kuncinya: setiap bahagian mempunyai kasusnya sendiri. Mula-mula tentukan keperluan klausa utama dan letakkan то atau тот dalam kasus itu. Kemudian tentukan keperluan klausa kedua dan letakkan что atau кто dalam kasus itu. Ду́мать memerlukan о + preposisional (о чём?), jadi: Я ду́маю о том, что ты сказа́л (saya memikirkan apa yang kamu katakan). Di sini что ialah objek сказа́л, maka kekal dalam akusatif. Позвони́ть memerlukan datif (кому́?), manakala кто ialah subjek klausanya: Я позвоню́ тем, кто не пришёл (saya akan menelefon mereka yang tidak datang). Kata sendi nama boleh juga milik klausa kedua, lalu berada di hadapan что: Мне интере́сно то, о чём ты пи́шешь (saya berminat dengan perkara yang kamu tulis), kerana писа́ть memerlukan о чём. Bentuknya, mengikut urutan nominatif, genitif, datif, instrumental, preposisional: то, того́, тому́, тем, о том; тот, того́, тому́, тем, о том; те, тех, тем, те́ми, о тех; что, чего́, чему́, чем, о чём; кто, кого́, кому́, кем, о ком. Akusatif sama dengan nominatif untuk то dan что. Akusatif sama dengan genitif untuk кто sentiasa, dan untuk тот dan те apabila merujuk orang: Спроси́ того́, кто зна́ет (tanyalah orang yang tahu). “Apa yang” dalam bahasa Melayu tidak berubah, maka pelajar sering menggugurkan то selepas kata sendi nama dan berkata “о что” atau “с что”. Kata sendi nama klausa utama mesti berada di hadapan то: о том, что; с тем, что.",
+					"Jangan kelirukan dengan tiga pola serupa. Pertama, selepas kata nama biasa (ма́льчик, кни́га, го́род) gunakan кото́рый, bukan кто atau что: Ма́льчик, кото́рый сиди́т у окна́, — мой сын (budak yang duduk di tepi tingkap itu anak saya). Кто dan что mengikuti kata penunjuk seperti тот, те, все, то dan всё. Kedua, что boleh menjadi kata hubung “bahawa”. Selepas знать dan сказа́ть tiada то: Я зна́ю, что Ива́н до́ма (saya tahu bahawa Ivan di rumah). Namun banyak kata kerja yang memerlukan kata sendi nama atau kasus lain mengekalkannya pada то: Он горди́тся тем, что сдал экза́мен (dia bangga kerana lulus peperiksaan). Я ду́маю о том, что за́втра экза́мен (saya memikirkan hakikat bahawa esok peperiksaan), tetapi Я ду́маю, что за́втра экза́мен bermaksud “saya rasa esok peperiksaan”. Ketiga, selepas знать, понима́ть, спроси́ть klausa dengan что atau кто boleh menjadi soalan tak langsung, tanpa то, walaupun ada kata sendi nama: Я понима́ю, что ты говори́шь (saya faham apa yang kamu katakan). Я не зна́ю, о чём он ду́мает (saya tidak tahu apa yang difikirkannya). Kata ganti что dalam soalan bertekanan (selepas то sering lemah sahaja); kata hubung что tidak pernah bertekanan. Jadi Я понима́ю, что ты говори́шь dengan что bertekanan bermaksud “apa yang”, bukan “bahawa”; dalam tulisan, hanya konteks membezakannya. Мне интере́сно, о чём ты пи́шешь juga soalan tak langsung: “saya ingin tahu apa yang kamu tulis”. Bandingkan Мне интере́сно то, о чём ты пи́шешь: “saya berminat dengan perkara yang kamu tulis”. То boleh gugur jika hanya objek langsung: Я сде́лаю, что смогу́ (saya akan buat apa yang saya mampu). Jika kata kerja utama memerlukan kata sendi nama atau kasus lain, то mesti kekal: о том, что; с тем, что."
+				],
+				"examples": [
+					{
+						"id": "b1-tot-kto-1",
+						"text": "Мне нравится то, что ты делаешь.",
+						"reading": "Мне нра́вится то, что ты де́лаешь.",
+						"translation": "Saya suka apa yang kamu buat.",
+						"focus": "то, что",
+						"distractors": [
+							"тот, кто",
+							"того, что",
+							"то, кто"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-2",
+						"text": "Мы долго говорили о том, что случилось.",
+						"reading": "Мы до́лго говори́ли о том, что случи́лось.",
+						"translation": "Lama kami bercakap tentang apa yang telah berlaku.",
+						"focus": "о том",
+						"distractors": [
+							"о то",
+							"о тем",
+							"о тот"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-9",
+						"text": "Это тот, о ком я тебе рассказывал.",
+						"reading": "Э́то тот, о ком я тебе́ расска́зывал.",
+						"translation": "Inilah orang yang saya ceritakan kepada kamu.",
+						"focus": "о ком",
+						"distractors": [
+							"о кто",
+							"о кого",
+							"о кем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-4",
+						"text": "Мне интересно то, о чём ты пишешь.",
+						"reading": "Мне интере́сно то, о чём ты пи́шешь.",
+						"translation": "Saya berminat dengan perkara yang kamu tulis.",
+						"focus": "о чём",
+						"distractors": [
+							"о что",
+							"о чего",
+							"о чему"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-5",
+						"text": "Тот, кто сделал задание, может идти домой.",
+						"reading": "Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й.",
+						"translation": "Sesiapa yang sudah menyiapkan tugasan boleh pulang.",
+						"focus": "Тот",
+						"distractors": [
+							"То",
+							"Того",
+							"Тем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-6",
+						"text": "Я позвоню тем, кто не пришёл на урок.",
+						"reading": "Я позвоню́ тем, кто не пришёл на уро́к.",
+						"translation": "Saya akan menelefon mereka yang tidak datang ke kelas.",
+						"focus": "тем",
+						"distractors": [
+							"те",
+							"тех",
+							"том"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-7",
+						"text": "Сделай это так, как я сказал.",
+						"reading": "Сде́лай э́то так, как я сказа́л.",
+						"translation": "Buatlah seperti yang saya katakan.",
+						"focus": "так",
+						"distractors": [
+							"такой",
+							"то",
+							"тот"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-tot-kto-8",
+						"text": "Мальчик, который сидит у окна, — мой сын.",
+						"reading": "Ма́льчик, кото́рый сиди́т у окна́, — мой сын.",
+						"translation": "Budak lelaki yang duduk di tepi tingkap itu anak saya.",
+						"focus": "который",
+						"distractors": [
+							"кто",
+							"которая",
+							"которого"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "The particles же and ведь",
+			"lesson": {
+				"id": "b1-particles",
+				"level": "b1",
+				"title": "Partikel же dan ведь: penegasan, “sama” dan “kan”",
+				"summary": "Же memberi penegasan (Я же говори́л!) dan bermaksud “sama” dalam тот же dan там же. Ведь memberi sebab atau fakta yang sudah diketahui pendengar (“kan”, “bukankah”); же penegas kebanyakannya lisan, manakala ведь dan тот же sesuai juga dalam tulisan.",
+				"pattern": [
+					"Я же говори́л! / Где же он? (penegasan)",
+					"тот же, та же, то же, те же; там же, тогда́ же (sama)",
+					"Возьми́ зонт, ведь идёт дождь. (sebab yang diketahui kedua-dua pihak)"
+				],
+				"body": [
+					"Же ialah kata pendek yang tidak pernah bertekanan. Kata ini bersandar pada kata di hadapannya, jadi Я же говори́л disebut seolah-olah я же satu perkataan. Tugasnya dua. Yang pertama ialah penegasan: sesuatu itu jelas atau sudah dikatakan, sering dengan sedikit rasa tidak sabar: Я же говори́л! (kan saya sudah kata!) Ты же зна́ешь, что я за́нят (kamu kan tahu saya sibuk). Dalam soalan kata ini mendesak jawapan: Где же он? (di mana pula dia ini?) Tugas kedua datang selepas тот, там, так, тогда́ dan kata serupa, apabila же bermaksud “sama”: тот же челове́к (orang yang sama), в то же вре́мя (pada masa yang sama), Мы живём там же, где и вы (kami tinggal di tempat yang sama dengan anda). Awas: dalam сейча́с же, же ialah penegas, jadi maksudnya “sekarang juga”, bukan “sekarang yang sama”: Иди́ сюда́ сейча́с же! (mari sini sekarang juga!) Тот же berubah seperti тот: та же кни́га, те же лю́ди, в том же до́ме. Тот же dan там же memerlukan titik rujukan: sesuatu yang sudah disebut, atau klausa dengan что и, где и atau как и, seperti dalam то же, что и ты (sama seperti kamu). Untuk “sama antara satu sama lain” bahasa Rusia memakai оди́н: Мы живём в одно́м до́ме (kami tinggal di bangunan yang sama). Тако́й же bermaksud “jenis yang sama”: У меня́ тако́й же телефо́н (telefon saya jenis yang sama). Так же, ditulis dua perkataan, bermaksud “dengan cara yang sama”: Де́лай так же, как я (buatlah sama seperti saya). Jangan kelirukan dengan та́кже (juga), yang ditulis sebagai satu perkataan.",
+					"Ведь biasanya berada pada awal klausa atau betul-betul selepas perkataan pertamanya. Kata ini memberikan sebab atau fakta yang sudah atau sepatutnya diketahui pendengar, jadi kata ini mengingatkan dengan lembut atau melunakkan nasihat: Возьми́ зонт, ведь идёт дождь (bawalah payung, kan hujan). Ведь ты обеща́л! (kamu kan sudah janji!) Dalam soalan kata ini menjangkakan jawapan “ya”, hampir seperti “kan” di hujung ayat Melayu: Вы ведь из Москвы́? (anda dari Moscow, kan?) Sebutlah kedua-dua partikel ini dengan ringan: suara jatuh pada kata di sebelahnya, bukan pada partikel itu sendiri. Же penegas dan ведь khas untuk perbualan, dan ведь lazim juga dalam tulisan biasa apabila penulis menyeru pembaca. Kedua-duanya boleh hadir bersama: Ведь я же говори́л! Cuma jangan masukkannya dalam setiap ayat: jika terlalu banyak, anda kedengaran mendesak atau marah. Тот же, там же dan в то же вре́мя neutral dan sesuai dalam apa-apa teks.",
+					"Jangan kelirukan то же (hal yang sama), ditulis dua perkataan, dengan то́же (juga), ditulis satu perkataan. Bunyinya betul-betul sama, tetapi maknanya berbeza. Я то́же хочу́ ко́фе bermaksud “saya juga mahu kopi”. Я хочу́ то же, что и ты bermaksud “saya mahu yang sama seperti kamu”. Di sini то же ialah kata penunjuk то dengan partikel же. Ujian ringkas: jika “juga” sesuai dan anda boleh menggantikannya dengan та́кже, tulis то́же. Jika “hal yang sama” sesuai dan anda boleh menambahkan са́мое (то же са́мое), tulis то же; biasanya что mengikutinya."
+				],
+				"examples": [
+					{
+						"id": "b1-particles-1",
+						"text": "Где же Максим? Он обещал прийти.",
+						"reading": "Где же Макси́м? Он обеща́л прийти́.",
+						"translation": "Di mana pula Maxim ini? Dia sudah berjanji akan datang.",
+						"focus": "же",
+						"distractors": [
+							"ведь",
+							"тоже",
+							"то же"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-2",
+						"text": "Мы живём в том же доме, что и Анна.",
+						"reading": "Мы живём в том же до́ме, что и А́нна.",
+						"translation": "Kami tinggal di bangunan yang sama dengan Anna.",
+						"focus": "том же",
+						"distractors": [
+							"тот же",
+							"той же",
+							"то же"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-3",
+						"text": "Он опять сделал ту же ошибку.",
+						"reading": "Он опя́ть сде́лал ту же оши́бку.",
+						"translation": "Dia membuat kesilapan yang sama lagi.",
+						"focus": "ту же",
+						"distractors": [
+							"та же",
+							"тот же",
+							"те же"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-4",
+						"text": "Я работаю там же, где и мой брат.",
+						"reading": "Я рабо́таю там же, где и мой брат.",
+						"translation": "Saya bekerja di tempat yang sama dengan abang saya.",
+						"focus": "там же",
+						"distractors": [
+							"тот же",
+							"то же",
+							"так же"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-5",
+						"text": "Возьми зонт, ведь идёт дождь.",
+						"reading": "Возьми́ зонт, ведь идёт дождь.",
+						"translation": "Bawalah payung, kan hujan.",
+						"focus": "ведь",
+						"distractors": [
+							"же",
+							"тоже",
+							"поэтому"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-6",
+						"text": "Не волнуйся, ведь ты всё знаешь.",
+						"reading": "Не волну́йся, ведь ты всё зна́ешь.",
+						"translation": "Jangan risau, kamu kan tahu semuanya.",
+						"focus": "ведь",
+						"distractors": [
+							"же",
+							"тоже",
+							"поэтому"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-7",
+						"text": "Я тоже хочу кофе.",
+						"reading": "Я то́же хочу́ ко́фе.",
+						"translation": "Saya juga mahu kopi.",
+						"focus": "тоже",
+						"distractors": [
+							"то же",
+							"тот же",
+							"та же"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"же",
+					"ведь"
+				]
+			}
+		}
+	]
+}

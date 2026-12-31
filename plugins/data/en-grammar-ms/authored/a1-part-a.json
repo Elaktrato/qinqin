@@ -1,0 +1,1572 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The verb be: I am, you are, she is",
+			"lesson": {
+				"id": "a1-be",
+				"level": "a1",
+				"title": "Kata kerja be: I am, you are, she is",
+				"summary": "Dalam kala kini, be (ialah, adalah, berada) ada tiga bentuk: am, are, is. Dalam perbualan, bentuk ini hampir selalu disingkatkan (I'm, you're, she's). Ayat nafi memakai not, ayat tanya menukar susunan (Are you tired?). Umur, rasa lapar dan rasa sejuk juga dinyatakan dengan be.",
+				"pattern": [
+					"I am (I'm), you / we / they are (you're...), he / she / it is (he's, she's, it's)",
+					"Nafi: I'm not, you aren't, she isn't; tanya: Are you tired? Is she at home?",
+					"Jawapan pendek positif tanpa singkatan: Yes, I am. (bukan Yes, I'm.)"
+				],
+				"body": [
+					"Be ialah kata kerja yang paling penting dalam bahasa Inggeris dan bentuknya tidak mengikut pola biasa. Dalam kala kini hanya ada tiga bentuk: I am (saya), he is, she is, it is (dia lelaki, dia perempuan, benda atau haiwan) dan are untuk semua yang lain: you are (anda, seorang atau ramai), we are (kami, kita), they are (mereka). Bahasa Melayu lazimnya tidak memerlukan kata penghubung di sini (Saya letih), jadi penutur bahasa Melayu mudah tertinggal be. I tired salah; yang betul I'm tired. Dalam pertuturan dan tulisan santai, bentuk ini hampir selalu disingkatkan: I'm, you're, he's, she's, it's, we're, they're. Apostrof menandakan tempat huruf yang digugurkan. Oleh itu, I am tired (saya letih) berbunyi lebih tegas atau formal; dalam perbualan harian, sebut I'm tired. Perhatikan ejaannya: they're (mereka + be) sama bunyinya dengan their (milik mereka) dan there (di sana), tetapi maksudnya lain.",
+					"Untuk ayat nafi, letakkan not (tidak, bukan) terus selepas be: I'm not hungry (saya tidak lapar). Is dan are juga ada bentuk singkat isn't dan aren't: She isn't at home (dia tiada di rumah), We aren't ready (kami belum siap). I am tidak ada bentuk seperti itu dalam ayat nafi biasa; gunakan I'm not. Untuk bertanya, tukar sahaja kedudukan subjek dan be: You are tired menjadi Are you tired? (Awak letih?), She is a teacher menjadi Is she a teacher? (Adakah dia guru?). Dalam ayat tanya dan ayat nafi, be tidak memerlukan kata kerja bantu seperti do; Do you be tired? salah. Do hanya dipakai dengan be dalam ayat suruhan dan larangan: Don't be late! (Jangan lambat!)",
+					"Soalan ya atau tidak dalam bahasa Inggeris sering dijawab dengan jawapan pendek yang mengulang kata kerja: Are you tired? Yes, I am. (Ya.) atau No, I'm not. (Tidak.) Is it cold? Yes, it is. Dalam jawapan pendek yang positif, be tidak boleh disingkatkan kerana be mendapat tekanan suara di hujung ayat: Yes, I am, bukan Yes, I'm; Yes, she is, bukan Yes, she's. Sebaliknya, bentuk singkat memang biasa dalam jawapan nafi: No, she isn't. Yes atau No sahaja sering terdengar terlalu ringkas, hampir tidak sopan.",
+					"Beberapa perkara yang dalam bahasa Melayu dinyatakan dengan kata adjektif atau kata kerja sahaja memerlukan be dalam bahasa Inggeris. Umur: I'm thirty (umur saya tiga puluh tahun) atau I'm thirty years old, tetapi jangan sebut I have thirty. Lapar dan dahaga: I'm hungry (saya lapar), I'm thirsty (saya dahaga). Sejuk dan panas: I'm cold (saya kesejukan), I'm hot (saya kepanasan); I have cold salah. Betul dan salah: You're right (awak betul), You're wrong (awak salah); You have right tidak wujud. I'm afraid (saya takut) juga termasuk dalam kumpulan ini. Hafalkan semuanya sebagai ungkapan tetap dengan be."
+				],
+				"examples": [
+					{
+						"id": "a1-be-1",
+						"text": "My daughter is six.",
+						"translation": "Anak perempuan saya berumur enam tahun.",
+						"focus": "is",
+						"distractors": [
+							"has",
+							"are",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-2",
+						"text": "Are you tired? – Yes, I am.",
+						"translation": "“Awak letih?” – “Ya.”",
+						"focus": "I am",
+						"distractors": [
+							"I'm",
+							"I are",
+							"I is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-3",
+						"text": "We aren't hungry, thanks.",
+						"translation": "Kami tidak lapar, terima kasih.",
+						"focus": "aren't",
+						"distractors": [
+							"isn't",
+							"don't",
+							"not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-4",
+						"text": "I'm cold. Can you close the window?",
+						"translation": "Saya kesejukan. Boleh awak tutup tingkap?",
+						"focus": "I'm",
+						"distractors": [
+							"I have",
+							"I've",
+							"Me is"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-5",
+						"text": "She isn't at home. She's at work.",
+						"translation": "Dia tiada di rumah. Dia di tempat kerja. (seorang perempuan)",
+						"focus": "isn't",
+						"distractors": [
+							"not",
+							"doesn't",
+							"aren't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-6",
+						"text": "Is your sister a teacher?",
+						"translation": "Adakah kakak awak seorang guru?",
+						"focus": "Is",
+						"distractors": [
+							"Does",
+							"Are",
+							"Am"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-7",
+						"text": "You're right, the shop is closed on Sundays.",
+						"translation": "Awak betul, kedai itu tutup pada hari Ahad.",
+						"focus": "You're right",
+						"distractors": [
+							"You have right",
+							"You've right",
+							"Your right"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-be-8",
+						"text": "They're from Manchester.",
+						"translation": "Mereka berasal dari Manchester.",
+						"focus": "They're",
+						"distractors": [
+							"Their",
+							"They",
+							"There"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Personal pronouns: I and me, she and her",
+			"lesson": {
+				"id": "a1-pronouns",
+				"level": "a1",
+				"title": "Kata ganti nama diri: I dan me, she dan her",
+				"summary": "Kata ganti nama subjek: I, you, he, she, it, we, they; objek: me, you, him, her, it, us, them. Kecuali dalam ayat suruhan (Sit down!), subjek mesti ada, termasuk dalam It's raining. You untuk seorang atau ramai, it untuk benda dan haiwan, dan I sentiasa ditulis dengan huruf besar.",
+				"pattern": [
+					"Subjek: I, you, he, she, it, we, they",
+					"Objek: me, you, him, her, it, us, them (She likes him. Can you help me?)",
+					"Benda dan haiwan: it (Where's my key? I can't find it.)"
+				],
+				"body": [
+					"Pelaku perbuatan menjadi subjek sebelum kata kerja: I (saya), you (awak, anda, kamu semua), he (dia, lelaki), she (dia, perempuan), it (benda atau haiwan itu), we (kami, kita), they (mereka). Jika orang itu menjadi objek (biasanya selepas kata kerja) atau berada selepas kata sendi nama seperti with (dengan) atau for (untuk), gunakan bentuk objek: me (saya), you (awak, anda), him (dia, lelaki), her (dia, perempuan), it (benda itu), us (kami, kita), them (mereka). Dalam bahasa Melayu, “saya” dan “dia” boleh menjadi subjek atau objek tanpa berubah; dalam bahasa Inggeris hanya you dan it yang kekal sama. Bentuk objek hanya satu: Can you help me? (Boleh awak tolong saya?) dan She knows me (Dia kenal saya) kedua-duanya memakai me. I (saya) sentiasa ditulis dengan huruf besar, walaupun di tengah ayat: Can I sit here? (Boleh saya duduk di sini?).",
+					"Ayat bahasa Inggeris memerlukan subjek; hanya ayat suruhan seperti Sit down! (Duduk!) boleh berdiri tanpanya. Untuk cuaca dan waktu, gunakan it, walaupun it di sini tidak merujuk kepada apa-apa benda: It's raining (hujan), It's late (sudah lewat). Bahasa Melayu tidak memerlukan kata seperti itu, jadi it mudah tertinggal. Dalam bahasa Inggeris, bentuk kata kerja hampir tidak menunjukkan siapa subjeknya, sebab itu Is raining atau Am tired salah.",
+					"You ialah satu-satunya kata sapaan jenis ini dalam bahasa Inggeris: awak, kamu, anda dan kamu semua sekali gus. Kesopanan atau kemesraan ditunjukkan dengan kata seperti please (tolong, sila), Mr (Encik) atau nama pertama, bukan dengan kata ganti nama. Children, are you ready? (Anak-anak, kamu semua sudah siap?) dan Are you Mrs Brown? (Adakah anda Puan Brown?) memakai you yang sama. Bentuk kata kerjanya juga sama: you are, sama ada untuk seorang atau dua puluh orang.",
+					"Bahasa Melayu menggunakan “dia” untuk lelaki dan perempuan, tetapi bahasa Inggeris membezakan he (lelaki) dengan she (perempuan), jadi fikirkan dahulu siapa yang dimaksudkan. Benda pula ialah it: Where's my key? I can't find it. (Mana kunci saya? Saya tidak jumpa kunci itu.) Untuk sekumpulan benda atau orang, gunakan they dan them; bahasa Melayu biasanya memakai “mereka” untuk manusia sahaja, tetapi they boleh juga merujuk kepada benda. He dan she adalah untuk manusia; untuk haiwan gunakan it, kecuali apabila bercakap tentang haiwan peliharaan sendiri, yang sering dipanggil he atau she. Jika anda merujuk kepada benda, jangan gunakan he atau she, tetapi it."
+				],
+				"examples": [
+					{
+						"id": "a1-pronouns-1",
+						"text": "Can you help me, please?",
+						"translation": "Boleh awak tolong saya?",
+						"focus": "me",
+						"distractors": [
+							"I",
+							"my",
+							"mine"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-2",
+						"text": "It's raining again.",
+						"translation": "Hujan lagi.",
+						"focus": "It's",
+						"distractors": [
+							"Is",
+							"There's"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-3",
+						"text": "Where's my key? I can't find it.",
+						"translation": "Mana kunci saya? Saya tidak jumpa kunci itu. (sebatang kunci)",
+						"focus": "it",
+						"distractors": [
+							"him",
+							"he",
+							"them"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-4",
+						"text": "This is my sister. She works in a hospital.",
+						"translation": "Ini kakak saya. Dia bekerja di hospital.",
+						"focus": "She",
+						"distractors": [
+							"Her",
+							"It",
+							"He"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-5",
+						"text": "Our neighbours are nice. We often see them in the garden.",
+						"translation": "Jiran-jiran kami baik. Kami sering nampak mereka di laman rumah.",
+						"focus": "them",
+						"distractors": [
+							"they",
+							"their",
+							"us"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-6",
+						"text": "Can I sit here?",
+						"translation": "Boleh saya duduk di sini?",
+						"focus": "I",
+						"distractors": [
+							"i",
+							"me",
+							"my"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-7",
+						"text": "Children, are you ready?",
+						"translation": "Anak-anak, kamu semua sudah siap?",
+						"focus": "you",
+						"distractors": [
+							"your",
+							"you're",
+							"yours"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-pronouns-8",
+						"text": "I like Anna, but I don't know her very well.",
+						"translation": "Saya suka Anna, tetapi saya tidak begitu mengenali dia.",
+						"focus": "her",
+						"distractors": [
+							"she",
+							"hers"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"I",
+					"me",
+					"you",
+					"he",
+					"him",
+					"she",
+					"her",
+					"it",
+					"we",
+					"us",
+					"they",
+					"them"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "a and an",
+			"lesson": {
+				"id": "a1-a-an",
+				"level": "a1",
+				"title": "Artikel tak tentu: a dan an",
+				"summary": "A dan an bermaksud satu (seorang, sebuah, seekor). A dipakai sebelum bunyi konsonan, an sebelum bunyi vokal; yang penting ialah bunyi, bukan ejaan (an hour, a university). A juga perlu sebelum nama pekerjaan (She's a doctor). Dalam bentuk jamak, a digugurkan (cats).",
+				"pattern": [
+					"a + bunyi konsonan: a car, a university, a European; an + bunyi vokal: an apple, an hour",
+					"Pekerjaan dan gambaran dengan a: She's a doctor. He's a nice man.",
+					"Jamak tanpa artikel: a cat, tetapi cats (bukan a cats)"
+				],
+				"body": [
+					"Artikel tak tentu ialah a atau an. Maksudnya lebih kurang “seorang”, “sebuah” atau “seekor”, tetapi bahasa Inggeris tidak memilih penjodoh bilangan mengikut jenis benda: a car (sebuah kereta), a house (sebuah rumah) dan a woman (seorang perempuan) memakai artikel yang sama. Bahasa Inggeris juga tidak mempunyai jantina tatabahasa, dan artikel ini tidak berubah mengikut kasus. A bermaksud satu, tetapi hampir selalu disebut dengan lemah, sebagai ə yang pendek, seperti e pepet dalam “besar”. Jika anda mahu menekankan bilangan, sebut one: one coffee, not two (satu kopi, bukan dua).",
+					"Pilihan antara a dengan an bergantung pada bunyi pertama perkataan berikutnya, bukan hurufnya. Sebelum bunyi konsonan gunakan a, sebelum bunyi vokal gunakan an: an apple (sebiji epal), an old house (sebuah rumah lama), an egg (sebiji telur). Ejaan beberapa perkataan boleh mengelirukan. Hour (jam) bermula dengan h yang tidak disebut, jadi an hour; begitu juga an honest man (seorang lelaki yang jujur). Sebaliknya, university (universiti) dan European (Eropah) bermula dengan bunyi y seperti dalam “ya”, jadi a university dan a European city. A one-way ticket (tiket sehala) pula bermula dengan bunyi w. Yang dikira ialah perkataan yang terus mengikuti artikel: an apple, tetapi a big apple.",
+					"Bahasa Inggeris memerlukan artikel untuk pekerjaan dan gambaran. Dalam bahasa Melayu, “seorang” boleh digugurkan (Dia doktor), tetapi a tidak boleh: She's a doctor (dia doktor), I'm a student (saya pelajar), My brother is an engineer (abang saya jurutera). She's doctor ialah kesilapan yang biasa dalam kalangan penutur bahasa Melayu. Begitu juga dengan gambaran yang mengandungi kata adjektif: He's a nice man (dia lelaki yang baik), It's an old car (itu kereta lama).",
+					"Tiada artikel tak tentu untuk bentuk jamak: a cat (seekor kucing), tetapi two cats (dua ekor kucing) atau cats sahaja. A cats salah kerana a bermaksud satu. Untuk jumlah yang tidak tentu, gunakan some (beberapa), yang akan anda pelajari dalam pelajaran kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-a-an-1",
+						"text": "I'll be back in an hour.",
+						"translation": "Saya akan kembali dalam masa sejam.",
+						"focus": "an hour",
+						"distractors": [
+							"a hour",
+							"hour"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-2",
+						"text": "She's a doctor.",
+						"translation": "Dia seorang doktor. (perempuan)",
+						"focus": "a doctor",
+						"distractors": [
+							"doctor",
+							"an doctor"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-3",
+						"text": "Would you like an apple?",
+						"translation": "Awak mahu sebiji epal?",
+						"focus": "an apple",
+						"distractors": [
+							"a apple",
+							"an apples"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-4",
+						"text": "Oxford is a university town.",
+						"translation": "Oxford ialah sebuah bandar universiti.",
+						"focus": "a university",
+						"distractors": [
+							"an university",
+							"university"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-5",
+						"text": "He's a nice man.",
+						"translation": "Dia seorang lelaki yang baik.",
+						"focus": "a nice man",
+						"distractors": [
+							"nice man",
+							"an nice man",
+							"a nice men"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-6",
+						"text": "My aunt has two cats and a dog.",
+						"translation": "Mak cik saya ada dua ekor kucing dan seekor anjing.",
+						"focus": "two cats",
+						"distractors": [
+							"two cat",
+							"two a cats"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-7",
+						"text": "It's an old house, but I love it.",
+						"translation": "Ini sebuah rumah lama, tetapi saya sangat menyukainya.",
+						"focus": "an old house",
+						"distractors": [
+							"a old house",
+							"old house"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-a-an-8",
+						"text": "She works for a European company.",
+						"translation": "Dia bekerja di sebuah syarikat Eropah. (perempuan)",
+						"focus": "a European",
+						"distractors": [
+							"an European",
+							"European"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"a",
+					"an"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "the: known things",
+			"lesson": {
+				"id": "a1-the",
+				"level": "a1",
+				"title": "Artikel tentu the: benda yang diketahui bersama",
+				"summary": "The dipakai dengan kata nama tunggal dan jamak apabila penutur dan pendengar tahu benda yang dimaksudkan: kerana sudah disebut, kerana hanya ada satu (the sun) atau kerana jelas daripada keadaan. Apabila sesuatu disebut buat kali pertama, gunakan a.",
+				"pattern": [
+					"the + kata nama yang diketahui bersama: the sun, the kitchen, the salt",
+					"mula-mula a, kemudian the: There's a café in my street. The café is very small.",
+					"Sebutan: ðə sebelum bunyi konsonan (the car), ði sebelum bunyi vokal (the apple)"
+				],
+				"body": [
+					"The ialah artikel tentu. Kadang-kadang the sepadan dengan “itu”, tetapi kedudukannya sebelum kata nama: the man (lelaki itu), the woman (perempuan itu), the house (rumah itu), the children (kanak-kanak itu). Bentuknya hanya satu untuk semua kata nama, tunggal dan jamak, jadi anda tidak perlu memilih bentuk. Yang sukar bagi penutur bahasa Melayu ialah mengingat bahawa the diperlukan, kerana bahasa Melayu sering tidak menandakannya dengan apa-apa kata.",
+					"Gunakan the apabila penutur dan pendengar tahu benda mana yang dimaksudkan. Ini berlaku apabila hanya ada satu: the sun (matahari), the sky (langit). Atau apabila keadaan menjelaskannya: Is your mother in the kitchen? (Ibu awak di dapur?), kerana sebuah rumah biasanya ada satu dapur; Can you pass the salt? (Boleh hulurkan garam?), kerana garam itu ada di atas meja. Atau apabila keterangan tambahan menentukannya dengan tepat: the man in the blue coat (lelaki yang memakai kot biru itu).",
+					"Apabila anda menyebut sesuatu buat kali pertama, gunakan a; selepas itu benda itu sudah diketahui dan mendapat the: There's a café in my street. The café is very small. (Ada sebuah kafe di jalan rumah saya. Kafe itu sangat kecil.) Bahasa Melayu boleh menunjukkan perbezaan yang sama: mula-mula “sebuah kafe”, kemudian “kafe itu”. Dalam bahasa Inggeris, kata nama boleh bilang yang tunggal hampir selalu memerlukan artikel atau kata seperti my (saya); I can't find key salah, dan Sun is hot juga salah kerana matahari hanya ada satu.",
+					"The biasanya disebut dengan lemah. Sebelum bunyi konsonan bunyinya ðə: the car, the university. Sebelum bunyi vokal sebutannya ði, dengan i yang pendek: the apple, the hour. Bunyi th di sini ialah ð yang bersuara, dengan lidah diletakkan sedikit di antara gigi; bunyi ini bukan d dan bukan s. Penutur bahasa Melayu sering menyebutnya sebagai d, jadi latih bunyi ini."
+				],
+				"examples": [
+					{
+						"id": "a1-the-1",
+						"text": "The sun is very hot today.",
+						"translation": "Matahari sangat terik hari ini.",
+						"focus": "The sun",
+						"distractors": [
+							"A sun",
+							"Sun"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-2",
+						"text": "There's a café in my street. The café is very small.",
+						"translation": "Ada sebuah kafe di jalan rumah saya. Kafe itu sangat kecil.",
+						"focus": "The café",
+						"distractors": [
+							"A café",
+							"Café"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-3",
+						"text": "Is your mother in the kitchen?",
+						"translation": "Ibu awak ada di dapur?",
+						"focus": "the kitchen",
+						"distractors": [
+							"a kitchen",
+							"kitchen"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-4",
+						"text": "We saw a film last night. The film was really good.",
+						"translation": "Kami menonton sebuah filem malam tadi. Filem itu memang bagus.",
+						"focus": "The film",
+						"distractors": [
+							"A film",
+							"Film"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-5",
+						"text": "Who is the man in the blue coat?",
+						"translation": "Siapakah lelaki yang memakai kot biru itu?",
+						"focus": "the man",
+						"distractors": [
+							"a man",
+							"man"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-the-6",
+						"text": "Can you pass the salt, please?",
+						"translation": "Boleh tolong hulurkan garam itu?",
+						"focus": "the salt",
+						"distractors": [
+							"a salt",
+							"salt"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"the"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Plural nouns",
+			"lesson": {
+				"id": "a1-plurals",
+				"level": "a1",
+				"title": "Bentuk jamak kata nama: cats, boxes, cities, children",
+				"summary": "Biasanya tambah -s (cats). Selepas s, x, sh, ch tambah -es (boxes, watches); konsonan + y menjadi -ies (cities, tetapi days); beberapa kata berakhir dengan -f menjadi -ves (knives). Ada yang tidak mengikut pola (children, feet, people), ada yang tidak berubah (sheep, fish).",
+				"pattern": [
+					"-s: cat, cats; -es selepas s x sh ch: box, boxes; konsonan + y: city, cities (tetapi day, days)",
+					"-f / -fe menjadi -ves: knife, knives; leaf, leaves",
+					"tidak mengikut pola: man, men; child, children; foot, feet; person, people; sama: sheep, fish"
+				],
+				"body": [
+					"Bahasa Melayu boleh mengulang kata (buku-buku) atau membiarkannya sahaja, dan selepas bilangan kata nama tidak diulang: dua buah kereta. Dalam bahasa Inggeris, bentuk jamak mesti ditandakan, termasuk selepas bilangan. Caranya mudah: hampir semua kata nama hanya mendapat -s. A car, two cars (dua buah kereta); a book, three books (tiga buah buku). Jika kata berakhir dengan s, x, sh atau ch, tambah -es supaya mudah disebut, dan terhasil satu suku kata tambahan: bus, buses (bas); box, boxes (kotak); dish, dishes (pinggan hidangan, hidangan); watch, watches (jam tangan). Artikel the tidak berubah dalam bentuk jamak.",
+					"Jika kata berakhir dengan konsonan + y, y menjadi -ies: city, cities (bandar raya); baby, babies (bayi); country, countries (negara). Jika sebelum y ada vokal, y kekal: day, days (hari); boy, boys (budak lelaki); key, keys (kunci). Banyak kata yang berakhir dengan -f atau -fe mendapat -ves dalam bentuk jamak: knife, knives (pisau); leaf, leaves (daun); wife, wives (isteri); half, halves (separuh). Bunyi f di sini berubah menjadi v yang bersuara.",
+					"Beberapa kata yang kerap digunakan tidak mengikut pola dan perlu dihafal: man, men (lelaki); woman, women (perempuan), dan women disebut seperti wimin; child, children (kanak-kanak, anak); foot, feet (kaki); tooth, teeth (gigi); mouse, mice (tikus). Childrens atau feets salah kerana jamaknya ditandakan dua kali. Beberapa nama haiwan pula tidak ada bentuk jamak tersendiri: one sheep, ten sheep (sepuluh ekor biri-biri); one fish, two fish (dua ekor ikan).",
+					"Bentuk jamak person (seorang) biasanya people (orang). Dengan maksud ini, people sentiasa jamak walaupun tanpa -s: The people here are very friendly (Orang di sini sangat ramah), bukan people is. Berhati-hatilah kerana “orang” dalam bahasa Melayu tidak menunjukkan sama ada tunggal atau jamak; dalam bahasa Inggeris, people memerlukan are."
+				],
+				"examples": [
+					{
+						"id": "a1-plurals-1",
+						"text": "I need two boxes for my books.",
+						"translation": "Saya memerlukan dua buah kotak untuk buku-buku saya.",
+						"focus": "boxes",
+						"distractors": [
+							"boxs",
+							"box",
+							"boxies"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-2",
+						"text": "There are three children in the park.",
+						"translation": "Ada tiga orang kanak-kanak di taman.",
+						"focus": "children",
+						"distractors": [
+							"childs",
+							"childrens",
+							"child"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-3",
+						"text": "London and Paris are big cities.",
+						"translation": "London dan Paris ialah bandar raya besar.",
+						"focus": "cities",
+						"distractors": [
+							"citys",
+							"cityes",
+							"city"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-4",
+						"text": "I'm on holiday for ten days.",
+						"translation": "Saya bercuti selama sepuluh hari.",
+						"focus": "days",
+						"distractors": [
+							"daies",
+							"dayes",
+							"day"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-5",
+						"text": "Be careful, the knives are very sharp.",
+						"translation": "Hati-hati, pisau-pisau itu sangat tajam.",
+						"focus": "knives",
+						"distractors": [
+							"knifes",
+							"knife"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-6",
+						"text": "My feet hurt after the long walk.",
+						"translation": "Kedua-dua belah kaki saya sakit selepas berjalan jauh.",
+						"focus": "feet",
+						"distractors": [
+							"foots",
+							"feets"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-7",
+						"text": "The people here are very friendly.",
+						"translation": "Orang di sini sangat ramah.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"was",
+							"has"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plurals-8",
+						"text": "We saw lots of sheep on the farm.",
+						"translation": "Kami nampak banyak biri-biri di ladang itu.",
+						"focus": "sheep",
+						"distractors": [
+							"sheeps",
+							"sheepes"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"child",
+					"man",
+					"woman",
+					"foot",
+					"knife",
+					"city",
+					"box",
+					"person",
+					"people",
+					"sheep"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "this, that, these, those",
+			"lesson": {
+				"id": "a1-this-that",
+				"level": "a1",
+				"title": "Kata tunjuk: this, that, these, those",
+				"summary": "This (jamak these) menunjukkan sesuatu yang dekat, that (jamak those) sesuatu yang lebih jauh. Kedudukannya sebelum kata nama (this book) atau bersendirian (This is my sister). Dalam telefon sebut This is Anna, dan balas berita dengan That's great. Kata yang berkaitan: here dan there.",
+				"pattern": [
+					"dekat: this (tunggal), these (jamak); jauh: that (tunggal), those (jamak)",
+					"sebelum kata nama: this book, those shoes; bersendirian: This is my sister. That's great!",
+					"dalam telefon: Hello, this is Anna. (bukan Here is Anna)"
+				],
+				"body": [
+					"This dan that lebih kurang sepadan dengan “ini” dan “itu”. This (ini) menunjukkan sesuatu yang dekat dengan anda; that (itu) sesuatu yang lebih jauh. Dalam bahasa Melayu “ini” dan “itu” tidak berubah untuk jamak, tetapi dalam bahasa Inggeris this menjadi these dan that menjadi those: this book (buku ini), these books (buku-buku ini), that house (rumah itu), those houses (rumah-rumah itu). Perhatikan juga susunannya: kata tunjuk berada sebelum kata nama, bukan selepasnya seperti dalam “buku ini”. Kata yang berkaitan ialah here (sini) dan there (sana, situ): Come here! (Mari sini!), Look at those birds over there (Lihat burung-burung di sana itu).",
+					"Keempat-empat kata ini boleh berada sebelum kata nama atau bersendirian: Is this seat free? (Tempat duduk ini kosong?) atau This is my sister, Kate (Ini kakak saya, Kate). Bahasa Melayu memakai “ini” walaupun untuk ramai orang; dalam bahasa Inggeris kata tunjuk mesti sepadan dengan bentuk jamak: These are my children (Ini anak-anak saya), bukan This are. Kesilapan yang biasa ialah this shoes atau that birds; untuk jamak anda memerlukan these atau those.",
+					"Dalam telefon, perkenalkan diri dengan this: Hello, this is Anna (Helo, ini Anna). Here is Anna atau Here speaks Anna salah di sini. Selain itu, that dipakai untuk sesuatu yang baru dikatakan atau baru berlaku: I've passed my driving test! That's great! (Saya sudah lulus ujian memandu! Baguslah!). Di sini anda merujuk kepada apa yang sudah diceritakan oleh orang lain, sebab itu that dan bukan this."
+				],
+				"examples": [
+					{
+						"id": "a1-this-that-1",
+						"text": "Hello, this is Anna. Is Tom there?",
+						"translation": "Helo, ini Anna. Tom ada?",
+						"focus": "this is Anna",
+						"distractors": [
+							"here is Anna",
+							"here speaks Anna"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-2",
+						"text": "These shoes are too small.",
+						"translation": "Kasut ini terlalu kecil. (sepasang)",
+						"focus": "These",
+						"distractors": [
+							"This",
+							"That",
+							"Them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-3",
+						"text": "Look at those birds over there!",
+						"translation": "Lihat burung-burung di sana itu!",
+						"focus": "those",
+						"distractors": [
+							"that",
+							"this",
+							"them"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-4",
+						"text": "I've passed my driving test! – That's great!",
+						"translation": "“Saya sudah lulus ujian memandu!” – “Baguslah!”",
+						"focus": "That's",
+						"distractors": [
+							"These are",
+							"Those are"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-5",
+						"text": "This is my sister, Kate.",
+						"translation": "Ini kakak saya, Kate.",
+						"focus": "This",
+						"distractors": [
+							"These",
+							"Those"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-6",
+						"text": "Is this seat free?",
+						"translation": "Tempat duduk ini kosong?",
+						"focus": "this",
+						"distractors": [
+							"these",
+							"those"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-this-that-7",
+						"text": "Come here, please.",
+						"translation": "Tolong datang ke sini.",
+						"focus": "here",
+						"distractors": [
+							"there",
+							"this"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"this",
+					"that",
+					"here",
+					"there"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "my, your, his, her, its",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Kata milik: my, your, his, her, its serta mine, yours",
+				"summary": "Sebelum kata nama: my, your, his, her, its, our, their; tanpa kata nama: mine, yours, his, hers, ours, theirs. His atau her bergantung pada pemilik, bukan bendanya. Its tanpa apostrof ialah kata milik untuk benda dan haiwan, it's ialah it is. Jangan letak artikel sebelum my.",
+				"pattern": [
+					"my, your, his, her, its, our, their + kata nama: my car, her brother, their house",
+					"bersendirian: mine, yours, his, hers, ours, theirs (It's mine.)",
+					"its = -nya untuk benda, haiwan (The dog is eating its dinner.); it's = it is"
+				],
+				"body": [
+					"Kata milik sebelum kata nama ialah my (saya), your (awak, anda, kamu semua), his (dia, pemiliknya lelaki), her (dia, pemiliknya perempuan), its (-nya, pemiliknya benda atau haiwan), our (kami, kita) dan their (mereka). Dalam bahasa Melayu pemilik disebut selepas benda (kereta saya), tetapi dalam bahasa Inggeris kata milik mendahului benda: my car. Setiap kata ini hanya ada satu bentuk, untuk tunggal dan jamak: my car (kereta saya), my keys (kunci-kunci saya), with my mother (dengan ibu saya). Jangan letakkan artikel sebelumnya: my keys, bukan the my keys.",
+					"Pilihan antara his dengan her ditentukan oleh pemiliknya sahaja. Dalam bahasa Melayu “-nya” atau “dia” tidak menunjukkan lelaki atau perempuan, jadi fikirkan siapa pemiliknya: Anna lives with her dad (Anna tinggal bersama ayahnya), Tom is cooking for his wife (Tom sedang memasak untuk isterinya). Dalam contoh pertama her dipakai kerana Anna perempuan, walaupun ayahnya lelaki. Jika pemiliknya benda atau haiwan, gunakan its: The dog is eating its dinner (Anjing itu sedang makan makanannya). Hanya untuk haiwan peliharaan sendiri his atau her sering kedengaran. Jangan keliru antara its dengan it's: its (tanpa apostrof) ialah kata milik, manakala it's ialah singkatan it is atau it has.",
+					"Jika tiada kata nama selepasnya, gunakan kata ganti nama milik mine (saya punya), yours (awak punya, anda punya), his (dia punya, lelaki), hers (dia punya, perempuan), ours (kami punya, kita punya) dan theirs (mereka punya): Is this your umbrella? No, it isn't mine. (Ini payung awak? Bukan, bukan saya punya.) These seats are ours (Tempat duduk ini kami punya). Bentuk ini ditulis tanpa apostrof; our's atau your's salah. Their (mereka punya, sebelum kata nama), there (di sana) dan they're (mereka + be) sama bunyinya, tetapi berlainan ejaannya."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Anna lives with her dad.",
+						"translation": "Anna tinggal bersama ayahnya.",
+						"focus": "her",
+						"distractors": [
+							"his",
+							"she",
+							"its"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "Tom is cooking for his wife.",
+						"translation": "Tom sedang memasak untuk isterinya.",
+						"focus": "his",
+						"distractors": [
+							"her",
+							"he's",
+							"him"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "The dog is eating its dinner.",
+						"translation": "Anjing itu sedang makan makanannya.",
+						"focus": "its",
+						"distractors": [
+							"it's",
+							"it",
+							"its'"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Is this your umbrella? – No, it isn't mine.",
+						"translation": "“Ini payung awak?” – “Bukan, bukan saya punya.”",
+						"focus": "mine",
+						"distractors": [
+							"my",
+							"me",
+							"mine's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "We love our new flat.",
+						"translation": "Kami sangat suka flat baharu kami.",
+						"focus": "our",
+						"distractors": [
+							"us",
+							"we",
+							"ours"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "My parents are selling their car.",
+						"translation": "Ibu bapa saya sedang menjual kereta mereka.",
+						"focus": "their",
+						"distractors": [
+							"there",
+							"they're",
+							"them"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "I can't find my keys.",
+						"translation": "Saya tidak jumpa kunci-kunci saya.",
+						"focus": "my keys",
+						"distractors": [
+							"the my keys",
+							"mine keys",
+							"me keys"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-8",
+						"text": "These seats are ours.",
+						"translation": "Tempat duduk ini kami punya.",
+						"focus": "ours",
+						"distractors": [
+							"our",
+							"our's",
+							"us"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"my",
+					"your",
+					"his",
+					"her",
+					"its",
+					"our",
+					"their",
+					"mine",
+					"yours",
+					"hers",
+					"ours",
+					"theirs"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Tom's car: the possessive 's",
+			"lesson": {
+				"id": "a1-possessive-s",
+				"level": "a1",
+				"title": "Milik dengan 's: Tom's car, my parents' house",
+				"summary": "Pemilik ditandakan dengan 's: Tom's car, my sister's room. Untuk jamak yang berakhir dengan -s, tambah apostrof sahaja (my parents' house); untuk jamak lain, 's (the children's toys). Untuk benda, biasanya gunakan of (the end of the film). Untuk bertanya, gunakan whose.",
+				"pattern": [
+					"orang + 's + benda: Tom's car, my sister's room, the children's toys",
+					"jamak dengan -s + ': my parents' house; benda dengan of: the end of the film",
+					"tanya: Whose bag is this?; a friend of mine (salah seorang kawan saya)"
+				],
+				"body": [
+					"Untuk menyatakan pemilik sesuatu, tambah 's pada pemilik dan letakkannya sebelum benda: Tom's car (kereta Tom), my sister's room (bilik kakak saya). Susunannya terbalik daripada bahasa Melayu: “kereta Tom” menyebut benda dahulu, Tom's car menyebut pemilik dahulu. Cara ini boleh dipakai untuk semua orang, bukan nama sahaja: my boss's office (pejabat bos saya). Bendanya sendiri tidak lagi mendapat artikel: Tom's car, bukan the car of Tom dan bukan the Tom's car. Jika bentuk jamak berakhir dengan -s, tulis apostrof sahaja: my parents' house (rumah ibu bapa saya), the students' books (buku-buku pelajar). Untuk jamak luar biasa tanpa -s, gunakan 's semula: the children's toys (mainan kanak-kanak), the women's toilets (tandas perempuan).",
+					"Untuk benda dan tempat, biasanya gunakan of dan bukan 's: the end of the film (akhir filem itu), the top of the page (bahagian atas halaman), the name of the street (nama jalan itu). Susunan dengan of sama seperti susunan bahasa Melayu, jadi mudah diingat. Untuk orang pula, the car of Tom terdengar janggal; gunakan 's.",
+					"Untuk bertanya tentang pemilik, gunakan whose (siapa punya): Whose bag is this? (Beg siapakah ini?) Whose sama bunyinya dengan who's (siapa + be), tetapi ejaannya lain. Jika anda mahu mengatakan bahawa seseorang ialah salah seorang kawan anda, sebut a friend of mine (salah seorang kawan saya), a colleague of my sister's (salah seorang rakan sekerja kakak saya) atau a cousin of ours (salah seorang sepupu kami); a friend of me salah."
+				],
+				"examples": [
+					{
+						"id": "a1-possessive-s-1",
+						"text": "This is Tom's car.",
+						"translation": "Ini kereta Tom.",
+						"focus": "Tom's",
+						"distractors": [
+							"Toms",
+							"Tom",
+							"Toms'"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-2",
+						"text": "My sister's room is always tidy.",
+						"translation": "Bilik kakak saya sentiasa kemas.",
+						"focus": "sister's",
+						"distractors": [
+							"sisters",
+							"sister",
+							"sisters's"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-3",
+						"text": "We're having lunch at my parents' house.",
+						"translation": "Kami makan tengah hari di rumah ibu bapa saya.",
+						"focus": "parents' house",
+						"distractors": [
+							"parents's house",
+							"parents house",
+							"parent house"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-4",
+						"text": "The children's toys are everywhere.",
+						"translation": "Mainan kanak-kanak itu bersepah di merata-rata tempat.",
+						"focus": "children's",
+						"distractors": [
+							"childrens'",
+							"childrens",
+							"children"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-5",
+						"text": "I fell asleep before the end of the film.",
+						"translation": "Saya tertidur sebelum akhir filem itu.",
+						"focus": "the end of the film",
+						"distractors": [
+							"the films end",
+							"the end from the film",
+							"the film end"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-6",
+						"text": "Whose bag is this?",
+						"translation": "Beg siapakah ini?",
+						"focus": "Whose",
+						"distractors": [
+							"Who's",
+							"Who",
+							"Whom"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessive-s-7",
+						"text": "Ben is a friend of mine.",
+						"translation": "Ben ialah salah seorang kawan saya.",
+						"focus": "of mine",
+						"distractors": [
+							"of me",
+							"from me",
+							"of my"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"whose",
+					"of",
+					"mine"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "there is and there are",
+			"lesson": {
+				"id": "a1-there-is",
+				"level": "a1",
+				"title": "There is dan there are: ada sesuatu",
+				"summary": "Dengan there is (tunggal, tak boleh bilang) dan there are (jamak), anda menyatakan bahawa sesuatu wujud atau berada di suatu tempat: There's a bank near here. Maksudnya “ada”, tetapi jangan terjemahkan dengan have. Selepas itu, rujuk benda itu dengan it atau they.",
+				"pattern": [
+					"There's (There is) + tunggal / tak boleh bilang: There's a bank near here. There's some milk.",
+					"There are + jamak: There are two supermarkets in our street.",
+					"Nafi / tanya: There isn't, There aren't any; Is there...? Are there any...?"
+				],
+				"body": [
+					"Untuk mengatakan bahawa sesuatu wujud atau berada di suatu tempat, gunakan there is atau there are. There is dipakai sebelum kata nama tunggal atau sesuatu yang tidak boleh dibilang seperti milk (susu) atau bread (roti): There's a bank near here (Ada sebuah bank berhampiran sini), There's some bread on the table (Ada roti di atas meja). There are dipakai sebelum kata nama jamak: There are two supermarkets in our street (Ada dua buah pasar raya di jalan rumah kami). Dalam perbualan, there is disingkatkan menjadi there's. Kata kerjanya sepadan dengan kata nama yang mengikutinya.",
+					"Dalam bahasa Melayu “ada” mempunyai dua maksud: “Saya ada kereta” (memiliki) dan “Ada bank di sini” (wujud). Dalam bahasa Inggeris kedua-duanya berbeza: untuk memiliki gunakan have, untuk wujud gunakan there is. Oleh itu, Has a bank near here atau It has a bank near here salah untuk maksud ini. Ayat yang bermula dengan tempat juga biasanya memakai there is atau there are: “Di dapur tiada kerusi” ialah There aren't any chairs in the kitchen.",
+					"Bentuk nafinya ialah there isn't (sebelum kata nama tunggal dan tak boleh bilang) dan there aren't (sebelum jamak), kedua-duanya bermaksud “tiada”: There isn't a lift in this building (Tiada lif di bangunan ini). Untuk bertanya, tukar susunannya: Is there any milk? (Ada susu lagi?), Are there any good restaurants here? (Ada restoran yang bagus di sini?). Dengan there is, kata yang sering dipakai ialah a (satu), some (sedikit, beberapa) dalam ayat positif dan any (apa-apa, sedikit pun) dalam ayat tanya dan ayat nafi: There's some milk, tetapi Is there any milk? dan There isn't any milk.",
+					"There is memperkenalkan sesuatu yang baharu. Apabila anda terus bercakap tentang benda itu, gunakan it atau they: There's a new café in town. It's very small. (Ada sebuah kafe baharu di bandar. Kafe itu sangat kecil.) Jangan keliru antara kedua-duanya: ayat pertama menyatakan bahawa kafe itu wujud (“ada”), jadi there's; ayat kedua menerangkan kafe yang sudah disebut (“kafe itu”), jadi it."
+				],
+				"examples": [
+					{
+						"id": "a1-there-is-1",
+						"text": "There's a bank near here.",
+						"translation": "Ada sebuah bank berhampiran sini.",
+						"focus": "There's",
+						"distractors": [
+							"Has",
+							"It has",
+							"Is"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-2",
+						"text": "There are two supermarkets in our street.",
+						"translation": "Ada dua buah pasar raya di jalan rumah kami.",
+						"focus": "There are",
+						"distractors": [
+							"There is",
+							"It has",
+							"They are"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-3",
+						"text": "Is there any milk in the fridge?",
+						"translation": "Ada susu lagi di dalam peti sejuk?",
+						"focus": "Is there",
+						"distractors": [
+							"Are there",
+							"Is it",
+							"Has it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-4",
+						"text": "Are there any good restaurants here?",
+						"translation": "Ada restoran yang bagus di sini?",
+						"focus": "Are there",
+						"distractors": [
+							"Is there",
+							"Are they",
+							"Has it"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-5",
+						"text": "There isn't a lift in this building.",
+						"translation": "Tiada lif di bangunan ini.",
+						"focus": "isn't",
+						"distractors": [
+							"aren't",
+							"doesn't",
+							"hasn't"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-6",
+						"text": "There's a new café in town. It's very small.",
+						"translation": "Ada sebuah kafe baharu di bandar. Kafe itu sangat kecil.",
+						"focus": "It's",
+						"distractors": [
+							"There's",
+							"There is"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-7",
+						"text": "There's some bread on the table.",
+						"translation": "Ada sedikit roti di atas meja.",
+						"focus": "some",
+						"distractors": [
+							"a",
+							"any"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-there-is-8",
+						"text": "There aren't any chairs in the kitchen.",
+						"translation": "Tiada kerusi di dapur.",
+						"focus": "aren't any",
+						"distractors": [
+							"isn't any",
+							"aren't some",
+							"aren't no"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"there",
+					"some",
+					"any"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "have got and have",
+			"lesson": {
+				"id": "a1-have-got",
+				"level": "a1",
+				"title": "Have got dan have: “ada” dalam bahasa Inggeris British",
+				"summary": "Untuk milik, keluarga dan penyakit, bahasa Inggeris British sering memakai have got: I've got a sister. Soalannya Have you got...?, nafinya haven't got; Do you have...? juga betul. Untuk perbuatan (have breakfast) dan masa lampau (I had), got tidak dipakai.",
+				"pattern": [
+					"I've / you've / we've / they've got, he's / she's / it's got + benda: I've got a sister.",
+					"Have you got a car? Yes, I have. / No, I haven't. She hasn't got a car.",
+					"tanpa got: have breakfast, have a shower; masa lampau: I had a dog."
+				],
+				"body": [
+					"Untuk “ada” dengan maksud memiliki, penutur bahasa Inggeris British sangat kerap menggunakan have got dalam perbualan harian: I've got a sister (saya ada seorang kakak), We've got a big garden (kami ada laman yang luas), She's got a cold (dia selesema). Have got hampir selalu disingkatkan: I've got, you've got, we've got, they've got, dan untuk orang ketiga tunggal he's got, she's got, it's got. Di sini 's ialah singkatan has, bukan is. Got tidak membawa maksud tersendiri; keseluruhan have got bermaksud “ada”. I got a sister tanpa have salah dan berbunyi seperti bahasa basahan Amerika.",
+					"Untuk bertanya, letakkan have di depan: Have you got a pen? (Awak ada pen?), Has your flat got a balcony? (Flat awak ada balkoni?). Jawapan pendek hanya mengulang have, tanpa got: Yes, I have (ada) atau No, I haven't (tiada). Bentuk nafinya haven't got dan hasn't got: We haven't got a car (kami tiada kereta).",
+					"Have tanpa got juga betul, termasuk dalam bahasa Inggeris British, dengan do dalam ayat tanya dan ayat nafi: Do you have any children? (Anda ada anak?), I don't have a car (saya tiada kereta). Dalam bahasa Inggeris Amerika, inilah bentuk yang lazim. Jangan campurkan kedua-duanya: Do you have got...? atau I don't have got salah.",
+					"Have got hanya untuk keadaan: memiliki sesuatu, keluarga, janji temu atau penyakit (I've got a meeting at three, saya ada mesyuarat pukul tiga). Jika have menyatakan perbuatan, got tidak dipakai: have breakfast (bersarapan), have a shower (mandi), have a party (mengadakan parti). Dalam bahasa Melayu ungkapan ini sering hanya satu kata kerja, jadi lebih baik hafalkannya sebagai satu frasa. Dalam masa lampau got juga hilang: When I was a child, I had a dog (Semasa kecil, saya ada seekor anjing)."
+				],
+				"examples": [
+					{
+						"id": "a1-have-got-1",
+						"text": "I've got a sister and two brothers.",
+						"translation": "Saya ada seorang kakak dan dua orang abang.",
+						"focus": "I've got",
+						"distractors": [
+							"I got",
+							"I'm got",
+							"I'm having"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-2",
+						"text": "She's got a cold, so she's staying at home.",
+						"translation": "Dia selesema, jadi dia berehat di rumah. (seorang perempuan)",
+						"focus": "She's got",
+						"distractors": [
+							"She's",
+							"She have got",
+							"She's having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-3",
+						"text": "Have you got a pen? – Yes, I have.",
+						"translation": "“Awak ada pen?” – “Ada.”",
+						"focus": "I have",
+						"distractors": [
+							"I've",
+							"I've got",
+							"I got"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-4",
+						"text": "We haven't got a car.",
+						"translation": "Kami tiada kereta.",
+						"focus": "haven't got",
+						"distractors": [
+							"don't have got",
+							"hasn't got",
+							"not have got"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-5",
+						"text": "Do you have any children?",
+						"translation": "Anda ada anak? (sopan)",
+						"focus": "Do",
+						"distractors": [
+							"Are",
+							"Is",
+							"Does"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-6",
+						"text": "I usually have breakfast at seven.",
+						"translation": "Saya biasanya bersarapan pada pukul tujuh.",
+						"focus": "have breakfast",
+						"distractors": [
+							"have got breakfast",
+							"have a breakfast",
+							"have the breakfast"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-7",
+						"text": "When I was a child, I had a dog.",
+						"translation": "Semasa kecil, saya ada seekor anjing.",
+						"focus": "had",
+						"distractors": [
+							"have got",
+							"has got",
+							"having"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-have-got-8",
+						"text": "Has your flat got a balcony?",
+						"translation": "Flat awak ada balkoni?",
+						"focus": "Has",
+						"distractors": [
+							"Have",
+							"Does",
+							"Is"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"have",
+					"got",
+					"breakfast"
+				]
+			}
+		}
+	]
+}

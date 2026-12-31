@@ -373,7 +373,7 @@
 				],
 				"body": [
 					"-지 않다 si aggiunge alla radice di verbi e aggettivi, senza modificarla, e si coniuga come 않다 (않아요, 않았어요, 않습니다): 저는 커피를 마시지 않아요 (Non bevo caffè), 그 영화는 재미있지 않았어요 (Quel film non era interessante). Dice la stessa cosa della negazione breve con 안, ma è più frequente nello scritto, nel parlato formale e con i verbi e gli aggettivi lunghi. Con i verbi formati da nome + 하다 la forma breve mette 안 in mezzo: 공부하지 않아요 = 공부 안 해요. Attenzione all'ordine: il «non» italiano precede il verbo, 않다 invece lo segue.",
-					"Dopo una consonante come ㄱ la 지 si pronuncia tesa: 먹지 않아요 (si pronuncia 먹찌 아나요). Nelle domande -지 않아요? cerca l'accordo di chi ascolta, come «non è...?» o «vero?» in italiano: 이거 좀 비싸지 않아요? (Non è un po' caro?). Per «non potere» la forma lunga è -지 못하다 (prossima lezione), e per chiedere di non fare qualcosa si usa -지 마세요."
+					"Dopo una consonante come ㄱ la 지 si pronuncia tesa: 먹지 않아요 (si pronuncia 먹찌 아나요). Nelle domande -지 않아요? cerca l'accordo di chi ascolta, come «non è…?» o «vero?» in italiano: 이거 좀 비싸지 않아요? (Non è un po' caro?). Per «non potere» la forma lunga è -지 못하다 (prossima lezione), e per chiedere di non fare qualcosa si usa -지 마세요."
 				],
 				"examples": [
 					{
@@ -1032,7 +1032,7 @@
 				"id": "l2-cheoreom",
 				"level": "level-2",
 				"title": "Come: 처럼 e 같이",
-				"summary": "처럼 o 같이 dopo un nome significa «come»: 가수처럼 노래해요 (canta come un cantante), 눈처럼 하얘요 (è bianco come la neve). N 같은 + nome dà «un ... come N»: 꿈 같은 이야기 (una storia che sembra un sogno).",
+				"summary": "처럼 o 같이 dopo un nome significa «come»: 가수처럼 노래해요 (canta come un cantante), 눈처럼 하얘요 (è bianco come la neve). N 같은 + nome dà «un … come N»: 꿈 같은 이야기 (una storia che sembra un sogno).",
 				"pattern": [
 					"nome + 처럼/같이 + verbo: 아이처럼 웃어요",
 					"nome + 같은 + nome: 천사 같은 사람",
@@ -1148,7 +1148,7 @@
 					"sequenza: 친구를 만나서 영화를 봤어요"
 				],
 				"body": [
-					"-아서/-어서 si forma come lo stile cortese senza 요: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Come motivo è il modo più naturale di dire «quindi» o «perché» nel parlato di tutti i giorni: 배가 고파서 라면을 먹었어요 (Avevo fame, quindi ho mangiato i ramyeon), 늦어서 죄송합니다 (Scusi il ritardo). Il motivo viene prima della conseguenza. Il passato va solo sull'ultimo verbo: mai 늦었어서, anche se in italiano diciamo «avevo fame» al passato.",
+					"-아서/-어서 si forma come lo stile cortese senza 요: 가다 → 가서, 먹다 → 먹어서, 피곤하다 → 피곤해서. Come motivo è il modo più naturale di dire «quindi» o «perché» nel parlato di tutti i giorni: 배가 고파서 라면을 먹었어요 (Avevo fame, quindi ho mangiato il ramyeon), 늦어서 죄송합니다 (Scusi il ritardo). Il motivo viene prima della conseguenza. Il passato va solo sull'ultimo verbo: mai 늦었어서, anche se in italiano diciamo «avevo fame» al passato.",
 					"Come sequenza, -아서 dice che la prima azione è la base della seconda, di solito con lo stesso luogo o lo stesso oggetto: 학교에 가서 공부해요 (Vado a scuola e studio lì), 사과를 씻어서 먹었어요 (Ho lavato la mela e l'ho mangiata). Confrontalo con -고, che semplicemente elenca. Un limite: dopo un motivo con -아서 non può seguire un ordine o una proposta; in quel caso usa -(으)니까 (prossima lezione)."
 				],
 				"examples": [
@@ -1156,7 +1156,7 @@
 						"id": "l2-aseo-1",
 						"text": "배가 고파서 라면을 먹었어요.",
 						"reading": "배가 고파서 라며늘 머거써요.",
-						"translation": "Avevo fame, quindi ho mangiato i ramyeon.",
+						"translation": "Avevo fame, quindi ho mangiato il ramyeon.",
 						"focus": "고파서",
 						"distractors": [
 							"고프어서",

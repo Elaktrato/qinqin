@@ -1,0 +1,1660 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 11,
+			"label": "Present simple: I work, she works",
+			"lesson": {
+				"id": "a1-present-simple",
+				"level": "a1",
+				"title": "Present simple: I work, she works",
+				"summary": "Present simple ialah bentuk kala kini yang asas dalam bahasa Inggeris. Gunakannya untuk tabiat, rutin dan fakta. Hanya selepas he, she dan it, kata kerja mendapat -s: I work, tetapi she works. Bentuk ini biasanya tidak menyatakan perkara yang sedang berlaku sekarang.",
+				"pattern": [
+					"I / you / we / they work – he / she / it works",
+					"-es selepas s, x, sh, ch dan o (watches, goes); konsonan + y menjadi -ies (studies); have menjadi has",
+					"Tabiat dan fakta: She works in a bank. Water boils at a hundred degrees."
+				],
+				"body": [
+					"Present simple (kala kini mudah) dibentuk daripada bentuk dasar kata kerja tanpa to: I work (saya bekerja), you work (awak bekerja, kamu semua bekerja), we work (kami bekerja, kita bekerja), they work (mereka bekerja). Dalam bahasa Melayu, kata kerja tidak berubah mengikut orang: saya bekerja, dia bekerja. Dalam bahasa Inggeris ada satu perubahan sahaja: bagi orang ketiga tunggal, iaitu selepas he (dia, lelaki), she (dia, perempuan) dan it (untuk benda atau haiwan), kata kerja mendapat -s: she works (dia bekerja). Hal ini juga berlaku selepas nama orang atau kata nama tunggal: Tom works (Tom bekerja), my sister lives in Leeds (kakak saya tinggal di Leeds). Huruf -s inilah yang paling kerap dilupakan oleh pelajar (she work), atau diletakkan pada orang yang salah (they works). Ingat: he, she, it mesti diikuti kata kerja dengan -s.",
+					"Ejaan: Selepas s, ss, x, sh dan ch, tulis -es: watch menjadi watches (menonton), wash menjadi washes (membasuh), fix menjadi fixes (membaiki), miss menjadi misses (merindui). Begitu juga go menjadi goes (pergi) dan do menjadi does (membuat). Jika ada konsonan sebelum y, y bertukar menjadi -ies: study menjadi studies (belajar), carry menjadi carries (membawa). Jika ada vokal sebelum y, tambah -s sahaja: play menjadi plays (bermain), buy menjadi buys (membeli). Have (mempunyai) tidak mengikut aturan: he has (dia mempunyai). Sebutan: Selepas bunyi tak bersuara seperti p, t, k, f, akhiran ini berbunyi s yang tajam (works, stops, likes); selepas bunyi bersuara dan vokal, bunyinya z yang bergetar (lives, plays, goes); selepas bunyi berdesis, akhiran ini menjadi satu suku kata sendiri, iz (watches, washes, closes). Does berbunyi lebih kurang daz, dengan vokal pendek dan z yang bergetar pada akhirnya. Says (berkata) mempunyai bunyi e yang pendek seperti dalam perkataan beg, iaitu sez, dan tidak berima dengan days.",
+					"Gunakan present simple untuk tabiat dan rutin (I get up at seven, saya bangun pada pukul tujuh; she goes to the gym twice a week, dia pergi ke gim dua kali seminggu), untuk keadaan yang kekal (He lives in Bristol, dia tinggal di Bristol; my brother works in a hospital, abang saya bekerja di hospital), dan untuk fakta umum (Water boils at a hundred degrees, air mendidih pada suhu seratus darjah). Penting: Dalam bahasa Melayu, saya bekerja boleh bermaksud bekerja secara umum atau sedang bekerja sekarang, kerana kata sedang tidak wajib. Bahasa Inggeris membezakan kedua-duanya dengan ketat. I work in a shop (saya bekerja di kedai) menerangkan pekerjaan anda, bukan perkara yang anda lakukan pada saat ini. Untuk perkara yang sedang berlaku, gunakan present continuous, I'm working (saya sedang bekerja), yang diajarkan dalam pelajaran lain. Ayat tanya dan ayat nafi dengan do dan does menyusul dalam pelajaran berikutnya."
+				],
+				"examples": [
+					{
+						"id": "a1-present-simple-1",
+						"text": "My brother works in a hospital.",
+						"translation": "Abang saya bekerja di hospital.",
+						"focus": "works",
+						"distractors": [
+							"work",
+							"working",
+							"is work"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-2",
+						"text": "She watches the news every evening.",
+						"translation": "Dia menonton berita setiap malam.",
+						"focus": "watches",
+						"distractors": [
+							"watchs",
+							"watch",
+							"is watch"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-3",
+						"text": "Tom studies French at university.",
+						"translation": "Tom belajar bahasa Perancis di universiti.",
+						"focus": "studies",
+						"distractors": [
+							"studys",
+							"study",
+							"studyes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-4",
+						"text": "We live in a small flat near the station.",
+						"translation": "Kami tinggal di sebuah pangsapuri kecil berhampiran stesen.",
+						"focus": "live",
+						"distractors": [
+							"lives",
+							"living",
+							"are live"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-5",
+						"text": "I usually walk to work, but today I'm taking the bus.",
+						"translation": "Biasanya saya berjalan kaki ke tempat kerja, tetapi hari ini saya naik bas.",
+						"focus": "walk",
+						"distractors": [
+							"walks",
+							"am walk",
+							"walking"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-6",
+						"text": "My sister has two children.",
+						"translation": "Kakak saya mempunyai dua orang anak.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"haves",
+							"is have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-7",
+						"text": "The shop opens at nine and closes at six.",
+						"translation": "Kedai itu buka pada pukul sembilan dan tutup pada pukul enam.",
+						"focus": "opens",
+						"distractors": [
+							"open",
+							"opening",
+							"to open"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-8",
+						"text": "He goes to the gym twice a week.",
+						"translation": "Dia pergi ke gim dua kali seminggu.",
+						"focus": "goes",
+						"distractors": [
+							"go",
+							"gos",
+							"is go"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"work",
+					"go",
+					"watch",
+					"study",
+					"have",
+					"live"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Present simple questions and negatives: do and does",
+			"lesson": {
+				"id": "a1-present-simple-questions",
+				"level": "a1",
+				"title": "Ayat tanya dan ayat nafi dalam present simple: do dan does",
+				"summary": "Dalam present simple, ayat tanya dibentuk dengan do atau does sebelum subjek, ayat nafi dengan don't atau doesn't sebelum kata kerja. Selepas itu kata kerja sentiasa dalam bentuk dasar: Does she work here? She doesn't work here. Be dan can tidak memerlukan do (begitu juga have got).",
+				"pattern": [
+					"Do I / you / we / they + bentuk dasar...? – Does he / she / it + bentuk dasar...?",
+					"I / you / we / they don't + bentuk dasar – he / she / it doesn't + bentuk dasar",
+					"Jawapan pendek: Yes, I do. / No, she doesn't. – tetapi: Are you...? Yes, I am. Can you...? No, I can't."
+				],
+				"body": [
+					"Dalam bahasa Melayu, anda boleh bertanya dengan adakah atau hanya dengan nada suara: Awak bekerja di sini? Dalam bahasa Inggeris, ayat tanya yang biasa memerlukan kata kerja bantu do (bagi he, she dan it: does) sebelum subjek: Do you work here? (Adakah awak bekerja di sini?), Does she like coffee? (Adakah dia suka kopi?). Meletakkan kata kerja biasa di hadapan juga tidak boleh; Work you here? salah. Do tidak mempunyai makna sendiri di sini, fungsinya hanya menandakan pertanyaan. Dengan kata tanya, caranya sama: Where do you live? (Awak tinggal di mana?). Kata tanya diajarkan dalam pelajaran tersendiri.",
+					"Untuk menafikan, bahasa Melayu meletakkan tidak sebelum kata kerja: Saya tidak bekerja. Dalam bahasa Inggeris, not sahaja tidak cukup; anda memerlukan don't (do not) atau doesn't (does not) sebelum kata kerja: I don't work on Fridays (saya tidak bekerja pada hari Jumaat), he doesn't eat meat (dia tidak makan daging). I not work dan I work not salah. Dalam perbualan, orang hampir selalu menyebut don't dan doesn't; do not dan does not berbunyi formal atau memberikan penekanan. Perhatikan juga bahawa tidak ada atau tidak mempunyai sering menjadi don't have atau doesn't have: My parents don't have a car (ibu bapa saya tidak ada kereta).",
+					"Huruf -s bagi orang ketiga berpindah: Apabila ada does atau doesn't dalam ayat, does yang membawa -s itu, dan kata kerja utama kembali kepada bentuk dasar. Jadi, yang betul ialah Does he live here? (Adakah dia tinggal di sini?), bukan Does he lives here?, dan She doesn't know (dia tidak tahu), bukan She doesn't knows. Has juga kembali menjadi have: Does she have a car? (Adakah dia mempunyai kereta?), She doesn't have time (dia tidak ada masa). Inilah antara kesalahan yang paling kerap; setiap kali anda menggunakan does, semak sama ada kata kerja selepasnya benar-benar tanpa -s.",
+					"Soalan ya atau tidak dijawab secara pendek dengan kata kerja bantu, bukan dengan kata kerja utama: Do you speak English? – Yes, I do. (Adakah awak bertutur dalam bahasa Inggeris? – Ya.) Does she work here? – No, she doesn't. (Adakah dia bekerja di sini? – Tidak.) Yes, I speak salah sebagai jawapan pendek, dan Yes atau No sahaja sering kedengaran agak ringkas dan dingin dalam bahasa Inggeris. Yang tidak memerlukan do ialah be (ialah, adalah, berada) dan can (boleh), begitu juga have got daripada pelajaran tentang have got (Have you got a car?). Bagi kata-kata ini, letakkan sahaja kata kerja itu sebelum subjek: Are you tired? (Awak penat?) – Yes, I am. Can you swim? (Awak boleh berenang?) – No, I can't. Do you are tired? dan Do you can swim? salah, dan bentuk nafinya ialah isn't, aren't atau can't, bukan doesn't be atau don't can."
+				],
+				"examples": [
+					{
+						"id": "a1-present-simple-questions-1",
+						"text": "Do you like spicy food?",
+						"translation": "Adakah awak suka makanan pedas?",
+						"focus": "Do",
+						"distractors": [
+							"Does",
+							"Are",
+							"Have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-2",
+						"text": "Does your sister live in Manchester?",
+						"translation": "Adakah kakak awak tinggal di Manchester?",
+						"focus": "live",
+						"distractors": [
+							"lives",
+							"living",
+							"lived"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-3",
+						"text": "He doesn't eat meat.",
+						"translation": "Dia tidak makan daging.",
+						"focus": "doesn't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"not"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-4",
+						"text": "I don't work on Fridays.",
+						"translation": "Saya tidak bekerja pada hari Jumaat.",
+						"focus": "don't",
+						"distractors": [
+							"doesn't",
+							"not",
+							"am not"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-5",
+						"text": "My parents don't have a car.",
+						"translation": "Ibu bapa saya tidak mempunyai kereta.",
+						"focus": "have",
+						"distractors": [
+							"has",
+							"haves",
+							"having"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-6",
+						"text": "Do you speak English? – Yes, I do.",
+						"translation": "Adakah awak bertutur dalam bahasa Inggeris? – Ya.",
+						"focus": "do",
+						"distractors": [
+							"am",
+							"does",
+							"have"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-7",
+						"text": "Does she work here? – No, she doesn't.",
+						"translation": "Adakah dia bekerja di sini? – Tidak.",
+						"focus": "doesn't",
+						"distractors": [
+							"don't",
+							"isn't",
+							"not work"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-simple-questions-8",
+						"text": "Are you tired? – Yes, I am.",
+						"translation": "Awak penat? – Ya.",
+						"focus": "Are",
+						"distractors": [
+							"Do",
+							"Does",
+							"Have"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"do",
+					"not"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Questions with what, where, who and how",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Kata tanya: what, where, who, how dan lain-lain",
+				"summary": "Kata tanya digunakan untuk meminta maklumat. Selepasnya, susunan biasanya sama seperti soalan ya atau tidak: kata tanya + kata kerja bantu + subjek + kata kerja (Where do you live?). Kata sendi nama terletak di hujung ayat: Where are you from? Who are you waiting for?",
+				"pattern": [
+					"Kata tanya + do / does / am / is / are / can + subjek + kata kerja...?",
+					"Where do you live? What time does the film start? How old are you?",
+					"Kata sendi nama di hujung ayat: Where are you from? Who are you waiting for?"
+				],
+				"body": [
+					"Kata tanya yang paling penting ialah what (apa), where (di mana, ke mana), when (bila), who (siapa), why (mengapa), how (bagaimana), which (yang mana) dan whose (siapa punya, milik siapa): Whose bag is this? (Beg ini milik siapa?). Dengan how, anda boleh membentuk soalan lain: how old (berapa umur), how often (berapa kerap), how much (berapa banyak, untuk benda yang tidak boleh dibilang dan untuk harga: How much is this jacket?, Berapakah harga jaket ini?) dan how many (berapa, untuk benda yang boleh dibilang dalam bentuk jamak: How many brothers and sisters have you got?, Berapa orang adik-beradik awak?). Awas: bahasa Melayu boleh menggunakan berapa untuk kedua-duanya, tetapi bahasa Inggeris membezakan much dan many. Untuk menanyakan waktu, gunakan what time (pukul berapa). Untuk menanyakan nama, katakan What's your name? (Siapa nama awak?), dengan what, bukan Who is your name? atau How is your name?",
+					"Selepas kata tanya, susunannya sama seperti dalam soalan ya atau tidak: mula-mula kata kerja bantu, kemudian subjek, kemudian kata kerja utama. Bagi kata kerja biasa dalam present simple, kata kerja bantunya ialah do atau does: Where do you live? (Awak tinggal di mana?), What does she do? (Apakah pekerjaannya?), What time does the film start? (Pukul berapa filem itu bermula?). Dalam bahasa Melayu tiada kata kerja bantu seperti ini, dan kata tanya boleh kekal di hujung ayat (Awak tinggal di mana?); oleh itu, mudah tersilap mengatakan You live where? atau Where you live? untuk bertanya. Susunan yang betul ialah Where do you live?; Where live you? juga salah. Bagi be dan can, letakkan sahaja kata kerja itu sebelum subjek: Where is the station? (Di manakah stesen?), How old are you? (Berapa umur awak?), How can I help? (Bagaimana saya boleh membantu?). Kekecualian: Jika who atau what menanyakan subjek itu sendiri, do tidak digunakan: Who lives here? (Siapa tinggal di sini?), What happened? (Apa yang berlaku?).",
+					"What atau which? What digunakan untuk soalan terbuka, tanpa pilihan yang tetap: What music do you like? (Awak suka muzik apa?). Which digunakan apabila pilihannya sedikit dan diketahui, seperti yang mana: Which colour do you want, red or blue? (Awak mahu warna yang mana, merah atau biru?). Apabila pilihan disebut, what juga sering boleh digunakan, tetapi which lebih lazim di situ.",
+					"Jika soalan itu mempunyai kata sendi nama, dalam bahasa Inggeris kata itu terletak di hujung ayat, bukan bersama kata tanya seperti dari mana dalam bahasa Melayu: Where are you from? (Awak berasal dari mana?), Who are you waiting for? (Awak sedang menunggu siapa?), What are you looking at? (Awak sedang melihat apa?). From where are you? salah, dan For whom are you waiting? kedengaran sangat kaku dan kuno."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Where do you live? – In Leeds.",
+						"translation": "Awak tinggal di mana? – Di Leeds.",
+						"focus": "Where",
+						"distractors": [
+							"Who",
+							"What",
+							"Which"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Who are you waiting for?",
+						"translation": "Awak sedang menunggu siapa?",
+						"focus": "Who",
+						"distractors": [
+							"Where",
+							"How",
+							"Whose"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "How many brothers and sisters have you got?",
+						"translation": "Berapa orang adik-beradik awak?",
+						"focus": "many",
+						"distractors": [
+							"much",
+							"often",
+							"old"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "How much is this jacket?",
+						"translation": "Berapakah harga jaket ini?",
+						"focus": "much",
+						"distractors": [
+							"many",
+							"price",
+							"cost"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "What time does the film start?",
+						"translation": "Pukul berapa filem itu bermula?",
+						"focus": "does the film start",
+						"distractors": [
+							"the film starts",
+							"does the film starts",
+							"the film does start"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Where are you from? – I'm from Glasgow.",
+						"translation": "Awak berasal dari mana? – Saya berasal dari Glasgow.",
+						"focus": "Where are you from",
+						"distractors": [
+							"From where are you",
+							"Where from are you",
+							"Where you are from"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Which colour do you want, red or blue?",
+						"translation": "Awak mahu warna yang mana, merah atau biru?",
+						"focus": "Which",
+						"distractors": [
+							"Who",
+							"Whose",
+							"How"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "How often do you go swimming?",
+						"translation": "Berapa kerap awak pergi berenang?",
+						"focus": "often",
+						"distractors": [
+							"many",
+							"time",
+							"old"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"what",
+					"where",
+					"when",
+					"who",
+					"why",
+					"how",
+					"which",
+					"whose",
+					"much",
+					"many"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "always, usually, often, never",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Berapa kerap? always, usually, often, sometimes, never",
+				"summary": "Kata keterangan kekerapan seperti always, usually, often, sometimes, rarely dan never terletak sebelum kata kerja utama (I often walk to work), tetapi selepas be (She is always late). Never sudah bermakna nafi. Ungkapan seperti once a week atau every day biasanya di hujung ayat.",
+				"pattern": [
+					"always, usually, often, sometimes, rarely, never + kata kerja utama: I often walk to work.",
+					"selepas am / is / are: She is always late. They are never at home.",
+					"once a week, twice a month, every day biasanya di hujung ayat: I go swimming twice a week."
+				],
+				"body": [
+					"Kata keterangan ini menyatakan berapa kerap sesuatu berlaku: always (sentiasa, selalu), usually (biasanya), often (kerap, sering), sometimes (kadang-kadang), rarely (jarang) dan never (tidak pernah). Awas: dalam perbualan, selalu kadangkala hanya bermaksud kerap; dalam hal itu gunakan often, bukan always. Kata-kata ini digunakan terutamanya dengan present simple, kerana bentuk itu menyatakan tabiat: I usually get up at seven (saya biasanya bangun pada pukul tujuh).",
+					"Tempat biasanya ialah sebelum kata kerja utama. I often walk to work (saya kerap berjalan kaki ke tempat kerja), we usually have dinner at seven (kami biasanya makan malam pada pukul tujuh). Susunan ini serupa dengan saya kerap berjalan kaki dalam bahasa Melayu; I walk often to work salah. Namun, jika kata kerjanya ialah bentuk be (am, is, are), kata keterangan terletak selepasnya: She is always late (dia selalu lewat), they are never at home (mereka tidak pernah ada di rumah). Jangan gugurkan be itu: dia selalu lewat tidak mempunyai kata kerja seperti be, tetapi She always late salah. Dalam ayat tanya dan ayat nafi, kata keterangan terletak selepas subjek dan sebelum kata kerja utama: Do you usually walk? (Adakah awak biasanya berjalan kaki?), I don't often eat meat (saya tidak kerap makan daging).",
+					"Never sudah bermakna nafi. Dalam bahasa Melayu ada kata tidak dalam tidak pernah, tetapi He never drinks coffee (dia tidak pernah minum kopi) tidak memerlukan not lagi: He doesn't never drink coffee dianggap salah dalam bahasa Inggeris baku. Begitu juga I never have time (saya tidak pernah ada masa), bukan I never have no time. Sebagai ganti never, anda boleh menggunakan not ever, yang berbunyi sedikit lebih tegas: I don't ever drink coffee. Dalam ayat tanya, gunakan ever (pernah, ada kalanya): Do you ever go to the cinema? (Ada tak awak sekali-sekala pergi ke pawagam?).",
+					"Sometimes dan usually boleh juga terletak di awal ayat: Sometimes I take the bus (kadang-kadang saya naik bas), Usually we eat at seven (biasanya kami makan pada pukul tujuh). Sebaliknya, always dan never tidak diletakkan di awal ayat penyata; Always I take the bus salah. Dalam ayat perintah, hal ini boleh: Never give up (jangan sekali-kali berputus asa). Keterangan yang tepat seperti once a week (sekali seminggu), twice a month (dua kali sebulan), three times a year (tiga kali setahun) dan every day (setiap hari) biasanya terletak di hujung ayat: I go swimming twice a week (saya pergi berenang dua kali seminggu). Untuk menanyakannya, gunakan How often...? (Berapa kerap...?)."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "I often walk to work.",
+						"translation": "Saya kerap berjalan kaki ke tempat kerja.",
+						"focus": "often walk",
+						"distractors": [
+							"walk often",
+							"often am walking",
+							"am often walk"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "She is always late for meetings.",
+						"translation": "Dia sentiasa lewat ke mesyuarat.",
+						"focus": "is always",
+						"distractors": [
+							"always be",
+							"are always",
+							"does always"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "We usually have dinner at seven.",
+						"translation": "Kami biasanya makan malam pada pukul tujuh.",
+						"focus": "usually have",
+						"distractors": [
+							"have usually",
+							"are usually have",
+							"usually having"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "He never drinks coffee.",
+						"translation": "Dia tidak pernah minum kopi.",
+						"focus": "never drinks",
+						"distractors": [
+							"doesn't never drink",
+							"never drink",
+							"drinks never"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Do you ever go to the cinema?",
+						"translation": "Ada tak awak sekali-sekala pergi ke pawagam?",
+						"focus": "ever",
+						"distractors": [
+							"every",
+							"once",
+							"yet"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "Sometimes I take the bus, but I usually cycle.",
+						"translation": "Kadang-kadang saya naik bas, tetapi biasanya saya berbasikal.",
+						"focus": "Sometimes",
+						"distractors": [
+							"Always",
+							"Never",
+							"Ever"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "I go swimming twice a week.",
+						"translation": "Saya pergi berenang dua kali seminggu.",
+						"focus": "twice a week",
+						"distractors": [
+							"two times in week",
+							"twice in the week",
+							"twice the week"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "How often do you visit your parents? – Every Sunday.",
+						"translation": "Berapa kerap awak melawat ibu bapa awak? – Setiap hari Ahad.",
+						"focus": "Every",
+						"distractors": [
+							"All",
+							"The every",
+							"Any"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"always",
+					"usually",
+					"often",
+					"sometimes",
+					"rarely",
+					"never",
+					"ever",
+					"once",
+					"twice",
+					"every"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "can and can't",
+			"lesson": {
+				"id": "a1-can",
+				"level": "a1",
+				"title": "can dan can't: kebolehan dan kebenaran",
+				"summary": "Can menyatakan kebolehan (I can swim) dan kebenaran (Can I sit here?) serta digunakan untuk meminta tolong (Can you help me?). Bentuknya sama untuk semua orang, tanpa -s dan tanpa to: She can drive. Bentuk nafi ialah can't atau cannot. British: can lemah kən, can't kɑːnt.",
+				"pattern": [
+					"Subjek + can / can't + bentuk dasar: I can swim. She can't drive.",
+					"Can + subjek + bentuk dasar...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
+					"Sebutan: can lemah kən, can't British kɑːnt (a panjang seperti dalam car)"
+				],
+				"body": [
+					"Can hampir sama dengan boleh dalam bahasa Melayu. Can menyatakan kebolehan: I can swim (saya boleh berenang), my grandmother can speak three languages (nenek saya boleh bertutur dalam tiga bahasa). Can juga menyatakan kebenaran: Can I sit here? (Boleh saya duduk di sini?), we can't park here (kita tidak boleh meletakkan kereta di sini). Untuk mengatakan bahawa anda boleh berbahasa Inggeris, I can English salah; anda memerlukan kata kerja selepas can: I can speak English.",
+					"Can ialah kata kerja modal dan berbeza daripada kata kerja biasa. Bentuknya sama untuk semua orang, dan selepas he, she dan it pun tiada -s: She can drive (dia boleh memandu), bukan She cans drive. Selepasnya datang bentuk dasar tanpa to: She can drive, bukan She can to drive atau She can drives. Can juga tidak memerlukan do: Untuk bertanya, letakkan can sebelum subjek, Can you swim? (Awak boleh berenang?), bukan Do you can swim?, dan bentuk nafinya ialah can't, I can't swim (saya tidak boleh berenang), bukan I don't can swim. Dalam tulisan dan bahasa formal, bentuk nafinya ialah cannot, ditulis sebagai satu perkataan. Jawapan pendek: Yes, I can. No, I can't.",
+					"Dengan Can you...? anda meminta seseorang melakukan sesuatu: Can you help me with this bag, please? (Boleh tolong saya dengan beg ini?), Can you open the window? (Boleh awak buka tingkap?). Dengan Can I...? anda meminta kebenaran atau membuat pesanan: Can I have a coffee, please? (Boleh saya minta secawan kopi?). Dengan please, ayat ini kedengaran mesra dan biasa sahaja.",
+					"Perhatikan sebutannya. Dalam ayat, can tidak ditekankan dan berbunyi lemah, kən, dengan vokal yang pendek dan kabur, seperti e pepet: I can swim. Sebaliknya, can't sentiasa ditekankan dan dalam bahasa Inggeris British mempunyai a yang panjang seperti dalam car: kɑːnt. Bunyi t di hujung sering hampir tidak kedengaran; can't juga dapat dikenali melalui vokalnya yang panjang dan ditekankan. Dalam bahasa Inggeris Amerika, can't disebut dengan a pendek seperti dalam cat, kænt; anda akan mendengarnya dalam filem. Dalam jawapan pendek Yes, I can, can juga ditekankan dan mempunyai bunyi a penuh seperti dalam cat."
+				],
+				"examples": [
+					{
+						"id": "a1-can-1",
+						"text": "My daughter can swim, but she can't ride a bike yet.",
+						"translation": "Anak perempuan saya boleh berenang, tetapi dia belum boleh menunggang basikal.",
+						"focus": "can't ride",
+						"distractors": [
+							"doesn't can ride",
+							"can't to ride",
+							"can't rides"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-2",
+						"text": "My grandmother can speak three languages.",
+						"translation": "Nenek saya boleh bertutur dalam tiga bahasa.",
+						"focus": "can speak",
+						"distractors": [
+							"cans speak",
+							"can to speak",
+							"can speaks"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-3",
+						"text": "Can I sit here? – Yes, of course.",
+						"translation": "Boleh saya duduk di sini? – Ya, sudah tentu.",
+						"focus": "Can I sit",
+						"distractors": [
+							"Do I can sit",
+							"Can I to sit",
+							"Can sit I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-4",
+						"text": "Can you help me with this bag, please?",
+						"translation": "Boleh awak tolong saya dengan beg ini?",
+						"focus": "Can you help",
+						"distractors": [
+							"Do you can help",
+							"Can help you",
+							"Can you to help"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-5",
+						"text": "I'm sorry, I can't come to your party on Saturday.",
+						"translation": "Maaf, saya tidak boleh datang ke parti awak pada hari Sabtu.",
+						"focus": "can't come",
+						"distractors": [
+							"don't can come",
+							"can't to come",
+							"can't coming"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-6",
+						"text": "Can he play the piano? – Yes, he can.",
+						"translation": "Bolehkah dia bermain piano? – Boleh.",
+						"focus": "can",
+						"distractors": [
+							"does",
+							"is",
+							"cans"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-can-7",
+						"text": "We cannot park here. It's a bus stop.",
+						"translation": "Kita tidak boleh meletakkan kereta di sini. Ini perhentian bas.",
+						"focus": "cannot",
+						"distractors": [
+							"can not to",
+							"don't can",
+							"not can"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"can",
+					"cannot"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Instructions: Open the door, Let's go",
+			"lesson": {
+				"id": "a1-imperatives",
+				"level": "a1",
+				"title": "Ayat perintah: Open the door, Don't worry, Let's go",
+				"summary": "Untuk arahan dan jemputan, gunakan bentuk dasar kata kerja tanpa subjek: Sit down, Come in. Bentuk larangan menggunakan Don't: Don't worry. Please menjadikannya lebih sopan. Dengan Let's + bentuk dasar, anda membuat cadangan: Let's go, Let's not wait.",
+				"pattern": [
+					"Bentuk dasar tanpa subjek: Sit down. Come in. Open the window, please.",
+					"Larangan: Don't + bentuk dasar: Don't worry. Don't be late.",
+					"Cadangan: Let's + bentuk dasar: Let's go. Let's not wait."
+				],
+				"body": [
+					"Ayat perintah dalam bahasa Inggeris hanya menggunakan bentuk dasar kata kerja, tanpa subjek: Sit down (duduk, sila duduk), Come in (masuk, silakan masuk). Bentuknya sama sahaja, sama ada anda bercakap dengan seorang atau ramai orang, dengan kawan atau dengan orang yang perlu dihormati; tiada akhiran seperti -lah dalam duduklah. Gunakan ayat perintah untuk arahan, petunjuk jalan dan resipi (Turn left at the traffic lights, belok kiri di lampu isyarat) serta untuk jemputan (Help yourself, silakan ambil sendiri).",
+					"Larangan dibentuk dengan Don't + bentuk dasar, seperti jangan dalam bahasa Melayu: Don't worry (jangan risau), Don't touch that (jangan sentuh benda itu). Hal ini juga berlaku bagi be: Be careful (hati-hati), tetapi Don't be late (jangan lewat). Jangan gugurkan be sebelum kata adjektif: Don't late salah. Not touch, Touch not atau Be not late juga salah. Do not ditulis pada papan tanda dan dalam arahan formal: Do not enter (dilarang masuk).",
+					"Ayat perintah tanpa kata lain mudah kedengaran seperti arahan keras dalam bahasa Inggeris. Please (sila, tolong) di awal atau di akhir menjadikannya lebih sopan: Please sit down, Sit down, please. Dengan orang yang tidak dikenali atau rakan sekerja, sering lebih baik bertanya dengan Can you...? (Boleh awak...?), yang diajarkan dalam pelajaran tentang can. Sebaliknya, jemputan dan ucapan selamat tetap mesra walaupun tanpa please: Come in (masuklah), Have a nice weekend (selamat berhujung minggu).",
+					"Dengan Let's (kependekan let us) + bentuk dasar, anda membuat cadangan yang turut melibatkan diri anda, seperti mari kita atau jom dalam bahasa Melayu: Let's go (jom pergi), Let's have a coffee (mari kita minum kopi). Bentuk nafinya ialah Let's not + bentuk dasar: Let's not wait (tak usahlah kita tunggu). Selepas Let's tiada to dan tiada bentuk -ing: Let's to go dan Let's going salah. Untuk bersetuju, anda boleh mengatakan Yes, let's (ya, jom) atau Good idea (idea yang bagus)."
+				],
+				"examples": [
+					{
+						"id": "a1-imperatives-1",
+						"text": "Come in and sit down.",
+						"translation": "Masuklah dan duduk.",
+						"focus": "sit",
+						"distractors": [
+							"sits",
+							"sitting",
+							"you sit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-2",
+						"text": "Don't worry, it's not your fault.",
+						"translation": "Jangan risau, itu bukan salah awak.",
+						"focus": "Don't",
+						"distractors": [
+							"Not",
+							"No",
+							"Doesn't"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-3",
+						"text": "Don't be late tomorrow.",
+						"translation": "Jangan lewat esok.",
+						"focus": "Don't be",
+						"distractors": [
+							"Be not",
+							"Not be",
+							"Don't are"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-4",
+						"text": "Let's have a coffee before the meeting.",
+						"translation": "Mari kita minum kopi sebelum mesyuarat.",
+						"focus": "Let's have",
+						"distractors": [
+							"Let's to have",
+							"Let's having",
+							"Let us to have"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-5",
+						"text": "It's raining. Let's not go for a walk today.",
+						"translation": "Hujan sedang turun. Tak usahlah kita pergi bersiar-siar hari ini.",
+						"focus": "Let's not go",
+						"distractors": [
+							"Let's no go",
+							"Not let's go",
+							"Let's not to go"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-6",
+						"text": "Turn left at the traffic lights.",
+						"translation": "Belok kiri di lampu isyarat.",
+						"focus": "Turn",
+						"distractors": [
+							"Turns",
+							"Turning",
+							"You turning"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-7",
+						"text": "Please close the window, children.",
+						"translation": "Anak-anak, tolong tutup tingkap.",
+						"focus": "close",
+						"distractors": [
+							"closes",
+							"to close",
+							"closing"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-imperatives-8",
+						"text": "Be careful, the plate is hot.",
+						"translation": "Hati-hati, pinggan itu panas.",
+						"focus": "Be",
+						"distractors": [
+							"Are",
+							"Is",
+							"You are"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"let",
+					"please",
+					"do"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Present continuous: I am working",
+			"lesson": {
+				"id": "a1-present-continuous",
+				"level": "a1",
+				"title": "Present continuous: I am working",
+				"summary": "Present continuous (am, is, are + kata kerja dengan -ing) menyatakan perkara yang sedang berlaku sekarang atau pada masa ini: She's working, I'm reading a good book. Ayat tanya dibentuk dengan am, is, are sebelum subjek, tanpa do. Bahasa Melayu sering menggunakan sedang di sini.",
+				"pattern": [
+					"am / is / are + kata kerja-ing: I'm working. She's reading. They're watching TV.",
+					"Are you working? Is it raining? – I'm not working. He isn't listening.",
+					"-ing: work → working, make → making, run → running, lie → lying"
+				],
+				"body": [
+					"Present continuous (kala kini berterusan) dibentuk daripada am, is atau are dan kata kerja dengan -ing: I am working (saya sedang bekerja), you are working, he, she atau it is working, we are working, they are working. Dalam perbualan, bentuk singkat hampir selalu digunakan: I'm, you're, he's, she's, it's, we're, they're. Bentuk be tidak boleh digugurkan; She working salah, yang betul ialah She's working. Berhati-hatilah, kerana bahasa Melayu tidak mempunyai kata kerja seperti be dalam dia sedang bekerja.",
+					"Gunakan present continuous untuk perkara yang berlaku tepat pada saat ini (Look, it's snowing!, tengok, salji sedang turun!), dan untuk perkara yang berjalan pada masa ini walaupun anda tidak melakukannya tepat pada saat ini: I'm reading a good book at the moment (sekarang ini saya sedang membaca sebuah buku yang bagus). Dalam bahasa Melayu, sedang atau tengah boleh digugurkan jika maksudnya jelas, dan kata kerja tidak berubah; dalam bahasa Inggeris, bentuk ini tetap diperlukan. Sorry, I can't talk, I drive salah; yang betul ialah I'm driving (saya sedang memandu). Penanda yang lazim ialah now (sekarang), at the moment (pada masa ini), Look! (Tengok!) dan Listen! (Dengar!).",
+					"Ejaan bentuk -ing: Biasanya tambah -ing sahaja, work menjadi working, read menjadi reading. Huruf e senyap di hujung digugurkan: make menjadi making (membuat), write menjadi writing (menulis); tetapi be menjadi being dan see menjadi seeing. Jika kata kerja pendek berakhir dengan satu vokal pendek yang ditekankan dan satu konsonan, konsonan itu digandakan: run menjadi running (berlari), sit menjadi sitting (duduk), swim menjadi swimming (berenang), stop menjadi stopping. Selepas x, tiada penggandaan: fix menjadi fixing (membaiki). Dalam bahasa Inggeris British, l dalam travel juga digandakan, travelling (mengembara); dalam bahasa Inggeris Amerika, ejaannya traveling. Huruf ie menjadi y: lie menjadi lying (berbaring), die menjadi dying (mati).",
+					"Untuk bertanya, letakkan am, is atau are sebelum subjek; do tidak diperlukan: Are you listening? (Awak sedang mendengar?), Is it raining? (Adakah hujan sedang turun?), What are you doing? (Awak sedang buat apa?). Jawapan pendek: Yes, I am. No, it isn't. Bentuk nafi dibentuk dengan not selepas be: I'm not working (saya tidak bekerja sekarang), he isn't working (dia tidak bekerja sekarang), they aren't coming (mereka tidak datang). Do you working? dan I don't working salah."
+				],
+				"examples": [
+					{
+						"id": "a1-present-continuous-1",
+						"text": "Look! It's snowing.",
+						"translation": "Tengok! Salji sedang turun.",
+						"focus": "snowing",
+						"distractors": [
+							"snows",
+							"to snow",
+							"snowwing"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-2",
+						"text": "Sorry, I can't talk now. I'm driving.",
+						"translation": "Maaf, saya tidak boleh bercakap sekarang. Saya sedang memandu.",
+						"focus": "I'm driving",
+						"distractors": [
+							"I drive",
+							"I driving",
+							"I'm driveing"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-3",
+						"text": "She's making dinner at the moment.",
+						"translation": "Dia sedang memasak makan malam sekarang.",
+						"focus": "making",
+						"distractors": [
+							"makeing",
+							"make",
+							"makes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-4",
+						"text": "The children are running in the garden.",
+						"translation": "Kanak-kanak itu sedang berlari di taman.",
+						"focus": "running",
+						"distractors": [
+							"runing",
+							"run",
+							"runs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-5",
+						"text": "Are you listening to me?",
+						"translation": "Awak sedang mendengar cakap saya?",
+						"focus": "Are",
+						"distractors": [
+							"Do",
+							"Is",
+							"Does"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-6",
+						"text": "He isn't working today. He's at home with a cold.",
+						"translation": "Dia tidak bekerja hari ini. Dia berada di rumah kerana selesema.",
+						"focus": "isn't working",
+						"distractors": [
+							"doesn't working",
+							"not working",
+							"isn't work"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-7",
+						"text": "What are you reading at the moment?",
+						"translation": "Awak sedang membaca apa sekarang?",
+						"focus": "are you reading",
+						"distractors": [
+							"do you reading",
+							"you are reading",
+							"are you read"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-continuous-8",
+						"text": "I'm lying on the sofa and watching TV.",
+						"translation": "Saya sedang berbaring di sofa sambil menonton TV.",
+						"focus": "lying",
+						"distractors": [
+							"lieing",
+							"lie",
+							"lyeing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"now",
+					"moment"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "I work or I am working?",
+			"lesson": {
+				"id": "a1-simple-or-continuous",
+				"level": "a1",
+				"title": "I work atau I am working? Present simple atau present continuous",
+				"summary": "Present simple menyatakan tabiat dan fakta yang kekal (I live in Zagreb), present continuous menyatakan perkara yang berlaku sekarang atau sementara (I'm staying with friends this week). Kata kerja seperti know, like, want dan need biasanya tidak digunakan dalam bentuk continuous.",
+				"pattern": [
+					"Simple: tabiat, perkara yang kekal: I live in Zagreb. I usually walk to work.",
+					"Continuous: sekarang, sementara: I'm staying with friends this week. Listen! Someone is knocking.",
+					"biasanya bukan continuous: know, like, want, need, believe, understand, belong (I know, bukan I'm knowing)"
+				],
+				"body": [
+					"Dalam bahasa Melayu, bentuk kata kerja tidak berubah mengikut masa: saya tinggal, saya bekerja; jika perlu, kata seperti sedang atau sekarang menunjukkan bahawa sesuatu hanya berlaku pada masa ini. Dalam bahasa Inggeris, anda perlu memilih antara dua bentuk kata kerja. Present simple digunakan untuk tabiat dan keadaan yang kekal; present continuous untuk perkara yang sedang berlaku atau yang berlangsung untuk tempoh terhad sahaja. I live in Zagreb, but I'm staying with friends this week (saya tinggal di Zagreb, tetapi minggu ini saya menumpang di rumah kawan): Zagreb ialah tempat tinggal tetap anda, manakala seminggu di rumah kawan itu sementara.",
+					"Kata-kata tertentu biasanya sesuai dengan salah satu bentuk ini. Dengan present simple: always (sentiasa), usually (biasanya), often (kerap), never (tidak pernah), every day (setiap hari) dan on Mondays (pada setiap hari Isnin): I usually walk to work (saya biasanya berjalan kaki ke tempat kerja). Dengan present continuous: now (sekarang), at the moment (pada masa ini), today (hari ini), this week (minggu ini), Look! (Tengok!) dan Listen! (Dengar!): Listen! Someone is knocking at the door (dengar, ada orang sedang mengetuk pintu). Kata-kata ini membantu, tetapi yang menentukan ialah maknanya: Adakah anda bercakap tentang kebiasaan atau tentang perkara yang sedang berlaku?",
+					"Sesetengah kata kerja tidak menyatakan perbuatan, tetapi keadaan: know (tahu, kenal), like (suka), want (mahu), need (memerlukan), believe (percaya), understand (faham) dan belong (menjadi milik). Kata kerja ini biasanya digunakan dalam present simple, walaupun anda bercakap tentang saat ini: I know the answer (saya tahu jawapannya), bukan I'm knowing; Do you understand? (Awak faham?); This umbrella belongs to my sister (payung ini milik kakak saya); I don't need a bag (saya tidak memerlukan beg). Jangan terpedaya oleh kata sekarang: walaupun maksudnya saya memerlukannya sekarang, I'm needing salah.",
+					"Satu pasangan yang terkenal: What do you do? (Apakah pekerjaan awak?) menanyakan pekerjaan anda dan dijawab dengan present simple, contohnya I'm a nurse (saya jururawat) atau I work in a bank. What are you doing? (Awak sedang buat apa?) menanyakan perkara yang sedang anda lakukan pada saat ini: I'm cooking (saya sedang memasak)."
+				],
+				"examples": [
+					{
+						"id": "a1-simple-or-continuous-1",
+						"text": "I live in Zagreb, but I'm staying with friends this week.",
+						"translation": "Saya tinggal di Zagreb, tetapi minggu ini saya menumpang di rumah kawan.",
+						"focus": "I'm staying",
+						"distractors": [
+							"I stay",
+							"I'm stay",
+							"I staying"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-2",
+						"text": "What do you do? – I'm a nurse.",
+						"translation": "Apakah pekerjaan awak? – Saya jururawat.",
+						"focus": "do you do",
+						"distractors": [
+							"are you doing",
+							"you do",
+							"do you doing"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-3",
+						"text": "Listen! Someone is knocking at the door.",
+						"translation": "Dengar! Ada orang sedang mengetuk pintu.",
+						"focus": "is knocking",
+						"distractors": [
+							"knocks",
+							"knock",
+							"is knock"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-4",
+						"text": "Do you know the answer?",
+						"translation": "Awak tahu jawapannya?",
+						"focus": "Do you know",
+						"distractors": [
+							"Are you knowing",
+							"Do you knowing",
+							"Know you"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-5",
+						"text": "This umbrella belongs to my sister.",
+						"translation": "Payung ini milik kakak saya.",
+						"focus": "belongs",
+						"distractors": [
+							"is belonging",
+							"belong",
+							"belonging"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-6",
+						"text": "She doesn't like coffee, but she loves tea.",
+						"translation": "Dia tidak suka kopi, tetapi dia sangat suka teh.",
+						"focus": "doesn't like",
+						"distractors": [
+							"isn't liking",
+							"doesn't likes",
+							"not like"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-7",
+						"text": "It's raining, so take an umbrella.",
+						"translation": "Hujan sedang turun, jadi bawalah payung.",
+						"focus": "It's raining",
+						"distractors": [
+							"It rains",
+							"It raining",
+							"It's rain"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-simple-or-continuous-8",
+						"text": "I don't need a bag, thanks.",
+						"translation": "Saya tidak memerlukan beg, terima kasih.",
+						"focus": "I don't need",
+						"distractors": [
+							"I'm not needing",
+							"I not need",
+							"I don't needing"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"know",
+					"like",
+					"want",
+					"need",
+					"believe",
+					"understand",
+					"belong"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Adjectives: a big house",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Kata adjektif: a big house, the house is big",
+				"summary": "Kata adjektif bahasa Inggeris tidak berubah mengikut jantina, bilangan atau kasus: a big house, big houses, in a big house. Tempatnya sebelum kata nama atau selepas be (The house is big). Very dan really menguatkannya. Kata adjektif biasanya tidak menggantikan kata nama sendirian: the red one.",
+				"pattern": [
+					"satu bentuk untuk semua: a big house, a big dog, big houses, in a big house",
+					"sebelum kata nama atau selepas be: an old car – The car is old.",
+					"very / really + kata adjektif: a very good film, It's really cold."
+				],
+				"body": [
+					"Kata adjektif bahasa Inggeris sentiasa sama bentuknya, tidak kira jantina, bilangan atau kasus: a big house (sebuah rumah besar), a big dog (seekor anjing besar), big houses (rumah-rumah besar), in a big house (di dalam sebuah rumah besar). Tiada akhiran yang perlu ditambah, dan dalam bentuk jamak pun kata adjektif tidak mendapat -s: new shoes (kasut baharu), bukan news shoes. Hanya kata nama yang mendapat -s jamak. Kata adjektif juga tidak digandakan seperti besar-besar dalam rumahnya besar-besar: The houses are big. Hal ini memudahkan pelajar; yang perlu diberi perhatian ialah susunan kata.",
+					"Kata adjektif terletak sama ada betul-betul sebelum kata nama, an old car (sebuah kereta lama), atau selepas bentuk be: The car is old (kereta itu sudah lama). Susunan ini terbalik daripada bahasa Melayu, yang meletakkan kata adjektif selepas kata nama (kereta lama); a car old salah. Dalam ayat kedua, jangan gugurkan be: The car old salah. Beberapa kata adjektif boleh disusun bersebelahan sebelum kata nama: She's got long dark hair (rambutnya panjang dan gelap). Perhatikan bahawa hair (rambut) di sini berbentuk tunggal dalam bahasa Inggeris.",
+					"Dengan very (sangat) dan really (memang, betul-betul), anda menguatkan kata adjektif: a very good film (filem yang sangat bagus), It's really cold today (hari ini memang sejuk betul). Really kedengaran sedikit lebih santai daripada very. Much (banyak) tidak sesuai di sini; much good atau much cold salah.",
+					"Dalam bahasa Inggeris, kata adjektif biasanya tidak berdiri sendiri sebagai ganti kata nama. Apabila anda mengatakan saya ambil yang merah dalam bahasa Melayu, bahasa Inggeris memerlukan kata one (satu, di sini bermaksud yang): I'll take the red one, I prefer the red one (saya lebih suka yang merah). Maklumat lanjut tentang one ada dalam pelajaran yang kemudian."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "They live in a big house near the sea.",
+						"translation": "Mereka tinggal di sebuah rumah besar berhampiran laut.",
+						"focus": "a big house",
+						"distractors": [
+							"a house big",
+							"a bigs house",
+							"big a house"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "I need some new shoes.",
+						"translation": "Saya memerlukan kasut baharu.",
+						"focus": "new",
+						"distractors": [
+							"news",
+							"newes",
+							"new's"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "The coffee here is very good.",
+						"translation": "Kopi di sini sangat sedap.",
+						"focus": "very good",
+						"distractors": [
+							"much good",
+							"very much good",
+							"good very"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Their garden is beautiful in summer.",
+						"translation": "Taman mereka cantik pada musim panas.",
+						"focus": "beautiful",
+						"distractors": [
+							"beautifully",
+							"beautifuls",
+							"beauty"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "She's got long dark hair.",
+						"translation": "Rambutnya panjang dan gelap.",
+						"focus": "long dark",
+						"distractors": [
+							"longe dark",
+							"longs darks",
+							"dark longs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "It's really cold today.",
+						"translation": "Hari ini memang sejuk betul.",
+						"focus": "really cold",
+						"distractors": [
+							"really colds",
+							"much cold",
+							"cold really"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "My grandparents have got two old cats.",
+						"translation": "Datuk dan nenek saya mempunyai dua ekor kucing tua.",
+						"focus": "old",
+						"distractors": [
+							"olds",
+							"olde",
+							"old's"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "I don't like the blue shirt. I prefer the red one.",
+						"translation": "Saya tidak suka kemeja biru itu. Saya lebih suka yang merah.",
+						"focus": "one",
+						"distractors": [
+							"this",
+							"it",
+							"that"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"big",
+					"small",
+					"old",
+					"new",
+					"very",
+					"really"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "in, on, at: where things are",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "in, on, at dan kata sendi nama lain: di mana sesuatu berada",
+				"summary": "In untuk bahagian dalam (in the box, in London), on untuk permukaan (on the table, on the wall) serta bas dan kereta api, at untuk satu titik atau tempat kegiatan (at the door, at home, at work). Selain itu: under, next to, between, behind, in front of, opposite dan near.",
+				"pattern": [
+					"in: di dalam, bandar, negara (in the box, in London); on: permukaan (on the table, on the wall, on the bus)",
+					"at: di satu titik atau tempat (at the door, at home, at work, at school)",
+					"under, next to, between, behind, in front of, opposite, near"
+				],
+				"body": [
+					"Dalam bahasa Melayu, di sahaja sering mencukupi, tetapi bahasa Inggeris perlu memilih antara in, on dan at. In (di dalam, di) digunakan untuk sesuatu yang berada di bahagian dalam: in the box (di dalam kotak), in the kitchen (di dapur), in London, in Germany, in the car (di dalam kereta). On (di atas, pada) digunakan untuk permukaan, termasuk permukaan yang menegak: on the table (di atas meja), on the floor (di atas lantai), on the wall (di dinding). Awas: Benda yang tergantung di dinding ialah on the wall, bukan at the wall. Untuk bas, kereta api dan kapal terbang, orang juga menggunakan on: on the bus (di dalam bas), on the train (di dalam kereta api), on the plane (di dalam kapal terbang). Untuk kereta dan teksi, kekalkan in: in the car, in a taxi. Oleh sebab bahasa Melayu mengatakan di dalam bas, mudah tersilap mengatakan in the bus; ungkapan yang lazim ialah on the bus.",
+					"At (di, pada) digunakan untuk satu titik atau untuk tempat seseorang melakukan sesuatu: at the door (di pintu), at the bus stop (di perhentian bas), at a party (di sebuah parti). Yang digunakan tanpa artikel ialah at home (di rumah), at work (di tempat kerja) dan at school (di sekolah): She's at work (dia berada di tempat kerja). In home, at the work atau on work salah.",
+					"Kata sendi nama tempat yang lain: under (di bawah), next to (di sebelah), between (di antara), behind (di belakang), in front of (di hadapan), opposite (bertentangan dengan) dan near (berhampiran, dekat dengan). Untuk tempat, di hadapan ialah in front of, bukan before, yang biasanya bermaksud sebelum: Let's meet in front of the station (mari kita berjumpa di hadapan stesen). Selepas opposite dan near tiada of, dan juga tiada with walaupun bahasa Melayu menggunakan dengan: The bank is opposite the post office (bank itu bertentangan dengan pejabat pos), We live near York (kami tinggal berhampiran York). Sebaliknya, next to sentiasa memerlukan to: next to the window (di sebelah tingkap).",
+					"Beberapa ungkapan tetap digunakan tanpa the: in bed (di atas katil), at school, at work, at home dan dalam bahasa Inggeris British juga in hospital (di hospital, sebagai pesakit). Jadi, My grandmother is in hospital bermaksud nenek anda ialah pesakit di situ. Dalam bahasa Inggeris Amerika, orang mengatakan in the hospital."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "The chemist's is between the bank and the café.",
+						"translation": "Farmasi itu terletak di antara bank dengan kafe.",
+						"focus": "between",
+						"distractors": [
+							"among",
+							"next",
+							"from"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "There's a picture of my grandparents on the wall.",
+						"translation": "Ada gambar datuk dan nenek saya di dinding.",
+						"focus": "on",
+						"distractors": [
+							"in",
+							"at",
+							"onto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "I'm sorry, she isn't here. She's at work.",
+						"translation": "Maaf, dia tiada di sini. Dia berada di tempat kerja.",
+						"focus": "at work",
+						"distractors": [
+							"on work",
+							"at the work",
+							"by work"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "We live in a small village near York.",
+						"translation": "Kami tinggal di sebuah kampung kecil berhampiran York.",
+						"focus": "in",
+						"distractors": [
+							"at",
+							"on",
+							"to"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "Let's meet in front of the station at eight.",
+						"translation": "Mari kita berjumpa di hadapan stesen pada pukul lapan.",
+						"focus": "in front of",
+						"distractors": [
+							"before",
+							"in front",
+							"in the front of"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "My grandmother is in hospital with a broken leg.",
+						"translation": "Nenek saya dirawat di hospital kerana patah kaki.",
+						"focus": "in hospital",
+						"distractors": [
+							"at hospital",
+							"on hospital",
+							"by hospital"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "The bank is opposite the post office.",
+						"translation": "Bank itu bertentangan dengan pejabat pos.",
+						"focus": "opposite",
+						"distractors": [
+							"opposite of",
+							"in front",
+							"against"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-8",
+						"text": "Sorry, I can't hear you. I'm on the bus.",
+						"translation": "Maaf, saya tidak dapat mendengar suara awak. Saya di dalam bas.",
+						"focus": "on",
+						"distractors": [
+							"at",
+							"of",
+							"to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"in",
+					"on",
+					"at",
+					"under",
+					"next",
+					"between",
+					"behind",
+					"front",
+					"opposite",
+					"near",
+					"hospital",
+					"bed"
+				]
+			}
+		}
+	]
+}

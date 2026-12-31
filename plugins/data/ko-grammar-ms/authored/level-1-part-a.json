@@ -139,7 +139,7 @@
 					"soalan: 학생이에요? 뭐예요?"
 				],
 				"body": [
-					"이다 (ialah) menghubungkan kata nama dengan keterangan tentang apa atau siapa ia, dan ditulis bercantum dengan kata nama seperti akhiran. Dalam bahasa Melayu, kita boleh berkata “Saya pelajar” tanpa kata penghubung, tetapi dalam ayat Korea yang lengkap dan sopan, 이에요 atau 예요 diperlukan. Dalam gaya sopan, bentuknya 이에요 selepas kata nama yang berakhir dengan konsonan (선생님이에요, 한국 사람이에요) dan 예요 selepas kata nama yang berakhir dengan vokal (친구예요, 가수예요). Dengan tanda soal dan intonasi menaik, bentuk yang sama menjadi pertanyaan: 이거 뭐예요? (Ini apa?).",
+					"이다 (ialah) menghubungkan kata nama dengan keterangan tentang apa atau siapa ia, dan ditulis bercantum dengan kata nama seperti akhiran. Dalam bahasa Melayu, kita boleh berkata “Saya pelajar” tanpa kata pemeri, tetapi dalam ayat Korea yang lengkap dan sopan, 이에요 atau 예요 diperlukan. Dalam gaya sopan, bentuknya 이에요 selepas kata nama yang berakhir dengan konsonan (선생님이에요, 한국 사람이에요) dan 예요 selepas kata nama yang berakhir dengan vokal (친구예요, 가수예요). Dengan tanda soal dan intonasi menaik, bentuk yang sama menjadi pertanyaan: 이거 뭐예요? (Ini apa?).",
 					"Dua kesilapan yang biasa: 이에요 tidak digunakan dengan kata adjektif, kerana kata adjektif mempunyai akhiran sendiri (예뻐요, bukan 예쁘이에요), dan 이에요 tidak bermaksud “ada”, yang disebut 있어요. Perhatikan juga bahawa konsonan akhir dibawa ke 이: 책이에요 (disebut 채기에요), 집이에요 (disebut 지비에요). Selepas konsonan, tulis 이에요, jangan 이예요 (학생이에요, bukan 학생이예요); selepas vokal, tulis 예요. Bentuk nafinya ialah 아니에요 (pelajaran seterusnya)."
 				],
 				"examples": [
@@ -317,7 +317,7 @@
 						"id": "l1-anieyo-5",
 						"text": "아니요, 한국 사람이 아니에요.",
 						"reading": "아니요, 한국 싸라미 아니에요.",
-						"translation": "Tidak, saya bukan orang Korea.",
+						"translation": "Bukan, saya bukan orang Korea.",
 						"focus": "아니요",
 						"distractors": [
 							"아니오",
@@ -791,7 +791,7 @@
 				],
 				"body": [
 					"에 menandakan tempat dalam dua keadaan: tempat seseorang atau sesuatu berada, dengan 있다 dan 없다 (책이 가방에 있어요, buku ada di dalam beg), dan destinasi pergerakan, dengan kata kerja seperti 가다 (pergi), 오다 (datang), 다니다 (belajar atau bekerja di sesuatu tempat secara tetap) dan 도착하다 (tiba): 내일 부산에 가요 (Esok saya pergi ke Busan). Jadi, 에 meliputi “di” bagi keberadaan dan juga “ke”. 에 tidak berubah selepas konsonan atau vokal.",
-					"Apabila sesuatu perbuatan berlaku di sesuatu tempat, bahasa Korea menggunakan 에서 (lihat pelajaran tentang 에서). Penutur bahasa Melayu mudah tersilap di sini kerana “di” digunakan untuk kedua-duanya: 도서관에 가요 (Saya pergi ke perpustakaan) tetapi 도서관에서 공부해요 (Saya belajar di perpustakaan). Kata kedudukan bergabung dengan 에: 책상 위에 (di atas meja), 집 앞에 (di hadapan rumah), 가방 안에 (di dalam beg). Dalam pertuturan, 어디에 sering menjadi 어디 sahaja: 어디 가요?"
+					"Apabila sesuatu perbuatan berlaku di sesuatu tempat, bahasa Korea menggunakan 에서 (lihat pelajaran tentang 에서). Penutur bahasa Melayu mudah tersilap di sini kerana “di” digunakan untuk tempat sesuatu berada dan juga untuk tempat sesuatu dilakukan. Bandingkan: 도서관에 가요 (Saya pergi ke perpustakaan) tetapi 도서관에서 공부해요 (Saya belajar di perpustakaan). Kata kedudukan bergabung dengan 에: 책상 위에 (di atas meja), 집 앞에 (di hadapan rumah), 가방 안에 (di dalam beg). Dalam pertuturan, 어디에 sering menjadi 어디 sahaja: 어디 가요?"
 				],
 				"examples": [
 					{
@@ -1003,7 +1003,7 @@
 					"masa에 + tempat에 가요: 세 시에 학교에 가요"
 				],
 				"body": [
-					"에 yang menandakan tempat juga menandakan masa, seperti “pada” dalam bahasa Melayu: 아홉 시에 일어나요 (Saya bangun pada pukul sembilan), 토요일에 만나요 (Mari berjumpa pada hari Sabtu), 겨울에 추워요 (Cuaca sejuk pada musim sejuk). Kata masa biasanya berada dekat dengan permulaan ayat, sebelum tempat: 저는 아침 여덟 시에 회사에 가요.",
+					"에 yang menandakan tempat juga menandakan masa; bagi masa, padanannya dalam bahasa Melayu biasanya “pada”: 아홉 시에 일어나요 (Saya bangun pada pukul sembilan), 토요일에 만나요 (Mari berjumpa pada hari Sabtu), 겨울에 추워요 (Cuaca sejuk pada musim sejuk). Kata masa biasanya berada dekat dengan permulaan ayat, sebelum tempat: 저는 아침 여덟 시에 회사에 가요.",
 					"Beberapa kata masa yang kerap digunakan tidak mengambil 에: 오늘 (hari ini), 내일 (esok), 어제 (semalam), 지금 (sekarang), 매일 (setiap hari), 언제 (bila). Sebut 내일 만나요, bukan 내일에 만나요. Dengan 저녁 (waktu malam awal) dan 아침 (pagi), kedua-dua cara digunakan, tetapi bentuk dengan 에 lebih biasa: 저녁에 운동해요."
 				],
 				"examples": [

@@ -1,0 +1,2193 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Trapassato prossimo: the past before the past",
+			"lesson": {
+				"id": "b1-trapassato-prossimo",
+				"level": "b1",
+				"title": "Trapassato prossimo: kas įvyko dar anksčiau",
+				"summary": "Trapassato prossimo (avevo finito, ero uscita) rodo, kad vienas praeities įvykis buvo anksčiau už kitą: quando siamo arrivati, il treno era già partito. Jis sudaromas kaip passato prossimo, tik pagalbinis veiksmažodis yra imperfetto.",
+				"pattern": [
+					"avere arba essere imperfetto + dalyvis: avevo finito, eri partita, erano usciti",
+					"Quando siamo arrivati, il treno era già partito. (pirma partito, paskui arrivati)",
+					"già, mai, ancora, appena tarp abiejų dalių: non avevo mai visto il mare"
+				],
+				"body": [
+					"Trapassato prossimo yra vienu žingsniu į praeitį pastumtas passato prossimo. Imkite tą patį pagalbinį veiksmažodį, kurį vartotumėte passato prossimo, pasakykite jį imperfetto laiku ir pridėkite dalyvį: avevo, avevi, aveva, avevamo, avevate, avevano + finito; ero, eri, era, eravamo, eravate, erano + partito. Galioja viskas, ką jau žinote apie passato prossimo: dauguma judėjimo į kokią nors vietą arba būsenos kitimo veiksmažodžių ir visi sangrąžiniai veiksmažodžiai vartojami su essere, o su essere dalyvis derinamas su veiksniu (le ragazze erano già uscite, mi ero addormentata). Su avere dalyvis derinamas tik su prieš jį einančiu įvardžiu: l'avevo già vista.",
+					"Šis laikas vartojamas kalbant apie įvykį, kuris tuo praeities momentu, apie kurį pasakojate, jau buvo pasibaigęs. Quando siamo arrivati alla stazione, il treno era già partito: pirma išvyko traukinys, paskui atvykome mes. Palyginkite Quando siamo arrivati, il treno è partito: čia traukinys išvyksta po mūsų atvykimo, tuo metu, kai pasirodome. Trapassato taip pat nurodo praeities būsenos priežastį (Ero stanchissima perché la notte prima non avevo dormito), pirmą kartą, kai kas nors įvyko (Non avevo mai visto il mare prima di quel viaggio), ir tai, ką kas nors pasakė ar suprato apie ankstesnį įvykį (Marta mi ha detto che aveva perso le chiavi).",
+					"Trumpi prieveiksmiai, kaip ir passato prossimo, eina tarp pagalbinio veiksmažodžio ir dalyvio: avevo già mangiato, non era ancora tornato, non l'avevo mai sentito, ero appena uscito (buvau ką tik išėjęs). Romanuose ir istorijos knygose rasite ir trapassato remoto: ebbi finito, fu partito. Jis vartojamas tik laiko sakiniuose (po appena, dopo che, quando), kai pagrindiniame sakinyje yra passato remoto: Dopo che ebbe finito, uscì. Jį pakanka atpažinti; šnekamojoje kalboje jo niekas nevartoja.",
+					"Lietuvių kalboje yra panaši sudurtinė forma („traukinys jau buvo išvykęs“), bet dažnai pakanka būtojo kartinio laiko: „supratau, kad pamiršau piniginę“. Italų kalboje čia reikia trapassato: Mi sono accorto che avevo dimenticato il portafoglio. Jei liksite prie passato prossimo, įvykių eiliškumas bus neaiškus. Antras sunkumas: lietuvių kalboje pagalbinis veiksmažodis visada „būti“, o italų kalboje reikia rinktis: avevo nuotato ir avevo camminato, bet mi era piaciuto ir era costato molto. Pagalbinį veiksmažodį rinkitės taip pat kaip passato prossimo."
+				],
+				"examples": [
+					{
+						"id": "b1-trapassato-prossimo-1",
+						"text": "Quando siamo arrivati alla stazione, il treno era già partito.",
+						"translation": "Kai atvykome į stotį, traukinys jau buvo išvykęs.",
+						"focus": "era",
+						"distractors": [
+							"aveva",
+							"ha",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-2",
+						"text": "Ero stanchissima perché la notte prima non avevo dormito.",
+						"translation": "Buvau labai pavargusi, nes praėjusią naktį nebuvau miegojusi.",
+						"focus": "avevo dormito",
+						"distractors": [
+							"ero dormita",
+							"avevo dormita",
+							"avevo dormire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-3",
+						"text": "Marta mi ha detto che aveva perso le chiavi di casa.",
+						"translation": "Marta man pasakė, kad buvo pametusi namų raktus.",
+						"focus": "aveva perso",
+						"distractors": [
+							"era persa",
+							"aveva perdere",
+							"avevo persa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-4",
+						"text": "Non avevo mai visto il mare prima di quel viaggio.",
+						"reading": "/non aˈvevo ˈmai ˈvisto il ˈmare ˈprima di kwel ˈvjadd͡ʒo/",
+						"translation": "Iki tos kelionės niekada nebuvau matęs jūros.",
+						"focus": "avevo",
+						"distractors": [
+							"ero",
+							"abbia",
+							"avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-5",
+						"text": "Le ragazze erano già uscite quando ho chiamato.",
+						"translation": "Kai paskambinau, merginos jau buvo išėjusios.",
+						"focus": "uscite",
+						"distractors": [
+							"uscito",
+							"uscita",
+							"usciti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-6",
+						"text": "Mi sono accorto che avevo dimenticato il portafoglio a casa.",
+						"translation": "Supratau, kad buvau pamiršęs piniginę namie.",
+						"focus": "avevo dimenticato",
+						"distractors": [
+							"ero dimenticato",
+							"avevo dimenticata",
+							"avevo dimenticare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-7",
+						"text": "Avevo già letto quel libro, quindi non l'ho comprato.",
+						"translation": "Tą knygą jau buvau skaitęs, todėl jos nepirkau.",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"ancora",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Passato remoto: recognising it, and when Italians use it",
+			"lesson": {
+				"id": "b1-passato-remoto",
+				"level": "b1",
+				"title": "Passato remoto: kaip jį atpažinti knygose ir pietų italų kalboje",
+				"summary": "Passato remoto (parlò, fu, nacque) istorijoje, romanuose ir pasakose pasakoja apie pasibaigusius įvykius. Kasdienėje kalboje dauguma italų vartoja passato prossimo, o pietuose passato remoto girdimas ir šnekamojoje kalboje.",
+				"pattern": [
+					"-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono",
+					"-ere: credei (credetti), credé (credette), crederono (credettero) / -ire: partii, partì, partirono",
+					"netaisyklingi 1, 3, 6 asmenys: ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
+				],
+				"body": [
+					"Passato remoto yra rašytinių pasakojimų laikas. Taisyklingi veiksmažodžiai gauna galūnes -ai, -asti, -ò, -ammo, -aste, -arono (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, daugelis turi ir -etti, -ette, -ettero: credetti, credette) ir -ii, -isti, -ì, -immo, -iste, -irono (-ire). Daug dažnų veiksmažodžių yra netaisyklingi, bet beveik visada tų pačių trijų asmenų: io, lui/lei ir loro, o kitų asmenų formos taisyklingos: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Išmokite io formą, ir kitas pasidarysite patys: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere netaisyklingas visur: fui, fosti, fu, fummo, foste, furono.",
+					"Kur jį sutiksite: istorijoje (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), biografijose, laikraščiuose, kai pasakojama apie praeitį, ir kiekviename romane ar pasakoje (C'era una volta un re... Il principe salì sul cavallo e partì). Atkreipkite dėmesį, kad imperfetto ir čia lieka fono ir aprašymo laikas: C'era una volta, era un periodo difficile. Keičiasi tik įvykių laikas.",
+					"Šnekamojoje kalboje vartosena priklauso nuo regiono. Šiaurėje passato remoto iš pokalbių praktiškai išnyko: ieri ho visto un film. Toskanoje vartojami abu laikai, passato remoto – įvykiams, kurie jaučiami kaip tolimi. Didelėje pietų dalyje, Sicilijoje, Kalabrijoje ar Apulijoje, daug žmonių passato remoto vartoja kalbėdami apie bet kokį pasibaigusį įvykį, net vakarykštį: Ieri andai al mare. Tai regioninė vartosena. Besimokantiesiems kasdienius įvykius geriau pasakoti passato prossimo, o passato remoto palikti rašymui, istorijai ir skaitymui.",
+					"Atkreipkite dėmesį į kirtį. Taisyklingos loro formos kirčiuojamas balsis prieš -rono: parlàrono, arrivàrono, finìrono, credérono, ne taip kaip esamojo laiko pàrlano. Netaisyklingose loro formose kirčiuojamas kamienas: èbbero, fécero, dìssero. Formos su -ò, -é, -ì turi rašomą kirčio ženklą, kuris keičia reikšmę: parlo yra „kalbu“, parlò – „jis kalbėjo“. Netaisyklingas formas, tokias kaip fu (essere), fece (fare) ar ebbe (avere), sunku susieti su bendratimi, todėl mokykitės jų kaip atskirų žodžių. Lietuvių būtasis kartinis laikas tinka ir pokalbiui, ir romanui, o italų kalboje reikia rinktis: pokalbyje „buvau“ ir „turėjau“ yra ero, avevo ir sono stato, o ne fui ir ebbi."
+				],
+				"examples": [
+					{
+						"id": "b1-passato-remoto-1",
+						"text": "Dante nacque a Firenze nel 1265.",
+						"translation": "Dantė gimė Florencijoje 1265 metais.",
+						"focus": "nacque",
+						"distractors": [
+							"naque",
+							"nascè",
+							"nascì"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-2",
+						"text": "Il principe salì sul cavallo e partì.",
+						"translation": "Princas užsėdo ant žirgo ir išjojo.",
+						"focus": "partì",
+						"distractors": [
+							"partò",
+							"partiò",
+							"partette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-3",
+						"text": "Quando lo vide, capì subito che qualcosa non andava.",
+						"translation": "Kai jį pamatė, iškart suprato, kad kažkas negerai.",
+						"focus": "vide",
+						"distractors": [
+							"vedì",
+							"vise",
+							"vedò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-4",
+						"text": "Gli invitati arrivarono tardi e mangiarono in silenzio.",
+						"reading": "/ʎi inviˈtati arriˈvarono ˈtardi e manˈd͡ʒarono in siˈlɛnt͡sjo/",
+						"translation": "Svečiai atvyko vėlai ir valgė tylėdami.",
+						"focus": "arrivarono",
+						"distractors": [
+							"arrivorono",
+							"arrivarano",
+							"arrivettero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-5",
+						"text": "Nel 1946 gli italiani scelsero la repubblica.",
+						"translation": "1946 metais italai pasirinko respubliką.",
+						"focus": "scelsero",
+						"distractors": [
+							"scegliettero",
+							"scelserono",
+							"sceglirono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-6",
+						"text": "Ieri sera ho visto un film bellissimo.",
+						"translation": "Vakar vakare mačiau nuostabų filmą.",
+						"focus": "ho visto",
+						"distractors": [
+							"ho vista",
+							"ho vedere",
+							"sono visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-7",
+						"text": "Fu un periodo difficile, ma ebbero il coraggio di ricominciare.",
+						"translation": "Tai buvo sunkus laikotarpis, bet jie turėjo drąsos pradėti iš naujo.",
+						"focus": "ebbero",
+						"distractors": [
+							"ebberono",
+							"averono",
+							"abbero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-8",
+						"text": "Mi dissero che era tutto pronto.",
+						"translation": "Jie man pasakė, kad viskas paruošta.",
+						"focus": "dissero",
+						"distractors": [
+							"dicerono",
+							"disserono",
+							"dicettero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gerund: stare + gerund in the past, gerund as by and while",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "Gerundio: stavo facendo, stavo per ir sbagliando s'impara",
+				"summary": "Stavo facendo yra praeityje vykęs veiksmas, kurį nutraukia kitas; stavo per fare reiškia „jau ketinau, tuoj būčiau daręs“. Vienas gerundio pasako, kaip, kada arba kodėl: sbagliando s'impara, essendo stanco.",
+				"pattern": [
+					"stare imperfetto + gerundio: stavo uscendo quando ha squillato il telefono",
+					"stare per + bendratis: stavamo per partire (jau ruošėmės išvykti)",
+					"vienas gerundio, tas pats veiksnys: imparo guardando film / tornando a casa, ho incontrato Luca"
+				],
+				"body": [
+					"Gerundio baigiasi -ando, jei veiksmažodis yra -are, ir -endo, jei kitoks: parlando, leggendo, partendo, finendo. Keli veiksmažodžiai išlaiko senąjį kamieną, tą patį kaip imperfetto: facendo, dicendo, bevendo. Sto facendo jau vartojate kalbėdami apie tai, kas vyksta dabar. Praeityje ta pati konstrukcija vartojama imperfetto laiku, kai veiksmas vyko tuo metu, kai nutiko kas nors kita: Stavo uscendo di casa quando ha squillato il telefono. Passato prossimo laiku jos vartoti negalima: apie pasibaigusį laiko tarpą italai sako paprastu passato prossimo, Ieri ho studiato tutto il pomeriggio, ir niekada sono stato studiando. Būsenos veiksmažodžiai, tokie kaip sapere, avere ar essere, su stare + gerundio paprastai nevartojami.",
+					"Stare per + bendratis reiškia, kad veiksmas tuoj prasidės: Stavamo per partire quando ha cominciato a piovere; Sto per uscire, ti richiamo dopo. Romoje ir didelėje vidurio Italijos dalyje apie vykstantį veiksmą išgirsite stare a + bendratis, sto a mangià vietoj sto mangiando; tai regioninė vartosena, todėl laikykitės stare + gerundio.",
+					"Vienas gerundio pakeičia visą šalutinį sakinį, o jo veiksnys yra pagrindinio veiksmažodžio veiksnys. Jis atitinka lietuvių pusdalyvį su -damas, -dama. Gerundio pasako, kaip kas nors daroma: Ho imparato l'italiano guardando film in lingua originale (žiūrėdamas filmus), taip pat patarlė Sbagliando s'impara (iš klaidų mokomasi). Jis pasako, kada: Tornando a casa, ho incontrato Luca (grįždamas namo). Jis nurodo ir priežastį: Essendo stanco, sono rimasto a casa. Įvardžiai prijungiami gale: Ascoltandolo parlare, ho capito che era nervoso; su stare jie gali eiti priekyje arba gale: lo stavo guardando arba stavo guardandolo.",
+					"Gerundio nekaitomas: guardando tinka ir „žiūrėdamas“, ir „žiūrėdama“, ir „žiūrėdami“. Kur italams reikia bendraties, gerundio netinka: „mėgstu plaukioti“ yra mi piace nuotare, „prieš išvykstant“ – prima di partire, „ačiū, kad atėjai“ – grazie di essere venuto. Sto andando netinka ir ateičiai: „rytoj einu“ yra vado domani. Žiūrėkite veiksnio: L'ho visto uscendo reiškia „pamačiau jį išeidamas“ (išėjau aš), o ne „pamačiau jį išeinant“ (išėjo jis). Lietuvių kalboje šią reikšmę skiria pusdalyvis ir padalyvis, o italų gerundio paprastai siejamas su pagrindinio sakinio veiksniu. Jungtuko italų kalbai čia nereikia: Sbagliando s'impara."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Stavo uscendo di casa quando ha squillato il telefono.",
+						"translation": "Kaip tik ėjau iš namų, kai suskambo telefonas.",
+						"focus": "Stavo uscendo",
+						"distractors": [
+							"Sono stato uscendo",
+							"Stavo uscito",
+							"Sto uscendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Sbagliando s'impara.",
+						"translation": "Iš klaidų mokomasi. (pažodžiui: klystant išmokstama)",
+						"focus": "Sbagliando",
+						"distractors": [
+							"Sbagliato",
+							"Sbagliare",
+							"Sbaglando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Ho imparato l'italiano guardando film in lingua originale.",
+						"translation": "Italų kalbos išmokau žiūrėdamas filmus originalo kalba.",
+						"focus": "guardando",
+						"distractors": [
+							"guardare",
+							"guardato",
+							"guardendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Ieri ho studiato tutto il pomeriggio.",
+						"translation": "Vakar visą popietę mokiausi.",
+						"focus": "ho studiato",
+						"distractors": [
+							"sono stato studiando",
+							"stavo studiato",
+							"ho stato studiando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "Essendo stanco, sono rimasto a casa.",
+						"translation": "Būdamas pavargęs, likau namie.",
+						"focus": "Essendo",
+						"distractors": [
+							"Essente",
+							"Essere",
+							"Essuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Tornando a casa, ho incontrato Luca.",
+						"reading": "/torˈnando a ˈkasa ɔ iŋkonˈtrato ˈluka/",
+						"translation": "Grįždamas namo sutikau Luką.",
+						"focus": "Tornando",
+						"distractors": [
+							"Tornare",
+							"Tornendo",
+							"Tornante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Stavamo per partire quando ha cominciato a piovere.",
+						"translation": "Jau ruošėmės išvykti, kai pradėjo lyti.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"che"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-8",
+						"text": "Ascoltandolo parlare, ho capito che era nervoso.",
+						"translation": "Klausydamasis, kaip jis kalba, supratau, kad jis nervinasi.",
+						"focus": "Ascoltandolo",
+						"distractors": [
+							"Lo ascoltando",
+							"Ascoltandogli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Futuro anteriore: after, and probability in the past",
+			"lesson": {
+				"id": "b1-futuro-anteriore",
+				"level": "b1",
+				"title": "Futuro anteriore: quando avrai finito ir sarà uscito",
+				"summary": "Futuro anteriore (avrò finito, sarà uscito) reiškia būsimą įvykį, kuris pasibaigs anksčiau už kitą, quando avrai finito, ir spėjimą apie praeitį: non risponde, sarà già uscito.",
+				"pattern": [
+					"avere arba essere futuro + dalyvis: avrò finito, sarai arrivata, saranno usciti",
+					"quando, appena, dopo che + futuro anteriore, paskui futuro: appena sarò arrivata, ti scriverò",
+					"spėjimas: sarà a casa (dabar) / sarà uscito (praeityje) / avrà avuto ottant'anni"
+				],
+				"body": [
+					"Futuro anteriore sudaromas kaip passato prossimo, tik pagalbinis veiksmažodis yra futuro: avrò, avrai, avrà, avremo, avrete, avranno + finito; sarò, sarai, sarà, saremo, sarete, saranno + partito, o su essere dalyvis derinamas kaip įprasta. Pirmoji jo paskirtis – būsimas veiksmas, kuris pasibaigs prieš kitą būsimą veiksmą, dažniausiai po quando, appena (kai tik) ir dopo che: Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò. Su entro nurodomas terminas: Entro venerdì avremo finito il lavoro.",
+					"Laisvai šnekėdami daug italų supaprastina ir sako quando finisci, chiamami arba appena arrivo, ti scrivo, esamuoju laiku. Tai įprasta ir taisyklinga; futuro anteriore yra kruopštesnis variantas, jį rasite skaitydami. Išgirsite ir passato prossimo: quando hai finito, chiamami; šnekamojoje kalboje tai dažna, bet rašydami vartokite futuro anteriore.",
+					"Antroji paskirtis pokalbiuose labai dažna: spėjimas apie praeitį. Kaip futuro reiškia spėjimą apie dabartį (Sarà a casa, a quest'ora: šiuo metu jis turbūt namie), taip futuro anteriore reiškia spėjimą apie tai, kas jau įvyko: Non risponde al telefono: sarà già uscito (turbūt jau išėjo); Quando l'ho conosciuto, avrà avuto più di ottant'anni. Taip italai ir garsiai klausia savęs: Dove avrò messo gli occhiali? (Kur aš galėjau padėti akinius?) Deve essere uscito reiškia beveik tą patį, ir abu variantai šnekamojoje kalboje dažni.",
+					"Lietuvių kalboje yra panaši sudurtinė forma, „kai būsi pabaigęs“, bet dažniausiai sakome tiesiog „kai pabaigsi“. Todėl lietuviai linkę vartoti paprastą futuro; jei norite aiškiai parodyti, kad vienas veiksmas baigsis prieš kitą, sakykite quando avrai finito. Spėjimą dažnai reiškiame žodžiu „turbūt“ arba „tikriausiai“ ir todėl pamirštame sarà uscito, kuris italų kalboje ne retesnis už deve essere uscito. Panašiai galima pasakyti ir lietuviškai, „jis bus jau išėjęs“, tik italai šią formą vartoja laisviau, tad jos nevenkite. Abiem atvejais lieka passato prossimo pagalbinis veiksmažodis: sarà uscito, avrà mangiato."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-anteriore-1",
+						"text": "Quando avrai finito i compiti, potrai uscire.",
+						"translation": "Kai būsi pabaigęs namų darbus, galėsi eiti į lauką.",
+						"focus": "avrai finito",
+						"distractors": [
+							"sarai finito",
+							"avrai finita",
+							"avrai finire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-2",
+						"text": "Non risponde al telefono: sarà già uscito.",
+						"translation": "Jis neatsiliepia telefonu: bus jau išėjęs.",
+						"focus": "sarà",
+						"distractors": [
+							"avrà",
+							"sia",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-3",
+						"text": "Dove avrò messo gli occhiali?",
+						"translation": "Kur aš galėjau padėti akinius? (spėjimas apie praeitį)",
+						"focus": "avrò messo",
+						"distractors": [
+							"sarò messo",
+							"avrò mettuto",
+							"avrò messi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-4",
+						"text": "Appena sarò arrivata a Roma, ti scriverò.",
+						"translation": "Kai tik būsiu atvykusi į Romą, tau parašysiu.",
+						"focus": "sarò arrivata",
+						"distractors": [
+							"avrò arrivata",
+							"avrò arrivato",
+							"sarò arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-5",
+						"text": "Sarà a casa, a quest'ora.",
+						"reading": "/saˈra a ˈkasa a kwesˈtora/",
+						"translation": "Šiuo metu jis turbūt bus namie.",
+						"focus": "Sarà",
+						"distractors": [
+							"Sia",
+							"Sarrà",
+							"Avrà"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-6",
+						"text": "Quando l'ho conosciuto, avrà avuto più di ottant'anni.",
+						"translation": "Kai su juo susipažinau, jam turbūt buvo daugiau kaip aštuoniasdešimt metų.",
+						"focus": "avrà avuto",
+						"distractors": [
+							"sarà avuto",
+							"avrà stato",
+							"avrà avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-7",
+						"text": "Entro venerdì avremo finito il lavoro.",
+						"translation": "Iki penktadienio būsime pabaigę darbą.",
+						"focus": "avremo finito",
+						"distractors": [
+							"saremo finiti",
+							"avremo finire",
+							"avessimo finito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Condizionale passato: regrets and the future in the past",
+			"lesson": {
+				"id": "b1-condizionale-passato",
+				"level": "b1",
+				"title": "Condizionale passato: avrei voluto ir ha detto che sarebbe venuto",
+				"summary": "Condizionale passato (avrei fatto, sarei venuto) pasako, kas būtų įvykę arba turėjo įvykti. Italai juo reiškia ir ateitį, žiūrint iš praeities: ha detto che sarebbe venuto, o lietuviai čia sako „ateis“.",
+				"pattern": [
+					"avere arba essere condizionale + dalyvis: avrei voluto, saresti venuta, avrebbero vinto",
+					"apgailestavimas ir priekaištas: avrei voluto, avrei potuto, avresti dovuto dirmelo",
+					"ateitis praeityje: Marco ha detto che sarebbe venuto (ne verrebbe)"
+				],
+				"body": [
+					"Pagalbinį veiksmažodį pasakykite condizionale forma ir pridėkite dalyvį: avrei, avresti, avrebbe, avremmo, avreste, avrebbero + fatto; sarei, saresti, sarebbe, saremmo, sareste, sarebbero + venuto, kuris derinamas kaip įprasta. Ši forma pasako, kas būtų įvykę, bet neįvyko: Al tuo posto, avrei accettato subito; Sarei venuto volentieri, ma avevo la febbre. Su modaliniais veiksmažodžiais ji reiškia apgailestavimą ir priekaištą: Avrei voluto studiare medicina (būčiau norėjęs studijuoti mediciną); Avrei potuto aiutarti (būčiau galėjęs tau padėti); Avresti dovuto dirmelo prima! (turėjai man tai pasakyti anksčiau).",
+					"Antroji paskirtis besimokančiuosius stebina: tai ateitis, į kurią žiūrima iš praeities momento. Marco ha detto che sarebbe venuto alla festa; Ero sicura che avrebbero vinto loro. Lietuviai čia vartoja paprastą būsimąjį laiką („Markas sakė, kad ateis“), o bendrinėje italų kalboje reikia condizionale passato, net jei vakarėlis dar neįvyko: Ieri mi ha detto che domani sarebbe passato. Šnekamojoje kalboje išgirsite ir imperfetto, ha detto che veniva; tai neformalu, bet dažna.",
+					"Laikraščiai šia forma praneša tai, kas nepatvirtinta: Secondo i giornali, il ladro sarebbe fuggito in Svizzera (vagis esą pabėgęs į Šveicariją). Taip žurnalistas atsiriboja nuo teiginio; lietuvių kalboje tam tinka dalyvis („pabėgęs“) arba žodeliai „esą“, „neva“. Sąlygos sakiniai, kurie vartojami su šia forma (se avessi saputo, sarei venuto), bus vėliau, kartu su congiuntivo trapassato.",
+					"Lietuviškas „turėjai pasakyti“ turi modalinį veiksmažodį būtuoju laiku, bet italų priekaištui reikia condizionale passato: avresti dovuto dire, avrei potuto fare. Nesakykite dovresti avere detto: italų kalboje tai tik spėjimas (dovresti averlo già ricevuto, jau turėtum būti tai gavęs). Pagalbinis veiksmažodis paprastai toks, kokio reikia bendračiai: avrei dovuto studiare, bet sarei dovuto partire. Dažniausia visų besimokančiųjų klaida yra ha detto che verrebbe: kartokite sarebbe venuto, kol ši forma ateis savaime. Avere arba essere rinkitės kaip passato prossimo: avrei camminato, bet mi sarebbe piaciuto."
+				],
+				"examples": [
+					{
+						"id": "b1-condizionale-passato-1",
+						"text": "Avrei voluto studiare medicina, ma non ho superato il test d'ingresso.",
+						"translation": "Būčiau norėjęs studijuoti mediciną, bet neišlaikiau stojamojo testo.",
+						"focus": "Avrei voluto",
+						"distractors": [
+							"Vorrei avuto",
+							"Avrei volere",
+							"Sarei voluto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-2",
+						"text": "Avresti dovuto dirmelo prima!",
+						"translation": "Turėjai man tai pasakyti anksčiau! (priekaištas)",
+						"focus": "Avresti dovuto",
+						"distractors": [
+							"Dovresti avere",
+							"Avresti dovere",
+							"Saresti dovuto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-3",
+						"text": "Sarei venuto volentieri, ma avevo la febbre.",
+						"translation": "Mielai būčiau atėjęs, bet turėjau temperatūros.",
+						"focus": "Sarei venuto",
+						"distractors": [
+							"Avrei venuto",
+							"Verrei stato",
+							"Sarei venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-4",
+						"text": "Marco ha detto che sarebbe venuto alla festa.",
+						"reading": "/ˈmarko a ˈdetto ke saˈrɛbbe veˈnuto alla ˈfɛsta/",
+						"translation": "Markas sakė, kad ateis į vakarėlį. (ateitis, žiūrint iš praeities)",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"avrebbe venuto",
+							"sarebbe venire"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-5",
+						"text": "Ero sicura che avrebbero vinto loro.",
+						"translation": "Buvau tikra, kad laimės jie. (ateitis, žiūrint iš praeities)",
+						"focus": "avrebbero vinto",
+						"distractors": [
+							"vincerebbero",
+							"sarebbero vinti",
+							"avrebbero vincere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-6",
+						"text": "Al tuo posto, avrei accettato subito.",
+						"translation": "Tavo vietoje būčiau iškart sutikęs.",
+						"focus": "avrei accettato",
+						"distractors": [
+							"avrei accettare",
+							"sarei accettato",
+							"accetterei avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-7",
+						"text": "Secondo i giornali, il ladro sarebbe fuggito in Svizzera.",
+						"translation": "Laikraščių teigimu, vagis esą pabėgęs į Šveicariją.",
+						"focus": "sarebbe fuggito",
+						"distractors": [
+							"avrebbe fuggito",
+							"sarebbe fuggire",
+							"sarebbe fuggita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Congiuntivo presente: forms",
+			"lesson": {
+				"id": "b1-subjunctive-present-forms",
+				"level": "b1",
+				"title": "Congiuntivo presente: formos",
+				"summary": "Congiuntivo presente sukeičia balsius: -are veiksmažodžiai gauna -i (parli), -ere ir -ire veiksmažodžiai gauna -a (prenda, parta, finisca). Netaisyklingi veiksmažodžiai daromi iš esamojo laiko io formos: faccio, faccia; vengo, venga.",
+				"pattern": [
+					"parlare: parli, parli, parli, parliamo, parliate, parlino",
+					"prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano / finire: finisca, finiscano",
+					"essere sia, avere abbia, andare vada, fare faccia, stare stia, dare dia, sapere sappia"
+				],
+				"body": [
+					"Congiuntivo yra nuosaka, kurią italai vartoja po nuomonės, noro ir jausmų veiksmažodžių bei po tam tikrų jungtukų; kur tiksliai, parodys kitos pamokos. Pirmiausia – formos. Taisyklingų veiksmažodžių imkite kamieną ir sukeiskite esamojo laiko balsį: -are veiksmažodžiai gauna -i, kiti -a. Parlare: che io parli, che tu parli, che lui parli, che noi parliamo, che voi parliate, che loro parlino. Prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano. Partire: parta, partiamo, partiate, partano. Veiksmažodžiai su -isc- išlaiko -isc- ten, kur jį turi esamasis laikas: finisca, finiamo, finiate, finiscano.",
+					"Sistemą lengvina trys dalykai. Visi trys vienaskaitos asmenys vienodi, todėl, jei neaišku, pridėkite veiksnį: è meglio che tu prenda un taxi. Noi forma tokia pati kaip esamojo laiko (che andiamo, che parliamo). Voi forma visada baigiasi -iate. Rašyba seka tarimą: iš cercare gauname cerchi, iš pagare – paghi, paghino; iš mangiare – mangi, iš studiare – studi, su viena i.",
+					"Daugumos netaisyklingų veiksmažodžių congiuntivo daromas iš esamojo laiko io formos: faccio, che faccia; vengo, venga; dico, dica; esco, esca; bevo, beva; posso, possa; voglio, voglia; devo, debba; piaccio, piaccia; rimango, rimanga. Noi ir voi formos daromos iš esamojo laiko noi kamieno: facciamo, facciate; veniamo, veniate. Šešis veiksmažodžius reikia tiesiog išmokti: essere (sia, siamo, siate, siano), avere (abbia, abbiamo, abbiate, abbiano), andare (vada, andiamo, andiate, vadano), stare (stia), dare (dia) ir sapere (sappia).",
+					"Nenustebkite išgirdę italus sakant che io vadi, che lui abbi arba che tu venghi: šios liaudiškos formos bendrinėje kalboje neteisingos, ir mokytojai jas taiso. Lietuvių kalboje po „manau, kad“ vartojama tiesioginė nuosaka, todėl lietuviai linkę ją palikti ir italų kalboje (penso che parla). Formų mokykitės su che priekyje, che io sia, che tu abbia, kaip vieno junginio."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-present-forms-1",
+						"text": "Penso che Luca parli bene il tedesco.",
+						"translation": "Manau, kad Luka gerai kalba vokiškai.",
+						"focus": "parli",
+						"distractors": [
+							"parle",
+							"parlia",
+							"parlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-2",
+						"text": "È meglio che tu prenda un taxi.",
+						"translation": "Geriau važiuok taksi. (kreipiamasi į tu)",
+						"focus": "prenda",
+						"distractors": [
+							"prende",
+							"prendia",
+							"prendessi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-3",
+						"text": "Voglio che i bambini finiscano i compiti prima di cena.",
+						"translation": "Noriu, kad vaikai baigtų namų darbus prieš vakarienę.",
+						"focus": "finiscano",
+						"distractors": [
+							"finino",
+							"finiscono",
+							"finischino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-4",
+						"text": "Spero che tu abbia ragione.",
+						"reading": "/ˈspɛro ke tu ˈabbja raˈd͡ʒone/",
+						"translation": "Tikiuosi, kad tu teisus.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"abbii"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-5",
+						"text": "Bisogna che andiamo subito.",
+						"translation": "Reikia, kad tuoj pat eitume.",
+						"focus": "andiamo",
+						"distractors": [
+							"vadiamo",
+							"andiammo",
+							"andassimo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-6",
+						"text": "Non credo che sia una buona idea.",
+						"translation": "Nemanau, kad tai gera mintis.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"esse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-7",
+						"text": "Il professore vuole che facciate attenzione.",
+						"translation": "Mokytojas nori, kad būtumėte dėmesingi.",
+						"focus": "facciate",
+						"distractors": [
+							"faciate",
+							"facete",
+							"faccete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-8",
+						"text": "Mi sembra strano che non paghino mai il conto.",
+						"translation": "Man atrodo keista, kad jie niekada nesumoka sąskaitos.",
+						"focus": "paghino",
+						"distractors": [
+							"pagino",
+							"paghano",
+							"pagini"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Congiuntivo: opinions and belief",
+			"lesson": {
+				"id": "b1-subjunctive-opinion",
+				"level": "b1",
+				"title": "Congiuntivo po nuomonės: penso che, credo che, mi sembra che",
+				"summary": "Po nuomonės ar įsitikinimo veiksmažodžių vartojamas congiuntivo: penso che abbia ragione, mi sembra che sia tardi. Po secondo me eina tiesioginė nuosaka, o kai veiksnys tas pats, italai renkasi penso di + bendratį.",
+				"pattern": [
+					"penso, credo, immagino, suppongo che + congiuntivo: credo che sia vero",
+					"mi sembra, mi pare, ho l'impressione, non sono sicuro che + congiuntivo",
+					"secondo me, per me + indicativo / tas pats veiksnys: penso di avere ragione"
+				],
+				"body": [
+					"Kai ką nors pateikiate kaip savo nuomonę, įsitikinimą ar įspūdį, o ne kaip faktą, po che italų kalboje vartojamas congiuntivo: Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità. Tas pats galioja klausimams apie kito nuomonę, Credi che domani piova?, ir abejonei: Non sono sicuro che Paolo venga stasera; Dubito che sia vero.",
+					"Secondo me ir per me taip pat reiškia nuomonę, bet tai ne veiksmažodžiai ir po jų nėra che, todėl vartojama tiesioginė nuosaka (indicativo): Secondo me, questo ristorante è troppo caro. Jei pradedate nuo penso che, pereikite prie congiuntivo: Penso che questo ristorante sia troppo caro. Kalbant apie būsimą įvykį, po penso che ir credo che bendrinei kalbai tinka ir futuro: Credo che domani pioverà yra taip pat taisyklinga kaip Credo che domani piova.",
+					"Kai abiejų dalių veiksnys tas pats, italai renkasi di + bendratį: Penso di avere ragione (manau, kad esu teisus), Credo di aver capito, Mi sembra di conoscerlo. Penso che io abbia ragione skamba sunkiai ir neįprastai. Mi sembra di + bendratis tinka tada, kai asmuo, kurį rodo mi, yra antrojo veiksmažodžio veiksnys: mi sembra di sognare.",
+					"Lietuvių kalboje čia vartojama tiesioginė nuosaka: „manau, kad jis teisus“. Todėl besimokantieji rašo penso che ha ragione. Tai išgirsite ir laisvoje šnekamojoje kalboje, bet raštu, darbe ir per bet kurį egzaminą tai laikoma klaida; prie to grįšime pamokoje apie tiesioginę nuosaką ir congiuntivo. Ne mažiau dažna ir priešinga klaida: išmokę taisyklę, besimokantieji vartoja congiuntivo po secondo me ir sono sicuro che. Atminkite, kad congiuntivo reikalauja nuomonės veiksmažodis, o ne pati nuomonės mintis."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-opinion-1",
+						"text": "Penso che Giulia abbia ragione.",
+						"translation": "Manau, kad Džulija teisi.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-2",
+						"text": "Secondo me, questo ristorante è troppo caro.",
+						"translation": "Mano nuomone, šis restoranas per brangus.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"essere",
+							"sii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-3",
+						"text": "Mi sembra che il treno sia in ritardo.",
+						"translation": "Man atrodo, kad traukinys vėluoja.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"siano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-4",
+						"text": "Credi che domani piova?",
+						"reading": "/ˈkredi ke doˈmani ˈpjɔva/",
+						"translation": "Ar manai, kad rytoj lis?",
+						"focus": "piova",
+						"distractors": [
+							"piovi",
+							"piovia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-5",
+						"text": "Non sono sicuro che Paolo venga stasera.",
+						"translation": "Nesu tikras, kad Paolas šį vakarą ateis.",
+						"focus": "venga",
+						"distractors": [
+							"vienga",
+							"venghi",
+							"vena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-6",
+						"text": "Penso di avere ragione.",
+						"translation": "Manau, kad esu teisus.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"per",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-7",
+						"text": "Immagino che siate stanchi dopo il viaggio.",
+						"translation": "Įsivaizduoju, kad po kelionės esate pavargę.",
+						"focus": "siate",
+						"distractors": [
+							"sieste",
+							"sate",
+							"siato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-8",
+						"text": "Ho l'impressione che non ci dica la verità.",
+						"translation": "Man susidarė įspūdis, kad jis mums nesako tiesos.",
+						"focus": "dica",
+						"distractors": [
+							"dichi",
+							"dicia",
+							"disca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Congiuntivo: wishes, requests and feelings",
+			"lesson": {
+				"id": "b1-subjunctive-will-emotion",
+				"level": "b1",
+				"title": "Congiuntivo po norų ir jausmų: voglio che, spero che, sono contento che",
+				"summary": "Po noro, vilties, baimės ir jausmų veiksmažodžių, kai antras veiksnys kitas, vartojama che + congiuntivo: voglio che tu venga, sono contenta che tu sia qui. Kai veiksnys tas pats, vartojama bendratis: voglio venire, spero di vederti.",
+				"pattern": [
+					"voglio, preferisco, spero, ho paura che + congiuntivo: voglio che tu venga",
+					"sono contento, mi dispiace, mi fa piacere, non vedo l'ora che + congiuntivo",
+					"tas pats veiksnys: voglio venire, spero di vederti, sono contento di essere qui"
+				],
+				"body": [
+					"Po volere ir preferire vartojama che + congiuntivo, kai nori vienas, o veikia kitas: Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione. Tas pats galioja vilčiai ir baimei (Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette) ir jausmams dėl to, ką daro kitas arba kas vyksta: Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate.",
+					"Kai veiksnys tas pats, nėra nei che, nei congiuntivo, tik bendratis. Volere, preferire ir desiderare ją prisijungia tiesiogiai: Voglio venire con te; Preferisco restare a casa. Sperare, avere paura ir jausmų posakiams reikia di: Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire. Voglio che io venga itališkai nesakoma.",
+					"Prašymas ar paliepimas ką nors daryti paprastai reiškiamas a + asmuo + di + bendratis: Ti chiedo di aspettare; Gli ho detto di stare zitto. Chiedere che + congiuntivo egzistuoja, bet tai oficialių prašymų kalba: Chiedo che la riunione sia rinviata. Po spero che, kai kalbama apie aiškią ateitį, galima vartoti ir futuro: Spero che domani farà bel tempo.",
+					"Su „noriu, kad“ lietuviams lengviau: sakome „noriu, kad tu ateitum“, taigi ir lietuvių kalboje tiesioginė nuosaka netinka. Itališkai voglio che vieni yra klaida, reikia Voglio che tu venga; taip pat neteisinga voglio te venire ir voglio tu vieni. Sunkiau su viltimi, baime ir jausmais: „tikiuosi, kad jums patinka“, „džiaugiuosi, kad tu čia“ lietuviškai turi tiesioginę nuosaką, o italų kalboje reikia congiuntivo. Besimokantieji pamiršta ir di po sperare: spero di vederti, o ne spero vederti."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-will-emotion-1",
+						"text": "Voglio che tu venga con me.",
+						"translation": "Noriu, kad tu eitum su manimi.",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vienga",
+							"venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-2",
+						"text": "Voglio venire con te.",
+						"translation": "Noriu eiti su tavimi.",
+						"focus": "venire",
+						"distractors": [
+							"vengo",
+							"venuto",
+							"di venire"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-3",
+						"text": "Spero che vi piaccia la torta.",
+						"reading": "/ˈspɛro ke vi ˈpjatt͡ʃa la ˈtorta/",
+						"translation": "Tikiuosi, kad jums patinka tortas.",
+						"focus": "piaccia",
+						"distractors": [
+							"piacia",
+							"piaccie",
+							"piacca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-4",
+						"text": "Sono contenta che tu sia qui.",
+						"translation": "Džiaugiuosi, kad tu čia.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"essa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-5",
+						"text": "Mi dispiace che tu non possa venire alla festa.",
+						"translation": "Gaila, kad negali ateiti į vakarėlį.",
+						"focus": "possa",
+						"distractors": [
+							"potia",
+							"posse",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-6",
+						"text": "Ho paura che il negozio chiuda prima delle sette.",
+						"translation": "Bijau, kad parduotuvė užsidaro anksčiau nei septintą.",
+						"focus": "chiuda",
+						"distractors": [
+							"chiudi",
+							"chiudia",
+							"chiusa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-7",
+						"text": "Spero di vederti presto.",
+						"translation": "Tikiuosi greitai tave pamatyti.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-8",
+						"text": "I miei genitori preferiscono che io torni a casa prima di mezzanotte.",
+						"translation": "Mano tėvai nori, kad grįžčiau namo iki vidurnakčio.",
+						"focus": "torni",
+						"distractors": [
+							"torna",
+							"tornia",
+							"tornare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Congiuntivo after impersonal expressions",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Congiuntivo po bisogna che, è importante che, è meglio che",
+				"summary": "Po beasmenių būtinybės, svarbos, galimybės ir vertinimo posakių vartojama che + congiuntivo, kai nurodomas veiksnys: bisogna che tu dorma di più. Be veiksnio vartojama paprasta bendratis: è importante dormire.",
+				"pattern": [
+					"bisogna, occorre, è necessario, è importante, è meglio che + congiuntivo",
+					"è possibile, è probabile, può darsi, è un peccato, è strano, basta che + congiuntivo",
+					"be veiksnio: è importante dormire (be di) / tikrumas: è vero che + indicativo"
+				],
+				"body": [
+					"Daug sakinių prasideda beasmeniu posakiu: bisogna, occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi (galbūt), è un peccato (gaila), è strano, è normale, basta (svarbu tik, kad). Kai kalbama apie konkretų asmenį ar įvykį, toliau eina che + congiuntivo: Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima.",
+					"Kai sakinys bendras ir nieko neįvardija, vartokite bendratį; po šių posakių prielinksnio prieš ją nėra: È importante dormire bene prima di un esame; Bisogna studiare; È meglio partire presto. È importante di dormire yra klaida. Su è + būdvardis asmenį galima nurodyti ir netiesioginio papildinio įvardžiu, paliekant bendratį (Mi è impossibile venire), bet kasdienėje kalboje įprasta che + congiuntivo.",
+					"Tikrumo posakiai elgiasi priešingai: po jų eina tiesioginė nuosaka, nes jie pateikia faktą: è vero che, è chiaro che, è evidente che, è certo che. È vero che Marco si è trasferito a Milano. Kai jie paneigiami arba jais abejojama, pereinama prie congiuntivo: Non è vero che sia partito. Daugiau tokių porų yra pamokoje apie tiesioginę nuosaką ir congiuntivo.",
+					"Lietuviškai galima pasakyti „tau svarbu miegoti“, su naudininku ir bendratimi. Italų kalboje taip sakoma retai, įprasta È importante che tu dorma, panašiai kaip „svarbu, kad tu miegotum“. Besimokantieji po „svarbu, kad“ palieka tiesioginę nuosaką: è importante che dormi neteisinga, sakykite è importante che tu dorma. Ypač atkreipkite dėmesį į bisogna che: jis reiškia „reikia, kad“, ir po jo congiuntivo vartojamas net greitai šnekant, o tiesioginė nuosaka italams čia skamba aiškiai neteisingai."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Bisogna che tu dorma di più.",
+						"translation": "Reikia, kad tu daugiau miegotum.",
+						"focus": "dorma",
+						"distractors": [
+							"dormi",
+							"dormisca",
+							"dormia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "È importante dormire bene prima di un esame.",
+						"translation": "Prieš egzaminą svarbu gerai išsimiegoti.",
+						"focus": "dormire",
+						"distractors": [
+							"di dormire",
+							"che dormire",
+							"dormendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "È meglio che partiate presto, c'è traffico.",
+						"translation": "Geriau išvažiuokite anksti, kelyje spūstys.",
+						"focus": "partiate",
+						"distractors": [
+							"partite",
+							"partiste",
+							"partiscate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "È possibile che stasera nevichi.",
+						"reading": "/ɛ posˈsibile ke staˈsera ˈneviki/",
+						"translation": "Gali būti, kad šįvakar snigs.",
+						"focus": "nevichi",
+						"distractors": [
+							"nevica",
+							"nevicchi",
+							"neva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Basta che tu mi avvisi prima.",
+						"translation": "Svarbu tik, kad mane iš anksto įspėtum.",
+						"focus": "avvisi",
+						"distractors": [
+							"avvisa",
+							"avvisassi",
+							"avvischi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "È vero che Marco si è trasferito a Milano.",
+						"translation": "Tiesa, kad Markas persikėlė į Milaną.",
+						"focus": "si è trasferito",
+						"distractors": [
+							"si sia trasferito",
+							"si fosse trasferito",
+							"si ha trasferito"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Può darsi che abbia ragione tu.",
+						"translation": "Gali būti, kad tu teisus.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "È un peccato che non restiate a cena.",
+						"translation": "Gaila, kad neliekate vakarienės.",
+						"focus": "restiate",
+						"distractors": [
+							"restate",
+							"restiete",
+							"restaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Congiuntivo after conjunctions",
+			"lesson": {
+				"id": "b1-subjunctive-conjunctions",
+				"level": "b1",
+				"title": "Congiuntivo po jungtukų: benché, affinché, prima che, senza che, a patto che",
+				"summary": "Po dalies jungtukų visada vartojamas congiuntivo: benché ir sebbene (nors), affinché (kad), prima che, senza che, a patto che ir purché (su sąlyga, kad), a meno che (nebent). Po anche se paprastai eina tiesioginė nuosaka.",
+				"pattern": [
+					"benché, sebbene, nonostante + congiuntivo / anche se + indicativo (paprastai)",
+					"affinché, prima che, senza che, a patto che, purché, a meno che non + congiuntivo",
+					"tas pats veiksnys: prima di partire, senza dire niente (bendratis)"
+				],
+				"body": [
+					"Kai kurie jungtukai reikalauja congiuntivo, kad ir koks būtų pagrindinis veiksmažodis. Nuolaida: benché, sebbene, nonostante (nors): Benché sia stanca, stasera esco con le amiche. Tikslas: affinché, taip pat perché, kai jis reiškia „kad, idant“: Te lo ripeto affinché tu lo capisca bene. Ankstesnis laikas: prima che: Torniamo a casa prima che cominci a piovere. Nebuvimas: senza che: Esco di casa senza che i miei genitori se ne accorgano. Sąlyga: a patto che, a condizione che, purché (su sąlyga, kad): Ti presto la macchina a patto che tu me la riporti stasera. Ir a meno che (nebent), dažniausiai su papildomu non, kuris nieko nepaneigia: Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+					"Anche se (net jei, nors) yra kasdienis benché atitikmuo, ir kalbant apie tikrus ar galimus įvykius po jo eina tiesioginė nuosaka: Anche se piove, andiamo al mare. Tik įsivaizduojamam atvejui reikia congiuntivo, ir tada imperfetto (tai vėlesnė tema): Anche se piovesse, andremmo al mare (net jei lytų, važiuotume prie jūros). Juos supainioti yra klasikinė klaida: ir benché è, ir anche se sia yra neteisinga. Perché yra tarsi du žodžiai viename: su tiesiogine nuosaka jis reiškia „nes“ (Resto a casa perché sono stanco), su congiuntivo – „kad“ (Parlo piano perché il bambino dorma). Po dopo che ir quando eina tiesioginė nuosaka.",
+					"Prima che ir senza che reikia dviejų skirtingų veiksnių. Kai veiksnys tas pats, vartokite prima di ir senza + bendratį: Prima di partire, chiudi bene le finestre; È uscito senza dire niente. Prima che tu parta tinka tik tada, kai pagrindinį veiksmą atlieka kas nors kitas: Ti chiamo prima che tu parta.",
+					"Lietuvių kalba padeda tik iš dalies. Kai reiškiamas tikslas ar sąlyga, sakome „kad suprastum“, „su sąlyga, kad grąžintum“, vadinasi, ir mes vartojame tariamąją nuosaką. Bet po „nors“ ir „nebent“ apie tikrus ar galimus dalykus dažnai vartojame tiesioginę nuosaką, todėl congiuntivo lengva pamiršti: „nors lyja“ yra benché piova. Kiekvieno jungtuko mokykitės kartu su veiksmažodžiu: prima che cominci, a patto che tu riporti. Kita dažna klaida yra prima che partire vietoj prima di partire. Kaip atsiminti: šie jungtukai kalba apie tai, kas dar neįvyko, ko norima arba kas vyksta nepaisant faktų."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-conjunctions-1",
+						"text": "Benché sia stanca, stasera esco con le amiche.",
+						"translation": "Nors esu pavargusi, šį vakarą einu kur nors su draugėmis.",
+						"focus": "sia",
+						"distractors": [
+							"sono",
+							"sii",
+							"essere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-2",
+						"text": "Anche se piove, andiamo al mare.",
+						"translation": "Net jei lyja, važiuojame prie jūros.",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovi",
+							"piovere"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-3",
+						"text": "Te lo ripeto affinché tu lo capisca bene.",
+						"translation": "Kartoju tau tai, kad gerai suprastum.",
+						"focus": "capisca",
+						"distractors": [
+							"capisci",
+							"capia",
+							"capiscia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-4",
+						"text": "Torniamo a casa prima che cominci a piovere.",
+						"reading": "/torˈnjamo a ˈkasa ˈprima ke koˈmint͡ʃi a ˈpjɔvere/",
+						"translation": "Grįžkime namo, kol nepradėjo lyti.",
+						"focus": "cominci",
+						"distractors": [
+							"comincia",
+							"cominca",
+							"cominciasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-5",
+						"text": "Prima di partire, spegni la luce.",
+						"translation": "Prieš išvykdamas išjunk šviesą.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"per"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-6",
+						"text": "Esco di casa senza che i miei genitori se ne accorgano.",
+						"translation": "Išeinu iš namų taip, kad tėvai to nepastebėtų.",
+						"focus": "accorgano",
+						"distractors": [
+							"accorgono",
+							"accorgino",
+							"accorghino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-7",
+						"text": "Ti presto la macchina a patto che tu me la riporti stasera.",
+						"translation": "Paskolinsiu tau automobilį su sąlyga, kad šįvakar man jį grąžintum.",
+						"focus": "riporti",
+						"distractors": [
+							"riporta",
+							"riportassi",
+							"riportare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-8",
+						"text": "Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+						"translation": "Rytoj atvažiuosiu, nebent bus traukinių streikas.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"essere",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Congiuntivo passato",
+			"lesson": {
+				"id": "b1-subjunctive-passato",
+				"level": "b1",
+				"title": "Congiuntivo passato: penso che sia partito",
+				"summary": "Congiuntivo passato (abbia fatto, sia partito) yra congiuntivo apie tai, kas jau įvyko: penso che sia partito ieri, sono contenta che tu sia venuto. Kai veiksnys tas pats: penso di aver sbagliato.",
+				"pattern": [
+					"avere arba essere congiuntivo + dalyvis: abbia capito, sia partita, siano entrati",
+					"anksčiau: penso che sia partito ieri / tuo pačiu metu ar vėliau: penso che parta domani",
+					"tas pats veiksnys: penso di aver sbagliato, sono contento di essere venuto"
+				],
+				"body": [
+					"Congiuntivo passato sudaromas kaip passato prossimo, tik pagalbinis veiksmažodis yra congiuntivo presente: abbia, abbia, abbia, abbiamo, abbiate, abbiano + capito; sia, sia, sia, siamo, siate, siano + partito. Pagalbinis veiksmažodis renkamas ir dalyvis derinamas kaip passato prossimo: sia partita, siano entrati, abbiamo visto.",
+					"Vartokite jį po tų pačių žodžių kaip congiuntivo presente, kai pagrindinis veiksmažodis yra esamojo laiko, o che sakinio įvykis buvo anksčiau. Palyginkite Penso che Anna arrivi domani (vėliau) ir Penso che Luca sia partito ieri sera (anksčiau). Tas pats su jausmais ir abejone: Sono contenta che tu sia venuto; Mi dispiace che non abbiate potuto venire; Non credo che abbiano capito la domanda; Sembra che i ladri siano entrati dalla finestra.",
+					"Jis vartojamas ir po aukščiausiojo laipsnio arba po il primo, l'unico: kruopščioje italų kalboje po jų eina congiuntivo: È il film più bello che io abbia mai visto; Sei l'unica persona che mi abbia capito. Kai abiejų dalių veiksnys tas pats, vartokite di + būtojo laiko bendratį, t. y. aver arba essere + dalyvį: Penso di aver sbagliato strada; Sono contento di essere venuto; Mi sembra di averlo già visto. Prieš dalyvį avere dažnai netenka galinio e: aver.",
+					"Lietuviškai sakome „manau, kad jis išvyko“, tiesiogine nuosaka, todėl norisi vartoti passato prossimo (penso che è partito); che sakinyje reikia sia partito. Laiką rinkitės pagal tai, kada įvyko įvykis: jei prieš galvojimo momentą – passato, jei tuo pačiu metu ar vėliau – presente. Liaudiškos formos, tokios kaip che abbino capito, bendrinėje italų kalboje neteisingos: loro forma yra abbiano. Congiuntivo po būtojo laiko pagrindinio veiksmažodžio, pensavo che fosse partito, yra kitas žingsnis, kartu su congiuntivo imperfetto ir trapassato."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-passato-1",
+						"text": "Penso che Luca sia partito ieri sera.",
+						"translation": "Manau, kad Luka išvyko vakar vakare.",
+						"focus": "sia partito",
+						"distractors": [
+							"abbia partito",
+							"sia partire",
+							"parta stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-2",
+						"text": "Sono contenta che tu sia venuto.",
+						"translation": "Džiaugiuosi, kad atėjai.",
+						"focus": "sia venuto",
+						"distractors": [
+							"abbia venuto",
+							"sia venire",
+							"sii venuto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-3",
+						"text": "È il film più bello che io abbia mai visto.",
+						"reading": "/ɛ il ˈfilm ˈpju ˈbɛllo ke ˈio ˈabbja ˈmai ˈvisto/",
+						"translation": "Tai gražiausias filmas, kokį esu kada nors matęs.",
+						"focus": "abbia",
+						"distractors": [
+							"sia",
+							"abbi",
+							"abbiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-4",
+						"text": "Penso che Anna arrivi domani.",
+						"translation": "Manau, kad Ana atvyks rytoj.",
+						"focus": "arrivi",
+						"distractors": [
+							"sia arrivata",
+							"abbia arrivato",
+							"arrivasse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-5",
+						"text": "Non credo che abbiano capito la domanda.",
+						"translation": "Nemanau, kad jie suprato klausimą.",
+						"focus": "abbiano capito",
+						"distractors": [
+							"siano capiti",
+							"abbiano capita",
+							"abbino capito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-6",
+						"text": "Mi dispiace che non abbiate potuto venire.",
+						"translation": "Gaila, kad negalėjote ateiti.",
+						"focus": "abbiate",
+						"distractors": [
+							"abbiete",
+							"avate",
+							"abbiati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-7",
+						"text": "Penso di aver sbagliato strada.",
+						"translation": "Manau, kad pasukau ne tuo keliu.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-8",
+						"text": "Sembra che i ladri siano entrati dalla finestra.",
+						"translation": "Atrodo, kad vagys įlipo pro langą.",
+						"focus": "siano entrati",
+						"distractors": [
+							"abbiano entrato",
+							"siano entrato",
+							"siano entrare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indicative or subjunctive? (so che, è vero che; spoken usage)",
+			"lesson": {
+				"id": "b1-indicative-or-subjunctive",
+				"level": "b1",
+				"title": "Tiesioginė nuosaka ar congiuntivo? So che hai ragione, penso che tu abbia ragione",
+				"summary": "Faktams ir tikrumui reikia tiesioginės nuosakos (so che, sono sicuro che, è vero che, siccome), nuomonei, abejonei, norams ir jausmams – congiuntivo. Šnekant po penso che dažnai girdima tiesioginė nuosaka, bet bendrinei kalbai ji netinka.",
+				"pattern": [
+					"tikrumas + indicativo: so che hai ragione, sono sicura che farà bel tempo",
+					"nuomonė ar abejonė + congiuntivo: penso che tu abbia ragione, non è vero che sia così",
+					"non so se + indicativo arba congiuntivo: non so se è / sia arrivata"
+				],
+				"body": [
+					"Pasirinkimas priklauso nuo to, kaip pateikiate turinį: kaip faktą ar kaip tai, kas netikra, norima arba jaučiama. Po žinojimo ir tikrumo veiksmažodžių bei posakių eina tiesioginė nuosaka: so che, sono sicuro che, è vero che, è chiaro che, vedo che, ho saputo che, ho sentito che. So che hai ragione, bet Penso che tu abbia ragione. Sono sicura che domani farà bel tempo; È chiaro che non vuole parlarne; Ho saputo che vi siete sposati! Tiesioginė nuosaka vartojama ir po priežasties bei laiko jungtukų: siccome, perché (nes), quando, dopo che: Siccome è tardi, ti accompagno a casa.",
+					"Neiginys ir abejonė tikrumą paverčia netikrumu, ir tada eina congiuntivo: Non è vero che gli italiani mangino pasta tutti i giorni; Non sono sicuro che sia così. Netiesioginiuose klausimuose su se, dove ar come galima ir viena, ir kita: Non so se Marta è già arrivata yra kasdienė italų kalba, Non so se Marta sia già arrivata – kruopštesnė. Po dire eina tiesioginė nuosaka, kai pranešamas faktas (Dice che è stanco), ir congiuntivo arba di + bendratis, kai liepiama (Digli di aspettare).",
+					"Laisvuose pokalbiuose visoje Italijoje po nuomonės veiksmažodžių išgirsite tiesioginę nuosaką: penso che è giusto, credo che ha ragione. Daug italų taip sako patys to nepastebėdami, bet tai laikoma nerūpestinga kalba: rašydami, per egzaminą, per darbo pokalbį ar oficialiame laiške vartokite congiuntivo. Po volere che, bisogna che, benché ir prima che tiesioginė nuosaka laikoma aiškia klaida net šnekamojoje kalboje. O congiuntivo nėra būdas skambėti mandagiau: po so che ar siccome jis tiesiog klaidingas.",
+					"Atradę congiuntivo, besimokantieji, kad ir kokia būtų jų gimtoji kalba, ima jo vartoti per daug: so che abbia ragione, secondo me sia vero, anche se piova. Paklauskite savęs paprastai: ar kalbantysis konstatuoja faktą, ar reiškia nuomonę, abejonę, norą, jausmą? Apytikris orientyras: jei lietuviškai galėtumėte pridėti „galbūt“ ar „turbūt“, italų kalboje greičiausiai reikės congiuntivo, jei sakote „žinau“ – tiesioginės nuosakos. Lietuviška nuosaka čia ne visada padeda: ir „žinau, kad tu teisus“, ir „manau, kad tu teisus“ lietuviškai skamba vienodai. Tiesioginę nuosaką laikykite įprastu pasirinkimu, o congiuntivo reikalaujančių žodžių mokykitės kaip sąrašo."
+				],
+				"examples": [
+					{
+						"id": "b1-indicative-or-subjunctive-1",
+						"text": "So che hai ragione.",
+						"translation": "Žinau, kad tu teisus.",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"abbi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-2",
+						"text": "Penso che tu abbia ragione.",
+						"translation": "Manau, kad tu teisus.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"avia"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-3",
+						"text": "Sono sicura che domani farà bel tempo.",
+						"translation": "Esu tikra, kad rytoj bus gražus oras.",
+						"focus": "farà",
+						"distractors": [
+							"farei",
+							"facesse",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-4",
+						"text": "Non è vero che gli italiani mangino pasta tutti i giorni.",
+						"translation": "Netiesa, kad italai kasdien valgo makaronus.",
+						"focus": "mangino",
+						"distractors": [
+							"mangiono",
+							"mangiino",
+							"mangiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-5",
+						"text": "È chiaro che non vuole parlarne.",
+						"translation": "Aišku, kad jis nenori apie tai kalbėti.",
+						"focus": "vuole",
+						"distractors": [
+							"voglia",
+							"volesse",
+							"vuoli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-6",
+						"text": "Non so se Marta sia già arrivata.",
+						"translation": "Nežinau, ar Marta jau atvyko.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"abbia",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-7",
+						"text": "Siccome è tardi, ti accompagno a casa.",
+						"reading": "/sikˈkome ɛ ˈtardi ti akkomˈpaɲɲo a ˈkasa/",
+						"translation": "Kadangi jau vėlu, palydėsiu tave namo.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"fosse",
+							"essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-8",
+						"text": "Ho saputo che vi siete sposati!",
+						"translation": "Sužinojau, kad jūs susituokėte!",
+						"focus": "siete",
+						"distractors": [
+							"siate",
+							"foste",
+							"abbiate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Relatives: il quale, chi, quello che, ciò che",
+			"lesson": {
+				"id": "b1-relative-extended",
+				"level": "b1",
+				"title": "Santykiniai įvardžiai: il quale, chi, quello che ir ciò che",
+				"summary": "Il quale (la quale, i quali, le quali) pakeičia che ir cui kruopščioje kalboje ir po prielinksnių. Chi reiškia „tas, kas; kiekvienas, kas“ ir vartojamas su vienaskaitos veiksmažodžiu. Quello che ir ciò che reiškia „tai, kas; tai, ką“.",
+				"pattern": [
+					"il quale, la quale, i quali, le quali: la ditta per la quale lavoro",
+					"chi + vienaskaitos veiksmažodis = tas, kas; tie, kurie: chi trova un amico trova un tesoro",
+					"quello che, ciò che, tutto quello che = tai, kas (ką); viskas, kas (ką)"
+				],
+				"body": [
+					"Il quale yra santykinis įvardis, kuris rodo giminę ir skaičių, su artikeliu priekyje: il quale, la quale, i quali, le quali. Po prielinksnio jis pakeičia cui, o artikelis susilieja su di, a, da, in ir su (del quale, alla quale): la ditta per la quale lavoro (per cui lavoro), i ragazzi con i quali vai in vacanza, il libro del quale ti ho parlato. Eidamas veiksniu jis gali pakeisti che tik kableliu atskirtame sakinyje, daugiausia raštu, ir praverčia, kai che būtų dviprasmiškas: La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale parodo, kad Londone gyvena sesuo. Kasdienėje kalboje natūralesni che ir cui.",
+					"Chi reiškia „tas, kas“, „kiekvienas, kas“. Žodis, su kuriuo jis siejamas, jau slypi jame pačiame, todėl daiktavardžio prieš jį nėra, o veiksmažodis visada vienaskaitos, net kai kalbama apie daug žmonių: Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire. Nepainiokite jo su klausiamuoju žodžiu: Chi è? klausia „kas?“, o čia chi sujungia du veiksmažodžius.",
+					"Reikšme „tai, kas; tai, ką“ vartokite quello che, o raštu ciò che: Non ho capito quello che hai detto; Ciò che conta è la salute. Su tutto: tutto quello che, tutto ciò che: Puoi prendere tutto quello che vuoi. Netiesioginiuose klausimuose tinka ir che cosa bei cosa (non so cosa vuoi), bet kaip sakinio veiksnys ar papildinys galimi tik quello che ir ciò che (arba quel che ir oficialesnis quanto): Quello che mi piace è il mare.",
+					"Lietuviškai galime pasakyti „nesupratau, ką pasakei“, vienu žodžiu, todėl lietuviams išsprūsta che hai detto arba tutto che vuoi; italų kalboje reikia quello che ir tutto quello che. Neverskite tokio „ką“ ar „ko“ vien žodžiu che: „tai, ko tau reikia“ yra quello che ti serve. Su chi kita bėda: lietuvių trečiasis asmuo neskiria skaičiaus („kas nori“, „jie nori“), ir, galvodami apie daug žmonių, besimokantieji rašo chi vogliono; veiksmažodis lieka vienaskaitos. Il quale lietuviams primena „kuris“, bet šnekėdami jį vartokite saikingai: ten, kur užtenka che, jis skamba oficialiai, beveik biurokratiškai."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-extended-1",
+						"text": "Chi trova un amico trova un tesoro.",
+						"translation": "Kas randa draugą, tas randa lobį.",
+						"focus": "Chi",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Il quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-2",
+						"text": "Ciò che conta è la salute.",
+						"reading": "/ˈt͡ʃɔ ke ˈkonta ɛ la saˈlute/",
+						"translation": "Svarbiausia yra sveikata. (pažodžiui: tai, kas svarbu, yra sveikata)",
+						"focus": "Ciò",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-3",
+						"text": "Non ho capito quello che hai detto.",
+						"translation": "Nesupratau to, ką pasakei.",
+						"focus": "quello",
+						"distractors": [
+							"quale",
+							"cui",
+							"chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-4",
+						"text": "La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale.",
+						"translation": "Marko sesuo, kuri gyvena Londone, per Kalėdas atvažiuos mūsų aplankyti.",
+						"focus": "la quale",
+						"distractors": [
+							"le quali",
+							"cui",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-5",
+						"text": "Questa è la ditta per la quale lavoro da dieci anni.",
+						"translation": "Tai įmonė, kurioje dirbu jau dešimt metų.",
+						"focus": "la quale",
+						"distractors": [
+							"che",
+							"il quale",
+							"chi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-6",
+						"text": "Chi vuole venire in gita deve iscriversi entro venerdì.",
+						"translation": "Kas nori važiuoti į ekskursiją, turi užsirašyti iki penktadienio.",
+						"focus": "vuole",
+						"distractors": [
+							"vogliono",
+							"volete",
+							"vuoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-7",
+						"text": "Puoi prendere tutto quello che vuoi.",
+						"translation": "Gali imti viską, ko tik nori.",
+						"focus": "quello",
+						"distractors": [
+							"che",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-8",
+						"text": "Ho conosciuto i ragazzi con i quali vai in vacanza.",
+						"translation": "Susipažinau su vaikinais, su kuriais važiuoji atostogauti.",
+						"focus": "i quali",
+						"distractors": [
+							"le quali",
+							"il quale",
+							"che"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Ne and ci with the passato prossimo; andarsene, farcela, metterci, volerci",
+			"lesson": {
+				"id": "b1-ne-ci-advanced",
+				"level": "b1",
+				"title": "Ne ir ci sudurtiniuose laikuose, andarsene, farcela, metterci, volerci",
+				"summary": "Su ne dalyvis derinamas su tuo, ką ne pakeičia: ne ho fatte cento. Ci eina prieš pagalbinį veiksmažodį: ci sono stato. Šiuos įvardžius turi keturi kasdieniai veiksmažodžiai: me ne vado, ce l'ho fatta, ci metto un'ora, ci vuole un'ora.",
+				"pattern": [
+					"ne + derinamas dalyvis: ne ho fatte cento / ci sono stato due volte",
+					"andarsene: me ne vado, se n'è andato / farcela: ce la faccio, ce l'ho fatta",
+					"metterci (asmuo): ci metto mezz'ora / volerci (dalykas): ci vuole un'ora, ci vogliono due ore"
+				],
+				"body": [
+					"Passato prossimo laiku ne ir ci, kaip ir kiti įvardžiai, eina prieš pagalbinį veiksmažodį. Kai ne reiškia kiekį, dalyvis derinamas su daiktavardžiu, kurį ne pakeičia: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. Išgirsite ir ne ho fatto, bet kruopščioje kalboje dalyvis derinamas. Vietą reiškiantis ci dalyvio nekeičia, lieka tik įprastas derinimas su essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+					"Andarsene reiškia „išeiti, pasišalinti“: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. Prieš ne sangrąžinis įvardis virsta me, te, se, ce, ve. Passato prossimo laiku vartojamas essere: me ne sono andata, se n'è andato senza salutare. Farcela reiškia „pajėgti, įveikti, spėti“ ir visada išlaiko la: ce la faccio, ce la fai; praeityje dalyvis derinamas su tuo la: ce l'ho fatta, niekada ce l'ho fatto.",
+					"Metterci ir volerci abu nusako, kiek laiko kas nors trunka, o skiria juos veiksnys. Metterci veiksnys yra asmuo (arba transporto priemonė: il treno ci mette tre ore), ir veiksmažodis derinamas su juo: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci veiksnys yra laikas arba reikalingas dalykas, todėl pagal jį veiksmažodis būna vienaskaitos arba daugiskaitos: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. Praeityje volerci vartojamas su essere ir derinamas: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+					"Lietuviškai sakome „man reikia pusvalandžio“, todėl norisi versti mi ci vuole mezz'ora. Taip pasakyti galima, bet kasdienis atsakymas yra ci metto mezz'ora, panašiai kaip „užtrunku pusvalandį“. Be to, „reikia“ lietuviškai nekaitomas pagal skaičių („reikia valandos“, „reikia trijų valandų“), todėl pamirštama daugiskaita: ci vuole tre ore yra klaida, kurią italai pastebi. Lietuviai linkę praleisti ir mažuosius įvardžius, nes lietuvių kalboje jų atitikmens dažnai nėra: vado yra „einu“, me ne vado – „aš jau eisiu, išeinu“, faccio – „darau“, ce la faccio – „pajėgiu, susitvarkau“."
+				],
+				"examples": [
+					{
+						"id": "b1-ne-ci-advanced-1",
+						"text": "Quante foto hai fatto? Ne ho fatte più di cento.",
+						"translation": "Kiek nuotraukų padarei? Padariau jų daugiau kaip šimtą.",
+						"focus": "fatte",
+						"distractors": [
+							"fatta",
+							"fatti",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-2",
+						"text": "Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+						"translation": "Ar esi kada buvęs Neapolyje? Taip, buvau ten du kartus.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"si",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-3",
+						"text": "È tardi, me ne vado.",
+						"reading": "/ɛ ˈtardi me ne ˈvado/",
+						"translation": "Jau vėlu, aš einu. (išeinu iš čia)",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"me ne va",
+							"ne me vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-4",
+						"text": "Ieri sera Luca se n'è andato senza salutare.",
+						"translation": "Vakar vakare Luka išėjo neatsisveikinęs.",
+						"focus": "se n'è andato",
+						"distractors": [
+							"se n'ha andato",
+							"si ne è andato",
+							"se ne andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-5",
+						"text": "Ce l'ho fatta: ho passato l'esame!",
+						"translation": "Man pavyko: išlaikiau egzaminą!",
+						"focus": "Ce l'ho fatta",
+						"distractors": [
+							"Ce l'ho fatto",
+							"Ci l'ho fatta",
+							"La ce ho fatta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-6",
+						"text": "Quanto ci metti per andare al lavoro? Ci metto mezz'ora.",
+						"translation": "Kiek laiko užtrunki, kol nuvyksti į darbą? Užtrunku pusvalandį.",
+						"focus": "metto",
+						"distractors": [
+							"voglio",
+							"vuoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-7",
+						"text": "Per fare il ragù ci vogliono almeno tre ore.",
+						"translation": "Ragu padažui paruošti reikia bent trijų valandų.",
+						"focus": "vogliono",
+						"distractors": [
+							"vuole",
+							"voglio",
+							"vogliamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-8",
+						"text": "Ci sono voluti due anni per finire la casa.",
+						"translation": "Namui pabaigti prireikė dvejų metų.",
+						"focus": "voluti",
+						"distractors": [
+							"voluto",
+							"volute",
+							"voluta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

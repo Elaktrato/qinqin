@@ -1,0 +1,2179 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Purpose: чтобы",
+			"lesson": {
+				"id": "b1-chtoby",
+				"level": "b1",
+				"title": "Tujuan: что́бы + infinitif atau bentuk kala lampau; для + genitif",
+				"summary": "Gunakan что́бы untuk menyatakan tujuan (supaya, agar, untuk). Selepas что́бы, gunakan infinitif jika pelakunya sama dan bentuk kala lampau jika pelakunya orang lain; sebelum kata nama, gunakan для + genitif.",
+				"pattern": [
+					"Я учу́ ру́сский, что́бы чита́ть кни́ги. (pelaku sama: infinitif)",
+					"Я говорю́ ме́дленно, что́бы ты по́нял. (pelaku lain: bentuk kala lampau)",
+					"Я купи́л цветы́ для ма́мы. (для + genitif)"
+				],
+				"body": [
+					"Что́бы (supaya, agar, untuk) menambahkan tujuan pada ayat. Kata ini menjawab soalan заче́м? (untuk apa?). Apabila orang yang sama melakukan kedua-dua perbuatan, letakkan infinitif selepas что́бы: Я учу́ ру́сский, что́бы чита́ть Толсто́го (Saya belajar bahasa Rusia supaya dapat membaca karya Tolstoy). А́нна встаёт ра́но, что́бы бе́гать в па́рке (Anna bangun awal untuk berlari di taman). Di sini tiada subjek baharu selepas что́бы, kerana subjek klausa utama yang melakukan perbuatan itu. Pisahkan klausa что́бы dengan koma: sebelum что́бы di tengah-tengah ayat, dan selepas seluruh klausa что́бы jika klausa itu berada di depan (Что́бы чита́ть Толсто́го, я учу́ ру́сский). Selepas kata kerja pergerakan, infinitif sahaja sering sudah memadai: Я пришёл помо́чь (Saya datang untuk membantu).",
+					"Apabila orang lain yang melakukan perbuatan itu, что́бы diikuti subjek dan kata kerja dalam bentuk kala lampau: Я говорю́ ме́дленно, что́бы ты по́нял (Saya bercakap perlahan-lahan supaya awak faham). Di sini bentuk itu tidak bermaksud masa lampau; ia hanya menunjukkan tujuan atau kehendak. Kata kerja menyesuaikan diri dengan subjeknya: что́бы ты по́нял, что́бы она́ поняла́, что́бы они́ по́няли. Untuk menyatakan sesuatu itu bagi siapa atau untuk apa, gunakan для + genitif (для кого́? для чего́?): Я купи́л пода́рок для бра́та (Saya membeli hadiah untuk abang saya). Э́та кни́га для дете́й (Buku ini untuk kanak-kanak). Selepas kata kerja pergerakan, “untuk mendapatkan atau mengambil sesuatu” ialah за + instrumental, bukan для: Я иду́ в магази́н за хле́бом (Saya pergi ke kedai untuk membeli roti).",
+					"Dalam bahasa Melayu, kata kerja selepas “supaya” tidak berubah, jadi penutur bahasa Melayu mudah tersilap memilih bentuk biasa: что́бы ты понима́ешь adalah salah. Infinitif bagi pelaku lain juga salah: что́бы ты поня́ть. Satu lagi perangkap ialah kata “untuk”, yang boleh hadir sebelum kata nama dan juga kata kerja (untuk emak, untuk membaca). Kata для hanya digunakan dengan kata nama dan kata ganti nama (для ма́мы, для тебя́). Sebelum kata kerja, anda memerlukan что́бы, atau bentuk yang lebih panjang для того́, что́бы: Я учу́ ру́сский для того́, что́бы чита́ть Толсто́го (Saya belajar bahasa Rusia untuk membaca karya Tolstoy). Ingat: dengan subjek baharu selepas что́бы, kata kerja sentiasa dalam bentuk kala lampau. Lihat contoh perbandingan: Мы говори́м ти́хо, что́бы ребёнок не просну́лся (Kami bercakap perlahan supaya bayi itu tidak terjaga). Yang mungkin terjaga ialah bayi itu, bukan kami, maka gunakan не просну́лся, bukan не просну́ться. Bezakan juga что́бы dengan что (bahawa): Я зна́ю, что он спит (Saya tahu bahawa dia sedang tidur) hanya menyampaikan fakta."
+				],
+				"examples": [
+					{
+						"id": "b1-chtoby-1",
+						"text": "Я учу русский, чтобы читать Толстого.",
+						"reading": "Я учу́ ру́сский, что́бы чита́ть Толсто́го.",
+						"translation": "Saya belajar bahasa Rusia supaya saya dapat membaca karya Tolstoy.",
+						"focus": "читать",
+						"distractors": [
+							"читал",
+							"читаю",
+							"читает"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-2",
+						"text": "Я говорю медленно, чтобы ты понял.",
+						"reading": "Я говорю́ ме́дленно, что́бы ты по́нял.",
+						"translation": "Saya bercakap perlahan-lahan supaya awak faham.",
+						"focus": "понял",
+						"distractors": [
+							"понять",
+							"понимаешь",
+							"поймёшь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-3",
+						"text": "Анна встаёт рано, чтобы бегать в парке.",
+						"reading": "А́нна встаёт ра́но, что́бы бе́гать в па́рке.",
+						"translation": "Anna bangun awal untuk berlari di taman.",
+						"focus": "чтобы",
+						"distractors": [
+							"что",
+							"потому что",
+							"поэтому"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-4",
+						"text": "Я купил подарок для брата.",
+						"reading": "Я купи́л пода́рок для бра́та.",
+						"translation": "Saya membeli hadiah untuk abang saya.",
+						"focus": "для брата",
+						"distractors": [
+							"для брат",
+							"для брату",
+							"для братом"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-5",
+						"text": "Папа купил машину, чтобы мы ездили на дачу.",
+						"reading": "Па́па купи́л маши́ну, что́бы мы е́здили на да́чу.",
+						"translation": "Ayah membeli kereta supaya kami dapat pergi ke dacha (rumah desa) dengan kereta.",
+						"focus": "ездили",
+						"distractors": [
+							"ездить",
+							"ездим",
+							"поедем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-6",
+						"text": "Мы говорим тихо, чтобы ребёнок не проснулся.",
+						"reading": "Мы говори́м ти́хо, что́бы ребёнок не просну́лся.",
+						"translation": "Kami bercakap perlahan supaya bayi itu tidak terjaga.",
+						"focus": "проснулся",
+						"distractors": [
+							"проснуться",
+							"проснётся",
+							"просыпается"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"чтобы"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Wanting someone else to act: хочу, чтобы…",
+			"lesson": {
+				"id": "b1-chtoby-want",
+				"level": "b1",
+				"title": "Mahu orang lain berbuat sesuatu: хочу́, что́бы ты позвони́л",
+				"summary": "Apabila anda mahu, meminta, menyuruh atau menasihati orang lain berbuat sesuatu, gunakan хоте́ть, проси́ть, сказа́ть atau сове́товать + что́бы + bentuk kala lampau. Untuk perbuatan anda sendiri, gunakan хоте́ть + infinitif.",
+				"pattern": [
+					"Я хочу́ позвони́ть. (saya sendiri yang melakukannya)",
+					"Я хочу́, что́бы ты позвони́л. (orang lain yang melakukannya)",
+					"Он сказа́л, что́бы я пришёл. (suruhan) / Он сказа́л, что придёт. (laporan)"
+				],
+				"body": [
+					"Dalam bahasa Melayu, kita berkata “Saya mahu awak menelefon”: orang itu dan kata kerjanya terus mengikut “mahu”. Bahasa Rusia tidak boleh berbuat demikian dengan infinitif. Apabila perbuatan itu milik orang lain, anda memerlukan satu klausa penuh dengan что́бы, subjeknya sendiri dan kata kerja dalam bentuk kala lampau: Ма́ма хо́чет, что́бы я позвони́л (Emak mahu saya menelefon). Kata kerja menyesuaikan diri dengan subjek baharu: что́бы я позвони́л (penutur lelaki), что́бы я позвони́ла (penutur perempuan), что́бы вы позвони́ли. Seperti pada ayat tujuan, bentuk lampau di sini tiada kaitan dengan masa lampau. Bandingkan: Я хочу́ позвони́ть (Saya mahu menelefon, saya sendiri yang akan melakukannya) dan Я хочу́, что́бы ты позвони́л (Saya mahu awak menelefon).",
+					"Pola yang sama digunakan dengan kata kerja meminta, menyuruh dan menasihati: проси́ть (meminta), сказа́ть (menyuruh, memberitahu), сове́товать (menasihati), serta bentuk perfektif попроси́ть dan посове́товать. Сказа́ть sudah pun perfektif; pasangan imperfektifnya ialah говори́ть: Ма́ма всегда́ говори́т, что́бы я надева́л ша́пку (Emak selalu menyuruh saya memakai topi). Учи́тель про́сит, что́бы мы говори́ли по-ру́сски (Guru meminta kami bertutur dalam bahasa Rusia). Врач посове́товал, что́бы он бо́льше гуля́л (Doktor menasihatkan supaya dia lebih banyak berjalan-jalan). Dengan проси́ть, сове́товать dan сказа́ть, anda juga boleh menggunakan orang + infinitif, dan dengan сове́товать pilihan inilah yang lebih lazim. Perhatikan kasusnya: проси́ть кого́? (akusatif): Я прошу́ тебя́ помо́чь; сове́товать кому́? (datif): Врач посове́товал ему́ бо́льше гуля́ть; сказа́ть кому́? (datif): Он сказа́л мне прийти́ в во́семь. Dengan хоте́ть, hal ini mustahil: jangan katakan хочу́ тебя́ прийти́; katakan Я хочу́, что́бы ты пришёл. Awas: Я хочу́ тебе́ позвони́ть betul, tetapi maksudnya “Saya mahu menelefon awak”: andalah yang menelefon.",
+					"Berhati-hatilah dengan сказа́ть, kerana kata ini boleh memperkenalkan dua perkara yang berbeza. Сказа́ть, что + kala biasa melaporkan kata-kata seseorang: А́нна сказа́ла, что придёт за́втра (Anna berkata bahawa dia akan datang esok). Inilah contoh perbandingan. Kata-kata asal Anna ialah Я приду́ (Saya akan datang), dan bahasa Rusia mengekalkan kala akan datang itu: придёт, sama seperti “akan” kekal dalam ayat Melayunya. Сказа́ть, что́бы + bentuk kala lampau pula menyampaikan suruhan atau permintaan: Он сказа́л, что́бы я пришёл в во́семь (Dia menyuruh saya datang pada pukul lapan). Satu suku kata kecil mengubah maksudnya, jadi dengarlah бы itu baik-baik. Selepas хочу́, что́бы jangan sekali-kali gunakan infinitif atau kala akan datang: что́бы ты отдохну́ть dan что́бы ты отдохнёшь kedua-duanya salah."
+				],
+				"examples": [
+					{
+						"id": "b1-chtoby-want-1",
+						"text": "Мама хочет, чтобы я позвонил.",
+						"reading": "Ма́ма хо́чет, что́бы я позвони́л.",
+						"translation": "Emak mahu saya menelefon.",
+						"focus": "позвонил",
+						"distractors": [
+							"позвонить",
+							"позвоню",
+							"позвонит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-want-2",
+						"text": "Я хочу отдохнуть в субботу.",
+						"reading": "Я хочу́ отдохну́ть в суббо́ту.",
+						"translation": "Saya mahu berehat pada hari Sabtu.",
+						"focus": "отдохнуть",
+						"distractors": [
+							"отдохнул",
+							"отдохну",
+							"отдохнёт"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-want-3",
+						"text": "Учитель просит, чтобы мы говорили по-русски.",
+						"reading": "Учи́тель про́сит, что́бы мы говори́ли по-ру́сски.",
+						"translation": "Guru meminta kami bertutur dalam bahasa Rusia.",
+						"focus": "говорили",
+						"distractors": [
+							"говорить",
+							"говорим",
+							"говорят"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-want-4",
+						"text": "Врач посоветовал, чтобы он больше гулял.",
+						"reading": "Врач посове́товал, что́бы он бо́льше гуля́л.",
+						"translation": "Doktor menasihatkan supaya dia lebih banyak berjalan-jalan.",
+						"focus": "гулял",
+						"distractors": [
+							"гулять",
+							"гуляет",
+							"гуляли"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-want-5",
+						"text": "Он сказал, чтобы я пришёл в восемь.",
+						"reading": "Он сказа́л, что́бы я пришёл в во́семь.",
+						"translation": "Dia menyuruh saya datang pada pukul lapan.",
+						"focus": "пришёл",
+						"distractors": [
+							"прийти",
+							"приду",
+							"придёт"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-want-6",
+						"text": "Анна сказала, что придёт завтра.",
+						"reading": "А́нна сказа́ла, что придёт за́втра.",
+						"translation": "Anna berkata bahawa dia akan datang esok.",
+						"focus": "что придёт",
+						"distractors": [
+							"чтобы придёт",
+							"что прийти",
+							"что пришла"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-chtoby-want-7",
+						"text": "Я хочу, чтобы вы прочитали эту статью.",
+						"reading": "Я хочу́, что́бы вы прочита́ли э́ту статью́.",
+						"translation": "Saya mahu anda membaca artikel ini.",
+						"focus": "прочитали",
+						"distractors": [
+							"прочитать",
+							"прочитаете",
+							"прочитаю"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"чтобы"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Real conditions: если",
+			"lesson": {
+				"id": "b1-esli",
+				"level": "b1",
+				"title": "Syarat yang nyata: е́сли + kala akan datang untuk syarat pada masa depan",
+				"summary": "Gunakan е́сли (kalau, jika) untuk syarat yang benar-benar boleh berlaku. Syarat pada masa depan memerlukan kala akan datang selepas е́сли, dan hasilnya kala akan datang atau imperatif; untuk kebenaran umum, kebiasaan dan hal yang benar sekarang, gunakan kala kini.",
+				"pattern": [
+					"Е́сли бу́дет вре́мя, я приду́.",
+					"Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+					"Е́сли идёт дождь, (то) мы сиди́м до́ма."
+				],
+				"body": [
+					"Е́сли (kalau, jika) memperkenalkan syarat yang benar-benar boleh berlaku. Yang sukar bagi penutur bahasa Melayu ialah kalanya. Dalam “Kalau ada masa, saya akan datang”, bahagian selepas “kalau” biasanya tidak memerlukan “akan”. Dalam bahasa Rusia, jika syarat itu terletak pada masa depan, kata kerja selepas е́сли juga dalam kala akan datang: Е́сли бу́дет вре́мя, я приду́ (Kalau ada masa, saya akan datang). Е́сли ты позвони́шь, я тебе́ всё расскажу́ (Kalau awak menelefon, saya akan menceritakan semuanya kepada awak). Pilih aspek seperti biasa: perfektif untuk satu perbuatan yang lengkap (позвони́шь, ку́пишь), бу́ду + infinitif imperfektif untuk proses atau kebiasaan (е́сли ты бу́дешь занима́ться ка́ждый день). Klausa utama boleh juga berbentuk imperatif: Е́сли уви́дишь А́нну, переда́й ей приве́т (Kalau awak berjumpa Anna, sampaikan salam kepadanya).",
+					"Untuk hal yang benar secara umum, yang berlaku secara tetap atau yang benar sekarang, gunakan kala kini selepas е́сли. Bagi kebenaran umum dan kebiasaan, klausa utama juga dalam kala kini: Е́сли идёт дождь, мы сиди́м до́ма (Kalau hujan, kami duduk di rumah). Е́сли я пью ко́фе ве́чером, я пло́хо сплю (Kalau saya minum kopi pada waktu malam, saya tidak lena tidur). Bagi hal yang benar sekarang, klausa utama sering berbentuk imperatif: Е́сли у тебя́ есть вре́мя, помоги́ мне (Kalau awak ada masa, tolonglah saya). Klausa е́сли boleh berada di depan atau di belakang. Jika di depan, klausa utama boleh bermula dengan то atau тогда́ (maka, kalau begitu): Е́сли ты не хо́чешь, то не ходи́. Тогда́ juga boleh merujuk kembali kepada seluruh ayat atau soalan sebelumnya: Ты уста́л? Тогда́ отдохни́. Letakkan koma di antara kedua-dua klausa.",
+					"Kesilapan yang paling lazim pada syarat masa depan ialah menggunakan kala kini atau kala lampau. Lihat contoh perbandingan: Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу (Kalau cuaca baik esok, kami akan pergi ke dacha). За́втра menunjukkan masa depan, jadi kedua-dua kata kerja dalam kala akan datang: бу́дет dan пое́дем, bukan была́ atau есть. Bezakan juga е́сли dengan maksud “sama ada”. Untuk maksud itu, bahasa Rusia menggunakan ли: Я не зна́ю, придёт ли он (Saya tidak tahu sama ada dia akan datang)."
+				],
+				"examples": [
+					{
+						"id": "b1-esli-1",
+						"text": "Если будет время, я приду.",
+						"reading": "Е́сли бу́дет вре́мя, я приду́.",
+						"translation": "Kalau ada masa nanti, saya akan datang.",
+						"focus": "будет",
+						"distractors": [
+							"было",
+							"будут",
+							"будешь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-esli-2",
+						"text": "Если ты позвонишь, я тебе всё расскажу.",
+						"reading": "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+						"translation": "Kalau awak menelefon, saya akan menceritakan semuanya kepada awak.",
+						"focus": "позвонишь",
+						"distractors": [
+							"позвонить",
+							"позвоню",
+							"позвонит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-esli-3",
+						"text": "Если идёт дождь, мы сидим дома.",
+						"reading": "Е́сли идёт дождь, мы сиди́м до́ма.",
+						"translation": "Kalau hujan, kami duduk di rumah. (kebiasaan)",
+						"focus": "сидим",
+						"distractors": [
+							"сидели",
+							"сидит",
+							"сиди"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-esli-4",
+						"text": "Если я завтра куплю билеты, мы пойдём в театр.",
+						"reading": "Е́сли я за́втра куплю́ биле́ты, мы пойдём в теа́тр.",
+						"translation": "Kalau saya membeli tiket esok, kami akan pergi ke teater.",
+						"focus": "куплю",
+						"distractors": [
+							"купил",
+							"купить",
+							"купит"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-esli-5",
+						"text": "Если ты не хочешь, то не ходи.",
+						"reading": "Е́сли ты не хо́чешь, то не ходи́.",
+						"translation": "Kalau awak tidak mahu, maka janganlah pergi.",
+						"focus": "то",
+						"distractors": [
+							"что",
+							"чтобы",
+							"потому"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-esli-6",
+						"text": "Ты устал? Тогда отдохни.",
+						"reading": "Ты уста́л? Тогда́ отдохни́.",
+						"translation": "Awak letih? Kalau begitu, berehatlah.",
+						"focus": "Тогда",
+						"distractors": [
+							"Если",
+							"Когда",
+							"Потому что"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-esli-7",
+						"text": "Если завтра будет хорошая погода, мы поедем на дачу.",
+						"reading": "Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу.",
+						"translation": "Kalau cuaca baik esok, kami akan pergi ke dacha (rumah desa).",
+						"focus": "будет",
+						"distractors": [
+							"была",
+							"есть",
+							"будут"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"если"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Unreal conditions: если бы",
+			"lesson": {
+				"id": "b1-by-unreal",
+				"level": "b1",
+				"title": "Syarat yang tidak nyata: е́сли бы + bentuk kala lampau, бы di kedua-dua bahagian",
+				"summary": "Gunakan е́сли бы untuk syarat yang tidak nyata: dibayangkan sekarang atau terlepas pada masa lampau. Kedua-dua bahagian mengambil bentuk kala lampau dengan бы. Tiada bentuk khas untuk masa lampau, jadi satu ayat boleh merujuk kepada masa kini atau masa lampau.",
+				"pattern": [
+					"Е́сли бы + bentuk kala lampau, (то) … бы + bentuk kala lampau",
+					"Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+					"Я бы пришёл, е́сли бы ты позвони́л."
+				],
+				"body": [
+					"Untuk membicarakan sesuatu yang tidak benar atau tidak berlaku, bahasa Rusia menggunakan е́сли бы pada bahagian syarat dan бы pada bahagian hasil, dan kata kerja di kedua-dua bahagian berada dalam bentuk kala lampau: Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (Kalaulah saya ada masa, tentu saya datang). Kata kerja menyesuaikan diri dengan subjeknya seperti dalam kala lampau biasa: я бы пришёл, она́ бы пришла́, мы бы пришли́. Бы sendiri tidak pernah berubah. Anda sudah menemui bentuk lampau ini selepas что́бы, dan itu bukan kebetulan: что́бы sebenarnya что + бы.",
+					"Bahasa Rusia tidak mempunyai bentuk khas untuk masa lampau di sini. Е́сли бы ты позвони́л, я бы тебе́ помо́г boleh bermaksud “Kalau awak menelefon sekarang, tentu saya membantu awak” (tetapi awak tidak menelefon) dan juga “Kalau awak menelefon semalam, tentu saya sudah membantu awak” (tetapi awak tidak menelefon). Konteks atau kata masa yang menentukannya: Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли. Di manakah letaknya бы? Pada bahagian syarat, ia terletak terus selepas е́сли. Dalam klausa utama, ia biasanya terletak selepas subjek atau selepas kata kerja: я бы пришёл atau я пришёл бы. Бы tidak pernah memulakan ayat. Бы juga boleh digunakan tanpa klausa е́сли, untuk hasrat, rasa kesal atau permintaan yang sopan: Я бы с удово́льствием пое́хал, но у меня́ нет де́нег (Saya memang suka hendak pergi, tetapi saya tidak ada wang). Я бы хоте́л ча́шку ко́фе (Saya ingin secawan kopi; penutur perempuan berkata хоте́ла) ialah cara yang sopan untuk meminta sesuatu.",
+					"Bandingkan syarat yang nyata dengan yang tidak nyata. Е́сли у меня́ бу́дет вре́мя, я приду́ (Kalau saya ada masa nanti, saya akan datang) ialah contoh perbandingan: hal itu mungkin, barangkali saya akan ada masa. Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (Kalaulah saya ada masa, tentu saya datang) bermaksud saya tidak ada masa, jadi saya tidak datang. Dalam bahasa Melayu, “kalau” boleh digunakan untuk kedua-duanya, tetapi bahasa Rusia mesti membezakannya. Dengan syarat nyata tentang masa depan, е́сли mengambil kala akan datang (бу́дет); dalam ayat seperti ini, е́сли бы mengambil bentuk kala lampau (бы́ло). Jangan campurkan: е́сли бы dengan kala akan datang ialah kesilapan, dan dalam ayat dengan е́сли бы, bahagian hasil juga memerlukan бы (е́сли бы… я бы пришёл, bukan е́сли бы… я приду́)."
+				],
+				"examples": [
+					{
+						"id": "b1-by-unreal-1",
+						"text": "Если бы у меня было время, я бы пришёл.",
+						"reading": "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+						"translation": "Kalaulah saya ada masa, tentu saya datang.",
+						"focus": "было",
+						"distractors": [
+							"будет",
+							"есть",
+							"была"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-unreal-2",
+						"text": "Если бы ты позвонил, я бы тебе помог.",
+						"reading": "Е́сли бы ты позвони́л, я бы тебе́ помо́г.",
+						"translation": "Kalaulah awak menelefon, tentu saya sudah membantu awak.",
+						"focus": "помог",
+						"distractors": [
+							"помогу",
+							"помогаю",
+							"помочь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-unreal-3",
+						"text": "Если бы вчера была хорошая погода, мы бы погуляли.",
+						"reading": "Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли.",
+						"translation": "Kalaulah cuaca baik semalam, tentu kami sudah pergi bersiar-siar.",
+						"focus": "погуляли",
+						"distractors": [
+							"погуляем",
+							"погулять",
+							"погулял"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-unreal-4",
+						"text": "Я бы с удовольствием поехал, но у меня нет денег.",
+						"reading": "Я бы с удово́льствием пое́хал, но у меня́ нет де́нег.",
+						"translation": "Saya memang suka hendak pergi, tetapi saya tidak ada wang.",
+						"focus": "поехал",
+						"distractors": [
+							"поеду",
+							"поехать",
+							"поедем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-unreal-5",
+						"text": "Если бы Мария жила в Москве, мы бы часто встречались.",
+						"reading": "Е́сли бы Мари́я жила́ в Москве́, мы бы ча́сто встреча́лись.",
+						"translation": "Kalaulah Maria tinggal di Moscow, tentu kami sering berjumpa.",
+						"focus": "жила",
+						"distractors": [
+							"живёт",
+							"будет жить",
+							"жил"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-unreal-6",
+						"text": "Если у меня будет время, я приду.",
+						"reading": "Е́сли у меня́ бу́дет вре́мя, я приду́.",
+						"translation": "Kalau saya ada masa nanti, saya akan datang.",
+						"focus": "будет",
+						"distractors": [
+							"было",
+							"будут"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"если",
+					"бы"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Wishes and polite requests with бы",
+			"lesson": {
+				"id": "b1-by-wish",
+				"level": "b1",
+				"title": "Hasrat dan permintaan sopan dengan бы: Я бы хоте́л…, Вы не могли́ бы…?",
+				"summary": "Бы dengan kata kerja kala lampau menjadikan hasrat, permintaan atau nasihat lebih lembut dan sopan: Я бы хоте́л… (Saya ingin…), Вы не могли́ бы…? (Bolehkah anda…?). Хорошо́ бы + infinitif bermaksud “alangkah baiknya jika…”.",
+				"pattern": [
+					"я бы хоте́л / я бы хоте́ла / мы бы хоте́ли + infinitif atau akusatif",
+					"Вы не могли́ бы + infinitif? / Ты не мог бы…? (kepada lelaki) / Ты не могла́ бы…? (kepada perempuan)",
+					"Хорошо́ бы + infinitif / Я бы на твоём ме́сте + kala lampau"
+				],
+				"body": [
+					"Anda sudah mengenali бы daripada syarat yang tidak nyata (е́сли бы). Partikel yang sama dengan kata kerja kala lampau juga melembutkan hasrat atau permintaan sehari-hari. Kata kerja menyesuaikan diri dengan subjek, seperti dalam kala lampau biasa: lelaki berkata я бы хоте́л, perempuan berkata я бы хоте́ла, sekumpulan orang berkata мы бы хоте́ли. Bentuknya lampau, tetapi maksudnya tentang masa kini atau masa depan. Бы ialah partikel pendek yang tidak mempunyai tekanan sendiri. Biasanya ia terletak selepas kata pertama atau terus selepas kata kerja: Я бы хоте́л ко́фе dan Я хоте́л бы ко́фе kedua-duanya betul.",
+					"Empat ungkapan merangkumi kebanyakan situasi. Я бы хоте́л(а)… (Saya ingin…) ialah cara sopan untuk menyatakan kehendak anda di kedai, kafe atau hotel; ia lebih lembut daripada я хочу́. Вы не могли́ бы…? (Bolehkah anda…?) ialah permintaan sopan yang lazim kepada orang yang tidak dikenali, diikuti infinitif: Вы не могли́ бы мне помо́чь? Permintaan yang sama juga sering didengar dengan susunan Не могли́ бы вы…? Dengan Вы, kata kerja sentiasa jamak, могли́, walaupun anda bercakap dengan seorang lelaki atau seorang perempuan sahaja. Не di sini tidak menafikan soalan itu; ia hanya menambah kesopanan. Kepada kawan, katakan Ты не мог бы…? kepada lelaki dan Ты не могла́ бы…? kepada perempuan. Di sini kata kerja mengikut ты, orang yang diminta, bukan jantina anda sendiri. Хорошо́ бы… (Alangkah baiknya jika…) ialah hasrat tanpa subjek, diikuti infinitif: Хорошо́ бы отдохну́ть. Я бы на твоём ме́сте… (Kalau saya di tempat awak…) memberikan nasihat: Я бы на твоём ме́сте позвони́л ему́. Kepada orang yang anda sapa dengan Вы, katakan на ва́шем ме́сте.",
+					"Pelajar sering terlupa бы dan menggunakan kala kini biasa. Я хочу́… dan Вы мо́жете…? tidak salah, tetapi Я хочу́… boleh kedengaran kasar kepada orang yang tidak dikenali, sedangkan Я бы хоте́л… dan Вы не могли́ бы…? lebih lembut dan lebih sopan daripada kedua-duanya. Kesilapan lain yang lazim ialah bentuk kata kerja: dalam ungkapan dengan subjek ini, бы memerlukan kata kerja dalam kala lampau (хоте́л, могли́, пошёл), bukan kala kini, jadi jangan sekali-kali katakan я бы хочу́. Ungkapan Хорошо́ бы… pula mengambil infinitif. Contoh perbandingan, Я хочу́ ко́фе с молоко́м, ialah kala kini biasa tanpa бы: pernyataan langsung tentang kehendak anda, sesuai dalam kalangan kawan dan keluarga. Tambahkan бы dan tukar kepada bentuk lampau, Я бы хоте́л ко́фе с молоко́м, maka hasrat yang sama menjadi permintaan sopan. Di kafe, anda juga akan sering mendengar Мне, пожа́луйста, ко́фе с молоко́м."
+				],
+				"examples": [
+					{
+						"id": "b1-by-wish-1",
+						"text": "Я бы хотел заказать столик на вечер.",
+						"reading": "Я бы хоте́л заказа́ть сто́лик на ве́чер.",
+						"translation": "Saya ingin menempah meja untuk malam ini.",
+						"focus": "хотел",
+						"distractors": [
+							"хочу",
+							"хотеть",
+							"хотим"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-wish-2",
+						"text": "Вы не могли бы закрыть окно?",
+						"reading": "Вы не могли́ бы закры́ть окно́?",
+						"translation": "Bolehkah anda tolong tutup tingkap?",
+						"focus": "могли",
+						"distractors": [
+							"можете",
+							"могут",
+							"мочь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-wish-3",
+						"text": "Хорошо бы поехать летом на море.",
+						"reading": "Хорошо́ бы пое́хать ле́том на мо́ре.",
+						"translation": "Alangkah baiknya jika dapat pergi ke tepi laut pada musim panas.",
+						"focus": "поехать",
+						"distractors": [
+							"поеду",
+							"поедем",
+							"поедет"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-wish-4",
+						"text": "Я бы на твоём месте пошёл к врачу.",
+						"reading": "Я бы на твоём ме́сте пошёл к врачу́.",
+						"translation": "Kalau saya di tempat awak, saya akan pergi berjumpa doktor.",
+						"focus": "пошёл",
+						"distractors": [
+							"пойду",
+							"иду",
+							"пойдёшь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-wish-5",
+						"text": "Мы бы хотели посмотреть эту квартиру.",
+						"reading": "Мы бы хоте́ли посмотре́ть э́ту кварти́ру.",
+						"translation": "Kami ingin melihat pangsapuri ini.",
+						"focus": "хотели",
+						"distractors": [
+							"хотим",
+							"хотел",
+							"хотеть"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-by-wish-6",
+						"text": "Я хочу кофе с молоком.",
+						"reading": "Я хочу́ ко́фе с молоко́м.",
+						"translation": "Saya mahu kopi dengan susu.",
+						"focus": "хочу",
+						"distractors": [
+							"хочет",
+							"хотим",
+							"хотеть"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"бы"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Indirect questions with ли",
+			"lesson": {
+				"id": "b1-li",
+				"level": "b1",
+				"title": "Soalan tak langsung dengan ли: Я не зна́ю, придёт ли он",
+				"summary": "Untuk memasukkan soalan ya/tidak ke dalam ayat, letakkan kata yang ditanyakan di awal klausa dan ли terus selepasnya: Я не зна́ю, придёт ли он (Saya tidak tahu sama ada dia akan datang). Jangan gunakan е́сли untuk “sama ada”.",
+				"pattern": [
+					"Я не зна́ю, + kata yang ditanyakan + ли + yang selebihnya: …, придёт ли он",
+					"Спроси́, до́ма ли Ма́ша. / Спроси́, Ма́ша ли звони́ла.",
+					"Скажи́, где ты живёшь. (kata tanya: tanpa ли)"
+				],
+				"body": [
+					"Apabila soalan ya/tidak menjadi sebahagian daripada ayat yang lebih panjang (Saya tidak tahu sama ada…, Tanyalah sama ada…), bahasa Rusia menggunakan partikel ли. Ambil soalan langsung Он придёт? Untuk menjadikannya tak langsung, letakkan kata yang ditanyakan di awal klausa dan ли terus selepasnya: Я не зна́ю, придёт ли он. Ли ialah partikel pendek tanpa tekanan sendiri; berbeza daripada “sama ada”, ia tidak pernah berada di tempat pertama dalam klausanya, dan ada koma sebelum klausa itu. Kata kerja yang lazim sebelumnya ialah знать, спра́шивать dan спроси́ть, по́мнить, понима́ть, serta ungkapan Мне интере́сно (Saya ingin tahu).",
+					"Kedudukan ли menunjukkan perkara yang ditanyakan. Biasanya kata kerja: Спроси́, рабо́тает ли магази́н в воскресе́нье (Tanyalah sama ada kedai itu buka pada hari Ahad). Tetapi kata lain juga boleh berada di depan jika itulah inti soalannya: Я не по́мню, в воскресе́нье ли рабо́тает магази́н (Saya tidak ingat sama ada pada hari Ahad kedai itu buka), atau Не зна́ю, Ива́н ли э́то сказа́л (Saya tidak tahu sama ada Ivan yang mengatakannya). Dengan есть, peraturannya sama: Спроси́, есть ли у них хлеб. Soalan dengan kata tanya (где, когда́, почему́, кто, что) mengekalkan kata itu dan tidak mengambil ли: Скажи́, где ты живёшь. Скажи́, когда́ начина́ется фильм. Seperti dalam cakap pindah, kata kerja tidak bertukar kepada kala lampau hanya kerana kata kerja utama lampau: Мы не зна́ли, есть ли у них свобо́дные места́ (Kami tidak tahu sama ada mereka mempunyai tempat duduk kosong). Soalan pada saat itu dalam kala kini: Есть у них свобо́дные места́? Dalam pertuturan harian, anda juga akan mendengar и́ли нет sebagai ganti ли: Я не зна́ю, придёт он и́ли нет.",
+					"Bezakan е́сли dengan ли. Jika maksudnya “dengan syarat”, gunakan е́сли: Е́сли он придёт, мы пойдём в кино́ (Kalau dia datang, kami akan pergi ke pawagam). Jika maksudnya “sama ada”, gunakan ли. Dalam perbualan Melayu, “kalau” kadang-kadang digunakan juga untuk “sama ada”, dan hal ini boleh membawa kepada ayat Я не зна́ю, е́сли он придёт, yang salah. Ujian ringkas: jika “sama ada” sesuai dalam ayat itu, anda memerlukan ли. Contoh perbandingan, Е́сли бу́дет дождь, мы оста́немся до́ма, ialah syarat yang nyata, jadi е́сли betul di situ dan ли mustahil."
+				],
+				"examples": [
+					{
+						"id": "b1-li-1",
+						"text": "Я не знаю, придёт ли он сегодня.",
+						"reading": "Я не зна́ю, придёт ли он сего́дня.",
+						"translation": "Saya tidak tahu sama ada dia akan datang hari ini.",
+						"focus": "придёт ли",
+						"distractors": [
+							"если придёт",
+							"ли придёт",
+							"придёт бы"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-li-2",
+						"text": "Спроси, работает ли магазин в воскресенье.",
+						"reading": "Спроси́, рабо́тает ли магази́н в воскресе́нье.",
+						"translation": "Tanyalah sama ada kedai itu buka pada hari Ahad.",
+						"focus": "ли",
+						"distractors": [
+							"если",
+							"что",
+							"бы"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-li-3",
+						"text": "Мы не знали, есть ли у них свободные места.",
+						"reading": "Мы не зна́ли, есть ли у них свобо́дные места́.",
+						"translation": "Kami tidak tahu sama ada mereka mempunyai tempat duduk kosong.",
+						"focus": "есть ли",
+						"distractors": [
+							"если есть",
+							"ли есть"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-li-4",
+						"text": "Не помню, Анна ли звонила вчера.",
+						"reading": "Не по́мню, А́нна ли звони́ла вчера́.",
+						"translation": "Saya tidak ingat sama ada Anna yang menelefon semalam.",
+						"focus": "Анна ли",
+						"distractors": [
+							"ли Анна",
+							"если Анна"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-li-5",
+						"text": "Скажи, где ты живёшь.",
+						"reading": "Скажи́, где ты живёшь.",
+						"translation": "Beritahulah saya di mana awak tinggal.",
+						"focus": "где",
+						"distractors": [
+							"ли",
+							"где ли"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-li-6",
+						"text": "Если будет дождь, мы останемся дома.",
+						"reading": "Е́сли бу́дет дождь, мы оста́немся до́ма.",
+						"translation": "Kalau hujan nanti, kami akan tinggal di rumah.",
+						"focus": "Если",
+						"distractors": [
+							"Ли",
+							"Чтобы",
+							"Бы"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ли"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Reported speech",
+			"lesson": {
+				"id": "b1-reported",
+				"level": "b1",
+				"title": "Cakap pindah: Он сказа́л, что уста́л",
+				"summary": "Untuk melaporkan kata-kata atau soalan seseorang, gunakan что untuk penyata, ли untuk soalan ya/tidak dan что́бы untuk permintaan. Kata kerja mengekalkan kala kata-kata asal: Она́ сказа́ла, что живёт в Москве́.",
+				"pattern": [
+					"Я уста́л. → Он сказа́л, что уста́л.",
+					"Ты придёшь? → Она́ спроси́ла, приду́ ли я.",
+					"Позвони́ мне! → Он попроси́л, что́бы я позвони́л ему́."
+				],
+				"body": [
+					"Cakap pindah menceritakan semula kata-kata seseorang: Dia berkata bahawa…, Dia bertanya sama ada…, Mereka meminta saya… Bahasa Rusia memilih kata penghubung mengikut jenis ayat asal. Ayat penyata mengambil что: Он сказа́л, что уста́л. Soalan ya/tidak mengambil ли selepas kata yang ditanyakan: Она́ спроси́ла, приду́ ли я. Soalan dengan kata tanya mengekalkan kata itu: Он спроси́л, где я живу́. Permintaan atau suruhan mengambil что́бы dengan bentuk kala lampau: Ма́ма попроси́ла, что́бы мы купи́ли хлеб. Sentiasa ada koma di antara kedua-dua bahagian ayat. Jika orang yang diminta disebut, infinitif sama lazimnya, tanpa klausa kedua: Ма́ма попроси́ла нас купи́ть хлеб. Что́бы juga digunakan dengan сказа́ть, dan di situ satu kata mengubah maksud: Он сказа́л, что́бы я позвони́л bermaksud “Dia menyuruh saya menelefon”, tetapi Он сказа́л, что я позвони́л bermaksud “Dia berkata bahawa saya telah menelefon”.",
+					"Perkara yang paling penting ialah kala. Kata kerja “berkata” memang lampau, tetapi itu tidak mengubah kala bahagian yang dilaporkan. Bahasa Rusia mengekalkan kala kata-kata asal, seolah-olah anda memetiknya: Она́ сказа́ла, что живёт в Москве́. Jika dia berkata “Saya akan menelefon”, laporkan Она́ сказа́ла, что позвони́т, bukan позвони́ла; “akan” dalam bahasa Melayu juga kekal: “Dia berkata bahawa dia akan menelefon”. Kala lampau pada bahagian yang dilaporkan biasanya bermaksud perbuatan itu berlaku sebelum kata-kata itu diucapkan. Он сказа́л, что уста́л ialah kes khas: ayat ini hanya mengulang kata-katanya Я уста́л, iaitu bentuk lampau yang digunakan dalam bahasa Rusia untuk “Saya letih”.",
+					"Yang berubah ialah kata ganti diri, seperti dalam bahasa Melayu: я menjadi он atau она́, мой menjadi его́ atau её, dan ты sering menjadi я. Свой tidak berubah: Ива́н berkata Я люблю́ свою́ рабо́ту, dan anda melaporkan Ива́н сказа́л, что лю́бит свою́ рабо́ту. Dengan его́ рабо́ту, maksudnya pekerjaan orang lain. Contoh perbandingan menunjukkan kesilapan yang lazim. О́льга сказа́ла, что рабо́тает в больни́це melaporkan kata-katanya Я рабо́таю в больни́це: dia bekerja di sana ketika dia mengatakannya. Jika anda menukar kata kerja itu kepada рабо́тала hanya kerana “berkata” itu lampau, maksudnya berubah: dia berkata bahawa dia pernah bekerja di sana dahulu."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-1",
+						"text": "Максим сказал, что устал.",
+						"reading": "Макси́м сказа́л, что уста́л.",
+						"translation": "Maxim berkata bahawa dia letih.",
+						"focus": "что",
+						"distractors": [
+							"чтобы",
+							"ли",
+							"если"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-2",
+						"text": "Она сказала, что живёт в Москве.",
+						"reading": "Она́ сказа́ла, что живёт в Москве́.",
+						"translation": "Dia berkata bahawa dia tinggal di Moscow. (kata-katanya: “Saya tinggal di Moscow”)",
+						"focus": "живёт",
+						"distractors": [
+							"жить",
+							"жил",
+							"живи"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-3",
+						"text": "Дмитрий спросил, приду ли я на вечеринку.",
+						"reading": "Дми́трий спроси́л, приду́ ли я на вечери́нку.",
+						"translation": "Dmitry bertanya sama ada saya akan datang ke majlis itu.",
+						"focus": "ли",
+						"distractors": [
+							"что",
+							"если",
+							"чтобы"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-4",
+						"text": "Мама попросила, чтобы мы купили хлеб.",
+						"reading": "Ма́ма попроси́ла, что́бы мы купи́ли хлеб.",
+						"translation": "Emak meminta supaya kami membeli roti.",
+						"focus": "чтобы",
+						"distractors": [
+							"что",
+							"ли",
+							"если"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-5",
+						"text": "Анна спросила меня, где я работаю.",
+						"reading": "А́нна спроси́ла меня́, где я рабо́таю.",
+						"translation": "Anna bertanya kepada saya di mana saya bekerja.",
+						"focus": "работаю",
+						"distractors": [
+							"работает",
+							"работаешь",
+							"работаем"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-6",
+						"text": "Он обещал, что позвонит завтра.",
+						"reading": "Он обеща́л, что позвони́т за́втра.",
+						"translation": "Dia berjanji bahawa dia akan menelefon esok.",
+						"focus": "позвонит",
+						"distractors": [
+							"позвонил",
+							"позвоню",
+							"позвонишь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-7",
+						"text": "Ольга сказала, что работает в больнице.",
+						"reading": "О́льга сказа́ла, что рабо́тает в больни́це.",
+						"translation": "Olga berkata bahawa dia bekerja di hospital. (kata-katanya: “Saya bekerja di hospital”)",
+						"focus": "работает",
+						"distractors": [
+							"работать",
+							"работал",
+							"работай"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Carrying and leading: нести, везти, вести",
+			"lesson": {
+				"id": "b1-carry",
+				"level": "b1",
+				"title": "Membawa dan memimpin: нести́, везти́, вести́",
+				"summary": "Нести́/носи́ть bermaksud membawa sambil berjalan kaki, везти́/вози́ть membawa dengan kenderaan, dan вести́/води́ть memimpin atau membawa orang berjalan kaki. Seperti идти́ dan ходи́ть, kata kerja pertama ialah satu perjalanan sehala, yang kedua perjalanan berulang atau pergi balik.",
+				"pattern": [
+					"нести́: несу́, несёшь, несу́т; нёс, несла́ / носи́ть: ношу́, но́сишь",
+					"везти́: везу́, везёшь; вёз, везла́ / вози́ть: вожу́, во́зишь",
+					"вести́: веду́, ведёшь; вёл, вела́ / води́ть: вожу́, во́дишь"
+				],
+				"body": [
+					"Ketiga-tiga pasangan ini berfungsi seperti идти́/ходи́ть dan е́хать/е́здить, tetapi anda menggerakkan sesuatu atau seseorang bersama-sama anda. Нести́ dan носи́ть bermaksud membawa dengan tangan sambil berjalan kaki: Я несу́ су́мку. Носи́ть juga bermaksud memakai: Она́ но́сит очки́ (Dia memakai cermin mata). Dengan maksud ini, ia tidak mempunyai pasangan sehala. Везти́ dan вози́ть bermaksud membawa sesuatu atau seseorang dengan kereta, bas atau kenderaan lain: Па́па везёт нас на вокза́л. Вести́ dan води́ть bermaksud memimpin atau membawa orang atau haiwan berjalan kaki: Ма́ма ведёт сы́на в шко́лу. Yang dibawa berada dalam akusatif (что? кого́?), dan destinasi menggunakan в atau на + akusatif, atau к + datif untuk orang (куда́? к кому́?): Я везу́ ба́бушку к врачу́.",
+					"Kata kerja pertama setiap pasangan (нести́, везти́, вести́) ialah satu perjalanan sehala yang berlaku sekarang atau pada saat tertentu: Я веду́ соба́ку в парк. Yang kedua (носи́ть, вози́ть, води́ть) untuk perjalanan berulang, perjalanan pergi balik dan kebiasaan: Ка́ждое у́тро я вожу́ дочь в де́тский сад. Perhatikan bahawa вожу́ ialah bentuk вози́ть dan juga води́ть, jadi ayat ini boleh bermaksud berjalan kaki atau dengan kereta; tambahkan пешко́м atau на маши́не jika hal itu penting. Bentuk lain berbeza: во́дишь / во́зишь, води́л / вози́л. Dalam kala kini, tekanan kata kerja sehala terletak pada akhiran (несу́, несёшь, везу́, веду́). Dalam bentuk lampau maskulin, нёс dan вёз tidak mempunyai -л, manakala вести́ menjadi вёл. Feminin dan jamak: несла́, несли́, везла́, везли́, вела́, вели́.",
+					"Ada dua perkara yang perlu diberi perhatian. Pertama, води́ть маши́ну bermaksud memandu kereta, iaitu pandai memandu atau biasa memandu: Он хорошо́ во́дит маши́ну (Dia pandai memandu kereta). Вести́ маши́ну bermaksud sedang memandu pada saat tertentu: Сейча́с маши́ну ведёт па́па (Sekarang ayah yang memandu). Tetapi “menghantar seseorang dengan kereta” ialah везти́ atau вози́ть: Па́па везёт нас на вокза́л (Ayah sedang menghantar kami ke stesen). Kedua, kata Melayu “membawa” boleh merangkumi ketiga-tiga kata kerja ini, tetapi dalam bahasa Rusia anda mesti memilih mengikut cara perjalanan dan sama ada orang itu berjalan bersama-sama anda. Contoh perbandingan, Ма́ма везёт сы́на в шко́лу на маши́не, berkenaan dengan kenderaan, jadi везти́ betul. Jika mereka berjalan kaki, gunakan Ма́ма ведёт сы́на в шко́лу, dan anak yang terlalu kecil untuk berjalan didukung: Па́па несёт сы́на на рука́х."
+				],
+				"examples": [
+					{
+						"id": "b1-carry-1",
+						"text": "Я несу тяжёлую сумку домой.",
+						"reading": "Я несу́ тяжёлую су́мку домо́й.",
+						"translation": "Saya sedang membawa pulang beg yang berat. (berjalan kaki)",
+						"focus": "несу",
+						"distractors": [
+							"несёт",
+							"несут",
+							"нести"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-carry-2",
+						"text": "Каждый день Иван возит детей в школу и обратно.",
+						"reading": "Ка́ждый день Ива́н во́зит дете́й в шко́лу и обра́тно.",
+						"translation": "Setiap hari Ivan menghantar anak-anak ke sekolah dan membawa mereka pulang dengan kereta.",
+						"focus": "возит",
+						"distractors": [
+							"везёт",
+							"возят",
+							"вожу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-carry-3",
+						"text": "Смотри, Мария ведёт собаку в парк.",
+						"reading": "Смотри́, Мари́я ведёт соба́ку в парк.",
+						"translation": "Lihat, Maria sedang membawa anjing berjalan ke taman.",
+						"focus": "ведёт",
+						"distractors": [
+							"водит",
+							"веду",
+							"ведут"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-carry-4",
+						"text": "Анна несла цветы, а Максим нёс торт.",
+						"reading": "А́нна несла́ цветы́, а Макси́м нёс торт.",
+						"translation": "Anna membawa bunga, manakala Maxim membawa kek. (di tangan, sambil berjalan)",
+						"focus": "несла",
+						"distractors": [
+							"нёс",
+							"несли",
+							"нести"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-carry-5",
+						"text": "Мой брат хорошо водит машину.",
+						"reading": "Мой брат хорошо́ во́дит маши́ну.",
+						"translation": "Abang saya pandai memandu kereta.",
+						"focus": "водит",
+						"distractors": [
+							"возит",
+							"носит",
+							"водят"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-carry-6",
+						"text": "Вчера я возил бабушку к врачу.",
+						"reading": "Вчера́ я вози́л ба́бушку к врачу́.",
+						"translation": "Semalam saya membawa nenek berjumpa doktor dengan kereta.",
+						"focus": "возил",
+						"distractors": [
+							"возит",
+							"вожу",
+							"возили"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-carry-7",
+						"text": "Мама везёт сына в школу на машине.",
+						"reading": "Ма́ма везёт сы́на в шко́лу на маши́не.",
+						"translation": "Emak sedang menghantar anak lelakinya ke sekolah dengan kereta.",
+						"focus": "везёт",
+						"distractors": [
+							"ведёт",
+							"несёт",
+							"везу"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"нести",
+					"носить",
+					"везти",
+					"возить",
+					"вести",
+					"водить"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "More prefixes of motion",
+			"lesson": {
+				"id": "b1-motion-prefixes-2",
+				"level": "b1",
+				"title": "Lagi awalan pergerakan: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́",
+				"summary": "Awalan pada идти́ dan е́хать memberikan arah kepada pergerakan: mendekati, menjauhi, melintasi, melalui, singgah, sampai ke, mengelilingi. Kebanyakannya mempunyai kata sendi nama yang tetap, jadi hafalkan bersama-sama: подойти́ к, отойти́ от, дойти́ до.",
+				"pattern": [
+					"подойти́ к + datif; отойти́ от + genitif; дойти́ до + genitif",
+					"перейти́ (че́рез) + akusatif; пройти́ ми́мо + genitif; обойти́ + akusatif",
+					"зайти́ в/на + akusatif (tempat); зайти́ к + datif (orang); зайти́ за + instrumental (untuk mengambil)"
+				],
+				"body": [
+					"Anda sudah mengenali при- (tiba), у- (pergi meninggalkan) dan по- (bertolak). Bahasa Rusia mempunyai lagi awalan seperti ini, dan setiap satunya memberikan arah kepada идти́ (berjalan kaki) atau е́хать (dengan kenderaan). Dengan идти́, kata kerja berakhir dengan -йти: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́. Selepas под-, от- dan об-, о ditambah sebelum -йти: подойти́, отойти́, обойти́. Dengan е́хать tiada о; sebaliknya, tanda keras ditulis selepas awalan-awalan ini: подъе́хать, отъе́хать, объе́хать, tetapi перее́хать, прое́хать, зае́хать, дое́хать. Bentuknya dibina seperti идти́ dengan awalan: lampau подошёл, подошла́, подошли́; akan datang подойду́, подойдёшь, подойду́т. Huruf й kekal dalam kala akan datang: пройду́, зайду́, дойду́. Hanya прийти́ yang kehilangannya: приду́, придёшь, приду́т. Semua ini kata kerja perfektif; pasangan imperfektifnya diterangkan dalam pelajaran berikutnya.",
+					"под-: mendekati; подойти́ к окну́ (pergi ke tepi tingkap), к + datif. от-: sebaliknya, menjauh sedikit; отойти́ от две́ри (beredar dari pintu), от + genitif. пере-: melintasi; перейти́ у́лицу atau перейти́ че́рез у́лицу; перее́хать juga bermaksud berpindah rumah: Мы перее́хали в но́вую кварти́ру. про-: melewati atau melalui; пройти́ ми́мо шко́лы (genitif), пройти́ че́рез парк; прое́хать свою́ остано́вку: terlepas hentian (tetapi прое́хать две остано́вки: menempuh dua hentian). за-: singgah; зайти́ в апте́ку, зайти́ на по́чту, зайти́ к дру́гу. Dengan за + instrumental, зайти́ bermaksud datang mengambil orang atau barang: Я зайду́ за тобо́й в семь. до-: sampai ke suatu titik; дойти́ до ста́нции. об-: mengelilingi atau mengelak; обойти́ дом, объе́хать про́бку (tanpa kata sendi nama). от- dan до- berulang sebagai kata sendi nama: отойти́ от, дойти́ до. Yang lain kebanyakannya berbeza: под- mengambil к, bukan под; за- mengambil в, на atau к, dan за hanya untuk maksud di atas (зайти́ за дру́гом) atau untuk pergi ke belakang sesuatu (зайти́ за дом, akusatif: pergi ke belakang rumah); пере- mengambil че́рез atau tanpa kata sendi untuk “melintasi” (перейти́ у́лицу, перейти́ че́рез у́лицу), dan в/на + akusatif untuk tempat tujuan (перейти́ на другу́ю сто́рону, перее́хать в но́вую кварти́ру); про- mengambil ми́мо, че́рез, по, в atau tanpa kata sendi (пройти́ по коридо́ру, пройти́ в ко́мнату); об- biasanya tanpa kata sendi (обойти́ дом, tetapi обойти́ вокру́г до́ма juga boleh). Jangan gugurkan kata sendi yang diperlukan: подойти́ к до́му, bukan подойти́ дом.",
+					"Dalam bahasa Melayu, arah ini biasanya dinyatakan dengan kata kerja yang berlainan (mendekati, melintas, singgah); dalam bahasa Rusia, awalanlah yang melakukannya. Pelajar sering keliru antara подойти́ к dengan дойти́ до. подойти́ к bermaksud mendekati sesuatu sehingga anda berada di sebelahnya: А́нна подошла́ к окну́. дойти́ до bermaksud sampai ke suatu titik dalam perjalanan anda: Дойди́ до угла́ и поверни́ напра́во. Мы дошли́ до реки́ то́лько ве́чером. Jarak tidak menentukannya: дойти́ до угла́ mungkin beberapa langkah sahaja, dan selepas berjalan jauh anda masih boleh berkata Мы подошли́ к реке́. Kasusnya juga berbeza: к mengambil datif (к реке́), до mengambil genitif (до реки́). Setiap kata kerja mengekalkan kata sendi namanya sendiri: подошли́ к реке́, дошли́ до реки́; подошли́ до реки́ adalah salah."
+				],
+				"examples": [
+					{
+						"id": "b1-motion-prefixes-2-1",
+						"text": "Анна подошла к окну.",
+						"reading": "А́нна подошла́ к окну́.",
+						"translation": "Anna berjalan mendekati tingkap.",
+						"focus": "подошла к",
+						"distractors": [
+							"отошла от",
+							"дошла до",
+							"подошла от"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-2",
+						"text": "Отойди от двери, пожалуйста.",
+						"reading": "Отойди́ от две́ри, пожа́луйста.",
+						"translation": "Tolong beredar dari pintu itu.",
+						"focus": "от двери",
+						"distractors": [
+							"от дверь",
+							"от дверью",
+							"от двере"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-3",
+						"text": "Мы перешли улицу на зелёный свет.",
+						"reading": "Мы перешли́ у́лицу на зелёный свет.",
+						"translation": "Kami melintas jalan ketika lampu hijau.",
+						"focus": "перешли",
+						"distractors": [
+							"подошли",
+							"дошли",
+							"отошли"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-4",
+						"text": "Мы прошли мимо твоего дома.",
+						"reading": "Мы прошли́ ми́мо твоего́ до́ма.",
+						"translation": "Kami berjalan melewati rumah awak.",
+						"focus": "мимо",
+						"distractors": [
+							"через",
+							"к",
+							"по"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-5",
+						"text": "По дороге домой я зашёл в магазин.",
+						"reading": "По доро́ге домо́й я зашёл в магази́н.",
+						"translation": "Dalam perjalanan pulang, saya singgah di kedai.",
+						"focus": "зашёл",
+						"distractors": [
+							"подошёл",
+							"дошёл",
+							"обошёл"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-6",
+						"text": "После работы Ольга зашла к подруге.",
+						"reading": "По́сле рабо́ты О́льга зашла́ к подру́ге.",
+						"translation": "Selepas kerja, Olga singgah menemui kawan perempuannya.",
+						"focus": "к подруге",
+						"distractors": [
+							"в подруге",
+							"в подругу",
+							"на подругу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-7",
+						"text": "Мы дошли до реки только вечером.",
+						"reading": "Мы дошли́ до реки́ то́лько ве́чером.",
+						"translation": "Kami hanya sampai ke sungai itu pada waktu petang.",
+						"focus": "дошли",
+						"distractors": [
+							"подошли",
+							"перешли",
+							"обошли"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-prefixes-2-8",
+						"text": "Мы обошли дом и нашли вход.",
+						"reading": "Мы обошли́ дом и нашли́ вход.",
+						"translation": "Kami berjalan mengelilingi rumah itu lalu menemukan pintu masuk.",
+						"focus": "обошли",
+						"distractors": [
+							"подошли",
+							"дошли",
+							"отошли"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"подойти",
+					"отойти",
+					"перейти",
+					"пройти",
+					"зайти",
+					"дойти",
+					"обойти"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Prefixed motion verbs in aspect pairs",
+			"lesson": {
+				"id": "b1-motion-pairs",
+				"level": "b1",
+				"title": "Kata kerja pergerakan berawalan dalam pasangan aspek: приходи́ть / прийти́, приезжа́ть / прие́хать",
+				"summary": "Dengan awalan seperti при-, у- atau пере- (bukan по-), kata kerja pergerakan membentuk pasangan aspek biasa: -ходи́ть / -йти, -езжа́ть / -е́хать (imperfektif / perfektif). Imperfektif untuk kebiasaan dan proses, perfektif untuk satu ketibaan atau pemergian yang selesai.",
+				"pattern": [
+					"приходи́ть / прийти́, уходи́ть / уйти́, переходи́ть / перейти́ (imperfektif / perfektif)",
+					"приезжа́ть / прие́хать, уезжа́ть / уе́хать, переезжа́ть / перее́хать",
+					"Он ча́сто прихо́дит (sering datang) / Он пришёл (sudah datang)"
+				],
+				"body": [
+					"Tanpa awalan, идти́ dan ходи́ть kedua-duanya imperfektif: satu sehala, satu lagi pergerakan umum atau pergi balik. Dengan awalan, kedua-duanya menjadi pasangan aspek biasa: -ходи́ть imperfektif, -йти perfektif: приходи́ть / прийти́ (datang), уходи́ть / уйти́ (pergi), подходи́ть / подойти́, переходи́ть / перейти́, заходи́ть / зайти́. Ini berlaku bagi при-, у-, под-, от-, пере-, про-, за-, до-, об-, в-, вы-. Dengan вы-, tekanan bentuk perfektif sentiasa pada awalan: вы́йти, вы́йду, вы́шел (tetapi выходи́ть, выхожу́). Pengecualian: по- tidak membentuk pasangan. пойти́ dan пое́хать tiada pasangan imperfektif; походи́ть dan пое́здить bermaksud “berjalan-jalan, bersiar-siar dengan kenderaan seketika”, bukan “bertolak”. Awas juga dengan с-: сходи́ть dalam Сходи́ в магази́н ialah perfektif, “pergi ke sana dan balik”. Ada juga pasangan biasa сходи́ть / сойти́ “turun”: Я схожу́ на сле́дующей (остано́вке). Untuk kenderaan, imperfektif tidak dibina daripada е́здить tetapi -езжа́ть, konjugasi pertama: приезжа́ть / прие́хать, уезжа́ть / уе́хать, заезжа́ть / зае́хать. Ejaan: selepas под-, от-, об- dan в-, -езжа́ть mengekalkan tanda keras (подъезжа́ть, отъезжа́ть, объезжа́ть, въезжа́ть), tetapi о tambahan hanya ada pada -йти: подходи́ть / подойти́, отходи́ть / отойти́, обходи́ть / обойти́, входи́ть / войти́. Kala kini: я прихожу́, ты прихо́дишь, они́ прихо́дят; я приезжа́ю, ты приезжа́ешь, они́ приезжа́ют. Akan datang perfektif: я приду́, ты придёшь, они́ приду́т; я прие́ду, ты прие́дешь, они́ прие́дут.",
+					"Kini peraturan aspek yang biasa terpakai. Gunakan imperfektif untuk kebiasaan dan perjalanan berulang: Ка́ждый день я ухожу́ в во́семь. Он ча́сто прихо́дит к нам. Gunakannya juga untuk sesuatu yang sedang berlangsung: Я уже́ ухожу́ (Saya sudah hendak pergi sekarang). Gunakan perfektif untuk satu ketibaan atau pemergian yang selesai dan ada hasilnya, serta untuk satu peristiwa pada masa depan: Он пришёл (dia sudah datang, dia ada di sini), Ма́ма прие́дет за́втра. Untuk ketibaan atau pemergian yang dirancang dan dijadualkan, kala kini imperfektif juga lazim: За́втра ма́ма приезжа́ет. Я уезжа́ю в пя́тницу. Awalan mengekalkan maksudnya pada kedua-dua kata kerja: прихо́дит bermaksud “datang”, bukan “berjalan-jalan”. Jangan anggap kata kerja -ходи́ть berawalan sama seperti ходи́ть (pergerakan umum). (Dalam kala lampau, приходи́л boleh bermaksud “datang lalu pergi semula”; lihat di bawah.)",
+					"Perhatikan kala lampau. Ива́н пришёл (perfektif) bermaksud ketibaan itu sudah berlaku dan hasilnya masih ada: Ivan bersama-sama kita sekarang, maka anda boleh berkata Ива́н пришёл и ждёт тебя́ на ку́хне. Bentuk lampau imperfektif kata kerja ini pula sering bermaksud kunjungan yang sudah tamat: Вчера́ к тебе́ приходи́л Ива́н bermaksud Ivan datang dan sudah pergi semula, hampir seperti был. Itulah sebabnya приходи́л tidak boleh digabungkan dengan “dan sedang menunggu awak”: dia sudah tiada di sini. Begitu juga, Ле́том к нам приезжа́ла сестра́ bermaksud kakak saya datang berkunjung dan kemudian pulang. Dalam bahasa Melayu, “datang” sahaja tidak menunjukkan perbezaan ini."
+				],
+				"examples": [
+					{
+						"id": "b1-motion-pairs-1",
+						"text": "Каждый день я ухожу из дома в восемь.",
+						"reading": "Ка́ждый день я ухожу́ из до́ма в во́семь.",
+						"translation": "Setiap hari saya keluar dari rumah pada pukul lapan.",
+						"focus": "ухожу",
+						"distractors": [
+							"ушёл",
+							"уйти",
+							"уйду"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-pairs-2",
+						"text": "Он часто приходит к нам в гости.",
+						"reading": "Он ча́сто прихо́дит к нам в го́сти.",
+						"translation": "Dia sering datang berkunjung ke rumah kami.",
+						"focus": "приходит",
+						"distractors": [
+							"пришёл",
+							"прийти",
+							"приходят"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-pairs-3",
+						"text": "Иван пришёл и ждёт тебя на кухне.",
+						"reading": "Ива́н пришёл и ждёт тебя́ на ку́хне.",
+						"translation": "Ivan sudah datang dan sedang menunggu awak di dapur.",
+						"focus": "пришёл",
+						"distractors": [
+							"приходил",
+							"пришла",
+							"пришли"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-pairs-4",
+						"text": "Каждое лето к нам приезжают друзья из Казани.",
+						"reading": "Ка́ждое ле́то к нам приезжа́ют друзья́ из Каза́ни.",
+						"translation": "Setiap musim panas, kawan-kawan dari Kazan datang ke tempat kami.",
+						"focus": "приезжают",
+						"distractors": [
+							"приехали",
+							"приехать",
+							"приезжает"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-pairs-5",
+						"text": "Завтра мама приедет в семь часов.",
+						"reading": "За́втра ма́ма прие́дет в семь часо́в.",
+						"translation": "Emak akan tiba esok pada pukul tujuh.",
+						"focus": "приедет",
+						"distractors": [
+							"приезжала",
+							"приехала",
+							"приеду"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-motion-pairs-6",
+						"text": "Мы переехали в Москву два года назад.",
+						"reading": "Мы перее́хали в Москву́ два го́да наза́д.",
+						"translation": "Kami berpindah ke Moscow dua tahun yang lalu.",
+						"focus": "переехали",
+						"distractors": [
+							"переезжаем",
+							"переедем",
+							"переехал"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"приходить",
+					"прийти",
+					"уходить",
+					"уйти",
+					"приезжать",
+					"приехать",
+					"уезжать",
+					"уехать"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "The reflexive pronoun себя",
+			"lesson": {
+				"id": "b1-sebya",
+				"level": "b1",
+				"title": "Kata ganti nama refleksif себя́: себе́, собо́й, о себе́",
+				"summary": "себя́ bermaksud “diri sendiri” dan sentiasa merujuk kembali kepada pelaku, biasanya subjek: diri saya, diri awak, dirinya, diri mereka. Kata ini tiada nominatif dan bentuknya sama untuk semua orang: себя́, себе́, собо́й, о себе́.",
+				"pattern": [
+					"себя́ (genitif, akusatif) / себе́ (datif, preposisional) / собо́й (instrumental)",
+					"Я купи́л себе́ кни́гу. Он ду́мает то́лько о себе́.",
+					"у себя́ до́ма, взять с собо́й, чу́вствовать себя́"
+				],
+				"body": [
+					"себя́ merangkumi “diri saya, diri awak, dirinya, diri kami, diri mereka” dalam satu kata sahaja. Kata ini sentiasa merujuk kembali kepada pelaku, biasanya subjek klausanya sendiri, jadi ia tidak berubah mengikut orang, jantina tatabahasa atau bilangan, hanya mengikut kasus. Ia tiada nominatif, kerana ia tidak boleh menjadi subjek. Bentuknya: себя́ untuk genitif dan akusatif (кого́?), себе́ untuk datif dan preposisional (кому́? о ком?), собо́й untuk instrumental (с кем?). Oleh itu я, ты, она́ dan они́ semuanya menggunakan kata yang sama: Я ви́жу себя́ в зе́ркале, Они́ ви́дят себя́ в зе́ркале. Dengan infinitif atau imperatif, себя́ merujuk kepada orang yang melakukan perbuatan itu: Ма́ма попроси́ла сы́на взять с собо́й зонт (anak itu yang membawanya). Расскажи́те о себе́ (ceritakan tentang diri anda).",
+					"Gunakan себя́ apabila objek atau pelengkap kata sendi nama ialah pelaku itu sendiri: Я купи́л себе́ кни́гу (Saya membeli buku untuk diri saya), Он ду́мает то́лько о себе́ (dia hanya memikirkan dirinya). Beberapa ungkapan harian menggunakannya walaupun terjemahan Melayu biasanya tidak memerlukan “diri”: у себя́ до́ма (di rumah sendiri), взять с собо́й (membawa bersama), чу́вствовать себя́ (berasa, tentang keadaan badan atau perasaan): Как вы себя́ чу́вствуете? Dua hal lain tidak menggunakan себя́. Banyak kata kerja untuk perbuatan terhadap diri sendiri menggunakan -ся: умыва́ться (membasuh muka), одева́ться (berpakaian). Dan “sendiri” dengan maksud “tanpa bantuan” ialah сам: Я сде́лал э́то сам.",
+					"Bandingkan себя́ dengan kata ganti nama diri. Bagi orang ketiga, его́, ему́, её, им tidak merujuk kembali kepada subjek klausanya sendiri; kata-kata itu bermaksud orang lain: Он ду́мает о себе́ bermaksud dia memikirkan dirinya sendiri; Он ду́мает о нём bermaksud dia memikirkan lelaki lain. Bagi orang pertama dan kedua, мне, тебе́, нам biasanya juga tidak merujuk kembali kepada subjek; gunakan себя́: katakan Я купи́ла себе́ пла́тье, bukan Я купи́ла мне пла́тье. Ива́н купи́л себе́ часы́: jam itu untuk Ivan sendiri; Ива́н купи́л ему́ часы́: jam itu untuk lelaki lain. Dalam Ива́н позвони́л Макси́му и пригласи́л его́ в кино́, orang yang dijemput ialah Maxim, jadi его́ betul, sedangkan себя́ akan bermaksud Ivan menjemput dirinya sendiri. Dalam bahasa Melayu, “-nya” boleh merujuk kepada subjek atau orang lain, dan “saya” boleh diulang (“Saya membeli baju untuk saya”), tetapi bahasa Rusia memerlukan себя́ apabila yang dimaksudkan ialah subjek: Возьми́ с собо́й зонт."
+				],
+				"examples": [
+					{
+						"id": "b1-sebya-1",
+						"text": "Он думает только о себе.",
+						"reading": "Он ду́мает то́лько о себе́.",
+						"translation": "Dia hanya memikirkan dirinya sendiri.",
+						"focus": "о себе",
+						"distractors": [
+							"о себя",
+							"о собой",
+							"о себой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sebya-2",
+						"text": "Я купила себе новое платье.",
+						"reading": "Я купи́ла себе́ но́вое пла́тье.",
+						"translation": "Saya membeli gaun baharu untuk diri saya.",
+						"focus": "себе",
+						"distractors": [
+							"себя",
+							"собой",
+							"мне"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sebya-3",
+						"text": "Возьми с собой зонт: будет дождь.",
+						"reading": "Возьми́ с собо́й зонт: бу́дет дождь.",
+						"translation": "Bawalah payung bersama awak: hari akan hujan.",
+						"focus": "с собой",
+						"distractors": [
+							"с себе",
+							"с себой",
+							"с тобой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sebya-4",
+						"text": "Вечером я буду у себя дома.",
+						"reading": "Ве́чером я бу́ду у себя́ до́ма.",
+						"translation": "Malam ini saya akan berada di rumah saya sendiri.",
+						"focus": "у себя",
+						"distractors": [
+							"у себе",
+							"у собой",
+							"у себой"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sebya-5",
+						"text": "Как вы себя чувствуете?",
+						"reading": "Как вы себя́ чу́вствуете?",
+						"translation": "Bagaimanakah keadaan anda sekarang? (soalan tentang perasaan atau kesihatan)",
+						"focus": "себя",
+						"distractors": [
+							"себе",
+							"собой",
+							"вас"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-sebya-6",
+						"text": "Иван позвонил Максиму и пригласил его в кино.",
+						"reading": "Ива́н позвони́л Макси́му и пригласи́л его́ в кино́.",
+						"translation": "Ivan menelefon Maxim lalu menjemputnya ke pawagam. (yang dijemput ialah Maxim)",
+						"focus": "его",
+						"distractors": [
+							"себя",
+							"ему",
+							"себе"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"себя"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Each other: друг друга",
+			"lesson": {
+				"id": "b1-each-other",
+				"level": "b1",
+				"title": "Satu sama lain: друг дру́га, друг с дру́гом",
+				"summary": "друг дру́га bermaksud “satu sama lain” atau “saling”. Kata pertama tidak pernah berubah; kata kedua mengambil kasus yang diperlukan oleh kata kerja atau kata sendi nama, dan kata sendi nama terletak di antara kedua-duanya: друг дру́гу, друг с дру́гом, друг о дру́ге.",
+				"pattern": [
+					"друг дру́га / друг дру́гу / друг дру́гом: hanya kata kedua berubah",
+					"друг с дру́гом, друг о дру́ге, друг без дру́га: kata sendi nama di tengah",
+					"встреча́ться, целова́ться: -ся sudah bermaksud “satu sama lain”"
+				],
+				"body": [
+					"друг дру́га bermaksud “satu sama lain” atau “saling”. Ungkapan ini terdiri daripada dua bentuk друг (kawan), tetapi boleh digunakan untuk sesiapa sahaja: ibu bapa, rakan sekerja, malah kucing. Bentuknya kekal maskulin walaupun untuk perempuan: Ма́ша и А́нна лю́бят друг дру́га (bukan подру́га подру́гу). Kata pertama tidak pernah berubah. Kata kedua mengambil kasus yang diperlukan oleh kata kerja, seperti objek biasa: Они́ лю́бят друг дру́га (akusatif, люби́ть кого́?), Мы пи́шем друг дру́гу (datif, писа́ть кому́?), Они́ интересу́ются друг дру́гом (instrumental). Ungkapan ini sama untuk мы, вы dan они́; ia memerlukan sekurang-kurangnya dua orang, jadi kata kerjanya biasanya jamak (tetapi Вся семья́ помога́ет друг дру́гу). Ia tiada nominatif: друг дру́га tidak boleh menjadi subjek.",
+					"Apabila kata kerja memerlukan kata sendi nama, letakkannya di tengah, di antara kedua-dua kata: друг с дру́гом (dengan satu sama lain), друг о дру́ге (tentang satu sama lain), друг без дру́га (tanpa satu sama lain), друг к дру́гу (kepada satu sama lain), друг на дру́га (memandang satu sama lain, misalnya). Kata kedua mengambil kasus yang diperlukan oleh kata sendi nama itu. Dalam bahasa Melayu, “dengan” terletak sebelum “satu sama lain”, jadi pelajar mudah berkata с друг дру́гом. Dalam bahasa Rusia yang betul, kata sendi nama tidak pernah mendahului друг yang pertama; anda akan sering mendengar с друг дру́гом dalam pertuturan yang cuai, tetapi itu kesilapan. Contoh: Они́ до́лго говори́ли друг с дру́гом. Они́ не мо́гут жить друг без дру́га.",
+					"Sesetengah kata kerja dengan -ся sudah bermaksud “satu sama lain”, jadi друг дру́га tidak diperlukan: встреча́ться / встре́титься (bertemu), целова́ться (bercium), обнима́ться (berpelukan), знако́миться (berkenalan), ссо́риться (bertengkar). Pada sesetengahnya, друг с дру́гом boleh ditambah untuk penegasan (Они́ ча́сто ссо́рятся друг с дру́гом), tetapi biasanya -ся sudah memadai. Мы встре́тились у метро́ в шесть bermaksud “Kami bertemu di luar stesen metro pada pukul enam”. Tanpa -ся, встре́тили memerlukan objek: Мы встре́тили Ива́на. Jika hanya seorang menjadi subjek, sebut yang seorang lagi dengan с + instrumental: Я встре́тилась с подру́гой у метро́. Он поссо́рился с бра́том. Jadi, jika kata kerja tiada bentuk -ся dengan maksud ini, seperti люби́ть, писа́ть atau помога́ть, gunakan друг дру́га dalam kasus yang diperlukan (лю́бят друг дру́га, помога́ют друг дру́гу). Jika ada, bentuk -ся ialah pilihan harian yang biasa. Bagi sesetengahnya, bentuk tanpa -ся dengan друг дру́га juga betul, tetapi kurang lazim: Они́ обня́ли друг дру́га, Они́ поцелова́ли друг дру́га. Hal ini tidak berlaku bagi semuanya: ссо́рить dan знако́мить tanpa -ся mempunyai maksud lain (menyebabkan orang lain bertengkar, memperkenalkan seseorang), jadi katakan Они́ ссо́рятся, bukan Они́ ссо́рят друг дру́га."
+				],
+				"examples": [
+					{
+						"id": "b1-each-other-1",
+						"text": "Анна и Максим любят друг друга.",
+						"reading": "А́нна и Макси́м лю́бят друг дру́га.",
+						"translation": "Anna dan Maxim saling mencintai.",
+						"focus": "друг друга",
+						"distractors": [
+							"друга друг",
+							"друг другу",
+							"друзья друга"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-2",
+						"text": "Мы часто пишем друг другу.",
+						"reading": "Мы ча́сто пи́шем друг дру́гу.",
+						"translation": "Kami sering menulis surat kepada satu sama lain.",
+						"focus": "друг другу",
+						"distractors": [
+							"другу друг",
+							"друг другом",
+							"друга другу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-3",
+						"text": "Они долго говорили друг с другом.",
+						"reading": "Они́ до́лго говори́ли друг с дру́гом.",
+						"translation": "Mereka lama berbual dengan satu sama lain.",
+						"focus": "друг с другом",
+						"distractors": [
+							"с друг другом",
+							"друг с друга",
+							"друг с другу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-4",
+						"text": "Брат и сестра всё знают друг о друге.",
+						"reading": "Брат и сестра́ всё зна́ют друг о дру́ге.",
+						"translation": "Adik-beradik itu tahu segala-galanya tentang satu sama lain. (seorang lelaki dan seorang perempuan)",
+						"focus": "друг о друге",
+						"distractors": [
+							"о друг друге",
+							"друг о друга",
+							"друг о другу"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-5",
+						"text": "Они не могут жить друг без друга.",
+						"reading": "Они́ не мо́гут жить друг без дру́га.",
+						"translation": "Mereka tidak dapat hidup tanpa satu sama lain.",
+						"focus": "друг без друга",
+						"distractors": [
+							"без друг друга",
+							"друг без другу",
+							"друг без друге"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-6",
+						"text": "Мы встретились у метро в шесть.",
+						"reading": "Мы встре́тились у метро́ в шесть.",
+						"translation": "Kami bertemu di luar stesen metro pada pukul enam.",
+						"focus": "встретились",
+						"distractors": [
+							"встретили",
+							"встретилась",
+							"встретился"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"друг друга"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Someone, something: -то and -нибудь",
+			"lesson": {
+				"id": "b1-to-nibud",
+				"level": "b1",
+				"title": "Seseorang, sesuatu: кто́-то dan кто́-нибудь",
+				"summary": "Bahasa Rusia membina “seseorang”, “sesuatu” dan “di suatu tempat” daripada kata tanya. Gunakan кто́-то, что́-то, где́-то untuk yang tertentu tetapi tidak diketahui atau tidak disebut; gunakan кто́-нибудь, что́-нибудь untuk yang mana-mana sahaja, dalam soalan, permintaan dan rancangan.",
+				"pattern": [
+					"кто́-то, что́-то, где́-то, куда́-то: tertentu, tetapi tidak diketahui atau tidak disebut",
+					"кто́-нибудь, что́-нибудь, где́-нибудь, куда́-нибудь: mana-mana, tidak kira yang mana",
+					"Кто́-то звони́т. / Ты что́-нибудь ви́дел? / Спроси́ кого́-нибудь."
+				],
+				"body": [
+					"Bahasa Rusia membentuk “seseorang”, “sesuatu” dan “di suatu tempat” daripada kata tanya: кто (siapa), что (apa), где (di mana), куда́ (ke mana), когда́ (bila), како́й (yang bagaimana). Tambahkan tanda sempang dan partikel kecil: кто́-то dan кто́-нибудь, что́-то dan что́-нибудь, где́-то dan где́-нибудь, куда́-то dan куда́-нибудь. Partikel itu tidak pernah berubah; hanya kata tanya yang mengambil kasus yang diperlukan: кого́-то (akusatif, кого́?), кому́-нибудь (datif, кому́?), с ке́м-то (instrumental). Tekanan kekal pada kata tanya, seperti dalam что́-то dan когда́-нибудь.",
+					"Gunakan bentuk dengan -то apabila ada seorang, satu benda atau satu tempat yang tertentu, cuma anda tidak mengetahuinya atau tidak menyebutnya. Bentuk ini lazim dalam ayat penyata: Кто́-то звони́т в дверь (ada orang membunyikan loceng pintu: orangnya memang ada, cuma saya tidak tahu siapa), Он где́-то здесь (dia ada di sekitar sini). Gunakan bentuk seperti кто́-нибудь apabila tidak kira yang mana, atau belum ada yang dipilih: dalam soalan (Ты что́-нибудь ви́дел? Awak nampak apa-apa?), dalam permintaan (Спроси́ кого́-нибудь, tanyalah sesiapa) dan dalam rancangan (Ле́том мы куда́-нибудь пое́дем, pada musim panas kami akan pergi ke mana-mana). Tetapi jika penutur sudah memikirkan orang atau benda yang tertentu, kala akan datang juga mengambil -то: За́втра к нам кто́-то придёт (esok ada seseorang akan datang ke rumah kami), Я тебе́ что́-то скажу́ (saya hendak memberitahu awak sesuatu). Ujian yang berguna: jika “mana-mana, tidak kira yang mana” sesuai, pilih кто́-нибудь dan kumpulannya. Dalam soalan, когда́-нибудь bermaksud “pernah”: Ты когда́-нибудь был в Москве́? (pernahkah awak ke Moscow?)",
+					"Pasangan Melayu boleh membantu: “seseorang, sesuatu” sering sepadan dengan кто́-то, что́-то, dan “sesiapa, apa-apa” dalam soalan sering sepadan dengan кто́-нибудь, что́-нибудь. Dalam ayat penyata tentang satu peristiwa nyata, yang lampau atau yang sedang berlaku, кто́-нибудь adalah salah. Sesuatu benar-benar berlaku, jadi memang ada orang atau benda yang tertentu: Я где́-то забы́л зонт (payung saya tertinggal di suatu tempat), Тебе́ вчера́ кто́-то звони́л (ada orang menelefon awak semalam). Sekarang bandingkan soalan Мне кто́-нибудь звони́л? (ada sesiapa menelefon saya?): penutur tidak tahu sama ada sesiapa menelefon, jadi кто́-нибудь sesuai. Dua ayat terakhir ini ialah contoh perbandingan. Dalam soalan, anda kadang-kadang akan mendengar кто́-то juga, apabila penutur sudah menyangka bahawa ada orang, tetapi dalam ayat penyata seperti Я что́-нибудь купи́л, bentuk что́-нибудь memang kesilapan: katakan Я что́-то купи́л. Perbuatan berulang berbeza: setiap kali bendanya mungkin lain, jadi что́-нибудь betul: Он всегда́ что́-нибудь забыва́ет (ada-ada sahaja yang dia lupa)."
+				],
+				"examples": [
+					{
+						"id": "b1-to-nibud-1",
+						"text": "Кто-то звонит в дверь.",
+						"reading": "Кто́-то звони́т в дверь.",
+						"translation": "Ada orang membunyikan loceng pintu.",
+						"focus": "Кто-то",
+						"distractors": [
+							"Кто-нибудь",
+							"Кого-то",
+							"Кому-то"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-to-nibud-2",
+						"text": "Ты что-нибудь видел?",
+						"reading": "Ты что́-нибудь ви́дел?",
+						"translation": "Awak nampak apa-apa?",
+						"focus": "что-нибудь",
+						"distractors": [
+							"кто-нибудь",
+							"кому-нибудь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-to-nibud-3",
+						"text": "Спроси кого-нибудь на улице.",
+						"reading": "Спроси́ кого́-нибудь на у́лице.",
+						"translation": "Tanyalah sesiapa sahaja di jalan.",
+						"focus": "кого-нибудь",
+						"distractors": [
+							"кем-нибудь",
+							"кому-нибудь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-to-nibud-4",
+						"text": "Летом мы куда-нибудь поедем.",
+						"reading": "Ле́том мы куда́-нибудь пое́дем.",
+						"translation": "Pada musim panas nanti, kami akan pergi ke mana-mana.",
+						"focus": "куда-нибудь",
+						"distractors": [
+							"где-нибудь",
+							"где-то"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-to-nibud-5",
+						"text": "Я где-то забыл зонт.",
+						"reading": "Я где́-то забы́л зонт.",
+						"translation": "Payung saya tertinggal di suatu tempat.",
+						"focus": "где-то",
+						"distractors": [
+							"где-нибудь",
+							"когда-нибудь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-to-nibud-6",
+						"text": "Тебе вчера кто-то звонил.",
+						"reading": "Тебе́ вчера́ кто́-то звони́л.",
+						"translation": "Ada orang menelefon awak semalam.",
+						"focus": "кто-то",
+						"distractors": [
+							"кто-нибудь",
+							"кого-то"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-to-nibud-7",
+						"text": "Мне кто-нибудь звонил?",
+						"reading": "Мне кто́-нибудь звони́л?",
+						"translation": "Ada sesiapa menelefon saya?",
+						"focus": "кто-нибудь",
+						"distractors": [
+							"кого-нибудь",
+							"кому-нибудь"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"кто-то",
+					"что-то",
+					"где-то",
+					"куда-то",
+					"кто-нибудь",
+					"что-нибудь",
+					"где-нибудь",
+					"куда-нибудь",
+					"когда-нибудь"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Nobody, nothing: никто не",
+			"lesson": {
+				"id": "b1-ni-ne",
+				"level": "b1",
+				"title": "Tiada sesiapa, tiada apa-apa: никто́ не, ничего́ не",
+				"summary": "Никто́ (tiada sesiapa), ничего́ (tiada apa-apa), никогда́ (tidak pernah), нигде́ (tidak di mana-mana) dan seumpamanya juga memerlukan не sebelum kata kerja: Я никого́ не ви́жу (Saya tidak nampak sesiapa). Kata sendi nama masuk ke tengah: ни с кем, ни о чём.",
+				"pattern": [
+					"никто́, ничего́, никогда́, нигде́, никуда́ + не + kata kerja",
+					"Я никого́ не ви́жу. Она́ ничего́ не зна́ет.",
+					"ни с кем, ни о чём, ни у кого́: kata sendi nama di tengah"
+				],
+				"body": [
+					"Untuk menyatakan “tiada sesiapa”, “tiada apa-apa”, “tidak pernah” dan sebagainya, bahasa Rusia meletakkan ни di depan kata tanya: никто́ (tiada sesiapa), ничего́ atau ничто́ (tiada apa-apa), никогда́ (tidak pernah), нигде́ (tidak di mana-mana), никуда́ (tidak ke mana-mana, dengan kata kerja pergerakan: Я никуда́ не иду́), никако́й (tiada ... langsung, tiada sebarang). Kata-kata ini berubah mengikut kasus seperti kata tanyanya: никого́ (akusatif dan genitif, кого́?), никому́ (datif, кому́?), нике́м (instrumental). Untuk “tiada apa-apa”, bahasa Rusia harian hampir selalu menggunakan ничего́, iaitu genitif ничто́ (seperti чего́?) dan bentuk yang biasa dengan не: Я ничего́ не зна́ю (Saya tidak tahu apa-apa), Ничего́ не случи́лось (tiada apa-apa yang berlaku). Kasus lain mengikut что: ниче́м, ни о чём. Ничто́ sendiri jauh lebih jarang; ia muncul terutamanya sebagai subjek dan kedengaran lebih formal: Ничто́ не помогло́ (tiada apa-apa yang membantu).",
+					"Peraturan utama: dalam ayat yang mempunyai kata kerja, kata ни tidak berfungsi bersendirian. Kata kerja juga mendapat не, jadi ayat itu mempunyai dua penafian, malah boleh lebih: Мне никто́ никогда́ ничего́ не говори́т (tiada sesiapa pernah memberitahu saya apa-apa). Penafian berganda ini bukan bahasa slanga dan bukan penegasan tambahan: inilah satu-satunya cara yang betul. Никто́ mengambil kata kerja maskulin tunggal, walaupun tentang perempuan atau sekumpulan orang: Никто́ не пришёл (bukan пришли́). Dengan нет dan нельзя́, не tidak ditambah: Ни у кого́ из нас нет маши́ны (tiada seorang pun antara kami yang mempunyai kereta), Здесь никому́ нельзя́ кури́ть (tiada sesiapa dibenarkan merokok di sini). Dalam jawapan pendek tanpa kata kerja, kata ни berdiri sendiri: Кто там? — Никто́. Что ты де́лаешь? — Ничего́. Jangan kelirukan dengan ungkapan tetap Ничего́! (tidak mengapa) dan Как дела́? — Ничего́ (boleh tahan): di situ ничего́ tidak bermaksud “tiada apa-apa”.",
+					"Apabila kata sendi nama diperlukan, letakkannya di antara ни dengan bahagian selebihnya, dan tulis sebagai tiga kata yang berasingan: ни с кем (tidak dengan sesiapa), ни о чём (tidak tentang apa-apa), ни у кого́ (dengan нет: tiada sesiapa yang mempunyai). Jadi, katakan Я ни с кем не говори́л (Saya tidak bercakap dengan sesiapa) dan Он ни о чём не ду́мает (dia tidak memikirkan apa-apa). Kata sendi nama tidak pernah berada di depan: с нике́м adalah salah.",
+					"Ada dua kesilapan yang lazim. Pertama, meninggalkan не, kerana dalam bahasa Melayu satu kata nafi sudah cukup (“Saya tidak nampak sesiapa”): Я никого́ ви́жу adalah salah, katakan Я никого́ не ви́жу. Kedua, menggunakan kata ни untuk “sesiapa” dalam soalan. Dalam bahasa Melayu, “sesiapa” boleh digunakan dalam soalan dan juga dalam ayat nafi, tetapi bahasa Rusia membezakannya. Dalam soalan tanpa не, anda memerlukan kumpulan кто́-нибудь daripada pelajaran lepas: Ты кого́-нибудь там ви́дел? (adakah awak nampak sesiapa di sana?). Hanya jawapan nafi yang beralih kepada ни: Нет, я никого́ не ви́дел. Soalan itulah contoh perbandingan."
+				],
+				"examples": [
+					{
+						"id": "b1-ni-ne-1",
+						"text": "Я никого не вижу.",
+						"reading": "Я никого́ не ви́жу.",
+						"translation": "Saya tidak nampak sesiapa.",
+						"focus": "никого",
+						"distractors": [
+							"никто",
+							"никому",
+							"кого-нибудь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ni-ne-2",
+						"text": "Никто не знает, где Иван.",
+						"reading": "Никто́ не зна́ет, где Ива́н.",
+						"translation": "Tiada sesiapa tahu di mana Ivan berada.",
+						"focus": "Никто",
+						"distractors": [
+							"Никого",
+							"Никому",
+							"Кто-нибудь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ni-ne-3",
+						"text": "Она ничего не сказала.",
+						"reading": "Она́ ничего́ не сказа́ла.",
+						"translation": "Dia tidak berkata apa-apa.",
+						"focus": "ничего",
+						"distractors": [
+							"никто",
+							"ничем",
+							"что-нибудь"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ni-ne-4",
+						"text": "Он никогда не опаздывает.",
+						"reading": "Он никогда́ не опа́здывает.",
+						"translation": "Dia tidak pernah lewat.",
+						"focus": "никогда",
+						"distractors": [
+							"когда-нибудь",
+							"никто",
+							"никого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ni-ne-5",
+						"text": "Я ни с кем не говорил.",
+						"reading": "Я ни с кем не говори́л.",
+						"translation": "Saya tidak bercakap dengan sesiapa.",
+						"focus": "ни с кем",
+						"distractors": [
+							"с никем",
+							"никем",
+							"никого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ni-ne-6",
+						"text": "Ни у кого из нас нет машины.",
+						"reading": "Ни у кого́ из нас нет маши́ны.",
+						"translation": "Tiada seorang pun antara kami yang mempunyai kereta.",
+						"focus": "Ни у кого",
+						"distractors": [
+							"У никого",
+							"Никто",
+							"Никого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ni-ne-7",
+						"text": "Ты кого-нибудь там видел?",
+						"reading": "Ты кого́-нибудь там ви́дел?",
+						"translation": "Adakah awak nampak sesiapa di sana?",
+						"focus": "кого-нибудь",
+						"distractors": [
+							"никого",
+							"никто"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"никто",
+					"ничто",
+					"ничего",
+					"никогда",
+					"нигде",
+					"никуда",
+					"никакой"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "There is no one to…: некого, нечего, некогда",
+			"lesson": {
+				"id": "b1-nekogo",
+				"level": "b1",
+				"title": "Tiada sesiapa untuk…: не́кого, не́чего, не́когда",
+				"summary": "Не́кого, не́чего, не́где, не́куда dan не́когда dengan infinitif menyatakan tiada orang, benda, tempat atau masa untuk berbuat sesuatu. Orangnya dalam datif: Мне не́когда (Saya tidak ada masa), Ему́ не́чего де́лать (dia tidak ada apa-apa untuk dibuat).",
+				"pattern": [
+					"кому́? + не́кого, не́чего, не́где, не́куда, не́когда + infinitif",
+					"Мне не́когда чита́ть. Ему́ не́чего де́лать. Нам не́куда идти́.",
+					"Он ничего́ не де́лает (dia tidak berbuat apa-apa) / Ему́ не́чего де́лать (tiada apa-apa untuk dibuatnya)"
+				],
+				"body": [
+					"Kata-kata ini serupa dengan kata ни dalam pelajaran lepas, tetapi bermula dengan не, dan не itu sentiasa bertekanan: не́кого (tiada sesiapa untuk...), не́чего (tiada apa-apa untuk...), не́где (tiada tempat untuk berada atau berbuat sesuatu), не́куда (tiada tempat untuk dituju), не́когда (tiada masa untuk...). Не́кого dan не́чего tidak mempunyai bentuk nominatif; kasusnya berubah seperti кто dan что: не́кому (tiada sesiapa untuk diberitahu, ditelefon atau diberi sesuatu), не́чем (tiada apa-apa untuk digunakan). Dengan kata sendi nama, kata itu terpisah, seperti dengan ни, dan не masih membawa tekanan walaupun ditulis berasingan: Мне не с кем поговори́ть (Saya tidak ada sesiapa untuk dibawa berbual). Anda sudah mengenali satu daripadanya: Спаси́бо! — Не за что (sama-sama; secara harfiah “tiada apa-apa untuk diucapkan terima kasih”). Perhatikan ejaannya: tekanan jatuh pada не, jadi kata ganti nama tidak bertekanan dan ditulis dengan е, bukan ё: Нам не о чем говори́ть (kami tidak ada apa-apa untuk dibualkan), tetapi ни о чём.",
+					"Ayat ini tidak mempunyai subjek dalam nominatif dan tidak mempunyai kata kerja dengan akhiran diri. Ambil salah satu kata ini dan infinitif, manakala orangnya dalam datif (кому́?): Мне не́когда чита́ть (Saya tidak ada masa untuk membaca), Ему́ не́чего де́лать (dia tidak ada apa-apa untuk dibuat), Нам не́куда идти́ (kami tidak ada tempat untuk dituju), Ей не́кому позвони́ть (dia tidak ada sesiapa untuk ditelefon). Jika infinitifnya sudah jelas, anda boleh menggugurkannya: Извини́, мне не́когда (maaf, saya tidak ada masa). Untuk masa lampau tambahkan бы́ло, untuk masa depan бу́дет. Kedua-duanya tidak berubah, siapa pun orangnya (bukan был, bukan была́): Мне бы́ло не́где спать (Saya tidak ada tempat untuk tidur ketika itu), За́втра мне бу́дет не́когда обе́дать (esok saya tidak akan ada masa untuk makan tengah hari). Jangan tambahkan не yang kedua: satu не bertekanan sudah cukup. Не́чего dengan infinitif imperfektif juga boleh bermaksud “tidak ada gunanya, tidak perlu”: Не́чего пла́кать! (tidak ada apa-apa yang perlu ditangiskan, berhentilah menangis!)",
+					"Pelajar sering mengelirukan kata-kata ini dengan kata ни, dan bunyinya pun serupa. Он ничего́ не де́лает ialah fakta biasa tentang dirinya: dia tidak berbuat apa-apa (mungkin dia malas). Ему́ не́чего де́лать bermaksud tiada apa-apa untuk dibuatnya, jadi sebabnya bukan pada dirinya. Ayat ни mempunyai subjek dalam nominatif (он) dan не pada kata kerja; ayat dengan не bertekanan mempunyai orang dalam datif (ему́), infinitif dan tiada не kedua. Dengarlah tekanannya juga: tekanan ничего́ terletak di akhir, tekanan не́чего di awal. Itulah juga peraturan ejaan bagi kata-kata ini: jika bertekanan, tulis не; jika tidak bertekanan, tulis ни. Contoh perbandingan menunjukkan ayat ни."
+				],
+				"examples": [
+					{
+						"id": "b1-nekogo-1",
+						"text": "Мне некогда читать.",
+						"reading": "Мне не́когда чита́ть.",
+						"translation": "Saya tidak ada masa untuk membaca.",
+						"focus": "некогда",
+						"distractors": [
+							"никогда",
+							"некуда"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nekogo-2",
+						"text": "Ему нечего делать.",
+						"reading": "Ему́ не́чего де́лать.",
+						"translation": "Dia tidak ada apa-apa untuk dibuat.",
+						"focus": "нечего",
+						"distractors": [
+							"ничего",
+							"некого"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nekogo-3",
+						"text": "Нам некуда идти.",
+						"reading": "Нам не́куда идти́.",
+						"translation": "Kami tidak ada tempat untuk dituju.",
+						"focus": "некуда",
+						"distractors": [
+							"некого",
+							"никуда"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nekogo-4",
+						"text": "Ей некому позвонить.",
+						"reading": "Ей не́кому позвони́ть.",
+						"translation": "Dia tidak ada sesiapa untuk ditelefon.",
+						"focus": "некому",
+						"distractors": [
+							"некого",
+							"никому"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nekogo-5",
+						"text": "Анне негде жить.",
+						"reading": "А́нне не́где жить.",
+						"translation": "Anna tidak ada tempat untuk tinggal.",
+						"focus": "Анне",
+						"distractors": [
+							"Анна",
+							"Анну"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nekogo-6",
+						"text": "Вчера мне было некогда обедать.",
+						"reading": "Вчера́ мне бы́ло не́когда обе́дать.",
+						"translation": "Semalam saya tidak ada masa untuk makan tengah hari.",
+						"focus": "было",
+						"distractors": [
+							"был",
+							"была"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-nekogo-7",
+						"text": "Он ничего не делает.",
+						"reading": "Он ничего́ не де́лает.",
+						"translation": "Dia tidak berbuat apa-apa. (fakta tentang dirinya, mungkin dia malas)",
+						"focus": "ничего",
+						"distractors": [
+							"нечего",
+							"никто"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"некого",
+					"нечего",
+					"негде",
+					"некуда",
+					"некогда"
+				]
+			}
+		}
+	]
+}
