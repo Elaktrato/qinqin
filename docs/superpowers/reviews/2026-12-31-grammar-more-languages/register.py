@@ -94,13 +94,16 @@ for pack in sys.argv[1:]:
     s, _, t = pack.split('-'); T, S = GLOSS[t], STUDY[s]; sib = f'{s}-grammar-{SIB[s]}'; O = GLOSS[SIB[s]]
     d, o = f'plugins/data/{pack}', f'plugins/data/{sib}'; M = json.loads(rd(o + '/manifest.json')); base = M['translationOf']
     review(s, t, pack, base)
-    if f"'{pack}'" in rd('scripts/check-sources.mjs'): print(pack, 'listed already'); continue
     sp = T.replace('European ', '')
     def conv(x):
         x = x.replace(sib, pack).replace(O + ' (Spain)', T).replace(f'for {O} speakers', f'for {sp} speakers').replace(f'{O} speakers', f'{sp} speakers')
         if s in ('es',): x = x.replace('Spanish (Spain)', '\0')
         x = re.sub(rf'\b{O}\b', T, x).replace('\0', 'Spanish (Spain)')
         return re.sub(r'in (\w+) rounds', 'in rounds', x)
+    x = rd('docs/sources.md').split('\n'); i = [k for k, l in enumerate(x) if l.startswith('|') and f'`{sib}`' in l]
+    if i and not any(l.startswith('|') and f'`{pack}`' in l for l in x):
+        x.insert(i[-1] + 1, conv(x[i[-1]]).replace(f'(`{SIB[s]}`, Spain)', f'(`{t}`)').replace(f'(`{SIB[s]}`)', f'(`{t}`)')); wr('docs/sources.md', '\n'.join(x))
+    if f"'{pack}'" in rd('scripts/check-sources.mjs'): print(pack, 'listed already'); continue
     m = {k: conv(v) if isinstance(v, str) else v for k, v in M.items()}; m.update(id=pack, name=name(s, t), version='1.0', glossLanguage=t, translationOf=base)
     wr(d + '/manifest.json', json.dumps(m, ensure_ascii=False, indent=2) + '\n'); shutil.copy(o + '/LICENSE', d + '/LICENSE')
     tw = json.loads(rd(o + '/authored/twin.json')); lv = levels(s, t); assert set(lv) == set(tw['levels']), (lv, tw['levels'])
