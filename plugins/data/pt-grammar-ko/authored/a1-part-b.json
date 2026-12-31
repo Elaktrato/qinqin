@@ -1,0 +1,2242 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "소유 표현: o meu, a minha",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "소유 표현: o meu, a minha와 ‘그의, 그녀의’ dele, dela",
+				"summary": "소유형용사는 주인이 아니라 소유한 것의 성과 수에 맞추고, 포르투갈에서는 보통 관사를 함께 써요: o meu carro(제 차), a minha casa(제 집). ‘그의’, ‘그녀의’는 명사 뒤에 dele, dela를 쓰는데, 이 말은 주인에게 맞춰요: o carro dela(그녀의 차).",
+				"pattern": [
+					"o meu, a minha, os meus, as minhas(나의); o teu, a tua, os teus, as tuas(너의, tu에게)",
+					"o seu, a sua, os seus, as suas(o senhor, a senhora, você에게); o nosso, a nossa, os nossos, as nossas(우리의)",
+					"o vosso, a vossa, os vossos, as vossas(vocês에게); 명사 뒤: dele, dela, deles, delas(그의, 그녀의, 그들의)"
+				],
+				"body": [
+					"소유형용사는 무엇이 누구의 것인지 알려 주는 말이에요. 한국어 ‘제’, ‘네’, ‘우리’는 뒤에 어떤 명사가 와도 성에 따라 바뀌지 않지만, 포르투갈어에서는 소유한 것의 성과 수에 맞춰 모양이 바뀌어요. 주인의 성에 맞추는 것이 아니에요: o meu carro(제 차), a minha casa(제 집), os meus livros(제 책들), as minhas chaves(제 열쇠들). 그래서 남자인 Pedro도 여자인 Rita도 똑같이 a minha mãe(제 어머니), o meu pai(제 아버지)라고 말해요. tu라고 부르는 사람에게 쓰는 o teu, a tua, os teus, as tuas(너의)와 o nosso, a nossa, os nossos, as nossas(우리의)도 마찬가지예요. o vosso, a vossa, os vossos, as vossas도 있어요. 여러 사람을 vocês라고 부르며 말할 때 ‘너희의, 여러분의’라는 뜻으로 써요: a vossa casa(너희 집). 포르투갈에서는 일상 대화에서 이것이 보통 형태이고, a casa de vocês라는 말도 들려요. 브라질에서는 vosso를 거의 쓰지 않아요.",
+					"포르투갈에서는 소유형용사 앞에 보통 정관사를 붙여요: o meu irmão(제 남자 형제), a nossa casa(우리 집). 명사 앞에서 관사를 빼면 대개 브라질식으로 들리니까 꼭 넣으세요. 예외는 누군가를 부를 때(Meu amor! 내 사랑!)와 굳어진 표현(Meu Deus! 세상에!)이에요. um이나 uma가 있으면 소유형용사는 보통 명사 뒤로 가요: um amigo meu(제 친구 한 명), uma colega minha(제 여자 동료 한 명). 관사는 늘 그렇듯이 de, em과 합쳐져요: a casa do meu irmão(제 남자 형제의 집), no meu quarto(제 방에서). ser 뒤에서 누구 것인지 말할 때는 보통 관사를 빼요: A mala é minha.(가방은 제 거예요.) Os livros são teus?(그 책들 네 거야?) 이때는 한국어 ‘제 거’, ‘네 거’, ‘우리 거’에 해당해요. 관사를 넣으면 여러 개 가운데 하나를 콕 집는 말이 돼요. 예를 들어 Qual é a tua mala?(네 가방은 어느 거야?)라는 물음에 Esta é a minha.(이게 내 거야.)라고 대답할 때 그래요.",
+					"o seu, a sua, os seus, as suas는 ‘그의, 그녀의, 그들의’라는 뜻도 될 수 있고, 특히 글에서 그래요(O Rui lava o seu carro ‘후이는 자기 차를 세차해요’는 맞는 문장이에요). 하지만 포르투갈의 일상 대화에서는 주로 o senhor, a senhora, você에 해당하는 상대방의 것을 가리켜요: A sua filha está em casa?(따님은 집에 있어요?) 포르투갈에서 정중하게 말할 때는 você라는 말 자체를 보통 피해요. 너무 직설적으로 들릴 수 있기 때문이에요. 대신 o senhor, a senhora를 쓰거나 Bom dia, Dona Inês처럼 이름을 불러요(Dona는 여자의 이름 앞에 붙이는 정중한 호칭이에요). 말할 때 ‘그의, 그녀의, 그들의’는 명사 뒤에 dele, dela, deles, delas를 써서 나타내요: o carro dele(그의 차), a casa dela(그녀의 집), os filhos deles(그들의 아이들). 주인이 주어이고 다른 뜻으로 오해할 일이 없으면 관사만 쓰는 일이 많아요: Lavo as mãos(저는 손을 씻어요), O Rui lava o carro(후이는 세차를 해요). 누구의 것인지 분명히 해야 하거나 강조하고 싶을 때 dele나 dela를 붙이세요. 대조 예문 O Rui lava a bicicleta dele(후이는 자기 자전거를 닦아요)에 함정이 있어요. dele는 물건이 아니라 주인에게 맞춰요. bicicleta는 여성 명사이지만 주인 Rui가 남자라서 dele예요. a bicicleta dela라고 하면 여자의 자전거가 돼요. 한국어 ‘그의 자전거’와는 순서가 반대라서 dele는 항상 명사 뒤에 오고, 이 소유의 뜻일 때 de + ele는 항상 dele로 합쳐져요. 그래서 a dele bicicleta도 a bicicleta de ele도 틀려요. a seu bicicleta도 틀려요. seu와 sua는 meu, minha처럼 물건에 맞추기 때문이에요."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "O meu irmão mora em Lisboa.",
+						"translation": "제 남동생은 리스본에 살아요.",
+						"focus": "meu",
+						"distractors": [
+							"minha",
+							"meus",
+							"minhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "A minha casa é pequena.",
+						"translation": "제 집은 작아요.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Onde estão as tuas chaves?",
+						"translation": "네 열쇠들은 어디 있어?",
+						"focus": "tuas",
+						"distractors": [
+							"teus",
+							"tua",
+							"teu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "A nossa professora é do Porto.",
+						"translation": "우리 선생님은 포르투 출신이세요.",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"nossos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "A mala azul é minha.",
+						"translation": "파란 가방은 제 거예요.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Bom dia, Dona Inês. A sua filha está em casa?",
+						"translation": "안녕하세요, 이네스 씨. 따님은 집에 있어요?",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"suas",
+							"seus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "O Rui lava a bicicleta dele.",
+						"translation": "후이는 자기 자전거를 닦아요.",
+						"focus": "a bicicleta dele",
+						"distractors": [
+							"a seu bicicleta",
+							"a dele bicicleta",
+							"a bicicleta de ele",
+							"o bicicleta dele"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "이, 그, 저: este, esse, aquele; isto, isso, aquilo",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "이, 그, 저: este, esse, aquele; isto, isso, aquilo",
+				"summary": "포르투갈어 지시어는 한국어 ‘이, 그, 저’처럼 셋이에요: este(나에게 가까운 것), esse(상대방에게 가까운 것), aquele(둘 다에게서 먼 것). 이 셋은 명사의 성과 수에 맞춰요. isto, isso, aquilo는 이름을 말하지 않는 것을 가리켜요: O que é isto?(이게 뭐예요?)",
+				"pattern": [
+					"este, esta, estes, estas(나에게 가까운 것); esse, essa, esses, essas(상대방에게 가까운 것)",
+					"aquele, aquela, aqueles, aquelas(저기 먼 것); isto, isso, aquilo(이것, 그것, 저것)",
+					"de + este = deste, de + aquele = daquele, em + este = neste, em + aquele = naquele, em + isso = nisso"
+				],
+				"body": [
+					"포르투갈어는 가리키는 말을 거리에 따라 셋으로 나눠요. este는 말하는 나에게 가까운 것이에요: este livro(이 책). esse는 내 말을 듣는 상대방에게 가까운 것이에요: esse livro(그 책, 상대방 쪽에 있는 책). aquele는 두 사람 모두에게서 먼 것이에요: aquele livro(저 책). 눈앞에 있는 것을 가리킬 때는 한국어 ‘이, 그, 저’와 나누는 방식이 같아요. 이 셋은 aqui(여기), aí(거기), ali(저기)와 짝을 이뤄요: este livro aqui, esse livro aí, aquele livro ali. 한국어와 다른 점은 명사의 성과 수에 맞춰 바뀐다는 것이에요: esta casa(이 집), estes livros(이 책들), essas chaves(그 열쇠들), aquelas raparigas(저 여자아이들). rapariga는 포르투갈에서 여자아이나 젊은 여자를 가리키는 일상적인 말이지만, 브라질에서는 모욕적으로 들릴 수 있어서 menina나 moça라고 해요. 지시어는 관사 없이 명사 바로 앞에 놓아요. este livro이지 o este livro가 아니에요. 어떤 명사인지 분명하면 명사 없이 쓸 수도 있어요: Este é o meu, e aquele é do Rui.(이건 제 거고, 저건 후이 거예요.) esse와 isso는 방금 나온 말을 다시 가리키기도 해요: Isso é verdade.(그건 사실이에요.) 브라질에서는 말하는 사람에게 가까운 것에도 este, isto 대신 esse, isso를 자주 써요. 포르투갈에서는 말하는 사람에게 가까운 것에 este와 isto를, 상대방에게 가까운 것에 esse와 isso를 쓰세요: O que é isso que tens na mão?(네 손에 든 그거 뭐야?)",
+					"isto, isso, aquilo는 이름을 말하지 않는 것을 가리켜요. 그것이 무엇인지 몰라서 그럴 때가 많아요: O que é isto?(이게 뭐예요?) 거리는 똑같이 셋으로 나뉘어요. isto는 이것, isso는 그것, aquilo는 저것이에요. 하지만 이 셋은 어미가 절대 바뀌지 않고, 명사 앞에도 절대 오지 않아요. isto livro는 틀리고 este livro라고 해야 해요. isso는 대화에서 아주 많이 들려요: Isso é ótimo!(그거 아주 좋네요!) 그냥 Isso!라고 하면 “바로 그거예요! 맞아요!”라는 뜻이에요.",
+					"de와 em은 관사와 합쳐지듯이 이 말들과도 모두 합쳐져요: de + este = deste, de + aquele = daquele, de + isso = disso; em + este = neste, em + essa = nessa, em + aquele = naquele, em + isso = nisso. 그래서 Moramos naquele prédio(우리는 저 건물에 살아요), neste momento(지금 이 순간), Gosto disso(그거 좋아요)라고 하고, em aquele, em este, de isso라고는 하지 않아요. a + aquele도 합쳐져서 àquele, àquela, àquilo가 돼요. 하지만 a + este와 a + esse는 합쳐지지 않아요: a este, a esse.",
+					"영어를 먼저 배운 사람은 this와 that 둘로만 나누는 버릇 때문에 가까우면 모두 isto, 아니면 모두 aquilo라고 하기 쉬워요. 영어 대신 한국어 ‘이거, 그거, 저거’를 떠올리고 상대방의 위치를 생각하세요. 상대방이 손에 들고 있거나 상대방 옆에 있는 것은 esse나 isso예요. 대조 예문 O que é isso que tens na mão?(네 손에 든 그거 뭐야?)에서는 물건이 상대방에게 가까우니까 isso가 맞아요. isto라고 하면 말하는 사람 옆에 있는 것이 되고, aquilo라고 하면 두 사람 모두에게서 먼 것이 돼요. esses도 맞지 않아요. esses는 복수이고, esse처럼 명사와 함께 쓰거나 두 사람이 방금 말한 명사를 대신하는 말이에요(esses livros 그 책들; Quero esses 그것들로 할게요). 그래서 O que é esses?라는 말은 있을 수 없어요. O que é 뒤에서는 아직 이름을 모르는 것을 묻는 것이니까, 모양이 바뀌지 않는 isso를 써야 해요."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Esta casa é muito bonita.",
+						"translation": "이 집은 아주 예뻐요.",
+						"focus": "Esta",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Estes livros são do Pedro.",
+						"translation": "이 책들은 페드루 거예요.",
+						"focus": "Estes",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Essa mala é tua?",
+						"translation": "그 가방 네 거야?",
+						"focus": "Essa",
+						"distractors": [
+							"Esse",
+							"Essas",
+							"Isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Aquela rapariga é a irmã da Sofia.",
+						"translation": "저기 저 여자아이는 소피아의 여동생이에요.",
+						"focus": "Aquela",
+						"distractors": [
+							"Aquele",
+							"Aquelas",
+							"Aquilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "O que é isto?",
+						"translation": "이게 뭐예요?",
+						"focus": "isto",
+						"distractors": [
+							"estes",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Moramos naquele prédio amarelo.",
+						"translation": "우리는 저 노란 건물에 살아요.",
+						"focus": "naquele",
+						"distractors": [
+							"em aquele",
+							"naquela",
+							"daquele"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Neste momento, a Ana está em Braga.",
+						"translation": "지금 이 순간 아나는 브라가에 있어요.",
+						"focus": "Neste",
+						"distractors": [
+							"Nesta",
+							"Em este",
+							"Deste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "O que é isso que tens na mão?",
+						"translation": "네 손에 든 그거 뭐야?",
+						"focus": "isso",
+						"distractors": [
+							"isto",
+							"aquilo",
+							"esses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"este",
+					"esse",
+					"aquele",
+					"isto",
+					"isso",
+					"aquilo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "ter: 소유, 나이, ter de",
+			"lesson": {
+				"id": "a1-ter",
+				"level": "a1",
+				"title": "ter: 가진 것, 나이, 그리고 ter de",
+				"summary": "ter(가지다)는 불규칙 동사예요: tenho, tens, tem, temos, têm. 가진 것을 말할 때, 나이를 말할 때(Tenho trinta anos), 배고픔·목마름·추위를 말할 때(ter fome) 쓰고, de + 동사 원형을 붙이면 ‘~해야 하다’라는 뜻이에요.",
+				"pattern": [
+					"eu tenho, tu tens, ele / ela / você tem, nós temos, eles / elas / vocês têm",
+					"Tenho vinte anos. Tenho fome, sede, frio, calor, sono.",
+					"ter de + 동사 원형: Tenho de trabalhar.(저는 일해야 해요.)"
+				],
+				"body": [
+					"ter(가지다)는 presente(현재형)에서 불규칙해요: eu tenho, tu tens, ele·ela·você tem, nós temos, eles·elas·vocês têm. tem과 têm을 잘 보세요. têm의 곡절 부호(^)는 복수 표시예요. 리스본에서 또박또박 발음하면 소리도 달라요. 콧소리가 두 번 나기 때문이에요: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/. 빨리 말하면 têm이 tem과 똑같이 들릴 때가 많으니 주어를 잘 들으세요. ter는 가진 물건에도, 가족과 친구에도 써요: Tenho um carro.(저는 차가 있어요.) Tens irmãos?(너는 형제자매가 있어?) 한국어로는 ‘차가 있어요’처럼 말하지만, 포르투갈어에서는 가진 사람이 주어이고 가진 것은 목적어예요.",
+					"나이와 몸의 느낌에도 ter를 써요. 나이는 포르투갈어에서 ‘가지는’ 것이에요: Tenho trinta anos(저는 서른 살이에요). 물을 때는 Quantos anos tens?(너는 몇 살이야?)라고 해요. 몸의 느낌도 마찬가지예요: ter fome(배고프다), ter sede(목마르다), ter frio(춥다), ter calor(덥다), ter sono(졸리다). 한국어로는 한 낱말로 말할 수 있지만 포르투갈어로는 ter + 명사예요. fome와 sede는 여성 명사라서 ‘많이 배고프다’는 muita fome이고, frio, calor, sono는 남성 명사라서 muito frio예요. estar com도 들을 수 있어요: Estou com fome, Estou com frio. 이것도 맞는 말이에요. 하지만 날씨는 사람이 가지는 것이 아니에요. ‘날씨가 추워요’는 Está frio 또는 Faz frio이고, Tem frio는 그 사람이 추위를 느낀다는 뜻이에요(o senhor, a senhora, você라고 부르는 상대방에게 말할 때는 그 상대방이 춥다는 뜻). 한국어로는 날씨도 몸의 느낌도 ‘추워요’라고 할 수 있으니 조심하세요. ‘어디에 무엇이 있다’라고 할 때 포르투갈에서는 ter가 아니라 haver를 써요: Há um café aqui perto(이 근처에 카페가 있어요). 이 뜻으로 Tem um café aqui perto라고 하는 것은 브라질식이에요.",
+					"ter de + 동사 원형은 ‘~해야 하다’라는 뜻이에요: Tenho de sair.(저는 나가야 해요.) Hoje temos de trabalhar.(우리는 오늘 일해야 해요.) 포르투갈에서는 말할 때 ter de와 ter que가 둘 다 늘 들려요. 문법책이 권하는 형태는 ter de이고, 글이나 시험에서도 이쪽이 안전해요. 브라질에서는 보통 ter que를 써요.",
+					"대조 예문 두 개는 한국 사람도 빠지기 쉬운 함정을 보여 줘요. A minha filha tem dez anos(제 딸은 열 살이에요)에서 나이에는 ter를 써요. 한국어 ‘열 살이에요’를 그대로 옮긴 é dez anos도, está dez anos도 틀려요. As crianças têm fome(아이들은 배가 고파요)에서 배고픔은 ‘가지는’ 것이라서 são fome와 estão fome는 틀려요(estão com fome는 괜찮아요). 그리고 주어가 복수이니까 tem이 아니라 곡절 부호가 있는 têm을 써야 해요."
+				],
+				"examples": [
+					{
+						"id": "a1-ter-1",
+						"text": "Eu tenho um irmão e uma irmã.",
+						"translation": "저는 남동생 한 명과 여동생 한 명이 있어요.",
+						"focus": "tenho",
+						"distractors": [
+							"tem",
+							"tens",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-2",
+						"text": "O Pedro tem um carro novo.",
+						"translation": "페드루는 새 차가 있어요.",
+						"focus": "tem",
+						"distractors": [
+							"têm",
+							"tens",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-3",
+						"text": "Nós temos uma casa no Algarve.",
+						"translation": "우리는 알가르브에 집이 한 채 있어요.",
+						"focus": "temos",
+						"distractors": [
+							"têm",
+							"tenho",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-4",
+						"text": "A minha filha tem dez anos.",
+						"translation": "제 딸은 열 살이에요.",
+						"focus": "tem",
+						"distractors": [
+							"é",
+							"está",
+							"têm"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-5",
+						"text": "As crianças têm fome.",
+						"reading": "/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/",
+						"translation": "아이들은 배가 고파요.",
+						"focus": "têm",
+						"distractors": [
+							"tem",
+							"estão",
+							"são"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-6",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "저는 오늘 늦게까지 일해야 해요.",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho",
+							"estou de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-7",
+						"text": "Quantos anos tens?",
+						"translation": "너는 몇 살이야?",
+						"focus": "tens",
+						"distractors": [
+							"és",
+							"estás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "ir: 어디에 가기",
+			"lesson": {
+				"id": "a1-ir",
+				"level": "a1",
+				"title": "ir: 어디에 가기 (vou, vais, vai, vamos, vão)",
+				"summary": "ir(가다)는 불규칙 동사예요: vou, vais, vai, vamos, vão. 잠깐 들르거나 볼일을 보러 갈 때는 ir a, 머물러 가거나 집으로 갈 때는 ir para를 써요. 가는 방법은 a pé(걸어서), de carro(차로), de comboio(기차로)처럼 말해요.",
+				"pattern": [
+					"eu vou, tu vais, ele / ela / você vai, nós vamos, eles / elas / vocês vão",
+					"ir a (ao, à, aos, às) + 장소: 잠깐 방문이나 볼일; ir para + 장소: 머물러 가거나 그쪽으로 향할 때",
+					"a pé, de carro, de autocarro, de comboio, de metro, de avião"
+				],
+				"body": [
+					"ir(가다)는 presente(현재형)에서 아주 불규칙해요: eu vou, tu vais, ele·ela·você vai, nós vamos, eles·elas·vocês vão. vão은 pão(빵)처럼 콧소리 /ɐ̃w̃/로 끝나요. 주어는 보통 생략해요: Vou ao Porto.(저는 포르투에 가요.) vamos만 쓰면 ‘가자’라는 말이 돼요: Vamos!(가자!) Vamos embora!(이제 가자!) ir의 현재형은 가까운 미래를 말할 때도 자주 써요: Amanhã vou a Faro.(저는 내일 파루에 가요.)",
+					"포르투갈어에는 ir 뒤에서 ‘~에’를 나타내는 방법이 두 가지 있어요. 한국어로는 둘 다 ‘~에 가다’로 옮길 수 있어서 더 주의해야 해요. ir a는 잠깐 방문하거나 볼일을 보러 갈 때, 즉 가서 무언가를 하고 돌아올 때 써요: Vou ao supermercado(슈퍼마켓에 가요), Vamos à praia(우리는 해변에 가요), Vou a Sintra(신트라에 가요). a는 관사와 합쳐진다는 것을 기억하세요: ao, à, aos, às. ir para는 집, 직장, 학교처럼 가서 머물거나 얼마 동안 지내는 곳에 써요: Vou para casa(저는 집에 가요), O Miguel vai para o trabalho(미겔은 출근해요), Os meus pais vão para o Algarve no verão(제 부모님은 여름에 알가르브에 가세요). 일상 대화에서는 거의 모든 이동의 목적지에 para를 쓰기도 해요. casa(집)는 ir 뒤에서 관사를 붙이지 않아요. Vou para casa는 집에 가서 머문다는 뜻이고, Vou a casa(a + casa, 관사 없음)는 집에 잠깐 들렀다가 돌아온다는 뜻이에요: Vou a casa buscar o casaco(외투 가지러 집에 잠깐 다녀올게요). 도시 이름은 대부분 관사가 없지만(a Lisboa, a Faro, a Sintra), o Porto와 o Algarve처럼 관사가 있는 곳도 있어서 ao Porto, para o Algarve라고 해요.",
+					"무엇을 타고 가는지는 관사 없이 de + 교통수단으로 말해요: de carro(차로), de autocarro(버스로), de comboio(기차로), de metro(지하철로), de avião(비행기로), de bicicleta(자전거로). ‘걸어서’는 a pé예요. de pé는 ‘서서’라는 뜻이고(Vou de pé no autocarro 저는 버스에서 서서 가요), ao pé de는 ‘~ 근처에’라는 뜻이에요(ao pé da escola 학교 근처에). autocarro와 comboio는 포르투갈에서 쓰는 말이고, 브라질에서는 ônibus와 trem이라고 해요.",
+					"대조 예문 두 개는 틀리기 쉬운 곳을 보여 줘요. Amanhã vou ao médico(저는 내일 병원에 가요)는 진료를 받고 돌아오는 것이라서 ao(a + o)예요. 한국어 ‘에’는 ‘학교에 있어요’와 ‘학교에 가요’에 다 쓰지만, 포르투갈에서는 ir 뒤의 목적지에 em을 쓰지 않아요(vou no médico는 브라질의 구어체예요). 그래서 no médico와 em o는 틀리고, à는 남성 명사에 맞지 않아요. Depois do trabalho, vou para casa(저는 퇴근하고 집에 가요)는 집에 머물러 가는 것이니까 관사 없이 para casa예요. 여기서 à casa, na casa, em casa는 모두 틀려요. 누구의 집인지 말할 때는 Vou a casa da Rita(히타네 집에 가요)라고 할 수 있는데 포르투갈에서 아주 흔한 말이에요. Vou à casa da Rita도 가능해요."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-1",
+						"text": "Nós vamos a Sintra de comboio.",
+						"translation": "우리는 기차로 신트라에 가요.",
+						"focus": "vamos",
+						"distractors": [
+							"vão",
+							"vai",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-2",
+						"text": "Tu vais à praia hoje?",
+						"translation": "너 오늘 해변에 가?",
+						"focus": "vais",
+						"distractors": [
+							"vai",
+							"vou",
+							"vão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-3",
+						"text": "Os meus pais vão para o Algarve no verão.",
+						"translation": "제 부모님은 여름에 알가르브에 가세요.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-4",
+						"text": "O Miguel vai para o trabalho de autocarro.",
+						"translation": "미겔은 버스로 출근해요.",
+						"focus": "de autocarro",
+						"distractors": [
+							"a autocarro",
+							"com autocarro",
+							"do autocarro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-5",
+						"text": "A Rita vai a pé para a escola.",
+						"translation": "히타는 학교에 걸어서 가요.",
+						"focus": "a pé",
+						"distractors": [
+							"ao pé",
+							"à pé",
+							"com pé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-6",
+						"text": "Amanhã vou ao médico.",
+						"translation": "저는 내일 병원에 가요.",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"no",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-7",
+						"text": "Depois do trabalho, vou para casa.",
+						"translation": "저는 퇴근하고 집에 가요.",
+						"focus": "para casa",
+						"distractors": [
+							"à casa",
+							"na casa",
+							"em casa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "불규칙 현재형: fazer, dizer, trazer, ver, vir",
+			"lesson": {
+				"id": "a1-irregular-1",
+				"level": "a1",
+				"title": "faço, digo, trago, vejo, venho: fazer, dizer, trazer, ver, vir의 불규칙 현재형",
+				"summary": "fazer(하다, 만들다), dizer(말하다), trazer(가져오다), ver(보다), vir(오다)는 매일 쓰는 동사인데 presente가 불규칙해요. eu 형태(faço, digo, trago, vejo, venho)와 ele 형태(faz, diz, traz, vê, vem)를 외우세요.",
+				"pattern": [
+					"fazer: faço, fazes, faz, fazemos, fazem (dizer: digo, diz; trazer: trago, traz)",
+					"ver: vejo, vês, vê, vemos, veem",
+					"vir: venho, vens, vem, vimos, vêm"
+				],
+				"body": [
+					"presente(현재형)에서 fazer(하다, 만들다), dizer(말하다), trazer(가져오다)는 같은 틀을 따라요. eu 형태는 불규칙해요: faço, digo, trago. ele·ela 형태는 끝의 -e가 없어져요: faz, diz, traz. 말이 끝나는 자리와 무성 자음(p, t, c, qu, f, s, ch) 앞에서 이 z는 /ʃ/로 소리 나요. 그래서 faz는 /ˈfaʃ/, Faz frio(날씨가 추워요)는 /ˈfaʃ ˈfɾiu/예요. 유성 자음(b, d, g, v, j, z, m, n, l, r) 앞에서는 /ʒ/로 소리 나요: faz bem(몸에 좋다) /ˈfaʒ ˈbɐ̃j̃/. 모음 앞에서는 /z/로 소리 나요: faz anos(그 사람 생일이에요). 단어 끝의 s도 똑같이 바뀌어요: os pais vêm(부모님이 오세요)은 /uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃/예요. 나머지 형태는 모두 규칙적인 -er 동사 형태예요: fazes, fazemos, fazem; dizes, dizemos, dizem; trazes, trazemos, trazem. 그러니 eu와 ele 형태(faço/faz, digo/diz, trago/traz)만 알면 이 세 동사의 현재형을 다 아는 셈이에요. fazer는 어디에나 나와요: Faço o jantar(저는 저녁을 해요), Faz frio(날씨가 추워요), O que fazes?(무슨 일 해? 직업을 묻는 말이에요. ‘지금 뭐 하고 있어?’는 O que estás a fazer?예요).",
+					"ver(보다)와 vir(오다)는 짧은 동사이고 각자 고유한 형태가 있어요: vejo, vês, vê, vemos, veem 그리고 venho, vens, vem, vimos, vêm. 두 동사 모두 외우세요. 학습자가 가장 많이 틀리는 형태는 vejo, venho, vimos(‘우리는 와요’, vemos가 아니에요)예요. 부호도 잘 보세요. vês와 vê에는 곡절 부호가 있지만, veem(그들은 봐요)에는 1990년 철자 협정 이후로 부호가 없어요. vir는 말하는 사람이 있는 곳으로 오는 것을 뜻해요: A Ana vem hoje(아나가 오늘 와요). 상대방이 있는 쪽으로 내가 움직일 때는 vir가 아니라 ir를 써요. 누가 부르면 한국어로 “지금 가요!”라고 하듯이 포르투갈어로도 Já vou!라고 해요. 영어 I’m coming!을 떠올려 vir를 쓰지 마세요. 어디에서, 무엇을 타고 오는지는 de로 자주 말해요: Venho de Lisboa(저는 리스본에서 오는 길이에요), Vem de autocarro(그 사람은 버스로 와요). 출신을 말할 때는 ser를 써요: Sou de Lisboa(저는 리스본 출신이에요).",
+					"헷갈리기 쉬운 짝이 두 가지 있어요. vem(그 사람은 와요)과 vêm(그들은 와요)은 글에서는 부호만 다르지만 소리도 달라요. vem은 한 음절 /ˈvɐ̃j̃/이고, vêm은 tem과 têm처럼 콧소리가 되풀이되어 /ˈvɐ̃j̃ɐ̃j̃/예요. vêm(그들은 와요, /ˈvɐ̃j̃ɐ̃j̃/)과 veem(그들은 봐요, /ˈveɐ̃j̃/)도 섞지 마세요. 두 번째 짝은 vemos(우리는 봐요)와 vimos(우리는 와요)예요. vimos는 ver의 형태처럼 보이고, 나중에 배우겠지만 ‘우리는 봤어요’라는 뜻도 있어요. 하지만 현재형에서는 vir의 형태예요: Nós vimos sempre de comboio는 ‘우리는 항상 기차로 와요’라는 뜻이에요."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-1-1",
+						"text": "Eu faço o jantar todos os dias.",
+						"translation": "저는 매일 저녁밥을 해요.",
+						"focus": "faço",
+						"distractors": [
+							"fazo",
+							"faz",
+							"fazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-2",
+						"text": "O Rui diz sempre a verdade.",
+						"translation": "후이는 항상 진실을 말해요.",
+						"focus": "diz",
+						"distractors": [
+							"digo",
+							"dizes",
+							"dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-3",
+						"text": "Eu trago sempre o almoço de casa.",
+						"translation": "저는 항상 집에서 점심을 싸 와요.",
+						"focus": "trago",
+						"distractors": [
+							"trazo",
+							"traz",
+							"trazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-4",
+						"text": "Os meus avós veem televisão à noite.",
+						"translation": "제 조부모님은 저녁에 텔레비전을 보세요.",
+						"focus": "veem",
+						"distractors": [
+							"vêm",
+							"vê",
+							"vejo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-5",
+						"text": "O João vem de comboio e os pais vêm de carro.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈvɐ̃j̃ dɨ kõˈbɔju i uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃ dɨ ˈkaʁu/",
+						"translation": "주앙은 기차로 오고, 주앙의 부모님은 차로 오세요.",
+						"focus": "vêm",
+						"distractors": [
+							"vem",
+							"vens",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-6",
+						"text": "Nós vimos sempre de comboio.",
+						"translation": "우리는 항상 기차로 와요.",
+						"focus": "vimos",
+						"distractors": [
+							"vemos",
+							"vêm",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fazer",
+					"dizer",
+					"trazer",
+					"ver",
+					"vir"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "불규칙 현재형: poder, querer, saber, dar, pôr",
+			"lesson": {
+				"id": "a1-irregular-2",
+				"level": "a1",
+				"title": "posso, quero, sei, dou, ponho: poder, querer, saber, dar, pôr의 불규칙 현재형",
+				"summary": "poder(할 수 있다), querer(원하다), saber(알다), dar(주다), pôr(놓다)의 불규칙 현재형은 늘 쓰는 말이에요: posso, sei, dou, ponho, 그리고 quer(그 사람은 원해요). pôr는 por와 구별하려고 곡절 부호를 그대로 써요.",
+				"pattern": [
+					"posso, podes, pode, podemos, podem; quero, queres, quer, queremos, querem",
+					"sei, sabes, sabe, sabemos, sabem; dou, dás, dá, damos, dão",
+					"ponho, pões, põe, pomos, põem (pôr ‘놓다’는 부호를 그대로 써요)"
+				],
+				"body": [
+					"presente(현재형)에서 poder(할 수 있다, 해도 되다)와 querer(원하다)는 각각 한 형태만 불규칙해요. poder는 eu일 때 posso이고 그다음은 podes, pode, podemos, podem이에요. posso, podes, pode, podem의 강세 있는 o는 입을 크게 벌리는 /ɔ/ 소리이지만(posso는 /ˈpɔsu/), podemos에서는 강세가 없어서 /u/로 소리 나요: /puˈdemuʃ/. querer는 quero, queres, quer, queremos, querem이에요. ele 형태는 끝에 -e가 없는 quer예요. saber(사실을 알다, 할 줄 알다)는 eu일 때만 불규칙해서 sei이고, 나머지는 규칙적이에요: sabes, sabe, sabemos, sabem. 배워서 할 줄 아는 일에는 saber를 써요. 한국어 ‘-(으)ㄹ 줄 알다’와 같은 생각이에요: Sei nadar(저는 수영할 줄 알아요). Posso nadar는 수영해도 된다거나 지금 수영할 수 있는 상황이라는 뜻이에요. 사람이나 장소를 아는 것은 conhecer예요: Conheço a Inês(저는 이네스를 알아요). 한국어로는 둘 다 ‘알다’라서 헷갈리기 쉬워요. Não sei(몰라요)는 앞으로 배울 말 가운데 가장 쓸모 있는 표현에 들어요. o senhor, a senhora와 함께 쓰면 poder는 가장 많이 필요할 정중한 부탁이 돼요: Pode repetir, por favor?(다시 한번 말씀해 주시겠어요?)",
+					"dar(주다)는 짧고 estar처럼 바뀌어요: dou, dás, dá, damos, dão. pôr(놓다, 넣다)는 고유한 형태가 있어요: ponho, pões, põe, pomos, põem. pões와 põe에는 콧소리 /õj̃/가 있고(/ˈpõj̃ʃ/, /ˈpõj̃/), põem은 콧소리 음절이 둘이에요: /ˈpõj̃ɐ̃j̃/. 상을 차린다고 할 때도 pôr를 써요: pôr a mesa.",
+					"pôr는 1990년 철자 협정 뒤에도 por(~을 지나서, ~에 의해, ~ 때문에)와 구별할 수 있게 곡절 부호를 그대로 써요. 두 말은 소리도 달라요. pôr는 입을 덜 벌린 o로 /ˈpoɾ/, por는 u 소리로 /puɾ/예요. Podes pôr a mala aqui?(가방을 여기에 놓아 줄 수 있어?)에서는 동사가 필요하니까 부호를 쓰세요. 이 단원에 나오는 형태 가운데 곡절 부호가 있는 것은 동사 원형 pôr뿐이에요. ponho와 pomos에는 부호가 없고, pões, põe, põem에는 곡절 부호가 아니라 물결 부호(~)가 있어요. (나중에 배울 pôs ‘그 사람이 놓았어요’에도 곡절 부호가 남아 있어요.)"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-2-1",
+						"text": "O senhor pode repetir, por favor?",
+						"translation": "다시 한번 말씀해 주시겠어요?(남자 한 분에게)",
+						"focus": "pode",
+						"distractors": [
+							"posso",
+							"podes",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-2",
+						"text": "Eu não sei a morada da Inês.",
+						"translation": "저는 이네스의 주소를 몰라요.",
+						"focus": "sei",
+						"distractors": [
+							"sabo",
+							"sabe",
+							"sabes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-3",
+						"text": "A Beatriz quer um sumo de laranja.",
+						"translation": "베아트리스는 오렌지 주스를 한 잔 마시고 싶어 해요.",
+						"focus": "quer",
+						"distractors": [
+							"quero",
+							"queres",
+							"querem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-4",
+						"text": "Eu dou o livro à Sofia.",
+						"translation": "저는 소피아에게 그 책을 줘요.",
+						"focus": "dou",
+						"distractors": [
+							"do",
+							"dá",
+							"dás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-5",
+						"text": "Eu ponho o leite no frigorífico.",
+						"translation": "저는 우유를 냉장고에 넣어요.",
+						"focus": "ponho",
+						"distractors": [
+							"pono",
+							"põe",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-6",
+						"text": "Podes pôr a mala aqui?",
+						"reading": "/ˈpɔdɨʃ ˈpoɾ ɐ ˈmalɐ ɐˈki/",
+						"translation": "가방을 여기에 놓아 줄 수 있어?",
+						"focus": "pôr",
+						"distractors": [
+							"por",
+							"pões",
+							"põe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"poder",
+					"querer",
+					"saber",
+					"dar",
+					"pôr"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "estar a + 동사 원형: 지금 하고 있는 일",
+			"lesson": {
+				"id": "a1-estar-a",
+				"level": "a1",
+				"title": "estar a + 동사 원형: 지금 하고 있는 일",
+				"summary": "지금 하고 있는 일을 말할 때 유럽 포르투갈어에서는 estar a + 동사 원형을 써요: Estou a trabalhar(일하고 있어요), Estamos a jantar(우리는 저녁을 먹고 있어요). querer, saber 같은 상태 동사는 단순 현재형 그대로 써요.",
+				"pattern": [
+					"estou, estás, está, estamos, estão + a + 동사 원형",
+					"Estou a trabalhar. A Rita está a ler. Os miúdos estão a brincar."
+				],
+				"body": [
+					"지금 하고 있는 일을 말할 때 유럽 포르투갈어에서는 estar(estou, estás, está, estamos, estão), 그다음 a, 그다음 동사 원형을 써요: Estou a trabalhar(저는 일하고 있어요), Estamos a jantar(우리는 저녁을 먹고 있어요). 한국어 ‘-고 있다’에 해당하는 표현이에요. 인칭에 따라 바뀌는 것은 estar뿐이고, a와 동사 원형은 그대로예요: o Rui está a dormir(후이는 자고 있어요), os miúdos estão a brincar(아이들은 놀고 있어요). 이 짧은 a는 강세 없는 /ɐ/라서 빨리 말하면 놓치기 쉽지만 꼭 필요해요.",
+					"estar a는 바로 지금 진행되는 동작이나 요즘 계속하고 있는 일에 써요: Estou a aprender português(저는 포르투갈어를 배우고 있어요). 동작에 대해 묻고 답할 때는 estar a를 쓰세요: O que estás a fazer? Estou a ler o jornal.(뭐 하고 있어? 신문 읽고 있어.) 모든 동사에 필요한 것은 아니에요. ir는 지금 일이라도 단순한 presente(현재형)를 쓰는 것이 보통이에요: Onde vais? Vou ao supermercado.(어디 가? 슈퍼마켓에 가.) querer, saber, conhecer 같은 상태 동사와 ‘가지고 있다’라는 뜻의 ter는 보통 단순 현재형으로 써요: Quero um café(저는 커피를 한 잔 마시고 싶어요), Não sei(몰라요), Tenho um carro(저는 차가 있어요). 한국어로는 ‘알고 있어요’, ‘가지고 있어요’라고 할 수 있지만, 그렇다고 estar a를 쓰지는 마세요. gostar도 평소에 좋아하는 것을 말할 때는 그래요: Gosto de café(저는 커피를 좋아해요). 하지만 지금 무언가를 즐기고 있을 때는 estar a gostar라고 해요: Estás a gostar do filme?(영화 재미있게 보고 있어?) 브라질에서는 -ndo로 끝나는 형태(gerúndio)를 써서 estou trabalhando라고 해요. 알렌테주와 알가르브의 일부 지역에서도 이 말이 들리지만, 리스본과 표준 유럽 포르투갈어의 형태는 estar a + 동사 원형이에요.",
+					"영어에서는 I’m having dinner with Ana tomorrow처럼 계획에도 -ing 형태를 써요. 영어를 먼저 배웠다면 이 습관을 조심하세요. 포르투갈어에서는 보통 이런 뜻으로 estar a를 쓰지 않아요. 계획은 한국어 ‘내일 아나와 저녁을 먹어요’처럼 단순 현재형으로 Amanhã eu janto com a Ana라고 하거나, 다음 단원에서 배울 ir + 동사 원형으로 말해요. estar a는 지금이나 요즘 하고 있는 일, 또는 어떤 정해진 때에 한창 하고 있을 일에 쓰세요: Amanhã não posso, estou a trabalhar(내일은 안 돼요, 일하고 있을 거예요). 그리고 동사는 항상 estar이고 ser는 절대 쓰지 않아요. A Rita está a ler이지 é a ler가 아니에요."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-a-1",
+						"text": "Estou a trabalhar agora.",
+						"translation": "저는 지금 일하고 있어요.",
+						"focus": "a trabalhar",
+						"distractors": [
+							"trabalhar",
+							"a trabalho",
+							"de trabalhar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-2",
+						"text": "Nós estamos a jantar em casa.",
+						"translation": "우리는 집에서 저녁을 먹고 있어요.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-3",
+						"text": "A Rita está a ler um livro.",
+						"translation": "히타는 책을 읽고 있어요.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estou",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-4",
+						"text": "O que estás a fazer?",
+						"translation": "너 뭐 하고 있어?",
+						"focus": "a fazer",
+						"distractors": [
+							"fazer",
+							"a fazes",
+							"de fazer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-5",
+						"text": "Os miúdos estão a brincar no jardim.",
+						"translation": "아이들은 정원에서 놀고 있어요.",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"são",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-6",
+						"text": "Amanhã eu janto com a Ana.",
+						"translation": "저는 내일 아나와 저녁을 먹어요.",
+						"focus": "janto",
+						"distractors": [
+							"jantar",
+							"a jantar",
+							"jantas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "ir + 동사 원형: 가까운 미래",
+			"lesson": {
+				"id": "a1-ir-infinitive",
+				"level": "a1",
+				"title": "ir + 동사 원형: vou jantar, 가까운 미래",
+				"summary": "ir의 현재형 + 동사 원형은 미래를 말하는 일상적인 방법이에요: Vou jantar(저녁을 먹을 거예요), Vamos sair(우리는 나갈 거예요). 어디에 갈 거라고 할 때는 ir만 쓰세요: Vou ao cinema amanhã(저는 내일 영화관에 갈 거예요).",
+				"pattern": [
+					"vou, vais, vai, vamos, vão + 동사 원형",
+					"Vou jantar. Vamos sair. A Sofia vai estudar.",
+					"어디에 갈 때: Vou ao cinema amanhã (vou ir ao cinema는 틀림)"
+				],
+				"body": [
+					"말할 때 미래를 나타내는 보통 방법은 ir의 presente(현재형) vou, vais, vai, vamos, vão 뒤에 동사 원형을 붙이는 것이에요. 한국어 ‘-(으)ㄹ 거예요’에 가까워요: Vou jantar(저는 저녁을 먹을 거예요), Vamos sair(우리는 나갈 거예요). 바뀌는 것은 ir뿐이고 동사 원형은 그대로예요. 미래를 말할 때는 둘 사이에 전치사가 들어가지 않아요. vou jantar이지 vou a jantar가 아니에요. (Vou a conduzir ‘저는 운전하면서 가고 있어요’는 나중에 배울 다른 구문이에요.) 가깝든 멀든 계획과 의도를 말할 때, 그리고 곧 일어날 일을 말할 때 써요: A Sofia vai estudar em Coimbra(소피아는 코임브라에서 공부할 거예요).",
+					"정해진 계획이나 시간표에는 단순한 현재형도 아주 흔히 쓰고, 보통 때를 나타내는 말을 함께 써요: O comboio para Faro sai amanhã às oito(파루행 기차는 내일 여덟 시에 출발해요), Amanhã trabalho(저는 내일 일해요). 한국어도 이럴 때 현재형을 쓸 수 있지요. vamos + 동사 원형은 함께 무언가를 하자고 제안하는 말이기도 해요: Vamos sair hoje à noite?(우리 오늘 밤에 나갈까?)",
+					"어디에 갈 거라고 할 때 vou ir ao cinema라고 하지 마세요. 한국어 ‘갈 거예요’를 한 부분씩 옮기면 나오기 쉬운 실수예요. ir가 이미 그 일을 다 하고, 때를 나타내는 말이 미래임을 알려 줘요: Amanhã vou ao cinema(저는 내일 영화관에 갈 거예요). vou ir는 브라질에서는 들리지만 포르투갈에서는 틀리게 들려요. ir 뒤의 장소에는 a를 쓰고 관사와 합친다는 것도 기억하세요: ao cinema, à praia. 도시 이름은 대부분 관사가 없어서 a만 써요: Vou a Lisboa. 관사가 있는 이름도 몇 개 있어요: Vou ao Porto. 브라질에서는 vou no cinema라고 자주 말하지만 포르투갈에서는 ao가 필요해요. 집에 가거나 어디에 머물러 갈 때는 para를 쓰세요: Vou para casa(저는 집에 가요). Vou a casa는 집에 잠깐 들렀다가 돌아온다는 뜻이에요: Vou a casa buscar o casaco(외투 가지러 집에 잠깐 다녀올게요)."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-infinitive-1",
+						"text": "Eu vou jantar com a Inês.",
+						"translation": "저는 이네스와 저녁을 먹을 거예요.",
+						"focus": "vou",
+						"distractors": [
+							"vai",
+							"vais",
+							"vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-2",
+						"text": "Vamos sair hoje à noite?",
+						"translation": "우리 오늘 밤에 나갈까?",
+						"focus": "sair",
+						"distractors": [
+							"saímos",
+							"saem",
+							"de sair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-3",
+						"text": "A Sofia vai estudar em Coimbra.",
+						"translation": "소피아는 코임브라에서 공부할 거예요.",
+						"focus": "vai",
+						"distractors": [
+							"vou",
+							"vão",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-4",
+						"text": "Os meus pais vão visitar o Porto.",
+						"translation": "제 부모님은 포르투를 방문하실 거예요.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-5",
+						"text": "Amanhã vou ao cinema.",
+						"translation": "저는 내일 영화관에 갈 거예요.",
+						"focus": "ao cinema",
+						"distractors": [
+							"o cinema",
+							"no cinema",
+							"à cinema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-6",
+						"text": "O comboio para Faro sai amanhã às oito.",
+						"translation": "파루행 기차는 내일 여덟 시에 출발해요.",
+						"focus": "sai",
+						"distractors": [
+							"sais",
+							"saio",
+							"saem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-7",
+						"text": "A Inês vai ao cinema com o Rui.",
+						"translation": "이네스는 후이와 영화관에 가요.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"o",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "gostar de: 좋아하는 것 말하기",
+			"lesson": {
+				"id": "a1-gostar-de",
+				"level": "a1",
+				"title": "gostar de: 좋아하는 것 말하기 (gosto do, gosto de ler)",
+				"summary": "좋아하는 것은 gostar de로 말해요. de는 관사와 합쳐지지만(gosto do Porto, gosto da Rita), 일반적인 것에는 관사가 없어요(gosto de café). 동사가 올 때는 동사 원형을 써요(gosto de ler). adorar, detestar, preferir에는 de를 쓰지 않아요.",
+				"pattern": [
+					"gostar de + 명사: Gosto do Porto. Gostas da Rita? Gosto de café(커피 일반).",
+					"gostar de + 동사 원형: Gosto de ler. Não gosto nada de cozinhar.",
+					"adorar, detestar, preferir + de 없음: Adoro música. Prefiro o comboio."
+				],
+				"body": [
+					"gostar(좋아하다)는 규칙적인 -ar 동사예요: gosto, gostas, gosta, gostamos, gostam. 좋아하는 것이 명사나 동사 원형이면 동사 바로 뒤가 아니라 de 뒤에 와요. 한국어로는 ‘커피를 좋아하다’처럼 ‘을/를’을 쓰니까 de를 빠뜨리기 쉬워요. 명사에 관사가 있으면 de와 합쳐져요: de + o = do, de + a = da, de + os = dos, de + as = das. 그래서 Gosto do Porto(저는 포르투를 좋아해요), Gostas da Rita?(너 히타 좋아해?), Gostamos das praias do Algarve(우리는 알가르브의 해변들을 좋아해요)라고 해요. 음식, 음료, 음악, 운동처럼 일반적인 것을 말할 때는 gostar de 뒤에 보통 관사가 없어서 de가 그대로예요: Gosto de café(저는 커피를 좋아해요), Gostas de chocolate?(너 초콜릿 좋아해?), Não gosto de futebol(저는 축구를 안 좋아해요). 관사를 쓰면 특정한 것 하나를 가리켜요: Gosto do café daqui(저는 여기 커피를 좋아해요). Lisboa는 관사가 없으니까 그냥 Gosto de Lisboa예요. 지명은 관사가 있으면 관사와 함께 외우세요. o Porto, o Algarve, o Brasil에는 관사가 있지만 Lisboa와 Portugal에는 없어요(Gosto de Portugal). 포르투갈에서는 사람 이름에도 보통 관사를 붙여서(a Rita, o Pedro), Gosto de Rita가 아니라 Gosto da Rita라고 해요. 활동을 말할 때는 de 뒤에 동사 원형을 놓아요: Gosto de ler(저는 책 읽는 걸 좋아해요), A Sofia gosta de cozinhar(소피아는 요리하는 걸 좋아해요).",
+					"더 강하게 말하려면 muito를 넣으세요: Gosto muito de café(저는 커피를 아주 좋아해요). 전혀 좋아하지 않는다고 할 때는 não ... nada를 써요: Não gosto nada de futebol(저는 축구를 전혀 안 좋아해요). 누가 Gostas de...?라고 물으면 sim만 말하기보다 동사를 되풀이하는 것이 자연스러운 짧은 대답이에요. 한국어 “커피 좋아해?” “응, 좋아해.”와 비슷해요: Gostas de chocolate? Gosto. 또는 Sim, gosto.(응, 좋아해.) 아니라고 할 때는 Não gosto.(안 좋아해.)라고 해요. o senhor나 a senhora라고 부르는 분에게는 Gosta de...?라고 묻고, 대답은 똑같이 Gosto.예요.",
+					"좋아하고 싫어하는 것을 나타내는 동사가 모두 이런 것은 아니에요. adorar(아주 좋아하다), detestar(몹시 싫어하다), preferir(더 좋아하다; eu prefiro, tu preferes)는 de 없이 바로 목적어를 써요: A Inês adora música(이네스는 음악을 무척 사랑해요), Detesto acordar cedo(저는 일찍 일어나는 게 정말 싫어요), Prefiro o comboio ao autocarro(저는 버스보다 기차를 더 좋아해요). 이 동사들은 일반적인 것을 말할 때도 관사를 자주 써요. Prefiro o comboio ao autocarro나 Detesto o frio(저는 추위가 정말 싫어요)가 그래요. adorar는 Adoro música도 Adoro a música도 괜찮아요. preferir로 두 가지를 비교할 때는 두 번째 것이 a 뒤에 오고, a는 관사와 합쳐져요: a + o = ao, a + a = à. 위의 ao autocarro나 Prefiro a praia à montanha(저는 산보다 바닷가를 더 좋아해요)가 그 예예요. 한국어 ‘보다’에 해당하는 말이 바로 이 a예요. gostar 뒤의 de를 잊기도 쉽고(Gosto o Porto는 틀려요), de를 배우고 나면 이번에는 필요 없는 adorar나 preferir 뒤에도 de를 붙이기 쉬워요(adora de música는 틀려요). 이 네 동사 가운데 de를 쓰는 것은 gostar뿐이라고 기억하세요."
+				],
+				"examples": [
+					{
+						"id": "a1-gostar-de-1",
+						"text": "Gosto muito do Porto.",
+						"translation": "저는 포르투를 아주 좋아해요.",
+						"focus": "do",
+						"distractors": [
+							"de",
+							"da",
+							"o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-2",
+						"text": "Gostas da Rita?",
+						"translation": "너 히타 좋아해?",
+						"focus": "da",
+						"distractors": [
+							"do",
+							"a",
+							"de a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-3",
+						"text": "O Pedro gosta de ler à noite.",
+						"translation": "페드루는 밤에 책 읽는 걸 좋아해요.",
+						"focus": "de",
+						"distractors": [
+							"do",
+							"da",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-4",
+						"text": "Gostas de café? Gosto.",
+						"translation": "너 커피 좋아해? 응, 좋아해.",
+						"focus": "Gosto",
+						"distractors": [
+							"Gostas",
+							"Gosta",
+							"Gosto de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-5",
+						"text": "Não gosto nada de acordar cedo.",
+						"translation": "저는 일찍 일어나는 걸 전혀 안 좋아해요.",
+						"focus": "nada de",
+						"distractors": [
+							"nada",
+							"de nada",
+							"nada da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-6",
+						"text": "A Inês adora música.",
+						"translation": "이네스는 음악을 무척 사랑해요.",
+						"focus": "adora",
+						"distractors": [
+							"adora de",
+							"gosta",
+							"adora da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-7",
+						"text": "Prefiro o comboio ao autocarro.",
+						"translation": "저는 버스보다 기차를 더 좋아해요.",
+						"focus": "Prefiro o",
+						"distractors": [
+							"Prefiro do",
+							"Prefiro de",
+							"Gosto o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gostar",
+					"adorar",
+					"detestar",
+					"preferir"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "há: ~이/가 있다",
+			"lesson": {
+				"id": "a1-ha",
+				"level": "a1",
+				"title": "há: ~이/가 있다",
+				"summary": "há(haver의 형태)는 ‘~이/가 있다’라는 뜻이고 복수에서도 바뀌지 않아요: há um café(카페가 하나 있어요), há muitos turistas(관광객이 많이 있어요). ‘없다’는 não há라고 해요.",
+				"pattern": [
+					"há + 단수: Há um café aqui perto.",
+					"há + 복수: Há muitos turistas em Lisboa.",
+					"não há + 명사, 관사 없음: Não há pão."
+				],
+				"body": [
+					"há는 ‘~이/가 있다’라는 뜻이에요. 동사 haver의 형태이고, h는 소리가 나지 않아요. 그래서 há는 /a/로 읽고 à(a + a)와 소리가 똑같아요. 관사 a는 더 약한 /ɐ/ 소리예요. há는 단수든 복수든 바뀌지 않아요. Há um café aqui perto(이 근처에 카페가 있어요)와 Há muitos turistas em Lisboa(리스본에는 관광객이 많아요)에 똑같은 말을 써요. há 뒤에는 보통 um이나 uma, 숫자, muito, muita, muitos, muitas(Há muita gente 사람이 많아요), 또는 관사 없는 명사가 와요: Há leite?(우유 있어요?)",
+					"질문할 때는 낱말 순서를 그대로 두고 끝을 올리면 돼요: Há uma farmácia aqui?(여기 약국이 있어요?) 짧은 대답은 동사를 되풀이해요: Há.(있어요.) 또는 Não há.(없어요.) ‘하나도 없다’라고 할 때는 앞에 não을 놓고 관사를 빼요: Não há pão(빵이 없어요), Não há bilhetes(표가 없어요). 브라질에서는 이 뜻으로 tem을 아주 흔히 쓰지만(Tem um café aqui?), 포르투갈에서는 그 말이 ‘여기에 카페를 가지고 계세요?’처럼 들리니까 há를 쓰세요. há는 시간과 함께 쓰여 ‘~ 전에’나 ‘~ 동안, ~째’라는 뜻도 나타내요: há dois anos(2년 전에), Moro em Lisboa há dois anos(저는 리스본에 2년째 살고 있어요). 같은 말이고, 여기서도 복수라고 바뀌지 않아요: há três meses(석 달 전에).",
+					"흔한 실수가 두 가지 있어요. 첫째, 다른 동사처럼 복수 명사에 맞춰 há를 복수로 만드는 것이에요. Hão muitos turistas는 틀리고 항상 Há muitos turistas예요. 둘째, 한국어로는 모두 ‘있다’라서 há와 estar를 섞기 쉬워요. há는 어딘가에 무엇이 존재한다고 말하고, 대개 대화에 새로 나온 것에 써요(um, uma, muitos). 어떤 것인지 이미 알고 있어서 o, a, os, as나 이름을 쓸 때는 estar로 어디에 있는지 말해요. 건물이나 장소라면 포르투갈에서는 ficar도 아주 자주 써요: A farmácia está na praça 또는 A farmácia fica na praça(약국은 광장에 있어요). A farmácia há na praça라고는 절대 하지 않아요. Há uma farmácia na praça?(광장에 약국이 있어요?)와 Onde fica a farmácia?(약국은 어디 있어요?)를 비교해 보세요."
+				],
+				"examples": [
+					{
+						"id": "a1-ha-1",
+						"text": "Há um café aqui perto?",
+						"translation": "이 근처에 카페가 있어요?",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-2",
+						"text": "Há muitos turistas em Lisboa.",
+						"translation": "리스본에는 관광객이 많이 있어요.",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Hás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-3",
+						"text": "Não há pão hoje.",
+						"translation": "오늘은 빵이 없어요.",
+						"focus": "Não há",
+						"distractors": [
+							"Não está",
+							"Não hão",
+							"Não haver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-4",
+						"text": "Na mochila há um livro e uma garrafa de água.",
+						"translation": "배낭 안에 책 한 권과 물 한 병이 있어요.",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"haver",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-5",
+						"text": "Desculpe, há casa de banho aqui?",
+						"translation": "실례지만, 여기 화장실이 있어요?",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"hás",
+							"está"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-6",
+						"text": "A farmácia está na praça.",
+						"translation": "약국은 광장에 있어요.",
+						"focus": "está",
+						"distractors": [
+							"há",
+							"hão",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "0부터 100까지의 숫자",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "0부터 100까지의 숫자: um, duas, dezasseis, vinte e um",
+				"summary": "0부터 100까지 세는 법을 배워요. um과 dois는 여성 명사 앞에서 uma와 duas가 돼요(duas cervejas). 16, 17, 19는 유럽 포르투갈어 철자로 써요(dezasseis, dezassete, dezanove). 십의 자리와 일의 자리는 e로 이어요: vinte e um.",
+				"pattern": [
+					"0–10: zero, um/uma, dois/duas, três, quatro, cinco, seis, sete, oito, nove, dez",
+					"11–19: onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove",
+					"vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem; vinte e um, trinta e dois"
+				],
+				"body": [
+					"0부터 10까지는 zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez예요. 11부터 19까지는 각각 한 단어예요: onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove. 유럽 포르투갈어 철자를 잘 보세요. dezasseis /dɨzɐˈsɐjʃ/, dezassete, dezanove는 가운데에 a가 있어요(dezoito에는 없어요). 브라질에서는 dezesseis, dezessete, dezenove라고 쓰니까, 포르투갈에서는 이 형태를 쓰지 마세요.",
+					"십 단위는 vinte(20), trinta(30), quarenta(40), cinquenta(50), sessenta(60), setenta(70), oitenta(80), noventa(90)이고, 100은 cem이에요. 101부터 199까지는 cento를 써요: cento e um(101), cento e vinte(120). 21부터 99까지는 e(그리고)가 십의 자리와 일의 자리를 이어요: vinte e um(21), trinta e cinco(35), noventa e nove(99). 한국어 ‘이십일’에는 이런 말이 없으니 e를 빠뜨리지 마세요. 붙임표 없이 띄어 써요. sessenta(60)와 setenta(70)는 소리가 비슷하니 조심하세요. sessenta는 seis(6)에서, setenta는 sete(7)에서 온 말이에요. 숫자는 나이(Tenho vinte e dois anos 저는 스물두 살이에요), 값(Custa cinco euros 5유로예요), 버스 번호, 집 번지를 말할 때 매일 필요해요.",
+					"숫자는 대부분 모양이 바뀌지 않지만 um과 dois는 바뀌어요. 여성 명사 앞에서는 uma와 duas가 돼요. 그래서 맥주 두 잔을 주문할 때 dois cervejas가 아니라 duas cervejas라고 해요. 더 큰 수의 끝에서도 마찬가지예요: vinte e dois livros(책 스물두 권)이지만 vinte e duas pessoas(스물두 명), trinta e um alunos(학생 서른한 명)이지만 trinta e uma casas(집 서른한 채). 한국어에서도 ‘하나, 둘’이 명사 앞에서 ‘한, 두’로 바뀌지만 명사의 성과는 관계가 없어요. 포르투갈어에서는 항상 명사의 성을 확인하세요. pessoa(사람), cerveja(맥주), casa(집), hora(시간)는 여성 명사예요."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Duas cervejas, por favor.",
+						"translation": "맥주 두 잔 주세요.",
+						"focus": "Duas",
+						"distractors": [
+							"Dois",
+							"Um",
+							"Uma"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "O João tem dezasseis anos.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈtɐ̃j̃ dɨzɐˈsɐjz‿ˈɐnuʃ/",
+						"translation": "주앙은 열여섯 살이에요.",
+						"focus": "dezasseis",
+						"distractors": [
+							"dezesseis",
+							"dez e seis",
+							"dezaseis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "A Rita mora no número vinte e três.",
+						"translation": "히타는 23번지에 살아요.",
+						"focus": "vinte e três",
+						"distractors": [
+							"vinte três",
+							"vinte-e-três",
+							"vintetrês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Há trinta e duas pessoas na sala.",
+						"translation": "방에 서른두 명이 있어요.",
+						"focus": "trinta e duas",
+						"distractors": [
+							"trinta e dois",
+							"trinta duas",
+							"trinta-e-duas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "O bilhete custa cem euros.",
+						"translation": "표는 100유로예요.",
+						"focus": "cem",
+						"distractors": [
+							"cento",
+							"um cem",
+							"cens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Dez mais nove são dezanove.",
+						"translation": "10 더하기 9는 19예요.",
+						"focus": "dezanove",
+						"distractors": [
+							"dezenove",
+							"dez e nove",
+							"noventa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "O autocarro setenta e oito vai para o centro.",
+						"translation": "78번 버스는 시내로 가요.",
+						"focus": "setenta e oito",
+						"distractors": [
+							"setenta oito",
+							"sete e oito",
+							"setenta e oitenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "시간 말하기",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "시간 말하기: Que horas são?",
+				"summary": "Que horas são?(몇 시예요?)이라고 묻고, 한 시·정오·자정에는 é로, 다른 시에는 são으로 대답해요. e um quarto(15분), e meia(반), menos um quarto(15분 전)를 붙이고, 무엇이 몇 시에 있는지는 à uma, às duas라고 말해요.",
+				"pattern": [
+					"Que horas são? É uma hora. É meio-dia. São duas horas.",
+					"São três e um quarto, três e meia, quatro menos um quarto (um quarto para as quatro).",
+					"à uma, às duas, ao meio-dia; de manhã, à tarde, à noite; às quinze horas"
+				],
+				"body": [
+					"시간을 물을 때는 Que horas são?(몇 시예요?)이라고 해요. 한 시, 정오, 자정이면 단수로 대답해요: É uma hora(한 시예요), É meio-dia(정오예요), É meia-noite(자정이에요). 다른 시는 모두 복수예요: São duas horas(두 시예요), São dez horas(열 시예요). horas는 빼도 돼요: São duas. 분은 e(그리고)로 붙여요: São duas e dez(두 시 십 분이에요), São duas e um quarto(두 시 십오 분이에요), São duas e meia(두 시 반이에요). meia는 여성 명사 hora에 맞춘 형태라서 e meio가 아니라 e meia예요. meio-dia와 meia-noite 뒤에서도 그래요: É meio-dia e meia(낮 열두 시 반이에요). 같은 이유로 시를 나타내는 숫자도 여성형이에요: São duas(dois가 아니에요), às vinte e uma(21시에), às vinte e duas(22시에). 분은 남성이에요(minutos). 그래서 São duas e vinte e um(두 시 이십일 분이에요)이라고 하고, e vinte e uma라고 하지 않아요.",
+					"30분이 지나면 menos(빼기)를 써서 다음 시에서 거꾸로 세요. 한국어 ‘세 시 이십 분 전’과 같은 방식이에요: São três menos vinte(세 시 이십 분 전이에요), São três menos um quarto(세 시 십오 분 전이에요). um quarto para as três와 vinte para as três라는 말도 들려요. 무엇이 몇 시에 있는지 물을 때는 A que horas...?라고 해요: A que horas começa a aula? Às duas.(수업은 몇 시에 시작해요? 두 시에요.) 대답에서는 대부분의 시에 às를 쓰지만(às duas, às dez e meia), 정오와 자정은 ao meio-dia, à meia-noite라고 해요. 하루 가운데 언제인지는 de manhã(아침에, 오전에), à tarde(오후에), à noite(저녁에, 밤에)로 말해요. 시각과 함께 쓸 때는 대신 da를 써요: às oito da manhã(아침 여덟 시에), às três da tarde(오후 세 시에), às dez da noite(밤 열 시에). 시간표, 가게, 라디오에서는 24시간제를 자주 써요: O comboio parte às quinze horas(기차는 15시에 출발해요), às vinte e uma e trinta(21시 30분에).",
+					"까다로운 숫자는 uma예요. uma가 단수라서 한 시는 분이 붙어도 끝까지 단수예요: É uma e meia(한 시 반이에요)이지 São uma e meia가 아니에요. 한국어로는 ‘한 시예요’도 ‘두 시예요’도 똑같이 ‘-예요’라서 놓치기 쉬워요. 마찬가지로 ‘한 시에’는 단수 à를 써서 à uma(a + a)이고, 두 시부터는 às를 써요: A aula começa à uma(수업은 한 시에 시작해요)이지만 A aula começa às duas(수업은 두 시에 시작해요). uma 때문에 단수가 되는 것은 한 시뿐이에요. 21시는 복수예요: São vinte e uma horas(21시예요), O comboio parte às vinte e uma(기차는 21시에 출발해요). 소리도 잘 들으세요. é는 입을 크게 벌리는 /ɛ/이고, 분을 붙이는 e는 한국어 ‘이’에 가까운 /i/예요. à와 às도 입을 크게 벌리는 /a/라서 관사 a의 약한 /ɐ/와 달라요: à uma /a ˈumɐ/, às duas /aʒ ˈduɐʃ/."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Que horas são? São duas e um quarto.",
+						"translation": "몇 시예요? 두 시 십오 분이에요.",
+						"focus": "São duas",
+						"distractors": [
+							"É duas",
+							"Está duas",
+							"São dois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "É meio-dia. Vamos almoçar?",
+						"translation": "정오예요. 우리 점심 먹을까요?",
+						"focus": "É meio-dia",
+						"distractors": [
+							"São meio-dia",
+							"Está meio-dia",
+							"É meia-dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "O comboio parte às quinze horas.",
+						"translation": "기차는 15시에 출발해요.",
+						"focus": "às quinze",
+						"distractors": [
+							"à quinze",
+							"as quinze",
+							"nas quinze"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Janto às nove menos um quarto.",
+						"translation": "저는 아홉 시 십오 분 전에 저녁을 먹어요.",
+						"focus": "menos um quarto",
+						"distractors": [
+							"menos uma quarta",
+							"menos um quarta",
+							"um quarto menos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "De manhã estudo e à tarde trabalho.",
+						"translation": "저는 오전에는 공부하고 오후에는 일해요.",
+						"focus": "à tarde",
+						"distractors": [
+							"na tarde",
+							"às tarde",
+							"a tarde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "É uma e meia.",
+						"reading": "/ˈɛ ˈumɐ i ˈmɐjɐ/",
+						"translation": "한 시 반이에요.",
+						"focus": "É uma",
+						"distractors": [
+							"São uma",
+							"Está uma",
+							"São umas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "A aula começa à uma.",
+						"translation": "수업은 한 시에 시작해요.",
+						"focus": "à uma",
+						"distractors": [
+							"às uma",
+							"a uma",
+							"às umas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "요일, 달, 날짜",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "요일, 달, 날짜: segunda-feira, ao sábado, a 5 de maio",
+				"summary": "포르투갈어에서는 요일과 달을 소문자로 써요. 어느 하루를 말할 때는 na나 no(no sábado 토요일에), 매주 하는 일에는 à나 ao(ao sábado 토요일마다)를 써요. 날짜는 a 5 de maio 또는 no dia 5 de maio(5월 5일에)라고 해요.",
+				"pattern": [
+					"segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo",
+					"na segunda-feira, no sábado(어느 하루) · à segunda-feira, ao sábado(매주)",
+					"a 5 de maio, no dia 5 de maio · em maio · a 1 de outubro (a um / a primeiro de outubro)"
+				],
+				"body": [
+					"월요일부터 금요일까지는 일요일을 첫째 날로 세어 번호를 붙인 이름이에요: segunda-feira(월요일, ‘둘째 날’), terça-feira(화요일), quarta-feira(수요일), quinta-feira(목요일), sexta-feira(금요일). 월요일을 첫째 날로 세면 하루씩 어긋나니까 조심하세요. 이 이름들은 여성 명사이고, 일상 대화에서는 -feira를 자주 빼요: segunda, terça, sexta. 주말은 sábado(토요일)와 domingo(일요일)이고 둘 다 남성 명사예요. 달도 남성이에요. 1월부터 12월까지 janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro예요. 포르투갈에서는 요일을 소문자로 쓰고, 1990년 철자 협정 이후로는 달도 소문자로 써요. 날짜에서도 그래요: segunda-feira, 5 de maio(5월 5일 월요일).",
+					"언제인지 말할 때는 요일 앞에 짧은 말을 놓아요. na segunda-feira(월요일에), no sábado(토요일에)는 다가오는 날이나 지난 날, 곧 특정한 하루를 뜻해요: No sábado vou a Sintra(저는 토요일에 신트라에 가요). 매주 있는 일을 말할 때 유럽 포르투갈어에서는 a를 관사와 함께 써요: à segunda-feira(월요일마다), ao sábado(토요일마다). 같은 뜻으로 복수도 들려요: às segundas-feiras, aos domingos. 달에는 em을 써요: em maio(5월에). 날짜는 한국어와 반대로 일이 먼저 오고 그다음에 de와 달이 와요: a 5 de maio 또는 no dia 5 de maio(5월 5일에). 매달 첫날도 다른 날과 똑같이 말해요. a 1 de outubro(10월 1일에)는 a um de outubro 또는 a primeiro de outubro라고 읽고, no dia 1(dia um)이라고도 해요. 포르투갈에서는 um도 primeiro도 자연스러워요. 다만 공휴일 이름에는 항상 primeiro를 써요: o Primeiro de Maio(노동절), o Primeiro de Dezembro(독립 회복 기념일). 보통 1.º de Maio, 1.º de Dezembro라고 쓰고, 공휴일 이름은 대문자로 시작해요. 브라질에서는 primeiro가 표준이에요. 날짜를 물을 때는 Que dia é hoje?(오늘 며칠이에요?)라고 하고 Hoje é dia 5(오늘은 5일이에요)라고 대답해요. A quantos estamos hoje? – Estamos a 5.라는 말도 들려요.",
+					"한국어 ‘토요일에’는 이번 토요일에도, 토요일마다 하는 일에도 쓸 수 있어서 두 경우에 모두 no sábado라고 하기 쉬워요. 포르투갈에서는 이 둘이 달라요. no sábado는 달력의 어느 하후이고, ao sábado는 습관이에요. ‘토요일마다’로 바꿔 말할 수 있으면 ao sábado를 쓰세요. 대조 예문 Ao sábado o Pedro trabalha, mas este sábado não(페드루는 토요일마다 일하지만 이번 토요일에는 일하지 않아요)이 그 차이를 보여 줘요. ao sábado는 매주 토요일이고, 이번 토요일 하루가 예외예요. no sábado라고 하면 이미 토요일 하루를 뜻하기 때문에 앞뒤가 맞지 않는 문장이 돼요. 성도 잘 보세요. na와 à는 -feira가 붙는 요일에, no와 ao는 sábado와 domingo에 써요. 그래서 na sábado와 à sábado는 항상 틀려요."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Hoje é sexta-feira.",
+						"translation": "오늘은 금요일이에요.",
+						"focus": "sexta-feira",
+						"distractors": [
+							"na sexta-feira",
+							"à sexta-feira"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "No sábado vou a Sintra com a Rita.",
+						"translation": "저는 토요일에 히타와 신트라에 가요.(이번 토요일)",
+						"focus": "No sábado",
+						"distractors": [
+							"Na sábado",
+							"Em sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+						"translation": "페드루는 토요일마다 일하지만 이번 토요일에는 일하지 않아요.",
+						"focus": "Ao sábado",
+						"distractors": [
+							"No sábado",
+							"Na sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "O meu aniversário é a 12 de março.",
+						"translation": "제 생일은 3월 12일이에요.",
+						"focus": "a 12",
+						"distractors": [
+							"no 12",
+							"na 12",
+							"ao 12"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "As aulas começam em setembro.",
+						"translation": "수업은 9월에 시작해요.",
+						"focus": "em setembro",
+						"distractors": [
+							"no setembro",
+							"a setembro",
+							"de setembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "O curso começa no dia 1 de outubro.",
+						"translation": "강좌는 10월 1일에 시작해요.",
+						"focus": "no dia",
+						"distractors": [
+							"na dia",
+							"ao dia",
+							"em dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "위치 말하기: em, ao lado de, perto de",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "위치 말하기: em, ao lado de, perto de",
+				"summary": "무엇이 어디에 있는지는 em(~에)과 ao lado de(~ 옆에), perto de(~ 근처에), em cima de(~ 위에) 같은 표현으로 말해요. em과 de는 뒤에 오는 관사와 합쳐져요: na mesa, ao lado do banco, perto da estação.",
+				"pattern": [
+					"em + o, a, os, as = no, na, nos, nas · em + um, uma = num, numa",
+					"em cima de, debaixo de, dentro de, ao lado de, à frente de / em frente de (em frente a), atrás de, perto de, longe de",
+					"de + o, a = do, da: ao lado do banco, perto da estação · entre o banco e o café"
+				],
+				"body": [
+					"장소를 말할 때 가장 쓸모 있는 말은 em이에요. 위치를 나타내는 한국어 ‘에’나 ‘에서’로 옮길 수 있는 자리에 두루 써요: em Lisboa(리스본에), em casa(집에). 한국어 조사는 명사 뒤에 붙지만 em은 명사 앞에 와요. 정관사 앞에서 em은 보통 관사와 합쳐져요: em + o = no, em + a = na, em + os = nos, em + as = nas. 그래서 no Porto(포르투에), na mesa(테이블 위에), na caixa(상자 안에), no trabalho(직장에)라고 해요. 포르투갈에서는 em이 um, uma와도 합쳐져요: num café(어느 카페에), numa rua(어느 길에).",
+					"더 정확한 위치는 de로 끝나는 표현으로 말해요: em cima de(~ 위에), debaixo de(~ 밑에), dentro de(~ 안에), ao lado de(~ 옆에), à frente de(~ 앞에), em frente de(~ 맞은편에; ‘~ 앞에’라는 뜻도 있어요), atrás de(~ 뒤에), perto de(~ 근처에), longe de(~에서 멀리). 한국어는 ‘은행 옆에’처럼 명사가 먼저 오지만, 포르투갈어는 ao lado do banco처럼 위치를 나타내는 말이 먼저 와요. 이 de도 em처럼 뒤에 오는 관사와 합쳐져요: em cima da mesa(테이블 위에), debaixo do sofá(소파 밑에), ao lado do banco(은행 옆에), perto da estação(역 근처에). 포르투갈에서는 em frente a(em frente ao banco 은행 맞은편에, em frente à escola 학교 맞은편에)와 ao pé de(~ 근처에, 바로 옆에: ao pé da porta 문 바로 옆에)도 자주 들려요. entre(~ 사이에)는 달라요. de를 쓰지 않아서 entre o banco e o café(은행과 카페 사이에)라고 해요. 물건이 어디에 있는지는 estar로 말해요: As chaves estão na mesa(열쇠는 테이블 위에 있어요). 움직이지 않는 건물에는 보통 fica를 쓰고, 일상 대화에서는 é도 써요: A farmácia fica ao lado do banco(약국은 은행 옆에 있어요). Onde fica a estação?(역은 어디 있어요?) 어딘가에 무엇이 있다고 말할 때는 há를 써요: Há um supermercado em frente da escola(학교 맞은편에 슈퍼마켓이 있어요).",
+					"‘역 근처’라고 할 때 한국어에는 de에 해당하는 말이 없으니 de를 잊기 쉽고(perto a estação), de와 관사를 합치지 않고 따로 쓰기도 쉬워요(perto de a estação). 둘 다 틀려요. 하지만 대조 예문에서 보듯이 지명은 조심해야 해요. Lisboa, Coimbra, Braga, Faro, Sintra에는 관사가 없어서 em과 de를 그대로 써요: em Lisboa, perto de Lisboa. o Porto와 o Algarve에는 관사가 있어서 합쳐져요: no Porto, perto do Porto. 그래서 O Rui mora perto de Lisboa(후이는 리스본 근처에 살아요)에는 de만 있고, perto da Lisboa는 틀려요."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "As chaves estão em cima da mesa.",
+						"translation": "열쇠들은 테이블 위에 있어요.",
+						"focus": "em cima da",
+						"distractors": [
+							"em cima do",
+							"em cima na",
+							"em cima a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "O gato está debaixo do sofá.",
+						"translation": "고양이는 소파 밑에 있어요.",
+						"focus": "debaixo do",
+						"distractors": [
+							"debaixo da",
+							"debaixo no",
+							"debaixo o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "A farmácia fica ao lado do banco.",
+						"translation": "약국은 은행 옆에 있어요.",
+						"focus": "ao lado do",
+						"distractors": [
+							"ao lado da",
+							"ao lado o",
+							"à lado do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "O João está na casa de banho.",
+						"translation": "주앙은 화장실에 있어요.",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"à",
+							"em a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "O café fica entre a farmácia e o banco.",
+						"translation": "카페는 약국과 은행 사이에 있어요.",
+						"focus": "entre a",
+						"distractors": [
+							"entre da",
+							"entre na",
+							"atrás a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Há um supermercado em frente da escola.",
+						"translation": "학교 맞은편에 슈퍼마켓이 있어요.",
+						"focus": "em frente da",
+						"distractors": [
+							"em frente do",
+							"em frente na",
+							"em frente o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "O Rui mora perto de Lisboa.",
+						"translation": "후이는 리스본 근처에 살아요.",
+						"focus": "perto de",
+						"distractors": [
+							"perto da",
+							"perto a",
+							"perto em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "재귀 동사: chamar-se, levantar-se",
+			"lesson": {
+				"id": "a1-reflexive",
+				"level": "a1",
+				"title": "재귀 동사: chamar-se, levantar-se (Chamo-me Ana)",
+				"summary": "재귀 동사에는 주어를 다시 가리키는 대명사(me, te, se, nos, se)가 붙어요. 평범한 서술문에서는 동사 뒤에 붙임표로 잇고(Levanto-me às sete 저는 일곱 시에 일어나요), não이나 의문사 뒤에서는 동사 앞에 놓아요(Não me lembro 기억이 안 나요).",
+				"pattern": [
+					"levanto-me, levantas-te, levanta-se, levantamo-nos, levantam-se",
+					"서술문: Chamo-me Rui. · não이나 의문사 뒤: Não me lembro. Como te chamas?"
+				],
+				"body": [
+					"재귀 동사에는 주어를 다시 가리키는 대명사가 있어요: levantar-se(일어나다, 글자 그대로는 ‘자신을 일으키다’), deitar-se(잠자리에 들다), sentar-se(앉다), lembrar-se de(~을 기억하다), chamar-se(이름이 ~이다, 글자 그대로는 ‘자신을 ~라고 부르다’). 대명사는 인칭에 따라 바뀌어요: eu levanto-me, tu levantas-te, ele·ela·o senhor·você levanta-se, nós levantamo-nos, eles·elas·vocês levantam-se. 한국어 ‘일어나요’, ‘앉아요’에는 이런 대명사가 없어서 잊기 쉽지만 포르투갈어에서는 필요해요.",
+					"평범한 서술문에서는 대명사가 동사 뒤에 오고 붙임표로 이어요: Chamo-me Pedro(제 이름은 페드루예요). Levanto-me às sete(저는 일곱 시에 일어나요). A Sofia deita-se cedo(소피아는 일찍 잠자리에 들어요). nós일 때는 nos 앞에서 동사 끝의 -s가 없어져요. levantamos + nos는 levantamo-nos가 돼요(levantamos-nos는 절대 안 돼요). não 뒤에서, 그리고 como(어떻게), onde(어디), quando(언제) 같은 의문사 뒤에서는 대명사가 붙임표 없이 동사 앞으로 가요: Não me lembro(기억이 안 나요). Como te chamas?(이름이 뭐야?) ‘네/아니요’로 대답하는 질문이거나, 앞에 주어 또는 ao sábado처럼 때를 나타내는 말이 있을 때는 대명사가 움직이지 않아요: Levantas-te cedo?(너 일찍 일어나?) Eu levanto-me às sete(저는 일곱 시에 일어나요). Ao sábado levantamo-nos tarde(우리는 토요일마다 늦게 일어나요). o senhor나 a senhora라고 부르는 분에게는 Como se chama?(성함이 어떻게 되세요?)라고 물으세요. também(~도), já(벌써), sempre(항상) 같은 몇몇 짧은 말도 대명사를 앞으로 끌어와요(Eu também me levanto cedo 저도 일찍 일어나요). 이것은 뒤의 단원에서 배워요.",
+					"대조 예문 두 개는 대명사가 앞으로 옮겨 가는 것을 보여 줘요. Como te chamas?(이름이 뭐야?)는 como로 시작하니까 te가 chamas 앞에 와요. Como chamas-te?는 포르투갈에서 틀린 말이에요. Não me lembro do nome(그 이름이 기억나지 않아요)에는 não이 있으니까 me가 lembro 앞에 와요. Não lembro-me는 학습자가 흔히 하는 실수예요. 반대로 문장을 대명사로 시작하는 실수도 있어요. 브라질에서는 Me chamo Ana라고 하지만, 포르투갈에서는 문장이 대명사 me, te, se, nos로 시작하는 일이 절대 없어요. Chamo-me Ana(제 이름은 아나예요)라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-1",
+						"text": "Chamo-me Pedro e sou do Porto.",
+						"translation": "제 이름은 페드후이고 저는 포르투 출신이에요.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Se chamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-2",
+						"text": "Levanto-me às sete.",
+						"translation": "저는 일곱 시에 일어나요.",
+						"focus": "Levanto-me",
+						"distractors": [
+							"Me levanto",
+							"Levanto-se",
+							"Se levanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-3",
+						"text": "Ao sábado levantamo-nos tarde.",
+						"translation": "우리는 토요일마다 늦게 일어나요.",
+						"focus": "levantamo-nos",
+						"distractors": [
+							"levantamos-nos",
+							"nos levantamos",
+							"levantamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-4",
+						"text": "A Sofia deita-se muito cedo.",
+						"translation": "소피아는 아주 일찍 잠자리에 들어요.",
+						"focus": "deita-se",
+						"distractors": [
+							"se deita",
+							"deitas-se",
+							"deitam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-5",
+						"text": "Eles sentam-se sempre à janela.",
+						"translation": "그들은 항상 창가에 앉아요.",
+						"focus": "sentam-se",
+						"distractors": [
+							"se sentam",
+							"senta-se",
+							"sentamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-6",
+						"text": "Como te chamas?",
+						"translation": "너는 이름이 뭐야?",
+						"focus": "te chamas",
+						"distractors": [
+							"chamas-te",
+							"se chamas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-7",
+						"text": "Não me lembro do nome.",
+						"translation": "저는 그 이름이 기억나지 않아요.",
+						"focus": "me lembro",
+						"distractors": [
+							"lembro-me",
+							"se lembro",
+							"me lembramos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "생각 잇기: e, mas, ou, porque, também",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "생각 잇기: e, mas, ou, porque, também",
+				"summary": "e(그리고), mas(하지만), ou(또는), porque(왜냐하면)로 생각을 이어요. porquê(왜)는 질문 끝에 와요. também(~도), também não과 nem(~도 아니다)으로 맞장구를 치고, então과 por isso는 ‘그래서’라는 뜻이에요.",
+				"pattern": [
+					"e(그리고) · mas(하지만) · ou(또는) · porque(왜냐하면) · então / por isso(그래서)",
+					"Porque é que...?(왜 ~?) · ... porquê?(질문 끝에서) · Porque...(왜냐하면 ~)",
+					"Eu também.(저도요, 긍정문 뒤) · Eu também não. / Nem eu.(저도요, 부정문 뒤)"
+				],
+				"body": [
+					"짧은 말 세 개로 생각을 이어요: e(그리고), mas(하지만), ou(또는). O João e a Rita moram em Braga(주앙과 히타는 브라가에 살아요). Gosto de peixe, mas não gosto de carne(저는 생선은 좋아하지만 고기는 안 좋아해요). Queres chá ou café?(차 마실래, 아니면 커피 마실래?) 한국어에서는 명사를 ‘와/과’로, 문장을 ‘-고’로 잇지만 포르투갈어에서는 둘 다 e로 이을 수 있어요. e는 한국어 ‘이’에 가까운 /i/로 읽어요. então(그래서)은 결과를 말해요: Estou cansado, então vou para casa(저는 피곤해요, 그래서 집에 가요). por isso(그래서, 그 때문에)도 포르투갈에서 똑같이 흔하고, 글에서는 보통 이쪽을 써요: Estou cansado, por isso vou para casa. mas, então, por isso 앞에는 쉼표를 찍으세요. e와 ou 앞에는 보통 필요 없어요.",
+					"porque(왜냐하면, 한 단어로 써요)는 이유를 말해요: Não vou à praia porque está a chover(비가 와서 저는 해변에 안 가요). 한국어 ‘비가 와서’와 달리 porque는 이유를 나타내는 부분의 맨 앞에 와요. 포르투갈에서는 같은 말로 질문을 시작하기도 해요: Porque é que estás triste?(너 왜 슬퍼?) 질문 끝에 오거나 혼자 쓰일 때는 부호가 붙고 강세가 끝으로 옮겨 가요: porquê /puɾˈke/. Estás triste porquê?(너 왜 슬퍼?) Porquê?(왜?) 브라질에서는 의문사를 두 단어로 쓰지만(por que, por quê) 포르투갈에서는 그렇지 않아요. também(~도)은 긍정문에 맞장구칠 때 써요: Gosto de café. Eu também.(저는 커피를 좋아해요. 저도요.) 부정문에 맞장구칠 때는 também não이나 nem을 쓰세요: Não gosto de futebol. Eu também não. Nem eu.(저는 축구를 안 좋아해요. 저도요.)",
+					"대조 예문은 함정 두 개를 보여 줘요. porque와 porquê는 거의 똑같아 보이지만 하는 일이 달라요. porque /ˈpuɾkɨ/는 ‘왜냐하면’이라는 뜻이거나 질문을 시작하는 말이고, 끝에 강세가 있는 porquê는 질문 끝에 오는 ‘왜’예요. 그래서 Estás triste porquê?에는 부호가 필요해요. 또 한국어 ‘저도요’는 긍정문 뒤에도 부정문 뒤에도 쓸 수 있지만, 포르투갈어는 também과 também não을 구별해요. 부정문 뒤에서는 não을 붙여야 해요: O Rui não come carne e a Inês também não(후이는 고기를 안 먹고, 이네스도 안 먹어요). 순서도 지키세요. não também은 틀려요."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "O João e a Rita moram em Braga.",
+						"reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ ɐ̃j̃ ˈbɾaɡɐ/",
+						"translation": "주앙과 히타는 브라가에 살아요.",
+						"focus": "e a Rita",
+						"distractors": [
+							"mas a Rita",
+							"porque a Rita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Gosto de peixe, mas não gosto de carne.",
+						"translation": "저는 생선은 좋아하지만 고기는 안 좋아해요.",
+						"focus": "mas",
+						"distractors": [
+							"ou",
+							"nem",
+							"porquê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Queres chá ou café?",
+						"translation": "차 마실래, 아니면 커피 마실래?",
+						"focus": "ou",
+						"distractors": [
+							"mas",
+							"porque",
+							"nem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Não vou à praia porque está a chover.",
+						"translation": "비가 와서 저는 해변에 안 가요.",
+						"focus": "porque",
+						"distractors": [
+							"porquê",
+							"por que",
+							"então"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Estás triste porquê?",
+						"reading": "/ɨʃˈtaʃ ˈtɾiʃtɨ puɾˈke/",
+						"translation": "너 왜 슬퍼?",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Estou cansado, então vou para casa.",
+						"translation": "저는 피곤해요, 그래서 집에 가요.",
+						"focus": "então",
+						"distractors": [
+							"ou",
+							"porquê",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "O Rui não come carne e a Inês também não.",
+						"translation": "후이는 고기를 안 먹고, 이네스도 안 먹어요.",
+						"focus": "também não",
+						"distractors": [
+							"não também",
+							"nem também"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"mas",
+					"ou",
+					"porque",
+					"porquê",
+					"também",
+					"nem",
+					"então",
+					"por isso"
+				]
+			}
+		}
+	]
+}

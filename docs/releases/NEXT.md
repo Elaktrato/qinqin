@@ -172,9 +172,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Japanese, Chinese, Spanish and Russian. Each pack was written for speakers of that language, comparing with their
   own language and warning about look-alike words (for example kanji words that mean something else in Chinese), and
   reviewed by AI agents acting as teachers until a round found no errors, not yet by a person.
-- Spanish, European Portuguese, French and Italian grammar lessons can now be read in Croatian, Russian, Chinese and
-  Japanese, and each also in the other three of these languages (Spanish also in Korean), comparing with the reader's
-  language. Written by AI and reviewed by AI teachers, not yet by a person.
+- Spanish, European Portuguese, French and Italian grammar lessons can now be read in Croatian, Russian, Chinese,
+  Japanese and Korean, and each also in the other three of these languages, comparing with the reader's language.
+  Written by AI and reviewed by AI teachers, not yet by a person.
 - German grammar is now also explained in Spanish, French, Italian, Portuguese, Russian, Chinese, Japanese and
   Korean; English grammar in Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese; Russian
   grammar in Croatian, Lithuanian, Chinese, Spanish, French, Italian and Portuguese; Lithuanian grammar in German,

@@ -1,0 +1,2495 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "부정: jamais, rien, personne, plus",
+			"lesson": {
+				"id": "a2-negation-more",
+				"level": "a2",
+				"title": "여러 가지 부정: ne... jamais, ne... rien, ne... personne, ne... plus",
+				"summary": "ne... pas와 같은 방식으로 쓰는 부정 표현이 더 있어요. ne... jamais(한 번도, 절대), ne... rien(아무것도), ne... personne(아무도), ne... plus(더 이상)예요. ne는 동사 앞에, 두 번째 말은 동사 뒤에 와요. rien과 personne은 문장 맨 앞에 올 수도 있어요: Personne n'est venu(아무도 안 왔어요).",
+				"pattern": [
+					"ne + 동사 + jamais / rien / plus: je ne fume plus, il ne mange rien",
+					"je n'ai jamais vu, je n'ai rien dit · 그러나 je n'ai vu personne",
+					"Rien ne marche. Personne n'est venu. · plus de, jamais de + 명사"
+				],
+				"body": [
+					"ne... pas는 같은 방식으로 움직이는 여러 부정 표현 가운데 하나예요. ne(모음 앞에서는 n')가 동사 앞에 오고, 두 번째 말이 동사 뒤에 와요. ne... jamais는 ‘한 번도, 절대 ~ 않다’예요: Il ne boit jamais d'alcool(그는 술을 절대 안 마셔요). ne... rien은 ‘아무것도 ~ 않다’예요: Je ne comprends rien(아무것도 이해가 안 돼요). ne... personne은 ‘아무도 ~ 않다’예요: Je ne connais personne ici(여기에 아는 사람이 아무도 없어요). ne... plus는 ‘더 이상 ~ 않다’예요: Elle n'habite plus à Lyon(그녀는 이제 리옹에 살지 않아요). 두 번째 말은 pas를 대신하는 것이지 pas에 덧붙는 것이 아니에요. 그래서 ‘이제 담배를 안 피워요’라는 뜻으로 je ne fume pas plus라고 하면 틀려요. 목적어 대명사는 pas를 쓸 때처럼 ne와 동사 사이에 있어요: Je ne le vois jamais(나는 그를 전혀 안 만나요).",
+					"passé composé(복합 과거)에서 jamais, rien, plus는 pas와 똑같이 조동사와 과거분사 사이에 들어가요: Je n'ai jamais mangé d'escargots(달팽이 요리를 먹어 본 적이 없어요); Il n'a rien dit(그는 아무 말도 안 했어요); Nous ne sommes plus retournés là-bas(우리는 그곳에 다시는 가지 않았어요). personne만 예외예요. personne은 명사 목적어가 올 자리, 곧 과거분사 뒤에 와요: Je n'ai vu personne(아무도 못 봤어요); Elle n'a invité personne(그녀는 아무도 초대하지 않았어요). 직접 목적어 앞의 un, une, du, de la, des는 pas 뒤에서처럼 jamais와 plus 뒤에서도 de로 바뀌어요: Je n'ai plus de pain(이제 빵이 없어요); Il ne mange jamais de viande(그는 고기를 절대 안 먹어요).",
+					"rien과 personne은 주어도 될 수 있어요. 이때는 문장 맨 앞에 오고, 동사 앞에는 여전히 ne가 있으며, pas는 쓰지 않아요: Rien ne change(아무것도 변하지 않아요); Personne n'a téléphoné(아무도 전화하지 않았어요). 이 말들은 서로 함께 쓸 수도 있는데, 이때도 pas는 없어요: Je ne vois plus rien(이제 아무것도 안 보여요); On ne dit jamais rien(다들 절대 아무 말도 안 해요). 단독으로 쓰면 질문에 대한 대답이 돼요: Qui est là ? Personne.(거기 누구 있어요? 아무도 없어요.) Qu'est-ce que tu veux ? Rien.(뭘 원해? 아무것도.) 일상 회화에서는 ne를 아주 자주 빼요(J'ai rien vu, Je fume plus). 이때는 두 번째 말이 부정의 뜻을 나타내요. 하지만 글에서는 ne를 쓰세요. ne... que는 이 표현들과 비슷해 보이지만 ‘~만, ~밖에’라는 뜻이고, 이 단계에 따로 과가 있어요.",
+					"한국어의 ‘아무도, 아무것도’는 ‘안, 못, 없다’ 같은 부정 표현과 함께 써요. 그래서 ‘아무도 못 봤어요’를 옮길 때 ‘못’에 해당하는 pas까지 넣고 싶어질 수 있어요. 하지만 프랑스어에서는 ne와 personne, ne와 rien만으로 부정이 완성돼요: Je n'ai vu personne이 맞고, je n'ai pas vu personne은 틀려요. 복합 과거에서 personne의 자리도 조심하세요(je n'ai vu personne이지 je n'ai personne vu가 아니에요). rien이나 personne이 주어일 때도 ne를 잊지 마세요. ne를 꼭 넣고, jamais와 plus 뒤에서는 de를 쓴다는 것도 기억하세요: Je ne bois plus de café(나는 이제 커피를 안 마셔요)."
+				],
+				"examples": [
+					{
+						"id": "a2-negation-more-1",
+						"text": "Je ne fume plus depuis deux ans.",
+						"translation": "저는 2년 전부터 더 이상 담배를 피우지 않아요.",
+						"focus": "plus",
+						"distractors": [
+							"personne",
+							"non",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-2",
+						"text": "Il n'y a rien dans le frigo.",
+						"translation": "냉장고에 아무것도 없어요.",
+						"focus": "rien",
+						"distractors": [
+							"pas",
+							"aucun",
+							"nul"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-3",
+						"text": "Je n'ai vu personne au bureau ce matin.",
+						"translation": "오늘 아침에 사무실에서 아무도 못 봤어요.",
+						"focus": "personne",
+						"distractors": [
+							"rien",
+							"pas",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-4",
+						"text": "Nous n'avons jamais mangé d'escargots.",
+						"translation": "우리는 달팽이 요리를 한 번도 먹어 본 적이 없어요.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"toujours",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-5",
+						"text": "Personne n'a répondu à mon message.",
+						"translation": "아무도 제 메시지에 답하지 않았어요.",
+						"focus": "Personne",
+						"distractors": [
+							"Personnes",
+							"Jamais",
+							"Pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-6",
+						"text": "Rien ne change dans ce village.",
+						"translation": "이 마을에서는 아무것도 변하지 않아요.",
+						"focus": "Rien",
+						"distractors": [
+							"Jamais",
+							"Pas",
+							"Plus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-7",
+						"text": "Elle ne boit plus de café le soir.",
+						"translation": "그녀는 이제 저녁에 커피를 마시지 않아요.",
+						"focus": "de",
+						"distractors": [
+							"du",
+							"des",
+							"de la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-8",
+						"text": "Je ne vois plus rien sans mes lunettes.",
+						"translation": "안경이 없으면 이제 아무것도 안 보여요.",
+						"focus": "plus rien",
+						"distractors": [
+							"rien plus",
+							"plus pas",
+							"jamais pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jamais",
+					"rien",
+					"personne",
+					"plus",
+					"ne"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "시간 표현: depuis, il y a, pendant, dans",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "시간 표현: depuis, il y a, pendant, dans, en",
+				"summary": "depuis + 현재형은 어떤 일이 언제부터 계속되고 있는지 말해요(j'habite ici depuis trois ans, 여기 산 지 3년 됐어요). il y a는 ‘~ 전에’, pendant은 ‘~ 동안’이에요. dans은 지금부터 ‘~ 뒤에’, en은 어떤 일을 하는 데 걸리는 시간이에요.",
+				"pattern": [
+					"depuis + 현재형: J'habite ici depuis trois ans. (지금도 살고 있음)",
+					"il y a + 과거: Je suis arrivé il y a trois ans. · pendant: J'ai dormi pendant dix heures.",
+					"dans + 앞으로 올 시간: Le train part dans dix minutes. · en: J'ai lu le livre en deux jours."
+				],
+				"body": [
+					"depuis는 과거에 시작해서 지금도 계속되는 일에 대해 ‘~부터’ 또는 ‘~째’라는 뜻을 나타내요. 그 일이 지금도 사실이기 때문에 프랑스어는 이때 현재형을 써요: J'habite à Paris depuis trois ans(3년째 파리에 살고 있어요); Il pleut depuis lundi(월요일부터 비가 와요). depuis 뒤에는 기간(depuis trois ans)도, 시작점(depuis lundi, depuis 2020)도 올 수 있어요. 기간을 앞에 내세우려면 Ça fait trois ans que j'habite à Paris 또는 Il y a trois ans que j'habite à Paris(파리에 산 지 3년 됐어요)라고 해요. 질문은 Depuis combien de temps... ?(얼마나 오래 전부터) 또는 Depuis quand... ?(언제부터)예요.",
+					"il y a 뒤에 기간이 오면 ‘~ 전에’라는 뜻이고 과거 시제와 함께 써요: Je suis arrivé il y a trois ans(저는 3년 전에 도착했어요); Elle a téléphoné il y a une heure(그녀는 한 시간 전에 전화했어요). pendant은 이미 끝났거나 계획된 일의 길이를 말하고, 그 기간을 하나의 덩어리로 봐요: J'ai dormi pendant dix heures(열 시간 동안 잤어요); Nous allons rester pendant une semaine(우리는 일주일 동안 머물 거예요). 기간을 나타내는 말 앞에서는 pendant을 자주 빼기도 해요: J'ai attendu deux heures(두 시간 기다렸어요). partir, venir, aller와 함께 머물 예정인 기간을 말할 때는 pour를 써요: Je pars pour deux semaines(2주 예정으로 떠나요).",
+					"앞으로의 일에서 dans은 지금부터 ‘~ 뒤에’라는 뜻이에요: Le film commence dans dix minutes(영화가 10분 뒤에 시작해요); Je reviens dans une heure(한 시간 뒤에 돌아올게요). en은 어떤 일을 하는 데 걸리는 시간을 말해요: J'ai lu ce livre en deux jours(이 책을 이틀 만에 읽었어요); On peut aller à Lyon en deux heures(두 시간이면 리옹에 갈 수 있어요). Je fais le trajet en vingt minutes(그 길을 가는 데 20분 걸려요)와 Je pars dans vingt minutes(20분 뒤에 떠나요)를 비교해 보세요. en은 달, 연도, 대부분의 계절과도 써요(en mai, en 2025, en été). 이것은 이 단계의 뒤쪽 과에서 다뤄요.",
+					"영어의 현재완료를 먼저 배운 사람은 depuis를 과거형과 쓰기 쉬워요. ‘여기 산 지 3년 됐어요’는 J'habite ici depuis trois ans이지 j'ai habité ici depuis trois ans이 아니에요. 뒤의 문장은 프랑스 사람이 하지 않는 말이에요. 한국어로는 ‘3년 동안 살고 있어요’라고도 하지만, 지금도 계속되는 일에는 pendant이 아니라 depuis를 써요. 기간을 말하는 ‘~ 동안’을 pour로 옮기는 것은 partir, venir, aller 뒤에서만 하세요. 그리고 지금부터 ‘10분 뒤에’라고 할 때는 en이 아니라 dans을 써요: dans dix minutes."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "J'apprends le français depuis six mois.",
+						"translation": "저는 6개월 전부터 프랑스어를 배우고 있어요.",
+						"focus": "depuis",
+						"distractors": [
+							"il y a",
+							"avant",
+							"vers"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Je suis arrivé à Paris il y a trois ans.",
+						"translation": "저는 3년 전에 파리에 도착했어요.",
+						"focus": "il y a",
+						"distractors": [
+							"dans",
+							"pendant",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Nous avons attendu le bus pendant quarante minutes.",
+						"translation": "우리는 버스를 40분 동안 기다렸어요.",
+						"focus": "pendant",
+						"distractors": [
+							"depuis",
+							"dans",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "Le film commence dans dix minutes.",
+						"translation": "영화가 10분 뒤에 시작해요.",
+						"focus": "dans",
+						"distractors": [
+							"en",
+							"depuis",
+							"il y a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "J'ai lu ce livre en deux jours.",
+						"translation": "저는 이 책을 이틀 만에 읽었어요.",
+						"focus": "en",
+						"distractors": [
+							"dans",
+							"depuis",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "Il pleut depuis lundi.",
+						"translation": "월요일부터 계속 비가 오고 있어요.",
+						"focus": "depuis",
+						"distractors": [
+							"pendant",
+							"il y a",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Ça fait une heure que je t'attends !",
+						"translation": "너를 기다린 지 한 시간이나 됐어!",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-8",
+						"text": "Je pars en vacances pour deux semaines.",
+						"translation": "저는 2주 예정으로 휴가를 떠나요.",
+						"focus": "pour",
+						"distractors": [
+							"depuis",
+							"il y a",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"depuis",
+					"pendant",
+					"dans",
+					"pour",
+					"en"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "근접 과거와 진행: venir de, être en train de",
+			"lesson": {
+				"id": "a2-venir-de",
+				"level": "a2",
+				"title": "venir de + 동사 원형(근접 과거)과 être en train de",
+				"summary": "venir de + 동사 원형은 어떤 일이 방금 일어났다는 뜻이에요: Je viens de manger(방금 먹었어요). être en train de + 동사 원형은 동작이 한창 진행 중임을 강조해요: Je suis en train de travailler(한창 일하는 중이에요). aller + 동사 원형과 함께, 지금과 가까운 때의 일을 나타내는 표현들이에요.",
+				"pattern": [
+					"venir(현재형) + de + 동사 원형: Je viens de manger. (방금 먹었어요.)",
+					"être en train de + 동사 원형: Il est en train de travailler. (그는 한창 일하는 중이에요.)",
+					"과거: je venais de... / j'étais en train de... quand... · aller + 동사 원형: 곧 일어날 일"
+				],
+				"body": [
+					"근접 과거는 venir의 현재형, de(모음 앞에서는 d'), 동사 원형으로 만들어요: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. ‘방금 ~했다, 막 ~했다’라는 뜻이에요: Le train vient de partir(기차가 방금 떠났어요). 목적어 대명사는 동사 원형 앞에 와요: Je viens de le voir(방금 그를 봤어요); Elle vient de me l'expliquer(그녀가 방금 나에게 그것을 설명해 줬어요). 이 표현은 futur proche(근접 미래)인 aller + 동사 원형과 거울처럼 짝을 이뤄요: je vais manger(곧 먹을 거예요), je viens de manger(방금 먹었어요).",
+					"과거의 이야기에서는 venir를 imparfait(반과거)로 써요: je venais de, nous venions de. 그러면 ‘그때 막 ~한 참이었다’라는 뜻이 되고, 다음에 일어난 일의 배경이 되는 경우가 많아요: Nous venions de nous coucher quand le téléphone a sonné(우리가 막 잠자리에 든 참이었는데 전화벨이 울렸어요). de가 없으면 venir는 원래 뜻인 ‘오다’예요. Il vient manger ce soir는 ‘그는 오늘 저녁에 먹으러 와요’이고, Il vient de manger는 ‘그는 방금 먹었어요’예요. 작은 말 하나가 문장 전체를 바꾸니 잘 들어 보세요.",
+					"être en train de + 동사 원형은 바로 지금 이 순간 동작이 진행되고 있다는 뜻이에요: Ne le dérange pas, il est en train de travailler(그를 방해하지 마, 한창 일하는 중이야). 프랑스어의 현재형은 그 자체로 ‘-고 있다’의 뜻까지 나타내요. je travaille는 ‘나는 일해요’도 되고 ‘나는 일하고 있어요’도 돼요. 그러니 en train de는 진행 중이라는 점을 강조하고 싶을 때만 쓰세요. 누군가가 왜 다른 일을 할 수 없는지 설명할 때 자주 써요. 과거에서는 반과거로 쓰고, passé composé(복합 과거)로 나타낸 일이 끼어드는 경우가 많아요: J'étais en train de cuisiner quand tu as appelé(네가 전화했을 때 나는 요리하던 중이었어).",
+					"영어의 just를 떠올려 ‘방금 먹었어요’를 j'ai juste mangé라고 하기 쉬운데, 이 문장은 ‘먹기만 했어요’라는 뜻이에요. venir de를 쓰세요. 회화에서는 강조를 더한 je viens juste de도 들려요. 또 être로 영어의 -ing 같은 형태를 만들지 마세요. je suis travailler라는 말은 없어요. 그리고 한국어에서 ‘-고 있다’를 쓸 때마다 je suis en train de가 필요한 것도 아니에요."
+				],
+				"examples": [
+					{
+						"id": "a2-venir-de-1",
+						"text": "Je viens de finir mon travail.",
+						"translation": "저는 방금 일을 끝냈어요.",
+						"focus": "viens",
+						"distractors": [
+							"vais",
+							"suis",
+							"venu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-2",
+						"text": "Le train vient de partir, on l'a raté.",
+						"translation": "기차가 방금 떠났어요. 우리는 기차를 놓쳤어요.",
+						"focus": "de",
+						"distractors": [
+							"que",
+							"en",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-3",
+						"text": "Mes parents viennent d'arriver à la gare.",
+						"translation": "저희 부모님이 방금 역에 도착하셨어요.",
+						"focus": "viennent",
+						"distractors": [
+							"vient",
+							"venons",
+							"venez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-4",
+						"text": "Nous venions de nous coucher quand le téléphone a sonné.",
+						"translation": "우리가 막 잠자리에 든 참이었는데 전화벨이 울렸어요.",
+						"focus": "venions",
+						"distractors": [
+							"sommes venus",
+							"venons",
+							"viendrons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-5",
+						"text": "Ne le dérange pas, il est en train de travailler.",
+						"translation": "그를 방해하지 마, 한창 일하는 중이야.",
+						"focus": "en train de",
+						"distractors": [
+							"en train à",
+							"au train de",
+							"dans le train de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-6",
+						"text": "Nous étions en train de dîner quand tu as appelé.",
+						"translation": "네가 전화했을 때 우리는 한창 저녁을 먹던 중이었어.",
+						"focus": "étions",
+						"distractors": [
+							"sommes",
+							"avons été",
+							"avions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-7",
+						"text": "Elle vient de me l'expliquer.",
+						"translation": "그녀가 방금 나에게 그것을 설명해 줬어요.",
+						"focus": "me",
+						"distractors": [
+							"moi",
+							"je",
+							"m'a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-8",
+						"text": "Qu'est-ce que tu es en train de lire ?",
+						"translation": "너 지금 뭐 읽고 있는 중이야?",
+						"focus": "tu es",
+						"distractors": [
+							"tu as",
+							"tu est",
+							"tu sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"être",
+					"train"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "quel과 lequel",
+			"lesson": {
+				"id": "a2-quel-lequel",
+				"level": "a2",
+				"title": "‘어느’와 ‘어느 것’: quel, quelle과 lequel, laquelle",
+				"summary": "quel(어느, 어떤, 무슨)은 명사와 함께 쓰고 그 명사에 일치해요: quel train, quelle heure, quels livres, quelles robes. être 앞(Quelle est ton adresse ?)과 감탄문(Quel dommage !)에도 써요. lequel, laquelle, lesquels, lesquelles은 quel + 명사를 대신해서 ‘어느 것(들)’을 뜻해요.",
+				"pattern": [
+					"quel, quelle, quels, quelles + 명사: Quel train ? Quelle heure ? Quels livres ?",
+					"quel + être + 명사: Quelle est ton adresse ? · 감탄: Quelle belle journée !",
+					"lequel, laquelle, lesquels, lesquelles: 어느 것(들) · auquel, duquel"
+				],
+				"body": [
+					"quel은 명사에 대해 ‘어느, 어떤, 무슨’을 묻는 말이고, 그 명사의 성과 수에 일치해요: quel train(어느 기차), quelle heure(몇 시), quels films(어떤 영화들), quelles chaussures(어떤 신발). 네 형태는 모두 /kɛl/로 소리가 같아요. 다만 복수형은 모음 앞에서 liaison(연음, 리에종)이 일어나요: quels amis /kɛlz‿ami/. quel은 문장 맨 앞에 올 수도 있고(Quel film tu veux voir ?), 편한 회화에서는 동사 뒤에 남을 수도 있고(Tu veux voir quel film ?), 주어와 동사의 도치와 함께 쓸 수도 있어요(Quel film veux-tu voir ?). 세 문장 모두 ‘어떤 영화 보고 싶어?’예요. 전치사가 있으면 전치사가 맨 앞에 와요: À quelle heure ?(몇 시에?) De quel côté ?(어느 쪽에?) Dans quelle ville ?(어느 도시에서?)",
+					"être 앞에서 quel은 혼자 서고, 뒤에 오는 명사에 일치해요: Quel est ton numéro ?(네 번호가 뭐야?) Quelle est la date d'aujourd'hui ?(오늘 며칠이야?) Quels sont tes horaires ?(네 시간표가 어떻게 돼?) 주소, 이름, 문제 등이 무엇인지 프랑스어로는 이렇게 물어요: Quelle est ton adresse ?(네 주소가 뭐야?) qu'est ton adresse라고는 하지 않아요. quel은 감탄문도 이끄는데, 이때 관사는 없어요: Quel dommage !(정말 아쉽다!), Quelle chance !(운이 정말 좋다!), Quelle belle journée !(정말 아름다운 날이다!).",
+					"lequel은 이미 알고 있는 명사에 대해 quel + 명사를 대신해서 ‘어느 것’을 물어요. le, la, les와 quel이 합쳐진 말이고 두 부분이 모두 일치해요: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ?(나 자전거가 두 대 있어. 어느 걸 원해?) Parmi ces robes, laquelle préfères-tu ?(이 원피스들 중에서 어느 게 더 좋아?) à와 de 뒤에서는 관사가 평소처럼 축약돼요. à와는 auquel, auxquels, auxquelles이고 à laquelle은 그대로예요. de와는 duquel, desquels, desquelles이고 de laquelle은 그대로예요: Il y a trois musées. Auquel veux-tu aller ?(박물관이 세 곳 있어. 어느 곳에 가고 싶어?)",
+					"한국어로는 ‘이름이 뭐예요?’처럼 ‘뭐’로 묻기 때문에 que를 써서 qu'est-ce que est ton nom이라고 하기 쉽지만, 이것은 틀려요. Quel est ton nom ? 또는 더 자연스럽게 Comment tu t'appelles ?(이름이 뭐야?)이라고 하세요. ‘어느 것’이라는 뜻으로 명사 없이 quel을 쓰지도 마세요. Quel veux-tu ?가 아니라 Lequel veux-tu ?(어느 걸 원해?)예요. 그리고 감탄문에서는 관사를 빼세요: Quelle surprise !(정말 놀랍다!)이지 quelle une surprise가 아니에요."
+				],
+				"examples": [
+					{
+						"id": "a2-quel-lequel-1",
+						"text": "Quelle heure est-il ?",
+						"translation": "지금 몇 시예요?",
+						"focus": "Quelle",
+						"distractors": [
+							"Quel",
+							"Quelles",
+							"Qu'elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-2",
+						"text": "Quel est ton numéro de téléphone ?",
+						"translation": "네 전화번호가 뭐야?",
+						"focus": "Quel",
+						"distractors": [
+							"Qu'est",
+							"Quelle",
+							"Que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-3",
+						"text": "Quels films est-ce que tu aimes ?",
+						"translation": "너는 어떤 영화들을 좋아해?",
+						"focus": "Quels",
+						"distractors": [
+							"Quelles",
+							"Quel",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-4",
+						"text": "Tu préfères quelle robe, la bleue ou la rouge ?",
+						"translation": "너는 어느 원피스가 더 좋아, 파란 거 아니면 빨간 거?",
+						"focus": "quelle",
+						"distractors": [
+							"quel",
+							"laquelle",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-5",
+						"text": "J'ai deux vélos. Lequel veux-tu ?",
+						"translation": "나 자전거가 두 대 있어. 어느 걸 원해?(한 대만)",
+						"focus": "Lequel",
+						"distractors": [
+							"Quel",
+							"Laquelle",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-6",
+						"text": "Parmi ces chaussures, lesquelles te plaisent ?",
+						"translation": "이 신발들 중에서 어느 것들이 마음에 들어?",
+						"focus": "lesquelles",
+						"distractors": [
+							"lesquels",
+							"quelles",
+							"laquelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-7",
+						"text": "Quelle belle journée !",
+						"translation": "정말 아름다운 날이에요!",
+						"focus": "Quelle",
+						"distractors": [
+							"Quelle une",
+							"Quel",
+							"Comme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-8",
+						"text": "Il y a trois musées ici. Auquel veux-tu aller ?",
+						"translation": "여기에는 박물관이 세 곳 있어. 어느 곳에 가고 싶어?",
+						"focus": "Auquel",
+						"distractors": [
+							"Lequel",
+							"À lequel",
+							"Duquel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quel",
+					"lequel"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "부정(不定) 표현: quelque chose, quelqu'un, chaque, tout",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "부정(不定) 표현: quelque chose, quelqu'un, chaque, chacun, tout, tous",
+				"summary": "quelque chose(무언가)와 quelqu'un(누군가)은 형용사 앞에 de를 써요: quelque chose de bon. chaque(각각의, ~마다)는 단수 명사와 함께, chacun(각자)은 혼자 써요. tout는 명사에 일치해요: tout le temps, toute la journée, tous les jours, toutes les semaines.",
+				"pattern": [
+					"quelque chose, quelqu'un · quelque chose de bon, quelqu'un d'intéressant",
+					"chaque + 단수 명사: chaque jour · chacun, chacune: 각자, 각각 (단수 동사)",
+					"tout le, toute la, tous les, toutes les + 명사 · tout(모든 것) · tous /tus/(모두)"
+				],
+				"body": [
+					"quelque chose는 ‘무언가, 뭔가’라는 뜻이고 질문에도 써요: Tu veux quelque chose ?(뭐 좀 줄까?) quelqu'un은 ‘누군가’이고 역시 질문에 써요: Quelqu'un a appelé ?(누가 전화했어요?) 둘 다 남성 단수이고, 뒤에 오는 형용사는 de로 이어요: quelque chose de bon(맛있는 것), quelque chose d'important(중요한 것), quelqu'un de sympathique(친절한 사람), quelqu'un d'intelligent(똑똑한 사람). 이 말들의 부정 짝은 부정 표현 과에서 본 ne... rien과 ne... personne이에요: Tu as vu quelqu'un ? Non, je n'ai vu personne.(누구 봤어? 아니, 아무도 못 봤어.)",
+					"chaque는 ‘각각의, ~마다’라는 뜻이에요. 단수 명사 앞에 오고 형태가 변하지 않아요: chaque jour(날마다), chaque semaine(주마다), chaque élève(학생마다). 복수형이 없으므로 chaques라는 말은 없어요. 명사를 생략할 때는 대명사 chacun을 쓰고, 여성 명사를 대신할 때는 chacune을 써요: Chacun apporte quelque chose(각자 뭔가를 가져와요); Les chambres ont chacune une salle de bains(방마다 욕실이 있어요). chacun 뒤의 동사는 단수예요.",
+					"tout는 명사에 일치하고 뒤에 보통 관사가 와요: tout le temps(항상), toute la journée(하루 종일), tous les jours(매일), toutes les semaines(매주). tous les jours와 chaque jour는 둘 다 ‘매일’이고, toute la journée는 ‘하루 종일’이에요. tout le monde는 ‘모든 사람, 모두’이고 단수 동사를 써요: Tout le monde est là(모두 왔어요). 혼자 쓴 tout는 ‘모든 것, 다’예요: J'ai tout compris(다 이해했어요). tous와 toutes는 ‘모두’라는 뜻의 대명사도 될 수 있어요: Mes amis sont tous venus(제 친구들이 모두 왔어요). 대명사 tous는 s를 소리 내어 /tus/라고 하고, 명사 앞의 tous는 /tu/라고 해요: tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/(그들은 모두 와 있어요).",
+					"한국어에서는 ‘재미있는 것’처럼 형용사가 앞에 오고 사이에 전치사 같은 말이 없어서, quelque chose와 quelqu'un 뒤의 de를 잊기 쉬워요. ‘재미있는 것’은 quelque chose d'intéressant이지 quelque chose intéressant이 아니에요. quelque chose de bon(맛있는 것)처럼 형용사는 뒤에 오고 그 앞에 de가 있어요. ‘모든 사람’은 뜻으로는 여럿이지만 tout le monde에는 단수 동사를 써요(tout le monde sont은 틀려요). ‘매일’은 복수 명사를 쓴 tous les jours이거나 단수 명사를 쓴 chaque jour예요."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tu veux boire quelque chose ?",
+						"translation": "뭐 좀 마실래?",
+						"focus": "quelque chose",
+						"distractors": [
+							"quelque choses",
+							"quelqu'un",
+							"chaque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "J'ai rencontré quelqu'un de très sympathique.",
+						"translation": "저는 아주 친절한 사람을 만났어요.",
+						"focus": "de",
+						"distractors": [
+							"d'un",
+							"qui",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Chaque matin, je prends le bus à sept heures.",
+						"translation": "아침마다 저는 7시에 버스를 타요.",
+						"focus": "Chaque",
+						"distractors": [
+							"Chaques",
+							"Chacun",
+							"Tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Chacun apporte quelque chose à manger.",
+						"translation": "각자 먹을 것을 가져와요.",
+						"focus": "Chacun",
+						"distractors": [
+							"Chaque",
+							"Chacuns",
+							"Tous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Il a plu toute la journée.",
+						"translation": "하루 종일 비가 왔어요.",
+						"focus": "toute",
+						"distractors": [
+							"tout",
+							"toutes",
+							"tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Je vais à la piscine tous les samedis.",
+						"translation": "저는 토요일마다 수영장에 가요.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Mes amis sont tous venus à ma fête.",
+						"translation": "제 친구들이 모두 제 파티에 왔어요.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Tout le monde est content.",
+						"translation": "모두가 만족해요.",
+						"focus": "est",
+						"distractors": [
+							"sont",
+							"êtes",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quelque chose",
+					"quelqu'un",
+					"chaque",
+					"chacun",
+					"tout"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "소유 대명사: le mien, le tien...",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "소유 대명사: le mien, la tienne, les leurs",
+				"summary": "소유 대명사는 소유 한정사와 명사를 한꺼번에 대신해요: ta voiture(네 차)는 la tienne(네 것)이 돼요. 관사와 대명사는 주인이 아니라 가진 물건에 일치해요: Paul cherche sa veste, c'est la sienne. le nôtre와 le vôtre에는 악상 시르콩플렉스(ô)가 있어요.",
+				"pattern": [
+					"le mien, la mienne, les miens, les miennes · le tien... · le sien...",
+					"le nôtre, la nôtre, les nôtres · le vôtre... · le leur, la leur, les leurs",
+					"가진 물건에 일치: ta voiture → la tienne · au mien, du tien, des leurs"
+				],
+				"body": [
+					"소유 대명사는 소유 한정사와 명사를 함께 대신해서 명사를 되풀이하지 않게 해 줘요: Ce n'est pas mon vélo, c'est le tien(이건 내 자전거가 아니라 네 거야). 관사와 소유를 나타내는 말로 이루어져요. le mien, la mienne, les miens, les miennes은 ‘내 것’, le tien, la tienne, les tiens, les tiennes은 ‘네 것’(tu로 부르는 사람의 것), le sien, la sienne, les siens, les siennes은 ‘그의 것, 그녀의 것, 그것의 것’이에요. 주인이 여럿이면 le nôtre, la nôtre, les nôtres(우리 것), le vôtre, la vôtre, les vôtres(vous로 부르는 사람의 것), le leur, la leur, les leurs(그들의 것)를 써요.",
+					"mon, ma, mes와 마찬가지로 형태는 주인이 아니라 가진 물건에 일치해요. Paul cherche sa veste. C'est la sienne ?(폴이 자기 재킷을 찾고 있어요. 이게 그의 것인가요?)에서 폴은 남자이지만 veste가 여성 명사라서 la sienne을 써요. Marie a perdu son sac, et Paul a perdu le sien(마리는 가방을 잃어버렸고, 폴도 자기 것을 잃어버렸어요)에서는 sac이 남성 명사라서, 주인이 마리이든 폴이든 le sien이에요. 그래서 le sien과 la sienne은 각각 ‘그의 것’도 되고 ‘그녀의 것’도 되며, 어느 쪽인지는 문맥으로만 알 수 있어요. le nôtre와 le vôtre는 악상 시르콩플렉스가 있고 o를 닫힌 소리로 /lə notʁ/처럼 발음해요. 한정사 notre와 votre는 이 부호가 없고 o가 열린 소리예요: /nɔtʁ/.",
+					"관사는 평소처럼 à, de와 축약돼요: au mien, aux tiens, du sien, des leurs. Je pense à mes vacances, et toi, tu penses aux tiennes(나는 내 휴가를 생각하고, 너는 네 휴가를 생각해); Ils ont parlé des leurs(그들은 자기들 것에 대해 이야기했어요). 무엇이 누구의 것인지 단순히 말할 때는 être à + 강세형 대명사를 즐겨 써요: Ce stylo est à moi(이 펜은 제 거예요); C'est à qui ? C'est à elle.(이거 누구 거예요? 그녀 거예요.) le mien은 여럿 가운데 하나를 가려내거나 비교할 때 써요: Ton jardin est plus grand que le mien(네 정원이 내 것보다 더 커).",
+					"한국어의 ‘그의 것’과 ‘그녀의 것’은 주인을 보고 골라요. 그래서 폴의 재킷(la veste)을 le sien, 마리의 가방(le sac)을 la sienne이라고 하기 쉬워요. 프랑스어에서는 명사의 성을 보고 정하세요. 관사도 잊지 말고(c'est mien은 현대 프랑스어에서 틀려요), nôtre와 vôtre의 악상 시르콩플렉스도 잊지 마세요."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "Ce n'est pas ma clé, c'est la tienne.",
+						"translation": "이건 내 열쇠가 아니라 네 거야.",
+						"focus": "la tienne",
+						"distractors": [
+							"le tien",
+							"la tien",
+							"les tiennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Mon vélo est rouge, et le tien ?",
+						"translation": "내 자전거는 빨간색인데, 네 거는?",
+						"focus": "le tien",
+						"distractors": [
+							"la tienne",
+							"le tienne",
+							"ton"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Marie a oublié son parapluie, alors je lui prête le mien.",
+						"translation": "마리가 우산을 깜빡하고 안 가져와서 제 것을 빌려줘요.",
+						"focus": "le mien",
+						"distractors": [
+							"la mienne",
+							"mon",
+							"les miens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Paul cherche sa veste. C'est la sienne ?",
+						"translation": "폴이 자기 재킷을 찾고 있어요. 이게 그의 것인가요?",
+						"focus": "la sienne",
+						"distractors": [
+							"le sien",
+							"la sien",
+							"sa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nos enfants jouent avec les vôtres.",
+						"translation": "우리 아이들이 댁의 아이들과 놀고 있어요.",
+						"focus": "les vôtres",
+						"distractors": [
+							"les votres",
+							"vos",
+							"les vôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Leur maison est plus grande que la nôtre.",
+						"translation": "그들의 집은 우리 것보다 더 커요.",
+						"focus": "la nôtre",
+						"distractors": [
+							"la notre",
+							"notre",
+							"le nôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "J'ai parlé de mes vacances, ils ont parlé des leurs.",
+						"translation": "저는 제 휴가에 대해 이야기했고, 그들은 자기들 것에 대해 이야기했어요.",
+						"focus": "des leurs",
+						"distractors": [
+							"de les leurs",
+							"de leurs",
+							"des leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-8",
+						"text": "Ce stylo est à moi, pas à toi.",
+						"translation": "이 펜은 내 거야, 네 게 아니야.",
+						"focus": "à moi",
+						"distractors": [
+							"à me",
+							"à mien",
+							"de moi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mien",
+					"tien",
+					"sien",
+					"nôtre",
+					"vôtre",
+					"leur"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "지시 대명사: celui, celle, ceux, celles",
+			"lesson": {
+				"id": "a2-demonstrative-pronouns",
+				"level": "a2",
+				"title": "지시 대명사: celui, celle, ceux, celles (-ci, -là)",
+				"summary": "celui, celle, ceux, celles은 앞에 나온 명사를 대신하는 ‘것(들), 사람(들)’이에요. 혼자 쓰지 않고 뒤에 -ci나 -là(celle-ci, 이것), de(celui de Marc, 마르크의 것), qui나 que(ceux qui veulent, 원하는 사람들)가 와요. ça는 이름을 대지 않는 것을 가리켜요.",
+				"pattern": [
+					"celui (남성 단수), celle (여성 단수), ceux (남성 복수), celles (여성 복수)",
+					"+ -ci / -là: celui-ci, celle-là · + de: celui de Marc · + qui / que: celle que je préfère",
+					"ça, cela: 생각이나 이름을 대지 않는 것: Ça coûte combien ?"
+				],
+				"body": [
+					"celui와 그 변화형은 이미 알고 있는 명사를 되풀이하지 않으려고 대신 쓰는 말이고, 그 명사에 일치해요. celui는 남성 단수, celle은 여성 단수, ceux는 남성 복수, celles은 여성 복수예요. ceux는 /sø/라고 발음해요. 이 말들은 문장 끝에 혼자 설 수 없어요. 뒤에 항상 무언가가 필요해요. -ci나 -là, de, 또는 관계 대명사예요.",
+					"-ci와 -là가 붙으면 ‘이것’과 ‘저것’이에요: Quelle veste préfères-tu ? Celle-ci ou celle-là ?(어느 재킷이 더 좋아? 이거 아니면 저거?) 엄밀히는 -ci가 더 가까운 것, -là가 더 먼 것이지만, 일상 회화에서는 양쪽 모두에 -là를 쓰고, -ci는 주로 두 가지를 대비할 때 나와요. de가 오면 누구의 것인지를 말해요. 한국어의 ‘~의 것, ~ 거’에 해당해요: Ce n'est pas mon livre, c'est celui de Marc(이건 내 책이 아니라 마르크 거예요). 어느 것인지도 말할 수 있어요: Je préfère le train de huit heures à celui de dix heures(저는 10시 기차보다 8시 기차가 더 좋아요).",
+					"qui, que, où, dont 앞에서는 ‘~하는 사람, ~하는 것, ~하는 사람들’을 뜻해요: Ceux qui veulent venir peuvent s'inscrire(오고 싶은 사람들은 신청할 수 있어요); C'est celle que j'écoute tout le temps(그건 내가 늘 듣는 거예요); Parmi les chambres, celle qui donne sur la mer est la plus chère(방들 중에서 바다가 보이는 방이 제일 비싸요). 가리킬 명사가 없는 것이나 생각에는 말할 때 ça를, 글에서 cela를 써요: Ça ne me plaît pas(그건 마음에 안 들어요); Cela dépend(경우에 따라 달라요). ceci(이것)는 드물고 주로 글에서 써요. ‘~하는 사람, 그중의 그것’이라는 뜻으로 사람이나 이미 이름을 댄 명사를 대신할 때는 ça를 쓰지 않아요.",
+					"‘마르크의 것’을 한 단어씩 옮겨 c'est le de Marc라고 하면 안 돼요. celui de Marc가 필요해요. je préfère celui처럼 celui를 혼자 두는 것도 틀려요. -ci나 -là를 붙여야 해요. 이미 나온 명사에 대해 ‘이거’라고 할 때는 ça를 쓰지 마세요: Tu veux quelle pomme ? Celle-ci(어느 사과 줄까? 이거)이지 ça가 아니에요. celui-ci는 ‘이것’, celui-là는 ‘저것’, celui de Marc는 ‘마르크의 것’, celui qui는 ‘~하는 사람, ~하는 것’이고, ceux qui는 ‘~하는 사람들’이에요. 한국어의 ‘것’은 성에 따라 변하지 않지만, 이 대명사는 대신하는 명사의 성을 따라요."
+				],
+				"examples": [
+					{
+						"id": "a2-demonstrative-pronouns-1",
+						"text": "Quelle veste préfères-tu ? Celle-ci ou celle-là ?",
+						"translation": "어느 재킷이 더 좋아? 이거 아니면 저거?",
+						"focus": "celle-là",
+						"distractors": [
+							"celui-là",
+							"celles-là",
+							"cela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-2",
+						"text": "Ce n'est pas mon livre, c'est celui de Marc.",
+						"translation": "이건 제 책이 아니라 마르크 거예요.",
+						"focus": "celui",
+						"distractors": [
+							"celle",
+							"ce",
+							"ceux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-3",
+						"text": "Ces gâteaux sont bons, mais je préfère ceux de ma grand-mère.",
+						"translation": "이 케이크들은 맛있지만, 저는 우리 할머니의 케이크들이 더 좋아요.",
+						"focus": "ceux",
+						"distractors": [
+							"celles",
+							"ceux-ci",
+							"cela"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-4",
+						"text": "Parmi les chambres, celle qui donne sur la mer est la plus chère.",
+						"translation": "방들 중에서 바다가 보이는 방이 제일 비싸요.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-5",
+						"text": "Tu connais cette chanson ? C'est celle que j'écoute tout le temps.",
+						"translation": "너 이 노래 알아? 내가 늘 듣는 노래야.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"cette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-6",
+						"text": "Ceux qui veulent venir peuvent s'inscrire ici.",
+						"translation": "오고 싶은 사람들은 여기에서 신청할 수 있어요.",
+						"focus": "Ceux",
+						"distractors": [
+							"Celui",
+							"Ces",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-7",
+						"text": "Ça ne me plaît pas du tout.",
+						"translation": "그건 전혀 마음에 안 들어요.",
+						"focus": "Ça",
+						"distractors": [
+							"Celui",
+							"Ce",
+							"Celle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-8",
+						"text": "Mes clés ? Ce sont celles-ci, sur la table.",
+						"translation": "내 열쇠들? 탁자 위에 있는 이것들이야.",
+						"focus": "celles-ci",
+						"distractors": [
+							"ceux-ci",
+							"celle-ci",
+							"ces-ci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"celui",
+					"ça",
+					"cela"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "조건법: 공손함과 소망",
+			"lesson": {
+				"id": "a2-conditionnel-politeness",
+				"level": "a2",
+				"title": "공손함과 소망을 나타내는 조건법 현재: je voudrais, tu pourrais",
+				"summary": "conditionnel(조건법)은 부탁을 부드럽게 하고 소망과 조언을 나타내요: Je voudrais un café; Pourriez-vous m'aider ? J'aimerais voyager; Tu devrais te reposer. 미래형 어간에 반과거 어미 -ais, -ais, -ait, -ions, -iez, -aient를 붙여요.",
+				"pattern": [
+					"미래형 어간 + 반과거 어미: -ais, -ais, -ait, -ions, -iez, -aient",
+					"je voudrais, j'aimerais, tu pourrais, vous pourriez, tu devrais, il faudrait",
+					"Je voudrais un café. Pourriez-vous m'aider ? Tu devrais te reposer."
+				],
+				"body": [
+					"conditionnel présent(조건법 현재)은 이미 아는 두 가지를 합친 거예요. futur simple(단순 미래)의 어간과 imparfait(반과거)의 어미예요. parler는 je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient가 돼요. finir는 je finirais, prendre는 je prendrais예요. 미래형이 불규칙한 동사는 여기에서도 똑같이 불규칙해요. vouloir는 je voudrais, pouvoir는 je pourrais, devoir는 je devrais, avoir는 j'aurais, être는 je serais, faire는 je ferais, aller는 j'irais, venir는 je viendrais, falloir는 il faudrait예요.",
+					"이 단계에서 가장 자주 쓰는 용법은 공손함이에요. 가게나 카페에서 무엇을 달라고 할 때는 보통 je voudrais라고 해요. je veux는 퉁명스럽게 들려요: Je voudrais deux croissants, s'il vous plaît(크루아상 두 개 주세요). Pourriez-vous... ?와 Tu pourrais... ?는 부탁을 더 부드럽게 해 줘요: Pourriez-vous parler plus lentement ?(더 천천히 말씀해 주시겠어요?) Vous auriez... ?는 무엇이 있는지 물어봐요: Vous auriez une table pour quatre ?(네 명 앉을 자리가 있을까요?)",
+					"조건법은 소망과 조언도 나타내요. j'aimerais와 je voudrais는 하고 싶은 것을 말해요: J'aimerais visiter le Japon un jour(언젠가 일본에 가 보고 싶어요); Ça me ferait plaisir(그러면 기쁠 거예요). tu devrais와 vous devriez는 ‘~하는 게 좋겠다’는 조언이에요: Tu devrais te reposer(너 좀 쉬는 게 좋겠어). il faudrait는 ‘~해야 할 것 같다, ~하는 게 좋겠다’예요. on pourrait는 부드러운 제안이에요: On pourrait aller au cinéma(영화 보러 가도 좋겠다). si가 있는 문장(‘내가 부자라면 ~할 텐데’)은 다음 단계에서 배워요.",
+					"je voudrais /vudʁɛ/와 미래형 je voudrai /vudʁe/를 신경 써서 말하는 사람들은 구별하지만, 프랑스에는 둘을 똑같이 발음하는 사람이 많아요. 글에서는 je의 조건법이 -s로 끝나요: je voudrais, j'aimerais. 영어의 would를 떠올려 따로 한 단어를 넣으려고 하지 마세요. 그런 단어는 없고 어미가 그 뜻을 나타내요. 한국어에서 ‘-고 싶은데요, -아/어 주시겠어요?, -는 게 좋겠어요’로 말투를 부드럽게 하는 자리에, 프랑스어는 vouloir, pouvoir, devoir를 조건법으로 써요. 그리고 조건법은 tu와도 쓰므로(tu pourrais, tu devrais) 존댓말과 같은 것은 아니에요."
+				],
+				"examples": [
+					{
+						"id": "a2-conditionnel-politeness-1",
+						"text": "Je voudrais deux croissants, s'il vous plaît.",
+						"translation": "크루아상 두 개 주셨으면 해요.",
+						"focus": "voudrais",
+						"distractors": [
+							"vouldrais",
+							"vouderais",
+							"voudrai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-2",
+						"text": "Pourriez-vous parler plus lentement ?",
+						"translation": "더 천천히 말씀해 주시겠어요?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pouvriez",
+							"Pourraient",
+							"Pourrais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-3",
+						"text": "J'aimerais visiter le Japon un jour.",
+						"translation": "저는 언젠가 일본에 가 보고 싶어요.",
+						"focus": "aimerais",
+						"distractors": [
+							"aimrais",
+							"aimerait",
+							"aimeriez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-4",
+						"text": "Tu devrais te reposer un peu.",
+						"translation": "너 좀 쉬는 게 좋겠어.",
+						"focus": "devrais",
+						"distractors": [
+							"devrait",
+							"doivrais",
+							"deverais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-5",
+						"text": "Vous auriez une table pour quatre ?",
+						"translation": "네 명 앉을 자리가 있을까요?",
+						"focus": "auriez",
+						"distractors": [
+							"avriez",
+							"auraient",
+							"aurait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-6",
+						"text": "On pourrait aller au cinéma ce soir.",
+						"translation": "우리 오늘 저녁에 영화 보러 가도 좋겠다.",
+						"focus": "pourrait",
+						"distractors": [
+							"pourraient",
+							"pouvrait",
+							"pourrions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-7",
+						"text": "Ça me ferait très plaisir de te revoir.",
+						"translation": "너를 다시 보면 정말 기쁠 거야.",
+						"focus": "ferait",
+						"distractors": [
+							"faisrait",
+							"faierait",
+							"ferais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-8",
+						"text": "Il faudrait réserver avant vendredi.",
+						"translation": "금요일 전에 예약하는 게 좋겠어요.",
+						"focus": "faudrait",
+						"distractors": [
+							"faudrais",
+							"falloirait",
+							"faudraient"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"aimer",
+					"devoir",
+					"falloir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "의무와 필요: il faut, devoir, avoir besoin de",
+			"lesson": {
+				"id": "a2-il-faut",
+				"level": "a2",
+				"title": "의무와 필요: il faut, devoir, avoir besoin de",
+				"summary": "il faut + 동사 원형은 일반적인 의무를 말해요(Il faut réserver). devoir는 누가 해야 하는지를 말하고(Je dois partir), avoir besoin de는 필요한 것을 말해요(J'ai besoin d'aide). il ne faut pas는 ‘~하면 안 된다’이고, ‘~하지 않아도 된다’는 ne pas être obligé de예요.",
+				"pattern": [
+					"il faut + 동사 원형: Il faut réserver. · il faut + 명사: Il faut quatre œufs.",
+					"devoir + 동사 원형: je dois, tu dois, il doit, nous devons, vous devez, ils doivent",
+					"avoir besoin de: J'ai besoin d'aide. · il ne faut pas = 하면 안 된다 · pas obligé de = 안 해도 된다"
+				],
+				"body": [
+					"falloir는 비인칭 il과만 써요: il faut, il fallait, il a fallu, il faudra, il faudrait. il faut + 동사 원형은 누가 해야 하는지는 말하지 않고 일반적으로 필요한 일을 나타내요: Il faut réserver pour ce restaurant(이 식당은 예약해야 해요); Il faut parler plus fort(더 크게 말해야 해요). 뒤에 명사가 오면 ‘~이/가 필요하다, (시간이) ~ 걸리다’예요: Il faut quatre œufs pour cette recette(이 요리법에는 달걀 네 개가 필요해요); Il faut trois heures pour aller à Marseille(마르세유에 가는 데 세 시간 걸려요). 해야 하는 사람을 온전한 절로 나타내려면 il faut que와 subjonctif(접속법)를 쓰는데, 이것은 다음 단계에서 배워요.",
+					"devoir는 인칭에 따라 변하는 불규칙 동사예요: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. passé composé(복합 과거)는 j'ai dû예요. 뒤에 동사 원형이 오면 ‘~해야 하다’예요: Je dois partir, mon train est à huit heures(가야 해요, 제 기차가 8시예요). 강한 추측도 나타내요. 한국어의 ‘틀림없이 ~ㄹ 것이다’와 비슷해요: Elle doit être fatiguée(그녀는 틀림없이 피곤할 거예요). 명사와 함께 쓴 devoir는 ‘빚지고 있다’라는 뜻이에요: Je te dois dix euros(너한테 10유로 갚아야 해).",
+					"avoir besoin de는 명사나 동사 원형 앞에서 필요한 것을 말해요: J'ai besoin d'un nouveau téléphone(새 전화기가 필요해요); Nous avons besoin de dormir(우리는 자야 해요). 일반적인 뜻으로 쓴 명사 앞에서는 de 뒤에 관사가 없어요: J'ai besoin d'aide, d'argent, de temps(도움이, 돈이, 시간이 필요해요). 부정문은 조심하세요. il ne faut pas와 tu ne dois pas는 ‘~하면 안 된다’, 곧 금지예요: Il ne faut pas toucher les tableaux(그림을 만지면 안 돼요). ‘~하지 않아도 된다’는 tu n'es pas obligé de, ce n'est pas la peine de, pas besoin de로 말해요: Tu n'es pas obligé de venir(너는 안 와도 돼).",
+					"‘필요로 하다’를 사전에서 찾으면 nécessiter가 나오지만, 이 말은 격식체이고 어울리는 자리가 드물어요. avoir besoin de나 il faut를 쓰세요. 부정문에서는 한국어의 ‘-(으)면 안 돼요’와 ‘-지 않아도 돼요’를 떠올리세요. il ne faut pas와 tu ne dois pas는 앞의 것이지 뒤의 것이 아니에요. il faut의 주어는 절대 바뀌지 않는다는 것도 기억하세요. je faut나 nous faut처럼 사람을 주어로 한 형태는 없어요. je dois라고 하거나, 나중에 배울 il faut que je를 쓰세요. 듣는 사람이나 ‘우리’가 해야 할 일을 두고 ‘~해야 해요’라고 할 때 il faut를 회화에서도 아주 자주 써요."
+				],
+				"examples": [
+					{
+						"id": "a2-il-faut-1",
+						"text": "Il faut réserver pour ce restaurant.",
+						"translation": "이 식당은 예약해야 해요.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"fallu",
+							"faudre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-2",
+						"text": "Je dois partir, mon train est à huit heures.",
+						"translation": "저는 가야 해요, 제 기차가 8시예요.",
+						"focus": "dois",
+						"distractors": [
+							"doit",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-3",
+						"text": "Nous devons finir ce projet avant lundi.",
+						"translation": "우리는 이 프로젝트를 월요일 전에 끝내야 해요.",
+						"focus": "devons",
+						"distractors": [
+							"doivons",
+							"devez",
+							"doivent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-4",
+						"text": "Il ne faut pas toucher les tableaux.",
+						"translation": "그림을 만지면 안 돼요.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"faudre",
+							"fallu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-5",
+						"text": "Tu n'es pas obligé de venir si tu es fatigué.",
+						"translation": "피곤하면 안 와도 돼.",
+						"focus": "obligé",
+						"distractors": [
+							"besoin",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-6",
+						"text": "J'ai besoin d'un nouveau téléphone.",
+						"translation": "저는 새 전화기가 필요해요.",
+						"focus": "besoin",
+						"distractors": [
+							"besoins",
+							"bésoin",
+							"nécessaire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-7",
+						"text": "Pour cette recette, il faut quatre œufs.",
+						"translation": "이 요리법에는 달걀 네 개가 필요해요.",
+						"focus": "il faut",
+						"distractors": [
+							"il faut des",
+							"il besoin",
+							"il est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-8",
+						"text": "Elle doit être fatiguée après ce voyage.",
+						"translation": "그 여행을 하고 왔으니 그녀는 틀림없이 피곤할 거예요.",
+						"focus": "doit",
+						"distractors": [
+							"faut",
+							"dois",
+							"devoit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"devoir",
+					"besoin",
+					"obligé"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "il est + 형용사 + de; c'est와 il est",
+			"lesson": {
+				"id": "a2-cest-il-est",
+				"level": "a2",
+				"title": "비인칭 표현, 그리고 c'est와 il est의 구별",
+				"summary": "‘~하는 것은 …하다’는 il est(회화에서는 c'est) + 형용사 + de + 동사 원형이에요: Il est important de boire. 앞에 나온 내용은 c'est + 형용사로 받아요. 관사가 있는 명사 앞에는 c'est(c'est un médecin), 관사가 없으면 il est(il est médecin)를 써요.",
+				"pattern": [
+					"il est + 형용사 + de + 동사 원형: Il est important de dormir. (회화: c'est important de...)",
+					"c'est + 형용사만: C'est difficile. · 명사 + être + 형용사 + à: Ce texte est facile à lire.",
+					"c'est + 관사 + 명사: C'est un médecin. · il / elle est + 관사 없는 명사: Il est médecin."
+				],
+				"body": [
+					"어떤 일을 하는 것이 중요하다, 어렵다, 가능하다고 할 때 프랑스어는 il est + 형용사 + de + 동사 원형을 써요: Il est important de boire beaucoup d'eau(물을 많이 마시는 것이 중요해요); Il est difficile de trouver un appartement(아파트를 구하기가 어려워요). 여기에서 il은 아무것도 가리키지 않는 비인칭 주어예요. 일상 회화에서는 il est 대신 c'est를 쓰고, de는 그대로예요: C'est difficile de trouver un appartement à Paris(파리에서 아파트를 구하기는 어려워요). 형용사가 혼자 서서 이미 말한 내용을 가리킬 때는 c'est를 써요: Trouver un appartement ? C'est difficile.(아파트 구하기요? 어려워요.) c'est 뒤의 형용사는 무엇을 가리키든 항상 남성 단수예요: La mer ? C'est beau !(바다요? 아름다워요!)",
+					"쉽거나 어려운 대상이 주어일 때는 동사 원형 앞에 à를 써요: Ce texte est facile à comprendre(이 글은 이해하기 쉬워요); C'est facile à faire(그건 하기 쉬워요. 이미 말한 일을 가리켜요). Il est facile de comprendre ce texte(이 글을 이해하는 것은 쉬워요)는 목적어가 뒤에 오므로 de이고, Ce texte est facile à comprendre는 그 목적어가 주어 자리에 있으므로 à예요. il est ... de에 자주 쓰는 형용사는 facile(쉬운), difficile(어려운), important(중요한), possible(가능한), impossible(불가능한), nécessaire(필요한), agréable(기분 좋은), intéressant(흥미로운)이에요.",
+					"사람이나 사물에 대해 말할 때는 뒤에 무엇이 오는지에 따라 골라요. il est와 elle est 뒤에는 형용사, 또는 직업, 국적, 종교를 나타내는 명사가 관사 없이 와요: Il est médecin(그는 의사예요); Elle est italienne(그녀는 이탈리아 사람이에요). c'est(복수는 ce sont) 뒤에는 한정사가 붙은 명사, 이름, 강세형 대명사가 와요: C'est un très bon médecin(그는 아주 훌륭한 의사예요); C'est mon voisin(제 이웃이에요); C'est Paul(폴이에요); C'est moi(저예요). 명사에 관사나 형용사가 붙으면 바로 c'est로 바뀌어요: Il est médecin이지만 C'est un médecin, C'est un bon médecin이에요.",
+					"한국어로는 둘 다 ‘의사예요’라서 차이가 보이지 않아요. 게다가 영어의 he is a doctor를 따라 il est un médecin이라고 하기 쉬워요. 프랑스어는 il est 뒤에서 관사를 빼거나, 관사를 살리고 c'est를 써요. c'est difficile à trouver un appartement도 조심할 문장이에요. 동사 원형 뒤에 목적어가 있으면 전치사는 de예요."
+				],
+				"examples": [
+					{
+						"id": "a2-cest-il-est-1",
+						"text": "Il est important de boire beaucoup d'eau.",
+						"translation": "물을 많이 마시는 것이 중요해요.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-2",
+						"text": "Il est médecin dans un hôpital de Lyon.",
+						"translation": "그는 리옹의 한 병원에서 일하는 의사예요.",
+						"focus": "Il est",
+						"distractors": [
+							"Il est un",
+							"C'est",
+							"Il c'est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-3",
+						"text": "C'est un très bon médecin.",
+						"translation": "그는 아주 훌륭한 의사예요.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-4",
+						"text": "Ce texte est facile à comprendre.",
+						"translation": "이 글은 이해하기 쉬워요.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-5",
+						"text": "Tu as vu la mer ce matin ? C'est beau !",
+						"translation": "오늘 아침에 바다 봤어? 아름다워!",
+						"focus": "beau",
+						"distractors": [
+							"belle",
+							"bel",
+							"beaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-6",
+						"text": "C'est difficile de trouver un appartement à Paris.",
+						"translation": "파리에서 아파트를 구하기는 어려워요.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-7",
+						"text": "Elle est italienne, elle vient de Turin.",
+						"translation": "그녀는 이탈리아 사람이에요. 토리노에서 왔어요.",
+						"focus": "Elle est",
+						"distractors": [
+							"C'est",
+							"Elle est une",
+							"Elle c'est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "저 사람은 누구예요? 제 이웃이에요.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Ce sont",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"ce",
+					"important",
+					"difficile",
+					"facile"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "동사 + à 또는 de + 동사 원형",
+			"lesson": {
+				"id": "a2-verbs-preposition",
+				"level": "a2",
+				"title": "동사 원형 앞에 à나 de를 쓰는 동사: commencer à, essayer de",
+				"summary": "동사 뒤에 다른 동사가 오면 두 번째 동사는 동사 원형이에요. 바로 이어 쓰는 동사(je veux partir), à를 쓰는 동사(j'apprends à nager), de를 쓰는 동사(j'essaie de dormir)가 있어요. 전치사는 첫 번째 동사에 딸린 것이니 동사와 함께 외우세요.",
+				"pattern": [
+					"동사 + 동사 원형: aimer, vouloir, pouvoir, devoir, aller, préférer, savoir, espérer",
+					"+ à: commencer à, apprendre à, continuer à, réussir à, aider quelqu'un à, hésiter à",
+					"+ de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de"
+				],
+				"body": [
+					"프랑스어에서 다른 동사 뒤에 오는 동사는 동사 원형이지만, 둘을 어떻게 잇는지는 첫 번째 동사가 정해요. 첫째 무리는 동사 원형을 바로 이어 써요: aimer(좋아하다), adorer(아주 좋아하다), préférer(더 좋아하다), vouloir(원하다), pouvoir(할 수 있다), devoir(해야 하다), savoir(할 줄 알다), aller(가다), venir(오다), espérer(바라다), détester(싫어하다). Elle préfère rester à la maison(그녀는 집에 있는 걸 더 좋아해요); Nous espérons venir(우리는 갈 수 있기를 바라요). 둘째 무리는 à를 써요: commencer à(시작하다), apprendre à(배우다), continuer à(계속하다), réussir à(해내다), hésiter à(망설이다), penser à(잊지 않고 하다, 할 생각을 하다), s'habituer à(익숙해지다). Les enfants apprennent à nager(아이들이 수영을 배워요). 셋째 무리는 더 크고 de를 써요: essayer de(해 보다), décider de(하기로 하다), finir de(끝내다), oublier de(잊다), arrêter de(그만두다), accepter de(받아들이다), refuser de(거절하다), choisir de(선택하다), avoir envie de(하고 싶다).",
+					"de는 모음이나 무음 h 앞에서 d'가 돼요: Il a décidé d'acheter(그는 사기로 했어요), Elle a refusé d'habiter là(그녀는 거기 살기를 거부했어요). à는 절대 줄지 않아요. 목적어 대명사는 전치사와 동사 원형 사이에 와요: J'ai oublié de le faire(그걸 하는 걸 잊었어요); Il commence à la comprendre(그는 그녀를 이해하기 시작해요). 동사 원형을 부정할 때는 ne pas가 함께 그 앞에 와요: J'ai décidé de ne pas partir(떠나지 않기로 했어요). 둘 다 쓸 수 있는 동사도 몇 개 있어요. continuer à와 continuer de는 둘 다 흔하지만, commencer de는 흔히 쓰는 commencer à에 비해 드물고 문어적이에요.",
+					"다른 사람에게 무엇을 하라고 하는 동사는 사람 앞에 à를, 동사 원형 앞에 de를 쓰는 것이 많아요: demander à quelqu'un de faire(누구에게 해 달라고 부탁하다), dire à quelqu'un de faire(누구에게 하라고 말하다), conseiller à quelqu'un de faire(누구에게 하라고 조언하다), permettre à quelqu'un de faire(누구에게 하도록 허락하다). J'ai demandé à Léa de m'aider(레아에게 도와 달라고 부탁했어요); Le médecin m'a conseillé d'arrêter de fumer(의사가 저에게 담배를 끊으라고 조언했어요). aider는 반대로 aider quelqu'un à faire이고, 사람이 직접 목적어예요: J'aide ma mère à préparer le repas(저는 어머니가 식사 준비하시는 걸 도와요).",
+					"어느 전치사를 쓰는지 알려 주는 규칙은 없어요. 그러니 사전에 나오는 대로 essayer de, commencer à처럼 동사마다 전치사와 함께 외우세요. 한국어에서도 ‘-기 시작하다’, ‘-기로 결정하다’처럼 뒤의 동사에 따라 잇는 말이 달라지지만, 그것으로 프랑스어 전치사를 짐작할 수는 없어요. 영어의 to도 도움이 되지 않아요. try to는 essayer de, start to는 commencer à, want to는 전치사 없는 vouloir예요. 그래서 je veux de partir는 틀려요. ‘끊다, 끝내다’처럼 전치사가 떠오르지 않는 자리에도 프랑스어는 전치사가 필요할 수 있어요: Il a arrêté de fumer(그는 담배를 끊었어요); J'ai fini de manger(다 먹었어요)."
+				],
+				"examples": [
+					{
+						"id": "a2-verbs-preposition-1",
+						"text": "J'essaie de dormir un peu.",
+						"translation": "저는 잠을 좀 자려고 애쓰고 있어요.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-2",
+						"text": "Les enfants apprennent à nager cet été.",
+						"translation": "아이들이 올여름에 수영을 배워요.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-3",
+						"text": "Nous avons décidé de vendre la voiture.",
+						"translation": "우리는 차를 팔기로 했어요.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-4",
+						"text": "Il a commencé à pleuvoir vers midi.",
+						"translation": "정오쯤에 비가 오기 시작했어요.",
+						"focus": "à",
+						"distractors": [
+							"pour",
+							"en",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-5",
+						"text": "N'oublie pas de fermer la porte à clé.",
+						"translation": "문 잠그는 거 잊지 마.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-6",
+						"text": "Ce soir, elle préfère rester à la maison.",
+						"translation": "오늘 저녁에 그녀는 집에 있는 걸 더 좋아해요.",
+						"focus": "rester",
+						"distractors": [
+							"de rester",
+							"à rester",
+							"pour rester"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-7",
+						"text": "Mon père a arrêté de fumer il y a un an.",
+						"translation": "우리 아버지는 1년 전에 담배를 끊으셨어요.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-8",
+						"text": "J'aide ma mère à préparer le repas.",
+						"translation": "저는 어머니가 식사 준비하시는 걸 돕고 있어요.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essayer",
+					"apprendre",
+					"décider",
+					"commencer",
+					"oublier",
+					"arrêter",
+					"aider",
+					"conseiller"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "시간과 장소의 전치사",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "시간과 장소의 전치사: avant, après, en, sur, sous, devant",
+				"summary": "avant과 après는 시간의 앞뒤를 말해요(avant le dîner, après le travail). 동사 원형과 쓸 때는 avant de partir, après avoir mangé라고 해요. en은 달, 연도, 대부분의 계절과 함께 써요. sur, sous, devant, derrière, entre, à côté de는 위치를 말해요.",
+				"pattern": [
+					"시간: avant (le dîner), après (le travail), pendant (les vacances), en (mai, 2025, été)",
+					"장소: sur, sous, devant, derrière, dans, entre, à côté de, en face de, près de",
+					"avant de + 동사 원형: avant de partir · après + avoir / être + 과거분사: après avoir mangé"
+				],
+				"body": [
+					"avant(~ 전에)과 après(~ 후에) 뒤에는 명사나 시각이 와요: avant midi(정오 전에), avant le dîner(저녁 식사 전에), après le travail(퇴근 후에), après les vacances(휴가가 끝난 뒤에). 동사 원형 앞에서 avant은 de가 필요해요: Lave-toi les mains avant de manger(먹기 전에 손을 씻어). après 뒤에는 동사 원형의 과거형, 곧 avoir나 être와 과거분사가 와요: Après avoir mangé, nous sommes allés nous promener(우리는 식사를 한 뒤에 산책하러 갔어요); Après être arrivée, elle a appelé sa mère(그녀는 도착한 뒤에 어머니에게 전화했어요). 이때 두 부분의 주어가 같아야 해요. pendant(~ 동안, ~ 중에) 뒤에는 명사가 와요: pendant les vacances(휴가 동안), pendant le film(영화가 상영되는 동안).",
+					"en은 달, 연도, 그리고 세 계절과 함께 써요: en mai(5월에), en 2025(2025년에), en été(여름에), en automne(가을에), en hiver(겨울에). 봄은 예외예요: au printemps(봄에). 달은 au mois de mai(5월에)라고도 할 수 있어요. 한국어로는 ‘월요일에’라고 하지만, 요일에는 전치사를 쓰지 않아요: Je viens lundi(이번 월요일에 가요). le lundi는 ‘월요일마다’예요. en semaine은 ‘평일에’, le week-end는 ‘주말에’예요.",
+					"장소에서 sur는 ‘~ 위에’, sous는 ‘~ 아래에’예요: Le livre est sur la table(책이 탁자 위에 있어요); Le chat dort sous la table(고양이가 탁자 밑에서 자요). devant은 ‘~ 앞에’, derrière는 ‘~ 뒤에’예요: devant la maison(집 앞에), derrière l'église(성당 뒤에). entre는 ‘~ 사이에’예요: entre la banque et la poste(은행과 우체국 사이에). de를 넣어 만드는 것도 여럿 있고, 이 de는 평소처럼 축약돼요. à côté de(~ 옆에), en face de(~ 맞은편에), près de(~ 가까이에), loin de(~에서 멀리)예요: La pharmacie est à côté de la boulangerie(약국은 빵집 옆에 있어요); Il habite près du parc(그는 공원 근처에 살아요). dans은 ‘~ 안에’예요: dans la boîte(상자 안에), dans la cuisine(부엌에).",
+					"한국어의 ‘에, 에서, (으)로’만 보고는 고를 수 없는 표현도 있어요. ‘사진에서, 사진 속에’는 dans이 아니라 sur la photo이고, ‘길에서’는 dans la rue, ‘기차에서’는 dans le train이에요. ‘자동차로’는 en voiture이지만 ‘자전거로’와 ‘걸어서’는 à vélo와 à pied예요. avant manger나 après manger라고 하지 말고 avant de manger(먹기 전에), après avoir mangé(먹은 뒤에)라고 하세요. devant은 장소에만 써요. ‘정오 전에’는 avant midi이지 devant midi가 아니에요. ‘식사 전에’의 ‘전’은 avant, ‘집 앞에’의 ‘앞’은 devant이라고 기억하면 편해요."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Lave-toi les mains avant de manger.",
+						"translation": "먹기 전에 손을 씻어.",
+						"focus": "avant de",
+						"distractors": [
+							"avant",
+							"avant que",
+							"après de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Après avoir mangé, nous sommes allés nous promener.",
+						"translation": "우리는 식사를 한 뒤에 산책하러 갔어요.",
+						"focus": "avoir",
+						"distractors": [
+							"être",
+							"avons",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Mes grands-parents partent en vacances en septembre.",
+						"translation": "저희 조부모님은 9월에 휴가를 떠나세요.",
+						"focus": "en septembre",
+						"distractors": [
+							"au septembre",
+							"dans septembre",
+							"à septembre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Au printemps, le jardin est plein de fleurs.",
+						"translation": "봄에는 정원이 꽃으로 가득해요.",
+						"focus": "Au",
+						"distractors": [
+							"En",
+							"Dans",
+							"À le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Le chat dort sous la table.",
+						"translation": "고양이가 탁자 밑에서 자고 있어요.",
+						"focus": "sous",
+						"distractors": [
+							"sou",
+							"dessous",
+							"en dessous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Il y a une voiture garée devant la maison.",
+						"translation": "집 앞에 차가 한 대 주차되어 있어요.",
+						"focus": "devant",
+						"distractors": [
+							"dedans",
+							"devant de",
+							"au devant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Tu es très beau sur cette photo.",
+						"translation": "너 이 사진에서 아주 잘생겼다.",
+						"focus": "sur",
+						"distractors": [
+							"par",
+							"en",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "La pharmacie est à côté de la boulangerie.",
+						"translation": "약국은 빵집 옆에 있어요.",
+						"focus": "à côté de",
+						"distractors": [
+							"à côté",
+							"à côté du",
+							"au côté de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avant",
+					"après",
+					"pendant",
+					"sur",
+					"sous",
+					"devant",
+					"derrière",
+					"entre",
+					"côté"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "avoir와 쓰는 과거분사의 일치",
+			"lesson": {
+				"id": "a2-participle-agreement",
+				"level": "a2",
+				"title": "avoir와 쓰는 과거분사의 일치: les fleurs que j'ai achetées",
+				"summary": "avoir와 함께 쓴 participe passé(과거분사)는 주어에 일치하지 않아요. 직접 목적어가 동사 앞에 올 때 그 목적어에 일치해요. 대명사로 올 때(Ces fleurs, je les ai achetées)나 que로 이어질 때(la robe que j'ai mise)가 그래요.",
+				"pattern": [
+					"avoir + 과거분사, 목적어가 뒤: 일치 없음: Elle a acheté des fleurs.",
+					"직접 목적어 대명사가 앞: Ces fleurs ? Je les ai achetées. · Ta lettre ? Je l'ai lue.",
+					"que + avoir: la robe que j'ai mise · Quelles villes as-tu visitées ? · lui, leur, en은 제외"
+				],
+				"body": [
+					"être와 함께 쓴 과거분사가 주어에 일치한다는 것은 이미 배웠어요: elle est partie(그녀는 떠났어요). avoir와 함께 쓰면 주어에는 절대 일치하지 않아요: Elle a mangé(그녀는 먹었어요); Elles ont acheté des chaussures(그녀들은 신발을 샀어요). 일치하는 경우가 하나 있어요. 동사의 직접 목적어가 동사 앞에 올 때예요. 그러면 과거분사에 형용사처럼 목적어가 여성 단수면 -e, 남성 복수면 -s, 여성 복수면 -es를 붙여요.",
+					"직접 목적어가 앞에 오는 흔한 경우는 세 가지예요. 첫째, 대명사 le, la, l', les, me, te, nous, vous일 때예요: Ces fleurs, je les ai achetées au marché(이 꽃들은 시장에서 샀어요); Ta lettre ? Je l'ai lue hier soir(네 편지? 어제저녁에 읽었어); Paul nous a invités à dîner(폴이 우리를 저녁 식사에 초대했어요). 둘째, que가 이끄는 관계절이에요. 과거분사는 que가 대신하는 명사에 일치해요: La robe que j'ai mise hier(내가 어제 입은 원피스); Les photos que tu as prises(네가 찍은 사진들). 셋째, quel + 명사로 묻는 의문문이에요: Quelles villes as-tu visitées ?(어느 도시들에 가 봤어?)",
+					"직접 목적어만 해당돼요. 간접 목적어 대명사 lui와 leur, 그리고 en에는 일치하지 않아요: Mes cousines ? Je leur ai téléphoné(내 사촌 자매들? 전화했어); Des pommes ? J'en ai mangé(사과? 먹었어). 목적어가 동사 뒤에 오면 아무 일치도 없어요: Elle a acheté des chaussures rouges(그녀는 빨간 신발을 샀어요). achetée와 acheté는 소리가 같으므로, 일치는 대개 글에서만 보여요. 자음 글자로 끝나는 과거분사에서는 소리로도 들려요: mis, mise /mi, miz/; pris, prise; fait, faite; écrit, écrite; ouvert, ouverte.",
+					"일상 회화에서는 소리로 들리는 일치를 빼는 프랑스 사람이 많아요(la robe que j'ai mis). 하지만 신경 써서 하는 말과 글에서는 지켜요. 한국어에는 이런 일치가 없고, être와 쓸 때의 주어 일치가 먼저 떠올라 elle a achetée라고 쓰기 쉬운데, 이것은 틀려요. avoir에서 주어는 상관이 없어요. 어미를 붙이기 전에 두 가지를 물어보세요. 직접 목적어가 있나요? 그것이 동사 앞에 있나요? 둘 다 ‘네’일 때만 과거분사가 일치해요."
+				],
+				"examples": [
+					{
+						"id": "a2-participle-agreement-1",
+						"text": "Ces fleurs, je les ai achetées au marché.",
+						"translation": "이 꽃들은 제가 시장에서 샀어요.",
+						"focus": "achetées",
+						"distractors": [
+							"acheté",
+							"achetés",
+							"achetée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-2",
+						"text": "La robe que j'ai mise hier était trop chaude.",
+						"translation": "제가 어제 입은 원피스는 너무 더웠어요.",
+						"focus": "mise",
+						"distractors": [
+							"mis",
+							"mises",
+							"mit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-3",
+						"text": "Elle a acheté des chaussures rouges.",
+						"translation": "그녀는 빨간 신발을 샀어요.",
+						"focus": "acheté",
+						"distractors": [
+							"achetée",
+							"achetées",
+							"achetés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-4",
+						"text": "Ta lettre ? Je l'ai lue hier soir.",
+						"translation": "네 편지? 어제저녁에 읽었어.",
+						"focus": "lue",
+						"distractors": [
+							"lu",
+							"lues",
+							"lus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-5",
+						"text": "Quelles villes as-tu visitées en Espagne ?",
+						"translation": "스페인에서 어느 도시들에 가 봤어?",
+						"focus": "visitées",
+						"distractors": [
+							"visité",
+							"visités",
+							"visitée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-6",
+						"text": "Mes cousines ? Je leur ai téléphoné ce matin.",
+						"translation": "내 사촌 자매들? 오늘 아침에 전화했어.",
+						"focus": "téléphoné",
+						"distractors": [
+							"téléphonées",
+							"téléphonée",
+							"téléphonés"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-7",
+						"text": "Les photos que tu as prises sont superbes.",
+						"translation": "네가 찍은 사진들은 정말 멋져.",
+						"focus": "prises",
+						"distractors": [
+							"pris",
+							"prise",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-8",
+						"text": "Paul nous a invités à dîner samedi.",
+						"translation": "폴이 토요일 저녁 식사에 우리를 초대했어요.",
+						"focus": "invités",
+						"distractors": [
+							"invité",
+							"invitée",
+							"invitait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"acheter",
+					"mettre",
+					"prendre",
+					"lire"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "si + 현재형: 실제 조건",
+			"lesson": {
+				"id": "a2-si-present",
+				"level": "a2",
+				"title": "si + 현재형: 실제로 있을 수 있는 조건(si tu veux, on y va)",
+				"summary": "실제이거나 있을 법한 조건에서 si(~면) 뒤에는 현재형을 써요. 다른 절에는 현재형, 미래형, aller + 동사 원형, 명령법이 와요: S'il pleut, nous resterons à la maison. si 바로 뒤에는 미래형을 쓰지 않아요. si는 il과 ils 앞에서만 s'가 돼요.",
+				"pattern": [
+					"si + 현재형, 현재형: Si tu veux, on y va.",
+					"si + 현재형, 미래형: S'il pleut demain, nous resterons à la maison.",
+					"si + 현재형, 명령법: Si tu as le temps, appelle-moi. · s'il, s'ils, 그러나 si elle, si on"
+				],
+				"body": [
+					"si(~면)가 있는 문장은 조건과 그 결과를 말해요. 조건이 실제이거나 있을 법하면 si 절은 현재형이에요: Si tu veux, on va au cinéma(네가 원하면 영화 보러 가자); Si vous avez des questions, écrivez-moi(질문이 있으시면 저에게 메시지를 보내 주세요). 결과는 현재형(일반적이거나 바로 뒤따르는 결과), 미래형이나 aller + 동사 원형(앞으로의 결과), 명령법(지시)으로 나타낼 수 있어요: Si tu finis tes devoirs, tu pourras jouer(숙제를 다 하면 놀 수 있을 거야); Si elle arrive en retard, elle va rater le début du film(그녀가 늦게 오면 영화 앞부분을 놓칠 거예요).",
+					"꼭 지켜야 할 규칙은 하나예요. 이런 문장에서 si 바로 뒤에는 미래형과 conditionnel(조건법)이 절대 오지 않아요: S'il pleut demain, nous resterons à la maison(내일 비가 오면 우리는 집에 있을 거예요)이지 s'il pleuvra가 아니에요. 한국어로도 내일 일을 ‘내일 비가 오면’이라고 하니, ‘오면’을 그대로 현재형으로 옮긴다고 생각하면 쉬워요. 사실이 아닌 상황을 말하는 문장(si j'étais riche, je voyagerais, 내가 부자라면 여행할 텐데)은 imparfait(반과거)와 조건법을 쓰고, 다음 단계에서 배워요.",
+					"si는 il과 ils 앞에서만 s'로 줄어요: s'il, s'ils. 다른 모음 앞에서는 그대로예요: si elle, si on, si un ami, si Anne. 두 절의 순서는 자유로워요. si 절이 앞에 오면 쉼표로 나눠요: Si j'ai un problème, je t'appelle(문제가 있으면 너한테 전화할게). 뒤에 오면 보통 쉼표가 없어요: Je t'appelle si j'ai un problème. 한국어에서는 ‘-(으)면’ 절이 보통 앞에 오지만, 프랑스어에서는 뒤에 두는 것도 자연스러워요.",
+					"이 si를 간접 의문문의 si와 섞지 마세요. 간접 의문문의 si는 ‘~는지’라는 뜻이고 어떤 시제든 올 수 있어요: Je ne sais pas s'il viendra(그가 올지 모르겠어요). 흔한 실수는 si + 미래형(si tu viendras), s'ils 대신 쓴 si ils, si elle 대신 쓴 s'elle이에요. 조건의 si 뒤에는 현재형이 오고, 주어와 동사의 순서는 평소와 같아요: Si tu veux, on y va(네가 원하면 가자)."
+				],
+				"examples": [
+					{
+						"id": "a2-si-present-1",
+						"text": "Si tu veux, on va au cinéma ce soir.",
+						"translation": "네가 원하면 오늘 저녁에 영화 보러 가자.",
+						"focus": "veux",
+						"distractors": [
+							"voudras",
+							"voudrais",
+							"veut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-2",
+						"text": "S'il pleut demain, nous resterons à la maison.",
+						"translation": "내일 비가 오면 우리는 집에 있을 거예요.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuvra",
+							"pleuvrait",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-3",
+						"text": "Si vous avez des questions, écrivez-moi.",
+						"translation": "질문이 있으시면 저에게 메시지를 보내 주세요.",
+						"focus": "écrivez",
+						"distractors": [
+							"écrivé",
+							"écrivons",
+							"écriviez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-4",
+						"text": "Si elle arrive en retard, elle va rater le début du film.",
+						"translation": "그녀가 늦게 오면 영화 앞부분을 놓칠 거예요.",
+						"focus": "arrive",
+						"distractors": [
+							"arrivera",
+							"arriverait",
+							"arrivée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-5",
+						"text": "S'ils ont faim, ils peuvent manger avant nous.",
+						"translation": "그들이 배가 고프면 우리보다 먼저 먹어도 돼요.",
+						"focus": "S'ils",
+						"distractors": [
+							"Si ils",
+							"Si'ls",
+							"Ce ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-6",
+						"text": "Si on part maintenant, on arrivera avant midi.",
+						"translation": "우리가 지금 떠나면 정오 전에 도착할 거예요.",
+						"focus": "part",
+						"distractors": [
+							"partira",
+							"partait",
+							"partirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-7",
+						"text": "Je t'appelle si j'ai un problème.",
+						"translation": "문제가 있으면 너한테 전화할게.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"comme si",
+							"s'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-8",
+						"text": "Si tu finis tes devoirs, tu pourras jouer.",
+						"translation": "숙제를 다 하면 놀 수 있을 거야.",
+						"focus": "pourras",
+						"distractors": [
+							"pourriez",
+							"pouvras",
+							"pourra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"vouloir",
+					"pleuvoir",
+					"pouvoir"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "ne... que: ~만, ~밖에",
+			"lesson": {
+				"id": "a2-ne-que",
+				"level": "a2",
+				"title": "ne... que: ‘~만, ~밖에’를 나타내는 표현",
+				"summary": "ne... que는 ‘~만, ~밖에’라는 뜻이에요: Je n'ai que dix euros(10유로밖에 없어요). 진짜 부정이 아니에요. ne는 동사 앞에, que는 한정하는 말 바로 앞에 오고, 관사는 그대로예요(Je ne bois que de l'eau). ne... pas que는 ‘~만은 아니다’예요.",
+				"pattern": [
+					"ne + 동사 + que + 한정하는 말: Je n'ai que dix euros. (= seulement)",
+					"que는 한정하는 말 바로 앞: Il ne travaille que le matin.",
+					"관사는 그대로: Je ne bois que de l'eau. · ne... pas que = ~만은 아니다 · ne... plus que"
+				],
+				"body": [
+					"ne... que는 부정문처럼 보이지만 ‘~만, ~밖에’라는 뜻이에요: Je n'ai que dix euros(10유로밖에 없어요); Il ne travaille que le matin(그는 오전에만 일해요). ne(n')는 부정문에서처럼 동사 앞에 오고, que는 한정하는 단어나 말 덩어리 바로 앞에 와요. 그래서 que가 동사에서 꽤 멀리 떨어질 수도 있어요: Je ne l'ai dit qu'à toi(너한테만 말했어); Nous n'avons visité qu'un musée à Rome(우리는 로마에서 박물관을 한 곳만 구경했어요). que는 모음 앞에서 qu'가 돼요.",
+					"문장이 진짜 부정이 아니므로 관사는 de로 바뀌지 않아요: Il ne mange que des légumes(그는 채소만 먹어요); Je ne bois que de l'eau(저는 물만 마셔요). Je ne bois pas de vin(포도주를 안 마셔요. 진짜 부정이라서 de)과 Je ne bois que du vin(포도주만 마셔요. du가 그대로)을 비교해 보세요. passé composé(복합 과거)에서는 한정하는 말이 과거분사 뒤에 오므로 que도 보통 과거분사 뒤에 와요: Je n'ai mangé qu'une pomme(사과 한 개만 먹었어요).",
+					"ne... que는 다른 말과도 어울려요. ne... plus que는 ‘이제 ~밖에 안 남다’예요: Il ne reste plus que deux places(이제 두 자리밖에 안 남았어요). ne... pas que는 ‘~만은 아니다’예요: Ce n'est pas qu'une question d'argent(돈 문제만은 아니에요). 부사 seulement도 뜻이 같아서 대신 쓸 수 있고, 이때는 ne가 없어요: J'ai seulement cinq minutes(5분밖에 없어요). 회화에서는 다른 부정 표현처럼 ne를 자주 빼요(J'ai que dix euros). 그러면 동사 뒤의 que만으로 ‘~만’이라는 뜻이 돼요. 글에서는 ne를 쓰세요.",
+					"한국어의 ‘10유로밖에 없어요’도 부정 표현과 함께 쓰지만 뜻은 ‘10유로만 있다’예요. ne... que와 닮았지요. 다만 ‘밖에’ 뒤의 ‘없다, 안’을 따로 옮겨 pas를 넣으면 안 돼요. je n'ai pas que dix euros는 ‘10유로밖에 없다’가 아니라 ‘10유로보다 더 있다’는 뜻이에요. ne와 seulement을 섞지도 말고(je n'ai seulement dix euros는 틀려요), que 뒤의 des를 de로 바꾸지도 마세요. ne... que를 두 부분으로 된 ‘~만’으로 생각하고, que를 한정하는 말 바로 앞에 두세요. 한국어의 ‘만, 밖에’는 그 말 뒤에 붙지만 que는 앞에 와요: Je n'ai que dix euros(10유로밖에 없어요)."
+				],
+				"examples": [
+					{
+						"id": "a2-ne-que-1",
+						"text": "Je n'ai que dix euros sur moi.",
+						"translation": "저는 지금 가진 돈이 10유로밖에 없어요.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"rien",
+							"seulement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-2",
+						"text": "Il ne travaille que le matin.",
+						"translation": "그는 오전에만 일해요.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"seul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-3",
+						"text": "Je ne bois que de l'eau pendant les repas.",
+						"translation": "저는 식사 중에 물만 마셔요.",
+						"focus": "de l'eau",
+						"distractors": [
+							"d'eau",
+							"des eau",
+							"du eau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-4",
+						"text": "Nous n'avons visité qu'un musée à Rome.",
+						"translation": "우리는 로마에서 박물관을 한 곳만 구경했어요.",
+						"focus": "qu'un",
+						"distractors": [
+							"que un",
+							"qu'une",
+							"seulement un"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-5",
+						"text": "Il ne reste plus que deux places.",
+						"translation": "이제 두 자리밖에 안 남았어요.",
+						"focus": "plus que",
+						"distractors": [
+							"plus pas",
+							"que plus",
+							"rien que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-6",
+						"text": "Ce n'est pas qu'une question d'argent.",
+						"translation": "이건 돈 문제만은 아니에요.",
+						"focus": "pas qu'une",
+						"distractors": [
+							"que pas une",
+							"pas que une",
+							"qu'une pas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-7",
+						"text": "Je ne l'ai dit qu'à toi.",
+						"translation": "나는 그걸 너한테만 말했어.",
+						"focus": "qu'à",
+						"distractors": [
+							"que à",
+							"à que",
+							"qu'aux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-8",
+						"text": "J'ai seulement cinq minutes, désolé.",
+						"translation": "저는 시간이 5분밖에 없어요, 죄송해요.",
+						"focus": "seulement",
+						"distractors": [
+							"seul",
+							"ne",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"que",
+					"seulement",
+					"rester"
+				]
+			}
+		}
+	]
+}

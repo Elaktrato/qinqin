@@ -1,0 +1,2398 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "futuro semplice: 형태",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "futuro semplice(단순 미래): 규칙형과 불규칙형",
+				"summary": "futuro semplice(단순 미래)는 앞으로 일어날 일을 말해요: domani partirò, l'anno prossimo andremo in Sicilia. 규칙 동사는 동사 원형에서 마지막 -e를 떼고 -ò, -ai, -à, -emo, -ete, -anno를 붙여요(-are의 a는 e로 바뀌어요). 자주 쓰는 동사는 어간이 짧아져요: andrò, sarò, avrò, verrò.",
+				"pattern": [
+					"parlare: parlerò, parlerai, parlerà, parleremo, parlerete, parleranno",
+					"prendere: prenderò; dormire: dormirò; pagare: pagherò; cominciare: comincerò",
+					"sarò, avrò, andrò, potrò, dovrò, vedrò, saprò · verrò, vorrò, berrò, rimarrò, terrò"
+				],
+				"body": [
+					"미래형은 동사 원형을 바탕으로 만들어요. 마지막 -e를 떼고 어미를 붙이는데, 어미는 모든 동사가 같아요: -ò, -ai, -à, -emo, -ete, -anno. 그래서 prendere(잡다, 타다)는 prenderò, prenderai, prenderà, prenderemo, prenderete, prenderanno가 되고, dormire(자다)는 dormirò, dormirai, dormirà가 돼요. -are 동사에서는 원형의 a가 e로 바뀌어요. parlare(말하다)는 parlarò가 아니라 parlerò이고, 규칙적인 -are 동사는 모두 마찬가지예요(lavorerò, comprerò, arriverò). io 형태와 lui/lei 형태는 마지막 모음에 강세가 있고, 쓸 때 반드시 강세 부호(à, ò처럼 왼쪽 위에서 내려오는 부호)를 붙여요: parlerò, parlerà. 어간의 소리를 지키기 위한 철자 규칙이 두 가지 있어요. -care와 -gare로 끝나는 동사는 h를 넣고(cercherò, pagherò, giocherò), -ciare와 -giare로 끝나는 동사는 더 이상 필요 없는 i가 빠져요(comincerò, mangerò, viaggerò). 짧은 동사 fare(하다), dare(주다), stare(있다, 지내다)는 a를 그대로 둬요: farò, darò, starò.",
+					"일상에서 자주 쓰는 동사 가운데 많은 수가 어간이 짧아지지만, 어미는 절대 바뀌지 않아요. 첫째 무리에서는 r 앞의 모음이 그냥 빠져요: andare(가다)는 andrò, avere(가지다)는 avrò, dovere(-아/어야 하다)는 dovrò, potere(-(으)ㄹ 수 있다)는 potrò, sapere(알다)는 saprò, vedere(보다)는 vedrò, vivere(살다)는 vivrò, cadere(넘어지다)는 cadrò. 둘째 무리에서는 r가 겹쳐요: venire(오다)는 verrò, volere(원하다)는 vorrò, bere(마시다)는 berrò, tenere(잡고 있다)는 terrò, rimanere(남다)는 rimarrò. essere(이다, 있다)는 어간이 따로 있어요: sarò, sarai, sarà, saremo, sarete, saranno. io 형태만 알면 나머지도 다 알 수 있어요: verrò, verrai, verrà, verremo, verrete, verranno.",
+					"미래형은 앞으로 일어날 일, 아직 좀 먼 계획, 예측, 약속에 써요: Domani pioverà(내일 비가 올 거예요); L'anno prossimo andremo in Sicilia(내년에 우리는 시칠리아에 갈 거예요). quando(-(으)ㄹ 때)와 appena(-자마자)가 미래의 일을 가리키면, 이탈리아어에서는 보통 문장의 두 부분에 모두 미래형을 써요. 한국어에서는 ‘로마에 도착하면’처럼 앞부분에 미래 표현을 따로 넣지 않아도 되지만, 이탈리아어에서는 앞부분도 미래형이에요: Quando arriverò a Roma, ti chiamerò(로마에 도착하면 너한테 전화할게). 편한 대화에서는 두 부분을 모두 현재형으로 말하는 것도 들을 수 있는데(quando arrivo, ti chiamo), 이것도 맞는 말이에요. 이탈리아 사람들이 언제 미래형 대신 현재형을 쓰는지, 미래형으로 어떻게 추측을 나타내는지는 다음 과에서 배워요.",
+					"영어를 먼저 배운 사람은 will에 해당하는 낱말을 찾기 쉬운데, 그런 말은 따로 없어요. 어미가 그 뜻을 담고 있어요. 영어의 be going to를 andare a로 옮겨도 안 돼요. Vado a mangiare는 ‘(다른 곳으로) 먹으러 가요’라는 뜻이에요. 자주 나오는 실수는 -erò를 -arò로 쓰는 것(parlarò), 짧아진 어간 대신 규칙적인 어간을 쓰는 것(andarò, vederò, venirò), 강세 부호를 빠뜨리는 것(parlero)이에요. quando 뒤에는 현재형을 쓰고 뒷부분에만 미래형을 써서 quando arrivo, ti chiamerò라고 하기도 쉬워요. 이렇게 섞는 것은 흔하고 말할 때는 받아들여지지만, 두 부분에 모두 미래형을 쓰는 것이 더 정확한 형태예요. 또 parleremo(우리는 말할 거예요)는 m이 하나이고, m이 둘인 parleremmo는 condizionale(조건법, ‘우리라면 말할 텐데요’)라는 점도 기억하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Domani mattina partirò presto per Milano.",
+						"reading": "/doˈmani matˈtina partiˈrɔ ˈprɛsto per miˈlano/",
+						"translation": "저는 내일 아침 일찍 밀라노로 떠날 거예요.",
+						"focus": "partirò",
+						"distractors": [
+							"partirè",
+							"partirrò",
+							"partarò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "L'anno prossimo parleremo meglio l'italiano.",
+						"translation": "내년에 우리는 이탈리아어를 더 잘하게 될 거예요.",
+						"focus": "parleremo",
+						"distractors": [
+							"parlaremo",
+							"parliremo",
+							"parlerammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "La prossima volta ti pagherò io il caffè.",
+						"translation": "다음번에는 내가 너한테 커피를 살게.",
+						"focus": "pagherò",
+						"distractors": [
+							"pagerò",
+							"pagarò",
+							"pagherrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "Stasera saremo a casa dopo le otto.",
+						"translation": "오늘 저녁 우리는 여덟 시 넘어서 집에 있을 거예요.",
+						"focus": "saremo",
+						"distractors": [
+							"esseremo",
+							"sarremo",
+							"saramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "Quando andrai in Italia, vedrai tanti posti bellissimi.",
+						"translation": "너는 이탈리아에 가면 아주 아름다운 곳을 많이 보게 될 거야.",
+						"focus": "andrai",
+						"distractors": [
+							"andarai",
+							"anderai",
+							"andrari"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "I miei genitori verranno a trovarci a Natale.",
+						"translation": "우리 부모님은 크리스마스에 우리를 보러 오실 거예요.",
+						"focus": "verranno",
+						"distractors": [
+							"veniranno",
+							"venirano",
+							"verrano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Non so ancora se potrò venire alla tua festa.",
+						"translation": "네 파티에 갈 수 있을지 아직 모르겠어.",
+						"focus": "potrò",
+						"distractors": [
+							"poterò",
+							"potrerò",
+							"puoterò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Comincerete il corso a settembre?",
+						"translation": "너희는 9월에 강좌를 시작할 거야?",
+						"focus": "Comincerete",
+						"distractors": [
+							"Cominciarete",
+							"Comincierete",
+							"Comincerette"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "계획과 추측의 미래형",
+			"lesson": {
+				"id": "a2-future-uses",
+				"level": "a2",
+				"title": "계획과 추측을 나타내는 미래형, 가까운 미래를 나타내는 현재형",
+				"summary": "이탈리아어에서는 가까운 미래를 현재형으로 말하는 일이 많아요: domani vado al mare. futuro(미래형)는 좀 더 먼 계획, 예측, 약속에 쓰고, 지금 일에 대한 추측에도 써요: sarà vero?(정말일까요?), saranno le dieci(열 시쯤 됐을 거예요).",
+				"pattern": [
+					"가깝고 정해진 일: 현재형 + 시간 표현 (stasera esco, domani lavoro, il treno parte alle otto)",
+					"더 먼 계획, 예측, 약속: futuro (un giorno vivrò al mare, domani pioverà)",
+					"지금 일에 대한 추측: futuro (sarà a casa, avrà trent'anni, che ore saranno?)"
+				],
+				"body": [
+					"이탈리아어 회화에서는 시간 표현이나 상황으로 뜻이 분명하면 가까운 미래를 현재형으로 말하는 것이 보통이에요: Stasera esco con Marco(오늘 저녁에 마르코와 놀러 나가요); Domani lavoro fino alle sei(내일은 여섯 시까지 일해요); Il treno parte alle otto e mezza(기차는 여덟 시 반에 떠나요); Sabato andiamo al mare?(토요일에 바다에 갈까요?). 한국어로 ‘내일 일해요’, ‘기차는 여덟 시 반에 떠나요’라고 할 수 있는 것과 비슷해서 어렵지 않아요. 이럴 때 미래형을 써도 틀리지는 않지만, 이탈리아 사람들이 자기 계획을 말할 때의 보통 말투보다 더 멀거나 격식 있게 들려요.",
+					"futuro(미래형)는 더 멀거나 덜 확실한 계획(Un giorno comprerò una casa al mare, 언젠가 바닷가에 집을 살 거예요; Dopo la laurea lavorerò all'estero, 졸업하면 외국에서 일할 거예요), 예측과 예보(Domani pioverà al nord, 내일 북부에는 비가 올 거예요; Vedrai che andrà tutto bene, 두고 봐, 다 잘될 거야), 약속과 다짐(Te lo prometto: non lo farò più, 약속할게, 다시는 안 그럴게)에 자연스러워요. 앞 과에서 본 것처럼 quando와 appena 뒤에도 써요. 안내 방송, 격식 있는 시간표, 일기 예보에서도 많이 써요.",
+					"미래형은 지금 일에 대한 추측도 나타내는데, 일상 대화에서 아주 흔한 쓰임이에요. Dov'è Luca? — Sarà ancora in ufficio(루카는 어디 있어요? — 아직 사무실에 있을 거예요). Che ore sono? — Saranno le dieci(몇 시예요? — 열 시쯤 됐을 거예요). Quanti anni ha? — Avrà trent'anni(몇 살이에요? — 서른 살쯤일 거예요). 의문문에서는 ‘-(으)ㄹ까?’라는 뜻이 돼요: Sarà vero?(정말일까요?); Chi sarà a quest'ora?(이 시간에 누구일까요?). 뒤에 ‘하지만’이 오는 문장에서 어떤 점을 일단 인정할 때도 써요: Sarà anche simpatico, ma non mi fido(좋은 사람일지는 몰라도 저는 믿음이 안 가요). 한국어의 ‘-(으)ㄹ 거예요’도 미래와 지금의 추측에 모두 쓸 수 있으니, ‘지금 사무실에 있을 거예요’를 떠올리면 이 쓰임을 이해하기 쉬워요. 이탈리아어에서는 ‘아마’ 같은 말을 넣지 않아도 어미만으로 충분해요.",
+					"영어의 going to를 andare a로 옮기는 실수를 조심하세요. Vado a studiare medicina는 의학을 공부하러 (어딘가로) 간다는 뜻이에요. 계획이라면 Studierò medicina나 Ho intenzione di studiare medicina(의학을 공부할 생각이에요)라고 하세요. 또 오늘 저녁이나 내일 계획에 ‘-(으)ㄹ 거예요’를 떠올리고 미래형을 쓰기 쉬운데, 이탈리아 사람들은 이럴 때 현재형을 더 좋아해요. 추측의 미래형을 거의 쓰지 않고 Forse è a casa(아마 집에 있을 거예요)라고 하는 학습자도 많아요. 맞는 말이지만 Sarà a casa가 더 이탈리아어다워요. Sarà a casa를 들었을 때 앞으로 집에 있을 거라는 뜻인지, 지금 아마 집에 있을 거라는 뜻인지는 문맥이 알려 줘요."
+				],
+				"examples": [
+					{
+						"id": "a2-future-uses-1",
+						"text": "Stasera esco con i colleghi.",
+						"translation": "저는 오늘 저녁에 동료들과 놀러 나가요.",
+						"focus": "esco",
+						"distractors": [
+							"escio",
+							"usco",
+							"uscirrò"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-2",
+						"text": "Domani lavoro fino alle sei.",
+						"translation": "저는 내일 여섯 시까지 일해요.",
+						"focus": "lavoro",
+						"distractors": [
+							"lavorò",
+							"lavorai",
+							"lavorato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-3",
+						"text": "Un giorno vivrò in una casa vicino al mare.",
+						"translation": "언젠가 저는 바다 근처의 집에서 살 거예요.",
+						"focus": "vivrò",
+						"distractors": [
+							"viverò",
+							"vivarò",
+							"vivrrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-4",
+						"text": "Non preoccuparti: vedrai che andrà tutto bene.",
+						"translation": "걱정하지 마. 두고 봐, 다 잘될 거야.",
+						"focus": "andrà",
+						"distractors": [
+							"anderà",
+							"andarà",
+							"vadrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-5",
+						"text": "Dov'è Luca? Sarà ancora in ufficio.",
+						"translation": "루카는 어디 있어요? 아직 사무실에 있을 거예요.",
+						"focus": "Sarà",
+						"distractors": [
+							"Esserà",
+							"Sarrà",
+							"Serà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-6",
+						"text": "Che ore sono? Saranno le dieci.",
+						"reading": "/ke ˈore ˈsono saˈranno le ˈdjɛt͡ʃi/",
+						"translation": "몇 시예요? 열 시쯤 됐을 거예요.",
+						"focus": "Saranno",
+						"distractors": [
+							"Sarano",
+							"Esseranno",
+							"Sarranno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-7",
+						"text": "Non lo conosco bene, ma avrà più o meno trent'anni.",
+						"translation": "그 사람을 잘 알지는 못하지만, 아마 서른 살쯤일 거예요.",
+						"focus": "avrà",
+						"distractors": [
+							"averà",
+							"avrrà",
+							"averrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-8",
+						"text": "Te lo prometto: non lo farò più.",
+						"translation": "약속할게. 다시는 안 그럴게.",
+						"focus": "farò",
+						"distractors": [
+							"farrò",
+							"facerò",
+							"fairò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "condizionale: 부탁, 소망, 조언",
+			"lesson": {
+				"id": "a2-conditional",
+				"level": "a2",
+				"title": "condizionale presente(조건법 현재): 공손한 부탁, 소망, 조언",
+				"summary": "condizionale presente(조건법 현재)는 말을 부드럽게 해 줘요. 공손한 부탁(vorrei un caffè, potrebbe aiutarmi?), 소망(mi piacerebbe vedere Napoli), 조언(dovresti dormire di più)에 써요. 미래형의 어간에 어미 -ei, -esti, -ebbe, -emmo, -este, -ebbero를 붙여요.",
+				"pattern": [
+					"parlare: parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero",
+					"미래형과 같은 어간: sarei, avrei, farei, andrei, potrei, dovrei, vorrei, verrei",
+					"vorrei + 명사 또는 동사 원형 · potresti/potrebbe + 동사 원형? · dovresti + 동사 원형"
+				],
+				"body": [
+					"condizionale(조건법)는 미래형과 똑같이 같은 어간으로 만들고, 어미만 달라요: -ei, -esti, -ebbe, -emmo, -este, -ebbero. parlare(말하다)는 parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero가 되고, prendere는 prenderei, dormire는 dormirei가 돼요. 미래형에서 불규칙인 것은 여기서도 똑같이 불규칙이에요: andrò와 andrei, sarò와 sarei, verrò와 verrei, vorrò와 vorrei, potrò와 potrei. 철자 규칙도 같아요: pagherei, cercherei, comincerei, mangerei. noi 형태에 주의하세요. parleremmo(우리라면 말할 텐데요)는 mm을 길게 발음해서 귀로도 분명히 구별되고, m이 하나인 parleremo는 미래형(우리는 말할 거예요)이에요.",
+					"일상생활에서 가장 먼저 필요한 쓰임은 공손함이에요. Vorrei un caffè, per favore(커피 한 잔 부탁드려요)는 무엇을 주문하거나 부탁할 때 쓰는 표준적인 말이에요. 가족이 아닌 사람에게 voglio(원해요)라고 하면 요구하는 것처럼 들려요. potresti(tu에게)나 potrebbe(Lei에게)를 쓰면 부탁이 부드러워져요: Potresti chiudere la finestra?(창문 좀 닫아 줄 수 있어?) Scusi, potrebbe ripetere?(실례지만, 다시 말씀해 주실 수 있을까요?) Mi daresti una mano?(나 좀 도와줄래?) Avrei bisogno di un'informazione(뭐 좀 여쭤보고 싶은데요). 소망은 vorrei나 mi piacerebbe 뒤에 전치사 없이 동사 원형을 써요: Vorrei imparare il giapponese(일본어를 배우고 싶어요); Mi piacerebbe vivere a Firenze(피렌체에서 살아 보고 싶어요). 조언은 dovresti 같은 형태나 al posto tuo(내가 너라면)를 써요: Dovresti dormire di più(너는 잠을 더 자는 게 좋겠어); Al posto tuo non lo farei(내가 너라면 그렇게 안 할 거야); Sarebbe meglio partire presto(일찍 떠나는 게 좋겠어요).",
+					"condizionale는 뉴스에서 확인되지 않은 일을 전할 때도 나오고(secondo i giornali, il ministro sarebbe malato: 신문에 따르면 장관이 아프다고 해요), se(-(으)면)가 들어가는 문장에도 나와요. 그런 문장에는 congiuntivo(접속법)가 필요해서 B1에서 배워요. 지금은 주절에 써서 부탁과 소망과 조언을 부드럽게 말하세요. 한국어에서 ‘닫아 줘’ 대신 ‘닫아 줄 수 있을까?’라고 하면 부드러워지는 것과 비슷해요. 다만 condizionale 자체는 높임말이 아니에요. tu에게도 쓰고(potresti) Lei에게도 써요(potrebbe).",
+					"영어의 would를 그대로 옮기면 틀릴 수 있어요. would에는 두 가지 뜻이 있고, 그중 하나만 condizionale예요. ‘어렸을 때 매일 밖에서 놀곤 했어요’처럼 과거의 습관을 말할 때 이탈리아어는 imperfetto(반과거)를 써요: giocherei가 아니라 giocavo예요. 과거에 할 수 없었던 일도 condizionale가 아니에요. ‘어제 못 왔어요’는 Ieri non sono potuto venire예요. mi piacerebbe나 vorrei 뒤에 di를 넣지 마세요. 또 이탈리아어에는 would 같은 조동사가 없고 어미가 그 일을 해요(vorrei, potrebbe). 글을 쓸 때 -emo와 -emmo를 헷갈리는 학습자도 많아요."
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-1",
+						"text": "Vorrei un cappuccino e un cornetto, per favore.",
+						"reading": "/vorˈrɛi uŋ kapputˈt͡ʃino e uŋ korˈnetto per faˈvore/",
+						"translation": "카푸치노 한 잔과 코르네토 하나를 주문하고 싶은데요.",
+						"focus": "Vorrei",
+						"distractors": [
+							"Volerei",
+							"Vorrebbi",
+							"Vorei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-2",
+						"text": "Scusi, potrebbe ripetere più lentamente?",
+						"translation": "실례지만, 좀 더 천천히 다시 말씀해 주실 수 있을까요?",
+						"focus": "potrebbe",
+						"distractors": [
+							"poterebbe",
+							"potrebbi",
+							"potrebe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-3",
+						"text": "Mi piacerebbe vivere qualche anno a Firenze.",
+						"translation": "저는 피렌체에서 몇 년쯤 살아 보고 싶어요.",
+						"focus": "piacerebbe",
+						"distractors": [
+							"piacerei",
+							"piacerebbi",
+							"piacrebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-4",
+						"text": "Sei stanco: dovresti dormire di più.",
+						"translation": "너 피곤하구나. 잠을 더 자는 게 좋겠어.",
+						"focus": "dovresti",
+						"distractors": [
+							"doveresti",
+							"dovressi",
+							"dovrebbi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-5",
+						"text": "Potresti chiudere la finestra? Fa freddo.",
+						"translation": "창문 좀 닫아 줄 수 있을까? 추워.",
+						"focus": "Potresti",
+						"distractors": [
+							"Poteresti",
+							"Potrestu",
+							"Potressi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-6",
+						"text": "Al posto tuo, non lo farei.",
+						"translation": "내가 너라면 그렇게 하지 않을 거야.",
+						"focus": "farei",
+						"distractors": [
+							"facerei",
+							"farrei",
+							"farebbi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-7",
+						"text": "Noi verremmo volentieri, ma abbiamo già un impegno.",
+						"translation": "우리도 기꺼이 가고 싶지만, 이미 약속이 있어요.",
+						"focus": "verremmo",
+						"distractors": [
+							"veniremmo",
+							"verremo",
+							"verebbemo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-8",
+						"text": "Da bambino giocavo sempre in cortile.",
+						"translation": "저는 어렸을 때 늘 마당에서 놀곤 했어요.",
+						"focus": "giocavo",
+						"distractors": [
+							"giocherei",
+							"giocerei",
+							"giocarei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "명령법: tu, noi, voi",
+			"lesson": {
+				"id": "a2-imperative-tu-voi",
+				"level": "a2",
+				"title": "명령법: tu, noi, voi (parla, prendi, finite; non parlare)",
+				"summary": "명령법은 명령, 지시, 조언을 나타내요. tu의 경우 -are 동사는 -a로(parla!), 나머지는 -i로 끝나요(prendi!, dormi!, finisci!). noi와 voi는 현재형과 같아요(andiamo!, finite!). tu의 부정 명령은 non + 동사 원형이에요: non parlare!",
+				"pattern": [
+					"tu: parla, prendi, dormi, finisci · noi: parliamo, prendiamo · voi: parlate, prendete, finite",
+					"불규칙 tu: va'/vai, fa'/fai, da'/dai, sta'/stai, di' · essere: sii, siate · avere: abbi, abbiate",
+					"부정: tu non + 동사 원형 (non parlare!) · noi, voi: non + 명령형 (non parlate!)"
+				],
+				"body": [
+					"tu에게 말할 때 -are 동사는 -a로 끝나요: parla(말해), guarda(봐), aspetta(기다려), mangia(먹어). -ere와 -ire 동사는 -i로 끝나요: prendi(잡아, 가져가), scrivi(써), dormi(자), senti(들어 봐), apri(열어). -isc-가 들어가는 동사는 -isc-를 그대로 둬요: finisci(끝내), pulisci(청소해), capisci(이해해). 현재형이 불규칙인 동사는 그 어간을 그대로 써요: vieni(와), esci(나가), tieni(받아), bevi(마셔), scegli(골라). noi와 voi 형태는 현재형과 같아요(essere, avere, sapere는 예외: siate, abbiate, sappiate): parliamo!, andiamo!, parlate!, prendete!, finite!, venite! noi 형태는 ‘-자’라는 뜻이에요: Andiamo!(가자!); Mangiamo fuori stasera(오늘 저녁은 밖에서 먹자).",
+					"자주 쓰는 동사 다섯 개는 아포스트로피를 붙여 쓰는 짧은 tu 형태가 있어요: andare(가다)는 va', fare(하다)는 fa', dare(주다)는 da', stare(있다)는 sta', dire(말하다)는 di'. 앞의 네 개는 vai, fai, dai, stai도 똑같이 자주 보고 들을 수 있고, 둘 다 맞아요. dire는 di'만 있어요. essere와 avere는 형태가 따로 있어요: sii, siate(Sii gentile!, 친절하게 굴어!; Siate puntuali!, 시간을 지켜!, 여러 사람에게), abbi, abbiate(Abbi pazienza!, 조금만 참아!; Abbiate fiducia!, 믿음을 가져!, 여러 사람에게). dai는 혼자 쓰면 ‘자, 어서!’라는 일상적인 말이기도 해요.",
+					"tu의 부정 명령은 non + 동사 원형이에요: Non parlare!(말하지 마!), Non toccare!(만지지 마!), Non correre!(뛰지 마!). Non parla!는 명령이 전혀 아니고 ‘그 사람은 말을 안 해요’라는 서술이에요. noi와 voi는 앞에 non만 붙이면 돼요: Non parliamo di lavoro(일 이야기는 하지 말자); Non correte nel corridoio!(복도에서 뛰지 마!, 여러 사람에게). 친구나 가족 사이에서는 명령법이 무례하지 않아요. 이탈리아 사람들은 pure(Entra pure!, 어서 들어와!), dai, un po'(Senti un po'..., 있잖아, 좀 들어 봐...)를 넣어 말을 부드럽게 해요.",
+					"tu 형태를 현재형에서 가져오거나(parli!) 다음 과에서 배울 Lei 형태에서 가져오는(prenda!) 실수가 흔해요. 모음이 서로 바뀐다는 점을 기억하세요: tu에게는 parla, prendi예요. 가장 자주 나오는 실수는 ‘말하지 마’를 non parla라고 하는 거예요. tu에게는 non parlare라고 해야 해요. -ere와 -ire 동사에서 lui/lei 형태를 쓰거나(prendi!, vieni! 대신 prende!, viene!), sii와 abbi를 잊어버리는 일도 있어요. 아포스트로피가 있는 va'와 fa'는 명령법이고, 없는 va와 fa는 현재형이라는 점도 알아 두세요(va는 ‘그 사람은 가요’, fa는 ‘그 사람은 해요’라는 뜻이고, fa에는 ‘(얼마) 전에’라는 뜻도 있어요)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-voi-1",
+						"text": "Marco, parla più piano: il bambino dorme!",
+						"translation": "마르코, 더 조용히 말해. 아기가 자고 있어!",
+						"focus": "parla",
+						"distractors": [
+							"parle",
+							"parlare",
+							"parlà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-2",
+						"text": "Giulia, prendi l'ombrello: sta per piovere.",
+						"translation": "줄리아, 우산 가져가. 곧 비가 오려고 해.",
+						"focus": "prendi",
+						"distractors": [
+							"prende",
+							"prendere",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-3",
+						"text": "Ragazzi, finite i compiti prima di uscire!",
+						"translation": "얘들아, 나가기 전에 숙제를 끝내!",
+						"focus": "finite",
+						"distractors": [
+							"finiscete",
+							"finisceti",
+							"finita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-4",
+						"text": "Dai, andiamo a mangiare una pizza!",
+						"translation": "자, 피자 먹으러 가자!",
+						"focus": "andiamo",
+						"distractors": [
+							"andamo",
+							"vadiamo",
+							"andiammo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-5",
+						"text": "Luca, non parlare con la bocca piena!",
+						"translation": "루카, 입에 음식을 가득 넣고 말하지 마!",
+						"focus": "parlare",
+						"distractors": [
+							"parla",
+							"parlate",
+							"parlando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-6",
+						"text": "Ragazzi, non correte nel corridoio!",
+						"translation": "얘들아, 복도에서 뛰지 마!",
+						"focus": "correte",
+						"distractors": [
+							"corrite",
+							"corrette",
+							"corra"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-7",
+						"text": "Sii gentile con tua sorella!",
+						"translation": "네 여동생한테 다정하게 굴어!(한 사람에게)",
+						"focus": "Sii",
+						"distractors": [
+							"Essi",
+							"Siate",
+							"Essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-8",
+						"text": "Vai sempre dritto e poi gira a destra.",
+						"translation": "계속 똑바로 가다가 오른쪽으로 돌아.(한 사람에게)",
+						"focus": "gira",
+						"distractors": [
+							"girate",
+							"gire",
+							"girare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Lei에게 쓰는 명령법",
+			"lesson": {
+				"id": "a2-imperative-lei",
+				"level": "a2",
+				"title": "Lei에게 쓰는 명령법: scusi, prenda, venga",
+				"summary": "Lei로 부르는 사람에게 공손하게 지시하거나 권할 때는 congiuntivo(접속법) 현재의 형태를 써요. -are 동사는 -i로(scusi, guardi), -ere와 -ire 동사는 -a로 끝나요(prenda, senta). 불규칙 동사는 현재형의 io 형태에서 만들어요: vengo는 venga, faccio는 faccia.",
+				"pattern": [
+					"-are: scusi, parli, guardi, aspetti · -ere/-ire: prenda, scriva, senta, finisca",
+					"io 형태에서: vengo > venga, faccio > faccia, dico > dica, esco > esca, vado > vada",
+					"sia, abbia, dia, stia, sappia · 대명사는 앞에: si accomodi, mi dica · 부정: non + 명령형"
+				],
+				"body": [
+					"낯선 사람, 손님, 나이 많은 사람, 잘 모르는 동료처럼 Lei로 부르는 사람에게 말할 때는 명령법으로 congiuntivo(접속법) 현재의 형태를 써요(접속법은 B1에서 본격적으로 배워요). tu 형태와 비교하면 모음이 서로 바뀌어요. -are 동사는 -i로 끝나고(parli, scusi, guardi, aspetti), -ere와 -ire 동사는 -a로 끝나요(prenda, scriva, senta, apra, finisca). 부정은 non만 붙이면 돼요: non si preoccupi(걱정하지 마세요), non tocchi(만지지 마세요), non parli(말하지 마세요). -care와 -gare 동사는 h를 넣어요: cerchi, paghi.",
+					"불규칙 동사는 현재형의 io 형태에서 출발하면 쉬워요. -o를 떼고 -a를 붙이세요. vengo(와요)는 venga, faccio(해요)는 faccia, dico(말해요)는 dica, esco(나가요)는 esca, vado(가요)는 vada, bevo(마셔요)는 beva, tengo(잡고 있어요)는 tenga, rimango(남아요)는 rimanga, scelgo(골라요)는 scelga가 돼요. 다섯 동사는 따로 외워야 해요: essere는 sia, avere는 abbia, dare는 dia, stare는 stia, sapere는 sappia. Lei에게 말할 때 대명사는 동사 앞에 와요: Si accomodi(앉으세요), Mi dica(말씀하세요), Lo prenda pure(가져가셔도 돼요), Non si preoccupi(걱정하지 마세요).",
+					"이런 형태 가운데 많은 것이 일상생활의 굳어진 표현이에요. Scusi!(실례합니다), Senta!(저기요, 상대의 주의를 끌 때), Prego, si accomodi(자, 앉으세요), Mi dica(말씀하세요, 창구나 가게에서 “무엇을 도와드릴까요?”의 뜻), Guardi, ...(저기, 있잖아요..., 설명을 시작할 때), Venga pure(어서 들어오세요), Abbia pazienza(조금만 참아 주세요). 여러 사람에게 말할 때 오늘날의 이탈리아어는 공손한 상황에서도 voi를 써요: Accomodatevi!(앉으세요!) Loro 형태(si accomodino)는 아주 격식 있는 접객에서만 남아 있어요. 알아듣기만 하면 되고 쓸 필요는 없어요.",
+					"한국어도 ‘말해’와 ‘말하세요’를 구별하니, 상대에 따라 형태가 달라진다는 점은 낯설지 않을 거예요. 하지만 한 문장 안에서 tu 형태와 Lei 형태를 섞거나 낯선 사람에게 scusa라고 하는 실수가 나와요. 모르는 사람에게는 scusi라고 하세요. 모음이 거꾸로 바뀐 것처럼 느껴져서, 손님에게 prendi나 parla라고 하는 실수도 흔해요. 가끔 들리는 venghi와 dichi는 지역적인 말이고 표준어가 아니에요. venga, dica라고 하세요. 대명사를 넣고 싶어지기도 하는데, Prenda Lei는 강조하거나 대비할 때만 써요. 보통은 동사만 써요. 대명사를 동사 뒤에 붙이는 실수(dicami)도 있는데, Lei에게 말할 때는 언제나 앞에 와요."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-lei-1",
+						"text": "Scusi, sa dov'è la stazione?",
+						"translation": "실례합니다, 역이 어디 있는지 아세요?(한 사람에게)",
+						"focus": "Scusi",
+						"distractors": [
+							"Scusa",
+							"Scuse",
+							"Scusate"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-2",
+						"text": "Signora, prenda la seconda a sinistra e poi vada sempre dritto.",
+						"translation": "부인, 왼쪽 두 번째 길로 들어가신 다음 계속 직진하세요.",
+						"focus": "prenda",
+						"distractors": [
+							"prendi",
+							"prendete",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-3",
+						"text": "Prego, si accomodi: il dottore arriva subito.",
+						"translation": "자, 앉으세요. 의사 선생님께서 금방 오실 거예요.",
+						"focus": "accomodi",
+						"distractors": [
+							"accomoda",
+							"accomodo",
+							"accomodate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-4",
+						"text": "Buongiorno, mi dica: che cosa desidera?",
+						"translation": "안녕하세요, 말씀하세요. 무엇을 찾으세요?",
+						"focus": "dica",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-5",
+						"text": "Signor Rossi, venga pure avanti!",
+						"translation": "로시 씨, 어서 들어오세요!",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vena",
+							"venisca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-6",
+						"text": "Non si preoccupi, è tutto a posto.",
+						"translation": "걱정하지 마세요, 다 괜찮아요.",
+						"focus": "preoccupi",
+						"distractors": [
+							"preoccupo",
+							"preoccupare",
+							"preoccupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-7",
+						"text": "Signora, abbia pazienza ancora un momento.",
+						"translation": "부인, 조금만 더 참고 기다려 주세요.",
+						"focus": "abbia",
+						"distractors": [
+							"abbie",
+							"avi",
+							"abbiasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-8",
+						"text": "Signore, faccia attenzione: il pavimento è bagnato.",
+						"translation": "선생님, 조심하세요. 바닥이 젖었어요.",
+						"focus": "faccia",
+						"distractors": [
+							"faci",
+							"facca",
+							"facia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "명령법과 대명사",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "명령법과 대명사: dimmi, fammi, dallo; non dirlo / non lo dire",
+				"summary": "tu, noi, voi 명령법에서는 대명사가 동사 끝에 붙어요: guardalo, prendetene, andiamoci. va', fa', da', sta', di' 뒤에서는 자음이 겹쳐요: dimmi, fammi, dallo(하지만 dagli). Lei에게 말할 때는 대명사가 앞에 와요: me lo dia, si sieda.",
+				"pattern": [
+					"tu, noi, voi: 동사 + 대명사를 한 단어로: scrivimi, mangiatelo, parliamone",
+					"va', fa', da', sta', di' + 대명사: 겹자음: vacci, fammi, dallo, dimmi (하지만 dagli)",
+					"tu의 부정: non dirlo 또는 non lo dire · Lei: 대명사가 동사 앞: mi dica, lo prenda"
+				],
+				"body": [
+					"tu, noi, voi의 긍정 명령에서는 강세 없는 대명사(mi, ti, lo, la, ci, vi, li, le, gli, ne, 그리고 합쳐진 me lo, te la, glielo...)가 동사 끝에 붙고 한 단어로 써요: Aspettami!(나를 기다려!); Chiamala stasera(오늘 저녁에 그 여자한테 전화해); Prendine due(그거 두 개 가져가); Diteglielo(그 사람한테 그걸 말해 줘, 여러 사람에게); Mettiamoci qui(여기에 자리 잡자). 강세의 위치는 그대로이고, 단어가 오른쪽으로 길어질 뿐이에요: aspetta, aspettami; racconta, raccontamelo.",
+					"다섯 개의 짧은 tu 형태 va', fa', da', sta', di'는 아포스트로피가 없어지고 대명사의 첫 자음이 겹쳐요: di' + mi는 dimmi(나한테 말해 줘), fa' + mi는 fammi(내가 -게 해 줘, 나한테 해 줘), da' + lo는 dallo(그거 줘), da' + me + lo는 dammelo(그거 나한테 줘), va' + ci는 vacci(거기 가), sta' + mi는 stammi bene(잘 지내)가 돼요. 예외는 gli뿐인데, gli는 절대 겹치지 않아요: digli, dagli, fagli. 이 동사들에는 vai, fai, dai가 아니라 짧은 형태를 쓰세요: dammi라고 하고 daimi라고는 하지 않아요.",
+					"tu의 부정 명령(non + 동사 원형)에서는 대명사를 동사 원형에 붙이거나(이때 원형의 마지막 -e가 빠져요) 앞에 둘 수 있고, 둘 다 표준이에요: Non dirlo! 또는 Non lo dire!(그거 말하지 마!); Non preoccuparti 또는 Non ti preoccupare(걱정하지 마). noi와 voi에서도 똑같이 고를 수 있어요: Non ditelo 또는 Non lo dite(그거 말하지 마, 여러 사람에게). Lei에게 말할 때는 긍정이든 부정이든 대명사가 항상 동사 앞에 와요: Me lo dia(그거 저한테 주세요), Si sieda(앉으세요), Mi scusi(실례합니다), Non lo tocchi(그거 만지지 마세요).",
+					"현재형에서처럼 대명사를 앞에 두는 실수가 나오기 쉬워요. Mi dici la verità?는 ‘나한테 사실을 말해 줄래?’라는 질문이고 명령이 아니에요. 명령은 Dimmi la verità예요. 자음을 하나만 쓰는 것(dimi, fami, dalo)은 가장 흔한 철자 실수예요. 겹자음은 길게 발음하기 때문에, 말할 때도 틀린 것으로 들려요. ‘그거 나한테 줘’를 강조해서 말하려다 da lo a me라고 하기도 하는데, dallo a me라고 하세요. Lei에게 dicami나 siedasi라고 하면 틀리거나 아주 옛날 말투예요. mi dica, si sieda라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dimmi la verità, per favore.",
+						"translation": "제발 나한테 사실을 말해 줘.",
+						"focus": "Dimmi",
+						"distractors": [
+							"Dimi",
+							"Dicimi",
+							"Dirmi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "Fammi vedere le foto delle vacanze!",
+						"translation": "휴가 사진 좀 보여 줘!",
+						"focus": "Fammi",
+						"distractors": [
+							"Fami",
+							"Faimi",
+							"Facimi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Se ti piace questo libro, prendilo pure.",
+						"translation": "이 책이 마음에 들면 그냥 가져가.",
+						"focus": "prendilo",
+						"distractors": [
+							"prendelo",
+							"prendila",
+							"prendigli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Il libro è mio: dallo a me, non a lui!",
+						"translation": "그 책은 내 거야. 쟤 말고 나한테 줘!",
+						"focus": "dallo",
+						"distractors": [
+							"dalo",
+							"dailo",
+							"dalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Non dirlo a nessuno, è un segreto.",
+						"translation": "그거 아무한테도 말하지 마, 비밀이야.(한 사람에게)",
+						"focus": "dirlo",
+						"distractors": [
+							"dillo",
+							"dirlò",
+							"dicerlo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Ragazzi, scriveteci quando arrivate a Roma!",
+						"translation": "얘들아, 로마에 도착하면 우리한테 편지 써!",
+						"focus": "scriveteci",
+						"distractors": [
+							"scrivetici",
+							"scrivteci",
+							"scrivetecci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "Signora, si sieda qui, prego.",
+						"translation": "부인, 여기 앉으세요.",
+						"focus": "si sieda",
+						"distractors": [
+							"siedasi",
+							"si siedi",
+							"si siede"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Non ti preoccupare, ci penso io.",
+						"translation": "걱정하지 마, 내가 알아서 할게.",
+						"focus": "preoccupare",
+						"distractors": [
+							"preoccupi",
+							"preoccupa",
+							"preoccuparti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "ci와 ne: 더 많은 쓰임",
+			"lesson": {
+				"id": "a2-ci-ne-more",
+				"level": "a2",
+				"title": "ci와 ne의 더 많은 쓰임: ci penso, ne parliamo, ce l'ho, non ne posso più",
+				"summary": "ci는 a + 사물이나 생각을 대신해요(pensare a, credere a, riuscire a): ci penso io. ne는 di + 사물을 대신해요(parlare di, avere bisogno di): ne parliamo domani. ce l'ho(가지고 있어요)와 non ne posso più(더는 못 참겠어요)는 일상적인 이탈리아어예요.",
+				"pattern": [
+					"ci = a (in, su) + 사물이나 생각: penso al lavoro > ci penso · credi ai fantasmi? > ci credi?",
+					"ne = di + 사물: parliamo del viaggio > ne parliamo · ho bisogno di aiuto > ne ho bisogno",
+					"ce l'ho, ce le ho, ce la faccio, non ne posso più, che ne pensi?, ci vuole un'ora"
+				],
+				"body": [
+					"장소를 나타내는 ci(ci vado, 거기 가요)와 수량을 나타내는 ne(ne voglio due, 그거 두 개 주세요)는 이미 써 봤어요. ci는 pensare a(-을/를 생각하다), credere a(-을/를 믿다), riuscire a(-아/어 내다), provare a(-아/어 보다), tenere a(-을/를 소중히 여기다) 같은 동사 뒤에서 a + 사물이나 생각도 대신해요: Pensi alle vacanze? Sì, ci penso spesso(휴가 생각해? 응, 자주 생각해). Ci credi?(그걸 믿어?) Ho provato ad aprire la porta, ma non ci riesco(문을 열어 보려고 했는데 안 돼요). 사람에 대해서는 표준 이탈리아어에서 a lui나 a lei를 써요: Penso a Maria는 Penso a lei가 돼요(사람에게 ci를 쓰는 것은 편한 대화에서 들리지만 피하세요). ci는 아주 흔한 동사 표현의 일부이기도 해요: Ci vuole un'ora, ci vogliono due ore(한 시간 걸려요, 두 시간 걸려요); Ci metto dieci minuti(저는 10분 걸려요); Che c'entra?(그게 무슨 상관이에요?).",
+					"ne는 parlare di(-에 대해 말하다), avere bisogno di(-이/가 필요하다), avere voglia di(-고 싶다), avere paura di(-을/를 무서워하다), essere sicuro di(-을/를 확신하다), 그리고 의견을 묻는 pensare di 같은 동사와 표현 뒤에서 di + 사물도 대신해요: Ne parliamo domani(그건 내일 이야기해요); Hai bisogno della macchina? No, non ne ho bisogno(차 필요해? 아니, 필요 없어); Sei sicuro? Sì, ne sono sicuro(확실해? 응, 확실해); Che ne pensi?(어떻게 생각해?). ci와 마찬가지로 인칭에 따라 변한 동사 앞에 오고, 동사 원형이나 명령형에는 뒤에 붙어요: Vorrei parlarne con te(너와 그 이야기를 하고 싶어); Parliamone!(그 이야기를 하자!).",
+					"말할 때 ‘가지고 있다’는 뜻의 avere를 lo, la, li, le와 함께 쓰면 거의 항상 ci가 들어가는데, 이 ci는 대명사 앞에서 ce가 돼요: Hai la patente? Sì, ce l'ho(운전면허 있어? 응, 있어). Hai le chiavi? No, non ce le ho(열쇠 있어? 아니, 없어). lo와 la는 ho, hai, ha, hanno 앞에서 모음이 줄고(ce l'ho, ce l'hai), li와 le는 줄지 않아요(ce li ho, ce le ho). 통째로 외워 둘 만한 굳은 표현도 있어요: Ce la faccio(할 수 있어요), Non ce la faccio più(더는 못 하겠어요), Non ne posso più(더는 못 참겠어요, 지긋지긋해요), Ne vale la pena(그럴 만한 가치가 있어요).",
+					"한국어에서는 ‘응, 생각해’, ‘응, 있어’처럼 앞에 나온 것을 생략할 수 있어서 ci와 ne를 빠뜨리기 쉬워요. Sì, penso는 완전한 대답이 아니에요(‘응, 그거 생각해’는 Sì, ci penso이고, ‘그런 것 같아’는 Penso di sì예요). ‘그거 있어?’라는 질문에 Ho만으로는 대답할 수 없어요(Ce l'ho라고 하세요). 반대로 사람에게 ci를 지나치게 쓰는 실수도 있어요(사람을 생각한다는 뜻으로 ci penso라고 하는 것인데, 신경 써서 하는 이탈리아어에서는 penso a lui나 a lei예요). c'e l'ho나 ce lo ho라고 쓰는 실수도 있는데, 표준 철자는 ce l'ho예요."
+				],
+				"examples": [
+					{
+						"id": "a2-ci-ne-more-1",
+						"text": "Non preoccuparti per la cena, ci penso io.",
+						"translation": "저녁 식사는 걱정하지 마, 내가 알아서 할게.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"gli",
+							"si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-2",
+						"text": "Hai bisogno della macchina? No, non ne ho bisogno.",
+						"translation": "차 필요해? 아니, 필요 없어.",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-3",
+						"text": "È una storia lunga: ne parliamo domani.",
+						"translation": "이야기가 길어. 그것에 대해서는 내일 이야기하자.",
+						"focus": "ne",
+						"distractors": [
+							"la",
+							"lo",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-4",
+						"text": "Hai le chiavi di casa? Sì, ce le ho.",
+						"translation": "집 열쇠 가지고 있어? 응, 가지고 있어.",
+						"focus": "ce",
+						"distractors": [
+							"ci",
+							"se",
+							"ne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-5",
+						"text": "Hai la patente? Sì, ce l'ho da due anni.",
+						"translation": "운전면허 있어? 응, 2년 전부터 가지고 있어.",
+						"focus": "l'ho",
+						"distractors": [
+							"la ho",
+							"lo ho",
+							"l'hai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-6",
+						"text": "Ho provato ad aprire la finestra, ma non ci riesco.",
+						"translation": "창문을 열어 보려고 했는데, 잘 안 돼요.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"lo",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-7",
+						"text": "Che ne pensi del nuovo ristorante in piazza?",
+						"translation": "광장에 새로 생긴 식당에 대해 어떻게 생각해?",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-8",
+						"text": "Basta, sono stanchissimo: non ne posso più!",
+						"reading": "/ˈbasta ˈsono staŋkisˈsimo non ne ˈpɔsso ˈpju/",
+						"translation": "이제 그만, 저는 너무 지쳤어요. 더는 못 참겠어요!",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "관계대명사: che와 cui",
+			"lesson": {
+				"id": "a2-relative-che-cui",
+				"level": "a2",
+				"title": "관계대명사: che와 cui (la città in cui vivo)",
+				"summary": "che는 사람이나 사물을 설명하는 절을 이끌고, 그 절에서 주어나 직접 목적어 역할을 해요: il ragazzo che parla, il libro che leggo. 전치사 뒤에는 cui를 써요: la città in cui vivo, l'amico con cui esco. 둘 다 형태가 변하지 않고, 절대 생략할 수 없어요.",
+				"pattern": [
+					"주어나 목적어: che (la donna che lavora qui; il film che abbiamo visto)",
+					"전치사 뒤: cui (la casa in cui abito, la persona a cui ho scritto, di cui ti ho parlato)",
+					"장소: in cui 또는 dove (la città dove vivo) · 시간: il giorno in cui (회화에서는 che도)"
+				],
+				"body": [
+					"che는 사람과 사물에 모두 쓰는 관계대명사이고, 절 안에서 주어일 때도 직접 목적어일 때도 써요: Il ragazzo che parla con Anna è mio fratello(안나와 이야기하는 남자애는 제 남동생이에요, 주어); Il libro che sto leggendo è bellissimo(제가 읽고 있는 책은 정말 좋아요, 목적어). 성과 수에 따라 변하지 않아요: la ragazza che, i libri che, le case che. 이때의 che는 의문사가 아니고, chi로 바꿔 쓸 수도 없어요. chi는 의문문에서 ‘누구’라는 뜻이거나 ‘-하는 사람’이라는 뜻이에요(Chi trova un amico trova un tesoro, 친구를 얻는 사람은 보물을 얻는다).",
+					"전치사 뒤에는 cui를 쓰고, cui도 형태가 변하지 않아요: la città in cui vivo(내가 사는 도시), l'amica con cui vado in palestra(함께 헬스장에 다니는 친구), il motivo per cui ti chiamo(너한테 전화하는 이유), il collega a cui ho mandato la mail(내가 메일을 보낸 동료), il libro di cui ti ho parlato(너한테 이야기한 책), il negozio da cui compro il pane(내가 빵을 사는 가게). 전치사는 동사가 필요로 하는 것을 쓰고(vivere in, parlare di, scrivere a), 언제나 cui 앞에 와요. 절 끝에는 절대 오지 않아요. 장소에는 in cui 대신 dove도 흔히 써요: la città dove vivo. 격식 있는 글에서는 a cui 대신 cui만 쓰기도 하고(la persona cui ho scritto, 내가 편지를 쓴 사람), 더 긴 il quale, la quale도 나오는데 이것은 B1에서 배워요.",
+					"시간에는 il giorno in cui ci siamo conosciuti(우리가 처음 만난 날)라고 해요. 편한 대화에서는 il giorno che ci siamo conosciuti도 흔하고 받아들여져요. 비교해 보세요: la casa che ho comprato(내가 산 집, che는 comprare의 목적어)와 la casa in cui abito(내가 사는 집, abitare in). 그 명사를 전치사 뒤에 넣어 문장을 만들 수 있으면(abito in una casa, 나는 집에 살아요) 전치사 + cui가 필요해요.",
+					"한국어에는 관계대명사가 없어요. ‘제가 읽고 있는 책’, ‘제가 사는 도시’처럼 꾸미는 말이 명사 앞에 오고, ‘도시에 살다’의 ‘에’는 사라져요. 이탈리아어에서는 설명이 명사 뒤에 오고, che나 cui를 꼭 넣어야 하며, 전치사도 남아 있어야 해요: il libro che sto leggendo, l'amico con cui esco(내가 같이 놀러 다니는 친구). 그래서 la città che vivo나 la ragazza che ho parlato처럼 전치사를 빠뜨리는 실수가 아주 흔해요. 영어처럼 che를 생략하거나 전치사를 절 끝에 두는 것도 이탈리아어에서는 안 돼요. 성과 수에 따라 변하는 형태를 찾는 학습자도 있지만, 여기서 필요한 것은 che와 cui뿐이에요. quale를 혼자 쓰는 것(il libro quale leggo)도 틀려요. 관계대명사 quale는 언제나 관사와 함께 쓰고, 직접 목적어로는 che만 쓸 수 있어요(il libro che leggo)."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-che-cui-1",
+						"text": "Il ragazzo che parla con Anna è mio fratello.",
+						"translation": "안나와 이야기하고 있는 남자애는 제 남동생이에요.",
+						"focus": "che",
+						"distractors": [
+							"chi",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-2",
+						"text": "Il libro che sto leggendo è molto divertente.",
+						"translation": "제가 읽고 있는 책은 아주 재미있어요.",
+						"focus": "che",
+						"distractors": [
+							"cui",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-3",
+						"text": "Questa è la città in cui sono nato.",
+						"translation": "이곳이 제가 태어난 도시예요.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"quale",
+							"dove"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-4",
+						"text": "Ti presento l'amica con cui vado in palestra.",
+						"translation": "나와 함께 헬스장에 다니는 친구를 너한테 소개할게.(친구는 여자)",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-5",
+						"text": "È il film di cui ti ho parlato ieri.",
+						"translation": "이게 내가 어제 너한테 이야기했던 영화야.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"in",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-6",
+						"text": "Non capisco il motivo per cui è arrabbiato.",
+						"translation": "저는 그가 화가 난 이유를 모르겠어요.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-7",
+						"text": "La signora a cui ho scritto non mi ha ancora risposto.",
+						"translation": "제가 편지를 보낸 부인은 아직 저에게 답장을 하지 않았어요.",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-8",
+						"text": "Ricordi il giorno in cui ci siamo conosciuti?",
+						"translation": "우리가 처음 만난 날 기억나?",
+						"focus": "cui",
+						"distractors": [
+							"quale",
+							"chi",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "비인칭 si",
+			"lesson": {
+				"id": "a2-si-impersonale",
+				"level": "a2",
+				"title": "비인칭 si: in Italia si mangia bene, si parla italiano",
+				"summary": "si + 동사의 lui/lei 형태는 사람들이 일반적으로 하는 일을 말해요: in Italia si mangia bene. 복수 명사가 오면 동사도 복수예요: si vendono case. 재귀 동사에는 ci si를 써요: ci si alza presto. 한국어로는 주어 없이 말하거나 ‘사람들은’, ‘다들’이라고 옮기면 자연스러워요.",
+				"pattern": [
+					"si + 3인칭 단수: si mangia, si dorme, come si dice...?, qui non si fuma",
+					"복수 명사와 함께 si + 3인칭 복수: si vendono biciclette, si parlano tre lingue",
+					"재귀 동사: ci si (ci si diverte) · si è + 복수 형용사 (quando si è stanchi)"
+				],
+				"body": [
+					"사람들이 일반적으로 하는 일을 말할 때 이탈리아어는 si와 동사의 3인칭 단수를 써요: In Italia si mangia bene(이탈리아에서는 다들 잘 먹어요); Come si dice “책” in italiano?(‘책’을 이탈리아어로 뭐라고 해요?); Qui non si fuma(여기서는 담배를 피우지 않아요, 금연이에요); Come si arriva alla stazione?(역에는 어떻게 가요?) 여기에는 특정한 주어가 없어요. si는 누구나, 우리, 사람들 일반을 가리켜요. 조동사도 마찬가지예요: Qui non si può parcheggiare(여기에는 주차할 수 없어요); Si deve prenotare(예약해야 해요).",
+					"동사에 목적어가 되는 명사가 있으면 동사는 그 명사에 맞춰요: si parla italiano(이탈리아어를 써요)이지만 si parlano molte lingue(많은 언어를 써요); si vende una casa(집 한 채를 팔아요)이지만 si vendono case(집들을 팔아요); In questo ristorante si mangiano ottime lasagne(이 식당에서는 아주 맛있는 라자냐를 먹을 수 있어요). 문법책에서는 이것을 si passivante(수동의 si)라고 불러요. 사실은 그 명사가 주어이기 때문이에요(라자냐가 먹혀요). 편한 대화에서는 si vende case도 들리지만, 표준 이탈리아어에서는 가게 표지판처럼 복수 동사를 써야 해요: Si vendono biciclette usate(중고 자전거 팝니다).",
+					"재귀 동사에는 이미 si가 있는데, si를 두 번 이어 쓸 수 없어서 첫 번째가 ci로 바뀌어요: Ci si alza presto in campagna(시골에서는 다들 일찍 일어나요); Ci si diverte molto qui(여기서는 아주 재미있게 놀아요). essere(이다), diventare(-아/어지다, 되다) 같은 동사 뒤에서는 형용사가 남성 복수가 돼요. si가 ‘사람들’을 뜻하기 때문이에요: Quando si è stanchi, si lavora male(피곤할 때는 일을 제대로 못 해요); Si diventa vecchi senza accorgersene(사람은 자기도 모르게 늙어요). passato prossimo(근과거)에서 비인칭 si는 essere를 써요(si è mangiato bene, 잘 먹었어요). 이것은 나중에 연습해요.",
+					"한국어에서는 ‘여기서는 담배를 못 피워요’처럼 주어를 말하지 않아도 일반적인 뜻이 돼요. 그래서 si를 빠뜨리기 쉬운데, si 없이 In Italia mangia bene라고 하면 ‘그 사람은 이탈리아에서 잘 먹어요’라는 뜻이 돼요. 영어의 you를 그대로 옮긴 In Italia tu mangi bene도 듣는 사람 한 명을 가리키는 말처럼 들려요. 편한 대화에서는 uno도 쓰지만(Uno non sa mai cosa dire, 무슨 말을 해야 할지 도무지 알 수가 없어요) 보통은 si를 골라요. 복수 명사와 함께 복수 동사를 쓰는 것도 잊기 쉬워요(si vendono biglietti 대신 si vende biglietti). 재귀 동사에 si si alza라고 쓰거나 형용사를 단수로 쓰는 실수(quando si è stanco)도 있어요. ci si alza, quando si è stanchi라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-si-impersonale-1",
+						"text": "In Italia si mangia molto bene.",
+						"reading": "/in iˈtalja si ˈmand͡ʒa ˈmolto ˈbɛne/",
+						"translation": "이탈리아에서는 다들 아주 잘 먹어요.",
+						"focus": "si",
+						"distractors": [
+							"ce",
+							"se",
+							"gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-2",
+						"text": "Scusi, come si arriva alla stazione?",
+						"translation": "실례합니다, 역에는 어떻게 가나요?",
+						"focus": "arriva",
+						"distractors": [
+							"arrivano",
+							"arrivi",
+							"arrivare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-3",
+						"text": "In questo negozio si vendono biciclette usate.",
+						"translation": "이 가게에서는 중고 자전거를 팔아요.",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"vendano",
+							"vendiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-4",
+						"text": "In Svizzera si parlano quattro lingue.",
+						"translation": "스위스에서는 네 가지 언어를 써요.",
+						"focus": "parlano",
+						"distractors": [
+							"parla",
+							"parlino",
+							"parlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-5",
+						"text": "In campagna ci si alza presto.",
+						"translation": "시골에서는 다들 일찍 일어나요.",
+						"focus": "ci",
+						"distractors": [
+							"si",
+							"se",
+							"ne"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-6",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "피곤할 때는 누구나 일을 제대로 못 해요.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stanchezza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-7",
+						"text": "Qui non si può parcheggiare.",
+						"translation": "여기에는 주차할 수 없어요.",
+						"focus": "può",
+						"distractors": [
+							"possono",
+							"puoi",
+							"potere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-8",
+						"text": "In quella trattoria si spende poco e si mangia bene.",
+						"translation": "그 트라토리아에서는 돈은 적게 쓰고 잘 먹어요.",
+						"focus": "spende",
+						"distractors": [
+							"spendono",
+							"spenda",
+							"spendi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "재귀 동사의 과거와 상호 동사",
+			"lesson": {
+				"id": "a2-reflexive-reciprocal",
+				"level": "a2",
+				"title": "passato prossimo(근과거)의 재귀 동사와 상호 동사 (ci siamo conosciuti)",
+				"summary": "재귀 동사는 passato prossimo(근과거)에서 항상 essere를 쓰고, 과거분사는 주어에 맞춰요: mi sono alzato, Anna si è alzata. 복수 형태는 ‘서로’라는 뜻도 될 수 있어요: ci siamo conosciuti a Roma(우리는 로마에서 처음 만났어요), si scrivono ogni giorno(그들은 매일 서로 편지를 써요).",
+				"pattern": [
+					"대명사 + essere + 일치하는 과거분사: mi sono svegliato/a, si è vestita, ci siamo divertiti",
+					"서로: ci, vi, si + 복수 동사 (si amano, vi conoscete?, ci siamo visti ieri)",
+					"조동사와 함께: mi sono dovuto alzare 또는 ho dovuto alzarmi"
+				],
+				"body": [
+					"재귀 동사는 모두 essere로 passato prossimo(근과거)를 만들고, 대명사는 조동사 앞에 와요: mi sono alzato(나는 일어났어요), ti sei lavato(너는 씻었어), si è seduto(그는 앉았어요), ci siamo riposati(우리는 쉬었어요), vi siete divertiti(너희는 재미있게 놀았어), si sono addormentati(그들은 잠들었어요). essere를 쓰는 동사가 모두 그렇듯이 과거분사는 주어에 맞춰요: Giulia si è svegliata tardi(줄리아는 늦게 깼어요); Le ragazze si sono divertite(여자아이들은 재미있게 놀았어요); Marco e Sara si sono seduti(마르코와 사라는 앉았어요). 부정문에서는 non이 대명사 앞에 와요: Non mi sono alzato presto(저는 일찍 일어나지 않았어요).",
+					"주어가 복수이면 ci, vi, si가 ‘서로’라는 뜻이 될 수 있어요: Marco e Sara si amano(마르코와 사라는 서로 사랑해요); Ci vediamo domani(내일 봐요, 글자 그대로는 ‘우리는 내일 서로 봐요’); Vi conoscete?(너희 서로 알아?). 자주 쓰는 상호 동사는 conoscersi(서로 알다, 처음 만나다), incontrarsi(만나다), vedersi(보다, 만나다), sentirsi(연락하다: Ci sentiamo! = 또 연락하자!), salutarsi(인사하다), abbracciarsi(껴안다), baciarsi(입 맞추다), sposarsi(결혼하다), lasciarsi(헤어지다)예요. passato prossimo에서는 재귀 동사와 똑같이 써요: Ci siamo conosciuti all'università(우리는 대학교에서 처음 만났어요); Si sono sposati nel 2010(그들은 2010년에 결혼했어요); Le due amiche si sono salutate(두 친구는 서로 인사했어요). conoscersi는 passato prossimo에서 처음 만나 알게 된다는 뜻이에요.",
+					"dovere(-아/어야 하다), potere(-(으)ㄹ 수 있다), volere(-고 싶다)와 함께 쓸 때는 표준적인 방법이 두 가지 있어요. 대명사를 동사 원형에 붙이면 조동사는 avere예요: Ho dovuto alzarmi presto(저는 일찍 일어나야 했어요). 대명사가 dovere 같은 동사 앞에 오면 조동사는 essere이고 과거분사는 주어에 맞춰요: Mi sono dovuto alzare presto(저는 일찍 일어나야 했어요); Laura si è dovuta alzare presto(라우라는 일찍 일어나야 했어요). 두 방법은 뜻이 같아요.",
+					"영어의 have를 떠올리거나 다른 동사에서 쓰던 avere를 그대로 가져와서 mi ho alzato, mi ho lavato라고 하는 실수가 있어요. mi sono alzato, mi sono lavato라고 해요. ‘일어나다’, ‘앉다’ 같은 한국어 동사에는 재귀 대명사가 붙지 않아서, 이탈리아어의 대명사를 빠뜨리기도 쉬워요. ‘결혼하다’는 sposarsi예요. abbiamo sposato에는 목적어가 필요해서, ‘우리 둘이 결혼했어요’가 아니라 성당의 신부님이 말하듯 ‘우리가 누구를 결혼시켰어요’라는 말로 들리기 쉬워요. ‘우리는 만났어요’는 ci siamo incontrati나 ci siamo conosciuti이고, abbiamo incontrato만으로는 안 돼요. 이 말에는 목적어가 필요해요. 주어가 여성이거나 복수일 때 일치를 잊는 실수도 나와요(Anna si è alzato라고 하지 말고 Anna si è alzata)."
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-reciprocal-1",
+						"text": "Stamattina mi sono svegliato alle sei.",
+						"translation": "오늘 아침 저는 여섯 시에 잠에서 깼어요.",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-2",
+						"text": "Giulia si è alzata tardi perché era stanca.",
+						"translation": "줄리아는 피곤해서 늦게 일어났어요.",
+						"focus": "alzata",
+						"distractors": [
+							"alzato",
+							"alzate",
+							"alzati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-3",
+						"text": "Ieri sera ci siamo divertiti moltissimo alla festa.",
+						"translation": "어제저녁 우리는 파티에서 아주 재미있게 놀았어요.",
+						"focus": "divertiti",
+						"distractors": [
+							"divertito",
+							"divertuti",
+							"divertiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-4",
+						"text": "Marco e Sara si sono conosciuti in vacanza.",
+						"translation": "마르코와 사라는 휴가 중에 처음 만났어요.",
+						"focus": "conosciuti",
+						"distractors": [
+							"conosciuto",
+							"conosciute",
+							"conoscuti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-5",
+						"text": "Ci vediamo domani davanti alla scuola?",
+						"translation": "우리 내일 학교 앞에서 볼까?",
+						"focus": "Ci",
+						"distractors": [
+							"Si",
+							"Se",
+							"Ne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-6",
+						"text": "I miei genitori si sono sposati nel 1985.",
+						"translation": "우리 부모님은 1985년에 결혼하셨어요.",
+						"focus": "sono",
+						"distractors": [
+							"hanno",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-7",
+						"text": "Le due sorelle si scrivono ogni settimana.",
+						"translation": "두 자매는 매주 서로 편지를 써요.",
+						"focus": "scrivono",
+						"distractors": [
+							"scrive",
+							"scriviamo",
+							"scrivete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-8",
+						"text": "Laura si è dovuta alzare presto per prendere il treno.",
+						"translation": "라우라는 기차를 타려고 일찍 일어나야 했어요.",
+						"focus": "dovuta",
+						"distractors": [
+							"dovuto",
+							"dovute",
+							"doputa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "전치사와 a/di를 쓰는 동사",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "전치사 di, a, da, in, con, su, per, tra/fra와 a 또는 di + 동사 원형을 쓰는 동사",
+				"summary": "단순 전치사의 흔한 쓰임을 둘러봐요(di는 소유자와 재료, da는 누구의 집·‘-부터’·용도, per는 기간, tra/fra는 ‘사이에’와 ‘(얼마) 뒤에’). 동사 원형 앞에 a나 di가 오는 동사도 배워요: comincio a capire, ho deciso di partire.",
+				"pattern": [
+					"di: di Marco, di legno, di sera · da: da Luca, da due anni, da Roma, occhiali da sole",
+					"con: con gli amici · su: sul tavolo, un libro su Roma · per: per te, per tre anni · tra/fra: tra un'ora",
+					"a + 동사 원형: cominciare, imparare, aiutare, riuscire · di + 동사 원형: decidere, finire, cercare, sperare"
+				],
+				"body": [
+					"di는 소유자(la macchina di Paolo, 파올로의 차), 재료(un tavolo di legno, 나무 탁자), essere와 함께 출신(sono di Firenze, 저는 피렌체 출신이에요), 하루의 때(di mattina, 아침에; di sera, 저녁에)를 나타내요. da는 누구의 집이나 일터에(vado da Luca, 루카네 집에 가요; dal medico, 병원에, 의사에게), 출발점(arrivo da Roma, 로마에서 와요), 현재형과 함께 ‘-부터’, ‘-째’(abito qui da tre anni, 여기에 산 지 3년 됐어요), 물건의 용도(occhiali da sole, 선글라스; scarpe da ginnastica, 운동화), ‘-(이)었을 때’(da bambino, 어렸을 때)를 나타내요. a는 도시(a Milano, 밀라노에), 시각(alle otto, 여덟 시에), 방식(a piedi, 걸어서; fatto a mano, 손으로 만든)에 써요. in은 나라, 주, 큰 섬(in Italia, in Toscana, in Sicilia), 교통수단(in treno, 기차로; in macchina, 차로), 그리고 여러 방과 가게(in cucina, 부엌에; in farmacia, 약국에)에 써요.",
+					"con은 ‘-와/과 함께’(con gli amici, 친구들과)이고, 관사와 함께 교통수단에도 써요(con il treno, in treno와 비슷한 뜻). su는 ‘위에’(sul tavolo, 탁자 위에), ‘-에 관한’(un libro su Leonardo, 레오나르도에 관한 책), 숫자와 함께 ‘-쯤’(sui trent'anni, 서른 살쯤)이에요. per는 ‘-을/를 위해’, ‘-(으)려고’(per te, 너를 위해; per lavoro, 일 때문에; per imparare, 배우려고), 지금까지 이어지지 않는 기간(ho vissuto a Londra per due anni, 런던에서 2년 동안 살았어요; resto qui per una settimana, 여기에 일주일 동안 있을 거예요), 기차나 버스의 행선지(il treno per Napoli, 나폴리행 기차)에 써요. tra와 fra는 뜻이 똑같으니 소리에 따라 고르세요(tra tre giorni보다 fra tre giorni, fra fratelli보다 tra fratelli). ‘사이에’(tra la banca e il bar, 은행과 바 사이에)라는 뜻이고, 시간과 함께 쓰면 지금부터 ‘(얼마) 뒤에’예요: tra dieci minuti(10분 뒤에).",
+					"동사 원형 앞에 a가 필요한 동사도 있고 di가 필요한 동사도 있는데, 믿을 만한 규칙은 없어요. 동사를 전치사와 함께 외우세요. a를 쓰는 동사: cominciare a와 iniziare a(-기 시작하다), continuare a(계속 -하다), imparare a(-는 것을 배우다), insegnare a(-는 것을 가르치다), aiutare a(-는 것을 돕다), riuscire a(-아/어 내다), provare a(-아/어 보다), 그리고 목적을 나타내는 andare a, venire a(vado a dormire, 자러 가요). di를 쓰는 동사: decidere di(-기로 하다), finire di(다 -하다), smettere di(그만 -하다, 끊다), cercare di(-(으)려고 애쓰다), sperare di(-기를 바라다), pensare di(-(으)ㄹ 생각이다), dimenticare di(-는 것을 잊다), ricordarsi di(잊지 않고 -하다), avere paura di(-기가 무섭다), avere voglia di(-고 싶다). potere, dovere, volere 같은 조동사와 preferire, sapere, desiderare, piacere 같은 동사는 동사 원형을 바로 써요: voglio partire(떠나고 싶어요), preferisco restare(남는 게 더 좋아요), so nuotare(수영할 줄 알아요), mi piace ballare(춤추는 걸 좋아해요).",
+					"‘10분 뒤에’를 in dieci minuti라고 하는 실수는 영어를 먼저 배운 사람에게 흔해요. in dieci minuti는 ‘10분 안에’라는 뜻이고, 지금부터 10분 뒤는 tra dieci minuti예요. 지금도 이어지는 일에는 per가 아니라 da와 현재형을 써요: ‘여기에 산 지 3년 됐어요’는 abito qui da tre anni예요. 한국어의 ‘3년 동안’만 떠올리면 per를 쓰기 쉬우니, 아직 이어지는 일인지 먼저 생각하세요. ‘떠나기로 했어요’를 ho deciso a partire라고 하지 마세요. decidere di예요. 이렇게 짝지어 두면 도움이 돼요: ‘루카네 집에’는 da Luca(a Luca가 아니에요), ‘-부터’, ‘-(으)ㄴ 지’는 da, ‘10분 뒤에’는 tra dieci minuti, ‘-(으)려고 애쓰다’는 cercare di예요. ‘-기 시작하다’는 cominciare a이고 cominciare di가 아니에요."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Stasera ceniamo da Luca: porta tu il vino.",
+						"translation": "우리는 오늘 저녁을 루카네 집에서 먹어. 와인은 네가 가져와.",
+						"focus": "da",
+						"distractors": [
+							"a",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Abito a Bologna da cinque anni.",
+						"translation": "저는 볼로냐에 산 지 5년 됐어요.",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Il treno parte tra dieci minuti.",
+						"translation": "기차는 10분 뒤에 떠나요.",
+						"focus": "tra",
+						"distractors": [
+							"in",
+							"per",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Mi sono comprato degli occhiali da sole nuovi.",
+						"translation": "저는 새 선글라스를 샀어요.",
+						"focus": "da",
+						"distractors": [
+							"di",
+							"per",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Ho vissuto a Londra per due anni, poi sono tornata in Italia.",
+						"translation": "저는 런던에서 2년 동안 살다가 이탈리아로 돌아왔어요.",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"tra",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Abbiamo deciso di passare l'estate in Sardegna.",
+						"translation": "우리는 여름을 사르데냐에서 보내기로 했어요.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"per"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Mio figlio sta imparando a nuotare.",
+						"translation": "제 아들은 수영하는 법을 배우고 있어요.",
+						"focus": "a nuotare",
+						"distractors": [
+							"di nuotare",
+							"nuotare",
+							"da nuotare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "Cerca di arrivare in orario, per favore.",
+						"translation": "제시간에 도착하도록 노력해 줘.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "동사구: 시작, 계속, 끝",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "동사구: cominciare a, finire di, smettere di, continuare a, stare per",
+				"summary": "어떤 동사는 동사 원형과 함께 행동의 단계를 나타내요. 시작하거나(cominciare a, mettersi a), 계속되거나(continuare a), 끝나거나(finire di, smettere di), 곧 일어나려고 해요(stare per). 전치사는 앞 동사에 딸려 있고, 두 번째 동사는 항상 동사 원형이에요.",
+				"pattern": [
+					"시작: cominciare a, iniziare a, mettersi a + 동사 원형 (ha cominciato a piovere)",
+					"계속: continuare a · 끝: finire di (다 마치다), smettere di (그만두다, 끊다)",
+					"막 -(으)려고 함: stare per + 동사 원형 (sto per uscire, stavo per chiamarti)"
+				],
+				"body": [
+					"무엇이 시작된다고 말할 때는 cominciare a나 iniziare a + 동사 원형을 써요: Ho cominciato a studiare l'italiano due anni fa(저는 2년 전에 이탈리아어를 공부하기 시작했어요); Inizia a fare freddo(추워지기 시작해요). mettersi a는 갑자기 시작하거나 일에 착수한다는 뜻이에요: Si è messo a ridere(그는 웃음을 터뜨렸어요); Mi metto a lavorare dopo pranzo(점심 먹고 일을 시작할 거예요). 사람이 무엇을 시작할 때 cominciare는 passato prossimo(근과거)에서 avere를 써요(ho cominciato a lavorare, 일하기 시작했어요). 날씨에는 ha cominciato a piovere와 è cominciato a piovere(비가 오기 시작했어요)가 모두 쓰이는데, avere 쪽이 더 무난해요.",
+					"continuare a는 ‘계속 -하다’예요: Continua a piovere(비가 계속 와요); Perché continui a ridere?(왜 계속 웃어?). finire di는 ‘다 -하다, 마치다’예요: Quando finisci di mangiare, lava i piatti(다 먹으면 설거지해). smettere di는 ‘그만 -하다, 끊다’예요: Ho smesso di fumare(담배를 끊었어요); Smetti di lamentarti!(불평 그만해!) Smettila!(그만해!) 과거분사는 불규칙형 smesso예요. ricominciare a나 tornare a는 ‘다시 -하기 시작하다’예요: È tornato a piovere(다시 비가 오기 시작했어요).",
+					"stare per + 동사 원형은 ‘막 -(으)려고 하다’예요: Sto per uscire, ti richiamo dopo(막 나가려는 참이야, 나중에 다시 전화할게); Il film sta per cominciare(영화가 곧 시작해요). 과거의 일은 imperfetto(반과거)로 쓰고, passato prossimo로는 절대 쓰지 않아요: Stavo per chiamarti quando mi hai scritto(네가 메시지를 보냈을 때 막 너한테 전화하려던 참이었어). stare가 들어가는 두 표현과 appena가 들어가는 표현을 비교해 보세요: sto per mangiare(막 먹으려고 해요), sto mangiando(지금 먹고 있어요), ho appena mangiato(방금 먹었어요). 이탈리아 중부에서는 sta piovendo(비가 오고 있어요) 대신 sta a piovere도 들을 수 있어요. 지역적인 말이고, 표준 이탈리아어에서는 stare + gerundio(제룬디오)를 써요.",
+					"영어의 stop, start, keep 뒤에 오는 -ing 형태를 떠올려 ho smesso fumando나 continuo studiando라고 하는 실수가 있어요. 이탈리아어는 언제나 전치사 + 동사 원형을 써요: ho smesso di fumare, continuo a studiare(계속 공부해요). finire di와 smettere di는 같지 않아요. Ho finito di fumare는 담배 한 대를 다 피웠다는 뜻이고, Ho smesso di fumare는 담배를 끊었다는 뜻이에요. smettere di에 이끌려 cominciare di라고 하기도 하는데, cominciare a예요. ‘막 -(으)려고 해요’에는 stare per를 쓰세요: sto per uscire(막 나가려고 해요)."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Ha cominciato a piovere proprio quando siamo usciti.",
+						"translation": "우리가 막 나갔을 때 비가 오기 시작했어요.",
+						"focus": "a piovere",
+						"distractors": [
+							"di piovere",
+							"piovere",
+							"per piovere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "Mio padre ha smesso di fumare dieci anni fa.",
+						"translation": "우리 아버지는 10년 전에 담배를 끊으셨어요.",
+						"focus": "smesso",
+						"distractors": [
+							"smettuto",
+							"smettito",
+							"smise"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Quando finisci di mangiare, lava i piatti, per favore.",
+						"translation": "다 먹으면 설거지 좀 해 줘.",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Nonostante la pioggia, i bambini continuano a giocare in giardino.",
+						"translation": "비가 오는데도 아이들은 정원에서 계속 놀아요.",
+						"focus": "a giocare",
+						"distractors": [
+							"di giocare",
+							"giocare",
+							"da giocare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Sbrigati, il film sta per cominciare!",
+						"translation": "서둘러, 영화가 막 시작하려고 해!",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Quando Anna ha sentito la notizia, si è messa a piangere.",
+						"translation": "안나는 그 소식을 들었을 때 울음을 터뜨렸어요.",
+						"focus": "messa",
+						"distractors": [
+							"messo",
+							"mettuta",
+							"mesa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Ho appena finito di lavorare: ci vediamo tra mezz'ora?",
+						"translation": "나 방금 일이 끝났어. 우리 30분 뒤에 볼까?",
+						"focus": "finito",
+						"distractors": [
+							"finuto",
+							"finisciuto",
+							"finisco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-8",
+						"text": "Stavo per chiamarti quando mi hai scritto.",
+						"translation": "네가 메시지를 보냈을 때 막 너한테 전화하려던 참이었어.",
+						"focus": "Stavo",
+						"distractors": [
+							"Sono stato",
+							"Stato",
+							"Stando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "sapere와 conoscere, potere와 riuscire",
+			"lesson": {
+				"id": "a2-sapere-conoscere",
+				"level": "a2",
+				"title": "sapere와 conoscere, potere와 riuscire의 구별",
+				"summary": "sapere는 사실을 알거나 무엇을 할 줄 아는 것이고(so dove abita, so nuotare), conoscere는 사람, 장소, 사물을 겪어서 아는 것이에요(conosco Marco, conosci Roma?). potere는 해도 되거나 할 수 있는 것이고, riuscire a는 어떤 일을 해내는 것이에요.",
+				"pattern": [
+					"sapere + che, dove, come, se... 또는 + 동사 원형(배워서 익힌 능력): so che è vero, sai guidare?",
+					"conoscere + 사람, 장소, 사물; passato prossimo에서는 ‘처음 만나다’: l'ho conosciuta ieri",
+					"potere = -아/어도 되다, -(으)ㄹ 수 있다 (허락, 가능성) · riuscire a = 해내다 (non riesco a dormire)"
+				],
+				"body": [
+					"sapere(so, sai, sa, sappiamo, sapete, sanno)는 사실과 정보를 아는 거예요. 뒤에 che, dove, come, quando, se와 다른 의문사가 오거나(So che hai ragione, 네 말이 맞는 거 알아; Sai dove abita Paolo?, 파올로가 어디 사는지 알아?), 정보에 해당하는 명사가 오거나(Sai il numero di Anna?, 안나 번호 알아?; So la risposta, 답을 알아요), lo가 와요: Non lo so(몰라요). 동사 원형과 함께 쓰면 ‘-(으)ㄹ 줄 알다’, 곧 배워서 익힌 능력을 뜻해요: So nuotare(수영할 줄 알아요); Sai guidare?(운전할 줄 알아?); Mia figlia sa già leggere(제 딸은 벌써 읽을 줄 알아요).",
+					"conoscere는 사람, 장소, 사물을 겪어서 알고 익숙한 거예요: Conosci Marco?(마르코 알아?); Conosco bene Napoli(나폴리를 잘 알아요); Conosci un buon ristorante qui vicino?(이 근처에 좋은 식당 아는 데 있어?); Conosce la cucina giapponese?(일본 요리를 아세요?). passato prossimo(근과거)에서는 누구를 처음 만난다는 뜻이에요: Ho conosciuto Giulia a una festa(파티에서 줄리아를 처음 만났어요). sapere는 passato prossimo에서 소식을 듣거나 알게 된다는 뜻이에요: Ho saputo che ti sposi!(너 결혼한다는 소식 들었어!) imperfetto(반과거)에서는 둘 다 그냥 ‘알고 있었다’예요: sapevo, conoscevo.",
+					"potere는 허락과 가능성을 나타내요: Posso entrare?(들어가도 돼요?); Qui non si può fumare(여기서는 담배를 피울 수 없어요); Domani posso venire, sono libero(내일은 갈 수 있어요, 시간이 있거든요). riuscire a(riesco, riesci, riesce, riusciamo, riuscite, riescono; passato prossimo에서는 essere와 함께 sono riuscito)는 흔히 노력을 들여서 어떤 일을 해내는 거예요: Non riesco ad aprire la porta(문이 안 열려요, 아무리 해도 못 열겠어요); Sei riuscito a trovare casa?(집은 구했어?). 배워서 익힌 능력에는 potere가 아니라 sapere를 써요: So suonare la chitarra(저는 기타를 칠 줄 알아요). Non posso suonare는 무언가가 연주를 막는다는 뜻이에요: Oggi non posso suonare, mi fa male la mano(오늘은 연주를 못 해요, 손이 아파요).",
+					"한국어의 ‘알다’와 ‘-(으)ㄹ 수 있다’는 각각 이 구별을 넘나들어서 헷갈리기 쉬워요. ‘마르코를 알아요’도 ‘답을 알아요’도 ‘알다’지만, 이탈리아어에서는 conosco Marco, so la risposta예요. so Marco나 conosco che...는 틀려요(so che...라고 하세요). ‘수영할 수 있어요’를 그대로 옮겨 posso nuotare라고 하기 쉬운데, 능력을 말한다면 ‘수영할 줄 알아요’로 바꿔 생각하고 so nuotare라고 하세요. 자려고 해도 잠이 안 올 때는 non posso dormire가 아니라 non riesco a dormire예요. ‘이탈리아어를 할 수 있어요’는 So l'italiano나 Parlo italiano예요. 과거에서는 ‘처음 만났어요’가 ho conosciuto이고, riuscire는 essere를 쓴다는 점에 주의하세요: ho riuscito가 아니라 sono riuscito예요."
+				],
+				"examples": [
+					{
+						"id": "a2-sapere-conoscere-1",
+						"text": "Sai dove abita Paolo?",
+						"reading": "/ˈsai ˈdove ˈabita ˈpaolo/",
+						"translation": "파올로가 어디 사는지 알아?",
+						"focus": "Sai",
+						"distractors": [
+							"Conosci",
+							"Puoi",
+							"Sapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-2",
+						"text": "Conosci mia sorella Chiara?",
+						"translation": "내 여동생 키아라 알아?",
+						"focus": "Conosci",
+						"distractors": [
+							"Sai",
+							"Sapi",
+							"Conoschi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-3",
+						"text": "Mia figlia ha sei anni e sa già nuotare.",
+						"translation": "제 딸은 여섯 살인데 벌써 수영할 줄 알아요.",
+						"focus": "sa",
+						"distractors": [
+							"conosce",
+							"sape",
+							"sai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-4",
+						"text": "Ho conosciuto Giulia a una festa l'anno scorso.",
+						"translation": "저는 작년에 파티에서 줄리아를 처음 만났어요.",
+						"focus": "conosciuto",
+						"distractors": [
+							"saputo",
+							"conosco",
+							"conoscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-5",
+						"text": "So che hai ragione, ma sono ancora arrabbiato.",
+						"translation": "네 말이 맞는 건 알지만, 나는 아직 화가 나 있어.",
+						"focus": "So",
+						"distractors": [
+							"Conosco",
+							"Posso",
+							"Sapo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-6",
+						"text": "C'è troppo rumore, non riesco a dormire.",
+						"translation": "너무 시끄러워서 저는 아무리 해도 잠을 못 자겠어요.",
+						"focus": "riesco",
+						"distractors": [
+							"riusco",
+							"riuscio",
+							"risco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-7",
+						"text": "Scusi, posso aprire la finestra?",
+						"translation": "실례지만, 창문 좀 열어도 될까요?",
+						"focus": "posso",
+						"distractors": [
+							"riesco",
+							"poto",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-8",
+						"text": "Finalmente siamo riusciti a trovare un appartamento.",
+						"translation": "드디어 우리는 아파트를 구하는 데 성공했어요.",
+						"focus": "siamo",
+						"distractors": [
+							"abbiamo",
+							"avete",
+							"hanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "-mente 부사와 부사의 위치",
+			"lesson": {
+				"id": "a2-adverbs-mente",
+				"level": "a2",
+				"title": "-mente로 끝나는 부사와 부사의 위치 (bene, già, sempre)",
+				"summary": "많은 부사는 여성형 형용사에 -mente를 붙여 만들어요: lento는 lentamente, facile는 facilmente. 짧은 부사는 동사 뒤에 오고(parla bene, mangio sempre a casa), 복합 시제에서 già, sempre, mai, ancora는 조동사와 과거분사 사이에 와요: ho già mangiato.",
+				"pattern": [
+					"-o 형용사: 여성형 + mente: lenta > lentamente, sicura > sicuramente",
+					"-e 형용사: + mente (veloce > velocemente); -le, -re는 e가 빠짐: facile > facilmente",
+					"동사 + 부사 (parla bene) · 조동사 + già, sempre, mai, ancora + 과거분사 (ho già visto)"
+				],
+				"body": [
+					"방식을 나타내는 부사는 형용사의 여성 단수형에 -mente를 붙여 만들어요: lenta(느린)는 lentamente(천천히), vera(참된)는 veramente(정말로), tranquilla(조용한)는 tranquillamente(조용히), sicura(확실한)는 sicuramente(확실히)가 돼요. -e로 끝나는 형용사는 그대로 붙여요: veloce(빠른)는 velocemente(빨리), forte(강한)는 fortemente(강하게)가 돼요. 모음 뒤에 -le나 -re로 끝나는 형용사는 -e가 빠져요: facile(쉬운)는 facilmente, gentile(친절한)는 gentilmente, probabile(있을 법한)는 probabilmente, regolare(규칙적인)는 regolarmente, particolare(특별한)는 particolarmente가 돼요. 특별한 것도 몇 개 있어요: buono(좋은)는 bene(잘), cattivo(나쁜)는 male(나쁘게), leggero(가벼운)는 leggermente(가볍게)예요. -mente 부사의 강세는 men에 있어요: lentaMENte.",
+					"흔히 쓰는 부사 가운데는 -mente로 끝나지 않는 것도 많아요: bene(잘), male(잘못, 나쁘게), presto(일찍, 곧), tardi(늦게), già(벌써, 이미), ancora(아직), sempre(항상), mai(한 번도), spesso(자주), subito(바로), piano(천천히, 조용히), forte(세게), molto(아주, 많이), poco(조금밖에). 일상 이탈리아어에서는 형용사를 형태를 바꾸지 않고 부사로 쓰기도 해요: parla piano(조용히 말해), va' forte(빨리 달려), lavora sodo(열심히 일해), vedere chiaro(분명하게 보다).",
+					"부사는 보통 동사 바로 뒤에 와요: Parli molto bene l'italiano(이탈리아어를 아주 잘하는구나); Mangio sempre a casa(저는 항상 집에서 먹어요); Vado spesso al cinema(영화관에 자주 가요). 복합 시제에서 짧은 부사 già, sempre, mai, ancora, appena(방금), più(더는), anche(-도)는 보통 조동사와 과거분사 사이에 와요: Ho già mangiato(벌써 먹었어요); Non sono mai stato a Venezia(베네치아에 가 본 적이 없어요); Hai sempre lavorato qui?(항상 여기서 일했어?). bene, male, presto, tardi와 -mente 부사는 보통 과거분사 뒤에 와요: Ho dormito bene(잘 잤어요); Ha risposto gentilmente(그 사람은 친절하게 대답했어요). probabilmente(아마), sicuramente(틀림없이), fortunatamente(다행히), purtroppo(안타깝게도)처럼 문장 전체에 대한 생각을 나타내는 부사는 문장 맨 앞에 올 수 있어요: Probabilmente arriva domani(아마 내일 도착할 거예요); Fortunatamente nessuno si è fatto male(다행히 아무도 다치지 않았어요).",
+					"한국어에서는 ‘항상 집에서 먹어요’처럼 부사가 보통 동사보다 앞에 오기 때문에 io sempre mangio a casa라고 하기 쉬운데, 틀린 말이에요. mangio sempre a casa라고 하세요. ho mangiato già라고도 하지 말고 già를 과거분사 앞에 두세요. ‘좋은’과 ‘잘’을 혼동해서 Parli buono l'italiano라고 하는 것도 틀려요. parli bene예요. -mente나 다른 낱말이 필요한 곳에 형용사를 그대로 쓰는 실수도 있어요: guida lentamente(천천히 운전해), parla bene라고 하고 parla buono라고 하지 않아요. -le로 끝나는 형용사의 철자에도 주의하세요: facilemente가 아니라 facilmente예요."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-mente-1",
+						"text": "Guida lentamente, la strada è bagnata.",
+						"translation": "천천히 운전해, 길이 젖었어.",
+						"focus": "lentamente",
+						"distractors": [
+							"lentomente",
+							"lentemente",
+							"lentammente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-2",
+						"text": "Ho trovato la casa facilmente.",
+						"translation": "저는 그 집을 쉽게 찾았어요.",
+						"focus": "facilmente",
+						"distractors": [
+							"facilemente",
+							"facilmento",
+							"facilimente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-3",
+						"text": "Parli molto bene l'italiano!",
+						"translation": "너 이탈리아어를 아주 잘하는구나!",
+						"focus": "bene",
+						"distractors": [
+							"buono",
+							"bena",
+							"buonamente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-4",
+						"text": "Ho già mangiato, grazie.",
+						"translation": "저는 벌써 먹었어요, 고마워요.",
+						"focus": "già",
+						"distractors": [
+							"giù",
+							"mai",
+							"dopo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-5",
+						"text": "Non sono mai stato a Venezia.",
+						"translation": "저는 베네치아에 한 번도 가 본 적이 없어요.",
+						"focus": "mai",
+						"distractors": [
+							"già",
+							"nessuno",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-6",
+						"text": "Probabilmente Marta arriva domani sera.",
+						"translation": "아마 마르타는 내일 저녁에 도착할 거예요.",
+						"focus": "Probabilmente",
+						"distractors": [
+							"Probabilemente",
+							"Probabilmento",
+							"Probabile"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-7",
+						"text": "Mio nonno va sempre a letto presto.",
+						"translation": "우리 할아버지는 항상 일찍 주무세요.",
+						"focus": "sempre",
+						"distractors": [
+							"mai",
+							"sempremente",
+							"semprè"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-8",
+						"text": "Fortunatamente nessuno si è fatto male.",
+						"translation": "다행히 아무도 다치지 않았어요.",
+						"focus": "Fortunatamente",
+						"distractors": [
+							"Fortunatemente",
+							"Fortunatomente",
+							"Fortunamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "이야기를 잇는 말",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "이야기를 잇는 말: prima, poi, dopo, alla fine, mentre, quando, allora",
+				"summary": "이야기를 순서대로 할 때는 prima, poi, dopo, a un certo punto, alla fine로 사건을 이어요. mentre와 quando는 두 행동을 시간으로 연결하고(mentre cucinavo, è arrivato Luca), allora, così, quindi는 결과를 이끌어요.",
+				"pattern": [
+					"순서: prima, poi, dopo, a un certo punto, all'improvviso, alla fine",
+					"시간: quando + passato prossimo 또는 imperfetto · mentre + imperfetto · prima di + 동사 원형",
+					"결과: allora, così, quindi · -(으)ㄴ 뒤에: dopo aver mangiato, dopo essere arrivato"
+				],
+				"body": [
+					"사건을 순서대로 말할 때는 prima(먼저)로 시작해서 poi나 dopo(그다음에)로 이어 가고 alla fine(마지막에, 결국)로 끝내요: Prima siamo andati al museo, poi abbiamo pranzato in trattoria e alla fine siamo tornati in albergo(먼저 박물관에 갔고, 그다음에 트라토리아에서 점심을 먹었고, 마지막에 호텔로 돌아왔어요). 순서를 이어 갈 때는 보통 poi를 쓰고, 말할 때는 e poi(그러고 나서)가 아주 흔해요. dopo는 무엇이 나중에 일어났다는 점을 강조해요. a un certo punto(어느 순간)와 all'improvviso(갑자기)는 이야기의 흐름을 바꾸는 사건을 이끌어요. finalmente는 기다린 끝에 ‘드디어’라는 뜻이고, 나열한 일의 마지막 단계를 가리키는 말이 아니에요. 그때는 alla fine나 좀 더 격식 있는 infine를 써요.",
+					"quando(-(으)ㄹ 때)는 한 번 일어난 사건에는 passato prossimo(근과거)와 함께 쓰고(Quando ho aperto la porta, ho visto il gatto, 문을 열었을 때 고양이를 봤어요), 배경이나 습관에는 imperfetto(반과거)와 함께 써요(Quando ero piccolo, vivevo a Bari, 어렸을 때 저는 바리에 살았어요). mentre(-는 동안) 뒤에는 거의 항상 imperfetto가 와서 진행 중이던 행동을 나타내요: Mentre cucinavo, è arrivato Luca(제가 요리하는 동안 루카가 왔어요); Mentre leggevo, ha suonato il telefono(제가 책을 읽고 있는데 전화가 울렸어요). prima di + 동사 원형은 ‘-기 전에’예요: Prima di uscire, ho chiuso le finestre(나가기 전에 창문을 닫았어요). ‘-(으)ㄴ 뒤에’는 dopo + aver 또는 essere + 과거분사예요: Dopo aver mangiato, abbiamo fatto una passeggiata(밥을 먹은 뒤에 우리는 산책했어요); Dopo essere arrivati, ci siamo riposati(도착한 뒤에 우리는 쉬었어요).",
+					"결과를 말할 때는 allora(그래서, 그럼: 말할 때 아주 흔하고, Allora, ...처럼 ‘자, 그럼’ 하고 말을 시작할 때도 써요), così(그래서), quindi(따라서, 조금 더 격식 있는 말)를 써요: Era tardi, così abbiamo preso un taxi(늦어서 우리는 택시를 탔어요); Pioveva, allora siamo rimasti a casa(비가 와서 우리는 집에 있었어요); Il museo era chiuso, quindi siamo andati al parco(박물관이 닫혀 있어서 우리는 공원에 갔어요). allora는 ‘그때는’이라는 뜻도 돼요: allora non c'erano i cellulari(그때는 휴대폰이 없었어요).",
+					"영어의 finally를 떠올려 나열한 일의 마지막에 finalmente를 쓰면, 초조하게 기다리고 있었던 것처럼 들려요. ‘마지막에’는 alla fine, ‘드디어’는 finalmente로 나누어 기억하세요. ‘-기 전에’와 ‘-(으)ㄴ 뒤에’를 prima di andando, dopo mangiando라고 하지 마세요. prima di andare(가기 전에), dopo aver mangiato(먹은 뒤에)가 필요해요. mentre 뒤에 passato prossimo를 쓰는 실수(mentre ho letto)도 잦아요. 진행 중이던 행동이면 imperfetto를 써서 mentre leggevo라고 해야 해요. 주어가 같을 때 ‘-기 전에’는 prima di + 동사 원형이에요: prima che esco가 아니라 prima di uscire예요."
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Prima siamo andati al museo, poi abbiamo pranzato in trattoria.",
+						"translation": "먼저 우리는 박물관에 갔고, 그다음에 트라토리아에서 점심을 먹었어요.",
+						"focus": "poi",
+						"distractors": [
+							"mentre",
+							"durante",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Mentre cucinavo, è arrivato Luca con i suoi amici.",
+						"translation": "제가 요리하는 동안 루카가 친구들과 함께 왔어요.",
+						"focus": "Mentre",
+						"distractors": [
+							"Durante",
+							"Poi",
+							"Dopo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Mentre leggevo, ha suonato il telefono.",
+						"translation": "제가 책을 읽고 있는데 전화가 울렸어요.",
+						"focus": "leggevo",
+						"distractors": [
+							"ho letto",
+							"leggendo",
+							"leggerei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "A un certo punto è andata via la luce.",
+						"translation": "어느 순간 전기가 나갔어요.",
+						"focus": "certo",
+						"distractors": [
+							"sicuro",
+							"giusto",
+							"corto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Abbiamo aspettato due ore e alla fine il treno è partito.",
+						"translation": "우리는 두 시간을 기다렸고, 결국 기차가 출발했어요.",
+						"focus": "fine",
+						"distractors": [
+							"finale",
+							"finalmente",
+							"ultimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "Finalmente sei arrivato! Ti aspettavo da un'ora.",
+						"translation": "드디어 왔구나! 한 시간째 너를 기다리고 있었어.",
+						"focus": "Finalmente",
+						"distractors": [
+							"Finale",
+							"Finamente",
+							"Finalemente"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Prima di uscire, ho chiuso tutte le finestre.",
+						"translation": "저는 나가기 전에 창문을 모두 닫았어요.",
+						"focus": "uscire",
+						"distractors": [
+							"uscendo",
+							"esco",
+							"uscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Pioveva molto, così siamo rimasti a casa.",
+						"translation": "비가 많이 와서 우리는 집에 있었어요.",
+						"focus": "così",
+						"distractors": [
+							"durante",
+							"senza",
+							"prima di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

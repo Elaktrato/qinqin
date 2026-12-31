@@ -52,3 +52,25 @@ Answer with one line: part, lessons, merge OK, plus any mistake you found in the
 - Would-have is not could-have; a rule about reported statements must not rule out reported commands.
 - Where the SOURCE itself is wrong or too absolute, write the Korean correctly with the smallest change (a short limit such
   as ‘목적어일 때’) and report it. Quoted study-language words, examples and titles still stay as in the source.
+
+## Per language
+- **Portuguese (pt)**: European Portuguese only (tu; você and o senhor / a senhora as Portugal uses them; estar a + infinitivo;
+  clitics after the verb; Portuguese sounds of Portugal). tu → 반말; você, o senhor, a senhora → 존댓말, with a note in parentheses only
+  where the exercise needs it. Tenses at first mention: pretérito perfeito simples(단순 과거), pretérito imperfeito(불완료 과거),
+  pretérito perfeito composto(복합 과거: has been doing repeatedly, NOT 현재완료), mais-que-perfeito composto(과거완료),
+  conjuntivo(접속법, never subjuntivo), infinitivo pessoal(인칭 부정사), gerúndio.
+- **French (fr)**: French of France. tu → 반말, vous to one person → 존댓말, vous to several → note (여러 사람에게) where needed.
+  passé composé(복합 과거), imparfait(반과거), plus-que-parfait(대과거), futur simple(단순 미래), futur proche(근접 미래),
+  conditionnel(조건법), subjonctif(접속법), participe passé(과거분사), gérondif(제롱디프), articles partitifs(부분관사), liaison(연음, 리에종),
+  élision(모음 생략, 엘리지옹), nasal vowels 비모음.
+- **Italian (it)**: standard Italian. tu → 반말, Lei → 존댓말, voi → note (여러 사람에게) where needed. passato prossimo(근과거),
+  imperfetto(반과거), trapassato prossimo(대과거), futuro semplice(단순 미래), condizionale(조건법), congiuntivo(접속법), participio passato(과거분사),
+  gerundio(제룬디오), articoli partitivi(부분관사), double consonants 겹자음.
+- All three: these replace the Spanish tense names in rule 7. Korean pairs of near synonyms for tenses differ between textbooks; use the ones here
+  in every part. The place names follow 외래어 표기법 for that language (리스본, 포르투, 파리, 리옹, 로마, 피렌체).
+- The Korean liaison (연음, 받침 moving to the next vowel) and French liaison are not the same thing: say so if you compare them.
+- Further Italian names, for all parts: passato remoto(원과거), trapassato remoto(선립 과거), futuro anteriore(선립 미래), condizionale passato(조건법 과거),
+  congiuntivo presente / passato / imperfetto / trapassato(접속법 현재 / 과거 / 반과거 / 대과거).
+- Writers and reviewers run only `tools/sheet.py merge`; never `tools/register.py`.
+- Portuguese names, for all parts, by the Portuguese rules of 외래어 표기법: r at the start of a word and rr = ㅎ (Rita 히타, Rui 후이), unstressed final o = 우
+  (Paulo 파울루, Pedro 페드루), Henrique 엔히크, António 안토니우, João 주앙.
