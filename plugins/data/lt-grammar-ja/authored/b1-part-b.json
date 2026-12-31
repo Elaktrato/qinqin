@@ -1,0 +1,2060 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Someone, something: kažkas, kas nors, bet kas",
+			"lesson": {
+				"id": "b1-indefinite",
+				"level": "b1",
+				"title": "「誰か」「何か」:kažkas、kas nors、bet kas",
+				"summary": "kažkasは、実在するが名前を言えない、または言いたくない特定の人や物です。kas norsは、質問・依頼・予定で使う不特定の「誰か、何か」です。bet kasは「誰でも、何でも」で、どれでもかまいません。kur、kada、koksも同じ3系列を作ります。",
+				"pattern": [
+					"kažkas, kažkur, kažkada = 名前を言えない特定の人・物・場所・時",
+					"kas nors, kur nors, kada nors = 不特定の「誰か、どこか、いつか」。質問・依頼・予定で",
+					"bet kas, bet kur, bet kada = 「誰でも、どこでも、いつでも」。どれでもよい"
+				],
+				"body": [
+					"kažkas「誰か、何か」は、実際に存在するけれども、名前を言えない、または言いたくない人や物を指します。Kažkas skambina į duris「誰かが玄関のベルを鳴らしている」、Girdžiu kažką virtuvėje「台所で何かの音がする」のように使います。同じ接頭辞から、kažkur「どこか」、kažkada「いつだったか、かつて」、kažkoks「何らかの、ある」、kažkodėl「なぜか」ができます。例:Kažkur palikau raktus「どこかに鍵を置いてきてしまった」。何かが起きたこと、何かがあることは話し手に分かっていて、「誰か」「何か」の中身だけが不明です。ですから、kažkasは過去や現在のことを述べる文によく合います。",
+					"kas nors「誰か、何か」は疑問詞にnorsを添えた形で、特定の相手を考えない「誰でもいいから誰か」を表します。該当者がまったくいない可能性もあります。質問、依頼、願望、条件、予定で使います。Ar kas nors skambino?「誰か電話してきた?」、Paklausk ko nors「誰かに聞いてごらん」、Gal nori ko nors išgerti?「何か飲む?」、Kada nors nuvažiuosiu į Japoniją「いつか日本へ行く」。日本語の「誰か」「何か」はkažkasにもkas norsにも当たるので、使い分けに注意が必要です。Kažkas skambino「誰かが電話してきた(着信履歴を見た)」と、Ar kas nors skambino?「誰か電話してきた?」を比べてみましょう。ar(「はい・いいえ」で答える疑問文を作る語)の後では、疑問詞だけでも同じ働きをすることがよくあります。Ar kas skambino?も「誰か電話してきた?」という意味です。仲間の語に、kur nors「どこか」、kada nors「いつか」、koks nors「何らかの、何か」があります。",
+					"bet kas「誰でも、何でも」は自由な選択を表します。誰であっても、何であってもかまわないという意味です。Šitą darbą gali padaryti bet kas「この仕事は誰でもできる」、Skambink bet kada「いつでも電話して」、Galime sėsti bet kur「どこに座ってもいい」、Duok man bet kokią knygą「どんな本でもいいから1冊ちょうだい」。galėti「できる」や命令形と一緒によく使います。「誰かいるか」を尋ねる語ではありません。Ar kas nors žino?は「誰か知っている人はいるか」という質問で、Tai žino bet kasは「それは誰でも知っている」という意味です。",
+					"格によって変わるのは疑問詞の部分だけで、kažk-、nors、betはそのままです。kažkas, kažko, kažkam, kažką / kas nors, ko nors, kam nors, ką nors / bet kas, bet ko, bet kam, bet ką。格は動詞が求めるものを使うので、norėti「欲しい」の後では属格のko norsになります。kažkas、kažkur、kažkadaは1語で書き、norsとbetは離して書きます。niekasを使う「誰も〜ない、何も〜ない」は、別の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "b1-indefinite-1",
+						"text": "Kažkas skambina į duris.",
+						"translation": "誰かが玄関のベルを鳴らしています。",
+						"focus": "Kažkas",
+						"distractors": [
+							"Kas nors",
+							"Kažką",
+							"Niekas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-2",
+						"text": "Ar kas nors matė mano telefoną?",
+						"translation": "誰か私の電話を見ませんでしたか。",
+						"focus": "kas nors",
+						"distractors": [
+							"bet kas",
+							"ko nors",
+							"kam nors"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-3",
+						"text": "Gal nori ko nors išgerti?",
+						"translation": "何か飲む?",
+						"focus": "ko nors",
+						"distractors": [
+							"kuo nors",
+							"kam nors",
+							"bet kas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-4",
+						"text": "Kada nors nuvažiuosiu į Japoniją.",
+						"translation": "いつか日本へ行きます。",
+						"focus": "Kada nors",
+						"distractors": [
+							"Bet kas",
+							"Niekada",
+							"Kažkam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-5",
+						"text": "Kažkur palikau raktus.",
+						"translation": "どこかに鍵を置いてきてしまいました。",
+						"focus": "Kažkur",
+						"distractors": [
+							"Kažkas",
+							"Kažką",
+							"Niekur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-6",
+						"text": "Šitą darbą gali padaryti bet kas.",
+						"translation": "この仕事は誰でもできます。",
+						"focus": "bet kas",
+						"distractors": [
+							"bet ką",
+							"bet kieno",
+							"niekas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-7",
+						"text": "Skambink man bet kada.",
+						"translation": "いつでも電話して。",
+						"focus": "bet kada",
+						"distractors": [
+							"bet kam",
+							"niekada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinite-8",
+						"text": "Ar man šiandien kas skambino?",
+						"translation": "今日、誰か私に電話してきましたか。",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kam",
+							"kažkam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kažkas",
+					"kažkur",
+					"kažkada",
+					"kažkoks"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Nobody, nothing: niekas + ne",
+			"lesson": {
+				"id": "b1-negative-pronouns",
+				"level": "b1",
+				"title": "「誰も、何も〜ない」:niekas、nieko、niekur、niekada + ne",
+				"summary": "niekas「誰も、何も」、niekur「どこにも」、niekada「一度も、決して」、joks「どんな〜も」は、必ず動詞の否定形と一緒に使います。Niekas neatėjo、Nieko nemačiau。否定語が二つあっても打ち消し合って肯定になることはなく、neを落とすと誤りです。",
+				"pattern": [
+					"niekas / niekur / niekada / joks + ne-の付いた動詞",
+					"Niekas neatėjo. Nieko nemačiau. Niekur nevažiuoju.",
+					"Niekada nebuvau Rygoje. Neturiu jokių problemų."
+				],
+				"body": [
+					"niekasは「誰も」と「何も」の両方を表します。動詞にもneを付けます。Niekas neatėjo「誰も来なかった」、Niekas nežino「誰も知らない」。日本語の「誰も来なかった」でも動詞が否定形になるので、この点はなじみやすいでしょう。neは必須で、Niekas atėjoは誤りです。niekur「どこにも」、niekada / niekuomet「一度も、決して」、nė vienas「一人も、一つも」も同じです。Niekur nevažiuoju「どこへも行かない」、Niekada nebuvau Rygoje「リガには一度も行ったことがない」、Nė vienas neatsakė「一人も答えなかった」。",
+					"niekasはkasと同じように変化します。niekas, nieko, niekam, nieką, niekuo。動詞が否定形なので、ほかの否定動詞の場合と同じく直接目的語は属格になり、目的語の形はniekoです。Nieko nemačiau「何も(誰も)見なかった」、Nieko nenoriu「何も欲しくない」。それ以外の格は、いつもどおり動詞や前置詞に従います。Niekam nesakyk「誰にも言わないで」、Niekuo nepasitikiu「誰も信用していない」(pasitikėtiは具格を取る)、Apie nieką negalvoju「何のことも考えていない」(apieの後は対格のまま)。nėra「ない、いない」と一緒のときも属格です。Čia nieko nėra「ここには何もない」。",
+					"joks、jokia「どんな〜も(ない)」はこの仲間の形容詞に当たる語で、名詞に一致します。Neturiu jokių problemų「問題は何一つない」、Nėra jokio skirtumo「何の違いもない」、Jokios žinios negavau「何の知らせも受け取らなかった」。否定の語はいくつ並べてもよく、その場合もne-の付く動詞は一つです。Niekas niekada niekam nieko nesakė「誰も、一度も、誰にも、何も言わなかった」。一つ一つの語が否定を重ねるだけで、互いに打ち消すことはありません。",
+					"短い答えでは、否定する動詞がないので、否定の語だけを言います。Kas skambino? Niekas.「誰が電話してきたの? 誰も。」、Ką veiki? Nieko.「何してるの? 何も。」、Kada? Niekada.「いつ? 絶対にない。」。一方、質問ではkas norsを使います。Ar kas nors atėjo? Ne, niekas neatėjo「誰か来た? いや、誰も来なかった」。bet kas「誰でも」は否定の語ではなく、niekasの代わりにはなりません。"
+				],
+				"examples": [
+					{
+						"id": "b1-negative-pronouns-1",
+						"text": "Niekas neatėjo į susirinkimą.",
+						"translation": "会議には誰も来ませんでした。",
+						"focus": "neatėjo",
+						"distractors": [
+							"atėjo",
+							"ateis",
+							"ateina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-2",
+						"text": "Vakar nieko nemačiau.",
+						"translation": "昨日は何も見ませんでした。",
+						"focus": "nieko",
+						"distractors": [
+							"niekas",
+							"nieką",
+							"niekam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-3",
+						"text": "Niekada nebuvau Rygoje.",
+						"translation": "リガには一度も行ったことがありません。",
+						"focus": "nebuvau",
+						"distractors": [
+							"buvau",
+							"būsiu",
+							"nebūdamas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-4",
+						"text": "Niekam apie tai nesakyk.",
+						"translation": "このことは誰にも言わないで。",
+						"focus": "Niekam",
+						"distractors": [
+							"Niekas",
+							"Nieką",
+							"Niekuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-5",
+						"text": "Šiandien niekur neisiu.",
+						"translation": "今日はどこへも行きません。",
+						"focus": "niekur",
+						"distractors": [
+							"niekas",
+							"niekam",
+							"niekada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-6",
+						"text": "Neturiu jokių problemų.",
+						"translation": "問題は何一つありません。",
+						"focus": "jokių",
+						"distractors": [
+							"jokias",
+							"jokie",
+							"joks"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-7",
+						"text": "Čia nieko nėra.",
+						"translation": "ここには何もありません。",
+						"focus": "nėra",
+						"distractors": [
+							"yra",
+							"esu",
+							"nesu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-negative-pronouns-8",
+						"text": "Kas skambino? Niekas.",
+						"translation": "誰が電話してきたの? 誰も。",
+						"focus": "Niekas",
+						"distractors": [
+							"Nieką",
+							"Niekam",
+							"Niekuo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"niekas",
+					"niekur",
+					"niekada",
+					"joks"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Oneself: save, sau, savimi",
+			"lesson": {
+				"id": "b1-save",
+				"level": "b1",
+				"title": "「自分」:save、sau、savimi、savęs",
+				"summary": "saveは「自分」を表す再帰代名詞で、いつもその節の主語を指します。主格はなく、どの人称でも同じ一組の形を使います。savęs、sau、save、savimi、savyje。",
+				"pattern": [
+					"savęs, sau, save, savimi, savyje = 自分(主語と同じ人)",
+					"Jis žiūri į save. Nusipirkau sau batus.",
+					"自分の体に対する動作の多くは-siの付く動詞で言う:Jis prausiasi."
+				],
+				"body": [
+					"save「自分」は、主語が誰であっても、その主語を指します。Aš žiūriu į save veidrodyje「私は鏡で自分を見る」、Tu žiūri į save「君は自分を見る」、Jie žiūri į save「彼らは自分たちを見る」。人称も単数・複数も区別せず、1語で済みます。日本語の「自分」に似ていますが、「自分」が「私」の意味で主語になることがあるのに対し、saveは主語になりません。saveは、別の課で扱うsavo「自分の」と対になる語です。持ち主が主語と同じときにsavoがmano、tavo、joに代わるように、目的語が主語と同じ人のときはsaveがmane、tave、jįに代わります。Jis žiūri į saveは「彼は自分を見る」、Jis žiūri į jįは「彼は別の男性を見る」という意味です。",
+					"saveは主語になることがないので、主格がありません。形は、属格savęs、与格sau、対格save、具格savimi、位格savyjeで、動詞や前置詞が求める格を選びます。Nusipirkau sau batus「自分に靴を買った」では、「〜のために」の相手を表す与格を使います。Ji nepasitiki savimi「彼女は自分に自信がない」では、pasitikėti「信頼する」の後なので具格です。Jis kalba tik apie save「彼は自分のことしか話さない」では、apie「〜について」の後なので対格です。Pasiimk skėtį su savimi「傘を持っていって」では、su「〜と一緒に」の後なので具格です。属格savęsは、属格を取る動詞の後と、いつもどおり否定の動詞の後で使います。Jis savęs negaili「彼は自分をいたわらない」(gailėtiは属格を取る)、Ji savęs nemyli「彼女は自分を愛していない」。",
+					"1人称と2人称でも、標準リトアニア語では人称代名詞よりsaveを使います。Nusipirkau man batusではなくNusipirkau sau batus「自分に靴を買った」、į taveではなくPažiūrėk į save「自分を見てごらん」と言います。jis、ji、jieの場合は、上で見たように意味が変わってしまうので、使い分けはさらに大切です。決まった言い方ではsauがよく使われます。Gyvena sau ramiai「彼は人に構わず静かに暮らしている」、Pasilik sau「自分で取っておきなさい」。",
+					"日常的に自分の体に対してする動作の多くは、saveではなく、語尾が-siの再帰動詞で言います。Jis prausiasi「彼は体を洗う」(praustisから)、Ji rengiasi「彼女は服を着る」、Aš šukuojuosi「私は髪をとかす」。Jis prausia saveは、リトアニア語としては自然な言い方ではありません。saveを使うのは、「自分」を強調したり対比したりするとき、前置詞の後、そして-siの形がない動詞の場合です。Pažink save「自分自身を知れ」、Jis myli tik save「彼は自分だけを愛している」。"
+				],
+				"examples": [
+					{
+						"id": "b1-save-1",
+						"text": "Jis ilgai žiūrėjo į save veidrodyje.",
+						"translation": "彼は長い間、鏡で自分を見ていました。",
+						"focus": "save",
+						"distractors": [
+							"savęs",
+							"sau",
+							"savo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-2",
+						"text": "Nusipirkau sau naujus batus.",
+						"translation": "自分に新しい靴を買いました。",
+						"focus": "sau",
+						"distractors": [
+							"save",
+							"savęs",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-3",
+						"text": "Ji visai nepasitiki savimi.",
+						"translation": "彼女は自分にまったく自信がありません。",
+						"focus": "savimi",
+						"distractors": [
+							"save",
+							"sau",
+							"savyje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-4",
+						"text": "Jis kalba tik apie save.",
+						"translation": "彼は自分のことしか話しません。",
+						"focus": "save",
+						"distractors": [
+							"savęs",
+							"sau",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-5",
+						"text": "Pasiimk skėtį su savimi.",
+						"translation": "傘を持っていって。(直訳:自分と一緒に)",
+						"focus": "savimi",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-6",
+						"text": "Jis savęs visai negaili.",
+						"translation": "彼は自分をまったくいたわりません。",
+						"focus": "savęs",
+						"distractors": [
+							"save",
+							"savyje",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-save-7",
+						"text": "Jonas prausiasi vonioje.",
+						"translation": "ヨナスは浴室で体を洗っています。",
+						"focus": "prausiasi",
+						"distractors": [
+							"prausia",
+							"prausiuosi",
+							"praustis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"savęs"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Each other: vienas kitą",
+			"lesson": {
+				"id": "b1-each-other",
+				"level": "b1",
+				"title": "「お互い」:vienas kitą、viena kitai、vieni kitus",
+				"summary": "「お互いを」はvienas kitąです。vienasは指す人々の性・数に合わせ、主格のままです。kitasは動詞や前置詞が求める格になります。Jie myli vienas kitą; Jos padeda viena kitai; Kaimynai padeda vieni kitiems.",
+				"pattern": [
+					"vienas(主格、性・数が一致)+ kitas(動詞が求める格)",
+					"Jie myli vienas kitą. Seserys padeda viena kitai.",
+					"前置詞は間に入る:vienas su kitu, vienas apie kitą"
+				],
+				"body": [
+					"リトアニア語では「お互い」を、vienas「一人、一方」とkitas「もう一人、他方」の2語で言います。Jie myli vienas kitą「彼らは愛し合っている」は、直訳すると「一方が他方を愛している」です。vienasは主語の側の語なので、主格のままです。kitasは目的語なので、動詞が求める格になります。mylėti「愛する」やmatyti「見る、会う」の後では対格、padėti「手伝う」やskambinti「電話する」の後では与格です。Jie padeda vienas kitam「彼らは助け合っている」、Mes skambiname vienas kitam kiekvieną vakarą「私たちは毎晩電話をかけ合う」。日本語の「お互い」や「〜合う」は形が変わりませんが、リトアニア語ではkitasの格を毎回選ぶ必要があります。",
+					"2語とも、指す人々に性と数を合わせます。男性同士や男女の組ならvienas kitą、女性同士ならviena kitą、viena kitaiです。Seserys labai myli viena kitą「姉妹はお互いをとても愛している」。3人以上の集まりでは複数形がよく使われ、男性や男女混合ならvieni kitus、女性ならvienos kitasです。Kaimynai padeda vieni kitiems「近所の人たちは助け合っている」、Mergaitės žiūrėjo vienos į kitas「女の子たちは互いに見つめ合った」。kitasの形は次のとおりです。男性単数:kitą, kitam, kito, kitu, kitame。女性単数:kitą, kitai, kitos, kita, kitoje。複数:男性kitus, kitiems, kitų、女性kitas, kitoms, kitų。",
+					"前置詞は2語の間、kitasの前に置きます。Mes daug kalbėjome vienas su kitu「私たちはお互いにたくさん話をした」、Jie galvoja vienas apie kitą「彼らはお互いのことを考えている」、Jos gyvena viena šalia kitos「彼女たちは隣同士に住んでいる」。否定の動詞の後では、ほかの直接目的語と同じく、kitasは属格になります。Jie seniai nematė vienas kito「彼らは長い間お互いに会っていなかった」。",
+					"互いにする動作の多くは、代わりに、語尾が-siの再帰動詞で言います。susitikti「会う、落ち合う」、sveikintis「あいさつを交わす」、bučiuotis「キスをする」、bartis「けんかをする」、kalbėtis「話し合う、おしゃべりする」。Mes susitikome prie teatro「私たちは劇場の前で会った」、Jie dažnai barasi「彼らはよくけんかをする」。これらの動詞にはすでに「お互いに」の意味が入っているので、vienas kitąは要りません。"
+				],
+				"examples": [
+					{
+						"id": "b1-each-other-1",
+						"text": "Jie labai myli vienas kitą.",
+						"translation": "彼らはお互いをとても愛しています。",
+						"focus": "kitą",
+						"distractors": [
+							"kitam",
+							"kitas",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-2",
+						"text": "Seserys dažnai padeda viena kitai.",
+						"translation": "姉妹はよくお互いを手伝います。",
+						"focus": "kitai",
+						"distractors": [
+							"kitą",
+							"kitos",
+							"kitam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-3",
+						"text": "Mes skambiname vienas kitam kiekvieną vakarą.",
+						"translation": "私たちは毎晩電話をかけ合います。",
+						"focus": "kitam",
+						"distractors": [
+							"kitą",
+							"kitas",
+							"kitu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-4",
+						"text": "Jie seniai nematė vienas kito.",
+						"translation": "彼らは長い間お互いに会っていませんでした。",
+						"focus": "kito",
+						"distractors": [
+							"kitam",
+							"kitas",
+							"kitu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-5",
+						"text": "Jos gyvena viena šalia kitos.",
+						"translation": "彼女たちは隣同士に住んでいます。",
+						"focus": "kitos",
+						"distractors": [
+							"kitą",
+							"kitai",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-6",
+						"text": "Kaimynai visada padeda vieni kitiems.",
+						"translation": "近所の人たちはいつも助け合っています。",
+						"focus": "kitiems",
+						"distractors": [
+							"kitus",
+							"kitų",
+							"kitam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-7",
+						"text": "Mes daug kalbėjome vienas su kitu.",
+						"translation": "私たちはお互いにたくさん話をしました。",
+						"focus": "kitu",
+						"distractors": [
+							"kitą",
+							"kitam",
+							"kito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-each-other-8",
+						"text": "Mes susitikome prie teatro.",
+						"translation": "私たちは劇場の前で会いました。",
+						"focus": "susitikome",
+						"distractors": [
+							"susitikau",
+							"susitiko",
+							"susitikti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vienas",
+					"kitas"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Collective numbers: dveji, treji",
+			"lesson": {
+				"id": "b1-collective",
+				"level": "b1",
+				"title": "集合数詞:dveji metai、dvejos durys",
+				"summary": "durys、metai、marškiniaiのように複数形しかない名詞は、集合数詞dveji, treji ... devyneri(女性形dvejos, trejos ...)で数えます。10〜19と、20、30などの切りのよい数の後は複数属格ですが、25年はdvidešimt penkeri metaiです。dvejetasは「二つ組、二人組」です。",
+				"pattern": [
+					"dveji, treji, ketveri, penkeri(男性)/ dvejos, trejos, ketverios(女性)+ 複数形だけの名詞",
+					"dveji marškiniai, trejos durys, penkeri metai",
+					"dešimt metų; penketas vaikų"
+				],
+				"body": [
+					"複数形しかない名詞があります。durys「ドア」、metai「年」、marškiniai「シャツ」、akiniai「眼鏡」、kelnės「ズボン」、žirklės「はさみ」などです。これらはdu, dvi, trys, keturiではなく、集合数詞で数えます。男性形はdveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri、女性形はdvejos, trejos, ketverios, penkeriosなどです。どちらを使うかは名詞の性で決まります。metaiとmarškiniaiは男性なので、dveji metai「2年」、treji marškiniai「シャツ3枚」。durysとkelnėsは女性なので、dvejos durys「ドア二つ」、trejos kelnės「ズボン3本」。「1」には、vienasの複数形を使ってvieni metai、vienos durysと言うか、集合数詞vieneri、vieneriosを使います。日本語では「枚」「本」などの助数詞を物の形などで選びますが、ここで決め手になるのは、名詞に単数形があるかどうかです。",
+					"集合数詞は形容詞の複数形のように変化し、格を名詞に合わせます。Gyvenau Kaune trejus metus「カウナスに3年住んでいた」(期間を表す対格)、Po penkerių metų jis grįžo「5年後に彼は戻ってきた」(poの後の属格)、Mūsų name yra dvejos durys「私たちの家にはドアが二つある」。集合数詞は9までです。dešimt「10」、11〜19、20や30などの切りのよい数では、どの名詞でも普通の数詞と複数属格を使います。dešimt metų「10年」、vienuolika durų「ドア11」、dvidešimt metų「20年」。末尾が1〜9の複合数では、最後の語が再び集合数詞になります。dvidešimt penkeri metai「25年」。",
+					"年齢はmetaiで数えるので、2歳から9歳までは集合数詞です。Mano dukrai jau ketveri metai「娘はもう4歳だ」、Sūnui treji「息子は3歳だ」。日常会話ではdu metai、trys metaiも耳にし、metaiについてはこれを認める話者も多いのですが、集合数詞の形ならいつでも正しいので、dveji metaiのほうを覚えましょう。単数形のある名詞に集合数詞を付けると、組やセットを数えることになります。dvejos pirštinės「手袋2組」に対して、dvi pirštinėsは「手袋2枚(片方ずつ二つ)」です。",
+					"名詞dvejetas、trejetas、ketvertas、penketas「二つ・三つ・四つ・五つの組、二人・三人・四人・五人の集まり」は、量を表すほかの名詞と同じように、後に複数属格を取ります。Prie stalo sėdėjo penketas vaikų「テーブルには子どもが5人座っていた」、Atėjo trejetas draugų「友達が3人(3人組で)来た」。dvejetasには「一対」の意味もあり、学校では「2」という悪い成績も指します。"
+				],
+				"examples": [
+					{
+						"id": "b1-collective-1",
+						"text": "Mūsų name yra dvejos durys.",
+						"translation": "私たちの家にはドアが二つあります。",
+						"focus": "dvejos",
+						"distractors": [
+							"dvi",
+							"dveji",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-2",
+						"text": "Gyvenau Kaune trejus metus.",
+						"translation": "カウナスに3年住んでいました。",
+						"focus": "trejus",
+						"distractors": [
+							"trys",
+							"treji",
+							"trejų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-3",
+						"text": "Nusipirkau dvejus marškinius.",
+						"translation": "シャツを2枚買いました。",
+						"focus": "dvejus",
+						"distractors": [
+							"du",
+							"dveji",
+							"dvejų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-4",
+						"text": "Mano dukrai jau ketveri metai.",
+						"translation": "娘はもう4歳です。",
+						"focus": "ketveri",
+						"distractors": [
+							"keturių",
+							"ketverius",
+							"ketverios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-5",
+						"text": "Po penkerių metų jis grįžo į Lietuvą.",
+						"translation": "5年後に彼はリトアニアへ戻ってきました。",
+						"focus": "penkerių",
+						"distractors": [
+							"penki",
+							"penkeri",
+							"penkerius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-6",
+						"text": "Prie stalo sėdėjo penketas vaikų.",
+						"translation": "テーブルには子どもが5人座っていました。",
+						"focus": "penketas",
+						"distractors": [
+							"penkeri",
+							"penkerios",
+							"penkis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-collective-7",
+						"text": "Jis dirbo ten dešimt metų.",
+						"translation": "彼はそこで10年働きました。",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus",
+							"metais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"dveji",
+					"treji",
+					"ketveri",
+					"penkeri",
+					"dvejetas",
+					"penketas"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Time clauses: kai, kol, kai tik, prieš tai, kai",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "時を表す節:kai、kol、kai tik、po to, kai",
+				"summary": "kai「〜とき、〜たら」の節では、これから起こる動作に未来形を使います:Kai grįšiu, paskambinsiu。kolは「〜間」と「〜まで」の両方を表します:Palauk, kol ateisiu。kai tikは「〜したらすぐ」、po to, kaiは「〜した後で」、prieš tai, kaiは「〜する前に」です。節と節はコンマで区切ります。",
+				"pattern": [
+					"Kai + 未来形, 未来形:Kai grįšiu, paskambinsiu.",
+					"kol = 「〜間」/「〜まで」:Kol tu ilsiesi, ... ; Palauk, kol ateisiu.",
+					"kai tik = 〜したらすぐ、po to, kai = 〜した後で、prieš tai, kai = 〜する前に"
+				],
+				"body": [
+					"kai「〜とき、〜たら」は時を表す節を主節につなぎ、間にコンマを打ちます。Kai buvau mažas, gyvenau kaime「小さかったとき、田舎に住んでいた」。動作がこれから起こる場合、リトアニア語では両方の節を未来形にします。日本語では「帰ったら電話する」のように未来のことにも「た」の形を使いますが、それにつられて過去形にしてはいけません。Kai grįšiu namo, tau paskambinsiu「家に帰ったら電話するよ」、Kai baigsi darbą, pasakyk「仕事が終わったら教えて」。現在形のKai grįžtu, paskambinuは意味が違い、「帰宅するといつも電話する」という習慣を表します。疑問詞の「いつ」はkada、平叙文で節をつなぐ普通の語はkaiです。Kada grįši? Kai baigsiu darbą「いつ帰るの? 仕事が終わったら」。Kada grįšiu, paskambinsiuのように、kadaを接続詞として使うのも耳にします。これも正しい形ですが、kaiのほうが一般的で中立的です。",
+					"kolには二つの意味があります。同時に続くことについては「〜間、〜うちは」です。Kol tu ilsiesi, aš paruošiu vakarienę「君が休んでいる間に、夕食を用意するよ」、Kol esu jaunas, noriu keliauti「若いうちに旅行したい」。終わりの時点があるときは「〜まで」です。Palauk, kol ateisiu「私が行くまで待って」、Sėdėsime čia, kol baigsis lietus「雨がやむまでここに座っていよう」。「〜まで」の意味では、特に主節が否定のとき、動詞にne-が付くこともあります。Neišeisiu, kol nebaigsiu「終わるまで帰らない」。このne-は意味を逆にするものではありません。Palauk, kol ateisiuもPalauk, kol neateisiuもリトアニア語として成り立ちますが、ne-のない形のほうが簡単で使いやすいでしょう。",
+					"kai tik「〜したらすぐ」は、二つ目の動作がすぐに続くことを表します。Kai tik sužinosiu, tau parašysiu「分かったらすぐに連絡を書くよ」。po to, kai「〜した後で」とprieš tai, kai「〜する前に」は、二つの出来事の順序を示します。Po to, kai baigė universitetą, jis išvažiavo į Londoną「大学を卒業した後、彼はロンドンへ行った」、Prieš tai, kai atvažiavau į Lietuvą, nemokėjau lietuviškai「リトアニアに来る前は、リトアニア語ができなかった」。前の2語を強調しないときは、po to kai、prieš tai kaiのように、コンマをまとまり全体の前に置くこともできます。どちらの書き方も正しいです。",
+					"過去の出来事なら、時を表す節も過去形です。Kai atėjau, jis jau miegojo「私が着いたとき、彼はもう眠っていた」。時を表す節は前にも後ろにも置け、どちらの場合もコンマを打ちます。Paskambinsiu, kai grįšiu「帰ったら電話する」。出来事がまだ先のことなら、kaiとkai tikの後、そして「〜まで」の意味のkolの後は、未来形にすることを忘れないでください。日本語では「帰ったら」「帰るまで」と言い、節の中に未来専用の形が現れないので、過去形や現在形にしてしまいがちです。「〜間」の意味のkolだけは、Kol tu ilsiesiのように現在形のままのことがよくあります。"
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Kai grįšiu namo, tau paskambinsiu.",
+						"translation": "家に帰ったら電話するよ。",
+						"focus": "grįšiu",
+						"distractors": [
+							"grįžtu",
+							"grįžau",
+							"grįžęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Palauk, kol ateisiu.",
+						"translation": "私が行くまで待って。",
+						"focus": "kol",
+						"distractors": [
+							"kai",
+							"kuris",
+							"kad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Kol tu ilsiesi, aš paruošiu vakarienę.",
+						"translation": "君が休んでいる間に、私が夕食を用意するよ。",
+						"focus": "Kol",
+						"distractors": [
+							"Ar",
+							"Nes",
+							"Bei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Kai tik sužinosiu, tau parašysiu.",
+						"translation": "分かったらすぐに、君に連絡を書くよ。",
+						"focus": "Kai tik",
+						"distractors": [
+							"Kol tik",
+							"Nors tik",
+							"Nes tik"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Po to, kai baigė universitetą, jis išvažiavo į Londoną.",
+						"translation": "大学を卒業した後、彼はロンドンへ行きました。",
+						"focus": "baigė",
+						"distractors": [
+							"baigs",
+							"baigia",
+							"baigti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Kai atėjau, jis jau miegojo.",
+						"translation": "私が着いたとき、彼はもう眠っていました。",
+						"focus": "atėjau",
+						"distractors": [
+							"ateisiu",
+							"ateinu",
+							"ateiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Sėdėsime čia, kol baigsis lietus.",
+						"translation": "雨がやむまで、ここに座っていましょう。",
+						"focus": "baigsis",
+						"distractors": [
+							"baigėsi",
+							"baigtis",
+							"baigsiu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Kada grįši? Kai baigsiu darbą.",
+						"translation": "いつ帰ってくるの? 仕事が終わったら。",
+						"focus": "Kada",
+						"distractors": [
+							"Kai",
+							"Kol",
+							"Kas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kai",
+					"kol"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Because and although: kadangi, nors",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "理由と譲歩:kadangi、nes、nors、tačiau、vis dėlto",
+				"summary": "nesとkadangiはどちらも「〜から、〜ので」です。nesは主節の後に来ますが、kadangiは文頭にも置けます(Kadangi lijo, likome namie)。todėl, kadは理由を強調します。norsは「〜けれども、〜のに」、tačiauは「しかし」、vis dėltoは「それでもやはり」です。",
+				"pattern": [
+					"..., nes ... / Kadangi ..., ... / todėl, kad ...",
+					"Nors ..., ... (bet ...)",
+					"..., tačiau ... ; ..., bet vis dėlto ..."
+				],
+				"body": [
+					"nes「〜から、なぜなら」は、主節の後に理由を付け加えます。Likau namie, nes sirgau「病気だったので家にいた」。文の初めには来ません。日本語の「から」「ので」は理由の節の最後に付き、理由を先に言うのが普通ですが、nesは理由の節の先頭に立ち、その節は主節の後に来ます。kadangi「〜ので」は少し改まった語で、文頭にも置けます。Kadangi lijo, likome namie「雨が降っていたので、家にいた」。Likome namie, kadangi lijoとも言えます。todėl, kadとdėl to, kad「〜からだ、〜という理由で」は理由に重点を置き、kodėl?「なぜ?」への答えでよく使います。Pavėlavau todėl, kad sugedo autobusas「遅刻したのは、バスが故障したからだ」。結果を表す単独のtodėl「だから」と混同しないでください。Sugedo autobusas, todėl pavėlavau「バスが故障した。だから遅刻した」。",
+					"nors「〜けれども、〜のに」は、主節の動作を妨げそうな事実を導きます。Nors buvo šalta, vaikai žaidė lauke「寒かったけれども、子どもたちは外で遊んでいた」、Ėjau į darbą, nors sirgau「病気だったのに仕事に行った」。リトアニア語では、norsの節の後の主節をbet「しかし」で始めることもできます。Nors buvo vėlu, bet niekas nėjo miegoti「遅い時間だったのに、誰も寝に行かなかった」。betはあってもなくても正しいです。",
+					"tačiau「しかし」は、betより改まった語です。前にコンマを打って二つの節をつなぐか、新しい文を始めます。Norėjau ateiti, tačiau neturėjau laiko「行きたかったのですが、時間がありませんでした」。vis dėlto「それでもやはり、やっぱり」は、いろいろな事情にもかかわらず成り立つことを表します。Buvo sunku, bet vis dėlto baigėme darbą laiku「大変だったが、それでも仕事を期限内に終えた」、Vis dėlto tu teisus「やっぱり君が正しい」。2語で書き、日本語の「しかし、」のように後ろにコンマを打つことはしません。会話では、同じ意味でvis tiek「それでも、どっちみち」もよく使います。",
+					"コンマの規則は簡単です。nes、kadangi、nors、tačiau、kadの前と、先に来た節の後に打ちます。Kadangi lijo, ... ; Nors buvo šalta, ...。意味で整理すると、理由はnes、kadangi、todėl, kad、結果はtodėl、予想に反することはnorsとvis dėlto、単純な対比はbetかtačiauです。"
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Likau namie, nes sirgau.",
+						"translation": "家にいました。病気だったからです。",
+						"focus": "nes",
+						"distractors": [
+							"nors",
+							"todėl",
+							"tačiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Kadangi lijo, likome namie.",
+						"translation": "雨が降っていたので、私たちは家にいました。",
+						"focus": "Kadangi",
+						"distractors": [
+							"Nes",
+							"Nors",
+							"Todėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Nors buvo šalta, vaikai žaidė lauke.",
+						"translation": "寒かったけれども、子どもたちは外で遊んでいました。",
+						"focus": "Nors",
+						"distractors": [
+							"Nes",
+							"Todėl",
+							"Tačiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Norėjau ateiti, tačiau neturėjau laiko.",
+						"translation": "行きたかったのですが、時間がありませんでした。",
+						"focus": "tačiau",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"todėl"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Buvo sunku, bet vis dėlto baigėme darbą laiku.",
+						"translation": "大変でしたが、それでもやはり私たちは仕事を期限内に終えました。",
+						"focus": "vis dėlto",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"kol"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Pavėlavau todėl, kad sugedo autobusas.",
+						"translation": "遅刻したのは、バスが故障したからです。",
+						"focus": "todėl",
+						"distractors": [
+							"nors",
+							"tačiau",
+							"vis dėlto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Ėjau į darbą, nors sirgau.",
+						"translation": "病気だったのに、仕事に行きました。",
+						"focus": "nors",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"kad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-8",
+						"text": "Sugedo autobusas, todėl pavėlavau.",
+						"translation": "バスが故障しました。だから遅刻しました。",
+						"focus": "todėl",
+						"distractors": [
+							"nes",
+							"kadangi",
+							"nors"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kadangi",
+					"nes",
+					"nors",
+					"tačiau"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "The more…, the more: kuo… tuo…",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "「〜すればするほど」:kuo… tuo…、vis geriau",
+				"summary": "kuo + 比較級 ..., tuo + 比較級 ...は「〜すればするほど…」です:Kuo daugiau skaitai, tuo daugiau žinai。vis + 比較級は「ますます、だんだん」:vis geriau。kuo + 比較級だけなら「できるだけ〜」:kuo greičiau。",
+				"pattern": [
+					"Kuo + 比較級 ..., tuo + 比較級 ...",
+					"vis + 比較級 = ますます、だんだん:vis šalčiau",
+					"kuo + 比較級 = できるだけ〜:kuo greičiau"
+				],
+				"body": [
+					"「〜すればするほど…」と言うには、一つ目の比較級の前にkuo、二つ目の比較級の前にtuoを置き、前半と後半の間にコンマを打ちます。Kuo daugiau skaitai, tuo daugiau žinai「たくさん読めば読むほど、多くのことが分かる」、Kuo anksčiau atsikelsi, tuo daugiau padarysi「早く起きれば起きるほど、多くのことができる」。kuoとtuoはkasとtasの具格で、直訳すると「どれだけ多く、それだけ多く」に近く、この構文では形が変わりません。日本語の「〜ば〜ほど」には比較級がありませんが、リトアニア語では両方に比較級が必要です。特によく使う比較級は、daugiau「より多く」、mažiau「より少なく」、geriau「よりよく」、greičiau「より速く」、anksčiau「より早く」です。",
+					"比較級は、上の例のように副詞のことも、名詞に一致する形容詞のこともあります。Kuo vyresnis, tuo protingesnis「年を取るほど賢くなる」、Kuo didesnis miestas, tuo brangesni butai「街が大きいほど、マンションは高い」。短い決まり文句では動詞を省きます。Kuo daugiau, tuo geriau「多ければ多いほどよい」、Kuo toliau, tuo blogiau「先へ行くほど悪くなる」。ここで使えるのは比較級だけで、Kuo daugiau, tuo geraiは誤りです。",
+					"vis + 比較級は「ますます、だんだん」という意味です。Darosi vis šalčiau「だんだん寒くなってくる」、Tu kalbi lietuviškai vis geriau「君のリトアニア語はますます上手になっている」、Darbo vis daugiau「仕事がどんどん増えている」。darytis「〜になる」と一緒によく使います。Darosi vis tamsiau「だんだん暗くなってくる」。",
+					"tuoを伴わないkuo + 比較級は、「できるだけ〜」という意味です。Ateik kuo greičiau「できるだけ早く来て」、Parašyk kuo trumpiau「できるだけ短く書いて」、Rinkis kuo pigesnį bilietą「できるだけ安い切符を選びなさい」。二つ組のkuo ... tuoと区別しましょう。kuoだけなら「できるだけ〜」、kuoの後にtuoが続けば「〜すればするほど…」です。"
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Kuo daugiau skaitai, tuo daugiau žinai.",
+						"translation": "たくさん読めば読むほど、多くのことが分かります。",
+						"focus": "tuo",
+						"distractors": [
+							"kuo",
+							"to",
+							"tas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "Kuo anksčiau atsikelsi, tuo daugiau padarysi.",
+						"translation": "早く起きれば起きるほど、多くのことができるよ。",
+						"focus": "anksčiau",
+						"distractors": [
+							"anksti",
+							"ankstesnis",
+							"anksčiausiai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Kuo vyresnis, tuo protingesnis.",
+						"translation": "年を取るほど賢くなります。",
+						"focus": "protingesnis",
+						"distractors": [
+							"protingas",
+							"protingiausias",
+							"protingai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "Kuo daugiau, tuo geriau.",
+						"translation": "多ければ多いほどよいです。",
+						"focus": "geriau",
+						"distractors": [
+							"gerai",
+							"geras",
+							"geriausias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Darosi vis šalčiau.",
+						"translation": "だんだん寒くなってきます。",
+						"focus": "šalčiau",
+						"distractors": [
+							"šalta",
+							"šaltai",
+							"šaltas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Tu kalbi lietuviškai vis geriau.",
+						"translation": "君のリトアニア語はますます上手になっているね。",
+						"focus": "vis",
+						"distractors": [
+							"tas",
+							"kas",
+							"tą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-7",
+						"text": "Ateik kuo greičiau.",
+						"translation": "できるだけ早く来て。",
+						"focus": "kuo",
+						"distractors": [
+							"tuo",
+							"kas",
+							"tas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Impersonal sentences: lyja, sninga, man skauda",
+			"lesson": {
+				"id": "b1-impersonal",
+				"level": "b1",
+				"title": "無人称文:lyja、sninga、man skauda、man sekasi",
+				"summary": "天気の動詞には主語がありません:Lyja、Sninga、Temsta。体の痛みや物事の調子などは、人を与格で表します:Man skauda galvą「頭が痛い」、Man sekasi「うまくいっている」。動詞は3人称のままです。",
+				"pattern": [
+					"Lyja. Sninga. Temsta. Šąla.(主語なし。「それ」に当たる語も入れない)",
+					"Man skauda galvą:人の与格 + skauda + 体の部分の対格",
+					"Kaip tau sekasi? Man sekasi gerai. Man nesiseka."
+				],
+				"body": [
+					"リトアニア語の天気の動詞は、主語なしで、それだけで文になります。Lyja「雨が降っている」、Sninga「雪が降っている」、Šąla「凍るように冷え込んでいる」、Temsta「暗くなってきた」、Aušta「夜が明けてきた」、Griaudžia「雷が鳴っている」。日本語では「雨が」「雪が」と言いますが、リトアニア語では動詞の中にその意味が入っているので、主語を補う必要はありません。時制は、ほかの動詞の3人称と同じように変わります。Vakar lijo「昨日は雨が降った」、Rytoj snigs「明日は雪が降る」、Jau sutemo「もう暗くなった」。否定も普通にne-を付けます。Nelyja「雨は降っていない」。前にjisやtaiを付けるのは誤りで、Lyjaとだけ言います。辞書に載っている形は、lyti (lyja, lijo)、snigti (sninga, snigo)、temti (temsta, temo)、šalti (šąla, šalo)です。",
+					"痛みはskaudėti「痛む」で言います。痛みを感じる人は与格、動詞は3人称のskauda、体の部分は対格です。Man skauda galvą「私は頭が痛い」、Jam skauda gerklę「彼はのどが痛い」、Vaikui skauda pilvą「子どもはおなかが痛い」。日本語では「頭が」と言うので主格にしたくなりますが、体の部分はgalvąのように対格で覚えましょう。日常会話ではMan galva skaudaという主格の形も耳にしますが、対格を使えば安心です。過去形の例:Vakar man skaudėjo dantį「昨日は歯が痛かった」。医者はKur skauda?「どこが痛みますか」と尋ねます。",
+					"sektis「うまくいく、成功する」も同じ仕組みで、人は与格です。Kaip tau sekasi?「調子はどう?」、Man sekasi gerai「順調だよ」、Jam nesiseka「彼はうまくいっていない」。ne-が付くと-siは語根の前に移り、nesekasiではなくnesisekaになります。うまくいく内容は不定形で表せます。Jai gerai sekasi mokytis「彼女は勉強がうまくいっている」。名詞sėkmė「幸運、成功」も同じ語根の語です。Sėkmės!「幸運を祈ります!」。",
+					"主語のないよく使う言い方をもう少し挙げます。Atrodo, kad lis「雨が降りそうだ」、Man norisi miegoti「眠りたい気分だ」、Užteks!「もう十分!」。Man reikia、Man patinka、Man šaltaも似た仕組みで、それぞれ別の課があります。一方、自然現象でも主語のある言い方は多くあります。Šviečia saulė「太陽が照っている」、Pučia vėjas「風が吹いている」では、saulėとvėjasが主格です。"
+				],
+				"examples": [
+					{
+						"id": "b1-impersonal-1",
+						"text": "Lauke lyja jau trečią dieną.",
+						"translation": "外はもう3日も雨が降り続いています。",
+						"focus": "lyja",
+						"distractors": [
+							"lija",
+							"lyti",
+							"lyjame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-2",
+						"text": "Vakar visą dieną snigo.",
+						"translation": "昨日は一日中雪が降りました。",
+						"focus": "snigo",
+						"distractors": [
+							"sninga",
+							"snigs",
+							"snigti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-3",
+						"text": "Žiemą anksti temsta.",
+						"translation": "冬は早く暗くなります。",
+						"focus": "temsta",
+						"distractors": [
+							"temti",
+							"temstu",
+							"temsti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-4",
+						"text": "Man labai skauda galvą.",
+						"translation": "私は頭がとても痛いです。",
+						"focus": "galvą",
+						"distractors": [
+							"galvų",
+							"galvos",
+							"galvai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-5",
+						"text": "Vaikui skauda pilvą.",
+						"translation": "子どもはおなかが痛いです。",
+						"focus": "Vaikui",
+						"distractors": [
+							"Vaikas",
+							"Vaiką",
+							"Vaiko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-6",
+						"text": "Kaip tau sekasi naujame darbe?",
+						"translation": "新しい仕事の調子はどう?",
+						"focus": "tau",
+						"distractors": [
+							"tu",
+							"tave",
+							"tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-7",
+						"text": "Šiandien man nesiseka.",
+						"translation": "今日、私は物事がうまくいきません。",
+						"focus": "nesiseka",
+						"distractors": [
+							"nesekasi",
+							"seka",
+							"nesiseku"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-8",
+						"text": "Lijo, bet dabar šviečia saulė.",
+						"translation": "雨が降っていましたが、今は太陽が照っています。",
+						"focus": "saulė",
+						"distractors": [
+							"saulę",
+							"saulės",
+							"saulei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lyti",
+					"snigti",
+					"temti",
+					"skaudėti",
+					"sektis"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Little words: gi, juk, net, tik, dar, jau",
+			"lesson": {
+				"id": "b1-particles",
+				"level": "b1",
+				"title": "小さな語(小詞):gi、juk、net、tik、dar、jau",
+				"summary": "小詞は、話し手の気持ちや焦点を添えます。juk「だって、〜じゃないか」は共有の知識に訴え、giは念を押します。net「〜さえ」とtik「〜だけ」は焦点になる語の前に置きます。dar「まだ、もっと」とjau「もう」は時を表します。",
+				"pattern": [
+					"Juk sakiau! Ateik gi! Kur gi tu buvai?",
+					"net / tikは焦点になる語の前:Net vaikai žino. Liko tik dvi minutės.",
+					"dar ne- = まだ〜ない、jau nebe- = もう〜ない"
+				],
+				"body": [
+					"juk「だって、〜じゃないか、〜でしょう」は、相手が知っていること、知っているはずのことを思い出させる語で、普通は文頭に来ます。Juk sakiau!「言ったじゃないか!」、Juk šiandien sekmadienis「だって今日は日曜日でしょう」、Juk tu žinai, kad aš negaliu「私ができないことは知っているでしょう」。日本語なら文末の「じゃないか」「でしょう」で表すような気持ちを、リトアニア語では文の初めに示すわけです。giは念押しやいら立ちを添え、強調する語の後に来ます。Ateik gi!「おいでよ、ぜひ!」、Kur gi tu buvai?「いったいどこにいたの?」。giの入った語には、1語で書くものがいくつかあります。argi、negi、nejaugi「本当に?、まさか」です。Argi tu nežinojai?「本当に知らなかったの?」。",
+					"net「〜さえ、〜すら」とtik「〜だけ、〜しか」は、焦点になる語のすぐ前に立つので、位置を動かすと意味が変わります。日本語の「さえ」「だけ」は語の後に付くので、順序が逆です。Net vaikai tai žino「子どもでさえそれを知っている」、Jis net nepaskambino「彼は電話さえしてこなかった」、Tik Jonas atėjo laiku「時間どおりに来たのはヨナスだけだ」、Liko tik dvi minutės「あと2分しかない」。「たった今」の意味ではką tikと言います。Jonas ką tik atėjo「ヨナスはたった今来たところだ」。",
+					"darには「まだ」「さらに、もっと」の意味があります。Jis dar miega「彼はまだ寝ている」、Dar kavos?「コーヒーをもう少しどう?」、dar kartą「もう一度」。ne-と一緒なら「まだ〜ない」です。Dar nebaigiau「まだ終えていない」。jauは「もう、すでに」です。Jau baigiau「もう終えた」。「もう〜ない」には、動詞に接頭辞nebe-を付け、多くはjauを添えます。Aš ten jau nebedirbu「私はもうそこで働いていない」。つまり、dar ne-「まだ〜ない」とjau nebe-「もう〜ない」は反対の意味です。日本語の「もう働いていない」につられて、ne-だけで済ませないよう、nebe-を意識して使いましょう。",
+					"juk、gi、net、tik、dar、jauのような小詞は、コンマで区切りません。Juk sakiauと書き、Jukの後にコンマは打ちません。例外はna「まあ、さて」で、普通はコンマを伴います。Na, gerai「まあ、いいよ」。小詞は短く、たいていアクセントがないので聞き逃しやすいのですが、話し手の気持ちを伝える大切な語です。ほかに、gal「たぶん」、vos「かろうじて、ほとんど〜ない」、lyg「まるで〜のように」、na「まあ、さて」もよく耳にします。"
+				],
+				"examples": [
+					{
+						"id": "b1-particles-1",
+						"text": "Juk sakiau, kad lis!",
+						"translation": "雨が降るって言ったじゃないか!",
+						"focus": "Juk",
+						"distractors": [
+							"Bei",
+							"Nė",
+							"Nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-2",
+						"text": "Ateik gi pas mus!",
+						"translation": "うちにおいでよ、ぜひ!",
+						"focus": "gi",
+						"distractors": [
+							"juk",
+							"net",
+							"nei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-3",
+						"text": "Net vaikai tai žino.",
+						"translation": "子どもでさえそれを知っています。",
+						"focus": "Net",
+						"distractors": [
+							"Bei",
+							"Nė",
+							"Nei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-4",
+						"text": "Liko tik dvi minutės.",
+						"translation": "あと2分しか残っていません。",
+						"focus": "tik",
+						"distractors": [
+							"nė",
+							"nei",
+							"bei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-5",
+						"text": "Dar nebaigiau rašyti laiško.",
+						"translation": "まだ手紙を書き終えていません。",
+						"focus": "nebaigiau",
+						"distractors": [
+							"baigiau",
+							"baigsiu",
+							"nebaigdamas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-6",
+						"text": "Aš ten jau nebedirbu.",
+						"translation": "私はもうそこで働いていません。",
+						"focus": "nebedirbu",
+						"distractors": [
+							"bedirbu",
+							"nebedirbti",
+							"nebedirba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-7",
+						"text": "Jis net nepaskambino.",
+						"translation": "彼は電話さえしてきませんでした。",
+						"focus": "nepaskambino",
+						"distractors": [
+							"nepaskambinti",
+							"nepaskambinau",
+							"paskambinti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-particles-8",
+						"text": "Argi tu nežinojai?",
+						"translation": "本当に知らなかったの?",
+						"focus": "Argi",
+						"distractors": [
+							"Ar gi",
+							"Nors",
+							"Bei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gi",
+					"juk",
+					"net",
+					"tik",
+					"dar",
+					"jau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "More on prefixes: per-, pra-, už-, ap-",
+			"lesson": {
+				"id": "b1-prefix-meanings",
+				"level": "b1",
+				"title": "接頭辞の意味をもっと:per-、pra-、už-、ap-",
+				"summary": "接頭辞が加えるのは方向だけではありません。per-は「通って、横切って、もう一度、〜しすぎる」、pra-は「通り過ぎて」のほか「逃す」「〜し始める」、už-は「閉じる、覆う、書き留める、立ち寄る」や状態の始まり、ap-は「周りを、全体に」を表します。",
+				"pattern": [
+					"per-: pereiti(渡る)、perskaityti(読み通す)、perdaryti(やり直す)",
+					"pra-: praeiti(通り過ぎる)、pramiegoti(寝過ごす)、už-: uždaryti(閉める)、užeiti(立ち寄る)",
+					"ap-: apeiti(周りを回る)、apsirengti(服を着る)、aprašyti(描写する)"
+				],
+				"body": [
+					"per-「通って、横切って、越えて」の基本は、何かを通り抜けたり横切ったりする移動です。pereiti gatvę「通りを渡る」、perplaukti upę「川を泳いで渡る」。「通して」という意味から、初めから終わりまですることも表します。perskaityti knygą「本を読み通す」。さらに、もう一度、または別のやり方でする意味もあります。perdaryti「やり直す」、perrašyti「書き直す」、persigalvoti「考えを変える」。度を越すことを表す場合もあります。pervargti「疲れすぎる」、persivalgyti「食べすぎる」。日本語の「読み通す」「書き直す」「食べすぎる」のような複合動詞の後半に当たる意味を、リトアニア語では動詞の前に付けると考えると分かりやすいでしょう。",
+					"pra-「過ぎて、そばを通って」は、ある地点を通り過ぎる移動です。praeiti pro namą「家の前を通り過ぎる」、pravažiuoti stotelę「(乗り物で)停留所を乗り過ごす」。比喩的にも使います。Laikas greitai praeina「時間は早く過ぎる」、Skausmas praėjo「痛みが消えた」。pra-は、逃すことや失うこともよく表します。pramiegoti「寝過ごす」、praleisti「逃す」(「時を過ごす」の意味もあり、praleisti atostogas prie jūrosは「休暇を海辺で過ごす」)、prarasti「失う」。いくつかの動詞では、突然の始まりを表します。pravirkti「急に泣き出す」、prabilti「話し始める」。praeiti pro「〜のそばを通り過ぎる」とpereiti per「〜を渡る、横切る」は区別しましょう。",
+					"už-「後ろへ、上へ、閉じて」は、閉じることや覆うことを表します。uždaryti「閉める」、užrakinti「鍵をかける」、užkloti「(毛布などを)掛ける」。書き留めることも表します。užrašyti telefono numerį「電話番号を書き留める」。上や後ろへ行く意味もあり、užlipti į kalną「山に登る」、途中でちょっと立ち寄る意味では、užeiti pas draugą「友達の所に立ち寄る」と言います。状態を表す動詞では、その始まりを示します。užmigti「眠り込む」、užsidegti「火がつく、明かりがつく」。užsakyti「注文する、予約する」とužmiršti「忘れる」もこの仲間です。",
+					"ap-「周りを、全体に」は、何かの周りを回る移動を表します。apeiti namą「家の周りを回る」、apvažiuoti ežerą「(乗り物で)湖を一周する」。また、表面や体の全体を覆うことも表します。apsirengti「服を着る」、apšviesti「照らす」。比喩的な意味では、aprašyti「描写する」、apgalvoti「よく考える」、apgauti「だます」などがあります。bとpの前ではapi-になります。apibėgti「走って回る」、apibūdinti「特徴を述べる」。なお、接頭辞の付いた動詞は、完了した動作の課で説明しているとおり、動作が完結することも示すのが普通です。"
+				],
+				"examples": [
+					{
+						"id": "b1-prefix-meanings-1",
+						"text": "Perskaičiau visą knygą per savaitgalį.",
+						"translation": "週末の間に本を1冊丸ごと読み終えました。",
+						"focus": "Perskaičiau",
+						"distractors": [
+							"Praskaičiau",
+							"Užskaičiau",
+							"Apskaičiau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-2",
+						"text": "Užmigau ir pravažiavau savo stotelę.",
+						"translation": "眠り込んで、自分の停留所を乗り過ごしてしまいました。",
+						"focus": "pravažiavau",
+						"distractors": [
+							"pravažiuoti",
+							"užvažiavau",
+							"apvažiavau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-3",
+						"text": "Užrašyk mano telefono numerį.",
+						"translation": "私の電話番号を書き留めて。",
+						"focus": "Užrašyk",
+						"distractors": [
+							"Aprašyk",
+							"Prarašyk",
+							"Užrašytas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-4",
+						"text": "Vakare užeisiu pas tave.",
+						"translation": "今晩、君の所に立ち寄るよ。",
+						"focus": "užeisiu",
+						"distractors": [
+							"praeisiu",
+							"apeisiu",
+							"užeiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-5",
+						"text": "Laikas greitai praeina.",
+						"translation": "時間は早く過ぎます。",
+						"focus": "praeina",
+						"distractors": [
+							"pereina",
+							"užeina",
+							"apeina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-6",
+						"text": "Durys buvo užrakintos, todėl apėjome namą.",
+						"translation": "ドアに鍵がかかっていたので、私たちは家の周りをぐるりと回りました。",
+						"focus": "apėjome",
+						"distractors": [
+							"perėjome",
+							"užėjome",
+							"apeiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-7",
+						"text": "Šiandien pramiegojau ir pavėlavau į darbą.",
+						"translation": "今日は寝過ごして、仕事に遅刻しました。",
+						"focus": "pramiegojau",
+						"distractors": [
+							"pramiegoti",
+							"užmiegojau",
+							"apmiegojau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prefix-meanings-8",
+						"text": "Vaikas staiga pravirko.",
+						"translation": "子どもが急に泣き出しました。",
+						"focus": "pravirko",
+						"distractors": [
+							"pervirko",
+							"užvirko",
+							"apvirko"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"perskaityti",
+					"praeiti",
+					"užrašyti",
+					"apeiti",
+					"užeiti",
+					"pramiegoti"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Relative words: tas, kas; tai, ką; kur",
+			"lesson": {
+				"id": "b1-ka-kas",
+				"level": "b1",
+				"title": "関係を表す語:tas, kas; tai, ką; kur",
+				"summary": "taiとviskasの後の関係詞はkasで、自分の節が求める格になります。tasの後も普通はkasです:Tas, kas dirba, valgo; Tai, ką sakei, tiesa; viskas, ko reikia。場所の後のkurはkuriameと同じ働きをします。普通の名詞の後ではkurisを使います。",
+				"pattern": [
+					"Tas, kas ...: Tas, kas daug skaito, daug žino.",
+					"Tai, ką / ko / kas ...: Tai, ką sakei, tiesa.",
+					"場所 + kur: Miestas, kur gyvenu = Miestas, kuriame gyvenu."
+				],
+				"body": [
+					"tai「それ、こと」、viskas「すべて」、niekas「何も」の後の関係節は、kurisではなくkasで始めます。tas「その人」の後でも、「誰であれ〜する人」という意味ではkasが普通ですが、tas, kurisも正しい形です。Tas, kas dirba, valgo「働く者は食べる」、Tai, ką sakei, tiesa「君が言ったことは本当だ」、Viskas, ko reikia, yra čia「必要なものはすべてここにある」。日本語には関係詞がなく、「君が言ったこと」のように説明の部分を「人」「こと」「もの」の前に置きます。リトアニア語では順序が逆で、先にtasやtaiを出し、その後にkasの節を続けます。ことわざではkasが先、tasが後になります。Kas nedirba, tas nevalgo「働かざる者食うべからず」。",
+					"kasの格は、tasやtaiの格ではなく、自分の節の中の役割で決まります。Tai, ką sakei「君が言ったこと」(sakyti「言う」は対格ką)、Tai, ko nežinau「私が知らないこと」(否定の動詞の後なので属格ko)、Tai, kas atsitiko「起こったこと」(kasはatsitiko「起こった」の主語)、Tas, kam reikia pagalbos「助けが必要な人」(reikiaに合わせて与格)、Tai, apie ką kalbame「私たちが話していること」。一方、tasとtaiの格は主節で決まります。Padėk tam, kas prašo pagalbos「助けを求める人を助けなさい」、Galvoju apie tai, ką vakar sakei「昨日君が言ったことについて考えている」。関係節はコンマで囲みます。kasの前(前置詞があればその前)に一つ、文が続くなら節の後にも一つ打ちます。",
+					"普通の名詞の後の関係詞は、前の課で見たとおりkuris、kuriです。Tai žmogus, kuris man padėjo「あれは私を助けてくれた人だ」。žmogus, kas...のように、人を表す名詞の後にkasを置くのは標準リトアニア語ではありません。場所の名詞の後では、kuriameやkuriojeの代わりにkur「〜する所の」が使えます。Tai miestas, kur gimiau「ここは私が生まれた町だ」は、Tai miestas, kuriame gimiauと同じ意味です。時の名詞の後では、kai「〜とき」が同じ働きをします。Prisimenu dieną, kai susipažinome「私たちが知り合った日を覚えている」。",
+					"意味がはっきりしていれば、tasやtaiはよく省かれます。Daryk, ką nori「好きなようにしなさい」、Imk, ką nori「何でも好きなものを取って」。よく聞く決まった言い方に、Kas bus, tas bus「なるようになる」、viskas, ką turiu「私が持っているすべて」があります。tas, kasは「誰であれ〜する人」と一般的に言う形です。すでに話に出た特定の人については、名詞とkurisを使うのが普通です。"
+				],
+				"examples": [
+					{
+						"id": "b1-ka-kas-1",
+						"text": "Tai, ką sakei, tiesa.",
+						"translation": "君が言ったことは本当です。",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"ko",
+							"kuris"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-2",
+						"text": "Tas, kas daug skaito, daug žino.",
+						"translation": "たくさん読む人は、たくさんのことを知っています。",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kam",
+							"ko"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-3",
+						"text": "Čia yra viskas, ko reikia kelionei.",
+						"translation": "旅行に必要なものはすべてここにあります。",
+						"focus": "ko",
+						"distractors": [
+							"kurio",
+							"kam",
+							"kuo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-4",
+						"text": "Padėk tam, kas prašo pagalbos.",
+						"translation": "助けを求める人を助けなさい。",
+						"focus": "tam",
+						"distractors": [
+							"tas",
+							"tą",
+							"to"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-5",
+						"text": "Galvoju apie tai, ką vakar sakei.",
+						"translation": "昨日君が言ったことについて考えています。",
+						"focus": "tai",
+						"distractors": [
+							"to",
+							"tam",
+							"tas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-6",
+						"text": "Tai miestas, kur gimiau.",
+						"translation": "ここは私が生まれた町です。",
+						"focus": "kur",
+						"distractors": [
+							"kas",
+							"kuris",
+							"ką"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ka-kas-7",
+						"text": "Tai žmogus, kuris man padėjo.",
+						"translation": "あれは私を助けてくれた人です。",
+						"focus": "kuris",
+						"distractors": [
+							"kas",
+							"kurį",
+							"ką"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Word order and emphasis",
+			"lesson": {
+				"id": "b1-word-order",
+				"level": "b1",
+				"title": "語順と強調:Knygą perskaičiau vakar",
+				"summary": "誰が何をするかは、位置ではなく語尾が示すので、リトアニア語の語順はかなり自由です。中立的な語順は主語・動詞・目的語です。すでに分かっていることを先に、新しく重要なことを最後に置きます。短い目的語の代名詞は普通、動詞の前です:Aš jį mačiau。",
+				"pattern": [
+					"すでに分かっている情報が先、新しい情報が最後。",
+					"Vakar perskaičiau knygą(何をしたか)/ Knygą perskaičiau vakar(いつしたか)",
+					"目的語の代名詞は動詞の前:Aš jį mačiau. Ji man padėjo."
+				],
+				"body": [
+					"格語尾がそれぞれの語の役割を示すので、リトアニア語では、誰が誰に何をしたかを保ったまま語を動かせます。Šuo kando katęもKatę kando šuoも、犬が猫をかんだという意味です。šuo「犬」が主格、katę「猫」が対格だからです。日本語で「犬が猫を」を「猫を犬が」と入れ替えても、「が」「を」のおかげで意味が通じるのと似ています。ただし、中立的な語順は日本語と違って、主語・動詞・目的語です。Jonas skaito knygą「ヨナスは本を読んでいる」。また、語順はでたらめではなく、何についての文か、何が新しい情報かを示します。",
+					"目安として、すでに分かっていること(主題)が先に来て、新しく重要な情報が最後に来ます。Vakar perskaičiau knygą「昨日、本を読んだ」は「昨日何をしたか」への答えです。Knygą perskaičiau vakar「その本は昨日読んだ」は「いつその本を読んだか」への答えで、本のことはすでに話に出ています。同じように、Į Vilnių atvažiavo prezidentas「ヴィリニュスに大統領が来た」は誰が来たかを、Prezidentas atvažiavo į Vilnių「大統領はヴィリニュスに来た」はどこへ来たかを伝えます。日本語では「は」と「が」の使い分けなどで表すところを、リトアニア語では語を文末に移して表します。日本語の文は普通動詞で終わりますが、リトアニア語の文末は新しい情報の場所だと覚えましょう。",
+					"強調しない目的語の代名詞(mane, tave, jį, ją, man, tau, jamなど)は、普通、動詞の前に立ちます。Aš jį mačiau「私は彼を見た」、Ji man labai padėjo「彼女は私をとても助けてくれた」、Aš tave myliu「君を愛している」。代名詞を動詞の後に置いても正しいのですが、その代名詞が強調されます。Aš mačiau jį, ne ją「私が見たのは彼だ、彼女ではない」。時や場所の語は、よく文頭に来て場面を設定します。Vakar「昨日」、Šiandien「今日」、Lietuvoje「リトアニアで」。",
+					"決まった語順もあります。形容詞、所有を表す語、属格の名詞は、修飾する名詞の前に来ます。gražus senas miestas「美しい古い町」、mano brolis「私の兄(弟)」、brolio namas「兄(弟)の家」。この点は日本語と同じ順です。名詞の後に置くと、詩的に、または特別な言い方に聞こえます。前置詞は名詞の前、neは否定する語のすぐ前に立ち、疑問詞とarは普通、文頭に来ます。Kur tu gyveni?「どこに住んでいるの?」。くだけた会話では、分かっている主題が疑問詞の前に出ることがよくあります。Tu kur gyveni?「君はどこに住んでいるの?」。kad、kuris、nesの節では、その語が最初に来て、残りの語順は自由です。"
+				],
+				"examples": [
+					{
+						"id": "b1-word-order-1",
+						"text": "Katę kando šuo.",
+						"translation": "猫をかんだのは犬です。",
+						"focus": "šuo",
+						"distractors": [
+							"šunį",
+							"šuns",
+							"šuniu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-2",
+						"text": "Knygą perskaičiau vakar.",
+						"translation": "その本は昨日読みました。",
+						"focus": "Knygą",
+						"distractors": [
+							"Knyga",
+							"Knygos",
+							"Knygai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-3",
+						"text": "Vakar sutikau seną draugą.",
+						"translation": "昨日、古い友達にばったり会いました。",
+						"focus": "draugą",
+						"distractors": [
+							"draugas",
+							"draugo",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-4",
+						"text": "Aš jį mačiau parduotuvėje.",
+						"translation": "私は彼を店で見かけました。",
+						"focus": "jį",
+						"distractors": [
+							"jis",
+							"jo",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-5",
+						"text": "Ji man labai padėjo.",
+						"translation": "彼女は私をとても助けてくれました。",
+						"focus": "man",
+						"distractors": [
+							"mane",
+							"aš",
+							"manęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-6",
+						"text": "Į Vilnių atvažiavo prezidentas.",
+						"translation": "ヴィリニュスに大統領が来ました。",
+						"focus": "prezidentas",
+						"distractors": [
+							"prezidentą",
+							"prezidento",
+							"prezidentui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-7",
+						"text": "Aš mačiau jį, ne ją.",
+						"translation": "私が見たのは彼です。彼女ではありません。",
+						"focus": "jį",
+						"distractors": [
+							"jis",
+							"jo",
+							"jam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-word-order-8",
+						"text": "Tai gražus senas miestas.",
+						"translation": "ここは美しい古い町です。",
+						"focus": "gražus",
+						"distractors": [
+							"graži",
+							"gražų",
+							"gražiai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

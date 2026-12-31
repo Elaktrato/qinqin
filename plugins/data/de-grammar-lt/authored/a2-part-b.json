@@ -851,7 +851,7 @@
 					{
 						"id": "a2-welcher-5",
 						"text": "In welchem Hotel wohnt ihr?",
-						"translation": "Kuriame viešbutyje apsistojote?",
+						"translation": "Kuriame viešbutyje esate apsistoję?",
 						"focus": "welchem",
 						"distractors": [
 							"welchen",
@@ -917,7 +917,7 @@
 					"alle / viele + veiksmažodžio daugiskaita; etwas / nichts niekada nekinta"
 				],
 				"body": [
-					"Jemand reiškia kas nors arba kažkas, niemand – niekas, abu tik apie žmones. Su jais vartojamas veiksmažodžio vienaskaitos trečiasis asmuo: Ist jemand zu Hause? Niemand hat mich angerufen. Galininke ir naudininke jie gali turėti galūnę (jemanden, niemandem), bet šnekamojoje kalboje dažnai vartojami be jos. Etwas reiškia kas nors, kažkas apie daiktus, o nichts – nieko, niekas apie daiktus. Šie du žodžiai niekada nekinta: Hast du etwas zu trinken? Es gibt nichts zu essen. Lietuvių niekas tinka ir žmonėms, ir daiktams, o vokiškai reikia rinktis: niemand arba nichts.",
+					"Jemand reiškia kas nors arba kažkas, niemand – niekas, abu tik apie žmones. Su jais vartojamas veiksmažodžio vienaskaitos trečiasis asmuo: Ist jemand zu Hause? Niemand hat mich angerufen. Galininke ir naudininke jie gali turėti galūnę (jemanden, niemandem), bet šnekamojoje kalboje dažnai vartojami be jos. Etwas reiškia kas nors, kažkas (apie daiktus), o nichts – nieko, niekas (apie daiktus). Šie du žodžiai niekada nekinta: Hast du etwas zu trinken? Es gibt nichts zu essen. Lietuvių niekas tinka ir žmonėms, ir daiktams, o vokiškai reikia rinktis: niemand arba nichts.",
 					"Alle reiškia visi, viele – daug, daugelis. Tai daugiskaitos žodžiai, todėl ir veiksmažodis turi būti daugiskaitos: Alle sind schon da. Lietuvių kalboje trečiojo asmens forma vienaskaitoje ir daugiskaitoje ta pati (jis yra, visi yra), todėl skirtumą tarp ist ir sind lengva pamiršti. Šie žodžiai gali stovėti ir prieš daugiskaitos daiktavardį: alle Kinder, viele Leute. Vienaskaitos alles reiškia viskas, o vieles – daug kas.",
 					"Lietuvių kalboje su niekas veiksmažodis irgi neigiamas (Niekas man nepaskambino), o vokiečių kalboje pakanka vieno neigiamo žodžio: Niemand hat mich angerufen. Niemand hat mich nicht angerufen šia reikšme neteisinga. Niemand ir nichts jau patys padaro sakinį neigiamą.",
 					"Kontrastiniame pavyzdyje yra nicht, o ne nichts: Ich komme heute nicht. Nicht atitinka lietuvių ne ir neigia veiksmažodį arba visą sakinį (neateisiu), o nichts yra įvardis, reiškiantis nieko; jis stovi ten, kur stovėtų daiktavardis, dažnai kaip papildinys: Ich esse nichts (Aš nieko nevalgau)."
@@ -957,7 +957,7 @@
 					{
 						"id": "a2-indefinite-pronouns-3",
 						"text": "Es gibt nichts zu essen.",
-						"translation": "Nėra nieko valgyti.",
+						"translation": "Nėra ko valgyti.",
 						"focus": "nichts",
 						"distractors": [
 							"niemand",
@@ -1059,7 +1059,7 @@
 				],
 				"body": [
 					"Seit reiškia tai, kas prasidėjo praeityje ir vis dar tęsiasi. Vokiečių kalboje čia vartojamas esamasis laikas, kaip ir lietuvių: Ich wohne seit zwei Jahren in Berlin reiškia Berlyne gyvenu jau dvejus metus. Lietuviškai trukmę dažnai reiškia vien galininkas be prielinksnio, o vokiškai čia vartojama seit. Seit reikalauja naudininko, todėl daugiskaita gauna -n: seit zwei Jahren, seit drei Tagen, seit einer Woche. Klausiama Seit wann ...? (Nuo kada ...? / Kiek laiko ...?)",
-					"Vor su laiko žodžiais reiškia prieš ir pasako, kada kas nors įvyko. Veiksmas baigtas, todėl veiksmažodis yra Perfekt arba Präteritum laiko: Vor drei Tagen hat Ivana mich besucht. Vor čia taip pat reikalauja naudininko: vor einer Stunde, vor zwei Jahren. Būkite atidūs: lietuvių prieš vartojamas su galininku (prieš valandą), o vokiečių vor čia – su naudininku. Kaip ir prieš, vor eina prieš laiko žodžius: vor zwei Jahren = prieš dvejus metus. Nepainiokite su seit: vor zwei Jahren reiškia prieš dvejus metus (kartą, baigta), o seit zwei Jahren – jau dvejus metus (ir vis dar tęsiasi).",
+					"Vor su laiko žodžiais reiškia prieš ir pasako, kada kas nors įvyko. Veiksmas baigtas, todėl veiksmažodis yra Perfekt arba Präteritum laiko: Vor drei Tagen hat Ivana mich besucht. Vor čia taip pat reikalauja naudininko: vor einer Stunde, vor zwei Jahren. Būkite atidūs: lietuvių prieš vartojamas su galininku (prieš valandą), o vokiečių vor čia – su naudininku. Kaip ir prieš, vor eina prieš laiko žodžius: vor zwei Jahren = prieš dvejus metus. Nepainiokite su seit: vor zwei Jahren reiškia prieš dvejus metus (įvyko vieną kartą ir baigėsi), o seit zwei Jahren – jau dvejus metus (ir vis dar tęsiasi).",
 					"Dažna klaida – su seit vartoti Perfekt ir sakyti Ich habe seit zwei Jahren in Berlin gewohnt vietoj Ich wohne seit zwei Jahren in Berlin. Jei veiksmas vis dar tęsiasi, vartokite esamąjį laiką. Be to, nevartokite čia für: dvejus metus (iki dabar) yra seit zwei Jahren.",
 					"Kontrastiniame pavyzdyje yra für: Wir fahren für eine Woche nach Wien. Für nenurodo pradžios taško; jis pasako, kiek laiko kas nors turėtų trukti, dažniausiai ateityje. Lietuviškai čia tinka naudininkas be prielinksnio (važiuojame savaitei), o vokiečių für reikalauja galininko, todėl sakoma eine Woche, o ne einer Woche."
 				],

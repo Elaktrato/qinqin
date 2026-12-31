@@ -946,7 +946,7 @@
 					"perintah: donne-le-moi, envoie-la-leur; tetapi ne me le donne pas"
 				],
 				"body": [
-					"Apabila ayat mempunyai dua kata ganti nama objek, kedua-duanya berada di hadapan kata kerja mengikut susunan tetap. Mula-mula me, te, nous, vous (dan se); kemudian le, la, les; kemudian lui, leur; kemudian y; dan akhir sekali en. Je te le prête (saya pinjamkannya kepada awak). Je la lui donne (saya memberikannya kepada dia). Il nous les a montrées (dia menunjukkannya kepada kami). Il y en a (ada). Me, te, nous, vous tidak pernah bergabung dengan lui atau leur, jadi anda tidak boleh berkata il me lui présente; gunakan à + kata ganti nama bertekanan: il me présente à lui.",
+					"Apabila ayat mempunyai dua kata ganti nama objek, kedua-duanya berada di hadapan kata kerja mengikut susunan tetap. Mula-mula me, te, nous, vous (dan se); kemudian le, la, les; kemudian lui, leur; kemudian y; dan akhir sekali en. Je te le prête (saya akan meminjamkannya kepada awak). Je la lui donne (saya memberikannya kepada dia). Il nous les a montrées (dia menunjukkannya kepada kami). Il y en a (ada). Me, te, nous, vous tidak pernah bergabung dengan lui atau leur, jadi anda tidak boleh berkata il me lui présente; gunakan à + kata ganti nama bertekanan: il me présente à lui.",
 					"Seluruh kumpulan itu mengambil tempat yang biasa. Tempatnya di hadapan kata kerja yang ditasrifkan, di dalam ne... pas: je ne le lui ai pas dit. Dalam passé composé, tempatnya di hadapan avoir: je vous l'ai déjà donnée. Dengan kata kerja + infinitif, tempatnya di hadapan infinitif: je vais te la donner, je peux le lui expliquer. Dalam pertuturan santai, le kadang-kadang hilang di hadapan lui (je lui ai dit untuk je le lui ai dit), tetapi tulis dan pelajarilah bentuk penuhnya.",
 					"Perintah positif ialah satu-satunya pengecualian. Kata ganti nama berada selepas kata kerja, disambungkan dengan tanda sempang, dan susunannya mudah sahaja: objek langsung sebelum objek tak langsung. Donne-le-moi ! Envoie-la-leur. Montrez-les-nous. Selepas kata kerja, me dan te menjadi moi dan toi: Donne-moi le sel, passe-le-moi. Dalam perintah nafi, semuanya kembali kepada susunan biasa di hadapan kata kerja: Ne me le donne pas. Ne le lui dis pas !",
 					"Dalam bahasa Melayu, kita berkata “berikannya kepada saya”, dengan orang di hujung. Susunan itu kebetulan betul dalam perintah positif (donne-le-moi), tetapi salah di hadapan kata kerja, kerana di situ me datang dahulu: il me le donne, bukan il le me donne. Cara paling selamat untuk mempelajari susunan ini ialah melalui bunyi: sebut je te le donne, je le lui donne, donne-le-moi dengan kuat sehingga terasa seperti satu kata sahaja."
@@ -972,7 +972,7 @@
 					{
 						"id": "a2-pronoun-order-2",
 						"text": "Tu me prêtes ton vélo ? Oui, je te le prête.",
-						"translation": "Bolehkah awak meminjamkan basikal awak kepada saya? Ya, saya pinjamkannya kepada awak.",
+						"translation": "Bolehkah awak meminjamkan basikal awak kepada saya? Ya, saya akan meminjamkannya kepada awak.",
 						"focus": "te le",
 						"distractors": [
 							"le te",

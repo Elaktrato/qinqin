@@ -1,0 +1,4553 @@
+{
+	"level": {
+		"id": "hsk-3"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "前缀 (老-)",
+			"lesson": {
+				"id": "hsk3-prefix-lao",
+				"level": "hsk-3",
+				"title": "老-: awalan untuk panggilan mesra, urutan kelahiran dan beberapa kata nama",
+				"summary": "老 di depan nama keluarga membentuk panggilan mesra, di depan nombor menunjukkan urutan kelahiran adik-beradik, dan menjadi bahagian tetap beberapa kata nama seperti 老师 dan 老虎.",
+				"pattern": [
+					"老 + nama keluarga",
+					"老 + 大 / 二 / 三 …",
+					"老 + akar kata nama (老师, 老虎, 老家)"
+				],
+				"body": [
+					"老 (lǎo) ialah awalan dengan tiga fungsi yang biasa. Di depan nama keluarga satu suku kata, 老 menjadi cara yang mesra untuk memanggil atau menyebut seseorang yang sebaya atau lebih tua daripada anda: 老王, 老张, 老李. Di depan 大, 二, 三 dan seterusnya, 老 menunjukkan urutan anak dalam keluarga: 老大 ialah anak sulung, 老二 anak kedua, 老三 anak ketiga. Dalam beberapa kata nama, 老 hanyalah sebahagian daripada kata itu dan tidak membawa maksud tua: 老师 (guru), 老虎 (harimau, malah anak harimau pun), 老家 (kampung halaman), 老板 (bos).",
+					"Contoh perbandingan menggunakan 小 (Tahap 1): 小李. 小 + nama keluarga ialah panggilan mesra untuk orang yang lebih muda daripada anda; 老 + nama keluarga untuk orang yang sebaya atau lebih tua. Kedua-duanya hanya dilekatkan pada nama keluarga.",
+					"Kesilapan biasa: meletakkan 老 di depan nama penuh atau nama diri (老王小明). Sebutlah 老王, atau nama penuh tanpa 老."
+				],
+				"examples": [
+					{
+						"id": "hsk3-prefix-lao-1",
+						"text": "老张是我们的经理。",
+						"reading": "Lǎo Zhāng shì wǒmen de jīnglǐ.",
+						"translation": "Lao Zhang ialah pengurus kami.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-2",
+						"text": "他是家里的老大。",
+						"reading": "tā shì jiā li de lǎodà.",
+						"translation": "Dia anak sulung dalam keluarganya.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"子",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-3",
+						"text": "我妹妹是老三。",
+						"reading": "wǒ mèimei shì lǎosān.",
+						"translation": "Adik perempuan saya anak ketiga.",
+						"focus": "老",
+						"distractors": [
+							"们",
+							"吗",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-4",
+						"text": "老虎在山上睡觉。",
+						"reading": "lǎohǔ zài shān shang shuìjiào.",
+						"translation": "Harimau itu sedang tidur di atas gunung.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"们",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-5",
+						"text": "我的老家在南方。",
+						"reading": "wǒ de lǎojiā zài nánfāng.",
+						"translation": "Kampung halaman saya di selatan.",
+						"focus": "老",
+						"distractors": [
+							"第",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-prefix-lao-6",
+						"text": "小李是新来的同事。",
+						"reading": "Xiǎo Lǐ shì xīn lái de tóngshì.",
+						"translation": "Xiao Li ialah rakan sekerja yang baru masuk.",
+						"focus": "小",
+						"distractors": [
+							"第",
+							"们",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "后缀 (-家, -子, -员)",
+			"lesson": {
+				"id": "hsk3-suffixes-jia-zi-yuan",
+				"level": "hsk-3",
+				"title": "Akhiran -家, -子 dan -员: pakar, benda harian dan kakitangan",
+				"summary": "-家 menandakan pakar atau seniman, -子 ialah akhiran kata nama yang lazim, dan -员 menandakan orang yang melakukan sesuatu pekerjaan atau menjadi anggota sesuatu kumpulan.",
+				"pattern": [
+					"bidang + 家 (画家, 科学家)",
+					"akar kata + 子 (桌子, 帽子, 儿子)",
+					"kegiatan + 员 (服务员, 运动员)"
+				],
+				"body": [
+					"Akhiran dilekatkan di belakang kata. 家 (jiā) selepas sesuatu bidang menamakan pakar atau seniman yang diiktiraf: 画家 (pelukis), 科学家 (ahli sains), 音乐家 (ahli muzik), 作家 (penulis). 子 (zi, nada neutral) ialah akhiran lazim bagi kata nama harian: 桌子, 椅子, 帽子, 儿子, 孩子, 筷子. 员 (yuán) menamakan orang yang melakukan sesuatu pekerjaan atau menjadi anggota: 服务员 (pelayan), 运动员 (atlet), 演员 (pelakon), 售货员 (jurujual).",
+					"Contoh perbandingan menggunakan 们 (Tahap 1), yang menjadikan kata nama orang bermaksud jamak: 演员们. 们 boleh mengikuti kata nama yang sudah mempunyai 员 atau 家; 们 menambah maksud ramai orang, bukan pekerjaan.",
+					"Kesilapan biasa: menukar ganti akhiran ini. 家 untuk pakar yang disegani (科学家, bukan 科学员); 员 untuk kakitangan atau pemain (服务员, bukan 服务家)."
+				],
+				"examples": [
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-1",
+						"text": "他爸爸是一位画家。",
+						"reading": "tā bàba shì yí wèi huàjiā.",
+						"translation": "Ayahnya seorang pelukis.",
+						"focus": "家",
+						"distractors": [
+							"员",
+							"子",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-2",
+						"text": "我想当科学家。",
+						"reading": "wǒ xiǎng dāng kēxuéjiā.",
+						"translation": "Saya mahu menjadi ahli sains.",
+						"focus": "家",
+						"distractors": [
+							"员",
+							"子",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-3",
+						"text": "服务员，请给我一双筷子。",
+						"reading": "fúwùyuán, qǐng gěi wǒ yì shuāng kuàizi.",
+						"translation": "Pelayan, tolong beri saya sepasang penyepit.",
+						"focus": "员",
+						"distractors": [
+							"家",
+							"子",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-4",
+						"text": "她是一名游泳运动员。",
+						"reading": "tā shì yì míng yóuyǒng yùndòngyuán.",
+						"translation": "Dia seorang atlet renang.",
+						"focus": "员",
+						"distractors": [
+							"家",
+							"子",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-5",
+						"text": "我的帽子在哪儿？",
+						"reading": "wǒ de màozi zài nǎr?",
+						"translation": "Di manakah topi saya?",
+						"focus": "子",
+						"distractors": [
+							"家",
+							"员",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-6",
+						"text": "他们的儿子今年五岁。",
+						"reading": "tāmen de érzi jīnnián wǔ suì.",
+						"translation": "Anak lelaki mereka berumur lima tahun pada tahun ini.",
+						"focus": "子",
+						"distractors": [
+							"家",
+							"员",
+							"面"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-suffixes-jia-zi-yuan-7",
+						"text": "演员们都很累。",
+						"reading": "yǎnyuánmen dōu hěn lèi.",
+						"translation": "Para pelakon semuanya sangat letih.",
+						"focus": "们",
+						"distractors": [
+							"子",
+							"边",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "方位名词 (东, 南, 西, 北, 北方, 东方, 南方, 西方, 中间)",
+			"lesson": {
+				"id": "hsk3-compass-directions",
+				"level": "hsk-3",
+				"title": "Kata arah: 东 南 西 北, 北方 南方 东方 西方, dan 中间",
+				"summary": "东, 南, 西 dan 北 bergabung dengan 边 untuk sebelah sesuatu tempat dan dengan 方 untuk arah atau wilayah; 中间 bermaksud di tengah-tengah atau di antara.",
+				"pattern": [
+					"N + 的 + 东边 / 南边 / 西边 / 北边",
+					"东方 / 南方 / 西方 / 北方 (+ 的 + N)",
+					"在 + A 和 B + 中间"
+				],
+				"body": [
+					"东 (dōng, timur), 南 (nán, selatan), 西 (xī, barat) dan 北 (běi, utara) tidak berdiri sendiri sebagai kata nama tempat, walaupun boleh mengikuti 往 atau 向 (往东走, 向东流). Selepas kata nama tempat, kata ini mengambil 边: 学校的东边, 城市的北边. Dengan 方, kata ini menamakan arah atau wilayah yang luas: 北方 (bahagian utara sesebuah negara), 南方, 东方 (timur; juga dunia Timur), 西方 (barat; juga dunia Barat, negara-negara Barat). Arah gabungan mendahulukan timur atau barat: 东南, 西北. Bandingkan dengan bahasa Melayu, yang menyebut tenggara dan barat laut.",
+					"中间 (zhōngjiān) ialah bahagian tengah sesuatu atau ruang di antara dua benda: 在超市和书店中间. 中 sahaja tidak boleh menjadi kata tempat di sini.",
+					"Contoh perbandingan menggunakan 右 (Tahap 2): 往右走. 左 dan 右 memberikan arah dari sudut penutur, manakala kata mata angin memberikan arah yang tetap. Kesilapan biasa: menggunakan kata arah tanpa akhiran, atau 方, untuk sebelah sesuatu tempat yang kecil (中国的北, 超市东方). Gunakan 北方 untuk wilayah dan 东边 untuk sebelah bangunan."
+				],
+				"examples": [
+					{
+						"id": "hsk3-compass-directions-1",
+						"text": "太阳从东边出来了。",
+						"reading": "tàiyáng cóng dōngbian chūlai le.",
+						"translation": "Matahari sudah terbit di sebelah timur.",
+						"focus": "东",
+						"distractors": [
+							"中",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-2",
+						"text": "我家在城市的北边。",
+						"reading": "wǒ jiā zài chéngshì de běibian.",
+						"translation": "Rumah saya di sebelah utara bandar.",
+						"focus": "北",
+						"distractors": [
+							"中",
+							"们",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-3",
+						"text": "北方的冬天非常冷。",
+						"reading": "běifāng de dōngtiān fēicháng lěng.",
+						"translation": "Musim sejuk di wilayah utara sangat sejuk.",
+						"focus": "北方",
+						"distractors": [
+							"北",
+							"中",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-4",
+						"text": "南方人喜欢吃米饭。",
+						"reading": "nánfāng rén xǐhuan chī mǐfàn.",
+						"translation": "Orang selatan suka makan nasi.",
+						"focus": "南方",
+						"distractors": [
+							"南",
+							"左",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-5",
+						"text": "西方的节日跟中国的不一样。",
+						"reading": "xīfāng de jiérì gēn Zhōngguó de bù yíyàng.",
+						"translation": "Perayaan Barat berbeza daripada perayaan China.",
+						"focus": "西方",
+						"distractors": [
+							"西",
+							"里",
+							"边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-6",
+						"text": "东方的天已经亮了。",
+						"reading": "dōngfāng de tiān yǐjīng liàng le.",
+						"translation": "Langit di ufuk timur sudah cerah.",
+						"focus": "东方",
+						"distractors": [
+							"东",
+							"中",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-compass-directions-7",
+						"text": "银行在超市和书店中间。",
+						"reading": "yínháng zài chāoshì hé shūdiàn zhōngjiān.",
+						"translation": "Bank itu terletak di antara pasar raya dengan kedai buku.",
+						"focus": "中间",
+						"distractors": [
+							"东方",
+							"南方",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-compass-directions-8",
+						"text": "请往右走，银行就在那儿。",
+						"reading": "qǐng wǎng yòu zǒu, yínháng jiù zài nàr.",
+						"translation": "Sila jalan ke kanan; bank ada di situ.",
+						"focus": "右",
+						"distractors": [
+							"中",
+							"们",
+							"的"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "能愿动词 (需要, 该, 应该, 愿意, 得)",
+			"lesson": {
+				"id": "hsk3-modal-verbs",
+				"level": "hsk-3",
+				"title": "Kata kerja modal 需要, 应该/该, 愿意 dan 得 (děi)",
+				"summary": "需要 menyatakan sesuatu diperlukan, 应该 dan 该 menyatakan apa yang patut atau dijangka, 愿意 menyatakan seseorang sanggup, dan 得 (děi) menyatakan sesuatu terpaksa atau mesti dilakukan.",
+				"pattern": [
+					"A + 需要 + V / N",
+					"A + 应该 / 该 / 得 + V",
+					"A + (很) 愿意 + V"
+				],
+				"body": [
+					"需要 (xūyào) bermaksud perlu atau memerlukan. Kata ini boleh diikuti kata kerja (你需要多休息) atau kata nama (我需要一张地图), dan subjeknya boleh berupa benda: 这个问题需要好好想一想. 应该 (yīnggāi) dan bentuk yang lebih pendek dan lebih lisan, 该 (gāi), menyatakan apa yang patut atau dijangka: 你应该早点儿告诉我, 你不该这么晚才回家. 愿意 (yuànyì) menyatakan seseorang sanggup atau bersedia, dan boleh mengambil 很: 我很愿意帮助你.",
+					"得 (děi) ialah bentuk lisan yang bermaksud mesti atau kena: 我得早点儿睡. Tulisannya sama dengan partikel 得 (de), tetapi dibaca děi dan berada di depan kata kerja. Bentuk nafinya ialah 不用 (tidak perlu), bukan 不得.",
+					"Contoh perbandingan menggunakan 会 (Tahap 1) untuk ramalan: 明天会下雨吗？ 会 boleh digunakan tentang cuaca; 愿意 tidak boleh, kerana cuaca tidak mempunyai kemahuan. Kesilapan biasa: menggunakan 愿意 dengan benda sebagai subjek, atau menyebut 不得 untuk maksud tidak perlu."
+				],
+				"examples": [
+					{
+						"id": "hsk3-modal-verbs-1",
+						"text": "我需要一张地图。",
+						"reading": "wǒ xūyào yì zhāng dìtú.",
+						"translation": "Saya memerlukan sehelai peta.",
+						"focus": "需要",
+						"distractors": [
+							"应该",
+							"愿意",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-2",
+						"text": "这个问题需要好好想一想。",
+						"reading": "zhège wèntí xūyào hǎohǎo xiǎng yi xiǎng.",
+						"translation": "Masalah ini perlu difikirkan baik-baik.",
+						"focus": "需要",
+						"distractors": [
+							"愿意",
+							"很",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-3",
+						"text": "你不该这么晚才回家。",
+						"reading": "nǐ bù gāi zhème wǎn cái huí jiā.",
+						"translation": "Kamu tidak patut pulang selewat ini.",
+						"focus": "该",
+						"distractors": [
+							"很",
+							"了",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-4",
+						"text": "你应该早点儿告诉我。",
+						"reading": "nǐ yīnggāi zǎo diǎnr gàosu wǒ.",
+						"translation": "Kamu sepatutnya memberitahu saya lebih awal.",
+						"focus": "应该",
+						"distractors": [
+							"很",
+							"过",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-5",
+						"text": "我很愿意帮助你。",
+						"reading": "wǒ hěn yuànyì bāngzhù nǐ.",
+						"translation": "Saya sangat bersedia membantu kamu.",
+						"focus": "愿意",
+						"distractors": [
+							"得",
+							"吗",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-6",
+						"text": "明天要考试，我得早点儿睡。",
+						"reading": "míngtiān yào kǎoshì, wǒ děi zǎo diǎnr shuì.",
+						"translation": "Esok ada peperiksaan, jadi saya mesti tidur awal sedikit.",
+						"focus": "得",
+						"distractors": [
+							"的",
+							"地",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-verbs-7",
+						"text": "明天会下雨吗？",
+						"reading": "míngtiān huì xià yǔ ma?",
+						"translation": "Adakah hujan akan turun esok?",
+						"focus": "会",
+						"distractors": [
+							"愿意",
+							"很",
+							"过"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"需要",
+					"应该",
+					"该",
+					"愿意",
+					"得"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "离合词 (放假, 见面, 结婚, 洗澡; 离开, 完成, 分开)",
+			"lesson": {
+				"id": "hsk3-separable-verbs",
+				"level": "hsk-3",
+				"title": "Kata kerja boleh pisah: 放假 见面 结婚 洗澡 dan 离开 完成 分开",
+				"summary": "Kata jenis kata kerja-objek seperti 见面 boleh disisipi 了, 过, penjodoh bilangan atau 的; kata jenis kata kerja-pelengkap seperti 离开 boleh disisipi 得 atau 不.",
+				"pattern": [
+					"V + 了 / 过 / 个 / nombor + penjodoh bilangan + O (见过一次面)",
+					"V + 得 / 不 + C (离不开, 完得成)",
+					"跟 + orang + 见面"
+				],
+				"body": [
+					"Kata boleh pisah jenis kata kerja-objek mempunyai bahagian kata kerja dan bahagian objek. 放假 (bercuti), 见面 (berjumpa), 结婚 (berkahwin) dan 洗澡 (mandi) membenarkan kata lain masuk di antara dua bahagian itu: 放了一个星期的假, 见过一次面, 是去年结的婚, 洗个澡. Oleh sebab kata itu sudah mengandungi objek, kata itu tidak boleh mengambil objek lain: sebutlah 跟他见面, bukan 见面他. Hal ini mirip dengan berjumpa dengan dia dalam bahasa Melayu.",
+					"Kata jenis kata kerja-pelengkap mempunyai kata kerja dan hasilnya: 离开 (meninggalkan), 完成 (menyiapkan), 分开 (berpisah, memisahkan). 得 atau 不 diletakkan di antara dua bahagian itu untuk menyatakan boleh atau tidak boleh: 离得开 / 离不开, 完得成 / 完不成, 分不开.",
+					"Contoh perbandingan menggunakan 帮助, kata kerja biasa yang mengambil objek secara langsung: 他经常帮助我. 帮忙 (Tahap 2) boleh dipisahkan dan tidak boleh berbuat demikian: 他经常帮忙我 salah, 他经常帮我的忙 betul. Kesilapan biasa: meletakkan objek atau penjodoh bilangan selepas seluruh kata, seperti 见面他 atau 见面一次."
+				],
+				"examples": [
+					{
+						"id": "hsk3-separable-verbs-1",
+						"text": "学校放了一个星期的假。",
+						"reading": "xuéxiào fàng le yí ge xīngqī de jià.",
+						"translation": "Sekolah bercuti selama seminggu (sudah berlaku).",
+						"focus": "了",
+						"distractors": [
+							"着",
+							"在",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-2",
+						"text": "我们俩只见过两次面。",
+						"reading": "wǒmen liǎ zhǐ jiàn guo liǎng cì miàn.",
+						"translation": "Kami berdua baru pernah berjumpa dua kali.",
+						"focus": "过",
+						"distractors": [
+							"在",
+							"得",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-3",
+						"text": "他们是去年结的婚。",
+						"reading": "tāmen shì qùnián jié de hūn.",
+						"translation": "Mereka berkahwin pada tahun lepas.",
+						"focus": "的",
+						"distractors": [
+							"得",
+							"地",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-4",
+						"text": "累了一天，快去洗个澡吧。",
+						"reading": "lèi le yì tiān, kuài qù xǐ ge zǎo ba.",
+						"translation": "Kamu sudah letih sehari suntuk; pergilah mandi cepat.",
+						"focus": "个",
+						"distractors": [
+							"们",
+							"张",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-5",
+						"text": "我离不开这个城市。",
+						"reading": "wǒ lí bu kāi zhège chéngshì.",
+						"translation": "Saya tidak dapat meninggalkan bandar ini.",
+						"focus": "开",
+						"distractors": [
+							"完",
+							"见",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-6",
+						"text": "作业太多了，我完不成。",
+						"reading": "zuòyè tài duō le, wǒ wán bu chéng.",
+						"translation": "Kerja rumah terlalu banyak; saya tidak dapat menyiapkannya.",
+						"focus": "成",
+						"distractors": [
+							"开",
+							"见",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-7",
+						"text": "他们俩感情很好，分不开。",
+						"reading": "tāmen liǎ gǎnqíng hěn hǎo, fēn bu kāi.",
+						"translation": "Hubungan mereka berdua sangat rapat; mereka tidak dapat dipisahkan.",
+						"focus": "不",
+						"distractors": [
+							"没",
+							"很",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-separable-verbs-8",
+						"text": "他经常帮助我。",
+						"reading": "tā jīngcháng bāngzhù wǒ.",
+						"translation": "Dia sering membantu saya.",
+						"focus": "帮助",
+						"distractors": [
+							"帮忙",
+							"见面",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "疑问代词 (怎样)",
+			"lesson": {
+				"id": "hsk3-question-zenyang",
+				"level": "hsk-3",
+				"title": "怎样: bertanya bagaimana, dengan cara apa dan jenis apa",
+				"summary": "怎样 bertanya tentang cara di depan kata kerja, tentang keadaan di akhir ayat, dan tentang jenis di depan 的 + kata nama.",
+				"pattern": [
+					"A + 怎样 + V？",
+					"A + 怎样？",
+					"一个怎样的 + N？"
+				],
+				"body": [
+					"怎样 (zěnyàng) ialah pasangan yang sedikit lebih formal bagi 怎么 dan 怎么样. Di depan kata kerja, 怎样 bertanya bagaimana sesuatu dilakukan: 这个字怎样写？ 我们应该怎样学好汉语？ Di akhir ayat, 怎样 bertanya tentang keadaan atau pendapat: 你最近身体怎样？ 你看这件衣服怎样？ Di depan 的 dan kata nama, 怎样 bertanya jenis yang bagaimana: 他是一个怎样的人？",
+					"Contoh perbandingan menggunakan 怎么 untuk rasa hairan atau maksud mengapa: 你怎么又迟到了？ 怎么 boleh bertanya mengapa atau kenapa pula; 怎样 hanya bertanya bagaimana atau jenis apa, jadi 你怎样又迟到了 salah.",
+					"Kesilapan biasa: menggunakan 怎么 di depan 的 (一个怎么的人). Di depan 的 + kata nama, gunakan 怎样 atau 怎么样."
+				],
+				"examples": [
+					{
+						"id": "hsk3-question-zenyang-1",
+						"text": "这个字怎样写？",
+						"reading": "zhège zì zěnyàng xiě?",
+						"translation": "Bagaimanakah aksara ini ditulis?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"多少",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-2",
+						"text": "你最近身体怎样？",
+						"reading": "nǐ zuìjìn shēntǐ zěnyàng?",
+						"translation": "Bagaimanakah kesihatan kamu kebelakangan ini?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"哪儿",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-zenyang-3",
+						"text": "他是一个怎样的人？",
+						"reading": "tā shì yí ge zěnyàng de rén?",
+						"translation": "Dia orang yang bagaimana?",
+						"focus": "怎样",
+						"distractors": [
+							"怎么",
+							"哪",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-4",
+						"text": "我们应该怎样学好汉语？",
+						"reading": "wǒmen yīnggāi zěnyàng xuéhǎo Hànyǔ?",
+						"translation": "Bagaimanakah kita patut belajar bahasa Cina supaya mahir?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"哪",
+							"的"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-5",
+						"text": "你看这件衣服怎样？",
+						"reading": "nǐ kàn zhè jiàn yīfu zěnyàng?",
+						"translation": "Pada pendapat kamu, bagaimanakah baju ini?",
+						"focus": "怎样",
+						"distractors": [
+							"什么",
+							"谁",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-zenyang-6",
+						"text": "你怎么又迟到了？",
+						"reading": "nǐ zěnme yòu chídào le?",
+						"translation": "Kenapa kamu lewat lagi?",
+						"focus": "怎么",
+						"distractors": [
+							"怎样",
+							"什么",
+							"哪"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"怎样"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "疑问代词的非疑问用法 (任指, 不定指)",
+			"lesson": {
+				"id": "hsk3-question-words-indefinite",
+				"level": "hsk-3",
+				"title": "Kata tanya yang tidak bertanya: apa-apa, sesiapa, mana-mana dan sesuatu",
+				"summary": "Kata tanya yang diikuti 都 atau 也 bermaksud mana-mana atau semua (什么都, 谁都); kata tanya sama yang diulang menghubungkan dua klausa; dan dalam ayat penyata, kata tanya boleh bermaksud sesuatu, suatu tempat atau seseorang.",
+				"pattern": [
+					"QW + 都 / 也 + (不 / 没) + V (QW = kata tanya)",
+					"…QW…, 就…QW…",
+					"V + 点儿 + 什么 / 在哪儿 + V"
+				],
+				"body": [
+					"Kata tanya tidak semestinya bertanya. Di depan 都 atau 也, kata tanya bermaksud mana-mana atau semua, dan dengan 不 atau 没 maksudnya tiada apa-apa, tiada sesiapa atau tidak ke mana-mana: 他什么都不想吃, 谁都知道这件事, 周末我哪儿也没去, 怎么走都可以. Kata tanya berada sebelum 都 atau 也, di depan kata kerja. Bahasa Melayu sering menggunakan bentuk lain untuk maksud ini, seperti apa-apa dan sesiapa; bahasa Cina mengekalkan kata tanya yang sama.",
+					"Kata tanya yang sama boleh muncul dalam dua klausa yang dihubungkan dengan 就, dan kedua-duanya merujuk kepada perkara yang sama: 你想吃什么就吃什么 (makanlah apa-apa sahaja yang kamu mahu). Dalam ayat penyata, kata tanya juga boleh mewakili sesuatu, suatu tempat atau seseorang yang tidak dinamakan: 吃点儿什么吧, 我好像在哪儿见过他.",
+					"Contoh perbandingan ialah soalan biasa: 你周末去哪儿了？ Di sini 哪儿 bertanya tentang tempat dan memerlukan jawapan. Dengan 都 atau 也, dalam pola berganda, atau dalam ayat penyata, kata tanya tidak bertanya apa-apa. Kesilapan biasa: membiarkan kata tanya selepas kata kerja (我都不想吃什么); sebutlah 我什么都不想吃."
+				],
+				"examples": [
+					{
+						"id": "hsk3-question-words-indefinite-1",
+						"text": "他什么都不想吃。",
+						"reading": "tā shénme dōu bù xiǎng chī.",
+						"translation": "Dia tidak mahu makan apa-apa pun.",
+						"focus": "都",
+						"distractors": [
+							"还",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-2",
+						"text": "周末我哪儿也没去。",
+						"reading": "zhōumò wǒ nǎr yě méi qù.",
+						"translation": "Saya tidak pergi ke mana-mana pun pada hujung minggu.",
+						"focus": "哪儿",
+						"distractors": [
+							"什么",
+							"谁",
+							"几"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-words-indefinite-3",
+						"text": "谁都知道这件事。",
+						"reading": "shéi dōu zhīdào zhè jiàn shì.",
+						"translation": "Semua orang tahu tentang perkara ini.",
+						"focus": "谁",
+						"distractors": [
+							"什么",
+							"哪儿",
+							"几"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-words-indefinite-4",
+						"text": "你想吃什么就吃什么。",
+						"reading": "nǐ xiǎng chī shénme jiù chī shénme.",
+						"translation": "Makanlah apa-apa sahaja yang kamu mahu.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"都",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-5",
+						"text": "去车站怎么走都可以。",
+						"reading": "qù chēzhàn zěnme zǒu dōu kěyǐ.",
+						"translation": "Untuk ke stesen, ikut jalan mana-mana pun boleh.",
+						"focus": "怎么",
+						"distractors": [
+							"什么",
+							"为什么",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-6",
+						"text": "我好像在哪儿见过他。",
+						"reading": "wǒ hǎoxiàng zài nǎr jiàn guo tā.",
+						"translation": "Saya rasa macam pernah nampak dia di suatu tempat.",
+						"focus": "哪儿",
+						"distractors": [
+							"什么",
+							"谁",
+							"几"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-question-words-indefinite-7",
+						"text": "你饿了就吃点儿什么吧。",
+						"reading": "nǐ è le jiù chī diǎnr shénme ba.",
+						"translation": "Kalau kamu lapar, makanlah sesuatu.",
+						"focus": "什么",
+						"distractors": [
+							"哪儿",
+							"谁",
+							"怎么"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-question-words-indefinite-8",
+						"text": "你周末去哪儿了？",
+						"reading": "nǐ zhōumò qù nǎr le?",
+						"translation": "Kamu pergi ke mana pada hujung minggu?",
+						"focus": "哪儿",
+						"distractors": [
+							"什么",
+							"谁",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "人称代词 (别人, 咱们)",
+			"lesson": {
+				"id": "hsk3-bieren-zanmen",
+				"level": "hsk-3",
+				"title": "别人 (orang lain) dan 咱们 (kita)",
+				"summary": "别人 bermaksud orang lain dan berdiri sendiri sebagai kata ganti nama; 咱们 bermaksud kita dan sentiasa merangkumi orang yang diajak bercakap.",
+				"pattern": [
+					"别人 (+ 的 + N)",
+					"V + 别人",
+					"咱们 + V (+ 吧)"
+				],
+				"body": [
+					"别人 (biéren) bermaksud orang lain, iaitu sesiapa selain orang yang diperkatakan. Kata ini berfungsi seperti kata ganti nama: sebagai subjek (别人都走了), sebagai objek (他总是想着别人) dan di depan 的 (别人的东西). 咱们 (zánmen) sepadan dengan kita dan sentiasa merangkumi pendengar; kata ini lazim dalam bahasa Cina lisan di utara: 咱们一起去吃饭吧, 咱们班.",
+					"Contoh perbandingan menggunakan 我们 (Tahap 1): 老师，我们先走了，您慢慢吃. Penutur beredar dan guru tinggal, maka pendengar tidak termasuk dan 咱们 salah; 我们 boleh merangkumi atau mengecualikan pendengar. Jadi, 我们 boleh bermaksud kita atau kami, manakala 咱们 bukan kami.",
+					"Kesilapan biasa: menggunakan 别的 secara bersendirian untuk orang (别的都走了 bagi maksud orang lain sudah pergi). 别的 memerlukan kata nama atau bermaksud benda lain; untuk orang, sebutlah 别人 atau 别的人."
+				],
+				"examples": [
+					{
+						"id": "hsk3-bieren-zanmen-1",
+						"text": "这是别人的东西，你不能拿。",
+						"reading": "zhè shì biéren de dōngxi, nǐ bù néng ná.",
+						"translation": "Ini barang orang lain; kamu tidak boleh mengambilnya.",
+						"focus": "别人",
+						"distractors": [
+							"吗",
+							"很",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-2",
+						"text": "咱们一起去吃饭吧。",
+						"reading": "zánmen yìqǐ qù chī fàn ba.",
+						"translation": "Marilah kita pergi makan bersama-sama.",
+						"focus": "咱们",
+						"distractors": [
+							"别的",
+							"这些",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-3",
+						"text": "别人都走了，只有他还在。",
+						"reading": "biéren dōu zǒu le, zhǐyǒu tā hái zài.",
+						"translation": "Orang lain semuanya sudah pergi; hanya dia yang masih ada.",
+						"focus": "别人",
+						"distractors": [
+							"别的",
+							"吗",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-4",
+						"text": "咱们班的同学都很友好。",
+						"reading": "zánmen bān de tóngxué dōu hěn yǒuhǎo.",
+						"translation": "Rakan-rakan sekelas kita semuanya peramah.",
+						"focus": "咱们",
+						"distractors": [
+							"它们",
+							"吗",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-5",
+						"text": "你要多听听别人的意见。",
+						"reading": "nǐ yào duō tīngting biéren de yìjiàn.",
+						"translation": "Kamu patut lebih banyak mendengar pendapat orang lain.",
+						"focus": "别人",
+						"distractors": [
+							"这么",
+							"们",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bieren-zanmen-6",
+						"text": "老师，我们先走了，您慢慢吃。",
+						"reading": "lǎoshī, wǒmen xiān zǒu le, nín mànmàn chī.",
+						"translation": "Cikgu, kami pergi dahulu; silakan makan perlahan-lahan.",
+						"focus": "我们",
+						"distractors": [
+							"咱们",
+							"这些",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"别人",
+					"咱们"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "指示代词 (别的, 其他)",
+			"lesson": {
+				"id": "hsk3-biede-qita",
+				"level": "hsk-3",
+				"title": "别的 dan 其他: benda lain, orang lain",
+				"summary": "别的 dan 其他 kedua-duanya bermaksud lain; 别的 boleh berdiri sendiri untuk benda lain, dan 其他 sering bermaksud selebihnya daripada kumpulan yang sudah diketahui.",
+				"pattern": [
+					"别的 + N / 别的 (bersendirian)",
+					"其他 + N / 其他的",
+					"除了 A，其他 + N + 都…"
+				],
+				"body": [
+					"别的 (bié de) bermaksud lain. Kata ini diletakkan di depan kata nama (别的颜色) atau berdiri sendiri untuk benda lain (你还想要别的吗？). Perhatikan urutannya: bahasa Melayu menyebut warna lain, dengan lain di belakang. 其他 (qítā) juga bermaksud lain dan biasanya merujuk kepada selebihnya daripada kumpulan yang sudah diketahui: 其他同学都回家了, 除了小王，其他人都来了. Apabila berdiri sendiri, 其他 mengambil 的: 其他的都没买.",
+					"Contoh perbandingan menggunakan 别人 (baris 7): 我没有把这件事告诉别人. Untuk orang lain, 别人 ialah kata ganti namanya; 别的 dan 其他 memerlukan kata nama seperti 人 untuk merujuk kepada orang.",
+					"Kesilapan biasa: meletakkan 别人 di depan kata nama seolah-olah bermaksud lain (别人颜色). Gunakan 别的颜色 atau 其他颜色."
+				],
+				"examples": [
+					{
+						"id": "hsk3-biede-qita-1",
+						"text": "你还想要别的吗？",
+						"reading": "nǐ hái xiǎng yào bié de ma?",
+						"translation": "Kamu mahu apa-apa lagi yang lain?",
+						"focus": "别的",
+						"distractors": [
+							"别",
+							"这么",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-2",
+						"text": "我不喜欢这个颜色，有别的颜色吗？",
+						"reading": "wǒ bù xǐhuan zhège yánsè, yǒu bié de yánsè ma?",
+						"translation": "Saya tidak suka warna ini; ada warna lain?",
+						"focus": "别的",
+						"distractors": [
+							"别人",
+							"别",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-3",
+						"text": "其他同学都回家了。",
+						"reading": "qítā tóngxué dōu huí jiā le.",
+						"translation": "Murid-murid yang lain semuanya sudah pulang.",
+						"focus": "其他",
+						"distractors": [
+							"别人",
+							"别",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-4",
+						"text": "除了小王，其他人都来了。",
+						"reading": "chúle Xiǎo Wáng, qítā rén dōu lái le.",
+						"translation": "Selain Xiao Wang, semua orang lain sudah datang.",
+						"focus": "其他",
+						"distractors": [
+							"别人",
+							"那么",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-5",
+						"text": "我只买了水果，其他的都没买。",
+						"reading": "wǒ zhǐ mǎi le shuǐguǒ, qítā de dōu méi mǎi.",
+						"translation": "Saya hanya membeli buah-buahan; yang lain semuanya tidak saya beli.",
+						"focus": "其他",
+						"distractors": [
+							"吗",
+							"很",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-biede-qita-6",
+						"text": "我没有把这件事告诉别人。",
+						"reading": "wǒ méiyǒu bǎ zhè jiàn shì gàosu biéren.",
+						"translation": "Saya tidak memberitahu orang lain tentang perkara ini.",
+						"focus": "别人",
+						"distractors": [
+							"别的",
+							"其他",
+							"们"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"别的",
+					"其他"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "名量词 (把, 双, 张, 种, 层, 封, 页, 辆, 节, 所, 班, 段, 头, 句)",
+			"lesson": {
+				"id": "hsk3-measure-words-objects",
+				"level": "hsk-3",
+				"title": "Penjodoh bilangan benda, tempat, kenderaan dan tutur kata: 把 双 张 种 层 封 页 辆 节 所 班 段 头 句",
+				"summary": "Setiap penjodoh bilangan berada di antara nombor atau 这/那 dengan kata nama, dan sesuai dengan jenis benda tertentu: 把 untuk benda berpemegang, 张 untuk benda leper, 辆 untuk kenderaan, 句 untuk ayat.",
+				"pattern": [
+					"nombor / 这 / 那 + penjodoh bilangan + N",
+					"一把雨伞, 两张票, 几辆车, 一句话"
+				],
+				"body": [
+					"把 (bǎ) untuk benda yang dipegang pada pemegangnya: 一把雨伞, 一把椅子. 双 (shuāng) bermaksud sepasang: 一双鞋, 一双筷子. 张 (zhāng) untuk benda leper: 一张票, 一张纸, 一张桌子. 种 (zhǒng) bermaksud jenis: 这种楼. 层 (céng) ialah tingkat atau lapisan: 六层. 封 (fēng) untuk surat, 页 (yè) untuk halaman: 一封三页的信. 辆 (liàng) untuk kenderaan: 几辆车.",
+					"节 (jié) membilang waktu pelajaran: 这节课. 所 (suǒ) untuk sekolah dan hospital: 那所大学. 班 (bān) membilang perjalanan berjadual bas, kereta api atau kapal terbang: 下一班车. 段 (duàn) ialah satu bahagian atau petikan: 这段路, 这段话. 头 (tóu) untuk haiwan besar: 一头牛. 句 (jù) membilang ayat: 一句话.",
+					"Bahasa Melayu juga mempunyai penjodoh bilangan, tetapi pembahagiannya berbeza: 张 merangkumi tiket, kertas dan juga meja, dan selepas 这/那 bahasa Cina lazimnya masih memerlukan penjodoh bilangan. Contoh perbandingan menggunakan 位 (Tahap 2), penjodoh bilangan yang sopan untuk orang: 一位新同学. Dalam ayat yang sama, 班 ialah kata nama (kelas), bukan penjodoh bilangan untuk perjalanan bas. Kesilapan biasa: menggunakan 个 atau penjodoh bilangan yang salah untuk kenderaan dan haiwan (一个车, 一张牛); sebutlah 一辆车, 一头牛."
+				],
+				"examples": [
+					{
+						"id": "hsk3-measure-words-objects-1",
+						"text": "外面下雨了，你带一把雨伞吧。",
+						"reading": "wàimian xià yǔ le, nǐ dài yì bǎ yǔsǎn ba.",
+						"translation": "Hujan turun di luar; bawalah sekaki payung.",
+						"focus": "把",
+						"distractors": [
+							"本",
+							"头",
+							"封"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-2",
+						"text": "我买了两张下一班车的票。",
+						"reading": "wǒ mǎi le liǎng zhāng xià yì bān chē de piào.",
+						"translation": "Saya membeli dua keping tiket untuk bas yang berikutnya.",
+						"focus": "班",
+						"distractors": [
+							"双",
+							"封",
+							"页"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-3",
+						"text": "这种楼一般有六层。",
+						"reading": "zhè zhǒng lóu yìbān yǒu liù céng.",
+						"translation": "Bangunan jenis ini biasanya mempunyai enam tingkat.",
+						"focus": "层",
+						"distractors": [
+							"节",
+							"页",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-4",
+						"text": "第一节课八点开始。",
+						"reading": "dì yī jié kè bā diǎn kāishǐ.",
+						"translation": "Waktu pelajaran pertama bermula pada pukul lapan.",
+						"focus": "节",
+						"distractors": [
+							"辆",
+							"封",
+							"头"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-5",
+						"text": "这封信有三页，是那所大学寄来的。",
+						"reading": "zhè fēng xìn yǒu sān yè, shì nà suǒ dàxué jìlai de.",
+						"translation": "Surat ini setebal tiga halaman; universiti itulah yang mengirimnya.",
+						"focus": "封",
+						"distractors": [
+							"张",
+							"双",
+							"辆"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-6",
+						"text": "路上有一头牛，后面的几辆车都停下来了。",
+						"reading": "lù shang yǒu yì tóu niú, hòumian de jǐ liàng chē dōu tíng xiàlai le.",
+						"translation": "Ada seekor lembu di jalan, dan beberapa buah kereta di belakangnya semuanya berhenti.",
+						"focus": "头",
+						"distractors": [
+							"张",
+							"把",
+							"封"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-7",
+						"text": "这段话里有一句我不懂。",
+						"reading": "zhè duàn huà li yǒu yí jù wǒ bù dǒng.",
+						"translation": "Dalam petikan ini ada satu ayat yang saya tidak faham.",
+						"focus": "段",
+						"distractors": [
+							"双",
+							"辆",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-objects-8",
+						"text": "我们班有一位新同学。",
+						"reading": "wǒmen bān yǒu yí wèi xīn tóngxué.",
+						"translation": "Ada seorang murid baharu di kelas kami.",
+						"focus": "位",
+						"distractors": [
+							"头",
+							"把",
+							"辆"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "名量词 (公斤, 斤, 角, 毛, 刻, 米; 借用 碗, 盘)",
+			"lesson": {
+				"id": "hsk3-measure-words-units",
+				"level": "hsk-3",
+				"title": "Unit dan penjodoh bilangan pinjaman: 公斤 斤 角 毛 刻 米, 碗 盘",
+				"summary": "公斤 dan 斤 untuk berat, 角 dan 毛 membilang persepuluh yuan, 刻 ialah suku jam, 米 ialah meter, dan 碗 serta 盘 meminjam mangkuk dan pinggan sebagai penjodoh bilangan.",
+				"pattern": [
+					"nombor + 公斤 / 斤 / 米 (+ N)",
+					"…块 / 元 + nombor + 毛 / 角",
+					"nombor + 碗 / 盘 + N"
+				],
+				"body": [
+					"公斤 (gōngjīn) ialah kilogram dan 斤 (jīn) ialah setengah kilogram, unit yang biasa di pasar di China: 两斤苹果. Jangan samakan 斤 ini dengan kati di Malaysia, yang beratnya kira-kira 600 gram. 米 (mǐ) ialah meter; tinggi badan disebut 一米八 (1.8 meter). 刻 (kè) ialah suku jam: 三点一刻 (3:15), 三点三刻 (3:45).",
+					"Wang: 1 元 = 10 角 = 100 分. Dalam pertuturan, 块 menggantikan 元 dan 毛 menggantikan 角: 三块五毛 dalam pertuturan, 三元五角 dalam tulisan. Penjodoh bilangan pinjaman menggunakan bekas, seperti semangkuk dan sepinggan dalam bahasa Melayu: 一碗米饭, 一盘饺子.",
+					"Contoh perbandingan menggunakan 分钟 (Tahap 1): 二十分钟. 分 membilang minit dan boleh digunakan dengan sebarang nombor; 刻 hanya membilang suku jam, jadi sebutlah 一刻 atau 三刻, jangan sekali-kali 二十刻. Kesilapan biasa: mencampurkan kata wang lisan dengan kata wang tulisan (三元五毛). Pasangkan 块 dengan 毛 dan 元 dengan 角."
+				],
+				"examples": [
+					{
+						"id": "hsk3-measure-words-units-1",
+						"text": "我想买两斤苹果。",
+						"reading": "wǒ xiǎng mǎi liǎng jīn píngguǒ.",
+						"translation": "Saya mahu membeli sekilogram epal (dua kali setengah kilogram).",
+						"focus": "斤",
+						"distractors": [
+							"米",
+							"刻",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-2",
+						"text": "这个箱子有二十公斤。",
+						"reading": "zhège xiāngzi yǒu èrshí gōngjīn.",
+						"translation": "Beg pakaian ini beratnya dua puluh kilogram.",
+						"focus": "公斤",
+						"distractors": [
+							"刻",
+							"角",
+							"双"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-3",
+						"text": "一个面包三块五毛。",
+						"reading": "yí ge miànbāo sān kuài wǔ máo.",
+						"translation": "Harga sebuku roti ialah tiga yuan lima puluh sen.",
+						"focus": "毛",
+						"distractors": [
+							"刻",
+							"米",
+							"斤"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-4",
+						"text": "这张票三元五角。",
+						"reading": "zhè zhāng piào sān yuán wǔ jiǎo.",
+						"translation": "Harga tiket ini 3.50 yuan.",
+						"focus": "角",
+						"distractors": [
+							"刻",
+							"米",
+							"碗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-5",
+						"text": "现在是三点一刻。",
+						"reading": "xiànzài shì sān diǎn yí kè.",
+						"translation": "Sekarang pukul tiga suku.",
+						"focus": "刻",
+						"distractors": [
+							"毛",
+							"米",
+							"斤"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-6",
+						"text": "他有一米八高。",
+						"reading": "tā yǒu yì mǐ bā gāo.",
+						"translation": "Tingginya 1.8 meter.",
+						"focus": "米",
+						"distractors": [
+							"斤",
+							"刻",
+							"公斤"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-words-units-7",
+						"text": "他吃了一碗米饭和一盘饺子。",
+						"reading": "tā chī le yì wǎn mǐfàn hé yì pán jiǎozi.",
+						"translation": "Dia makan semangkuk nasi dan sepinggan ladu.",
+						"focus": "盘",
+						"distractors": [
+							"张",
+							"双",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-measure-words-units-8",
+						"text": "我等了你二十分钟。",
+						"reading": "wǒ děng le nǐ èrshí fēnzhōng.",
+						"translation": "Saya menunggu kamu selama dua puluh minit.",
+						"focus": "分",
+						"distractors": [
+							"刻",
+							"毛",
+							"米"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "动量词 (口, 回, 遍, 声)",
+			"lesson": {
+				"id": "hsk3-verbal-measures",
+				"level": "hsk-3",
+				"title": "Penjodoh bilangan perbuatan: 口, 回, 遍 dan 声",
+				"summary": "Selepas kata kerja, 口 membilang suapan atau teguk, 回 membilang kali, 遍 membilang ulangan lengkap dari awal hingga akhir, dan 声 membilang bunyi atau kata-kata yang pendek.",
+				"pattern": [
+					"V + (了) + nombor + 口 / 回 / 遍 / 声 (+ O)",
+					"V + kata ganti nama + 一声"
+				],
+				"body": [
+					"Penjodoh bilangan perbuatan membilang berapa kali sesuatu perbuatan berlaku. 口 (kǒu) membilang suapan atau teguk: 喝了一口茶, 尝了一口. 回 (huí) ialah kata lisan untuk kali, seperti 次: 我去过两回. 遍 (biàn) membilang ulangan lengkap dari awal hingga akhir: 读三遍, 看了两遍. 声 (shēng) membilang bunyi atau kata yang pendek: 笑了一声, 跟我说一声 (beritahu saya).",
+					"Nombor dan penjodoh bilangan mengikuti kata kerja (dan 了 atau 过). Objek kata nama biasanya datang selepasnya (喝了一口茶), tetapi kata ganti nama datang sebelumnya: 叫了我一声.",
+					"Contoh perbandingan menggunakan 次 (Tahap 2): 游三次泳. 次 sekadar membilang berapa kali sesuatu berlaku; 遍 menambah maksud melakukan keseluruhannya sampai habis, jadi 游三遍泳 salah. Kata kali dalam bahasa Melayu boleh digunakan untuk kedua-duanya, jadi berhati-hatilah. Kesilapan biasa: menggunakan 遍 untuk pergi ke sesuatu tempat (去过两遍上海); sebutlah 两次 atau 两回."
+				],
+				"examples": [
+					{
+						"id": "hsk3-verbal-measures-1",
+						"text": "他喝了一口茶。",
+						"reading": "tā hē le yì kǒu chá.",
+						"translation": "Dia minum seteguk teh.",
+						"focus": "口",
+						"distractors": [
+							"页",
+							"声",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-2",
+						"text": "老师让我们把课文读三遍。",
+						"reading": "lǎoshī ràng wǒmen bǎ kèwén dú sān biàn.",
+						"translation": "Cikgu menyuruh kami membaca teks itu tiga kali dari awal hingga akhir.",
+						"focus": "遍",
+						"distractors": [
+							"口",
+							"声",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-3",
+						"text": "那家饭馆我去过两回。",
+						"reading": "nà jiā fànguǎn wǒ qù guo liǎng huí.",
+						"translation": "Saya sudah dua kali pergi ke restoran itu.",
+						"focus": "回",
+						"distractors": [
+							"遍",
+							"口",
+							"声"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-verbal-measures-4",
+						"text": "到家了跟我说一声。",
+						"reading": "dào jiā le gēn wǒ shuō yì shēng.",
+						"translation": "Beritahu saya apabila kamu sudah sampai di rumah.",
+						"focus": "声",
+						"distractors": [
+							"口",
+							"张",
+							"双"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-5",
+						"text": "她笑了一声，没说话。",
+						"reading": "tā xiào le yì shēng, méi shuō huà.",
+						"translation": "Dia ketawa sekali dan tidak berkata apa-apa.",
+						"focus": "声",
+						"distractors": [
+							"口",
+							"遍",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-6",
+						"text": "我尝了一口，太辣了。",
+						"reading": "wǒ cháng le yì kǒu, tài là le.",
+						"translation": "Saya merasa sesuap; pedas sangat.",
+						"focus": "口",
+						"distractors": [
+							"声",
+							"页",
+							"张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-verbal-measures-7",
+						"text": "我每个星期游三次泳。",
+						"reading": "wǒ měi ge xīngqī yóu sān cì yǒng.",
+						"translation": "Saya berenang tiga kali setiap minggu.",
+						"focus": "次",
+						"distractors": [
+							"口",
+							"声",
+							"遍"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "量词重叠 (个个, 张张)",
+			"lesson": {
+				"id": "hsk3-measure-reduplication",
+				"level": "hsk-3",
+				"title": "Penjodoh bilangan berganda: 个个, 张张 bermaksud setiap satu",
+				"summary": "Penjodoh bilangan yang digandakan seperti 个个 atau 张张 bermaksud setiap satu tanpa kecuali; bentuk ini berada di depan kata kerja, biasanya bersama 都.",
+				"pattern": [
+					"N + MM + 都 + predikat (M = penjodoh bilangan)",
+					"个个 / 张张 / 本本 / 样样 / 天天"
+				],
+				"body": [
+					"Menggandakan penjodoh bilangan memberikan maksud setiap satu tanpa kecuali: 同学个个都很努力, 照片张张都很好看. Penjodoh bilangan lain juga boleh digandakan: 本本 (setiap buku), 样样 (setiap jenis), 件件 (setiap helai atau perkara). Kata masa digandakan dengan cara yang sama: 天天 (setiap hari). Penjodoh bilangan berganda datang selepas benda yang dibilang dan sebelum kata kerja, dan biasanya digunakan bersama 都. Jangan kelirukan bentuk ini dengan kata ganda Melayu seperti buku-buku, yang bermaksud banyak, bukan setiap satu.",
+					"Contoh perbandingan menggunakan 每 (Tahap 2): 每个人都有自己的爱好. 每 biasanya memerlukan penjodoh bilangan selepasnya (kata seperti hari dan tahun tidak memerlukannya) dan berada di depan kata nama; penjodoh bilangan berganda menggantikan 每 + penjodoh bilangan dan mengikuti kata nama.",
+					"Kesilapan biasa: meletakkan penjodoh bilangan berganda selepas kata kerja (我喜欢张张照片). Sebutlah 这些照片我张张都喜欢 atau 每张照片我都喜欢."
+				],
+				"examples": [
+					{
+						"id": "hsk3-measure-reduplication-1",
+						"text": "我们班的同学个个都很努力。",
+						"reading": "wǒmen bān de tóngxué gègè dōu hěn nǔlì.",
+						"translation": "Murid di kelas kami rajin belaka, setiap seorang.",
+						"focus": "个个",
+						"distractors": [
+							"个",
+							"每",
+							"张张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-2",
+						"text": "这些照片张张都很好看。",
+						"reading": "zhèxiē zhàopiàn zhāngzhāng dōu hěn hǎokàn.",
+						"translation": "Gambar-gambar ini cantik belaka, setiap satu.",
+						"focus": "张张",
+						"distractors": [
+							"张",
+							"本本",
+							"每"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-3",
+						"text": "他做的菜样样都好吃。",
+						"reading": "tā zuò de cài yàngyàng dōu hǎochī.",
+						"translation": "Setiap jenis masakan yang dibuatnya sedap.",
+						"focus": "样样",
+						"distractors": [
+							"样",
+							"每",
+							"张张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-4",
+						"text": "书架上的书本本都是新的。",
+						"reading": "shūjià shang de shū běnběn dōu shì xīn de.",
+						"translation": "Buku di rak itu baharu belaka, setiap satu.",
+						"focus": "本本",
+						"distractors": [
+							"张张",
+							"每",
+							"本"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-measure-reduplication-5",
+						"text": "他天天早上去跑步。",
+						"reading": "tā tiāntiān zǎoshang qù pǎobù.",
+						"translation": "Dia pergi berlari pada waktu pagi setiap hari.",
+						"focus": "天天",
+						"distractors": [
+							"天",
+							"每",
+							"张张"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-measure-reduplication-6",
+						"text": "每个人都有自己的爱好。",
+						"reading": "měi ge rén dōu yǒu zìjǐ de àihào.",
+						"translation": "Setiap orang mempunyai hobi masing-masing.",
+						"focus": "每",
+						"distractors": [
+							"个个",
+							"张张",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "程度副词 (比较, 更, 还, 越)",
+			"lesson": {
+				"id": "hsk3-degree-adverbs-comparative",
+				"level": "hsk-3",
+				"title": "Adverba darjah untuk perbandingan: 比较, 更, 还 dan 越",
+				"summary": "比较 bermaksud agak, 更 bermaksud lebih lagi, 还 bermaksud lebih lagi dalam ayat 比 atau boleh tahan di depan 不错, dan 越……越 bermaksud makin … makin.",
+				"pattern": [
+					"A + 比较 / 更 + Adj / V",
+					"A + 比 B + 还 + Adj；A + 还 + 不错 / 可以",
+					"A + 越 + V + 越 + Adj"
+				],
+				"body": [
+					"比较 (bǐjiào) memberikan darjah yang sederhana, iaitu agak: 今天比较冷. 更 (gèng) bermaksud lebih lagi dan membayangkan perbandingan dengan sesuatu yang sudah disebut: 我喜欢春天，更喜欢秋天. 还 (hái) sebagai adverba darjah mempunyai dua kegunaan: dalam ayat 比, 还 bermaksud lebih lagi, sering dengan rasa hairan (今天比昨天还热); di depan 不错 atau 可以, 还 bermaksud boleh tahan, tidak teruk (这个饭馆的菜还不错).",
+					"越 (yuè) digunakan dua kali: 越 + kata kerja + 越 + kata adjektif menyatakan satu perkara bertambah seiring dengan perkara lain, seperti makin … makin dalam bahasa Melayu: 他的汉语越说越好. Frasa tetap 越来越 (semakin) diajarkan bersama frasa tetap yang lain.",
+					"Contoh perbandingan menggunakan 最 (Tahap 2): 他跑得最快. 最 memilih yang teratas dalam satu kumpulan; 更 dan 还 membandingkan dengan satu perkara lain. Kesilapan biasa: meletakkan 很 atau 非常 dalam ayat 比 (今天比昨天很热). Selepas 比, gunakan 更 atau 还, atau jangan letakkan apa-apa."
+				],
+				"examples": [
+					{
+						"id": "hsk3-degree-adverbs-comparative-1",
+						"text": "今天比较冷，多穿点儿衣服。",
+						"reading": "jīntiān bǐjiào lěng, duō chuān diǎnr yīfu.",
+						"translation": "Hari ini agak sejuk; pakailah baju lebih sedikit.",
+						"focus": "比较",
+						"distractors": [
+							"越",
+							"了",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-2",
+						"text": "我喜欢春天，更喜欢秋天。",
+						"reading": "wǒ xǐhuan chūntiān, gèng xǐhuan qiūtiān.",
+						"translation": "Saya suka musim bunga, dan lebih suka lagi musim luruh.",
+						"focus": "更",
+						"distractors": [
+							"越",
+							"了",
+							"有"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-3",
+						"text": "这个饭馆的菜还不错。",
+						"reading": "zhège fànguǎn de cài hái búcuò.",
+						"translation": "Makanan di restoran ini boleh tahan sedapnya.",
+						"focus": "还",
+						"distractors": [
+							"越",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-4",
+						"text": "今天比昨天还热。",
+						"reading": "jīntiān bǐ zuótiān hái rè.",
+						"translation": "Hari ini lebih panas lagi daripada semalam.",
+						"focus": "还",
+						"distractors": [
+							"很",
+							"非常",
+							"越"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-5",
+						"text": "他的汉语越说越好。",
+						"reading": "tā de Hànyǔ yuè shuō yuè hǎo.",
+						"translation": "Makin banyak dia bertutur bahasa Cina, makin baik bahasa Cinanya.",
+						"focus": "越好",
+						"distractors": [
+							"更好",
+							"很好",
+							"好极"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-comparative-6",
+						"text": "我们三个人里，他跑得最快。",
+						"reading": "wǒmen sān ge rén li, tā pǎo de zuì kuài.",
+						"translation": "Antara kami bertiga, dia berlari paling pantas.",
+						"focus": "最",
+						"distractors": [
+							"越",
+							"吗",
+							"在"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"比较",
+					"更",
+					"还",
+					"越"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "程度副词 (特别, 挺, 有些, 极)",
+			"lesson": {
+				"id": "hsk3-degree-adverbs-intensity",
+				"level": "hsk-3",
+				"title": "Adverba darjah untuk kekuatan: 特别, 挺, 有些 dan 极",
+				"summary": "特别 bermaksud sangat atau khususnya, 挺 ialah kata lisan untuk agak, 有些 bermaksud sedikit (biasanya untuk hal yang tidak disukai), dan 极 bermaksud amat sangat, di depan kata adjektif atau dalam Adj + 极了.",
+				"pattern": [
+					"A + 特别 / 挺 / 有些 / 极 + Adj / V",
+					"A + 挺 + Adj + 的",
+					"Adj + 极了；…，特别是 + N"
+				],
+				"body": [
+					"特别 (tèbié) bermaksud sangat atau istimewa: 他对我们特别好. 特别是 + kata nama menonjolkan satu anggota kumpulan, seperti terutamanya: 我喜欢水果，特别是苹果. 挺 (tǐng) ialah kata lisan yang bermaksud agak atau boleh tahan; di akhirnya sering ada 的: 这本书挺有意思的.",
+					"有些 (yǒuxiē) sebagai adverba bermaksud sedikit, seperti 有点儿, biasanya untuk sesuatu yang tidak disukai: 我有些担心他. 极 (jí) bermaksud amat sangat. Di depan kata adjektif, 极 bersifat formal (这一点极重要); selepas kata adjektif, 极了 bersifat lisan dan kuat: 好极了.",
+					"Contoh perbandingan menggunakan 有些 sebagai kata ganti nama (Tahap 1) yang bermaksud sesetengah: 有些人不喜欢吃辣的. Di depan kata nama, 有些 bermaksud sesetengah; di depan kata adjektif atau kata kerja, maksudnya sedikit. Kesilapan biasa: meletakkan 了 selepas 极 + kata adjektif (极好了). Sebutlah 极好 atau 好极了."
+				],
+				"examples": [
+					{
+						"id": "hsk3-degree-adverbs-intensity-1",
+						"text": "我喜欢水果，特别是苹果。",
+						"reading": "wǒ xǐhuan shuǐguǒ, tèbié shì píngguǒ.",
+						"translation": "Saya suka buah-buahan, terutamanya epal.",
+						"focus": "特别",
+						"distractors": [
+							"挺",
+							"极",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-2",
+						"text": "他对我们特别好。",
+						"reading": "tā duì wǒmen tèbié hǎo.",
+						"translation": "Dia sangat baik terhadap kami.",
+						"focus": "特别",
+						"distractors": [
+							"越",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-3",
+						"text": "这本书挺有意思的。",
+						"reading": "zhè běn shū tǐng yǒu yìsi de.",
+						"translation": "Buku ini agak menarik.",
+						"focus": "挺",
+						"distractors": [
+							"越",
+							"着",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-4",
+						"text": "我有些担心他。",
+						"reading": "wǒ yǒuxiē dānxīn tā.",
+						"translation": "Saya sedikit risau akan dia.",
+						"focus": "有些",
+						"distractors": [
+							"越",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-5",
+						"text": "你的主意好极了！",
+						"reading": "nǐ de zhǔyi hǎo jí le!",
+						"translation": "Idea kamu memang hebat sekali!",
+						"focus": "极",
+						"distractors": [
+							"特别",
+							"挺",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-6",
+						"text": "这一点极重要。",
+						"reading": "zhè yì diǎn jí zhòngyào.",
+						"translation": "Perkara ini amat penting.",
+						"focus": "极",
+						"distractors": [
+							"越",
+							"着",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-degree-adverbs-intensity-7",
+						"text": "有些人不喜欢吃辣的。",
+						"reading": "yǒuxiē rén bù xǐhuan chī là de.",
+						"translation": "Sesetengah orang tidak suka makanan pedas.",
+						"focus": "有些",
+						"distractors": [
+							"特别",
+							"挺",
+							"极"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"特别",
+					"挺",
+					"有些",
+					"极"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "范围副词 (就, 一块儿, 一共, 只, 到处, 只是)",
+			"lesson": {
+				"id": "hsk3-scope-adverbs",
+				"level": "hsk-3",
+				"title": "Adverba skop: 就 (hanya), 一块儿, 一共, 只, 到处 dan 只是",
+				"summary": "就 dan 只 mengehadkan kepada hanya, 只是 bermaksud sekadar, 一共 menjumlahkan, 一块儿 bermaksud bersama-sama, dan 到处 bermaksud di mana-mana.",
+				"pattern": [
+					"就 + N / kata ganti nama / nombor；A + 只 + V",
+					"A + 一共 + nombor / 多少",
+					"A + 一块儿 + V；到处 + 都 + …"
+				],
+				"body": [
+					"就 (jiù) boleh bermaksud hanya dan berada di depan kata nama, kata ganti nama atau nombor: 今天就我一个人在家. 只 (zhǐ) bermaksud hanya dan berada di depan kata kerja: 我只有一百块钱. 只是 (zhǐshì) bermaksud sekadar, cuma: 我只是问问. Di antara klausa, 只是 juga boleh bermaksud cumanya, iaitu tetapi yang lembut.",
+					"一共 (yígòng) bermaksud jumlah semuanya dan digunakan dengan nombor atau 多少: 这些东西一共多少钱？ 一块儿 (yíkuàir) ialah kata lisan untuk bersama-sama, seperti 一起: 咱们一块儿去爬山吧. 到处 (dàochù) bermaksud di mana-mana dan biasanya digunakan bersama 都: 到处都是花.",
+					"Contoh perbandingan menggunakan 都 (Tahap 1): 这些菜我都喜欢吃. 都 merangkumi setiap perkara yang disebut sebelumnya; 一共 menjumlahkan perkara menjadi satu angka, jadi memerlukan nombor atau 多少 selepasnya. Kata semuanya dalam bahasa Melayu boleh membawa kedua-dua maksud ini. Kesilapan biasa: meletakkan 只 di depan subjek (只我知道), kerana hanya dalam bahasa Melayu boleh berada di situ (hanya saya tahu). Sebutlah 只有我知道 atau 就我知道."
+				],
+				"examples": [
+					{
+						"id": "hsk3-scope-adverbs-1",
+						"text": "今天就我一个人在家。",
+						"reading": "jīntiān jiù wǒ yí ge rén zài jiā.",
+						"translation": "Hari ini hanya saya seorang di rumah.",
+						"focus": "就",
+						"distractors": [
+							"都",
+							"着",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-2",
+						"text": "咱们一块儿去爬山吧。",
+						"reading": "zánmen yíkuàir qù pá shān ba.",
+						"translation": "Marilah kita pergi mendaki gunung bersama-sama.",
+						"focus": "一块儿",
+						"distractors": [
+							"一共",
+							"一边",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-3",
+						"text": "这些东西一共多少钱？",
+						"reading": "zhèxiē dōngxi yígòng duōshao qián?",
+						"translation": "Berapakah jumlah harga semua barang ini?",
+						"focus": "一共",
+						"distractors": [
+							"到处",
+							"一边",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-4",
+						"text": "我只有一百块钱。",
+						"reading": "wǒ zhǐ yǒu yìbǎi kuài qián.",
+						"translation": "Saya hanya ada seratus yuan.",
+						"focus": "只",
+						"distractors": [
+							"到处",
+							"很",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-5",
+						"text": "春天到了，到处都是花。",
+						"reading": "chūntiān dào le, dàochù dōu shì huā.",
+						"translation": "Musim bunga sudah tiba; bunga ada di mana-mana.",
+						"focus": "到处",
+						"distractors": [
+							"一共",
+							"只是",
+							"一块儿"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-6",
+						"text": "我只是问问，不想买。",
+						"reading": "wǒ zhǐshì wènwen, bù xiǎng mǎi.",
+						"translation": "Saya cuma bertanya; saya tidak mahu membelinya.",
+						"focus": "只是",
+						"distractors": [
+							"一共",
+							"到处",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-scope-adverbs-7",
+						"text": "这些菜我都喜欢吃。",
+						"reading": "zhèxiē cài wǒ dōu xǐhuan chī.",
+						"translation": "Saya suka semua masakan ini.",
+						"focus": "都",
+						"distractors": [
+							"一共",
+							"到处",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"就",
+					"一块儿",
+					"一共",
+					"只",
+					"到处",
+					"只是"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "时间副词 (才, 马上, 先, 一会儿, 刚, 刚刚, 一直)",
+			"lesson": {
+				"id": "hsk3-time-adverbs",
+				"level": "hsk-3",
+				"title": "Adverba masa: 才, 马上, 先, 一会儿, 刚, 刚刚 dan 一直",
+				"summary": "才 menyatakan lebih lewat daripada jangkaan, 马上 segera, 先 dahulu, 一会儿 sebentar lagi, 刚 dan 刚刚 baru sahaja, dan 一直 terus-menerus.",
+				"pattern": [
+					"A + masa + 才 + V",
+					"A + 马上 / 一会儿 + (就) + V",
+					"A + 刚 / 刚刚 / 一直 / 先 + V"
+				],
+				"body": [
+					"才 (cái) selepas kata masa menyatakan bahawa perbuatan berlaku lebih lewat daripada jangkaan: 他七点半才到. 马上 (mǎshàng) bermaksud segera, sering bersama 就 atau 就要: 电影马上就要开始了. 先 (xiān) bermaksud dahulu: 你先坐一下. Kata dahulu biasanya datang selepas kata kerja dalam bahasa Melayu, tetapi 先 berada di depannya. 一会儿 (yíhuìr) di depan kata kerja bermaksud sebentar lagi: 我一会儿就来; selepas kata kerja, maksudnya selama beberapa ketika.",
+					"刚 (gāng) dan 刚刚 (gānggāng) bermaksud baru sahaja, iaitu sebentar tadi: 我刚到家. 刚 ialah adverba dan kekal selepas subjek; 刚刚 juga boleh menjadi kata masa dan berada di depan subjek: 刚刚你去哪儿了？ 一直 (yìzhí) bermaksud berterusan, tanpa henti: 雨一直下了三天.",
+					"Contoh perbandingan menggunakan 已经 (Tahap 2): 我们已经认识很多年了. 已经 menyatakan bahawa satu tahap telah dicapai, tidak kira berapa lama dahulu; 刚 menyatakan sesuatu baru sahaja berlaku, jadi tidak boleh digunakan bersama 很多年. Kesilapan biasa: mengakhiri ayat 刚 dengan 了 (我刚到家了). Sebutlah 我刚到家."
+				],
+				"examples": [
+					{
+						"id": "hsk3-time-adverbs-1",
+						"text": "电影七点开始，他七点半才到。",
+						"reading": "diànyǐng qī diǎn kāishǐ, tā qī diǎn bàn cái dào.",
+						"translation": "Filem bermula pukul tujuh, tetapi pukul tujuh setengah baru dia sampai.",
+						"focus": "才",
+						"distractors": [
+							"都",
+							"很",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-time-adverbs-2",
+						"text": "电影马上就要开始了。",
+						"reading": "diànyǐng mǎshàng jiù yào kāishǐ le.",
+						"translation": "Filem akan bermula sebentar lagi.",
+						"focus": "马上",
+						"distractors": [
+							"刚",
+							"一直",
+							"常常"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-3",
+						"text": "你先坐一下，我去倒茶。",
+						"reading": "nǐ xiān zuò yíxià, wǒ qù dào chá.",
+						"translation": "Duduklah dahulu; saya pergi menuang teh.",
+						"focus": "先",
+						"distractors": [
+							"刚",
+							"已经",
+							"一直"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-4",
+						"text": "你等一下，我一会儿就来。",
+						"reading": "nǐ děng yíxià, wǒ yíhuìr jiù lái.",
+						"translation": "Tunggu ya, sebentar lagi saya datang.",
+						"focus": "一会儿",
+						"distractors": [
+							"刚",
+							"一直",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-5",
+						"text": "我刚到家，你就打电话来了。",
+						"reading": "wǒ gāng dào jiā, nǐ jiù dǎ diànhuà lái le.",
+						"translation": "Saya baru sahaja sampai di rumah apabila kamu menelefon.",
+						"focus": "刚",
+						"distractors": [
+							"一直",
+							"一会儿",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-6",
+						"text": "刚刚你去哪儿了？",
+						"reading": "gānggāng nǐ qù nǎr le?",
+						"translation": "Kamu pergi ke mana tadi?",
+						"focus": "刚刚",
+						"distractors": [
+							"一直",
+							"先",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-time-adverbs-7",
+						"text": "雨一直下了三天。",
+						"reading": "yǔ yìzhí xià le sān tiān.",
+						"translation": "Hujan turun tanpa henti selama tiga hari.",
+						"focus": "一直",
+						"distractors": [
+							"马上",
+							"一会儿",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-time-adverbs-8",
+						"text": "我们已经认识很多年了。",
+						"reading": "wǒmen yǐjīng rènshi hěn duō nián le.",
+						"translation": "Kami sudah bertahun-tahun saling mengenali.",
+						"focus": "已经",
+						"distractors": [
+							"刚",
+							"马上",
+							"一会儿"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"才",
+					"马上",
+					"先",
+					"一会儿",
+					"刚",
+					"刚刚",
+					"一直"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "频率副词 (总, 总是, 又, 常常)",
+			"lesson": {
+				"id": "hsk3-frequency-adverbs",
+				"level": "hsk-3",
+				"title": "Adverba kekerapan: 总, 总是, 常常 dan 又",
+				"summary": "总 dan 总是 bermaksud selalu, setiap kali; 常常 bermaksud sering; dan 又 bermaksud lagi untuk sesuatu yang sudah berlaku atau yang berulang secara tetap.",
+				"pattern": [
+					"A + 总 / 总是 / 常常 + V",
+					"A + 又 + V + 了",
+					"又 + 是 + masa + 了"
+				],
+				"body": [
+					"总 (zǒng) dan 总是 (zǒngshì) bermaksud selalu, setiap kali: 他总是忘带钥匙, 周末他总在家看书. 总 lebih pendek dan lebih lisan. 常常 (chángcháng) bermaksud sering, kurang daripada setiap kali: 我常常跟朋友一起去游泳. Kata selalu dalam pertuturan Melayu kadang-kadang hanya bermaksud sering; dalam hal itu gunakan 常常. Bentuk nafinya ialah 不常.",
+					"又 (yòu) bermaksud lagi untuk sesuatu yang sudah berlaku, biasanya bersama 了: 他昨天又迟到了. 又 juga digunakan untuk sesuatu yang berulang secara tetap: 明天又是星期一了.",
+					"Contoh perbandingan menggunakan 再 (Tahap 1): 我想再看一遍. 再 bermaksud lagi untuk sesuatu yang belum berlaku; 又 bermaksud lagi untuk sesuatu yang sudah berlaku. Bahasa Melayu boleh menggunakan lagi untuk kedua-duanya. Kesilapan biasa: menggunakan 又 untuk kemahuan pada masa hadapan (我想又看一遍) atau 再 untuk peristiwa lampau (他昨天再迟到了)."
+				],
+				"examples": [
+					{
+						"id": "hsk3-frequency-adverbs-1",
+						"text": "他总是忘带钥匙。",
+						"reading": "tā zǒngshì wàng dài yàoshi.",
+						"translation": "Dia selalu sahaja terlupa membawa kunci.",
+						"focus": "总是",
+						"distractors": [
+							"再",
+							"已经",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-frequency-adverbs-2",
+						"text": "他昨天又迟到了。",
+						"reading": "tā zuótiān yòu chídào le.",
+						"translation": "Dia lewat lagi semalam.",
+						"focus": "又",
+						"distractors": [
+							"再",
+							"总是",
+							"常常"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-frequency-adverbs-3",
+						"text": "周末他总在家看书。",
+						"reading": "zhōumò tā zǒng zài jiā kàn shū.",
+						"translation": "Pada hujung minggu dia selalu membaca buku di rumah.",
+						"focus": "总",
+						"distractors": [
+							"再",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-frequency-adverbs-4",
+						"text": "我常常跟朋友一起去游泳。",
+						"reading": "wǒ chángcháng gēn péngyou yìqǐ qù yóuyǒng.",
+						"translation": "Saya sering pergi berenang bersama kawan.",
+						"focus": "常常",
+						"distractors": [
+							"很",
+							"吗",
+							"了"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-frequency-adverbs-5",
+						"text": "明天又是星期一了。",
+						"reading": "míngtiān yòu shì xīngqīyī le.",
+						"translation": "Esok hari Isnin lagi.",
+						"focus": "又",
+						"distractors": [
+							"再",
+							"常常",
+							"总是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-frequency-adverbs-6",
+						"text": "这个电影很好看，我想再看一遍。",
+						"reading": "zhège diànyǐng hěn hǎokàn, wǒ xiǎng zài kàn yí biàn.",
+						"translation": "Filem ini sangat bagus; saya mahu menontonnya sekali lagi.",
+						"focus": "再",
+						"distractors": [
+							"又",
+							"总是",
+							"常常"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"总",
+					"总是",
+					"常常",
+					"又"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "关联副词 (一边)",
+			"lesson": {
+				"id": "hsk3-yibian",
+				"level": "hsk-3",
+				"title": "一边……一边……: melakukan dua perkara serentak",
+				"summary": "一边 di depan setiap satu daripada dua kata kerja menyatakan dua perbuatan berlaku serentak, biasanya oleh orang yang sama.",
+				"pattern": [
+					"A + 一边 + V1 (+ O)，一边 + V2 (+ O)",
+					"A + 边 + V1 + 边 + V2"
+				],
+				"body": [
+					"一边 (yìbiān) digunakan berpasangan: 一边 + kata kerja, 一边 + kata kerja. Pola ini menyatakan satu subjek melakukan dua perbuatan serentak: 他一边听音乐，一边写作业. Bahasa Melayu cukup dengan satu sambil, tetapi 一边 diletakkan di depan kedua-dua kata kerja. Kedua-dua kata kerja mestilah perbuatan yang berlangsung beberapa lama, seperti 听, 看, 走, 唱, 聊. Dengan kata kerja satu suku kata tanpa objek, bentuk lisan sering dipendekkan menjadi 边走边聊.",
+					"Contoh perbandingan menggunakan 着 (Tahap 2) di antara dua kata kerja: 孩子们唱着歌回家了. Dengan V1 + 着 + V2, perbuatan pertama hanyalah cara perbuatan utama dilakukan; dengan 一边……一边……, kedua-dua perbuatan sama penting.",
+					"Kesilapan biasa: menggunakan 一边 dengan perbuatan yang selesai dalam sekelip mata (一边到, 一边开门). Kedua-dua perbuatan mesti berlangsung beberapa lama; biasanya seorang melakukan kedua-duanya, walaupun dua subjek juga boleh (老师一边说，我们一边写)."
+				],
+				"examples": [
+					{
+						"id": "hsk3-yibian-1",
+						"text": "他一边听音乐，一边写作业。",
+						"reading": "tā yìbiān tīng yīnyuè, yìbiān xiě zuòyè.",
+						"translation": "Dia mendengar muzik sambil membuat kerja rumah.",
+						"focus": "一边写",
+						"distractors": [
+							"一起写",
+							"一下写",
+							"写一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-2",
+						"text": "我们一边走一边聊吧。",
+						"reading": "wǒmen yìbiān zǒu yìbiān liáo ba.",
+						"translation": "Marilah kita berbual sambil berjalan.",
+						"focus": "一边走",
+						"distractors": [
+							"一下走",
+							"走一边",
+							"很走"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-3",
+						"text": "妈妈一边做饭，一边唱歌。",
+						"reading": "māma yìbiān zuò fàn, yìbiān chàng gē.",
+						"translation": "Emak memasak sambil menyanyi.",
+						"focus": "一边唱",
+						"distractors": [
+							"一起唱",
+							"一下唱",
+							"唱一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-4",
+						"text": "不要一边吃饭一边看手机。",
+						"reading": "búyào yìbiān chī fàn yìbiān kàn shǒujī.",
+						"translation": "Jangan makan sambil melihat telefon bimbit.",
+						"focus": "一边吃",
+						"distractors": [
+							"一起吃",
+							"一下吃",
+							"吃一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-5",
+						"text": "他一边开车，一边打电话，太危险了。",
+						"reading": "tā yìbiān kāichē, yìbiān dǎ diànhuà, tài wēixiǎn le.",
+						"translation": "Dia memandu sambil bercakap di telefon; bahaya betul.",
+						"focus": "一边打",
+						"distractors": [
+							"一起打",
+							"一下打",
+							"打一边"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-yibian-6",
+						"text": "孩子们唱着歌回家了。",
+						"reading": "háizimen chàng zhe gē huí jiā le.",
+						"translation": "Kanak-kanak itu pulang ke rumah sambil menyanyi (menyanyi sebagai cara mereka pulang).",
+						"focus": "着",
+						"distractors": [
+							"得",
+							"地",
+							"在"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"一边"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "情态副词 (大概, 必须, 差不多, 一定, 好像, 几乎)",
+			"lesson": {
+				"id": "hsk3-modal-adverbs",
+				"level": "hsk-3",
+				"title": "Adverba kemungkinan dan kemestian: 大概, 必须, 差不多, 一定, 好像, 几乎",
+				"summary": "大概 bermaksud barangkali, 必须 mesti, 差不多 lebih kurang sama atau hampir, 一定 pasti, 好像 nampaknya, dan 几乎 hampir-hampir.",
+				"pattern": [
+					"A + 大概 / 好像 / 一定 + V",
+					"A + 必须 + V",
+					"A + 差不多；A + 几乎 + 没 / 每…"
+				],
+				"body": [
+					"大概 (dàgài) bermaksud barangkali: 他大概已经到家了. 好像 (hǎoxiàng) bermaksud nampaknya, macam: 外面好像下雨了. 一定 (yídìng) bermaksud pasti; untuk rancangan seseorang, 一定 menjadi janji (我一定来), dan untuk tekaan, maksudnya tentu (他一定很累了). 必须 (bìxū) bermaksud mesti, wajib: 开车的时候必须小心. Bentuk nafinya ialah 不用 atau 不必, bukan 不必须.",
+					"差不多 (chàbuduō) sebagai predikat bermaksud lebih kurang sama: 颜色差不多; di depan kata kerja, maksudnya hampir: 饭差不多做好了. 几乎 (jīhū) bermaksud hampir, hampir-hampir, dan sering digunakan bersama 没 atau 每: 他几乎没吃东西.",
+					"Contoh perbandingan menggunakan 可能 (Tahap 2): 明天可能会下雨. 可能 menyatakan sesuatu mungkin berlaku; 必须 menyatakan sesuatu mesti berlaku, dan 几乎 menyatakan sesuatu hampir-hampir berlaku. Kesilapan biasa: menggunakan 差不多 atau 几乎 sebagai tekaan tentang masa hadapan (我差不多明天来). Gunakan 大概 atau 可能."
+				],
+				"examples": [
+					{
+						"id": "hsk3-modal-adverbs-1",
+						"text": "他大概已经到家了。",
+						"reading": "tā dàgài yǐjīng dào jiā le.",
+						"translation": "Dia barangkali sudah sampai di rumah.",
+						"focus": "大概",
+						"distractors": [
+							"必须",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-modal-adverbs-2",
+						"text": "开车的时候必须小心。",
+						"reading": "kāichē de shíhou bìxū xiǎoxīn.",
+						"translation": "Kita mesti berhati-hati semasa memandu.",
+						"focus": "必须",
+						"distractors": [
+							"好像",
+							"几乎",
+							"大概"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-3",
+						"text": "这两件衣服的颜色差不多。",
+						"reading": "zhè liǎng jiàn yīfu de yánsè chàbuduō.",
+						"translation": "Warna dua helai baju ini lebih kurang sama.",
+						"focus": "差不多",
+						"distractors": [
+							"几乎",
+							"必须",
+							"大概"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-4",
+						"text": "你放心，我一定来。",
+						"reading": "nǐ fàngxīn, wǒ yídìng lái.",
+						"translation": "Jangan risau, saya pasti datang.",
+						"focus": "一定",
+						"distractors": [
+							"好像",
+							"几乎",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-5",
+						"text": "外面好像下雨了。",
+						"reading": "wàimian hǎoxiàng xià yǔ le.",
+						"translation": "Nampaknya hujan turun di luar.",
+						"focus": "好像",
+						"distractors": [
+							"必须",
+							"几乎",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-modal-adverbs-6",
+						"text": "他几乎没吃东西。",
+						"reading": "tā jīhū méi chī dōngxi.",
+						"translation": "Dia hampir-hampir tidak makan apa-apa.",
+						"focus": "几乎",
+						"distractors": [
+							"必须",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-modal-adverbs-7",
+						"text": "明天可能会下雨。",
+						"reading": "míngtiān kěnéng huì xià yǔ.",
+						"translation": "Hujan mungkin turun esok.",
+						"focus": "可能",
+						"distractors": [
+							"差不多",
+							"几乎",
+							"很"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"大概",
+					"必须",
+					"差不多",
+					"一定",
+					"好像",
+					"几乎"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "语气副词 (当然, 其实, 终于, 才, 就)",
+			"lesson": {
+				"id": "hsk3-mood-adverbs",
+				"level": "hsk-3",
+				"title": "Adverba sikap: 当然, 其实, 终于, serta 才 dan 就 sebagai penegas",
+				"summary": "当然 bermaksud sudah tentu, 其实 sebenarnya, 终于 akhirnya; 才 boleh bermaksud baru (jumlah yang sedikit) atau menegaskan penafian yang kuat, dan 就 boleh menegaskan bahawa sesuatu memang tepat begitu.",
+				"pattern": [
+					"A + 当然 / 其实 / 终于 + V",
+					"才 + nombor；A + 才 + 不 + V + 呢；这才是…",
+					"A + 就 + 在 / 是…"
+				],
+				"body": [
+					"当然 (dāngrán) bermaksud sudah tentu: 你当然要帮他. 其实 (qíshí) bermaksud sebenarnya, dan membetulkan sangkaan orang: 其实他是日本人. 终于 (zhōngyú) bermaksud akhirnya, selepas lama menunggu: 车终于来了.",
+					"才 (cái) mempunyai dua kegunaan sikap. Di depan nombor, 才 bermaksud baru, jumlah yang sedikit: 现在才七点. Dalam 才不……呢 atau 这才是, 才 menegaskan pandangan penutur dengan kuat: 我才不相信他的话呢, 这才是真正的朋友. 就 (jiù) boleh menegaskan bahawa sesuatu memang tepat begitu atau sangat dekat: 我家就在学校旁边.",
+					"Contoh perbandingan menggunakan 就 sebagai penghubung klausa (Tahap 2): 你不去，我就一个人去. 就 yang itu bermaksud kalau begitu, maka; 就 sikap menegaskan fakta. Kesilapan biasa: menggunakan 终于 untuk sesuatu yang datang dengan cepat. 终于 memerlukan penantian atau usaha sebelumnya."
+				],
+				"examples": [
+					{
+						"id": "hsk3-mood-adverbs-1",
+						"text": "他是你的朋友，你当然要帮他。",
+						"reading": "tā shì nǐ de péngyou, nǐ dāngrán yào bāng tā.",
+						"translation": "Dia kawan kamu; sudah tentu kamu patut menolongnya.",
+						"focus": "当然",
+						"distractors": [
+							"几乎",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-mood-adverbs-2",
+						"text": "大家都以为他是中国人，其实他是日本人。",
+						"reading": "dàjiā dōu yǐwéi tā shì Zhōngguó rén, qíshí tā shì Rìběn rén.",
+						"translation": "Semua orang menyangka dia orang China, sebenarnya dia orang Jepun.",
+						"focus": "其实",
+						"distractors": [
+							"当然",
+							"终于",
+							"几乎"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-mood-adverbs-3",
+						"text": "等了一个小时，车终于来了。",
+						"reading": "děng le yí ge xiǎoshí, chē zhōngyú lái le.",
+						"translation": "Selepas sejam menunggu, akhirnya bas datang juga.",
+						"focus": "终于",
+						"distractors": [
+							"几乎",
+							"很",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-4",
+						"text": "现在才七点，你再睡一会儿吧。",
+						"reading": "xiànzài cái qī diǎn, nǐ zài shuì yíhuìr ba.",
+						"translation": "Sekarang baru pukul tujuh; tidurlah sekejap lagi.",
+						"focus": "才",
+						"distractors": [
+							"都",
+							"终于",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-5",
+						"text": "我才不相信他的话呢！",
+						"reading": "wǒ cái bù xiāngxìn tā de huà ne!",
+						"translation": "Memang tidak saya percaya cakap dia!",
+						"focus": "才",
+						"distractors": [
+							"终于",
+							"刚",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-6",
+						"text": "这才是真正的朋友。",
+						"reading": "zhè cái shì zhēnzhèng de péngyou.",
+						"translation": "Inilah baru kawan sejati.",
+						"focus": "才",
+						"distractors": [
+							"刚",
+							"在",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-7",
+						"text": "我家就在学校旁边。",
+						"reading": "wǒ jiā jiù zài xuéxiào pángbiān.",
+						"translation": "Rumah saya betul-betul di sebelah sekolah.",
+						"focus": "就",
+						"distractors": [
+							"终于",
+							"刚",
+							"才"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-mood-adverbs-8",
+						"text": "你不去，我就一个人去。",
+						"reading": "nǐ bú qù, wǒ jiù yí ge rén qù.",
+						"translation": "Kalau kamu tidak pergi, saya pergi seorang diri.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"终于",
+							"刚"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"当然",
+					"其实",
+					"终于",
+					"才",
+					"就"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "否定副词 (不必, 不用)",
+			"lesson": {
+				"id": "hsk3-bubi-buyong",
+				"level": "hsk-3",
+				"title": "不用 dan 不必: tidak perlu",
+				"summary": "不用 dan 不必 kedua-duanya bermaksud tidak perlu; 不用 bersifat lisan, 不必 sedikit lebih formal, dan kedua-duanya ialah bentuk nafi bagi 必须, 得 dan 要.",
+				"pattern": [
+					"A + 不用 / 不必 + V",
+					"不用了 / 不必了"
+				],
+				"body": [
+					"不用 (búyòng) dan 不必 (búbì) menyatakan sesuatu tidak perlu: 你不用担心, 大家不必等我. 不用 ialah bentuk lisan harian; 不必 sedikit lebih formal. Kedua-duanya boleh berdiri sendiri bersama 了 untuk menolak tawaran dengan sopan: 不用了，谢谢.",
+					"Kedua-duanya ialah bentuk nafi bagi 必须 (mesti), 得 (děi, kena) dan 要 (perlu): 明天不用上班. Bentuk nafi 必须 bukan 不必须.",
+					"Contoh perbandingan menggunakan 别 (Tahap 2): 你别忘了带钥匙. 别 melarang atau mengingatkan (jangan); 不用 dan 不必 hanya menyatakan tidak perlu, dan tiada orang yang perlu lupa, jadi 你不用忘了 tidak masuk akal. Kesilapan biasa: menyebut 不必须 untuk maksud tidak perlu."
+				],
+				"examples": [
+					{
+						"id": "hsk3-bubi-buyong-1",
+						"text": "你不用担心，我自己能去。",
+						"reading": "nǐ búyòng dānxīn, wǒ zìjǐ néng qù.",
+						"translation": "Kamu tidak perlu risau; saya boleh pergi sendiri.",
+						"focus": "不用",
+						"distractors": [
+							"没用",
+							"不了",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-2",
+						"text": "你不必为这件事着急。",
+						"reading": "nǐ búbì wèi zhè jiàn shì zháojí.",
+						"translation": "Kamu tidak perlu gelisah kerana hal ini.",
+						"focus": "不必",
+						"distractors": [
+							"不必须",
+							"不了",
+							"没用"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-3",
+						"text": "不用了，谢谢。",
+						"reading": "búyòng le, xièxie.",
+						"translation": "Tidak perlu, terima kasih.",
+						"focus": "不用",
+						"distractors": [
+							"不必须",
+							"不是",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-4",
+						"text": "大家不必等我，先吃吧。",
+						"reading": "dàjiā búbì děng wǒ, xiān chī ba.",
+						"translation": "Semua orang tidak perlu menunggu saya; makanlah dahulu.",
+						"focus": "不必",
+						"distractors": [
+							"不必须",
+							"不了",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-5",
+						"text": "明天是星期六，不用上班。",
+						"reading": "míngtiān shì xīngqīliù, búyòng shàngbān.",
+						"translation": "Esok hari Sabtu, jadi tidak perlu pergi kerja.",
+						"focus": "不用",
+						"distractors": [
+							"不必须",
+							"不了",
+							"没用"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-bubi-buyong-6",
+						"text": "你别忘了带钥匙。",
+						"reading": "nǐ bié wàng le dài yàoshi.",
+						"translation": "Jangan lupa membawa kunci.",
+						"focus": "别",
+						"distractors": [
+							"不用",
+							"不必",
+							"不"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"不用",
+					"不必"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "介词: 引出对象 (为, 向, 关于)",
+			"lesson": {
+				"id": "hsk3-wei-xiang-guanyu",
+				"level": "hsk-3",
+				"title": "为, 向 dan 关于: untuk seseorang, kepada seseorang, tentang sesuatu",
+				"summary": "为 memperkenalkan orang yang mendapat manfaat, 向 orang yang menjadi sasaran perbuatan, dan 关于 topik yang diperkatakan.",
+				"pattern": [
+					"A + 为 + orang + V",
+					"A + 向 + orang + V",
+					"关于 + topik (+ 的 + N)；关于 + topik，…"
+				],
+				"body": [
+					"为 (wèi) memperkenalkan orang yang mendapat manfaat daripada sesuatu perbuatan, iaitu untuk: 妈妈为我们做了一桌子菜, 医生为病人看病. 向 (xiàng) memperkenalkan orang yang dituju oleh perbuatan, iaitu kepada atau daripada: 你应该向他学习, 他向大家介绍了自己的家乡. Frasa ini berada di depan kata kerja, manakala dalam bahasa Melayu frasa untuk kami atau kepada semua biasanya di belakang.",
+					"关于 (guānyú) memperkenalkan topik, iaitu tentang atau mengenai. 关于 boleh berada di depan 的 dan kata nama (一个关于长城的故事) atau membuka ayat dengan koma (关于这件事，大家还有什么问题吗？).",
+					"Contoh perbandingan menggunakan 对 (Tahap 1): 老师对学生很热情. 对 menunjukkan sikap terhadap seseorang; 向 untuk perbuatan yang ditujukan kepada seseorang, 为 untuk manfaat dan 关于 untuk topik. Kesilapan biasa: menggunakan 关于 selepas subjek dan sebelum kata kerja, seperti 我关于这个问题有意见. Letakkan 关于 di awal ayat atau di depan 的 + kata nama, atau gunakan 对."
+				],
+				"examples": [
+					{
+						"id": "hsk3-wei-xiang-guanyu-1",
+						"text": "妈妈为我们做了一桌子菜。",
+						"reading": "māma wèi wǒmen zuò le yì zhuōzi cài.",
+						"translation": "Emak memasak hidangan semeja penuh untuk kami.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-2",
+						"text": "你应该向他学习。",
+						"reading": "nǐ yīnggāi xiàng tā xuéxí.",
+						"translation": "Kamu patut belajar daripada dia.",
+						"focus": "向",
+						"distractors": [
+							"关于",
+							"把",
+							"往"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-3",
+						"text": "他向大家介绍了自己的家乡。",
+						"reading": "tā xiàng dàjiā jièshào le zìjǐ de jiāxiāng.",
+						"translation": "Dia memperkenalkan kampung halamannya kepada semua orang.",
+						"focus": "向",
+						"distractors": [
+							"关于",
+							"往",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-4",
+						"text": "他给我们讲了一个关于长城的故事。",
+						"reading": "tā gěi wǒmen jiǎng le yí ge guānyú Chángchéng de gùshi.",
+						"translation": "Dia menceritakan kepada kami sebuah kisah tentang Tembok Besar China.",
+						"focus": "关于",
+						"distractors": [
+							"为",
+							"向",
+							"跟"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-5",
+						"text": "关于这件事，大家还有什么问题吗？",
+						"reading": "guānyú zhè jiàn shì, dàjiā hái yǒu shénme wèntí ma?",
+						"translation": "Tentang perkara ini, ada apa-apa soalan lagi daripada sesiapa?",
+						"focus": "关于",
+						"distractors": [
+							"向",
+							"把",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-6",
+						"text": "医生为病人看病。",
+						"reading": "yīshēng wèi bìngrén kànbìng.",
+						"translation": "Doktor memberikan rawatan untuk pesakit.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-wei-xiang-guanyu-7",
+						"text": "老师对学生很热情。",
+						"reading": "lǎoshī duì xuéshēng hěn rèqíng.",
+						"translation": "Cikgu itu sangat mesra terhadap murid-murid.",
+						"focus": "对",
+						"distractors": [
+							"关于",
+							"向",
+							"被"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"为",
+					"向",
+					"关于"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "介词: 引出方向、路径 (向)",
+			"lesson": {
+				"id": "hsk3-xiang-direction",
+				"level": "hsk-3",
+				"title": "向 untuk arah: ke arah suatu hala, tempat atau orang",
+				"summary": "向 di depan kata arah atau orang menyatakan hala sesuatu perbuatan; dalam tulisan, 向 juga boleh mengikuti kata kerja gerakan, seperti 飞向.",
+				"pattern": [
+					"向 + 前 / 后 / 左 / 右 / 东… + V",
+					"向 + orang + V (+ 过来 / 过去)",
+					"V + 向 + tempat (bahasa tulisan)"
+				],
+				"body": [
+					"向 (xiàng) menyatakan hala sesuatu perbuatan. Di depan kata arah, 向 berfungsi seperti 往 (Tahap 2): 一直向前走, 向右转, 河水向东流. Dalam bahasa Melayu arah biasanya disebut selepas kata kerja (belok ke kanan), tetapi di sini 向 + arah berada di depan kata kerja. Dalam tulisan, 向 boleh mengikuti kata kerja gerakan satu suku kata: 飞向北京, 走向门口.",
+					"向 juga boleh mengambil orang sebagai sasaran pergerakan: 他向我走过来. 往 paling sesuai dengan tempat atau kata arah, jadi untuk orang sebutlah 往我这儿走; 向 atau 朝 boleh terus diikuti orang.",
+					"Contoh perbandingan menggunakan 从 (Tahap 2): 我们从这个门进去吧. 从 menandakan titik mula atau laluan; 向 menandakan arah pergerakan. Kesilapan biasa: menggunakan 在 untuk arah (在右转). Sebutlah 向右转 atau 往右转."
+				],
+				"examples": [
+					{
+						"id": "hsk3-xiang-direction-1",
+						"text": "一直向前走就到了。",
+						"reading": "yìzhí xiàng qián zǒu jiù dào le.",
+						"translation": "Jalan terus ke hadapan, kamu akan sampai.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"关于",
+							"为"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-2",
+						"text": "到了路口向右转。",
+						"reading": "dào le lùkǒu xiàng yòu zhuǎn.",
+						"translation": "Belok ke kanan apabila sampai di persimpangan.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"为",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-3",
+						"text": "河水向东流。",
+						"reading": "héshuǐ xiàng dōng liú.",
+						"translation": "Air sungai mengalir ke timur.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"为",
+							"关于"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-4",
+						"text": "飞机飞向北京。",
+						"reading": "fēijī fēi xiàng Běijīng.",
+						"translation": "Kapal terbang itu terbang menuju ke Beijing.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"为",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-5",
+						"text": "他向我走过来。",
+						"reading": "tā xiàng wǒ zǒu guòlai.",
+						"translation": "Dia berjalan ke arah saya.",
+						"focus": "向",
+						"distractors": [
+							"对",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-xiang-direction-6",
+						"text": "我们从这个门进去吧。",
+						"reading": "wǒmen cóng zhège mén jìnqu ba.",
+						"translation": "Marilah kita masuk melalui pintu ini.",
+						"focus": "从",
+						"distractors": [
+							"对",
+							"为",
+							"关于"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"向"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "介词: 引出目的、原因 (为了, 为)",
+			"lesson": {
+				"id": "hsk3-weile-wei",
+				"level": "hsk-3",
+				"title": "为了 dan 为: untuk tujuan, kerana sebab",
+				"summary": "为了 memperkenalkan tujuan, iaitu supaya atau demi; 为 memperkenalkan sebab sesuatu perasaan, seperti dalam 为你高兴.",
+				"pattern": [
+					"为了 + tujuan，A + V",
+					"A + 是为了 + tujuan",
+					"A + 为 + sebab + 高兴 / 着急 / 生气"
+				],
+				"body": [
+					"为了 (wèile) memperkenalkan tujuan: untuk, supaya, demi. 为了 boleh membuka ayat (为了学好汉语，他每天听中文歌) atau mengikuti 是 di bahagian akhir (他跑步是为了身体健康). 为了 boleh diikuti frasa kerja atau kata nama: 为了孩子.",
+					"为 (wèi) boleh memperkenalkan sebab sesuatu perasaan, dengan kata seperti 高兴, 着急, 担心 dan 生气: 大家都为你感到高兴, 别为这点儿小事生气.",
+					"Contoh perbandingan menggunakan 因为 (Tahap 2): 因为感冒了，他没去上班. 因为 memberikan sebab yang sudah wujud; 为了 memberikan matlamat. Orang tidak sengaja mendapat selesema, jadi 为了感冒了 salah. Kesilapan biasa: menggunakan 为了 untuk sebab (为了下雨，我们没去). Gunakan 因为."
+				],
+				"examples": [
+					{
+						"id": "hsk3-weile-wei-1",
+						"text": "为了学好汉语，他每天听中文歌。",
+						"reading": "wèile xuéhǎo Hànyǔ, tā měitiān tīng Zhōngwén gē.",
+						"translation": "Untuk menguasai bahasa Cina dengan baik, dia mendengar lagu Cina setiap hari.",
+						"focus": "为了",
+						"distractors": [
+							"因为",
+							"关于",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-weile-wei-2",
+						"text": "他这样做都是为了你。",
+						"reading": "tā zhèyàng zuò dōu shì wèile nǐ.",
+						"translation": "Dia berbuat begini semuanya demi kamu.",
+						"focus": "为了",
+						"distractors": [
+							"向",
+							"被",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-3",
+						"text": "大家都为你感到高兴。",
+						"reading": "dàjiā dōu wèi nǐ gǎndào gāoxìng.",
+						"translation": "Semua orang berasa gembira untuk kamu.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-4",
+						"text": "别为这点儿小事生气。",
+						"reading": "bié wèi zhè diǎnr xiǎo shì shēngqì.",
+						"translation": "Jangan marah kerana perkara sekecil ini.",
+						"focus": "为",
+						"distractors": [
+							"向",
+							"关于",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-5",
+						"text": "为了孩子，她换了一份离家近的工作。",
+						"reading": "wèile háizi, tā huàn le yí fèn lí jiā jìn de gōngzuò.",
+						"translation": "Demi anaknya, dia bertukar ke kerja yang dekat dengan rumah.",
+						"focus": "为了",
+						"distractors": [
+							"关于",
+							"向",
+							"对"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-weile-wei-6",
+						"text": "他跑步是为了身体健康。",
+						"reading": "tā pǎobù shì wèile shēntǐ jiànkāng.",
+						"translation": "Dia berlari demi kesihatan badan.",
+						"focus": "为了",
+						"distractors": [
+							"关于",
+							"向",
+							"把"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-weile-wei-7",
+						"text": "因为感冒了，他没去上班。",
+						"reading": "yīnwèi gǎnmào le, tā méi qù shàngbān.",
+						"translation": "Dia tidak pergi kerja kerana selesema.",
+						"focus": "因为",
+						"distractors": [
+							"为了",
+							"关于",
+							"向"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"为了",
+					"为"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "介词: 引出施事、受事 (把, 被)",
+			"lesson": {
+				"id": "hsk3-ba-bei-prepositions",
+				"level": "hsk-3",
+				"title": "把 dan 被: mendahulukan objek, menamakan pelaku",
+				"summary": "把 meletakkan objek di depan kata kerja untuk menyatakan apa yang dilakukan terhadapnya; 被 menjadikan benda yang terkena perbuatan sebagai subjek dan menamakan pelaku selepas 被.",
+				"pattern": [
+					"A + 把 + O + V + unsur tambahan (了 / 在… / 给… / hasil)",
+					"O + 被 + (pelaku) + V + unsur tambahan"
+				],
+				"body": [
+					"把 (bǎ) membawa objek ke depan kata kerja untuk menyatakan apa yang terjadi padanya: 请把门关上, 我把作业忘在家里了, 你把这本书带给他吧. Kata kerja tidak boleh berdiri sendiri; mesti ada sesuatu selepasnya, seperti hasil (关上), tempat (在家里) atau penerima (给他).",
+					"被 (bèi) membalikkan ayat: benda yang terkena perbuatan menjadi subjek, dan pelaku mengikuti 被: 他被老师批评了, 蛋糕被弟弟吃完了. Pelaku boleh berupa 人 yang tidak ditentukan: 我的自行车被人借走了. Ayat 被 sering menggambarkan sesuatu yang tidak diingini, mirip dengan kena dalam bahasa Melayu lisan (kena marah); ayat pasif dengan di- lebih neutral. Kata nafi dan kata kerja modal berada di depan 把 dan 被: 没把, 不能被.",
+					"Contoh perbandingan menggunakan 给 (Tahap 2): 他给朋友打了一个电话. 给 memperkenalkan orang yang menerima sesuatu; di sini 给 tidak memindahkan objek atau menandakan pelaku. Kesilapan biasa: kata kerja tanpa tambahan selepas 把 atau 被 (我把书看). Tambahkan hasil atau 了: 我把书看完了."
+				],
+				"examples": [
+					{
+						"id": "hsk3-ba-bei-prepositions-1",
+						"text": "请把门关上。",
+						"reading": "qǐng bǎ mén guānshang.",
+						"translation": "Tolong tutup pintu itu.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-2",
+						"text": "我把作业忘在家里了。",
+						"reading": "wǒ bǎ zuòyè wàng zài jiā li le.",
+						"translation": "Saya tertinggal kerja rumah saya di rumah.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-3",
+						"text": "我的自行车被人借走了。",
+						"reading": "wǒ de zìxíngchē bèi rén jiè zǒu le.",
+						"translation": "Basikal saya telah dipinjam orang.",
+						"focus": "被",
+						"distractors": [
+							"把",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-4",
+						"text": "他被老师批评了。",
+						"reading": "tā bèi lǎoshī pīpíng le.",
+						"translation": "Dia dimarahi oleh cikgu.",
+						"focus": "被",
+						"distractors": [
+							"对",
+							"为",
+							"在"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-5",
+						"text": "蛋糕被弟弟吃完了。",
+						"reading": "dàngāo bèi dìdi chī wán le.",
+						"translation": "Kek itu telah dihabiskan oleh adik lelaki saya.",
+						"focus": "被",
+						"distractors": [
+							"把",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-6",
+						"text": "你把这本书带给他吧。",
+						"reading": "nǐ bǎ zhè běn shū dài gěi tā ba.",
+						"translation": "Bawalah buku ini kepada dia.",
+						"focus": "把",
+						"distractors": [
+							"被",
+							"对",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-ba-bei-prepositions-7",
+						"text": "他给朋友打了一个电话。",
+						"reading": "tā gěi péngyou dǎ le yí ge diànhuà.",
+						"translation": "Dia membuat satu panggilan telefon kepada kawannya.",
+						"focus": "给",
+						"distractors": [
+							"把",
+							"被",
+							"关于"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"把",
+					"被"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "介词: 引出凭借、依据 (根据)",
+			"lesson": {
+				"id": "hsk3-genju",
+				"level": "hsk-3",
+				"title": "根据: menurut, berdasarkan",
+				"summary": "根据 memperkenalkan asas bagi sesuatu kenyataan atau keputusan, iaitu menurut atau berdasarkan; sebagai kata nama, maksudnya asas atau bukti.",
+				"pattern": [
+					"根据 + asas，A + V",
+					"A + 根据 + asas + V",
+					"有 / 没有 + 根据"
+				],
+				"body": [
+					"根据 (gēnjù) memperkenalkan maklumat atau peraturan yang menjadi asas sesuatu: 根据这张地图，前面就是火车站. 根据 boleh membuka ayat dengan koma atau mengikuti subjek sebelum kata kerja: 老师根据我们的水平分了班, 我们要根据自己的情况来选择. 根据 sering muncul dalam 是根据……的: 这个电影是根据他自己的故事拍的.",
+					"根据 juga kata nama yang bermaksud asas atau bukti: 你这么说有什么根据？",
+					"Contoh perbandingan menggunakan 关于 (baris 20): 一本关于熊猫的书. 关于 memberikan topik, iaitu perkara yang diceritakan dalam buku; 根据 memberikan sumber atau asas yang diikuti. Kesilapan biasa: menggunakan 关于 untuk asas (关于这张地图，前面就是火车站). Gunakan 根据."
+				],
+				"examples": [
+					{
+						"id": "hsk3-genju-1",
+						"text": "根据这张地图，前面就是火车站。",
+						"reading": "gēnjù zhè zhāng dìtú, qiánmian jiù shì huǒchēzhàn.",
+						"translation": "Menurut peta ini, stesen kereta api ada di hadapan sahaja.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"为了",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-2",
+						"text": "我们要根据自己的情况来选择。",
+						"reading": "wǒmen yào gēnjù zìjǐ de qíngkuàng lái xuǎnzé.",
+						"translation": "Kita patut memilih berdasarkan keadaan diri sendiri.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"向",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-3",
+						"text": "这个电影是根据他自己的故事拍的。",
+						"reading": "zhège diànyǐng shì gēnjù tā zìjǐ de gùshi pāi de.",
+						"translation": "Filem ini dibuat berdasarkan kisahnya sendiri.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"为了",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-4",
+						"text": "你这么说有什么根据？",
+						"reading": "nǐ zhème shuō yǒu shénme gēnjù?",
+						"translation": "Apakah asas kamu berkata begitu?",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"为了",
+							"向"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-5",
+						"text": "老师根据我们的水平分了班。",
+						"reading": "lǎoshī gēnjù wǒmen de shuǐpíng fēn le bān.",
+						"translation": "Cikgu membahagikan kelas berdasarkan tahap kami.",
+						"focus": "根据",
+						"distractors": [
+							"关于",
+							"向",
+							"被"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-genju-6",
+						"text": "这是一本关于熊猫的书。",
+						"reading": "zhè shì yì běn guānyú xióngmāo de shū.",
+						"translation": "Ini sebuah buku tentang panda.",
+						"focus": "关于",
+						"distractors": [
+							"根据",
+							"为了",
+							"向"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"根据"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "连词: 连接词或短语 (或, 或者)",
+			"lesson": {
+				"id": "hsk3-huo-huozhe",
+				"level": "hsk-3",
+				"title": "或 dan 或者: atau, dalam ayat penyata",
+				"summary": "或者 dan bentuk tulisan yang lebih pendek, 或, menghubungkan dua pilihan dalam ayat penyata; dalam soalan yang meminta pendengar memilih, gunakan 还是.",
+				"pattern": [
+					"A + 或者 / 或 + B",
+					"A 或者 B + 都 + 可以 / 行",
+					"soalan: A + 还是 + B？"
+				],
+				"body": [
+					"或者 (huòzhě) menghubungkan dua pilihan yang kedua-duanya mungkin, dalam ayat penyata: 你可以坐地铁或者坐公共汽车去. 或者 boleh menghubungkan kata nama, frasa kerja atau klausa penuh: 你可以给王老师打电话，或者给他发电子邮件. 或 (huò) ialah bentuk yang lebih pendek dan lebih bersifat tulisan, sering di antara dua kata yang pendek: 星期六或星期天.",
+					"Dengan 都 selepasnya, ayat bermaksud mana-mana pilihan pun boleh: 喝茶或者喝咖啡都可以.",
+					"Contoh perbandingan menggunakan 还是 (Tahap 2) dalam soalan: 你今天去还是明天去呢？ 还是 meminta pendengar memilih satu; 或者 hanya menyenaraikan pilihan dalam ayat penyata. Bahasa Melayu menggunakan atau untuk kedua-duanya, jadi tentukan dahulu sama ada anda bertanya atau menyatakan. Kesilapan biasa: menggunakan 或者 dalam soalan pilihan (你喝茶或者喝咖啡？). Gunakan 还是."
+				],
+				"examples": [
+					{
+						"id": "hsk3-huo-huozhe-1",
+						"text": "你可以坐地铁或者坐公共汽车去。",
+						"reading": "nǐ kěyǐ zuò dìtiě huòzhě zuò gōnggòng qìchē qù.",
+						"translation": "Kamu boleh pergi dengan kereta api bawah tanah atau dengan bas.",
+						"focus": "或者",
+						"distractors": [
+							"还是",
+							"但是",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-huo-huozhe-2",
+						"text": "你可以给王老师打电话，或者给他发电子邮件。",
+						"reading": "nǐ kěyǐ gěi Wáng lǎoshī dǎ diànhuà, huòzhě gěi tā fā diànzǐ yóujiàn.",
+						"translation": "Kamu boleh menelefon Cikgu Wang, atau menghantar e-mel kepadanya.",
+						"focus": "或者",
+						"distractors": [
+							"还是",
+							"可是",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-huo-huozhe-3",
+						"text": "我们星期六或星期天去看你。",
+						"reading": "wǒmen xīngqīliù huò xīngqītiān qù kàn nǐ.",
+						"translation": "Kami akan pergi melawat kamu pada hari Sabtu atau Ahad.",
+						"focus": "或",
+						"distractors": [
+							"还是",
+							"但",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-huo-huozhe-4",
+						"text": "喝茶或者喝咖啡都可以。",
+						"reading": "hē chá huòzhě hē kāfēi dōu kěyǐ.",
+						"translation": "Minum teh atau kopi, kedua-duanya boleh.",
+						"focus": "或者",
+						"distractors": [
+							"可是",
+							"而且",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-huo-huozhe-5",
+						"text": "这本书你可以借，或者买一本。",
+						"reading": "zhè běn shū nǐ kěyǐ jiè, huòzhě mǎi yì běn.",
+						"translation": "Buku ini boleh kamu pinjam, atau beli senaskhah.",
+						"focus": "或者",
+						"distractors": [
+							"还是",
+							"可是",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-huo-huozhe-6",
+						"text": "你今天去还是明天去呢？",
+						"reading": "nǐ jīntiān qù háishi míngtiān qù ne?",
+						"translation": "Kamu pergi hari ini atau esok?",
+						"focus": "还是",
+						"distractors": [
+							"或者",
+							"可是",
+							"而且"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"或",
+					"或者"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "连词: 连接分句 (只有, 只要, 如果)",
+			"lesson": {
+				"id": "hsk3-zhiyou-zhiyao-ruguo",
+				"level": "hsk-3",
+				"title": "只要, 只有 dan 如果: syarat antara klausa",
+				"summary": "只要 memberikan syarat yang mencukupi (dengan 就), 只有 memberikan satu-satunya syarat yang berkesan (dengan 才), dan 如果 memberikan andaian (dengan 就).",
+				"pattern": [
+					"只要 + syarat，(A) + 就 + akibat",
+					"只有 + syarat，(A) + 才 + akibat",
+					"如果 + andaian，(A) + 就 + akibat"
+				],
+				"body": [
+					"只要 (zhǐyào) menyatakan syarat itu sudah mencukupi, iaitu asalkan; klausa akibat mengambil 就: 只要你努力，就一定能学好. 只有 (zhǐyǒu) menyatakan inilah satu-satunya syarat yang berkesan, iaitu hanya jika atau hanya dengan; klausa akibat mengambil 才, yang mirip dengan barulah: 只有多练习，才能说得好, 只有周末，我们才有时间一起吃饭.",
+					"如果 (rúguǒ) memperkenalkan andaian, iaitu jika atau kalau; klausa akibat sering mengambil 就: 如果明天下雨，我们就不去了. Klausa 如果 boleh diakhiri dengan ……的话.",
+					"Contoh perbandingan menggunakan 因为……所以…… (Tahap 2): 因为下大雪，所以学校今天放假. 因为 memberikan sebab yang nyata, bukan syarat. Kesilapan biasa: mencampuradukkan pasangan (只有……就, 只要……才). Pasangkan 只要 dengan 就 dan 只有 dengan 才."
+				],
+				"examples": [
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-1",
+						"text": "只要你努力，就一定能学好。",
+						"reading": "zhǐyào nǐ nǔlì, jiù yídìng néng xuéhǎo.",
+						"translation": "Asalkan kamu berusaha, kamu pasti dapat mempelajarinya dengan baik.",
+						"focus": "只要",
+						"distractors": [
+							"只有",
+							"但是",
+							"而且"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-2",
+						"text": "只有多练习，才能说得好。",
+						"reading": "zhǐyǒu duō liànxí, cái néng shuō de hǎo.",
+						"translation": "Hanya dengan banyak berlatih barulah kita dapat bertutur dengan baik.",
+						"focus": "只有",
+						"distractors": [
+							"只要",
+							"可是",
+							"然后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-3",
+						"text": "只要有时间，我就去看你。",
+						"reading": "zhǐyào yǒu shíjiān, wǒ jiù qù kàn nǐ.",
+						"translation": "Asalkan ada masa, saya akan pergi melawat kamu.",
+						"focus": "就",
+						"distractors": [
+							"才",
+							"很",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-4",
+						"text": "只有周末，我们才有时间一起吃饭。",
+						"reading": "zhǐyǒu zhōumò, wǒmen cái yǒu shíjiān yìqǐ chī fàn.",
+						"translation": "Hanya pada hujung minggu barulah kami ada masa untuk makan bersama-sama.",
+						"focus": "才",
+						"distractors": [
+							"就",
+							"很",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-5",
+						"text": "如果明天下雨，我们就不去了。",
+						"reading": "rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le.",
+						"translation": "Jika hujan turun esok, kami tidak jadi pergi.",
+						"focus": "如果",
+						"distractors": [
+							"只有",
+							"可是",
+							"然后"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-zhiyou-zhiyao-ruguo-6",
+						"text": "因为下大雪，所以学校今天放假。",
+						"reading": "yīnwèi xià dà xuě, suǒyǐ xuéxiào jīntiān fàngjià.",
+						"translation": "Oleh sebab salji turun dengan lebat, maka sekolah cuti hari ini.",
+						"focus": "所以",
+						"distractors": [
+							"只要",
+							"如果",
+							"然后"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"只要",
+					"只有",
+					"如果"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "连词: 连接分句 (不但, 而且, 可, 可是, 然后)",
+			"lesson": {
+				"id": "hsk3-budan-erqie-keshi-ranhou",
+				"level": "hsk-3",
+				"title": "不但……而且, 可/可是 dan 然后: menambah, mempertentangkan dan mengurutkan klausa",
+				"summary": "不但……而且 menambah satu hal lagi, 可是 dan bentuk pendeknya 可 beralih kepada pertentangan, dan 然后 menyatakan apa yang berlaku seterusnya.",
+				"pattern": [
+					"A + 不但 + X，而且 + Y",
+					"X，可是 / 可 + Y",
+					"X，然后 + Y"
+				],
+				"body": [
+					"不但 (búdàn) … 而且 (érqiě) … bermaksud bukan sahaja … malah: 我哥哥不但会做饭，而且做得很好吃. 而且 juga boleh digunakan sendiri untuk menambah satu hal. 可是 (kěshì) bermaksud tetapi, seperti 但是: 我很想去，可是没有时间. 可 (kě) ialah bentuk lisan yang lebih pendek dan berada selepas subjek atau di awal klausa: 他说今天来，可到现在也没来.",
+					"然后 (ránhòu) bermaksud kemudian, selepas itu, dan menghubungkan perbuatan mengikut urutan masa: 下了课我去图书馆，然后回家. Kata ini sering mengikuti langkah pertama yang ditandai 先 dalam klausa pertama.",
+					"Contoh perbandingan menggunakan 也 (Tahap 1): 他会唱歌，也会跳舞. 也 sekadar menambah fakta yang serupa; 不但……而且 menambah hal yang lebih kuat atau lebih jauh, dan 然后 menambah perbuatan yang berlaku kemudian, bukan fakta kedua. Kesilapan biasa: menggunakan 然后 untuk maksud dan dalam senarai fakta (他很高，然后很帅). Gunakan 而且 atau 也."
+				],
+				"examples": [
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-1",
+						"text": "我哥哥不但会做饭，而且做得很好吃。",
+						"reading": "wǒ gēge búdàn huì zuò fàn, érqiě zuò de hěn hǎochī.",
+						"translation": "Abang saya bukan sahaja pandai memasak, malah masakannya sedap.",
+						"focus": "不但",
+						"distractors": [
+							"虽然",
+							"如果",
+							"但是"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-2",
+						"text": "这家饭馆的菜不但便宜，而且好吃。",
+						"reading": "zhè jiā fànguǎn de cài búdàn piányi, érqiě hǎochī.",
+						"translation": "Makanan di restoran ini bukan sahaja murah, malah sedap.",
+						"focus": "而且",
+						"distractors": [
+							"可是",
+							"然后",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-3",
+						"text": "我很想去，可是没有时间。",
+						"reading": "wǒ hěn xiǎng qù, kěshì méiyǒu shíjiān.",
+						"translation": "Saya memang mahu pergi, tetapi tidak ada masa.",
+						"focus": "可是",
+						"distractors": [
+							"而且",
+							"然后",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-4",
+						"text": "他说今天来，可到现在也没来。",
+						"reading": "tā shuō jīntiān lái, kě dào xiànzài yě méi lái.",
+						"translation": "Dia kata mahu datang hari ini, tetapi sampai sekarang belum datang juga.",
+						"focus": "可",
+						"distractors": [
+							"而且",
+							"然后",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-5",
+						"text": "下了课我去图书馆，然后回家。",
+						"reading": "xià le kè wǒ qù túshūguǎn, ránhòu huí jiā.",
+						"translation": "Selepas kelas saya pergi ke perpustakaan, kemudian pulang ke rumah.",
+						"focus": "然后",
+						"distractors": [
+							"而且",
+							"可是",
+							"所以"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-6",
+						"text": "他起床以后喝了一杯水，然后去跑步了。",
+						"reading": "tā qǐchuáng yǐhòu hē le yì bēi shuǐ, ránhòu qù pǎobù le.",
+						"translation": "Selepas bangun tidur dia minum segelas air, kemudian pergi berlari.",
+						"focus": "然后",
+						"distractors": [
+							"而且",
+							"可是",
+							"因为"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-budan-erqie-keshi-ranhou-7",
+						"text": "他会唱歌，也会跳舞。",
+						"reading": "tā huì chàng gē, yě huì tiàowǔ.",
+						"translation": "Dia pandai menyanyi, juga pandai menari.",
+						"focus": "也",
+						"distractors": [
+							"可是",
+							"然后",
+							"所以"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					}
+				],
+				"words": [
+					"不但",
+					"而且",
+					"可",
+					"可是",
+					"然后"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "助词 (的话)",
+			"lesson": {
+				"id": "hsk3-dehua",
+				"level": "hsk-3",
+				"title": "……的话: kalau, di akhir syarat",
+				"summary": "的话 menutup klausa syarat dan bermaksud kalau; 的话 boleh digunakan sendiri atau bersama 如果 di awal.",
+				"pattern": [
+					"syarat + 的话，(A) + (就) + akibat",
+					"如果 + syarat + 的话，…"
+				],
+				"body": [
+					"的话 (de huà) berada di akhir klausa dan menjadikannya syarat: 明天下雨的话，我们就在家看电影, 有时间的话，来我家玩儿吧. Klausa akibat sering mempunyai 就. 的话 lazim dalam pertuturan dan boleh digunakan sendiri atau bersama 如果 di awal: 如果你有问题的话，可以问我.",
+					"Contoh perbandingan menggunakan 的时候 (Tahap 2): 我到家的时候，妈妈正在做饭. 的时候 menyatakan masa sesuatu benar-benar berlaku; 的话 menyatakan jika sesuatu berlaku. Peristiwa lampau yang nyata mengambil 的时候, bukan 的话.",
+					"Kesilapan biasa: meletakkan 的话 di awal klausa (的话明天下雨), kerana kalau dalam bahasa Melayu berada di awal. 的话 sentiasa berada di akhir syarat, sebelum koma."
+				],
+				"examples": [
+					{
+						"id": "hsk3-dehua-1",
+						"text": "明天下雨的话，我们就在家看电影。",
+						"reading": "míngtiān xià yǔ de huà, wǒmen jiù zài jiā kàn diànyǐng.",
+						"translation": "Kalau hujan turun esok, kita tonton filem di rumah.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"说话",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-2",
+						"text": "如果你有问题的话，可以问我。",
+						"reading": "rúguǒ nǐ yǒu wèntí de huà, kěyǐ wèn wǒ.",
+						"translation": "Kalau kamu ada soalan, kamu boleh bertanya kepada saya.",
+						"focus": "如果",
+						"distractors": [
+							"只有",
+							"虽然",
+							"因为"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"noOrder": true
+					},
+					{
+						"id": "hsk3-dehua-3",
+						"text": "你不想去的话，就别去了。",
+						"reading": "nǐ bù xiǎng qù de huà, jiù bié qù le.",
+						"translation": "Kalau kamu tidak mahu pergi, tidak usahlah pergi.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"着",
+							"过"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-4",
+						"text": "有时间的话，来我家玩儿吧。",
+						"reading": "yǒu shíjiān de huà, lái wǒ jiā wánr ba.",
+						"translation": "Kalau ada masa, datanglah ke rumah saya.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"过",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-5",
+						"text": "不舒服的话，就请假吧。",
+						"reading": "bù shūfu de huà, jiù qǐngjià ba.",
+						"translation": "Kalau tidak sihat, mintalah cuti.",
+						"focus": "的话",
+						"distractors": [
+							"如果",
+							"说话",
+							"着"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-dehua-6",
+						"text": "我到家的时候，妈妈正在做饭。",
+						"reading": "wǒ dào jiā de shíhou, māma zhèngzài zuò fàn.",
+						"translation": "Semasa saya sampai di rumah, emak sedang memasak.",
+						"focus": "的时候",
+						"distractors": [
+							"的话",
+							"如果",
+							"吗"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"的话"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "短语: 其他结构类型 (同位短语, 动补短语2, 数量重叠)",
+			"lesson": {
+				"id": "hsk3-phrase-types-more",
+				"level": "hsk-3",
+				"title": "Lebih banyak jenis frasa: aposisi, pelengkap 得/不 dan nombor-penjodoh bilangan berganda",
+				"summary": "Frasa aposisi meletakkan dua sebutan bagi hal yang sama secara bersebelahan (我们俩); kata kerja boleh mengambil 得 atau 不 di depan pelengkapnya (听不懂); dan nombor + penjodoh bilangan yang digandakan (一个一个) bermaksud satu demi satu.",
+				"pattern": [
+					"kata ganti nama + 俩 / nombor + 个 / 大家；N + nama (首都北京)",
+					"V + 得 / 不 + pelengkap",
+					"一 + M + 一 + M (+ 地) + V"
+				],
+				"body": [
+					"Dalam frasa aposisi, dua bahagian menamakan orang atau benda yang sama: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) sudah bermaksud 两个, jadi 俩 tidak mengambil 个.",
+					"Frasa kata kerja-pelengkap pada tahap ini meletakkan 得 atau 不 di antara kata kerja dengan pelengkapnya untuk menyatakan dapat atau tidak dapat (听得懂, 听不懂), atau meletakkan 得 di depan huraian tentang bagaimana perbuatan itu dilakukan (说得太快, 写得很漂亮). Nombor + penjodoh bilangan yang digandakan bermaksud satu demi satu, sedikit demi sedikit: 一个一个进来, 一口一口地喝, 一天一天长大.",
+					"Contoh perbandingan menggunakan 个个 (baris 11): 这些苹果个个都很甜. Penjodoh bilangan berganda tanpa nombor bermaksud setiap satu, semuanya; 一个一个 dengan nombor menggambarkan cara, iaitu satu demi satu. Kesilapan biasa: 我们俩个. Sebutlah 我们俩 atau 我们两个."
+				],
+				"examples": [
+					{
+						"id": "hsk3-phrase-types-more-1",
+						"text": "我们俩是好朋友。",
+						"reading": "wǒmen liǎ shì hǎo péngyou.",
+						"translation": "Kami berdua kawan baik.",
+						"focus": "俩",
+						"distractors": [
+							"两",
+							"二",
+							"们"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-2",
+						"text": "你们两个跟我来。",
+						"reading": "nǐmen liǎng ge gēn wǒ lái.",
+						"translation": "Kamu berdua, ikut saya.",
+						"focus": "两",
+						"distractors": [
+							"二",
+							"俩",
+							"第"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-3",
+						"text": "他们大家都同意了。",
+						"reading": "tāmen dàjiā dōu tóngyì le.",
+						"translation": "Mereka semua sudah bersetuju.",
+						"focus": "大家",
+						"distractors": [
+							"别人",
+							"每",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-4",
+						"text": "老师说得太快，我听不懂。",
+						"reading": "lǎoshī shuō de tài kuài, wǒ tīng bu dǒng.",
+						"translation": "Cikgu bercakap terlalu cepat; saya tidak dapat memahaminya.",
+						"focus": "不",
+						"distractors": [
+							"没",
+							"别",
+							"很"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-5",
+						"text": "请大家一个一个进来。",
+						"reading": "qǐng dàjiā yí ge yí ge jìnlai.",
+						"translation": "Semua orang, sila masuk seorang demi seorang.",
+						"focus": "一个一个",
+						"distractors": [
+							"一个",
+							"一些",
+							"每个"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-6",
+						"text": "他一口一口地把药喝完了。",
+						"reading": "tā yì kǒu yì kǒu de bǎ yào hē wán le.",
+						"translation": "Dia meminum ubat itu seteguk demi seteguk sampai habis.",
+						"focus": "一口一口",
+						"distractors": [
+							"一口",
+							"口口",
+							"一下"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-7",
+						"text": "他的汉字写得很漂亮。",
+						"reading": "tā de Hànzì xiě de hěn piàoliang.",
+						"translation": "Tulisan aksara Cinanya sangat cantik.",
+						"focus": "得",
+						"distractors": [
+							"地",
+							"了",
+							"吗"
+						],
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "hsk3-phrase-types-more-8",
+						"text": "这些苹果个个都很甜。",
+						"reading": "zhèxiē píngguǒ gègè dōu hěn tián.",
+						"translation": "Epal-epal ini manis belaka, setiap satu.",
+						"focus": "个个",
+						"distractors": [
+							"一个",
+							"每",
+							"一下"
+						],
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"得",
+					"不"
+				]
+			}
+		}
+	]
+}

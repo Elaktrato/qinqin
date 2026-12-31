@@ -404,7 +404,7 @@
 					{
 						"id": "a1-time-prepositions-1",
 						"text": "Ich habe am Montag einen Termin.",
-						"translation": "Pirmadienį turiu susitarimą. (sutartas vizitas ar susitikimas)",
+						"translation": "Pirmadienį turiu sutartą susitikimą. (gali būti ir vizitas, pavyzdžiui, pas gydytoją)",
 						"focus": "am",
 						"distractors": [
 							"um",
@@ -1317,11 +1317,11 @@
 				"id": "a1-partizip",
 				"level": "a1",
 				"title": "Partizip II: gemacht, gefahren, studiert, besucht",
-				"summary": "Taisyklingųjų veiksmažodžių Partizip II sudaromas su ge- ir galūne -t, netaisyklingųjų – su ge- ir galūne -en. Veiksmažodžiai, kurie baigiasi -ieren arba turi priešdėlius be-, ver-, er-, ge- negauna.",
+				"summary": "Taisyklingųjų veiksmažodžių Partizip II sudaromas su ge- ir galūne -t, netaisyklingųjų – su ge- ir galūne -en. Priešdėlio ge- negauna veiksmažodžiai, kurie baigiasi -ieren arba turi priešdėlius be-, ver-, er-.",
 				"pattern": [
 					"taisyklingieji: ge + kamienas + t: machen, gemacht; arbeiten, gearbeitet",
 					"netaisyklingieji: ge + kamienas + en: fahren, gefahren; schreiben, geschrieben",
-					"be ge-: studieren, studiert; besuchen, besucht; verstehen, verstanden"
+					"neturi ge-: studieren, studiert; besuchen, besucht; verstehen, verstanden"
 				],
 				"body": [
 					"Taisyklingųjų (silpnųjų) veiksmažodžių Partizip II sudaromas kamieno priekyje pridedant ge-, o gale -t: machen, gemacht; kochen, gekocht; spielen, gespielt; kaufen, gekauft. Jei kamienas baigiasi -t arba -d, pridedama -et, kad būtų lengviau ištarti: arbeiten, gearbeitet; warten, gewartet. Tas pats galioja kai kuriems kamienams, kurie baigiasi -n, pavyzdžiui, öffnen, geöffnet.",
@@ -1556,7 +1556,7 @@
 					{
 						"id": "a1-war-hatte-6",
 						"text": "Ihr wart gestern nicht im Kurs.",
-						"translation": "Vakar jūs nebuvote kurse. (keliems žmonėms, į kuriuos kreipiatės du)",
+						"translation": "Vakar jūs nebuvote kursuose. (keliems žmonėms, į kuriuos kreipiatės du)",
 						"focus": "wart",
 						"distractors": [
 							"wartet",
@@ -1846,7 +1846,7 @@
 					{
 						"id": "a1-compounds-7",
 						"text": "Das Haus hat einen Garten.",
-						"translation": "Namas turi sodą.",
+						"translation": "Prie namo yra sodas.",
 						"focus": "Das",
 						"distractors": [
 							"Die",
@@ -2079,7 +2079,7 @@
 					{
 						"id": "a1-sie-sie-sie-5",
 						"text": "Ivana ist krank, sie hat Fieber.",
-						"translation": "Ivana serga, ji turi temperatūros.",
+						"translation": "Ivana serga, ji karščiuoja.",
 						"focus": "hat",
 						"distractors": [
 							"haben",

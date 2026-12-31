@@ -1138,7 +1138,7 @@
 				"body": [
 					"ごとし é a palavra clássica para ようだ. As suas formas são ごとき antes de um nome (山のごとき波) e ごとく antes de um verbo ou adjetivo (風のごとく走り去った). Depois de um verbo ou de uma oração, ごとく vem muitas vezes precedido de かの: 何もなかったかのごとく (como se nada tivesse acontecido). Entre as expressões fixas estão 前述のごとく (como foi dito acima) e 以下のごとく.",
 					"N ごとき sem の, como em 私ごとき ou 君ごとき, significa «alguém como»: humilde quando se fala de si próprio, desdenhoso quando se fala de outros. O estilo é literário: romances, discursos, relatórios formais.",
-					"O exemplo de contraste usa まるで〜ようだ, a maneira corrente de dizer «como se». Um erro frequente é trocar as formas: depois de ごとき vem um nome e depois de ごとく um verbo ou adjetivo, tal como acontece com ような e ように. O português usa «como» nos dois casos, por isso convém reparar no que vem a seguir."
+					"O exemplo de contraste usa まるで〜ようだ, a maneira corrente de dizer «como se». Um erro frequente é trocar as formas: depois de のごとき vem um nome e depois de ごとく um verbo ou adjetivo, tal como acontece com ような e ように. O português usa «como» nos dois casos, por isso convém reparar no que vem a seguir."
 				],
 				"examples": [
 					{
@@ -1485,7 +1485,7 @@
 				],
 				"body": [
 					"始末だ segue um verbo na forma de dicionário, mesmo para factos passados (泣きつく始末だった). Antes dele, a frase enumera como as coisas foram de mal a pior, muitas vezes com ついには ou とうとう; 始末だ indica o desfecho, vergonhoso ou irritante.",
-					"この始末だ é uma expressão fixa: depois de um aviso ou de um esforço, «e é nisto que deu». O tom é de crítica e de exasperação; usa-se sobre os outros ou sobre os próprios fracassos embaraçosos.",
+					"この始末だ é uma expressão fixa: depois de um aviso ou de um esforço, «e foi nisto que deu». O tom é de crítica e de exasperação; usa-se a propósito dos outros ou dos próprios fracassos embaraçosos.",
 					"O exemplo de contraste usa あげく, que também conta como algo acabou depois de um longo processo, mas liga duas orações (迷ったあげく、買わなかった) em vez de terminar a frase. Um erro frequente é usar 始末だ para um bom resultado."
 				],
 				"examples": [
@@ -1527,7 +1527,7 @@
 						"id": "n1-shimatsuda-3",
 						"text": "あれほど注意したのに、この始末だ。",
 						"reading": "あれほどちゅういしたのに、このしまつだ。",
-						"translation": "Com tantos avisos que fiz, e vejam só no que deu.",
+						"translation": "Com tantos avisos que fiz, vejam só no que deu.",
 						"focus": "始末",
 						"distractors": [
 							"ずくめ",
@@ -2060,7 +2060,7 @@
 				"body": [
 					"が最後 segue a forma た do verbo: 読み始めたが最後, 怒ったが最後. たら最後 é a variante um pouco mais coloquial: 逃したら最後. A segunda oração exprime uma consequência má ou irreversível, muitas vezes com ない ou もう〜ない.",
 					"O tom é dramático e enfático; é comum em ensaios e narrativas, e たら最後 também na fala.",
-					"O exemplo de contraste usa o condicional simples たら numa instrução (家に着いたら、連絡してください); たが最後 não pode introduzir um pedido nem uma sequência neutra. Um erro frequente é ligar が最後 à forma de dicionário (怒るが最後)."
+					"O exemplo de contraste usa a forma condicional comum たら numa instrução (家に着いたら、連絡してください); たが最後 não pode introduzir um pedido nem uma sequência neutra. Um erro frequente é ligar が最後 à forma de dicionário (怒るが最後)."
 				],
 				"examples": [
 					{
@@ -2389,7 +2389,7 @@
 			"lesson": {
 				"id": "n1-taru",
 				"level": "n1",
-				"title": "たる: na qualidade de (e com o dever de estar à altura)",
+				"title": "たる: quem é (e tem o dever de estar à altura)",
 				"summary": "N たる(者) diz que quem ocupa uma posição ou desempenha um papel tem de agir de forma digna dele: 教師たる者, 首相たるもの.",
 				"pattern": [
 					"N たる 者 / もの、(dever)",
@@ -3092,7 +3092,7 @@
 						"id": "n1-toareba-3",
 						"text": "必要とあれば、いつでも駆けつけます。",
 						"reading": "ひつようとあれば、いつでもかけつけます。",
-						"translation": "Se for necessário, venho a correr a qualquer hora.",
+						"translation": "Se for necessário, vou logo a correr, a qualquer hora.",
 						"focus": "必要",
 						"distractors": [
 							"必要な",
@@ -3480,7 +3480,7 @@
 					"N ときたら、(queixa)"
 				],
 				"body": [
-					"ときたら segue um nome, muitas vezes uma pessoa próxima de quem fala (うちの息子, この部長) ou uma situação familiar (最近の天気, 弟の部屋). O resto da frase é uma queixa, exasperação ou crítica: ゲームばかりしている, 絶対に認めない, 足の踏み場もない.",
+					"ときたら segue um nome, muitas vezes uma pessoa próxima de quem fala (うちの息子, この部長) ou uma situação bem conhecida (最近の天気, 弟の部屋). O resto da frase é uma queixa, exasperação ou crítica: ゲームばかりしている, 絶対に認めない, 足の踏み場もない.",
 					"É coloquial e emotivo, usado entre amigos ou em crónicas ligeiras. Espera-se que o ouvinte se mostre solidário.",
 					"O exemplo de contraste usa といえば (京都といえば), que apenas introduz um tema e aquilo que ele traz à ideia, sem crítica. Um erro frequente é usar ときたら para elogiar alguém."
 				],

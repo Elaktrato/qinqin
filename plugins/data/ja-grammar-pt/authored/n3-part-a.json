@@ -705,7 +705,7 @@
 						"id": "n3-sasete-kudasai-4",
 						"text": "その仕事、私にやらせてください。",
 						"reading": "そのしごと、わたしにやらせてください。",
-						"translation": "Esse trabalho, deixe-me fazê-lo a mim, por favor.",
+						"translation": "Esse trabalho, deixe-me ser eu a fazê-lo, por favor.",
 						"focus": "やらせて",
 						"distractors": [
 							"やられて",
@@ -1798,7 +1798,7 @@
 				"body": [
 					"によると e によれば vêm depois de um nome que é uma fonte de informação: ニュース, 天気予報, 医者, 母の話, 調査. Significam o mesmo; によれば é ligeiramente mais formal. O fim da frase mostra normalmente que a informação é em segunda mão: そうだ (ouvir dizer), らしい, ということだ. Em relatos de inquéritos e de dados, a frase pode terminar numa afirmação simples.",
 					"Aqui só entra a fonte da informação, não uma causa: 天気予報によると雪だそうだ («segundo a previsão do tempo, vai nevar»).",
-					"O exemplo de contraste usa によって com 変わる: 季節によって景色が変わる («a paisagem muda conforme as estações»). によって indica aquilo de que depende uma variação; によると indica de onde vem a informação. Um erro frequente é terminar a frase com um facto simples depois de uma fonte de ouvir dizer, como em 天気予報によると明日は雪だ; na conversa, junta-se そうだ ou らしい. Em português basta «segundo», e por isso é fácil esquecer esse final."
+					"O exemplo de contraste usa によって com 変わる: 季節によって景色が変わる («a paisagem muda conforme as estações»). によって indica aquilo de que depende uma variação; によると indica de onde vem a informação. Um erro frequente é terminar a frase com uma afirmação simples depois de se indicar a fonte da informação, como em 天気予報によると明日は雪だ; na conversa, junta-se そうだ ou らしい. Em português basta «segundo», e por isso é fácil esquecer esse final."
 				],
 				"examples": [
 					{
@@ -1839,7 +1839,7 @@
 						"id": "n3-ni-yoru-to-3",
 						"text": "天気予報によると、週末は晴れるそうです。",
 						"reading": "てんきよほうによると、しゅうまつははれるそうです。",
-						"translation": "Segundo a previsão do tempo, diz-se que vai estar sol no fim de semana.",
+						"translation": "Segundo a previsão do tempo, parece que vai estar sol no fim de semana.",
 						"focus": "そうです",
 						"distractors": [
 							"そうなです",
@@ -2234,7 +2234,7 @@
 						"id": "n3-saichuu-ni-4",
 						"text": "今、考えている最中だから、少し待って。",
 						"reading": "いま、かんがえているさいちゅうだから、すこしまって。",
-						"translation": "Estou agora mesmo a meio de pensar nisso, espera um pouco.",
+						"translation": "Agora estou mesmo a pensar nisso, espera um pouco.",
 						"focus": "最中だ",
 						"distractors": [
 							"うちだ",
@@ -3302,7 +3302,7 @@
 				"id": "n3-sae",
 				"level": "n3",
 				"title": "さえ e さえ〜ば: até, nem sequer, basta que",
-				"summary": "N + さえ significa «até» ou, com negação, «nem sequer» (um exemplo extremo); さえ〜ば significa «basta que, desde que», a única condição necessária.",
+				"summary": "N + さえ significa «até» ou, com negação, «nem sequer» (um exemplo extremo); さえ〜ば significa «basta que, desde que», a única condição que basta cumprir-se.",
 				"pattern": [
 					"N + (で)さえ + predicado (até, nem sequer)",
 					"N + さえ + V-ば / A-ければ (desde que)",
@@ -3437,7 +3437,7 @@
 				"body": [
 					"なんか depois de um nome dá um exemplo suave em sugestões (コーヒーなんかどう？, «e que tal um café ou assim?») ou desvaloriza-o, muitas vezes com uma negativa: 甘いものなんか食べたくない («não quero cá doces»), e, com humildade, 私なんか («alguém como eu»). É a forma familiar de など e pode substituir は, が e を.",
 					"なんて também desvaloriza um nome (お化けなんているわけがない) e, depois de uma oração inteira, exprime surpresa ou incredulidade: 彼が結婚するなんて、信じられない («ele, casar-se! nem acredito»). なんか não vem assim depois de uma oração inteira.",
-					"O exemplo de contraste usa など numa enumeração neutra: ペンやノートなどを用意してください. など é neutro e adequado à escrita; なんか e なんて são da fala e carregam sentimento. Um erro frequente é usar なんか em pedidos corteses a um superior; aí, など é a escolha segura."
+					"O exemplo de contraste usa など numa enumeração neutra: ペンやノートなどを用意してください. など é neutro e adequado à escrita; なんか e なんて são da fala e têm uma carga emotiva. Um erro frequente é usar なんか em pedidos corteses a um superior; aí, など é a escolha segura."
 				],
 				"examples": [
 					{
@@ -3495,7 +3495,7 @@
 						"id": "n3-nanka-nante-4",
 						"text": "甘いものなんか、食べたくない。",
 						"reading": "あまいものなんか、たべたくない。",
-						"translation": "Não quero cá comer doces.",
+						"translation": "Não quero comer doces nem nada disso.",
 						"focus": "なんか",
 						"distractors": [
 							"ほど",

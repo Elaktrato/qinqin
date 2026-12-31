@@ -645,7 +645,7 @@
 					"V priežastinės formos て forma + いただきます (nuolankiai: aš tai padarysiu)"
 				],
 				"body": [
-					"Pirmiausia sudarykite priežastinę formą: 1 grupės veiksmažodžių galinis u virsta a ir pridedama せる (帰る → 帰らせる, 休む → 休ませる); 2 grupės veiksmažodžiams pridedama させる (考える → 考えさせる); する → させる, 来る → 来させる. Tada sudarykite て formą: 考えさせて. Su ください prašoma: leiskite pagalvoti. Su いただけませんか prašoma mandagiau. Su いただきます nuolankiai pranešama apie savo veiksmą, tai įprasta dalykinėje kalboje: 説明させていただきます (leiskite paaiškinti).",
+					"Pirmiausia sudarykite priežastinę formą: 1 grupės veiksmažodžių galinis u virsta a (う virsta わ) ir pridedama せる (帰る → 帰らせる, 休む → 休ませる); 2 grupės veiksmažodžiams pridedama させる (考える → 考えさせる); する → させる, 来る → 来させる. Tada sudarykite て formą: 考えさせて. Su ください prašoma: leiskite pagalvoti. Su いただけませんか prašoma mandagiau. Su いただきます nuolankiai pranešama apie savo veiksmą, tai įprasta dalykinėje kalboje: 説明させていただきます (leiskite paaiškinti).",
 					"Leidžia klausytojas, o veiksmą atliekate jūs. Taigi 私にやらせてください reiškia „prašom leisti tai padaryti man“.",
 					"Gretinamajame pavyzdyje pavartota paprasta priežastinė forma: 母は弟に野菜を食べさせた (mama privertė jaunesnįjį brolį suvalgyti daržoves). Čia veiksnys priverčia veikti kitą žmogų. Dažna klaida – praleisti priežastinę formą ir pasakyti 帰っていただけませんか: taip prašoma, kad namo eitų klausytojas, o ne kad išleistų jus."
 				],
@@ -1159,7 +1159,7 @@
 					"N + としての + N"
 				],
 				"body": [
-					"として eina po daiktavardžio ir įvardija vaidmenį ar statusą: 通訳として (kaip vertėjas), 留学生として (kaip užsienio studentas), 趣味として (kaip pomėgis). Prieš kitą daiktavardį sakoma としての: 親としての責任 (tėvų atsakomybė, atsakomybė būnant tėvu ar motina). Su は pridedamas požiūris: 私としては (jei kalbėčiau už save). Lietuviškai vaidmenį dažnai reiškia ir įnagininkas (dirbti vertėju), o japoniškai jam žymėti reikia として.",
+					"として eina po daiktavardžio ir įvardija vaidmenį ar statusą: 通訳として (kaip vertėjas), 留学生として (kaip užsienio studentas), 趣味として (kaip pomėgis). Prieš kitą daiktavardį sakoma としての: 親としての責任 (tėvų atsakomybė, atsakomybė būnant tėvu ar motina). Su は pridedamas požiūris: 私としては (kalbant už save). Lietuviškai vaidmenį dažnai reiškia ir įnagininkas (dirbti vertėju), o japoniškai tokiu atveju tinka として.",
 					"Gretinamajame pavyzdyje pavartota にとって: 私にとって家族が一番大切だ (man svarbiausia šeima). にとって nurodo žmogų, kurio požiūriu kas nors vertinama, として – vaidmenį, kurį kas nors atlieka.",
 					"Dažna klaida – vartoti として vertinimui: sakykite 子どもにとって難しい (vaikams sunku), o ne 子どもとして難しい."
 				],
@@ -1679,7 +1679,7 @@
 						"id": "n3-ni-taishite-1",
 						"text": "彼は目上の人に対しても敬語を使わない。",
 						"reading": "かれはめうえのひとにたいしてもけいごをつかわない。",
-						"translation": "Jis nevartoja pagarbiosios kalbos net su aukštesnę padėtį užimančiais žmonėmis.",
+						"translation": "Jis nevartoja mandagiosios kalbos net su aukštesnę padėtį užimančiais žmonėmis.",
 						"focus": "に対しても",
 						"distractors": [
 							"にとっても",
@@ -1796,7 +1796,7 @@
 					"N (šaltinis) + によると / によれば、… そうだ / らしい"
 				],
 				"body": [
-					"によると ir によれば eina po daiktavardžio, kuris yra informacijos šaltinis: ニュース, 天気予報, 医者, 母の話, 調査. Jų reikšmė ta pati, によれば kiek oficialesnė. Sakinio pabaiga paprastai rodo, kad žinia gauta iš kitų: そうだ (nugirsta žinia), らしい, ということだ. Pranešant apklausų rezultatus ir duomenis, sakinys gali baigtis paprastu teiginiu.",
+					"によると ir によれば eina po daiktavardžio, kuris yra informacijos šaltinis: ニュース, 天気予報, 医者, 母の話, 調査. Jų reikšmė ta pati, によれば kiek oficialesnė. Sakinio pabaiga paprastai rodo, kad žinia gauta iš kitų: そうだ (iš kitų girdėta žinia), らしい, ということだ. Pranešant apklausų rezultatus ir duomenis, sakinys gali baigtis paprastu teiginiu.",
 					"Čia tinka tik informacijos šaltinis, ne priežastis: 天気予報によると雪だそうだ (pagal orų prognozę snigs).",
 					"Gretinamajame pavyzdyje pavartota によって su 変わる: 季節によって景色が変わる (kraštovaizdis keičiasi pagal metų laiką). によって nurodo, nuo ko kas nors priklauso, によると – iš kur gauta žinia. Dažna klaida – įvardijus šaltinį sakinį baigti paprastu teiginiu, pavyzdžiui, 天気予報によると明日は雪だ; pokalbyje pridėkite そうだ arba らしい. Lietuviškai po „pasak“ ar „anot“ tokio priedo nereikia, todėl jį lengva pamiršti."
 				],
@@ -2051,7 +2051,7 @@
 				],
 				"body": [
 					"うちに jungiama prie būsenos: 若いうちに, 日本にいるうちに, 元気なうちに, 学生のうちに. Pirmoji reikšmė – daryk, kol gali, kol būsena nesibaigė: noriu keliauti, kol esu jaunas. Su neiginiu reiškia „kol kas nors neįvyko“: 雨が降らないうちに帰ろう (eikime namo, kol nepradėjo lyti). Lietuviškai čia irgi sakome „kol“ su neiginiu, todėl ši forma mums lengva.",
-					"Antroji reikšmė: vykstant veiksmui, nepastebimai įvyksta pokytis: 話しているうちに好きになった (besikalbant jis man patiko). 知らないうちに reiškia „pačiam nepastebėjus“.",
+					"Antroji reikšmė: vykstant veiksmui, nepastebimai įvyksta pokytis: 話しているうちに好きになった (mums besikalbant jis man ėmė patikti). 知らないうちに reiškia „pačiam nepastebėjus“.",
 					"Gretinamajame pavyzdyje pavartota 前に: 寝る前に歯を磨く. 前に tik nusako dviejų įvykių eilę, うちに pabrėžia, kad proga baigsis. Dažna klaida – うちに su būtojo laiko forma: sakykite 若いうちに, o ne 若かったうちに."
 				],
 				"examples": [
@@ -2796,7 +2796,7 @@
 					"どんなに / いくら + V-ても / A-くても / N・な-A + でも"
 				],
 				"body": [
-					"Į dėmenį įterpkite klausiamąjį žodį, o veiksmažodį ar būdvardį pasakykite ても forma: 誰が来ても (kad ir kas ateitų), どこを探しても (kad ir kur ieškočiau), 何回聞いても (kad ir kiek kartų klausčiau). Laipsniui reikšti vartokite どんなに arba いくら: どんなに忙しくても (kad ir koks būčiau užsiėmęs), いくら説明しても (kad ir kiek aiškinčiau). Po な-būdvardžių ir daiktavardžių eina でも: どんなに大変でも. Lietuviškas atitikmuo yra „kad ir“ su klausiamuoju žodžiu ir tariamąja nuosaka.",
+					"Į dėmenį įterpkite klausiamąjį žodį, o veiksmažodį ar būdvardį pasakykite ても forma: 誰が来ても (kad ir kas ateitų), どこを探しても (kad ir kur ieškočiau), 何回聞いても (kad ir kiek kartų klausčiau). Laipsniui reikšti vartokite どんなに arba いくら: どんなに忙しくても (kad ir koks būčiau užsiėmęs), いくら説明しても (kad ir kiek aiškinčiau). Po な-būdvardžių ir daiktavardžių eina でも: どんなに大変でも. Lietuviškas atitikmuo yra „kad ir“ su klausiamuoju žodžiu, dažniausiai ir su tariamąja nuosaka.",
 					"Antrasis dėmuo nusako nesikeičiantį rezultatą, dažnai neigiamą (vis tiek nesuprantu, nerandu), arba tvirtą apsisprendimą (vis tiek pusryčiauju).",
 					"Gretinamajame pavyzdyje pavartota paprasta ても be klausiamojo žodžio: 雨が降っても、試合はあります (net jei lis, varžybos vyks). Tai viena nuolaida, o klausiamasis žodis ją išplečia visiems įmanomiems atvejams. Dažna klaida – šia reikšme po klausiamojo žodžio vartoti たら ar ば: 誰が来たら nereiškia „kad ir kas ateitų“."
 				],

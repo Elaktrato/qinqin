@@ -1,0 +1,2419 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The seven cases at a glance",
+			"lesson": {
+				"id": "a2-cases",
+				"level": "a2",
+				"title": "七つの格の一覧（draugas, draugo, draugui...）",
+				"summary": "リトアニア語の名詞は、文の中での役割を語尾の変化で示します。格は七つあり、呼びかけに使う呼格のほかは、それぞれ決まった疑問詞に対応します：kas?、ko?、kam?、ką?、kuo?、kur?またはkame?。",
+				"pattern": [
+					"kas? draugas, knyga / ko? draugo, knygos / kam? draugui, knygai",
+					"ką? draugą, knygą / kuo? draugu, knyga",
+					"kur? drauge, knygoje / 呼格：drauge!, knyga!"
+				],
+				"body": [
+					"日本語では「犬が人をかむ」の「が」「を」のような助詞が、だれが何をするのかを示します。リトアニア語では、その役割を名詞の語尾が果たします。そのため、日本語と同じように、語順を変えても基本の意味は保たれます。すでに習った格もあります。主語の主格（Draugas dirba「友人は働いています」）、直接目的語の対格（Matau draugą「友人が見えます」）、場所を表す位格（Gyvenu mieste「町に住んでいます」）です。否定の動詞のあとの属格（Neturiu laiko「時間がありません」）と、Man patinka（私は気に入っています）の与格にも出会いました。この課では、具格と呼格を加えて、七つの格をまとめて見ます。どの格にもリトアニア語の名前があり、呼格以外には疑問詞もあります。リトアニア語の授業や文法表ではいつもこの疑問詞が使われるので、語尾といっしょに覚えると役に立ちます。",
+					"主格（vardininkas）はkas?（だれが、何が）に答えます：draugas（友人）、knyga（本）。属格（kilmininkas）はko?（だれの、何の）に答えます：draugo、knygos。「～の」という意味や持ち主を表すほか、多くの前置詞、量を表す語、否定の動詞のあとに来ます。与格（naudininkas）はkam?（だれに、だれのために）に答えます：draugui、knygai。何かをあげたり言ったりする相手です。対格（galininkas）はką?（だれを、何を）に答えます：draugą、knygą。具格（įnagininkas）はkuo?（何で、何を使って）に答えます：draugu、knyga。道具や交通手段を表し、suのあとではいっしょにいる相手を表します。位格（vietininkas）はkur?またはkame?（どこで、何の中で）に答えます：drauge、knygoje。呼格（šauksmininkas）は人に呼びかける形です：Drauge!（友よ！）。",
+					"-asで終わる男性名詞の単数の語尾は、順に-as、-o、-ui、-ą、-u、-e、-eです：draugas、draugo、draugui、draugą、draugu、drauge、drauge。-aで終わる女性名詞は-a、-os、-ai、-ą、-a、-oje、-aです：knyga、knygos、knygai、knygą、knyga、knygoje、knyga。つづりが同じになる組み合わせが二つあります。-asの名詞では位格と呼格がどちらもdraugeになり、-aの名詞では主格、具格、呼格がすべてknygaになります。話すときはアクセントで区別できることもありますが、たいていは文のほかの部分から分かります。-is、-ys、-us、-ėで終わる名詞にはそれぞれ別の語尾があり、各格の課で学びます。今は、疑問詞と、見本となる二つの名詞を覚えましょう。",
+					"迷った名詞には、いつも格の疑問詞で問いかけてみるのがよい習慣です。Parašiau laišką draugui（友人に手紙を書きました）では、kam parašiau?と問えば、答えは与格のdrauguiです。Važiuoju su draugu（友人と行きます）では、su kuo?と問えば具格になります。辞書では、名詞は単数の主格と属格で示されます（draugas, draugo；knyga, knygos）。この二つの形を見れば、その名詞がどの型の変化をするかが分かるからです。"
+				],
+				"examples": [
+					{
+						"id": "a2-cases-1",
+						"text": "Tai mano draugas.",
+						"translation": "こちらは私の友人です。",
+						"focus": "draugas",
+						"distractors": [
+							"drauge",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-2",
+						"text": "Tai mano draugo namas.",
+						"translation": "これは私の友人の家です。",
+						"focus": "draugo",
+						"distractors": [
+							"draugas",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-3",
+						"text": "Parašiau draugui laišką.",
+						"translation": "友人に手紙を書きました。",
+						"focus": "draugui",
+						"distractors": [
+							"draugas",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-4",
+						"text": "Vakar sutikau draugą.",
+						"translation": "昨日、友人に会いました。",
+						"focus": "draugą",
+						"distractors": [
+							"draugas",
+							"draugui",
+							"draugo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-5",
+						"text": "Važiuoju į Kauną su draugu.",
+						"translation": "友人といっしょにカウナスへ行きます。",
+						"focus": "draugu",
+						"distractors": [
+							"draugą",
+							"draugas",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-6",
+						"text": "Knyga guli ant stalo.",
+						"translation": "本はテーブルの上にあります。",
+						"focus": "stalo",
+						"distractors": [
+							"stalas",
+							"stalą",
+							"stalu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-7",
+						"text": "Mano brolis gyvena mieste.",
+						"translation": "私の兄は町に住んでいます。",
+						"focus": "mieste",
+						"distractors": [
+							"miestas",
+							"miestą",
+							"miesto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-8",
+						"text": "Drauge, ateik čia!",
+						"translation": "友よ、こっちへ来て！",
+						"focus": "Drauge",
+						"distractors": [
+							"Draugas",
+							"Draugą",
+							"Draugui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Genitive: of and whose",
+			"lesson": {
+				"id": "a2-gen-of",
+				"level": "a2",
+				"title": "属格：「～の」と持ち主（brolio knyga, Lietuvos sostinė）",
+				"summary": "だれのものか、何に属するかを言うときは、持ち主を属格にして名詞の前に置きます：brolio knyga（兄の本）、Lietuvos sostinė（リトアニアの首都）。疑問詞はkieno?（だれの）です。",
+				"pattern": [
+					"持ち主の属格 + 名詞：brolio knyga, mamos rankinė",
+					"-as → -o, 男性の-is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
+					"Kieno tai knyga? Petro."
+				],
+				"body": [
+					"日本語の「兄の本」「リトアニアの首都」と同じ順番で、リトアニア語でも持ち主を先に、持ち物をあとに置きます：brolio knyga（兄の本）、Lietuvos sostinė（リトアニアの首都）。ただし、「の」に当たる独立した語はなく、属格の語尾だけがその働きをします。日常の話し方ではこの順番は決まっていて、属格が先、名詞があとです。mamos rankinėは「母のハンドバッグ」、kambario langasは「部屋の窓」、Vilniaus universitetasは「ヴィリニュス大学」です。持ち主の語は属格のままで、うしろの名詞は文が必要とする格になります。Atidaryk kambario langą（部屋の窓を開けて）では、langąは対格ですが、kambarioは属格のままです。",
+					"属格の単数の語尾は、主格と組にすると覚えやすくなります。男性の-asは-oになります：PetrasはPetro、namas（家）はnamo。男性の-isと-ysは-ioになります：brolis（兄、弟）はbrolio、kambarys（部屋）はkambario。男性の-usは-ausになります：sūnus（息子）はsūnaus。女性の-aは-osになります：mamaはmamos、LietuvaはLietuvos。女性の-ėは-ėsになります：upė（川）はupės。辞書には名詞ごとに属格がのっているので、いつでも確かめられます。",
+					"疑問詞はkieno?（だれの）です：Kieno čia telefonas?（これはだれの電話ですか）。答えは属格だけでかまいません：Petro（ペトラスの）、mamos（母の）。日本語の「この本はペトラスのです」のように、属格を動詞のあとに単独で置くこともできます：Ši knyga yra Petro（この本はペトラスのです）。すでに習った所有の語mano（私の）、tavo（君の）、jo（彼の）、jos（彼女の）なども、実は代名詞の古い属格です。だから語尾が決して変わらないのです。",
+					"日本語の「の」と同じように、属格は持ち主だけでなく、材料や種類を表すときにもよく使います：obuolių sultys（りんごジュース、直訳は「りんごの汁」）、vištienos sriuba（鶏肉のスープ）。地名や施設の名前にも、この形のものがたくさんあります：Kauno pilis（カウナス城）、Lietuvos bankas（リトアニア銀行）。日本語の「カウナス城」には「の」がありませんが、リトアニア語では属格が必要です。名詞が二つ並んでいたら、前の名詞はうしろの名詞を説明する属格であることがとても多いです。"
+				],
+				"examples": [
+					{
+						"id": "a2-gen-of-1",
+						"text": "Tai mano brolio knyga.",
+						"translation": "これは私の兄の本です。",
+						"focus": "brolio",
+						"distractors": [
+							"brolis",
+							"brolį",
+							"broliu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-2",
+						"text": "Vilnius yra Lietuvos sostinė.",
+						"translation": "ヴィリニュスはリトアニアの首都です。",
+						"focus": "Lietuvos",
+						"distractors": [
+							"Lietuva",
+							"Lietuvą",
+							"Lietuvoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-3",
+						"text": "Kieno čia telefonas?",
+						"translation": "これはだれの電話ですか。",
+						"focus": "Kieno",
+						"distractors": [
+							"Kurį",
+							"Kuo",
+							"Ką"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-4",
+						"text": "Čia mamos rankinė.",
+						"translation": "これは母のハンドバッグです。",
+						"focus": "mamos",
+						"distractors": [
+							"mama",
+							"mamą",
+							"mamoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-5",
+						"text": "Mano sūnaus mokytoja labai griežta.",
+						"translation": "私の息子の先生はとても厳しいです。",
+						"focus": "sūnaus",
+						"distractors": [
+							"sūnus",
+							"sūnuje",
+							"sūnumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-6",
+						"text": "Jie gyvena prie upės kranto.",
+						"translation": "彼らは川の岸の近くに住んでいます。",
+						"focus": "upės",
+						"distractors": [
+							"upė",
+							"upę",
+							"upėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-7",
+						"text": "Atidaryk kambario langą.",
+						"translation": "部屋の窓を開けて。",
+						"focus": "kambario",
+						"distractors": [
+							"kambarys",
+							"kambarį",
+							"kambariu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-8",
+						"text": "Ši knyga yra Petro.",
+						"translation": "この本はペトラスのです。",
+						"focus": "Petro",
+						"distractors": [
+							"Petras",
+							"Petrą",
+							"Petru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kieno"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Prepositions with the genitive",
+			"lesson": {
+				"id": "a2-gen-prepositions",
+				"level": "a2",
+				"title": "属格をとる前置詞：be, iki, nuo, prie, už, dėl, vietoj",
+				"summary": "多くの前置詞は属格をとります：be（～なしで）、iki（～まで）、nuo（～から）、prie（～のそばに）、už（～のうしろに）、dėl（～のために、～が原因で）、vietoj（～の代わりに）。prieš（～の前に）は対格をとります。užも対格をとると「～に対して」の意味になります。",
+				"pattern": [
+					"be cukraus, iki penktadienio, nuo ryto, prie lango",
+					"už namo（うしろに）, dėl lietaus, vietoj kavos",
+					"注意：prieš pamoką, ačiū už dovaną（対格）"
+				],
+				"body": [
+					"リトアニア語の前置詞は、日本語の助詞と違って名詞の前に置き、それぞれ決まった格をとります。その中でも、属格をとるものがたくさんあります。beは「～なしで」です：kava be cukraus（砂糖なしのコーヒー）。ikiは時間にも場所にも使う「～まで」です：iki pirmadienio（月曜日まで）、iki stoties（駅まで）。nuoは「～から」です：nuo ryto（朝から）、nuo pirmadienio iki penktadienio（月曜日から金曜日まで）。prieは、すぐ近くにあるものについて「～のそばに、～のところに」を表します：prie lango（窓のそばに）、Laukiu prie kavinės（カフェの前で待っています）。dėlは「～が原因で」のほか、「～の件で」も表します：dėl lietaus（雨のために）。vietojはvietojeとも書き、「～の代わりに」という意味です：vietoj kavos（コーヒーの代わりに）。",
+					"užは、格によって意味が変わるので注意が必要です。属格といっしょなら「～のうしろに、～の向こう側に」です：už namo（家のうしろに）、už upės（川の向こうに）。対格といっしょなら「～に対して、～の代金として、～に賛成して」です：Ačiū už dovaną（プレゼントをありがとう）、Sumokėjau už bilietą（切符の代金を払いました）。二つの意味は大きく違うので、語尾を見ればどちらの意味かすぐに分かります。",
+					"priešは間違えやすい前置詞です。「～の前に」（時間にも場所にも使います）や「～に逆らって」という意味で、属格ではなく対格をとります：prieš pamoką（授業の前に）、prieš namą（家の前に）、prieš vėją（風に逆らって）。この課の例外として、「prieš + 対格」と「už + 対格」をいっしょに覚えましょう。属格をとる日常的な前置詞は、ほかにもあります：šalia（～の隣に）、tarp（～の間に）、virš（～の上方に）、「～のあとで」という意味のpo（po darbo「仕事のあとで」）、そしてすでに習ったiš（～から、～の中から）です。",
+					"これらの前置詞のほとんどは名詞のすぐ前に置かれ、形は変わりません。日本語の訳でどんな助詞を使うかに関係なく、あとの名詞は属格になります。Dirbu nuo pirmadienio iki penktadienio（月曜日から金曜日まで働きます）には、pirmadienioとpenktadienioという二つの属格があります。辞書で名詞の属格の語尾を知っていれば、これらの語のあとの形ももう分かっていることになります。"
+				],
+				"examples": [
+					{
+						"id": "a2-gen-prepositions-1",
+						"text": "Geriu kavą be cukraus.",
+						"translation": "私は砂糖なしでコーヒーを飲みます。",
+						"focus": "cukraus",
+						"distractors": [
+							"cukrų",
+							"cukrus",
+							"cukrumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-2",
+						"text": "Dirbu nuo pirmadienio iki penktadienio.",
+						"translation": "私は月曜日から金曜日まで働きます。",
+						"focus": "penktadienio",
+						"distractors": [
+							"penktadienį",
+							"penktadienis",
+							"penktadienyje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-3",
+						"text": "Laukiu tavęs prie kavinės.",
+						"translation": "カフェの前で君を待っています。",
+						"focus": "kavinės",
+						"distractors": [
+							"kavinę",
+							"kavinė",
+							"kavinėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-4",
+						"text": "Automobilis stovi už namo.",
+						"translation": "車は家のうしろに止まっています。",
+						"focus": "namo",
+						"distractors": [
+							"namą",
+							"namas",
+							"name"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-5",
+						"text": "Dėl lietaus likome namie.",
+						"translation": "雨のために、私たちは家に残りました。",
+						"focus": "lietaus",
+						"distractors": [
+							"lietų",
+							"lietus",
+							"lietumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-6",
+						"text": "Vietoj kavos išgersiu arbatos.",
+						"translation": "コーヒーの代わりに紅茶を飲みます。",
+						"focus": "kavos",
+						"distractors": [
+							"kavą",
+							"kava",
+							"kavai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-7",
+						"text": "Prieš pamoką visada kartoju žodžius.",
+						"translation": "授業の前に、いつも単語を復習します。",
+						"focus": "pamoką",
+						"distractors": [
+							"pamokos",
+							"pamoka",
+							"pamokoje"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-8",
+						"text": "Ačiū už dovaną!",
+						"translation": "プレゼントをありがとう！",
+						"focus": "dovaną",
+						"distractors": [
+							"dovanos",
+							"dovana",
+							"dovanai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"iki",
+					"nuo",
+					"prie",
+					"prieš",
+					"už",
+					"dėl",
+					"vietoj"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Genitive plural and amounts",
+			"lesson": {
+				"id": "a2-gen-plural",
+				"level": "a2",
+				"title": "属格の複数と量の表現（daug vaikų, keletas knygų）",
+				"summary": "属格の複数は、いつも-ųで終わります：vaikų、knygų、brolių、upių。daug（たくさん）、mažai（少し）、kiek（いくつ、どのくらい）、keletas（いくつか）など、量を表す語のあとで使います。数えられない名詞は単数のままです：daug laiko。",
+				"pattern": [
+					"daug / mažai / kiek / keletas + 属格の複数：daug vaikų",
+					"vaikas → vaikų, knyga → knygų, brolis → brolių, upė → upių",
+					"数えられない名詞：daug laiko, šiek tiek cukraus"
+				],
+				"body": [
+					"属格の複数は、リトアニア語の中でも特に覚えやすい形です。どの名詞も-ųで終わるからです。-asで終わる男性名詞は、語幹に-ųを付けます：vaikas（子ども）はvaikų、miestas（町）はmiestų。-aで終わる女性名詞も同じです：knyga（本）はknygų。-is、-ys、-ėで終わる名詞の多くは、その前にiが残ります：brolis（兄、弟）はbrolių、obuolys（りんご）はobuolių、upė（川）はupių。ただし、naktis（夜）がnaktųになるように、iが入らない-isの女性名詞も少しあります。このiがtやdのあとに来ると、ほかの形と同じように、čとdžに変わります：katė（猫）はkačių、medis（木）はmedžių、kėdė（いす）はkėdžių。よく使う不規則な複数は、すぐに覚えておくとよいでしょう。žmogus（人）は複数がžmonės、その属格がžmoniųです。pinigai（お金）は複数だけの名詞で、属格はpinigųです。",
+					"量を表す語は属格をとります：daug（たくさん）、mažai（少し、わずか）、nedaug（あまり多くない）、kiek（いくつ、どのくらい）、keletas（いくつか）、šiek tiek（少し）、dauguma（大部分）。数えられる名詞なら、属格は複数です：daug vaikų（たくさんの子ども）、mažai pinigų（わずかなお金）、Kiek knygų perskaitei?（本を何冊読んだの？）、keletas žodžių（いくつかの単語）。日本語の名詞は「たくさんの子ども」でも形が変わらないので、語尾を忘れないようにしましょう。daug、mažai、kiekなどは形が変わりません（keletasとdaugumaは名詞なので、格によって変化します）。keletasやdaugが主語のとき、動詞は3人称です。3人称はもともと単数と複数が同じ形です：Parke auga keletas medžių（公園には木が何本か生えています）。",
+					"laikas（時間）、cukrus（砂糖）、vanduo（水）、pienas（牛乳）のように数えられない名詞は、属格の単数のままです：daug laiko（たくさんの時間）、šiek tiek cukraus（少しの砂糖）、mažai pieno（わずかな牛乳）。日本語の「たくさん」や「少し」は、数えられるものにも数えられないものにも使うので、この区別に気づきにくいです。「何冊」「何人」のように一つずつ数えるものか、「どのくらい」と量で考えるものかを確かめましょう。量で考えるものなら、リトアニア語の名詞はたいてい単数です。",
+					"keletasを、同じく「いくつかの」という意味のkeli、keliosと混同しないでください。keletasは名詞で、属格の複数をとります。一方、keli（男性）とkelios（女性）は形容詞のような語で、名詞と格が一致します：keli vaikai（何人かの子ども）、Turiu kelis klausimus（質問がいくつかあります）、kelios knygos。どちらもよく使われ、意味はほとんど同じです。"
+				],
+				"examples": [
+					{
+						"id": "a2-gen-plural-1",
+						"text": "Mūsų klasėje yra daug vaikų.",
+						"translation": "私たちのクラスには子どもがたくさんいます。",
+						"focus": "vaikų",
+						"distractors": [
+							"vaikai",
+							"vaikus",
+							"vaikams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-2",
+						"text": "Turiu mažai pinigų.",
+						"translation": "私はお金があまりありません。",
+						"focus": "pinigų",
+						"distractors": [
+							"pinigai",
+							"pinigus",
+							"pinigams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-3",
+						"text": "Kiek knygų perskaitei?",
+						"translation": "本を何冊読んだの？",
+						"focus": "knygų",
+						"distractors": [
+							"knygoms",
+							"knygas",
+							"knygai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-4",
+						"text": "Parke auga keletas medžių.",
+						"translation": "公園には木が何本か生えています。",
+						"focus": "medžių",
+						"distractors": [
+							"medžiai",
+							"medžius",
+							"medis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-5",
+						"text": "Turguje nupirkau daug obuolių.",
+						"translation": "市場でりんごをたくさん買いました。",
+						"focus": "obuolių",
+						"distractors": [
+							"obuoliai",
+							"obuolius",
+							"obuolys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-6",
+						"text": "Gatvėje buvo daug žmonių.",
+						"translation": "通りには人がたくさんいました。",
+						"focus": "žmonių",
+						"distractors": [
+							"žmonės",
+							"žmones",
+							"žmogus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-7",
+						"text": "Man reikia daug laiko.",
+						"translation": "私にはたくさんの時間が必要です。",
+						"focus": "laiko",
+						"distractors": [
+							"laikų",
+							"laikas",
+							"laiką"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-8",
+						"text": "Turiu kelis klausimus.",
+						"translation": "質問がいくつかあります。",
+						"focus": "klausimus",
+						"distractors": [
+							"klausimų",
+							"klausimai",
+							"klausimas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"daug",
+					"mažai",
+					"kiek",
+					"keletas",
+					"nedaug"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Numbers above 20 and their cases",
+			"lesson": {
+				"id": "a2-number-cases",
+				"level": "a2",
+				"title": "20より大きい数と名詞の格（dvidešimt vienas studentas, šimtas eurų）",
+				"summary": "複合数では、最後の語が名詞の形を決めます：dvidešimt vienas studentas、dvidešimt penki vaikai。しかしdvidešimtだけならdvidešimt studentųです。10～19、20や30などのちょうどの十の位、šimtas（100）、tūkstantis（1000）は属格の複数をとります：šimtas eurų。",
+				"pattern": [
+					"21：dvidešimt vienas studentas / dvidešimt viena knyga",
+					"22～29：dvidešimt du broliai, dvidešimt penkios knygos",
+					"20、30、100、1000：trisdešimt šeimų, šimtas eurų, tūkstantis žmonių"
+				],
+				"body": [
+					"40から90までの十の位は、一の位の数に-asdešimtを付けて作ります：keturiasdešimt（40）、penkiasdešimt（50）、šešiasdešimt（60）、septyniasdešimt（70）、aštuoniasdešimt（80）、devyniasdešimt（90）。dvidešimt（20）とtrisdešimt（30）はもっと短く、-as-が入りません。その上はšimtas（100）、du šimtai（200）、tūkstantis（1000）、du tūkstančiai（2000）、milijonas（100万）です。日本語のような「万」の単位はなく、1万は「10の千」と言います。複合数は大きい位から順に、そのまま並べて言います：šimtas dvidešimt trys（123）。",
+					"名詞の規則は簡単で、数の最後の語だけを見ます。最後がvienasまたはviena（1）なら、21や101でも名詞は単数です：dvidešimt vienas studentas（学生21人）、šimtas viena knyga（本101冊）。最後が2～9なら、名詞は複数で、10より小さい数のときと同じように数と一致します：dvidešimt du broliai（兄弟22人）、trisdešimt penkios knygos（本35冊）、dvidešimt keturi mokiniai（生徒24人）。最後が10～19か、ちょうどの十の位なら、名詞は属格の複数です：dvidešimt kėdžių（いす20脚）、trisdešimt šeimų（30家族）、šimtas penkiolika eurų（115ユーロ）。日本語の「人」「冊」のような助数詞は要りませんが、その代わりに名詞の形に気をつけます。",
+					"šimtas、tūkstantis、milijonasはもともと名詞なので、数えられるものはそのあとに属格の複数で続きます：šimtas eurų（100ユーロ）、tūkstantis darbuotojų（従業員1000人）。これらの語自体にも複数形があり、前の数に合わせて形が変わります：du šimtai（200）、penki šimtai（500）、trys tūkstančiai（3000）、dešimt tūkstančių（1万）。そのときも、数えられる名詞は属格の複数のままです：du šimtai tūkstančių žmonių（20万人）。",
+					"数と名詞のまとまり全体が動詞の目的語になるとき、最後が1～9の数は、名詞といっしょに対格になります。一方、ちょうどの数のあとの属格はそのままです。Bilietas kainuoja dvidešimt penkis eurus（切符は25ユーロです）ではpenkis eurusが対格ですが、Bilietas kainuoja dvidešimt eurų（切符は20ユーロです）ではeurųのままです。kainuoti（値段が～である）は対格をとるので、買い物のたびにこの形を耳にするでしょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-number-cases-1",
+						"text": "Mūsų grupėje yra dvidešimt vienas studentas.",
+						"translation": "私たちのグループには学生が21人います。",
+						"focus": "studentas",
+						"distractors": [
+							"studentų",
+							"studentai",
+							"studentą"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-2",
+						"text": "Šiame name gyvena trisdešimt šeimų.",
+						"translation": "この建物には30家族が住んでいます。",
+						"focus": "šeimų",
+						"distractors": [
+							"šeimos",
+							"šeimas",
+							"šeima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-3",
+						"text": "Bilietas kainuoja dvidešimt penkis eurus.",
+						"translation": "切符は25ユーロです。",
+						"focus": "eurus",
+						"distractors": [
+							"eurų",
+							"eurai",
+							"euras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-4",
+						"text": "Iki Kauno yra šimtas kilometrų.",
+						"translation": "カウナスまでは100キロメートルです。",
+						"focus": "kilometrų",
+						"distractors": [
+							"kilometrai",
+							"kilometrus",
+							"kilometras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-5",
+						"text": "Mieste gyvena du šimtai tūkstančių žmonių.",
+						"translation": "その町には20万人が住んでいます。",
+						"focus": "šimtai",
+						"distractors": [
+							"šimtas",
+							"šimtų",
+							"šimtus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-6",
+						"text": "Gamykloje dirba tūkstantis darbuotojų.",
+						"translation": "工場では1000人の従業員が働いています。",
+						"focus": "darbuotojų",
+						"distractors": [
+							"darbuotojai",
+							"darbuotojas",
+							"darbuotojus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-7",
+						"text": "Klasėje sėdi dvidešimt keturi mokiniai.",
+						"translation": "教室には生徒が24人座っています。",
+						"focus": "mokiniai",
+						"distractors": [
+							"mokinių",
+							"mokinys",
+							"mokinius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-8",
+						"text": "Salėje yra dvidešimt kėdžių.",
+						"translation": "ホールにはいすが20脚あります。",
+						"focus": "kėdžių",
+						"distractors": [
+							"kėdės",
+							"kėdė",
+							"kėdes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šimtas",
+					"tūkstantis",
+					"dvidešimt",
+					"trisdešimt"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Dative: to whom",
+			"lesson": {
+				"id": "a2-dative",
+				"level": "a2",
+				"title": "与格：「～に」（duoti draugui, rašyti mamai）",
+				"summary": "与格はkam?（だれに、だれのために）に答え、何かをあげたり、書いたり、言ったり、見せたりする相手を表します。語尾：-asと-us → -ui、-isと-ys → -iui、-a → -ai、-ė → -ei。padėti（手伝う、助ける）のように、いつも与格をとる動詞もあります。",
+				"pattern": [
+					"duoti, rašyti, sakyti, rodyti + kam? + ką?",
+					"draugas → draugui, brolis → broliui, sūnus → sūnui",
+					"mama → mamai, kaimynė → kaimynei"
+				],
+				"body": [
+					"与格は、受け取る人を表す格です。duoti（あげる）、rašyti（書く）、sakyti（言う）、rodyti（見せる）、siųsti（送る）、pirkti（買う）、dovanoti（贈る）などの動詞では、目的語が二つになることがよくあります。物は対格、人は与格です。Duok draugui obuolį（友達にりんごをあげて）では、kam?の答えがdraugui、ką?の答えがobuolįです。日本語の「友達に」「りんごを」とよく対応しますが、リトアニア語では「に」に当たる語を置かず、与格の語尾で相手を示します。このとき前置詞は使いません。",
+					"単数の語尾は次のとおりです。男性の-asは-ui（draugas、draugui）、-usも-ui（sūnus、sūnui）、-isと-ysは-iui（brolis、broliui；mokinys「生徒」、mokiniui）になります。女性の-aは-ai（mama、mamai）、-ėは-ei（kaimynė「近所の女性」、kaimynei）になります。複数の語尾は-ams、-oms、-ėmsです（draugams、mamoms、kaimynėms）。複数の格については、別の課で学びます。",
+					"日本語の助詞からは予想しにくい与格もあるので、動詞ごとに覚えましょう。特によく使うのはpadėti（手伝う、助ける）で、日本語では「～を手伝う」と言いますが、リトアニア語では与格です：Padėk kaimynei（近所の人を手伝って）。skambinti（電話する）は日本語の「～に」と同じ感覚で使えます：Skambinu broliui（兄に電話しています）。patikti（気に入る）は、Man patinkaですでに知っています。これらの動詞で人を対格にするのは誤りです。Padėk kaimynęは学習者によくある間違いです。",
+					"人が直接目的語のときは、与格を使いません。aplankyti（訪ねる）、pažinti（人を知っている）、matyti（見る、会う）、laukti（待つ、属格をとる）は与格をとりません。「祖父を訪ねました」はAplankiau senelįで、seneliuiではありません。日本語の「に」につられないようにしましょう。「友人に会う」と言うときも、matytiなら対格です。格の疑問詞で問いかけると分かりやすくなります。その人がką?の答えなら対格、kam?の答えなら与格を使います。"
+				],
+				"examples": [
+					{
+						"id": "a2-dative-1",
+						"text": "Duok draugui obuolį.",
+						"translation": "友達にりんごをあげて。",
+						"focus": "draugui",
+						"distractors": [
+							"draugą",
+							"draugu",
+							"draugas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-2",
+						"text": "Vakar parašiau laišką mamai.",
+						"translation": "昨日、母に手紙を書きました。",
+						"focus": "mamai",
+						"distractors": [
+							"mamą",
+							"mamos",
+							"mama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-3",
+						"text": "Kiekvieną vakarą skambinu broliui.",
+						"translation": "毎晩、兄に電話します。",
+						"focus": "broliui",
+						"distractors": [
+							"brolį",
+							"brolio",
+							"brolis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-4",
+						"text": "Padėk kaimynei nešti krepšius.",
+						"translation": "近所の女の人がかばんを運ぶのを手伝ってあげて。",
+						"focus": "kaimynei",
+						"distractors": [
+							"kaimynę",
+							"kaimynės",
+							"kaimynė"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-5",
+						"text": "Ką padovanosi sūnui gimtadienio proga?",
+						"translation": "誕生日に息子さんに何をプレゼントするの？",
+						"focus": "sūnui",
+						"distractors": [
+							"sūnuje",
+							"sūnumi",
+							"sūnus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-6",
+						"text": "Mokytojas parodė mokiniui klaidą.",
+						"translation": "先生は生徒に間違いを示しました。",
+						"focus": "mokiniui",
+						"distractors": [
+							"mokinį",
+							"mokiniu",
+							"mokinys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-7",
+						"text": "Aplankiau senelį ligoninėje.",
+						"translation": "病院にいる祖父を見舞いました。",
+						"focus": "senelį",
+						"distractors": [
+							"seneliui",
+							"senelio",
+							"senelis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"duoti",
+					"padėti",
+					"skambinti",
+					"rašyti"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "How someone feels and their age: man šalta",
+			"lesson": {
+				"id": "a2-dative-feel",
+				"level": "a2",
+				"title": "感じ方と年齢の言い方：man šalta, man dvidešimt metų",
+				"summary": "人がどう感じているかを言うとき、その人を与格にして、-aか-uで終わる形を付けます：Man šalta（私は寒いです）、Jam nuobodu（彼は退屈しています）。年齢も同じ型です：Man dvidešimt metų（私は20歳です）、Kiek tau metų?（何歳？）。",
+				"pattern": [
+					"Man šalta. Jai liūdna. Broliui nuobodu.",
+					"Kiek tau metų? Man dvidešimt metų.",
+					"1～9歳：Dukrai septyneri metai."
+				],
+				"body": [
+					"日本語では「私は寒い」と言いますが、リトアニア語では、直訳すると「私には寒い」と言います：Man šalta。人は与格になり（man「私に」、tau「君に」、jam「彼に」、jai「彼女に」、broliui「兄に」）、esuも主語もありません。感じ方を表す語は、一致する名詞を持たない、形容詞の特別な中性形です。-asの形容詞では-aで終わります：šalta（寒い）、karšta（暑い）、šilta（暖かい）、liūdna（悲しい）、linksma（楽しい）、gera（よい、心地よい）。-usの形容詞では-uで終わります：smagu（楽しい、愉快だ）、nuobodu（退屈だ）、baisu（怖い）。Man šilta（私は暖かいです）、Jai liūdna（彼女は悲しんでいます）、Broliui nuobodu（兄は退屈しています）。Man blogaは「気分が悪い」、Man gailaは「残念です、気の毒に思います」という意味です。",
+					"人を言わなければ、同じ形で天気や状況を表します：Šiandien šalta（今日は寒いです）、Čia smagu（ここは楽しいです）。過去と未来には、buvoかbusを加えます：Man buvo šalta（私は寒かったです）、Rytoj bus karšta（明日は暑くなります）。「私は寒い」のつもりでAš šaltaやAš esu šaltasと言うのは誤りです。aš esu šaltasは、寒さを感じている人ではなく、冷たい人だという意味になります。また、中性形のšaltaは、女性形の形容詞šaltaと同じつづりです。Sriuba šalta（スープは冷たいです）のšaltaは、sriuba（スープ）に一致した女性形です。話すときはアクセントが違い、書いたものでは文からどちらか分かります。日本語では「寒い」と「冷たい」を使い分けますが、リトアニア語ではどちらも同じ形容詞です。",
+					"年齢も同じ型で、複数だけの名詞metai（年、歳）を使います。Kiek tau metų?（何歳？直訳は「君には何年？」）、丁寧にはKiek Jums metų?と尋ね、Man dvidešimt metų（私は20歳です）、Seneliui aštuoniasdešimt metų（祖父は80歳です）と答えます。10～19と、20や30などのちょうどの十の位のあとでは、ほかの名詞と同じように、属格の複数のmetųになります。",
+					"metaiのような複数だけの名詞は、1～9では特別な数詞（集合数詞）をとります：vieneri、dveji、treji、ketveri、penkeri、šešeri、septyneri、aštuoneri、devyneri。ですから、Dukrai septyneri metai（娘は7歳です）、Jam dveji metai（彼は2歳です）、複合数ではMan dvidešimt penkeri metai（私は25歳です）と言います。metaiでは、そしてこの名詞に限って、prieš tris metus（3年前に）のように普通の数詞も見聞きします。語法の手引きもこれを認めていますが、集合数詞ならいつでも正しいので、こちらを使う習慣をつけましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-dative-feel-1",
+						"text": "Man šalta, uždaryk langą.",
+						"translation": "寒いから、窓を閉めて。（寒いのは「私」）",
+						"focus": "Man",
+						"distractors": [
+							"Aš",
+							"Mane",
+							"Mano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-2",
+						"text": "Broliui nuobodu namuose.",
+						"translation": "兄は家で退屈しています。",
+						"focus": "Broliui",
+						"distractors": [
+							"Brolis",
+							"Brolį",
+							"Brolio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-3",
+						"text": "Kiek tau metų?",
+						"translation": "君は何歳？",
+						"focus": "tau",
+						"distractors": [
+							"tu",
+							"tave",
+							"tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-4",
+						"text": "Man dvidešimt metų.",
+						"translation": "私は20歳です。",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-5",
+						"text": "Mano dukrai septyneri metai.",
+						"translation": "私の娘は7歳です。",
+						"focus": "septyneri",
+						"distractors": [
+							"septynerius",
+							"septynių",
+							"septynios"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-6",
+						"text": "Šiandien man labai liūdna.",
+						"translation": "今日、私はとても悲しいです。",
+						"focus": "liūdna",
+						"distractors": [
+							"liūdnas",
+							"liūdni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-7",
+						"text": "Seneliui buvo karšta.",
+						"translation": "祖父は暑がっていました。",
+						"focus": "Seneliui",
+						"distractors": [
+							"Senelis",
+							"Senelį",
+							"Senelio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-8",
+						"text": "Ši sriuba jau šalta.",
+						"translation": "このスープはもう冷めています。",
+						"focus": "šalta",
+						"distractors": [
+							"šaltas",
+							"šalti",
+							"šaltą"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šalta",
+					"karšta",
+					"liūdna",
+					"nuobodu",
+					"metai"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Instrumental: with what, by what",
+			"lesson": {
+				"id": "a2-instrumental",
+				"level": "a2",
+				"title": "具格：「～で」（autobusu, pieštuku, su draugu）",
+				"summary": "具格はkuo?（何で、何を使って）に答え、使う道具と移動の手段を前置詞なしで表します：rašyti pieštuku、važiuoti autobusu。suといっしょなら「～といっしょに、～入りの」という意味になります：su draugu、kava su pienu。",
+				"pattern": [
+					"道具・交通手段、前置詞なし：rašau pieštuku, važiuoju autobusu",
+					"su + 具格：su draugu, su mama, kava su pienu",
+					"-as → -u, -is/-ys → -iu, -us → -umi, -a → -a, -ė → -e"
+				],
+				"body": [
+					"具格は手段の格で、何を使ってするか、何に乗って行くかを表します。疑問詞はkuo?（何で、何を使って）です。rašyti pieštukuは「鉛筆で書く」、mokėti korteleは「カードで払う」、valgyti šaukštuは「スプーンで食べる」、važiuoti autobusuは「バスで行く」、traukiniuは「電車で」、dviračiuは「自転車で」です。日本語の「で」によく似ていますが、前置詞はなく、語尾だけでその意味を表します。ただし、「町で」のような場所の「で」は具格ではなく位格です。「歩いて」は副詞でpėsčiomisと言います。",
+					"単数の語尾は次のとおりです。男性の-asは-u（autobusas、autobusu；draugas、draugu）、-isと-ysは-iu（brolis、broliu；traukinys「電車」、traukiniu）、-usは-umi（sūnus、sūnumi）になります。女性の-aは-aのままで（mamaはmama、mašina「車」はmašina）、-ėは-eになります（kortelė「カード」はkortele）。-aの女性名詞は主格と具格が同じつづりなので、Važiuoju mašina（車で行きます）のmašinaは、辞書の形に見えても具格です。",
+					"前置詞suといっしょの具格は、「～といっしょに」という意味です：Einu į kiną su draugu（友人と映画館へ行きます）、Kalbėjau su mama（母と話しました）、kava su pienu（牛乳入りのコーヒー）。このときの疑問詞はsu kuo?（だれと、何と）です。二つの意味を区別しましょう。道具には前置詞を付けません。Rašau pieštukuは「鉛筆で書いています」ですが、su pieštukuだと「鉛筆を持って」という意味になってしまいます。道具にはsuを付けないでください。",
+					"具格をとる動詞もいくつかあり、少しずつ覚えていけば大丈夫です。たとえばdomėtis（興味がある）は、domiuosi muzika（音楽に興味があります）のように使います。「～である」「～になる」を表す動詞もそうで、これには別の課があります。複数の語尾-ais、-omis、-ėmisは、複数の格の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a2-instrumental-1",
+						"text": "Į darbą važiuoju autobusu.",
+						"translation": "私はバスで仕事に行きます。",
+						"focus": "autobusu",
+						"distractors": [
+							"autobusą",
+							"autobusui",
+							"autobusas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-2",
+						"text": "Vaikas rašo pieštuku.",
+						"translation": "子どもが鉛筆で書いています。",
+						"focus": "pieštuku",
+						"distractors": [
+							"pieštuką",
+							"pieštuko",
+							"pieštukas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-3",
+						"text": "Šeštadienį eisiu į kiną su draugu.",
+						"translation": "土曜日に友人と映画館へ行きます。",
+						"focus": "draugu",
+						"distractors": [
+							"draugą",
+							"draugas",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-4",
+						"text": "Ar galiu mokėti kortele?",
+						"translation": "カードで払えますか。",
+						"focus": "kortele",
+						"distractors": [
+							"kortelę",
+							"kortelės",
+							"kortelėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-5",
+						"text": "Geriu kavą su pienu.",
+						"translation": "私はコーヒーに牛乳を入れて飲みます。",
+						"focus": "pienu",
+						"distractors": [
+							"pieną",
+							"pieno",
+							"pienas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-6",
+						"text": "Jie atvažiavo traukiniu.",
+						"translation": "彼らは電車で来ました。",
+						"focus": "traukiniu",
+						"distractors": [
+							"traukinį",
+							"traukinio",
+							"traukinys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-7",
+						"text": "Tėvas atėjo su sūnumi.",
+						"translation": "父親が息子といっしょに来ました。",
+						"focus": "sūnumi",
+						"distractors": [
+							"sūnų",
+							"sūnus",
+							"sūnui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-8",
+						"text": "Kuo tu važiuoji į darbą?",
+						"translation": "君は何で仕事に行っているの？（交通手段）",
+						"focus": "Kuo",
+						"distractors": [
+							"Ką",
+							"Kas",
+							"Kieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"su"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Instrumental: being and becoming",
+			"lesson": {
+				"id": "a2-instr-be",
+				"level": "a2",
+				"title": "具格：「～である」と「～になる」（dirbti gydytoju, tapti aktore）",
+				"summary": "dirbti（～として働く）とtapti（～になる）のあとでは、職業や役割は具格です：dirba vairuotoju、tapo direktoriumi。yraを使って何者であるかを言うときは、主格を使います：Tėvas yra inžinierius。būtiのほかの形では、両方の格が聞かれます。",
+				"pattern": [
+					"dirbti + 具格：dirba mokytoju, dirba slaugytoja",
+					"tapti + 具格：tapo direktoriumi, nori tapti aktore",
+					"yra + 主格：Mano tėvas yra inžinierius."
+				],
+				"body": [
+					"どんな仕事をしているかを言うとき、リトアニア語ではdirbti（働く）に職業名の具格を付けます：Brolis dirba vairuotoju（兄は運転手として働いています）、Vasarą dirbau padavėju（夏にウエーターとして働きました）。日本語の「として」に当たる語はなく、語尾だけで表します。tapti（なる；tampa, tapo）も、いつも具格をとります：Jis tapo direktoriumi（彼は社長になりました）、Ji nori tapti aktore（彼女は女優になりたがっています）。išrinkti（選出する）のように、選んだり名付けたりする動詞にも同じものがあります：Jį išrinko klasės seniūnu（彼は学級委員長に選ばれました）。",
+					"語尾は具格の課で学んだとおりです。-asは-u（padavėjas、padavėju）、-iusは-iumi（direktorius、direktoriumi）になり、-aは-aのまま（slaugytoja「看護師（女性）」）、-ėは-e（aktorė、aktore）になります。-aで終わる女性の職業名は、具格と主格が同じつづりです。Ji dirba mokytoja（彼女は教師として働いています）のmokytojaは、形は変わって見えませんが具格です。疑問詞はkuo?です：Kuo tu dirbi?（どんな仕事をしているの？）、Kuo nori būti?（何になりたい？）。",
+					"būti（～である）では、もっと自由に選べます。現在形で何者であるかを言うときは、主格がいちばん普通で確実です：Mano tėvas yra inžinierius（私の父は技師です）、Ji yra gydytoja（彼女は医者です）。過去、未来、不定形のあとでは、リトアニア人は両方の格を使います。主格は、何者であるか、あったかを単に述べます：Senelis buvo mokytojas（祖父は教師でした）。具格は、一時期の役割や目標として表します：Kai užaugsiu, būsiu gydytoju（大きくなったら医者になります）、Noriu būti lakūnu（パイロットになりたいです）。どちらも正しい言い方ですが、語法の手引きは、長く続く性質には主格、役割や一時的な状態には具格を勧めています。",
+					"学習者のための実用的な規則は次のとおりです。dirbtiとtaptiのあとではいつも具格、yraとesuのあとでは主格、būtiのほかの形ではどちらでもよく、具格のほうが役割らしく聞こえます。dirbtiのあとの職業名を主格や対格にしないでください。dirba mokytojasもdirba mokytojąも誤りです。"
+				],
+				"examples": [
+					{
+						"id": "a2-instr-be-1",
+						"text": "Mano brolis dirba vairuotoju.",
+						"translation": "私の兄は運転手として働いています。",
+						"focus": "vairuotoju",
+						"distractors": [
+							"vairuotoją",
+							"vairuotojo",
+							"vairuotojas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-2",
+						"text": "Mano sesuo dirba slaugytoja ligoninėje.",
+						"translation": "私の姉は病院で看護師として働いています。",
+						"focus": "slaugytoja",
+						"distractors": [
+							"slaugytoją",
+							"slaugytojas",
+							"slaugytojoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-3",
+						"text": "Po metų jis tapo direktoriumi.",
+						"translation": "1年後、彼は社長になりました。",
+						"focus": "direktoriumi",
+						"distractors": [
+							"direktorius",
+							"direktorių",
+							"direktoriaus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-4",
+						"text": "Ji nori tapti aktore.",
+						"translation": "彼女は女優になりたがっています。",
+						"focus": "aktore",
+						"distractors": [
+							"aktorė",
+							"aktorę",
+							"aktorės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-5",
+						"text": "Vasarą dirbau padavėju kavinėje.",
+						"translation": "夏にカフェでウエーターとして働きました。",
+						"focus": "padavėju",
+						"distractors": [
+							"padavėją",
+							"padavėjas",
+							"padavėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-6",
+						"text": "Kuo tu nori būti, kai užaugsi?",
+						"translation": "君は大きくなったら何になりたい？",
+						"focus": "Kuo",
+						"distractors": [
+							"Ką",
+							"Kam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-7",
+						"text": "Jį išrinko klasės seniūnu.",
+						"translation": "彼は学級委員長に選ばれました。",
+						"focus": "seniūnu",
+						"distractors": [
+							"seniūną",
+							"seniūno",
+							"seniūnui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-8",
+						"text": "Mano tėvas yra inžinierius.",
+						"translation": "私の父は技師です。",
+						"focus": "inžinierius",
+						"distractors": [
+							"inžinieriaus",
+							"inžinierių",
+							"inžinieriui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tapti",
+					"dirbti"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Addressing people: the vocative",
+			"lesson": {
+				"id": "a2-vocative",
+				"level": "a2",
+				"title": "人への呼びかけ：呼格（Jonai!, Petrai!, broli!, Egle!）",
+				"summary": "人を呼んだり話しかけたりするとき、名前や名詞は呼格になります。-asの名前は-ai（Jonai!）、-asのほかの名詞は-e（drauge!、tėve!）、-isは-i（broli!）、-usは-au（sūnau!）、-ėは-e（Egle!）になり、-aは-aのままです（Ona!）。",
+				"pattern": [
+					"-asの名前：Jonas → Jonai!, Petras → Petrai!；-asのほかの名詞：drauge!, tėve!",
+					"-is → -i (broli!), -ys → -y (Kazy!), -us → -au (sūnau!), -jas → -jau (mokytojau!)",
+					"-a → -a (Ona!, mama!), -ė → -e (Egle!)；pone, ponia"
+				],
+				"body": [
+					"リトアニア語には、人を呼んだり話しかけたりするための特別な形、呼格があります。日本語では名前の形は変わりませんが、リトアニア語では名前そのものの語尾が変わります。挨拶、質問、頼みごとなどでいつも使われます：Labas, Petrai!（やあ、ペトラス！）、Jonai, ateik čia!（ヨナス、こっちへ来て！）。辞書の形のままJonas, ateikと言うのは誤りで、リトアニア人はすぐに気づきます。呼格は、文のどこにあってもコンマで区切ります。",
+					"形がいちばん多いのは男性名詞です。-asの名前は-aiになります：Jonas、Jonai；Petras、Petrai；Tomas、Tomai。名字も同じです：pone Kazlauskai（カズラウスカスさん）。-asの普通名詞は-eになります：draugas、drauge（友人）；tėvas、tėve（父）；ponas、pone（男性への敬称）。-jasの名詞は、多くが人を表す語で、-jauになります：mokytojas、mokytojau（先生）。-isの名詞と名前は-iになります：brolis、broli（兄、弟）；Kęstutis、Kęstuti。-ysの名前は-yになります：Kazys、Kazy。-usの名詞は-auになります：sūnus、sūnau（息子）；Paulius、Pauliau。歌やくだけた話し方ではbrolauと聞くこともありますが、brolisの標準的な呼格はbroliです。",
+					"女性名詞はもっと簡単です。-aの名詞はつづりが変わりません：Ona、Rūta、mama、ponia（女性への敬称）。ただし、アクセントの位置が動く名前もあります。-ėの名詞は-eになります：EglėはEgle、močiutė（おばあちゃん）はmočiute、Kazlauskienėはponia Kazlauskieneとなります。家族の間で好んで使われる指小形も、同じ規則に従います：mamytėはmamyte。-ukasの名前は、たいてい語尾が落ちます：Jonukas、Jonuk。",
+					"丁寧に呼びかけるときは、男性の名字にはpone、女性の名字にはponiaを付けます：Laba diena, pone Petraiti（こんにちは、ペトライティスさん）、Ponia Kazlauskiene, prašom užeiti（カズラウスキエネさん、どうぞお入りください）。日本語の「さん」と違って、名字の前に置きます。手紙では、Gerbiamas pone（拝啓、男性あて）やGerbiama ponia（拝啓、女性あて）で改まった文を始めます。-asの語の使い分けを忘れないでください。名前と名字は-ai、普通名詞は-eです。"
+				],
+				"examples": [
+					{
+						"id": "a2-vocative-1",
+						"text": "Jonai, ateik čia!",
+						"translation": "ヨナス、こっちへ来て！",
+						"focus": "Jonai",
+						"distractors": [
+							"Jonas",
+							"Jonui",
+							"Joną"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-2",
+						"text": "Labas, Petrai!",
+						"translation": "やあ、ペトラス！",
+						"focus": "Petrai",
+						"distractors": [
+							"Petras",
+							"Petro",
+							"Petrą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-3",
+						"text": "Ona, ar tu namie?",
+						"translation": "オナ、家にいる？",
+						"focus": "Ona",
+						"distractors": [
+							"Onai",
+							"Oną",
+							"Onos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-4",
+						"text": "Tėve, kur mama?",
+						"translation": "お父さん、お母さんはどこ？",
+						"focus": "Tėve",
+						"distractors": [
+							"Tėvas",
+							"Tėvą",
+							"Tėvui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-5",
+						"text": "Broli, padėk man.",
+						"translation": "兄さん、手伝って。",
+						"focus": "Broli",
+						"distractors": [
+							"Brolis",
+							"Brole",
+							"Brolį"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-6",
+						"text": "Egle, ačiū už dovaną!",
+						"translation": "エグレ、プレゼントをありがとう！",
+						"focus": "Egle",
+						"distractors": [
+							"Eglė",
+							"Eglę",
+							"Eglei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-7",
+						"text": "Labas, drauge!",
+						"translation": "やあ、友よ！",
+						"focus": "drauge",
+						"distractors": [
+							"draugas",
+							"draugui",
+							"draugą"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-8",
+						"text": "Mokytojau, ar galiu išeiti?",
+						"translation": "先生、外に出てもいいですか。",
+						"focus": "Mokytojau",
+						"distractors": [
+							"Mokytojas",
+							"Mokytoje",
+							"Mokytoją"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Personal pronouns in all cases",
+			"lesson": {
+				"id": "a2-pronoun-cases",
+				"level": "a2",
+				"title": "人称代名詞のすべての格（manęs, man, mane, manimi, manyje）",
+				"summary": "人称代名詞も名詞と同じように格変化します：aš、manęs、man、mane、manimi、manyje；tu、tavęs、tau、tave；jis、jo、jam、jį；ji、jos、jai、ją。とてもよく使う語なので、一列ずつまとめて覚えましょう。",
+				"pattern": [
+					"aš：manęs, man, mane, manimi, manyje / tu：tavęs, tau, tave, tavimi, tavyje",
+					"jis：jo, jam, jį, juo, jame / ji：jos, jai, ją, ja, joje",
+					"mes：mūsų, mums, mus, mumis / jūs：jūsų, jums, jus, jumis / jie：jų, jiems, juos, jais"
+				],
+				"body": [
+					"どの人称代名詞にも格ごとの形があり、名詞ならその格になる場所で使います。日本語なら「私の、私に、私を」と助詞を替えるところで、リトアニア語では語そのものが変わります。aš（私）の形は、manęs（属格）、man（与格）、mane（対格）、manimi（具格）、manyje（位格）です。tu（君）も同じように変化します：tavęs、tau、tave、tavimi、tavyje。ですから、Aš tave myliu（君を愛している）のtaveは対格、Duok man（私にちょうだい）のmanは与格です。Ar manęs lauki?（私を待っているの？）がmanęsになるのは、laukti（待つ）が属格をとるからです。話すときは、manimiとtavimiがよくmanim、tavimと短くなります：Eik su manim（私といっしょに来て）。",
+					"jis（彼）とji（彼女）は、名詞に似た変化をします：jis、jo、jam、jį、juo、jameとji、jos、jai、ją、ja、joje。Vakar mačiau ją（昨日彼女を見かけました）、Paskambink jam（彼に電話して）。複数では、mes（私たち）がmūsų、mums、mus、mumis、mumyse、jūs（君たち、または丁寧な「あなた」）がjūsų、jums、jus、jumis、jumyse、jie（彼ら、男性だけ、または男女混合）がjų、jiems、juos、jais、juose、jos（彼女たち）がjų、joms、jas、jomis、joseとなります。丁寧なJūsは、手紙ではどの格でも大文字で書きます：Dėkojame Jums（あなたに感謝いたします）。",
+					"二種類の属格を区別しましょう。mano、tavo、jo、jos、mūsų、jūsų、jųは所有の語（私の、君の、彼の…）です。「彼、彼女、私たち、あなたたち、彼ら」では、これが代名詞の属格と同じ形になります。しかしašとtuでは、代名詞の属格はmanęsとtavęsで、manoとtavoは「私の」「君の」という意味だけです。ですから、Jis manęs nemato（彼には私が見えていません）では否定の動詞があるのでmanęsを使い、Tai mano knyga（これは私の本です）ではmanoを使います。",
+					"前置詞のあとの代名詞は、その前置詞が求める格になります：su manimi（私と）、be tavęs（君なしで）、apie juos（彼らについて、apieは対格をとります）、pas mus（私たちのところで）。語尾が格を示すので、代名詞の位置は自由に変えられます。Aš tave myliuもMyliu taveも自然です。また、動詞の語尾で人称が分かるときは、代名詞ašそのものもよく省略されます。"
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-cases-1",
+						"text": "Ar tu manęs lauki?",
+						"translation": "私を待っているの？",
+						"focus": "manęs",
+						"distractors": [
+							"manimi",
+							"mano",
+							"man"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-2",
+						"text": "Duok man vandens.",
+						"translation": "私に水をちょうだい。",
+						"focus": "man",
+						"distractors": [
+							"mane",
+							"manęs",
+							"aš"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-3",
+						"text": "Aš tave myliu.",
+						"translation": "君を愛している。",
+						"focus": "tave",
+						"distractors": [
+							"tau",
+							"tavęs",
+							"tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-4",
+						"text": "Ar gali jam paskambinti?",
+						"translation": "彼に電話してくれる？",
+						"focus": "jam",
+						"distractors": [
+							"jį",
+							"jame",
+							"jo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-5",
+						"text": "Vakar mačiau ją parduotuvėje.",
+						"translation": "昨日、店で彼女を見かけました。",
+						"focus": "ją",
+						"distractors": [
+							"jai",
+							"ji",
+							"ja"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-6",
+						"text": "Eik kartu su mumis.",
+						"translation": "私たちといっしょにおいで。",
+						"focus": "mumis",
+						"distractors": [
+							"mus",
+							"mums",
+							"mes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-7",
+						"text": "Kalbėjome apie juos visą vakarą.",
+						"translation": "私たちはその晩ずっと、彼らについて話しました。",
+						"focus": "juos",
+						"distractors": [
+							"jiems",
+							"jie",
+							"jais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-8",
+						"text": "Jie mūsų nematė.",
+						"translation": "彼らは私たちを見かけませんでした。",
+						"focus": "mūsų",
+						"distractors": [
+							"mus",
+							"mums",
+							"mes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Adjectives in the singular cases",
+			"lesson": {
+				"id": "a2-adj-cases",
+				"level": "a2",
+				"title": "形容詞の単数の格（gero, geram, gerą, geru, gerame）",
+				"summary": "形容詞は、名詞と同じ格、性、数になります。男性のgeras：gero、geram、gerą、geru、gerame。女性のgera：geros、gerai、gerą、gera、geroje。-usの形容詞にはiが入ります：gražiam、gražią、gražioje。",
+				"pattern": [
+					"男性：geras, gero, geram, gerą, geru, gerame",
+					"女性：gera, geros, gerai, gerą, gera, geroje",
+					"-us：gražus, gražaus, gražiam, gražų / graži, gražios, gražiai, gražią"
+				],
+				"body": [
+					"geras（よい）とgeraは、主格ですでに習いました。名詞の格が変わると、前の形容詞もいっしょに変わり、二つはいつも一致します：geras draugas、gero draugo、geram draugui、gerą draugą、geru draugu、gerame drauge。日本語では「よい友人に」「よい友人を」のように「よい」の形は変わらないので、形容詞の語尾を忘れやすいところです。男性の語尾の多くは、-o、-ą、-uという、もう知っている名詞の語尾と同じです。しかし与格と位格は形容詞だけの語尾で、-amと-ameです：senam draugui（古い友人に）、naujame name（新しい家で）。",
+					"女性形geraの変化はgeros、gerai、gerą、gera、gerojeで、名詞knygaとほとんど同じです：geros knygos、gerai knygai、gerą knygą、gera knyga、geroje knygoje。didelis、didelė（大きい）のような-is、-ėの形容詞も、語幹のあとにiやėが入って、同じように変化します：didelio、dideliam、didelį、dideliu、dideliame；didelės、didelei、didelę、didele、didelėje。ですから、Sesuo dirba didelėje ligoninėje（姉は大きな病院で働いています）となります。",
+					"gražus（美しい）やbrangus（値段が高い）のような-usの形容詞は、多くの格で語幹のあとにiが入ります。男性形はgražus、gražaus、gražiam、gražų、gražiu、gražiame、女性形はgraži、gražios、gražiai、gražią、gražia、gražiojeです。対格に注意しましょう。男性名詞にはgražų、女性名詞にはgražiąを使います：Nusipirkau gražią suknelę（きれいなワンピースを買いました）。",
+					"格の使い方は名詞の場合と同じです。目的語には対格（Skaitau gerą knygą「よい本を読んでいます」）、否定の動詞や属格をとる前置詞のあとには属格（Neturiu šilto palto「暖かいコートを持っていません」）、交通手段とsuのあとには具格（nauju autobusu「新しいバスで」、su gražia mergina「美しい女の子と」）を使います。manoやtavoなどの所有の語は決して変化しないので、語尾を変えるのは形容詞と名詞だけです：mano naujame name（私の新しい家で）。"
+				],
+				"examples": [
+					{
+						"id": "a2-adj-cases-1",
+						"text": "Gyvename naujame name.",
+						"translation": "私たちは新しい家に住んでいます。",
+						"focus": "naujame",
+						"distractors": [
+							"naujas",
+							"naujo",
+							"naujoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-2",
+						"text": "Nusipirkau gražią suknelę.",
+						"translation": "きれいなワンピースを買いました。",
+						"focus": "gražią",
+						"distractors": [
+							"gražų",
+							"graži",
+							"gražios"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-3",
+						"text": "Skaitau labai gerą knygą.",
+						"translation": "とてもよい本を読んでいます。",
+						"focus": "gerą",
+						"distractors": [
+							"gera",
+							"geros",
+							"geram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-4",
+						"text": "Paskambinau senam draugui.",
+						"translation": "古い友人に電話しました。",
+						"focus": "senam",
+						"distractors": [
+							"senas",
+							"seno",
+							"senu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-5",
+						"text": "Mano sesuo dirba didelėje ligoninėje.",
+						"translation": "私の姉は大きな病院で働いています。",
+						"focus": "didelėje",
+						"distractors": [
+							"dideliame",
+							"didelė",
+							"didelės"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-6",
+						"text": "Neturiu šilto palto.",
+						"translation": "私は暖かいコートを持っていません。",
+						"focus": "šilto",
+						"distractors": [
+							"šiltas",
+							"šiltą",
+							"šilta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-7",
+						"text": "Važiuojame nauju autobusu.",
+						"translation": "私たちは新しいバスに乗っています。",
+						"focus": "nauju",
+						"distractors": [
+							"naują",
+							"naujo",
+							"naujame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-8",
+						"text": "Jis kalba su gražia mergina.",
+						"translation": "彼は美しい女の子と話しています。",
+						"focus": "gražia",
+						"distractors": [
+							"gražią",
+							"graži",
+							"gražios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Plural cases: nouns",
+			"lesson": {
+				"id": "a2-locative-plural",
+				"level": "a2",
+				"title": "名詞の複数の格（vaikų, vaikams, vaikus, vaikais, vaikuose）",
+				"summary": "複数では、-asの名詞はvaikai、vaikų、vaikams、vaikus、vaikais、vaikuose、-aの名詞はknygos、knygų、knygoms、knygas、knygomis、knygose、-ėの名詞はupės、upių、upėms、upes、upėmis、upėseと変化します。",
+				"pattern": [
+					"-as：vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose",
+					"-a：knygos, knygų, knygoms, knygas, knygomis, knygose",
+					"-ė：upės, upių, upėms, upes, upėmis, upėse"
+				],
+				"body": [
+					"複数の格は、単数の格と同じ疑問詞に答え、まったく同じ場面で使います。変わるのは語尾だけです。vaikas（子ども）のような-asの男性名詞の複数は、vaikai（主格）、vaikų（属格）、vaikams（与格）、vaikus（対格）、vaikais（具格）、vaikuose（位格）です。-isと-ysの名詞ではiが残ります：broliai、brolių、broliams、brolius、broliais、broliuose。ですから、Vaikams patinka ledai（子どもはアイスクリームが好きです）は与格、Mačiau tavo brolius（君の兄弟たちを見かけました）は対格、Kalbėjome su kaimynais（私たちは近所の人たちと話しました）はsuのあとの具格です。日本語では「子ども」「本」だけで複数も表せますが、リトアニア語では一つか二つ以上かを語尾で区別します。",
+					"knyga（本）のような-aの女性名詞は、knygos、knygų、knygoms、knygas、knygomis、knygose、upė（川）のような-ėの名詞は、upės、upių、upėms、upes、upėmis、upėseとなります。対格に注目しましょう。-aの名詞は-as、-ėの名詞は-esです。knygasは男性名詞の単数主格のように見えますが、文を見れば分かります：Skaitau knygas（本を読みます）。",
+					"複数の位格は、複数の場所についてkur?に答えます：miestuose（町々で）、knygose（本の中で）、upėse（川で）。すでに知っているnamuose（家で）は、namai（家、わが家）の複数の位格です。namaiは、この意味では複数だけで使います。属格の複数は、量の課で見たように、いつも-ųで終わります。複数の与格は、patiktiやreikėtiといっしょにとてもよく使います：Vaikams reikia miego（子どもには睡眠が必要です）。",
+					"単数と同じように、辞書の形から変化の型が分かります。複数の語尾は、男性が-ai、-ų、-ams、-us、-ais、-uose、女性の-aの名詞が-os、-ų、-oms、-as、-omis、-ose、女性の-ėの名詞が-ės、-ių、-ėms、-es、-ėmis、-ėseです。三つの列を並べて覚えておけば、あとで形容詞の語尾を学ぶときに楽になります。"
+				],
+				"examples": [
+					{
+						"id": "a2-locative-plural-1",
+						"text": "Vaikams patinka ledai.",
+						"translation": "子どもたちはアイスクリームが好きです。",
+						"focus": "Vaikams",
+						"distractors": [
+							"Vaikai",
+							"Vaikus",
+							"Vaikų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-2",
+						"text": "Rašau laiškus draugams.",
+						"translation": "友人たちに手紙を書いています。",
+						"focus": "draugams",
+						"distractors": [
+							"draugai",
+							"draugus",
+							"draugų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-3",
+						"text": "Vakar mačiau tavo brolius parke.",
+						"translation": "昨日、公園で君の兄弟たちを見かけました。",
+						"focus": "brolius",
+						"distractors": [
+							"broliai",
+							"broliams",
+							"broliais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-4",
+						"text": "Lietuvos miestuose yra daug parkų.",
+						"translation": "リトアニアの町々には公園がたくさんあります。",
+						"focus": "miestuose",
+						"distractors": [
+							"miestai",
+							"miestus",
+							"miestams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-5",
+						"text": "Mes kalbėjome su kaimynais.",
+						"translation": "私たちは近所の人たちと話しました。",
+						"focus": "kaimynais",
+						"distractors": [
+							"kaimynus",
+							"kaimynams",
+							"kaimynai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-6",
+						"text": "Šiose knygose yra daug paveikslėlių.",
+						"translation": "これらの本には絵がたくさんあります。",
+						"focus": "knygose",
+						"distractors": [
+							"knygos",
+							"knygas",
+							"knygomis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-7",
+						"text": "Nupirkau gėlių mokytojoms.",
+						"translation": "先生たちに花を買いました。（先生は全員女性）",
+						"focus": "mokytojoms",
+						"distractors": [
+							"mokytojos",
+							"mokytojas",
+							"mokytojų"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-8",
+						"text": "Lietuvos upėse gyvena daug žuvų.",
+						"translation": "リトアニアの川には魚がたくさんすんでいます。",
+						"focus": "upėse",
+						"distractors": [
+							"upėmis",
+							"upes",
+							"upių"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Savo: one's own",
+			"lesson": {
+				"id": "a2-savo",
+				"level": "a2",
+				"title": "savo：「自分の」（Jis myli savo žmoną）",
+				"summary": "持ち主が文の主語と同じとき、mano、tavo、joなどの代わりにsavoを使います：Aš skambinu savo mamai、Jis myli savo žmoną。savoは決して変化せず、普通は主語そのものには使いません。",
+				"pattern": [
+					"持ち主 = 主語 → savo：Aš myliu savo mamą. Jis myli savo žmoną.",
+					"Jis myli savo žmoną（自分の妻）/ jo žmoną（ほかの男性の妻）",
+					"主語には使わない：Mano brolis gyvena Kaune."
+				],
+				"body": [
+					"savoは「自分の」という意味で、持ち主が同じ節の主語であるとき、ほかの所有の語の代わりに使います。Jis myli savo žmonąは「彼は自分の妻を愛しています」という意味です。Jis myli jo žmonąと言うと、joはほかの男性を指し、「彼はその男性の妻を愛しています」という意味になります。日本語の「彼は彼の妻を愛している」はどちらの意味にもとれるので、違いを見落としやすいのですが、リトアニア語では意味がまったく変わります。",
+					"savoは3人称だけでなく、すべての人称に使います：Aš dažnai skambinu savo mamai（私はよく母に電話します）、Ar padarei savo namų darbus?（宿題はやった？）、Mes važiuojame pas savo senelius（私たちは祖父母のところへ行きます）、Vaikai tvarko savo kambarį（子どもたちは自分の部屋を片付けています）。日本語では「母に電話します」のように持ち主を言わないことが多いですが、リトアニア語ではこのようにsavoをよく添えます。aš、tu、mes、jūsが主語のときは、くだけた話し方や強調で、mano、tavo、mūsų、jūsųも聞かれます。しかし標準的でいちばん自然なのはsavoなので、主語が持ち主ならいつもsavoを使う習慣をつけましょう。3人称の主語では、この違いが特に重要です。jo、jos、jųだと、別の人を指すことになるからです。",
+					"manoやtavoと同じように、savoは性、数、格によって変化しません：savo brolis、savo sesers、savo vaikams。また、savoは主語を持ち主として指す語なので、普通は主語の一部にはなりません。ですから、「私の兄はカウナスに住んでいます」はMano brolis gyvena Kauneで、savo brolisとは言いません。日本語では「自分の兄は…」と言えることがありますが、それにつられないようにしましょう。Ten stovi Jonas ir jo žmona（あそこにヨナスと彼の妻が立っています）でも、jo žmonaは主語の一部なのでjoを使います。",
+					"迷ったら、持ち主はだれか、動作をするのはだれかを考えましょう。同じ人ならsavoを使います：Petras parodė mums savo naują namą（ペトラスは私たちに自分の新しい家を見せてくれました）。違う人なら普通の所有の語を使います。Petras parodė mums jo namąは、ほかの人の家という意味になります。savoは、不定形を使った文や一般的なことを述べる文にも現れます：Reikia mylėti savo tėvus（自分の両親を愛さなければなりません）。"
+				],
+				"examples": [
+					{
+						"id": "a2-savo-1",
+						"text": "Jis myli savo žmoną.",
+						"translation": "彼は自分の妻を愛しています。",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-2",
+						"text": "Aš dažnai skambinu savo mamai.",
+						"translation": "私はよく自分の母に電話します。",
+						"focus": "savo",
+						"distractors": [
+							"manęs",
+							"save",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-3",
+						"text": "Ar jau padarei savo namų darbus?",
+						"translation": "自分の宿題はもうやった？",
+						"focus": "savo",
+						"distractors": [
+							"tavęs",
+							"save",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-4",
+						"text": "Petras parodė mums savo naują namą.",
+						"translation": "ペトラスは私たちに自分の新しい家を見せてくれました。",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-5",
+						"text": "Mes važiuojame pas savo senelius.",
+						"translation": "私たちは自分の祖父母のところへ行きます。",
+						"focus": "savo",
+						"distractors": [
+							"mus",
+							"save",
+							"sau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-6",
+						"text": "Vaikai tvarko savo kambarį.",
+						"translation": "子どもたちは自分の部屋を片付けています。",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"savimi",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-7",
+						"text": "Mano brolis gyvena Kaune.",
+						"translation": "私の兄はカウナスに住んでいます。",
+						"focus": "Mano",
+						"distractors": [
+							"Savo",
+							"Save",
+							"Sau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-8",
+						"text": "Ten stovi Jonas ir jo žmona.",
+						"translation": "あそこにヨナスと彼の妻が立っています。",
+						"focus": "jo",
+						"distractors": [
+							"savo",
+							"savęs",
+							"jį"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"savo"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Commands: the imperative",
+			"lesson": {
+				"id": "a2-imperative",
+				"level": "a2",
+				"title": "命令と誘い：命令形（dirbk, dirbkite, dirbkime）",
+				"summary": "命令形は、不定形から-tiを取り、tuには-k、jūsには-kite、「～しましょう」には-kimeを付けて作ります：dirbti → dirbk、dirbkite、dirbkime。前にne-を付けると禁止になります：nedirbk。prašauやprašomを添えると、丁寧な頼み方になります。",
+				"pattern": [
+					"不定形 - ti + k / kite / kime：rašyti → rašyk, rašykite, rašykime",
+					"eiti → eik, imti → imk, bėgti → bėk；前にne-：nerašyk",
+					"再帰動詞：sėstis → sėskis, sėskitės；Prašau, sėskitės."
+				],
+				"body": [
+					"命令形は、不定形からそのまま作れるので、リトアニア語の中でも特に簡単な形です。-tiを取り、tuで呼ぶ一人の相手には-kを付けます：dirbti（働く）はdirbk、rašyti（書く）はrašyk、eiti（行く）はeik、imti（取る）はimk、duoti（あげる）はduok、kalbėti（話す）はkalbėk。相手が二人以上のとき、またはJūsで呼ぶ人には-kiteを付けます：dirbkite、rašykite、eikite。「～しましょう」には-kimeを付けます：dirbkime（働きましょう）、eikime（行きましょう）。日常の会話では最後のeがよく落ちて、eikit、dirbkimとなりますが、書くときは完全な形を使いましょう。",
+					"語幹がgかkで終わるときは、そのgやkと語尾のkが一つのkになります：bėgti（走る）はbėgkではなくbėk、degti（燃える、燃やす）はdek、sekti（あとを追う）はsekです。再帰動詞では-siが最後に残り、tuでは-is、複数の形では-ėsになります：sėstis（座る）はsėskisとsėskitės、praustis（体や顔を洗う）はprauskisとprauskitės。接頭辞は前に付いたままです：paskambinti（電話する）はpaskambinkite。",
+					"禁止するときは、ほかの動詞の形と同じように、前にne-をつなげて書きます：nedirbk（働かないで）、nerašyk（書かないで）、nekalbėk taip garsiai（そんなに大きな声で話さないで）、Vaikai, nebėgiokite koridoriuje（みんな、廊下を走り回らないで）。再帰動詞では、ne-と-siはすでに習ったとおりになります：nesijaudink（心配しないで）。",
+					"tuの命令形だけでも、家族や友人の間なら問題ありません。日本語の「書け」のようにきつく聞こえるとは限らず、「書いて」に当たることもよくあります。しかし、知らない人やお店では-kiteの形を使い、prašauやprašom（どうぞ、お願いします）で和らげましょう：Prašau, sėskitės（どうぞお座りください）、Prašom užeiti（どうぞお入りください。ここでは不定形で、prašomのあとではこれもよく使います）。掲示や説明書では、命令形の代わりに不定形だけを使うことがよくあります：Nerūkyti（禁煙）。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-1",
+						"text": "Rašyk man dažniau!",
+						"translation": "もっとたびたび手紙を書いてね！",
+						"focus": "Rašyk",
+						"distractors": [
+							"Rašau",
+							"Rašiau",
+							"Rašytk"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-2",
+						"text": "Eik namo, jau vėlu.",
+						"translation": "もう遅いから、家に帰りなさい。",
+						"focus": "Eik",
+						"distractors": [
+							"Eitk",
+							"Eikis",
+							"Eitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-3",
+						"text": "Imk obuolį, jie labai skanūs.",
+						"translation": "りんごを取って、とてもおいしいよ。",
+						"focus": "Imk",
+						"distractors": [
+							"Imtk",
+							"Imkis",
+							"Imtas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-4",
+						"text": "Paskambinkite man rytoj.",
+						"translation": "明日、私に電話してください。",
+						"focus": "Paskambinkite",
+						"distractors": [
+							"Paskambino",
+							"Paskambinsiu",
+							"Paskambinau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-5",
+						"text": "Eikime į kiną!",
+						"translation": "映画館に行きましょう！",
+						"focus": "Eikime",
+						"distractors": [
+							"Eitkime",
+							"Eikimės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-6",
+						"text": "Vaikai, nebėgiokite koridoriuje!",
+						"translation": "みんな、廊下を走り回らないで！（子どもたちに）",
+						"focus": "nebėgiokite",
+						"distractors": [
+							"nebėgiotkite",
+							"nebėgiojo",
+							"nebėgios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-7",
+						"text": "Bėk greičiau!",
+						"translation": "もっと速く走って！",
+						"focus": "Bėk",
+						"distractors": [
+							"Bėgk",
+							"Bėgkite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-8",
+						"text": "Prašau, sėskitės.",
+						"translation": "どうぞお座りください。",
+						"focus": "sėskitės",
+						"distractors": [
+							"sėdate",
+							"sėdėjote",
+							"sėdo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

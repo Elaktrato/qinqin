@@ -840,7 +840,7 @@
 						"id": "n4-hazu-2",
 						"text": "山口さんは休みのはずです。",
 						"reading": "やまぐちさんはやすみのはずです。",
-						"translation": "Ponas Yamaguchi šiandien turėtų būti laisvas nuo darbo.",
+						"translation": "Ponui Yamaguchi turėtų būti laisvadienis.",
 						"focus": "のはず",
 						"distractors": [
 							"なはず",
@@ -874,7 +874,7 @@
 						"id": "n4-hazu-4",
 						"text": "鍵はかばんに入れたはずなのに、ありません。",
 						"reading": "かぎはかばんにいれたはずなのに、ありません。",
-						"translation": "Raktą tikrai turėjau įsidėti į rankinę, bet jo nėra.",
+						"translation": "Esu tikras, kad raktą įsidėjau į rankinę, bet jo nėra.",
 						"focus": "入れたはず",
 						"distractors": [
 							"入れはず",
@@ -1124,7 +1124,7 @@
 						"id": "n4-nakutemoii-4",
 						"text": "部屋は広くなくてもいいです。",
 						"reading": "へやはひろくなくてもいいです。",
-						"translation": "Kambarys neturi būti didelis (tiks ir mažas).",
+						"translation": "Nebūtina, kad kambarys būtų didelis.",
 						"focus": "広くなくても",
 						"distractors": [
 							"広いなくても",
@@ -1283,7 +1283,7 @@
 						"id": "n4-hougaii-5",
 						"text": "先生に早く相談したほうがいいよ。",
 						"reading": "せんせいにはやくそうだんしたほうがいいよ。",
-						"translation": "Geriau greičiau pasitark su mokytoju.",
+						"translation": "Geriau kuo anksčiau pasitark su mokytoju.",
 						"focus": "したほう",
 						"distractors": [
 							"してほう",
@@ -1748,7 +1748,7 @@
 					"gavėjas は davėjas に / から N を もらう"
 				],
 				"body": [
-					"あげる reiškia, kad kalbėtojas (ar kas nors iš jo pusės) duoda kitam arba kad vienas duoda kitam tarp pašalinių žmonių: 私は妹に本をあげました. くれる reiškia, kad duodama kalbėtojui arba jo rato žmogui: 友だちが私に花をくれました; 私に dažnai praleidžiama. もらう – gauti, žiūrint gavėjo akimis; davėjas žymimas に arba から: 父から時計をもらいました.",
+					"あげる reiškia, kad kalbėtojas (ar kas nors iš jo pusės) duoda kitam arba kad vienas pašalinis žmogus duoda kitam: 私は妹に本をあげました. くれる reiškia, kad duodama kalbėtojui arba jo rato žmogui: 友だちが私に花をくれました; 私に dažnai praleidžiama. もらう – gauti, žiūrint gavėjo akimis; davėjas žymimas に arba から: 父から時計をもらいました.",
 					"Pasirinkimas priklauso nuo to, kas yra kalbėtojo pusėje, o ne vien nuo to, kas turi daiktą. Todėl ×友だちが私に花をあげました yra klaidinga: dovana eina link manęs, taigi reikia くれる. Mandagesnės formos (さしあげる, くださる, いただく) bus kitame lygyje. Mandagioje kalboje veiksmažodžiai gauna ます: あげます, くれます, もらいます.",
 					"Palyginimo pavyzdyje pavartotas 借りる (skolintis); kitas žmogus su juo taip pat žymimas から arba に, bet daiktą reikia grąžinti. もらう reiškia, kad daiktas lieka jums.",
 					"Dažna klaida – vartoti あげる, kai kažkas duodama jums; viskam, kas eina link kalbėtojo, skirtas くれる. Lietuviškai abiem kryptims tinka „duoti“ ar „padovanoti“, todėl kryptį čia reikia apgalvoti atskirai."
@@ -1874,7 +1874,7 @@
 					"私は A に V-て もらう (A mano prašymu tai padaro man)"
 				],
 				"body": [
-					"Prie て formos pridėkite あげる, くれる arba もらう: 教えてあげる, 来てくれる, 手伝ってもらう. Kryptys tokios pačios kaip kalbant apie daiktus: てあげる – mano (ar mano pusės) paslauga kitiems, てくれる – paslauga man, o てもらう reiškia, kad kas nors ką nors padaro man; veikėjas žymimas に.",
+					"Prie て formos pridėkite あげる, くれる arba もらう: 教えてあげる, 来てくれる, 手伝ってもらう. Kryptys tokios pačios kaip kalbant apie daiktus: てあげる – mano (ar mano pusės) paslauga kitiems, てくれる – paslauga man, o てもらう reiškia, kad kas nors, paprastai mano prašymu, ką nors padaro man; veikėjas žymimas に.",
 					"Šios formos prideda dėkingumo arba geranoriškumo. 母が迎えに来てくれました skamba dėkingai, o 母が迎えに来ました tik praneša faktą. Jos vartojamos ir prašymams: 撮ってくれませんか (mandagu, bet nesuvaržyta), 教えてもらえませんか (mandagiau). Vyresniam pagal padėtį siūlomas てあげましょうか gali skambėti globėjiškai; tokiam žmogui sakykite お持ちしましょうか (žr. nuolankiąsias formas).",
 					"Palyginimo pavyzdyje くれる pavartotas vienas, su daiktavardžiu (自転車をくれました): duodamas daiktas, o ne veiksmas, todėl て formos nėra.",
 					"Dažna klaida – su てくれる veikėją žymėti に (×友だちに手伝ってくれました); su てくれる veikėjas žymimas が, su てもらう – に."

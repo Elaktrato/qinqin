@@ -1,0 +1,2480 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Verb prefixes: at-, iš-, nu-, pa-, per-, pri-, su-, į-",
+			"lesson": {
+				"id": "a2-prefixes",
+				"level": "a2",
+				"title": "動詞の接頭辞:at-、iš-、nu-、pa-、per-、pri-、su-、į-",
+				"summary": "動詞の前に接頭辞を付けると、方向の意味が加わります。eiti(行く)から、ateiti(来る)、išeiti(出る)、įeiti(入る)、pereiti(渡る)、prieiti(近寄る)ができます。接頭辞は動詞と続けて1語で書き、語尾は変わりません。",
+				"pattern": [
+					"at- こちらへ:ateiti · iš- 中から外へ:išeiti · į- 中へ:įeiti",
+					"pri- すぐそばまで:prieiti prie · per- 横切って:pereiti · nu- 離れた場所へ:nueiti",
+					"su- 集まって:sueiti · pa- 少し:paeiti · ne-は一番前:neateiti"
+				],
+				"words": [
+					"ateiti",
+					"išeiti",
+					"įeiti",
+					"nueiti",
+					"pereiti",
+					"prieiti",
+					"sueiti",
+					"eiti"
+				],
+				"body": [
+					"リトアニア語では、動詞の前に短い接頭辞を付けて、新しい動詞をたくさん作ります。日本語で「出て行く」「入って来る」「渡って行く」のように動詞を組み合わせて表す方向を、リトアニア語では接頭辞が表します。接頭辞はいつも動詞と続けて書き、動詞から離れることはありません。動詞の語尾はすべてそのままです。eiti(歩いて行く)、eina(行く)、ėjo(行った)は、ateiti(来る)、ateina(来る)、atėjo(来た)になります。同じように、aš einu(私は行く)はaš ateinu(私は来る)に、eisiu(私は行くだろう)はateisiu(私は来るだろう)になります。つまり、eitiの3つの基本形を覚えれば、接頭辞の付いた動詞の形もすべてわかります。važiuoti(乗り物で行く)にも同じ接頭辞が付きます。atvažiuoti(車、バス、電車で着く)、išvažiuoti(乗り物で出発する)などです。",
+					"それぞれの接頭辞には、方向を表す基本の意味があります。at-は話し手のほうへ来ること、または到着を表します:Ateik čia!(こっちへ来て!)。iš-は中から外へ、または離れることを表します:išeiti iš namų(家を出る)。į-は中へ入ることを表します:įeiti į kambarį(部屋に入る)。pri-はすぐそばまで近づくことを表します:prieiti prie lango(窓に近寄る)。per-は横切ること、通り抜けることを表します:pereiti gatvę(通りを渡る)では「通り」が対格になり、pereiti per gatvęとも言えます。nu-は、ここから離れて別の場所へ行き、そこに着くことを表します:nueiti į parduotuvę(店へ行く。店に着くところまで含みます)。su-はあちこちから集まることを表します:Svečiai sueina į salę(客がホールに集まってくる)。eitiに付くpa-は、短い距離や「少し」を表します:paeiti kelis žingsnius(数歩歩く)、Jis negali paeiti(彼は歩けない)。",
+					"前置詞が接頭辞と同じ意味を繰り返すことが多い点に注目してください。išeiti iš(〜から出る)、įeiti į(〜に入る)、prieiti prie(〜に近寄る)などです。これはよい手がかりになります。iš namų(家から)がある文には、įeitiではなくišeitiが合います。ateitiとnueitiは、組にして覚えると便利です。ateitiは話し手のいる所へ来ること、nueitiは別の場所へ行くことです。Ateik pas mane(私の所に来て)に対して、Nueik pas gydytoją(医者に行きなさい)と言います。否定のne(〜ない)は接頭辞の前に付き、続けて1語で書きます:neateisiu(私は来ません、私は行きません)、neišeik(出て行かないで)。日本語では、相手の所へ行くときに「行く」と言いますが、リトアニア語ではateitiを使うことがあるので、訳し方に注意しましょう。",
+					"接頭辞が表すのは方向だけではありません。pa-、per-、su-、iš-、nu-は、動作が完了したことも表します。parašyti(書き上げる)やsuvalgyti(食べてしまう)がその例で、次の課で学びます。ほかの意味を持つ接頭辞もあります。per-はperrašyti(書き直す)のように「もう一度する」ことを、par-はpareiti(帰宅する)のように「家へ帰る」ことを表す場合があります。-siで終わる動詞では、atsikelti(起きる)のように、接頭辞と動詞の間に-si-が入ります。接頭辞の付いた再帰動詞は、別の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "a2-prefixes-1",
+						"text": "Ateik pas mus vakare.",
+						"translation": "夜、うちに遊びに来てね。",
+						"focus": "Ateik",
+						"distractors": [
+							"Prieik",
+							"Išeik",
+							"Ateitk"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-2",
+						"text": "Ji išėjo iš namų septintą valandą.",
+						"translation": "彼女は7時に家を出ました。",
+						"focus": "išėjo",
+						"distractors": [
+							"įėjo",
+							"priėjo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-3",
+						"text": "Pasibeldžiau ir įėjau į kabinetą.",
+						"translation": "私はノックをして、執務室に入りました。",
+						"focus": "įėjau",
+						"distractors": [
+							"išėjau",
+							"priėjau",
+							"įeiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-4",
+						"text": "Priėjau prie lango ir pažiūrėjau į kiemą.",
+						"translation": "私は窓のそばまで行って、中庭を眺めました。",
+						"focus": "Priėjau",
+						"distractors": [
+							"Įėjau",
+							"Priėjo",
+							"Išėjau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-5",
+						"text": "Vaikai, pereikite gatvę tik per perėją.",
+						"translation": "みんな、通りは必ず横断歩道を渡りなさい。",
+						"focus": "pereikite",
+						"distractors": [
+							"išeikite",
+							"įeikite",
+							"pereina"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-6",
+						"text": "Vakar po darbo nuėjau į parduotuvę.",
+						"translation": "昨日、私は仕事のあとで店に行きました。",
+						"focus": "nuėjau",
+						"distractors": [
+							"priėjau",
+							"nueisiu",
+							"nueiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-7",
+						"text": "Traukinys atvažiuoja į Vilnių dešimtą valandą.",
+						"translation": "電車は10時にヴィリニュスに到着します。",
+						"focus": "atvažiuoja",
+						"distractors": [
+							"atvažiuoti",
+							"atvažiuojame",
+							"privažiuoja"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prefixes-8",
+						"text": "Šiandien neateisiu į darbą.",
+						"translation": "今日、私は仕事に行きません。(職場の人に「そちらへ行かない」と伝える文)",
+						"focus": "neateisiu",
+						"distractors": [
+							"atneisiu",
+							"ne ateisiu",
+							"ateisiu ne"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Finished and unfinished actions: rašė and parašė",
+			"lesson": {
+				"id": "a2-completion",
+				"level": "a2",
+				"title": "完了した動作と完了していない動作:rašėとparašė",
+				"summary": "接頭辞のない動詞は活動そのものを表します:rašiau laišką(手紙を書いていた)。接頭辞(多くはpa-)が付くと、完了した結果を表します:parašiau laišką(手紙を書き上げた)。厳密な体のペアはなく、接頭辞付きの動詞の現在形は現在を表します。",
+				"pattern": [
+					"活動:rašyti, daryti, skaityti → 結果:parašyti, padaryti, perskaityti",
+					"Visą vakarą rašiau laišką. / Jau parašiau laišką.",
+					"su-、iš-、per-、nu-も使う:suvalgyti, išgerti, perskaityti"
+				],
+				"words": [
+					"parašyti",
+					"padaryti",
+					"perskaityti",
+					"suvalgyti",
+					"išgerti",
+					"pastatyti",
+					"išmokti"
+				],
+				"body": [
+					"2つの文を比べてみましょう。Vakar rašiau laišką(昨日、手紙を書いていた)とVakar parašiau laišką(昨日、手紙を書き上げた)です。最初の文は活動について述べています。書くことに時間を使いましたが、手紙が完成したかどうかはわかりません。2番目の文は結果を述べています。手紙はもう書けています。この違いを作るのが、動詞の接頭辞の課で学んだpa-です。方向を表さない動詞に接頭辞が付くと、たいてい、動作が終わりまで達したことを表します。日本語の「書いていた」と「書き上げた」「書いてしまった」の違いを思い浮かべるとよいでしょう。よく使う動詞の多くが、pa-でこの組を作ります:rašyti、parašyti(書く)、daryti、padaryti(する、作る)、statyti、pastatyti(建てる)、skambinti、paskambinti(電話する)、klausti、paklausti(尋ねる)。",
+					"このような接頭辞の中で一番多いのはpa-ですが、ほかのものもあります。別の接頭辞を取る動詞の例です:skaityti、perskaityti(読む、読み終える)、valgyti、suvalgyti(食べる、食べてしまう)、gerti、išgerti(飲む、飲み干す)、mokytis、išmokti(勉強する、習得する)、virti、išvirti(煮る、煮上げる)。どの接頭辞が付くかは、辞書で確かめるか、耳で慣れて覚えます。jau(もう)やdar ne(まだ〜ない)のような語は、完了を表す形とよく合います:Ar jau padarei namų darbus?(もう宿題をした?)、Dar neparašiau(まだ書いていない)。visą dieną(一日中)やilgai(長い間)のような継続時間を表す語は、接頭辞のない動詞と使います:Visą dieną skaičiau(一日中読んでいた)。",
+					"ロシア語やポーランド語を知っている人は、同じような厳密な体系を期待しないでください。リトアニア語には、どの動詞も必ずペアの一方でなければならないという規則はありません。結果に重点がないときは、接頭辞のない過去形で、終わった出来事を単純に述べることもできます。Vakar pirkau duoną(昨日パンを買った)はごく普通の文です。また、1つの動詞にいくつかの接頭辞が付き、意味合いが変わることもあります。pavalgytiは「食事をする」、suvalgytiは「何かを全部食べてしまう」という意味です。接頭辞は、いつも切り替えなければならない文法のスイッチではなく、結果を強調する手段だと考えましょう。",
+					"ロシア語との大きな違いが1つあります。接頭辞の付いた動詞の現在形は、やはり現在を表します。完了する動作が何度も繰り返されるときに使います:Jis kiekvieną rytą išgeria puodelį kavos(彼は毎朝コーヒーを1杯飲む)。未来のことには、接頭辞の付いた動詞の未来形を使います:parašysiu(書き上げるつもりだ)、perskaitysiu(読み終えるつもりだ)。否定のneは、いつものように前に付けて続けて書きます:neparašiau(書かなかった、書き上げていない)、nepadarysiu(し終えられないだろう)。"
+				],
+				"examples": [
+					{
+						"id": "a2-completion-1",
+						"text": "Jau parašiau laišką, gali jį perskaityti.",
+						"translation": "手紙はもう書き上げたから、読んでいいよ。",
+						"focus": "parašiau",
+						"distractors": [
+							"rašysiu",
+							"rašau",
+							"parašyti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-2",
+						"text": "Visą vakarą rašiau laišką, bet nebaigiau.",
+						"translation": "私は一晩中手紙を書いていましたが、書き終わりませんでした。",
+						"focus": "rašiau",
+						"distractors": [
+							"parašiau",
+							"parašysiu",
+							"rašyti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-3",
+						"text": "Ar jau padarei namų darbus?",
+						"translation": "もう宿題はやってしまった?",
+						"focus": "padarei",
+						"distractors": [
+							"padarytas",
+							"padarau",
+							"padarysiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-4",
+						"text": "Vakar per pietus suvalgiau visą sriubą.",
+						"translation": "昨日の昼食で、私はスープを全部飲んでしまいました。",
+						"focus": "suvalgiau",
+						"distractors": [
+							"suvalgyti",
+							"suvalgysiu",
+							"suvalgai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-5",
+						"text": "Kai perskaitysiu šią knygą, tau ją paskolinsiu.",
+						"translation": "この本を読み終えたら、君に貸してあげるよ。",
+						"focus": "perskaitysiu",
+						"distractors": [
+							"skaitysiu",
+							"perskaičiau",
+							"skaitau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-6",
+						"text": "Jis kiekvieną rytą išgeria puodelį kavos.",
+						"translation": "彼は毎朝コーヒーを1杯飲みます。",
+						"focus": "išgeria",
+						"distractors": [
+							"išgerti",
+							"išgeriu",
+							"išgerk"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-7",
+						"text": "Tėvai pastatė naują namą prie ežero.",
+						"translation": "両親は湖のそばに新しい家を建てました。",
+						"focus": "pastatė",
+						"distractors": [
+							"pastatyti",
+							"statyk",
+							"pastatau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-completion-8",
+						"text": "Dar neišmokau visų žodžių.",
+						"translation": "私はまだ単語を全部は覚えていません。",
+						"focus": "neišmokau",
+						"distractors": [
+							"neišmokti",
+							"ne išmokau",
+							"išmokau ne"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Going: eiti, važiuoti, skristi, plaukti, bėgti",
+			"lesson": {
+				"id": "a2-motion",
+				"level": "a2",
+				"title": "「行く」の動詞:eiti、važiuoti、skristi、plaukti、bėgti",
+				"summary": "日本語の「行く」は移動手段を問いませんが、リトアニア語は手段で動詞を選びます。eitiは徒歩、važiuotiは車・バス・電車・自転車、skristiは空路、plauktiは水路や泳ぎ、bėgtiは走る移動です。乗り物は具格にします:važiuoti traukiniu。",
+				"pattern": [
+					"eiti (eina, ėjo) 徒歩で · važiuoti (važiuoja, važiavo) 乗り物で",
+					"skristi (skrenda, skrido) 飛ぶ · plaukti (plaukia, plaukė) 泳ぐ、船で行く · bėgti (bėga, bėgo) 走る",
+					"važiuoti autobusu, traukiniu, dviračiu · skristi lėktuvu · plaukti laivu"
+				],
+				"words": [
+					"eiti",
+					"važiuoti",
+					"skristi",
+					"plaukti",
+					"bėgti",
+					"pėsčiomis"
+				],
+				"body": [
+					"日本語では、歩いても車でもバスでも「仕事に行く」と言えます。リトアニア語はもっと厳密で、動詞そのものが移動の仕方を示します。人の移動を言うとき、eiti(歩いて行く、歩く)は徒歩に使います:Einu į parduotuvę(店へ行く。歩いて行きます)。車輪の付いたものに乗るなら、動詞はvažiuoti(乗り物で行く、運転する、乗って行く)です:Į Kauną važiuoju autobusu(カウナスへバスで行く)。リトアニア人がeinu į Kaunąと言えば、カウナスまで歩いて行くという意味になります。ヴィリニュスからなら約100キロの道のりです。歩くことを強調したいときは、pėsčiomis(徒歩で)を加えます:Į darbą einu pėsčiomis(職場へ歩いて行く)。",
+					"あと3つの動詞で、基本の組がそろいます。skristi(飛ぶ)は飛行機や鳥に使います:Rytoj skrendu į Londoną(明日、飛行機でロンドンへ行く)。plauktiは「泳ぐ」と「船などで水の上を行く」の両方を表します:Jis gerai plaukia(彼は泳ぎがうまい)、Per ežerą plaukėme laivu(私たちは船で湖を渡った)。bėgti(走る)は、急いでいるときなど、走る場合に使います:Vėlavau, todėl bėgau(遅れそうだったので走った)。交通手段は、前置詞を付けずに具格にします。日本語の助詞「で」に当たる働きです:važiuoti traukiniu(電車で)、automobiliu(車で)、dviračiu(自転車で)、skristi lėktuvu(飛行機で)、plaukti laivu(船で)。",
+					"形の変わるものがあるので、基本形を覚えましょう。eiti、eina、ėjo(einu、eini、eina);važiuoti、važiuoja、važiavo(važiuoju、važiuoji);skristi、skrenda、skrido(skrendu、skrendi);plaukti、plaukia、plaukė(plaukiu、plauki);bėgti、bėga、bėgo(bėgu、bėgi)。未来形は不定詞から規則的に作ります:eisiu、važiuosiu、skrisiu、plauksiu、bėgsiu。乗り物が主語になることもあり、そのときも動詞はvažiuojaです:Kuris autobusas važiuoja į centrą?(どのバスが中心街へ行きますか)。飛行機ならLėktuvas skrenda į Rygą(飛行機はリガへ飛んでいる)と言います。",
+					"これらの動詞にはどれも、動詞の接頭辞の課で学んだ接頭辞が付きます。atvažiuoti(乗り物で着く)、išskristi(飛び立つ、飛行機で出発する)、atbėgti(走って来る)、nuplaukti(ある場所まで泳いで行く、船で行く)などが作れます。行き先は、į mokyklą(学校へ)で学んだように、įと対格で表します:važiuoti į Vilnių(ヴィリニュスへ行く)、skristi į Paryžių(パリへ飛ぶ)。出発点はišと属格で表します:grįžti iš Londono(ロンドンから帰る)。"
+				],
+				"examples": [
+					{
+						"id": "a2-motion-1",
+						"text": "Į darbą einu pėsčiomis.",
+						"translation": "私は職場へ歩いて行きます。",
+						"focus": "einu",
+						"distractors": [
+							"važiuoju",
+							"važiuoja",
+							"einau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-2",
+						"text": "Į Kauną važiuosime traukiniu.",
+						"translation": "私たちは電車でカウナスへ行きます。(これからの予定)",
+						"focus": "važiuosime",
+						"distractors": [
+							"eisime",
+							"skrisime",
+							"važiuosiame"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-3",
+						"text": "Rytoj skrendu į Londoną.",
+						"translation": "明日、私は飛行機でロンドンへ行きます。",
+						"focus": "skrendu",
+						"distractors": [
+							"skridau",
+							"skrido",
+							"skrendau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-4",
+						"text": "Per ežerą plaukėme laivu.",
+						"translation": "私たちは船で湖を渡りました。",
+						"focus": "plaukėme",
+						"distractors": [
+							"ėjome",
+							"skridome",
+							"plaukome"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-5",
+						"text": "Vėlavau, todėl bėgau į stotelę.",
+						"translation": "遅れそうだったので、私は停留所まで走りました。",
+						"focus": "bėgau",
+						"distractors": [
+							"bėga",
+							"bėgti",
+							"plaukiau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-6",
+						"text": "Ar važiuoji į darbą dviračiu?",
+						"translation": "君は自転車で仕事に行っているの?",
+						"focus": "važiuoji",
+						"distractors": [
+							"eini",
+							"važiuoju",
+							"skrendi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-7",
+						"text": "Kuris autobusas važiuoja į centrą?",
+						"translation": "どのバスが中心街へ行きますか。",
+						"focus": "važiuoja",
+						"distractors": [
+							"važiuoju",
+							"važiuoti",
+							"skrenda"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-motion-8",
+						"text": "Jis labai gerai plaukia.",
+						"translation": "彼はとても上手に泳ぎます。",
+						"focus": "plaukia",
+						"distractors": [
+							"plaukti",
+							"plaukiu",
+							"plauka"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Used to: the past frequentative -davo",
+			"lesson": {
+				"id": "a2-frequentative",
+				"level": "a2",
+				"title": "「よく〜したものだ」:過去の反復を表す-davo",
+				"summary": "リトアニア語には、過去に何度も繰り返されたことを表す特別な過去時制があります:dirbdavau(私はよく働いていた)、eidavo(彼はよく行っていた)。不定詞から-tiを取り、-davau、-davai、-davo、-davome、-davote、-davoを付けます。",
+				"pattern": [
+					"不定詞から-tiを取る + -davau, -davai, -davo, -davome, -davote, -davo",
+					"dirbti → dirbdavau · žaisti → žaisdavome · būti → būdavo",
+					"Vaikystėje dažnai žaisdavome lauke."
+				],
+				"body": [
+					"日本語では、過去の習慣を「子どものころはよく外で遊んだものだ」「よく遊んでいた」のように言います。リトアニア語には、このための独立した時制があり、多回過去と呼ばれます。1回の出来事ではなく、繰り返された動作やいつもの動作を述べる時制です。Vakar ėjau į kiną(昨日映画に行った。1回)とStudijų metais dažnai eidavau į kiną(学生時代はよく映画に行った。何度も)を比べてください。子どものころの話、昔話、習慣の話にとてもよく使われ、dažnai(よく)、kartais(ときどき)、kasmet(毎年)、vaikystėje(子どものころ)、kiekvieną vasarą(毎年夏に)などの語をしばしば伴います。",
+					"作り方は簡単で、完全に規則的です。不定詞から-tiを取り、-dav-と、-o型の過去形の語尾を付けます。dirbti(働く)は、dirbdavau、dirbdavai、dirbdavo、dirbdavome、dirbdavote、dirbdavoとなります。ほかの時制と同じく、3人称は「彼」「彼女」「それ」「彼ら」のどれにも同じ形です。不規則な動詞も含めて、どの動詞も作り方は同じです:eiti(行く)はeidavau、būti(ある、〜である)はbūdavau、žaisti(遊ぶ)はžaisdavau、skaityti(読む)はskaitydavau、važiuoti(乗り物で行く)はvažiuodavau。必ず不定詞から作り、現在形や過去形からは作りません。žaistiの過去形はžaidėですが、多回過去はžaisdavoです。",
+					"再帰動詞は、過去の語尾とともに、末尾の-siを保ちます:mokytis(勉強する)はmokydavausi(私はよく勉強していた)、mokydavosi(彼、彼女、彼らはよく勉強していた)となります。否定のneは、いつものように前に付けて続けて書きます:nedirbdavau(私はいつも働いていなかった)、nebūdavo(いつもなかった)。昔のことを話すときに便利なのがKai būdavo šalta...(寒いときはいつも…)で、あとに-davoの形の動詞をもう1つ続けます。",
+					"過去の習慣に普通の過去形を使っても、間違いではありません。Studijų metais dirbau kavinėje(学生時代はカフェで働いていた)もよい文です。-davoの形は、何度も繰り返されたことを強調するだけです。一方、いつのことかがはっきりした1回の出来事には、普通の過去形を使わなければなりません:Praėjusį šeštadienį ėjome į teatrą(先週の土曜日、私たちは劇場に行った)。ここでeidavomeは使えません。また、-davoは、その習慣が今はなくなったとまでは言っていません。過去に繰り返されたことだけを表します。"
+				],
+				"examples": [
+					{
+						"id": "a2-frequentative-1",
+						"text": "Vaikystėje mes dažnai žaisdavome lauke.",
+						"translation": "子どものころ、私たちはよく外で遊んだものです。",
+						"focus": "žaisdavome",
+						"distractors": [
+							"žaisdavo",
+							"žaisdavote",
+							"žaidavome"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-2",
+						"text": "Kiekvieną vasarą mes važiuodavome pas senelius į kaimą.",
+						"translation": "毎年夏になると、私たちはいなかの祖父母の家へ行っていました。",
+						"focus": "važiuodavome",
+						"distractors": [
+							"važiuodavo",
+							"važiavodavome",
+							"važiuodavote"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-3",
+						"text": "Senelis man vakarais skaitydavo pasakas.",
+						"translation": "祖父は毎晩のように私におとぎ話を読んでくれたものです。",
+						"focus": "skaitydavo",
+						"distractors": [
+							"skaitydavau",
+							"skaitėdavo",
+							"skaitysdavo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-4",
+						"text": "Studijų metais aš dirbdavau kavinėje savaitgaliais.",
+						"translation": "学生時代、私は週末にいつもカフェで働いていました。",
+						"focus": "dirbdavau",
+						"distractors": [
+							"dirbdavo",
+							"dirbsdavau",
+							"dirbdavai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-5",
+						"text": "Anksčiau jis būdavo labai tylus.",
+						"translation": "以前、彼はいつもとても静かでした。",
+						"focus": "būdavo",
+						"distractors": [
+							"būdavau",
+							"esdavo",
+							"buvdavo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-6",
+						"text": "Praėjusį šeštadienį mes ėjome į teatrą.",
+						"translation": "先週の土曜日、私たちは劇場に行きました。",
+						"focus": "ėjome",
+						"distractors": [
+							"eidavome",
+							"eidavo",
+							"ėjo"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-7",
+						"text": "Kai būdavo šalta, mama mums virdavo arbatą.",
+						"translation": "寒いときはいつも、母が私たちにお茶をいれてくれました。",
+						"focus": "virdavo",
+						"distractors": [
+							"virdavau",
+							"virėdavo",
+							"virsdavo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-frequentative-8",
+						"text": "Mokykloje aš gerai mokydavausi.",
+						"translation": "学校では、私はいつも成績がよかったです。",
+						"focus": "mokydavausi",
+						"distractors": [
+							"mokydavosi",
+							"mokysdavausi",
+							"mokydavausis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Must and should: turėti, reikėti, privalėti",
+			"lesson": {
+				"id": "a2-must",
+				"level": "a2",
+				"title": "「〜なければならない」「〜たほうがいい」:turėti、reikėti、privalėti",
+				"summary": "Turiu eiti(行かなければならない)は人を主格にし、turėtiと不定詞を使います。Man reikia eiti(行く必要がある)は人を与格にし、reikėtiを使います。privalėtiは規則などの硬い「〜なければならない」、reikėtųは丁寧な助言です:Tau reikėtų pailsėti.",
+				"pattern": [
+					"Aš turiu eiti. (turėti + 不定詞、人は主格)",
+					"Man reikia eiti. Tau reikėtų pailsėti. (reikėti、人は与格)",
+					"Keleiviai privalo turėti bilietą. · Tau nereikia ateiti."
+				],
+				"words": [
+					"turėti",
+					"reikėti",
+					"privalėti",
+					"reikia"
+				],
+				"body": [
+					"turėtiは「持っている」という意味で、また与格と使うreikiaは、reikiaとgalimaの課で、すでに学びました。どちらも、「〜なければならない」を表す日常的な言い方でもあります。turėtiに不定詞を続けると「〜なければならない」になります:Aš turiu eiti(私は行かなければならない)、Tu turi pailsėti(君は休まなければならない)。人が主語で主格になり、turėtiは普通の動詞のように変化します:turiu、turi、turi、turime、turite。過去はturėjau、turėjo、未来はturėsiuです。Vakar turėjome laukti visą valandąは「昨日、私たちは丸1時間待たなければならなかった」という意味です。",
+					"reikėti(必要である)は仕組みが違います。非人称の動詞で、いつも3人称のままです。何かをする必要がある人は与格になります:Man reikia anksti keltis(私は早く起きる必要がある)、Jam reikia daugiau miegoti(彼はもっと寝る必要がある)。「私には必要だ」の「に」を思い浮かべると、与格がわかりやすくなります。変わるのは時制だけです:reikia(現在)、reikėjo(過去)、reikės(未来)。例:Rytoj mums reikės dirbti visą dieną(明日、私たちは一日中働かなければならない)。動作ではなく物が必要なときは、その物を属格にします:Man reikia naujų batų(私は新しい靴が必要だ)、Ar tau reikia pagalbos?(助けがいる?)。turiuとman reikiaは、しばしば入れ替えられます。turiuは義務、reikiaは必要という響きが少し強くなります。",
+					"助言には、reikėtų(〜する必要があるだろう)という形を使います。条件法から来た形ですが、今は「〜たほうがいい」を表す決まった言い方として覚えてかまいません:Tau reikėtų pailsėti(休んだほうがいいよ)、Jums reikėtų pasikalbėti su gydytoju(医者に相談なさったほうがいいですよ)。reikiaよりも柔らかく丁寧です。privalėti(義務がある)は、法律、規則、掲示などに使う、強く硬い「〜なければならない」です:Visi keleiviai privalo turėti bilietą(乗客は全員、切符を持っていなければならない)。形はprivalau、privalai、privalo、過去はprivalėjoです。日常会話で自分のことを言うなら、turiuやreikiaのほうが自然です。",
+					"否定には注意しましょう。「〜なくてもいい」「〜する必要はない」はnereikiaです:Tau nereikia ateiti(君は来なくてもいい)、Nereikėjo jaudintis(心配する必要はなかった)。「〜てはいけない」と禁止を表したいときは、reikiaとgalimaの課で学んだnegalima(許されていない)を使います:Čia negalima rūkyti(ここでたばこを吸ってはいけない)。"
+				],
+				"examples": [
+					{
+						"id": "a2-must-1",
+						"text": "Atsiprašau, aš jau turiu eiti.",
+						"translation": "すみません、私はもう行かなければなりません。",
+						"focus": "turiu",
+						"distractors": [
+							"turi",
+							"reikia",
+							"turėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-2",
+						"text": "Man reikia anksti keltis.",
+						"translation": "私は早く起きる必要があります。",
+						"focus": "reikia",
+						"distractors": [
+							"turiu",
+							"reikiu",
+							"reikėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-3",
+						"text": "Rytoj mums reikės dirbti visą dieną.",
+						"translation": "明日、私たちは一日中働く必要があります。",
+						"focus": "reikės",
+						"distractors": [
+							"reikėjo",
+							"reikėsime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-4",
+						"text": "Tau reikėtų pailsėti.",
+						"translation": "君は少し休んだほうがいいよ。",
+						"focus": "reikėtų",
+						"distractors": [
+							"reikėtum",
+							"turėtų",
+							"reikėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-5",
+						"text": "Visi keleiviai privalo turėti bilietą.",
+						"translation": "乗客は全員、切符を持っていなければなりません。",
+						"focus": "privalo",
+						"distractors": [
+							"privalau",
+							"reikia",
+							"privalėti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-6",
+						"text": "Vakar mes turėjome laukti visą valandą.",
+						"translation": "昨日、私たちは丸1時間待たなければなりませんでした。",
+						"focus": "turėjome",
+						"distractors": [
+							"turime",
+							"turėjo",
+							"reikėjo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-7",
+						"text": "Tau nereikia ateiti, aš pats viską padarysiu.",
+						"translation": "君は来なくてもいいよ。全部私が自分でやるから。",
+						"focus": "nereikia",
+						"distractors": [
+							"ne reikia",
+							"nereiki",
+							"neturiu"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-must-8",
+						"text": "Man reikia naujų batų.",
+						"translation": "私は新しい靴が必要です。",
+						"focus": "naujų batų",
+						"distractors": [
+							"nauji batai",
+							"naujiems batams"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Comparative: gražesnis, geriau",
+			"lesson": {
+				"id": "a2-comparative",
+				"level": "a2",
+				"title": "比較級:gražesnis、geriau",
+				"summary": "形容詞の比較級は-esnis(男性)、-esnė(女性)で終わります:geresnis、gražesnė。「〜より」は、nei / neguと比べる相手と同じ格、またはužと対格で表します。副詞の比較級は-iauで終わります:geriau、greičiau。",
+				"pattern": [
+					"geras → geresnis, geresnė · gražus → gražesnis, gražesnė",
+					"Jonas aukštesnis nei Petras. = Jonas aukštesnis už Petrą.",
+					"gerai → geriau · greitai → greičiau · daug → daugiau"
+				],
+				"words": [
+					"nei",
+					"negu",
+					"geriau",
+					"daugiau"
+				],
+				"body": [
+					"日本語では「もっと大きい」「より美しい」と言い、形容詞の形は変わりません。リトアニア語では、形容詞の語幹、つまり-asや-usの前の部分に、-esnis(男性)か-esnė(女性)を付けます。geras(よい)はgeresnis、geresnė(よりよい)、gražus(美しい)はgražesnis、gražesnė、senas(古い、年取った)はsenesnis、jaunas(若い)はjaunesnis、brangus(値段が高い)はbrangesnis、pigus(安い)はpigesnisとなります。didelis(大きい)は-el-が落ちて、didesnis(より大きい)です。比較級も、ほかの形容詞と同じように名詞に一致します。複数では男性が-esni、女性が-esnėsです:Šie batai brangesni(この靴のほうが高い)、Šios gėlės gražesnės(この花のほうが美しい)。ほかの格では、男性がgeresnio、geresniam、geresnį、女性がgeresnės、geresnei、geresnęとなります。",
+					"「〜より」の言い方は2つあります。1つ目はneiかnegu(どちらも「〜より」。neiのほうがよく使われます)で、そのあとは、比べるもう一方の語と同じ格になります。たいていは主格です:Jonas aukštesnis nei Petras(ヨナスはペトラスより背が高い)。2つ目はuž(〜より)と対格です:Jonas aukštesnis už Petrą。どちらも正しく、とてもよく使われます。užは短く、代名詞と使うと便利です:Sesuo jaunesnė už mane(妹は私より若い)。これらの例のように、あとに単語や短い語句だけが続くときは、neiやneguの前にコンマを打ちません。",
+					"動作の仕方を言う副詞には、-iauで終わる比較級があります。gerai(よく、上手に)はgeriau(よりよく)、blogai(悪く、下手に)はblogiau(より悪く)、gražiai(美しく)はgražiau、daug(たくさん)はdaugiau(もっと多く)、mažai(少し)はmažiau(もっと少なく)となります。-iauの前で、tはčに、dはdžに変わります:greitai(速く)はgreičiau(より速く)、lėtai(ゆっくり)はlėčiau(もっとゆっくり)、anksti(早く)はanksčiau(より早く)。ですから、Kalbėkite lėčiau(もっとゆっくり話してください)では副詞を、Šis kelias lėtesnis(この道のほうが時間がかかる)では形容詞を使います。動詞に形容詞を付けてしまうのは、よくある間違いです。Dabar kalbu geriau(今はもっと上手に話せる)と言い、geresnisとは言いません。",
+					"比較を強めるには、daug(ずっと)かdar(さらに)を前に置きます:daug geresnis(ずっとよい)、dar brangesnis(さらに高い)。visと比較級を合わせると「ますます」の意味になります:Mano lietuvių kalba vis geresnė(私のリトアニア語はますます上達している)。「一番よい」「一番美しい」という最も高い程度は、別の課で扱います。"
+				],
+				"examples": [
+					{
+						"id": "a2-comparative-1",
+						"text": "Šis butas didesnis nei tas.",
+						"translation": "このアパートはあのアパートより大きいです。",
+						"focus": "didesnis",
+						"distractors": [
+							"didelesnis",
+							"didesnė",
+							"didžiausias"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-2",
+						"text": "Mano sesuo jaunesnė už mane.",
+						"translation": "私の妹は私より年下です。",
+						"focus": "jaunesnė",
+						"distractors": [
+							"jaunesnis",
+							"jaunesnės",
+							"jaunas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-3",
+						"text": "Jonas aukštesnis už Petrą.",
+						"translation": "ヨナスはペトラスより背が高いです。",
+						"focus": "Petrą",
+						"distractors": [
+							"Petras",
+							"Petro",
+							"Petrui"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-4",
+						"text": "Jonas aukštesnis nei Petras.",
+						"translation": "ヨナスはペトラスより背が高いです。",
+						"focus": "Petras",
+						"distractors": [
+							"Petrą",
+							"Petro",
+							"Petrui"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-5",
+						"text": "Kalbėkite lėčiau, prašau.",
+						"translation": "もっとゆっくり話してください。",
+						"focus": "lėčiau",
+						"distractors": [
+							"lėtesnis",
+							"lėtiau",
+							"lėtesnė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-6",
+						"text": "Dabar lietuviškai kalbu geriau nei pernai.",
+						"translation": "今、私は去年より上手にリトアニア語を話します。",
+						"focus": "geriau",
+						"distractors": [
+							"geresnis",
+							"gerai",
+							"gerau"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-7",
+						"text": "Traukiniu nuvažiuosi greičiau negu autobusu.",
+						"translation": "バスより電車のほうが早く着くよ。",
+						"focus": "greičiau",
+						"distractors": [
+							"greitesnis",
+							"greitiau",
+							"greitai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparative-8",
+						"text": "Šie batai brangesni, bet patogesni.",
+						"translation": "この靴のほうが値段は高いですが、履き心地はもっといいです。",
+						"focus": "brangesni",
+						"distractors": [
+							"brangesnis",
+							"brangesnės",
+							"brangiau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Superlative: gražiausias, pats",
+			"lesson": {
+				"id": "a2-superlative",
+				"level": "a2",
+				"title": "最上級:gražiausias、pats",
+				"summary": "最上級は-iausias(男性)、-iausia(女性)で終わります:geriausias、gražiausia(一番よい、一番美しい)。前にpatsやpatiを置くと強調になります:pats geriausias。副詞は-iausiaiで終わります:geriausiai(一番よく)。",
+				"pattern": [
+					"geras → geriausias, geriausia · didelis → didžiausias",
+					"pats geriausias, pati gražiausia, patys, pačios",
+					"gerai → geriausiai · greitai → greičiausiai(「おそらく」の意味も)"
+				],
+				"words": [
+					"pats",
+					"geriausiai",
+					"greičiausiai"
+				],
+				"body": [
+					"「一番よい」「一番美しい」を表す最上級は、語幹に-iausias(男性)か-iausia(女性)を付けて作ります。geras(よい)はgeriausias、geriausia(一番よい)、gražus(美しい)はgražiausias、jaunas(若い)はjauniausias、brangus(値段が高い)はbrangiausiasとなります。この語尾の前では、副詞の比較級と同じように、tがčに、dがdžに変わります:aukštas(高い、背が高い)はaukščiausias、didelis(大きい)はdidžiausias(-el-も落ちます)、saldus(甘い)はsaldžiausias。最上級はgerasと同じように一致します。複数はgeriausi(男性)、geriausios(女性)、ほかの格ではgeriausio、geriausią、geriausiojeなどです。日本語の「一番」に当たる語を別に加える必要はなく、語尾だけで表せます:Vilnius yra didžiausias Lietuvos miestas(ヴィリニュスはリトアニアで一番大きい都市だ)。",
+					"比べる範囲の示し方は3つあります。1つ目は属格で、didžiausias Lietuvos miestas(リトアニア最大の都市)のように言います。2つ目はiš(〜の中で)と複数属格で、geriausias iš visų(全部の中で一番よい)、Kas iš jūsų?(あなたたちの中のだれが)のように言います。3つ目は所格の場所で、geriausias restoranas mieste(町で一番よいレストラン)のように言います。",
+					"話し言葉では、最上級をpats(自身、まさに)でさらに強めることがよくあります。patsは名詞に一致します:pats geriausias(まさに一番よい、男性)、pati gražiausia(女性)、patys(男性複数)、pačios(女性複数)。例:Tai buvo pati karščiausia vasaros diena(それは夏の一番暑い日だった)、Šie obuoliai patys saldžiausi(このりんごが何より一番甘い)。patsは強調を加えるだけで、なくても意味は同じです。",
+					"副詞の最上級は-iausiaiで終わります。gerai(よく、上手に)はgeriausiai(一番よく)、greitai(速く)はgreičiausiai(一番速く)、daug(たくさん)はdaugiausiaiまたはdaugiausia(一番多く)となります。Ji geriausiai iš visų kalba angliškaiは「彼女はみんなの中で一番上手に英語を話す」という意味です。副詞と形容詞を混同しないようにしましょう。kalba geriausiai(一番上手に話す)に対して、geriausias mokinys(一番よい生徒)です。とてもよく使う語をもう1つ挙げます。greičiausiaiは、文全体にかかる語として、多くは文頭で、「おそらく」「たぶん」という意味にもなります:Greičiausiai rytoj lis(明日はおそらく雨だろう)。"
+				],
+				"examples": [
+					{
+						"id": "a2-superlative-1",
+						"text": "Tai geriausias restoranas mieste.",
+						"translation": "これは町で一番よいレストランです。",
+						"focus": "geriausias",
+						"distractors": [
+							"geriausia",
+							"gerausias",
+							"geriausiai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-2",
+						"text": "Vilnius yra didžiausias Lietuvos miestas.",
+						"translation": "ヴィリニュスはリトアニアで一番大きい都市です。",
+						"focus": "didžiausias",
+						"distractors": [
+							"didelesnis",
+							"didiausias",
+							"didžiausia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-3",
+						"text": "Mano jauniausia sesuo gyvena Klaipėdoje.",
+						"translation": "私の一番下の妹はクライペダに住んでいます。",
+						"focus": "jauniausia",
+						"distractors": [
+							"jauniausias",
+							"jauniausios",
+							"jaunesniausia"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-4",
+						"text": "Tai buvo pati karščiausia vasaros diena.",
+						"translation": "それは夏の中でもまさに一番暑い日でした。",
+						"focus": "pati",
+						"distractors": [
+							"pats",
+							"pačios",
+							"patys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-5",
+						"text": "Kas iš jūsų bėga greičiausiai?",
+						"translation": "あなたたちの中で、だれが一番速く走りますか。",
+						"focus": "greičiausiai",
+						"distractors": [
+							"greičiausias",
+							"greitiausiai",
+							"greitesniai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-6",
+						"text": "Ji geriausiai iš visų kalba angliškai.",
+						"translation": "彼女はみんなの中で一番上手に英語を話します。",
+						"focus": "geriausiai",
+						"distractors": [
+							"geriausias",
+							"geriau",
+							"gerausiai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-7",
+						"text": "Greičiausiai rytoj lis.",
+						"translation": "明日はおそらく雨が降るでしょう。",
+						"focus": "Greičiausiai",
+						"distractors": [
+							"Greičiausias",
+							"Greitai",
+							"Greitesnis"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlative-8",
+						"text": "Šie obuoliai patys saldžiausi.",
+						"translation": "このりんごが、まさに一番甘いです。",
+						"focus": "patys",
+						"distractors": [
+							"pats",
+							"pačios",
+							"pati"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Relative clauses: kuris, kuri",
+			"lesson": {
+				"id": "a2-relative",
+				"level": "a2",
+				"title": "関係節:kuris、kuri",
+				"summary": "kuris(男性)とkuri(女性)は、名詞と説明の節をつなぎます:Žmogus, kuris dirba... 性と数は名詞に、格は節の中での働きに合わせます:knyga, kurią skaitau。viskasやtaiのあとではkasかkąを使います。kurisの節の前には必ずコンマを打ちます。",
+				"pattern": [
+					"Žmogus, kuris dirba čia... · Knyga, kurią skaitau, ...",
+					"kuris, kurio, kuriam, kurį, kuriuo, kuriame · kuri, kurios, kuriai, kurią, kuria, kurioje",
+					"Viskas, ką žinau... · Tai, kas atsitiko, ..."
+				],
+				"words": [
+					"kuris",
+					"kas",
+					"viskas"
+				],
+				"body": [
+					"「ここで働いている人」のように名詞に説明を付けるとき、日本語では説明の節を名詞の前に置くだけで、つなぐ語はありません。リトアニア語では説明が名詞のあとに来て、関係代名詞kurisでつなぎます。kurisには、形容詞と同じように性と数があります。男性名詞にはkuris、女性名詞にはkuri、複数ではkurieとkuriosを使います。人にも物にも同じように使えます:žmogus, kuris dirba šalia manęs(私の隣で働いている人)、knyga, kuri guli ant stalo(机の上にある本)。kurisは省略できません。日本語では「私が読んでいる本」で済みますが、リトアニア語では必ずknyga, kurią skaitauと言います。",
+					"難しいのは格です。kurisの性と数は、説明する名詞に合わせますが、格は自分の節の中での働きで決まります。knyga, kurią skaitau(私が読んでいる本)では、knygaは女性で、本はskaitauの目的語なので、kuriは対格のkuriąになります。draugas, kuriam galiu paskambinti(私が電話できる友人)では、paskambintiが与格を求めるので、kuriamになります。前置詞のあとでは、その前置詞が求める格になります:mergina, su kuria kalbėjai(君が話していた女の子)。場所は所格で表します:miestas, kuriame gyvenu(私が住んでいる町)。日本語の節には「を」「に」「と」に当たるものが現れないので、どの助詞の関係かを考えると、格を選びやすくなります。単数の形は、kuris、kurio、kuriam、kurį、kuriuo、kuriame(男性)と、kuri、kurios、kuriai、kurią、kuria、kurioje(女性)です。複数は、kurie、kurių、kuriems、kuriuos、kuriais、kuriuoseと、kurios、kurių、kurioms、kurias、kuriomis、kurioseです。",
+					"リトアニア語の句読法は、この点で厳格です。kurisの節の前には必ずコンマを打ちます。kurisの直前、または、mergina, su kuria kalbėjaiのように前置詞の前です。文がさらに続くなら、節のあとにも打ちます:Knyga, kurią skaitau, labai įdomi(私が読んでいる本はとてもおもしろい)。名詞を限定する節でも、情報を付け加えるだけの節でも区別はなく、コンマはいつも必要です。",
+					"viskas(すべて)やtai(それ、〜こと)のような語のあとでは、関係を示す語はkurisではなくkas(何、だれ)で、やはり節の中での働きに合った格にします:Viskas, ką sakai, yra tiesa(君の言うことはすべて本当だ。kąはsakaiの目的語)、Tai, kas atsitiko, mus nustebino(起こったことは私たちを驚かせた。kasは主語)。tas(その人、そのもの)のあとでは両方使え、tas, kasともtas, kurisとも言います。話し言葉では、žmogus, kas dirbaのように、普通の名詞のあとでもkurisの代わりにkasを使うのを耳にすることがありますが、標準的ではありません。kurisを使いましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-relative-1",
+						"text": "Žmogus, kuris dirba šalia manęs, yra iš Latvijos.",
+						"translation": "私の隣で働いている人はラトビア出身です。",
+						"focus": "kuris",
+						"distractors": [
+							"kuri",
+							"kurį",
+							"kurie"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-2",
+						"text": "Knyga, kurią skaitau, labai įdomi.",
+						"translation": "私が読んでいる本はとてもおもしろいです。",
+						"focus": "kurią",
+						"distractors": [
+							"kuri",
+							"kurį",
+							"kurios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-3",
+						"text": "Tai draugas, kuriam visada galiu paskambinti.",
+						"translation": "こちらは、私がいつでも電話できる友人です。",
+						"focus": "kuriam",
+						"distractors": [
+							"kurį",
+							"kuris",
+							"kuriai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-4",
+						"text": "Miestas, kuriame gyvenu, nėra didelis.",
+						"translation": "私が住んでいる町は大きくありません。",
+						"focus": "kuriame",
+						"distractors": [
+							"kuris",
+							"kurį",
+							"kurioje"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-5",
+						"text": "Mergina, su kuria kalbėjai, yra mano sesuo.",
+						"translation": "君が話していた女の子は、私の妹です。",
+						"focus": "kuria",
+						"distractors": [
+							"kuri",
+							"kurią",
+							"kuriuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-6",
+						"text": "Ar matei vaikus, kurie žaidė kieme?",
+						"translation": "庭で遊んでいた子どもたちを見た?",
+						"focus": "kurie",
+						"distractors": [
+							"kuris",
+							"kurios",
+							"kuriuos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-7",
+						"text": "Viskas, ką sakai, yra tiesa.",
+						"translation": "君の言うことはすべて本当です。",
+						"focus": "ką",
+						"distractors": [
+							"kurį",
+							"kuris",
+							"kas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-8",
+						"text": "Tai, kas atsitiko, mus visus nustebino.",
+						"translation": "起こったことは、私たちみんなを驚かせました。",
+						"focus": "kas",
+						"distractors": [
+							"ką",
+							"kuris",
+							"kuri"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Ordinal numbers and dates",
+			"lesson": {
+				"id": "a2-ordinals",
+				"level": "a2",
+				"title": "序数詞と日付",
+				"summary": "序数詞は形容詞です:pirmas、antras、trečias(1番目、2番目、3番目)、女性形はpirma、antra、trečia。日付は、月を属格に、日を女性の序数詞の長い形にします:gruodžio dvidešimt trečioji (diena)、12月23日。",
+				"pattern": [
+					"pirmas, antras, trečias, ketvirtas, penktas ... dešimtas · dvidešimt pirmas",
+					"Kelinta šiandien? — Gruodžio dvidešimt trečioji.",
+					"「〜日に」:gegužės penktąją · 「〜年に」:du tūkstančiai dešimtaisiais metais"
+				],
+				"body": [
+					"序数詞は、並んだものの何番目かを表します:pirmas(1番目)、antras(2番目)、trečias(3番目)、ketvirtas(4番目)、penktas(5番目)、šeštas(6番目)、septintas(7番目)、aštuntas(8番目)、devintas(9番目)、dešimtas(10番目)。続いてvienuoliktas(11番目)、dvyliktas(12番目)と進み、dvidešimtas(20番目)に至ります。2語以上の数では、最後の語だけが序数詞になります:dvidešimt pirmas(21番目)、šimtas trečias(103番目)。序数詞は形容詞なので、名詞の性、数、格に一致します:pirmas aukštas(1階。リトアニアでは地上階のことで、日本の階の数え方と同じです)、pirma pamoka(1時間目の授業)、Gyvenu trečiame aukšte(私は3階に住んでいる)。疑問詞はkelintas、kelinta(何番目の)で、Kelinta valanda?(何時ですか)のように使います。",
+					"序数詞には、-asis(男性)、-oji(女性)で終わる長い形もあります:pirmasis、pirmoji;trečiasis、trečioji。特定の1つを指し示す形で、日付にもこの形を使います。日付では、月の名前を属格にし、日を女性の序数詞にします。女性名詞のdiena(日)が省略されていると考えるからです:gruodžio dvidešimt trečioji (diena)、12月23日。月の名前の属格は、1月から順に、sausio、vasario、kovo、balandžio、gegužės、birželio、liepos、rugpjūčio、rugsėjo、spalio、lapkričio、gruodžioで、小文字で書きます。日付を尋ねるときは、Kelinta šiandien?またはKelinta šiandien diena?(今日は何日ですか)と言い、Šiandien gruodžio dvidešimt trečioji(今日は12月23日です)と答えます。",
+					"「〜日に」と言うときは、日を対格にします:Gimiau gegužės penktąją(私は5月5日に生まれた)、Atostogos prasideda liepos pirmąją(休暇は7月1日に始まる)。短い形でgegužės penktą dienąと言うこともでき、どちらも正しい言い方です。書くときは、2026 m. gruodžio 23 d.(m.はmetai「年」、d.はdiena「日」の略)、または2026-12-23とします。年、月、日の順は日本語と同じです。",
+					"年も序数詞で表します。2026年はdu tūkstančiai dvidešimt šeštieji metaiと読み、文字どおりには「2026番目の年」です。metai(年)は複数形だけの名詞です。変化するのは最後の数詞とmetaiだけです。「〜年に」と言うには、長い形の複数具格を使います:du tūkstančiai dešimtaisiais metais(2010年に)、tūkstantis devyni šimtai devyniasdešimt penktaisiais metais(1995年に)。書かれたものでは、2010 m.や2010-aisiaisという形を見かけます。"
+				],
+				"examples": [
+					{
+						"id": "a2-ordinals-1",
+						"text": "Gyvenu trečiame aukšte.",
+						"translation": "私は3階に住んでいます。",
+						"focus": "trečiame",
+						"distractors": [
+							"trys",
+							"trečioje",
+							"trečias"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-2",
+						"text": "Pirma pamoka prasideda aštuntą valandą.",
+						"translation": "1時間目の授業は8時に始まります。",
+						"focus": "Pirma",
+						"distractors": [
+							"Pirmas",
+							"Pirmą",
+							"Pirmos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-3",
+						"text": "Šiandien gruodžio dvidešimt trečioji.",
+						"translation": "今日は12月23日です。",
+						"focus": "trečioji",
+						"distractors": [
+							"trys",
+							"trečiasis",
+							"trečiąją"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-4",
+						"text": "Gimiau gegužės penktąją.",
+						"translation": "私は5月5日に生まれました。",
+						"focus": "penktąją",
+						"distractors": [
+							"penki",
+							"penktoji",
+							"penktasis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-5",
+						"text": "Atostogos prasideda liepos pirmąją.",
+						"translation": "休暇は7月1日に始まります。",
+						"focus": "liepos",
+						"distractors": [
+							"liepa",
+							"liepą",
+							"liepoje"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-6",
+						"text": "Kelinta šiandien?",
+						"translation": "今日は何日ですか。",
+						"focus": "Kelinta",
+						"distractors": [
+							"Kelintė",
+							"Kelinto",
+							"Kelintam"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-7",
+						"text": "Jis atbėgo dvidešimt pirmas.",
+						"translation": "彼は21着でゴールしました。",
+						"focus": "dvidešimt pirmas",
+						"distractors": [
+							"dvidešimtas pirmas",
+							"dvidešimt vienas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ordinals-8",
+						"text": "Baigiau mokyklą du tūkstančiai dešimtaisiais metais.",
+						"translation": "私は2010年に学校を卒業しました。",
+						"focus": "dešimtaisiais",
+						"distractors": [
+							"dešimt",
+							"dešimtieji",
+							"dešimtuose"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Time expressions",
+			"lesson": {
+				"id": "a2-time-expr",
+				"level": "a2",
+				"title": "時の表現",
+				"summary": "時の表現は、それぞれ決まった格を取ります:prieš savaitę(1週間前に、対格)、po pietų(昼食後、属格)、per savaitę(1週間で)、nuo ... iki(〜から〜まで、属格)、pirmadieniais(毎週月曜日に)、kas savaitę(毎週)、vakare(晩に)、žiemą(冬に)。",
+				"pattern": [
+					"prieš + 対格:prieš savaitę · po + 属格:po pietų · per + 対格:per savaitę",
+					"nuo + 属格 ... iki + 属格:nuo pirmadienio iki penktadienio",
+					"pirmadieniais, rytais · kas savaitę · vakare · žiemą, pirmadienį"
+				],
+				"words": [
+					"prieš",
+					"po",
+					"per",
+					"nuo",
+					"iki"
+				],
+				"body": [
+					"時を表す前置詞は、それぞれ決まった格を取ります。日本語の「前」「あと」と違って名詞の前に置くので、語順にも注意しましょう。prieš(〜の前に、〜前に)は対格を取ります:prieš pamoką(授業の前に)、prieš savaitę(1週間前に)、prieš metus(1年前に)。po(〜のあとで)は属格を取ります:po darbo(仕事のあとで)、po pietų(昼食後。「午後に」の意味にもなります)、po savaitės(1週間後に)。per(〜の間に、〜以内に)は対格を取ります:per pietus(昼食の間に)、per atostogas(休暇中に)、Padarysiu per savaitę(1週間で仕上げます)。",
+					"「〜から〜まで」はnuo ... ikiで、どちらも属格を取ります:nuo pirmadienio iki penktadienio(月曜日から金曜日まで)、nuo devynių iki šešių(9時から6時まで。時刻は数詞の属格で表します)。ikiだけなら、「〜まで」または「〜までに」という意味です:iki rytojaus(明日まで。「また明日」というあいさつにもなります)。",
+					"時を表す語の多くは前置詞がいらず、格だけで表します。1回のことについて「いつ」を言うのは対格です:pirmadienį(月曜日に)、šią savaitę(今週)、kitą mėnesį(来月)、naktį(夜中に)。季節も対格で、žiemą(冬に)、vasarą(夏に)、pavasarį(春に)、rudenį(秋に)と言います。所格は、1日の中の時間帯に使います:ryte(朝に)、vakare(晩に)。決まって繰り返されることには、複数具格を使います:pirmadieniais(毎週月曜日に)、rytais(毎朝)、vakarais(毎晩)、savaitgaliais(週末にはいつも)。ですから、Vakare žiūrėsime filmąは「今晩、映画を見る」という1回のこと、Vakarais žiūrime filmusは「晩にはいつも映画を見る」という習慣のことです。",
+					"「毎〜」「〜ごとに」はkasと対格で表します:kas savaitę(毎週)、kas rytą(毎朝)、kas dvi dienas(2日ごとに)。Kiekvieną dieną(毎日)は、kiekvienas(それぞれの)を使った同じ意味の言い方です。対格は、続く時間の長さも表します:Laukiau visą valandą(丸1時間待った)、Gyvenu čia jau dvejus metus(ここに住んでもう2年になる)。"
+				],
+				"examples": [
+					{
+						"id": "a2-time-expr-1",
+						"text": "Į Lietuvą atvažiavau prieš metus.",
+						"translation": "私は1年前にリトアニアに来ました。",
+						"focus": "metus",
+						"distractors": [
+							"metų",
+							"metai",
+							"metais"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-2",
+						"text": "Susitikime po pietų.",
+						"translation": "昼食のあとで会いましょう。",
+						"focus": "pietų",
+						"distractors": [
+							"pietus",
+							"pietūs",
+							"pietums"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-3",
+						"text": "Šį darbą padarysiu per savaitę.",
+						"translation": "この仕事は1週間で仕上げます。",
+						"focus": "savaitę",
+						"distractors": [
+							"savaitės",
+							"savaitėje",
+							"savaitė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-4",
+						"text": "Parduotuvė dirba nuo devynių iki šešių.",
+						"translation": "その店は9時から6時まで開いています。",
+						"focus": "devynių",
+						"distractors": [
+							"devyni",
+							"devynis",
+							"devyniais"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-5",
+						"text": "Pirmadieniais einu į baseiną.",
+						"translation": "毎週月曜日に、私はプールへ行きます。",
+						"focus": "Pirmadieniais",
+						"distractors": [
+							"Pirmadienis",
+							"Pirmadienyje",
+							"Pirmadienių"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-6",
+						"text": "Kas rytą bėgioju parke.",
+						"translation": "毎朝、私は公園でジョギングをします。",
+						"focus": "rytą",
+						"distractors": [
+							"ryto",
+							"ryte",
+							"rytas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-7",
+						"text": "Vakare žiūrėsime filmą.",
+						"translation": "今晩、私たちは映画を見ます。",
+						"focus": "Vakare",
+						"distractors": [
+							"Vakaras",
+							"Vakaro",
+							"Vakarui"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expr-8",
+						"text": "Žiemą čia labai šalta.",
+						"translation": "冬、ここはとても寒いです。",
+						"focus": "Žiemą",
+						"distractors": [
+							"Žiemų",
+							"Žiemos",
+							"Žiemai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Nouns that change their stem: sesuo, akmuo, duktė, mėnuo, žmogus",
+			"lesson": {
+				"id": "a2-tricky-nouns",
+				"level": "a2",
+				"title": "語幹が変わる名詞:sesuo、akmuo、duktė、mėnuo、žmogus",
+				"summary": "よく使う名詞の中に、ほかの格で語幹が長くなるものがいくつかあります:sesuo、sesers(姉、妹);duktė、dukters(娘);akmuo、akmens(石);mėnuo、mėnesio(月)。žmogus(人)は規則的ですが、複数形はžmonės(人々)です。",
+				"pattern": [
+					"sesuo – sesers, seserį · duktė – dukters, dukterį(女性)",
+					"akmuo – akmens, akmenį · vanduo – vandens · šuo – šuns · mėnuo – mėnesio(男性)",
+					"žmogus – žmogaus · 複数žmonės – žmonių"
+				],
+				"words": [
+					"sesuo",
+					"duktė",
+					"akmuo",
+					"mėnuo",
+					"žmogus",
+					"vanduo",
+					"šuo",
+					"žmonės"
+				],
+				"body": [
+					"リトアニア語の名詞の多くは、どの格でも同じ語幹を保ちます。しかし、とてもよく使う少数の名詞では、単数主格以外の形で語幹に音が加わります。そのうち2つは、家族を表す女性名詞です。sesuo(姉、妹)の語幹はseser-です:sesers(姉の、妹の)、seseriai、seserį、seserimi、seseryje、複数はseserys、seserų。duktė(娘)の語幹はdukter-です:dukters、dukteriai、dukterį、dukterimi、dukteryje、複数はdukterys、dukterų。ですから、Tai mano sesers vyrasは「こちらは私の姉の夫です」という意味になります。日常会話では、同じ意味で規則的な-a型の名詞dukra(dukros、dukrai、dukrą)も耳にします。どちらも標準的な語です。",
+					"-uoで終わる男性名詞には-en-が加わります。akmuo(石)はakmens、akmeniui、akmenį、akmeniu、akmenyje、複数はakmenys、akmenųとなります。日常よく使う3つの語も同じ型です:vanduo(水)はvandens、vandenį、ruduo(秋)はrudens、rudenį(「秋に」の意味にもなります)、そして短めのšuo(犬)はšuns、šuniui、šunį、šunimi、複数šunys、šunųです。mėnuo(暦の月)はまた違います。ほかの形はmėnes-から作り、brolisと同じように変化します:mėnesio、mėnesiui、mėnesį、mėnesiu、mėnesyje、複数mėnesiai、mėnesių。mėnulis(空の月)と混同しないようにしましょう。日本語ではどちらも「月」と書くので、特に注意が必要です。",
+					"žmogus(人、人間)は、単数ではsūnusと同じように規則的に変化します:žmogaus、žmogui、žmogų、žmogumi、žmoguje。ところが、複数は別の語žmonės(人々)です。-ėで終わる女性名詞のように変化しますが、男性名詞のままです:žmonių、žmonėms、žmones、žmonėmis、žmonėse。Gatvėje buvo daug žmoniųは「通りにはたくさんの人がいた」、Šie žmonės man padėjoは「この人たちが私を助けてくれた」という意味です。žmonųと言わないように注意しましょう。それはžmona(妻)の複数属格です。",
+					"うれしいことに、長い語幹のあとの語尾は、ほとんどがすでに知っているものです。sesuo、duktė、akmuo、vanduo、šuoは、だいたいnaktis(夜)の語尾を取ります。seserįとakmenįはnaktįと同じ型で、seserųとakmenųはnaktųと同じ型です。mėnuoはbrolisの語尾を取ります。独特なのは、sesersやakmensのような-sの単数属格と、男性名詞に現れるakmeniuiやšuniuiなど、いくつかの男性の語尾です。辞書に載っている属格から長い語幹を覚えれば、残りは自然にわかります。辞書では、見出し語のすぐあとに属格が示されています:sesuo, sesers; akmuo, akmens。"
+				],
+				"examples": [
+					{
+						"id": "a2-tricky-nouns-1",
+						"text": "Tai mano sesers vyras.",
+						"translation": "こちらは私の姉の夫です。",
+						"focus": "sesers",
+						"distractors": [
+							"sesuo",
+							"sesuos",
+							"seseries"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-2",
+						"text": "Turiu dvi dukteris.",
+						"translation": "私には娘が2人います。",
+						"focus": "dukteris",
+						"distractors": [
+							"duktes",
+							"dukterys",
+							"duktėrys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-3",
+						"text": "Kursas truks tris mėnesius.",
+						"translation": "講座は3か月続きます。",
+						"focus": "mėnesius",
+						"distractors": [
+							"mėnuos",
+							"mėnus",
+							"mėnesiai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-4",
+						"text": "Vaikas įmetė akmenį į vandenį.",
+						"translation": "子どもが水の中に石を投げ込みました。",
+						"focus": "akmenį",
+						"distractors": [
+							"akmuo",
+							"akmeną",
+							"akmens"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-5",
+						"text": "Atnešk man stiklinę vandens.",
+						"translation": "水を1杯持ってきて。",
+						"focus": "vandens",
+						"distractors": [
+							"vanduo",
+							"vandenio",
+							"vandenį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-6",
+						"text": "Gatvėje buvo daug žmonių.",
+						"translation": "通りにはたくさんの人がいました。",
+						"focus": "žmonių",
+						"distractors": [
+							"žmonės",
+							"žmogų",
+							"žmogaus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-7",
+						"text": "Šis žmogus man labai padėjo.",
+						"translation": "この人は私をとても助けてくれました。(1人の人)",
+						"focus": "žmogus",
+						"distractors": [
+							"žmonės",
+							"žmogaus",
+							"žmogų"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-tricky-nouns-8",
+						"text": "Vakar paskambinau dukrai.",
+						"translation": "昨日、私は娘に電話しました。",
+						"focus": "dukrai",
+						"distractors": [
+							"dukra",
+							"dukrą",
+							"duktei"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Nouns used only in the plural",
+			"lesson": {
+				"id": "a2-plural-only",
+				"level": "a2",
+				"title": "複数形だけで使う名詞",
+				"summary": "1つのものを指すときも複数形で使う名詞があります:durys(ドア)、marškiniai(シャツ)、kelnės(ズボン)、metai(年)、akiniai(眼鏡)、žirklės(はさみ)。形容詞、代名詞、動詞も複数に合わせ、1から9までの数には特別な形を使います:dveji metai。",
+				"pattern": [
+					"durys, kelnės, žirklės(女性) · marškiniai, akiniai, metai(男性)",
+					"Mano naujos kelnės per ilgos. · Šie marškiniai brangūs.",
+					"vieneri, dveji, treji metai · dvejos durys · dešimt metų"
+				],
+				"words": [
+					"durys",
+					"marškiniai",
+					"kelnės",
+					"metai",
+					"akiniai",
+					"žirklės",
+					"vestuvės",
+					"pinigai"
+				],
+				"body": [
+					"日本語の名詞は、ふつう単数と複数で形が変わりません。リトアニア語では形を区別しますが、1つのものでも複数形で言う名詞があります:durys(ドア)、marškiniai(シャツ)、kelnės(ズボン)、akiniai(眼鏡)、žirklės(はさみ)、metai(年)、pinigai(お金)、vestuvės(結婚式)、atostogos(休暇)、lubos(天井)、そして食事のpietūs(昼食)とpusryčiai(朝食)です。これらの意味では、ふつう単数形を使いません。ドアが1つでもdurysで、「ドアを閉めて」は複数対格を使ってUždaryk durisと言います。",
+					"これらの名詞に合わせる語は、すべて複数になります。女性名詞には女性複数の形を使います:Mano naujos kelnės per ilgos(私の新しいズボンは長すぎる)、Šios durys visada uždarytos(このドアはいつも閉まっている)。男性名詞には男性複数の形を使います:Šie marškiniai man patinka(私はこのシャツが気に入っている)、Kur mano akiniai? Negaliu jų rasti(私の眼鏡はどこ?見つからない)。指しているのは1つの眼鏡でも、否定の動詞のあとでは、代名詞が複数属格のjų(それらを)になることに注目してください。",
+					"これらの名詞を数えるときは、集合数詞と呼ばれる、1から9までの特別な数詞を使います。男性名詞にはvieneri、dveji、treji、ketveri、penkeriなど、女性名詞にはvienerios、dvejos、trejosなどです。ですから、dveji metai(2年)、treji marškiniai(シャツ3枚)、dvejos durys(ドア2つ)と言います。日本語の「枚」や「本」のような助数詞は使わず、数詞そのものの形が変わるのです。集合数詞は形容詞のように格変化します。Lietuvoje gyvenu jau dvejus metus(リトアニアに住んでもう2年になる)では対格です。年齢にもよく使います:Jai treji metai(彼女は3歳だ)。metaiの場合だけは、prieš tris metus(3年前に)のように普通の数詞も使われ、認められていますが、集合数詞ならいつも正しい言い方になります。",
+					"dešimt(10)、11から19までの数、20、30などのちょうどの数のあとでは、いつものように名詞が複数属格になります:dešimt metų(10年)、Mūsų sūnui jau dešimt metų(うちの息子はもう10歳だ)。1から9で終わる2語以上の数では、最後の語がまた集合数詞になります:dvidešimt penkeri metai(25年)。metaiは1年にも複数の年にも使うので、しっかり覚えておくとよいでしょう:šie metai(今年)、kiti metai(来年)、daug metų(長年)。"
+				],
+				"examples": [
+					{
+						"id": "a2-plural-only-1",
+						"text": "Uždaryk duris, prašau.",
+						"translation": "ドアを閉めて。",
+						"focus": "duris",
+						"distractors": [
+							"durys",
+							"durį",
+							"durų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-2",
+						"text": "Mano naujos kelnės per ilgos.",
+						"translation": "私の新しいズボンは長すぎます。",
+						"focus": "ilgos",
+						"distractors": [
+							"ilga",
+							"ilgas",
+							"ilgi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-3",
+						"text": "Šie marškiniai man labai patinka.",
+						"translation": "私はこのシャツがとても気に入っています。",
+						"focus": "marškiniai",
+						"distractors": [
+							"marškinis",
+							"marškinius",
+							"marškinių"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-4",
+						"text": "Kur mano akiniai? Negaliu jų rasti.",
+						"translation": "私の眼鏡はどこ?見つからないんだけど。",
+						"focus": "jų",
+						"distractors": [
+							"jo",
+							"jos",
+							"jį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-5",
+						"text": "Lietuvoje gyvenu jau dvejus metus.",
+						"translation": "私はリトアニアに住んでもう2年になります。",
+						"focus": "dvejus",
+						"distractors": [
+							"dveji",
+							"dvi",
+							"dvejos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-6",
+						"text": "Ar turi žirkles?",
+						"translation": "はさみ、持ってる?",
+						"focus": "žirkles",
+						"distractors": [
+							"žirklę",
+							"žirklės",
+							"žirklėmis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-7",
+						"text": "Jai treji metai.",
+						"translation": "彼女は3歳です。",
+						"focus": "treji",
+						"distractors": [
+							"trims",
+							"trejos",
+							"trečias"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-plural-only-8",
+						"text": "Mūsų sūnui jau dešimt metų.",
+						"translation": "うちの息子はもう10歳です。",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus",
+							"metais"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Diminutives: -elis, -ukas, -ytė, -utė",
+			"lesson": {
+				"id": "a2-diminutives",
+				"level": "a2",
+				"title": "指小形:-elis、-ukas、-ytė、-utė",
+				"summary": "リトアニア語では指小形が好んで使われます:namelis(小さな家)、broliukas(弟、かわいい兄弟)、katytė(猫ちゃん)、mamytė(ママ)。小ささだけでなく、愛情、親しみ、丁寧さを表すことのほうが多く、話し言葉でとてもよく使われます。",
+				"pattern": [
+					"男性:namas → namelis · brolis → broliukas · šuo → šuniukas",
+					"女性:katė → katytė · mama → mamytė · Ona → Onutė",
+					"Gal norite kavutės? · močiutė, mergaitė"
+				],
+				"words": [
+					"namelis",
+					"broliukas",
+					"katytė",
+					"mamytė",
+					"močiutė",
+					"šuniukas",
+					"kavutė"
+				],
+				"body": [
+					"指小形とは、「小さい」「かわいい」という意味を加えた名詞の形です。日本語の「子猫」の「子」や「猫ちゃん」の「ちゃん」に近い働きをします。リトアニア語にはこのための接尾辞がたくさんあり、とてもよく使われます。男性名詞で最もよく使われるのは、-elis(または-ėlis)と-ukas(または-iukas)です:namas(家)はnamelis(小さな家)、medis(木)はmedelis(小さな木)、brolis(兄、弟)はbroliukas(弟、かわいい兄弟)、šuo(犬)はšuniukas(子犬)となります。女性名詞では-ytė、-utė、-elėです:katė(猫)はkatytė(猫ちゃん)、mama(お母さん)はmamytė(ママ)、ranka(手)はrankutė(小さな手)、knyga(本)はknygelė(小さな本)となります。",
+					"指小形は元の名詞の性を保ち、新しい語尾に従って規則的に変化します。-elisはbrolisと同じ型(namelio、nameliui、namelį)、-ukasはvaikasと同じ型(broliuko、broliukui、broliuką)、-ytė、-utė、-elėはupėと同じ型(katytės、katytei、katytę)です。呼びかけの呼格では、mamytėはMamyte!、JonukasはJonuk!となります。どの名詞にどの接尾辞が付くかについて決まった規則はなく、いくつかの接尾辞が付く名詞もあります。vaikas(子ども)からは、vaikelisとvaikutisができます。よく使うものから、出会うたびに覚えていきましょう。",
+					"指小形が表すのは大きさだけではありません。温かさや愛情を表すので、親は子どもに対しても、夫婦の間でもよく使います。名前もしばしば指小形になります:JonasはJonukas、OnaはOnutė。また、何かを勧めたり頼んだりするとき、親しみのある柔らかい言い方になります。Gal norite kavutės?(コーヒーはいかがですか)のkavutėは、kava(コーヒー)の指小形です。同じように、arbatėlė(お茶)やduonelė(パン)も耳にするでしょう。店員やウェイターが使うのは親しみを込めているからで、子どもっぽいわけではありません。",
+					"普通の単語になっていて、もう小ささを感じさせない指小形もあります:močiutė(おばあさん)、mergaitė(女の子)、senelis(おじいさん)、puodelis(カップ)。これらは普通の語として使いましょう。そのほかの名詞では、改まった文章で使いすぎないようにします。くだけすぎた印象になるからです。友人や家族との日常会話では、まったく自然です。"
+				],
+				"examples": [
+					{
+						"id": "a2-diminutives-1",
+						"text": "Prie ežero stovi mažas namelis.",
+						"translation": "湖のそばに小さな家が1軒あります。",
+						"focus": "namelis",
+						"distractors": [
+							"namelė",
+							"namytė",
+							"nameliai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-2",
+						"text": "Mamyte, ar galiu eiti į lauką?",
+						"translation": "ママ、外に行ってもいい?",
+						"focus": "Mamyte",
+						"distractors": [
+							"Mamytė",
+							"Mamytei",
+							"Mamytę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-3",
+						"text": "Mūsų katytė mėgsta miegoti ant palangės.",
+						"translation": "うちの猫ちゃんは、窓台の上で寝るのが好きです。",
+						"focus": "katytė",
+						"distractors": [
+							"katytę",
+							"katytei",
+							"katytis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-4",
+						"text": "Mano mažasis broliukas eina į darželį.",
+						"translation": "私の小さい弟は幼稚園に通っています。",
+						"focus": "broliukas",
+						"distractors": [
+							"broliukė",
+							"brolukas",
+							"broliuką"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-5",
+						"text": "Gal norite kavutės?",
+						"translation": "コーヒーはいかがですか。",
+						"focus": "kavutės",
+						"distractors": [
+							"kavutė",
+							"kavutei",
+							"kavelis"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-6",
+						"text": "Onutė šiandien švenčia gimtadienį.",
+						"translation": "オヌテは今日、誕生日を祝っています。",
+						"focus": "Onutė",
+						"distractors": [
+							"Onutis",
+							"Onukas",
+							"Onutę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-7",
+						"text": "Mano močiutė gyvena kaime.",
+						"translation": "私の祖母はいなかに住んでいます。",
+						"focus": "močiutė",
+						"distractors": [
+							"močiutis",
+							"močiutę",
+							"močiutei"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-8",
+						"text": "Ar matei, kokie gražūs šuniukai?",
+						"translation": "なんてかわいい子犬たちなんだろう、見た?",
+						"focus": "šuniukai",
+						"distractors": [
+							"šuniukas",
+							"šuniukės",
+							"šuniukų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Neuter adjectives: Čia šalta, gera",
+			"lesson": {
+				"id": "a2-neuter",
+				"level": "a2",
+				"title": "形容詞の中性形:Čia šalta、gera",
+				"summary": "リトアニア語に中性名詞はありませんが、形容詞には、主語のない文で使う中性形があります:Čia šalta(ここは寒い)、Man gera(私は気分がいい)、Gražu!(きれい!)。-asの形容詞は-a、-usの形容詞は-uになります。gerai、gražiaiは副詞で、動作を説明します。",
+				"pattern": [
+					"šaltas → šalta · geras → gera · gražus → gražu · įdomus → įdomu",
+					"Čia šalta. Man gera. Sunku išmokti. Gražu!",
+					"中性形:Čia gražu. · 副詞:Ji gražiai dainuoja."
+				],
+				"body": [
+					"日本語では、主語を言わずに「寒い」「おもしろい」だけで文になります。リトアニア語でも、形容詞の特別な中性形を使って、Šalta(寒い)、Įdomu(おもしろい)とだけ言えます。この形には、体や心の状態を言う課のMan šalta(私は寒い)で、すでに出会いました。中性形は簡単に作れます。-asの形容詞は-sを取ります:šaltas(寒い、冷たい)はšalta、karštas(暑い、熱い)はkaršta、geras(よい)はgera、liūdnas(悲しい)はliūdna。-usの形容詞も-sを取ります:gražus(美しい)はgražu、įdomus(おもしろい)はįdomu、sunkus(難しい)はsunku、malonus(感じのよい)はmalonu。-aの形は女性形と同じように見えますが、一致する名詞はありません。",
+					"中性形は3種類の文で使います。1つ目は、天気や周りの様子を言う文です:Šiandien lauke labai šalta(今日、外はとても寒い)、Čia gražu(ここはきれいだ)。2つ目は、人を与格にして、その人の気持ちや状態を言う文です:Man gera(私は気分がいい、幸せだ)、Jam liūdna(彼は悲しい)。3つ目は、不定詞とともに、動作を評価する文です:Sunku išmokti lietuvių kalbą(リトアニア語を習得するのは難しい)、Malonu susipažinti(お会いできてうれしいです)。過去と未来のことには、buvoとbusを加えます:Vakar buvo karšta(昨日は暑かった)、Rytoj bus šilta(明日は暖かいだろう)。",
+					"中性形と、-aiで終わる副詞を混同しないようにしましょう。geraとgerai、gražuとgražiaiは別の形です。副詞は、だれかがどのように動作をするかを言うので、動詞とともに使います:Ji gražiai dainuoja(彼女は美しく歌う)、Jis gerai kalba(彼は上手に話す)。中性形は、だれも動作をしていない状態や状況を述べます:Čia gražu(ここはきれいだ)。Kaip sekasi?(調子はどう?)には、副詞のGerai(順調だよ)で答えます。sektis(物事が進む、うまくいく)という動詞にかかるからです。",
+					"中性形は、それだけで感嘆の言葉としてもとてもよく使われます:Gražu!(きれい!)、Puiku!(すばらしい!)、Įdomu!(おもしろい!、どうなんだろう)、Nuobodu(退屈だ)。tai(それ)と使うと、話に出たことへの感想になります:Tai labai įdomu(それはとてもおもしろい)。比較級にも中性形があり、副詞の比較級と同じ形です:Šiandien šilčiau nei vakar(今日は昨日より暖かい)。"
+				],
+				"examples": [
+					{
+						"id": "a2-neuter-1",
+						"text": "Šiandien lauke labai šalta.",
+						"translation": "今日、外はとても寒いです。",
+						"focus": "šalta",
+						"distractors": [
+							"šaltą",
+							"šaltai",
+							"šaltų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-2",
+						"text": "Man čia labai gera.",
+						"translation": "私はここにいると、とても気分がいいです。",
+						"focus": "gera",
+						"distractors": [
+							"gero",
+							"gerą",
+							"geram"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-3",
+						"text": "Kaip čia gražu!",
+						"translation": "ここはなんてきれいなんでしょう!",
+						"focus": "gražu",
+						"distractors": [
+							"gražią",
+							"gražaus",
+							"gražiam"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-4",
+						"text": "Išmokti lietuvių kalbą nėra lengva.",
+						"translation": "リトアニア語を習得するのは簡単ではありません。",
+						"focus": "lengva",
+						"distractors": [
+							"lengvas",
+							"lengvai",
+							"lengvi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-5",
+						"text": "Malonu susipažinti.",
+						"translation": "お会いできてうれしいです。",
+						"focus": "Malonu",
+						"distractors": [
+							"Malonus",
+							"Maloniai",
+							"Maloni"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-6",
+						"text": "Vakar buvo labai karšta.",
+						"translation": "昨日はとても暑かったです。",
+						"focus": "karšta",
+						"distractors": [
+							"karštą",
+							"karštai",
+							"karštų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-7",
+						"text": "Ji labai gražiai dainuoja.",
+						"translation": "彼女はとても美しく歌います。",
+						"focus": "gražiai",
+						"distractors": [
+							"gražu",
+							"graži",
+							"gražus"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-neuter-8",
+						"text": "Kai tu išvažiavai, man buvo liūdna.",
+						"translation": "君が行ってしまったとき、私は悲しかったです。",
+						"focus": "liūdna",
+						"distractors": [
+							"liūdnas",
+							"liūdnai",
+							"liūdni"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Reflexive verbs with prefixes",
+			"lesson": {
+				"id": "a2-reflexive-prefix",
+				"level": "a2",
+				"title": "接頭辞の付いた再帰動詞",
+				"summary": "再帰動詞に接頭辞が付くと、-si-は末尾から中へ移り、接頭辞と語根の間に入ります:keltis(起きる)に対してatsikelti、aš atsikeliu。否定のne-は一番前に来ます:neatsikėliau、nesusitikome。",
+				"pattern": [
+					"keltis → atsikelti · rengtis → apsirengti · praustis → nusiprausti",
+					"aš keliuosi → aš atsikeliu · kelkis! → atsikelk!",
+					"nesikeliu → neatsikeliu · nesusitikome"
+				],
+				"words": [
+					"atsikelti",
+					"susitikti",
+					"nusiprausti",
+					"apsirengti",
+					"atsisėsti",
+					"susipažinti"
+				],
+				"body": [
+					"-siの付く動詞の課で、再帰動詞は末尾に-siを持つことを学びました:praustis(顔や体を洗う)、prausiuosi(私は顔や体を洗う)、keltis(起きる)、keliuosi(私は起きる)。このような動詞に接頭辞が付くと、再帰の部分は末尾を離れ、接頭辞と語根の間に入ります。形はいつも-si-です:keltisはatsikelti(起きる)、praustisはnusiprausti(顔や体を洗い終える)、rengtisはap-(周りに)が付いてapsirengti(服を着る)となります。ほとんどこの形だけで使う動詞もあります:susitikti(会う、落ち合う)、susipažinti(知り合う)。一方、atsisėsti(座る)のように、接頭辞のない形sėstisもある動詞もあります。",
+					"-si-が中に入ると、末尾の語尾は普通のものになり、再帰の語尾は付きません:aš atsikeliu(私は起きる)、tu atsikeli、jis atsikelia、mes atsikeliame。過去はatsikėliau、atsikėlė、未来はatsikelsiuです。接頭辞のないkeliuosi、keliesi、keliasiには再帰の語尾が付くので、比べてみてください。命令形も同じです。kelkis!(起きて!)に対してatsikelk!、sėskitės(座ってください)に対してatsisėskite!となり、「会いましょう」はSusitikime!です。",
+					"否定のne-は一番前に来て、残りの部分と続けて書きます:neatsikeliu(私は起きない)、neatsikėliau laiku(私は時間どおりに起きなかった)、nesusitikome(私たちは会わなかった)、nenusiprausiau(私は顔や体を洗わなかった)。つまり、順番はいつも、ne、接頭辞、si、語根です。接頭辞がないときは、すでに学んだとおり、ne-とsiがどちらも前に来ます:nesikeliu(私は起きない)。",
+					"接頭辞は、動詞の接頭辞の課と、完了した動作の課で学んだ意味を加えます。su-と-si-の組み合わせは、一緒に、またはお互いに何かをすることをよく表します:susitikti(会う)、susipažinti(知り合う)、susitarti(取り決める、合意する)。at-は、姿勢を変えるいくつかの動詞に見られます:atsikelti(起き上がる)、atsisėsti(座る)、atsigulti(横になる)。nu-とap-は、たいてい完了した結果を表します:nusiprausti、apsirengti。接頭辞の付いた再帰動詞には、日常生活で特に役に立つ動詞がたくさんあるので、1つの単語として丸ごと覚えるとよいでしょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-prefix-1",
+						"text": "Aš kasdien atsikeliu septintą valandą.",
+						"translation": "私は毎日7時に起きます。",
+						"focus": "atsikeliu",
+						"distractors": [
+							"atkeliuosi",
+							"atsikelia",
+							"atsikeliuosi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-2",
+						"text": "Susitikime prie teatro šeštą.",
+						"translation": "6時に劇場のそばで会いましょう。",
+						"focus": "Susitikime",
+						"distractors": [
+							"Sutikimės",
+							"Susitikimės"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-3",
+						"text": "Vakar mes nesusitikome, nes susirgau.",
+						"translation": "昨日、私が病気になったので、私たちは会いませんでした。",
+						"focus": "nesusitikome",
+						"distractors": [
+							"nesutikomės",
+							"susinetikome",
+							"ne susitikome"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-4",
+						"text": "Prieš pusryčius nusiprausiu ir apsirengiu.",
+						"translation": "朝食の前に、私は顔を洗って服を着ます。",
+						"focus": "nusiprausiu",
+						"distractors": [
+							"nuprausiuosi",
+							"nusiprausia",
+							"nusiprausiuosi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-5",
+						"text": "Atsisėskite, prašau.",
+						"translation": "どうぞお座りください。",
+						"focus": "Atsisėskite",
+						"distractors": [
+							"Atsėskitės",
+							"Atsisėskitės",
+							"Sisėskite"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-6",
+						"text": "Aš keliuosi anksti.",
+						"translation": "私は早く起きます。",
+						"focus": "keliuosi",
+						"distractors": [
+							"sikeliu",
+							"keliu",
+							"keliasi"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-7",
+						"text": "Ar jūs jau susipažinote su mano broliu?",
+						"translation": "あなたはもう私の兄と知り合いになりましたか。",
+						"focus": "susipažinote",
+						"distractors": [
+							"supažinotės",
+							"susipažinti",
+							"susipažino"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-prefix-8",
+						"text": "Šiandien neatsikėliau laiku.",
+						"translation": "今日、私は時間どおりに起きられませんでした。",
+						"focus": "neatsikėliau",
+						"distractors": [
+							"nesiatkėliau",
+							"atsinekėliau",
+							"neatkėliausi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

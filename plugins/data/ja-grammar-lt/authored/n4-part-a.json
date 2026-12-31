@@ -557,7 +557,7 @@
 						"id": "n4-volitional-3",
 						"text": "夏休みに富士山に登ろうと思います。",
 						"reading": "なつやすみにふじさんにのぼろうとおもいます。",
-						"translation": "Per vasaros atostogas galvoju kopti į Fudžio kalną.",
+						"translation": "Galvoju per vasaros atostogas kopti į Fudžio kalną.",
 						"focus": "登ろう",
 						"distractors": [
 							"登りよう",
@@ -573,7 +573,7 @@
 						"id": "n4-volitional-4",
 						"text": "明日は早く起きようと思います。",
 						"reading": "あしたははやくおきようとおもいます。",
-						"translation": "Rytoj galvoju atsikelti anksti.",
+						"translation": "Galvoju rytoj atsikelti anksti.",
 						"focus": "起きよう",
 						"distractors": [
 							"起きろう",
@@ -691,7 +691,7 @@
 						"id": "n4-tsumori-yotei-4",
 						"text": "会議は三時に始まる予定です。",
 						"reading": "かいぎはさんじにはじまるよていです。",
-						"translation": "Susirinkimas numatytas trečią valandą.",
+						"translation": "Numatyta, kad susirinkimas prasidės trečią valandą.",
 						"focus": "予定",
 						"distractors": [
 							"つもり",
@@ -724,7 +724,7 @@
 						"id": "n4-tsumori-yotei-6",
 						"text": "来年から自転車で通おうと思います。",
 						"reading": "らいねんからじてんしゃでかよおうとおもいます。",
-						"translation": "Nuo kitų metų galvoju į darbą važinėti dviračiu.",
+						"translation": "Galvoju nuo kitų metų į darbą važinėti dviračiu.",
 						"focus": "通おう",
 						"distractors": [
 							"通いよう",
@@ -1592,7 +1592,7 @@
 					"V-た + ら、B (būtasis laikas): kai padariau A, pamačiau B"
 				],
 				"body": [
-					"たら formą turi visi žodžiai, nes tai tiesiog paprastoji būtojo laiko forma ir ら: 降った → 降ったら, 暑かった → 暑かったら, 休みだった → 休みだったら. Nedėkite たら prie žodyno formos: 降るたら yra klaidinga.",
+					"たら formą turi ir veiksmažodžiai, ir būdvardžiai, ir daiktavardžiai, nes tai tiesiog paprastoji būtojo laiko forma ir ら: 降った → 降ったら, 暑かった → 暑かったら, 休みだった → 休みだったら. Nedėkite たら prie žodyno formos: 降るたら yra klaidinga.",
 					"たら yra plačiausiai vartojama sąlygos forma. Ji tinka įsivaizduojamai sąlygai (もし百万円あったら), tam, kas tikrai įvyks pirmiau (家に帰ったら、すぐ手を洗います: kai grįžtu namo), ir prieš prašymus bei norus (暑かったら、窓を開けてください). Lietuviškai tenka rinktis tarp „jei“ ir „kai“, o たら tinka abiem atvejais. Kai pagrindinis sakinys yra būtojo laiko, pranešama apie atradimą: 箱を開けたら、ケーキが入っていました.",
 					"Palyginimo pavyzdyje pavartota ば: もっと練習すれば pabrėžia sąlygą (jei tik daugiau treniruositės). Dažna klaida su daiktavardžiais yra 休みかったら; daiktavardžiai ir な būdvardžiai jungiami su だったら."
 				],
@@ -2013,7 +2013,7 @@
 						"id": "n4-te-shimau-3",
 						"text": "大切なカップを割ってしまった。",
 						"reading": "たいせつなカップをわってしまった。",
-						"translation": "Netyčia sudaužiau brangų savo puodelį.",
+						"translation": "Netyčia sudaužiau puodelį, kuris man labai brangus.",
 						"focus": "割って",
 						"distractors": [
 							"割りて",

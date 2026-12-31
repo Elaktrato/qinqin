@@ -143,7 +143,7 @@
 				],
 				"body": [
 					"とはいえ liga-se diretamente a um nome ou à forma simples de um verbo ou adjetivo (春とはいえ, 勝ったとはいえ, 便利になったとはいえ). Também pode abrir uma nova frase, como conjunção: 締め切りは延びた。とはいえ、油断はできない. A primeira parte é aceite como verdadeira; a segunda limita ou corrige o que dela se esperaria.",
-					"É próprio da escrita, entre o formal e o neutro, comum em ensaios, notícias e discurso cuidado. といえども é mais rígido e prefere casos extremos; けれども é o equivalente simples do dia a dia.",
+					"É próprio da escrita, entre o formal e o neutro, comum em ensaios, notícias e discurso cuidado. といえども (ponto 27) é mais rígido e prefere casos extremos; けれども é o equivalente simples do dia a dia.",
 					"O exemplo de contraste usa ものの (資格は取ったものの、生かせる仕事がない). ものの também significa «embora», mas só vem depois de verbos e adjetivos (ou de N である), nunca de um nome sozinho, e não pode iniciar uma frase. Um erro frequente é usar とはいえ para uma simples causa (por ser primavera): introduz sempre uma reserva."
 				],
 				"examples": [
@@ -3316,7 +3316,7 @@
 						"id": "n1-wooite-1",
 						"text": "この役を任せられるのは、彼をおいてほかにいない。",
 						"reading": "このやくをまかせられるのは、かれをおいてほかにいない。",
-						"translation": "Ninguém a não ser ele pode ficar com este papel.",
+						"translation": "Não há ninguém, a não ser ele, a quem se possa confiar este papel.",
 						"focus": "をおいて",
 						"distractors": [
 							"を皮切りに",
@@ -3584,7 +3584,7 @@
 						"id": "n1-wokinjienai-3",
 						"text": "突然の訃報に、驚きを禁じ得ない。",
 						"reading": "とつぜんのふほうに、おどろきをきんじえない。",
-						"translation": "Não consigo conter o choque perante a notícia súbita da sua morte.",
+						"translation": "Não consigo conter o choque perante a notícia súbita da morte dele.",
 						"focus": "を禁じ得ない",
 						"distractors": [
 							"を余儀なくされる",
@@ -3724,7 +3724,7 @@
 						"id": "n1-woyoginakusareru-4",
 						"text": "住民たちは長期間の避難生活を余儀なくされている。",
 						"reading": "じゅうみんたちはちょうきかんのひなんせいかつをよぎなくされている。",
-						"translation": "Os moradores veem-se obrigados a viver há muito tempo como deslocados.",
+						"translation": "Há muito tempo que os moradores se veem obrigados a viver como deslocados.",
 						"focus": "を余儀なくされている",
 						"distractors": [
 							"を禁じ得ない",

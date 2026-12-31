@@ -790,7 +790,7 @@
 				],
 				"body": [
 					"ここ yra „čia“ (arti manęs), そこ – „ten“ (arti jūsų), あそこ – „anava ten“ (toli nuo mūsų abiejų), o どこ – „kur“. Lietuviškas „ten“ gali reikšti ir そこ, ir あそこ, todėl pagalvokite, ar vieta arti klausytojo. Šie žodžiai vartojami kaip daiktavardžiai: ここは私の部屋です, 駅はあそこです.",
-					"こちら, そちら, あちら ir どちら yra mandagūs variantai, kuriuos vartoja parduotuvių darbuotojai ir tie, kas kalba rūpestingai: エレベーターはあちらです. こちら taip pat mandagiai pristatomas žmogus: こちらは山口さんです. Žmogui ここ niekada nevartokite.",
+					"こちら, そちら, あちら ir どちら yra mandagūs variantai, kuriuos vartoja parduotuvių darbuotojai ir tie, kas atidžiai renkasi žodžius: エレベーターはあちらです. こちら taip pat mandagiai pristatomas žmogus: こちらは山口さんです. Žmogui ここ niekada nevartokite.",
 					"Priešpriešos pavyzdyje pavartotas これ rodo daiktą, o ne vietą. Dažna klaida – šalia esantį žmogų pristatyti žodžiu これ (これは山口さんです), o ne こちら, arba dėti daiktavardį tiesiai po どちら (どちら国), kai reikia どの arba どちらの."
 				],
 				"examples": [
@@ -934,7 +934,7 @@
 					"N が ありません / いません"
 				],
 				"body": [
-					"Japonų kalboje yra du buvimo veiksmažodžiai, o lietuviškai abiem atvejais sakome „yra“. あります vartojamas daiktams, augalams ir renginiams: 牛乳があります. います – žmonėms ir gyvūnams, tam, kas juda savaime: 犬がいます. Tai, kas yra, žymima が. Abu veiksmažodžiai reiškia ir turėjimą: 時間がありますか „ar turite laiko?“, 弟が一人います „turiu vieną jaunesnįjį brolį“. Turimas dalykas lietuviškai reiškiamas galininku, o japoniškai čia žymimas が.",
+					"Japonų kalboje yra du buvimo veiksmažodžiai, o lietuviškai abiem atvejais sakome „yra“. あります vartojamas daiktams, augalams ir renginiams: 牛乳があります. います – žmonėms ir gyvūnams, tam, kas juda savaime: 犬がいます. Tai, kas yra, žymima が. Abu veiksmažodžiai reiškia ir turėjimą: 時間がありますか „ar turite laiko?“, 弟が一人います „turiu vieną jaunesnįjį brolį“. Turimas dalykas lietuviškai reiškiamas galininku arba kilmininku („turiu brolį“, „turiu laiko“), o japoniškai čia žymimas が.",
 					"Neigiamosios formos yra ありません ir いません. Klausiant pridedama か: ありますか, いますか.",
 					"Priešpriešos pavyzdyje pavartotas です, kuris pasako, kas tai yra (あれは私の猫です), o ne kad tai kur nors yra. Lietuviškai abiem atvejais gali būti „yra“. Dažna klaida – apie žmogų ar naminį gyvūną sakyti あります, pavyzdžiui, 犬があります."
 				],
@@ -1028,7 +1028,7 @@
 						"id": "n5-arimasu-imasu-6",
 						"text": "あれは私の猫です。",
 						"reading": "あれはわたしのねこです。",
-						"translation": "Ten mano katė. (pasakoma, kas tai per gyvūnas)",
+						"translation": "Ana ten – mano katė. (pasakoma, kas tai, o ne kur ji yra)",
 						"focus": "です",
 						"distractors": [
 							"います",
@@ -1185,7 +1185,7 @@
 				],
 				"body": [
 					"Mandagiosios formos daromos iš ます kamieno. 1 grupės veiksmažodžių paskutinis garsas u virsta i: 飲む tampa 飲みます, 働く – 働きます. 2 grupės veiksmažodžiai netenka る: 見る tampa 見ます, 食べる – 食べます. Du netaisyklingi veiksmažodžiai yra する (します) ir 来る (来ます). Asmenimis ir skaičiais šios formos nekaitomos.",
-					"ます tinka įpročiams (毎朝コーヒーを飲みます) ir ateičiai (明日友だちが来ます). Lietuviškai esamasis ir būsimasis laikas turi skirtingas galūnes, o čia laiką parodo kontekstas arba laiko žodis. Neigiamojoje formoje ます keičiama į ません. Tai įprastas stilius kalbant su mažai pažįstamais žmonėmis.",
+					"ます tinka įpročiams (毎朝コーヒーを飲みます) ir ateičiai (明日友だちが来ます). Lietuviškai esamasis ir būsimasis laikas turi skirtingas formas, o čia laiką parodo kontekstas arba laiko žodis. Neigiamojoje formoje ます keičiama į ません. Tai įprastas stilius kalbant su mažai pažįstamais žmonėmis.",
 					"Priešpriešos pavyzdyje po būdvardžio pavartotas です (おもしろいです). Su būdvardžiais ir daiktavardžiais sakinio gale eina です, su veiksmažodžiais – ます. Dažna klaida – pridėti ます prie žodyninės formos, pavyzdžiui, 見るます arba 来るます."
 				],
 				"examples": [
@@ -2445,7 +2445,7 @@
 						"id": "n5-adjective-positions-6",
 						"text": "あれは英語の本です。",
 						"reading": "あれはえいごのほんです。",
-						"translation": "Ana ten yra knyga anglų kalba.",
+						"translation": "Ana ten – knyga anglų kalba.",
 						"focus": "の",
 						"distractors": [
 							"な",

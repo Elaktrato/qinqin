@@ -17,9 +17,9 @@
 					"V-ます kamienas + ましょうか"
 				],
 				"body": [
-					"Visos trys galūnės jungiamos prie ます kamieno, tai yra dalies prieš ます: iš 行きます gauname 行きませんか, 行きましょう, 行きましょうか. Iš する gauname しませんか, しましょう. ませんか yra neigiamas klausimas, bet vartojamas kaip švelnus, mandagus kvietimas, panašiai kaip lietuvių „gal norėtumėte“ ar „ar nenorėtumėte“. ましょう atitinka lietuvių liepiamosios nuosakos formas „eikime“, „valgykime“ ir tinka tada, kai pašnekovas greičiausiai sutiks. ましょうか reiškia „gal darykime?“, o jei veikia tik kalbėtojas, „gal man padaryti?“: sakydami 持ちましょうか siūlotės ką nors panešti.",
+					"Visos trys galūnės jungiamos prie ます kamieno, tai yra dalies prieš ます: iš 行きます gauname 行きませんか, 行きましょう, 行きましょうか. Iš する gauname しませんか, しましょう. ませんか yra neigiamas klausimas, bet vartojamas kaip švelnus, mandagus kvietimas, panašiai kaip lietuvių „gal norėtumėte“ ar „ar nenorėtumėte“. ましょう atitinka lietuvių liepiamosios nuosakos formas „eikime“, „valgykime“ ir tinka tada, kai pašnekovas greičiausiai sutiks. ましょうか reiškia „gal eime?“, o jei veikia tik kalbėtojas, „gal man padaryti?“: sakydami 持ちましょうか siūlotės ką nors panešti.",
 					"Su klausiamuoju žodžiu vartokite ましょうか, o ne ませんか: 何を食べましょうか reiškia „ką valgysime?“. ませんか po 何 skamba netaisyklingai, nes klausytojas kviečiamas į neaiškų neiginį.",
-					"Gretinamajame pavyzdyje vartojama paprasta forma ますか: ja tik klausiama apie faktą ar planą („ką veiksite rytoj?“) ir niekas nekviečiamas. Dažna klaida – jungti ましょう prie žodyninės formos, pvz., 帰るましょう; ši galūnė visada eina po ます kamieno: 帰りましょう."
+					"Gretinamajame pavyzdyje vartojama įprasta klausimo forma ますか: ja tik klausiama apie faktą ar planą („ką veiksite rytoj?“) ir niekas nekviečiamas. Dažna klaida – jungti ましょう prie žodyninės formos, pvz., 帰るましょう; ši galūnė visada eina po ます kamieno: 帰りましょう."
 				],
 				"examples": [
 					{
@@ -95,7 +95,7 @@
 						"id": "n5-mashou-5",
 						"text": "昼ご飯は何を食べましょうか。",
 						"reading": "ひるごはんはなにをたべましょうか。",
-						"translation": "Ką valgysime pietums? (kalbėtojas klausia pasiūlymo, ką valgyti kartu)",
+						"translation": "Ką valgysime pietums? (kalbėtojas tariasi, ką valgyti kartu)",
 						"focus": "ましょうか",
 						"distractors": [
 							"です",
@@ -146,7 +146,7 @@
 					"V-ます kamienas + たくないです / たかったです"
 				],
 				"body": [
-					"Atmeskite ます ir pridėkite たい: 行きます virsta 行きたい, 食べます virsta 食べたい, します virsta したい. Kad būtų mandagu, pridėkite です. Lietuviškai sakome du žodžius, „noriu eiti“, o japoniškai noras yra pati veiksmažodžio galūnė. たい elgiasi kaip い būdvardis, todėl neiginys yra たくない, o būtasis laikas – たかった, niekada たいでした. Papildinį galima žymėti ir を, ir が: tinka ir 水を飲みたい, ir 水が飲みたい.",
+					"Atmeskite ます ir pridėkite たい: 行きます virsta 行きたい, 食べます virsta 食べたい, します virsta したい. Kad būtų mandagu, pridėkite です. Lietuviškai sakome du žodžius, „noriu eiti“, o japoniškai norą reiškia pati veiksmažodžio galūnė. たい elgiasi kaip い būdvardis, todėl neiginys yra たくない, o būtasis laikas – たかった, niekada たいでした. Papildinį galima žymėti ir を, ir が: tinka ir 水を飲みたい, ir 水が飲みたい.",
 					"たい reiškia paties kalbėtojo norą, o klausime – klausytojo norą: 何が食べたいですか. Trečiojo asmens norui reikia kitų formų, todėl šiame lygyje たい vartokite tik kalbėdami apie save ir klausdami pašnekovo.",
 					"Gretinamajame pavyzdyje vartojamas ほしい, kuriuo sakoma, kad norima daikto, o ne veiksmo: 新しい靴がほしいです. Lietuviškai abiem atvejais tinka „noriu“ („noriu miegoti“, „noriu batų“), todėl juos lengva supainioti, tačiau たい niekada neina po daiktavardžio. Dažna klaida – dėti たい po žodyninės formos, pvz., 寝るたい; ši galūnė visada eina po ます kamieno: 寝たい."
 				],
@@ -513,7 +513,7 @@
 				"id": "n5-teiru",
 				"level": "n5",
 				"title": "ている: vykstantis veiksmas ir trunkanti būsena",
-				"summary": "V-ている reiškia vykstantį veiksmą, nuolatinį įprotį ar darbą arba po pasikeitimo išliekančią būseną, pvz., kai kur nors gyvenama ar esama susituokus.",
+				"summary": "V-ている reiškia vykstantį veiksmą, nuolatinį įprotį ar darbą arba po pasikeitimo išliekančią būseną, pvz., „gyvena Tokijuje“ ar „yra vedęs“.",
 				"pattern": [
 					"V-て + います",
 					"V-て + いません"
@@ -521,7 +521,7 @@
 				"body": [
 					"Sudarykite て formą ir pridėkite います: 降っています, しています, 働いています, 住んでいます. Su veiksmo veiksmažodžiais tai reiškia, kad veiksmas vyksta dabar: 雨が降っています, 電話をしています. Taip pat nusakoma nuolatinė padėtis: 銀行で働いています reiškia „dirba banke“. Lietuvių esamasis laikas atskiros formos tam neturi („lyja“ gali reikšti ir „dabar lyja“, ir „dažnai lyja“), todėl ている lengva pamiršti.",
 					"Su pasikeitimo veiksmažodžiais nusakomas išliekantis rezultatas: 住んでいます reiškia „gyvena“ (atsikraustė ir tebegyvena), 結婚しています – „yra vedęs“ arba „yra ištekėjusi“. 結婚しました praneša tik apie patį įvykį: „vedė“, „ištekėjo“.",
-					"Gretinamajame pavyzdyje paprasta ます forma reiškia vieną būsimą veiksmą: 明日、友だちの家へ行きます. ます kalba apie visą veiksmą, dažnai ateityje; ている žiūri į tebevykstantį veiksmą arba išliekančią būseną. Dažna klaida – jungti いる prie žodyninės formos arba ます kamieno, pvz., するています; jis visada eina po て formos."
+					"Gretinamajame pavyzdyje vien ます forma, be ている, reiškia vieną būsimą veiksmą: 明日、友だちの家へ行きます. ます kalba apie visą veiksmą, dažnai ateityje; ている žiūri į tebevykstantį veiksmą arba išliekančią būseną. Dažna klaida – jungti いる prie žodyninės formos arba ます kamieno, pvz., するています; jis visada eina po て formos."
 				],
 				"examples": [
 					{
@@ -644,7 +644,7 @@
 				"body": [
 					"Abi konstrukcijos prasideda て forma. Leidimui pridėkite もいい: 撮ってもいいですか, „ar galima fotografuoti?“; 開けてもいいですよ, „galite atidaryti“. Draudimui pridėkite はいけません: 食べてはいけません, „valgyti negalima“. Svarbi dalelytė: も leidimui, は draudimui.",
 					"てはいけません yra griežtas pasakymas ir skamba kaip taisyklė; jis būdingas mokytojams, tėvams ir skelbimams. Norėdami mandagiai neleisti, kai prašoma leidimo, žmonės dažnai sako すみません、ちょっと, o ne vien いけません.",
-					"Gretinamajame pavyzdyje vartojama てください: klausytojo prašoma ką nors padaryti, o ne jam leidžiama: 静かにしてください, „prašom netriukšmauti“. Dažna klaida – sumaišyti dalelytes, pvz., てもいけません arba てはいいです; てもいい ir てはいけない įsiminkite kaip pastovius junginius."
+					"Gretinamajame pavyzdyje vartojama てください: klausytojo prašoma ką nors padaryti, o ne jam leidžiama: 静かにしてください, „prašom elgtis tyliai“. Dažna klaida – sumaišyti dalelytes, pvz., てもいけません arba てはいいです; てもいい ir てはいけない įsiminkite kaip pastovius junginius."
 				],
 				"examples": [
 					{
@@ -738,7 +738,7 @@
 						"id": "n5-temoii-6",
 						"text": "静かにしてください。",
 						"reading": "しずかにしてください。",
-						"translation": "Prašom netriukšmauti.",
+						"translation": "Prašom elgtis tyliai.",
 						"focus": "てください",
 						"distractors": [
 							"てはください",
@@ -1018,7 +1018,7 @@
 				],
 				"body": [
 					"Vartokite paprastąją būtojo laiko た formą ir pridėkite ことがあります: 登ったことがあります, „esu įkopęs“. Klausimu 食べたことがありますか klausiama „ar esate kada nors valgę?“. Neiginys ことがありません, dažnai su 一度も, reiškia „niekada nesu (daręs)“. Lietuviškai tą patį gerai perteikia sudurtinė forma „esu + dalyvis“: „esu buvęs“, „nesu ragavęs“.",
-					"Konstrukcija kalba apie gyvenimo patirtį, o ne apie vieną įvykį su data. Ji nederinama su konkrečiu laiku, pvz., 昨日; tokiu atveju vartokite paprastą mandagią būtojo laiko formą ました.",
+					"Konstrukcija kalba apie gyvenimo patirtį, o ne apie vieną įvykį su data. Ji nederinama su konkrečiu laiku, pvz., 昨日; tokiu atveju vartokite įprastą mandagią būtojo laiko formą ました.",
 					"Gretinamajame pavyzdyje 昨日、映画を見ました yra paprastas būtasis laikas su nurodytu laiku. Dažna klaida – vartoti žodyninę formą, pvz., 見ることがあります; tai kita konstrukcija, reiškianti „kartais pasitaiko daryti“. Patirčiai visada reikia た formos."
 				],
 				"examples": [
@@ -2068,7 +2068,7 @@
 				],
 				"body": [
 					"ね panaši į lietuvių „ar ne?“, „tiesa?“: 今日は暑いですね, „karšta šiandien, ar ne?“. Kalbėtojas tikisi, kad klausytojas jaučia tą patį. Ji dažna trumpuose pokalbiuose apie orą, maistą ir bendrus įspūdžius.",
-					"よ prideda naujos informacijos arba švelniai įspėja, panašiai kaip lietuvių „žinote“ ar „juk“: この映画はとてもおもしろいですよ; あ、電車が来ましたよ. Per dažnai vartojama よ gali skambėti įkyriai, todėl ji tinka tada, kai klausytojui tos informacijos tikrai reikia.",
+					"よ prideda naujos informacijos arba švelniai įspėja, panašiai kaip lietuvių „žinote“ ar „žiūrėkite“: この映画はとてもおもしろいですよ; あ、電車が来ましたよ. Per dažnai vartojama よ gali skambėti įkyriai, todėl ji tinka tada, kai klausytojui tos informacijos tikrai reikia.",
 					"Gretinamajame pavyzdyje vartojama klausiamoji dalelytė か: その本はおもしろいですか. か prašo informacijos, ね prašo pritarimo, o よ informaciją suteikia. Dažna klaida – sakyti よ apie tai, ką klausytojas ir pats aiškiai mato ar jaučia, pvz., orą, kai abu esate lauke; ten tinka ね."
 				],
 				"examples": [
@@ -2188,7 +2188,7 @@
 				"id": "n5-time",
 				"level": "n5",
 				"title": "Laiko nusakymas: 時, 分, 曜日 ir dalelytė に",
-				"summary": "Laikrodžio laikas sakomas su 時 ir 分 (半 reiškia „pusė“), savaitės dienos baigiasi 曜日; prie tikslaus laiko dedama に, o prie tokių žodžių kaip 明日 ir 昨日 – ne.",
+				"summary": "Valandos ir minutės sakomos su 時 ir 分 (半 reiškia „pusė“), savaitės dienos baigiasi 曜日; prie tikslaus laiko dedama に, o prie tokių žodžių kaip 明日 ir 昨日 – ne.",
 				"pattern": [
 					"skaičius + 時 + skaičius + 分 / 半",
 					"〜曜日",
@@ -2196,7 +2196,7 @@
 				],
 				"body": [
 					"Valandos sakomos skaičiumi ir 時: 三時 さんじ, 七時 しちじ, 九時 くじ, ketvirta valanda – よじ. Minutės sakomos skaičiumi ir 分, kuris skaitomas ふん arba ぷん: 十五分 じゅうごふん, 十分 じゅっぷん. 半 reiškia, kad po nurodytos valandos praėjo pusvalandis. Lietuviškai minime kitą valandą („pusė trijų“), o japoniškai – jau prasidėjusią, taigi pusė trijų yra antra valanda ir 半. Savaitės dienos yra nuo 月曜日 (pirmadienio) iki 日曜日 (sekmadienio), o 何曜日 klausia, kuri diena.",
-					"Laikrodžio laikas, savaitės diena arba data gauna に, kai pasakoma, kada kas nors vyksta: 七時に起きます, 土曜日に買い物に行きます. Žodžiai, kurių reikšmė priklauso nuo dabarties, pvz., 今日, 明日, 昨日 ir 来週, taip pat tokie žodžiai kaip 毎朝, に negauna: 昨日、友だちが来ました.",
+					"Laikas pagal laikrodį, savaitės diena arba data gauna に, kai pasakoma, kada kas nors vyksta: 七時に起きます, 土曜日に買い物に行きます. Žodžiai, kurių reikšmė priklauso nuo dabarties, pvz., 今日, 明日, 昨日 ir 来週, taip pat tokie žodžiai kaip 毎朝, に negauna: 昨日、友だちが来ました.",
 					"Gretinamajame pavyzdyje から ir まで nurodo laiko tarpą: 十二時から一時まで. に žymi vieną laiko tašką; から ir まで parodo, kada laikotarpis prasideda ir baigiasi. Dažna klaida – pridėti に prie žodžių, susijusių su dabartimi, pvz., 昨日に; čia に nereikia."
 				],
 				"examples": [
@@ -2337,7 +2337,7 @@
 				"body": [
 					"い būdvardis netenka い ir gauna く: 寒い virsta 寒くなりました, „atšalo“. Prie な būdvardžio arba daiktavardžio pridedama に: きれいになりました, 医者になりました, 春になりました. Būtasis laikas なりました dažnai nusako įvykusį pasikeitimą, kurio rezultatas tebėra. Lietuviškai pasikeitimą dažnai reiškia vienas veiksmažodis („atšalo“, „pagražėjo“), o japoniškai čia reikia būdvardžio ir なる.",
 					"なる dažnai jungiamas su たい kalbant apie tikslus: 上手になりたいです, „noriu gerai išmokti“. いい yra netaisyklingas ir virsta よくなる.",
-					"Gretinamajame pavyzdyje vartojamas する, „padaryti kokį nors“: 音を小さくしてください, „prašom patildyti garsą“. なる yra pasikeitimas, kuris įvyksta; する – pasikeitimas, kurį kas nors sukelia, ir jo papildinys gauna を. Dažna klaida – žodį きれい laikyti い būdvardžiu, pvz., きれいくなる; tai な būdvardis, todėl sakykite きれいになる."
+					"Gretinamajame pavyzdyje vartojamas する, „padaryti kokį nors“: 音を小さくしてください, „prašom patylinti garsą“. なる yra pasikeitimas, kuris įvyksta; する – pasikeitimas, kurį kas nors sukelia, ir jo papildinys gauna を. Dažna klaida – žodį きれい laikyti い būdvardžiu, pvz., きれいくなる; tai な būdvardis, todėl sakykite きれいになる."
 				],
 				"examples": [
 					{
@@ -2429,7 +2429,7 @@
 						"id": "n5-naru-6",
 						"text": "音を小さくしてください。",
 						"reading": "おとをちいさくしてください。",
-						"translation": "Prašom patildyti garsą.",
+						"translation": "Prašom patylinti garsą.",
 						"focus": "して",
 						"distractors": [
 							"なって",
@@ -2459,7 +2459,7 @@
 					"V-た / N の + あとで"
 				],
 				"body": [
-					"前に eina po žodyninės formos net tada, kai sakinys yra būtojo laiko: 寝る前に歯をみがきます. Po daiktavardžio pridėkite の: ご飯の前に. てから sujungia du veiksmus ir pabrėžia, kad pirmasis baigiamas prieš prasidedant antrajam: 宿題をしてから、テレビを見ます. あとで eina po た formos arba N の: 映画を見たあとで, 仕事のあとで.",
+					"前に eina po žodyninės formos: 寝る前に歯をみがきます. Taip yra net tada, kai sakinys yra būtojo laiko. Po daiktavardžio pridėkite の: ご飯の前に. てから sujungia du veiksmus ir pabrėžia, kad pirmasis baigiamas prieš prasidedant antrajam: 宿題をしてから、テレビを見ます. あとで eina po た formos arba N の: 映画を見たあとで, 仕事のあとで.",
 					"てから ir たあとで reikšmės artimos; てから pabrėžia, kad pirmasis veiksmas atliekamas pirma, dažnai kaip žingsnis prieš antrąjį; あとで tiesiog nurodo, kad vienas įvykis buvo po kito.",
 					"Gretinamajame pavyzdyje 前に nurodo vietą: 家の前に公園があります, „priešais mano namus“. Kai yra vietos daiktavardis ir ある arba いる, 前 reiškia „priešais“. Dažna klaida – prieš 前に vartoti た formą, pvz., 寝た前に, arba prieš あとで – žodyninę formą, pvz., 見るあとで; taisyklinga 寝る前に ir 見たあとで."
 				],

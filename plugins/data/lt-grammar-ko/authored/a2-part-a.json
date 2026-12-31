@@ -1,0 +1,2419 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The seven cases at a glance",
+			"lesson": {
+				"id": "a2-cases",
+				"level": "a2",
+				"title": "일곱 가지 격 한눈에 보기 (draugas, draugo, draugui...)",
+				"summary": "리투아니아어 명사는 문장에서 맡은 역할에 따라 어미가 바뀌어요. 격은 모두 일곱 가지예요. 격마다 묻는 말이 kas?, ko?, kam?, ką?, kuo?, kur? 또는 kame?로 정해져 있고, 누군가를 부를 때 쓰는 호격이 따로 있어요.",
+				"pattern": [
+					"kas? draugas, knyga / ko? draugo, knygos / kam? draugui, knygai",
+					"ką? draugą, knygą / kuo? draugu, knyga",
+					"kur? drauge, knygoje / 호격: drauge!, knyga!"
+				],
+				"body": [
+					"한국어에서는 ‘개가 사람을 물었다’와 ‘사람을 개가 물었다’의 뜻이 같아요. 조사가 역할을 알려 주니까요. 리투아니아어에서는 명사의 어미가 그런 일을 해서, 어순이 바뀌어도 뜻이 그대로 남아요. 다만 조사는 명사 뒤에 덧붙지만, 리투아니아어에서는 명사의 끝 자체가 다른 어미로 바뀌어요. 지금까지 주어에 쓰는 주격(Draugas dirba, ‘친구가 일해요’), 직접 목적어에 쓰는 대격(Matau draugą, ‘친구가 보여요’), 장소에 쓰는 처소격(Gyvenu mieste, ‘저는 시내에 살아요’)을 써 봤고, 부정 동사 뒤의 생격(Neturiu laiko, ‘시간이 없어요’)과 Man patinka(‘마음에 들어요’)의 여격도 만나 봤어요. 이 과에서는 여기에 조격과 호격을 더해 일곱 가지를 나란히 놓고 봐요. 격마다 리투아니아어 이름과 묻는 말이 있는데, 리투아니아의 교사와 문법표는 늘 이 묻는 말을 쓰니까 어미와 함께 외워 두면 좋아요.",
+					"주격(vardininkas)은 kas?(‘누가, 무엇이’)에 답해요. draugas(‘친구’), knyga(‘책’)가 주격이에요. 생격(kilmininkas)은 ko?(‘누구의, 무엇의’)에 답하고 draugo, knygos가 돼요. ‘~의’라는 뜻이고, 여러 전치사와 수량을 나타내는 말, 부정 동사 뒤에도 와요. 여격(naudininkas)은 kam?(‘누구에게, 누구를 위해’)에 답하고 draugui, knygai가 돼요. 무엇을 주거나 말하는 상대를 나타내요. 대격(galininkas)은 ką?(‘누구를, 무엇을’)에 답하고 draugą, knygą가 돼요. 조격(įnagininkas)은 kuo?(‘무엇으로’)에 답하고 draugu, knyga가 돼요. 도구와 교통수단을 나타내고, su 뒤에서는 함께하는 사람을 나타내요. 처소격(vietininkas)은 kur? 또는 kame?(‘어디에, 무엇 안에’)에 답하고 drauge, knygoje가 돼요. 호격(šauksmininkas)은 누군가를 부르는 형태예요. Drauge!(‘친구야!’)처럼 써요.",
+					"-as로 끝나는 남성 명사의 단수 어미는 차례대로 -as, -o, -ui, -ą, -u, -e, -e예요: draugas, draugo, draugui, draugą, draugu, drauge, drauge. -a로 끝나는 여성 명사는 -a, -os, -ai, -ą, -a, -oje, -a예요: knyga, knygos, knygai, knygą, knyga, knygoje, knyga. 글자로는 똑같아 보이는 형태가 두 무리 있어요. -as 명사는 처소격과 호격이 둘 다 drauge이고, -a 명사는 주격, 조격, 호격이 모두 knyga예요. 말할 때는 강세로 구별되기도 하지만, 보통은 문장의 나머지 부분을 보면 알 수 있어요. -is, -ys, -us, -ė로 끝나는 명사는 어미가 따로 있고, 격마다 따로 다루는 과에서 배울 거예요. 지금은 묻는 말과 본보기 명사 두 개만 익히세요.",
+					"격이 헷갈리는 명사가 나올 때마다 격의 묻는 말을 던져 보는 습관을 들이면 좋아요. Parašiau laišką draugui(‘친구에게 편지를 썼어요’)에서 kam parašiau?라고 물으면 답은 여격 draugui예요. Važiuoju su draugu(‘친구와 함께 가요’)에서 su kuo?라고 물으면 조격이 나와요. 사전에는 명사가 단수 주격과 단수 생격으로 실려 있어요(draugas, draugo; knyga, knygos). 이 두 형태를 보면 그 명사가 어떤 어미 유형을 따르는지 알 수 있기 때문이에요."
+				],
+				"examples": [
+					{
+						"id": "a2-cases-1",
+						"text": "Tai mano draugas.",
+						"translation": "이 사람은 제 친구예요.",
+						"focus": "draugas",
+						"distractors": [
+							"drauge",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-2",
+						"text": "Tai mano draugo namas.",
+						"translation": "이것은 제 친구의 집이에요.",
+						"focus": "draugo",
+						"distractors": [
+							"draugas",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-3",
+						"text": "Parašiau draugui laišką.",
+						"translation": "저는 친구에게 편지를 썼어요.",
+						"focus": "draugui",
+						"distractors": [
+							"draugas",
+							"draugą",
+							"draugu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-4",
+						"text": "Vakar sutikau draugą.",
+						"translation": "어제 친구를 만났어요.",
+						"focus": "draugą",
+						"distractors": [
+							"draugas",
+							"draugui",
+							"draugo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-5",
+						"text": "Važiuoju į Kauną su draugu.",
+						"translation": "저는 친구와 함께 카우나스에 가요.",
+						"focus": "draugu",
+						"distractors": [
+							"draugą",
+							"draugas",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-6",
+						"text": "Knyga guli ant stalo.",
+						"translation": "책이 책상 위에 놓여 있어요.",
+						"focus": "stalo",
+						"distractors": [
+							"stalas",
+							"stalą",
+							"stalu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-7",
+						"text": "Mano brolis gyvena mieste.",
+						"translation": "우리 형은 시내에 살아요.",
+						"focus": "mieste",
+						"distractors": [
+							"miestas",
+							"miestą",
+							"miesto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cases-8",
+						"text": "Drauge, ateik čia!",
+						"translation": "친구야, 이리 와!",
+						"focus": "Drauge",
+						"distractors": [
+							"Draugas",
+							"Draugą",
+							"Draugui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Genitive: of and whose",
+			"lesson": {
+				"id": "a2-gen-of",
+				"level": "a2",
+				"title": "생격: ‘~의’와 ‘누구의’ (brolio knyga, Lietuvos sostinė)",
+				"summary": "무엇이 누구의 것인지, 어디에 속하는지 말할 때는 소유자를 생격으로 바꿔 명사 앞에 놓아요: brolio knyga(‘형의 책’), Lietuvos sostinė(‘리투아니아의 수도’). 묻는 말은 kieno?(‘누구의’)예요.",
+				"pattern": [
+					"생격으로 쓴 소유자 + 명사: brolio knyga, mamos rankinė",
+					"-as → -o, 남성 -is/-ys → -io, -us → -aus, -a → -os, -ė → -ės",
+					"Kieno tai knyga? Petro."
+				],
+				"body": [
+					"‘형의 책’, ‘리투아니아의 수도’라고 할 때 리투아니아어에서는 소유자를 생격으로 바꿔서 소유물 앞에 놓아요: brolio knyga(‘형의 책’), Lietuvos sostinė(‘리투아니아의 수도’). ‘의’에 해당하는 단어가 따로 없고 생격 어미가 그 일을 다 해요. 일상적인 말에서는 순서가 정해져 있어서 생격이 먼저, 명사가 나중에 와요. 한국어와 순서가 같아서 편해요. 그래서 mamos rankinė는 ‘엄마의 핸드백’, kambario langas는 ‘방의 창문’, Vilniaus universitetas는 ‘빌뉴스 대학교’예요. 다만 한국어에서는 ‘엄마 가방’처럼 ‘의’를 자주 빼지만, 리투아니아어의 생격 어미는 뺄 수 없어요. 생격은 소유자에만 쓰고, 뒤에 오는 명사는 문장에서 필요한 격을 따라요. Atidaryk kambario langą(‘방의 창문을 열어’)에서 langą는 대격이지만 kambario는 그대로 생격이에요.",
+					"생격 단수 어미는 짝으로 외우면 쉬워요. 남성 -as는 -o가 돼요: Petras는 Petro, namas(‘집’)는 namo. 남성 -is와 -ys는 -io가 돼요: brolis(‘형, 오빠, 남동생’)는 brolio, kambarys(‘방’)는 kambario. 남성 -us는 -aus가 돼요: sūnus(‘아들’)는 sūnaus. 여성 -a는 -os가 돼요: mama는 mamos, Lietuva는 Lietuvos. 여성 -ė는 -ės가 돼요: upė(‘강’)는 upės. 사전에는 명사마다 생격이 함께 나오니까 언제든지 확인할 수 있어요.",
+					"묻는 말은 kieno?(‘누구의’)예요: Kieno čia telefonas?(‘이거 누구 전화기예요?’) 대답은 생격만 말하면 돼요: Petro(‘페트라스 거요’), mamos(‘엄마 거요’). ‘페트라스 거’처럼 생격이 동사 뒤에 혼자 올 수도 있어요: Ši knyga yra Petro(‘이 책은 페트라스 거예요’). 이미 알고 있는 소유를 나타내는 말 mano(‘나의’), tavo(‘너의’), jo(‘그의’), jos(‘그녀의’) 등은 사실 대명사의 옛 생격이에요. 그래서 어미가 절대 바뀌지 않아요.",
+					"무엇으로 만들었는지, 어떤 종류인지 말할 때도 생격을 자주 써요: obuolių sultys(‘사과 주스’, 직역하면 ‘사과들의 즙’), vištienos sriuba(‘닭고기 수프’). 한국어에서는 이럴 때 보통 ‘의’를 쓰지 않고 명사를 나란히 놓으니까 생격을 잊기 쉬워요. 장소나 기관의 이름에도 이런 구조가 많아요: Kauno pilis(‘카우나스성’), Lietuvos bankas(‘리투아니아 은행’). 명사 두 개로 된 명사구를 만나면, 첫째 명사는 둘째 명사를 꾸며 주는 생격일 때가 아주 많아요."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-of-1",
+						"text": "Tai mano brolio knyga.",
+						"translation": "이것은 우리 형의 책이에요.",
+						"focus": "brolio",
+						"distractors": [
+							"brolis",
+							"brolį",
+							"broliu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-2",
+						"text": "Vilnius yra Lietuvos sostinė.",
+						"translation": "빌뉴스는 리투아니아의 수도예요.",
+						"focus": "Lietuvos",
+						"distractors": [
+							"Lietuva",
+							"Lietuvą",
+							"Lietuvoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-3",
+						"text": "Kieno čia telefonas?",
+						"translation": "이거 누구 전화기예요?",
+						"focus": "Kieno",
+						"distractors": [
+							"Kurį",
+							"Kuo",
+							"Ką"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-4",
+						"text": "Čia mamos rankinė.",
+						"translation": "이것은 엄마의 핸드백이에요.",
+						"focus": "mamos",
+						"distractors": [
+							"mama",
+							"mamą",
+							"mamoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-5",
+						"text": "Mano sūnaus mokytoja labai griežta.",
+						"translation": "우리 아들의 선생님은 아주 엄격하세요.",
+						"focus": "sūnaus",
+						"distractors": [
+							"sūnus",
+							"sūnuje",
+							"sūnumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-6",
+						"text": "Jie gyvena prie upės kranto.",
+						"translation": "그들은 강가에 살아요. (직역: 강의 기슭 옆에)",
+						"focus": "upės",
+						"distractors": [
+							"upė",
+							"upę",
+							"upėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-7",
+						"text": "Atidaryk kambario langą.",
+						"translation": "방의 창문을 열어.",
+						"focus": "kambario",
+						"distractors": [
+							"kambarys",
+							"kambarį",
+							"kambariu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-of-8",
+						"text": "Ši knyga yra Petro.",
+						"translation": "이 책은 페트라스 거예요.",
+						"focus": "Petro",
+						"distractors": [
+							"Petras",
+							"Petrą",
+							"Petru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kieno"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Prepositions with the genitive",
+			"lesson": {
+				"id": "a2-gen-prepositions",
+				"level": "a2",
+				"title": "생격과 함께 쓰는 전치사: be, iki, nuo, prie, už, dėl, vietoj",
+				"summary": "많은 전치사가 생격과 함께 쓰여요: be(‘~ 없이’), iki(‘~까지’), nuo(‘~부터’), prie(‘~ 옆에’), už(‘~ 뒤에’), dėl(‘~ 때문에’), vietoj(‘~ 대신’). prieš(‘~ 전에, ~ 앞에’)는 대격과 함께 쓰고, už도 대격과 쓰면 ‘~에 대해, ~의 값으로’라는 뜻이 돼요.",
+				"pattern": [
+					"be cukraus, iki penktadienio, nuo ryto, prie lango",
+					"už namo (‘뒤에’), dėl lietaus, vietoj kavos",
+					"주의: prieš pamoką, ačiū už dovaną (대격)"
+				],
+				"body": [
+					"한국어에서는 ‘없이’, ‘까지’, ‘때문에’ 같은 말이 명사 뒤에 오지만, 리투아니아어의 전치사는 명사 앞에 와요. 그리고 전치사마다 함께 쓰는 격이 정해져 있는데, 생격과 함께 쓰는 것이 많아요. be는 ‘~ 없이’예요: kava be cukraus(‘설탕을 넣지 않은 커피’). iki는 시간과 장소의 ‘~까지’예요: iki pirmadienio(‘월요일까지’), iki stoties(‘역까지’). nuo는 ‘~부터’예요: nuo ryto(‘아침부터’), nuo pirmadienio iki penktadienio(‘월요일부터 금요일까지’). prie는 가까이 있는 것의 ‘옆에, 곁에, 근처에’를 나타내요: prie lango(‘창가에’), Laukiu prie kavinės(‘카페 앞에서 기다리고 있어요’). dėl은 ‘~ 때문에’이고, 어떤 일에 ‘관해서’라는 뜻도 있어요: dėl lietaus(‘비 때문에’). vietoj는 vietoje라고도 쓰고 ‘~ 대신’이라는 뜻이에요: vietoj kavos(‘커피 대신’).",
+					"už는 격에 따라 뜻이 달라지니까 주의해야 해요. 생격과 쓰면 ‘~ 뒤에, ~ 건너편에’예요: už namo(‘집 뒤에’), už upės(‘강 건너편에’). 대격과 쓰면 ‘~에 대해, ~의 대가로, ~을 지지하여’예요: Ačiū už dovaną(‘선물 고마워요’), Sumokėjau už bilietą(‘표 값을 냈어요’). 두 뜻이 아주 달라서, 어미만 보면 어느 쪽인지 바로 알 수 있어요.",
+					"prieš는 자주 틀리는 전치사예요. ‘~ 전에’, ‘~ 앞에’, ‘~에 맞서’라는 뜻인데, 생격이 아니라 대격과 함께 써요: prieš pamoką(‘수업 전에’), prieš namą(‘집 앞에’), prieš vėją(‘바람을 안고, 바람을 거슬러’). 이 과의 예외로 prieš와 ‘už + 대격’을 함께 외워 두세요. 일상에서 자주 쓰는 다른 전치사 몇 개도 생격과 함께 써요: šalia(‘~ 바로 옆에’), tarp(‘~ 사이에’), virš(‘~ 위쪽에’), ‘~ 후에’라는 뜻의 po(po darbo, ‘퇴근 후에’), 그리고 이미 아는 iš(‘~에서, ~ 밖으로’)가 있어요.",
+					"이 전치사들은 대부분 명사 바로 앞에 오고 형태가 바뀌지 않아요. 한국어로 어떻게 옮기든 생격 전치사 뒤의 명사는 생격이라는 점을 기억하세요. Dirbu nuo pirmadienio iki penktadienio(‘저는 월요일부터 금요일까지 일해요’)에는 pirmadienio와 penktadienio라는 생격이 두 개 있어요. 사전에서 명사의 생격 어미를 알아 두면, 이 전치사들 뒤에 올 형태도 이미 아는 셈이에요."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-prepositions-1",
+						"text": "Geriu kavą be cukraus.",
+						"translation": "저는 커피를 설탕 없이 마셔요.",
+						"focus": "cukraus",
+						"distractors": [
+							"cukrų",
+							"cukrus",
+							"cukrumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-2",
+						"text": "Dirbu nuo pirmadienio iki penktadienio.",
+						"translation": "저는 월요일부터 금요일까지 일해요.",
+						"focus": "penktadienio",
+						"distractors": [
+							"penktadienį",
+							"penktadienis",
+							"penktadienyje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-3",
+						"text": "Laukiu tavęs prie kavinės.",
+						"translation": "카페 앞에서 너를 기다리고 있어.",
+						"focus": "kavinės",
+						"distractors": [
+							"kavinę",
+							"kavinė",
+							"kavinėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-4",
+						"text": "Automobilis stovi už namo.",
+						"translation": "자동차가 집 뒤에 서 있어요.",
+						"focus": "namo",
+						"distractors": [
+							"namą",
+							"namas",
+							"name"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-5",
+						"text": "Dėl lietaus likome namie.",
+						"translation": "비 때문에 우리는 집에 있었어요.",
+						"focus": "lietaus",
+						"distractors": [
+							"lietų",
+							"lietus",
+							"lietumi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-6",
+						"text": "Vietoj kavos išgersiu arbatos.",
+						"translation": "저는 커피 대신 차를 마실게요.",
+						"focus": "kavos",
+						"distractors": [
+							"kavą",
+							"kava",
+							"kavai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-7",
+						"text": "Prieš pamoką visada kartoju žodžius.",
+						"translation": "저는 수업 전에 항상 단어를 복습해요.",
+						"focus": "pamoką",
+						"distractors": [
+							"pamokos",
+							"pamoka",
+							"pamokoje"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-prepositions-8",
+						"text": "Ačiū už dovaną!",
+						"translation": "선물 고마워요!",
+						"focus": "dovaną",
+						"distractors": [
+							"dovanos",
+							"dovana",
+							"dovanai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"be",
+					"iki",
+					"nuo",
+					"prie",
+					"prieš",
+					"už",
+					"dėl",
+					"vietoj"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Genitive plural and amounts",
+			"lesson": {
+				"id": "a2-gen-plural",
+				"level": "a2",
+				"title": "생격 복수와 수량 (daug vaikų, keletas knygų)",
+				"summary": "생격 복수는 언제나 -ų로 끝나요: vaikų, knygų, brolių, upių. daug(‘많이’), mažai(‘적게’), kiek(‘얼마나’), keletas(‘몇몇’)처럼 수량을 나타내는 말 뒤에 써요. 셀 수 없는 명사는 단수로 남아요: daug laiko.",
+				"pattern": [
+					"daug / mažai / kiek / keletas + 생격 복수: daug vaikų",
+					"vaikas → vaikų, knyga → knygų, brolis → brolių, upė → upių",
+					"셀 수 없는 명사: daug laiko, šiek tiek cukraus"
+				],
+				"body": [
+					"생격 복수는 리투아니아어에서 가장 친절한 형태예요. 모든 명사가 -ų로 끝나거든요. 남성 -as 명사는 어간에 바로 붙여요: vaikas(‘아이’)는 vaikų, miestas(‘도시’)는 miestų. 여성 -a 명사도 같아요: knyga(‘책’)는 knygų. -is, -ys, -ė로 끝나는 명사는 대부분 그 앞에 i가 들어가요: brolis(‘형, 오빠, 남동생’)는 brolių, obuolys(‘사과’)는 obuolių, upė(‘강’)는 upių. 여성 -is 명사 몇 개는 그렇지 않아요. 예를 들어 naktis(‘밤’)는 naktų예요. 이 i가 t나 d 뒤에 오면 다른 형태에서처럼 t는 č로, d는 dž로 바뀌어요: katė(‘고양이’)는 kačių, medis(‘나무’)는 medžių, kėdė(‘의자’)는 kėdžių. 자주 쓰는 불규칙 복수는 바로 외워 두는 것이 좋아요. žmogus(‘사람’)는 복수가 žmonės이고 생격이 žmonių예요. pinigai(‘돈’)는 복수로만 쓰고 생격은 pinigų예요.",
+					"수량을 나타내는 말은 생격과 함께 써요: daug(‘많이, 많은’), mažai(‘적게, 적은’), nedaug(‘많지 않게’), kiek(‘얼마나, 몇’), keletas(‘몇몇’), šiek tiek(‘조금’), dauguma(‘대부분’). 셀 수 있는 명사는 생격 복수로 써요: daug vaikų(‘많은 아이들’), mažai pinigų(‘적은 돈’), Kiek knygų perskaitei?(‘책을 몇 권 읽었어?’), keletas žodžių(‘몇 마디 말’). 한국어에서는 ‘아이가 많다’처럼 복수 표시를 하지 않을 때가 많으니까 복수형을 잊지 마세요. daug, mažai, nedaug, kiek, šiek tiek은 형태가 바뀌지 않아요. keletas나 daug이 주어 자리에 오면 동사는 3인칭인데, 3인칭은 어차피 단수와 복수의 형태가 같아요: Parke auga keletas medžių(‘공원에 나무 몇 그루가 자라요’).",
+					"laikas(‘시간’), cukrus(‘설탕’), vanduo(‘물’), pienas(‘우유’)처럼 셀 수 없는 명사는 생격 단수로 써요: daug laiko(‘많은 시간’), šiek tiek cukraus(‘설탕 조금’), mažai pieno(‘적은 우유’). 한국어의 ‘많다’는 셀 수 있는 것에도 셀 수 없는 것에도 쓰니까, 리투아니아어에서는 그 명사를 하나, 둘 하고 셀 수 있는지 먼저 생각해 보세요. 셀 수 없으면 보통 단수예요.",
+					"keletas를 keli, kelios와 혼동하지 마세요. 이 말들도 ‘몇, 몇몇’이라는 뜻이에요. keletas는 명사여서 뒤에 생격 복수가 와요. 하지만 keli(남성)와 kelios(여성)는 형용사처럼 뒤의 명사와 격을 맞춰요: keli vaikai(‘아이 몇 명’), Turiu kelis klausimus(‘질문이 몇 개 있어요’), kelios knygos. 둘 다 자주 쓰고 뜻도 거의 같아요."
+				],
+				"examples": [
+					{
+						"id": "a2-gen-plural-1",
+						"text": "Mūsų klasėje yra daug vaikų.",
+						"translation": "우리 반에는 아이들이 많아요.",
+						"focus": "vaikų",
+						"distractors": [
+							"vaikai",
+							"vaikus",
+							"vaikams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-2",
+						"text": "Turiu mažai pinigų.",
+						"translation": "저는 돈이 별로 없어요.",
+						"focus": "pinigų",
+						"distractors": [
+							"pinigai",
+							"pinigus",
+							"pinigams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-3",
+						"text": "Kiek knygų perskaitei?",
+						"translation": "책을 몇 권 읽었어?",
+						"focus": "knygų",
+						"distractors": [
+							"knygoms",
+							"knygas",
+							"knygai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-4",
+						"text": "Parke auga keletas medžių.",
+						"translation": "공원에 나무 몇 그루가 자라요.",
+						"focus": "medžių",
+						"distractors": [
+							"medžiai",
+							"medžius",
+							"medis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-5",
+						"text": "Turguje nupirkau daug obuolių.",
+						"translation": "저는 시장에서 사과를 많이 샀어요.",
+						"focus": "obuolių",
+						"distractors": [
+							"obuoliai",
+							"obuolius",
+							"obuolys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-6",
+						"text": "Gatvėje buvo daug žmonių.",
+						"translation": "거리에 사람이 많았어요.",
+						"focus": "žmonių",
+						"distractors": [
+							"žmonės",
+							"žmones",
+							"žmogus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-7",
+						"text": "Man reikia daug laiko.",
+						"translation": "저는 시간이 많이 필요해요.",
+						"focus": "laiko",
+						"distractors": [
+							"laikų",
+							"laikas",
+							"laiką"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gen-plural-8",
+						"text": "Turiu kelis klausimus.",
+						"translation": "저는 질문이 몇 개 있어요.",
+						"focus": "klausimus",
+						"distractors": [
+							"klausimų",
+							"klausimai",
+							"klausimas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"daug",
+					"mažai",
+					"kiek",
+					"keletas",
+					"nedaug"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Numbers above 20 and their cases",
+			"lesson": {
+				"id": "a2-number-cases",
+				"level": "a2",
+				"title": "20이 넘는 수와 격 (dvidešimt vienas studentas, šimtas eurų)",
+				"summary": "여러 단어로 된 수에서는 마지막 단어가 명사의 형태를 정해요: dvidešimt vienas studentas, dvidešimt penki vaikai, 하지만 dvidešimt studentų. 20, 30 같은 십 단위 수, 10~19, šimtas(100), tūkstantis(1000) 뒤에는 생격 복수가 와요: šimtas eurų.",
+				"pattern": [
+					"21: dvidešimt vienas studentas / dvidešimt viena knyga",
+					"22~29: dvidešimt du broliai, dvidešimt penkios knygos",
+					"20, 30, 100, 1000: trisdešimt šeimų, šimtas eurų, tūkstantis žmonių"
+				],
+				"body": [
+					"40부터 90까지의 십 단위 수는 일 단위 수에 -asdešimt를 붙여 만들어요: keturiasdešimt(40), penkiasdešimt(50), šešiasdešimt(60), septyniasdešimt(70), aštuoniasdešimt(80), devyniasdešimt(90). dvidešimt(20)와 trisdešimt(30)는 더 짧고 -as-가 없어요. 그다음은 šimtas(100), du šimtai(200), tūkstantis(1000), du tūkstančiai(2000), milijonas(100만)예요. 한국어처럼 ‘만’을 단위로 세지 않고 천 단위로 센다는 점에 주의하세요. 여러 단어로 된 수는 큰 단위부터 차례로 말하고, 사이에 ‘그리고’에 해당하는 말을 넣지 않아요: šimtas dvidešimt trys(123).",
+					"한국어에서는 수가 달라져도 명사가 그대로지만, 리투아니아어에서는 수에 따라 명사의 형태가 달라져요. 규칙은 간단해요. 수의 마지막 단어만 보면 돼요. 마지막이 vienas나 viena(1)이면 21이든 101이든 명사는 단수예요: dvidešimt vienas studentas(‘학생 21명’), šimtas viena knyga(‘책 101권’). 마지막이 2~9이면 명사는 복수이고, 10 미만의 수에서처럼 수와 명사가 서로 일치해요: dvidešimt du broliai(‘형제 22명’), trisdešimt penkios knygos(‘책 35권’), dvidešimt keturi mokiniai(‘학생 24명’). 수가 10~19나 십 단위 수로 끝나면 명사는 생격 복수예요: dvidešimt kėdžių(‘의자 20개’), trisdešimt šeimų(‘30가구’), šimtas penkiolika eurų(‘115유로’).",
+					"šimtas, tūkstantis, milijonas는 사실 명사예요. 그래서 세는 대상이 생격 복수로 뒤에 와요: šimtas eurų(‘100유로’), tūkstantis darbuotojų(‘직원 1000명’). 이 말들은 복수형도 따로 있어서 앞에 오는 수에 맞춰요: du šimtai(200), penki šimtai(500), trys tūkstančiai(3000), dešimt tūkstančių(1만). 이때도 세는 대상은 여전히 생격 복수예요: du šimtai tūkstančių žmonių(‘20만 명’).",
+					"수와 명사 전체가 동사의 목적어일 때, 1~9로 끝나는 수는 명사와 함께 대격이 되지만, 십 단위 수 같은 말 뒤의 생격은 그대로 남아요. Bilietas kainuoja dvidešimt penkis eurus(‘표는 25유로예요’)에서 penkis eurus는 대격이지만, Bilietas kainuoja dvidešimt eurų(‘20유로예요’)에서는 eurų가 그대로예요. kainuoti(‘값이 ~이다’) 뒤에는 대격이 오니까 물건을 살 때마다 이 형태를 듣게 될 거예요."
+				],
+				"examples": [
+					{
+						"id": "a2-number-cases-1",
+						"text": "Mūsų grupėje yra dvidešimt vienas studentas.",
+						"translation": "우리 그룹에는 학생이 스물한 명 있어요.",
+						"focus": "studentas",
+						"distractors": [
+							"studentų",
+							"studentai",
+							"studentą"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-2",
+						"text": "Šiame name gyvena trisdešimt šeimų.",
+						"translation": "이 건물에는 서른 가구가 살아요.",
+						"focus": "šeimų",
+						"distractors": [
+							"šeimos",
+							"šeimas",
+							"šeima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-3",
+						"text": "Bilietas kainuoja dvidešimt penkis eurus.",
+						"translation": "표는 25유로예요.",
+						"focus": "eurus",
+						"distractors": [
+							"eurų",
+							"eurai",
+							"euras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-4",
+						"text": "Iki Kauno yra šimtas kilometrų.",
+						"translation": "카우나스까지는 100킬로미터예요.",
+						"focus": "kilometrų",
+						"distractors": [
+							"kilometrai",
+							"kilometrus",
+							"kilometras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-5",
+						"text": "Mieste gyvena du šimtai tūkstančių žmonių.",
+						"translation": "그 도시에는 20만 명이 살아요.",
+						"focus": "šimtai",
+						"distractors": [
+							"šimtas",
+							"šimtų",
+							"šimtus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-6",
+						"text": "Gamykloje dirba tūkstantis darbuotojų.",
+						"translation": "공장에서는 직원 천 명이 일해요.",
+						"focus": "darbuotojų",
+						"distractors": [
+							"darbuotojai",
+							"darbuotojas",
+							"darbuotojus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-7",
+						"text": "Klasėje sėdi dvidešimt keturi mokiniai.",
+						"translation": "교실에 학생 스물네 명이 앉아 있어요.",
+						"focus": "mokiniai",
+						"distractors": [
+							"mokinių",
+							"mokinys",
+							"mokinius"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-number-cases-8",
+						"text": "Salėje yra dvidešimt kėdžių.",
+						"translation": "홀에 의자가 스무 개 있어요.",
+						"focus": "kėdžių",
+						"distractors": [
+							"kėdės",
+							"kėdė",
+							"kėdes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šimtas",
+					"tūkstantis",
+					"dvidešimt",
+					"trisdešimt"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Dative: to whom",
+			"lesson": {
+				"id": "a2-dative",
+				"level": "a2",
+				"title": "여격: 누구에게 (duoti draugui, rašyti mamai)",
+				"summary": "여격은 kam?(‘누구에게, 누구를 위해’)에 답해요. 무엇을 주거나 쓰거나 말하거나 보여 주는 상대를 나타내요. 어미는 -as와 -us → -ui, -is와 -ys → -iui, -a → -ai, -ė → -ei예요. padėti(‘돕다’) 같은 몇몇 동사는 언제나 여격과 함께 써요.",
+				"pattern": [
+					"duoti, rašyti, sakyti, rodyti + kam? + ką?",
+					"draugas → draugui, brolis → broliui, sūnus → sūnui",
+					"mama → mamai, kaimynė → kaimynei"
+				],
+				"body": [
+					"여격은 받는 사람의 격이에요. 한국어의 ‘에게, 한테, 께’와 비슷해요. duoti(‘주다’), rašyti(‘쓰다’), sakyti(‘말하다’), rodyti(‘보여 주다’), siųsti(‘보내다’), pirkti(‘사다’), dovanoti(‘선물하다’) 같은 동사에는 목적어가 두 개 올 때가 많아요. 물건은 대격, 사람은 여격이에요. Duok draugui obuolį(‘친구에게 사과를 줘’)에서 kam?의 답은 draugui, ką?의 답은 obuolį예요. 한국어에서는 ‘친구 줘’처럼 조사를 뺄 때도 있지만, 리투아니아어에서는 받는 사람을 전치사 없이 여격 어미로 나타내요.",
+					"단수 어미는 다음과 같아요. 남성 -as는 -ui가 되고(draugas, draugui), -us도 -ui가 돼요(sūnus, sūnui). -is와 -ys는 -iui가 돼요(brolis, broliui; mokinys ‘학생’, mokiniui). 여성 -a는 -ai가 되고(mama, mamai), -ė는 -ei가 돼요(kaimynė ‘이웃 여자’, kaimynei). 복수 어미는 -ams, -oms, -ėms예요(draugams, mamoms, kaimynėms). 복수의 격은 따로 한 과에서 배워요.",
+					"한국어로는 다른 조사를 쓰는데 리투아니아어에서는 여격을 쓰는 동사가 있으니까 하나씩 외워야 해요. 가장 자주 쓰는 것은 padėti(‘돕다’)예요. 한국어로는 ‘이웃을 돕다’이지만 리투아니아어로는 Padėk kaimynei(‘이웃 아주머니를 도와드려’)처럼 여격을 써요. skambinti(‘전화하다’)는 Skambinu broliui(‘형에게 전화하고 있어요’)처럼 한국어와 잘 맞아요. patikti(‘마음에 들다’)는 이미 Man patinka에서 봤어요. 이 동사들에 대격을 쓰면 틀려요. Padėk kaimynę는 학습자가 흔히 하는 실수예요.",
+					"사람이 직접 목적어일 때는 여격을 쓰지 마세요. aplankyti(‘찾아가다, 방문하다’), pažinti(‘사람을 알다’), matyti(‘보다’)와 생격을 쓰는 laukti(‘기다리다’)는 여격과 함께 쓰지 않아요: Aplankiau senelį(‘할아버지를 찾아뵈었어요’)라고 하고 seneliui라고 하지 않아요. 격의 묻는 말을 던져 보면 도움이 돼요. 그 사람이 ką?의 답이면 대격, kam?의 답이면 여격을 쓰세요."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-1",
+						"text": "Duok draugui obuolį.",
+						"translation": "친구에게 사과를 줘.",
+						"focus": "draugui",
+						"distractors": [
+							"draugą",
+							"draugu",
+							"draugas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-2",
+						"text": "Vakar parašiau laišką mamai.",
+						"translation": "어제 저는 엄마에게 편지를 썼어요.",
+						"focus": "mamai",
+						"distractors": [
+							"mamą",
+							"mamos",
+							"mama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-3",
+						"text": "Kiekvieną vakarą skambinu broliui.",
+						"translation": "저는 매일 저녁 형에게 전화해요.",
+						"focus": "broliui",
+						"distractors": [
+							"brolį",
+							"brolio",
+							"brolis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-4",
+						"text": "Padėk kaimynei nešti krepšius.",
+						"translation": "이웃 아주머니가 가방 나르시는 걸 도와드려.",
+						"focus": "kaimynei",
+						"distractors": [
+							"kaimynę",
+							"kaimynės",
+							"kaimynė"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-5",
+						"text": "Ką padovanosi sūnui gimtadienio proga?",
+						"translation": "아들에게 생일 선물로 뭘 줄 거야?",
+						"focus": "sūnui",
+						"distractors": [
+							"sūnuje",
+							"sūnumi",
+							"sūnus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-6",
+						"text": "Mokytojas parodė mokiniui klaidą.",
+						"translation": "선생님이 학생에게 틀린 곳을 보여 주셨어요.",
+						"focus": "mokiniui",
+						"distractors": [
+							"mokinį",
+							"mokiniu",
+							"mokinys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-7",
+						"text": "Aplankiau senelį ligoninėje.",
+						"translation": "저는 병원에 계신 할아버지를 찾아뵈었어요.",
+						"focus": "senelį",
+						"distractors": [
+							"seneliui",
+							"senelio",
+							"senelis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"duoti",
+					"padėti",
+					"skambinti",
+					"rašyti"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "How someone feels and their age: man šalta",
+			"lesson": {
+				"id": "a2-dative-feel",
+				"level": "a2",
+				"title": "느낌과 나이 말하기: man šalta, man dvidešimt metų",
+				"summary": "사람이 어떻게 느끼는지 말할 때는 그 사람을 여격으로 쓰고 -a나 -u로 끝나는 형태를 붙여요: Man šalta(‘나는 추워요’), Jam nuobodu(‘그는 심심해요’). 나이도 같은 방식이에요: Man dvidešimt metų(‘저는 스무 살이에요’), Kiek tau metų?(‘너 몇 살이야?’).",
+				"pattern": [
+					"Man šalta. Jai liūdna. Broliui nuobodu.",
+					"Kiek tau metų? Man dvidešimt metų.",
+					"1~9살: Dukrai septyneri metai."
+				],
+				"body": [
+					"‘나는 추워요’를 리투아니아어로는 직역하면 ‘나에게 추워요’라고 해요: Man šalta. 느끼는 사람은 여격이고(man ‘나에게’, tau ‘너에게’, jam ‘그에게’, jai ‘그녀에게’, broliui ‘형에게’), esu도 없고 주어도 없어요. 느낌을 나타내는 말은 형용사의 특별한 중성형인데, 일치할 명사가 없을 때 써요. -as 형용사는 -a로 끝나요: šalta(‘추운, 차가운’), karšta(‘더운, 뜨거운’), šilta(‘따뜻한’), liūdna(‘슬픈’), linksma(‘즐거운’), gera(‘좋은’). -us 형용사는 -u로 끝나요: smagu(‘재미있는, 즐거운’), nuobodu(‘지루한’), baisu(‘무서운’). Man šilta(‘나는 따뜻해요’), Jai liūdna(‘그녀는 슬퍼요’), Broliui nuobodu(‘형은 심심해해요’)처럼 써요. Man bloga는 ‘속이 안 좋아요, 몸이 안 좋아요’라는 뜻이고, Man gaila는 ‘안타까워요, 유감이에요’라는 뜻이에요.",
+					"사람을 빼면 같은 형태로 날씨나 상황을 말할 수 있어요: Šiandien šalta(‘오늘은 추워요’), Čia smagu(‘여기는 재미있어요’). 과거와 미래에는 buvo나 bus를 넣어요: Man buvo šalta(‘나는 추웠어요’), Rytoj bus karšta(‘내일은 더울 거예요’). 한국어로 ‘나는 추워요’라고 한다고 해서 Aš šalta나 Aš esu šaltas라고 하면 이 뜻으로는 틀려요. aš esu šaltas는 추위를 느끼는 사람이 아니라 차가운 사람을 말해요. 중성형 šalta가 여성형 형용사 šalta와 똑같이 생겼다는 점도 알아 두세요. Sriuba šalta(‘수프가 차가워요’)의 šalta는 sriuba(‘수프’)에 일치하는 여성형이에요. 말할 때는 강세가 다르고, 글에서는 문장을 보면 어느 쪽인지 알 수 있어요.",
+					"나이도 같은 문형에 metai(‘해, 년’)를 넣어 말해요. metai는 복수형만 있는 명사예요. Kiek tau metų?(‘너 몇 살이야?’, 직역하면 ‘너에게 몇 해?’)라고 묻고, 정중하게는 Kiek Jums metų?라고 물어요. 대답은 Man dvidešimt metų(‘저는 스무 살이에요’), Seneliui aštuoniasdešimt metų(‘할아버지는 여든 살이세요’)처럼 해요. 10~20과 십 단위 수 뒤에서는 다른 명사와 마찬가지로 생격 복수 metų를 써요.",
+					"1부터 9까지는 metai처럼 복수형만 있는 명사에 특별한 수사를 써요: vieneri, dveji, treji, ketveri, penkeri, šešeri, septyneri, aštuoneri, devyneri. 그래서 Dukrai septyneri metai(‘딸은 일곱 살이에요’), Jam dveji metai(‘그 아이는 두 살이에요’)라고 하고, 여러 단어로 된 수에서도 Man dvidešimt penkeri metai(‘저는 스물다섯 살이에요’)라고 해요. metai에는, 그리고 이 명사에만, prieš tris metus(‘3년 전에’)처럼 보통 수사를 쓴 말도 듣고 읽게 될 거예요. 어법 지침서도 이를 인정하지만, 특별한 수사를 쓴 형태는 언제나 맞으니까 그쪽을 습관으로 삼으세요."
+				],
+				"examples": [
+					{
+						"id": "a2-dative-feel-1",
+						"text": "Man šalta, uždaryk langą.",
+						"translation": "나 추워, 창문 닫아.",
+						"focus": "Man",
+						"distractors": [
+							"Aš",
+							"Mane",
+							"Mano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-2",
+						"text": "Broliui nuobodu namuose.",
+						"translation": "형은 집에서 심심해해요.",
+						"focus": "Broliui",
+						"distractors": [
+							"Brolis",
+							"Brolį",
+							"Brolio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-3",
+						"text": "Kiek tau metų?",
+						"translation": "너 몇 살이야?",
+						"focus": "tau",
+						"distractors": [
+							"tu",
+							"tave",
+							"tavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-4",
+						"text": "Man dvidešimt metų.",
+						"translation": "저는 스무 살이에요.",
+						"focus": "metų",
+						"distractors": [
+							"metai",
+							"metus"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-5",
+						"text": "Mano dukrai septyneri metai.",
+						"translation": "우리 딸은 일곱 살이에요.",
+						"focus": "septyneri",
+						"distractors": [
+							"septynerius",
+							"septynių",
+							"septynios"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-6",
+						"text": "Šiandien man labai liūdna.",
+						"translation": "오늘 저는 아주 슬퍼요.",
+						"focus": "liūdna",
+						"distractors": [
+							"liūdnas",
+							"liūdni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-7",
+						"text": "Seneliui buvo karšta.",
+						"translation": "할아버지는 더워하셨어요.",
+						"focus": "Seneliui",
+						"distractors": [
+							"Senelis",
+							"Senelį",
+							"Senelio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-dative-feel-8",
+						"text": "Ši sriuba jau šalta.",
+						"translation": "이 수프는 벌써 식었어요. (지금 차가운 상태)",
+						"focus": "šalta",
+						"distractors": [
+							"šaltas",
+							"šalti",
+							"šaltą"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"šalta",
+					"karšta",
+					"liūdna",
+					"nuobodu",
+					"metai"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Instrumental: with what, by what",
+			"lesson": {
+				"id": "a2-instrumental",
+				"level": "a2",
+				"title": "조격: 무엇으로 (autobusu, pieštuku, su draugu)",
+				"summary": "조격은 kuo?(‘무엇으로’)에 답해요. 사용하는 도구와 타고 가는 교통수단을 전치사 없이 나타내요: rašyti pieštuku, važiuoti autobusu. su와 함께 쓰면 ‘~와 함께’라는 뜻이에요: su draugu, kava su pienu.",
+				"pattern": [
+					"도구나 교통수단, 전치사 없음: rašau pieštuku, važiuoju autobusu",
+					"su + 조격: su draugu, su mama, kava su pienu",
+					"-as → -u, -is/-ys → -iu, -us → -umi, -a → -a, -ė → -e"
+				],
+				"body": [
+					"조격은 수단의 격이에요. 무엇을 써서 하는지, 무엇을 타고 가는지를 나타내고, 한국어의 ‘(으)로’와 비슷해요. 묻는 말은 kuo?(‘무엇으로’)예요. rašyti pieštuku는 ‘연필로 쓰다’, mokėti kortele는 ‘카드로 내다’, valgyti šaukštu는 ‘숟가락으로 먹다’, važiuoti autobusu는 ‘버스로 가다’, traukiniu는 ‘기차로’, dviračiu는 ‘자전거로’예요. 전치사는 없고, 어미만으로 ‘(으)로’의 뜻을 나타내요. ‘걸어서’는 부사 pėsčiomis를 써요.",
+					"단수 어미는 다음과 같아요. 남성 -as는 -u가 되고(autobusas, autobusu; draugas, draugu), -is와 -ys는 -iu가 되고(brolis, broliu; traukinys ‘기차’, traukiniu), -us는 -umi가 돼요(sūnus, sūnumi). 여성 -a는 그대로 -a이고(mama는 mama, mašina ‘자동차’는 mašina), -ė는 -e가 돼요(kortelė ‘카드’는 kortele). 여성 -a 명사는 주격과 조격이 똑같이 생겼어요. 그래서 Važiuoju mašina(‘자동차로 가요’)의 mašina는 사전에 나오는 형태처럼 보여도 조격이에요.",
+					"전치사 su와 함께 쓰면 조격은 ‘~와 함께’라는 뜻이 돼요: Einu į kiną su draugu(‘친구와 영화관에 가요’), Kalbėjau su mama(‘엄마와 이야기했어요’), kava su pienu(‘우유를 넣은 커피’). 이때 묻는 말은 su kuo?(‘누구와, 무엇과’)예요. 두 가지 뜻을 구별하세요. 도구에는 전치사를 쓰지 않아요. Rašau pieštuku는 ‘연필로 쓰고 있어요’라는 뜻이지만, su pieštuku라고 하면 연필을 지니고 있다는 뜻이 되니까 도구에는 su를 붙이지 마세요.",
+					"뒤에 조격이 오는 동사도 몇 개 있는데, 나올 때마다 익히면 돼요. 예를 들어 domėtis(‘관심이 있다’)는 domiuosi muzika(‘저는 음악에 관심이 있어요’)처럼 써요. ‘~이다’와 ‘~이 되다’를 나타내는 동사는 따로 한 과에서 다뤄요. 복수 어미 -ais, -omis, -ėmis는 복수의 격을 다루는 과에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-instrumental-1",
+						"text": "Į darbą važiuoju autobusu.",
+						"translation": "저는 버스로 출근해요.",
+						"focus": "autobusu",
+						"distractors": [
+							"autobusą",
+							"autobusui",
+							"autobusas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-2",
+						"text": "Vaikas rašo pieštuku.",
+						"translation": "아이가 연필로 쓰고 있어요.",
+						"focus": "pieštuku",
+						"distractors": [
+							"pieštuką",
+							"pieštuko",
+							"pieštukas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-3",
+						"text": "Šeštadienį eisiu į kiną su draugu.",
+						"translation": "토요일에 저는 친구와 영화관에 갈 거예요.",
+						"focus": "draugu",
+						"distractors": [
+							"draugą",
+							"draugas",
+							"draugui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-4",
+						"text": "Ar galiu mokėti kortele?",
+						"translation": "카드로 내도 돼요?",
+						"focus": "kortele",
+						"distractors": [
+							"kortelę",
+							"kortelės",
+							"kortelėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-5",
+						"text": "Geriu kavą su pienu.",
+						"translation": "저는 커피에 우유를 넣어 마셔요. (직역: 우유와 함께)",
+						"focus": "pienu",
+						"distractors": [
+							"pieną",
+							"pieno",
+							"pienas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-6",
+						"text": "Jie atvažiavo traukiniu.",
+						"translation": "그들은 기차로 왔어요.",
+						"focus": "traukiniu",
+						"distractors": [
+							"traukinį",
+							"traukinio",
+							"traukinys"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-7",
+						"text": "Tėvas atėjo su sūnumi.",
+						"translation": "아버지가 아들과 함께 왔어요.",
+						"focus": "sūnumi",
+						"distractors": [
+							"sūnų",
+							"sūnus",
+							"sūnui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instrumental-8",
+						"text": "Kuo tu važiuoji į darbą?",
+						"translation": "너는 뭐 타고 출근해?",
+						"focus": "Kuo",
+						"distractors": [
+							"Ką",
+							"Kas",
+							"Kieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"su"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Instrumental: being and becoming",
+			"lesson": {
+				"id": "a2-instr-be",
+				"level": "a2",
+				"title": "조격: ‘~이다’와 ‘~이 되다’ (dirbti gydytoju, tapti aktore)",
+				"summary": "dirbti(‘~로 일하다’)와 tapti(‘~이 되다’) 뒤에서 직업이나 역할은 조격으로 써요: dirba vairuotoju, tapo direktoriumi. yra로 무엇인지를 말할 때는 주격을 써요: Tėvas yra inžinierius. būti의 다른 형태에서는 두 격을 모두 들을 수 있어요.",
+				"pattern": [
+					"dirbti + 조격: dirba mokytoju, dirba slaugytoja",
+					"tapti + 조격: tapo direktoriumi, nori tapti aktore",
+					"yra + 주격: Mano tėvas yra inžinierius."
+				],
+				"body": [
+					"어떤 직업으로 일하는지 말할 때 리투아니아어에서는 dirbti(‘일하다’)에 직업을 조격으로 붙여요: Brolis dirba vairuotoju(‘형은 운전기사로 일해요’), Vasarą dirbau padavėju(‘여름에 웨이터로 일했어요’). 한국어의 ‘~(으)로 일하다’와 잘 맞아요. tapti(‘되다’; tampa, tapo)도 언제나 조격과 함께 써요: Jis tapo direktoriumi(‘그는 사장이 되었어요’), Ji nori tapti aktore(‘그녀는 배우가 되고 싶어 해요’). 한국어에서는 ‘사장이 되다’처럼 ‘이/가’를 쓰지만, 그렇다고 주격을 쓰면 안 돼요. išrinkti(‘뽑다, 선출하다’)처럼 뽑거나 이름 붙이는 뜻의 몇몇 동사도 마찬가지예요: Jį išrinko klasės seniūnu(‘그를 반장으로 뽑았어요’).",
+					"어미는 조격을 다룬 과에서 본 것과 같아요. -as는 -u(padavėjas, padavėju), -ius는 -iumi(direktorius, direktoriumi)가 되고, -a는 그대로 -a(slaugytoja, ‘여자 간호사’), -ė는 -e(aktorė, aktore)가 돼요. -a로 끝나는 여성 직업명은 조격과 주격이 똑같이 생겼어요. 그래서 Ji dirba mokytoja(‘그녀는 교사로 일해요’)는 달라 보이지 않지만 조격이에요. 묻는 말은 kuo?예요: Kuo tu dirbi?(‘너는 무슨 일을 해?’), Kuo nori būti?(‘뭐가 되고 싶어?’).",
+					"būti(‘~이다’)는 선택이 더 자유로워요. 현재 시제로 누가 무엇인지 말할 때는 주격이 가장 일반적이고 안전해요: Mano tėvas yra inžinierius(‘우리 아버지는 엔지니어예요’), Ji yra gydytoja(‘그녀는 의사예요’). 과거와 미래, 그리고 동사 원형 뒤에서는 리투아니아 사람들이 두 격을 모두 써요. 주격은 누가 무엇인지 또는 무엇이었는지를 그냥 말해요: Senelis buvo mokytojas(‘할아버지는 교사셨어요’). 조격은 그것을 한동안 맡는 역할이나 목표로 나타내요: Kai užaugsiu, būsiu gydytoju(‘크면 나는 의사가 될 거야’), Noriu būti lakūnu(‘나는 조종사가 되고 싶어’). 둘 다 맞아요. 어법 지침서에서는 오래 지속되는 성질에는 주격을, 역할이나 일시적인 상태에는 조격을 권해요.",
+					"학습자를 위한 실용적인 규칙은 이래요. dirbti와 tapti 뒤에는 언제나 조격, yra와 esu 뒤에는 주격을 쓰세요. būti의 다른 형태에서는 둘 다 쓸 수 있고, 조격이 더 역할처럼 들려요. dirbti 뒤의 직업을 주격이나 대격으로 쓰지 마세요. dirba mokytojas도 dirba mokytoją도 ‘교사로 일하다’라는 뜻으로는 틀려요."
+				],
+				"examples": [
+					{
+						"id": "a2-instr-be-1",
+						"text": "Mano brolis dirba vairuotoju.",
+						"translation": "우리 형은 운전기사로 일해요.",
+						"focus": "vairuotoju",
+						"distractors": [
+							"vairuotoją",
+							"vairuotojo",
+							"vairuotojas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-2",
+						"text": "Mano sesuo dirba slaugytoja ligoninėje.",
+						"translation": "우리 누나는 병원에서 간호사로 일해요.",
+						"focus": "slaugytoja",
+						"distractors": [
+							"slaugytoją",
+							"slaugytojas",
+							"slaugytojoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-3",
+						"text": "Po metų jis tapo direktoriumi.",
+						"translation": "1년 뒤에 그는 사장이 되었어요.",
+						"focus": "direktoriumi",
+						"distractors": [
+							"direktorius",
+							"direktorių",
+							"direktoriaus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-4",
+						"text": "Ji nori tapti aktore.",
+						"translation": "그녀는 배우가 되고 싶어 해요.",
+						"focus": "aktore",
+						"distractors": [
+							"aktorė",
+							"aktorę",
+							"aktorės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-5",
+						"text": "Vasarą dirbau padavėju kavinėje.",
+						"translation": "여름에 저는 카페에서 웨이터로 일했어요.",
+						"focus": "padavėju",
+						"distractors": [
+							"padavėją",
+							"padavėjas",
+							"padavėje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-6",
+						"text": "Kuo tu nori būti, kai užaugsi?",
+						"translation": "너는 커서 뭐가 되고 싶어?",
+						"focus": "Kuo",
+						"distractors": [
+							"Ką",
+							"Kam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-7",
+						"text": "Jį išrinko klasės seniūnu.",
+						"translation": "그는 반장으로 뽑혔어요.",
+						"focus": "seniūnu",
+						"distractors": [
+							"seniūną",
+							"seniūno",
+							"seniūnui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-instr-be-8",
+						"text": "Mano tėvas yra inžinierius.",
+						"translation": "우리 아버지는 엔지니어예요.",
+						"focus": "inžinierius",
+						"distractors": [
+							"inžinieriaus",
+							"inžinierių",
+							"inžinieriui"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tapti",
+					"dirbti"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Addressing people: the vocative",
+			"lesson": {
+				"id": "a2-vocative",
+				"level": "a2",
+				"title": "사람을 부르는 말: 호격 (Jonai!, Petrai!, broli!, Egle!)",
+				"summary": "사람을 부르거나 말을 걸 때는 이름이나 명사를 호격으로 써요. -as로 끝나는 이름은 -ai(Jonai!), 다른 -as 명사는 -e(drauge!, tėve!), -is는 -i(broli!), -us는 -au(sūnau!), -ė는 -e(Egle!)가 되고, -a는 그대로 -a(Ona!)예요.",
+				"pattern": [
+					"-as로 끝나는 이름: Jonas → Jonai!, Petras → Petrai!; 다른 -as 명사: drauge!, tėve!",
+					"-is → -i (broli!), -ys → -y (Kazy!), -us → -au (sūnau!), -jas → -jau (mokytojau!)",
+					"-a → -a (Ona!, mama!), -ė → -e (Egle!); pone, ponia"
+				],
+				"body": [
+					"리투아니아어에는 누군가를 부르거나 말을 걸 때 쓰는 특별한 형태인 호격이 있어요. 한국어에서 이름 뒤에 ‘아/야’를 붙이는 것과 비슷하지만, ‘아/야’는 친구나 아랫사람에게만 쓰는 반면 호격은 정중하게 부를 때도 써요. 인사, 질문, 부탁에서 늘 쓰여요: Labas, Petrai!(‘안녕, 페트라스!’), Jonai, ateik čia!(‘요나스야, 이리 와!’). Jonas, ateik처럼 사전에 나오는 형태를 그대로 쓰면 리투아니아 사람들이 바로 알아차리는 실수가 돼요. 호격은 문장의 어디에 있든 쉼표로 구분해요.",
+					"형태는 남성 명사가 가장 다양해요. -as로 끝나는 이름은 -ai가 돼요: Jonas, Jonai; Petras, Petrai; Tomas, Tomai. 성도 마찬가지예요: pone Kazlauskai(‘카즐라우스카스 씨’). -as로 끝나는 보통 명사는 -e가 돼요: draugas, drauge(‘친구’); tėvas, tėve(‘아버지’); ponas, pone(‘선생님, ~ 씨’, 남자에게). -jas로 끝나는 명사는 대부분 사람을 나타내는 말인데 -jau가 돼요: mokytojas, mokytojau(‘선생님, 교사’). -is로 끝나는 명사와 이름은 -i가 돼요: brolis, broli(‘형, 오빠, 남동생’); Kęstutis, Kęstuti. -ys로 끝나는 이름은 -y가 돼요: Kazys, Kazy. -us로 끝나는 명사는 -au가 돼요: sūnus, sūnau(‘아들’); Paulius, Pauliau. 노래나 친한 사이의 말에서 brolau를 들을 수도 있지만, brolis의 표준 호격은 broli예요.",
+					"여성 명사는 더 간단해요. -a로 끝나는 명사는 철자가 그대로예요: Ona, Rūta, mama, ponia(‘부인, ~ 씨’, 여자에게). 다만 일부 이름은 강세의 위치가 옮겨 갈 수 있어요. -ė로 끝나는 명사는 -e로 바뀌어요: Eglė는 Egle, močiutė(‘할머니’)는 močiute, Kazlauskienė는 ponia Kazlauskiene가 돼요. 리투아니아 사람들이 가족끼리 즐겨 쓰는 애칭도 같은 규칙을 따라요: mamytė는 mamyte가 돼요. -ukas로 끝나는 이름은 보통 어미를 떼어요: Jonukas, Jonuk.",
+					"정중하게 부를 때는 남자의 성에는 pone, 여자의 성에는 ponia를 붙여요: Laba diena, pone Petraiti(‘안녕하세요, 페트라이티스 씨’), Ponia Kazlauskiene, prašom užeiti(‘카즐라우스키에네 씨, 들어오세요’). 편지에서 격식을 차린 글은 남자에게는 Gerbiamas pone, 여자에게는 Gerbiama ponia로 시작하는데, 둘 다 ‘존경하는 선생님께’ 정도의 뜻이에요. -as로 끝나는 말은 두 갈래라는 점을 기억하세요. 이름이나 성은 -ai, 보통 명사는 -e예요."
+				],
+				"examples": [
+					{
+						"id": "a2-vocative-1",
+						"text": "Jonai, ateik čia!",
+						"translation": "요나스야, 이리 와!",
+						"focus": "Jonai",
+						"distractors": [
+							"Jonas",
+							"Jonui",
+							"Joną"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-2",
+						"text": "Labas, Petrai!",
+						"translation": "안녕, 페트라스!",
+						"focus": "Petrai",
+						"distractors": [
+							"Petras",
+							"Petro",
+							"Petrą"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-3",
+						"text": "Ona, ar tu namie?",
+						"translation": "오나야, 집에 있어?",
+						"focus": "Ona",
+						"distractors": [
+							"Onai",
+							"Oną",
+							"Onos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-4",
+						"text": "Tėve, kur mama?",
+						"translation": "아버지, 엄마는 어디 있어요?",
+						"focus": "Tėve",
+						"distractors": [
+							"Tėvas",
+							"Tėvą",
+							"Tėvui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-5",
+						"text": "Broli, padėk man.",
+						"translation": "형, 나 좀 도와줘.",
+						"focus": "Broli",
+						"distractors": [
+							"Brolis",
+							"Brole",
+							"Brolį"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-6",
+						"text": "Egle, ačiū už dovaną!",
+						"translation": "에글레야, 선물 고마워!",
+						"focus": "Egle",
+						"distractors": [
+							"Eglė",
+							"Eglę",
+							"Eglei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-7",
+						"text": "Labas, drauge!",
+						"translation": "안녕, 친구야!",
+						"focus": "drauge",
+						"distractors": [
+							"draugas",
+							"draugui",
+							"draugą"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-vocative-8",
+						"text": "Mokytojau, ar galiu išeiti?",
+						"translation": "선생님, 나가도 돼요? (남자 선생님에게)",
+						"focus": "Mokytojau",
+						"distractors": [
+							"Mokytojas",
+							"Mokytoje",
+							"Mokytoją"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Personal pronouns in all cases",
+			"lesson": {
+				"id": "a2-pronoun-cases",
+				"level": "a2",
+				"title": "인칭 대명사의 모든 격 (manęs, man, mane, manimi, manyje)",
+				"summary": "인칭 대명사도 명사처럼 격에 따라 바뀌어요: aš, manęs, man, mane, manimi, manyje; tu, tavęs, tau, tave; jis, jo, jam, jį; ji, jos, jai, ją. 아주 자주 쓰는 말이니까 한 줄씩 통째로 외우세요.",
+				"pattern": [
+					"aš: manęs, man, mane, manimi, manyje / tu: tavęs, tau, tave, tavimi, tavyje",
+					"jis: jo, jam, jį, juo, jame / ji: jos, jai, ją, ja, joje",
+					"mes: mūsų, mums, mus, mumis / jūs: jūsų, jums, jus, jumis / jie: jų, jiems, juos, jais"
+				],
+				"body": [
+					"인칭 대명사에는 격마다 형태가 있고, 그 격의 명사가 올 자리에 써요. aš(‘나’)의 형태는 manęs(생격), man(여격), mane(대격), manimi(조격), manyje(처소격)예요. tu(‘너’)도 같은 방식이에요: tavęs, tau, tave, tavimi, tavyje. 그래서 Aš tave myliu(‘나는 너를 사랑해’)에는 대격 tave, Duok man(‘나한테 줘’)에는 여격 man이 와요. Ar manęs lauki?(‘나를 기다리고 있어?’)에는 manęs가 오는데, laukti(‘기다리다’)가 생격을 요구하기 때문이에요. 한국어의 ‘를’만 보고 mane를 쓰지 않도록 주의하세요. 말할 때는 manimi와 tavimi를 흔히 manim과 tavim으로 줄여요: Eik su manim(‘나랑 같이 가’).",
+					"jis(‘그’)와 ji(‘그녀’)는 명사와 비슷한 유형을 따라요: jis, jo, jam, jį, juo, jame와 ji, jos, jai, ją, ja, joje. Vakar mačiau ją(‘어제 그녀를 봤어요’), Paskambink jam(‘그에게 전화해’)처럼 써요. 복수를 보면, mes(‘우리’)는 mūsų, mums, mus, mumis, mumyse이고, jūs(‘너희, 여러분’, 한 사람에게 정중하게 말할 때도 씀)는 jūsų, jums, jus, jumis, jumyse예요. jie(‘그들’, 남성 또는 남녀가 섞인 경우)는 jų, jiems, juos, jais, juose이고, jos(‘그들’, 여성)는 jų, joms, jas, jomis, jose예요. 정중한 Jūs는 편지에서 모든 격의 첫 글자를 대문자로 써요: Dėkojame Jums(‘감사드립니다’).",
+					"두 가지 생격을 구별하세요. mano, tavo, jo, jos, mūsų, jūsų, jų는 소유를 나타내는 말(‘나의, 너의, 그의...’)이에요. ‘그, 그녀, 우리, 너희, 그들’의 경우에는 대명사의 생격도 이것과 똑같아요. 하지만 aš와 tu는 대명사의 생격이 manęs와 tavęs이고, mano와 tavo는 ‘나의’, ‘너의’라는 뜻으로만 써요. 그래서 Jis manęs nemato(‘그는 나를 못 봐요’)에서는 부정 동사 때문에 manęs를 쓰고, Tai mano knyga(‘이것은 내 책이에요’)에서는 mano를 써요.",
+					"전치사 뒤에서는 대명사도 그 전치사가 요구하는 격으로 써요: su manimi(‘나와 함께’), be tavęs(‘너 없이’), apie juos(‘그들에 대해’, apie는 대격과 함께), pas mus(‘우리 집에’). 어미가 격을 알려 주기 때문에 대명사는 자리를 자유롭게 옮길 수 있어요. Aš tave myliu와 Myliu tave는 둘 다 자연스러워요. 그리고 동사 어미로 인칭을 이미 알 수 있을 때는 대명사 aš 자체를 자주 생략해요."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-cases-1",
+						"text": "Ar tu manęs lauki?",
+						"translation": "너 나 기다리고 있어?",
+						"focus": "manęs",
+						"distractors": [
+							"manimi",
+							"mano",
+							"man"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-2",
+						"text": "Duok man vandens.",
+						"translation": "나한테 물 좀 줘.",
+						"focus": "man",
+						"distractors": [
+							"mane",
+							"manęs",
+							"aš"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-3",
+						"text": "Aš tave myliu.",
+						"translation": "나는 너를 사랑해.",
+						"focus": "tave",
+						"distractors": [
+							"tau",
+							"tavęs",
+							"tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-4",
+						"text": "Ar gali jam paskambinti?",
+						"translation": "그에게 전화해 줄 수 있어?",
+						"focus": "jam",
+						"distractors": [
+							"jį",
+							"jame",
+							"jo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-5",
+						"text": "Vakar mačiau ją parduotuvėje.",
+						"translation": "어제 가게에서 그녀를 봤어요.",
+						"focus": "ją",
+						"distractors": [
+							"jai",
+							"ji",
+							"ja"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-6",
+						"text": "Eik kartu su mumis.",
+						"translation": "우리랑 같이 가.",
+						"focus": "mumis",
+						"distractors": [
+							"mus",
+							"mums",
+							"mes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-7",
+						"text": "Kalbėjome apie juos visą vakarą.",
+						"translation": "우리는 저녁 내내 그들에 대해 이야기했어요.",
+						"focus": "juos",
+						"distractors": [
+							"jiems",
+							"jie",
+							"jais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-cases-8",
+						"text": "Jie mūsų nematė.",
+						"translation": "그들은 우리를 못 봤어요.",
+						"focus": "mūsų",
+						"distractors": [
+							"mus",
+							"mums",
+							"mes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Adjectives in the singular cases",
+			"lesson": {
+				"id": "a2-adj-cases",
+				"level": "a2",
+				"title": "형용사의 단수 격 변화 (gero, geram, gerą, geru, gerame)",
+				"summary": "형용사는 꾸미는 명사와 격, 성, 수가 같아요. 남성 geras: gero, geram, gerą, geru, gerame. 여성 gera: geros, gerai, gerą, gera, geroje. -us 형용사에는 i가 들어가요: gražiam, gražią, gražioje.",
+				"pattern": [
+					"남성: geras, gero, geram, gerą, geru, gerame",
+					"여성: gera, geros, gerai, gerą, gera, geroje",
+					"-us: gražus, gražaus, gražiam, gražų / graži, gražios, gražiai, gražią"
+				],
+				"body": [
+					"주격 geras(‘좋은’)와 gera는 이미 알고 있어요. 한국어의 ‘좋은’은 뒤에 어떤 명사가 와도, 그 명사에 어떤 조사가 붙어도 그대로예요. 하지만 리투아니아어에서는 명사의 격이 바뀌면 앞의 형용사도 함께 바뀌어서 둘이 언제나 맞아야 해요: geras draugas, gero draugo, geram draugui, gerą draugą, geru draugu, gerame drauge. 남성 어미는 대부분 이미 아는 명사 어미 -o, -ą, -u예요. 하지만 여격과 처소격은 형용사만의 어미 -am과 -ame를 써요: senam draugui(‘오랜 친구에게’), naujame name(‘새 집에’).",
+					"gera의 여성형은 geros, gerai, gerą, gera, geroje로, 대체로 명사 knyga와 비슷해요: geros knygos, gerai knygai, gerą knygą, gera knyga, geroje knygoje. didelis, didelė(‘큰’)처럼 -is, -ė로 끝나는 형용사도 같은 방식인데 i나 ė가 들어가요: didelio, dideliam, didelį, dideliu, dideliame; didelės, didelei, didelę, didele, didelėje. 그래서 Sesuo dirba didelėje ligoninėje(‘누나는 큰 병원에서 일해요’)라고 해요.",
+					"gražus(‘아름다운, 예쁜’)와 brangus(‘비싼’)처럼 -us로 끝나는 형용사는 대부분의 격에서 어간 뒤에 i가 들어가요. 남성형은 gražus, gražaus, gražiam, gražų, gražiu, gražiame이고, 여성형은 graži, gražios, gražiai, gražią, gražia, gražioje예요. 대격에 주의하세요. 남성 명사에는 gražų, 여성 명사에는 gražią를 써요: Nusipirkau gražią suknelę(‘예쁜 원피스를 샀어요’).",
+					"격을 쓰는 방법은 명사와 같아요. 목적어에는 대격을 쓰고(Skaitau gerą knygą), 부정 동사나 생격 전치사 뒤에는 생격을 쓰고(Neturiu šilto palto, ‘따뜻한 외투가 없어요’), 교통수단과 su 뒤에는 조격을 써요(nauju autobusu, su gražia mergina). mano와 tavo 같은 소유를 나타내는 말은 절대 바뀌지 않으니까 형용사와 명사의 어미만 바꾸면 돼요: mano naujame name."
+				],
+				"examples": [
+					{
+						"id": "a2-adj-cases-1",
+						"text": "Gyvename naujame name.",
+						"translation": "우리는 새 건물에 살아요.",
+						"focus": "naujame",
+						"distractors": [
+							"naujas",
+							"naujo",
+							"naujoje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-2",
+						"text": "Nusipirkau gražią suknelę.",
+						"translation": "저는 예쁜 원피스를 샀어요.",
+						"focus": "gražią",
+						"distractors": [
+							"gražų",
+							"graži",
+							"gražios"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-3",
+						"text": "Skaitau labai gerą knygą.",
+						"translation": "저는 아주 좋은 책을 읽고 있어요.",
+						"focus": "gerą",
+						"distractors": [
+							"gera",
+							"geros",
+							"geram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-4",
+						"text": "Paskambinau senam draugui.",
+						"translation": "저는 오랜 친구에게 전화했어요.",
+						"focus": "senam",
+						"distractors": [
+							"senas",
+							"seno",
+							"senu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-5",
+						"text": "Mano sesuo dirba didelėje ligoninėje.",
+						"translation": "우리 누나는 큰 병원에서 일해요.",
+						"focus": "didelėje",
+						"distractors": [
+							"dideliame",
+							"didelė",
+							"didelės"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-6",
+						"text": "Neturiu šilto palto.",
+						"translation": "저는 따뜻한 외투가 없어요.",
+						"focus": "šilto",
+						"distractors": [
+							"šiltas",
+							"šiltą",
+							"šilta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-7",
+						"text": "Važiuojame nauju autobusu.",
+						"translation": "우리는 새 버스를 타고 가고 있어요.",
+						"focus": "nauju",
+						"distractors": [
+							"naują",
+							"naujo",
+							"naujame"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adj-cases-8",
+						"text": "Jis kalba su gražia mergina.",
+						"translation": "그는 예쁜 아가씨와 이야기하고 있어요.",
+						"focus": "gražia",
+						"distractors": [
+							"gražią",
+							"graži",
+							"gražios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Plural cases: nouns",
+			"lesson": {
+				"id": "a2-locative-plural",
+				"level": "a2",
+				"title": "명사의 복수 격 변화 (vaikų, vaikams, vaikus, vaikais, vaikuose)",
+				"summary": "복수에서 -as 명사는 vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose, -a 명사는 knygos, knygų, knygoms, knygas, knygomis, knygose, -ė 명사는 upės, upių, upėms, upes, upėmis, upėse로 바뀌어요.",
+				"pattern": [
+					"-as: vaikai, vaikų, vaikams, vaikus, vaikais, vaikuose",
+					"-a: knygos, knygų, knygoms, knygas, knygomis, knygose",
+					"-ė: upės, upių, upėms, upes, upėmis, upėse"
+				],
+				"body": [
+					"복수의 격은 단수와 같은 묻는 말에 답하고, 쓰는 자리도 똑같아요. 어미만 달라요. 한국어에서는 ‘아이들에게’처럼 ‘들’과 ‘에게’를 차례로 붙이지만, 리투아니아어에서는 어미 하나가 복수와 격을 한꺼번에 나타내요. vaikas(‘아이’)처럼 -as로 끝나는 남성 명사의 복수는 vaikai(주격), vaikų(생격), vaikams(여격), vaikus(대격), vaikais(조격), vaikuose(처소격)예요. -is와 -ys로 끝나는 명사에는 i가 들어가요: broliai, brolių, broliams, brolius, broliais, broliuose. 그래서 Vaikams patinka ledai(‘아이들은 아이스크림을 좋아해요’)에는 여격, Mačiau tavo brolius(‘네 형들을 봤어’)에는 대격, Kalbėjome su kaimynais(‘우리는 이웃들과 이야기했어요’)에는 su 뒤의 조격이 있어요.",
+					"knyga(‘책’)처럼 -a로 끝나는 여성 명사는 knygos, knygų, knygoms, knygas, knygomis, knygose이고, upė(‘강’)처럼 -ė로 끝나는 명사는 upės, upių, upėms, upes, upėmis, upėse예요. 대격을 눈여겨보세요. -a 명사는 -as, -ė 명사는 -es가 돼요. knygas는 남성 단수 주격처럼 보이지만, 문장을 보면 분명해져요: Skaitau knygas(‘저는 책을 읽어요’).",
+					"처소격 복수는 여러 장소를 한꺼번에 말하며 kur?에 답해요: miestuose(‘도시들에’), knygose(‘책들에’), upėse(‘강들에’). 이미 아는 namuose(‘집에’)는 namai(‘집, 가정’)의 처소격 복수예요. namai는 이 뜻일 때만 복수로 써요. 생격 복수는 수량을 다룬 과에서 본 것처럼 언제나 -ų로 끝나요. 여격 복수는 patikti(‘마음에 들다’), reikėti(‘필요하다’)와 함께 아주 자주 쓰여요: Vaikams reikia miego(‘아이들에게는 잠이 필요해요’).",
+					"단수에서와 마찬가지로 사전에 나오는 형태를 보면 유형을 알 수 있어요. 남성 복수 어미는 -ai, -ų, -ams, -us, -ais, -uose이고, 여성 -a 명사의 어미는 -os, -ų, -oms, -as, -omis, -ose이고, 여성 -ė 명사의 어미는 -ės, -ių, -ėms, -es, -ėmis, -ėse예요. 이 세 줄을 나란히 놓고 외워 두면, 나중에 여기에 맞는 형용사 어미를 배우기가 쉬워요."
+				],
+				"examples": [
+					{
+						"id": "a2-locative-plural-1",
+						"text": "Vaikams patinka ledai.",
+						"translation": "아이들은 아이스크림을 좋아해요. (직역: 아이들에게 마음에 들어요)",
+						"focus": "Vaikams",
+						"distractors": [
+							"Vaikai",
+							"Vaikus",
+							"Vaikų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-2",
+						"text": "Rašau laiškus draugams.",
+						"translation": "저는 친구들에게 편지를 쓰고 있어요.",
+						"focus": "draugams",
+						"distractors": [
+							"draugai",
+							"draugus",
+							"draugų"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-3",
+						"text": "Vakar mačiau tavo brolius parke.",
+						"translation": "어제 공원에서 네 형들을 봤어.",
+						"focus": "brolius",
+						"distractors": [
+							"broliai",
+							"broliams",
+							"broliais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-4",
+						"text": "Lietuvos miestuose yra daug parkų.",
+						"translation": "리투아니아의 도시들에는 공원이 많아요.",
+						"focus": "miestuose",
+						"distractors": [
+							"miestai",
+							"miestus",
+							"miestams"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-5",
+						"text": "Mes kalbėjome su kaimynais.",
+						"translation": "우리는 이웃들과 이야기했어요.",
+						"focus": "kaimynais",
+						"distractors": [
+							"kaimynus",
+							"kaimynams",
+							"kaimynai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-6",
+						"text": "Šiose knygose yra daug paveikslėlių.",
+						"translation": "이 책들에는 그림이 많아요.",
+						"focus": "knygose",
+						"distractors": [
+							"knygos",
+							"knygas",
+							"knygomis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-7",
+						"text": "Nupirkau gėlių mokytojoms.",
+						"translation": "저는 선생님들께 드릴 꽃을 샀어요. (여자 선생님들)",
+						"focus": "mokytojoms",
+						"distractors": [
+							"mokytojos",
+							"mokytojas",
+							"mokytojų"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-locative-plural-8",
+						"text": "Lietuvos upėse gyvena daug žuvų.",
+						"translation": "리투아니아의 강들에는 물고기가 많이 살아요.",
+						"focus": "upėse",
+						"distractors": [
+							"upėmis",
+							"upes",
+							"upių"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Savo: one's own",
+			"lesson": {
+				"id": "a2-savo",
+				"level": "a2",
+				"title": "savo: 자기의 (Jis myli savo žmoną)",
+				"summary": "소유자가 문장의 주어일 때는 mano, tavo, jo 등을 쓰지 않고 savo를 써요: Aš skambinu savo mamai, Jis myli savo žmoną. savo는 형태가 절대 바뀌지 않고, 주어 자체에는 쓰지 않아요.",
+				"pattern": [
+					"소유자 = 주어 → savo: Aš myliu savo mamą. Jis myli savo žmoną.",
+					"Jis myli savo žmoną (‘자기 아내’) / jo žmoną (‘다른 남자의 아내’)",
+					"주어에는 쓰지 않아요: Mano brolis gyvena Kaune."
+				],
+				"body": [
+					"savo는 ‘자기의’라는 뜻이고, 소유자가 같은 절의 주어일 때마다 다른 소유를 나타내는 말 대신 써요. Jis myli savo žmoną는 ‘그는 자기 아내를 사랑해요’라는 뜻이에요. Jis myli jo žmoną라고 하면 jo가 다른 남자를 가리켜서, 그 다른 남자의 아내를 사랑한다는 뜻이 돼요. 한국어의 ‘그의 아내’는 자기 아내로도, 다른 사람의 아내로도 읽힐 수 있어서 이 차이를 놓치기 쉽지만, 리투아니아어에서는 뜻이 완전히 달라져요.",
+					"한국어의 ‘자기’는 주로 3인칭에 쓰지만, savo는 모든 인칭에 써요: Aš dažnai skambinu savo mamai(‘저는 엄마에게 자주 전화해요’), Ar padarei savo namų darbus?(‘숙제 했어?’), Mes važiuojame pas savo senelius(‘우리는 할아버지, 할머니 댁에 가요’), Vaikai tvarko savo kambarį(‘아이들이 자기 방을 치우고 있어요’). 주어가 aš, tu, mes, jūs일 때는 편한 말이나 강조하는 말에서 mano, tavo, mūsų, jūsų도 들을 수 있어요. 하지만 savo가 표준이고 가장 자연스러우니까, 주어가 소유자이면 savo를 쓰는 습관을 들이세요. 3인칭 주어에서는 이 차이가 가장 중요해요. jo, jos, jų를 쓰면 다른 사람을 가리키게 되기 때문이에요.",
+					"mano, tavo와 마찬가지로 savo는 성, 수, 격에 따라 바뀌지 않아요: savo brolis, savo sesers, savo vaikams. 그리고 주어가 자기 자신을 소유할 수는 없으니까 savo는 주어의 일부가 될 수 없어요. 그래서 ‘우리 형은 카우나스에 살아요’는 Mano brolis gyvena Kaune라고 하고, 여기에 savo brolis를 쓰면 안 돼요. Ten stovi Jonas ir jo žmona(‘저기 요나스와 그의 아내가 서 있어요’)에서도 jo žmona가 주어의 일부라서 jo를 써요.",
+					"어느 쪽을 쓸지 정하려면 누가 그것을 가지고 있는지, 누가 행동을 하는지 물어보세요. 같은 사람이면 savo를 써요: Petras parodė mums savo naują namą(‘페트라스가 우리에게 자기 새집을 보여 줬어요’). 다른 사람이면 보통의 소유를 나타내는 말을 써요. Petras parodė mums jo namą라고 하면 다른 사람의 집이라는 뜻이 돼요. savo는 동사 원형과 함께, 그리고 일반적인 이야기를 할 때도 나와요: Reikia mylėti savo tėvus(‘자기 부모를 사랑해야 해요’)."
+				],
+				"examples": [
+					{
+						"id": "a2-savo-1",
+						"text": "Jis myli savo žmoną.",
+						"translation": "그는 자기 아내를 사랑해요.",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-2",
+						"text": "Aš dažnai skambinu savo mamai.",
+						"translation": "저는 엄마에게 자주 전화해요. (저의 엄마)",
+						"focus": "savo",
+						"distractors": [
+							"manęs",
+							"save",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-3",
+						"text": "Ar jau padarei savo namų darbus?",
+						"translation": "너 네 숙제 벌써 했어?",
+						"focus": "savo",
+						"distractors": [
+							"tavęs",
+							"save",
+							"savimi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-4",
+						"text": "Petras parodė mums savo naują namą.",
+						"translation": "페트라스가 우리에게 자기 새집을 보여 줬어요.",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"sau",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-5",
+						"text": "Mes važiuojame pas savo senelius.",
+						"translation": "우리는 우리 할아버지, 할머니 댁에 가고 있어요.",
+						"focus": "savo",
+						"distractors": [
+							"mus",
+							"save",
+							"sau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-6",
+						"text": "Vaikai tvarko savo kambarį.",
+						"translation": "아이들이 자기 방을 치우고 있어요.",
+						"focus": "savo",
+						"distractors": [
+							"save",
+							"savimi",
+							"savęs"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-7",
+						"text": "Mano brolis gyvena Kaune.",
+						"translation": "우리 형은 카우나스에 살아요. (‘우리 형’은 ‘나의 형’이라는 뜻)",
+						"focus": "Mano",
+						"distractors": [
+							"Savo",
+							"Save",
+							"Sau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-savo-8",
+						"text": "Ten stovi Jonas ir jo žmona.",
+						"translation": "저기 요나스와 그의 아내가 서 있어요.",
+						"focus": "jo",
+						"distractors": [
+							"savo",
+							"savęs",
+							"jį"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"savo"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Commands: the imperative",
+			"lesson": {
+				"id": "a2-imperative",
+				"level": "a2",
+				"title": "시키는 말: 명령형 (dirbk, dirbkite, dirbkime)",
+				"summary": "명령형은 동사 원형에서 -ti를 떼고 만들어요. tu에게는 -k, jūs에게는 -kite, ‘~하자’는 -kime를 붙여요: dirbti → dirbk, dirbkite, dirbkime. 앞에 ne-를 붙이면 부정이 돼요: nedirbk. prašau나 prašom을 넣으면 공손한 부탁이 돼요.",
+				"pattern": [
+					"동사 원형 - ti + k / kite / kime: rašyti → rašyk, rašykite, rašykime",
+					"eiti → eik, imti → imk, bėgti → bėk; 앞에 ne-: nerašyk",
+					"재귀 동사: sėstis → sėskis, sėskitės; Prašau, sėskitės."
+				],
+				"body": [
+					"명령형은 동사 원형에서 바로 나오기 때문에 리투아니아어에서 가장 쉬운 형태 가운데 하나예요. -ti를 떼고, tu라고 부르는 한 사람에게는 -k를 붙여요: dirbti(‘일하다’)는 dirbk, rašyti(‘쓰다’)는 rašyk, eiti(‘가다’)는 eik, imti(‘잡다, 집다’)는 imk, duoti(‘주다’)는 duok, kalbėti(‘말하다’)는 kalbėk가 돼요. 여러 사람이나 Jūs라고 부르는 사람에게는 -kite를 붙여요: dirbkite, rašykite, eikite. ‘~하자, ~합시다’는 -kime를 붙여요: dirbkime(‘일하자’), eikime(‘가자’). 일상적인 말에서는 끝의 e를 자주 빼요: eikit, dirbkim. 글을 쓸 때는 온전한 형태를 쓰세요.",
+					"어간이 g나 k로 끝나면 그 소리가 어미의 k와 합쳐져서 k 하나가 돼요: bėgti(‘달리다’)는 bėgk가 아니라 bėk, degti(‘타다’)는 dek, sekti(‘따라가다’)는 sek예요. 재귀 동사는 끝에 -si가 남는데, tu에게는 -is, 복수형에서는 -ės로 나타나요: sėstis(‘앉다’)는 sėskis와 sėskitės, praustis(‘씻다’)는 prauskis와 prauskitės예요. 접두사는 앞에 그대로 남아요: paskambinti(‘전화하다’)는 paskambinkite가 돼요.",
+					"하지 말라고 할 때는 다른 동사 형태에서처럼 앞에 ne-를 붙여요: nedirbk(‘일하지 마’), nerašyk(‘쓰지 마’), nekalbėk taip garsiai(‘그렇게 크게 말하지 마’), Vaikai, nebėgiokite koridoriuje(‘얘들아, 복도에서 뛰어다니지 마’). 재귀 동사에서는 ne-와 -si가 전에 배운 대로 움직여요: nesijaudink(‘걱정하지 마’).",
+					"가족이나 친구 사이에서는 tu에게 쓰는 명령형만 말해도 괜찮아요. 하지만 모르는 사람에게나 가게에서는 -kite 형태를 쓰고, prašau나 prašom(‘부탁합니다’)으로 부드럽게 말하세요: Prašau, sėskitės(‘앉으세요’), Prašom užeiti(‘들어오세요’, 여기서는 동사 원형인데 prašom 뒤에는 이것도 자주 와요). 표지판이나 안내문에서는 명령형 대신 동사 원형만 쓰는 일이 많아요: Nerūkyti(‘금연’)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-1",
+						"text": "Rašyk man dažniau!",
+						"translation": "나한테 더 자주 편지 써!",
+						"focus": "Rašyk",
+						"distractors": [
+							"Rašau",
+							"Rašiau",
+							"Rašytk"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-2",
+						"text": "Eik namo, jau vėlu.",
+						"translation": "집에 가, 벌써 늦었어.",
+						"focus": "Eik",
+						"distractors": [
+							"Eitk",
+							"Eikis",
+							"Eitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-3",
+						"text": "Imk obuolį, jie labai skanūs.",
+						"translation": "사과 하나 집어, 아주 맛있어.",
+						"focus": "Imk",
+						"distractors": [
+							"Imtk",
+							"Imkis",
+							"Imtas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-4",
+						"text": "Paskambinkite man rytoj.",
+						"translation": "내일 저에게 전화해 주세요.",
+						"focus": "Paskambinkite",
+						"distractors": [
+							"Paskambino",
+							"Paskambinsiu",
+							"Paskambinau"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-5",
+						"text": "Eikime į kiną!",
+						"translation": "우리 영화관에 가자!",
+						"focus": "Eikime",
+						"distractors": [
+							"Eitkime",
+							"Eikimės"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-6",
+						"text": "Vaikai, nebėgiokite koridoriuje!",
+						"translation": "얘들아, 복도에서 뛰어다니지 마!",
+						"focus": "nebėgiokite",
+						"distractors": [
+							"nebėgiotkite",
+							"nebėgiojo",
+							"nebėgios"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-7",
+						"text": "Bėk greičiau!",
+						"translation": "더 빨리 뛰어!",
+						"focus": "Bėk",
+						"distractors": [
+							"Bėgk",
+							"Bėgkite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-8",
+						"text": "Prašau, sėskitės.",
+						"translation": "앉으세요.",
+						"focus": "sėskitės",
+						"distractors": [
+							"sėdate",
+							"sėdėjote",
+							"sėdo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

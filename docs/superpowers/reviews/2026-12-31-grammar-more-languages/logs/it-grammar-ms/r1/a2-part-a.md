@@ -1,0 +1,27 @@
+FIXES: 31 BLOCKING: 1
+- a2-avere-or-essere: essere "for movement to a place" beside the example Sono sceso dal treno (from a place) → "ke atau dari sesuatu tempat"
+- a2-gia-ancora: quoted Malay sentence ran into the text without quotes → “Saya tidak pernah melihat Rom”
+- a2-direct-object-pronouns: "-e akhirnya" can be read as "finally" → "-e di hujungnya"
+- a2-direct-object-pronouns: "Itu salah: lo conosco" could be read as calling lo conosco wrong; quotes missing → "Itu salah; yang betul ialah lo conosco"
+- a2-direct-object-pronouns E5: al bar given as "bar" (a place for alcohol in Malay) → "kafe"
+- a2-indirect-object-pronouns (2 places): "Untuk kepada mereka" ungrammatical → "Untuk makna “kepada mereka”"
+- a2-indirect-object-pronouns: "la langsung" unclear → "la sebagai objek langsung"
+- a2-combined-pronouns: quotes missing → “berikannya kepada saya”
+- a2-imperfetto (BLOCKING): stress moves "ke hadapan" (towards the front of the word) in parlavàmo, parlavàte → "satu suku kata ke arah hujung kata"
+- a2-imperfetto: dahulu and dulu mixed, quoted phrases without quotes → dahulu throughout, in quotes
+- a2-imperfetto: quotes missing → “Semalam saya pergi ke pawagam”
+- a2-imperfetto E4: "datuk dan nenek besar" misread, no past → "Rumah datuk dan nenek saya dahulu besar dan ada taman."
+- a2-imperfetto-vs-passato (3 places): quoted Malay sentences without quotes → in “…”
+- a2-time-past (3 places): quoted Malay phrases without quotes → “yang lalu”, “selama tiga tahun”, “Saya sudah belajar bahasa Itali selama tiga tahun”
+- a2-time-past: tra / fra as "dalam tempoh sekian" can mean "within" → "sekian lama lagi dari sekarang"
+- a2-comparatives: quotes missing → “lebih daripada”
+- a2-superlatives (2 places): Malay di and Italian di could not be told apart ("memakai di dalam bahasa Melayu") → sentences reworded, Malay words in quotes
+- a2-superlatives: quotes missing → “paling” atau “lebih”
+- a2-possessive-pronouns: article needed "kecuali selepas essere" contradicts Questa è la Sua, La mia è quella rossa and the rule "usually left out"; quotes missing → "walaupun artikel biasanya digugurkan selepas essere"
+- a2-indefinites: Alcuni sono rimasti as "tidak pergi" (did not go) → "tetap tinggal"
+- a2-indefinites (2 places): quotes missing → “beberapa hari”, “Saya tidak nampak sesiapa”
+- a2-piacere-type (2 places): quotes missing → “Saya rindu awak”, “Saya perlukan pen”
+- a2-piacere-type: "adalah salah: mi è piaciuto" could be read as calling the right form wrong → "adalah salah; yang betul ialah mi è piaciuto"
+## Source issues
+- a2-avere-or-essere: says salire, scendere, correre take essere "for movement to a place", but its example Sono sceso dal treno is movement from a place
+- a2-possessive-pronouns: last paragraph says pronouns need the article "except after essere"; too absolute, the same lesson has Questa è la Sua and says "usually left out"

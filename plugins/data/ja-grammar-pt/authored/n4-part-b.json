@@ -559,7 +559,7 @@
 				],
 				"body": [
 					"かもしれない liga-se à forma simples dos verbos e dos adjetivos い (遅れるかもしれない, 忘れたかもしれない, 寒いかもしれない) e diretamente aos nomes e ao radical dos adjetivos な, sem だ (雨かもしれない, 暇かもしれない). A forma polida é かもしれません. Na linguagem informal reduz-se muitas vezes a かも.",
-					"Diz que algo é possível, mas não certo; a certeza é mais ou menos de metade. Aparece muitas vezes com もしかしたら (talvez, se calhar). É mais fraco do que でしょう / だろう, que diz que se considera algo provável. Ao contrário de «talvez» em português, não obriga a mudar o verbo para um modo especial: o verbo fica na forma simples.",
+					"Diz que algo é possível, mas não certo; a certeza é de cerca de cinquenta por cento. Aparece muitas vezes com もしかしたら (talvez, se calhar). É mais fraco do que でしょう / だろう, que diz que se considera algo provável. Em português, «talvez» antes do verbo pede o conjuntivo (talvez chova); em japonês, o verbo não muda de modo e fica na forma simples.",
 					"O exemplo de contraste usa でしょう, que apresenta um facto provável com mais segurança, como uma previsão do tempo. Ambos se ligam da mesma maneira, mas numa afirmação でしょう não se combina com もしかしたら.",
 					"Um erro frequente é pôr だ ou um verbo na forma polida antes (×雨だかもしれません, ×忘れましたかもしれません); diz-se 雨かもしれません e 忘れたかもしれません."
 				],
@@ -982,7 +982,7 @@
 						"id": "n4-nakereba-naranai-3",
 						"text": "もう帰らなきゃ。",
 						"reading": "もうかえらなきゃ。",
-						"translation": "Tenho de ir para casa.",
+						"translation": "Agora tenho de ir para casa.",
 						"focus": "帰らなきゃ",
 						"distractors": [
 							"帰りなきゃ",
@@ -1283,7 +1283,7 @@
 						"id": "n4-hougaii-5",
 						"text": "先生に早く相談したほうがいいよ。",
 						"reading": "せんせいにはやくそうだんしたほうがいいよ。",
-						"translation": "É melhor falares depressa com o professor.",
+						"translation": "É melhor falares quanto antes com o professor.",
 						"focus": "したほう",
 						"distractors": [
 							"してほう",
@@ -1333,7 +1333,7 @@
 				"body": [
 					"すぎる liga-se ao radical da forma ます do verbo (食べすぎる, 飲みすぎる) e ao radical do adjetivo: tira-se o い (小さい → 小さすぎる) ou o な (静か → 静かすぎる). いい passa a よすぎる e ない passa a なさすぎる. O próprio すぎる é um verbo る: すぎます, すぎました, すぎて. O radical すぎ é também um nome: 飲みすぎに気をつけて (cuidado para não beber demais).",
 					"Significa «demasiado» ou «demais» e normalmente sugere um problema: この靴は小さすぎます (estes sapatos são demasiado pequenos, por isso não servem). A forma te すぎて dá muitas vezes a razão de um mau resultado: 辛すぎて飲めません.",
-					"O exemplo de contraste usa とても (muito), que apenas reforça o adjetivo. とても明るい é um elogio, enquanto 明るすぎる significaria que a sala tem uma luz incómoda.",
+					"O exemplo de contraste usa とても (muito), que apenas reforça o adjetivo. とても明るい é um elogio, enquanto 明るすぎる significaria que a sala tem luz a mais, a ponto de incomodar.",
 					"Um erro frequente é manter o い do adjetivo (×小さいすぎる); tira-se: 小さすぎる."
 				],
 				"examples": [
@@ -2792,7 +2792,7 @@
 				],
 				"body": [
 					"Ambos vêm depois da forma simples (読む, 読んだ, 遊んでいる) e fazem dela um nome que pode levar は, が, を: 魚を釣るのが上手です, 写真を撮ることです. Um adjetivo な leva な antes deles (静かなのが好き), um nome leva なの (学生なのを). Em português, este papel cabe muitas vezes ao infinitivo sozinho (gosto de ler); em japonês, o verbo precisa de の ou こと.",
-					"Muitas vezes são ambos possíveis (料理を作るのが好き / 作ることが好き), mas alguns contextos exigem um deles. の usa-se com o que se percebe diretamente (見える, 聞こえる, 見る) e com verbos como 手伝う e 待つ: 遊んでいるのが見えます, 宿題をするのを手伝いました. こと usa-se antes de です nas definições (趣味は〜ことです), em expressões fixas (ことができる, ことがある) e com verbos de comunicar e decidir: 休むことを伝えてください.",
+					"Muitas vezes são ambos possíveis (料理を作るのが好き / 作ることが好き), mas alguns contextos exigem um deles. の usa-se com o que se capta diretamente pelos sentidos (見える, 聞こえる, 見る) e com verbos como 手伝う e 待つ: 遊んでいるのが見えます, 宿題をするのを手伝いました. こと usa-se antes de です nas definições (趣味は〜ことです), em expressões fixas (ことができる, ことがある) e com verbos de comunicar e decidir: 休むことを伝えてください.",
 					"O exemplo de contraste usa もの (uma coisa), que designa um objeto concreto, não uma ação: 温かいものが飲みたい significa que se quer beber algo quente. こと faria disso um assunto abstrato, que não se pode beber.",
 					"Um erro frequente é terminar uma definição com の: 趣味は写真を撮るのです soa pouco natural à maioria dos falantes; antes de です, no fim de uma definição, usa-se こと: 趣味は写真を撮ることです."
 				],

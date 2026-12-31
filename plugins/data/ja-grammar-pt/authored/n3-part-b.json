@@ -522,7 +522,7 @@
 					"V (forma de dicionário) / Adj. 代わりに"
 				],
 				"body": [
-					"Depois de um nome usa-se の代わりに: 部長の代わりに (em vez do chefe de departamento), 米の代わりに (em vez de arroz). Depois de um verbo ou adjetivo na forma simples, 代わりに significa «em vez de fazer» (電話する代わりに、メールを送った) ou «em troca de» (英語を教える代わりに、日本語を教えてもらった). Com adjetivos, serve muitas vezes para compensar um ponto mau com um bom: 駅から遠い代わりに、家賃が安い.",
+					"Depois de um nome usa-se の代わりに: 部長の代わりに (em vez do chefe de departamento), 米の代わりに (em vez de arroz). Depois de um verbo ou adjetivo na forma simples (os adjetivos em な levam な), 代わりに significa «em vez de fazer» (電話する代わりに、メールを送った) ou «em troca de» (英語を教える代わりに、日本語を教えてもらった). Com adjetivos, serve muitas vezes para compensar um ponto mau com um bom: 駅から遠い代わりに、家賃が安い.",
 					"O exemplo de contraste usa ために, que indica uma finalidade: 試験に合格するために、毎晩勉強している. ために diz para que serve uma coisa; 代わりに diz o que uma coisa substitui.",
 					"Um erro frequente é esquecer の depois de um nome. 部長代わりに não é a forma habitual; diz-se 部長の代わりに."
 				],
@@ -1606,7 +1606,7 @@
 						"id": "n3-koto-wa-nai-5",
 						"text": "君が謝ることはないよ。",
 						"reading": "きみがあやまることはないよ。",
-						"translation": "Não és tu que tens de pedir desculpa, não é preciso.",
+						"translation": "Tu não precisas de pedir desculpa.",
 						"focus": "ことは",
 						"distractors": [
 							"ものは",
@@ -3463,7 +3463,7 @@
 						"id": "n3-marude-you-da-3",
 						"text": "彼は、まるで何も知らないような顔をしていた。",
 						"reading": "かれは、まるでなにもしらないようなかおをしていた。",
-						"translation": "Ele estava com cara de quem não sabia absolutamente nada.",
+						"translation": "Ele fazia uma cara como se não soubesse absolutamente nada.",
 						"focus": "ような",
 						"distractors": [
 							"ように",

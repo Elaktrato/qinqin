@@ -24,7 +24,7 @@
 						"id": "n2-ageku-1",
 						"text": "三時間も迷ったあげく、何も買わなかった。",
 						"reading": "さんじかんもまよったあげく、なにもかわなかった。",
-						"translation": "Depois de hesitar durante três horas, acabei por não comprar nada.",
+						"translation": "Depois de hesitar durante três horas inteiras, acabei por não comprar nada.",
 						"focus": "あげく",
 						"distractors": [
 							"うちに",
@@ -587,7 +587,7 @@
 						"id": "n2-osoregaaru-5",
 						"text": "個人情報が外部に漏れるおそれはありません。",
 						"reading": "こじんじょうほうががいぶにもれるおそれはありません。",
-						"translation": "Não há risco de os dados pessoais serem divulgados para o exterior.",
+						"translation": "Não há risco de fuga de dados pessoais para o exterior.",
 						"focus": "おそれは",
 						"distractors": [
 							"おそれを",
@@ -956,7 +956,7 @@
 						"id": "n2-kaneru-5",
 						"text": "決めかねているなら、もう少し待ちましょう。",
 						"reading": "きめかねているなら、もうすこしまちましょう。",
-						"translation": "Se não te consegues decidir, vamos esperar mais um pouco.",
+						"translation": "Se não consegue decidir-se, vamos esperar mais um pouco.",
 						"focus": "決めかねて",
 						"distractors": [
 							"決めかねなくて",
@@ -1223,7 +1223,7 @@
 						"id": "n2-karatoitte-6",
 						"text": "安くても、要らないものは買わない。",
 						"reading": "やすくても、いらないものはかわない。",
-						"translation": "Mesmo que seja barato, não compro o que não preciso.",
+						"translation": "Mesmo que seja barato, não compro aquilo de que não preciso.",
 						"focus": "ても",
 						"distractors": [
 							"ので",
@@ -1399,7 +1399,7 @@
 				],
 				"body": [
 					"Depois da forma た, きり significa que a ação aconteceu e que a situação ficou parada aí: 会ったきり連絡を取っていない (encontrei-o e ficou por aí), 出かけたきりまだ帰ってこない. A segunda oração é geralmente negativa ou descreve um estado que não mudou. 寝たきり é uma palavra fixa para «acamado». Depois de números e de alguns nomes, きり significa «só»: 二人きり, 一度きり; っきり é a variante mais enfática, própria da fala (一度っきり).",
-					"O exemplo de contraste usa まま, que diz que um estado fica como está enquanto acontece outra coisa (窓を開けたまま寝てしまった). まま põe o foco no estado inalterado durante outra ação; たきり sublinha que nada se seguiu. Um erro frequente é usar きり com a forma de dicionário (出かけるきり): no sentido de «desde então», leva sempre a forma た."
+					"O exemplo de contraste usa まま, que diz que um estado fica como está enquanto acontece outra coisa (窓を開けたまま寝てしまった). まま põe o foco no estado inalterado durante outra ação; たきり sublinha que nada se seguiu. Um erro frequente é usar きり com a forma de dicionário (出かけるきり): no sentido de «desde então», o verbo vai sempre para a forma た."
 				],
 				"examples": [
 					{
@@ -2027,7 +2027,7 @@
 						"id": "n2-sai-nisaishite-1",
 						"text": "お降りの際は、足元にご注意ください。",
 						"reading": "おおりのさいは、あしもとにごちゅういください。",
-						"translation": "Ao sair, tenha atenção onde põe os pés.",
+						"translation": "Ao sair, veja onde põe os pés, por favor.",
 						"focus": "際",
 						"distractors": [
 							"間",
@@ -2270,7 +2270,7 @@
 					"N + 次第で / 次第では + resultado"
 				],
 				"body": [
-					"Aqui, 次第 junta-se diretamente a um nome: 君の努力次第だ, 天気次第で, やる気次第では. 次第だ termina a frase («depende de N»); 次第で liga a um resultado que varia conforme N; 次第では destaca um dos resultados possíveis («dependendo de N, até pode…»). O sujeito é muitas vezes uma pergunta introduzida por かどうかは ou um tópico como 料理の味は. Em português dizemos «depende de»; em japonês não se põe nenhuma partícula entre o nome e 次第.",
+					"Aqui, 次第 junta-se diretamente a um nome: 君の努力次第だ, 天気次第で, やる気次第では. 次第だ termina a frase («depende de N»); 次第で liga a um resultado que varia conforme N; 次第では destaca um dos resultados possíveis («dependendo de N, até pode…»). O sujeito é muitas vezes uma pergunta indireta terminada em かどうかは ou um tópico como 料理の味は. Em português dizemos «depende de»; em japonês não se põe nenhuma partícula entre o nome e 次第.",
 					"O exemplo de contraste usa o advérbio 次第に, «gradualmente» (空が次第に明るくなってきた), que nada tem a ver com dependência. A lição anterior, radical da forma ます + 次第, significa «assim que». Um erro frequente é pôr の entre o nome e 次第 (天気の次第で)."
 				],
 				"examples": [
@@ -2887,7 +2887,7 @@
 				"title": "たところ: quando fiz…, verifiquei que",
 				"summary": "V-た + ところ diz que quem fala fez algo e depois descobriu alguma coisa ou obteve um resultado: 相談したところ、親切に教えてくれた.",
 				"pattern": [
-					"V-た + ところ、resultado / descoberta"
+					"V-た + ところ, resultado / descoberta"
 				],
 				"body": [
 					"たところ usa a forma た. A primeira parte é uma ação que alguém realizou (telefonar, perguntar, verificar, ir); a segunda é o que descobriu ou o que aconteceu em resposta, no passado: 駅に電話したところ、財布が届いていた. O resultado pode ser bom, mau ou surpreendente, e quem fala não o controla. É um pouco formal e comum em relatos e narrativas.",
@@ -3290,7 +3290,7 @@
 						"id": "n2-teirai-1",
 						"text": "日本に来て以来、ずっとこの町に住んでいる。",
 						"reading": "にほんにきていらい、ずっとこのまちにすんでいる。",
-						"translation": "Desde que vim para o Japão, vivo sempre nesta cidade.",
+						"translation": "Desde que vim para o Japão, tenho vivido sempre nesta cidade.",
 						"focus": "以来",
 						"distractors": [
 							"以上",

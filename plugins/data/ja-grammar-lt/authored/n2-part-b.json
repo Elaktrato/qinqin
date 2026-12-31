@@ -9,7 +9,7 @@
 			"lesson": {
 				"id": "n2-te-tamaranai",
 				"level": "n2",
-				"title": "てしょうがない / てたまらない / てならない: nepakeliamai, negaliu nesijausti",
+				"title": "てしょうがない / てたまらない / てならない: nepakeliamai, neįmanoma nejausti",
 				"summary": "Pridėtos prie jausmą ar pojūtį reiškiančio žodžio て formos, šios trys pabaigos rodo, kad jausmas toks stiprus, jog kalbėtojas negali jo nei pakelti, nei nuslopinti.",
 				"pattern": [
 					"V-て / A-くて / Na-で + しょうがない (しかたがない)",
@@ -166,7 +166,7 @@
 						"id": "n2-to-iu-yori-2",
 						"text": "彼は友人というより兄のような存在だ。",
 						"reading": "かれはゆうじんというよりあにのようなそんざいだ。",
-						"translation": "Jis man veikiau kaip vyresnis brolis nei draugas.",
+						"translation": "Jis man veikiau kaip vyresnysis brolis nei draugas.",
 						"focus": "というより",
 						"distractors": [
 							"に反して",
@@ -544,7 +544,7 @@
 						"id": "n2-dokoro-dewanai-2",
 						"text": "頭が痛くて、勉強するどころじゃなかった。",
 						"reading": "あたまがいたくて、べんきょうするどころじゃなかった。",
-						"translation": "Taip skaudėjo galvą, kad buvo ne iki mokslų.",
+						"translation": "Taip skaudėjo galvą, kad apie mokymąsi negalėjo būti nė kalbos.",
 						"focus": "どころじゃなかった",
 						"distractors": [
 							"どころかった",
@@ -578,7 +578,7 @@
 						"id": "n2-dokoro-dewanai-4",
 						"text": "店が混んでいて、ゆっくり食事するどころではなかった。",
 						"reading": "みせがこんでいて、ゆっくりしょくじするどころではなかった。",
-						"translation": "Restorane buvo tiek žmonių, kad apie ramų pavalgymą nebuvo nė kalbos.",
+						"translation": "Restorane buvo tiek žmonių, kad ramiai pavalgyti buvo neįmanoma.",
 						"focus": "どころでは",
 						"distractors": [
 							"どころか",
@@ -644,7 +644,7 @@
 					"A-くない / N・Na でない + ことはない"
 				],
 				"body": [
-					"Imama veiksmažodžio ない forma (食べられない, 歩けない, 分からない), い būdvardžių くない, daiktavardžių ir な būdvardžių でない, o tada pridedama ことはない. Dvigubas neiginys reiškia nenorų „taip“: padaryti galima, suprasti galiu, bet… Po jo dažnai eina sakinys su が arba けど, kuriame pasakoma išlyga. こともない skamba dar dvejojamiau. Lietuviškai dvigubas neiginys dažnai neiginį tik sustiprina („niekas neatėjo“), o čia vienas neiginys panaikina kitą.",
+					"Imama veiksmažodžio ない forma (食べられない, 歩けない, 分からない), い būdvardžių くない, daiktavardžių ir な būdvardžių でない, o tada pridedama ことはない. Dvigubas neiginys reiškia nenorų „taip“: padaryti galima, suprasti galiu, bet… Po jo dažnai eina sakinys su が arba けど, kuriame pasakoma išlyga. こともない skamba dar dvejojamiau. Lietuviškai dvigubas neiginys dažnai lieka paprastu neiginiu („niekas neatėjo“), o čia vienas neiginys panaikina kitą.",
 					"Dažna klaida – praleisti ない ir parašyti 食べられることはない: tai reiškia visai ką kita (nėra jokios galimybės, kad pavyks suvalgyti).",
 					"Priešpriešos pavyzdyje pavartota vien ことはない po žodyninės formos (心配することはない): ji reiškia „nėra reikalo“. Tik tada, kai prieš ją eina ない forma, posakis reiškia „negalima sakyti, kad ne“."
 				],
@@ -653,7 +653,7 @@
 						"id": "n2-nai-koto-wa-nai-1",
 						"text": "刺身は食べられないことはないが、あまり好きではない。",
 						"reading": "さしみはたべられないことはないが、あまりすきではない。",
-						"translation": "Negaliu sakyti, kad sašimio nevalgau, bet nelabai jį mėgstu.",
+						"translation": "Sašimį gal ir galiu valgyti, bet nelabai jį mėgstu.",
 						"focus": "ないことはない",
 						"distractors": [
 							"ることはない",
@@ -1413,7 +1413,7 @@
 				"body": [
 					"に沿って eina po daiktavardžio, reiškiančio ką nors ilgo (川, 道), arba po plano, politikos ar pageidavimo, kurio laikomasi: 計画に沿って, ご要望に沿って. に基づいて eina po šaltinį ar pagrindą reiškiančio daiktavardžio: 調査の結果, 事実, 法律, 実話. Prieš daiktavardį jos virsta に沿った ir に基づいた (事実に基づいた記事). に基づいている nusako, kuo kas nors paremta. Abi dažnos oficialiuose tekstuose.",
 					"Kalbant apie planus ir taisykles, jų vartosena iš dalies sutampa, bet tikrai linijai tinka tik に沿って: 川に基づいて yra klaida. Dažnai klystama dėl dalelytės: čia visada に, niekada を.",
-					"Priešpriešos pavyzdyje pavartota にわたって (この調査は全国にわたって行われた): ji apima visą laikotarpio ar teritorijos ilgį. に沿って eina palei liniją ar pagal planą ir trukmės nereiškia."
+					"Priešpriešos pavyzdyje pavartota にわたって (この調査は全国にわたって行われた): ji apima visą laikotarpį ar visą teritoriją. に沿って eina palei liniją ar pagal planą ir trukmės nereiškia."
 				],
 				"examples": [
 					{
@@ -2571,7 +2571,7 @@
 					"とはいうものの"
 				],
 				"body": [
-					"Veiksmažodžiai ir い būdvardžiai eina paprastąja forma, dažnai būtojo laiko (取ったものの, 小さいものの); な būdvardžiai gauna な arba である, daiktavardžiai – である. Antrojoje dalyje pasakoma kas nors netikėta arba ko pritrūko: teises gavau, bet beveik nevairuoju, žinau, bet negaliu mesti. とはいうものの (春とはいうものの) reiškia „nors ir sakoma, kad A“.",
+					"Veiksmažodžiai ir い būdvardžiai eina paprastąja forma, dažnai būtojo laiko (取ったものの, 小さいものの); な būdvardžiai gauna な arba である, daiktavardžiai – である. Antrojoje dalyje pasakoma kas nors netikėta arba ko pritrūko: vairuotojo pažymėjimą gavau, bet beveik nevairuoju, žinau, bet negaliu mesti. とはいうものの (春とはいうものの) reiškia „nors ir sakoma, kad A“.",
 					"Dažna klaida – antrojoje dalyje reikšti ateities planą ar prašymą; ものの jungia du faktus.",
 					"Priešpriešos pavyzdyje pavartota のに (せっかく作ったのに), kuri prideda nusivylimą ar priekaištą. ものの santūresnė ir neutralesnė, labiau tinka rašytinei kalbai negu stipriems jausmams. Lietuviškas „nors“ šio skirtumo neparodo."
 				],
@@ -2917,7 +2917,7 @@
 						"id": "n2-wake-ni-wa-ikanai-6",
 						"text": "あんなに練習したのだから、負けるわけがない。",
 						"reading": "あんなにれんしゅうしたのだから、まけるわけがない。",
-						"translation": "Juk tiek treniravomės – niekaip negalime pralaimėti.",
+						"translation": "Juk tiek treniravomės – niekaip nepralaimėsime.",
 						"focus": "わけがない",
 						"distractors": [
 							"わけをない",
@@ -3382,7 +3382,7 @@
 						"id": "n2-uru-3",
 						"text": "考え得る限りの方法を試した。",
 						"reading": "かんがえうるかぎりのほうほうをためした。",
-						"translation": "Išbandžiau visus įmanomus sugalvoti būdus.",
+						"translation": "Išbandžiau visus būdus, kokius tik įmanoma sugalvoti.",
 						"focus": "考え",
 						"distractors": [
 							"考える",

@@ -1,0 +1,2085 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "The conditional: norėčiau, dirbčiau",
+			"lesson": {
+				"id": "b1-conditional",
+				"level": "b1",
+				"title": "条件法:norėčiau、dirbčiau",
+				"summary": "条件法は不定詞から作ります。-tiを取って、-čiau、-tum、-tų、-tume、-tumėteを付けます。「〜するだろう(に)」「〜したいのですが」などの意味を表し、頼みごとを丁寧にします。Norėčiau kavos(コーヒーをいただきたいのですが)、Ar galėtumėte padėti?(手伝っていただけますか)",
+				"pattern": [
+					"不定詞から-tiを取る + čiau, tum, tų, tume, tumėte, tų:dirbčiau, dirbtum, dirbtų",
+					"丁寧な頼み方:Norėčiau kavos. Ar galėtumėte man padėti?",
+					"助言:Tu turėtum daugiau ilsėtis."
+				],
+				"body": [
+					"条件法は、現実そのものではなく「(もしそうなら)〜するだろう」と考えていることや、控えめな希望を表す形です。日本語ではこれだけを表す活用形はなく、「〜だろう」「〜のに」「〜たいのですが」などで言い分けます。作り方はとてもやさしく、不定詞から直接作れます。-tiを取って、人称語尾を付けるだけです。dirbti(働く)なら、aš dirbčiau(私は働くだろう)、tu dirbtum、jis、ji、jie、josはdirbtų、mes dirbtume、jūs dirbtumėteとなります。現在形がどんな形の動詞でも、作り方は変わりません。norėti(欲しい、〜したい)はnorėčiau、galėti(できる)はgalėčiau、būti(〜である、いる)はbūčiau、važiuoti(乗り物で行く)はvažiuotume、skaityti(読む)はskaitytųです。ほかの時制と同じく、3人称は「彼」「彼女」「彼ら」のどれでも1つの形です。「私たち」には、文法書にdirbtumėmeという長い形も載っています。これも正しい形ですが、いちばんよく耳にするのはdirbtumeです。否定のne-は、いつものように動詞に付けて書きます。nedirbčiau(私は働かないだろう)。",
+					"日常でまず役立つのは、丁寧な言い方としての使い方です。noriu(欲しい)は友だち相手なら問題ありませんが、店やカフェ、知らない人の前では、norėčiau(いただきたいのですが)と和らげます。Norėčiau kavos(コーヒーをいただきたいのですが)。kavosが属格であることに注意しましょう。Noriu kavosで見たとおり、norėti(欲しい)は、欲しいものを属格にします。「〜を」だからといって対格にしないようにしてください。質問も同じ方法で丁寧になります。Ar galėtumėte man padėti?(手伝っていただけますか) Ar galėtum atidaryti langą?(窓を開けてもらえる?) Ką jūs man patartumėte?(何を勧めてくださいますか) -tumėteの付くjūsの形は、よく知らない1人の相手に対する丁寧な言い方です。",
+					"turėti(持っている)の条件法は「〜したほうがいい、〜すべきだ」という意味になります。Tu turėtum daugiau ilsėtis(君はもっと休んだほうがいい)。reikėtų(〜する必要があるだろう)も同じように使い、こちらは人を与格にします。Tau reikėtų pailsėti(君は一休みしたほうがいい)。どちらも、turi(〜しなければならない)やreikia(〜する必要がある)より柔らかい言い方です。条件法は、別の状況なら起こるはずのことを言うために、単独でも使えます。Jie niekada taip nepasakytų(彼らなら決してそんなことは言わないだろう)。Būtų gerai(そうだといいのですが)は、とてもよく使う決まり文句です。jei(もし)を使う条件文には、別の課があります。",
+					"気をつけたいのは、過去の習慣です。「小さいころは、よく外で遊んだものだ」のように過去に繰り返したことを言うとき、リトアニア語では条件法を決して使いません。過去に繰り返した行為は、-davoの付く習慣過去で表します。これには別の課があります。Kai buvau mažas, dažnai žaisdavau kieme(小さいころ、私はよく庭で遊んでいた)。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditional-1",
+						"text": "Aš norėčiau puodelio kavos su pienu.",
+						"translation": "私はミルク入りのコーヒーを1杯いただきたいのですが。",
+						"focus": "norėčiau",
+						"distractors": [
+							"norėtų",
+							"norėtum",
+							"norėtumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-2",
+						"text": "Atsiprašau, ar jūs galėtumėte man padėti?",
+						"translation": "すみません、手伝っていただけますか。",
+						"focus": "galėtumėte",
+						"distractors": [
+							"galėtume",
+							"galėčiau",
+							"galėtum"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-3",
+						"text": "Mes mielai važiuotume prie jūros.",
+						"translation": "私たちは喜んで海辺へ行くのですが。",
+						"focus": "važiuotume",
+						"distractors": [
+							"važiuočiau",
+							"važiuotų",
+							"važiuotumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-4",
+						"text": "Tu turėtum daugiau ilsėtis.",
+						"translation": "君はもっと休んだほうがいいよ。",
+						"focus": "turėtum",
+						"distractors": [
+							"turėčiau",
+							"turėtų",
+							"turėtumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-5",
+						"text": "Jie niekada taip nepasakytų.",
+						"translation": "彼らなら決してそんなことは言わないだろう。",
+						"focus": "nepasakytų",
+						"distractors": [
+							"nepasakyčiau",
+							"nepasakytume",
+							"pasakytų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-6",
+						"text": "Kokią knygą jūs man patartumėte?",
+						"translation": "あなたなら私にどの本を勧めてくださいますか。",
+						"focus": "patartumėte",
+						"distractors": [
+							"patartume",
+							"patarčiau",
+							"patartų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-7",
+						"text": "Kai buvau mažas, dažnai žaisdavau kieme.",
+						"translation": "小さいころ、私はよく庭で遊んだものだ。",
+						"focus": "žaisdavau",
+						"distractors": [
+							"žaisčiau",
+							"žaistų",
+							"žaistum"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"norėti",
+					"galėti",
+					"turėti",
+					"būti"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Real conditions: jei, jeigu",
+			"lesson": {
+				"id": "b1-if-real",
+				"level": "b1",
+				"title": "現実的な条件:jei、jeigu",
+				"summary": "jeiとjeigu(もし)は、実際に起こりうる条件を表します。未来の条件なら、jeiの後ろも未来形にします。Jei lis, liksime namie(雨が降ったら、私たちは家にいます)。一般的に成り立つことには現在形を使います。",
+				"pattern": [
+					"Jei / Jeigu + 未来形、未来形:Jei lis, liksime namie.",
+					"Jei + 現在形、現在形:Jei lyja, mes važiuojame autobusu.",
+					"Jei + 現在形か過去形、命令形:Jei pavargai, pailsėk."
+				],
+				"body": [
+					"jeiとjeiguはどちらも「もし〜なら」という意味で、入れ替えて使えます。jeiのほうが短く、書き言葉ではやや多く使われます。話し言葉ではjeiguもまったく同じように使えます。どちらも現実的な条件、つまり本当にそうなるかもしれない条件を表します。jeiの節は前にも後ろにも置けます。主節との間には必ずコンマを打ちます。Jei lis, liksime namie(雨が降ったら、私たちは家にいます)とも、Liksime namie, jei lisとも言えます。",
+					"日本語話者が注意したいのは時制です。日本語の「降ったら」「降れば」の形からは、未来のことかどうかは分かりません。リトアニア語では、未来の条件ならjeiの後ろの動詞も未来形にし、結果のほうもふつう未来形にします。Jei rytoj lis, liksime namie(明日雨が降ったら、私たちは家にいます)では、lisがlyti(雨が降る)の未来形、liksimeがlikti(残る、とどまる)の未来形です。Jeigu tu vakare turėsi laiko, paskambink man(今晩時間があったら、電話して)のturėsiは、「君は持つだろう」という未来形です。Jei rytoj lyjaと現在形で言っても通じますし、くだけた会話では現在形を耳にすることもありますが、標準的なのは未来形なので、未来形を使いましょう。「降ったら」の「た」につられて過去形にしないことも大切です。",
+					"現在形は、今のことや、一般にいつも起こることを条件にするときに使います。習慣や一般的な事実なら、両方の節が現在形です。Jei lyja, mes visada važiuojame autobusu(雨が降っていれば、私たちはいつもバスで行きます)。今この時点のことが条件なら、結果には命令形や提案がよく来ます。Jei nori, galime eiti kartu(よかったら、一緒に行けるよ)。もう起こったかもしれないことが条件なら、過去形も使えます。Jei pavargai, pailsėk(疲れたなら、休みなさい)。pavargaiは、文字どおりには「君は疲れた」という過去形です。話し言葉では、主節をtai(それなら)で始めることもあります。Jei nenori, tai neik(行きたくないなら、行かなくていいよ)。",
+					"jeiと、「〜かどうか」を表すarは区別しましょう。「はい」か「いいえ」で答える質問を文の中に入れるときはarを使い、jeiは決して使いません。Nežinau, ar jis ateis(彼が来るかどうか分からない)は、来るか来ないかを問題にしています。Jei jis ateis, pasakyk man(彼が来たら、私に教えて)は条件を述べています。日本語で「〜かどうか」と言えるならar、「〜たら、〜なら」ならjeiと考えると、間違えにくくなります。間接疑問文には別の課があり、条件法を使う非現実的な条件にも別の課があります。"
+				],
+				"examples": [
+					{
+						"id": "b1-if-real-1",
+						"text": "Jei rytoj lis, liksime namie.",
+						"translation": "明日雨が降ったら、私たちは家にいます。",
+						"focus": "lis",
+						"distractors": [
+							"lyti",
+							"lijo",
+							"lytų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-2",
+						"text": "Jeigu tu vakare turėsi laiko, paskambink man.",
+						"translation": "今晩時間があったら、電話して。",
+						"focus": "turėsi",
+						"distractors": [
+							"turėsiu",
+							"turės",
+							"turėsite"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-3",
+						"text": "Jei lyja, mes visada važiuojame autobusu.",
+						"translation": "雨が降っていれば、私たちはいつもバスで行きます。",
+						"focus": "važiuojame",
+						"distractors": [
+							"važiuojate",
+							"važiuoja",
+							"važiuoti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-4",
+						"text": "Jei pavargai, pailsėk.",
+						"translation": "疲れたなら、休みなさい。",
+						"focus": "pailsėk",
+						"distractors": [
+							"pailsėti",
+							"pailsėjo",
+							"pailsėjau"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-5",
+						"text": "Jeigu per pamoką ko nors nesuprasite, paklauskite mokytojo.",
+						"translation": "授業中に何か分からないことがあったら、先生に聞いてください。",
+						"focus": "Jeigu",
+						"distractors": [
+							"Ar",
+							"Bei",
+							"Nors"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-6",
+						"text": "Jei bus šilta, mes eisime maudytis.",
+						"translation": "暖かかったら、私たちは泳ぎに行きます。",
+						"focus": "eisime",
+						"distractors": [
+							"eiti",
+							"ėjome",
+							"eisite"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-real-7",
+						"text": "Nežinau, ar jis ateis.",
+						"translation": "彼が来るかどうか、私は知りません。",
+						"focus": "ar",
+						"distractors": [
+							"jei",
+							"jeigu",
+							"kai"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jei",
+					"jeigu"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Unreal conditions: jei + conditional",
+			"lesson": {
+				"id": "b1-if-unreal",
+				"level": "b1",
+				"title": "非現実的な条件:jei + 条件法",
+				"summary": "事実に反する条件や、起こりそうにない条件では、両方の節を条件法にします。Jei turėčiau laiko, važiuočiau(時間があれば、行くのに)。過去のことなら、能動過去分詞を加えます。būčiau žinojęs(私が知っていたら)。",
+				"pattern": [
+					"Jei + 条件法、条件法:Jei turėčiau laiko, važiuočiau.",
+					"過去:Jei būčiau žinojęs, būčiau atėjęs.",
+					"比較(現実的な条件):Jei turėsiu laiko, važiuosiu."
+				],
+				"body": [
+					"条件が想像上のもの、今の事実に反するもの、起こりそうにないものであるとき、リトアニア語では両方の節に条件法を使います。日本語では「時間があれば、行くのに」のように、文末の「のに」などで現実とは違うことを示しますが、リトアニア語では動詞の形がそれを示します。Jei turėčiau laiko, važiuočiau į kalnus(時間があれば、山へ行くのに)では、turėčiau(持っていれば)もvažiuočiau(行くだろう)も条件法です。どの人称でも同じです。Jeigu tu mokėtum vairuoti, galėtum mane pavežti(君が運転できれば、私を乗せていけるのに)。Jei būtų šilčiau, mes sėdėtume lauke(もっと暖かければ、私たちは外に座るのに)。未来形や現在形を混ぜてはいけません。Jei turėčiau laiko, važiuosiuは間違いです。",
+					"節の順番は自由で、間にコンマを打ちます。Ką tu darytum, jei laimėtum milijoną?(100万当たったら、君は何をする?) 「私が君だったら」は、Jei aš būčiau tavo vietoje(文字どおりには「私が君の場所にいたら」)、または短くAš tavo vietojeと言います。Jei aš būčiau tavo vietoje, nesutikčiau(私が君だったら、承知しないだろう)。Būtų gerai(いいのですが)などの表現の後ろも同じ構文です。Būtų gerai, jei visi ateitų laiku(みんなが時間どおりに来てくれるといいのですが)。",
+					"「知っていたら、来たのに」のように、過去に実現しなかった条件には、būti(〜である)の条件法と能動過去分詞を使います。この分詞には別の課があり、主語の性と数に一致します。男性ならJei būčiau žinojęs, būčiau atėjęs anksčiau、女性ならJei būčiau žinojusi, būčiau atėjusi anksčiau(知っていたら、もっと早く来たのに)と言います。日本語では話し手の性別で動詞の形は変わらないので、忘れないようにしましょう。日常会話では、過去のことにも単純な条件法で済ませる人が多く、いつのことかは文脈で分かります。Jei žinočiau, ateičiau。",
+					"現実的な条件と比べてみましょう。こちらは直説法のままです。Jei rytoj turėsiu laiko, užeisiu pas tave(明日時間があったら、君のところに寄るよ)。話し手は、十分ありうることだと思っています。条件法を使ってJei rytoj turėčiau laiko, užeičiau pas taveと言うと、時間があるかどうか疑わしいと思っていることになります。どちらを選ぶかは、その条件がどのくらい実現しそうだと思うかで決まります。日本語の「時間があったら」はどちらの場合にも使えるので、自分がどちらのつもりで言うのかを考えてから形を選びましょう。"
+				],
+				"examples": [
+					{
+						"id": "b1-if-unreal-1",
+						"text": "Jei turėčiau daugiau laiko, važiuočiau į kalnus.",
+						"translation": "もっと時間があれば、私は山へ行くのに。",
+						"focus": "važiuočiau",
+						"distractors": [
+							"važiuosiu",
+							"važiuoti",
+							"važiuoju"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-2",
+						"text": "Jei būtų šilčiau, mes sėdėtume lauke.",
+						"translation": "もっと暖かければ、私たちは外に座るのに。",
+						"focus": "būtų",
+						"distractors": [
+							"būti",
+							"esame",
+							"būtume"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-3",
+						"text": "Jeigu tu mokėtum vairuoti, galėtum mane pavežti.",
+						"translation": "君が運転できれば、私を乗せていけるのに。",
+						"focus": "mokėtum",
+						"distractors": [
+							"mokėčiau",
+							"mokėtų",
+							"mokėtumėte"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-4",
+						"text": "Ką tu darytum, jei laimėtum milijoną?",
+						"translation": "もし100万当たったら、君は何をする?",
+						"focus": "darytum",
+						"distractors": [
+							"darysi",
+							"daryčiau",
+							"darytų"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-5",
+						"text": "Jei aš būčiau tavo vietoje, nesutikčiau.",
+						"translation": "私が君だったら、承知しないだろう。",
+						"focus": "nesutikčiau",
+						"distractors": [
+							"nesutinku",
+							"nesutikti",
+							"nesutiksiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-6",
+						"text": "Jei būčiau žinojusi, būčiau atėjusi anksčiau.",
+						"translation": "知っていたら、もっと早く来たのに。(話し手は女性)",
+						"focus": "atėjusi",
+						"distractors": [
+							"atėjęs",
+							"atėjo",
+							"ateiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-7",
+						"text": "Būtų gerai, jei visi ateitų laiku.",
+						"translation": "みんなが時間どおりに来てくれるといいのですが。",
+						"focus": "ateitų",
+						"distractors": [
+							"ateidami",
+							"ateiti",
+							"ateitum"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-unreal-8",
+						"text": "Jei rytoj turėsiu laiko, užeisiu pas tave.",
+						"translation": "明日時間があったら、君のところに寄るよ。",
+						"focus": "turėsiu",
+						"distractors": [
+							"turėčiau",
+							"turėjau",
+							"turėjo"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jei",
+					"jeigu"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Wishes and purpose: kad + conditional",
+			"lesson": {
+				"id": "b1-kad",
+				"level": "b1",
+				"title": "願いと目的:kad + 条件法",
+				"summary": "ほかの人に何かをしてほしいとき、頼むとき、その必要があるとき、また何のためかを言うとき、kad(〜ことを、〜ように)の後ろは条件法です。Noriu, kad tu ateitum(君に来てほしい)、Atėjau, kad padėčiau(手伝うために来た)。",
+				"pattern": [
+					"Noriu, kad tu ateitum. Prašau, kad atsakytumėte.",
+					"目的:Atėjau, kad padėčiau. Kalbėk lėčiau, kad visi suprastų.",
+					"主語が同じ場合:Noriu ateiti."
+				],
+				"body": [
+					"日本語では「来たい」と「来てほしい」を、「〜たい」と「〜てほしい」で言い分けます。リトアニア語では、ほかの人にしてほしいときはnorėtiの後ろに不定詞を置けず、kad(〜ことを)で始まる節が必要です。その節の動詞は条件法になります。Noriu, kad tu ateitum į mano gimtadienį(君に私の誕生日パーティーに来てほしい)。ateitumはateiti(来る)の条件法で、「君が来る」の形です。願う、頼む、必要だという意味の動詞や表現でも、同じ構文を使います。prašyti(頼む)ならMama prašo, kad vaikai grįžtų namo iki devynių(お母さんは子どもたちに、9時までに家に帰るように言っている)、reikia(必要だ)やsvarbu(大切だ)ならSvarbu, kad visi suprastų(みんなが理解することが大切だ)となります。主節の後ろのkadの前には、必ずコンマを打ちます。",
+					"kadの後ろの条件法は、頼みや命令を人に伝えるときにも使います。Pasakyk jam, kad man paskambintų(彼に、私に電話するように言って)は、Paskambink man!(私に電話して!)という命令を伝えるものです。Pasakyk jam, kad aš paskambinau(彼に、私が電話したと言って)と比べてみましょう。こちらは過去形を使った、ただの事実の伝達です。日本語の「〜するように言う」が条件法、「〜したと言う」が直説法に当たります。願いだけを独立した文で言うときは、kad tik(どうか〜ように)で始められます。Kad tik rytoj nelytų!(明日、雨が降りませんように!)",
+					"kadと条件法の組み合わせは、「〜ように、〜ために」という目的も表します。Kalbėk lėčiau, kad visi suprastų(みんなが分かるように、もっとゆっくり話して)。主語が同じ場合でも、kadと条件法は正しい言い方です。Atėjau, kad padėčiau tau(君を手伝うために来た)。移動の動詞の後ろでは、目的を不定詞だけで表すこともあります。こちらのほうが短く、とてもよく使われます。Atėjau tau padėti(君を手伝いに来た)。Einu pirkti duonos(パンを買いに行くところだ)。日本語の「〜しに行く、〜しに来る」に近い形です。",
+					"望む人と行う人が同じなら、kadは使わず、不定詞だけにします。日本語なら「〜たい」に当たる場合です。Jis nori išmokti vairuoti(彼は運転できるようになりたいと思っている)。kadの節が必要なのは、ほかの人が行う場合だけです。Jis nori, kad sūnus išmoktų vairuoti(彼は息子に運転できるようになってほしいと思っている)。また、「言う」「知っている」という意味の動詞の後ろでは、kadは単に「〜と、〜ことを」という意味で、動詞はふつうの時制になります。Žinau, kad tu ateisi(君が来ることは分かっている)。間接話法には別の課があります。"
+				],
+				"examples": [
+					{
+						"id": "b1-kad-1",
+						"text": "Noriu, kad tu ateitum į mano gimtadienį.",
+						"translation": "君に私の誕生日パーティーに来てほしい。",
+						"focus": "ateitum",
+						"distractors": [
+							"ateisi",
+							"ateiti",
+							"ateini"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-2",
+						"text": "Atėjau, kad padėčiau tau.",
+						"translation": "私は君を手伝うために来た。",
+						"focus": "padėčiau",
+						"distractors": [
+							"padėsiu",
+							"padėjau",
+							"padedu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-3",
+						"text": "Mama prašo, kad vaikai grįžtų namo iki devynių.",
+						"translation": "お母さんは子どもたちに、9時までに家に帰るように言っています。",
+						"focus": "grįžtų",
+						"distractors": [
+							"grįžta",
+							"grįš",
+							"grįžtume"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-4",
+						"text": "Pasakyk jam, kad man paskambintų.",
+						"translation": "彼に、私に電話するように言って。",
+						"focus": "paskambintų",
+						"distractors": [
+							"paskambinti",
+							"paskambinčiau",
+							"paskambinus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-5",
+						"text": "Kalbėk lėčiau, kad visi suprastų.",
+						"translation": "みんなが分かるように、もっとゆっくり話して。",
+						"focus": "suprastų",
+						"distractors": [
+							"supranta",
+							"suprasti",
+							"suprasiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-6",
+						"text": "Kad tik rytoj nelytų!",
+						"translation": "明日、どうか雨が降りませんように!",
+						"focus": "nelytų",
+						"distractors": [
+							"nelyti",
+							"nelyjant",
+							"nelijo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-kad-7",
+						"text": "Jis nori išmokti vairuoti.",
+						"translation": "彼は運転できるようになりたいと思っています。",
+						"focus": "išmokti",
+						"distractors": [
+							"išmoktų",
+							"išmoks",
+							"išmoko"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kad"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Reported speech with kad",
+			"lesson": {
+				"id": "b1-reported",
+				"level": "b1",
+				"title": "kadを使う間接話法",
+				"summary": "人の言ったことは、kad、または書き言葉的なjog(〜と)の後ろに続けて伝えます。時制は、話した人が使ったもののままです。Jis sakė, kad sergaは「彼は(今)病気だと言った」という意味で、元の言葉は「私は病気だ」です。日本語と同じ考え方です。",
+				"pattern": [
+					"Jis sakė: „Sergu.“ → Jis sakė, kad serga.",
+					"Ji parašė, kad atvažiuos rytoj.",
+					"kad = jog:Jis pasakė, jog vėluos."
+				],
+				"body": [
+					"人の言ったことを伝えるとき、リトアニア語では「言う」という意味の動詞、コンマ、kad(〜と)の順に並べます。使う動詞は、sakytiやpasakyti(言う)、rašyti(書く)、atsakyti(答える)、pranešti(知らせる、報じる)などです。日本語の「〜と」は伝える内容の後ろに付きますが、kadは内容の前に来ます。書き言葉ではjogも見かけます。意味はkadと同じで、少し改まった感じになります。Jis pasakė, jog vėluos dešimt minučių(彼は10分遅れると言った)。kadは省けず、その前のコンマも必要です。",
+					"大切なのは、元の言葉の時制をそのまま保つことです。日本語でも「彼は病気だと言った」の「病気だ」は現在の形のままなので、この点は日本語話者には分かりやすいでしょう。変えるのは人称です。Jonas sakė: „Sergu.“(ヨナスは「私は病気だ」と言った)は、Jonas sakė, kad serga(ヨナスは病気だと言った)になります。話した時点でヨナスは病気だったので、sergaは現在形です。同じように、未来形は未来形のままです。Ji parašė, kad atvažiuos rytoj(彼女は明日来ると書いてきた)。その時点ですでに起こっていたことなら、過去形のままです。Jis sakė, kad vakar sirgo(彼は昨日病気だったと言った)。",
+					"ですから、「彼はカウナスに住んでいると言った」は、言った時点で住んでいたのなら、現在形のgyvenaを使ってJis sakė, kad gyvena Kauneとなります。Jis sakė, kad gyveno Kauneは、それより前に住んでいた、つまり「住んでいたと言った」という意味です。ニュースでも同じです。Per radiją pranešė, kad rytoj snigs(ラジオで、明日は雪が降ると言っていた)のsnigsは未来形です。動詞の人称は、伝える人から見た形に変えます。日本語では動詞が人称で変わらないので、ここを忘れがちです。Aš nieko nežinau(私は何も知らない)は、Jis man atsakė, kad nieko nežino(彼は私に、何も知らないと答えた)になります。",
+					"直接話法では、コロンの後ろに、始まりは下、終わりは上に付くリトアニア語の引用符を使います。Mokytoja pasakė: „Egzaminas bus sunkus.“(先生は「試験は難しいですよ」と言った) 命令を伝えるときはkadと条件法を使います。Pasakyk jam, kad paskambintų(彼に電話するように言って)。これは願いの課で扱います。質問を伝えるときはarや疑問詞を使い、これにも別の課があります。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-1",
+						"text": "Jonas sakė, kad serga.",
+						"translation": "ヨナスは病気だと言いました。",
+						"focus": "serga",
+						"distractors": [
+							"sirgti",
+							"sergančio",
+							"sergant"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-2",
+						"text": "Ji parašė, kad atvažiuos rytoj.",
+						"translation": "彼女は明日来ると書いてきました。",
+						"focus": "atvažiuos",
+						"distractors": [
+							"atvažiuoti",
+							"atvažiavo",
+							"atvažiuodama"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-3",
+						"text": "Mokytoja pasakė, kad egzaminas bus sunkus.",
+						"translation": "先生は、試験は難しいだろうと言いました。",
+						"focus": "bus",
+						"distractors": [
+							"būsiu",
+							"būti",
+							"būsime"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-4",
+						"text": "Jis man atsakė, kad nieko nežino.",
+						"translation": "彼は私に、何も知らないと答えました。",
+						"focus": "nežino",
+						"distractors": [
+							"žino",
+							"nežinoti",
+							"nežinodamas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-5",
+						"text": "Per radiją pranešė, kad rytoj snigs.",
+						"translation": "ラジオで、明日は雪が降ると言っていました。",
+						"focus": "snigs",
+						"distractors": [
+							"snigo",
+							"sningant",
+							"snigti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-6",
+						"text": "Jis pasakė, jog vėluos dešimt minučių.",
+						"translation": "彼は10分遅れると言いました。",
+						"focus": "vėluos",
+						"distractors": [
+							"vėluodamas",
+							"vėluoti",
+							"vėluojant"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-7",
+						"text": "Jis sakė, kad gyvena Kaune.",
+						"translation": "彼はカウナスに住んでいると言いました。",
+						"focus": "gyvena",
+						"distractors": [
+							"gyventi",
+							"gyvenant",
+							"gyvendamas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"kad",
+					"jog"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Indirect questions: ar, kas, kur",
+			"lesson": {
+				"id": "b1-indirect-questions",
+				"level": "b1",
+				"title": "間接疑問文:ar、kas、kur",
+				"summary": "「はい」か「いいえ」で答える質問を文に入れるときはar(〜かどうか)で始め、jeiは決して使いません。ほかの質問では、kas、ką、kur、kada、kiekなどの疑問詞をそのまま使います。語順と時制はふつうの文と同じで、前にコンマを打ちます。",
+				"pattern": [
+					"Nežinau, ar jis ateis.",
+					"Paklausk, kur jis gyvena. Ar žinai, kiek kainuoja bilietas?",
+					"不定詞と:Nežinau, ką jam padovanoti."
+				],
+				"body": [
+					"間接疑問文とは、「彼が来るかどうか分からない」「どこに住んでいるか聞いて」のように、別の文の中に入った質問のことです。リトアニア語では、「はい」か「いいえ」で答える質問は、arで始まる節になります。直接の質問の初めに置くarと同じ語です。Ar jis ateis?(彼は来ますか)は、Nežinau, ar jis ateis(彼が来るかどうか分からない)になります。日本語の「か」「かどうか」は節の終わりに付きますが、arは節の初めに来ます。ここでjei(もし)は決して使いません。jeiは条件だけに使う語です。間接疑問文の前によく来るのは、žinoti(知っている)、klaustiとpaklausti(尋ねる)、nesuprasti(理解できない)、pasakyti(言う、教える)、įdomu(〜かなと思う。文字どおりには「興味深い」)などです。",
+					"ほかの質問では、疑問詞をそのまま使います。kas(だれ、何)、kur(どこ)、kada(いつ)、kodėl(なぜ)、kaip(どのように)、kiek(いくら、いくつ)、kuris(どの、どれ)です。Paklausk, kur jis gyvena(彼がどこに住んでいるか聞いて)。Jis paklausė, kada prasideda filmas(彼は映画がいつ始まるか尋ねた)。質問の「いつ」はkadaで、kaiではありません。kaiは「〜とき、〜たら」という時の節に使う語です。Kai grįšiu, paskambinsiu(帰ったら電話するね)。kasは、自分の節の中での役割に合わせて格が変わります。Nesuprantu, ką tu nori pasakyti(君が何を言いたいのか分からない)では、pasakyti(言う)の目的語なので、対格のkąになっています。",
+					"覚えることは多くありません。まず、時制をずらしません。Jis paklausė, kada prasideda filmasは「彼は映画がいつ始まるか尋ねた」という意味で、間接話法の課で見たのと同じく、prasidedaは現在形です。日本語の「始まるか尋ねた」と同じ考え方です。次に、語順は直接の質問やふつうの文と同じなので、何も並べ替えなくてかまいません。最後に、疑問詞のすぐ後ろに不定詞を置けます。日本語の「〜したらいいか、〜すべきか」に当たります。Nežinau, ką jam padovanoti(彼に何を贈ったらいいか分からない)、Nežinau, kur eiti(どこへ行ったらいいか分からない)。",
+					"間接疑問文と主節の間には、必ずコンマを打ちます。文の終わりはピリオドですが、主節そのものが質問なら疑問符です。Ar žinai, kiek kainuoja bilietas?(切符がいくらか知ってる?) jeiが正しい条件の文と比べてみましょう。Jei jis paskambins, pasakyk, kad manęs nėra(彼から電話があったら、私はいないと言って)。"
+				],
+				"examples": [
+					{
+						"id": "b1-indirect-questions-1",
+						"text": "Nežinau, ar jis ateis.",
+						"translation": "彼が来るかどうか、私は知りません。",
+						"focus": "ar",
+						"distractors": [
+							"jei",
+							"jeigu",
+							"kai"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-2",
+						"text": "Paklausk, kur jis gyvena.",
+						"translation": "彼がどこに住んでいるか聞いて。",
+						"focus": "kur",
+						"distractors": [
+							"kas",
+							"ką",
+							"kuris"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-3",
+						"text": "Ar žinai, kiek kainuoja bilietas?",
+						"translation": "切符がいくらか知ってる?",
+						"focus": "kiek",
+						"distractors": [
+							"kaip",
+							"kas",
+							"kurį"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-4",
+						"text": "Nesuprantu, ką tu nori pasakyti.",
+						"translation": "君が何を言いたいのか分からない。",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"kieno",
+							"kuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-5",
+						"text": "Jis paklausė, kada prasideda filmas.",
+						"translation": "彼は、映画がいつ始まるか尋ねました。",
+						"focus": "kada",
+						"distractors": [
+							"kai",
+							"ką",
+							"kas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-6",
+						"text": "Nežinau, ką jam padovanoti.",
+						"translation": "彼に何を贈ったらいいか分かりません。",
+						"focus": "ką",
+						"distractors": [
+							"kas",
+							"kam",
+							"kuo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indirect-questions-7",
+						"text": "Jei jis paskambins, pasakyk, kad manęs nėra.",
+						"translation": "彼から電話があったら、私はいないと言って。",
+						"focus": "Jei",
+						"distractors": [
+							"Ar",
+							"Kur",
+							"Kas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ar"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Definite adjectives: naujasis, baltoji",
+			"lesson": {
+				"id": "b1-definite-adj",
+				"level": "b1",
+				"title": "形容詞の限定形:naujasis、baltoji",
+				"summary": "形容詞には長い形、限定形があります。naujas → naujasis、nauja → naujoji。お互いに分かっている特定のものを指したり、決まった種類や固有の名前を表したりします。Naujieji metai(新年)、baltasis vynas(白ワイン)、juodoji duona(黒パン)。",
+				"pattern": [
+					"naujas → naujasis, nauja → naujoji;複数naujieji, naujosios",
+					"名前と種類:Naujieji metai, baltasis vynas, Didžioji Britanija",
+					"būtiの後ろで性質を言うときは、ふつうの形:Namas senas."
+				],
+				"body": [
+					"リトアニア語には、日本語と同じく冠詞がありません。その代わり、形容詞には長い形がもう一そろいあります。古い代名詞が語尾に溶け込んだ形で、限定形または代名詞形と呼ばれます。主格では、naujas(新しい)がnaujasisに、naujaがnaujojiになり、複数ではnaujiejiとnaujosiosになります。geras(よい)はgerasisとgeroji、gražus(美しい)はgražusisとgražiojiです。長い形もすべての格に変化し、代名詞の部分も変わります。男性形はnaujojo、naujajam、naująjį、naujuoju、naujajame、女性形はnaujosios、naujajai、naująją、naująja、naujojojeです(どちらも属格、与格、対格、具格、位格の順)。Naujųjų metųは複数属格です。",
+					"ふだん使うのは、ふつうの短い形です。Nusipirkau naują telefoną(新しい電話を買った)。限定形は、決まった種類や分類の名前になります。日本語で「白いワイン」ではなく「白ワイン」、「黒いパン」ではなく「黒パン」と一語で言うのに似ています。baltasis vynas(ワインの種類としての白ワイン)、juodoji duona(リトアニアのライ麦の黒パン)、Naujieji metai(祝日としての新年)などです。固有の名前にも多く使われます。Didžioji Britanija(イギリス、グレートブリテン)、Juodoji jūra(黒海)、本の題名のMažasis princas(『星の王子さま』。文字どおりには「小さな王子」)。こうした名前では、必ず長い形を使います。Laimingų Naujųjų metų!(よいお年を、新年おめでとう)には、naujiejiの複数属格が必要です。",
+					"限定形は、話し手も聞き手も知っている特定のものを指すときにも使います。ほかのものの中から選び出すことが多く、日本語の「青いほう」「赤いほう」に近い言い方です。Kurią suknelę pirksi, mėlynąją ar raudonąją?(どちらのワンピースを買うの、青いほう、それとも赤いほう?) ここでは形容詞だけが使われ、名詞は言わなくても分かります。人の集まりを表すときも同じです。jaunieji(若者たち、新郎新婦)。順序数も、日付や称号では長い形になります。pirmasis(第一の)、gruodžio dvidešimt trečioji(12月23日)。",
+					"使わない場合も2つ覚えておきましょう。まず、būti(〜である)の後ろで、どんなものかを述べるときは、ふつうの形だけを使います。Šis namas labai senas(この家はとても古い)と言い、senasisとは決して言いません。次に、「その新しい電話」のように特定のものの話だというだけで、長い形にしないでください。たいていはふつうの形容詞で十分です。長い形にすると、決まった種類である、またはお互いに分かっているものどうしを対比している、という意味が加わります。"
+				],
+				"examples": [
+					{
+						"id": "b1-definite-adj-1",
+						"text": "Laimingų Naujųjų metų!",
+						"translation": "新年おめでとうございます!",
+						"focus": "Naujųjų",
+						"distractors": [
+							"Naujajam",
+							"Naujieji",
+							"Naujuosius"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-2",
+						"text": "Prie žuvies tinka baltasis vynas.",
+						"translation": "魚には白ワインが合います。",
+						"focus": "baltasis",
+						"distractors": [
+							"baltoji",
+							"baltojo",
+							"baltieji"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-3",
+						"text": "Lietuviai labai mėgsta juodąją duoną.",
+						"translation": "リトアニア人は黒パンが大好きです。",
+						"focus": "juodąją",
+						"distractors": [
+							"juodoji",
+							"juodąjį",
+							"juodosios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-4",
+						"text": "Mano sesuo gyvena Didžiojoje Britanijoje.",
+						"translation": "私の姉はイギリスに住んでいます。",
+						"focus": "Didžiojoje",
+						"distractors": [
+							"Didžioji",
+							"Didžiąją",
+							"Didelėje"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-5",
+						"text": "Ar jau skaitei „Mažąjį princą“?",
+						"translation": "『星の王子さま』はもう読んだ?",
+						"focus": "Mažąjį",
+						"distractors": [
+							"Mažasis",
+							"Mažąją",
+							"Mažojo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-6",
+						"text": "Kurią suknelę pirksi, mėlynąją ar raudonąją?",
+						"translation": "どちらのワンピースを買うの、青いほう、それとも赤いほう?",
+						"focus": "raudonąją",
+						"distractors": [
+							"raudonąjį",
+							"raudonoji",
+							"raudonosios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-definite-adj-7",
+						"text": "Šis namas labai senas.",
+						"translation": "この家はとても古いです。",
+						"focus": "senas",
+						"distractors": [
+							"senasis",
+							"senoji",
+							"seno"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Active participles: dirbantis, dirbęs",
+			"lesson": {
+				"id": "b1-active-participles",
+				"level": "b1",
+				"title": "能動分詞:dirbantis、dirbęs",
+				"summary": "能動分詞は、「〜している」「〜した」と、動作で人やものを説明します。dirbantis žmogus(働いている人)、pavargusi mama(疲れたお母さん)。現在は-antis、-intis、過去は-ęs、-usiで、形容詞のように名詞に一致します。",
+				"pattern": [
+					"現在は現在形3人称から:dirba → dirbantis, dirbanti;tiki → tikintis",
+					"過去は過去形3人称から:dirbo → dirbęs, dirbusi;skaitė → skaitęs, skaičiusi",
+					"Studentai, gyvenantys bendrabutyje, moka mažiau."
+				],
+				"body": [
+					"能動分詞は、動詞を形容詞のように使う形です。日本語では「働いている人」「疲れたお母さん」のように、動詞をそのまま名詞の前に置けますが、リトアニア語では分詞という特別な形にします。分詞は特に書き言葉でとてもよく使われるので、この段階では、見て分かるようになることをいちばんの目標にしましょう。現在分詞は現在形の3人称から作ります。3人称が-aか-oで終わる動詞には、-antis(男性)と-anti(女性)が付きます。dirba(働く)→ dirbantis、dirbanti。skaito(読む)→ skaitantis、skaitanti。gyvena(住む)→ gyvenantis。-iで終わる動詞には-intis、-intiが付きます。tiki(信じる)→ tikintis、myli(愛する)→ mylintis。複数はdirbantys(男性)とdirbančios(女性)です。",
+					"能動過去分詞は、過去形の3人称から作ります。dirbo(働いた)→ dirbęs(男性)、dirbusi(女性)、複数はdirbę、dirbusiosです。過去形が-ėの動詞には、女性形で子音が軟らかくなるものがあります。不定詞が-ytiの動詞がそうで、skaityti(読む)の過去形skaitėからはskaitęs、skaičiusiができます。過去形が-oの動詞には、この変化がありません。laimėjo(勝った)→ laimėjęs、laimėjusi。pavargęs、pavargusi(疲れた)はpavargo(疲れた、という過去形)から作られ、日常の形容詞のように使います。分詞は、形容詞とほぼ同じように、名詞の性、数、格に一致します。Pažįstu merginą, dirbančią bibliotekoje(私は図書館で働いている女の子を知っている)では、対格のmerginąに合わせて、dirbančiąも対格です。",
+					"分詞は名詞の前に置けます。Dirbantis žmogus neturi daug laisvo laiko(働いている人は自由な時間があまりない)。ほかの語句を伴うときは、名詞の後ろに置き、コンマで区切ることもできます。Studentai, gyvenantys bendrabutyje, moka mažiau(寮に住んでいる学生は、払う額が少ない)。日本語では説明の部分がいつも名詞の前に来るので、後ろに置く語順に慣れましょう。この分詞の句は、kuris(〜するところの)を使った節と同じ意味です。studentai, kurie gyvena bendrabutyje。話し言葉ではkurisの節が、書き言葉では分詞が多く使われます。再帰動詞では、be-と-si-が入ります。besimokantys studentai(勉強している学生たち)。",
+					"能動過去分詞は、būti(〜である)と組み合わせて複合時制も作ります。いちばん多いのは完了形で、いつかあることが起こった、したことがある、という意味です。Ar esi buvęs Lietuvoje?(リトアニアに行ったことがある?)は男性に聞くときの形で、女性にはbuvusiを使います。同じ分詞は、過去の非現実的な条件(būčiau atėjęs)や伝聞法にも出てきます。それぞれ別の課があります。"
+				],
+				"examples": [
+					{
+						"id": "b1-active-participles-1",
+						"text": "Dirbantis žmogus neturi daug laisvo laiko.",
+						"translation": "働いている人は、自由な時間があまりありません。",
+						"focus": "Dirbantis",
+						"distractors": [
+							"Dirbanti",
+							"Dirbančio",
+							"Dirbantys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-2",
+						"text": "Studentai, gyvenantys bendrabutyje, moka mažiau.",
+						"translation": "寮に住んでいる学生は、払う額が少ないです。",
+						"focus": "gyvenantys",
+						"distractors": [
+							"gyvenantis",
+							"gyvenančios",
+							"gyvena"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-3",
+						"text": "Pažįstu merginą, dirbančią bibliotekoje.",
+						"translation": "私は図書館で働いている女の子を知っています。",
+						"focus": "dirbančią",
+						"distractors": [
+							"dirbanti",
+							"dirbantį",
+							"dirbančios"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-4",
+						"text": "Ar esi buvęs Lietuvoje?",
+						"translation": "リトアニアに行ったことがある?(男性1人に)",
+						"focus": "buvęs",
+						"distractors": [
+							"buvo",
+							"būti",
+							"buvę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-5",
+						"text": "Pavargusi mama atsisėdo ant suolo.",
+						"translation": "疲れたお母さんはベンチに腰を下ろしました。",
+						"focus": "Pavargusi",
+						"distractors": [
+							"Pavargęs",
+							"Pavargusios",
+							"Pavargusią"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-6",
+						"text": "Laimėjusi komanda gavo taurę.",
+						"translation": "勝ったチームは優勝カップをもらいました。",
+						"focus": "Laimėjusi",
+						"distractors": [
+							"Laimėjęs",
+							"Laimėjusią",
+							"Laimėjusios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-7",
+						"text": "Mačiau mergaitę, skaitančią knygą.",
+						"translation": "私は本を読んでいる女の子を見ました。",
+						"focus": "skaitančią",
+						"distractors": [
+							"skaitinčią",
+							"skaitanti",
+							"skaitantį"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-active-participles-8",
+						"text": "Jis yra tikintis žmogus.",
+						"translation": "彼は信仰のある人です。",
+						"focus": "tikintis",
+						"distractors": [
+							"tikantis",
+							"tikėjęs",
+							"tikinti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Passive participles: daromas, padarytas",
+			"lesson": {
+				"id": "b1-passive-participles",
+				"level": "b1",
+				"title": "受動分詞:daromas、padarytas",
+				"summary": "受動分詞は、ものが何をされるかを表します。現在は-mas、-ma(現在形3人称から:daro → daromas)で「〜されている、〜できる」、過去は-tas、-ta(不定詞から:padaryti → padarytas)で「〜された、〜してある」という意味です。",
+				"pattern": [
+					"現在:daro → daromas, daroma;myli → mylimas",
+					"過去:padaryti → padarytas, padaryta;virti → virtas",
+					"Parduodamas namas. Virtos bulvės. Pamesta piniginė."
+				],
+				"body": [
+					"受動分詞は、動詞から作る形容詞で、ものが何をされるかを表します。受動現在分詞は、現在形の3人称に-mas(男性)、-ma(女性)を付けて作ります。daro(する、作る)→ daromas、daroma。parduoda(売る)→ parduodamas。skaito(読む)→ skaitomas。-iで終わる動詞では-imasになります。myli(愛する)→ mylimas。今されている最中であること、またはいつもされることを表します。Parduodamas namas su sodu(庭付きの家、売ります。文字どおりには「売られている家」)は、看板や広告で数えきれないほど見かける言い方です。Šis tiltas dar statomas(この橋はまだ建設中だ)。",
+					"「〜できる」「人々が〜する」という意味になることもよくあります。valgomas(食べられる。valgo「食べる」から):Ar šie grybai valgomi?(このきのこは食べられますか)。mėgstamas(人気のある、好まれている。mėgsta「好む」から):Tai labai mėgstamas lietuvių patiekalas(これはリトアニア人にとても好まれている料理だ)。mylimas(愛されている、大好きな):mano mylimas mokytojas(私の大好きな先生)。日本語の「食べられる」も可能と受け身の両方に使うので、この意味の広がりはつかみやすいでしょう。",
+					"受動過去分詞は不定詞から作ります。-tiを-tas(男性)、-ta(女性)に替えます。padaryti(する、作る)→ padarytas、padaryta。parašyti(書く)→ parašytas。virti(ゆでる)→ virtas。pamesti(なくす)→ pamestas。動作が終わっていることを表します。virtos bulvės(ゆでたじゃがいも)、pamesta piniginė(落とし物の財布)、ranka rašytas laiškas(手書きの手紙)。日本語では「ゆでた」「なくした」のように能動の形で言うことが多いのですが、リトアニア語では、じゃがいもや財布は動作を受ける側なので、受動分詞にします。男性複数の形に注意しましょう。-tiで終わるので、不定詞とまったく同じ形に見えます。parašyti laiškai(書かれた手紙)。",
+					"どちらの分詞も、-as、-aで終わるふつうの形容詞と同じように、名詞の性、数、格に一致します。Radau gatvėje pamestą piniginę(私は道で、だれかが落とした財布を見つけた)では、対格のpamestąです。Pietums valgėme virtas bulves(私たちは昼食にゆでたじゃがいもを食べた)。būti(〜である)と一緒に使うと受動態になり、主語なしで中性形の-ma、-taを使うと無人称文になります。どちらにも別の課があります。"
+				],
+				"examples": [
+					{
+						"id": "b1-passive-participles-1",
+						"text": "Parduodamas namas su sodu.",
+						"translation": "庭付きの家、売ります。",
+						"focus": "Parduodamas",
+						"distractors": [
+							"Parduodama",
+							"Parduodantis",
+							"Parduodami"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-2",
+						"text": "Radau gatvėje pamestą piniginę.",
+						"translation": "私は道で、だれかが落とした財布を見つけました。",
+						"focus": "pamestą",
+						"distractors": [
+							"pamesta",
+							"pamestas",
+							"pamestos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-3",
+						"text": "Tai labai mėgstamas lietuvių patiekalas.",
+						"translation": "これはリトアニア人にとても好まれている料理です。",
+						"focus": "mėgstamas",
+						"distractors": [
+							"mėgstama",
+							"mėgstantis",
+							"mėgstamą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-4",
+						"text": "Ar šie grybai valgomi?",
+						"translation": "このきのこは食べられますか。",
+						"focus": "valgomi",
+						"distractors": [
+							"valgomas",
+							"valgomos",
+							"valgantys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-5",
+						"text": "Pietums valgėme virtas bulves su grietine.",
+						"translation": "私たちは昼食に、ゆでたじゃがいもをサワークリームと一緒に食べました。",
+						"focus": "virtas",
+						"distractors": [
+							"virtos",
+							"virtus",
+							"virti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-6",
+						"text": "Šis tiltas dar statomas.",
+						"translation": "この橋はまだ建設中です。",
+						"focus": "statomas",
+						"distractors": [
+							"statoma",
+							"statantis",
+							"statomi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-participles-7",
+						"text": "Jis buvo visų mylimas mokytojas.",
+						"translation": "彼はみんなに愛される先生でした。",
+						"focus": "mylimas",
+						"distractors": [
+							"mylamas",
+							"mylintis",
+							"mylima"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "The passive voice: yra parašytas",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "受動態:yra parašytas",
+				"summary": "受動態は、būti(〜である)と、主語に一致する受動分詞で作ります。Laiškas parašytas(手紙は書いてある)、knyga parašyta(本は書いてある)。動作をする人は、前置詞なしの属格にします。Knyga parašyta žinomo rašytojo(本は有名な作家によって書かれた)。",
+				"pattern": [
+					"būti + 受動過去分詞:Tiltas buvo pastatytas. Parduotuvė bus uždaryta.",
+					"動作をする人は属格:Knyga parašyta žinomo rašytojo.",
+					"進行中:Kelias yra remontuojamas."
+				],
+				"body": [
+					"受動態は、būti(〜である)と受動分詞で作り、分詞は主語の性と数に一致します。Laiškas parašytas(手紙は書いてある)、Knyga parašyta(本は書いてある)、複数ならLaiškai parašyti、Knygos parašytos。時制を表すのはbūtiです。Tiltas buvo pastatytas prieš šimtą metų(橋は100年前に建てられた)、Parduotuvė bus uždaryta iki pirmadienio(店は月曜日まで閉まっている予定だ)。現在では、特にニュースや掲示で、yra(〜である)をたいてい省きます。Visi bilietai jau parduoti(切符はもう全部売り切れだ)。",
+					"動作をする人は、前置詞をまったく使わず、属格にします。日本語の「有名な作家によって」「祖父に」に当たる部分が、リトアニア語では「有名な作家の」という形のžinomo rašytojoになるわけです。Ši knyga parašyta žinomo rašytojo(この本は有名な作家によって書かれた)。Šis paveikslas buvo nutapytas mano senelio(この絵は私の祖父によって描かれた)。属格の動作主は、形容詞のように分詞のすぐ前に置かれることもよくあります。žinomo rašytojo parašyta knyga(有名な作家の書いた本)。日本語の「作家の書いた本」の「の」を思い出すと、覚えやすいでしょう。",
+					"受動過去分詞(-tas、-ta)は、終わった動作や、その結果の状態を表します。受動現在分詞(-mas、-ma)は、進行中の動作や、繰り返される動作を表します。Kelias dabar yra remontuojamas(道路は今、補修されているところだ)。Kelias jau suremontuotas(道路はもう補修が済んでいる)と比べてみましょう。日本語の「〜されている」は進行中にも結果の状態にも使えるので、どちらの意味かを考えて分詞を選んでください。分詞そのものには別の課があります。Čia nerūkoma(ここは禁煙です)のような、主語のない中性形にも別の課があります。",
+					"日常会話では、リトアニア人は能動態のほうを好みます。Šią knygą parašė žinomas rašytojas(この本は有名な作家が書いた)では、作家が主格の主語、本が対格の目的語です。受動態がよく使われるのは、ニュースや公式の文書、説明文、また動作をした人が分からない文や重要でない文です。Laiškai jau išsiųsti(手紙はもう発送されている)。"
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Ši knyga parašyta žinomo rašytojo.",
+						"translation": "この本は有名な作家によって書かれました。",
+						"focus": "žinomo rašytojo",
+						"distractors": [
+							"žinomas rašytojas",
+							"žinomame rašytojuje",
+							"žinomą rašytoją"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "Laiškai jau išsiųsti.",
+						"translation": "手紙はもう発送されています。",
+						"focus": "išsiųsti",
+						"distractors": [
+							"išsiųstas",
+							"išsiųstos",
+							"išsiuntė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Parduotuvė bus uždaryta iki pirmadienio.",
+						"translation": "店は月曜日まで閉まっている予定です。",
+						"focus": "uždaryta",
+						"distractors": [
+							"uždarytas",
+							"uždaryti",
+							"uždariusi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Tiltas buvo pastatytas prieš šimtą metų.",
+						"translation": "橋は100年前に建てられました。",
+						"focus": "pastatytas",
+						"distractors": [
+							"pastatyta",
+							"pastatęs",
+							"pastatytą"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Visi bilietai jau parduoti.",
+						"translation": "切符はもう全部売り切れです。",
+						"focus": "parduoti",
+						"distractors": [
+							"parduota",
+							"parduotos",
+							"pardavė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Šis paveikslas buvo nutapytas mano senelio.",
+						"translation": "この絵は私の祖父によって描かれました。",
+						"focus": "nutapytas",
+						"distractors": [
+							"nutapyta",
+							"nutapęs",
+							"nutapytos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Kelias dabar yra remontuojamas.",
+						"translation": "道路は今、補修されているところです。",
+						"focus": "remontuojamas",
+						"distractors": [
+							"remontuojama",
+							"remontuojantis",
+							"remontuoti"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Šią knygą parašė žinomas rašytojas.",
+						"translation": "この本は有名な作家が書きました。",
+						"focus": "žinomas rašytojas",
+						"distractors": [
+							"žinomo rašytojo",
+							"žinomą rašytoją",
+							"žinomame rašytojuje"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Neuter participles: Čia nerūkoma, Kalbama, kad...",
+			"lesson": {
+				"id": "b1-impersonal-passive",
+				"level": "b1",
+				"title": "中性の分詞:Čia nerūkoma、Kalbama, kad...",
+				"summary": "主語がないとき、受動分詞は中性形の-ma、-taになり、無人称文を作ります。Čia nerūkoma(ここは禁煙です)、Kalbama, kad...(〜といううわさだ)、Buvo nuspręsta(決定された)。",
+				"pattern": [
+					"現在 -ma:Čia nerūkoma. Kalbama, kad... Kaip tai daroma?",
+					"過去 -ta:Buvo nuspręsta. Apie tai daug rašyta.",
+					"主語があれば分詞は一致する:Kur parduodami bilietai?"
+				],
+				"body": [
+					"受動分詞には、主語がまったくないときに使う中性形があります。形は女性の主格と同じに見え、現在は-ma、過去は-taです。この文は、だれがするのかを言わずに、何かが行われることを述べます。だれがするのかを言わなくても文が成り立つ日本語の話者には、なじみやすい考え方でしょう。Čia nerūkoma(ここは禁煙です。文字どおりには「ここではたばこが吸われない」)は、rūkyti(たばこを吸う)から作られています。Prašoma neliesti eksponatų(展示品に触れないでください。文字どおりには「触れないことが求められている」)。看板、掲示、お知らせによくある言い方です。",
+					"Kalbama, kad...(〜という話だ、〜と言われている)は、うわさを伝えます。Kalbama, kad jis išvažiuoja į Ameriką(彼はアメリカへ行ってしまうといううわさだ)。過去分詞の中性形は、よくbuvo(〜だった)と一緒に使い、決定や出来事を伝えます。Buvo nuspręsta mokyklą uždaryti(学校を閉鎖することが決定された)はnuspręsti(決める)から来ています。Apie tai jau daug rašyta(これについては、もうたくさん書かれている)。どんな活動があったかを全体として述べることもできます。Vakarėlyje buvo daug šokta ir dainuota(パーティーでは、みんな大いに踊ったり歌ったりした)。",
+					"中性形は、tai(それ、これ)やviskas(すべて)のような中性の代名詞とも使います。Kaip tai daroma?(それはどうやってするのですか) Viskas padaryta(全部できている)。しかし、本当の名詞が主語なら、受動態と同じように、分詞は名詞に一致します。Kur parduodami bilietai į koncertą?(コンサートのチケットはどこで売っていますか)では、男性複数のparduodamiです。日本語の「チケットはどこで売っていますか」では分かりにくいのですが、リトアニア語ではチケットが主語になります。女性名詞では、中性形と女性形が同じに見えるので、違いは分かりません。Kur parduodama duona?(パンはどこで売っていますか)のparduodamaは、女性名詞のduona(パン)に一致した形です。",
+					"中性の分詞はリトアニア語でよく使われ、ニュースには特に頻繁に出てきます。受動態と同じように、動作をする人を属格で加えることもできます。Čia vaikų žaista(ここで子どもたちが遊んでいたようだ)は、残っている跡から推し量った言い方です。日常会話では、だれとは言わない3人称を使った能動態でもまったくかまいません。Sako, kad...(〜だそうだ)。"
+				],
+				"examples": [
+					{
+						"id": "b1-impersonal-passive-1",
+						"text": "Čia nerūkoma.",
+						"translation": "ここは禁煙です。",
+						"focus": "nerūkoma",
+						"distractors": [
+							"nerūkomą",
+							"nerūkomo",
+							"nerūkantis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-2",
+						"text": "Kalbama, kad jis išvažiuoja į Ameriką.",
+						"translation": "彼はアメリカへ行ってしまうといううわさです。",
+						"focus": "Kalbama",
+						"distractors": [
+							"Kalbamas",
+							"Kalbantis",
+							"Kalbami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-3",
+						"text": "Buvo nuspręsta mokyklą uždaryti.",
+						"translation": "学校を閉鎖することが決定されました。",
+						"focus": "nuspręsta",
+						"distractors": [
+							"nuspręstas",
+							"nuspręsti",
+							"nusprendė"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-4",
+						"text": "Kaip tai daroma?",
+						"translation": "それはどうやってするのですか。",
+						"focus": "daroma",
+						"distractors": [
+							"daromas",
+							"daromi",
+							"darantis"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-5",
+						"text": "Vakarėlyje buvo daug šokta ir dainuota.",
+						"translation": "パーティーでは、みんな大いに踊ったり歌ったりしました。",
+						"focus": "šokta",
+						"distractors": [
+							"šoktas",
+							"šokti",
+							"šoko"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-6",
+						"text": "Apie tai jau daug rašyta.",
+						"translation": "これについては、もうたくさん書かれています。",
+						"focus": "rašyta",
+						"distractors": [
+							"rašytas",
+							"rašyti",
+							"rašytos"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-7",
+						"text": "Prašoma neliesti eksponatų.",
+						"translation": "展示品に触れないでください。",
+						"focus": "Prašoma",
+						"distractors": [
+							"Prašomą",
+							"Prašantis",
+							"Prašomo"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-impersonal-passive-8",
+						"text": "Kur parduodami bilietai į koncertą?",
+						"translation": "コンサートのチケットはどこで売っていますか。",
+						"focus": "parduodami",
+						"distractors": [
+							"parduodama",
+							"parduodamas",
+							"parduodamos"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "While and when: eidamas and saulei tekant",
+			"lesson": {
+				"id": "b1-padalyvis",
+				"level": "b1",
+				"title": "「〜しながら」と「〜すると、〜したとき」:eidamasとsaulei tekant",
+				"summary": "eidamas(歩きながら)は、主節と主語が同じときに使い、主語に一致します。tekantやgrįžusは、動作をする人やものが主節の主語と違うときに使い、それを与格にします。saulei tekant(日が昇るとき)。",
+				"pattern": [
+					"主語が同じ:Eidamas namo, Petras sutiko draugą. Mama dainuodama gamino.",
+					"別の主語は与格:Saulei tekant... Man grįžus namo...",
+					"現在 -ant, -int(teka → tekant);過去 -us(grįžo → grįžus)"
+				],
+				"body": [
+					"リトアニア語には、「〜しながら」や「〜すると、〜した後で」を短く言う形が2種類あり、だれがその動作をするかで選びます。動作をする人が主節の主語と同じなら、pusdalyvis(半分詞)を使います。不定詞の-tiを取り、-damas(男性)、-dama(女性)、複数なら-dami、-damosを付けて作ります。eiti(行く、歩く)→ eidamas、dainuoti(歌う)→ dainuodama、skaityti(読む)→ skaitydamas。主語の性と数に一致します。Eidamas namo, Petras sutiko draugą(家に帰る途中、ペトラスは友だちに会った)。Mama gamino vakarienę dainuodama(お母さんは歌いながら夕食を作っていた)。いつも同時の動作を表します。前後の主語が同じでなければならない点は、日本語の「〜ながら」と似ています。",
+					"動作をする人やものが主節の主語と違うときは、padalyvis(副分詞)を使い、その人やものを与格にします。日本語では「日が昇るとき」のように「が」で表す部分なので、与格にするのを忘れないようにしましょう。現在の副分詞は、現在形の3人称から作ります。-aと-oの動詞には-ant、-iの動詞には-intが付きます。teka(昇る、流れる)→ tekant、skaito → skaitant、tiki → tikint。Saulei tekant, mes jau buvome kelyje(日が昇るころ、私たちはもう出発して道中にいた)のsauleiは、saulė(太陽)の与格です。天気の動詞には、動作をするものは必要ありません。Lyjant geriau likti namie(雨のときは家にいるほうがいい)。",
+					"過去の副分詞は、過去形の3人称から-usを付けて作り、「〜した後で、〜したとき」という意味です。grįžo(帰った)→ grįžus、pasibaigė(終わった)→ pasibaigus。Man grįžus namo, vaikai jau miegojo(私が家に帰ったとき、子どもたちはもう眠っていた)では、主節の主語がvaikai(子どもたち)で別なので、「私」はašの与格のmanになります。Pasibaigus pamokai, visi išėjo į kiemą(授業が終わると、みんな校庭に出た)。副分詞は、「見る」「聞く」という意味の動詞の後ろにも使います。Mačiau jį ateinant(私は彼が来るのを見た)。",
+					"動作をする人をまったく示さずに副分詞を使う、決まった言い方もいくつかあります。atvirai kalbant(率直に言うと)、kitaip tariant(言い換えると)。2つの形は区別しましょう。主節の主語がPetrasなのにEinant namoと言うのは、よくある間違いです。歩いていたのはペトラス自身なので、eidamasでなければなりません。これらの句は、特に長いときは、よくコンマで区切ります。"
+				],
+				"examples": [
+					{
+						"id": "b1-padalyvis-1",
+						"text": "Eidamas namo, Petras sutiko draugą.",
+						"translation": "家に帰る途中、ペトラスは友だちに会いました。",
+						"focus": "Eidamas",
+						"distractors": [
+							"Eidama",
+							"Einant",
+							"Eidami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-2",
+						"text": "Mama gamino vakarienę dainuodama.",
+						"translation": "お母さんは歌いながら夕食を作っていました。",
+						"focus": "dainuodama",
+						"distractors": [
+							"dainuodamas",
+							"dainuojant",
+							"dainuodami"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-3",
+						"text": "Saulei tekant, mes jau buvome kelyje.",
+						"translation": "日が昇るころ、私たちはもう出発して道中にいました。",
+						"focus": "tekant",
+						"distractors": [
+							"tekėdama",
+							"teka",
+							"tekanti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-4",
+						"text": "Lyjant geriau likti namie.",
+						"translation": "雨のときは家にいるほうがいいです。",
+						"focus": "Lyjant",
+						"distractors": [
+							"Lydamas",
+							"Lyja",
+							"Lijo"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-5",
+						"text": "Man grįžus namo, vaikai jau miegojo.",
+						"translation": "私が家に帰ったとき、子どもたちはもう眠っていました。",
+						"focus": "grįžus",
+						"distractors": [
+							"grįždamas",
+							"grįžau",
+							"grįžęs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-6",
+						"text": "Pasibaigus pamokai, visi išėjo į kiemą.",
+						"translation": "授業が終わると、みんな校庭に出ました。",
+						"focus": "Pasibaigus",
+						"distractors": [
+							"Pasibaigdama",
+							"Pasibaigė",
+							"Pasibaigusi"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-7",
+						"text": "Mačiau jį ateinant.",
+						"translation": "私は彼が来るのを見ました。",
+						"focus": "ateinant",
+						"distractors": [
+							"ateina",
+							"ateinančio",
+							"ateiti"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-padalyvis-8",
+						"text": "Atvirai kalbant, man tai nepatinka.",
+						"translation": "率直に言うと、私はそれが気に入りません。",
+						"focus": "kalbant",
+						"distractors": [
+							"kalbantis",
+							"kalbanti",
+							"kalbantį"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Reported mood: jis esąs, jie dirbą (to recognise)",
+			"lesson": {
+				"id": "b1-reported-mood",
+				"level": "b1",
+				"title": "伝聞法:jis esąs、jie dirbą(見て分かればよい形)",
+				"summary": "話し手が本当だと請け合わないことを伝えるとき、リトアニア語では動詞の代わりに能動分詞を使えます。Pasak kaimynų, jis esąs turtingas(近所の人の話では、彼は金持ちだそうだ)。ニュース、昔話、古い文章に多い形です。見て分かるようにしましょう。",
+				"pattern": [
+					"現在:jis esąs, ji esanti, jie dirbą;過去:jis važiavęs, ji važiavusi",
+					"Pasak liudininkų, vairuotojas važiavęs per greitai.",
+					"請け合うことは直説法:Žinau, kad jis yra turtingas."
+				],
+				"body": [
+					"リトアニア語には、「〜だそうだ、〜とのことだ」を表す特別な形があり、伝聞法または間接法(netiesioginė nuosaka)と呼ばれます。日本語では文末に「そうだ」や「という」を付けますが、リトアニア語では動詞そのものの形を変えます。ふつうの動詞の代わりに、主語に一致する主格の能動分詞を使い、助動詞は付けません。Jis yra turtingas(彼は金持ちだ)は、話し手が事実として述べる文です。これに対し、Pasak kaimynų, jis esąs labai turtingas(近所の人の話では、彼はとても金持ちだそうだ)は、聞いた話です。esąsはbūti(〜である)の現在分詞の短い形で、pasak(〜によると)は属格とともに使います。ニュース記事、法律の文章、昔話、古い文学に出てきますが、会話ではまれなので、ここでの目標は見て分かることです。",
+					"現在の形は、現在分詞の短い形です。男性単数はdirbąs、esąs、女性単数はdirbanti、esanti、男性複数はdirbą、女性複数はdirbančiosです。Pasak direktoriaus, darbininkai dirbą be poilsioは、「所長によると、作業員たちは休みなしで働いているとのことだ」という意味です。過去の形は、すでに学んだ能動過去分詞、važiavęs、važiavusi、važiavęです。ニュースではとてもよく使われます。Pasak liudininkų, vairuotojas važiavęs per greitai(目撃者によると、運転手はスピードを出しすぎていたそうだ)。未来では-siąsが付きます。Pasak sinoptikų, rytoj būsią šilta(気象予報士によると、明日は暖かくなるそうだ)。この文には主語がないので、中性形のbūsiąになっています。",
+					"昔話は、語り手が聞いた話を伝えるものなので、よくこの法で語られます。Gyvenę kartą senelis ir senelė(昔々、おじいさんとおばあさんが住んでいたそうな)。昔話の初めには、ふつうの過去形のGyveno kartąも同じくらいよく使われます。複数形のgyvenęは、2人の主語をまとめて受けています。これらと関係があるのが、esą(〜とかいう話だが)という小さな語です。中性形が、助詞のような働きの語になったものです。Jis, esą, sirgo(彼は病気だったとかいう話だ)。",
+					"自分が知っていることや請け合えることを言うときは、ふつうの直説法を使います。Aš žinau, kad jis yra turtingas(私は彼が金持ちだと知っている)。ここで伝聞法を使うと、「知っている」と矛盾してしまいます。自分で話すときは、Sako, kad...(〜だそうだ)やGirdėjau, kad...(〜と聞いた)の後ろにふつうの動詞を続ければ、いつでも正しく、より自然です。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-mood-1",
+						"text": "Pasak kaimynų, jis esąs labai turtingas.",
+						"translation": "近所の人の話では、彼はとても金持ちだそうです。",
+						"focus": "esąs",
+						"distractors": [
+							"esanti",
+							"esame",
+							"esantys"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-2",
+						"text": "Pasak liudininkų, vairuotojas važiavęs per greitai.",
+						"translation": "目撃者によると、運転手はスピードを出しすぎていたそうです。",
+						"focus": "važiavęs",
+						"distractors": [
+							"važiavusi",
+							"važiavę",
+							"važiavusios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-3",
+						"text": "Pasak direktoriaus, darbininkai dirbą be poilsio.",
+						"translation": "所長によると、作業員たちは休みなしで働いているとのことです。",
+						"focus": "dirbą",
+						"distractors": [
+							"dirbąs",
+							"dirbanti",
+							"dirbančios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-4",
+						"text": "Pasak sinoptikų, rytoj būsią šilta.",
+						"translation": "気象予報士によると、明日は暖かくなるそうです。",
+						"focus": "būsią",
+						"distractors": [
+							"būsiąs",
+							"būsianti",
+							"būsiu"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-5",
+						"text": "Gyvenę kartą senelis ir senelė.",
+						"translation": "昔々、おじいさんとおばあさんが住んでいたそうな。",
+						"focus": "Gyvenę",
+						"distractors": [
+							"Gyvenusius",
+							"Gyvenusi",
+							"Gyvenusios"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-6",
+						"text": "Ji, sako, jau gyvenanti Londone.",
+						"translation": "彼女は今はもうロンドンに住んでいるそうです。",
+						"focus": "gyvenanti",
+						"distractors": [
+							"gyvenąs",
+							"gyvenantys",
+							"gyvenusios"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-mood-7",
+						"text": "Aš žinau, kad jis yra turtingas.",
+						"translation": "私は彼が金持ちだと知っています。",
+						"focus": "yra",
+						"distractors": [
+							"esąs",
+							"esanti",
+							"esame"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"esą",
+					"pasak"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Bėgte bėgo: the -te form (to recognise)",
+			"lesson": {
+				"id": "b1-budinys",
+				"level": "b1",
+				"title": "Bėgte bėgo:-teの形(見て分かればよい形)",
+				"summary": "būdinysは不定詞から作る-teの形で、同じ動詞の前に置いて意味を強めます。bėgte bėgo(全速力で走った)、lyte lijo(ざあざあ降った)。物語や民話風の文体で使われる形です。見て分かるようにしましょう。",
+				"pattern": [
+					"不定詞の-ti → -te、同じ動詞の前に:bėgti → bėgte bėgo",
+					"lyte lijo, verkte verkė, laukte laukė, tylėte tylėjo",
+					"-teの形にはふつう接頭辞を付けない:lėkte nulėkė"
+				],
+				"body": [
+					"リトアニア語には、būdinysと呼ばれる珍しい動詞の形があります。不定詞の-tiを-teに替えて作ります。bėgti(走る)→ bėgte、lyti(雨が降る)→ lyte、verkti(泣く)→ verkte、laukti(待つ)→ laukte、tylėti(黙っている)→ tylėte。形は決して変わりません。使うのはほとんど1つの構文だけで、同じ動詞の活用形の前に置き、動作がより激しい、より長い、より徹底していることを表します。Vaikai bėgte bėgo namoは「子どもたちは全速力で家へ走って帰った」、Visą dieną lyte lijoは「一日中ざあざあ雨が降った」という意味です。",
+					"日本語にも、「泣きに泣いた」「待ちに待った」のように、同じ動詞を重ねて強める言い方があり、発想がよく似ています。ただし日本語ではこの言い方が合わない動詞も多いので、「ざあざあ」「一目散に」「一言も」のような、強める言葉を使って訳すとよいでしょう。Mergaitė verkte verkė, kai pametė lėlę(女の子は人形をなくして、泣きに泣いた)。Jis tylėte tylėjo ir nieko neatsakė(彼は黙りこくって、何も答えなかった)。Mes laukte laukėme pavasario(私たちは春を待ちに待った)。",
+					"活用する動詞のほうに接頭辞が付いていても、būdinysにはふつう接頭辞を付けません。Šuo lėkte nulėkė į mišką(犬は一目散に森へ駆けていった)では、lėkti(飛ぶ、疾走する)とnulėkti(駆け去る)が使われています。民謡や昔話では、bėgtuteのような指小形に出会うこともあります。優しく、遊び心のある響きになります。",
+					"būdinysは、物語、昔話、歌、生き生きとした話し方のものです。ふだんの中立的な言葉では、ただlabai greitai bėgo(とても速く走った)と言うでしょう。自分で使う必要はありませんが、文学や、上手な人の語る話の中で出会います。bėgteがbėgtiの間違いではないと知っていれば役に立ちます。"
+				],
+				"examples": [
+					{
+						"id": "b1-budinys-1",
+						"text": "Vaikai bėgte bėgo namo.",
+						"translation": "子どもたちは全速力で家へ走って帰りました。",
+						"focus": "bėgte",
+						"distractors": [
+							"bėgti",
+							"bėgdami",
+							"bėgę"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-2",
+						"text": "Visą dieną lyte lijo.",
+						"translation": "一日中ざあざあ雨が降りました。",
+						"focus": "lyte",
+						"distractors": [
+							"lyti",
+							"lyja",
+							"lijus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-3",
+						"text": "Mergaitė verkte verkė, kai pametė lėlę.",
+						"translation": "女の子は人形をなくして、泣きに泣きました。",
+						"focus": "verkte",
+						"distractors": [
+							"verkti",
+							"verkia",
+							"verkiant"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-4",
+						"text": "Jis tylėte tylėjo ir nieko neatsakė.",
+						"translation": "彼は黙りこくって、何も答えませんでした。",
+						"focus": "tylėte",
+						"distractors": [
+							"tylėti",
+							"tyli",
+							"tylus"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-5",
+						"text": "Mes laukte laukėme pavasario.",
+						"translation": "私たちは春を待ちに待ちました。",
+						"focus": "laukte",
+						"distractors": [
+							"laukti",
+							"laukiame",
+							"lauktas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-budinys-6",
+						"text": "Šuo lėkte nulėkė į mišką.",
+						"translation": "犬は一目散に森へ駆けていきました。",
+						"focus": "lėkte",
+						"distractors": [
+							"nulėkti",
+							"lėkti",
+							"lekia"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

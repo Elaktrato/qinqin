@@ -1,0 +1,1477 @@
+{
+	"level": {
+		"id": "b2"
+	},
+	"rows": [
+		{
+			"row": 10,
+			"label": "Emphasis: I do like it",
+			"lesson": {
+				"id": "b2-emphasis",
+				"level": "b2",
+				"title": "Pabrėžimas: I do like it, the very same day, the manager himself",
+				"summary": "Kirčiuotas do, does arba did prieš bendratį be to sustiprina teigiamą sakinį: I do like it. Taip pat pabrėžia the very (kaip tik tas), -self įvardžiai (the manager himself), ever klausimuose (Why ever...?) ir at all arba whatsoever po neiginio.",
+				"pattern": [
+					"do / does / did (kirčiuotas) + bendratis be to: I do like it. She did call.",
+					"the very + daiktavardis; daiktavardis + himself, herself...: the very same day, the manager himself",
+					"Why ever...? – not ... at all – no + daiktavardis + whatsoever"
+				],
+				"body": [
+					"Lietuviškai sakinį sustipriname tokiais žodžiais kaip „tikrai“, „juk“, „gi“ ar „iš tiesų“: Man tikrai patinka tavo butas. Anglų kalba tam turi savo priemonę – emphatic do (pabrėžiamąjį do). Teigiamame present simple arba past simple sakinyje prieš veiksmažodžio bendratį be to rašomas do, does arba did, o tariant jis kirčiuojamas: I do like your new flat (man tikrai patinka tavo naujas butas), He does work hard (jis juk tikrai daug dirba), She did call (ji tikrai skambino). Pagrindinis veiksmažodis po jo visada yra bendratis be to, visai kaip klausimuose ir neiginiuose: She did call, ne she did called; he does work, ne he does works. Emphatic do ypač būdingas tada, kai kam nors prieštaraujate, ką nors tikinate arba darote išlygą: I don't eat much meat, but I do like chicken (mėsos valgau nedaug, bet vištieną tikrai mėgstu).",
+					"Jei sakinyje jau yra pagalbinis veiksmažodis, do nereikia: tiesiog kirčiuojamas pagalbinis veiksmažodis, ir tada jis netrumpinamas. Į You haven't finished yet (tu dar nebaigei) atsakoma I have finished (juk baigiau) su kirčiu ant have; taip pat I can swim (aš tikrai moku plaukti) arba It is true (juk tai tiesa). Rašte pabrėžimo nematyti; kartais pagalbinis veiksmažodis išskiriamas kursyvu.",
+					"Kitos priemonės. The very prieš daiktavardį reiškia „kaip tik tas“, „būtent tas“: on the very day we moved house (kaip tik tą dieną, kai persikraustėme), the very same day (tą pačią dieną). -self įvardis iškart po daiktavardžio arba sakinio gale reiškia „pats“, „asmeniškai“: The manager himself came to apologise (pats vadovas atėjo atsiprašyti), I made it myself (pats tai padariau). Įvardis derinamas su asmeniu: himself, herself, itself, themselves. Ever po klausiamojo žodžio išreiškia nuostabą arba pyktį, panašiai kaip lietuvių „po galais“ ar „gi“: Why ever did you tell her? (kodėl, po galais, tu jai pasakei?). Neiginį sustiprina at all (visai, visiškai) ir stipresnis, gana oficialus whatsoever (visiškai joks): I didn't enjoy it at all (man visai nepatiko), There is no reason whatsoever to worry (nėra visiškai jokios priežasties nerimauti). Whatsoever eina po no arba any + daiktavardis (no reason whatsoever, not any reason whatsoever) arba po nothing, none."
+				],
+				"examples": [
+					{
+						"id": "b2-emphasis-1",
+						"text": "I do like your new flat.",
+						"translation": "Man tikrai patinka tavo naujas butas.",
+						"focus": "do like",
+						"distractors": [
+							"does like",
+							"am like",
+							"like do"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-2",
+						"text": "She did call – she left a message.",
+						"translation": "Ji tikrai skambino – paliko žinutę.",
+						"focus": "did call",
+						"distractors": [
+							"did called",
+							"does called",
+							"has call"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-3",
+						"text": "A: You haven't finished yet. B: I have finished – look!",
+						"translation": "A: Tu dar nebaigei. B: Juk baigiau – žiūrėk!",
+						"focus": "have finished",
+						"distractors": [
+							"do finished",
+							"did finished",
+							"do finish"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-4",
+						"text": "I don't eat much meat, but I do like chicken.",
+						"translation": "Mėsos valgau nedaug, bet vištieną tikrai mėgstu.",
+						"focus": "do like",
+						"distractors": [
+							"like do",
+							"am liking",
+							"do likes"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-5",
+						"text": "It happened on the very day we moved house.",
+						"translation": "Tai atsitiko kaip tik tą dieną, kai persikraustėme.",
+						"focus": "very",
+						"distractors": [
+							"much",
+							"most",
+							"too"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-6",
+						"text": "The manager himself came to apologise.",
+						"translation": "Pats vadovas atėjo atsiprašyti.",
+						"focus": "himself",
+						"distractors": [
+							"him",
+							"his",
+							"itself"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-7",
+						"text": "Why ever did you tell her?",
+						"translation": "Kodėl, po galais, tu jai pasakei?",
+						"focus": "ever",
+						"distractors": [
+							"never",
+							"always",
+							"once"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-emphasis-8",
+						"text": "There is no reason whatsoever to worry.",
+						"translation": "Nėra visiškai jokios priežasties nerimauti.",
+						"focus": "whatsoever",
+						"distractors": [
+							"something",
+							"somewhat",
+							"whoever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"do",
+					"very",
+					"himself",
+					"myself",
+					"ever",
+					"whatsoever"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "The tiger, the rich: generic articles",
+			"lesson": {
+				"id": "b2-articles-generic",
+				"level": "b2",
+				"title": "Artikeliai kalbant apskritai: the tiger, the rich, history, twice a day",
+				"summary": "Apskritai dažniausiai kalbama daugiskaita be artikelio (Tigers are...), oficialiau – the + vienaskaita (The tiger is...). The + būdvardis žymi žmonių grupę, veiksmažodis – daugiskaitos (the rich are). Abstraktai būna be artikelio, nebent jie apibrėžti. A/an reiškia „per“: twice a day.",
+				"pattern": [
+					"Daugiskaita be artikelio arba the + vienaskaita: Tigers are in danger. The tiger is in danger.",
+					"the + būdvardis (grupė) + daugiskaitos veiksmažodis: The rich are getting richer.",
+					"history (apskritai), the history of Croatia (apibrėžta); twice a day, 70 miles an hour"
+				],
+				"body": [
+					"Lietuvių kalba artikelių neturi, todėl čia reikia įsidėmėti kelis atvejus. Kai kalbama apie visą rūšį ar grupę, angliškai dažniausiai vartojama daugiskaita be artikelio: Tigers are beautiful animals (tigrai – gražūs gyvūnai). Oficialiau, pavyzdžiui, dalykiniuose tekstuose, visą rūšį žymi the + vienaskaita: The tiger is in danger of extinction (tigrui gresia išnykimas). Taip pat kalbama apie išradimus ir muzikos instrumentus: Who invented the telephone? (kas išrado telefoną?), She plays the piano (ji groja pianinu). Britų anglų kalboje įprasta play the piano, o amerikiečių anglų kalboje galima išgirsti ir play piano. Lietuviškai apie visą rūšį irgi galima pasakyti vienaskaita („tigras yra plėšrūnas“), todėl lengva suklysti ir palikti vienaskaitą visai be artikelio. Tiger is in danger pasakyti negalima: prieš skaičiuojamojo daiktavardžio vienaskaitą angliškai reikia artikelio ar kito pažyminio žodžio (a, the, my...), išskyrus pastovius posakius, tokius kaip by car arba go to bed.",
+					"The + būdvardis žymi žmonių grupę: the rich (turtingieji), the poor (vargšai), the unemployed (bedarbiai), the elderly (vyresnio amžiaus žmonės). Lietuviškai tam dažnai tinka įvardžiuotinis būdvardis, ir jis turi daugiskaitos galūnę, o anglų kalboje būdvardis daugiskaitos -s negauna, bet veiksmažodis yra daugiskaitos: The rich are getting richer (turtingieji vis turtėja). Kalbant apie vieną žmogų reikia daiktavardžio: an unemployed man, ne an unemployed. Taip pat vartojama daug tautybių pavadinimų su -sh, -ch ir -ese: the British (britai), the French, the Japanese, taigi The British drink a lot of tea.",
+					"Abstrakčios sąvokos ir mokomieji dalykai, kai kalbama apskritai, vartojami be artikelio: History was my favourite subject (istorija buvo mano mėgstamiausias dalykas), Life is short (gyvenimas trumpas), nature (gamta). Jei sąvoką apibrėžia papildomi žodžiai, dažnai su of, atsiranda the: the history of Croatia (Kroatijos istorija), the life of Mozart. Vieninteliai tokie dalykai ir aukščiausiojo laipsnio būdvardžiai turi the: the sun, the world, the highest mountain (aukščiausias kalnas). A/an turi dvi ypatingas paskirtis. Jis žymi vieną dailininko kūrinį: a Picasso (Pikaso paveikslas). Be to, jis reiškia „per“: twice a day (du kartus per dieną), three times a week, seventy miles an hour (septyniasdešimt mylių per valandą; Didžiojoje Britanijoje greitis nurodomas myliomis, sutrumpintai mph). Prieš hour rašomas an, nes h netariamas. Lietuviškas „per dieną“ gali paskatinti sakyti in day arba per the day; teisingai yra a day."
+				],
+				"examples": [
+					{
+						"id": "b2-articles-generic-1",
+						"text": "The tiger is in danger of extinction.",
+						"translation": "Tigrui gresia išnykimas.",
+						"focus": "The tiger",
+						"distractors": [
+							"Tiger",
+							"A tigers",
+							"The tigers"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-2",
+						"text": "Who invented the telephone?",
+						"translation": "Kas išrado telefoną?",
+						"focus": "the telephone",
+						"distractors": [
+							"telephone",
+							"a telephones"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-3",
+						"text": "The rich are getting richer.",
+						"translation": "Turtingieji vis turtėja.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"gets"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-4",
+						"text": "The British drink a lot of tea.",
+						"translation": "Britai geria daug arbatos.",
+						"focus": "The British",
+						"distractors": [
+							"British",
+							"The Britishes",
+							"The Briton"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-5",
+						"text": "History was my favourite subject at school.",
+						"translation": "Mokykloje istorija buvo mano mėgstamiausias dalykas.",
+						"focus": "History",
+						"distractors": [
+							"The history",
+							"A history"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-6",
+						"text": "She is writing a book about the history of Croatia.",
+						"translation": "Ji rašo knygą apie Kroatijos istoriją.",
+						"focus": "the history",
+						"distractors": [
+							"history",
+							"the histories"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-7",
+						"text": "Take one tablet three times a day.",
+						"translation": "Gerk po vieną tabletę tris kartus per dieną.",
+						"focus": "a day",
+						"distractors": [
+							"the day",
+							"in day",
+							"per the day"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-articles-generic-8",
+						"text": "Mount Everest is the highest mountain in the world.",
+						"translation": "Everestas yra aukščiausias pasaulio kalnas.",
+						"focus": "the highest",
+						"distractors": [
+							"highest",
+							"a highest",
+							"the most high"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tiger",
+					"telephone",
+					"piano",
+					"rich",
+					"unemployed",
+					"British",
+					"history",
+					"day",
+					"hour"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "whatever, whoever, wherever",
+			"lesson": {
+				"id": "b2-whatever",
+				"level": "b2",
+				"title": "Kad ir kas, kad ir kur: whatever, whoever, wherever, however",
+				"summary": "Whatever, whoever, whichever, wherever ir whenever reiškia „kad ir kas, kuris, kur, kada“. However + būdvardis – „kad ir kaip“: However hard I try... Tą patį reiškia no matter what/who/how. Įprastuose klausimuose vartojama what, who, where; whatever? rodo nuostabą.",
+				"pattern": [
+					"Whatever / Whoever / Wherever / Whenever / Whichever + sakinys, pagrindinis sakinys: Whatever you do, don't panic.",
+					"However + būdvardis / prieveiksmis + sakinys: However hard I try, I can't...",
+					"No matter what / who / how + sakinys: No matter what happens, I'll be there."
+				],
+				"body": [
+					"Prie klausiamojo žodžio pridėjus -ever, gaunama reikšmė „kad ir kas“, „nesvarbu kas“: whatever (kad ir kas, kad ir ką), whoever (kad ir kas, apie žmogų), whichever (kad ir kuris, bet kuris), wherever (kad ir kur, visur, kur), whenever (kad ir kada, kaskart, kai). Toks šalutinis sakinys dažnai eina pirmas ir nuo pagrindinio skiriamas kableliu: Whatever you do, don't panic (kad ir ką darytum, nepanikuok), Whoever wins, we'll celebrate (kad ir kas laimėtų, mes švęsime). Lietuviškai po „kad ir“ dažnai vartojama tariamoji nuosaka („darytum“, „laimėtų“), o angliškai šiuose sakiniuose – paprastas esamasis laikas: you do, wins. Toks sakinys gali būti ir papildinys: Take whichever you like (imk, kurį nori). Whichever vartojamas, kai renkamasi iš riboto skaičiaus dalykų, whatever – kai pasirinkimas neribotas. Whenever reiškia ir „kaskart, kai“: Whenever I visit my gran, she makes a cake (kaskart, kai aplankau močiutę, ji iškepa pyragą).",
+					"However (kad ir kaip) eina tiesiai prieš būdvardį arba prieveiksmį: However hard I try, I can't remember his name (kad ir kaip stengiuosi, negaliu prisiminti jo vardo); However tired you are, ... (kad ir koks pavargęs būtum). Nepainiokite jo su however sakinio pradžioje su kableliu, kuris reiškia „tačiau“. Vietoj žodžių su -ever galima sakyti no matter (nesvarbu) + klausiamasis žodis: No matter what happens, I'll be there (kad ir kas nutiktų, aš būsiu šalia), no matter who, no matter how hard. Po no matter eina tik paprastas klausiamasis žodis, niekada ne forma su -ever: no matter what, ne no matter whatever.",
+					"Įprastame klausime vartojamas paprastas klausiamasis žodis: What time does the film start? (kada prasideda filmas?), Who told you? Klausimas su Whatever, Whoever, Wherever arba However skamba nustebusiai, susirūpinusiai arba nekantriai, panašiai kaip lietuvių „kas, po galais“: Whatever is that noise? (kas čia, po galais, per triukšmas?), Wherever have you been? (kurgi tu buvai?). Tokie klausimai būdingi šnekamajai kalbai, jų atspalvį dažniausiai parodo situacija. Neutraliuose klausimuose -ever nevartojama. Tipiška klaida – „kad ir ką“ versti vien žodžiu what: What you do, don't panic yra neteisinga, reikia sakyti Whatever you do."
+				],
+				"examples": [
+					{
+						"id": "b2-whatever-1",
+						"text": "Whatever you do, don't panic.",
+						"translation": "Kad ir ką darytum, nepanikuok.",
+						"focus": "Whatever",
+						"distractors": [
+							"What",
+							"Which",
+							"However"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-2",
+						"text": "Take whichever you like – they're all the same price.",
+						"translation": "Imk, kurį nori – visi kainuoja vienodai.",
+						"focus": "whichever",
+						"distractors": [
+							"however",
+							"whoever",
+							"wherever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-3",
+						"text": "Whenever I visit my gran, she makes a cake.",
+						"translation": "Kaskart, kai aplankau močiutę, ji iškepa pyragą.",
+						"focus": "Whenever",
+						"distractors": [
+							"Whatever",
+							"Whoever",
+							"Whichever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-4",
+						"text": "However hard I try, I can't remember his name.",
+						"translation": "Kad ir kaip stengiuosi, negaliu prisiminti jo vardo.",
+						"focus": "However",
+						"distractors": [
+							"Whatever",
+							"How",
+							"No matter"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-5",
+						"text": "Whoever wins, we'll celebrate tonight.",
+						"translation": "Kad ir kas laimėtų, šįvakar švęsime.",
+						"focus": "Whoever",
+						"distractors": [
+							"Who",
+							"Whom",
+							"Wherever"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-6",
+						"text": "No matter what happens, I'll be there.",
+						"translation": "Kad ir kas nutiktų, aš būsiu šalia.",
+						"focus": "what",
+						"distractors": [
+							"whatever",
+							"that",
+							"which"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-7",
+						"text": "We can sit wherever you like.",
+						"translation": "Galime sėstis, kur tik nori.",
+						"focus": "wherever",
+						"distractors": [
+							"whatever",
+							"whoever",
+							"whichever"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-whatever-8",
+						"text": "What time does the film start?",
+						"translation": "Kelintą valandą prasideda filmas?",
+						"focus": "What",
+						"distractors": [
+							"Whenever",
+							"Whichever"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"whatever",
+					"whoever",
+					"whichever",
+					"wherever",
+					"whenever",
+					"however",
+					"matter"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "I suggest that he should go",
+			"lesson": {
+				"id": "b2-subjunctive",
+				"level": "b2",
+				"title": "Po suggest ir insist: I suggest that he should go",
+				"summary": "Po suggest, recommend, insist, demand ir it's essential/important that britų anglų kalboje dažniausiai eina should + bendratis be to, oficialiau – vien bendratis be to (that he go). Suggest dar vartojamas su -ing arba that sakiniu, bet niekada suggest somebody to do.",
+				"pattern": [
+					"suggest / recommend / insist / demand + that + veiksnys + should + bendratis be to",
+					"oficialu, ypač amerikiečių: that + veiksnys + bendratis be to: that he go, that it be paid",
+					"suggest + -ing: She suggested going. Negalima: She suggested me to go."
+				],
+				"body": [
+					"Kai siūlote, rekomenduojate, reikalaujate ar primygtinai prašote, kad kas nors ką nors darytų, angliškai vartojamas that sakinys su ypatinga veiksmažodžio forma. Taip yra po suggest (siūlyti), recommend (rekomenduoti), insist (primygtinai reikalauti), demand (reikalauti) ir po it's essential/important/vital that (būtina, svarbu, kad). Lietuviškai tokiuose sakiniuose po „kad“ vartojama tariamoji nuosaka, o britų anglų kalboje įprasčiausia should + bendratis be to: I suggest that he should see a doctor (siūlau, kad jis nueitų pas gydytoją), They insisted that I should stay for dinner (jie primygtinai prašė, kad likčiau vakarienės). Šis should čia nereiškia „turėtų“, jis tik žymi pageidavimą arba reikalavimą. Šnekamojoje kalboje that galima praleisti.",
+					"Oficialesnė yra vien bendratis be to, be should, vadinamasis subjunctive. Amerikiečių anglų kalboje ji įprasta, o britų – dažna oficialiuose tekstuose: She suggested that we take a taxi, The landlord demands that the rent be paid on time (buto savininkas reikalauja, kad nuoma būtų sumokėta laiku). Bendratis visų asmenų vienoda, taip pat su he, she, it: that he go, ne that he goes; su visais asmenimis vartojama ir be: that it be paid. Kasdienėje britų anglų kalboje galima išgirsti ir paprastą esamąjį laiką (I suggest that he sees a doctor); šioje pamokoje mokomasi formų su should ir su bendratimi be to. Labai oficialiuose ar senuose tekstuose pasitaiko lest (kad ne): lest we forget (kad nepamirštume); patiems jo vartoti nebūtina.",
+					"Tipiška klaida daroma su suggest. Lietuviškai sakome „jis pasiūlė man kreiptis dėl darbo“, bet po suggest negali eiti asmuo + bendratis su to: He suggested me to apply yra neteisinga. Teisingas yra that sakinys, He suggested that I apply / should apply for the job, arba, dažnai kai dalyvauja visi, suggest + -ing: My sister suggested going to the cinema (sesuo pasiūlė eiti į kiną). Suggest to go taip pat nesakoma, nors lietuviškai „pasiūlė eiti“ yra su bendratimi. Recommend vartojamas kaip suggest, tačiau su recommend galima išgirsti ir recommend somebody to do. Su insist galima ir kitaip – on + -ing: He insisted on paying (jis primygtinai norėjo sumokėti pats)."
+				],
+				"examples": [
+					{
+						"id": "b2-subjunctive-1",
+						"text": "I suggest that he should see a doctor.",
+						"translation": "Siūlau, kad jis nueitų pas gydytoją.",
+						"focus": "should see",
+						"distractors": [
+							"to see",
+							"should to see",
+							"should sees"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-2",
+						"text": "The doctor recommended that she should rest for a week.",
+						"translation": "Gydytojas rekomendavo, kad ji savaitę pailsėtų.",
+						"focus": "should rest",
+						"distractors": [
+							"to rest",
+							"should rests",
+							"should resting"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-3",
+						"text": "My sister suggested going to the cinema.",
+						"translation": "Mano sesuo pasiūlė eiti į kiną.",
+						"focus": "going",
+						"distractors": [
+							"to go",
+							"go"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-4",
+						"text": "She suggested that we take a taxi.",
+						"translation": "Ji pasiūlė, kad važiuotume taksi.",
+						"focus": "take",
+						"distractors": [
+							"to take",
+							"taking",
+							"takes"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-5",
+						"text": "It's essential that everyone should arrive on time.",
+						"translation": "Būtina, kad visi atvyktų laiku.",
+						"focus": "should arrive",
+						"distractors": [
+							"should arrives",
+							"to arrive",
+							"arriving"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-6",
+						"text": "They insisted that I should stay for dinner.",
+						"translation": "Jie primygtinai prašė, kad likčiau vakarienės.",
+						"focus": "should stay",
+						"distractors": [
+							"to stay",
+							"should staying",
+							"staying"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-7",
+						"text": "He suggested that I apply for the job.",
+						"translation": "Jis pasiūlė, kad kreipčiausi dėl to darbo.",
+						"focus": "that I apply",
+						"distractors": [
+							"me to apply",
+							"me apply",
+							"to me apply"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-subjunctive-8",
+						"text": "The landlord demands that the rent be paid on the first of the month.",
+						"translation": "Buto savininkas reikalauja, kad nuoma būtų sumokėta pirmą mėnesio dieną.",
+						"focus": "be paid",
+						"distractors": [
+							"to be paid",
+							"been paid",
+							"being paid"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"suggest",
+					"recommend",
+					"insist",
+					"demand",
+					"essential",
+					"important",
+					"should"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "I think so, I hope not: substitution and ellipsis",
+			"lesson": {
+				"id": "b2-substitution",
+				"level": "b2",
+				"title": "Trumpi atsakymai: I think so, I hope not, so can I, I'd love to",
+				"summary": "Užuot kartojus sakinį, sakoma I think so, I hope so (taip) arba I hope not, I'm afraid not (ne); su think dažniausiai I don't think so. Po pagalbinio veiksmažodžio kartojama dalis praleidžiama (so can I; but I will), o iš bendraties lieka tik to (I'd love to).",
+				"pattern": [
+					"think, hope, expect, suppose, be afraid + so / not: I hope so. I hope not. I'm afraid not.",
+					"Pagalbinis veiksmažodis be kartojimo: She can swim and so can I. I haven't finished, but I will.",
+					"to vietoj visos bendraties: Would you like to come? – I'd love to."
+				],
+				"body": [
+					"Anglų kalba kartojimo vengia. Atsakant į klausimą po think (manyti), hope (tikėtis), expect (tikėtis, manyti, kad taip bus), suppose (spėti) ir be afraid (bijoti; I'm afraid čia reiškia „deja“) visą teigiamą sakinį pakeičia so: Is the shop still open? – I think so (manau, kad taip). Neiginiui vartojama not: Will it rain tomorrow? – I hope not (tikiuosi, kad ne); Have you passed? – I'm afraid not (deja, ne). Su think kasdienėje kalboje beveik visada neigiamas veiksmažodis: I don't think so (nemanau); I think not skamba oficialiai arba kategoriškai. Su expect ir suppose įprasta ir taip, ir taip: I don't suppose so arba I suppose not. Su hope ir be afraid tinka tik not: I hope not, ne I don't hope so. Lietuviškai sakome „manau, kad taip“, „tikiuosi, kad ne“, todėl norisi sakyti I think yes, I hope no arba I think it; teisinga visada yra so arba not.",
+					"Po pagalbinio veiksmažodžio taip pat praleidžiama tai, kas jau pasakyta. So + pagalbinis veiksmažodis + veiksnys reiškia „ir aš“, „aš irgi“ (žodžių tvarka atvirkštinė): She can swim and so can I (ji moka plaukti, ir aš moku); I'm tired. – So am I. Jei veiksmažodis pagalbinio neturi, vartojamas do: She likes jazz and so do I. Taip pat sakinio gale lieka tik pagalbinis veiksmažodis: I haven't finished yet, but I will soon (dar nebaigiau, bet greitai baigsiu); britų anglų kalboje galima išgirsti ir but I will do soon. Do so (tai padaryti) pakeičia visą veiksmą, dažniausiai rašte: He asked me to close the window, and I did so at once (ir aš iškart tai padariau).",
+					"Jau paminėta bendratis sutrumpinama iki to: Would you like to come with us? – I'd love to (mielai). Taip pat I don't want to, I'm trying to, You don't have to. To praleisti negalima: vien I'd love yra neteisinga. Lietuviškai tokio žodelio nėra, pakanka „noriu“ ar „nenoriu“, todėl jį lengva pamiršti. Nerašykite too (irgi). Šie trumpinimai nėra aplaidumas, tai visiškai normali, gera anglų kalba, tinkama ir oficialiai."
+				],
+				"examples": [
+					{
+						"id": "b2-substitution-1",
+						"text": "A: Will it rain tomorrow? B: I hope not.",
+						"translation": "A: Ar rytoj lis? B: Tikiuosi, kad ne.",
+						"focus": "not",
+						"distractors": [
+							"no",
+							"don't",
+							"so not"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-2",
+						"text": "A: Is the shop still open? B: I think so.",
+						"translation": "A: Ar parduotuvė dar atidaryta? B: Manau, kad taip.",
+						"focus": "so",
+						"distractors": [
+							"it",
+							"yes",
+							"that"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-3",
+						"text": "A: Is Mark coming tonight? B: I don't think so.",
+						"translation": "A: Ar Markas šįvakar ateis? B: Nemanau.",
+						"focus": "don't think so",
+						"distractors": [
+							"think not so",
+							"don't think it",
+							"don't think"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-4",
+						"text": "A: Have you passed? B: I'm afraid not.",
+						"translation": "A: Ar išlaikei? B: Deja, ne.",
+						"focus": "afraid not",
+						"distractors": [
+							"afraid no",
+							"afraid don't",
+							"afraid not so"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-5",
+						"text": "She can swim and so can I.",
+						"translation": "Ji moka plaukti, ir aš moku.",
+						"focus": "so can I",
+						"distractors": [
+							"so do I",
+							"also can I",
+							"so I"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-6",
+						"text": "I haven't finished yet, but I will soon.",
+						"translation": "Dar nebaigiau, bet greitai baigsiu.",
+						"focus": "will",
+						"distractors": [
+							"do",
+							"have",
+							"am"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-7",
+						"text": "A: Would you like to come with us? B: I'd love to.",
+						"translation": "A: Ar norėtum eiti su mumis? B: Mielai.",
+						"focus": "love to",
+						"distractors": [
+							"love so",
+							"love do",
+							"love too"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-substitution-8",
+						"text": "He asked me to close the window, and I did so at once.",
+						"translation": "Jis paprašė manęs uždaryti langą, ir aš iškart tai padariau.",
+						"focus": "did so",
+						"distractors": [
+							"did it so",
+							"made so",
+							"did that so"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"think",
+					"hope",
+					"expect",
+					"suppose",
+					"afraid",
+					"so",
+					"not"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "provided that, nevertheless, whereas",
+			"lesson": {
+				"id": "b2-linkers-formal",
+				"level": "b2",
+				"title": "Oficialūs jungiamieji žodžiai: provided that, nevertheless, whereas, owing to",
+				"summary": "Oficialūs jungiamieji žodžiai reiškia sąlygą (provided that, as long as, otherwise), priešpriešą (nevertheless, whereas, while), papildymą (moreover, furthermore, besides), priežastį ar padarinį (owing to, due to, consequently, hence). Svarbi žodžio rūšis: owing to + daiktavardis, whereas + sakinys.",
+				"pattern": [
+					"Sakinys + provided that / as long as / whereas + sakinys: You can go provided that...",
+					"Sakinys. Nevertheless / Moreover / Consequently, + sakinys.",
+					"owing to / due to / besides + daiktavardis arba -ing: owing to bad weather"
+				],
+				"body": [
+					"Linkers (jungiamieji žodžiai) daro tekstą rišlų; oficialesnieji dažniausiai vartojami laiškuose, ataskaitose ir rašiniuose. Sąlygą reiškia provided that arba providing that (su sąlyga, kad; jeigu tik), as long as (jei tik, kol) ir labai oficialus on condition that (su sąlyga, kad): You can borrow my car provided that you bring it back by six (gali pasiskolinti mano automobilį su sąlyga, kad grąžinsi jį iki šešių). Kaip ir po if, po jų eina esamasis laikas, ne will, nors lietuviškai čia sakome „grąžinsi“. Otherwise (kitaip, antraip) nurodo, kas bus, jei kas nors neįvyks: Hurry up, otherwise we'll miss the train (paskubėk, antraip pavėluosime į traukinį).",
+					"Priešpriešą reiškia nevertheless ir nonetheless (vis dėlto, nepaisant to). Jie dažniausiai stovi naujo sakinio pradžioje, po jų rašomas kablelis; rečiau jie būna sakinio viduryje arba gale (We enjoyed our stay nevertheless): The hotel was expensive. Nevertheless, we enjoyed our stay (vis dėlto viešnagė mums patiko). Jie nesujungia dviejų dėmenų taip, kaip although (nors). Whereas ir while (o, tuo tarpu) sugretina du dalykus viename sakinyje: My brother loves football, whereas I prefer tennis. On the other hand (kita vertus) įveda priešingą argumentą. Papildymą reiškia moreover, furthermore ir in addition (be to, dar daugiau), dažniausiai sakinio pradžioje su kableliu: Moreover, it's far from the station. Besides (be, neskaitant) eina prieš daiktavardį arba -ing formą: Besides being cheap, the café is very friendly. Sakinio pradžioje su kableliu Besides taip pat reiškia „be to“, tai labiau šnekamosios kalbos vartosena: Besides, it's too late. Nepainiokite jo su beside (šalia).",
+					"Priežastis ir padarinys. Owing to ir due to (dėl) yra prielinksniai, jie eina prieš daiktavardį, ne prieš sakinį: The flight was cancelled owing to bad weather (skrydis atšauktas dėl blogo oro). Prieš visą sakinį reikia because (nes, kadangi). Consequently ir as a result (todėl, dėl to) įveda padarinį, dažnai po kabliataškio arba taško; hence (iš čia, todėl) labai oficialus ir dažnai stovi prieš daiktavardį: hence the name (iš čia ir pavadinimas). Skyryba. Po tokio prieveiksmio kaip nevertheless, moreover arba consequently sakinio pradžioje dažniausiai rašomas kablelis. Du visi sakiniai su nevertheless, moreover arba consequently jungiami tik tašku arba kabliataškiu, ne kableliu. Lietuviškai prieš „tačiau“ ar „todėl“ pakanka kablelio, todėl čia lengva suklysti. Kasdienėje kalboje šie žodžiai skamba sustabarėjusiai; ten geriau sakyti but, also, so arba still."
+				],
+				"examples": [
+					{
+						"id": "b2-linkers-formal-1",
+						"text": "You can borrow my car provided that you bring it back by six.",
+						"translation": "Gali pasiskolinti mano automobilį su sąlyga, kad grąžinsi jį iki šešių.",
+						"focus": "provided that",
+						"distractors": [
+							"despite",
+							"owing to",
+							"whereas"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-2",
+						"text": "Hurry up, otherwise we'll miss the train.",
+						"translation": "Paskubėk, antraip pavėluosime į traukinį.",
+						"focus": "otherwise",
+						"distractors": [
+							"provided",
+							"whereas",
+							"nevertheless"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-3",
+						"text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+						"translation": "Viešbutis buvo brangus. Vis dėlto viešnagė mums patiko.",
+						"focus": "Nevertheless",
+						"distractors": [
+							"Although",
+							"Despite",
+							"Whereas"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-4",
+						"text": "My brother loves football, whereas I prefer tennis.",
+						"translation": "Mano brolis dievina futbolą, o man labiau patinka tenisas.",
+						"focus": "whereas",
+						"distractors": [
+							"moreover",
+							"despite",
+							"therefore"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-5",
+						"text": "The flat is too small. Moreover, it's far from the station.",
+						"translation": "Butas per mažas. Be to, jis toli nuo stoties.",
+						"focus": "Moreover",
+						"distractors": [
+							"Whereas",
+							"Otherwise",
+							"Despite"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-6",
+						"text": "The flight was cancelled owing to bad weather.",
+						"translation": "Skrydis buvo atšauktas dėl blogo oro.",
+						"focus": "owing to",
+						"distractors": [
+							"because",
+							"although",
+							"owing"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-7",
+						"text": "The roads were icy; consequently, many schools were closed.",
+						"translation": "Keliai buvo apledėję; todėl daug mokyklų nedirbo.",
+						"focus": "consequently",
+						"distractors": [
+							"despite",
+							"whereas",
+							"although"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-linkers-formal-8",
+						"text": "Besides being cheap, the café is very friendly.",
+						"translation": "Be to, kad kavinė pigi, joje dar ir labai draugiška aplinka.",
+						"focus": "Besides",
+						"distractors": [
+							"Beside",
+							"Except",
+							"Moreover"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"provided",
+					"otherwise",
+					"nevertheless",
+					"whereas",
+					"moreover",
+					"furthermore",
+					"besides",
+					"owing",
+					"consequently",
+					"hence"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "She is being silly: stative verbs with a dynamic meaning",
+			"lesson": {
+				"id": "b2-stative-dynamic",
+				"level": "b2",
+				"title": "Būsena ar veiksmas: I think / I'm thinking, she is being silly",
+				"summary": "Kai kurie veiksmažodžiai viena reikšme žymi būseną (be -ing formos), o kita – veiksmą: think (manyti / galvoti, svarstyti), have (turėti / valgyti, patirti), see (suprasti / susitikti), taste, smell, be (She's being silly = ji kvailioja).",
+				"pattern": [
+					"Būsena, tik paprastoji forma: I think you're right. They have a house. I see what you mean.",
+					"Veiksmas, galima ir tęstinė forma: I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+					"be + being + būdvardis = šiuo metu taip elgtis: Why is Tom being so rude?"
+				],
+				"body": [
+					"Stative verbs (būsenos veiksmažodžiai) nusako būseną, nuomonę arba turėjimą ir paprastai nevartojami tęstine forma (continuous): I think you're right (manau, kad tu teisus), ne I'm thinking you're right. Tačiau kai kurie iš jų turi ir antrą reikšmę, kuria žymi veiksmą, ir tada tęstinė forma galima. Taigi forma parodo, kuri reikšmė turima galvoje. Paprastoji think forma dažniausiai reiškia „manyti“ (nuomonę), tęstinė – „galvoti, svarstyti“: I'm thinking about what to do (galvoju, ką daryti). Tačiau kalbant apie tai, kas daroma nuolat, think about (galvoti apie) vartojamas ir paprastąja forma: I often think about my childhood (dažnai galvoju apie savo vaikystę). Have reiškia „turėti“ ir tada būna tik paprastosios formos: They have a lovely house (jie turi gražų namą). Pastoviuose posakiuose apie valgymą, gėrimą ar patirtį have yra veiksmo veiksmažodis: We're having lunch (mes dabar pietaujame), I'm having a shower (aš dabar prausiuosi duše), Are you having a good time? (ar smagiai leidi laiką?)",
+					"See reiškia „matyti“ arba „suprasti“ ir tada lieka paprastosios formos: I see what you mean (suprantu, ką nori pasakyti). Tęstinė forma reiškia „susitikti, būti susitarus susitikti“, dažnai kalbant apie planus: I'm seeing Anna tonight (šįvakar susitinku su Ana). Paprastoji taste ir smell forma nusako, koks dalykas yra: This soup tastes wonderful (ši sriuba nuostabaus skonio). Tęstinė forma reiškia „ragauti“ ir „uostyti“, taigi sąmoningą veiksmą: The chef is tasting the sauce (virėjas ragauja padažą). Panašiai yra su look: You look tired (atrodai pavargęs), bet I'm looking at the photos (žiūriu nuotraukas). Feel (jaustis) abi formos reiškia beveik tą patį: teisinga ir I feel ill, ir I'm feeling ill (blogai jaučiuosi).",
+					"Be šiaip yra būsenos veiksmažodis: She is silly reiškia, kad ji (apskritai) kvailoka. Tęstine forma being + būdvardis pasakoma, kad kas nors šiuo metu taip elgiasi, dažnai laikinai arba tyčia: She's being silly (ji dabar kvailioja), Why is Tom being so rude today? (kodėl Tomas šiandien taip nemandagiai elgiasi?). Taip galima sakyti tik apie savybes, kurias žmogus gali valdyti (rude, silly, careful, nice), bet ne su tall ar ill. Lietuvių kalba atskiros tęstinės esamojo laiko formos neturi: „galvoju“ ir „žiūriu“ tinka abiem atvejais. Todėl padeda klausimas: ar kalbama apie nuomonę arba būseną, ar apie tai, kas kaip tik dabar daroma?"
+				],
+				"examples": [
+					{
+						"id": "b2-stative-dynamic-1",
+						"text": "I think you're right.",
+						"translation": "Manau, kad tu teisus.",
+						"focus": "think",
+						"distractors": [
+							"am thinking",
+							"thinking"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-2",
+						"text": "I'm thinking about what to do, so please be quiet.",
+						"translation": "Galvoju, ką daryti, todėl prašau patylėti.",
+						"focus": "I'm thinking",
+						"distractors": [
+							"I think",
+							"I thinking"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-3",
+						"text": "We're having lunch at the moment – can I call you back?",
+						"translation": "Mes dabar pietaujame – ar galiu tau perskambinti?",
+						"focus": "We're having",
+						"distractors": [
+							"We have",
+							"We're have"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-4",
+						"text": "They have a lovely house in the country.",
+						"translation": "Jie turi gražų namą kaime.",
+						"focus": "have",
+						"distractors": [
+							"are having",
+							"having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-5",
+						"text": "I'm seeing Anna tonight.",
+						"translation": "Šįvakar susitinku su Ana.",
+						"focus": "I'm seeing",
+						"distractors": [
+							"I see",
+							"I'm see"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-6",
+						"text": "I see what you mean.",
+						"translation": "Suprantu, ką nori pasakyti.",
+						"focus": "see",
+						"distractors": [
+							"am seeing",
+							"seeing"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-7",
+						"text": "Why is Tom being so rude today?",
+						"translation": "Kodėl Tomas šiandien taip nemandagiai elgiasi?",
+						"focus": "being",
+						"distractors": [
+							"be",
+							"been"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-stative-dynamic-8",
+						"text": "This soup tastes wonderful.",
+						"translation": "Ši sriuba nuostabaus skonio.",
+						"focus": "tastes",
+						"distractors": [
+							"is tasting",
+							"taste"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"think",
+					"have",
+					"see",
+					"taste",
+					"smell",
+					"look",
+					"feel",
+					"be"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "none of, each of, a number of",
+			"lesson": {
+				"id": "b2-quantifiers",
+				"level": "b2",
+				"title": "Kiekio žodžiai: none of, each of, a number of, most people",
+				"summary": "Each of ir every + vienaskaita turi vienaskaitos veiksmažodį. Po a number of (nemažai) eina daugiskaitos veiksmažodis, po the number of (skaičius) – vienaskaitos. Most people – be the ir be of; the whole day, ne all the day; not any arba no, bet niekada abu kartu.",
+				"pattern": [
+					"each of / every + vienaskaitos veiksmažodis; neither of + du, none of + trys ar daugiau",
+					"a number of + daugiskaita + daugiskaitos veiksmažodis; the number of + daugiskaita + vienaskaitos veiksmažodis",
+					"most people (ne the most people); the whole day; There isn't any... = There's no..."
+				],
+				"body": [
+					"Each, every one, neither, either, none ir all vartojami su of prieš daiktavardį su artikeliu arba savybiniu įvardžiu ir prieš įvardį: each of the rooms (kiekvienas iš kambarių), none of my friends (nė vienas mano draugas), all of us (mes visi). Po all prieš daiktavardį of galima ir praleisti: all the rooms, all my friends. Jei artikelio ar savybinio įvardžio nėra, of nereikia: each room, every student. Each of ir every one of turi vienaskaitos veiksmažodį: Each of the rooms has its own bathroom (kiekvienas kambarys turi savo vonios kambarį). Po none of, neither of ir either of su daugiskaita kasdienėje kalboje įprastas ir daugiskaitos veiksmažodis (None of us are ready; oficialiau None of us is ready); abu variantai teisingi. Neither (nė vienas iš dviejų) ir either (vienas iš dviejų, bet kuris) vartojami kalbant lygiai apie du, none (nė vienas) – apie tris ar daugiau. Ir every, ir each reiškia „kiekvienas“; each pabrėžia atskirą narį, every – visą grupę, be to, every nevartojamas vienas arba su of: each of them arba every one of them, bet ne every of them. Po every eina vienaskaita: every student, ne every students; tik nurodant laiko tarpus ar atstumus eina skaičius su daugiskaita: every two weeks (kas dvi savaites).",
+					"A number of people (nemažai žmonių, kai kurie) reiškia pačius žmones, todėl veiksmažodis daugiskaitos: A number of people have complained. The number of tourists (turistų skaičius) reiškia skaičių, todėl veiksmažodis vienaskaitos: The number of tourists has doubled. Lietuviškai trečiojo asmens forma abiem skaičiams ta pati, tad angliškai į tai reikia atkreipti dėmesį. Most (dauguma) kalbant apskritai vartojamas be the: Most people enjoy a day at the seaside (dauguma žmonių). Kadangi lietuviškai po „dauguma“ eina kilmininkas, norisi sakyti most of people, bet tai klaida; the most people šia reikšme taip pat netinka, nes the most vartojamas aukščiausiajam laipsniui (daugiausia, labiausiai). Most of reikia tik prieš artikelį, savybinį ar kitą įvardį: most of my friends, most of them. Panašiai vartojamas half of: half of the class, bet galima ir trumpiau half the class.",
+					"Whole (visas) stovi tarp artikelio ir daiktavardžio: the whole day (visą dieną), my whole life. Su all žodžių tvarka kitokia: all day (visą dieną), all the time (visą laiką); all the day yra neteisinga. Kai ko nors nėra, galima sakyti dvejopai: no + daiktavardis su teigiamu veiksmažodžiu (There's no milk left) arba not any (There isn't any milk left). Abu kartu sudaro dvigubą neiginį, kuris bendrinėje anglų kalboje yra klaida: There isn't no milk. Lietuviškai, priešingai, dvigubas neiginys įprastas („nėra jokio pieno“, „niekas nežino“), todėl neperkelkite jo į anglų kalbą."
+				],
+				"examples": [
+					{
+						"id": "b2-quantifiers-1",
+						"text": "Each of the rooms has its own bathroom.",
+						"translation": "Kiekvienas iš kambarių turi savo vonios kambarį.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-2",
+						"text": "A number of people have complained.",
+						"translation": "Nemažai žmonių pasiskundė.",
+						"focus": "have",
+						"distractors": [
+							"has",
+							"is"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-3",
+						"text": "The number of tourists has doubled.",
+						"translation": "Turistų skaičius padvigubėjo.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-4",
+						"text": "Every student gets a certificate.",
+						"translation": "Kiekvienas mokinys gauna pažymėjimą.",
+						"focus": "Every student",
+						"distractors": [
+							"Every students",
+							"Each students",
+							"All student"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-5",
+						"text": "Most people enjoy a day at the seaside.",
+						"translation": "Daugumai žmonių patinka praleisti dieną prie jūros.",
+						"focus": "Most people",
+						"distractors": [
+							"The most people",
+							"Most of people",
+							"The most of people"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-6",
+						"text": "Neither of my parents speaks French.",
+						"translation": "Nė vienas iš mano tėvų nekalba prancūziškai.",
+						"focus": "Neither of",
+						"distractors": [
+							"Neither",
+							"Not of"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-7",
+						"text": "I spent the whole day in the garden.",
+						"translation": "Visą dieną praleidau sode.",
+						"focus": "the whole day",
+						"distractors": [
+							"the all day",
+							"whole the day",
+							"all the whole day"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-quantifiers-8",
+						"text": "There isn't any milk left.",
+						"translation": "Pieno nebeliko.",
+						"focus": "isn't any",
+						"distractors": [
+							"isn't no",
+							"is any"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"none",
+					"neither",
+					"either",
+					"each",
+					"every",
+					"number",
+					"most",
+					"whole",
+					"half"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "The team are or the team is?",
+			"lesson": {
+				"id": "b2-collective-nouns",
+				"level": "b2",
+				"title": "Grupių pavadinimai: the team are ar the team is?",
+				"summary": "Britų anglų kalboje po team, family, government ar staff veiksmažodis gali būti daugiskaitos, kai turimi galvoje nariai, ir vienaskaitos, kai grupė suprantama kaip visuma. Police ir people visada daugiskaitos. Amerikiečių anglų kalboje dažniausiai vartojama vienaskaita.",
+				"pattern": [
+					"Grupė kaip visuma: The company was founded in 1950. Every family has its own traditions.",
+					"Turimi galvoje nariai (britų): The team are in the changing room. They're getting changed.",
+					"Visada daugiskaita: The police are... People are... Vienas žmogus: a police officer"
+				],
+				"body": [
+					"Collective nouns (grupių pavadinimai) žymi žmonių grupę: team (komanda), family (šeima), government (vyriausybė), staff (personalas, darbuotojai), company (įmonė), committee (komitetas). Lietuviškai sakome „komanda žaidžia“, ir iš veiksmažodžio skaičiaus nematyti, nes trečiojo asmens forma abiem skaičiams ta pati. Angliškai skaičių reikia pasirinkti, o britų anglų kalboje dažnai galimi abu. Jei grupę suprantate kaip visumą, vartojama vienaskaita ir it: The company was founded in 1950 (įmonė įkurta 1950 metais), Every family has its own traditions (kiekviena šeima turi savo tradicijų). Jei galvojate apie atskirus žmones, kurie ką nors daro, dažnai vartojama daugiskaita ir they: The team are in the changing room. They're getting changed (komanda persirengimo kambaryje; žaidėjai persirengia), My family are all coming for Christmas. Svarbu viename sakinyje laikytis vienos formos.",
+					"Amerikiečių anglų kalboje beveik visada vartojama vienaskaita (The team is winning), ir britų anglų kalboje vienaskaita niekada nėra klaida, kai turima galvoje visa grupė. Tačiau kalbėdami apie sportą britai dažniausiai vartoja daugiskaitą, taip pat su šalių ir klubų pavadinimais, nes galvoja apie žaidėjus: England are winning (Anglija pirmauja), Arsenal have scored. Tegul tai jūsų neklaidina: England is a country yra visiškai normalus sakinys.",
+					"Police (policija) ir people (žmonės) visada yra daugiskaitos: The police are looking for the driver (policija ieško vairuotojo), People are very friendly here. Lietuviškas žodis „policija“ yra vienaskaitos, todėl norisi sakyti the police is, bet tai klaida. Apie vieną žmogų sakoma a police officer (policininkas), ne a police; a person, ne a people. Taip pat ir staff: vienas žmogus yra a member of staff, ne a staff, o staffs šia reikšme nevartojama. Data (duomenys) ir media (žiniasklaida) iš tikrųjų yra lotyniškos daugiskaitos formos; šiandien jos dažniausiai vartojamos su vienaskaita (The data shows...), moksliniame stiliuje ir su daugiskaita. Abu variantai teisingi."
+				],
+				"examples": [
+					{
+						"id": "b2-collective-nouns-1",
+						"text": "The police are looking for the driver.",
+						"translation": "Policija ieško vairuotojo.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"was"
+						],
+						"contrast": false,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-2",
+						"text": "People are very friendly here.",
+						"translation": "Žmonės čia labai draugiški.",
+						"focus": "are",
+						"distractors": [
+							"is",
+							"does"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-3",
+						"text": "A police officer stopped me on the motorway.",
+						"translation": "Policininkas sustabdė mane greitkelyje.",
+						"focus": "police officer",
+						"distractors": [
+							"police",
+							"polices"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-4",
+						"text": "The team are in the changing room. They're getting changed.",
+						"translation": "Komanda persirengimo kambaryje. Žaidėjai dabar persirengia.",
+						"focus": "They're",
+						"distractors": [
+							"It's",
+							"He's"
+						],
+						"contrast": true,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-5",
+						"text": "The company was founded in 1950 by two brothers.",
+						"translation": "Įmonę 1950 metais įkūrė du broliai.",
+						"focus": "was",
+						"distractors": [
+							"are",
+							"is"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-6",
+						"text": "Every family has its own traditions.",
+						"translation": "Kiekviena šeima turi savo tradicijų.",
+						"focus": "has",
+						"distractors": [
+							"have",
+							"are having"
+						],
+						"contrast": true,
+						"noOrder": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b2-collective-nouns-7",
+						"text": "Two members of staff are off sick today.",
+						"translation": "Du darbuotojai šiandien serga ir nedirba.",
+						"focus": "members of staff",
+						"distractors": [
+							"staffs",
+							"staff's",
+							"stuffs"
+						],
+						"contrast": false,
+						"noOrder": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"team",
+					"family",
+					"government",
+					"staff",
+					"company",
+					"police",
+					"people",
+					"data",
+					"media"
+				]
+			}
+		}
+	]
+}

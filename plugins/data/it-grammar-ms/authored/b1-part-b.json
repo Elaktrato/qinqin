@@ -93,7 +93,7 @@
 					{
 						"id": "b1-subjunctive-imperfect-forms-5",
 						"text": "Pensavano che noi facessimo tardi.",
-						"translation": "Mereka sangka kami akan lewat.",
+						"translation": "Mereka menyangka kami sudah lewat. (sangkaan pada masa lampau)",
 						"focus": "facessimo",
 						"distractors": [
 							"fassimo",
@@ -882,7 +882,7 @@
 					{
 						"id": "b1-reported-speech-present-5",
 						"text": "Ti chiedo se puoi aiutarmi.",
-						"translation": "Saya bertanya sama ada awak boleh membantu saya.",
+						"translation": "Saya bertanya kepada awak sama ada awak boleh membantu saya.",
 						"focus": "puoi",
 						"distractors": [
 							"possi",
@@ -1339,7 +1339,7 @@
 					{
 						"id": "b1-si-passivante-4",
 						"text": "Ieri sera si è parlato molto di politica.",
-						"translation": "Malam tadi orang banyak bercakap tentang politik.",
+						"translation": "Malam tadi orang bercakap banyak tentang politik.",
 						"focus": "si è parlato",
 						"distractors": [
 							"si ha parlato",
