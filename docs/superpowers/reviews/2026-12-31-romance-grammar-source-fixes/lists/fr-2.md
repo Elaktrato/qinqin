@@ -1,0 +1,25 @@
+- fr b1-pronominal-verbs pattern 3, body 3: participle agrees "only when se is the direct object": not for passive-sense and essentially pronominal verbs
+- fr b1-faire-causatif body 2: "object pronouns go before faire": not in the affirmative imperative (Fais-les entrer)
+- fr b1-faire-causatif body 3: laisser + infinitive "built in the same way": a noun can stand between (laisser les enfants jouer)
+- fr b1-mise-en-relief body 1: French stress "cannot do that": accent d'insistance exists
+- fr b1-adverbs-nuance body 3: the actually / actuellement warning is given twice
+- fr b1-subjonctif-uses body 3: "needs two different subjects": only after will, feeling, need (own example: Bien que je sache..., je préfère)
+- fr b1-plus-que-parfait body 1: with être the participle "agrees with the subject": not always for pronominal verbs (elles s'étaient parlé)
+- fr b1-passive bodies 1, 4: "only a verb with a direct object": obéir, désobéir, pardonner
+- fr a2-negation-more: un/du/des become de after jamais, plus: only before a direct object
+- fr a2-cest-il-est body 2: adjective list reads as if for facile à + infinitive
+- fr a2-il-faut body 4: "nous faut does not exist" (il nous faut is correct)
+- fr a2-demonstrative-pronouns body 4: "c'est Marc's" is no real form
+- fr a2-passe-compose-etre body 3, summary: reflexive agreement "has one exception" (ils se sont parlé)
+- fr a2-direct-object-pronouns body 4: "after the verb only the stressed pronouns" contradicts body 2 (Prends-le !)
+- fr a2-adverbs-ment body 1: masculine in a vowel + -ment (follement, nouvellement, énormément)
+- fr a2-relative-ou-dont body 1: où for chez + person (chez qui)
+- fr b1-time-clauses summary: "après + infinitive": needs the past infinitive (its own body 3)
+- fr b1-subjonctif-forms body 4: "-er verbs sound and look like the present": not aller
+- fr b1-subjonctif-opinion body 3: il semble que listed as always, then as "usually" subjonctif
+- fr b1-relative-lequel body 4: "the reason I left" is no stranded preposition
+- fr a2-indefinites body 3: tout "is followed by the article": also a possessive or demonstrative (tous mes amis)
+- fr b1-indefinites-more body 3: n'importe "without ne", but its example Ne parle pas à n'importe qui has ne
+- fr a2-superlatives body 4: "before an adjective French needs the article" (mon plus beau souvenir)
+- fr a2-pronoun-y body 3: "in front of avoir (j'y suis allé)": the example has être
+- fr a2-passe-compose-etre body 1: irregular participles leave out devenir, revenir

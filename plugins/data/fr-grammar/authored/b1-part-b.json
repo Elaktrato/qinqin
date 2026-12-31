@@ -180,12 +180,12 @@
 				"pattern": [
 					"reciprocal: nous nous voyons, ils s'écrivent, elles se sont rencontrées",
 					"passive sense: Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
-					"passé composé with être; agreement only if se is a direct object"
+					"passé composé with être; no agreement if se is an indirect object"
 				],
 				"body": [
 					"You already know reflexive verbs such as se laver and se lever, where the action comes back to the subject. With a plural subject the same form can describe an action people do to each other: Ils se téléphonent tous les soirs (they phone each other), Nous nous voyons le samedi, Marc et Julie s'aiment. If the meaning could be unclear, French adds l'un l'autre or mutuellement: Ils se regardent l'un l'autre. English needs 'each other'; French does it with the pronoun alone. Many verbs that take a person as their object, directly or with à, can be used this way: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
 					"With a thing as subject the pronominal form often works like a passive with no agent, for something that is generally done or true: Ce mot ne se dit plus (is no longer said), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (that is not done). English uses 'is said', 'is drunk', 'is sold' or 'you': 'you drink this wine chilled'. This passive pronominal is very frequent in instructions, rules and descriptions of habits, and it is often more natural than être + participle (Ce vin est bu frais sounds odd). The verb agrees with the thing: les billets se vendent, not se vend.",
-					"In the passé composé all pronominal verbs take être: Nous nous sommes rencontrés à Lyon, never nous nous avons rencontrés. The participle agrees with se only when se is the direct object. Se rencontrer, se voir, s'aimer take a direct object (rencontrer quelqu'un), so: elles se sont rencontrées, ils se sont vus. But écrire, parler, téléphoner, dire take à + person, so se is indirect and there is no agreement: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. For the passive sense English usually uses a passive or one (that isn't said = ça ne se dit pas)."
+					"In the passé composé all pronominal verbs take être: Nous nous sommes rencontrés à Lyon, never nous nous avons rencontrés. When se is an object, the participle agrees with it only if it is the direct object. Se rencontrer, se voir, s'aimer take a direct object (rencontrer quelqu'un), so: elles se sont rencontrées, ils se sont vus. But écrire, parler, téléphoner, dire take à + person, so se is indirect and there is no agreement: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné. In the passive sense, and with verbs like se souvenir, where se has no meaning of its own, the participle agrees with the subject: Les billets se sont bien vendus, Elle s'est souvenue de moi. For the passive sense English usually uses a passive or one (that isn't said = ça ne se dit pas)."
 				],
 				"examples": [
 					{
@@ -843,7 +843,7 @@
 				"id": "b1-time-clauses",
 				"level": "b1",
 				"title": "Time clauses: quand, dès que, avant que, après que",
-				"summary": "Quand, lorsque and dès que take the future when the action is in the future (Quand tu arriveras, appelle-moi). Avant que and jusqu'à ce que take the subjunctive; après que takes the indicative. With one subject, use avant de and après + infinitive.",
+				"summary": "Quand, lorsque and dès que take the future when the action is in the future (Quand tu arriveras, appelle-moi). Avant que and jusqu'à ce que take the subjunctive; après que takes the indicative. With one subject, use avant de + infinitive and après + past infinitive.",
 				"pattern": [
 					"quand / lorsque / dès que / aussitôt que + futur for the future",
 					"avant que, jusqu'à ce que, en attendant que + subjonctif",
@@ -1013,12 +1013,12 @@
 				"pattern": [
 					"faire + infinitif: Je fais réparer ma voiture. Il fait lire les élèves.",
 					"se faire + infinitif: Elle s'est fait couper les cheveux.",
-					"pronouns before faire: Je les fais entrer. Je leur ai fait visiter la ville."
+					"pronouns usually before faire: Je les fais entrer. Je leur ai fait visiter la ville."
 				],
 				"body": [
 					"English 'I'm having my car repaired' uses a past participle; French uses faire + infinitive: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. The same structure means 'make someone do': Ce film m'a fait pleurer, Le professeur fait lire les élèves. Faire and the infinitive stay together as a block, and the noun comes after both: je fais réparer ma voiture, never je fais ma voiture réparer. Faire faire is perfectly correct: Je fais faire une robe (I'm having a dress made).",
-					"For something done to yourself, use se faire: Elle s'est fait couper les cheveux (she had her hair cut), Je me suis fait voler mon portable (I had my phone stolen). Object pronouns go before faire, not before the infinitive: Je les fais entrer, Je l'ai fait réparer. If the infinitive already has its own object, the person who does the action becomes indirect, with à or a pronoun like lui or leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
-					"The participle fait followed by an infinitive never agrees: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. This is a common written mistake even among natives (s'est faite couper). Laisser + infinitive is built in the same way for 'let': Laisse-moi parler, Je les ai laissé partir (unlike fait, laissé may also agree here: laissés is the traditional spelling, laissé the one recommended since 1990). English shares this ground out between make or have (faire) and let (laisser): Ce film m'a fait pleurer (That film made me cry), Je fais réparer ma voiture (I'm having my car repaired), Laisse-moi parler (Let me speak)."
+					"For something done to yourself, use se faire: Elle s'est fait couper les cheveux (she had her hair cut), Je me suis fait voler mon portable (I had my phone stolen). Object pronouns go before faire, not before the infinitive: Je les fais entrer, Je l'ai fait réparer. Only in an affirmative order do they follow faire: Fais-les entrer ! If the infinitive already has its own object, the person who does the action becomes indirect, with à or a pronoun like lui or leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
+					"The participle fait followed by an infinitive never agrees: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. This is a common written mistake even among natives (s'est faite couper). Laisser + infinitive is built in much the same way for 'let', but a noun can also stand before the infinitive (laisser jouer les enfants or laisser les enfants jouer): Laisse-moi parler, Je les ai laissé partir (unlike fait, laissé may also agree here: laissés is the traditional spelling, laissé the one recommended since 1990). English shares this ground out between make or have (faire) and let (laisser): Ce film m'a fait pleurer (That film made me cry), Je fais réparer ma voiture (I'm having my car repaired), Laisse-moi parler (Let me speak)."
 				],
 				"examples": [
 					{
@@ -1174,14 +1174,14 @@
 				"id": "b1-mise-en-relief",
 				"level": "b1",
 				"title": "Emphasis: c'est moi qui..., moi, je...",
-				"summary": "French stresses a word not with the voice but with the sentence: c'est... qui for a subject (C'est moi qui ai payé), c'est... que for anything else (C'est demain que je pars), or by moving it to the front or end and repeating it with a pronoun (Ce film, je l'ai vu).",
+				"summary": "French usually stresses a word not with the voice but with the sentence: c'est... qui for a subject (C'est moi qui ai payé), c'est... que for anything else (C'est demain que je pars), or by moving it to the front or end and repeating it with a pronoun (Ce film, je l'ai vu).",
 				"pattern": [
 					"c'est + subject + qui + verb agreeing with it: C'est nous qui avons gagné.",
 					"c'est + other element + que: C'est à Paris qu'ils se sont rencontrés.",
 					"dislocation: Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
 				],
 				"body": [
-					"In English you can stress a word with your voice: 'I paid'. French stress falls on the end of the group and cannot do that, so it changes the sentence. The cleft sentence c'est... qui picks out the subject: C'est moi qui ai payé ('I'm the one who paid'). The verb after qui agrees with the person picked out, not with c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes. With eux and elles, careful French uses ce sont: Ce sont eux qui ont raison (c'est eux is normal in speech).",
+					"In English you can stress a word with your voice: 'I paid'. French stress normally falls on the end of the group, so French usually changes the sentence instead. The cleft sentence c'est... qui picks out the subject: C'est moi qui ai payé ('I'm the one who paid'). The verb after qui agrees with the person picked out, not with c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes. With eux and elles, careful French uses ce sont: Ce sont eux qui ont raison (c'est eux is normal in speech).",
 					"Everything other than the subject is picked out with c'est... que: an object (C'est ce livre que je veux), a time (C'est demain que je pars), a place (C'est à Paris qu'ils se sont rencontrés), a cause (C'est pour toi que je le fais). Keep the preposition in the highlighted part. Using où after a place or time (c'est demain où...) is heard but is not standard; write que. Ce qui and ce que at the start do a similar job: Ce qui me plaît, c'est le calme.",
 					"Dislocation is the other great tool, especially in speech: you put the element at the front or at the end and repeat it inside the sentence with a pronoun. Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. The stressed pronouns are moi, toi, lui, elle, nous, vous, eux, elles; je, il and le cannot stand alone. Dislocation is not careless French: it is natural in conversation and in informal writing. English can put the topic first too (That film, I've seen it), and French also needs the pronoun l'."
 				],
@@ -1674,7 +1674,7 @@
 				"body": [
 					"Aucun is a stronger 'no, not any', usually singular and agreeing with its noun: Je n'ai aucune idée, Il n'y a aucun problème. Like personne and rien, it needs ne before the verb and replaces pas: never ne... pas aucun. As a subject it comes first, still with ne: Aucun élève n'a répondu (no pupil answered). Without a noun, it can stand alone as a pronoun: Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. The plural aucuns is limited to the few nouns used only in the plural (aucuns frais), so you will almost never need it.",
 					"Nul means the same as aucun but is formal or literary: nul ne sait (no one knows), sans nul doute. In everyday speech nul is an adjective meaning 'useless, rubbish': Ce film est nul, Je suis nul en maths. Nulle part means 'nowhere' and also needs ne: Je ne l'ai vu nulle part. In spoken French the ne disappears (J'ai aucune idée), but in writing it is required, and leaving it out in an exam text counts as a mistake.",
-					"N'importe + a question word means 'any... at all, it doesn't matter which': n'importe qui (anyone), n'importe quoi (anything), n'importe où (anywhere), n'importe quand (any time), n'importe comment (any old how), n'importe lequel (any one of them). They often carry a judgment: Il dit n'importe quoi (he talks nonsense), Ne parle pas à n'importe qui (don't talk to just anyone), C'est fait n'importe comment (it's done sloppily). Use them without ne; they are not negatives."
+					"N'importe + a question word means 'any... at all, it doesn't matter which': n'importe qui (anyone), n'importe quoi (anything), n'importe où (anywhere), n'importe quand (any time), n'importe comment (any old how), n'importe lequel (any one of them). They often carry a judgment: Il dit n'importe quoi (he talks nonsense), Ne parle pas à n'importe qui (don't talk to just anyone), C'est fait n'importe comment (it's done sloppily). They are not negatives and need no extra ne: in Ne parle pas à n'importe qui, ne belongs to pas."
 				],
 				"examples": [
 					{
@@ -1837,7 +1837,7 @@
 				"body": [
 					"Tout à fait means 'completely, absolutely' and is also a polite strong yes: Vous avez tout à fait raison. – Tout à fait. In the negative it softens: Ce n'est pas tout à fait fini (not quite finished). Plutôt means 'rather, fairly' (Il fait plutôt froid) or 'instead' (Prends plutôt le train); plutôt que means 'rather than'. It is pronounced exactly like plus tôt, 'earlier' (/plyto/), so the spelling tells them apart: Je préfère partir plus tôt. A quick test: if you can say plus tard instead, write plus tôt.",
 					"À peine means 'barely, hardly': Il parle à peine français. With a past tense and que it means 'no sooner... than': J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs adds a further argument, 'besides, anyway': Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs is more formal, 'moreover, in other respects'. Ailleurs alone means 'elsewhere'. Quand même means 'all the same, still, even so': Il était malade, mais il est venu quand même. It also expresses surprise or indignation: Tu exagères quand même ! The spelling comme même is a common mistake.",
-					"En fait (/ɑ̃ fɛt/, with the t pronounced) means 'actually, in fact' and corrects or adds something: En fait, je ne suis pas d'accord. Beware the false friend actuellement, which means 'currently, at the moment': Actuellement, il vit à Lyon. English 'actually' is en fait or en réalité, never actuellement. Watch the false friends: actuellement is currently, not actually, and actually is en fait. These little words usually sit after the conjugated verb in a compound tense (j'ai à peine dormi, il est quand même venu) or at the start of the sentence; quand même is also very common at the end (il est venu quand même)."
+					"En fait (/ɑ̃ fɛt/, with the t pronounced) means 'actually, in fact' and corrects or adds something: En fait, je ne suis pas d'accord. Beware the false friend actuellement, which means 'currently, at the moment': Actuellement, il vit à Lyon. English 'actually' is en fait or en réalité, never actuellement. These little words usually sit after the conjugated verb in a compound tense (j'ai à peine dormi, il est quand même venu) or at the start of the sentence; quand même is also very common at the end (il est venu quand même)."
 				],
 				"examples": [
 					{

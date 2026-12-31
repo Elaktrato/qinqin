@@ -1,0 +1,18 @@
+- pt sounds-stress body 3: acute on i, u "shows a syllable of its own": only next to a vowel (táxi, útil)
+- pt sounds-ipa body 2: "every final -o is /u/": unstressed only (avô, só)
+- pt a1-gostar-de body 1: "always comes after de" (gostar que + conjuntivo)
+- pt a1-time body 3: "singular only for one o'clock", "all other hours take às": meio-dia, meia-noite
+- pt a1-prepositions-place body 1: em "always joins" the article: not before the subject of an infinitive clause (minor)
+- pt b1-ser-estar-3 body 2: "never drop com after estar" contradicts Está frio
+- pt b1-cause-concession body 2: apesar de is a prepositional phrase
+- pt a1-contractions-a-por: "a joins... never a o", "por o never": definite article only
+- pt b1-personal-infinitive body 1: accents of -air/-uir forms missing (saíres, construíres); b1-mesoclisis body 2: "nobody says dar-lhe-ei" (minor)
+- pt a1-numbers body 2: "from 101 on it becomes cento": 101 to 199 only (duzentos)
+- pt a2-direct-pronouns body 3: "o after -r, -s, -z is always lo" (quere-o)
+- pt a2-indirect-pronouns body 3: lhe "only for verbs with a" (Lavei-lhe o cabelo); a2-prepositional-pronouns body 1: exceptions incomplete (salvo, segundo)
+- pt sounds-weak-e pattern 2, body 2: initial e before s is /ɨ/ only before a further consonant (esófago)
+- pt sounds-nasal body 2: before /k/, /ɡ/ the consonant that slips in is /ŋ/ (cinco)
+- pt a1-contractions-a-por bodies 1, 2: "never" (por o João estar doente, por o ver); a1-adjectives body 1: one-form -or adjectives incomplete (anterior, superior)
+- pt a2-obligation body 1: "only the verb precisar takes de" (ter de)
+- pt a2-por-para body 2: por "always joins" the article (minor)
+- pt a2-indefinites summary, body 2: não with ninguém, nada: not after another negative (Nunca vi ninguém); "without não, use alguém" contradicts Ninguém sabe

@@ -1,0 +1,19 @@
+- fr sounds-consonants body 4: h in ph/th "only marks a Greek word", with thé as an example
+- fr sounds-c-g body 1: "before a consonant c is /k/, g is /ɡ/" omits ch, gn; body 3 "qu are always /k/" (aquarium); body 2, pattern 3 gu before e/i (aiguille)
+- fr sounds-accents body 1, sounds-vowels body 2: "é is always closed" (médecin, événement)
+- fr sounds-elision body 4: contradicts the exceptions of body 3 (fais-le entrer, le onze, le oui)
+- fr sounds-nasal-vowels body 3: exceptions incomplete (ennemi, amen, film)
+- fr a1-question-words body 3: "at the start it is qu'est-ce que": only as object (subject: qu'est-ce qui)
+- fr a1-adjective-position body 2: "une jolie petite maison" is no example of one adjective on each side
+- fr a1-subject-pronouns body 1, summary: "never leaves the subject pronoun out": imperative (Allons-y !)
+- fr a1-contractions body 3: les clés de la voiture contains no contraction
+- fr a1-prepositions-place body 2: du with masculine countries: not before a vowel (d'Iran); body 1, pattern: en before a vowel: singular only (aux États-Unis)
+- fr a1-days-dates body 4: hiver starts with a mute h, not a vowel; body 3: "without an ending": not le 1er
+- fr a1-reflexive-verbs body 3: pronoun "always right before the verb": not lève-toi
+- fr a1-imperative body 2: "other verbs keep their tu form": ouvre, offre
+- fr a1-stressed-pronouns body 1: elles missing from the list
+- fr a1-modal-verbs body 1: "the vowel changes in the ils form" only against nous/vous; body 4: puis "only in this inverted question" (je puis)
+- fr sounds-vowels body 3: "au = closed /o/" (restaurant, Paul); eu open before a pronounced consonant "except /z/" (neutre, meute, jeûne)
+- fr sounds-nasal-vowels body 3: "the n is said" should be "the n or m"
+- fr sounds-rhythm body 2: appartement as an e "after a single consonant" (it follows /ʁt/)
+- fr a1-days-dates summary, body 2: "with le, it means every week": not le samedi 14 juillet

@@ -1,0 +1,23 @@
+- it sounds-stress body 1: "the form for loro keeps the stress of the singular": present only (parlerà / parleranno)
+- it sounds-stress body 1, pattern 3: final-stressed words "always carry a written accent": only two or more syllables, vowel-final
+- it sounds-c-g pattern 1, body 1: c, g "hard before a consonant": not gli, gn
+- it sounds-s-z body 2: "-ese" voiceless: francese, cortese, marchese, palese traditionally /z/
+- it sounds-h-qu body 3: "cu, mostly before uo" should be "c before uo"; "q is always followed by u" (Iraq, Qatar); "only soqquadro has qq" (beqquadro)
+- it a1-modal-verbs body 2: volerei "does not exist" (conditional of volare); example 8: più piano also "more quietly"
+- it a1-articulated-prepositions body 1: l' missing from the doubled forms (dell', all')
+- it a1-possessives body 1: "with a demonstrative or a number the article goes" (i miei due colleghi)
+- it a1-time body 1: "the one exception is one o'clock" (è mezzogiorno, è mezzanotte)
+- it a1-stare-gerund body 2: "only right now" (in questi giorni sto leggendo)
+- it a1-stare-per pattern 2 "ad before a vowel" contradicts body 2
+- it a1-passato-prossimo-avere body 3: participle "straight away" (ho già mangiato)
+- it a1-frequency-adverbs body 2, summary: "mai needs non": not in questions meaning ever
+- it a1-definite-articles body 1: lo zucchero listed as s + consonant
+- it a1-adjectives body 3: "before the noun buono shortens to buon": only where un stands
+- it a1-numbers summary, body 2: "one word, however long": not from un milione up
+- it a1-negation body 2: "non... mai, non... niente the only correct way" contradicts body 3 (Niente è impossibile)
+- it a1-irregular-present-1 body 2: andare "in with countries" (a Cuba, negli Stati Uniti)
+- it a1-present-ere-ire body 2: "the spelling of the stem never changes": regular verbs only
+- it a1-gender-nouns body 3: la ragazza among nouns whose gender cannot be guessed from the meaning
+- it sounds-stress summary: same accent rule as body 1; it sounds-gl-gn-sc pattern 3, body 2: "sci + a, o, u: i silent" (scia, sciare, sciatore)
+- it a1-days-dates summary, pattern 1: "lunedì alone means this Monday": last Monday with a past tense (minor; also in the Korean)
+- it a1-questions summary, body 3: "the verb follows right after the question word" (Quanti anni ha tua sorella?, A che ora parte il treno?)

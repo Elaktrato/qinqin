@@ -79,3 +79,11 @@ no Spanish, so the two packs teach the same 102 lessons with the same examples a
 One fresh agent acting as a native teacher of the Spanish of Spain, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/es-grammar-*.md` in the project files).
 
 Seven agents, one per fragment, each reading the English and the German pack together. 1 blocking fixed: *sounds-vowels* named the stressed vowel of *Barcelona* as e (it is o). 13 minor fixed, among them: *mil* has no plural *as a number* (*miles de* is a noun); most verbs in -cer/-cir take -zco, with *hacer* and *decir* named as exceptions; German speakers do not add an article before a job (only English speakers do); *cinco y veinte* is heard as a clock time; German *seit* takes the present; the *si* clause rule now says “in a condition” (*no sé si vendrá* is fine); the subjunctive after *decir* carries the order; *un don nadie*; *a2-perfecto-vs-indefinido-2* had a second correct tile order and is now `noOrder: true`. Both packs still share every example.
+
+## Points found while writing the Korean lessons (2026-12-31)
+
+The agents who wrote and reviewed `es-grammar-ko` listed statements here that were wrong or too absolute. One agent checked
+every point, in a reference where it found one: 21 fixed, 0 rejected. A fresh agent then read the corrected lessons and made
+5 more fixes (1 blocking), which were not reviewed again. Only explanation text changed; the examples, answers and readings are the same, and the lessons
+explained in other languages were not changed. Each decision with its source, and what could only be judged from an agent's own
+knowledge: `docs/superpowers/reviews/2026-12-31-romance-grammar-source-fixes/`.
