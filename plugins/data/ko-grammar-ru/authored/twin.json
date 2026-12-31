@@ -1,0 +1,11 @@
+{
+	"of": "ko",
+	"heading": "# Korean grammar explained in Russian — coverage",
+	"source": "Korean grammar explained in Russian, for Russian speakers. The Korean taught is the standard language of South Korea (표준어), examples in the polite 해요체 unless a lesson\nteaches another speech level. No TOPIK material or published grammar list is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, pronunciations,\ntranslations and exercises were written by an AI model (Claude, Anthropic); see REVIEW.md for the review state.",
+	"levels": {
+		"level-1": "Уровень 1 · Первые фразы",
+		"level-2": "Уровень 2 · Повседневный корейский",
+		"level-3": "Уровень 3 · Свободная речь",
+		"level-4": "Уровень 4 · Оттенки и косвенная речь"
+	}
+}

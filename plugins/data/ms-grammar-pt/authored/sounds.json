@@ -1,0 +1,1013 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Ler malaio: letras e sons",
+      "lesson": {
+        "id": "sounds-letters",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Ler malaio: letras e sons",
+        "summary": "O malaio em letras rumi (latinas) escreve-se quase exatamente como se diz. Aprende as poucas letras que soam de maneira diferente do português, como c, j, y e sy, a ler as transcrições desta aplicação e porque é que o malaio não tem tons nem vogais longas.",
+        "pattern": [
+          "c → /t͡ʃ/ (tch): cari, kucing; j → /d͡ʒ/ (dj): jalan, baju; y → /j/: saya, ayam; sy → /ʃ/ (ch de chá): syukur",
+          "ng → /ŋ/: bunga; ny → /ɲ/ (nh): banyak; k final → /ʔ/: anak; ai, au → /aj/, /aw/: pantai, pulau",
+          "sem tons nem vogais longas; o -a final soa muitas vezes /ə/: saya /ˈsajə/; ˈ marca a sílaba tónica"
+        ],
+        "body": [
+          "O malaio escreve-se com dois alfabetos: o rumi, o alfabeto latino do dia a dia, e o jawi, uma escrita de base árabe que verás em letreiros e em textos religiosos. Esta aplicação usa o rumi. A ortografia rumi é muito regular: quando sabes que som tem cada letra, consegues ler em voz alta quase qualquer palavra e escrever quase qualquer palavra que ouves. O malaio não tem tons: a altura da voz nunca muda o significado de uma palavra, ao contrário do chinês ou do tailandês. Também não tem vogais longas: as cinco vogais a, e, i, o e u são breves e puras, e uma vogal dupla na escrita nunca é uma vogal longa. Para um português, o grande hábito a perder é a redução das vogais átonas: em malaio, todas as vogais se dizem por inteiro, sem as abafar nem engolir. Makan (comer) é /ˈmakan/, com dois a claros, e não «mak'n»; soalan (pergunta) começa por um o verdadeiro, não por um u. E não há vogais nasais: ayam (galinha) termina num m com os lábios fechados, não em «aiã», e makan termina num n verdadeiro, com a ponta da língua, não numa vogal nasal como em «tem». O mesmo vale antes de outra consoante: em pantai (praia) e cantik (bonito) o n diz-se com a ponta da língua, não é o «an» nasal de «canto».",
+          "A maior parte das consoantes soa como em português, mas algumas letras enganam. A letra c é sempre tch, como em «tchau», diante de qualquer vogal: cari (procurar) /ˈt͡ʃari/ lê-se «tchári», kucing (gato) /ˈkut͡ʃiŋ/ lê-se «kútching»; nunca é k nem s. A letra j não é o j de «já», mas dj, com um d colado à frente: jalan (estrada; andar) /ˈd͡ʒalan/, baju (camisa) /ˈbad͡ʒu/. A letra y é sempre a semivogal de «pai» ou de «saia»: saya (eu) /ˈsajə/ soa quase como a palavra portuguesa «saia», e ayam (galinha) é /ˈajam/. O par sy é o ch de «chá»: syukur (gratidão) /ˈʃukur/. A letra g é sempre dura, também diante de e e de i, como em «gato» e «guerra», nunca como em «gente»: guru (professor) /ˈɡuru/. A letra h não é muda como em português, como verás na lição sobre os finais das palavras. O p, o t e o k dizem-se sem sopro de ar, tal como em português, por isso aqui não tens nada a corrigir; mas pronuncia o b, o d e o g sempre bem fechados, também entre vogais, sem os suavizar como em «cada» ou «lago». A letra s é sempre o s de «sapo», também entre vogais: pasar (mercado) e besar (grande) nunca têm o z de «casa», e no fim da palavra o s nunca soa ch. O r é uma vibração simples, como o r de «caro», ou um r rolado com a ponta da língua, também no início da palavra: o r de rumah (casa) nunca é o r de garganta de «rato» que se diz na maior parte de Portugal. Os pares ai e au soam como em «pai» e «mau»: pantai (praia) /ˈpantaj/, pulau (ilha) /ˈpulaw/.",
+          "Cada exemplo deste nível mostra a pronúncia em AFI, o Alfabeto Fonético Internacional, entre barras. A maior parte dos símbolos são letras normais, mas vale a pena aprender alguns. /t͡ʃ/ e /d͡ʒ/ são os sons tch e dj; o /j/ do AFI é o i de «pai», não o j português. /ʃ/ é o ch de «chá», /ŋ/ é o som escrito ng, que a lição sobre ng e ny explica, /ɲ/ é o nh de «vinho» (escrito ny), e /ʔ/ é um pequeno corte da voz na garganta, como o de um «oh-oh!» quando algo corre mal: é assim que soa um k final, anak (filho, filha) /ˈanaʔ/. /ə/ é uma vogal fraca e neutra, perto do a final átono de «casa», e /e/ é o ê fechado de «medo»; a letra e pode representar qualquer das duas, como explica a lição sobre os dois e. O pequeno sinal ˈ fica imediatamente antes da sílaba tónica, mas o acento malaio é leve, por isso não o carregues como em português.",
+          "As transcrições mostram a pronúncia da Malásia, tal como se ouve em Kuala Lumpur. Há um hábito do malaio da Malásia que aparece a toda a hora: um a no fim da palavra soa quase sempre como um /ə/ suave, muito parecido com o a final de «casa», por isso saya soa quase como «saia» e apa (o quê) é /ˈapə/. No discurso cuidado ou formal, em algumas regiões e na Indonésia ouvirás um /a/ pleno; as duas formas entendem-se em todo o lado. Também ouvirás muitos falantes dizer um i ou um u antes de uma consoante final quase como e ou o, de modo que cantik (bonito) pode soar quase «tchántek», com o n dito com a ponta da língua e não o «an» nasal de «canto», e sempre a acabar no corte /ʔ/; as transcrições mantêm /i/ e /u/, e as duas formas estão bem. Usa as transcrições juntamente com o botão de voz."
+        ],
+        "examples": [
+          {
+            "id": "sounds-letters-1",
+            "text": "Saya cari kunci.",
+            "reading": "/ˈsajə ˈt͡ʃari ˈkunt͡ʃi/",
+            "translation": "Estou à procura da chave.",
+            "focus": "cari",
+            "distractors": [
+              "kari",
+              "chari"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-2",
+            "text": "Jalan ini sesak.",
+            "reading": "/ˈd͡ʒalan ˈini səˈsaʔ/",
+            "translation": "Esta estrada está congestionada.",
+            "focus": "Jalan",
+            "distractors": [
+              "Yalan",
+              "Djalan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-3",
+            "text": "Kucing saya gemuk.",
+            "reading": "/ˈkut͡ʃiŋ ˈsajə ɡəˈmuʔ/",
+            "translation": "O meu gato é gordo.",
+            "focus": "Kucing",
+            "distractors": [
+              "Kuching",
+              "Kusing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-4",
+            "text": "Saya suka baju ini.",
+            "reading": "/ˈsajə ˈsukə ˈbad͡ʒu ˈini/",
+            "translation": "Gosto desta camisa.",
+            "focus": "baju",
+            "distractors": [
+              "badju",
+              "bachu"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-5",
+            "text": "Anak saya suka ayam.",
+            "reading": "/ˈanaʔ ˈsajə ˈsukə ˈajam/",
+            "translation": "O meu filho gosta de frango.",
+            "focus": "ayam",
+            "distractors": [
+              "ajam",
+              "aiam"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-6",
+            "text": "Kami bersyukur kepada Tuhan.",
+            "reading": "/ˈkami bərˈʃukur kəˈpadə ˈtuhan/",
+            "translation": "Estamos gratos a Deus.",
+            "focus": "bersyukur",
+            "distractors": [
+              "bershukur",
+              "bersjukur"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-7",
+            "text": "Kami bercuti di sebuah pulau.",
+            "reading": "/ˈkami bərˈt͡ʃuti di səˈbuah ˈpulaw/",
+            "translation": "Estamos de férias numa ilha.",
+            "focus": "pulau",
+            "distractors": [
+              "pulaw",
+              "pulao"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "cari",
+          "jalan",
+          "kucing",
+          "baju",
+          "saya",
+          "ayam",
+          "syukur",
+          "pulau",
+          "pantai"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Os dois e: pepet e taling",
+      "lesson": {
+        "id": "sounds-two-e",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Os dois e: e pepet /ə/ e e taling /e/",
+        "summary": "A letra e representa dois sons diferentes: o e pepet /ə/, fraco, como em besar, e o e taling /e/, claro, como em meja. A ortografia não mostra qual dos dois tem cada palavra, mas algumas dicas e as transcrições ajudam.",
+        "pattern": [
+          "e pepet → /ə/, o mais frequente: emak /əˈmaʔ/, besar /bəˈsar/, sebab /səˈbab/; todo o e de um prefixo: ber-, me-, se-",
+          "e taling → /e/: enak /ˈenaʔ/, meja /ˈmed͡ʒə/, sewa /ˈsewə/, merah /ˈmerah/",
+          "os dois na mesma palavra: kereta /kəˈretə/; o -e final é taling: sate /ˈsate/, tempe /ˈtempe/ (mas ke /kə/)"
+        ],
+        "body": [
+          "O malaio tem uma só letra e, mas dois sons de e, e esta é a única verdadeira armadilha da sua ortografia. O primeiro chama-se e pepet. É uma vogal breve, fraca e neutra, escrita /ə/ nas transcrições; um português ouve-a perto do a átono final de «casa» ou do e átono de «pequeno», mas em malaio diz-se sempre, nunca se engole: besar não é «bsar». É de longe o mais frequente dos dois: emak (mãe) /əˈmaʔ/, besar (grande) /bəˈsar/, sebab (porque) /səˈbab/. O segundo chama-se e taling. É uma vogal clara, como o ê fechado de «medo», escrita /e/: enak (delicioso; um pouco formal, no dia a dia diz-se sedap) /ˈenaʔ/, meja (mesa, palavra que o malaio foi buscar ao português) /ˈmed͡ʒə/, sewa (renda, aluguer) /ˈsewə/. Alguns dicionários para estudantes marcam o e taling como é, mas na escrita normal os dois são um simples e, por isso besar e meja parecem iguais no papel.",
+          "Como a ortografia não te diz qual é, aprendes o e com cada palavra, tal como quem aprende português tem de aprender se um nome é o ou a (o mapa, a mão). Algumas dicas facilitam. Primeiro, o e de um prefixo é sempre pepet: ber-, me-, mem-, men-, pe-, per-, se-, ke- e ter- têm todos /ə/, por isso bermain (brincar, jogar) e sebuah (um, uma, para coisas) começam por /bə/ e /sə/. Como os prefixos são muito frequentes, isto cobre uma boa parte de todos os e que vais ler. Segundo, quando encontras uma palavra nova, aposta no pepet: acertas mais vezes do que falhas. Terceiro, uma palavra pode ter os dois: kereta (carro) é /kəˈretə/, com pepet primeiro e taling depois.",
+          "As palavras que acabam na letra e são um grupo pequeno e fácil: têm taling, e a maior parte são empréstimos ou nomes de comidas, como sate (espetadas de satay) /ˈsate/, tempe (tempeh) /ˈtempe/ e kafe (café, o local) /ˈkafe/. A exceção frequente é a palavrinha ke (para, a), que é /kə/, com pepet. Atenção para não confundires isto com o fim de saya ou de meja: aí a letra é um a, e o /ə/ suave que ouves é a maneira malaia de dizer um a final, como explica a lição sobre ler malaio.",
+          "Porque é que isto importa? O pepet também decide onde cai o acento leve: um pepet na penúltima sílaba é saltado, por isso besar tem o acento na última, /bəˈsar/, enquanto meja, com taling, o tem na primeira, /ˈmed͡ʒə/. Trocar os dois e raramente impede que te percebam, mas acertar é um dos sinais mais claros de um bom sotaque malaio. Na dúvida, vê a transcrição ou ouve o botão de voz."
+        ],
+        "examples": [
+          {
+            "id": "sounds-two-e-1",
+            "text": "Rumah itu besar.",
+            "reading": "/ˈrumah ˈitu bəˈsar/",
+            "translation": "Aquela casa é grande.",
+            "focus": "besar",
+            "distractors": [
+              "basar",
+              "bisar"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-2",
+            "text": "Emak saya di dapur.",
+            "reading": "/əˈmaʔ ˈsajə di ˈdapur/",
+            "translation": "A minha mãe está na cozinha.",
+            "focus": "Emak",
+            "distractors": [
+              "Amak",
+              "Imak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-3",
+            "text": "Saya lambat sebab hujan.",
+            "reading": "/ˈsajə ˈlambat səˈbab ˈhud͡ʒan/",
+            "translation": "Estou atrasado por causa da chuva.",
+            "focus": "sebab",
+            "distractors": [
+              "sabab",
+              "sibab"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-4",
+            "text": "Nasi lemak di kedai itu sangat enak.",
+            "reading": "/ˈnasi ləˈmaʔ di kəˈdaj ˈitu ˈsaŋat ˈenaʔ/",
+            "translation": "O nasi lemak daquele restaurante é mesmo delicioso.",
+            "focus": "enak",
+            "distractors": [
+              "inak",
+              "einak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-5",
+            "text": "Buku itu di atas meja.",
+            "reading": "/ˈbuku ˈitu di ˈatas ˈmed͡ʒə/",
+            "translation": "O livro está em cima da mesa.",
+            "focus": "meja",
+            "distractors": [
+              "mija",
+              "meija"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-6",
+            "text": "Sewa rumah ini mahal.",
+            "reading": "/ˈsewə ˈrumah ˈini ˈmahal/",
+            "translation": "A renda desta casa é cara.",
+            "focus": "Sewa",
+            "distractors": [
+              "Sowa",
+              "Seiwa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-7",
+            "text": "Saya suka sate ayam.",
+            "reading": "/ˈsajə ˈsukə ˈsate ˈajam/",
+            "translation": "Gosto de satay de frango.",
+            "focus": "sate",
+            "distractors": [
+              "satay",
+              "sati"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-8",
+            "text": "Kereta saya merah.",
+            "reading": "/kəˈretə ˈsajə ˈmerah/",
+            "translation": "O meu carro é vermelho.",
+            "focus": "merah",
+            "distractors": [
+              "mirah",
+              "meirah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "emak",
+          "besar",
+          "sebab",
+          "enak",
+          "meja",
+          "sewa",
+          "kereta",
+          "merah",
+          "sate",
+          "tempe"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "ng, ny, kh, gh e sy",
+      "lesson": {
+        "id": "sounds-ng-ny",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "ng, ny, kh, gh e sy: duas letras, um só som",
+        "summary": "Alguns pares de letras representam um único som: ng /ŋ/, uma consoante nasal no fundo da boca, ny /ɲ/, o nh de «vinho», e kh /x/, gh /ɣ/ e sy /ʃ/ em empréstimos. Aprende a distinguir bunga, bungkus e tangga.",
+        "pattern": [
+          "ng → só /ŋ/, sem g a seguir, também entre vogais: bunga /ˈbuŋə/; ngg → /ŋɡ/: tangga /ˈtaŋɡə/",
+          "ngk → /ŋk/: bungkus /ˈbuŋkus/; ny → /ɲ/, o nh de «vinho», também no início: nyanyi /ˈɲaɲi/, banyak /ˈbaɲaʔ/",
+          "kh → /x/: khabar /ˈxabar/; gh → /ɣ/: loghat /ˈloɣat/; sy → /ʃ/, o ch de «chá»: syarikat /ʃaˈrikat/"
+        ],
+        "body": [
+          "O par ng é um só som, /ŋ/, para o qual o português não tem letra. É uma consoante nasal feita com a parte de trás da língua encostada ao fundo do céu da boca, como para dizer um g, mas deixando o ar sair pelo nariz; está perto do som nasal que muitos portugueses fazem antes do g de «manga» ou do c de «banco», mas em malaio vive sozinho. Em malaio fica um só som também no meio da palavra, sem nenhum g a seguir: bunga (flor) é /ˈbuŋə/, bu-nga, e não «bun-ga» com g nem «bũa» com vogal nasal. Esse som pode até começar uma palavra ou uma sílaba, o que ao início custa: pronuncia «manga» devagar, fica no som nasal antes do g e passa logo para a vogal, sem dizer o g. Quando o malaio quer ng seguido de um g verdadeiro, escreve ngg: tangga (escadas) /ˈtaŋɡə/, minggu (semana, palavra que vem do português «domingo») /ˈmiŋɡu/. Antes de k escreve-se ngk e diz-se /ŋk/, sem nenhum g a mais: bungkus (embrulhar; para levar) /ˈbuŋkus/, com um s final que é sempre s, nunca o ch de «bungkuch». Assim, bunga, bungkus e tangga mostram os três casos: ng sozinho, ng mais k e ng mais g.",
+          "O par ny também é um só som, /ɲ/, e aqui tens a vida facilitada: é exatamente o nh de «vinho». Não é um n seguido de y: banyak (muitos) /ˈbaɲaʔ/ lê-se quase «bánhak», e tanya (perguntar) /ˈtaɲə/ quase «tánha». É frequente no meio das palavras e também pode começá-las, como em nyanyi (cantar) /ˈɲaɲi/ e nyamuk (mosquito) /ˈɲamuʔ/, o que em português quase nunca acontece, por isso treina o nh no início da palavra. O prefixo meN- traz este som muitas vezes, transformando um s inicial em ny: sapu (varrer) → menyapu /məˈɲapu/; quando a raiz já começa por ny, junta-se só me-: menyanyi (cantar) /məˈɲaɲi/.",
+          "Há mais três pares que aparecem sobretudo em palavras vindas do árabe. O par kh é /x/, um som áspero no fundo da boca, como o jota espanhol de «Juan» ou o ch do alemão «Bach»: khabar (notícias) /ˈxabar/, como na saudação Apa khabar? (como estás?, como está?), e akhir (fim) /ˈaxir/. O par gh é /ɣ/, o mesmo som com voz, parecido com o g suave que muitos portugueses dizem entre vogais em «lago», mas mais áspero, quase como o r de garganta de «carro» que se diz na maior parte de Portugal: loghat (sotaque, dialeto) /ˈloɣat/, ghaib (desaparecido, invisível) /ˈɣa.ib/. No discurso descontraído muitos malaios dizem o kh como um k ou um h e o gh como um g, e entendem-te de qualquer maneira. O indonésio escreve muitas vezes estas palavras com k e g simples (kabar, logat), por isso mantém o h quando escreves malaio da Malásia. Por fim, sy é /ʃ/, o ch de «chá»: syarikat (empresa) /ʃaˈrikat/, masyarakat (sociedade) /maʃaˈrakat/."
+        ],
+        "examples": [
+          {
+            "id": "sounds-ng-ny-1",
+            "text": "Bunga ini cantik.",
+            "reading": "/ˈbuŋə ˈini ˈt͡ʃantiʔ/",
+            "translation": "Esta flor é bonita.",
+            "focus": "Bunga",
+            "distractors": [
+              "Bungga",
+              "Buna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-2",
+            "text": "Hati-hati di tangga.",
+            "reading": "/ˈhati ˈhati di ˈtaŋɡə/",
+            "translation": "Cuidado com as escadas.",
+            "focus": "tangga",
+            "distractors": [
+              "tanga",
+              "tangka"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-3",
+            "text": "Tolong bungkus nasi ini.",
+            "reading": "/ˈtoloŋ ˈbuŋkus ˈnasi ˈini/",
+            "translation": "Embrulhe-me este arroz para levar, por favor.",
+            "focus": "bungkus",
+            "distractors": [
+              "bunggus",
+              "bungus"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-4",
+            "text": "Adik saya suka menyanyi.",
+            "reading": "/ˈadiʔ ˈsajə ˈsukə məˈɲaɲi/",
+            "translation": "O meu irmão mais novo gosta de cantar.",
+            "focus": "menyanyi",
+            "distractors": [
+              "meniani",
+              "menyani"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-5",
+            "text": "Ada banyak nyamuk di sini.",
+            "reading": "/ˈadə ˈbaɲaʔ ˈɲamuʔ di ˈsini/",
+            "translation": "Há muitos mosquitos aqui.",
+            "focus": "nyamuk",
+            "distractors": [
+              "niamuk",
+              "namuk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-6",
+            "text": "Apa khabar, Encik Ali?",
+            "reading": "/ˈapə ˈxabar ənˈt͡ʃiʔ ˈali/",
+            "translation": "Como está, senhor Ali?",
+            "focus": "khabar",
+            "distractors": [
+              "kabar",
+              "habar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-7",
+            "text": "Abang saya ada syarikat sendiri.",
+            "reading": "/ˈabaŋ ˈsajə ˈadə ʃaˈrikat sənˈdiri/",
+            "translation": "O meu irmão mais velho tem uma empresa própria.",
+            "focus": "syarikat",
+            "distractors": [
+              "sharikat",
+              "siarikat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-8",
+            "text": "Loghat Kelantan susah difahami.",
+            "reading": "/ˈloɣat kəˈlantan ˈsusah difaˈhami/",
+            "translation": "O sotaque de Kelantan é difícil de perceber.",
+            "focus": "Loghat",
+            "distractors": [
+              "Lokhat",
+              "Lohat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bunga",
+          "tangga",
+          "bungkus",
+          "nyanyi",
+          "banyak",
+          "nyamuk",
+          "khabar",
+          "ghaib",
+          "loghat",
+          "syarikat"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "k, h e r finais",
+      "lesson": {
+        "id": "sounds-final-k",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "k, h e r finais: o fim das palavras",
+        "summary": "Um k final é uma oclusão glotal, o corte de voz de «oh-oh!»: anak /ˈanaʔ/. Um h final ouve-se sempre, por isso muda e mudah são palavras diferentes. Um r final é fraco no malaio da Malásia. E uma vogal dupla em empréstimos árabes, como em Jumaat, esconde um corte.",
+        "pattern": [
+          "k final → oclusão glotal /ʔ/: anak /ˈanaʔ/, budak, tidak; o k volta antes de vogal: masak /ˈmasaʔ/, masakan",
+          "o h final ouve-se, nunca é mudo: rumah /ˈrumah/, murah; muda (jovem) ≠ mudah (fácil)",
+          "o r final é leve ou cai: pasar, besar; aa em empréstimos → /aʔa/: Jumaat /d͡ʒuˈmaʔat/, maaf /ˈmaʔaf/"
+        ],
+        "body": [
+          "Um k no fim da palavra não é um k completo. É uma oclusão glotal, escrita /ʔ/: um pequeno corte da voz na garganta, como a pausa no meio de um «oh-oh!» quando algo corre mal. Assim, anak (filho, filha) é /ˈanaʔ/, budak (miúdo) é /ˈbudaʔ/ e tidak (não) é /ˈtidaʔ/. O mesmo acontece a um k que fecha uma sílaba dentro da palavra, como em rakyat (o povo) /ˈraʔjat/. Um k português completo percebe-se, mas soa estrangeiro; e não acrescentes uma vogal depois dele, como em «anaque». Quando um sufixo põe uma vogal a seguir ao k, o k deixa de estar no fim da sílaba e volta a ser um k verdadeiro: masak (cozinhar) é /ˈmasaʔ/, mas masakan (cozinha, prato) é /maˈsakan/. O p e o t finais também são suaves: os lábios ou a língua fecham, mas não sai ar nem se junta vogal nenhuma.",
+          "Um h final, ao contrário do português, onde o h é sempre mudo, diz-se sempre: um sopro suave de ar depois da vogal. Rumah (casa) é /ˈrumah/ e murah (barato) é /ˈmurah/. Não o deixes cair, porque pode ser a única diferença entre duas palavras: muda (jovem) /ˈmudə/ e mudah (fácil) /ˈmudah/, ou tua (velho) e tuah (sorte). Repara também que o a antes de um h final continua a ser um /a/ pleno; só um a mesmo no fim da palavra se suaviza em /ə/.",
+          "Com o r final passa-se o contrário: no discurso cuidado é uma vibração leve, como o r final de «mar», mas no malaio do dia a dia da Malásia é muitas vezes muito fraco ou desaparece de todo, e a vogal antes dele pode soar um pouco mais longa. Assim, pasar (mercado) soa muitas vezes como «passa», e besar (grande) como «bessá», com o acento no fim, sempre com o s de «sapo». As transcrições desta aplicação mantêm o r, como a ortografia, e podes dizê-lo levemente; só não te admires quando não o ouvires. Na escrita nunca o omitas.",
+          "Algumas palavras vindas do árabe têm uma vogal dupla, como Jumaat (sexta-feira) /d͡ʒuˈmaʔat/, saat (segundo) /ˈsaʔat/ e maaf (desculpa) /ˈmaʔaf/. A vogal dupla não é uma vogal longa: representa duas vogais breves com um corte glotal entre elas, ma-af. A ortografia antiga marcava esse corte com um apóstrofo (ma'af, Juma'at), mas a ortografia atual da Malásia escreve só as duas vogais. O indonésio escreve algumas destas palavras de outra maneira, por exemplo Jumat."
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-k-1",
+            "text": "Anak saya tidur.",
+            "reading": "/ˈanaʔ ˈsajə ˈtidur/",
+            "translation": "O meu filho está a dormir.",
+            "focus": "Anak",
+            "distractors": [
+              "Ana",
+              "Anag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-2",
+            "text": "Saya tidak tahu.",
+            "reading": "/ˈsajə ˈtidaʔ ˈtahu/",
+            "translation": "Não sei.",
+            "focus": "tidak",
+            "distractors": [
+              "tida",
+              "tidag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-3",
+            "text": "Budak itu pandai.",
+            "reading": "/ˈbudaʔ ˈitu ˈpandaj/",
+            "translation": "Aquele miúdo é esperto.",
+            "focus": "Budak",
+            "distractors": [
+              "Buda",
+              "Budag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-4",
+            "text": "Rumah ini murah.",
+            "reading": "/ˈrumah ˈini ˈmurah/",
+            "translation": "Esta casa é barata.",
+            "focus": "murah",
+            "distractors": [
+              "mura",
+              "murak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-5",
+            "text": "Soalan ini mudah.",
+            "reading": "/soˈalan ˈini ˈmudah/",
+            "translation": "Esta pergunta é fácil.",
+            "focus": "mudah",
+            "distractors": [
+              "muda",
+              "mudak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-6",
+            "text": "Kami ke pasar setiap pagi.",
+            "reading": "/ˈkami kə ˈpasar səˈtiap ˈpaɡi/",
+            "translation": "Vamos ao mercado todas as manhãs.",
+            "focus": "pasar",
+            "distractors": [
+              "pasa",
+              "pasal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-7",
+            "text": "Kedai itu tutup pada hari Jumaat.",
+            "reading": "/kəˈdaj ˈitu ˈtutup ˈpadə ˈhari d͡ʒuˈmaʔat/",
+            "translation": "Aquela loja está fechada às sextas-feiras.",
+            "focus": "Jumaat",
+            "distractors": [
+              "Jumat",
+              "Juma'at"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-8",
+            "text": "Maaf, saya lambat.",
+            "reading": "/ˈmaʔaf ˈsajə ˈlambat/",
+            "translation": "Peço desculpa, estou atrasado.",
+            "focus": "Maaf",
+            "distractors": [
+              "Ma'af",
+              "Maf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "anak",
+          "budak",
+          "tidak",
+          "masak",
+          "rumah",
+          "murah",
+          "muda",
+          "mudah",
+          "pasar",
+          "saat",
+          "maaf"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Acento e ritmo",
+      "lesson": {
+        "id": "sounds-stress",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Acento e ritmo: leve e regular",
+        "summary": "O acento malaio é leve e cai normalmente na penúltima sílaba, ou na última quando a penúltima tem /ə/. O acento nunca muda o significado, os prefixos nunca o levam e as perguntas de sim ou não sobem no fim.",
+        "pattern": [
+          "acento leve na penúltima sílaba: makan /ˈmakan/, rumah /ˈrumah/, kereta /kəˈretə/",
+          "penúltima com /ə/ → última sílaba: besar /bəˈsar/, sedap /səˈdap/; os prefixos nunca têm acento",
+          "um sufixo desloca-o: makan /ˈmakan/ → makanan /maˈkanan/; as perguntas de sim ou não sobem: Awak sudah makan?"
+        ],
+        "body": [
+          "O português europeu carrega com força na sílaba tónica e abafa as outras: pensa em «telefone», que muitas vezes soa quase «t'lefon'». O malaio não faz nada disso. O acento é leve, todas as sílabas duram mais ou menos o mesmo tempo e nenhuma vogal plena se engole, o que dá ao malaio o seu ritmo regular e ondulado. Se mantiveres as sílabas iguais e evitares um acento forte à portuguesa, já vais soar muito mais natural. As transcrições marcam a sílaba tónica com ˈ como guia, mas trata-a como uma ligeira subida, não como uma pancada.",
+          "A regra habitual dos manuais é simples, e é mais uma orientação do que uma lei, porque o acento malaio é tão fraco que até os foneticistas o descrevem de maneiras diferentes. O acento cai normalmente na penúltima sílaba, como na maior parte das palavras portuguesas: makan (comer) /ˈmakan/, rumah (casa) /ˈrumah/, kereta (carro) /kəˈretə/. Mas se essa sílaba tem a vogal fraca /ə/, o e pepet, o acento passa para a última, porque um pepet é fraco demais para o levar: besar (grande) /bəˈsar/, sedap (saboroso) /səˈdap/, emak (mãe) /əˈmaʔ/. O acento nunca muda o significado de uma palavra, por isso nunca vais encontrar duas palavras que só se distinguem pelo acento, como «dúvida» e «duvida» em português. Errar o acento faz-te soar estrangeiro, mas nunca faz com que não te percebam.",
+          "Prefixos como me-, ber- e di- nunca levam o acento; ele fica dentro da raiz: memasak (cozinhar) /məˈmasaʔ/. Um sufixo como -an torna a palavra uma sílaba mais comprida, e o acento acompanha-o, ficando outra vez na penúltima sílaba: makan (comer) /ˈmakan/, mas makanan (comida) /maˈkanan/. O próprio sufixo não tem acento. Repara que em makanan as três vogais a se dizem plenas, também as átonas.",
+          "A entoação conta mais do que o acento das palavras. Uma afirmação acaba com uma descida suave. Uma pergunta de sim ou não, na fala do dia a dia, é muitas vezes a mesma frase com uma subida no fim, tal como em português: Awak sudah makan? (já comeste?) sobe na última palavra, enquanto Saya sudah makan. (já comi.) desce. O malaio formal pode juntar em vez disso a partícula interrogativa -kah, como mostra a lição sobre as perguntas. As perguntas com uma palavra interrogativa, como apa (o quê) ou mana (onde), normalmente não precisam da subida."
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-1",
+            "text": "Saya makan nasi.",
+            "reading": "/ˈsajə ˈmakan ˈnasi/",
+            "translation": "Eu como arroz.",
+            "focus": "makan",
+            "distractors": [
+              "makkan",
+              "maakan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-2",
+            "text": "Makanan di sini sedap.",
+            "reading": "/maˈkanan di ˈsini səˈdap/",
+            "translation": "A comida aqui é saborosa.",
+            "focus": "Makanan",
+            "distractors": [
+              "Makkanan",
+              "Makaanan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-3",
+            "text": "Kereta itu besar.",
+            "reading": "/kəˈretə ˈitu bəˈsar/",
+            "translation": "Aquele carro é grande.",
+            "focus": "besar",
+            "distractors": [
+              "bessar",
+              "besaar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-4",
+            "text": "Emak sedang memasak.",
+            "reading": "/əˈmaʔ səˈdaŋ məˈmasaʔ/",
+            "translation": "A mãe está a cozinhar.",
+            "focus": "memasak",
+            "distractors": [
+              "memmasak",
+              "memasaak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-5",
+            "text": "Awak sudah makan?",
+            "reading": "/ˈawaʔ ˈsudah ˈmakan/",
+            "translation": "Já comeste?",
+            "focus": "sudah",
+            "distractors": [
+              "suddah",
+              "sudaah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-6",
+            "text": "Ya, saya sudah makan.",
+            "reading": "/ja ˈsajə ˈsudah ˈmakan/",
+            "translation": "Sim, já comi.",
+            "focus": "sudah",
+            "distractors": [
+              "suda",
+              "suddah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-7",
+            "text": "Ini rumah kami.",
+            "reading": "/ˈini ˈrumah ˈkami/",
+            "translation": "Esta é a nossa casa.",
+            "focus": "rumah",
+            "distractors": [
+              "rummah",
+              "rumaah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "makan",
+          "rumah",
+          "kereta",
+          "besar",
+          "sedap",
+          "emak",
+          "masak",
+          "sudah"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Ortografia: o sistema de 1972, os empréstimos e o malaio da Malásia face ao indonésio",
+      "lesson": {
+        "id": "sounds-spelling",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Ortografia: o sistema de 1972, os empréstimos e a Malásia face à Indonésia",
+        "summary": "A Malásia e a Indonésia partilham o mesmo sistema ortográfico desde 1972, mas algumas palavras ainda se escrevem de maneira diferente. Aprende como se reescrevem os empréstimos do inglês, grafias da Malásia como wang e baharu, as maiúsculas, o hífen nas palavras repetidas e o di separado ou junto.",
+        "pattern": [
+          "1972 ejaan baharu, partilhada com a Indonésia: c, j, y, sy, ny, kh; os antigos ch, sh, dj, tj desapareceram",
+          "empréstimos escritos pelo som: teksi, polis, stesen, universiti, kualiti; na Malásia wang (não uang), baharu",
+          "buku-buku com hífen; di rumah separado (em casa), dijual junto (vendido); maiúsculas: Isnin, Melaka"
+        ],
+        "body": [
+          "O malaio e o indonésio escrevem-se com o mesmo sistema, acordado em 1972 e chamado na Malásia ejaan baharu (nova ortografia). Antes dele, a Malásia escrevia ch em vez de c e sh em vez de sy (chakap em vez de cakap, falar), e a Indonésia escrevia tj, dj e j em vez de c, j e y (tjari, djalan, saja). Ainda vais ver as formas antigas em nomes de lugares e de pessoas, como Johor Bahru, Kota Bharu e Kuching, e em livros antigos, mas nunca as uses hoje em palavras comuns.",
+          "Os empréstimos do inglês escrevem-se à maneira malaia, pelo som: teksi (táxi), polis (polícia), bas (autocarro), stesen (estação), televisyen (televisão). As terminações inglesas -ty e -tion, que em português correspondem muitas vezes a -dade e -ção, passam normalmente a -ti e -si: universiti (universidade), kualiti (qualidade), organisasi (organização). Aqui o malaio da Malásia e o indonésio separam-se muitas vezes, porque o indonésio recebeu muitas palavras através do neerlandês: o indonésio escreve taksi, stasiun, televisi, universitas e kualitas. Os dois escrevem -isasi para «-ização», mas sobre bases diferentes: na Malásia modenisasi, na Indonésia modernisasi. Algumas palavras malaias de origem também diferem: wang (dinheiro) da Malásia é uang na Indonésia, e a escrita formal da Malásia usa baharu (novo) onde o indonésio tem baru; na Malásia, baru é a palavra do dia a dia e, na escrita formal, quer dizer «acabou de» ou «recentemente». Em polisi a diferença chega a mudar o significado: na Indonésia quer dizer polícia, mas na Malásia quer dizer política, no sentido de regras de uma instituição, e a polícia é polis.",
+          "As maiúsculas usam-se no início da frase e nos nomes de pessoas, lugares, dias, meses, títulos, religiões e povos. Aqui o malaio afasta-se do português, que escreve os dias da semana, os meses e os nomes de línguas com minúscula: em malaio escreve-se Isnin (segunda-feira), Mei (maio) e Melayu (malaio) com maiúscula. Mas a palavra geral que vem antes do nome fica com minúscula: hari Isnin (segunda-feira, literalmente «dia Isnin»), bulan Mei (maio, «mês Mei»), bahasa Melayu (a língua malaia). Um título usado com um nome leva maiúscula: Encik Ali (senhor Ali), Puan Siti (senhora Siti). E saya (eu) escreve-se com minúscula no meio da frase, tal como o eu português.",
+          "As palavras repetidas escrevem-se sempre com hífen: buku-buku (livros), kanak-kanak (crianças). Em mensagens rápidas podes ver buku2, mas isso é só informal. A palavrinha di escreve-se de duas maneiras. Como preposição, com o sentido de «em», fica separada: di rumah (em casa), di Melaka (em Malaca). Como prefixo da voz passiva, junta-se ao verbo: dijual (vendido), dimakan (comido). Um teste rápido: se a seguir vem um lugar, escreve separado; se vem um verbo, escreve junto. A preposição ke (para, a) e o prefixo ke- funcionam da mesma maneira: ke sekolah (para a escola), mas kedua (segundo)."
+        ],
+        "examples": [
+          {
+            "id": "sounds-spelling-1",
+            "text": "Saya naik teksi ke pejabat.",
+            "reading": "/ˈsajə ˈna.iʔ ˈteksi kə pəˈd͡ʒabat/",
+            "translation": "Fui de táxi para o escritório.",
+            "focus": "teksi",
+            "distractors": [
+              "taksi",
+              "taxi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-2",
+            "text": "Cepat, panggil polis!",
+            "reading": "/t͡ʃəˈpat ˈpaŋɡil ˈpolis/",
+            "translation": "Depressa, chama a polícia!",
+            "focus": "polis",
+            "distractors": [
+              "polisi",
+              "polic"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-3",
+            "text": "Saya tidak ada wang tunai.",
+            "reading": "/ˈsajə ˈtidaʔ ˈadə ˈwaŋ ˈtunaj/",
+            "translation": "Não tenho dinheiro vivo.",
+            "focus": "wang",
+            "distractors": [
+              "uang",
+              "wan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-4",
+            "text": "Selamat Tahun Baharu!",
+            "reading": "/səˈlamat ˈtahun baˈharu/",
+            "translation": "Feliz Ano Novo!",
+            "focus": "Baharu",
+            "distractors": [
+              "Bahru",
+              "Bharu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-5",
+            "text": "Kanak-kanak bermain di taman.",
+            "reading": "/ˈkanaʔ ˈkanaʔ bərˈma.in di ˈtaman/",
+            "translation": "As crianças estão a brincar no parque.",
+            "focus": "Kanak-kanak",
+            "distractors": [
+              "Kanak kanak",
+              "Kanak2"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-6",
+            "text": "Rumah itu dijual.",
+            "reading": "/ˈrumah ˈitu diˈd͡ʒual/",
+            "translation": "Aquela casa está à venda.",
+            "focus": "dijual",
+            "distractors": [
+              "di jual",
+              "di-jual"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-7",
+            "text": "Kakak saya tinggal di Melaka.",
+            "reading": "/ˈkakaʔ ˈsajə ˈtiŋɡal di məˈlakə/",
+            "translation": "A minha irmã mais velha vive em Malaca.",
+            "focus": "Melaka",
+            "distractors": [
+              "melaka",
+              "Malacca"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-8",
+            "text": "Saya belajar bahasa Melayu pada hari Isnin.",
+            "reading": "/ˈsajə bəˈlad͡ʒar baˈhasə məˈlaju ˈpadə ˈhari ˈisnin/",
+            "translation": "Estudo malaio às segundas-feiras.",
+            "focus": "Isnin",
+            "distractors": [
+              "isnin",
+              "Isnen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "teksi",
+          "polis",
+          "wang",
+          "baharu",
+          "baru",
+          "buku",
+          "kanak-kanak",
+          "jual",
+          "bahasa"
+        ]
+      }
+    }
+  ]
+}

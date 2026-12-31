@@ -1,0 +1,2682 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "주어 대명사: tu와 Lei, 대명사 생략",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "주어 대명사: io, tu, lui, lei, Lei와 대명사를 생략하는 경우",
+				"summary": "이탈리아어에는 인칭마다 대명사가 있고, 한 사람을 부르는 말이 두 가지예요. tu는 편한 사이에, Lei는 격식을 갖출 때 쓰고 lei의 동사 형태를 써요. 여러 사람에게는 voi라고 해요. 동사 어미가 이미 인칭을 보여 주기 때문에 대명사는 보통 생략해요: sono di Roma(저는 로마 출신이에요).",
+				"pattern": [
+					"io, tu, lui / lei / Lei, noi, voi, loro",
+					"한 사람: tu(편한 사이), Lei(격식, lui / lei의 동사 형태); 여러 사람: voi",
+					"Sono inglese(io를 강조할 때가 아니면 Io sono inglese라고 하지 않음)"
+				],
+				"body": [
+					"주어 대명사는 io(나), tu(너), lui(그), lei(그녀), noi(우리), voi(너희, 여러 사람에게), loro(그들)예요. 영어의 I와 달리 io는 대문자로 쓰지 않아요. loro는 남자들, 여자들, 남녀가 섞인 무리에 모두 똑같이 써요: Anna e Marco? Loro sono a casa(안나와 마르코요? 그 사람들은 집에 있어요). 이탈리아어에는 영어의 it처럼 주어 자리에 쓰는 말이 따로 없고, 그냥 주어를 생략해요. 그래서 ‘좋아요’는 È bello, ‘비가 와요’는 Piove예요. 오래된 책이나 격식 있는 글에서는 egli(그)와 ella(그녀), 그리고 사물을 가리키는 esso, essa, essi, esse도 만나게 될 거예요. 말할 때나 오늘날의 보통 글에서는 lui, lei, loro를 써요.",
+					"한 사람에게 말할 때는 tu와 Lei 가운데 하나를 골라요. tu는 가족, 친구, 아이, 비슷한 또래의 젊은 사람, 같은 반 사람, 그리고 많은 직장에서 동료에게 써요. Lei는 모르는 어른, 가게 점원, 공무원, 의사, 나이 많은 이웃, 대학교수에게 써요. Lei는 lei(그녀)와 같은 단어이고, 상대가 누구든 lei와 같은 동사 형태를 써요. tu에는 Come stai?(어떻게 지내?), Lei에는 Come sta?(어떻게 지내세요?)라고 하고, 남자에게도 마찬가지예요: Signor Rossi, Lei è di Milano?(로시 씨, 밀라노 출신이세요?). 편지와 이메일에서는 대문자 L로 쓰는 일이 많아요. 이탈리아 사람들은 tu로 말하는 것을 dare del tu, Lei로 말하는 것을 dare del Lei라고 해요. 보통 나이가 많은 사람이나 상사가 먼저 바꾸자고 제안해요: Ci diamo del tu?(우리 말 놓을까요?). tu와 Lei는 한국어의 반말과 존댓말과 비슷해 보이지만 같지 않아요. 한국어로 존댓말을 쓰는 가족이나 동료에게도 이탈리아어로는 tu를 쓰는 일이 많으니, 한국어 말투를 그대로 옮기지 말고 상황에 맞게 고르는 연습을 하세요. 여러 사람에게는 격식을 갖출 때도 voi를 써요: Buongiorno, signori, che cosa prendete?(안녕하세요, 여러분, 무엇을 드시겠어요?). 격식 복수형 Loro는 아주 격식을 차리는 접객에서만 남아 있어요. 남부 일부 지역에서는 나이 많은 사람들이 아직도 한 사람에게 공손한 말로 voi를 써요. 이것은 지역 용법이니 따라 하지 마세요.",
+					"동사 어미가 인칭을 보여 주기 때문에 대명사는 보통 생략해요: Sono inglese(저는 영국 사람이에요). Parlo un po' di italiano(저는 이탈리아어를 조금 해요). 한국어에서도 주어를 자주 생략하지만, 한국어는 주로 문맥으로 알고 이탈리아어는 동사 어미로 안다는 점이 달라요. 영어를 먼저 배운 습관 때문에 모든 동사 앞에 io를 붙이면 매번 ‘나는’을 힘주어 강조하는 것처럼 들려요. 대명사는 이럴 때 써요. 대조할 때(Io sono di Roma, lui è di Napoli 저는 로마 출신이고 그는 나폴리 출신이에요), 강조할 때, 대답으로 혼자 쓸 때(Chi parla tedesco? Io! 독일어 하는 사람? 저요!), 짧은 질문에서 e 뒤에 쓸 때(E tu? 너는?), anche 뒤에 쓸 때(anch'io 나도), 그리고 누가 하는지를 강조해서 동사 뒤에 쓸 때예요: Pago io(내가 낼게). ‘나야’는 Sono io라고 하고 동사를 io에 맞춰요. 영어의 It's me를 떠올리면 È me라고 하기 쉽지만 틀린 말이에요."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ciao, Marco! Io sto bene. E tu, come stai?",
+						"translation": "안녕, 마르코! 나는 잘 지내. 너는 어떻게 지내?",
+						"focus": "tu",
+						"distractors": [
+							"ti",
+							"voi",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Buongiorno, signora Bianchi. Lei come sta?",
+						"translation": "안녕하세요, 비앙키 부인. 어떻게 지내세요?",
+						"focus": "Lei",
+						"distractors": [
+							"tu",
+							"voi",
+							"loro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Sono inglese, ma abito a Firenze.",
+						"translation": "저는 영국 사람이지만 피렌체에 살아요.",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"Siamo",
+							"Siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "— Chi parla tedesco? — Io!",
+						"translation": "“독일어 하는 사람?” “저요!”",
+						"focus": "Io",
+						"distractors": [
+							"Me",
+							"Mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Io sono di Roma. E Marco? Lui è di Napoli.",
+						"translation": "저는 로마 출신이에요. 마르코는요? 그는 나폴리 출신이에요.",
+						"focus": "Lui",
+						"distractors": [
+							"Lei",
+							"Loro",
+							"Lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ragazzi, voi siete di qui?",
+						"translation": "얘들아, 너희는 여기 사람이야?(여러 사람에게)",
+						"focus": "voi",
+						"distractors": [
+							"loro",
+							"tu",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "— Chi è? — Sono io, Paolo!",
+						"translation": "“누구세요?” “나야, 파올로!”",
+						"focus": "io",
+						"distractors": [
+							"me",
+							"mi",
+							"lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Anna e Luca? Loro abitano a Torino.",
+						"translation": "안나와 루카요? 그 사람들은 토리노에 살아요.",
+						"focus": "Loro",
+						"distractors": [
+							"Voi",
+							"Lui",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "essere: 내가 누구이고 어디 있는지 말하기",
+			"lesson": {
+				"id": "a1-essere",
+				"level": "a1",
+				"title": "essere: 내가 누구이고 어디 있는지 말하기(sono, sei, è, siamo, siete, sono)",
+				"summary": "essere(이다, 있다)는 누구인지, 어디 출신인지, 어떤 사람인지를 말해요: Sono Anna, sono di Torino, sono italiana. 국적은 소문자로 쓰고 사람의 성과 수에 맞춰요. è(~이다)에는 강세 부호가 있고, 부호가 없는 e는 ‘그리고’라는 뜻이에요.",
+				"pattern": [
+					"io sono, tu sei, lui / lei / Lei è, noi siamo, voi siete, loro sono",
+					"Sono di Bristol. Sono inglese. Sono insegnante. Sono a casa.",
+					"강세 부호가 있는 è(~이다), 없는 e(그리고): Luca è alto e simpatico."
+				],
+				"body": [
+					"essere는 불규칙 동사예요. sono(나는 ~이다), sei(너는 ~이다), è(그, 그녀, 그것은 ~이다; Lei è도 같은 형태), siamo(우리는 ~이다), siete(너희는 ~이다, 여러 사람에게), sono(그들은 ~이다). sono는 ‘나는 ~이다’도 되고 ‘그들은 ~이다’도 돼요. 어느 쪽인지는 문맥이나 주어를 보면 알 수 있어요: Sono stanco(저는 피곤해요), I bambini sono stanchi(아이들은 피곤해요). è에는 강세 부호를 꼭 써야 해요. 부호가 없는 e는 ‘그리고’라는 뜻이기 때문이에요. 대문자는 È이고, 아포스트로피를 쓴 E'가 아니에요. E'는 대충 쓴 글에서 볼 수 있지만 따라 쓰지 마세요.",
+					"누구인지, 어디에서 왔는지 말할 때 essere를 써요. 도시는 essere di로 말해요: Sono di Manchester(저는 맨체스터 출신이에요), Siamo di Vienna(우리는 빈 출신이에요). 나라는 보통 국적으로 말하는데, 국적은 형용사라서 말하는 사람에게 맞춰요. 남자는 Sono italiano(이탈리아인), tedesco(독일인), americano(미국인), spagnolo(스페인인)라고 하고, 여자는 Sono italiana, tedesca, americana, spagnola라고 해요. -e로 끝나는 국적은 남녀가 같은 형태예요: inglese(영국인), francese(프랑스인), cinese(중국인), giapponese(일본인). 영어와 달리 국적과 언어는 소문자로 써요: un ragazzo inglese(영국인 남자아이), parlo inglese(저는 영어를 해요). 직업을 말할 때는 보통 관사를 쓰지 않아요: Sono insegnante(저는 교사예요), Marta è medico(마르타는 의사예요). 하지만 형용사가 붙으면 관사가 필요해요: È un bravo medico(그는 훌륭한 의사예요). essere는 사람이나 사물이 어떤지도 묘사해요: La casa è grande(그 집은 커요), Gli esercizi sono facili(그 연습 문제들은 쉬워요). 한국어 형용사는 ‘커요’처럼 혼자 서술어가 되지만, 이탈리아어에서 ‘커요’라고 말하려면 형용사 앞에 essere가 필요해요.",
+					"essere는 사람이나 사물이 어디 있는지도 말해요: Sono a casa(저는 집에 있어요), Marco è in ufficio(마르코는 사무실에 있어요), Dove sei?(너 어디야?). 한국어로는 ‘서른 살이에요’라고 하지만 이탈리아어에서 나이는 avere로 말해요. Ho trent'anni가 맞고 Sono trenta라고는 하지 않아요. 어떻게 지내는지는 stare로 물어요: Come stai?(어떻게 지내?). Come sei?는 어떤 사람인지를 묻는 말이지 상태가 어떤지를 묻는 말이 아니에요. 늘 그렇듯 대명사는 생략하고(Sono di Bari 저는 바리 출신이에요), 대조할 때만 써요: Lei è di Bari, io sono di Lecce(그녀는 바리 출신이고 저는 레체 출신이에요)."
+				],
+				"examples": [
+					{
+						"id": "a1-essere-1",
+						"text": "Mi chiamo Giulia e sono di Perugia.",
+						"translation": "제 이름은 줄리아이고 저는 페루자 출신이에요.",
+						"focus": "sono",
+						"distractors": [
+							"sei",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-2",
+						"text": "Sarah è inglese.",
+						"translation": "세라는 영국 사람이에요.",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"sei",
+							"ha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-3",
+						"text": "Voi siete di Milano, ragazzi?",
+						"translation": "얘들아, 너희는 밀라노 출신이야?(여러 사람에게)",
+						"focus": "siete",
+						"distractors": [
+							"sono",
+							"siamo",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-4",
+						"text": "Noi siamo americani, di Boston.",
+						"translation": "우리는 미국 사람이고, 보스턴 출신이에요.",
+						"focus": "siamo",
+						"distractors": [
+							"sono",
+							"siete",
+							"è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-5",
+						"text": "— Dove sei? — Sono in ufficio.",
+						"translation": "“너 어디 있어?” “나 사무실에 있어.”",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"È",
+							"Ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-6",
+						"text": "Lei è di qui, signora?",
+						"translation": "부인, 여기 분이세요?",
+						"focus": "è",
+						"distractors": [
+							"sei",
+							"sono",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-7",
+						"text": "Paolo e Marta sono medici.",
+						"translation": "파올로와 마르타는 의사예요.",
+						"focus": "sono",
+						"distractors": [
+							"è",
+							"siamo",
+							"siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-8",
+						"text": "È tardi, andiamo!",
+						"translation": "늦었어, 가자!",
+						"focus": "È",
+						"distractors": [
+							"E'",
+							"Sei",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essere"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "명사의 성: -o, -a, -e와 예외",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "명사의 성: 남성 -o, 여성 -a, 둘 다 되는 -e, 그리고 예외(la mano, il problema)",
+				"summary": "이탈리아어 명사는 모두 남성 아니면 여성이고 중성은 없어요. -o로 끝나는 명사는 대부분 남성, -a로 끝나는 명사는 대부분 여성이지만, -e로 끝나는 명사는 어느 쪽도 될 수 있으니 명사마다 관사와 함께 외우세요: il pane, la notte. 자주 쓰는 단어 몇 개는 규칙을 벗어나요: la mano, il problema.",
+				"pattern": [
+					"il libro, il ragazzo(-o: 남성); la casa, la ragazza(-a: 여성)",
+					"-e: il pane, il fiore(남성); la notte, la chiave(여성)",
+					"예외: la mano, la foto, la radio; il problema, il programma, il cinema"
+				],
+				"body": [
+					"이탈리아어에는 남성과 여성, 두 가지 성이 있고, 사물이나 개념을 나타내는 것까지 모든 명사에 성이 있어요. 한국어 명사에는 이런 문법적인 성이 없어서 처음에는 낯설 거예요. 보통은 어미를 보면 알 수 있어요. -o로 끝나는 명사는 남성이고(il libro 책, il tavolo 탁자, il vino 와인), -a로 끝나는 명사는 여성이에요(la casa 집, la pizza 피자, la lingua 언어). -e로 끝나는 명사는 어느 쪽도 될 수 있어요. il pane(빵), il mare(바다), il fiore(꽃), il nome(이름)는 남성이지만, la notte(밤), la chiave(열쇠), la classe(반), la gente(사람들, 이탈리아어에서는 단수)는 여성이에요. 이런 명사는 관사와 함께 외우세요. 도움이 되는 어미도 있어요. -ione로 끝나는 명사는 거의 언제나 여성이고(la stazione 역, la lezione 수업, la televisione 텔레비전), -ore로 끝나는 명사는 남성이며(il colore 색, il dottore 의사, l'errore 실수), -tà와 -tù로 끝나는 명사는 여성이에요(la città 도시, l'università 대학교, la virtù 미덕).",
+					"아주 자주 쓰는 단어 중에 규칙을 벗어나는 것이 있어요. la mano(손)는 -o로 끝나지만 여성이에요. la foto(사진), la moto(오토바이), l'auto(자동차)는 la fotografia, la motocicletta, l'automobile를 줄인 말이라서 그대로 여성이고, la radio(라디오)도 여성이에요. 그리스어에서 온 -a 명사 가운데 많은 수는 남성이에요: il problema(문제), il programma(프로그램), il sistema(체계), il tema(주제), il clima(기후). il cinema(영화관)는 il cinematografo를 줄인 말이고, il papà(아빠)는 당연히 남성이에요. 다른 언어에서 들어온 단어는 대부분 남성이에요: il bar(바), lo sport(스포츠), il computer(컴퓨터), il weekend(주말), il film(영화).",
+					"사람을 가리키는 명사는 어미가 성별을 따르는 일이 많아요: il ragazzo(남자아이), la ragazza(여자아이); l'amico(남자인 친구), l'amica(여자인 친구); il signore(신사), la signora(부인). 형태가 하나이고 관사만 바뀌는 명사도 있어요: il cantante, la cantante(가수); il turista, la turista(관광객, -ista로 끝나는 명사는 모두 이래요). 여성형이 따로 있는 명사도 있어요: lo studente, la studentessa(학생); il dottore, la dottoressa(의사). 뜻만 보고 성을 짐작하지 마세요. il sole(해), la luna(달), il tavolo(탁자)는 관사와 함께 외워야 해요. 형용사도 명사에 맞추기 때문에 성은 문장 전체에 드러나요: la mano fredda(차가운 손), il problema nuovo(새로운 문제)."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "그 책은 탁자 위에 있어요.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "La stazione è nuova.",
+						"translation": "그 역은 새로 지은 역이에요.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "Il problema è difficile.",
+						"translation": "그 문제는 어려워요.",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Mi fa male la mano destra.",
+						"translation": "저는 오른손이 아파요.",
+						"focus": "destra",
+						"distractors": [
+							"destro",
+							"destri"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "Il pane è buono.",
+						"translation": "빵이 맛있어요.",
+						"focus": "buono",
+						"distractors": [
+							"buona",
+							"buoni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "La chiave è nella borsa.",
+						"translation": "열쇠는 가방 안에 있어요.",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Roma è una città molto bella.",
+						"translation": "로마는 아주 아름다운 도시예요.",
+						"focus": "bella",
+						"distractors": [
+							"bello",
+							"belli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "Il cinema è chiuso oggi.",
+						"translation": "영화관은 오늘 문을 닫았어요.",
+						"focus": "chiuso",
+						"distractors": [
+							"chiusa",
+							"chiusi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "정관사: il, lo, l', la, i, gli, le",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "정관사: il, lo, l', la, i, gli, le",
+				"summary": "이탈리아어 정관사에는 일곱 가지 형태가 있어요. 남성 명사에는 il, lo, l', 여성 명사에는 la, l', 복수에는 i, gli, le를 써요. 어느 형태를 쓸지는 뒤에 오는 소리에 달려 있어요: il libro, lo studente, l'amico. 이탈리아어는 영어에서 관사를 쓰지 않는 곳에도 관사를 써요: il vino italiano.",
+				"pattern": [
+					"남성: il libro, lo studente, lo zaino, l'amico; 복수 i libri, gli studenti, gli amici",
+					"여성: la casa, l'amica; 복수 le case, le amiche",
+					"s + 자음, z, gn, ps, y 앞에서는 lo / gli; 모음 앞에서는 l'"
+				],
+				"body": [
+					"남성 명사에 쓰는 기본 형태는 il이고(il libro 책, il treno 기차, il caffè 커피), 복수는 i예요(i libri, i treni). lo는 s 뒤에 자음이 올 때(lo studente 학생, lo sport 스포츠), z 앞에서(lo zucchero 설탕, lo zaino 배낭, lo zio 삼촌), 그리고 더 드문 gn, ps, y 앞에서 써요(lo gnocco 뇨키, lo psicologo 심리학자, lo yogurt 요구르트). 모음 앞에서는 lo가 l'로 바뀌어요(l'amico 친구, l'albero 나무). lo와 남성 l'의 복수는 둘 다 gli예요: gli studenti, gli zii, gli amici. 여성 명사에는 자음 앞에서 la(la casa 집, la scuola 학교), 모음 앞에서 l'를 써요(l'amica 여자인 친구, l'acqua 물). 복수는 언제나 le이고 아포스트로피를 쓰지 않아요: le case, le amiche.",
+					"관사는 명사 자체가 아니라 바로 뒤에 오는 단어의 소리를 따라가요. 그래서 lo zio(삼촌)이지만 il vecchio zio(나이 든 삼촌), gli amici(친구들)이지만 i miei amici(내 친구들), l'altro giorno(며칠 전)이지만 il giorno(날)예요. 아포스트로피 뒤에는 띄어 쓰지 않아요: l'acqua, l'italiano. 이탈리아어 명사의 어미도 잘 보세요. 한국어에는 관사가 없어서 빠뜨리기 쉽고, 영어의 the는 한 단어인데 이탈리아어에는 일곱 가지가 있으니 익숙해질 시간이 필요해요.",
+					"이탈리아어는 영어에서 관사를 쓰지 않는 여러 곳에 정관사를 써요. 먼저 어떤 것을 일반적으로 말할 때예요: Il vino italiano è famoso(이탈리아 와인은 유명해요), Gli italiani mangiano tardi(이탈리아 사람들은 늦게 식사해요). 누군가에 대해 말하면서 호칭을 붙일 때도 써요: Il signor Rossi abita qui(로시 씨는 여기 살아요), La dottoressa Neri è in ufficio(네리 박사님은 사무실에 계세요). 하지만 그 사람에게 직접 말할 때는 쓰지 않아요: Buongiorno, signor Rossi(안녕하세요, 로시 씨). 나라와 지역 이름에도 써요: l'Italia(이탈리아), la Germania(독일), la Toscana(토스카나). 소유 표현(il mio libro 내 책)과 시각(sono le tre 세 시예요)에서 이런 쓰임을 더 만나게 될 거예요."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "Lo studente è in classe.",
+						"translation": "그 학생은 교실에 있어요.",
+						"focus": "Lo",
+						"distractors": [
+							"Il",
+							"La",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Gli amici di Marco sono simpatici.",
+						"translation": "마르코의 친구들은 상냥해요.",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "L'acqua è fredda.",
+						"translation": "물이 차가워요.",
+						"focus": "L'acqua",
+						"distractors": [
+							"La acqua",
+							"Lo acqua",
+							"Il acqua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Dove sono gli zaini?",
+						"translation": "배낭들은 어디 있어요?",
+						"focus": "gli",
+						"distractors": [
+							"i",
+							"le",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "Il vino italiano è famoso nel mondo.",
+						"translation": "이탈리아 와인은 세계적으로 유명해요.",
+						"focus": "Il",
+						"distractors": [
+							"Lo",
+							"La",
+							"I"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Le ragazze sono al bar.",
+						"translation": "그 여자아이들은 카페에 있어요.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Gli",
+							"I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "I libri sono sul tavolo.",
+						"translation": "그 책들은 탁자 위에 있어요.",
+						"focus": "I",
+						"distractors": [
+							"Gli",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "Gli spaghetti sono pronti!",
+						"translation": "스파게티 다 됐어요!",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Lo",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "부정관사: un, uno, una, un'",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "부정관사: un, uno, una, un'",
+				"summary": "부정관사는 남성 명사에 un이나 uno, 여성 명사에 una나 un'를 써요. uno는 정관사 lo를 쓸 자리에 써요(uno studente, uno zaino). 아포스트로피는 여성에만 붙어요. un amico(남자인 친구)이지만 un'amica(여자인 친구)예요.",
+				"pattern": [
+					"남성: un libro, un amico; uno studente, uno zaino, uno psicologo",
+					"여성: una casa, una ragazza; un'amica, un'ora",
+					"un amico(아포스트로피 없음), un'amica(아포스트로피 있음)"
+				],
+				"body": [
+					"남성 명사에 쓰는 부정관사는 un이에요: un libro(책 한 권), un caffè(커피 한 잔). 모음 앞에서도 마찬가지예요: un amico(친구 한 명), un albero(나무 한 그루). uno는 lo를 쓰는 소리 앞에서 똑같이 써요. s 뒤에 자음이 올 때(uno studente 학생 한 명, uno spritz 스프리츠 한 잔), z 앞에서(uno zaino 배낭 하나, uno zio 삼촌 한 명), gn, ps, y 앞에서예요(uno psicologo 심리학자 한 명, uno yogurt 요구르트 하나). 여성 명사에는 자음 앞에서 una(una casa 집 한 채, una birra 맥주 한 잔), 모음 앞에서 un'를 써요(un'amica 여자인 친구 한 명, un'ora 한 시간, un'arancia 오렌지 한 개).",
+					"아포스트로피는 대표적인 함정이고, 이탈리아 사람들도 틀려요. un은 그 자체로 온전한 남성형이라서 아포스트로피를 붙이지 않아요: un amico, un uomo(남자 한 명), un albero. un'는 una에서 끝의 a가 떨어진 형태라서 여성 명사에만 써요: un'amica, un'idea(생각 하나). un' 뒤에 명사가 오면 그 명사는 여성이에요. un'insegnante는 여자 선생님이고 un insegnante는 남자 선생님이에요. 정관사와 마찬가지로 바로 뒤에 오는 단어가 형태를 정해요. uno zaino이지만 un grande zaino(큰 배낭 하나)예요.",
+					"un, uno, una는 숫자 1이기도 해요. 그래서 un caffè는 그냥 ‘커피’도 되고 ‘커피 한 잔’도 돼요: Un caffè e due cornetti, per favore(커피 한 잔이랑 코르네토 두 개 주세요). 숫자만 혼자 쓸 때는 uno예요: Quanti? Uno(몇 개요? 하나요). un에는 복수형이 없어요. ‘몇몇’이라는 뜻으로는 나중에 배울 dei, degli, delle를 쓰거나 아무것도 쓰지 않아요: Ho amici a Roma(저는 로마에 친구들이 있어요). che로 시작하는 감탄문에는 관사를 쓰지 않아요: Che bella giornata!(날씨 정말 좋다!). 영어의 What a를 떠올려 관사를 넣지 않도록 조심하세요. essere 뒤에 직업이 올 때도 보통 관사가 없어요: Sono insegnante(저는 교사예요)."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Ho un amico a Napoli.",
+						"translation": "저는 나폴리에 친구가 한 명 있어요.",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"una",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Lavoro con un'amica.",
+						"translation": "저는 친구 한 명과 같이 일해요.(친구는 여자)",
+						"focus": "un'amica",
+						"distractors": [
+							"un amica",
+							"uno amica"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "Prendo uno spritz e un panino.",
+						"translation": "저는 스프리츠 한 잔이랑 파니노 하나 할게요.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Mia sorella ha una casa al mare.",
+						"translation": "제 여동생은 바닷가에 집이 한 채 있어요.",
+						"focus": "una",
+						"distractors": [
+							"un",
+							"uno",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Vorrei un'informazione, per favore.",
+						"translation": "문의를 하나 드리고 싶은데요.",
+						"focus": "un'informazione",
+						"distractors": [
+							"un informazione",
+							"uno informazione"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Aspetta un attimo!",
+						"translation": "잠깐만 기다려!",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"un'",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "Un caffè e un'aranciata, per favore.",
+						"translation": "커피 한 잔이랑 오렌지 소다 한 잔 주세요.",
+						"focus": "Un",
+						"distractors": [
+							"Uno",
+							"Una",
+							"Un'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Abbiamo uno zio in America.",
+						"translation": "저희는 미국에 삼촌이 한 분 계세요.",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "명사의 복수형",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "명사의 복수형: -o는 -i, -a는 -e, -e는 -i, 그리고 바뀌지 않는 명사(città, caffè, film)",
+				"summary": "이탈리아어 복수형은 -s를 붙이지 않고 마지막 모음을 바꿔서 만들어요: libro, libri; casa, case; chiave, chiavi. 강세 있는 모음이나 자음으로 끝나는 명사와 줄인 말은 그대로예요: la città, le città; il film, i film; la foto, le foto.",
+				"pattern": [
+					"il libro, i libri; la casa, le case; il fiore, i fiori; la chiave, le chiavi",
+					"-a로 끝나는 남성 명사: il problema, i problemi",
+					"바뀌지 않음: la città, le città; il caffè, i caffè; il film, i film; la foto, le foto"
+				],
+				"body": [
+					"이탈리아어는 마지막 모음을 바꿔서 복수형을 만들어요. -o로 끝나는 명사는 -i가 되고(il libro, i libri 책), -a로 끝나는 여성 명사는 -e가 되고(la casa, le case 집), -e로 끝나는 명사는 남성이든 여성이든 -i가 돼요(il fiore, i fiori 꽃; la chiave, le chiavi 열쇠). -a로 끝나는 남성 명사는 -i가 돼요: il problema, i problemi(문제); il turista, i turisti(관광객). 하지만 여성은 la turista, le turiste예요. 관사도 명사와 함께 바뀌어요. il은 i로, lo와 남성 l'는 gli로, la와 여성 l'는 le로 바뀌어요. 한국어에서는 ‘책 두 권’처럼 ‘-들’을 붙이지 않고도 여럿을 말할 수 있지만, 이탈리아어에서는 due libri처럼 숫자 뒤에서도 복수형을 써요.",
+					"형태가 바뀌지 않고 관사만으로 복수를 나타내는 명사도 있어요. 강세 있는 모음으로 끝나는 명사(la città, le città 도시; il caffè, i caffè 커피; l'università, le università 대학교), 한 음절 명사(il re, i re 왕), 줄인 말(la foto, le foto 사진; la moto, le moto 오토바이; il cinema, i cinema 영화관), -i로 끝나는 명사(la crisi, le crisi 위기), 그리고 다른 언어에서 들어와 자음으로 끝나는 단어(il film, i film 영화; il bar, i bar 바; lo sport, gli sport 스포츠; il computer, i computer 컴퓨터)예요. 영어 복수형에 익숙하면 -s를 붙이기 쉬운데, 이탈리아어에서 i films나 due computers는 틀린 말이에요.",
+					"철자는 소리를 따라가요. -ca와 -ga로 끝나는 여성 명사는 /k/, /ɡ/ 소리를 지키려고 h를 넣어요: l'amica, le amiche(여자인 친구); la collega, le colleghe(여자 동료). -co와 -go로 끝나는 남성 명사도 그렇게 하는 일이 많지만(il gioco, i giochi 놀이; il lago, i laghi 호수), 그렇지 않은 것도 많아서 따로 외워야 해요: l'amico, gli amici(친구); il medico, i medici(의사). 자주 쓰는 명사 몇 개는 불규칙해요: l'uomo, gli uomini(남자); la mano, le mani(손); l'uovo, le uova(달걀, 복수에서는 여성); il dito, le dita(손가락)."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "Ho due fratelli e una sorella.",
+						"translation": "저는 남자 형제가 둘, 여자 형제가 하나 있어요.",
+						"focus": "fratelli",
+						"distractors": [
+							"fratello",
+							"fratelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Le chiavi sono sul tavolo.",
+						"translation": "열쇠들은 탁자 위에 있어요.",
+						"focus": "chiavi",
+						"distractors": [
+							"chiave",
+							"chiavie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Le città italiane sono bellissime.",
+						"translation": "이탈리아의 도시들은 정말 아름다워요.",
+						"focus": "città",
+						"distractors": [
+							"citte",
+							"cittàs"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Stasera guardiamo due film.",
+						"translation": "우리는 오늘 저녁에 영화를 두 편 봐요.",
+						"focus": "film",
+						"distractors": [
+							"films",
+							"filmi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Abbiamo due problemi.",
+						"translation": "우리는 문제가 두 가지 있어요.",
+						"focus": "problemi",
+						"distractors": [
+							"probleme",
+							"problema"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Le mie amiche sono di Bari.",
+						"translation": "제 친구들은 바리 출신이에요.(친구들은 모두 여자)",
+						"focus": "amiche",
+						"distractors": [
+							"amice",
+							"amica",
+							"amici"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Gli amici di Luca sono simpatici.",
+						"translation": "루카의 친구들은 상냥해요.",
+						"focus": "amici",
+						"distractors": [
+							"amichi",
+							"amico",
+							"amiche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Ho le mani fredde.",
+						"translation": "저는 두 손이 차가워요.",
+						"focus": "mani",
+						"distractors": [
+							"mane",
+							"mano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "형용사: 일치와 위치",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "형용사: 일치와 위치(rosso, rossa, rossi, rosse; grande, grandi)",
+				"summary": "이탈리아어 형용사는 명사의 성과 수에 맞추고, essere 뒤에서도 맞춰요: la casa è piccola. -o로 끝나는 형용사는 형태가 네 가지, -e로 끝나는 형용사는 두 가지예요. 형용사는 대부분 명사 뒤에 오지만(una macchina rossa), 짧고 자주 쓰는 몇 개는 앞에 오는 일이 많아요(una bella casa).",
+				"pattern": [
+					"rosso, rossa, rossi, rosse: un vestito rosso, una macchina rossa, i vestiti rossi, le macchine rosse",
+					"grande, grandi: un uomo grande, una casa grande, le case grandi",
+					"명사 뒤: un film italiano; 앞에 오는 일이 많음: un bel film, una piccola casa"
+				],
+				"body": [
+					"형용사는 명사의 성과 수에 맞춰요. -o로 끝나는 형용사는 형태가 네 가지예요: rosso, rossa, rossi, rosse(빨간). un libro rosso(빨간 책), una borsa rossa(빨간 가방), i libri rossi(빨간 책들), le borse rosse(빨간 가방들)처럼 써요. -e로 끝나는 형용사는 단수와 복수, 두 가지예요: grande, grandi(큰). un parco grande(큰 공원), una piazza grande(큰 광장), i parchi grandi(큰 공원들), le piazze grandi(큰 광장들)처럼 써요. 그래서 형용사와 명사의 어미가 늘 똑같지는 않아요: una casa grande(큰 집), le chiavi nuove(새 열쇠들), il problema serio(심각한 문제). 남녀가 섞여 있으면 형용사는 남성 복수예요: Marco e Anna sono stanchi(마르코와 안나는 피곤해요). -co와 -go로 끝나는 형용사는 명사처럼 바뀌어요: tedesco, tedeschi(독일의); simpatico, simpatici(상냥한).",
+					"essere 뒤에서도 형용사를 맞춰요: Le case sono piccole(그 집들은 작아요). ‘저는 피곤해요’를 여자는 Sono stanca, 남자는 Sono stanco라고 해요. 한국어로는 남자도 여자도 똑같이 ‘피곤해요’라고 하니, 이 어미를 잊기 쉬워요. 국적과 색도 다른 형용사와 똑같아요: due ragazze inglesi(영국인 여자아이 두 명), gli occhi verdi(초록색 눈).",
+					"형용사는 대부분 명사 뒤에 와요. ‘빨간 자동차’처럼 꾸미는 말이 앞에 오는 한국어와는 반대예요: una macchina rossa(빨간 자동차), un ragazzo inglese(영국인 남자아이), un esercizio difficile(어려운 연습 문제). 색, 국적, 모양을 나타내는 형용사는 언제나 뒤에 오고, 긴 형용사도 대체로 그래요. 짧고 아주 자주 쓰는 형용사 몇 개는 명사 앞에 오는 일이 많아요: bello(아름다운), buono(좋은), brutto(못생긴, 나쁜), grande(큰), piccolo(작은), nuovo(새로운), vecchio(오래된, 늙은), bravo(훌륭한). una bella giornata(멋진 하루), un piccolo problema(작은 문제), un bravo insegnante(훌륭한 선생님)처럼 써요. 명사 앞에서 buono는 부정관사 un을 쓸 자리에서 buon으로 줄고(un buon vino 좋은 와인), bello는 정관사처럼 바뀌어요(un bel film 좋은 영화, un bell'albero 아름다운 나무, dei bei posti 아름다운 곳들). 위치에 따라 뜻이 바뀌는 형용사도 있어요. un vecchio amico는 오래된 친구, un amico vecchio는 나이가 많은 친구예요. un grande uomo는 위대한 사람, un uomo grande는 몸집이 큰 사람이에요. 확실하지 않을 때는 형용사를 명사 뒤에 두세요."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Abito in una casa piccola.",
+						"translation": "저는 작은 집에 살아요.",
+						"focus": "piccola",
+						"distractors": [
+							"piccolo",
+							"piccole",
+							"piccoli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Ho una macchina rossa.",
+						"translation": "저는 빨간 자동차가 있어요.",
+						"focus": "rossa",
+						"distractors": [
+							"rosso",
+							"rosse",
+							"rossi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Le ragazze sono inglesi.",
+						"translation": "그 여자아이들은 영국 사람이에요.",
+						"focus": "inglesi",
+						"distractors": [
+							"inglese",
+							"inglesa",
+							"ingleses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Marco e Anna sono stanchi.",
+						"translation": "마르코와 안나는 피곤해요.",
+						"focus": "stanchi",
+						"distractors": [
+							"stanche",
+							"stanco",
+							"stanca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "È un film molto bello.",
+						"translation": "아주 좋은 영화예요.",
+						"focus": "bello",
+						"distractors": [
+							"bella",
+							"belli",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Mio nonno ha gli occhi verdi.",
+						"translation": "우리 할아버지는 눈이 초록색이에요.",
+						"focus": "verdi",
+						"distractors": [
+							"verde",
+							"verdes",
+							"verdo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Questo è un buon vino.",
+						"translation": "이것은 좋은 와인이에요.",
+						"focus": "buon",
+						"distractors": [
+							"buono",
+							"buona",
+							"bene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Ho molti amici tedeschi.",
+						"translation": "저는 독일인 친구가 많아요.",
+						"focus": "tedeschi",
+						"distractors": [
+							"tedesci",
+							"tedesche",
+							"tedesco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "avere: 소유, 나이, 배고픔과 추위",
+			"lesson": {
+				"id": "a1-avere",
+				"level": "a1",
+				"title": "avere: 소유, 나이, 그리고 avere fame, sete, freddo(ho, hai, ha, abbiamo, avete, hanno)",
+				"summary": "avere(가지다)는 무엇을 가지고 있는지뿐 아니라 나이와 몸의 느낌도 말해요: Ho trent'anni, ho fame, ho freddo. 한국어로 ‘서른 살이에요’, ‘추워요’라고 할 때 이탈리아어는 ‘가지고 있다’고 해요. ho, hai, ha, hanno의 h는 소리가 없고 o, ai, a, anno와 구별해 줄 뿐이에요.",
+				"pattern": [
+					"io ho, tu hai, lui / lei / Lei ha, noi abbiamo, voi avete, loro hanno",
+					"Quanti anni hai? Ho venticinque anni.(Sono venticinque는 틀림)",
+					"avere fame, sete, freddo, caldo, sonno, paura, fretta, ragione"
+				],
+				"body": [
+					"avere는 불규칙 동사예요: ho(나는 가지고 있다), hai(너는 가지고 있다), ha(그, 그녀는 가지고 있다; Lei ha도 같은 형태), abbiamo, avete, hanno. h는 절대로 발음하지 않아요. ho는 o(또는), hai는 ai(전치사 a + 관사 i), ha는 a(~에), hanno는 anno(해, 년)처럼 들려요. h는 글에서 단어를 구별하려고 쓰는 것이니 빠뜨리지 마세요. 가지고 있는 것을 말할 때 avere를 써요: Ho una sorella(저는 여동생이 한 명 있어요), Hai una penna?(너 펜 있어?), Abbiamo una casa in campagna(우리는 시골에 집이 한 채 있어요).",
+					"이탈리아어에서 나이는 ‘가지고 있는’ 것이에요: Quanti anni hai?(너는 몇 살이야?), Ho trent'anni(저는 서른 살이에요), Mia figlia ha sei anni(제 딸은 여섯 살이에요). 한국어 ‘서른 살이에요’의 ‘이다’를 그대로 옮겨 Sono trenta라고 하면 틀려요. anni도 보통 빼지 않고 말해요. 글로 쓸 때 venti anni와 trenta anni는 보통 아포스트로피로 이어 써요: vent'anni, trent'anni.",
+					"‘배고파요’, ‘추워요’ 같은 느낌이나 상태를 이탈리아어는 avere + 명사로 말하는 일이 많아요: avere fame(배고프다), sete(목마르다), freddo(춥다), caldo(덥다), sonno(졸리다), paura(무섭다), fretta(급하다), ragione(말이 맞다), torto(틀리다). fame, sete, paura는 여성 명사라서 강조할 때 molto가 아니라 molta를 써요: Ho molta fame(저는 아주 배고파요). freddo와 caldo는 누가 말하든 남성형 그대로예요. 여자도 Ho fredda가 아니라 Ho freddo라고 해요. 세 가지를 구별하세요. Ho freddo는 내가 추위를 느낀다는 말, Fa freddo는 날씨가 춥다는 말, È freddo는 사물이 차갑다는 말이에요: Il caffè è freddo(커피가 차가워요). 한국어 ‘추워요’는 내가 추울 때도 날씨가 추울 때도 쓰지만, 이탈리아어에서는 동사가 달라요."
+				],
+				"examples": [
+					{
+						"id": "a1-avere-1",
+						"text": "Quanti anni hai?",
+						"translation": "너는 몇 살이야?",
+						"focus": "hai",
+						"distractors": [
+							"ai",
+							"sei",
+							"è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-2",
+						"text": "Ho ventotto anni.",
+						"translation": "저는 스물여덟 살이에요.",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"O"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-3",
+						"text": "Ho fame! Quando mangiamo?",
+						"translation": "나 배고파! 우리 언제 먹어?",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"Mi",
+							"O"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-4",
+						"text": "Chiudo la finestra? Hai freddo?",
+						"translation": "창문 닫을까? 너 추워?",
+						"focus": "freddo",
+						"distractors": [
+							"fredda",
+							"freddi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-5",
+						"text": "Io e mia moglie abbiamo una casa in campagna.",
+						"translation": "아내와 저는 시골에 집이 한 채 있어요.",
+						"focus": "abbiamo",
+						"distractors": [
+							"avete",
+							"hanno",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-6",
+						"text": "I ragazzi hanno sonno.",
+						"translation": "아이들이 졸려해요.",
+						"focus": "hanno",
+						"distractors": [
+							"anno",
+							"ha",
+							"avete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-7",
+						"text": "Signora, ha un documento, per favore?",
+						"translation": "부인, 실례지만 신분증 가지고 계세요?",
+						"focus": "ha",
+						"distractors": [
+							"hai",
+							"a",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-8",
+						"text": "Avete ragione, ragazzi.",
+						"translation": "얘들아, 너희 말이 맞아.(여러 사람에게)",
+						"focus": "Avete",
+						"distractors": [
+							"Siete",
+							"Hai",
+							"Avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avere"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "현재형: -are 동사",
+			"lesson": {
+				"id": "a1-present-are",
+				"level": "a1",
+				"title": "현재형: -are 동사(parlo, parli, parla, parliamo, parlate, parlano)",
+				"summary": "-are 동사는 가장 큰 무리예요. -are를 떼고 -o, -i, -a, -iamo, -ate, -ano를 붙여요: parlo, parli, parla. 현재형은 ‘말해요’와 ‘말하고 있어요’를 모두 나타내고, 앞으로 할 일도 자주 나타내요. parlano의 강세는 parlo와 같은 자리에 있어요: PAR-la-no.",
+				"pattern": [
+					"parlare: parlo, parli, parla, parliamo, parlate, parlano",
+					"cercare: cerco, cerchi, cerchiamo; mangiare: mangio, mangi, mangiamo",
+					"Che cosa fai? Guardo la TV.(보고 있어)"
+				],
+				"body": [
+					"이탈리아어 동사는 대부분 -are로 끝나요: parlare(말하다), abitare(살다), lavorare(일하다), studiare(공부하다), mangiare(먹다), guardare(보다), ascoltare(듣다), aspettare(기다리다), cercare(찾다), pagare(돈을 내다), comprare(사다), cominciare(시작하다). -are를 떼고 어미를 붙이세요: parlo, parli, parla, parliamo, parlate, parlano. 3인칭 복수의 강세는 1인칭 단수와 같은 자리에 있어요: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. 강세를 뒤로 옮겨 parLAno라고 말하지 않도록 조심하세요. 어미가 인칭을 보여 주기 때문에 주어 대명사는 보통 생략해요: Lavoro in banca(저는 은행에서 일해요), Abitiamo a Pisa(우리는 피사에 살아요).",
+					"어간의 소리를 지키는 철자 규칙이 두 가지 있어요. -care와 -gare로 끝나는 동사는 i 앞에 h를 넣어서 c와 g의 /k/, /ɡ/ 소리를 지켜요: cerco, cerchi, cerchiamo; pago, paghi, paghiamo. -iare로 끝나는 동사는 i를 두 번 쓰지 않아요: studio, studi, studiamo(studii, studiiamo가 아님); mangio, mangi, mangiamo; comincio, cominci, cominciamo. i에 강세가 있는 몇몇 동사만 tu 형태에서 i를 둘 다 써요: sciare(스키를 타다), scio, scii; inviare(보내다), invio, invii.",
+					"이탈리아어 현재형은 ‘-아요/어요’와 ‘-고 있어요’를 모두 나타내요: Lavoro a Milano(저는 밀라노에서 일해요). 지금 무엇을 하는지 물을 때도 현재형을 써요: Che cosa fai? Guardo un film(뭐 해? 영화 보고 있어). 한국어의 ‘뭐 해?’처럼요. 정해진 앞일도 현재형으로 말해요: Domani lavoro fino a tardi(저는 내일 늦게까지 일해요). aspettare(~을 기다리다), ascoltare(~을 듣다), guardare(~을 보다), cercare(~을 찾다)는 전치사 없이 바로 목적어를 써요: Aspetto l'autobus(저는 버스를 기다려요), Ascolto la radio(저는 라디오를 들어요), Cerco le chiavi(저는 열쇠를 찾고 있어요). 한국어의 ‘을/를’을 떠올리면 쉬워요. 영어 wait for의 for를 옮겨 Aspetto per l'autobus라고 하면 틀려요."
+				],
+				"examples": [
+					{
+						"id": "a1-present-are-1",
+						"text": "Io parlo italiano e un po' di tedesco.",
+						"translation": "저는 이탈리아어를 하고 독일어도 조금 해요.",
+						"focus": "parlo",
+						"distractors": [
+							"parla",
+							"parli",
+							"parlano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-2",
+						"text": "Voi dove abitate?",
+						"translation": "너희는 어디에 살아?(여러 사람에게)",
+						"focus": "abitate",
+						"distractors": [
+							"abitano",
+							"abitiamo",
+							"abiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-3",
+						"text": "Marta lavora in banca.",
+						"translation": "마르타는 은행에서 일해요.",
+						"focus": "lavora",
+						"distractors": [
+							"lavori",
+							"lavoro",
+							"lavorano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-4",
+						"text": "Tu che cosa cerchi?",
+						"translation": "너는 뭐 찾고 있어?",
+						"focus": "cerchi",
+						"distractors": [
+							"cerci",
+							"cerca",
+							"cerchii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-5",
+						"text": "Noi mangiamo sempre alle otto.",
+						"translation": "우리는 언제나 8시에 식사해요.",
+						"focus": "mangiamo",
+						"distractors": [
+							"mangiiamo",
+							"mangiate",
+							"mangiano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-6",
+						"text": "I ragazzi ascoltano la musica.",
+						"translation": "아이들이 음악을 듣고 있어요.",
+						"focus": "ascoltano",
+						"distractors": [
+							"ascoltono",
+							"ascolta",
+							"ascoltate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-7",
+						"text": "Signor Neri, Lei fuma?",
+						"translation": "네리 씨, 담배 피우세요?",
+						"focus": "fuma",
+						"distractors": [
+							"fumi",
+							"fumo",
+							"fumate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-8",
+						"text": "Domani io e Paolo lavoriamo fino a tardi.",
+						"translation": "내일 파올로와 저는 늦게까지 일해요.",
+						"focus": "lavoriamo",
+						"distractors": [
+							"lavorano",
+							"lavorate",
+							"lavoramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "현재형: -ere, -ire 동사",
+			"lesson": {
+				"id": "a1-present-ere-ire",
+				"level": "a1",
+				"title": "현재형: -ere, -ire 동사(prendo, prendi, prende; dormo, dormi, dorme)",
+				"summary": "-ere와 -ire 동사는 -o, -i, -e, -iamo를 붙이고, 그다음 -ete나 -ite, 그리고 -ono를 붙여요: prendo, prendete, prendono; dormo, dormite, dormono. 두 무리는 voi 형태만 달라요. 어간은 소리가 바뀌어도 철자가 그대로예요: leggo, leggi.",
+				"pattern": [
+					"prendere: prendo, prendi, prende, prendiamo, prendete, prendono",
+					"dormire: dormo, dormi, dorme, dormiamo, dormite, dormono",
+					"leggo(/ɡ/), leggi(/dʒ/); conosco(/sk/), conosci(/ʃ/)"
+				],
+				"body": [
+					"-ere 동사와 -ire 동사는 어미가 거의 모두 같아요. prendere(잡다, 타다, 먹다): prendo, prendi, prende, prendiamo, prendete, prendono. dormire(자다): dormo, dormi, dorme, dormiamo, dormite, dormono. 두 무리를 구별해 주는 것은 voi 형태뿐이에요. prendete이지만 dormite예요. -are 동사와 비교해 보세요. lui parla이지만 lui prende, loro parlano이지만 loro prendono예요. 자주 쓰는 -ere 동사에는 vedere(보다), leggere(읽다), scrivere(쓰다), vivere(살다), chiedere(묻다, 부탁하다), chiudere(닫다), mettere(놓다), rispondere(대답하다), credere(믿다), vendere(팔다)가 있고, 이렇게 바뀌는 -ire 동사에는 partire(떠나다), aprire(열다), sentire(듣다, 느끼다), offrire(제공하다), seguire(따라가다)가 있어요.",
+					"-are 동사와 마찬가지로 3인칭 복수의 강세는 1인칭 단수와 같은 자리에 있어요: PREN-do, PREN-do-no; DOR-mo, DOR-mo-no; SCRI-vo, SCRI-vo-no. -ere 동사 원형도 어간에 강세가 있는 것이 많아요: PREN-de-re, LEG-ge-re, SCRI-ve-re. 하지만 ve-DE-re는 달라요. 이 동사들은 어간의 철자가 바뀌지 않아서 대신 소리가 바뀌어요. c와 g는 o 앞에서 /k/, /ɡ/, i와 e 앞에서 /tʃ/, /dʒ/ 소리가 나요. leggo에는 gatto(고양이)의 g, leggi와 legge에는 gelato(젤라토)의 g가 들어 있어요. conosco(나는 안다)에는 /sk/, conosci와 conosce에는 scena(장면)의 /ʃ/ 소리가 나요. vinco(나는 이긴다)와 vinci도 마찬가지로 소리가 바뀌어요.",
+					"prendere는 아주 쓸모 있는 동사예요: prendere un caffè(커피를 마시다), prendere l'autobus(버스를 타다), prendere il sole(일광욕을 하다). sentire는 ‘듣다’와 ‘느끼다’를 모두 뜻해요: Senti la musica?(음악 소리 들려?), Non mi sento bene(저는 몸이 안 좋아요). partire는 길을 떠난다는 뜻이에요: Il treno parte alle nove(기차는 9시에 출발해요). 다른 동사와 마찬가지로 현재형은 지금 일어나는 일과 정해진 앞일도 나타내요: Che cosa leggi?(뭐 읽고 있어?), Partiamo domani(우리는 내일 떠나요)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ere-ire-1",
+						"text": "Io prendo un caffè, e tu?",
+						"translation": "나는 커피 마실게, 너는?",
+						"focus": "prendo",
+						"distractors": [
+							"prende",
+							"prendi",
+							"prendono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-2",
+						"text": "Voi leggete il giornale?",
+						"translation": "너희는 신문을 읽어?(여러 사람에게)",
+						"focus": "leggete",
+						"distractors": [
+							"leggite",
+							"leggono",
+							"leggiete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-3",
+						"text": "Il treno parte alle nove.",
+						"translation": "기차는 9시에 출발해요.",
+						"focus": "parte",
+						"distractors": [
+							"parti",
+							"partono",
+							"parto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-4",
+						"text": "I bambini dormono già.",
+						"translation": "아이들은 벌써 자고 있어요.",
+						"focus": "dormono",
+						"distractors": [
+							"dormeno",
+							"dorme",
+							"dormite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-5",
+						"text": "Voi quando partite?",
+						"translation": "너희는 언제 떠나?(여러 사람에게)",
+						"focus": "partite",
+						"distractors": [
+							"partete",
+							"partono",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-6",
+						"text": "Mia madre scrive molte email.",
+						"translation": "우리 어머니는 이메일을 많이 쓰세요.",
+						"focus": "scrive",
+						"distractors": [
+							"scrivi",
+							"scrivo",
+							"scrivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-7",
+						"text": "Tu senti la musica?",
+						"translation": "너 음악 소리 들려?",
+						"focus": "senti",
+						"distractors": [
+							"sente",
+							"sento",
+							"sentite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-8",
+						"text": "Noi viviamo a Genova.",
+						"translation": "우리는 제노바에 살아요.",
+						"focus": "viviamo",
+						"distractors": [
+							"vivemo",
+							"vivete",
+							"vivono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "-isc-가 들어가는 -ire 동사",
+			"lesson": {
+				"id": "a1-present-isc",
+				"level": "a1",
+				"title": "-isc-가 들어가는 -ire 동사(capisco, finisci, preferisce)",
+				"summary": "많은 -ire 동사는 네 가지 형태에서 어미 앞에 -isc-를 넣어요: capisco, capisci, capisce, capiscono. 하지만 capiamo와 capite에는 넣지 않아요. capire, finire, preferire, pulire가 이렇게 바뀌고, dormire와 partire는 그렇지 않아요. 규칙이 없으니 어떤 동사에 -isc-가 들어가는지 외우세요.",
+				"pattern": [
+					"capire: capisco, capisci, capisce, capiamo, capite, capiscono",
+					"같은 방식: finire, preferire, pulire, spedire; 다른 방식: dormire: dormo, partire: parto",
+					"capisco, capiscono(/sk/); capisci, capisce(/ʃ/)"
+				],
+				"body": [
+					"-ire 동사 가운데 큰 무리는 단수 세 형태와 3인칭 복수에서 어간과 어미 사이에 -isc-를 넣어요: capisco(나는 이해한다), capisci, capisce, capiscono. noi와 voi에는 -isc-가 없어요. capiamo, capite는 dormiamo, dormite와 똑같은 방식이에요. 여섯 형태를 두 줄로 나란히 적어 보면 -isc-가 있는 형태가 장화 모양을 이뤄요. 이런 동사에는 capire(이해하다), finire(끝나다, 끝내다), preferire(더 좋아하다), pulire(청소하다), spedire(부치다), costruire(짓다), suggerire(제안하다)가 있어요. 동사 원형만 보고는 알 수 없어요. partire는 parto, dormire는 dormo가 되지만 finire는 finisco가 돼요. 좋은 사전에는 -isc- 동사가 표시되어 있으니, 나올 때마다 외우세요.",
+					"철자 sc는 o 앞에서 /sk/, i와 e 앞에서 /ʃ/로 읽어요. 그래서 한 동사 안에서 발음이 바뀌어요. capisco와 capiscono는 /sk/, capisci와 capisce는 pesce(생선)에 나오는 /ʃ/ 소리예요. 강세는 -isc-의 i에 있어요. ca-PI-sco, ca-PI-sco-no이지 ca-pi-SCO-no가 아니에요.",
+					"이 동사들은 날마다 쓰는 말이에요. Non capisco(이해가 안 돼요)는 많은 학습자에게 가장 먼저 필요한 문장이에요. Lei를 쓰는 상대에게는 Scusi, può ripetere?(죄송하지만 다시 말씀해 주시겠어요?)라고 부탁하세요. A che ora finisci?는 몇 시에 끝나는지 묻는 말이고, finire di + 동사 원형은 하던 일을 끝낸다는 뜻이에요: Finisco di lavorare alle sei(저는 6시에 일을 끝내요). preferire 뒤에는 명사나 동사 원형이 와요: Preferisco il mare(저는 바다가 더 좋아요), Preferisco restare a casa(저는 집에 있는 게 더 좋아요). io를 붙여 Io non capisco라고 하고 싶을 수도 있지만, 늘 그렇듯 동사만 쓰는 것이 보통이고 io를 붙이면 ‘나’를 강조해요."
+				],
+				"examples": [
+					{
+						"id": "a1-present-isc-1",
+						"text": "Scusi, non capisco.",
+						"translation": "죄송하지만, 이해가 안 돼요.",
+						"focus": "capisco",
+						"distractors": [
+							"capo",
+							"capio",
+							"capiscio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-2",
+						"text": "Tu a che ora finisci di lavorare?",
+						"translation": "너는 몇 시에 일을 끝내?",
+						"focus": "finisci",
+						"distractors": [
+							"finisce",
+							"fini",
+							"finisco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-3",
+						"text": "Noi preferiamo il mare alla montagna.",
+						"translation": "우리는 산보다 바다가 더 좋아요.",
+						"focus": "preferiamo",
+						"distractors": [
+							"preferisciamo",
+							"preferiscono",
+							"preferite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-4",
+						"text": "I turisti non capiscono l'italiano.",
+						"translation": "그 관광객들은 이탈리아어를 이해하지 못해요.",
+						"focus": "capiscono",
+						"distractors": [
+							"capono",
+							"capisce",
+							"capite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-5",
+						"text": "Voi capite tutto?",
+						"translation": "너희는 전부 이해해?(여러 사람에게)",
+						"focus": "capite",
+						"distractors": [
+							"capiscete",
+							"capiscite",
+							"capiscono"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-6",
+						"text": "Carla pulisce la cucina.",
+						"translation": "카를라는 부엌을 청소하고 있어요.",
+						"focus": "pulisce",
+						"distractors": [
+							"pule",
+							"pulisci",
+							"puliscono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-7",
+						"text": "Il film finisce alle undici.",
+						"translation": "영화는 11시에 끝나요.",
+						"focus": "finisce",
+						"distractors": [
+							"fine",
+							"finisci",
+							"finiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-8",
+						"text": "Signora, preferisce un tè o un caffè?",
+						"translation": "부인, 차가 더 좋으세요, 커피가 더 좋으세요?",
+						"focus": "preferisce",
+						"distractors": [
+							"preferisci",
+							"prefere",
+							"preferiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"capire",
+					"finire",
+					"preferire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "질문과 의문사",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "질문과 의문사(che cosa, chi, dove, quando, come, quanto, perché)",
+				"summary": "‘예’나 ‘아니요’로 답하는 질문은 평서문과 어순이 같고 끝을 올려 말해요: Parli inglese? 영어의 do 같은 말을 넣거나 주어와 동사를 뒤집지 않아요. 의문사는 맨 앞에 오고 보통 동사가 바로 뒤에 와요: Dove abita Marco? 전치사는 의문사 앞에 둬요: Di dove sei?",
+				"pattern": [
+					"Parli inglese? Marco è a casa?(끝을 올림, 어순은 그대로)",
+					"che cosa / che / cosa, chi, dove, quando, come, quanto / quanta / quanti / quante, perché, quale",
+					"의문사 + 동사 + 주어: Dove abita Marco? Di dove sei? Con chi esci?"
+				],
+				"body": [
+					"이탈리아어는 억양만으로 ‘예’나 ‘아니요’로 답하는 질문을 만들어요. Parli inglese?(너 영어 해?)는 평서문 Parli inglese(너는 영어를 해)의 끝을 올려 말한 것이에요. 한국어에서 “영어 해요.”의 끝을 올리면 “영어 해요?”가 되는 것과 비슷해요. 영어의 do 같은 말도 없고, 주어와 동사를 뒤집지도 않아요. 주어는 질문 끝으로 가는 일이 많고(È a casa Marco? 마르코 집에 있어요?), 화제로 앞에 남기도 해요(Marco è a casa? 마르코는 집에 있어요?). 둘 다 자연스러워요.",
+					"의문사는 che cosa, che, cosa(무엇, 셋 다 표준어), chi(누구), dove(어디), quando(언제), come(어떻게), quanto(얼마나, 몇), perché(왜), quale(어느)예요. quanto는 명사에 맞춰요: Quanto costa?(얼마예요?), Quanta pasta?(파스타 얼마나?), Quanti anni hai?(너는 몇 살이야?), Quante persone?(몇 명?). quale는 è 앞에서 qual이 되고 아포스트로피를 쓰지 않아요: Qual è il tuo numero?(네 번호가 뭐야?). dove는 è 앞에서 dov'가 돼요: Dov'è la stazione?(역이 어디예요?). perché는 ‘왜냐하면’이라는 뜻도 있어서 대답에 다시 쓸 수 있어요: Perché studi l'italiano? Perché lavoro a Roma(왜 이탈리아어를 배워? 로마에서 일하거든). 강세 부호의 방향에 주의해서 perchè가 아니라 perché로 쓰세요. come는 다시 말해 달라고 할 때도 써요: Come?(네?). 이름을 묻는 말을 조심하세요. Come ti chiami?(이름이 뭐야?)는 글자 그대로는 ‘너는 너를 어떻게 불러?’라는 뜻이에요. 한국어로 ‘이름이 뭐야?’라고 묻는다고 해서 Cosa ti chiami?라고 하면 틀려요.",
+					"의문사 다음에는(quanti anni처럼 명사가 붙으면 그 명사 다음에) 동사가 오고, 주어가 있으면 동사 뒤에 와요: Dove abita Marco?(마르코는 어디에 살아요?), Che cosa fa tuo fratello?(네 남동생은 뭐 해?). 한국어에서는 ‘마르코는 어디에 살아요?’처럼 주어를 의문사보다 먼저 말할 수 있지만, Dove Marco abita?라고는 하지 않아요. perché는 예외예요. 주어가 동사 앞에 남을 수 있어서 Perché Marco non viene?(마르코는 왜 안 와요?)가 자연스러워요. 전치사는 언제나 의문사 앞에 와요. 영어처럼 문장 끝에 두는 일은 없어요: Di dove sei?(너는 어디 출신이야?), Con chi esci stasera?(오늘 저녁에 누구랑 나가?), A che ora parte il treno?(기차는 몇 시에 출발해요?)."
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "— Di dove sei? — Sono di Lecce.",
+						"translation": "“너는 어디 출신이야?” “레체 출신이야.”",
+						"focus": "dove",
+						"distractors": [
+							"quando",
+							"cosa",
+							"come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Come ti chiami?",
+						"translation": "너는 이름이 뭐야?",
+						"focus": "Come",
+						"distractors": [
+							"Cosa",
+							"Chi",
+							"Che"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Quanti anni ha tua sorella?",
+						"translation": "네 여동생은 몇 살이야?",
+						"focus": "Quanti",
+						"distractors": [
+							"Quanto",
+							"Quante",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Che cosa fai stasera?",
+						"translation": "너는 오늘 저녁에 뭐 해?",
+						"focus": "Che cosa",
+						"distractors": [
+							"Chi",
+							"Dove",
+							"Quando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Dove abita Marco?",
+						"translation": "마르코는 어디에 살아요?",
+						"focus": "Dove",
+						"distractors": [
+							"Chi",
+							"Che",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "— Perché studi l'italiano? — Per lavoro.",
+						"translation": "“너는 왜 이탈리아어를 공부해?” “일 때문에.”",
+						"focus": "Perché",
+						"distractors": [
+							"Per che",
+							"Perchè",
+							"Chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Quanto costa questa borsa?",
+						"translation": "이 가방은 얼마예요?",
+						"focus": "Quanto",
+						"distractors": [
+							"Quanta",
+							"Quale",
+							"Come"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Qual è il tuo numero di telefono?",
+						"translation": "네 전화번호가 뭐야?",
+						"focus": "Qual",
+						"distractors": [
+							"Quali",
+							"Chi",
+							"Quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "부정: non, non... mai, niente, nessuno",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "부정: non, 그리고 non... mai, non... niente, non... nessuno",
+				"summary": "부정문을 만들려면 동사 바로 앞에 non을 넣으세요: Non parlo tedesco. no는 대답할 때만 쓰는 말이에요. mai, niente, nessuno가 동사 뒤에 오면 이탈리아어는 non도 함께 써요: Non mangio mai carne, Non vedo nessuno. 이 이중 부정이 올바른 이탈리아어예요.",
+				"pattern": [
+					"non + 동사: Non parlo tedesco. Non lo so.",
+					"non + 동사 + mai / niente / nessuno / più: Non c'è niente. Non vedo nessuno.",
+					"부정어가 앞에 오면 non 없음: Nessuno parla inglese qui."
+				],
+				"body": [
+					"non은 동사 바로 앞에 와요: Non parlo tedesco(저는 독일어를 못해요), Marco non lavora oggi(마르코는 오늘 일하지 않아요). 목적어 대명사는 non과 동사 사이에 들어가요: Non lo so(모르겠어요), Non mi piace(마음에 안 들어요). no는 질문에 대답하는 말이고(No, grazie 아니요, 괜찮아요) 동사 앞에는 오지 않아요. 그래서 No parlo는 틀린 말이에요. 영어의 No나 스페인어의 no를 떠올리면 하기 쉬운 실수예요. 이탈리아어에는 부정문에 쓰는 영어의 do 같은 말이 없어요. ‘이해가 안 돼요’는 Non capisco예요.",
+					"부정어 mai(한 번도, 절대), niente나 nulla(아무것도), nessuno(아무도), più(더 이상)를 쓸 때는 동사 앞에 non을 두고 부정어를 동사 뒤에 둬요: Non mangio mai carne(저는 고기를 절대 안 먹어요), Non c'è niente nel frigo(냉장고에 아무것도 없어요), Non conosco nessuno(저는 아무도 몰라요), Paolo non lavora più qui(파올로는 이제 여기에서 일하지 않아요). 영어에서 부정어를 두 번 쓰면 틀린다고 배웠더라도, 이탈리아어에서 부정어가 동사 뒤에 올 때는 non... mai, non... niente만 맞고 Mangio mai carne는 틀려요. 한국어의 ‘아무도 안 봐요’를 떠올려 보세요. ‘아무도’가 있어도 ‘안’을 넣지요. 영어의 I see nobody처럼 부정어를 하나만 쓰지 말고 non도 꼭 넣으세요: Non vedo nessuno(저는 아무도 안 보여요).",
+					"부정어가 동사 앞에 오면 non을 쓰지 않아요: Nessuno parla inglese qui(여기에서는 아무도 영어를 못해요), Niente è impossibile(불가능한 것은 없어요). 한국어 ‘아무도 영어를 못해요’에는 ‘못’이 있지만, 이때 이탈리아어에는 non을 넣지 않으니 조심하세요. 명사 앞에 쓰는 nessuno는 형용사이고, 복수형이 없으며, 부정관사 un처럼 바뀌어요: nessun problema(아무 문제도), nessuno studente(어떤 학생도), nessuna idea(아무 생각도). Non ho nessuna idea(전혀 모르겠어요)처럼 써요. mai, niente, nessuno는 대답으로 혼자 쓸 수도 있어요: Mai!(절대로!) Niente(아무것도). Nessuno(아무도)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Non parlo tedesco.",
+						"translation": "저는 독일어를 못해요.",
+						"focus": "Non",
+						"distractors": [
+							"No",
+							"Nessuno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Non mangio mai carne.",
+						"translation": "저는 고기를 절대 안 먹어요.",
+						"focus": "mai",
+						"distractors": [
+							"no",
+							"nessuno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Non c'è niente nel frigo.",
+						"translation": "냉장고에 아무것도 없어요.",
+						"focus": "niente",
+						"distractors": [
+							"nessun",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Nessuno parla inglese qui.",
+						"translation": "여기에서는 아무도 영어를 못해요.",
+						"focus": "Nessuno",
+						"distractors": [
+							"Non nessuno",
+							"Niente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Non conosco nessuno a Milano.",
+						"translation": "저는 밀라노에 아는 사람이 아무도 없어요.",
+						"focus": "nessuno",
+						"distractors": [
+							"no",
+							"nessun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Non lo so.",
+						"translation": "모르겠어요.",
+						"focus": "Non lo",
+						"distractors": [
+							"Lo non",
+							"No lo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Paolo non lavora più qui.",
+						"translation": "파올로는 이제 여기에서 일하지 않아요.",
+						"focus": "non",
+						"distractors": [
+							"no",
+							"né"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Nessun problema!",
+						"translation": "아무 문제 없어요!",
+						"focus": "Nessun",
+						"distractors": [
+							"Nessuno",
+							"Niente",
+							"Non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "숫자: 0~100과 그 이상",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "숫자: 0부터 100까지와 그 이상(ventuno, ventotto; cento, mille, duemila)",
+				"summary": "이탈리아어 숫자는 한국어처럼 십의 자리를 먼저, 일의 자리를 나중에 말해요: ventidue(22). venti, trenta 같은 십 단위는 uno와 otto 앞에서 마지막 모음이 떨어져요: ventuno, ventotto. cento에는 un을 붙이지 않고, mille는 복수에서 -mila가 되고(duemila), 긴 숫자도 한 단어로 붙여 써요.",
+				"pattern": [
+					"venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
+					"cento, duecento; mille, duemila; un milione, due milioni di",
+					"1.500(millecinquecento), 2,5(due virgola cinque), 3,50 €(tre euro e cinquanta)"
+				],
+				"body": [
+					"0부터 20까지는 zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti예요. 십 단위는 venti(20), trenta(30), quaranta(40), cinquanta(50), sessanta(60), settanta(70), ottanta(80), novanta(90), cento(100)예요. 그 사이의 수는 십의 자리를 먼저 말하고 일의 자리를 붙여요: ventidue(22), trentacinque(35), quarantasette(47). 일의 자리가 뒤에 오니까 ventidue이지 dueventi가 아니에요. 모음으로 시작하는 uno와 otto 앞에서는 십 단위의 마지막 모음이 떨어져요: ventuno(21), ventotto(28), trentuno(31), trentotto(38), novantotto(98). -tre로 끝나는 합성 숫자는 끝에 강세 부호를 붙여 é로 써요: ventitré(23), trentatré(33).",
+					"cento(100)와 mille(1000)에는 un을 붙이지 않아요: cento euro(100유로), mille persone(천 명). 한국어로 ‘백 유로’, ‘천 명’이라고 하는 것과 같고, 영어의 a hundred와는 달라요. cento는 바뀌지 않지만(duecento 200, trecento 300), mille는 복수에서 mila가 돼요: duemila(2000), tremila(3000). milione(백만)는 명사라서 복수형이 있고, 명사 앞에서 di를 써요: un milione di abitanti(주민 백만 명), tre milioni di euro(300만 유로). 백만보다 작은 수는 아무리 길어도 한 단어로 붙여 써요: centocinquanta(150), duemilaventicinque(2025). 영어에서는 hundred 뒤에 and를 넣기도 하지만 이탈리아어에서는 넣지 않아요: centotré(103).",
+					"글로 쓸 때 이탈리아어는 천 단위에 점을, 소수에 쉼표를 써요. 한국에서 쓰는 방식과 반대예요. 1.500은 millecinquecento(천오백), 2,5는 due virgola cinque(이 점 오)예요. euro는 복수에서도 바뀌지 않아요: un euro(1유로), tre euro(3유로). 가격은 e를 넣어 말해요. 3,50 €는 tre euro e cinquanta(3유로 50센트)예요. 명사 앞에서 uno와 uno로 끝나는 숫자는 관사처럼 바뀌어요: un caffè(커피 한 잔), una birra(맥주 한 잔), ventun anni 또는 ventuno anni(스물한 살). 전화번호는 보통 한 자리씩 또는 두 자리씩 읽어요."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mio nonno ha novantadue anni.",
+						"translation": "우리 할아버지는 아흔두 살이세요.",
+						"focus": "novantadue",
+						"distractors": [
+							"duenovanta",
+							"novanta due"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Mia sorella ha ventotto anni.",
+						"translation": "제 여동생은 스물여덟 살이에요.",
+						"focus": "ventotto",
+						"distractors": [
+							"ventiotto",
+							"venti otto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Il biglietto costa cento euro.",
+						"translation": "표는 100유로예요.",
+						"focus": "cento",
+						"distractors": [
+							"un cento",
+							"centi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "In questa scuola ci sono mille studenti.",
+						"translation": "이 학교에는 학생이 천 명 있어요.",
+						"focus": "mille",
+						"distractors": [
+							"un mille",
+							"mila",
+							"milli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Roma ha quasi tre milioni di abitanti.",
+						"translation": "로마에는 주민이 거의 300만 명 있어요.",
+						"focus": "milioni",
+						"distractors": [
+							"milione",
+							"mila"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Sono tre euro e cinquanta.",
+						"translation": "3유로 50센트입니다.",
+						"focus": "euro",
+						"distractors": [
+							"euri",
+							"euros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Abito al numero trentuno.",
+						"translation": "저는 31번지에 살아요.",
+						"focus": "trentuno",
+						"distractors": [
+							"trentauno",
+							"trenta uno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "L'appartamento costa duemila euro al mese.",
+						"translation": "그 아파트는 한 달에 2,000유로예요.",
+						"focus": "duemila",
+						"distractors": [
+							"duemille",
+							"due mille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "c'è와 ci sono",
+			"lesson": {
+				"id": "a1-ce-ci-sono",
+				"level": "a1",
+				"title": "c'è와 ci sono: 무엇이 있다고 말하기",
+				"summary": "c'è(있다)는 단수 명사와, ci sono(있다)는 복수 명사와 함께 써요: C'è un bar, Ci sono due bar. 무엇이 존재한다거나 그 자리에 있다고 말할 때 써요. 이미 아는 것이 어디 있는지 말할 때는 essere를 써요: Il bagno è in fondo.",
+				"pattern": [
+					"c'è + 단수: C'è una farmacia qui vicino?",
+					"ci sono + 복수: Ci sono molti turisti. Non ci sono problemi.",
+					"C'è un bagno?(화장실이 있어요?) / Dov'è il bagno? Il bagno è lì.(어디 있어요?)"
+				],
+				"body": [
+					"c'è는 ci + è에서 i가 떨어진 형태예요. ci sono는 두 단어 그대로이고 아포스트로피가 없어요. c'è는 단수 주어와(C'è un bar qui vicino 이 근처에 바가 하나 있어요), ci sono는 복수 주어와 함께 써요(Ci sono due bar 바가 두 군데 있어요). 한국어의 ‘있어요’는 하나든 여럿이든 쓸 수 있지만, 이탈리아어에서는 수에 맞춰 골라야 해요. 질문할 때는 끝만 올리면 돼요: C'è un bancomat?(현금 인출기 있어요?). 부정할 때는 앞에 non을 넣어요: Non c'è latte(우유가 없어요), Non ci sono problemi(문제는 없어요). 영어의 there is를 떠올려 there를 là로 옮기지 마세요. ‘문제가 있어요’는 C'è un problema이지 Là è un problema가 아니에요.",
+					"c'è와 ci sono는 새로운 것을 소개해요. 무엇이 존재한다거나 그 자리에 있다고 말하기 때문에 보통 un, una, 숫자, molti와 함께 쓰거나 관사 없이 써요: C'è una farmacia?(약국이 있어요?), Ci sono tre camere(방이 세 개 있어요), Oggi non c'è lezione(오늘은 수업이 없어요). 이미 아는 것이 어디 있는지 말할 때는 essere와 정관사를 써요: Dov'è la farmacia? La farmacia è in piazza(약국은 어디 있어요? 약국은 광장에 있어요). 한국어로는 두 경우 모두 ‘있어요’라고 할 수 있어서 헷갈리기 쉬워요. 비교해 보세요. C'è un bagno al piano terra?(1층에 화장실이 있어요?)와 Il bagno è in fondo a destra(화장실은 안쪽 끝 오른쪽에 있어요).",
+					"c'è는 사람이 어떤 곳에 있는지 말할 때도 써요. C'è Giulia?는 전화나 문 앞에서 줄리아가 있는지 묻는 말이에요. 대답은 No, non c'è(아니요, 없어요)가 될 수 있어요. Chi c'è?는 ‘거기 누구예요?’, Che cosa c'è?는 ‘무슨 일이야?’라는 뜻이에요. 무엇을 가리켜 보일 때는 c'è가 아니라 ecco를 써요: Ecco il bagno(화장실은 여기예요). 편하게 말할 때 여러 지역에서 ho(나는 가지고 있다) 대신 c'ho라고 하는 것을 듣게 될 거예요. 이것은 구어이고 표준 이탈리아어 글에서는 쓰지 않아요."
+				],
+				"examples": [
+					{
+						"id": "a1-ce-ci-sono-1",
+						"text": "Scusi, c'è una farmacia qui vicino?",
+						"translation": "실례지만, 이 근처에 약국이 있어요?",
+						"focus": "c'è",
+						"distractors": [
+							"è",
+							"ci sono",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-2",
+						"text": "Nel frigo ci sono due birre.",
+						"translation": "냉장고에 맥주가 두 병 있어요.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-3",
+						"text": "Il bagno è in fondo a destra.",
+						"translation": "화장실은 안쪽 끝 오른쪽에 있어요.",
+						"focus": "è",
+						"distractors": [
+							"c'è",
+							"ci sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-4",
+						"text": "Oggi non c'è lezione.",
+						"translation": "오늘은 수업이 없어요.",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-5",
+						"text": "Ci sono molti turisti a Venezia.",
+						"translation": "베네치아에는 관광객이 많이 있어요.",
+						"focus": "Ci sono",
+						"distractors": [
+							"C'è",
+							"Ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-6",
+						"text": "Pronto, c'è Giulia?",
+						"translation": "여보세요, 줄리아 있어요?",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"ce",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-7",
+						"text": "Quante persone ci sono in classe?",
+						"translation": "교실에 사람이 몇 명 있어요?",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"ci è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-8",
+						"text": "Non ci sono problemi.",
+						"translation": "문제는 하나도 없어요.",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "불규칙 현재형: andare, fare, stare, dare",
+			"lesson": {
+				"id": "a1-irregular-present-1",
+				"level": "a1",
+				"title": "불규칙 현재형: andare, fare, stare, dare(vado, faccio, sto, do)",
+				"summary": "아주 자주 쓰는 -are 동사 네 개는 불규칙해요: andare(vado, vai, va), fare(faccio, fai, fa), stare(sto, stai, sta), dare(do, dai, dà). dà(준다)에만 강세 부호가 있어서 da(~에서)와 구별돼요. fare는 날씨와 직업도 말하고, stare는 어떻게 지내는지 말해요.",
+				"pattern": [
+					"andare: vado, vai, va, andiamo, andate, vanno; fare: faccio, fai, fa, facciamo, fate, fanno",
+					"stare: sto, stai, sta, stiamo, state, stanno; dare: do, dai, dà, diamo, date, danno",
+					"Come stai? Sto bene. Che lavoro fai? Fa freddo."
+				],
+				"body": [
+					"andare(가다): vado, vai, va, andiamo, andate, vanno. fare(하다, 만들다): faccio, fai, fa, facciamo, fate, fanno. stare(머물다, 지내다): sto, stai, sta, stiamo, state, stanno. dare(주다): do, dai, dà, diamo, date, danno. andare의 noi와 voi 형태는 뜻밖에도 규칙적이에요: andiamo, andate. 강세 부호는 dà에만 있어요. da가 ‘~에서’라는 전치사이기 때문이에요. do, va, fa, sta에는 부호가 없으니 fà와 stà는 틀린 철자예요. 토스카나에서는 vado 대신 vo라고 하는 것을 듣게 될 거예요. 이것은 지역 말이에요.",
+					"andare는 도시와 동사 원형 앞에서 a를 쓰고(Vado a Roma 저는 로마에 가요, Vado a dormire 저는 자러 가요), 나라와 여러 장소 앞에서는 보통 in을 써요(Vado in Italia 저는 이탈리아에 가요, in centro 시내에, in banca 은행에, in ufficio 사무실에). 한국어로는 모두 ‘에’라고 할 수 있지만 이탈리아어는 전치사가 달라요. 교통수단은 in treno(기차로), in macchina(자동차로), in bici(자전거로)라고 하지만, ‘걸어서’는 a piedi예요. fare는 어디에나 나와요: Che lavoro fai?(너는 무슨 일 해?)라고 물으면 관사를 넣어 Faccio l'insegnante라고 하거나 Sono insegnante(저는 교사예요)라고 대답해요. fare colazione(아침을 먹다), fare la spesa(장을 보다), fare una doccia(샤워하다), fare una domanda(질문하다)도 있어요. 날씨도 fare로 말해요: Fa caldo(더워요), Fa freddo(추워요), Fa bel tempo(날씨가 좋아요).",
+					"stare는 ‘머물다’라는 뜻이고(Stasera sto a casa 저는 오늘 저녁에 집에 있어요), 어떻게 지내는지 말하는 동사이기도 해요: Come stai? Sto bene, grazie(어떻게 지내? 잘 지내, 고마워). Lei를 쓰는 상대에게는 Come sta?(어떻게 지내세요?)라고 해요. 영어의 How are you?를 그대로 옮겨 Come sei?라고 하기 쉬운데, 이것은 어떻게 지내는지가 아니라 어떤 사람인지를 묻는 말이에요. Come va?(잘 지내?)는 친근한 다른 표현이에요. dare는 ‘주다’이고(Ti do il mio numero 내 번호 줄게), 쓸모 있는 표현에도 나와요: dare una mano(도와주다), dare un esame(시험을 보다), dare del tu(tu로 말하다). stare는 sto mangiando(나는 먹고 있다) 같은 형태도 만드는데, 이것은 나중에 배워요."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-1-1",
+						"text": "Stasera io vado al cinema, e tu?",
+						"translation": "나는 오늘 저녁에 영화관에 가, 너는?",
+						"focus": "vado",
+						"distractors": [
+							"ando",
+							"vai",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-2",
+						"text": "Tu che lavoro fai?",
+						"translation": "너는 무슨 일 해?",
+						"focus": "fai",
+						"distractors": [
+							"fa",
+							"faci",
+							"fate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-3",
+						"text": "Ciao Luca, come stai?",
+						"translation": "안녕, 루카, 어떻게 지내?",
+						"focus": "stai",
+						"distractors": [
+							"stei",
+							"stà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-4",
+						"text": "Oggi fa molto freddo.",
+						"translation": "오늘은 날씨가 아주 추워요.",
+						"focus": "fa",
+						"distractors": [
+							"ha",
+							"fà",
+							"sta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-5",
+						"text": "Noi facciamo colazione al bar.",
+						"translation": "우리는 카페에서 아침을 먹어요.",
+						"focus": "facciamo",
+						"distractors": [
+							"faciamo",
+							"fammo",
+							"fanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-6",
+						"text": "Mi dai il tuo numero?",
+						"translation": "나한테 네 전화번호 줄래?",
+						"focus": "dai",
+						"distractors": [
+							"da",
+							"dari",
+							"do"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-7",
+						"text": "Il professore dà un libro a ogni studente.",
+						"translation": "선생님이 학생마다 책을 한 권씩 줘요.",
+						"focus": "dà",
+						"distractors": [
+							"da",
+							"dai",
+							"danno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-8",
+						"text": "Dove vanno i ragazzi?",
+						"translation": "아이들은 어디에 가요?",
+						"focus": "vanno",
+						"distractors": [
+							"vano",
+							"andano",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andare",
+					"fare",
+					"stare",
+					"dare"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "불규칙 현재형: venire, uscire, dire, bere",
+			"lesson": {
+				"id": "a1-irregular-present-2",
+				"level": "a1",
+				"title": "불규칙 현재형: venire, uscire, dire, bere(vengo, esco, dico, bevo)",
+				"summary": "venire(vengo, vieni, viene), uscire(esco, esci, esce), dire(dico, dici, dice), bere(bevo, bevi, beve)는 불규칙하지만 일정한 틀이 있어요. venire는 말하는 사람이나 듣는 사람 쪽으로 움직이는 것이에요: Vieni con noi? uscire는 ‘나가다’, dire는 ‘말하다’예요.",
+				"pattern": [
+					"venire: vengo, vieni, viene, veniamo, venite, vengono; uscire: esco, esci, esce, usciamo, uscite, escono",
+					"dire: dico, dici, dice, diciamo, dite, dicono; bere: bevo, bevi, beve, beviamo, bevete, bevono",
+					"Vieni con noi? Vengo da Londra. Esco con gli amici."
+				],
+				"body": [
+					"venire(오다): vengo, vieni, viene, veniamo, venite, vengono. g는 o 앞에 나타나고(vengo, vengono), ie는 vieni와 viene에 나타나요. uscire(나가다): esco, esci, esce, usciamo, uscite, escono. 어간에 강세가 있으면 u가 e로 바뀌기 때문에 noi와 voi만 동사 원형의 u를 지켜요. dire(말하다): dico, dici, dice, diciamo, dite, dicono. 옛 형태 dicere를 바탕으로 하고, voi 형태는 dite예요. bere(마시다): bevo, bevi, beve, beviamo, bevete, bevono. 옛 동사 bevere의 어간 bev-에 규칙 -ere 동사의 어미를 붙인 것이에요. 소리에 주의하세요. dico와 dicono의 c는 /k/, dici와 dice의 c는 /tʃ/예요. esco와 escono는 /sk/, esci와 esce는 /ʃ/예요.",
+					"venire는 말하는 사람이나 듣는 사람이 있는 곳으로 움직이거나 그 사람들과 함께하는 것이에요: Vieni al cinema con noi?(우리랑 같이 영화관에 갈래?), Vengo anch'io!(나도 갈래!). 한국어로는 이럴 때 ‘가다’라고 하는 일이 많지만, 이탈리아어로는 venire예요. 그 밖의 곳으로 가는 것은 andare예요: Vado al cinema(저는 영화관에 가요). 누군가와 함께할 때는(con noi 우리랑, con me 나랑) venire를 쓰세요. venire da는 출신을 말해요: Vengo da Londra(저는 런던에서 왔어요), Da dove vieni?(너는 어디에서 왔어?). uscire는 저녁에 놀러 나가거나 건물에서 나가는 것이에요: Il sabato esco con gli amici(저는 토요일마다 친구들과 놀러 나가요), Esco di casa alle otto(저는 8시에 집에서 나가요, di casa에 주의), Esco dall'ufficio alle sei(저는 6시에 사무실에서 나가요).",
+					"dire는 ‘말하다’이고, 말하는 내용이 목적어로 와요: Che cosa dici?(무슨 말 하는 거야?), Come si dice «window» in italiano?(‘window’는 이탈리아어로 뭐라고 해요?). 어떤 언어를 하거나 누구와 이야기할 때는 parlare를 써요: Parlo inglese(저는 영어를 해요), Parlo con Marco(저는 마르코와 이야기해요). 한국어로는 둘 다 ‘말하다’라고 할 수 있으니 구별해서 외우세요. bere는 일반적으로 마시는 것이에요(Non bevo alcol 저는 술을 안 마셔요). 주문할 때는 prendere를 쓰는 일이 많아요: Prendo un'acqua frizzante(저는 탄산수 할게요). veno, usco, dicete, beo는 학습자가 흔히 만드는 틀린 형태예요. 동사마다 여섯 형태를 짧은 노래처럼 외우세요."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-2-1",
+						"text": "Stasera usciamo, vieni con noi?",
+						"translation": "우리 오늘 저녁에 놀러 나가는데, 너도 우리랑 같이 올래?",
+						"focus": "vieni",
+						"distractors": [
+							"veni",
+							"vengi",
+							"vai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-2",
+						"text": "Io vengo da Manchester, e tu?",
+						"translation": "나는 맨체스터에서 왔어, 너는?",
+						"focus": "vengo",
+						"distractors": [
+							"veno",
+							"vado",
+							"vieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-3",
+						"text": "Il sabato esco con gli amici.",
+						"translation": "저는 토요일마다 친구들과 놀러 나가요.",
+						"focus": "esco",
+						"distractors": [
+							"usco",
+							"uscio",
+							"escio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-4",
+						"text": "Voi a che ora uscite dall'ufficio?",
+						"translation": "너희는 몇 시에 사무실에서 나가?(여러 사람에게)",
+						"focus": "uscite",
+						"distractors": [
+							"escite",
+							"escono",
+							"uscete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-5",
+						"text": "Come si dice «window» in italiano?",
+						"translation": "‘window’는 이탈리아어로 뭐라고 해요?",
+						"focus": "dice",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-6",
+						"text": "Che cosa dite, ragazzi?",
+						"translation": "얘들아, 너희 무슨 말 하는 거야?(여러 사람에게)",
+						"focus": "dite",
+						"distractors": [
+							"dicete",
+							"dicite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-7",
+						"text": "Mio padre non beve vino.",
+						"translation": "우리 아버지는 와인을 안 드세요.",
+						"focus": "beve",
+						"distractors": [
+							"bere",
+							"bevi",
+							"bevono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-8",
+						"text": "— Che cosa bevete? — Due birre, grazie.",
+						"translation": "“뭐 드시겠어요?”(여러 사람에게) “맥주 두 잔이요, 감사합니다.”",
+						"focus": "bevete",
+						"distractors": [
+							"bevite",
+							"beete",
+							"beviete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venire",
+					"uscire",
+					"dire",
+					"bere"
+				]
+			}
+		}
+	]
+}

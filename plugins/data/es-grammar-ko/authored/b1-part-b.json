@@ -1,0 +1,2152 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "para que와 목적 표현",
+			"lesson": {
+				"id": "b1-subjunctive-purpose",
+				"level": "b1",
+				"title": "목적 표현: para aprobar, para que lo entiendas",
+				"summary": "두 부분의 주어가 같으면 para + 동사 원형(estudio para aprobar, 합격하려고 공부해요), 주어가 바뀌면 para que + 접속법을 써요(te lo explico para que lo entiendas, 네가 이해하도록 설명해 주는 거야). 이동 동사 뒤의 a que, 그리고 sin과 sin que도 같은 원리예요.",
+				"pattern": [
+					"주어가 같을 때: para + 동사 원형: Estudio para aprobar.",
+					"주어가 다를 때: para que + 접속법: Te lo explico para que lo entiendas.",
+					"Vengo a que me ayudes. · sin decir nada / sin que nadie lo sepa · ¿Para qué...?"
+				],
+				"body": [
+					"어떤 일을 하는 목적은 para로 말해요. 행동하는 사람과 목적 부분의 주어가 같으면 para 뒤에 동사 원형이 와요: Estudio para aprobar(합격하려고 공부해요. 공부하는 사람도 저, 합격하는 사람도 저예요). Ahorro para comprarme un coche(차를 사려고 돈을 모아요). 목적이 다른 사람에 관한 것이면 para que를 쓰고, 그 뒤의 동사는 항상 접속법이에요: Te lo explico para que lo entiendas(네가 이해하도록 설명해 주는 거야). Os lo digo para que no os preocupéis(너희가 걱정하지 않게 말해 주는 거야). 목적은 아직 사실이 아니라 일어나기를 바라는 일이기 때문에 para que 뒤에는 직설법이 절대 오지 않아요. 비교해 보세요: Hablo despacio para no equivocarme(제가 틀리지 않으려고 천천히 말해요)와 Hablo despacio para que me entiendan(사람들이 제 말을 알아듣도록 천천히 말해요).",
+					"venir(오다), ir(가다), salir(나가다), bajar(내려가다), subir(올라가다) 같은 이동 동사 뒤에서는 para 대신 a를 자주 써요: Vengo a recoger las llaves(열쇠를 찾으러 왔어요. 주어가 같으니까 동사 원형), Vengo a que me ayudes con la mudanza(네가 이사를 도와줬으면 해서 왔어. 주어가 다르니까 a que + 접속법), Bajo a comprar el pan(빵을 사러 내려가요). 목적을 물을 때는 ¿para qué?를 써요: ¿Para qué quieres el coche? — Para ir a Toledo(차는 뭐 하려고? — 톨레도에 가려고). ¿Por qué?는 목적이 아니라 원인을 물어요: ¿Por qué no vienes? — Porque estoy cansado(왜 안 와? — 피곤해서). sin(~하지 않고, ~ 없이)도 para와 똑같이 움직여요. 주어가 같으면 sin + 동사 원형(Se fue sin decir nada, 아무 말도 하지 않고 가 버렸어요), 다르면 sin que + 접속법이에요(Siempre sale sin que nadie lo oiga, 그는 늘 아무도 듣지 못하게 나가요).",
+					"자주 하는 실수는 “네가 이해하도록”을 단어 그대로 옮겨서 para tú entiendes나 para que entiendes라고 하는 거예요. 한국어의 “-도록”이나 “-게” 앞에서는 동사가 접속법 같은 특별한 형태로 바뀌지 않지만, 스페인어에서는 반드시 접속법이어야 해요: para que entiendas. 반대로 주어가 그대로인데 para que를 쓰는 것(estudio para que yo apruebe)도 틀려요. estudio para aprobar가 맞아요. 과거의 목적에는 접속법의 다른 형태인 접속법 불완료 과거가 필요해요(Te lo expliqué para que lo entendieras, 네가 이해하도록 설명해 줬어). 이것은 뒤의 수업에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-purpose-1",
+						"text": "Estudio todos los días para aprobar el examen.",
+						"translation": "저는 시험에 합격하려고 매일 공부해요.",
+						"focus": "para aprobar",
+						"distractors": [
+							"para que yo apruebe",
+							"para apruebo",
+							"por aprobar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-2",
+						"text": "Te lo explico otra vez para que lo entiendas.",
+						"translation": "네가 이해하도록 다시 한번 설명해 줄게.",
+						"focus": "entiendas",
+						"distractors": [
+							"entiendes",
+							"entender",
+							"entenderás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-3",
+						"text": "Os lo digo para que no os preocupéis.",
+						"translation": "너희가 걱정하지 않게 말해 주는 거야.",
+						"focus": "preocupéis",
+						"distractors": [
+							"preocupáis",
+							"preocuparéis",
+							"preocupar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-4",
+						"text": "Vengo a que me ayudes con la mudanza.",
+						"translation": "네가 이사를 도와줬으면 해서 왔어.",
+						"focus": "a que me ayudes",
+						"distractors": [
+							"a me ayudar",
+							"para me ayudas",
+							"a que me ayudas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-5",
+						"text": "—¿Para qué quieres el coche? —Para ir a Toledo.",
+						"translation": "“차는 뭐 하려고 그래?” “톨레도에 가려고.”",
+						"focus": "Para qué",
+						"distractors": [
+							"Para que",
+							"Qué para",
+							"Para cuál"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-6",
+						"text": "Se fue de la fiesta sin decir nada.",
+						"translation": "그 사람은 아무 말도 하지 않고 파티를 떠났어요.",
+						"focus": "sin decir",
+						"distractors": [
+							"sin que diga",
+							"sin dice",
+							"sin diciendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-7",
+						"text": "Mi hermano siempre sale de casa sin que nadie lo oiga.",
+						"translation": "우리 형은 늘 아무도 듣지 못하게 집을 나가요.",
+						"focus": "oiga",
+						"distractors": [
+							"oye",
+							"oír",
+							"oirá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "접속법을 쓰는 관계절",
+			"lesson": {
+				"id": "b1-relative-subjunctive",
+				"level": "b1",
+				"title": "접속법을 쓰는 관계절: busco un piso que tenga terraza",
+				"summary": "명사 뒤의 관계절에서 직설법은 실제로 있고 이미 아는 것을(vivo en un piso que tiene terraza), 접속법은 찾고 있는 것, 모르는 것, 없다고 생각하는 것을 설명해요(busco un piso que tenga terraza, no conozco a nadie que hable ruso).",
+				"pattern": [
+					"아는 것: 직설법: Vivo en un piso que tiene terraza.",
+					"모르거나 존재하지 않는 것: 접속법: Busco un piso que tenga terraza. No hay nadie que lo sepa.",
+					"자유로운 선택: lo que + 접속법: Haz lo que quieras."
+				],
+				"body": [
+					"que로 시작하는 관계절은 명사를 꾸며요. 한국어에서는 꾸미는 말이 명사 앞에 오지만(테라스가 있는 집), 스페인어에서는 명사 뒤에 와요. 실제로 있고 이미 아는 것을 말할 때 관계절의 동사는 직설법이에요: Vivo en un piso que tiene terraza(테라스가 있는 집에 살아요. 집이 실제로 있고 제가 거기 살아요). Trabajo en una empresa que está en Chamartín(차마르틴에 있는 회사에서 일해요). 대상이 정해지지 않았으면 접속법을 써요. 찾고 있거나 원하거나 필요하지만 아직 찾지 못해서 있는지 없는지 모르는 경우예요: Busco un piso que tenga terraza y que no sea muy caro(테라스가 있고 너무 비싸지 않은 집을 찾고 있어요). Necesitamos a alguien que hable inglés(영어를 할 줄 아는 사람이 필요해요). Quiero un trabajo que me guste(마음에 드는 일을 하고 싶어요). 스페인의 집 광고와 구인 광고에는 이런 문장이 가득해요: Se busca camarero que tenga experiencia(경험 있는 웨이터 구함). Se alquila habitación a chica que no fume(담배를 피우지 않는 여성에게 방 세놓음). 같은 문장이 두 가지로 쓰일 수도 있어요. Busco un piso que tiene terraza(더 흔하게는 busco el piso que tiene terraza)는 이미 본 특정한 집이 있고 그 집을 다시 찾고 있다는 뜻이에요.",
+					"존재하지 않는 것을 말할 때, 즉 nadie(아무도), nada(아무것도), ninguno(하나도), no hay(없다) 뒤에서도 접속법을 써요: No conozco a nadie que hable ruso(러시아어를 하는 사람을 한 명도 몰라요). No hay nada que me guste en esta tienda(이 가게에는 마음에 드는 게 하나도 없어요). En mi barrio no hay ningún bar que abra los lunes(우리 동네에는 월요일에 여는 바가 하나도 없어요). 그런 것이 있는지 묻는 질문도 마찬가지예요: ¿Hay alguien que sepa arreglar la lavadora?(세탁기를 고칠 줄 아는 사람 있어요?) ¿Conocéis algún restaurante que esté abierto ahora?(너희 지금 문 연 식당 아는 데 있어?) 실제로 있는 것을 말하는 문장과 비교해 보세요: En mi clase hay un chico que habla ruso(우리 반에 러시아어를 하는 남학생이 있어요). lo que와 함께 쓴 접속법은 선택을 열어 두는 표현이고 스페인에서 아주 많이 써요: Haz lo que quieras(하고 싶은 대로 해), Pide lo que te apetezca(먹고 싶은 거 아무거나 시켜). 직설법을 쓰면 lo que는 이미 아는 것이에요: Siempre hago lo que dice mi madre(저는 항상 어머니가 말씀하시는 대로 해요).",
+					"한국어로는 “테라스가 있는 집에 살아요”와 “테라스가 있는 집을 찾아요”에서 “있는”의 형태가 같아요. 그래서 두 경우 모두 직설법을 쓰기 쉬운데, 스페인어에서는 아직 찾지 못한 집에는 tenga가 필요해요. 사람 앞에 붙는 a도 조심하세요. 실제로 있다는 것을 아는 특정한 사람이면 a와 직설법을 써요: Busco a una chica que vive aquí(여기 사는 어떤 여자를 찾고 있어요. 그 사람이 여기 산다는 것을 알아요). 아직 정해지지 않은 사람이면 보통 a가 없고 동사는 접속법이에요: Busco una chica que hable inglés para cuidar a los niños(아이들을 돌봐 줄, 영어를 할 줄 아는 여자를 구해요). 하지만 목적어로 쓰인 alguien(누군가)과 nadie(아무도) 앞에는 항상 a가 있어요: Necesito a alguien que me ayude(저를 도와줄 사람이 필요해요). No conozco a nadie que viva en Sevilla(세비야에 사는 사람을 한 명도 몰라요)."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-subjunctive-1",
+						"text": "Busco un piso que tenga terraza, pero no encuentro ninguno.",
+						"translation": "테라스가 있는 집을 찾고 있는데 하나도 못 찾겠어요.",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tener",
+							"tengo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-2",
+						"text": "No conozco a nadie que hable ruso.",
+						"translation": "저는 러시아어를 하는 사람을 한 명도 몰라요.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-3",
+						"text": "Vivimos en un piso que tiene una terraza enorme.",
+						"translation": "우리는 아주 큰 테라스가 있는 집에 살아요.",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tienen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-4",
+						"text": "¿Hay alguien aquí que sepa arreglar la lavadora?",
+						"translation": "여기 세탁기를 고칠 줄 아는 사람 있어요?",
+						"focus": "sepa",
+						"distractors": [
+							"saber",
+							"sepas",
+							"sé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-5",
+						"text": "Se busca dependiente que hable inglés y alemán.",
+						"translation": "영어와 독일어를 할 줄 아는 점원 구함.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-6",
+						"text": "Haz lo que quieras, a mí me da igual.",
+						"translation": "네가 하고 싶은 대로 해, 난 상관없어.",
+						"focus": "quieras",
+						"distractors": [
+							"querer",
+							"querrás",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-7",
+						"text": "Busco a una chica que vive en este edificio; se llama Lucía.",
+						"translation": "이 건물에 사는 여자를 찾고 있어요. 이름은 루시아예요.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivir",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-8",
+						"text": "No hay nada que me guste en esta tienda.",
+						"translation": "이 가게에는 마음에 드는 게 하나도 없어요.",
+						"focus": "guste",
+						"distractors": [
+							"gusta",
+							"gustar",
+							"gusten"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "접속법 현재완료: haya hecho",
+			"lesson": {
+				"id": "b1-perfect-subjunctive",
+				"level": "b1",
+				"title": "접속법 현재완료: me alegra que hayas venido",
+				"summary": "haya, hayas, haya, hayamos, hayáis, hayan + 과거분사는 pretérito perfecto(현재완료)의 접속법이에요: Me alegra que hayas venido. No creo que haya llegado todavía. cuando와 함께 쓰면 미래에 끝나 있을 일을 나타내요: Cuando hayas terminado, llámame.",
+				"pattern": [
+					"haya, hayas, haya, hayamos, hayáis, hayan + 과거분사",
+					"Has venido. → Me alegra que hayas venido. Ha llegado. → No creo que haya llegado.",
+					"미래의 어느 시점보다 먼저 끝나는 일: Cuando hayas terminado, llámame."
+				],
+				"body": [
+					"접속법 현재완료는 haber의 접속법 현재에 과거분사를 붙여 만들어요: haya, hayas, haya, hayamos, hayáis, hayan + hablado(말하다), comido(먹다), vivido(살다). 과거분사는 불규칙형까지 포함해서 pretérito perfecto(현재완료)와 똑같아요: haya hecho, hayas dicho, hayamos visto, hayáis puesto, hayan vuelto. 현재완료에서처럼 haber와 과거분사 사이에는 아무것도 들어가지 않고, 목적격 대명사는 haya 앞에 와요: No creo que lo haya visto(그가 그것을 봤을 것 같지 않아요). Me extraña que no te lo hayan dicho(사람들이 너한테 그 말을 안 했다니 이상하네).",
+					"앞 수업에서 배운 접속법을 부르는 표현(감정, 의심, 바람, 비인칭 표현)이 있고, 그 일이 현재완료의 시간에 속할 때 써요. 오늘, 이번 주, 최근, 지금까지 한 번이라도, 또는 ya(이미), todavía no(아직 ~ 않다)와 함께 말하는 일이에요. Ha llegado bien → Espero que haya llegado bien(그가 잘 도착했기를 바라요). Habéis venido → Me alegra que hayáis venido(너희가 와 줘서 기뻐). No ha llamado todavía → Es raro que no haya llamado todavía(그가 아직 전화를 안 했다니 이상해요). Ojalá haya aprobado(그녀가 합격했으면 좋겠어요. 시험은 끝났지만 결과를 아직 몰라요). 접속법 현재는 지금이나 앞으로의 일을, 접속법 현재완료는 이미 이루어진 일을 말해요: Me alegra que vengas(네가 온다니 기뻐)와 Me alegra que hayas venido(네가 와 줘서 기뻐. 이미 여기 와 있어요).",
+					"cuando(~할 때, ~하면), hasta que(~할 때까지), en cuanto(~하자마자), después de que(~한 후에)와 함께 쓰면, 다른 일보다 먼저 끝나 있을 미래의 일을 나타내요: Cuando hayas terminado, llámame(다 끝내고 나면 전화해). No me voy hasta que hayáis recogido la cocina(너희가 부엌을 다 치울 때까지 난 안 가). 접속법 현재도 쓸 수 있는 경우가 많지만(Cuando termines, llámame), 현재완료는 일이 완전히 끝난다는 점을 강조해요. 흔한 실수는 두 가지예요. 이미 온 사람에게 접속법 현재를 쓰는 것(me alegra que vengas)과, 접속법이 필요한 표현 뒤에 직설법을 쓰는 것(me alegra que has venido ✗)이에요. 접속법 과거완료(hubiera hecho)는 더 높은 단계에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-subjunctive-1",
+						"text": "Me alegra mucho que hayas venido a la fiesta.",
+						"translation": "네가 파티에 와 줘서 정말 기뻐.",
+						"focus": "hayas venido",
+						"distractors": [
+							"has venido",
+							"hayas venir",
+							"habías venido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-2",
+						"text": "No creo que Marta haya llegado todavía.",
+						"translation": "마르타가 아직 도착하지 않은 것 같아요.",
+						"focus": "haya llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegada",
+							"hay llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-3",
+						"text": "Cuando hayas terminado los deberes, llámame.",
+						"translation": "숙제를 다 끝내고 나면 나한테 전화해.",
+						"focus": "hayas terminado",
+						"distractors": [
+							"has terminado",
+							"habrás terminado",
+							"hayas terminada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-4",
+						"text": "Es raro que Pablo no nos haya llamado esta mañana.",
+						"translation": "파블로가 오늘 아침에 우리한테 전화를 안 했다니 이상해요.",
+						"focus": "haya llamado",
+						"distractors": [
+							"ha llamado",
+							"haya llamando",
+							"hay llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-5",
+						"text": "Espero que lo hayáis pasado bien en Granada.",
+						"translation": "너희가 그라나다에서 즐거운 시간을 보냈기를 바라.",
+						"focus": "hayáis",
+						"distractors": [
+							"habéis",
+							"habíais",
+							"haber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-6",
+						"text": "Ojalá Lucía haya aprobado el examen de conducir.",
+						"translation": "루시아가 운전면허 시험에 합격했으면 좋겠어요.(시험은 이미 끝남)",
+						"focus": "haya aprobado",
+						"distractors": [
+							"ha aprobado",
+							"hay aprobado",
+							"haber aprobado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-7",
+						"text": "Me alegra que vengas a cenar mañana.",
+						"translation": "네가 내일 저녁 먹으러 온다니 기뻐.",
+						"focus": "vengas",
+						"distractors": [
+							"hayas venido",
+							"vienes",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-8",
+						"text": "No me voy hasta que hayáis recogido la cocina.",
+						"translation": "너희가 부엌을 다 치울 때까지 난 안 가.",
+						"focus": "hayáis recogido",
+						"distractors": [
+							"habéis recogido",
+							"hayáis recogida",
+							"habréis recogido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "접속법 불완료 과거: 형태",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-forms",
+				"level": "b1",
+				"title": "접속법 불완료 과거: hablara, comiera, tuviera, fuera",
+				"summary": "indefinido(단순 과거)의 ellos 형태에서 -ron을 빼고 -ra, -ras, -ra, -ramos, -rais, -ran을 붙여요: hablaron → hablara, tuvieron → tuviera, fueron → fuera. nosotros 형태에는 강세 부호가 있어요: habláramos. -se 형태(hablase, tuviese)도 뜻이 같아요.",
+				"pattern": [
+					"indefinido의 ellos 형태 − ron + -ra, -ras, -ra, -ramos, -rais, -ran",
+					"hablaron → hablara, habláramos, hablarais · tuvieron → tuviera · fueron → fuera",
+					"알아보기만 하면 되는 형태: hablase, hablases, hablase, hablásemos, hablaseis, hablasen"
+				],
+				"body": [
+					"접속법 불완료 과거는 이미 아는 형태 하나, 즉 indefinido(단순 과거)의 ellos 형태에서 만들어요. -ron을 빼고 -ra, -ras, -ra, -ramos, -rais, -ran을 붙이세요. Hablaron(말하다) → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Comieron(먹다) → comiera, comieras, comiera, comiéramos, comierais, comieran. Vivieron(살다) → viviera. 접속법 현재에서처럼 yo 형태와 él 형태가 같아서, 누구를 말하는지는 주어나 문맥으로 알 수 있어요. nosotros 형태에는 -ramos 바로 앞의 모음에 강세 부호가 있어요: habláramos, comiéramos, tuviéramos, fuéramos. vosotros 형태에는 없어요: hablarais, comierais, fuerais.",
+					"이 규칙은 모든 동사에 통해요. 그래서 indefinido를 알면 불규칙 동사도 따로 외울 필요가 없어요: tuvieron → tuviera(가지다), estuvieron → estuviera(있다), hicieron → hiciera(하다), dijeron → dijera(말하다), trajeron → trajera(가져오다), pudieron → pudiera(할 수 있다), quisieron → quisiera(원하다), supieron → supiera(알다), vinieron → viniera(오다), dieron → diera(주다), 그리고 fueron → fuera는 ser(이다)와 ir(가다) 둘 다의 형태예요. -ir 동사는 indefinido의 모음 변화를 그대로 가져와요: pidieron → pidiera(부탁하다), sirvieron → sirviera(음식을 내다), durmieron → durmiera(자다), sintieron → sintiera(느끼다). leer(읽다)와 oír(듣다)의 y도 마찬가지예요: leyeron → leyera, oyeron → oyera, construyeron → construyera(짓다).",
+					"어미가 한 벌 더 있어요: -se, -ses, -se, -semos, -seis, -sen. hablase, comiese, tuviese, fuese처럼 쓰고, nosotros 형태의 강세 부호도 같아요(hablásemos). 뜻은 완전히 같고, 스페인에서는 글에서도 많은 사람의 말에서도 흔하니까 알아볼 수 있게 익혀 두세요. 직접 말하고 쓸 때는 -ra 형태를 쓰면 돼요. 가장 흔한 실수는 동사 원형에서 만들거나(tenera, hacera, decira) indefinido의 yo 형태에서 만드는 거예요. 항상 ellos 형태에서 시작하세요: tuvieron → tuviera, hicieron → hiciera, dijeron → dijera. 또 남이 어떤 사실을 말했다고 전할 때는 이 형태를 쓰지 않아요. “그는 피곤하다고 했어요”는 dijo que estuviera cansado ✗가 아니라 직설법으로 dijo que estaba cansado예요. 이 형태를 언제 쓰는지는 다음 수업들에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-forms-1",
+						"text": "Mis padres querían que estudiara Medicina.",
+						"translation": "부모님은 제가 의학을 공부하기를 바라셨어요.",
+						"focus": "estudiara",
+						"distractors": [
+							"estudiera",
+							"estudiaría",
+							"estudiaba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-2",
+						"text": "Ojalá tuviéramos más vacaciones.",
+						"translation": "우리 휴가가 더 많으면 좋을 텐데요.",
+						"focus": "tuviéramos",
+						"distractors": [
+							"teneramos",
+							"tuvéramos",
+							"tuvimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-3",
+						"text": "Me pidió que le trajera un café.",
+						"translation": "그 사람은 저한테 커피를 한 잔 가져다 달라고 했어요.",
+						"focus": "trajera",
+						"distractors": [
+							"trayera",
+							"traera",
+							"traje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-4",
+						"text": "Nos sorprendió que fuerais los primeros en llegar.",
+						"translation": "너희가 제일 먼저 도착해서 우리는 놀랐어.",
+						"focus": "fuerais",
+						"distractors": [
+							"fuérais",
+							"serais",
+							"fuisteis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-5",
+						"text": "El profesor nos pidió que leyéramos el capítulo entero.",
+						"translation": "선생님은 우리에게 그 장을 전부 읽으라고 하셨어요.",
+						"focus": "leyéramos",
+						"distractors": [
+							"leéramos",
+							"leíamos",
+							"leeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-6",
+						"text": "Quería que me lo dijeras tú.",
+						"translation": "나는 네가 나한테 직접 말해 주기를 바랐어.",
+						"focus": "dijeras",
+						"distractors": [
+							"decieras",
+							"dijieras",
+							"dirías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-7",
+						"text": "Le pedí al camarero que nos sirviera otra ronda.",
+						"translation": "저는 웨이터에게 우리한테 한 잔씩 더 달라고 했어요.",
+						"focus": "sirviera",
+						"distractors": [
+							"serviera",
+							"sirvía",
+							"servía"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-8",
+						"text": "Ayer mis compañeros hablaron con el jefe.",
+						"translation": "어제 제 동료들이 상사와 이야기했어요.",
+						"focus": "hablaron",
+						"distractors": [
+							"hablara",
+							"hablaran",
+							"hablaría"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "과거 문맥의 접속법 불완료 과거",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-uses",
+				"level": "b1",
+				"title": "과거에 쓰는 접속법 불완료 과거: quería que vinieras",
+				"summary": "주절의 동사가 과거 시제나 조건법이면 que 뒤의 접속법은 접속법 불완료 과거가 돼요: Quiero que vengas → Quería que vinieras. 공손한 표현 quisiera와, 이루어지기 어려운 바람을 말하는 ojalá + 접속법 불완료 과거도 배워요.",
+				"pattern": [
+					"과거 시제나 조건법의 주절 동사 + que + 접속법 불완료 과거",
+					"Quiero que vengas. → Quería que vinieras. Me pide que lo llame. → Me pidió que lo llamara.",
+					"Quisiera una habitación doble. · Ojalá tuviera más tiempo."
+				],
+				"body": [
+					"앞 수업에서 배운 접속법을 부르는 표현은 과거에도 모두 그대로 쓰여요. 바람, 남에게 시키거나 부탁하는 말, 감정, 비인칭 표현, 의심, 목적이 다 그래요. 바뀌는 것은 시제뿐이에요. 주절의 동사가 현재, 미래, perfecto(현재완료), 명령법이면 접속법 현재를 써요: Quiero que vengas(네가 오면 좋겠어). 주절이 indefinido(단순 과거), imperfecto(불완료 과거), pluscuamperfecto(과거완료), 조건법이면 접속법 불완료 과거를 써요: Quería que vinieras a la fiesta(네가 파티에 오기를 바랐어). Mi jefe me pidió que lo llamara(상사가 저한테 전화해 달라고 했어요). Me molestó que no me avisaran(그 사람들이 저한테 알려 주지 않아서 기분이 나빴어요). Era importante que llegáramos pronto(우리가 일찍 도착하는 것이 중요했어요). No creía que fuera verdad(그게 사실이라고 믿지 않았어요). Lo hice para que lo vieras(네가 보라고 그렇게 했어). Me gustaría que vinierais a mi boda(너희가 내 결혼식에 와 주면 좋겠어). 주어가 같을 때 쓰는 동사 원형은 바뀌지 않아요: Quería venir(저는 오고 싶었어요).",
+					"quisiera는 가게, 호텔, 격식 있는 자리에서 무언가를 부탁하는 아주 공손한 표현이에요: Quisiera una habitación doble para dos noches(2박으로 더블룸을 하나 부탁드립니다). Quisiera hablar con la directora(여자 원장님과 이야기하고 싶습니다). quería와 me gustaría도 공손하고, 일상 대화에서는 이쪽을 더 많이 써요. ojalá + 접속법 불완료 과거는 이루어지기 어렵거나 불가능한 바람을 나타내요: Ojalá tuviera más tiempo(시간이 더 있으면 좋을 텐데. 하지만 없어요). Ojalá viviera cerca de la playa(바닷가 가까이에 살면 좋을 텐데). ojalá + 접속법 현재는 충분히 이루어질 수 있는 바람에 써요: Ojalá haga sol mañana(내일 날씨가 맑으면 좋겠어요).",
+					"한국어의 “네가 오기를 바라”와 “네가 오기를 바랐어”에서는 “오기를”이 바뀌지 않아요. 그래서 과거 동사 뒤에도 접속법 현재를 그대로 두기 쉬워요. 스페인에서는 주절이 과거면 접속법 불완료 과거를 써요: me pidió que lo llamara. 접속법 현재(me pidió que lo llame)는 그 일이 아직 앞으로 남아 있을 때만 가능하고(ayer me pidió que lo llame mañana, 어제 그가 저한테 내일 전화해 달라고 했어요), 불완료 과거는 언제나 안전해요. 직설법을 쓰는 것도 틀려요(me pidió que lo llamaba ✗, quería que venías ✗). 스페인에서 오늘 일에 쓰는 perfecto 뒤에는 접속법 현재가 보통이고 불완료 과거도 들려요: Esta mañana me ha pedido que lo llame(또는 que lo llamara)(오늘 아침에 그가 저한테 전화해 달라고 했어요). 또 주절이 현재라도 이미 끝난 일을 돌아볼 수 있어요: Me alegra que vinieras ayer(네가 어제 와 줘서 기뻐). si를 쓰는 조건문은 다음 수업에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-uses-1",
+						"text": "Quería que vinieras a la cena de anoche.",
+						"translation": "나는 네가 어젯밤 저녁 식사에 오기를 바랐어.",
+						"focus": "vinieras",
+						"distractors": [
+							"vengas",
+							"venías",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-2",
+						"text": "Ayer mi jefe me pidió que lo llamara antes de las cinco, pero se me olvidó.",
+						"translation": "어제 상사가 저한테 5시 전에 전화해 달라고 했는데 깜빡 잊어버렸어요.",
+						"focus": "llamara",
+						"distractors": [
+							"llame",
+							"llamaba",
+							"llamaría"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-3",
+						"text": "Me molestó mucho que no me avisarais.",
+						"translation": "너희가 나한테 알려 주지 않아서 정말 기분이 나빴어.",
+						"focus": "avisarais",
+						"distractors": [
+							"avisáis",
+							"avisasteis",
+							"aviséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-4",
+						"text": "Era importante que llegáramos pronto al aeropuerto.",
+						"translation": "우리가 공항에 일찍 도착하는 것이 중요했어요.",
+						"focus": "llegáramos",
+						"distractors": [
+							"llegamos",
+							"lleguemos",
+							"llegábamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-5",
+						"text": "Al principio no creía que fuera verdad.",
+						"translation": "처음에는 그게 사실이라고 믿지 않았어요.",
+						"focus": "fuera",
+						"distractors": [
+							"será",
+							"sea",
+							"fue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-6",
+						"text": "Buenos días, quisiera una habitación doble para dos noches.",
+						"translation": "안녕하세요, 2박으로 더블룸을 하나 부탁드리고 싶습니다.",
+						"focus": "quisiera",
+						"distractors": [
+							"quiera",
+							"quiso",
+							"quisieras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-7",
+						"text": "Ojalá tuviera más tiempo para leer.",
+						"translation": "책 읽을 시간이 더 있으면 좋을 텐데요.(하지만 시간이 없음)",
+						"focus": "tuviera",
+						"distractors": [
+							"tenía",
+							"tendría",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-8",
+						"text": "Mi jefe me pide que lo llame antes de las cinco.",
+						"translation": "상사가 저한테 5시 전에 전화해 달라고 해요.",
+						"focus": "llame",
+						"distractors": [
+							"llamara",
+							"llamo",
+							"llamar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "si 조건문: 실제 조건과 가정",
+			"lesson": {
+				"id": "b1-si-clauses",
+				"level": "b1",
+				"title": "si 조건문: si llueve, si tuviera dinero",
+				"summary": "실제로 있을 수 있는 조건은 si + 현재, 뒤에는 현재, 미래형, 명령법(si llueve, nos quedamos en casa). 가정은 si + 접속법 불완료 과거, 뒤에는 조건법(si tuviera dinero, me compraría un piso). 조건을 나타내는 si 뒤에는 조건법, 미래형, 접속법 현재가 절대 오지 않아요.",
+				"pattern": [
+					"실제 조건: si + 현재 → 현재, 미래형 또는 명령법: Si vienes, avísame.",
+					"가정: si + 접속법 불완료 과거 → 조건법: Si tuviera dinero, viajaría.",
+					"como si + 접속법 불완료 과거: Habla como si fuera el jefe."
+				],
+				"body": [
+					"실제 조건은 충분히 일어날 수 있는 조건이에요. si 뒤의 동사는 직설법 현재이고, 나머지 부분은 현재, 미래형, 명령법이에요: Si llueve, nos quedamos en casa(비가 오면 우리는 집에 있을 거예요). Si tengo tiempo, te llamo(또는 te llamaré)(시간이 있으면 전화할게). Si vienes a Madrid, avísame(마드리드에 오면 연락해). Si queréis, os llevo en coche(너희가 원하면 차로 데려다줄게). 한국어에서는 “-(으)면” 절이 보통 앞에 오지만, 스페인어의 si 절은 뒤에 와도 돼요: Avísame si vienes(오면 연락해).",
+					"가정은 지금이나 앞으로 일어나기 어렵거나 불가능한 조건이에요. si 뒤의 동사는 접속법 불완료 과거, 나머지 부분은 조건법이에요: Si tuviera dinero, me compraría un piso en Madrid(돈이 있다면 마드리드에 집을 살 텐데요. 돈이 없어요). Si viviera cerca de la playa, iría a nadar todos los días(바닷가 가까이에 산다면 매일 수영하러 갈 텐데요). Si yo fuera tú, no lo haría(내가 너라면 그렇게 안 할 거야. 스페인에서는 yo que tú도 아주 많이 써요). 비교해 보세요: Si tengo tiempo, voy(시간이 있으면 갈게요. 가능한 일이에요)와 Si tuviera tiempo, iría(시간이 있다면 갈 텐데요. 시간이 없어요). 형태는 과거처럼 보이지만 지금에 대한 말이에요. como si(마치 ~인 것처럼) 뒤에는 현재의 일이라도 접속법 불완료 과거가 와요(더 앞서 일어난 일이면 접속법 과거완료를 써요): Habla como si fuera el jefe(그는 마치 자기가 사장인 것처럼 말해요). Me tratas como si tuviera cinco años(너는 나를 다섯 살짜리처럼 대해).",
+					"조건을 나타내는 si 뒤에 절대 올 수 없는 형태가 셋 있어요: 조건법(si tendría ✗), 접속법 현재(si tenga ✗), 미래형(si vendrás ✗). 한국어의 “-(으)면”은 실제 조건에도 가정에도 쓸 수 있어서 동사 형태를 고르는 데 도움이 되지 않아요. “있다면 … 살 텐데”의 느낌 때문에 si tendría라고 하거나, 미래의 일이라고 si vendrás라고 하지 말고 si tuviera, si vienes라고 하세요. 스페인 북부 일부 지역에서는 말할 때 si tendría도 들리지만 표준어가 아니에요. 스페인의 일상 대화에서는 뒷부분에 imperfecto(불완료 과거)를 쓰는 것도 들려요(Si tuviera dinero, me compraba un piso). 알아듣기만 하고, 직접 말할 때는 조건법을 쓰세요. saber(알다)나 preguntar(묻다) 같은 동사 뒤에서 “~인지”를 뜻하는 si는 조건의 si와 다른 말이고, 미래형이 올 수 있어요: No sé si vendrá(그가 올지 모르겠어요). 과거에 대한 가정(si hubiera sabido...)은 다음 단계에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-si-clauses-1",
+						"text": "Si llueve mañana, nos quedamos en casa.",
+						"translation": "내일 비가 오면 우리는 집에 있을 거예요.",
+						"focus": "llueve",
+						"distractors": [
+							"llueva",
+							"lloverá",
+							"llovería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-2",
+						"text": "Si vienes a Madrid, avísame.",
+						"translation": "마드리드에 오면 연락해.",
+						"focus": "vienes",
+						"distractors": [
+							"vengas",
+							"vendrás",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-3",
+						"text": "Si tuviera dinero, me compraría un piso en Madrid.",
+						"translation": "돈이 있다면 마드리드에 집을 살 텐데요.",
+						"focus": "tuviera",
+						"distractors": [
+							"tendría",
+							"tenga",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-4",
+						"text": "Si yo fuera tú, no aceptaría ese trabajo.",
+						"translation": "내가 너라면 그 일자리는 받아들이지 않을 거야.",
+						"focus": "fuera",
+						"distractors": [
+							"sería",
+							"sea",
+							"era"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-5",
+						"text": "Si vivierais más cerca, os veríamos más a menudo.",
+						"translation": "너희가 더 가까이 산다면 우리가 너희를 더 자주 볼 텐데.",
+						"focus": "veríamos",
+						"distractors": [
+							"vimos",
+							"veamos",
+							"veremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-6",
+						"text": "Habla como si fuera el dueño del bar.",
+						"translation": "그 사람은 마치 자기가 바 주인인 것처럼 말해요.",
+						"focus": "fuera",
+						"distractors": [
+							"es",
+							"sea",
+							"sería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-7",
+						"text": "Si tengo tiempo esta tarde, te llamo.",
+						"translation": "오늘 오후에 시간이 있으면 전화할게.",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendría",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-8",
+						"text": "Si me tocara la lotería, dejaría de trabajar.",
+						"translation": "복권에 당첨된다면 일을 그만둘 텐데요.",
+						"focus": "dejaría",
+						"distractors": [
+							"dejé",
+							"deje",
+							"dejaré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "간접 화법: dice que, pregunta si",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "간접 화법: dice que, pregunta si",
+				"summary": "전달 동사가 현재면 시제는 바뀌지 않아요: «Vengo mañana» → Dice que viene mañana. 예/아니요로 답하는 질문은 si로(me pregunta si quiero ir), 다른 질문은 의문사를 그대로 두고(pregunta dónde está la estación), 명령은 que + 접속법으로 전해요(dice que vengas).",
+				"pattern": [
+					"평서문: dice que + 같은 시제: Dice que viene mañana. Dice que ha llegado.",
+					"질문: pregunta si... / pregunta dónde, qué, cuándo...: Me pregunta si quiero ir.",
+					"명령: dice que + 접속법: «Ven» → Dice que vengas."
+				],
+				"body": [
+					"누군가가 지금 전화나 메시지로, 또는 방금 한 말을 전할 때는 현재형 전달 동사를 써요: dice que(~라고 말해요), cuenta que(~라고 이야기해요), explica que(~라고 설명해요). 시제는 원래대로 남아요: «Estoy en el tren» → Dice que está en el tren(기차 안이라고 해요). «He perdido el autobús» → Dice que ha perdido el autobús(버스를 놓쳤다고 해요). «Llegaré tarde» → Dice que llegará tarde(늦을 거라고 해요). 현재로 취급하는 perfecto(현재완료) 뒤에서도 같아요: Me ha dicho que viene(온다고 저한테 말했어요). que는 절대 생략하지 않아요. 한국어의 “온다고 해요”는 “온대요”로 줄어들고 영어의 that도 자주 빠지지만, 스페인어는 dice viene가 아니라 반드시 dice que viene예요.",
+					"질문은 preguntar(묻다)로 전해요. 예/아니요로 답하는 질문에는 si를 써요: «¿Quieres venir?» → Me pregunta si quiero ir(저한테 가고 싶냐고 물어요). 의문사가 있는 질문은 의문사를 강세 부호까지 그대로 둬요: «¿Dónde está la estación?» → Pregunta dónde está la estación(역이 어디냐고 물어요). Pregunta qué hora es(몇 시냐고 물어요). 스페인의 일상 대화에서는 그 앞에 que를 넣는 것도 들려요: Pregunta que dónde está, Me pregunta que si quiero ir. 명령이나 부탁은 que + 접속법 현재로 전해요: «Ven a las ocho» → Dice que vengas a las ocho(너더러 8시에 오래). «No toques nada» → Dice que no toques nada(너더러 아무것도 만지지 말래). Pide que le llaméis(너희더러 자기한테 전화해 달래).",
+					"말하는 사람이 바뀌면 인칭과 장소도 함께 바뀌어요. 후안이 «Mi coche está aquí»(내 차는 여기 있어)라고 하면 Juan dice que su coche está allí(후안은 자기 차가 저기 있다고 해요)가 돼요. yo는 él이나 ella로, mi는 su로, aquí(여기)는 allí(저기)로 바뀌고, venir(오다)와 traer(가져오다)는 ir(가다)와 llevar(가져가다)로 바뀔 수 있어요: «¿Vienes a mi casa?» → Me pregunta si voy a su casa(저한테 자기 집에 오냐고 물어요). 질문을 decir로 전하는 것(dice si quiero ✗)은 틀려요. preguntar를 쓰세요. 한국어에서는 “온다고 해요”(사실)와 “오라고 해요”(명령)의 어미가 다른데, 스페인어에서는 둘 다 que이고 동사의 법이 그 차이를 나타내요. dice que venga는 자기가 온다는 말이 아니라 누군가에게 오라고 한다는 뜻이에요. 사실을 전할 때는 직설법을 써요: dice que viene. 과거 동사로 전하는 방법은 다음 수업에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Laura dice que viene mañana a comer.",
+						"translation": "라우라가 내일 점심 먹으러 온다고 해요.",
+						"focus": "dice que",
+						"distractors": [
+							"dice a que",
+							"dice de que",
+							"dice"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Me pregunta si quiero ir al cine con ella.",
+						"translation": "그녀가 저한테 자기랑 영화관에 가고 싶냐고 물어요.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"qué",
+							"de que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Un turista me pregunta dónde está la estación de Atocha.",
+						"translation": "한 관광객이 저한테 아토차역이 어디에 있냐고 물어요.",
+						"focus": "dónde",
+						"distractors": [
+							"donde",
+							"si dónde",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Mamá dice que vengas a cenar ya.",
+						"translation": "엄마가 너 이제 저녁 먹으러 오래.",
+						"focus": "vengas",
+						"distractors": [
+							"venir",
+							"vinieras",
+							"ven"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Juan dice que ha perdido el autobús y que llega tarde.",
+						"translation": "후안이 버스를 놓쳤고 늦는다고 해요.",
+						"focus": "ha perdido",
+						"distractors": [
+							"haya perdido",
+							"ha perdida",
+							"ha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Pablo: «Mi móvil está en la mesa». Pablo dice que su móvil está en la mesa.",
+						"translation": "파블로: “내 휴대폰은 탁자 위에 있어.” 파블로는 자기 휴대폰이 탁자 위에 있다고 해요.",
+						"focus": "su móvil",
+						"distractors": [
+							"mi móvil",
+							"tu móvil",
+							"sus móvil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Mis padres preguntan qué queréis cenar esta noche.",
+						"translation": "우리 부모님이 너희 오늘 저녁에 뭐 먹고 싶냐고 물어보셔.",
+						"focus": "qué",
+						"distractors": [
+							"que",
+							"si qué",
+							"lo qué"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "과거의 간접 화법: dijo que",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "과거의 간접 화법: dijo que estaba cansado",
+				"summary": "전달 동사가 과거면(dijo, preguntó, contó, explicó, pidió) 시제가 한 단계 뒤로 가요: estoy → estaba, he llegado나 llegué → había llegado, vendré → vendría, ven → que viniera. 시간 표현도 바뀌어요: mañana → al día siguiente, ayer → el día anterior.",
+				"pattern": [
+					"현재 → imperfecto · perfecto, indefinido → pluscuamperfecto · 미래형 → 조건법",
+					"명령법, 접속법 현재 → 접속법 불완료 과거: «Llámame» → Me dijo que lo llamara.",
+					"hoy → aquel día · mañana → al día siguiente · ayer → el día anterior"
+				],
+				"body": [
+					"나중에 dijo(말했다), contó(이야기했다), explicó(설명했다), preguntó(물었다) 같은 과거 동사로 전할 때는 동사가 보통 한 단계 과거로 가요. 현재 → imperfecto(불완료 과거): «Estoy cansado» → Dijo que estaba cansado(피곤하다고 했어요). perfecto(현재완료)나 indefinido(단순 과거) → pluscuamperfecto(과거완료): «He llegado», «Llegué ayer» → Dijo que había llegado(도착했다고 했어요). 과거의 시간 표현이 있으면 indefinido를 그대로 둘 수도 있어요: Dijo que llegó el lunes(월요일에 도착했다고 했어요). 미래형 → 조건법: «Vendré» → Dijo que vendría(오겠다고 했어요). ir a + 동사 원형 → iba a: «Voy a llamar» → Dijo que iba a llamar(전화할 거라고 했어요). imperfecto, pluscuamperfecto, 조건법은 그대로예요. 질문도 똑같아요: «¿Tienes hambre?» → Me preguntó si tenía hambre(저한테 배고프냐고 물었어요). «¿Dónde vives?» → Me preguntó dónde vivía(저한테 어디 사냐고 물었어요).",
+					"명령법이나 접속법 현재로 된 명령과 부탁은 접속법 불완료 과거가 돼요: «Llámame» → Me dijo que lo llamara(저한테 전화하라고 했어요). «No llegues tarde» → Me pidió que no llegara tarde(저한테 늦지 말아 달라고 했어요). «Venid» → Nos dijo que fuéramos(우리한테 오라고 했어요). 날과 장소가 더 이상 같지 않으면 시간과 장소를 나타내는 말도 바뀌어요: hoy(오늘) → aquel día나 ese día(그날), mañana(내일) → al día siguiente(다음 날), ayer(어제) → el día anterior(전날), la semana que viene(다음 주) → la semana siguiente(그다음 주), aquí(여기) → allí(거기). 같은 날의 말을 perfecto로 전하면(Esta mañana Ana me ha dicho que viene, 오늘 아침에 아나가 온다고 했어요) 아무것도 뒤로 가지 않아요. perfecto를 현재로 취급하기 때문이에요.",
+					"지금도 사실인 것은 시제를 그대로 둘 수 있어요. Me dijo que es de Bilbao와 Me dijo que era de Bilbao(빌바오 출신이라고 했어요)는 둘 다 맞고, 첫 번째는 지금도 그렇다는 점을 강조해요. 한국어에서는 “피곤하다고 해요”와 “피곤하다고 했어요”에서 “피곤하다고”가 바뀌지 않아요. 그래서 원래 시제를 그대로 두는 실수가 가장 흔해요. 지난주에 들은 말을 dijo que viene mañana ✗라고 전하면 안 되고, 그 시점이 지났으면 dijo que vendría al día siguiente(다음 날 오겠다고 했어요)라고 해야 해요. 한 동사만 뒤로 보내고 다음 동사는 잊어버리는 실수, 현재에 조건법을 쓰는 실수(«estoy cansado»를 dijo que estaría cansado ✗라고 전하는 것)도 조심하세요. 이 수업의 전달 동사는 decir(말하다), preguntar(묻다), contar(이야기하다), explicar(설명하다), pedir(부탁하다)이고, 나머지는 다음 단계에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ayer Carlos me dijo que estaba muy cansado.",
+						"translation": "어제 카를로스가 저한테 아주 피곤하다고 했어요.",
+						"focus": "estaba",
+						"distractors": [
+							"estuviera",
+							"esté",
+							"estaban"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Me dijo que había llegado a Madrid el día anterior.",
+						"translation": "그 사람은 저한테 전날 마드리드에 도착했다고 말했어요.",
+						"focus": "había llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegado",
+							"hubo llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Lucía nos dijo que vendría a la fiesta, pero al final no vino.",
+						"translation": "루시아는 우리한테 파티에 오겠다고 했지만 결국 오지 않았어요.",
+						"focus": "vendría",
+						"distractors": [
+							"vendrá",
+							"venga",
+							"vino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi madre me dijo que la llamara al llegar.",
+						"translation": "어머니는 저한테 도착하면 전화하라고 하셨어요.",
+						"focus": "llamara",
+						"distractors": [
+							"llamaré",
+							"llamar",
+							"llamiera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "El médico me preguntó si tenía fiebre.",
+						"translation": "의사 선생님이 저한테 열이 있냐고 물으셨어요.",
+						"focus": "si tenía",
+						"distractors": [
+							"que tenía",
+							"si tenga",
+							"si tuviera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "En marzo, Ana me explicó que empezaba un trabajo nuevo al día siguiente.",
+						"translation": "3월에 아나는 저한테 다음 날 새 일을 시작한다고 설명했어요.",
+						"focus": "al día siguiente",
+						"distractors": [
+							"mañana",
+							"el día anterior",
+							"ayer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi compañera me dijo que es de Bilbao.",
+						"translation": "제 동료가 저한테 자기는 빌바오 출신이라고 했어요.(여자 동료)",
+						"focus": "es",
+						"distractors": [
+							"sea",
+							"será",
+							"fuera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Nos pidió que no hiciéramos ruido después de las once.",
+						"translation": "그 사람은 우리한테 11시 이후에는 시끄럽게 하지 말아 달라고 했어요.",
+						"focus": "hiciéramos",
+						"distractors": [
+							"hacíamos",
+							"hacemos",
+							"haceríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "por와 para: 그 밖의 쓰임",
+			"lesson": {
+				"id": "b1-por-para-extended",
+				"level": "b1",
+				"title": "por와 para: 그 밖의 쓰임",
+				"summary": "para는 비교의 기준(para ser extranjero, hablas muy bien)과 기한(para el viernes)도 나타내요. por는 행위자(escrito por Cervantes), 누구를 위해서나 대신해서(lo hago por ti), 대략의 때와 장소(por aquí, por Navidad), 빈도(dos veces por semana)를 나타내고, 스페인에서는 ir a por(voy a por pan)에도 써요.",
+				"pattern": [
+					"para: para ser extranjero... · ¿para cuándo? · no estoy para bromas",
+					"por: escrito por · lo hago por ti · por aquí, por Navidad · dos veces por semana",
+					"스페인: ir a por = 가서 가져오다, 사 오다: Voy a por pan."
+				],
+				"body": [
+					"para에는 목적과 목적지 말고도 쓰임이 더 있어요. 먼저 보통 예상하는 것과 비교해요. 한국어의 “~치고는”과 비슷해요: Para ser extranjero, hablas muy bien español(외국인치고는 스페인어를 아주 잘하네). Para enero, hace mucho calor(1월치고는 아주 더워요). Para su edad, es muy alto(그는 나이에 비해 키가 아주 커요). 기한도 나타내요: ¿Para cuándo lo necesitas? — Para el viernes(언제까지 필요해? — 금요일까지). estar para + 동사 원형은 “막 ~하려고 하다”라는 뜻이고(El tren está para salir, 기차가 막 떠나려고 해요. 스페인에서는 a punto de를 더 많이 써요), estar para가 부정문에 쓰이면 “~할 기분이 아니다”라는 뜻이에요: No estoy para bromas(농담할 기분 아니에요).",
+					"por는 수동태에서 행위자를 나타내요: El Quijote fue escrito por Cervantes(돈키호테는 세르반테스가 썼어요). 또 누구를 위해서, 또는 누구를 대신해서라는 뜻이 있어요: Lo hago por ti(너를 위해서 하는 거야). Hoy trabajo yo por Marta(오늘은 제가 마르타 대신 일해요). 대략의 장소나 때도 나타내요: ¿Hay una farmacia por aquí?(이 근처에 약국 있어요?) Paseamos por el Retiro(우리는 레티로 공원을 산책해요). Nos vemos por Navidad(크리스마스 무렵에 만나요). 빈도와 비율도 por예요: dos veces por semana(일주일에 두 번. dos veces a la semana도 똑같이 흔해요), cien euros por persona(한 사람당 100유로). estar por + 동사 원형은 “아직 ~하지 않은 상태이다”(La cocina está por limpiar, 부엌은 아직 청소를 안 했어요) 또는 “~할까 싶다”(Estoy por quedarme en casa, 그냥 집에 있을까 싶어요)라는 뜻이에요.",
+					"스페인에서 ir a por는 가서 가져오거나 사 오거나 데려온다는 뜻이에요: Voy a por pan(빵 사러 가요). Ve a por el coche(가서 차 가져와). 완전한 표준어이고 누구나 써요. 라틴 아메리카에서는 ir por나 ir a buscar라고 해요. 그래서 voy por pan이라고 하면 라틴 아메리카 말처럼 들려요. 스페인에서는 voy a por pan이라고 하세요. 전치사에 따라 뜻이 달라지는 짝도 있어요: Este regalo es para ti(이 선물은 네 거야. 네가 받아요)와 Lo hago por ti(너를 위해서, 또는 너 대신 하는 거야). Compro flores para mi madre(어머니께 드릴 꽃을 사요. 어머니가 받으세요)와 Te cambio mi bocadillo por tu zumo(내 샌드위치를 네 주스랑 바꾸자. 교환이에요). 한국어의 “~을 위해”는 para에도 por에도 해당할 수 있으니, 받는 사람인지 아니면 대신하거나 이유가 되는 사람인지 생각해 보세요. 영어의 for를 떠올리고 무엇에 대한 대가나 감사에 para를 쓰는 것도 흔한 실수예요(gracias para ✗, pagué diez euros para el libro ✗). 이때는 por예요."
+				],
+				"examples": [
+					{
+						"id": "b1-por-para-extended-1",
+						"text": "Para ser extranjero, hablas muy bien español.",
+						"translation": "외국인치고는 스페인어를 아주 잘하네.",
+						"focus": "Para ser",
+						"distractors": [
+							"Para estar",
+							"Por estar",
+							"Ser para"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-2",
+						"text": "El Quijote fue escrito por Cervantes.",
+						"translation": "돈키호테는 세르반테스에 의해 쓰였어요.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"con"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-3",
+						"text": "Hoy no puedes ir a la reunión, así que voy yo por ti.",
+						"translation": "오늘 네가 회의에 못 가니까 내가 네 대신 갈게.",
+						"focus": "por ti",
+						"distractors": [
+							"para ti",
+							"por tú",
+							"para tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-4",
+						"text": "Este regalo es para ti, por tu cumpleaños.",
+						"translation": "이 선물은 네 거야, 네 생일이라서 주는 거야.",
+						"focus": "para ti",
+						"distractors": [
+							"por ti",
+							"para tú",
+							"a ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-5",
+						"text": "¿Hay una farmacia por aquí?",
+						"translation": "이 근처에 약국 있어요?",
+						"focus": "por aquí",
+						"distractors": [
+							"para aquí",
+							"a aquí",
+							"en por aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-6",
+						"text": "Voy al gimnasio dos veces por semana.",
+						"translation": "저는 일주일에 두 번 헬스장에 가요.",
+						"focus": "por semana",
+						"distractors": [
+							"para semana",
+							"en semana",
+							"de semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-7",
+						"text": "Espera, que voy a por pan y vuelvo.",
+						"translation": "잠깐만, 빵 사러 갔다가 올게.",
+						"focus": "a por",
+						"distractors": [
+							"a para",
+							"para",
+							"de por"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-8",
+						"text": "¿Para cuándo necesitas el informe?",
+						"translation": "보고서가 언제까지 필요해?",
+						"focus": "Para cuándo",
+						"distractors": [
+							"Por cuándo",
+							"Cuándo para",
+							"Para cuando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "se 구문: 수동과 비인칭",
+			"lesson": {
+				"id": "b1-passive-se-extended",
+				"level": "b1",
+				"title": "se 구문: se venden pisos, se busca a los responsables",
+				"summary": "사물이면 se 뒤의 동사를 그 사물의 수에 맞춰요: se vende piso, se venden pisos, se ha cancelado el vuelo. 특정한 사람이면 se + 단수 동사 + a를 써요: se busca a los responsables. 스페인어는 ser 수동태보다 se나 능동문을 더 좋아해요.",
+				"pattern": [
+					"se + 사물에 수를 맞춘 동사: Se vende piso. Se venden pisos. Se han cancelado dos vuelos.",
+					"se + 단수 동사 + a + 사람: Se busca a los responsables. Se contrató a dos personas.",
+					"se + 목적어가 없는 동사: Aquí se está muy bien. Se vive bien en Valencia."
+				],
+				"body": [
+					"누가 하는지 특별히 말하지 않는 일에 se + 동사를 쓴다는 것은 이미 배웠어요. 사물이 오면 동사를 그 사물의 수에 맞춰요: Se vende piso(아파트 팝니다. 한 채), Se venden pisos(아파트 팝니다. 여러 채). Se ha cancelado el vuelo(비행기가 취소됐어요. 한 편), Se han cancelado los vuelos(비행기들이 취소됐어요). Se alquilan habitaciones(방 세놓음). Se necesitan camareros(웨이터 구함). 한국어 동사는 단수와 복수에 따라 형태가 바뀌지 않아서 이 점을 놓치기 쉬워요. 간판이나 대화에서 se vende pisos도 보이지만 표준형은 복수니까 se venden pisos라고 쓰세요.",
+					"목적어가 특정한 사람이나 집단이면 사람 앞에 a가 붙고, 이때 동사는 항상 단수예요: Se busca a los responsables del robo(강도 사건의 범인들을 찾고 있어요). Se contrató a dos personas nuevas(새 직원 두 명을 채용했어요). Se detuvo a tres sospechosos(용의자 세 명을 체포했어요). se buscan a los responsables라고 쓰지 마세요. 직접 목적어가 없는 동사라면 se + 단수 동사가 사람들 일반을 뜻해요: Aquí se está muy bien(여기는 지내기 정말 좋아요). Se vive bien en Valencia(발렌시아는 살기 좋아요). En este bar se come de maravilla(이 바는 음식이 정말 훌륭해요). En esta empresa se trabaja mucho(이 회사는 일을 많이 해요).",
+					"ser 수동태(El museo fue inaugurado por el rey, 박물관은 국왕에 의해 개관되었습니다)는 격식 있는 글과 뉴스의 표현이고, 주로 행위자를 밝힐 때 써요. 일상 스페인어에서 특정한 누구를 말하는 것이 아니면 se(El museo se inauguró en 1992, 박물관은 1992년에 문을 열었어요)나 3인칭 복수 능동문을 써요(Han abierto un bar nuevo, 바가 새로 생겼어요. Me han robado la cartera, 지갑을 도둑맞았어요). 행위자가 중요하면 능동문을 쓰세요(Cervantes escribió el Quijote, 세르반테스가 돈키호테를 썼어요). 영어의 be + 과거분사를 먼저 배운 한국 학습자는 수동의 뜻을 모두 ser로 옮기기 쉬워요(la cartera fue robada, el bar fue abierto). 문법에는 맞지만 대화에서는 딱딱해요. uno(사람은 누구나)를 쓰는 문장(aquí uno come bien, 여기서는 잘 먹을 수 있어요)도 있지만 보통은 se를 골라요. 뜻하지 않은 일을 말하는 se(se me ha olvidado, 깜빡 잊어버렸어요)는 다음 수업에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-se-extended-1",
+						"text": "Se venden pisos nuevos en el centro.",
+						"translation": "시내에 새 아파트 팝니다.(여러 채)",
+						"focus": "Se venden",
+						"distractors": [
+							"Se vende",
+							"Se venda",
+							"Se vendan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-2",
+						"text": "Esta mañana se ha cancelado el vuelo a Roma.",
+						"translation": "오늘 아침에 로마행 비행기가 취소됐어요.",
+						"focus": "se ha cancelado",
+						"distractors": [
+							"se han cancelado",
+							"se ha cancelada",
+							"se es cancelado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-3",
+						"text": "Se busca a los responsables del robo.",
+						"translation": "강도 사건의 범인들을 찾고 있어요.",
+						"focus": "Se busca",
+						"distractors": [
+							"Se buscan",
+							"Se busque",
+							"Busca se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-4",
+						"text": "El año pasado se contrató a dos personas nuevas en mi oficina.",
+						"translation": "작년에 우리 사무실에서는 새 직원 두 명을 채용했어요.",
+						"focus": "a dos personas",
+						"distractors": [
+							"dos personas",
+							"de dos personas",
+							"en dos personas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-5",
+						"text": "En este pueblo se vive muy bien.",
+						"translation": "이 마을은 살기가 아주 좋아요.",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-6",
+						"text": "Han abierto un bar nuevo en mi calle.",
+						"translation": "우리 집이 있는 거리에 누가 바를 새로 열었어요.",
+						"focus": "Han abierto",
+						"distractors": [
+							"Han abrido",
+							"Se han abierto",
+							"Han abiertos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-7",
+						"text": "Aquí se está muy bien en verano.",
+						"translation": "여기는 여름에 지내기가 정말 좋아요.",
+						"focus": "se está",
+						"distractors": [
+							"se es",
+							"se están",
+							"está se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "뜻하지 않은 일의 se: se me ha olvidado",
+			"lesson": {
+				"id": "b1-accidental-se",
+				"level": "b1",
+				"title": "뜻하지 않은 일의 se: se me ha olvidado, se me cayó el móvil",
+				"summary": "실수나 뜻하지 않은 일을 말할 때 스페인어는 사물을 주어로 하고 사람은 간접 목적격 대명사로 나타내요: se me ha olvidado, se me cayó el móvil, se nos ha roto la lavadora. 동사는 사물에 맞춰요: se me han olvidado las llaves.",
+				"pattern": [
+					"se + me, te, le, nos, os, les + 사물에 수를 맞춘 동사",
+					"Se me ha roto el móvil. Se me han roto las gafas.",
+					"누구인지 밝힐 때 a + 사람: A Pablo se le ha olvidado la cartera."
+				],
+				"body": [
+					"일부러 한 것이 아닌데 나에게 어떤 일이 생겼다고 말할 때 스페인어는 se + 간접 목적격 대명사 + 동사를 써요: Se me ha olvidado(깜빡 잊어버렸어요. 글자 그대로는 “그것이 나에게서 잊혔어요”에 가까워요). Se me cayó el móvil(휴대폰을 떨어뜨렸어요). Se nos ha roto la lavadora(우리 세탁기가 고장 났어요). ¿Se te ha acabado la leche?(우유가 다 떨어졌어?) Se le ha perdido la cartera(그는 지갑을 잃어버렸어요). 순서는 정해져 있어요. se가 먼저, 그다음 대명사, 그다음 동사예요. 자주 쓰는 동사: olvidar(잊다), caer(떨어지다), romper(깨다, 부수다), perder(잃다), acabar(끝나다, 다 떨어지다), estropear(고장 내다), quemar(태우다), escapar(놓치다: se me ha escapado el tren, 기차를 놓쳤어요), ocurrir(떠오르다: se me ha ocurrido una idea, 생각이 하나 떠올랐어요).",
+					"동사는 사람이 아니라 사물에 맞춰요: Se me ha olvidado la contraseña(비밀번호를 잊어버렸어요), Se me han olvidado las llaves(열쇠를 깜빡했어요). Se me cayó el vaso(컵을 하나 떨어뜨렸어요), Se me cayeron los vasos(컵을 여러 개 떨어뜨렸어요). 누구에게 일어난 일인지는 대명사 me, te, le, nos, os, les가 알려 줘요. 그 사람을 밝히려면 a + 명사를 더하세요: A mi hermano se le ha estropeado el coche(우리 형 차가 고장 났어요). A los niños se les ha caído el helado(아이들이 아이스크림을 떨어뜨렸어요). 스페인에서는 늘 그렇듯이 오늘 일어난 일에는 perfecto(현재완료)를(Esta mañana se me ha roto el móvil, 오늘 아침에 휴대폰이 고장 났어요), 어제나 그 전의 일에는 indefinido(단순 과거)를 써요(Ayer se me cayó el móvil, 어제 휴대폰을 떨어뜨렸어요).",
+					"한국어로는 “열쇠를 깜빡했어요”, “지갑을 잃어버렸어요”, “컵을 깼어요”처럼 사람을 주어로 말하는 것이 자연스러워서, 그대로 olvidé las llaves, perdí la cartera, rompí el vaso라고 옮기기 쉬워요. 문법에는 맞지만 내가 그 일을 한 사람으로 드러나고, rompí el vaso는 일부러 깬 것처럼 들릴 수 있어요. 실수로 깼다면 se me ha roto el vaso가 자연스러워요. 그 밖에 동사를 사람에 맞추거나(se me he olvidado ✗), 복수를 잊거나(se me ha olvidado las llaves ✗), 대명사의 순서를 바꾸는(me se ha olvidado ✗. 일부 사람의 말에서 들리지만 표준어가 아니에요) 실수도 많아요."
+				],
+				"examples": [
+					{
+						"id": "b1-accidental-se-1",
+						"text": "¡Vaya! Se me ha olvidado el paraguas en el bar.",
+						"translation": "이런! 바에 우산을 깜빡 두고 왔네.",
+						"focus": "Se me ha olvidado",
+						"distractors": [
+							"Me se ha olvidado",
+							"Se me he olvidado",
+							"Se me han olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-2",
+						"text": "Esta mañana se me han olvidado las llaves en casa.",
+						"translation": "오늘 아침에 열쇠를 깜빡하고 집에 두고 나왔어요.",
+						"focus": "se me han olvidado",
+						"distractors": [
+							"se me ha olvidado",
+							"me se han olvidado",
+							"se me he olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-3",
+						"text": "Ayer se me cayó el móvil al suelo y se rompió la pantalla.",
+						"translation": "어제 휴대폰을 바닥에 떨어뜨려서 화면이 깨졌어요.",
+						"focus": "se me cayó",
+						"distractors": [
+							"me se cayó",
+							"se me caí",
+							"se me cayeron"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-4",
+						"text": "¡Se nos ha roto la lavadora otra vez!",
+						"translation": "우리 세탁기가 또 고장 났어요!",
+						"focus": "Se nos ha roto",
+						"distractors": [
+							"Nos se ha roto",
+							"Se nos hemos roto",
+							"Se nos han roto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-5",
+						"text": "¿Se te ha acabado la leche? Te compro un cartón.",
+						"translation": "우유가 다 떨어졌어? 내가 한 팩 사다 줄게.",
+						"focus": "Se te ha acabado",
+						"distractors": [
+							"Te se ha acabado",
+							"Se te has acabado",
+							"Se te han acabado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-6",
+						"text": "A Pablo se le ha perdido la cartera en el metro.",
+						"translation": "파블로는 지하철에서 지갑을 잃어버렸어요.",
+						"focus": "se le",
+						"distractors": [
+							"le se",
+							"se lo",
+							"se la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-7",
+						"text": "Rompí la carta a propósito porque no quería leerla.",
+						"translation": "저는 편지를 읽고 싶지 않아서 일부러 찢었어요.",
+						"focus": "Rompí",
+						"distractors": [
+							"Se me rompió",
+							"Rompió me",
+							"Se rompí"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "변화를 나타내는 동사: ponerse, quedarse, hacerse",
+			"lesson": {
+				"id": "b1-change-verbs",
+				"level": "b1",
+				"title": "변화를 나타내는 동사: ponerse, quedarse, hacerse, volverse",
+				"summary": "“되다, -아/어지다”에 딱 맞는 동사 하나가 스페인어에는 없어요. ponerse + 형용사는 갑작스럽고 일시적인 변화(se puso rojo), quedarse는 결과(me quedé sin batería), hacerse는 점차 또는 스스로 선택한 변화(se hizo famoso), volverse는 성격의 변화(se ha vuelto muy raro), convertirse en + 명사는 탈바꿈이에요.",
+				"pattern": [
+					"ponerse + 형용사: me pongo nervioso · quedarse + 형용사 또는 sin: se quedó ciego, me quedé sin batería",
+					"hacerse + 명사 또는 형용사: se hizo famoso, hacerse vegetariano",
+					"volverse + 형용사: se ha vuelto muy raro · convertirse en + 명사: se convirtió en un problema"
+				],
+				"body": [
+					"ponerse + 형용사는 기분, 건강, 겉모습의 갑작스럽고 대개 일시적인 변화에 써요: Me pongo nervioso en los exámenes(시험을 볼 때 긴장돼요). Se puso rojo(그는 얼굴이 빨개졌어요). Se ha puesto enfermo(그는 병이 났어요). Se pone muy contenta cuando la llamas(네가 전화하면 그녀는 아주 기뻐해). quedarse는 어떤 일이 일어난 결과를 말하고, 무언가를 잃거나 오래 이어지는 상태가 되는 경우가 많아요: Se quedó embarazada(그녀는 임신했어요). Me quedé sin batería(배터리가 다 떨어졌어요). Nos hemos quedado sin dinero(우리는 돈이 다 떨어졌어요). Mi abuelo se quedó ciego(할아버지는 눈이 머셨어요). quedarse calvo(대머리가 되다), quedarse sordo(귀가 먹다), quedarse dormido(잠들다)도 있어요.",
+					"hacerse는 점차 이루어지는 변화나 노력 또는 선택으로 이루는 변화에 쓰고, 명사와 일부 형용사가 뒤에 와요: Se hizo famoso con su primera película(그는 첫 영화로 유명해졌어요). Me he hecho vegetariana(저는 채식주의자가 됐어요. 말하는 사람은 여자). Se hizo rico(그는 부자가 됐어요). hacerse mayor(어른이 되다, 나이가 들다). volverse + 형용사는 사람의 성격이 깊이 바뀌는 것을 말하는데, 뜻밖의 변화이고 좋지 않은 쪽일 때가 많아요: Desde que trabaja en el banco, se ha vuelto muy raro(그는 은행에서 일하고부터 아주 이상해졌어요). Se volvió loco(그는 미쳐 버렸어요). convertirse en + 명사는 다른 것으로 바뀌는 것이에요: El pueblo se convirtió en una ciudad(마을이 도시로 변했어요). 오랜 노력 끝에 어떤 지위에 오른다는 llegar a ser도 만나게 될 거예요(llegó a ser ministra, 그녀는 마침내 장관이 됐어요). 알아보기만 하고, 일상적인 변화에는 쓰지 마세요.",
+					"한국어의 “되다”나 “-아/어지다”는 이 가운데 여러 경우에 두루 쓰여요. 그래서 동사 하나만 골라 모든 변화에 쓰는 실수가 많아요. hacerse를 어디에나 쓰면 틀려요: me hago nervioso ✗(me pongo nervioso), se hizo ciego ✗(se quedó ciego). llegar a ser나 conseguir(얻다, 해내다)로 옮기는 것도 틀려요(llegó a ser nervioso ✗). 어떤 변화인지 스스로 물어보세요. 갑작스러운 변화면 ponerse, 결과면 quedarse, 점차 이루어지거나 선택한 변화면 hacerse, 성격이면 volverse, 다른 것으로 탈바꿈하면 convertirse en이에요. 이 동사들에는 모두 재귀 대명사가 필요해요. puse nervioso가 아니라 me puse nervioso(저는 긴장했어요)예요."
+				],
+				"examples": [
+					{
+						"id": "b1-change-verbs-1",
+						"text": "Siempre me pongo nervioso antes de un examen.",
+						"translation": "저는 시험 전에 항상 긴장돼요.",
+						"focus": "me pongo",
+						"distractors": [
+							"me hago",
+							"me vuelvo",
+							"me quedo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-2",
+						"text": "Cuando vio a Lucía, se puso rojo como un tomate.",
+						"translation": "그는 루시아를 보자 얼굴이 토마토처럼 빨개졌어요.",
+						"focus": "se puso",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"se llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-3",
+						"text": "Me he quedado sin batería y no puedo llamarte.",
+						"translation": "배터리가 다 떨어져서 너한테 전화를 못 해.",
+						"focus": "quedado",
+						"distractors": [
+							"puesto",
+							"hecho",
+							"vuelto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-4",
+						"text": "Con su primera novela, se hizo famosa en toda España.",
+						"translation": "그녀는 첫 소설로 스페인 전역에서 유명해졌어요.",
+						"focus": "se hizo",
+						"distractors": [
+							"se convirtió",
+							"se quedó",
+							"llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-5",
+						"text": "Mi hermana se ha hecho vegetariana este año.",
+						"translation": "우리 언니는 올해 채식주의자가 됐어요.",
+						"focus": "hecho",
+						"distractors": [
+							"puesto",
+							"quedado",
+							"convertido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-6",
+						"text": "Desde que es jefe, Álvaro se ha vuelto muy antipático.",
+						"translation": "알바로는 상사가 되고 나서 성격이 아주 고약해졌어요.",
+						"focus": "vuelto",
+						"distractors": [
+							"quedado",
+							"convertido",
+							"llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-7",
+						"text": "En pocos años, el pueblo se convirtió en una ciudad turística.",
+						"translation": "몇 년 만에 그 마을은 관광 도시로 변했어요.",
+						"focus": "se convirtió en",
+						"distractors": [
+							"se hizo en",
+							"se puso en",
+							"se volvió en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-8",
+						"text": "Mi abuelo se quedó ciego a los setenta años.",
+						"translation": "우리 할아버지는 일흔 살에 눈이 머셨어요.",
+						"focus": "se quedó",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"llegó a ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "중성 관사 lo: lo bueno, lo que",
+			"lesson": {
+				"id": "b1-neuter-lo",
+				"level": "b1",
+				"title": "중성 관사 lo: lo bueno, lo de ayer, lo que",
+				"summary": "lo + 형용사는 성질을 하나의 개념으로 만들어요: lo bueno(좋은 점), lo mejor(가장 좋은 점), lo importante(중요한 것). lo de는 “~ 일”(lo de ayer), lo que는 “~하는 것”(lo que más me gusta), lo + 형용사 + que는 정도를 나타내요(no sabes lo cansada que estoy).",
+				"pattern": [
+					"lo + 남성 단수 형용사: Lo bueno es que... Lo mejor de Madrid es...",
+					"lo de + 명사 또는 부사: lo de ayer · lo que: Lo que más me gusta es...",
+					"lo + 형용사 또는 부사 + que: No sabes lo cansada que estoy."
+				],
+				"body": [
+					"lo + 남성 단수 형용사는 “~한 것, ~한 점”이라는 뜻이에요: Lo bueno es que el piso está cerca del metro(좋은 점은 집이 지하철역에서 가깝다는 거예요). Lo malo de vivir en Madrid es el alquiler(마드리드에 사는 것의 나쁜 점은 집세예요). Lo importante es la salud(중요한 것은 건강이에요). Lo mejor del viaje fue la comida; lo peor, el calor(여행에서 가장 좋았던 것은 음식, 가장 나빴던 것은 더위였어요). 이 뜻으로는 el이나 la를 절대 쓰지 않아요. el bueno는 “좋은 사람”이나 남성 명사로 된 “좋은 것”을 가리키고(el bueno de la película, 영화 속의 착한 사람), la buena는 여자나 여성 명사를 가리켜요.",
+					"lo de + 명사 또는 부사는 무슨 일인지 직접 말하지 않고 “~ 일, ~ 건”이라고 하는 표현이에요: ¿Qué ha pasado con lo de ayer?(어제 그 일은 어떻게 됐어요?) Lo de tu hermano es increíble(네 형 일은 정말 믿기지 않아). lo que는 “~하는 것”이에요: Lo que más me gusta de Madrid es la gente(마드리드에서 제가 가장 좋아하는 것은 사람들이에요). No me creo lo que me cuentas(네가 하는 말을 못 믿겠어). Lo que pasa es que...(실은 ~, 문제는 ~)는 스페인어 대화에서 아주 많이 써요: Lo que pasa es que no tengo tiempo(실은 시간이 없어요).",
+					"lo + 형용사 또는 부사 + que는 정도를 나타내요. saber(알다), ver(보다), imaginar(상상하다) 같은 동사 뒤와 감탄문에 쓰고, 한국어의 “얼마나 ~한지”와 비슷해요: No sabes lo cansada que estoy(내가 얼마나 피곤한지 넌 몰라. 말하는 사람은 여자). Ya verás lo bien que lo pasamos(우리가 얼마나 재미있게 노는지 곧 보게 될 거야). ¡Lo caros que están los pisos!(집값이 어찌나 비싼지!) 여기서 lo는 그대로지만 형용사는 사람이나 사물의 성과 수에 맞춰요. 여자면 lo cansada, los pisos에는 lo caros예요. 한국어의 “좋은 것”을 단어 그대로 la cosa buena라고 옮기지 말고 lo bueno라고 하세요. el bueno es que ✗도 틀려요. 개념을 말할 때는 항상 lo예요. 직접 목적격 대명사 lo(lo veo, 그것을 봐요)는 앞에서 배운 다른 말이에요."
+				],
+				"examples": [
+					{
+						"id": "b1-neuter-lo-1",
+						"text": "Lo bueno de este piso es que tiene mucha luz.",
+						"translation": "이 집의 좋은 점은 햇빛이 아주 잘 든다는 거예요.",
+						"focus": "Lo bueno",
+						"distractors": [
+							"El bueno",
+							"La buena",
+							"Lo buena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-2",
+						"text": "Lo malo de vivir en Madrid es el precio del alquiler.",
+						"translation": "마드리드에 사는 것의 나쁜 점은 비싼 집세예요.",
+						"focus": "Lo malo",
+						"distractors": [
+							"El malo",
+							"Los malos",
+							"Lo mala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-3",
+						"text": "Lo mejor del viaje fue la comida.",
+						"translation": "여행에서 가장 좋았던 것은 음식이었어요.",
+						"focus": "Lo mejor",
+						"distractors": [
+							"El mejor",
+							"Lo más mejor",
+							"Lo mejores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-4",
+						"text": "¿Qué ha pasado al final con lo de tu hermano?",
+						"translation": "네 형 일은 결국 어떻게 됐어?",
+						"focus": "lo de",
+						"distractors": [
+							"lo que de",
+							"de lo",
+							"lo del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-5",
+						"text": "Lo que más me gusta de Madrid es la gente.",
+						"translation": "마드리드에서 제가 가장 좋아하는 것은 사람들이에요.",
+						"focus": "Lo que",
+						"distractors": [
+							"El que",
+							"Que",
+							"Lo cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-6",
+						"text": "No sabes lo cansada que está mi madre.",
+						"translation": "우리 어머니가 얼마나 피곤하신지 넌 몰라.",
+						"focus": "lo cansada",
+						"distractors": [
+							"lo cansado",
+							"la cansada",
+							"el cansado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-7",
+						"text": "Lo que pasa es que no tengo tiempo.",
+						"translation": "실은 제가 시간이 없어요.",
+						"focus": "Lo que pasa",
+						"distractors": [
+							"Que pasa",
+							"El que pasa",
+							"Lo cual pasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-8",
+						"text": "El bueno de la película muere al final.",
+						"translation": "영화 속의 착한 사람은 마지막에 죽어요.",
+						"focus": "El bueno",
+						"distractors": [
+							"Lo bueno",
+							"Los bueno",
+							"El buena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "의견과 주장을 위한 연결어",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "의견을 말할 때의 연결어: aunque, sin embargo, como, sino",
+				"summary": "아는 사실에는 aunque + 직설법(aunque llueve, salimos), 대조에는 sin embargo와 en cambio, 결과에는 por eso와 así que, 문장 첫머리의 원인에는 como를 써요. ya que, además, en primer lugar, en resumen, 부정 뒤의 sino, 그리고 스페인의 입말 vale, o sea, es que, pues도 배워요.",
+				"pattern": [
+					"대조: aunque + 사실, sin embargo, en cambio · no es X, sino Y",
+					"원인과 결과: como... (문장 첫머리), ya que, por eso, así que",
+					"순서: en primer lugar, además, por un lado... por otro, en resumen · 입말: vale, o sea, es que, pues"
+				],
+				"body": [
+					"대조를 나타낼 때 aunque + 직설법은 나머지 일을 막지 못하는 사실을 말해요: Aunque llueve, vamos a dar un paseo(비가 오지만 우리는 산책하러 가요. 실제로 비가 오고 있어요). aunque + 접속법(aunque llueva)은 “설령 ~하더라도”라는 뜻이에요. 지금은 알아보기만 하세요. sin embargo(그러나, 하지만)는 두 문장을 이어 주고 두 번째 문장의 첫머리에 오며, 쉼표 사이나 세미콜론 뒤에 써요: El piso es pequeño; sin embargo, tiene mucha luz(집은 작아요. 하지만 햇빛이 잘 들어요). en cambio(반면에)는 서로 다른 두 가지를 나란히 놓아요: Mi hermano es muy ordenado; yo, en cambio, soy un desastre(우리 형은 정리를 아주 잘해요. 반면에 저는 엉망이에요). sino는 부정 뒤에서 “~이 아니라 ~”로 바로잡아요: No vivo en Madrid, sino en Alcalá(마드리드가 아니라 알칼라에 살아요). No es caro, sino barato(비싼 게 아니라 싸요). 부정 뒤의 pero(하지만)는 바로잡는 것이 아니라 다른 내용을 덧붙여요: No es caro, pero es pequeño(비싸지는 않지만 작아요).",
+					"원인과 결과를 말할 때, como + 원인은 문장 첫머리에 와요: Como no venías, me fui a casa(네가 안 와서 나는 집에 갔어). Como es tarde, cojo un taxi(늦었으니까 택시를 탈게요). 문장 가운데에서는 porque(왜냐하면, ~ 때문에)를 써요: Me fui a casa porque no venías. ya que(~하니까, ~한 이상)는 어느 자리에나 올 수 있어요: Ya que estás aquí, ayúdame(여기 온 김에 나 좀 도와줘). por eso(그래서, 그 때문에)와 así que(그래서)는 결과를 이끌어요: Estaba cansado; por eso me fui pronto(피곤했어요. 그래서 일찍 갔어요). No tengo coche, así que voy en metro(차가 없어서 지하철로 가요). 의견을 정리해서 말할 때는 en primer lugar(첫째로), en segundo lugar(둘째로), además(게다가), por un lado... por otro (lado)(한편으로는 ~, 다른 한편으로는 ~)를 쓰고, 마무리할 때는 en resumen(요약하면)을 써요.",
+					"스페인의 입말에는 짧은 표지 말이 가득해요. vale는 “좋아, 알았어”라는 뜻으로 동의하는 말이에요: —¿Quedamos a las ocho? —Vale(8시에 만날까? — 좋아). o sea는 “그러니까, 그 말은”이라는 뜻이에요: O sea, que no vienes(그러니까 안 온다는 거네). es que는 변명이나 설명을 시작해요: —¿Vienes? —Es que tengo que trabajar(올 거야? — 그게, 일해야 하거든). pues는 “글쎄, 음” 또는 “그럼”이라는 뜻이에요: Pues yo no estoy de acuerdo(글쎄, 난 동의하지 않아). —No tengo hambre. —Pues no comas(배 안 고파. — 그럼 먹지 마).",
+					"“~하기 때문에”를 배웠다고 como를 문장 가운데에 쓰면 틀려요(me fui como no venías ✗). 가운데의 como는 “~처럼, ~로서”라는 뜻이니까 거기서는 porque를 쓰세요. 부정 뒤에서 바로잡을 때 pero를 쓰는 것도 흔한 실수예요(no vivo en Madrid pero en Alcalá ✗). 이때는 sino예요. 또 “그래도”를 모두 sin embargo로 옮겨 문장 끝에 두지 마세요. “그래도 저는 가요”는 voy sin embargo ✗가 아니라 voy de todas formas나 aun así예요. sin embargo는 두 번째 문장의 첫머리에 오거나, 쉼표 사이에 넣어 문장 안에 와요(El piso, sin embargo, tiene mucha luz). 맨 끝에는 절대 오지 않아요. no obstante(그럼에도 불구하고)나 por consiguiente(따라서) 같은 격식 있는 글의 연결어는 다음 단계에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Aunque llueve, vamos a dar un paseo.",
+						"translation": "비가 오지만 우리는 산책하러 가요.",
+						"focus": "Aunque",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"Así que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "El piso es pequeño; sin embargo, tiene mucha luz.",
+						"translation": "집은 작아요. 하지만 햇빛이 아주 잘 들어요.",
+						"focus": "sin embargo",
+						"distractors": [
+							"sino",
+							"como",
+							"ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Como no venías, me fui a casa.",
+						"translation": "네가 안 와서 나는 집에 갔어.",
+						"focus": "Como",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"En cambio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Me fui a casa porque no venías.",
+						"translation": "나는 집에 갔어. 왜냐하면 네가 안 왔기 때문이야.",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"sino",
+							"por qué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "No vivo en Madrid, sino en Alcalá de Henares.",
+						"translation": "저는 마드리드가 아니라 알칼라데에나레스에 살아요.",
+						"focus": "sino",
+						"distractors": [
+							"pero",
+							"si no",
+							"sin embargo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "No tengo coche, así que voy al trabajo en metro.",
+						"translation": "저는 차가 없어요. 그래서 지하철로 출근해요.",
+						"focus": "así que",
+						"distractors": [
+							"aunque",
+							"sino",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "—¿Vienes al cine esta noche? —Es que tengo que trabajar.",
+						"translation": "“오늘 밤에 영화관에 올 거야?” “그게, 일해야 하거든.”",
+						"focus": "Es que",
+						"distractors": [
+							"Es",
+							"Que es",
+							"Ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Mi hermano es muy ordenado; yo, en cambio, soy un desastre.",
+						"translation": "우리 형은 정리를 아주 잘해요. 반면에 저는 엉망이에요.",
+						"focus": "en cambio",
+						"distractors": [
+							"sino",
+							"así que",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

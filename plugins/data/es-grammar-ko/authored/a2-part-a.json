@@ -1,0 +1,2237 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "현재완료: 불규칙 과거분사, 경험",
+			"lesson": {
+				"id": "a2-perfecto-experiences",
+				"level": "a2",
+				"title": "pretérito perfecto: 불규칙 과거분사와 살면서 겪은 경험",
+				"summary": "자주 쓰는 동사 열두 개쯤은 과거분사가 불규칙이에요: abierto, escrito, puesto, vuelto, roto, muerto, cubierto, descubierto, resuelto, hecho, visto, dicho. 현재완료는 날짜를 밝히지 않는 경험도 나타내요: ¿Has estado alguna vez en Galicia?(갈리시아에 가 본 적 있어?)",
+				"pattern": [
+					"abrir → abierto, escribir → escrito, poner → puesto, volver → vuelto, romper → roto",
+					"morir → muerto, (des)cubrir → (des)cubierto, resolver → resuelto; hecho, visto, dicho",
+					"¿Has + 과거분사 + alguna vez...? — Sí, dos veces. / No, nunca he..."
+				],
+				"body": [
+					"pretérito perfecto(현재완료)는 이미 배웠지요. he, has, ha, hemos, habéis, han 뒤에 -ado나 -ido로 끝나는 과거분사를 쓰고, 불규칙으로는 hecho(hacer, 하다), visto(ver, 보다), dicho(decir, 말하다) 세 개가 있었어요. 아주 자주 쓰는 동사 몇 개도 과거분사가 불규칙이라서 그냥 외워야 해요: abrir → abierto(열다), escribir → escrito(쓰다), poner → puesto(놓다), volver → vuelto(돌아오다), romper → roto(깨다, 부수다), morir → muerto(죽다), cubrir → cubierto(덮다), descubrir → descubierto(발견하다), resolver → resuelto(해결하다). 이 동사들에서 만들어진 동사도 같은 모양을 따라요: devolver → devuelto(돌려주다), describir → descrito(묘사하다), deshacer → deshecho(풀다, 망가뜨리다). haber 뒤에서는 과거분사의 어미가 절대 바뀌지 않아요. Marta ha abierto la ventana(마르타가 창문을 열었어요)라고 하고, ha abierta라고는 하지 않아요.",
+					"현재완료는 지금까지 살면서 겪은 경험을 언제인지 밝히지 않고 말할 때도 써요. 한국어의 ‘-(으)ㄴ 적이 있다/없다’, ‘-아/어 봤다’에 해당하는 경우가 많아요: ¿Has estado alguna vez en Galicia?(갈리시아에 가 본 적 있어?) — Sí, he estado dos veces(응, 두 번 가 봤어). Nunca he comido percebes(저는 거북손을 먹어 본 적이 없어요). 자주 함께 쓰는 말은 alguna vez(한 번이라도), nunca(한 번도 ~ 않다), una vez(한 번), dos veces(두 번), muchas veces(여러 번)예요. nunca는 동사 묶음 앞에 오거나(nunca he comido), 앞에 no를 두고 뒤에 와요(no he comido nunca). en 2019(2019년에)나 el verano pasado(지난여름에)처럼 날짜를 밝히는 순간 스페인어는 다른 과거 시제인 indefinido(단순 과거)를 써요. 이 시제는 이 단계의 뒤쪽에서 배워요.",
+					"스페인에서는 몇 시간 전 일이라도 오늘 일어난 일이면 일상적으로 현재완료를 써요: Esta mañana he desayunado churros(오늘 아침에 아침으로 추로스를 먹었어요), ¿Qué has hecho hoy?(오늘 뭐 했어?). 라틴 아메리카와 갈리시아, 아스투리아스, 카나리아 제도에서는 이럴 때 단순 과거를 쓰지만, 마드리드를 비롯한 스페인 대부분 지역에서는 현재완료가 보통이고 이 강좌도 그렇게 써요.",
+					"흔한 실수가 두 가지 있어요. 첫째, haber와 과거분사는 한 덩어리라서 그 사이에 아무것도 넣을 수 없어요. 영어를 먼저 배운 한국인은 I have already eaten을 따라 He ya comido나 He nunca estado라고 하기 쉬워요. 스페인어에서는 대명사가 haber 앞에 오고(me he levantado, he me levantado는 틀려요), nunca 같은 말은 덩어리 전체의 앞에 오거나(nunca he comido) 앞에 no를 두고 뒤에 와요(no he comido nunca). 둘째, 과거분사를 규칙형으로 만들어 버리는 실수예요. escribido, rompido, abrido, ponido, volvido라는 말은 없어요. escrito, roto, abierto, puesto, vuelto라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-experiences-1",
+						"text": "Chicos, ¿habéis estado alguna vez en Galicia?",
+						"translation": "얘들아, 너희 갈리시아에 가 본 적 있어?",
+						"focus": "habéis",
+						"distractors": [
+							"habés",
+							"sois",
+							"estáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-2",
+						"text": "Yo nunca he comido percebes.",
+						"translation": "저는 거북손을 한 번도 먹어 본 적이 없어요.",
+						"focus": "nunca he comido",
+						"distractors": [
+							"he nunca comido",
+							"nunca comido he",
+							"nunca he comiendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-3",
+						"text": "¿Quién ha abierto la ventana?",
+						"translation": "누가 창문을 열었어요?",
+						"focus": "abierto",
+						"distractors": [
+							"abrido",
+							"abierta",
+							"abriendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-4",
+						"text": "Esta mañana he desayunado churros con chocolate.",
+						"translation": "저는 오늘 아침에 아침으로 초콜릿을 곁들인 추로스를 먹었어요.",
+						"focus": "he desayunado",
+						"distractors": [
+							"hay desayunado",
+							"he desayunando",
+							"soy desayunado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-5",
+						"text": "¿Dónde has puesto las llaves del coche?",
+						"translation": "자동차 열쇠 어디에 뒀어?",
+						"focus": "puesto",
+						"distractors": [
+							"ponido",
+							"puesta",
+							"pongado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-6",
+						"text": "El niño ha roto un vaso.",
+						"translation": "남자아이가 유리컵을 깼어요.",
+						"focus": "roto",
+						"distractors": [
+							"rompido",
+							"rota",
+							"rompiendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-7",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "저는 오늘 일곱 시에 일어났어요.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"he levantado me",
+							"me he levantada"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "ya, todavía, todavía no: 이미와 아직",
+			"lesson": {
+				"id": "a2-ya-todavia",
+				"level": "a2",
+				"title": "ya, todavía, todavía no: 이미, 아직도, 아직 안",
+				"summary": "ya는 ‘이미, 벌써’, todavía no와 aún no는 ‘아직 안’이에요. no 없이 쓰는 todavía와 aún은 ‘아직도, 여전히’, ya no는 ‘이제는 안’이라는 뜻이에요. 현재완료와 함께 쓰면 어떤 일이 이미 일어났는지 묻고 답할 수 있어요: ¿Ya has terminado?(벌써 끝냈어?) — Todavía no(아직).",
+				"pattern": [
+					"ya + 동사 = 이미, 벌써: Ya he comido. ¿Ya has terminado? / ¿Has terminado ya?",
+					"todavía no / aún no + 동사 = 아직 안; no + 동사 + todavía도 가능",
+					"todavía / aún + 동사 = 아직도, 여전히; ya no + 동사 = 이제는 안, 더 이상 안"
+				],
+				"body": [
+					"ya는 ‘이미, 벌써’라는 뜻이에요. 보통 동사 앞에 오고, 현재완료에서는 덩어리 전체의 앞에 와요: Ya he comido(저는 이미 먹었어요), ¿Ya has terminado?(벌써 끝냈어?). 의문문에서는 끝에 오는 일도 많아요: ¿Has terminado ya? haber와 과거분사 사이에는 절대 넣지 않아요. He ya comido는 틀린 문장이에요. 짧게 대답할 때는 Sí, ya(네, 벌써요)나 Todavía no(아직요)라고 해요. 회화에서 ya는 ‘지금 바로’라는 뜻도 돼요: ¡Ya voy!(지금 가요!)",
+					"todavía no와 aún no는 ‘아직 안’이에요: Todavía no he comido(아직 안 먹었어요), Aún no han llegado(그들은 아직 안 왔어요). 동사 앞에 no를, 끝에 todavía를 둘 수도 있어요: No he comido todavía. no가 없으면 todavía와 aún은 ‘아직도, 여전히’라는 뜻이에요: Todavía vivo con mis padres(저는 아직 부모님과 살아요), ¿Aún estás en la oficina?(너 아직도 사무실에 있어?). 강세 부호가 있는 aún은 todavía와 뜻이 같아요. 강세 부호가 없는 aun은 ‘~조차, ~까지도’라는 뜻인데, 지금은 몰라도 괜찮아요.",
+					"ya no는 ‘이제는 안, 더 이상 안’이에요: Ya no vivo en Madrid(저는 이제 마드리드에 안 살아요), Ya no fumo(저는 이제 담배를 안 피워요). todavía의 반대말이에요: Todavía vivo aquí(저는 아직 여기 살아요)와 Ya no vivo aquí(저는 이제 여기 안 살아요)를 비교해 보세요.",
+					"todavía는 한국어의 ‘아직’과 아주 비슷해요. ‘아직 여기 살아요’와 ‘아직 안 먹었어요’에 똑같이 ‘아직’을 쓰듯이 스페인어도 둘 다 todavía를 쓰고, no가 있느냐 없느냐로 뜻이 갈려요. 그래서 no를 빼먹으면 안 돼요. Todavía he comido는 말이 안 되고, ‘아직 안 먹었어요’는 Todavía no he comido예요. todavía no(아직 안)와 ya no(이제는 안)도 헷갈리지 마세요. ‘이제 베를린에 안 살아요’는 Ya no vivo en Berlín이에요. Todavía no vivo en Berlín이라고 하면 앞으로 베를린에 살 예정인데 아직 이사하지 않았다는 뜻이 돼요."
+				],
+				"examples": [
+					{
+						"id": "a2-ya-todavia-1",
+						"text": "Tengo mucha hambre: son las tres y todavía no he comido.",
+						"translation": "배가 많이 고파요. 세 시인데 아직 밥을 안 먹었어요.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"no todavía",
+							"aún sí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-2",
+						"text": "Tengo treinta años y todavía vivo con mis padres.",
+						"translation": "저는 서른 살인데 아직도 부모님과 같이 살아요.",
+						"focus": "todavía",
+						"distractors": [
+							"no todavía",
+							"ya todavía",
+							"todavía ya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-3",
+						"text": "Ya no vivo en Berlín: ahora vivo en Sevilla.",
+						"translation": "저는 이제 베를린에 안 살아요. 지금은 세비야에 살아요.",
+						"focus": "Ya no",
+						"distractors": [
+							"No ya",
+							"Más no",
+							"No todavía"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-4",
+						"text": "¿Habéis comprado ya los billetes?",
+						"translation": "너희 표 벌써 샀어?",
+						"focus": "ya",
+						"distractors": [
+							"todavía",
+							"no ya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-5",
+						"text": "No he terminado todavía.",
+						"translation": "저는 아직 안 끝냈어요.",
+						"focus": "todavía",
+						"distractors": [
+							"todavía no",
+							"aún no",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-6",
+						"text": "—¿Ha llegado Pablo? —No, todavía no.",
+						"translation": "“파블로 왔어요?” “아니요, 아직 안 왔어요.”",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"ya",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ya",
+					"todavía",
+					"aún"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "직접 목적어 대명사: lo, la, los, las",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "직접 목적어 대명사: me, te, lo, la, nos, os, los, las",
+				"summary": "직접 목적어 대명사는 동사의 행동을 직접 받는 사람이나 사물을 대신해요. 활용된 동사 앞에 오고(lo compro, no la veo), 동사 원형이나 현재분사 뒤에는 붙여 쓸 수 있어요(voy a comprarlo = lo voy a comprar). 직접 목적어가 사람이면 앞에 a를 써요: veo a María → la veo.",
+				"pattern": [
+					"me, te, lo / la, nos, os, los / las",
+					"(no) + 대명사 + 활용된 동사: Lo compro. No la veo. Lo he comprado.",
+					"Voy a comprarlo. = Lo voy a comprar. Estoy leyéndolo. = Lo estoy leyendo."
+				],
+				"body": [
+					"직접 목적어는 동사의 행동을 직접 받는 사람이나 사물이에요. Compro el pan(저는 빵을 사요)에서는 el pan이 직접 목적어예요. 같은 말을 되풀이하지 않으려고 대명사를 써요: ¿El pan? Lo compro yo(빵이요? 제가 살게요). 한국어에서는 이럴 때 ‘그것을’을 흔히 생략하지만 스페인어에서는 lo를 꼭 넣어야 해요. 형태는 이래요. me(나를), te(너를, tú로 부르는 사람), lo(그를, 그것을, 또는 usted로 부르는 남자를), la(그녀를, 그것을, 또는 usted로 부르는 여자를), nos(우리를), os(너희를, 스페인에서 쓰는 vosotros의 형태: Os veo mañana, 내일 보자), los(그들을, 그것들을. 남성이나 남녀가 섞인 경우, 또는 ustedes로 부르는 사람들을), las(그들을, 그것들을. 여성). 사물일 때 대명사는 명사의 성과 수를 따라요: el libro(책) → lo, la casa(집) → la, los zapatos(신발) → los, las llaves(열쇠들) → las.",
+					"대명사는 활용된 동사 바로 앞에 오고, no가 있으면 no 뒤에 와요: Lo compro(그걸 사요). No la veo(그녀가 안 보여요). ¿Me oyes?(내 말 들려?) 현재완료에서는 haber 앞에 와요: Lo he comprado(그걸 샀어요). 동사 원형이나 현재분사(gerundio)가 있으면 두 가지 중에서 고를 수 있어요. 끝에 붙이거나(Voy a comprarlo, 그걸 살 거예요. Estoy leyéndolo, 그걸 읽고 있어요. leyéndolo에는 원래 강세 자리를 지키려고 강세 부호를 써요), 동사 묶음 전체의 앞에 둬요(Lo voy a comprar, Lo estoy leyendo). 둘 다 똑같이 맞아요. 하지만 가운데에는 절대 오지 않고(voy lo a comprar), 활용된 동사 뒤에도 절대 오지 않아요(compro lo).",
+					"직접 목적어가 특정한 사람이면 스페인어는 그 앞에 a를 써요. 이것을 ‘사람 앞의 a’라고 해요: Veo a María(마리아를 봐요). Conozco a tu hermano(네 남동생을 알아). Busco a mi hijo(제 아들을 찾고 있어요). 한국어로는 ‘-을/를’이니까 이 a를 ‘-에게’로 옮기지 마세요. 사물 앞에는 a가 없고(Veo la tele, 텔레비전을 봐요), tener(가지다) 뒤에도 보통 쓰지 않아요(Tengo dos hermanos, 저는 형제가 둘 있어요). 대명사는 a까지 포함한 전체를 대신해요: Veo a María → La veo. lo는 앞에서 말한 내용 전체를 가리킬 수도 있어요: ¿Sabes dónde está Pablo?(파블로가 어디 있는지 알아?) — No, no lo sé(아니, 몰라).",
+					"영어를 먼저 배운 한국인은 I buy it을 따라 대명사를 동사 뒤에 두고 compro lo라고 하기 쉬워요. 오히려 ‘그것을 사요’처럼 목적어가 동사 앞에 오는 한국어 어순을 떠올리면 도움이 돼요. 스페인어 대명사도 먼저 와요: lo compro, la veo. 사람 앞의 a를 빼먹는 실수(veo María)도 흔해요. 스페인 중부에서는 남자를 가리킬 때 lo 대신 le를 쓰는 것을(le veo) 자주 듣게 되는데, 이것은 다음 과에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "¿El pan? Lo compro yo.",
+						"translation": "빵이요? 그건 제가 살게요.",
+						"focus": "Lo compro",
+						"distractors": [
+							"Compro lo",
+							"La compro",
+							"Compro la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "¿Las llaves? No las encuentro.",
+						"translation": "열쇠들이요? 그것들을 못 찾겠어요.",
+						"focus": "No las encuentro",
+						"distractors": [
+							"No encuentro las",
+							"Las no encuentro",
+							"No los encuentro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Este libro es muy bueno. Voy a comprarlo.",
+						"translation": "이 책은 정말 좋아요. 저는 그걸 살 거예요.",
+						"focus": "comprarlo",
+						"distractors": [
+							"comprar lo",
+							"comprarla",
+							"comprarlos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "¿La tortilla? La estoy haciendo ahora.",
+						"translation": "토르티야요? 지금 만들고 있어요.",
+						"focus": "La estoy haciendo",
+						"distractors": [
+							"Estoy la haciendo",
+							"Estoy haciendo la",
+							"La estoy haciéndola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Mañana veo a María en el centro.",
+						"translation": "저는 내일 시내에서 마리아를 만나요.",
+						"focus": "a María",
+						"distractors": [
+							"María",
+							"de María",
+							"en María"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Chicos, ¿os veo mañana en la fiesta?",
+						"translation": "얘들아, 내일 파티에서 너희를 보는 거지?",
+						"focus": "os veo",
+						"distractors": [
+							"vos veo",
+							"vosotros veo",
+							"veo os"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "—¿Sabes a qué hora abre el museo? —No, no lo sé.",
+						"translation": "“박물관이 몇 시에 여는지 알아?” “아니, 그건 몰라.”",
+						"focus": "lo sé",
+						"distractors": [
+							"sé lo",
+							"la sé",
+							"le sé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "스페인의 사람 leísmo",
+			"lesson": {
+				"id": "a2-leismo-de-persona",
+				"level": "a2",
+				"title": "leísmo: 스페인에서 남자를 가리키는 le",
+				"summary": "스페인 중부와 북부에서는 직접 목적어가 남자일 때 lo 대신 le를 쓰는 사람이 많아요: ¿A Juan? No le conozco. RAE는 남자 한 명일 때 이것을 인정하고 lo도 맞으니, 남자에게는 둘 다 쓸 수 있어요. 여자는 언제나 la, 사물은 언제나 lo나 la예요.",
+				"pattern": [
+					"남자: Le veo. = Lo veo. (스페인에서는 둘 다 맞음)",
+					"여자: La veo. (le는 안 됨) / 사물: ¿El libro? Lo tengo yo. (le는 안 됨)",
+					"usted: Le acompaño, señor. / La acompaño, señora."
+				],
+				"body": [
+					"지난 과에서 배운 표준 체계에서 lo와 la는 직접 목적어이고, le는 간접 목적어(그에게, 그녀에게)예요. 그런데 마드리드를 비롯한 스페인 중부와 북부의 많은 지역에서는 직접 목적어가 남자일 때도 le를 써요: A Juan le veo mañana(후안은 내일 만나요), ¿A tu hermano? No le conozco(네 남동생? 난 걔 몰라). 이것을 leísmo라고 해요. 스페인 왕립 학술원(Real Academia Española, RAE)은 남자 한 명을 가리킬 때 이 용법을 인정하고, lo는 어디에서나 여전히 맞아요: No lo conozco. 스페인의 책과 신문, 텔레비전에서 남자를 가리키는 le를 늘 만나게 되니 알아볼 수 있어야 해요. 직접 말할 때는 어느 쪽을 써도 돼요. 라틴 아메리카와 안달루시아, 카나리아 제도에서는 lo를 써요. A Juan le veo처럼 목적어가 맨 앞에 오면 스페인어는 대명사로 한 번 더 받아 줘요.",
+					"leísmo는 여기까지예요. 여자가 직접 목적어이면 언제나 la예요: ¿A Ana? La veo mañana(아나? 내일 만나). le veo라고 하지 않아요. 사물은 마드리드에서도 언제나 lo나 la예요: ¿El coche? Lo tengo en el garaje(차요? 차고에 있어요). le tengo라고 하지 않아요. 남자가 여러 명일 때 les를 듣기도 하지만(a mis primos les veo), 격식을 갖춘 스페인어에서는 인정하지 않으니 los라고 쓰세요(a mis primos los veo, 제 사촌들을 만나요). 마드리드의 입말에는 반대 습관인 laísmo도 있어요. La digo la verdad처럼 여자가 간접 목적어일 때 la를 쓰는 거예요. 이것은 인정되지 않아요. decir(말하다), dar(주다)처럼 주거나 말하는 뜻의 동사에서는 여자도 le예요: A mi madre le digo la verdad(저는 어머니께 사실대로 말해요).",
+					"leísmo는 usted로 부르는 상대에게 아주 흔하고, 특히 가게와 식당, 사무실에서 많이 들려요: Le acompaño, señor(제가 안내해 드리겠습니다, 남자 손님에게), ¿Le ayudo?(도와드릴까요?). Lo acompaño, señor도 맞아요. 여자에게는 la를 쓰세요: La acompaño, señora. Le saludo atentamente(편지 끝의 ‘삼가 인사드립니다’) 같은 굳어진 공손한 표현에서는 usted로 부르는 여자에게도 le를 쓰는 것을 보게 될 거예요. 직접 말할 때는 la acompaño, señora가 안전해요.",
+					"스페인어 글에서 사람을 가리키는 le를 본 학습자는 이것을 너무 넓게 쓰기 쉬워요. a María le veo도 el coche le tengo도 틀려요. 직접 말할 때는 간단한 규칙 하나면 돼요. 직접 목적어 le는 lo로도 말할 수 있고 그 목적어가 남자 한 명일 때만 쓰세요. 잘 모르겠으면 lo와 la를 쓰세요. 언제나 맞아요."
+				],
+				"examples": [
+					{
+						"id": "a2-leismo-de-persona-1",
+						"text": "¿A tu hermano? No le conozco.",
+						"translation": "네 남동생? 난 걔 몰라.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-2",
+						"text": "¿A tu hermana? No la conozco.",
+						"translation": "네 여동생? 난 걔 몰라.",
+						"focus": "la",
+						"distractors": [
+							"le",
+							"lo",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-3",
+						"text": "¿El coche? Lo tengo en el garaje.",
+						"translation": "자동차요? 그건 차고에 있어요.",
+						"focus": "Lo",
+						"distractors": [
+							"Le",
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-4",
+						"text": "A Juan le veo mañana en la oficina.",
+						"translation": "후안은 내일 사무실에서 만나요.",
+						"focus": "le veo",
+						"distractors": [
+							"veo le",
+							"la veo",
+							"les veo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-5",
+						"text": "Buenos días, señor. ¿Le acompaño a su mesa?",
+						"translation": "안녕하세요, 손님. 자리까지 안내해 드릴까요?(남자 손님 한 명에게)",
+						"focus": "Le acompaño",
+						"distractors": [
+							"La acompaño",
+							"Acompaño le",
+							"Les acompaño"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-6",
+						"text": "A mis primos los veo en Navidad.",
+						"translation": "제 사촌들은 크리스마스에 만나요.",
+						"focus": "los veo",
+						"distractors": [
+							"las veo",
+							"lo veo",
+							"veo los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-7",
+						"text": "A mi madre le digo siempre la verdad.",
+						"translation": "저는 어머니께 항상 사실대로 말해요.",
+						"focus": "le digo",
+						"distractors": [
+							"la digo",
+							"lo digo",
+							"digo le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "간접 목적어 대명사: le, les",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "간접 목적어 대명사: me, te, le, nos, os, les",
+				"summary": "간접 목적어 대명사는 누구에게, 누구를 위해 하는 일인지 나타내요: me, te, le, nos, os, les. 스페인어는 그 사람을 직접 말할 때도 보통 le나 les를 그대로 써요: Le doy el libro a mi madre. 자리는 직접 목적어 대명사와 같아요.",
+				"pattern": [
+					"me, te, le, nos, os, les",
+					"Le doy el libro a mi madre. A mis amigos les mando un mensaje.",
+					"dar, decir, regalar, mandar, preguntar, explicar, enseñar + a + 사람"
+				],
+				"body": [
+					"간접 목적어는 무언가를 받는 사람, 또는 말을 듣거나 질문을 받거나 무언가를 보게 되는 사람이에요. Doy el libro a mi madre(저는 어머니께 책을 드려요)에서는 a mi madre가 간접 목적어예요. 한국어에서 ‘-에게, -한테, -께’가 붙는 사람인 경우가 많아요. 대명사는 me(나에게), te(너에게, tú로 부르는 사람), le(그에게, 그녀에게, 또는 usted로 부르는 분께), nos(우리에게), os(너희에게, 스페인에서 쓰는 vosotros의 형태: Os explico el plan, 너희에게 계획을 설명해 줄게), les(그들에게, 또는 ustedes로 부르는 분들께)예요. le와 les에는 성 구별이 없어요. le doy는 ‘그에게 줘요’도, ‘그녀에게 줘요’도, usted에게 하는 ‘드려요’도 돼요. 자리 규칙은 lo, la와 같아요. 활용된 동사 앞에 오고(Le doy el libro), 동사 원형이나 현재분사(gerundio) 뒤에 붙이거나 묶음 전체의 앞에 둬요(Voy a decirle la verdad = Le voy a decir la verdad, 그 사람에게 사실을 말할 거예요).",
+					"스페인어는 그 사람을 직접 말할 때도 대명사를 그대로 써요: Le doy el libro a mi madre. Les mando un mensaje a mis amigos(저는 친구들에게 메시지를 보내요). dar(주다), decir(말하다), regalar(선물하다), mandar(보내다), preguntar(묻다), explicar(설명하다), enseñar(보여 주다, 가르치다)와 함께 쓸 때는 이렇게 두 번 말하는 것이 보통이고, 사람이 맨 앞에 오면 반드시 이렇게 해야 해요: A mi madre le doy el libro. 받는 사람 앞에는 para가 아니라 a를 써요. para mi madre는 어머니를 위한 것이라는 뜻이지(Este regalo es para mi madre, 이 선물은 어머니를 위한 거예요), 건네주는 상대를 나타내지 않아요.",
+					"한국어 조사와 맞는 동사도 있고 맞지 않는 동사도 있어요. preguntar는 묻는 상대가 간접 목적어라서 le를 써요: Le pregunto a la profesora(저는 선생님께 여쭤봐요). 한국어의 ‘-에게/-께 묻다’와 같고, la pregunto는 틀려요. 반면에 ayudar(돕다)는 직접 목적어를 써서 여자이면 la예요: ¿Tu madre? La ayudo en la tienda(네 어머니? 내가 가게에서 도와드려). 한국어의 ‘-를 돕다’와 같아요. 남자이면 lo ayudo, 또는 스페인에서는 le ayudo라고도 해요(지난 과의 leísmo). llamar(전화하다)도 직접 목적어를 써요: La llamo esta noche(오늘 밤에 그녀에게 전화할 거예요). 한국어로는 ‘-에게 전화하다’라서 le를 고르기 쉬우니 조심하세요.",
+					"한국어에서는 ‘어머니께’라고 한 번만 말하면 되니까 한국인은 le를 빼먹기 쉬운데, 일상 스페인어에서는 어색하게 들려요. ‘-에게’를 para로 옮기는 실수(doy el libro para mi madre)도 피하세요. ayudar는 여자에게는 la ayudo가 안전하지만, 스페인에서는 le ayudo도 듣게 될 거예요. se lo doy처럼 대명사 두 개를 함께 쓰는 법은 다음 과에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Le doy el libro a mi madre.",
+						"translation": "저는 어머니께 책을 드려요.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lo",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "¿Qué le regalas a tu novio?",
+						"translation": "남자 친구에게 뭘 선물할 거야?",
+						"focus": "le",
+						"distractors": [
+							"lo",
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Chicos, ahora os explico el plan.",
+						"translation": "얘들아, 이제 너희에게 계획을 설명해 줄게.",
+						"focus": "os explico",
+						"distractors": [
+							"vos explico",
+							"explico os",
+							"vosotros explico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Voy a preguntarle a la profesora.",
+						"translation": "저는 선생님께 여쭤볼 거예요.(여자 선생님 한 분)",
+						"focus": "preguntarle",
+						"distractors": [
+							"preguntarla",
+							"preguntar la",
+							"preguntarles"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "¿Tu madre? La ayudo los sábados en la tienda.",
+						"translation": "네 어머니? 내가 토요일마다 가게에서 도와드려.",
+						"focus": "La ayudo",
+						"distractors": [
+							"Ayudo la",
+							"Ayudo a ella",
+							"Las ayudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Pablo me ha dicho la verdad.",
+						"translation": "파블로가 저에게 사실을 말해 줬어요.",
+						"focus": "me",
+						"distractors": [
+							"mí",
+							"yo",
+							"a mí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "A mis abuelos les mando una postal cada verano.",
+						"translation": "저는 여름마다 조부모님께 엽서를 한 장 보내요.",
+						"focus": "les mando",
+						"distractors": [
+							"los mando",
+							"se mando",
+							"mando les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "대명사 두 개: me lo, se lo",
+			"lesson": {
+				"id": "a2-double-pronouns",
+				"level": "a2",
+				"title": "대명사 두 개를 함께 쓰기: me lo, te la, se lo",
+				"summary": "한 동사에 간접 목적어 대명사와 직접 목적어 대명사가 함께 있으면 간접이 먼저 와요: me lo das, te la compro, nos los traen. le와 les는 lo, la, los, las 앞에서 se로 바뀌어요: se lo doy라고 하고, le lo라고는 절대 하지 않아요.",
+				"pattern": [
+					"간접 + 직접 + 동사: ¿Me lo das? Te la compro. Nos los traen.",
+					"le / les + lo, la, los, las → se lo, se la, se los, se las",
+					"Voy a dártelo. = Te lo voy a dar. Ya se lo he dado."
+				],
+				"body": [
+					"두 대명사가 함께 나오면 간접 목적어(사람)가 직접 목적어(사물)보다 먼저 와요: ¿Me das el libro?(나한테 책 줄래?) → ¿Me lo das?(나한테 그거 줄래?). Te compro la camiseta(너한테 티셔츠를 사 줄게) → Te la compro. Nos traen los platos(우리에게 접시를 가져다줘요) → Nos los traen. Os doy las llaves(너희에게 열쇠들을 줄게) → Os las doy. ‘사람이 먼저’라고 기억하면 편해요. me, te, nos, os는 언제나 lo, la, los, las 앞에 와요.",
+					"le와 les는 lo, la, los, las 앞에 올 수 없고 se로 바뀌어요. Le doy el libro → Se lo doy(그것을 그에게, 그녀에게, 또는 usted로 부르는 분께 줘요). Les mando las fotos(그들에게 사진들을 보내요) → Se las mando. le lo나 les las라는 말은 없어요. 이 se는 재귀 동사의 se가 아니라 le와 les를 대신할 뿐이에요. se는 ‘그에게’, ‘그녀에게’, ‘usted로 부르는 분께’, ‘그들에게’가 모두 될 수 있어서, 분명히 하려면 a él, a ella, a usted, a ellos를 덧붙여요: Se lo doy a ella(그것을 그녀에게 줘요).",
+					"두 대명사는 한 덩어리로 움직이고 보통의 자리 규칙을 따라요. 활용된 동사 앞에 오고, 현재완료에서도 마찬가지예요: Se lo he dado(그것을 그 사람에게 줬어요). 동사 원형이나 현재분사(gerundio)에는 둘 다 같은 순서로 붙일 수 있고, 강세 자리를 지키려고 동사에 강세 부호를 써요: dar + te + lo → dártelo, explicar + se + lo → explicárselo, contando + te + lo → contándotelo. 아니면 둘 다 묶음 전체의 앞에 둬요: Te lo voy a dar(너한테 그걸 줄 거야). 둘을 떼어 놓는 일은 없어서 te voy a darlo는 틀려요. 질문에 답할 때는 사람과 사물이 모두 대명사가 돼요: ¿Le has dado el regalo a tu hermana?(네 여동생한테 선물 줬어?) — Sí, ya se lo he dado(응, 벌써 줬어). lo가 남성인 것은 el regalo가 남성이기 때문이에요.",
+					"영어를 먼저 배운 한국인은 give it to me를 따라 사물을 앞에 두고 lo me das, la te compro라고 하기 쉬워요. 스페인어는 me lo das, te la compro예요. 한국어로 ‘나에게 그것을 줘’라고 할 때의 순서를 떠올리면 도움이 돼요. 또 하나의 대표적인 실수는 se lo 대신 le lo라고 하는 거예요. dámelo(그거 나한테 줘) 같은 명령은 나중에 명령법과 함께 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-double-pronouns-1",
+						"text": "¿El libro? Mañana te lo doy.",
+						"translation": "그 책? 내일 너한테 줄게.",
+						"focus": "te lo",
+						"distractors": [
+							"lo te",
+							"te le",
+							"lo a ti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-2",
+						"text": "—¿Le has dado el regalo a tu hermana? —Sí, ya se lo he dado.",
+						"translation": "“네 여동생한테 선물 줬어?” “응, 그거 벌써 줬어.”",
+						"focus": "se lo he dado",
+						"distractors": [
+							"le lo he dado",
+							"lo le he dado",
+							"se la he dado"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-3",
+						"text": "¿La bici nueva? Me la han regalado mis padres.",
+						"translation": "새 자전거요? 그건 부모님이 저한테 선물해 주셨어요.",
+						"focus": "Me la",
+						"distractors": [
+							"La me",
+							"Me lo",
+							"Me le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-4",
+						"text": "¿Las fotos? Se las mando ahora a tus padres.",
+						"translation": "그 사진들? 지금 네 부모님께 보내 드릴게.",
+						"focus": "Se las",
+						"distractors": [
+							"Les las",
+							"Las les",
+							"Se los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-5",
+						"text": "Es una historia muy bonita. Voy a contártela.",
+						"translation": "아주 아름다운 이야기야. 너한테 들려줄게.",
+						"focus": "contártela",
+						"distractors": [
+							"contarte la",
+							"contárlate",
+							"contarlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-6",
+						"text": "No te lo voy a explicar otra vez.",
+						"translation": "너한테 그걸 또다시 설명하지는 않을 거야.",
+						"focus": "te lo voy a explicar",
+						"distractors": [
+							"te voy a explicarlo",
+							"lo te voy a explicar",
+							"voy te lo a explicar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-7",
+						"text": "¿Las llaves? Ya os las he dejado en la mesa.",
+						"translation": "열쇠들? 너희 쓰라고 벌써 탁자 위에 놔뒀어.",
+						"focus": "os las",
+						"distractors": [
+							"las os",
+							"os les",
+							"vos las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "gustar와 같은 동사 더 보기",
+			"lesson": {
+				"id": "a2-gustar-type-verbs",
+				"level": "a2",
+				"title": "gustar와 같은 동사 더 보기: doler, apetecer, parecer, quedar",
+				"summary": "gustar처럼 쓰는 동사가 많아요. 사물이 주어이고 사람은 간접 목적어 대명사로 나타내요. 동사는 사물에 일치해요: me duele la cabeza(머리가 아파요), me duelen los pies(발이 아파요), ¿te apetece un café?(커피 한잔할래?)",
+				"pattern": [
+					"(a mí) me / te / le / nos / os / les + 사물에 일치하는 동사",
+					"Me duele la cabeza. Me duelen los pies. Nos interesa el arte. ¿Qué te parece?",
+					"interesar, molestar, preocupar, importar, doler, parecer, quedar, faltar, apetecer"
+				],
+				"body": [
+					"gustar는 이미 알지요: me gusta el café(저는 커피를 좋아해요), me gustan las tapas(저는 타파스를 좋아해요). 다른 여러 동사도 똑같은 구조예요. 문법상의 주어가 사물이라서 사물 하나나 동사 원형이면 동사가 단수, 여럿이면 복수이고, 사람은 간접 목적어 대명사로 나타내요: Me interesa la historia(저는 역사에 관심이 있어요), Me interesan los idiomas(저는 여러 언어에 관심이 있어요), Me apetece salir(나가고 싶어요). 사람을 강조하거나 분명히 하려면 a + 대명사나 이름을 덧붙여요: A Luis le molesta el ruido(루이스는 소음을 거슬려 해요). 가장 쓸모 있는 동사는 interesar(관심을 끌다), molestar(거슬리다, 방해가 되다), preocupar(걱정시키다), importar(중요하다, 상관이 있다: ¿Te importa cerrar la ventana?, 창문 좀 닫아 줄래?), faltar(없다, 모자라다: Me faltan dos euros, 2유로가 모자라요), doler(아프다, 어간의 o가 ue로 바뀜: duele, duelen), parecer(~인 것 같다, ~라고 생각되다: ¿Qué te parece el piso?, 그 아파트 어떤 것 같아? Me parece caro, 비싼 것 같아), quedar(맞다, 어울리다: Esa camisa te queda bien, 그 셔츠 너한테 잘 어울려. Los zapatos me quedan pequeños, 신발이 저한테 작아요)예요.",
+					"apetecer는 가장 스페인다운 단어 가운데 하나예요. ‘~하고 싶다, 당기다’라는 뜻이고 하루 종일 들을 수 있어요: ¿Te apetece un café?(커피 한잔할래?), Hoy no me apetece salir(오늘은 나가고 싶지 않아요), ¿Os apetece ir al cine?(너희 영화 보러 갈래?). 라틴 아메리카에서는 이럴 때 tener ganas de나 querer를 더 많이 써요.",
+					"doler를 몸의 부위와 함께 쓸 때 스페인어는 소유사가 아니라 관사를 써요. me가 이미 누구의 머리인지 알려 주기 때문이에요: Me duele la cabeza(머리가 아파요), Me duelen las piernas(다리가 아파요). ‘머리가 아파요’에서 아픈 부위가 주어인 것은 한국어도 같으니 이 구조는 낯설지 않을 거예요. 다만 스페인어에는 me가 꼭 있어야 해요. 영어의 my head hurts를 따라 mi cabeza duele라고 하거나, ‘저는 아파요’를 떠올려 yo duelo라고 하거나, 소유사를 넣어 me duele mi cabeza라고 하지 마세요. me duele la cabeza라고 하세요.",
+					"이 동사들 모두에서 가장 흔한 실수는 일치예요. 동사는 사람이 아니라 사물에 일치해요. 한국어의 ‘아파요’는 한쪽 발이든 두 발이든 모양이 같지만, 스페인어는 Me duelen los pies라고 해야 하고 me duele los pies는 틀려요. ‘우리는 가격이 걱정돼요’도 nos preocupa el precio이지 nos preocupamos el precio가 아니에요. me molesta que + 다른 동사 같은 문장은 B1에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-gustar-type-verbs-1",
+						"text": "Me duelen mucho los pies.",
+						"translation": "저는 두 발이 많이 아파요.",
+						"focus": "duelen",
+						"distractors": [
+							"duele",
+							"dolen",
+							"duelo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-2",
+						"text": "Me duele la cabeza: no voy a salir.",
+						"translation": "머리가 아파요. 그래서 안 나갈 거예요.",
+						"focus": "la",
+						"distractors": [
+							"mi",
+							"mía",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-3",
+						"text": "¿Te apetece un café?",
+						"translation": "커피 한잔할래?(친구 한 명에게)",
+						"focus": "apetece",
+						"distractors": [
+							"apeteces",
+							"apetezco",
+							"apetecen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-4",
+						"text": "¿Qué os parece el piso nuevo?",
+						"translation": "너희는 새 아파트가 어떤 것 같아?",
+						"focus": "os parece",
+						"distractors": [
+							"parecéis",
+							"os parecen",
+							"vos parece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-5",
+						"text": "Esa camisa te queda muy bien.",
+						"translation": "그 셔츠 너한테 정말 잘 어울려.",
+						"focus": "te queda",
+						"distractors": [
+							"quedas",
+							"te quedas",
+							"tú quedas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-6",
+						"text": "A mis padres les preocupa el precio de los pisos.",
+						"translation": "저희 부모님은 아파트 가격을 걱정하세요.",
+						"focus": "les preocupa",
+						"distractors": [
+							"preocupan",
+							"les preocupan",
+							"se preocupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-7",
+						"text": "Solo me faltan dos euros.",
+						"translation": "저는 딱 2유로가 모자라요.",
+						"focus": "me faltan",
+						"distractors": [
+							"me falta",
+							"falto",
+							"me faltas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"interesar",
+					"molestar",
+					"preocupar",
+					"importar",
+					"doler",
+					"parecer",
+					"quedar",
+					"faltar",
+					"apetecer"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "비교급: más que, tan como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "비교급: más que, menos que, tan como, tanto como",
+				"summary": "비교할 때는 más나 menos + 형용사, 명사, 부사 + que를 써요. ‘~만큼’은 tan + 형용사나 부사 + como, tanto, tanta, tantos, tantas + 명사 + como, 동사 + tanto como예요. mejor, peor, mayor, menor는 불규칙이고, 숫자 앞에서는 más de를 써요.",
+				"pattern": [
+					"más / menos + 형용사, 명사, 부사 + que: El AVE es más rápido que el coche.",
+					"tan + 형용사 / 부사 + como; tanto/a/os/as + 명사 + como; 동사 + tanto como",
+					"bueno → mejor, malo → peor, mayor / menor (나이); más de / menos de + 숫자"
+				],
+				"body": [
+					"‘더’와 ‘덜’은 형용사, 명사, 부사 앞에 más나 menos를 두고, 비교하는 두 번째 대상 앞에 que를 써요: El AVE es más rápido que el coche(고속 열차 AVE는 자동차보다 빨라요), Tengo menos tiempo que tú(나는 너보다 시간이 적어), Vivo más lejos que Ana(저는 아나보다 멀리 살아요). 한국어의 ‘-보다’는 명사 뒤에 붙지만 que는 앞에 와요. 또 한국어는 ‘더’ 없이 ‘너보다 커’라고 할 수 있지만 스페인어에서는 más를 빼면 안 돼요. 동사 뒤에서는 más que와 menos que가 붙어 다녀요: Mi hermano trabaja más que yo(제 남동생은 저보다 일을 많이 해요). que 뒤에는 주어 대명사 yo와 tú를 써요: más alto que yo(저보다 키가 큰). que mí는 틀려요.",
+					"‘~만큼’에는 세 가지 형태가 있어요. 형용사나 부사이면 tan... como예요: Toledo es tan bonito como Segovia(톨레도는 세고비아만큼 아름다워요), Hablo tan rápido como tú(나는 너만큼 빨리 말해). 명사이면 tanto... como이고 tanto는 명사에 일치해요: tanto dinero(그만큼 많은 돈), tanta gente(그만큼 많은 사람), tantos amigos(그만큼 많은 친구), tantas horas como(~만큼 많은 시간). 동사이면 동사 뒤에 tanto como를 써요: Mi padre trabaja tanto como mi madre(아버지는 어머니만큼 일을 많이 하세요). 흔한 실수는 두 가지예요. 하나는 tan gente como이고(tanta gente como라고 하세요), 다른 하나는 tan... que예요. tan... que는 ‘너무 ~해서 …하다’라는 뜻이에요(es tan caro que no lo compro, 너무 비싸서 안 사요).",
+					"불규칙 비교급은 네 개예요. bueno(좋은)와 bien(잘) → mejor(더 좋은, 더 잘), malo(나쁜)와 mal(나쁘게) → peor(더 나쁜, 더 나쁘게), 그리고 나이를 말할 때의 mayor(나이가 더 많은)와 menor(나이가 더 적은)예요: Este restaurante es mejor que el otro(이 식당은 다른 식당보다 좋아요), Mi hermana es mayor que yo(제 언니는 저보다 나이가 많아요). 크기를 말할 때는 más grande와 más pequeño를 쓰세요: Mi piso es más grande que el de Ana(제 아파트는 아나의 아파트보다 커요). mejor는 그 자체가 이미 비교급이라서 más mejor는 언제나 틀려요. 품질을 말할 때는 más bueno가 아니라 mejor라고 하세요(este coche es mejor, 이 차가 더 좋아요). más bueno는 착한 사람이나 맛있는 음식에만 쓰는 말이고(este pan está más bueno, 이 빵이 더 맛있어요), mejor는 언제나 안전해요.",
+					"숫자와 함께 ‘~보다 많이’, ‘~보다 적게’라고 할 때는 más de와 menos de예요: Hay más de veinte personas(스무 명이 넘게 있어요), Cuesta menos de diez euros(10유로가 안 돼요). ‘스무 명보다 많다’의 ‘-보다’를 그대로 que로 옮겨 más que veinte라고 하거나, ‘-만큼’에 tan... que를 쓰지 마세요. 스페인어는 más de veinte, tan... como예요. 최상급(el más caro, 가장 비싼 것)은 다음 과에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Mi hermano es mayor que yo.",
+						"translation": "제 남자 형제는 저보다 나이가 많아요.",
+						"focus": "que yo",
+						"distractors": [
+							"que mí",
+							"como yo",
+							"de yo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "El AVE es más rápido que el coche.",
+						"translation": "AVE(고속 열차)는 자동차보다 빨라요.",
+						"focus": "más rápido que",
+						"distractors": [
+							"más rápido de",
+							"tan rápido que",
+							"más rápido como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "En mi clase hay más de veinte personas.",
+						"translation": "우리 반에는 스무 명이 넘는 사람이 있어요.",
+						"focus": "más de",
+						"distractors": [
+							"más que",
+							"más como",
+							"mucho que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Toledo es tan bonito como Segovia.",
+						"translation": "톨레도는 세고비아만큼 아름다워요.",
+						"focus": "tan bonito como",
+						"distractors": [
+							"tan bonito que",
+							"tanto bonito como",
+							"más bonito como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "No tengo tanto tiempo como tú.",
+						"translation": "나는 너만큼 시간이 많지 않아.",
+						"focus": "tanto",
+						"distractors": [
+							"tan",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "En verano hay tanta gente como en Navidad.",
+						"translation": "여름에는 크리스마스 때만큼 사람이 많아요.",
+						"focus": "tanta",
+						"distractors": [
+							"tan",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Este restaurante es mejor que el de mi barrio.",
+						"translation": "이 식당은 우리 동네 식당보다 더 좋아요.",
+						"focus": "mejor",
+						"distractors": [
+							"más mejor",
+							"más bien",
+							"bueno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "Mi padre trabaja tanto como mi madre.",
+						"translation": "아버지는 어머니만큼 일을 많이 하세요.",
+						"focus": "tanto como",
+						"distractors": [
+							"tan como",
+							"tanto que",
+							"tan mucho como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"más",
+					"menos",
+					"tan",
+					"tanto",
+					"mejor",
+					"peor",
+					"mayor",
+					"menor"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "최상급: el más, -ísimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "최상급: el más caro, la mejor, buenísimo",
+				"summary": "최상급은 el, la, los, las + 명사 + más나 menos + 형용사 + de예요: el piso más caro del barrio(동네에서 가장 비싼 아파트). mejor와 peor는 명사 앞에 와요: la mejor paella de Valencia. ‘엄청나게’라는 뜻을 더하려면 -ísimo를 붙여요: carísimo, buenísimo, riquísimo.",
+				"pattern": [
+					"el / la / los / las + 명사 + más / menos + 형용사 + de: el piso más caro del barrio",
+					"el mejor, la peor + 명사 + de: la mejor paella de Valencia",
+					"형용사 + -ísimo: caro → carísimo, rico → riquísimo, largo → larguísimo"
+				],
+				"body": [
+					"‘가장 ~한’, ‘가장 덜 ~한’을 말할 때 스페인어는 관사와 비교급을 써요: el piso más caro(가장 비싼 아파트), la calle más bonita(가장 예쁜 거리), los meses menos fríos(가장 덜 추운 달들). 한국어의 ‘가장, 제일’에 해당하는 단어가 따로 있는 것이 아니라, 관사가 있어서 ‘더’가 ‘가장’이 되는 거예요. 명사는 관사와 más 사이에 오고 관사를 한 번 더 쓰지 않아요. el piso más caro이지 el piso el más caro가 아니에요. 명사가 없으면 el más caro, la más alta예요: Lucía es la más alta de la clase(루시아는 반에서 키가 제일 커요). 비교하는 범위는 de로 나타내요(del, de la도 써요): el piso más caro del barrio, el mejor día del año(일 년 중 가장 좋은 날).",
+					"mejor와 peor는 보통 명사 앞에 와요: la mejor paella de Valencia(발렌시아에서 가장 맛있는 파에야), el peor día de mi vida(제 인생 최악의 날). 나이에는 mayor와 menor를 써요: mi hermano mayor(저희 형, 오빠), la menor de la familia(집안에서 가장 어린 여자). mejor에 이미 ‘더 좋은’이라는 뜻이 있어서 más mejor는 언제나 틀려요.",
+					"‘엄청나게, 정말’이라는 뜻으로 스페인어는 형용사에 -ísimo를 붙이고, 이 말도 다른 형용사처럼 성과 수를 일치시켜요: caro → carísimo(비싼), guapa → guapísima(예쁜), bueno → buenísimo(좋은, 맛있는), fácil → facilísimo(쉬운). -ble는 -bilísimo가 돼요: amable → amabilísimo(친절한). 소리를 지키려고 철자가 바뀌는 것도 있어요: c → qu(rico → riquísimo, 맛있는. poco → poquísimo, 적은), g → gu(largo → larguísimo, 긴), z → c(feliz → felicísimo, 행복한). -ísimo의 첫 번째 i에는 언제나 강세 부호를 써요. muy보다 센 표현이고(caro, muy caro, carísimo), 스페인에서는 특히 음식 이야기를 할 때 아주 많이 써요: ¡Está buenísimo!(정말 맛있어요!) 둘을 함께 쓰지는 마세요. muy carísimo는 틀려요.",
+					"한국어로는 ‘반에서 가장 키가 크다’라고 하니까 ‘-에서’를 en으로 옮겨 el más alto en la clase라고 하기 쉬워요. 영어의 in도 같은 실수를 부추겨요. 스페인어는 de를 써요: el más alto de la clase. mejor에 más를 또 붙인 la más mejor도 피하세요. la mejor라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Es el piso más caro del barrio.",
+						"translation": "동네에서 가장 비싼 아파트예요.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"que el",
+							"como el"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Esta es la mejor paella de Valencia.",
+						"translation": "이것이 발렌시아에서 가장 맛있는 파에야예요.",
+						"focus": "la mejor",
+						"distractors": [
+							"la más mejor",
+							"la mejora",
+							"lo mejor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este jamón está riquísimo.",
+						"translation": "이 하몬은 정말 기막히게 맛있어요.",
+						"focus": "riquísimo",
+						"distractors": [
+							"ricísimo",
+							"riquísima",
+							"más riquísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Lucía es la más alta de la clase.",
+						"translation": "루시아는 반에서 키가 제일 커요.",
+						"focus": "la más alta",
+						"distractors": [
+							"la alta más",
+							"más alta",
+							"la mayor alta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "El viaje en autobús es larguísimo.",
+						"reading": "/el ˈβjaxe en awtoˈβus es laɾˈɣisimo/",
+						"translation": "버스 여행은 정말 엄청나게 길어요.",
+						"focus": "larguísimo",
+						"distractors": [
+							"largísimo",
+							"larguisimo",
+							"muy larguísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Diciembre y enero son los meses más fríos del año.",
+						"translation": "12월과 1월은 일 년 중 가장 추운 달이에요.",
+						"focus": "los meses más fríos",
+						"distractors": [
+							"los más fríos meses",
+							"los meses los más fríos",
+							"los meses mayor fríos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "La camarera ha sido amabilísima.",
+						"translation": "그 종업원은 정말이지 너무나 친절했어요.(여자 종업원)",
+						"focus": "amabilísima",
+						"distractors": [
+							"amablísima",
+							"amabilísimo",
+							"muy amabilísima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "강세형 소유사: mío, el tuyo",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "강세형 소유사: mío, tuyo, el nuestro",
+				"summary": "강세형 소유사 mío, tuyo, suyo, nuestro, vuestro, suyo는 소유물에 성과 수를 일치시켜요. ser 뒤에 오고(es mío, 제 거예요), 명사 뒤에 오고(un amigo mío, 제 친구 한 명), 관사와 함께 명사를 대신해요(mi casa y la tuya, 우리 집과 너희 집).",
+				"pattern": [
+					"mío, tuyo, suyo, nuestro, vuestro, suyo + -o / -a / -os / -as",
+					"ser + 소유사: Es mío. ¿Es vuestra? / 명사 + 소유사: un amigo mío",
+					"관사 + 소유사: mi coche y el tuyo; ¿Este es el vuestro?"
+				],
+				"body": [
+					"스페인어에는 짧은 소유사 mi, tu, su 말고도 강세형이 있어요: mío(내 것), tuyo(네 것, tú로 부르는 사람의 것), suyo(그의 것, 그녀의 것, 그것의 것, 그들의 것, 그리고 usted나 ustedes로 부르는 분의 것), nuestro(우리 것), vuestro(너희 것, vosotros로 부르는 사람들의 것). 형용사처럼 성과 수를 일치시키는데, 소유한 사람이 아니라 소유물에 맞춰요: mío, mía, míos, mías(강세 부호를 써요), tuyo, tuya, tuyos, tuyas 등이에요. 한국어의 ‘내 것’은 무엇을 가리키든 모양이 그대로이니 특히 신경 써야 해요. ser 뒤에서는 보통 관사 없이 써요: ¿De quién es esta chaqueta? — Es mía(이 재킷 누구 거예요? — 제 거예요). Chicos, ¿estas maletas son vuestras?(얘들아, 이 여행 가방들 너희 거야?)",
+					"명사 뒤에 오면 ‘나의 ~ 가운데 하나’, ‘너의 ~ 가운데 하나’라는 뜻이에요: un amigo mío(제 친구 한 명), una prima suya(그 사람의 사촌 한 명, 여자), unos compañeros nuestros(우리 동료 몇 명). 스페인어에서는 un amigo de mí라고 절대 하지 않아요. 굳어진 감탄 표현 ¡Dios mío!(세상에!, 맙소사!)도 이미 알지요.",
+					"관사와 함께 쓰면 앞에서 이미 말한 명사를 대신해요: Mi casa es pequeña y la tuya es grande(우리 집은 작고 너희 집은 커), Tu móvil es mejor que el mío(네 휴대폰은 내 것보다 좋아), Nuestro piso tiene dos habitaciones y el vuestro tres(우리 아파트는 방이 두 개이고 너희 아파트는 세 개야). 이때는 관사가 꼭 필요해요. mi coche es más pequeño que el tuyo(내 차는 네 것보다 작아)라고 하고, que tuyo라고는 절대 하지 않아요. ser 뒤에서는 둘 다 되지만 조금 달라요. ¿Este coche es vuestro?는 이 차의 주인이 너희인지 묻고, ¿Este coche es el vuestro?는 여러 대 가운데 어느 것이 너희 차인지 물어요. suyo는 뜻이 아주 많아서, 대신 el de él(그의 것), el de ella(그녀의 것), el de usted(usted로 부르는 분의 것)라고 하는 일이 많아요.",
+					"한국인은 ‘나의 친구’를 그대로 옮겨 un amigo de mí라고 하거나, 비교할 때 관사를 빠뜨리기 쉬워요(mi coche es más grande que tuyo). 한국어에는 관사가 없어서 ‘네 것’에 el이 필요하다는 것을 놓치기 쉽거든요. 이렇게 기억하세요. ‘제 친구 한 명’은 un amigo mío이고, 소유사가 명사를 대신할 때는 el tuyo, la mía, los nuestros예요."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "¿De quién es esta chaqueta? ¿Es tuya?",
+						"translation": "이 재킷 누구 거야? 네 거야?",
+						"focus": "tuya",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"la tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Esta noche viene a cenar un amigo mío.",
+						"translation": "오늘 밤에 제 친구 한 명이 저녁을 먹으러 와요.",
+						"focus": "un amigo mío",
+						"distractors": [
+							"un amigo de mí",
+							"un mío amigo",
+							"un amigo mi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Mi coche es más pequeño que el tuyo.",
+						"translation": "내 차는 네 것보다 작아.",
+						"focus": "el tuyo",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"el tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Chicos, ¿estas maletas son vuestras?",
+						"translation": "얘들아, 이 여행 가방들 너희 거야?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nuestro piso tiene dos habitaciones y el vuestro tres.",
+						"translation": "우리 아파트는 방이 두 개이고 너희 것은 세 개야.",
+						"focus": "el vuestro",
+						"distractors": [
+							"vuestro",
+							"la vuestra",
+							"el vosotros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Estas gafas no son mías.",
+						"translation": "이 안경은 제 것이 아니에요.",
+						"focus": "mías",
+						"distractors": [
+							"mis",
+							"míos",
+							"mía"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "Carlos y yo somos vecinos, pero mis padres viven en Bilbao y los suyos en Sevilla.",
+						"translation": "카를로스와 저는 이웃이지만, 제 부모님은 빌바오에 사시고 카를로스의 부모님은 세비야에 사세요.",
+						"focus": "los suyos",
+						"distractors": [
+							"sus",
+							"los sus",
+							"las suyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "indefinido: 규칙 동사",
+			"lesson": {
+				"id": "a2-indefinido-regular",
+				"level": "a2",
+				"title": "pretérito indefinido(단순 과거): 규칙 동사",
+				"summary": "indefinido(단순 과거)는 이미 끝난 시점에 완료된 행동을 나타내는 과거 시제예요: ayer, anoche, el lunes pasado, en 2019, hace dos años. -ar 규칙 동사는 hablé, hablaste, habló, hablamos, hablasteis, hablaron, -er와 -ir 동사는 comí, comiste, comió, comimos, comisteis, comieron이에요.",
+				"pattern": [
+					"-ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron",
+					"-er / -ir: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió...",
+					"ayer, anoche, el lunes pasado, la semana pasada, en 2019, hace dos años"
+				],
+				"body": [
+					"pretérito indefinido(단순 과거. pretérito perfecto simple이라고도 해요)는 이미 끝난 시점에 일어난 일을 말해요: Ayer hablé con mi madre(어제 어머니와 이야기했어요), Anoche cenamos en un bar(어젯밤에 우리는 바에서 저녁을 먹었어요), En 2019 viví en Londres(2019년에 런던에 살았어요), Mis padres compraron un piso hace dos años(부모님이 2년 전에 아파트를 사셨어요). 자주 함께 쓰는 시간 표현은 ayer(어제), anoche(어젯밤), anteayer(그저께), el lunes pasado(지난 월요일), la semana pasada(지난주), el año pasado(작년), en agosto(8월에), en 2019(2019년에), hace dos años(2년 전에)예요. 스페인에서 여러분이 이미 아는 현재완료는 오늘 일과 날짜를 밝히지 않는 경험에 써요. 두 시제가 과거를 어떻게 나누어 맡는지는 따로 한 과에서 배워요.",
+					"-ar 동사의 어미는 -é, -aste, -ó, -amos, -asteis, -aron이에요: hablé, hablaste, habló, hablamos, hablasteis, hablaron. -er 동사와 -ir 동사는 어미가 서로 같아요. -í, -iste, -ió, -imos, -isteis, -ieron: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió, vivimos, vivisteis, vivieron. -ar 동사와 -ir 동사의 nosotros 형태는 현재형과 모양이 같아서(hablamos, vivimos) 시간 표현을 보고 어느 시제인지 알아야 해요: Ayer hablamos con Ana(어제 우리는 아나와 이야기했어요). -er 동사는 서로 달라요: comemos(우리는 먹어요), comimos(우리는 먹었어요).",
+					"yo 형태와 él 형태는 강세가 어미에 있고 언제나 강세 부호를 써요: hablé, habló, comí, comió. 강세 부호가 없으면 다른 말이 돼요. hablo /ˈaβlo/는 ‘나는 말해요’, habló /aˈβlo/는 ‘그가, 그녀가 말했어요’예요. vosotros 형태는 -steis로 끝나요: hablasteis, comisteis, vivisteis. tú 형태로 hablastes나 comistes라고 하는 것을 듣게 되겠지만 틀린 말이에요. tú 형태는 끝에 -s가 없는 hablaste, comiste이고, vosotros 형태가 hablasteis, comisteis예요.",
+					"한국어 표준어는 강세 자리로 단어의 뜻을 구별하지 않아서, 한국인은 강세 부호를 빼먹거나 강세를 엉뚱한 곳에 두기 쉬워요. 그러면 뜻이 달라져요(hablo, habló). 또 한국어에서는 ‘오늘 먹었어요’도 ‘어제 먹었어요’도 똑같이 -았/었-이라서 두 시제를 섞어 쓰기 쉬운데, 스페인에서는 ayer, el año pasado, en 2019와 함께라면 indefinido를 써야 해요. busqué처럼 철자가 바뀌는 동사와 불규칙 동사는 이어지는 두 과에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-regular-1",
+						"text": "Ayer hablé con mi madre por teléfono.",
+						"reading": "/aˈʝeɾ aˈβle kom mi ˈmaðɾe poɾ teˈlefono/",
+						"translation": "저는 어제 어머니와 전화로 이야기했어요.",
+						"focus": "hablé",
+						"distractors": [
+							"hablo",
+							"hablí",
+							"hablié"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-2",
+						"text": "Juan llamó a su hermana anoche.",
+						"reading": "/xwan ʝaˈmo a su eɾˈmana aˈnot͡ʃe/",
+						"translation": "후안은 어젯밤에 누나에게 전화했어요.",
+						"focus": "llamó",
+						"distractors": [
+							"llamo",
+							"llamé",
+							"llamaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-3",
+						"text": "¿Vosotros cenasteis en casa el sábado pasado?",
+						"translation": "너희는 지난 토요일에 집에서 저녁 먹었어?",
+						"focus": "cenasteis",
+						"distractors": [
+							"cenastes",
+							"cenáis",
+							"cenaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-4",
+						"text": "En 2019 viví seis meses en Londres.",
+						"translation": "저는 2019년에 여섯 달 동안 런던에 살았어요.",
+						"focus": "viví",
+						"distractors": [
+							"vivé",
+							"vivo",
+							"vivi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-5",
+						"text": "Mis padres compraron un piso hace dos años.",
+						"translation": "저희 부모님은 2년 전에 아파트를 사셨어요.",
+						"focus": "compraron",
+						"distractors": [
+							"comprieron",
+							"compran",
+							"compró"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-6",
+						"text": "Ayer comimos en un bar de tapas.",
+						"translation": "어제 우리는 타파스 바에서 점심을 먹었어요.",
+						"focus": "comimos",
+						"distractors": [
+							"comemos",
+							"comiemos",
+							"comímos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-7",
+						"text": "¿A qué hora saliste ayer del trabajo?",
+						"translation": "너 어제 몇 시에 퇴근했어?",
+						"focus": "saliste",
+						"distractors": [
+							"salistes",
+							"saliestes",
+							"salaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "indefinido: 불규칙 동사",
+			"lesson": {
+				"id": "a2-indefinido-irregular",
+				"level": "a2",
+				"title": "indefinido(단순 과거): 불규칙 동사(tuve, hice, dije, fui)",
+				"summary": "자주 쓰는 동사 가운데 많은 수가 indefinido(단순 과거)에서 불규칙 어간을 쓰고, 어미에 강세 부호가 없어요: tuve, estuve, pude, puse, supe, quise, vine, hice, dije, traje, conduje. ser와 ir는 형태가 똑같고(fui, fuiste, fue...), dar는 di, dio예요.",
+				"pattern": [
+					"tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, querer → quis-, venir → vin-",
+					"어미: -e, -iste, -o, -imos, -isteis, -ieron: hice, hiciste, hizo; decir, traer: dijeron, trajeron",
+					"ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron; dar: di, diste, dio, dimos, disteis, dieron"
+				],
+				"body": [
+					"가장 자주 쓰는 동사들은 indefinido(단순 과거)에서 불규칙이에요. 특별한 어간과 따로 정해진 어미 -e, -iste, -o, -imos, -isteis, -ieron을 써요. yo 형태와 él 형태는 강세가 어간에 있어서 강세 부호를 쓰지 않아요: tener(가지다) → tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron. 같은 방식으로 estar(있다) → estuve, poder(할 수 있다) → pude, poner(놓다) → puse, saber(알다) → supe, querer(원하다) → quise, venir(오다) → vine가 되고, hacer(하다, 만들다) → hice, hiciste, hizo(소리를 지키려고 z를 써요), hicimos, hicisteis, hicieron이 돼요.",
+					"어간이 j로 끝나는 동사는 ellos 어미에서 i가 빠져요: decir(말하다) → dije, dijiste, dijo, dijimos, dijisteis, dijeron; traer(가져오다) → traje, trajeron; conducir(운전하다) → conduje, condujeron(traducir(번역하다) → traduje, tradujeron도 같아요). dijieron이나 trajieron이라는 말은 없어요.",
+					"ser(이다)와 ir(가다)는 형태가 완전히 똑같아요: fui, fuiste, fue, fuimos, fuisteis, fueron. 어느 동사인지는 문맥으로 알 수 있어요. Fue un concierto fantástico(환상적인 콘서트였어요)는 ser이고, Fue a Granada en tren(그녀는 기차로 그라나다에 갔어요)은 ir예요. ir 뒤에는 보통 a와 장소가 와요. dar(주다)는 -er, -ir 동사의 어미를 쓰지만, di와 dio는 한 음절이라서 강세 부호가 없어요: di, diste, dio, dimos, disteis, dieron.",
+					"학습자들은 규칙 동사에 이끌려 강세 부호를 붙이기 쉬운데(tuvé, hizó, estuvó), 이런 형태는 틀려요. 규칙형으로 만들어 버리거나(tenió, hació) dijieron이라고 하는 실수도 흔해요. vosotros 형태도 연습하세요. 길지만 규칙적이에요: estuvisteis, hicisteis, fuisteis. fuistes는 절대 아니에요. 어간과 철자가 바뀌는 동사는 다음 과에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-irregular-1",
+						"text": "El verano pasado estuvimos en Asturias.",
+						"translation": "우리는 지난여름에 아스투리아스에 있었어요.",
+						"focus": "estuvimos",
+						"distractors": [
+							"estamos",
+							"estuvemos",
+							"estubimos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-2",
+						"text": "Ayer no pude ir a clase.",
+						"translation": "저는 어제 수업에 갈 수 없었어요.",
+						"focus": "pude",
+						"distractors": [
+							"pudé",
+							"podí",
+							"puedo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-3",
+						"text": "¿Qué hicisteis el fin de semana?",
+						"translation": "너희 주말에 뭐 했어?",
+						"focus": "hicisteis",
+						"distractors": [
+							"hicistes",
+							"hacisteis",
+							"hizisteis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-4",
+						"text": "Marta hizo una tarta de chocolate.",
+						"reading": "/ˈmaɾta ˈiθo ˈuna ˈtaɾta ðe t͡ʃokoˈlate/",
+						"translation": "마르타가 초콜릿 케이크를 만들었어요.",
+						"focus": "hizo",
+						"distractors": [
+							"hizó",
+							"hició",
+							"hació"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-5",
+						"text": "Mis amigos me dijeron la verdad.",
+						"translation": "제 친구들이 저에게 사실을 말해 줬어요.",
+						"focus": "dijeron",
+						"distractors": [
+							"dijieron",
+							"decieron",
+							"dicieron"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-6",
+						"text": "Fue un concierto fantástico.",
+						"translation": "환상적인 콘서트였어요.",
+						"focus": "Fue",
+						"distractors": [
+							"Fué",
+							"Fui",
+							"Fuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-7",
+						"text": "Anoche fuimos al cine y luego dimos un paseo.",
+						"translation": "어젯밤에 우리는 영화관에 갔다가 산책을 했어요.",
+						"focus": "dimos",
+						"distractors": [
+							"diemos",
+							"dímos",
+							"dieramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-8",
+						"text": "¿Quién trajo el vino?",
+						"translation": "누가 와인을 가져왔어요?",
+						"focus": "trajo",
+						"distractors": [
+							"trajó",
+							"traió",
+							"traejo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener",
+					"estar",
+					"poder",
+					"poner",
+					"saber",
+					"querer",
+					"venir",
+					"hacer",
+					"decir",
+					"traer",
+					"ser",
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "indefinido: 어간과 철자의 변화",
+			"lesson": {
+				"id": "a2-indefinido-stem-spelling",
+				"level": "a2",
+				"title": "indefinido(단순 과거): 어간 변화, y, 철자 변화",
+				"summary": "어간이 바뀌는 -ir 동사는 indefinido(단순 과거)의 él, ellos 형태에서 e > i, o > u로 바뀌어요: pidió, pidieron, durmió. leer, oír, construir는 그 자리에 y를 써요: leyó, oyeron. -car, -gar, -zar 동사는 yo 형태에서 철자가 바뀌어요: busqué, llegué, empecé.",
+				"pattern": [
+					"-ir 동사, él / ellos: pedir → pidió, pidieron; sentir → sintió; dormir → durmió; morir → murieron",
+					"모음 + -er / -ir, él / ellos: leer → leyó, leyeron; oír → oyó, oyeron; construir → construyó",
+					"yo: buscar → busqué, llegar → llegué, empezar → empecé, cruzar → crucé"
+				],
+				"body": [
+					"현재형에서 어간이 바뀌는 -ir 동사는 indefinido(단순 과거)에서도 바뀌지만, él과 ellos 형태에서만 바뀌고 방식도 달라요. e는 i로, o는 u로 바뀌어요. pedir(부탁하다, 주문하다): pedí, pediste, pidió, pedimos, pedisteis, pidieron. sentir(느끼다: sintió), preferir(더 좋아하다: prefirió), repetir(반복하다: repitió), servir(음식을 내다, 쓸모가 있다: sirvió), seguir(계속하다, 따라가다: siguió), dormir(자다: durmió, durmieron), morir(죽다: murió, murieron)도 마찬가지예요. 현재형에서 어간이 바뀌는 -ar, -er 동사는 여기서는 규칙적이에요: pensar(생각하다) → pensé, pensó; volver(돌아오다) → volví, volvió; empezar(시작하다) → empezó; jugar(놀다, 경기하다) → jugó.",
+					"leer(읽다), creer(믿다), caer(떨어지다), oír(듣다), construir(짓다)처럼 어간이 모음으로 끝나면 -ió와 -ieron의 i가 y로 바뀌어요: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. leer, creer, oír의 나머지 형태에는 i에 강세 부호를 써요: leí, leíste, leímos, leísteis; oí, oíste.",
+					"é 앞에서 소리를 지키려고 yo 형태의 철자가 바뀌는 동사도 있어요. c는 qu로(buscar(찾다) → busqué, sacar(꺼내다) → saqué, tocar(만지다, 연주하다) → toqué), g는 gu로(llegar(도착하다) → llegué, pagar(돈을 내다) → pagué, jugar → jugué), z는 c로(empezar → empecé, cruzar(건너다) → crucé) 바뀌어요. 바뀌는 것은 철자뿐이고 소리는 그대로예요: busqué /busˈke/, llegué /ʝeˈɣe/. 다른 형태는 규칙적이에요: buscó, llegó, empezó.",
+					"이런 형태는 전기나 약력에 끊임없이 나와요: Lorca nació en Fuente Vaqueros y murió en 1936(로르카는 푸엔테 바케로스에서 태어나 1936년에 세상을 떠났어요). 학습자들은 현재형의 변화를 과거로 가져오거나(piensó, empiezó, vuelvió) y를 잊어버려요(leió). 반대로 변화가 필요한 -ir 동사에 원래 어간을 그대로 쓰기도 해요(pedió, dormió). 이 과에 새로운 용법은 없고, 형태만 익히면 돼요."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-stem-spelling-1",
+						"text": "Federico García Lorca murió en 1936.",
+						"translation": "페데리코 가르시아 로르카는 1936년에 세상을 떠났어요.",
+						"focus": "murió",
+						"distractors": [
+							"morió",
+							"muerió",
+							"murío"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-2",
+						"text": "En el restaurante, Ana pidió una paella.",
+						"translation": "아나는 식당에서 파에야를 하나 주문했어요.",
+						"focus": "pidió",
+						"distractors": [
+							"pedió",
+							"pidé",
+							"piedió"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-3",
+						"text": "Mi abuelo leyó todos los libros de Galdós.",
+						"translation": "저희 할아버지는 갈도스의 책을 모두 읽으셨어요.",
+						"focus": "leyó",
+						"distractors": [
+							"leió",
+							"leó",
+							"leyió"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-4",
+						"text": "Ayer llegué tarde al trabajo.",
+						"reading": "/aˈʝeɾ ʝeˈɣe ˈtaɾðe al tɾaˈβaxo/",
+						"translation": "저는 어제 직장에 늦게 도착했어요.",
+						"focus": "llegué",
+						"distractors": [
+							"llegé",
+							"llegue",
+							"lleguí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-5",
+						"text": "Los niños durmieron muy bien.",
+						"translation": "아이들은 아주 잘 잤어요.",
+						"focus": "durmieron",
+						"distractors": [
+							"dormieron",
+							"duermieron",
+							"durmeron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-6",
+						"text": "Picasso empezó a pintar muy joven.",
+						"translation": "피카소는 아주 어릴 때 그림을 그리기 시작했어요.",
+						"focus": "empezó",
+						"distractors": [
+							"empiezó",
+							"empecó",
+							"empecé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-7",
+						"text": "Los vecinos oyeron un ruido muy raro.",
+						"translation": "이웃 사람들이 아주 이상한 소리를 들었어요.",
+						"focus": "oyeron",
+						"distractors": [
+							"oieron",
+							"oyieron",
+							"oyron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-8",
+						"text": "Empecé a estudiar español en 2022.",
+						"translation": "저는 2022년에 스페인어를 공부하기 시작했어요.",
+						"focus": "Empecé",
+						"distractors": [
+							"Empezé",
+							"Empiecé",
+							"Empecí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "과거의 시간 표현: hace, desde, durante",
+			"lesson": {
+				"id": "a2-past-time-markers",
+				"level": "a2",
+				"title": "과거의 시간 표현: hace, desde, desde hace, durante",
+				"summary": "hace + 시간은 ‘~ 전에’예요: llegué hace tres años(3년 전에 왔어요). 현재형과 함께 쓰는 desde + 시점과 desde hace + 기간은 언제부터, 얼마 동안 지금까지 계속되는지 나타내요: vivo aquí desde 2020, desde hace seis años. durante는 끝난 기간의 길이를 나타내요.",
+				"pattern": [
+					"indefinido + hace + 시간: Llegué a Madrid hace tres años.",
+					"현재형 + desde + 시점 / desde hace + 기간: Vivo aquí desde 2020. Vivo aquí desde hace seis años.",
+					"durante dos años; de 2015 a 2019; al año siguiente; dos años después; ¿Cuánto tiempo hace que...?"
+				],
+				"body": [
+					"hace + 시간의 길이는 ‘~ 전에’라는 뜻이에요: Llegué a Madrid hace tres años(저는 3년 전에 마드리드에 도착했어요), Hace un rato vi a Pablo(조금 전에 파블로를 봤어요). 한국어의 ‘전에’는 시간 뒤에 붙지만 hace는 시간 앞에 와요. 문장 맨 앞에 둘 수도 있어요: Hace tres años llegué a Madrid. 짧은 대답으로도 써요: ¿Cuándo llegaste?(언제 왔어?) — Hace dos meses(두 달 전에).",
+					"과거에 시작해서 지금도 계속되는 일에는 현재형을 써요. ‘2020년부터 여기 살아요’라고 하는 한국어와 같아요. desde(~부터)는 시점과 함께 써요: Vivo en este piso desde 2020(2020년부터 이 아파트에 살아요), desde enero(1월부터), desde el lunes(월요일부터). desde hace(~ 전부터, ~째)는 시간의 길이와 함께 써요: Estudio español desde hace seis meses(6개월 전부터 스페인어를 공부하고 있어요). 보통은 ¿Cuánto tiempo hace que vives aquí?(여기 산 지 얼마나 됐어?)나 ¿Desde cuándo vives aquí?(언제부터 여기 살아?)라고 묻고, Hace seis años que vivo aquí(여기 산 지 6년 됐어요)라고 대답할 수 있어요.",
+					"이미 끝난 기간에는 durante(~ 동안)를 쓰거나 시간의 길이만 말해요: Viví en Berlín durante dos años 또는 Viví dos años en Berlín(베를린에 2년 동안 살았어요). ‘~부터 ~까지’는 de... a예요: Trabajé en un banco de 2015 a 2019(2015년부터 2019년까지 은행에서 일했어요). 이야기를 순서대로 할 때는 al año siguiente(그다음 해에), dos años después나 dos años más tarde(2년 후에)를 써요: Se casaron en 2010 y dos años después tuvieron una hija(그들은 2010년에 결혼했고 2년 후에 딸을 낳았어요). 기간을 나타내는 por dos años는 라틴 아메리카에서 흔한 표현이고, 스페인에서는 durante dos años라고 하세요.",
+					"지금도 거기 살면서 동사를 과거로 써서 Viví aquí desde hace dos años라고 하는 학습자가 있어요. 지금도 계속되면 동사는 현재형이에요: Vivo aquí desde hace dos años(2년 전부터 여기 살고 있어요). 영어를 먼저 배운 한국인은 I have lived here for two years를 따라 He vivido aquí por dos años라고 하기 쉬운데, 이럴 때는 영어가 아니라 ‘살고 있어요’라는 한국어를 떠올려 Vivo aquí desde hace dos años라고 하세요. llevar + 현재분사(llevo dos años viviendo aquí, 여기 산 지 2년째예요)는 B1에서 배워요."
+				],
+				"examples": [
+					{
+						"id": "a2-past-time-markers-1",
+						"text": "Llegué a Madrid hace tres años.",
+						"translation": "저는 3년 전에 마드리드에 도착했어요.",
+						"focus": "hace",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-2",
+						"text": "Vivo en este piso desde 2020.",
+						"translation": "저는 2020년부터 이 아파트에 살고 있어요.",
+						"focus": "desde",
+						"distractors": [
+							"desde hace",
+							"hace",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-3",
+						"text": "Estudio español desde hace seis meses.",
+						"translation": "저는 6개월 전부터 스페인어를 공부하고 있어요.",
+						"focus": "Estudio",
+						"distractors": [
+							"Estudié",
+							"Estudiaré",
+							"Estudiando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-4",
+						"text": "Viví en Berlín durante dos años.",
+						"translation": "저는 베를린에 2년 동안 살았어요.(지금은 살지 않음)",
+						"focus": "durante",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-5",
+						"text": "¿Cuánto tiempo hace que trabajas aquí?",
+						"translation": "너 여기서 일한 지 얼마나 됐어?",
+						"focus": "hace que",
+						"distractors": [
+							"hace de",
+							"es que",
+							"desde hace que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-6",
+						"text": "Trabajé en un banco de 2015 a 2019.",
+						"translation": "저는 2015년부터 2019년까지 은행에서 일했어요.",
+						"focus": "de 2015 a 2019",
+						"distractors": [
+							"en 2015 a 2019",
+							"hace 2015 a 2019",
+							"durante 2015 a 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-7",
+						"text": "Se casaron en 2010 y dos años después tuvieron una hija.",
+						"translation": "그들은 2010년에 결혼했고 2년 후에 딸을 낳았어요.",
+						"focus": "después",
+						"distractors": [
+							"hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hace",
+					"desde",
+					"durante",
+					"después"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "스페인식 현재완료와 indefinido",
+			"lesson": {
+				"id": "a2-perfecto-vs-indefinido",
+				"level": "a2",
+				"title": "현재완료냐 indefinido냐: 스페인의 규칙",
+				"summary": "스페인에서는 시간이 결정해요. 지금을 포함하는 기간(hoy, esta mañana, este año, últimamente)과 때를 밝히지 않는 경험에는 현재완료를, 이미 끝난 시간(ayer, el año pasado, en agosto, hace un mes)에는 indefinido(단순 과거)를 써요.",
+				"pattern": [
+					"hoy, esta mañana, esta semana, este verano, este año, últimamente → he ido",
+					"ayer, anoche, la semana pasada, el año pasado, en agosto, hace un mes → fui",
+					"Esta semana he ido al Prado. / La semana pasada fui al Prado."
+				],
+				"body": [
+					"이제 과거 시제를 두 개 알게 됐어요. pretérito perfecto(현재완료)와 indefinido(단순 과거)예요. 한국어로는 둘 다 ‘갔어요’처럼 -았/었-으로 옮길 때가 많아서 한국어만 보고는 고를 수 없어요. 스페인에서는 주로 어느 시간을 이야기하느냐에 따라 골라요. hoy(오늘), esta mañana(오늘 아침), esta semana(이번 주), este verano(이번 여름), este año(올해), últimamente(최근에)처럼 지금 이 순간을 포함하는 기간이면 현재완료를 써요. 다만 그 기간이 아직 계속된다고 느낄 때 그래요(10월에 말하는 este verano에는 보통 indefinido를 써요): Esta semana he ido al Prado(이번 주에 프라도 미술관에 갔어요). ayer(어제), anoche(어젯밤), la semana pasada(지난주), el año pasado(작년), en agosto(8월에), hace un mes(한 달 전에)처럼 기간이 끝났으면 indefinido를 써요: La semana pasada fui al Prado(지난주에 프라도 미술관에 갔어요). 같은 장소에서 한 같은 행동인데도 시간 표현에 따라 시제가 바뀌어요.",
+					"시간 표현이 없으면 무엇을 말하려는지 생각해 보세요. alguna vez(한 번이라도), nunca(한 번도 ~ 않다), dos veces(두 번)와 함께 지금까지 살면서 겪은 경험을 말할 때는 현재완료를 써요: ¿Has estado alguna vez en Japón?(일본에 가 본 적 있어?) 이미 끝난, 언제인지 아는 때의 한 번의 일이면 indefinido를 써요: Estuve en Japón en 2018(2018년에 일본에 있었어요). 방금 일어난 새 소식에도 스페인에서는 시간 표현이 없어도 현재완료를 써요: ¡Se ha roto la tele!(텔레비전이 고장 났어요!), ¡Ha ganado el Madrid!(레알 마드리드가 이겼어요!) ya(이미)와 todavía no(아직 안)는 끝난 시간을 밝히지 않으면 보통 현재완료와 함께 써요: Todavía no he terminado(아직 안 끝냈어요).",
+					"이것이 마드리드와 스페인 대부분 지역의 체계예요. 갈리시아, 아스투리아스, 카나리아 제도, 라틴 아메리카에서는 오늘 일에도 indefinido를 더 즐겨 써요: Esta mañana fui al médico(오늘 아침에 병원에 갔어요). 그곳에서는 그게 보통이에요. 마드리드에서는 오늘 일에 현재완료를 쓰는 것이 보통이에요. 아침이 다 지나갔다고 느낄 때 esta mañana에 indefinido를 쓰는 것을 들을 수도 있지만 덜 자연스럽게 들리니, 이 강좌에서는 스페인의 체계를 쓰세요.",
+					"영어를 먼저 배운 한국인은 영어를 기준으로 고르기 쉬워요. I went to the doctor this morning을 따라 fui esta mañana라고 하면 마드리드가 아니라 라틴 아메리카나 갈리시아의 말씨가 돼요. I have lived here since...를 he vivido로 옮기는 것도 실수예요. 스페인어는 여기에 현재형을 써요(vivo aquí desde..., ~부터 여기 살아요). 반대로 모든 과거에 현재완료를 쓰는 실수도 있어요. Ayer he ido al cine는 스페인에서 틀린 문장이에요. Ayer fui al cine(어제 영화관에 갔어요)라고 하세요."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-vs-indefinido-1",
+						"text": "La semana pasada fui al Prado con mis padres.",
+						"translation": "저는 지난주에 부모님과 함께 프라도 미술관에 갔어요.",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-2",
+						"text": "Esta semana he ido dos veces al gimnasio.",
+						"translation": "저는 이번 주에 헬스장에 두 번 갔어요.",
+						"focus": "he ido",
+						"distractors": [
+							"he fui",
+							"he iba",
+							"hay ido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-3",
+						"text": "¡Se ha roto la tele!",
+						"translation": "텔레비전이 고장 났어요!",
+						"focus": "ha roto",
+						"distractors": [
+							"ha rompido",
+							"ha rota",
+							"es roto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-4",
+						"text": "Estuve en Japón en 2018.",
+						"translation": "저는 2018년에 일본에 있었어요.",
+						"focus": "Estuve",
+						"distractors": [
+							"He estado",
+							"Estoy",
+							"Estuvé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-5",
+						"text": "¿Habéis probado alguna vez el pulpo a la gallega?",
+						"translation": "너희 갈리시아식 문어 요리를 한 번이라도 먹어 본 적 있어?",
+						"focus": "alguna vez",
+						"distractors": [
+							"ayer",
+							"el año pasado",
+							"en 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-6",
+						"text": "Últimamente he dormido muy mal.",
+						"translation": "저는 최근에 잠을 정말 못 잤어요.",
+						"focus": "Últimamente",
+						"distractors": [
+							"Ayer",
+							"El mes pasado",
+							"Hace un año"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-7",
+						"text": "Hace un mes empecé un curso de cocina.",
+						"translation": "저는 한 달 전에 요리 강좌를 듣기 시작했어요.",
+						"focus": "empecé",
+						"distractors": [
+							"he empezado",
+							"empiezo",
+							"empezé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-8",
+						"text": "Este verano hemos estado en Menorca.",
+						"translation": "우리는 이번 여름에 메노르카에 다녀왔어요.",
+						"focus": "hemos estado",
+						"distractors": [
+							"habemos estado",
+							"hemos estados",
+							"somos estado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

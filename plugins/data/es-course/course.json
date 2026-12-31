@@ -2076,8 +2076,11 @@
    "fr": "es-grammar-fr",
    "hr": "es-grammar-hr",
    "it": "es-grammar-it",
+   "ja": "es-grammar-ja",
+   "ko": "es-grammar-ko",
    "pt": "es-grammar-pt",
-   "ru": "es-grammar-ru"
+   "ru": "es-grammar-ru",
+   "zh": "es-grammar-zh"
   }
  },
  "skip": [

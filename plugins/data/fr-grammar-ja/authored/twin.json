@@ -1,0 +1,11 @@
+{
+	"of": "fr",
+	"heading": "# French grammar explained in Japanese — coverage",
+	"source": "French grammar explained in Japanese, for Japanese speakers: the lessons of fr-grammar under the same ids, with the same examples. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\nregional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\nFrance Education International text is reproduced: the selection and order of grammar points per level are\nqinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\nwritten by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\nperson (REVIEW.md).",
+	"levels": {
+		"sounds": "音とつづり",
+		"a1": "レベル A1 · はじめての文",
+		"a2": "レベル A2 · 毎日のフランス語",
+		"b1": "レベル B1 · なめらかに話す"
+	}
+}

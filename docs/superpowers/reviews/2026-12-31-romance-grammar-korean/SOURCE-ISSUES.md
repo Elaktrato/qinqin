@@ -1,0 +1,126 @@
+- es b1-future-probability title: "en el atasco" vs "en un atasco" everywhere else (all twins too)
+- es b1-subjunctive-doubt body 2: "Dudar always takes the subjunctive" too absolute (no dudo (de) que + indicative)
+- es a2-imperative-negative body 2: "Dar loses its accent: no des, no deis" holds for tú/vosotros only (usted: no dé)
+- es sounds-stress-accent body 3: "Today's spelling writes solo and este without a tilde" slightly absolute (RAE 2023: optional where the writer sees ambiguity; verify first)
+- es a2-leismo-de-persona summary: "For women and things it is always la and lo" hides that feminine things take la
+- es a1-question-words last body paragraph + example 7 reading /ˈpoɾke/: porque is unstressed in connected speech (verify the pack's IPA convention first)
+- es a1-estar body 1: list of accented forms está, están, estás leaves out estáis
+- es a1-ir-contractions body 3: says the first contrast example corrects "voy en pie" too, but it only shows al
+- es a2-indefinido-stem-spelling body 1: accented i list names leer, creer, oír, not caer (incomplete)
+- es b1-subjunctive-time body 1: question word "Cuando" without accent (cuándo)
+- es b1-relative-subjunctive body 3: "After alguien and nadie ... the a is always there" (a stands before them, and only as object)
+- es b1-si-clauses body 2: "Como si is always followed by the imperfect subjunctive" (pluperfect for earlier events)
+- es a1-telling-time body 2: "you always count from the hour that has passed" contradicts menos cuarto / menos diez
+- es sounds-vowels body 4: "every vowel you see is pronounced", but u is silent in que/qui/gue/gui
+- es sounds-r-rr pattern 1, body 1: names word-final r only, not r before a consonant (árbol, carta)
+- es sounds-diphthongs summary, pattern 3, body 3: "a tilde on i or u splits the pair" does not hold for i + u (cuídate, lingüística)
+- es b1-por-para-extended body 1: "estar para + infinitive" said to cover "not in the mood for", but No estoy para bromas has a noun
+- es a1-question-words summary, body 1: "the verb comes straight after them" (¿Cuántas personas sois?, ¿Qué día es hoy?)
+- es a1-adjective-agreement summary, body 1: "adjectives in a consonant have one form for both genders" (española, inglesa, trabajadora)
+- es sounds-stress-accent body 1: "every word of two or more syllables has one stressed syllable" (-mente adverbs, unstressed para)
+- es sounds-c-z-s pattern 2: s "never a buzzing z" (often voiced before a voiced consonant: mismo, desde; body 4 limits it correctly)
+
+Italian (from here on: reported by writers and reviewers from their own knowledge; check before fixing the source)
+- it sounds-stress body 1: "the form for loro keeps the stress of the singular": present only (parlerà / parleranno)
+- it sounds-stress body 1, pattern 3: final-stressed words "always carry a written accent": only two or more syllables, vowel-final
+- it sounds-c-g pattern 1, body 1: c, g "hard before a consonant": not gli, gn
+- it sounds-s-z body 2: "-ese" voiceless: francese, cortese, marchese, palese traditionally /z/
+- it sounds-h-qu body 3: "cu, mostly before uo" should be "c before uo"; "q is always followed by u" (Iraq, Qatar); "only soqquadro has qq" (beqquadro)
+
+French (reported by writers and reviewers from their own knowledge; check before fixing the source)
+- fr b1-pronominal-verbs pattern 3, body 3: participle agrees "only when se is the direct object": not for passive-sense and essentially pronominal verbs
+- fr b1-faire-causatif body 2: "object pronouns go before faire": not in the affirmative imperative (Fais-les entrer)
+- fr b1-faire-causatif body 3: laisser + infinitive "built in the same way": a noun can stand between (laisser les enfants jouer)
+- fr b1-mise-en-relief body 1: French stress "cannot do that": accent d'insistance exists
+- fr b1-adverbs-nuance body 3: the actually / actuellement warning is given twice
+- fr b1-subjonctif-uses body 3: "needs two different subjects": only after will, feeling, need (own example: Bien que je sache..., je préfère)
+- fr b1-plus-que-parfait body 1: with être the participle "agrees with the subject": not always for pronominal verbs (elles s'étaient parlé)
+- fr b1-passive bodies 1, 4: "only a verb with a direct object": obéir, désobéir, pardonner
+- fr sounds-consonants body 4: h in ph/th "only marks a Greek word", with thé as an example
+- fr sounds-c-g body 1: "before a consonant c is /k/, g is /ɡ/" omits ch, gn; body 3 "qu are always /k/" (aquarium); body 2, pattern 3 gu before e/i (aiguille)
+- fr sounds-accents body 1, sounds-vowels body 2: "é is always closed" (médecin, événement)
+- fr sounds-elision body 4: contradicts the exceptions of body 3 (fais-le entrer, le onze, le oui)
+- fr sounds-nasal-vowels body 3: exceptions incomplete (ennemi, amen, film)
+- it b1-subjunctive-conjunctions summary, pattern: "anche se takes the indicative": only real or possible events (anche se piovesse)
+- it b1-relative-extended: il quale as subject only in clauses set off by a comma; "only quello che and ciò che" (quel che, quanto)
+- it b1-subjunctive-impersonal: "a particular person" does not fit È possibile che stasera nevichi
+- it a2-direct-object-pronouns body 4: "after the verb only lui, lei, loro" contradicts body 2 (chiamarlo, eccolo)
+- it a2-direct-object-pronouns, a2-indirect-object-pronouns, a2-combined-pronouns: "before a conjugated verb" ignores the imperative (chiamalo, dammelo)
+- it a2-indirect-object-pronouns body 4: "le is only to her" (direct plural le); a2-combined-pronouns body 2: "nobody finds this ambiguous"
+- fr a1-question-words body 3: "at the start it is qu'est-ce que": only as object (subject: qu'est-ce qui)
+- fr a1-adjective-position body 2: "une jolie petite maison" is no example of one adjective on each side
+- fr a1-subject-pronouns body 1, summary: "never leaves the subject pronoun out": imperative (Allons-y !)
+- fr a1-contractions body 3: les clés de la voiture contains no contraction
+- fr a1-prepositions-place body 2: du with masculine countries: not before a vowel (d'Iran); body 1, pattern: en before a vowel: singular only (aux États-Unis)
+- fr a1-days-dates body 4: hiver starts with a mute h, not a vowel; body 3: "without an ending": not le 1er
+- fr a1-reflexive-verbs body 3: pronoun "always right before the verb": not lève-toi
+- fr a1-imperative body 2: "other verbs keep their tu form": ouvre, offre
+- fr a1-stressed-pronouns body 1: elles missing from the list
+- fr a1-modal-verbs body 1: "the vowel changes in the ils form" only against nous/vous; body 4: puis "only in this inverted question" (je puis)
+- it a1-modal-verbs body 2: volerei "does not exist" (conditional of volare); example 8: più piano also "more quietly"
+- it a1-articulated-prepositions body 1: l' missing from the doubled forms (dell', all')
+- it a1-possessives body 1: "with a demonstrative or a number the article goes" (i miei due colleghi)
+- it a1-time body 1: "the one exception is one o'clock" (è mezzogiorno, è mezzanotte)
+- it a1-stare-gerund body 2: "only right now" (in questi giorni sto leggendo)
+- it a1-stare-per pattern 2 "ad before a vowel" contradicts body 2
+- it a1-passato-prossimo-avere body 3: participle "straight away" (ho già mangiato)
+- it a1-frequency-adverbs body 2, summary: "mai needs non": not in questions meaning ever
+- it a1-definite-articles body 1: lo zucchero listed as s + consonant
+- it a1-adjectives body 3: "before the noun buono shortens to buon": only where un stands
+- it a1-numbers summary, body 2: "one word, however long": not from un milione up
+- it a1-negation body 2: "non... mai, non... niente the only correct way" contradicts body 3 (Niente è impossibile)
+- it a1-irregular-present-1 body 2: andare "in with countries" (a Cuba, negli Stati Uniti)
+- it a1-present-ere-ire body 2: "the spelling of the stem never changes": regular verbs only
+- it a1-gender-nouns body 3: la ragazza among nouns whose gender cannot be guessed from the meaning
+- it a2-reflexive-reciprocal body 2: conoscersi "in the past": passato prossimo only; body 4: sposare + object "as a priest does" (ho sposato Anna)
+- it a2-ci-ne-more body 3: avere with lo, la "almost always takes ci": only avere = possess
+- it a2-adverbs-mente body 4: ho mangiato già is marked, not wrong
+
+Portuguese (reported by writers and reviewers from their own knowledge; check before fixing the source)
+- pt sounds-stress body 3: acute on i, u "shows a syllable of its own": only next to a vowel (táxi, útil)
+- pt sounds-ipa body 2: "every final -o is /u/": unstressed only (avô, só)
+- fr a2-negation-more: un/du/des become de after jamais, plus: only before a direct object
+- fr a2-cest-il-est body 2: adjective list reads as if for facile à + infinitive
+- fr a2-il-faut body 4: "nous faut does not exist" (il nous faut is correct)
+- fr a2-demonstrative-pronouns body 4: "c'est Marc's" is no real form
+- fr a2-passe-compose-etre body 3, summary: reflexive agreement "has one exception" (ils se sont parlé)
+- fr a2-direct-object-pronouns body 4: "after the verb only the stressed pronouns" contradicts body 2 (Prends-le !)
+- fr a2-adverbs-ment body 1: masculine in a vowel + -ment (follement, nouvellement, énormément)
+- fr a2-relative-ou-dont body 1: où for chez + person (chez qui)
+- pt a1-gostar-de body 1: "always comes after de" (gostar que + conjuntivo)
+- pt a1-time body 3: "singular only for one o'clock", "all other hours take às": meio-dia, meia-noite
+- pt a1-prepositions-place body 1: em "always joins" the article: not before the subject of an infinitive clause (minor)
+- pt b1-ser-estar-3 body 2: "never drop com after estar" contradicts Está frio
+- pt b1-cause-concession body 2: apesar de is a prepositional phrase
+- it sounds-stress summary: same accent rule as body 1; it sounds-gl-gn-sc pattern 3, body 2: "sci + a, o, u: i silent" (scia, sciare, sciatore)
+- pt a1-contractions-a-por: "a joins... never a o", "por o never": definite article only
+- pt b1-personal-infinitive body 1: accents of -air/-uir forms missing (saíres, construíres); b1-mesoclisis body 2: "nobody says dar-lhe-ei" (minor)
+- it b1-suffixes body 1: "-co, -go keep the hard sound with an h": only before e, i (amicone)
+- it b1-reported-speech-past body 3: "do not use a subjunctive after dire": possible after a negated main verb
+- it a2-avere-or-essere body 1: "a verb with a direct object always takes avere" contradicts body 2 (mi sono lavato le mani)
+- it a1-days-dates summary, pattern 1: "lunedì alone means this Monday": last Monday with a past tense (minor; also in the Korean)
+- fr b1-time-clauses summary: "après + infinitive": needs the past infinitive (its own body 3)
+- fr sounds-vowels body 3: "au = closed /o/" (restaurant, Paul); eu open before a pronounced consonant "except /z/" (neutre, meute, jeûne)
+- fr sounds-nasal-vowels body 3: "the n is said" should be "the n or m"
+- fr sounds-rhythm body 2: appartement as an e "after a single consonant" (it follows /ʁt/)
+- fr b1-subjonctif-forms body 4: "-er verbs sound and look like the present": not aller
+- fr b1-subjonctif-opinion body 3: il semble que listed as always, then as "usually" subjonctif
+- fr b1-relative-lequel body 4: "the reason I left" is no stranded preposition
+- fr a2-indefinites body 3: tout "is followed by the article": also a possessive or demonstrative (tous mes amis)
+- fr a1-days-dates summary, body 2: "with le, it means every week": not le samedi 14 juillet
+- pt a1-numbers body 2: "from 101 on it becomes cento": 101 to 199 only (duzentos)
+- pt a2-direct-pronouns body 3: "o after -r, -s, -z is always lo" (quere-o)
+- pt a2-indirect-pronouns body 3: lhe "only for verbs with a" (Lavei-lhe o cabelo); a2-prepositional-pronouns body 1: exceptions incomplete (salvo, segundo)
+- pt sounds-weak-e pattern 2, body 2: initial e before s is /ɨ/ only before a further consonant (esófago)
+- pt sounds-nasal body 2: before /k/, /ɡ/ the consonant that slips in is /ŋ/ (cinco)
+- pt a1-contractions-a-por bodies 1, 2: "never" (por o João estar doente, por o ver); a1-adjectives body 1: one-form -or adjectives incomplete (anterior, superior)
+- pt a2-obligation body 1: "only the verb precisar takes de" (ter de)
+- pt a2-por-para body 2: por "always joins" the article (minor)
+- pt a2-indefinites summary, body 2: não with ninguém, nada: not after another negative (Nunca vi ninguém); "without não, use alguém" contradicts Ninguém sabe
+- fr b1-indefinites-more body 3: n'importe "without ne", but its example Ne parle pas à n'importe qui has ne
+- it a1-questions summary, body 3: "the verb follows right after the question word" (Quanti anni ha tua sorella?, A che ora parte il treno?)
+- fr a2-superlatives body 4: "before an adjective French needs the article" (mon plus beau souvenir)
+- fr a2-pronoun-y body 3: "in front of avoir (j'y suis allé)": the example has être
+- fr a2-passe-compose-etre body 1: irregular participles leave out devenir, revenir
+- it b1-infinitive-uses body 1: "after prepositions, Italian always uses the infinitive": verbs only (minor)
+- it b1-subjunctive-imperfect-uses summary: "main verb in the present, subjunctive is present": same time only (Penso che sia già partito) (minor)

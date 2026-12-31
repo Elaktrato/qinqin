@@ -1,0 +1,2682 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "主语代词：tu 与 Lei，代词的省略",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "主语人称代词：io、tu、lui、lei、Lei，以及何时省略",
+				"summary": "意大利语每个人称都有代词；对一个人说“你”有两种说法：tu（非正式）和 Lei（正式，动词用 lei 的形式）。对几个人说 voi。动词词尾已经表明了人称，所以代词通常省略：sono di Roma。",
+				"pattern": [
+					"io, tu, lui / lei / Lei, noi, voi, loro",
+					"对一个人：tu（非正式），Lei（正式，动词同 lui / lei）；对几个人：voi",
+					"Sono inglese（一般不说 Io sono inglese，除非强调 io）"
+				],
+				"body": [
+					"主语人称代词有：io（我）、tu（你）、lui（他）、lei（她）、noi（我们）、voi（你们）和 loro（他们／她们）。io 用小写，只有在句首才写成 Io。loro 不分男女，男性、女性和男女混合的群体都用它：Anna e Marco? Loro sono a casa。意大利语没有作主语的“它”：主语干脆不说，所以“这很好”是 È bello，“下雨了”是 Piove，这和汉语“下雨了”不需要主语很像。在旧书和正式的书面语中，你会看到 egli、ella（他、她）以及指物的 esso、essa、essi、esse；今天的口语和一般书面语都用 lui、lei 和 loro。",
+					"对一个人说话时，要在 tu 和 Lei 之间选择。tu 用于家人、朋友、孩子、同龄的年轻人、同学，在许多工作单位也用于同事。Lei 用于不认识的成年人、店员、公务人员、医生、年长的邻居、大学教授。这和汉语“你”与“您”的区分很相似，但有一个重要区别：Lei 和 lei（她）是同一个词，动词也用同样的第三人称单数形式，不管对方是男是女：Come stai?（tu），但 Come sta?（Lei），对男士也一样：Signor Rossi, Lei è di Milano? 在书信和电子邮件中常写成大写的 L。意大利人说 dare del tu 和 dare del Lei（用 tu／用 Lei 称呼某人），通常由年长者或上司提议改用 tu：Ci diamo del tu? 对几个人说话时，即使在正式场合也用 voi：Buongiorno, signori, che cosa prendete? 正式的复数 Loro 只在非常讲究礼仪的服务场合还能听到。南方一些地方的老年人仍把 voi 用作对一个人的敬称，这是地方用法，你不要模仿。",
+					"由于每个动词词尾都表明人称，代词通常省略：Sono inglese. Parlo un po' di italiano. 汉语习惯说“我是……”“我会说……”，如果把这个习惯带进意大利语，在每个动词前都加 io，听起来就过分突出自己，好像每次都在强调“我”。以下情况才用代词：对比（Io sono di Roma, lui è di Napoli）、强调、单独作回答（Chi parla tedesco? Io!）、在 e 后面构成简短问句（E tu?）、在 anche 后面（anch'io，我也是），以及放在动词后面强调由谁来做（Pago io，我来付钱）。“是我”说 Sono io，动词和 io 一致；È me 是错的。"
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ciao, Marco! Io sto bene. E tu, come stai?",
+						"translation": "嗨，马可！我很好。你呢，你好吗？",
+						"focus": "tu",
+						"distractors": [
+							"ti",
+							"voi",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Buongiorno, signora Bianchi. Lei come sta?",
+						"translation": "早上好，比安基太太。您好吗？",
+						"focus": "Lei",
+						"distractors": [
+							"tu",
+							"voi",
+							"loro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Sono inglese, ma abito a Firenze.",
+						"translation": "我是英国人，不过我住在佛罗伦萨。",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"Siamo",
+							"Siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "— Chi parla tedesco? — Io!",
+						"translation": "“谁会说德语？”“我！”",
+						"focus": "Io",
+						"distractors": [
+							"Me",
+							"Mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Io sono di Roma. E Marco? Lui è di Napoli.",
+						"translation": "我是罗马人。马可呢？他是那不勒斯人。",
+						"focus": "Lui",
+						"distractors": [
+							"Lei",
+							"Loro",
+							"Lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ragazzi, voi siete di qui?",
+						"translation": "伙计们，你们是本地人吗？",
+						"focus": "voi",
+						"distractors": [
+							"loro",
+							"tu",
+							"Lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "— Chi è? — Sono io, Paolo!",
+						"translation": "“谁呀？”“是我，保罗！”",
+						"focus": "io",
+						"distractors": [
+							"me",
+							"mi",
+							"lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Anna e Luca? Loro abitano a Torino.",
+						"translation": "安娜和卢卡？他们住在都灵。",
+						"focus": "Loro",
+						"distractors": [
+							"Voi",
+							"Lui",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Essere：你是谁、在哪里",
+			"lesson": {
+				"id": "a1-essere",
+				"level": "a1",
+				"title": "Essere：你是谁、在哪里（sono, sei, è, siamo, siete, sono）",
+				"summary": "Essere（是）用来说你是谁、从哪里来、是什么样的人：Sono Anna, sono di Torino, sono italiana。国籍用小写字母，并且要和人的性、数一致。È（是）带重音符号，不带符号的 e 意思是“和”。",
+				"pattern": [
+					"io sono, tu sei, lui / lei / Lei è, noi siamo, voi siete, loro sono",
+					"Sono di Bristol. Sono inglese. Sono insegnante. Sono a casa.",
+					"è（是）带重音符号，e（和）不带：Luca è alto e simpatico."
+				],
+				"body": [
+					"Essere 是不规则动词：sono（我是）、sei（你是）、è（他／她／它是；Lei è，您是）、siamo（我们是）、siete（你们是）、sono（他们是）。sono 既是“我是”，也是“他们是”，要靠上下文或主语来区分：Sono stanco（我累了），I bambini sono stanchi（孩子们累了）。è 一定要写重音符号，因为不带符号的 e 意思是“和”。它的大写形式是 È，而不是加撇号的 E'；这种写法在不认真的文字里常能见到，不要模仿。",
+					"用 essere 说你是谁、从哪里来。说城市用 essere di：Sono di Manchester, Siamo di Vienna。说国家一般用国籍形容词，它要和你的性别一致：男性说 Sono italiano, tedesco, americano, spagnolo；女性说 Sono italiana, tedesca, americana, spagnola。以 -e 结尾的国籍形容词男女同形：inglese, francese, cinese, giapponese。国籍和语言名称都用小写字母：un ragazzo inglese, parlo inglese。说职业时通常不用冠词，这和汉语“我是老师”一样：Sono insegnante, Marta è medico；但职业前有形容词时就要用冠词：È un bravo medico。essere 也用来描述人和事物：La casa è grande, Gli esercizi sono facili。注意：汉语说“房子很大”，形容词前不用“是”，意大利语的形容词前却一定要有 essere；La casa grande 只是“那栋大房子”，不是一个句子。",
+					"essere 还表示某人或某物在哪里：Sono a casa, Marco è in ufficio, Dove sei? 汉语这里用“在”而不用“是”，意大利语都用 essere。年龄用 avere（Ho trent'anni，绝不说 Sono trenta）；问别人身体或近况怎么样用 stare：Come stai? 而 Come sei? 问的是一个人是什么样的人，不是他感觉如何。和平常一样，代词省略（Sono di Bari），只有对比时才说出来：Lei è di Bari, io sono di Lecce。"
+				],
+				"examples": [
+					{
+						"id": "a1-essere-1",
+						"text": "Mi chiamo Giulia e sono di Perugia.",
+						"translation": "我叫朱莉娅，是佩鲁贾人。",
+						"focus": "sono",
+						"distractors": [
+							"sei",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-2",
+						"text": "Sarah è inglese.",
+						"translation": "萨拉是英国人。",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"sei",
+							"ha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-3",
+						"text": "Voi siete di Milano, ragazzi?",
+						"translation": "伙计们，你们是米兰人吗？",
+						"focus": "siete",
+						"distractors": [
+							"sono",
+							"siamo",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-4",
+						"text": "Noi siamo americani, di Boston.",
+						"translation": "我们是美国人，从波士顿来。",
+						"focus": "siamo",
+						"distractors": [
+							"sono",
+							"siete",
+							"è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-5",
+						"text": "— Dove sei? — Sono in ufficio.",
+						"translation": "“你在哪儿？”“我在办公室。”",
+						"focus": "Sono",
+						"distractors": [
+							"Sei",
+							"È",
+							"Ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-6",
+						"text": "Lei è di qui, signora?",
+						"translation": "夫人，您是本地人吗？",
+						"focus": "è",
+						"distractors": [
+							"sei",
+							"sono",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-7",
+						"text": "Paolo e Marta sono medici.",
+						"translation": "保罗和玛尔塔是医生。",
+						"focus": "sono",
+						"distractors": [
+							"è",
+							"siamo",
+							"siete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-essere-8",
+						"text": "È tardi, andiamo!",
+						"translation": "很晚了，我们走吧！",
+						"focus": "È",
+						"distractors": [
+							"E'",
+							"Sei",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essere"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "名词的性：-o、-a、-e 及例外",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "名词的性：阳性 -o，阴性 -a，-e 两者皆有，以及例外（la mano, il problema）",
+				"summary": "意大利语每个名词都是阳性或阴性，没有中性。以 -o 结尾的名词大多是阳性，以 -a 结尾的大多是阴性，但以 -e 结尾的两种都有，所以每个名词都要连同冠词一起记：il pane, la notte。有几个常用词不守规则：la mano, il problema。",
+				"pattern": [
+					"il libro, il ragazzo（-o：阳性）；la casa, la ragazza（-a：阴性）",
+					"-e：il pane, il fiore（阳性）；la notte, la chiave（阴性）",
+					"例外：la mano, la foto, la radio；il problema, il programma, il cinema"
+				],
+				"body": [
+					"汉语名词没有语法上的性，所以这对你来说是全新的东西：意大利语有阳性和阴性两种性，每个名词都有性，事物和抽象概念也不例外。词尾通常能告诉你性：以 -o 结尾的是阳性（il libro, il tavolo, il vino），以 -a 结尾的是阴性（la casa, la pizza, la lingua）。以 -e 结尾的两种都有：il pane（面包）、il mare、il fiore（花）、il nome，但 la notte（夜晚）、la chiave（钥匙）、la classe、la gente（人们；在意大利语里是单数）。这些词要连同冠词一起记。有几种词尾能帮上忙：以 -ione 结尾的几乎都是阴性（la stazione, la lezione, la televisione），以 -ore 结尾的是阳性（il colore, il dottore, l'errore），以 -tà 和 -tù 结尾的是阴性（la città, l'università, la virtù）。",
+					"有些很常用的词不守规则。la mano（手）虽然以 -o 结尾，却是阴性。la foto、la moto 和 l'auto 是 la fotografia、la motocicletta 和 l'automobile 的缩写，所以仍是阴性；la radio 也是阴性。许多来自希腊语、以 -a 结尾的名词是阳性：il problema, il programma, il sistema, il tema, il clima；il cinema 是 il cinematografo 的缩写；il papà（爸爸）是阳性，原因不言自明。来自其他语言的外来词大多是阳性：il bar, lo sport, il computer, il weekend, il film。",
+					"指人的名词，词尾往往随性别而变：il ragazzo, la ragazza；l'amico, l'amica；il signore, la signora。有些名词只有一种形式，只变冠词：il cantante, la cantante；il turista, la turista（所有以 -ista 结尾的名词都是这样）；还有些有自己的阴性形式：lo studente, la studentessa；il dottore, la dottoressa。不要根据词义去猜性：il sole、la luna、la ragazza 和 il tavolo 都得连同冠词一起记。形容词要和名词保持一致，所以性在整个句子里都看得出来：la mano fredda, il problema nuovo。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "Il libro è sul tavolo.",
+						"translation": "书在桌子上。",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "La stazione è nuova.",
+						"translation": "车站是新的。",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "Il problema è difficile.",
+						"translation": "这个问题很难。",
+						"focus": "Il",
+						"distractors": [
+							"La",
+							"Lo",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Mi fa male la mano destra.",
+						"translation": "我的右手疼。",
+						"focus": "destra",
+						"distractors": [
+							"destro",
+							"destri"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "Il pane è buono.",
+						"translation": "面包很好吃。",
+						"focus": "buono",
+						"distractors": [
+							"buona",
+							"buoni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "La chiave è nella borsa.",
+						"translation": "钥匙在包里。",
+						"focus": "La",
+						"distractors": [
+							"Il",
+							"Lo",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Roma è una città molto bella.",
+						"translation": "罗马是一座非常美丽的城市。",
+						"focus": "bella",
+						"distractors": [
+							"bello",
+							"belli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "Il cinema è chiuso oggi.",
+						"translation": "电影院今天不开门。",
+						"focus": "chiuso",
+						"distractors": [
+							"chiusa",
+							"chiusi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "定冠词：il, lo, l', la, i, gli, le",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "定冠词：il, lo, l', la, i, gli, le",
+				"summary": "汉语没有冠词，意大利语的定冠词却有七种形式：阳性名词用 il、lo 和 l'，阴性名词用 la 和 l'，复数用 i、gli、le。用哪一种取决于后面的音：il libro, lo studente, l'amico。在许多汉语什么都不加的地方，意大利语也要用冠词：il vino italiano。",
+				"pattern": [
+					"阳性：il libro, lo studente, lo zaino, l'amico；复数 i libri, gli studenti, gli amici",
+					"阴性：la casa, l'amica；复数 le case, le amiche",
+					"lo / gli 用在 s + 辅音、z、gn、ps、y 前；l' 用在元音前"
+				],
+				"body": [
+					"阳性名词前，il 是一般形式（il libro, il treno, il caffè），复数是 i（i libri, i treni）。lo 用在 s 加辅音之前（lo studente, lo sport, lo zucchero）、z 之前（lo zaino, lo zio），以及较少见的 gn、ps 和 y 之前（lo gnocco, lo psicologo, lo yogurt）。在元音前，lo 变成 l'（l'amico, l'albero）。lo 和 l' 的复数都是 gli：gli studenti, gli zii, gli amici。阴性名词前，辅音前用 la（la casa, la scuola），元音前用 l'（l'amica, l'acqua）；复数一律是 le，不加撇号：le case, le amiche。",
+					"冠词取决于紧跟在它后面的那个词的音，而不是名词本身。所以是 lo zio，但 il vecchio zio；是 gli amici，但 i miei amici；是 l'altro giorno，但 il giorno。撇号后面不空格：l'acqua, l'italiano。汉语没有冠词，所以要养成习惯：每学一个名词，就同时记住它的冠词；说话前先想好名词的性、数和冠词后面紧跟的音。",
+					"在许多汉语什么都不加的地方，意大利语要用定冠词。泛指一类事物时：Il vino italiano è famoso（意大利葡萄酒很有名），Gli italiani mangiano tardi。谈论某人时，头衔前要加冠词：Il signor Rossi abita qui, La dottoressa Neri è in ufficio；但直接称呼对方时不加：Buongiorno, signor Rossi。国家和地区名前也要加：l'Italia, la Germania, la Toscana。以后你还会在物主形容词（il mio libro）和钟点（sono le tre）中见到更多这类用法。"
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "Lo studente è in classe.",
+						"translation": "那个学生在教室里。",
+						"focus": "Lo",
+						"distractors": [
+							"Il",
+							"La",
+							"Gli"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Gli amici di Marco sono simpatici.",
+						"translation": "马可的朋友们人很好。",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "L'acqua è fredda.",
+						"translation": "水很凉。",
+						"focus": "L'acqua",
+						"distractors": [
+							"La acqua",
+							"Lo acqua",
+							"Il acqua"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Dove sono gli zaini?",
+						"translation": "背包在哪儿？",
+						"focus": "gli",
+						"distractors": [
+							"i",
+							"le",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "Il vino italiano è famoso nel mondo.",
+						"translation": "意大利葡萄酒举世闻名。",
+						"focus": "Il",
+						"distractors": [
+							"Lo",
+							"La",
+							"I"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Le ragazze sono al bar.",
+						"translation": "女孩们在咖啡馆。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Gli",
+							"I"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "I libri sono sul tavolo.",
+						"translation": "书在桌子上。",
+						"focus": "I",
+						"distractors": [
+							"Gli",
+							"Le",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "Gli spaghetti sono pronti!",
+						"translation": "意大利面好了！",
+						"focus": "Gli",
+						"distractors": [
+							"I",
+							"Lo",
+							"Li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "不定冠词：un, uno, una, un'",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "不定冠词：un, uno, una, un'",
+				"summary": "“一个”在阳性名词前是 un 或 uno，在阴性名词前是 una 或 un'。凡是用 lo 的地方就用 uno（uno studente, uno zaino）。撇号只用于阴性：un amico，但 un'amica。",
+				"pattern": [
+					"阳性：un libro, un amico；uno studente, uno zaino, uno psicologo",
+					"阴性：una casa, una ragazza；un'amica, un'ora",
+					"un amico（无撇号），un'amica（有撇号）"
+				],
+				"body": [
+					"阳性名词前，不定冠词是 un：un libro, un caffè；元音前也用 un：un amico, un albero。uno 用在要求 lo 的那些音之前：s 加辅音（uno studente, uno spritz）、z（uno zaino, uno zio）、gn、ps 和 y（uno psicologo, uno yogurt）。阴性名词前，辅音前用 una（una casa, una birra），元音前用 un'（un'amica, un'ora, un'arancia）。",
+					"撇号是典型的陷阱，连意大利人也常写错。un 本身就是一个完整的阳性词，所以从不加撇号：un amico, un uomo, un albero。un' 是 una 省去了末尾的 a，所以只和阴性名词连用：un'amica, un'idea。看到 un' 加名词，这个名词就是阴性：un'insegnante 是女老师，un insegnante 是男老师。和定冠词一样，由紧跟其后的词决定：uno zaino，但 un grande zaino。",
+					"un、uno 和 una 也是数词“一”，所以 un caffè 既是“一杯咖啡”，也是“（只要）一杯咖啡”，这和汉语的“一杯咖啡”一样：Un caffè e due cornetti, per favore。单独使用时，数词是 uno：Quanti? Uno。汉语常常连“一个”都不说，意大利语单数可数名词前却几乎总要有冠词：Ho un amico a Napoli，不能说 Ho amico a Napoli。un 没有复数：表示“一些”，意大利语用 dei、degli、delle（以后会学），或者什么都不加：Ho amici a Roma（我在罗马有朋友）。另外，用 che 的感叹句里没有冠词：Che bella giornata!（多好的天气啊！）；在 essere 后面说职业时通常也不用冠词：Sono insegnante。"
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Ho un amico a Napoli.",
+						"translation": "我在那不勒斯有一个朋友。",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"una",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Lavoro con un'amica.",
+						"translation": "我和一位女性朋友一起工作。",
+						"focus": "un'amica",
+						"distractors": [
+							"un amica",
+							"uno amica"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "Prendo uno spritz e un panino.",
+						"translation": "我要一杯 spritz 和一个帕尼尼。",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Mia sorella ha una casa al mare.",
+						"translation": "我姐姐在海边有一栋房子。",
+						"focus": "una",
+						"distractors": [
+							"un",
+							"uno",
+							"un'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Vorrei un'informazione, per favore.",
+						"translation": "劳驾，我想打听一下。",
+						"focus": "un'informazione",
+						"distractors": [
+							"un informazione",
+							"uno informazione"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Aspetta un attimo!",
+						"translation": "等一下！",
+						"focus": "un",
+						"distractors": [
+							"uno",
+							"un'",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "Un caffè e un'aranciata, per favore.",
+						"translation": "请来一杯咖啡和一瓶橙味汽水。",
+						"focus": "Un",
+						"distractors": [
+							"Uno",
+							"Una",
+							"Un'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Abbiamo uno zio in America.",
+						"translation": "我们有一个叔叔在美国。",
+						"focus": "uno",
+						"distractors": [
+							"un",
+							"una"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "名词的复数",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "名词的复数：-o 变 -i，-a 变 -e，-e 变 -i，以及不变的名词（città, caffè, film）",
+				"summary": "意大利语通过改变最后一个元音构成复数，从不加 -s：libro, libri；casa, case；chiave, chiavi。以重读元音或辅音结尾的名词以及缩略词，复数形式不变：la città, le città；il film, i film；la foto, le foto。",
+				"pattern": [
+					"il libro, i libri；la casa, le case；il fiore, i fiori；la chiave, le chiavi",
+					"以 -a 结尾的阳性名词：il problema, i problemi",
+					"不变：la città, le città；il caffè, i caffè；il film, i film；la foto, le foto"
+				],
+				"body": [
+					"汉语名词没有复数变化（指人时最多加个“们”），意大利语名词却必须变成复数，方法是改变词尾元音。以 -o 结尾的变 -i（il libro, i libri），以 -a 结尾的阴性名词变 -e（la casa, le case），以 -e 结尾的不论阴阳性都变 -i（il fiore, i fiori；la chiave, le chiavi）。以 -a 结尾的阳性名词变 -i：il problema, i problemi；il turista, i turisti，但 la turista, le turiste。冠词随名词一起变：il 变 i，lo 和 l' 变 gli，la 和 l' 变 le。",
+					"有些名词从不变化，只靠冠词表示复数。它们是：以重读元音结尾的名词（la città, le città；il caffè, i caffè；l'università, le università）、单音节名词（il re, i re）、缩略词（la foto, le foto；la moto, le moto；il cinema, i cinema）、以 -i 结尾的名词（la crisi, le crisi），以及以辅音结尾的外来词（il film, i film；il bar, i bar；lo sport, gli sport；il computer, i computer）。学过英语的人容易顺手加上 -s，但 i films 或 due computers 在意大利语里是错的。",
+					"拼写随发音而定。以 -ca 和 -ga 结尾的阴性名词，复数要保留 /k/、/ɡ/ 的读音，所以加 h：l'amica, le amiche；la collega, le colleghe。以 -co 和 -go 结尾的阳性名词往往也是这样（il gioco, i giochi；il lago, i laghi），但很多不是，必须单独记：l'amico, gli amici；il medico, i medici。有几个常用名词不规则：l'uomo, gli uomini；la mano, le mani；l'uovo, le uova（复数变成阴性）；il dito, le dita。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "Ho due fratelli e una sorella.",
+						"translation": "我有两个兄弟和一个姐妹。",
+						"focus": "fratelli",
+						"distractors": [
+							"fratello",
+							"fratelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Le chiavi sono sul tavolo.",
+						"translation": "钥匙在桌子上。",
+						"focus": "chiavi",
+						"distractors": [
+							"chiave",
+							"chiavie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Le città italiane sono bellissime.",
+						"translation": "意大利的城市非常美。",
+						"focus": "città",
+						"distractors": [
+							"citte",
+							"cittàs"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Stasera guardiamo due film.",
+						"translation": "今晚我们看两部电影。",
+						"focus": "film",
+						"distractors": [
+							"films",
+							"filmi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Abbiamo due problemi.",
+						"translation": "我们有两个问题。",
+						"focus": "problemi",
+						"distractors": [
+							"probleme",
+							"problema"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Le mie amiche sono di Bari.",
+						"translation": "我的几个女性朋友是巴里人。",
+						"focus": "amiche",
+						"distractors": [
+							"amice",
+							"amica",
+							"amici"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Gli amici di Luca sono simpatici.",
+						"translation": "卢卡的朋友们人很好。",
+						"focus": "amici",
+						"distractors": [
+							"amichi",
+							"amico",
+							"amiche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Ho le mani fredde.",
+						"translation": "我的手很凉。",
+						"focus": "mani",
+						"distractors": [
+							"mane",
+							"mano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "形容词：配合与位置",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "形容词：性数配合与位置（rosso, rossa, rossi, rosse；grande, grandi）",
+				"summary": "意大利语形容词要和名词保持性数一致，在 essere 后面也一样：la casa è piccola。以 -o 结尾的形容词有四种形式，以 -e 结尾的只有两种。大多数形容词放在名词后面（una macchina rossa），少数短小常用的往往放在前面（una bella casa）。",
+				"pattern": [
+					"rosso, rossa, rossi, rosse：un vestito rosso, una macchina rossa, i vestiti rossi, le macchine rosse",
+					"grande, grandi：un uomo grande, una casa grande, le case grandi",
+					"放在名词后：un film italiano；常放在名词前：un bel film, una piccola casa"
+				],
+				"body": [
+					"形容词要和名词保持性和数的一致。以 -o 结尾的形容词有四种形式：rosso, rossa, rossi, rosse（un libro rosso, una borsa rossa, i libri rossi, le borse rosse）。以 -e 结尾的有两种，单数一种，复数一种：grande, grandi（un parco grande, una piazza grande, i parchi grandi, le piazze grandi）。所以形容词和名词的词尾不一定相同：una casa grande, le chiavi nuove, il problema serio。形容词描述男女混合的群体时用阳性复数：Marco e Anna sono stanchi。以 -co 和 -go 结尾的形容词和名词一样变化：tedesco, tedeschi；simpatico, simpatici。",
+					"在 essere 后面，形容词同样要配合：Le case sono piccole；女性说 Sono stanca，男性说 Sono stanco。汉语的形容词没有性、数变化，“我很累”里也不用“是”，所以这里要同时注意两点：意大利语要用 essere，形容词还要和主语配合。国籍和颜色也是普通的形容词：due ragazze inglesi, gli occhi verdi。",
+					"大多数形容词放在名词后面，这和汉语正好相反（汉语说“红色的车”，意大利语说 una macchina rossa）：un ragazzo inglese, un esercizio difficile。颜色、国籍和形状一律放在后面，较长的形容词一般也放在后面。少数短小而非常常用的形容词常常放在名词前面：bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo（una bella giornata, un piccolo problema, un bravo insegnante）。放在名词前时，buono 缩短为 buon（un buon vino），bello 像冠词一样变化（un bel film, un bell'albero, dei bei posti）。有些形容词位置不同，意思也不同：un vecchio amico 是多年的老朋友，un amico vecchio 是上了年纪的朋友；un grande uomo 是伟人，un uomo grande 是块头大的人。拿不准的时候，就把形容词放在名词后面。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "Abito in una casa piccola.",
+						"translation": "我住在一栋小房子里。",
+						"focus": "piccola",
+						"distractors": [
+							"piccolo",
+							"piccole",
+							"piccoli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "Ho una macchina rossa.",
+						"translation": "我有一辆红色的车。",
+						"focus": "rossa",
+						"distractors": [
+							"rosso",
+							"rosse",
+							"rossi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "Le ragazze sono inglesi.",
+						"translation": "那些女孩是英国人。",
+						"focus": "inglesi",
+						"distractors": [
+							"inglese",
+							"inglesa",
+							"ingleses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-4",
+						"text": "Marco e Anna sono stanchi.",
+						"translation": "马可和安娜累了。",
+						"focus": "stanchi",
+						"distractors": [
+							"stanche",
+							"stanco",
+							"stanca"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "È un film molto bello.",
+						"translation": "这是一部非常好看的电影。",
+						"focus": "bello",
+						"distractors": [
+							"bella",
+							"belli",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "Mio nonno ha gli occhi verdi.",
+						"translation": "我爷爷的眼睛是绿色的。",
+						"focus": "verdi",
+						"distractors": [
+							"verde",
+							"verdes",
+							"verdo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "Questo è un buon vino.",
+						"translation": "这是一款好酒。",
+						"focus": "buon",
+						"distractors": [
+							"buono",
+							"buona",
+							"bene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "Ho molti amici tedeschi.",
+						"translation": "我有很多德国朋友。",
+						"focus": "tedeschi",
+						"distractors": [
+							"tedesci",
+							"tedesche",
+							"tedesco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Avere：拥有、年龄、饿和冷",
+			"lesson": {
+				"id": "a1-avere",
+				"level": "a1",
+				"title": "Avere：拥有、年龄以及 avere fame, sete, freddo（ho, hai, ha, abbiamo, avete, hanno）",
+				"summary": "Avere（有）表示你拥有什么，也用来说年龄和感受：Ho trent'anni, ho fame, ho freddo。汉语说“我三十岁”“我饿了”“我冷”，意大利语却说“我有”。ho、hai、ha、hanno 里的 h 不发音，只用来和 o、ai、a、anno 区分。",
+				"pattern": [
+					"io ho, tu hai, lui / lei / Lei ha, noi abbiamo, voi avete, loro hanno",
+					"Quanti anni hai? Ho venticinque anni.（不说 Sono venticinque）",
+					"avere fame, sete, freddo, caldo, sonno, paura, fretta, ragione"
+				],
+				"body": [
+					"Avere 是不规则动词：ho（我有）、hai（你有）、ha（他／她有；Lei ha，您有）、abbiamo、avete、hanno。h 从不发音：ho 读起来和 o（或者）一样，hai 和 ai（介词 a 加冠词 i）一样，ha 和 a（介词，“到、在”）一样，hanno 和 anno（年）一样。h 只是为了在书面上区分这些词，所以千万别漏写。avere 表示拥有：Ho una sorella, Hai una penna?, Abbiamo una casa in campagna。这和汉语的“有”一样；但汉语的“有”还能表示“某处有某物”，那在意大利语里要用 c'è / ci sono，不用 avere。",
+					"在意大利语里，年龄是“有”的：Quanti anni hai?（你多大？），Ho trent'anni（我三十岁），Mia figlia ha sei anni。汉语说“我三十岁”，不用动词，意大利语却一定要用 avere；Sono trenta 是错的，而且 anni 一般也要说出来。书面上，venti anni 和 trenta anni 通常用撇号连写：vent'anni, trent'anni。",
+					"许多在汉语里用形容词表达的感觉和状态，在意大利语里是 avere 加名词：avere fame（饿）、sete（渴）、freddo（冷）、caldo（热）、sonno（困）、paura（害怕）、fretta（赶时间）、ragione（有道理）、torto（没道理）。fame、sete 和 paura 都是阴性名词，所以加强语气时用 molta，而不是 molto：Ho molta fame。freddo 和 caldo 保持阳性，不管说话的是谁：女性也说 Ho freddo，而不是 Ho fredda。下面三种说法要分清：Ho freddo（我觉得冷），Fa freddo（天气冷），È freddo（说东西：Il caffè è freddo，咖啡凉了）。"
+				],
+				"examples": [
+					{
+						"id": "a1-avere-1",
+						"text": "Quanti anni hai?",
+						"translation": "你多大了？",
+						"focus": "hai",
+						"distractors": [
+							"ai",
+							"sei",
+							"è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-2",
+						"text": "Ho ventotto anni.",
+						"translation": "我二十八岁。",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"O"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-3",
+						"text": "Ho fame! Quando mangiamo?",
+						"translation": "我饿了！我们什么时候吃饭？",
+						"focus": "Ho",
+						"distractors": [
+							"Sono",
+							"Mi",
+							"O"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-4",
+						"text": "Chiudo la finestra? Hai freddo?",
+						"translation": "要我把窗户关上吗？你冷吗？",
+						"focus": "freddo",
+						"distractors": [
+							"fredda",
+							"freddi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-5",
+						"text": "Io e mia moglie abbiamo una casa in campagna.",
+						"translation": "我和我妻子在乡下有一栋房子。",
+						"focus": "abbiamo",
+						"distractors": [
+							"avete",
+							"hanno",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-6",
+						"text": "I ragazzi hanno sonno.",
+						"translation": "男孩们困了。",
+						"focus": "hanno",
+						"distractors": [
+							"anno",
+							"ha",
+							"avete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-7",
+						"text": "Signora, ha un documento, per favore?",
+						"translation": "女士，请问您有证件吗？",
+						"focus": "ha",
+						"distractors": [
+							"hai",
+							"a",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avere-8",
+						"text": "Avete ragione, ragazzi.",
+						"translation": "伙计们，你们说得对。",
+						"focus": "Avete",
+						"distractors": [
+							"Siete",
+							"Hai",
+							"Avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avere"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "现在时：-are 动词",
+			"lesson": {
+				"id": "a1-present-are",
+				"level": "a1",
+				"title": "现在时：-are 动词（parlo, parli, parla, parliamo, parlate, parlano）",
+				"summary": "-are 动词是最大的一类：去掉 -are，加上 -o、-i、-a、-iamo、-ate、-ano：parlo, parli, parla。现在时既表示经常做的事，也表示正在做的事，常常还表示将要做的事。parlano 的重音和 parlo 一样落在同一个音节上：PAR-la-no。",
+				"pattern": [
+					"parlare：parlo, parli, parla, parliamo, parlate, parlano",
+					"cercare：cerco, cerchi, cerchiamo；mangiare：mangio, mangi, mangiamo",
+					"Che cosa fai? Guardo la TV.（我在看电视）"
+				],
+				"body": [
+					"大多数意大利语动词以 -are 结尾：parlare（说）、abitare（住）、lavorare、studiare、mangiare、guardare、ascoltare、aspettare、cercare、pagare、comprare、cominciare。汉语动词不随人称变化，意大利语动词却有六个人称形式：去掉 -are，加上词尾：parlo, parli, parla, parliamo, parlate, parlano。第三人称复数的重音和第一人称单数一样：PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no。汉语靠声调而不是词重音来区分意思，所以要特别留意重音的位置；把它读成 parLAno 是学习者最常见的发音错误。词尾表明了人称，所以主语代词通常省略：Lavoro in banca, Abitiamo a Pisa。",
+					"有两条拼写规则是为了保持词干的读音。以 -care 和 -gare 结尾的动词在 i 前加 h，让 c 和 g 保持 /k/、/ɡ/ 的读音：cerco, cerchi, cerchiamo；pago, paghi, paghiamo。以 -iare 结尾的动词不把 i 写成两个：studio, studi, studiamo（不写 studii, studiiamo）；mangio, mangi, mangiamo；comincio, cominci, cominciamo。只有少数重音落在这个 i 上的动词，在 tu 的形式中保留两个 i：sciare, scio, scii；inviare, invio, invii。",
+					"意大利语现在时既表示经常做的事，如 Lavoro a Milano（我在米兰工作），也表示正在做的事：问别人在干什么时说 Che cosa fai? Guardo un film（我在看电影）。这和汉语很像，不一定要加“正在”。现在时还可以表示已经安排好的将来：Domani lavoro fino a tardi（明天我要工作到很晚），汉语也只需加上“明天”。aspettare（等）、ascoltare（听）、guardare（看）和 cercare（找）直接带宾语，不加介词，这也和汉语的“等车”“听音乐”“找钥匙”一样：Aspetto l'autobus, Ascolto la radio, Cerco le chiavi。Aspetto per l'autobus 是错的。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-are-1",
+						"text": "Io parlo italiano e un po' di tedesco.",
+						"translation": "我会说意大利语，还会一点德语。",
+						"focus": "parlo",
+						"distractors": [
+							"parla",
+							"parli",
+							"parlano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-2",
+						"text": "Voi dove abitate?",
+						"translation": "你们住在哪儿？",
+						"focus": "abitate",
+						"distractors": [
+							"abitano",
+							"abitiamo",
+							"abiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-3",
+						"text": "Marta lavora in banca.",
+						"translation": "玛尔塔在银行工作。",
+						"focus": "lavora",
+						"distractors": [
+							"lavori",
+							"lavoro",
+							"lavorano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-4",
+						"text": "Tu che cosa cerchi?",
+						"translation": "你在找什么？",
+						"focus": "cerchi",
+						"distractors": [
+							"cerci",
+							"cerca",
+							"cerchii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-5",
+						"text": "Noi mangiamo sempre alle otto.",
+						"translation": "我们总是八点吃饭。",
+						"focus": "mangiamo",
+						"distractors": [
+							"mangiiamo",
+							"mangiate",
+							"mangiano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-6",
+						"text": "I ragazzi ascoltano la musica.",
+						"translation": "孩子们在听音乐。",
+						"focus": "ascoltano",
+						"distractors": [
+							"ascoltono",
+							"ascolta",
+							"ascoltate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-7",
+						"text": "Signor Neri, Lei fuma?",
+						"translation": "内里先生，您抽烟吗？",
+						"focus": "fuma",
+						"distractors": [
+							"fumi",
+							"fumo",
+							"fumate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-are-8",
+						"text": "Domani io e Paolo lavoriamo fino a tardi.",
+						"translation": "明天我和保罗要工作到很晚。",
+						"focus": "lavoriamo",
+						"distractors": [
+							"lavorano",
+							"lavorate",
+							"lavoramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "现在时：-ere 和 -ire 动词",
+			"lesson": {
+				"id": "a1-present-ere-ire",
+				"level": "a1",
+				"title": "现在时：-ere 和 -ire 动词（prendo, prendi, prende；dormo, dormi, dorme）",
+				"summary": "-ere 和 -ire 动词的词尾是 -o、-i、-e、-iamo，然后是 -ete 或 -ite，最后是 -ono：prendo, prendete, prendono；dormo, dormite, dormono。两类动词只在 voi 的形式上不同。词干的拼写保持不变，即使读音变了：leggo, leggi。",
+				"pattern": [
+					"prendere：prendo, prendi, prende, prendiamo, prendete, prendono",
+					"dormire：dormo, dormi, dorme, dormiamo, dormite, dormono",
+					"leggo（/ɡ/），leggi（/dʒ/）；conosco（/sk/），conosci（/ʃ/）"
+				],
+				"body": [
+					"-ere 和 -ire 动词的词尾几乎完全相同。prendere（拿、取）：prendo, prendi, prende, prendiamo, prendete, prendono。dormire（睡觉）：dormo, dormi, dorme, dormiamo, dormite, dormono。只有 voi 的形式能区分这两类：prendete，但 dormite。和 -are 动词比较一下：lui parla，但 lui prende；loro parlano，但 loro prendono。常见的 -ere 动词有 vedere, leggere, scrivere, vivere, chiedere, chiudere, mettere, rispondere, credere, vendere；这类常见的 -ire 动词有 partire, aprire, sentire, offrire, seguire。",
+					"和 -are 动词一样，第三人称复数的重音和第一人称单数相同：PREN-do, PREN-do-no；DOR-mo, DOR-mo-no；SCRI-vo, SCRI-vo-no。许多 -ere 动词的不定式重音也在词干上：PREN-de-re, LEG-ge-re, SCRI-ve-re，但 ve-DE-re。词干的拼写从不改变，所以读音会变：c 和 g 在 o 前读 /k/、/ɡ/，在 i 和 e 前读 /tʃ/、/dʒ/。leggo 里的 g 和 gatto 的 g 一样，leggi 和 legge 里的 g 和 gelato 的 g 一样；conosco 读 /sk/，conosci 和 conosce 读 scena 里的 /ʃ/；vinco 和 vinci 也是这样。/tʃ/ 不送气，比较接近拼音 j，但舌位不同；/dʒ/ 是与它对应的浊音，普通话里没有；/ʃ/ 介于拼音 x 和 sh 之间，和两者都不完全一样。",
+					"prendere 非常有用：prendere un caffè（喝杯咖啡）、prendere l'autobus（坐公交车）、prendere il sole（晒太阳）。sentire 既是“听到”，也是“感觉”：Senti la musica?, Non mi sento bene。partire 指出发、动身：Il treno parte alle nove。和所有动词一样，现在时也表示正在发生的事和安排好的将来：Che cosa leggi?（你在看什么？），Partiamo domani（我们明天出发）。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-ere-ire-1",
+						"text": "Io prendo un caffè, e tu?",
+						"translation": "我要一杯咖啡，你呢？",
+						"focus": "prendo",
+						"distractors": [
+							"prende",
+							"prendi",
+							"prendono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-2",
+						"text": "Voi leggete il giornale?",
+						"translation": "你们看报纸吗？",
+						"focus": "leggete",
+						"distractors": [
+							"leggite",
+							"leggono",
+							"leggiete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-3",
+						"text": "Il treno parte alle nove.",
+						"translation": "火车九点出发。",
+						"focus": "parte",
+						"distractors": [
+							"parti",
+							"partono",
+							"parto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-4",
+						"text": "I bambini dormono già.",
+						"translation": "孩子们已经睡了。",
+						"focus": "dormono",
+						"distractors": [
+							"dormeno",
+							"dorme",
+							"dormite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-5",
+						"text": "Voi quando partite?",
+						"translation": "你们什么时候走？",
+						"focus": "partite",
+						"distractors": [
+							"partete",
+							"partono",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-6",
+						"text": "Mia madre scrive molte email.",
+						"translation": "我妈妈写很多电子邮件。",
+						"focus": "scrive",
+						"distractors": [
+							"scrivi",
+							"scrivo",
+							"scrivono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-7",
+						"text": "Tu senti la musica?",
+						"translation": "你听得到音乐吗？",
+						"focus": "senti",
+						"distractors": [
+							"sente",
+							"sento",
+							"sentite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ere-ire-8",
+						"text": "Noi viviamo a Genova.",
+						"translation": "我们住在热那亚。",
+						"focus": "viviamo",
+						"distractors": [
+							"vivemo",
+							"vivete",
+							"vivono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "带 -isc- 的 -ire 动词",
+			"lesson": {
+				"id": "a1-present-isc",
+				"level": "a1",
+				"title": "带 -isc- 的 -ire 动词（capisco, finisci, preferisce）",
+				"summary": "许多 -ire 动词有四个形式要在词尾前加 -isc-：capisco, capisci, capisce, capiscono，但 capiamo 和 capite 不加。capire、finire、preferire 和 pulire 都这样变，dormire 和 partire 不这样变。这没有规则可循，要逐个记住哪些动词加 -isc-。",
+				"pattern": [
+					"capire：capisco, capisci, capisce, capiamo, capite, capiscono",
+					"同类：finire, preferire, pulire, spedire；但 dormire：dormo，partire：parto",
+					"capisco, capiscono（/sk/）；capisci, capisce（/ʃ/）"
+				],
+				"body": [
+					"很大一批 -ire 动词在单数的三个形式和第三人称复数中，在词干和词尾之间插入 -isc-：capisco（我明白）、capisci、capisce、capiscono。noi 和 voi 不加 -isc-：capiamo, capite，和 dormiamo, dormite 完全一样。把六个形式排成两栏，带 -isc- 的形式正好组成一只靴子的形状。这类动词包括 capire, finire, preferire, pulire（打扫）, spedire（寄）, costruire（建造）和 suggerire（建议）。从不定式上看不出来：partire 变成 parto，dormire 变成 dormo，而 finire 变成 finisco。好的词典会标出 -isc- 动词，遇到一个就记一个。",
+					"sc 在 o 前读 /sk/，在 i 和 e 前读 /ʃ/，所以同一个动词里读音会变：capisco 和 capiscono 读 /sk/，capisci 和 capisce 读 pesce 里的 /ʃ/。重音落在 -isc- 的 i 上：ca-PI-sco, ca-PI-sco-no，而不是 ca-pi-SCO-no。",
+					"这些动词都是日常用词。Non capisco（我不明白）是许多学习者最先需要的一句话；对 Lei 可以说 Scusi, può ripetere? A che ora finisci? 是问对方几点结束；finire di 加不定式表示做完某事：Finisco di lavorare alle sei。preferire 后面可以接名词，也可以接不定式：Preferisco il mare, Preferisco restare a casa。学习者往往想加上 io（Io non capisco），汉语“我不明白”的习惯也会助长这一点；但和平常一样，单用动词才是正常的说法，加上 io 就是在强调“我”。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-isc-1",
+						"text": "Scusi, non capisco.",
+						"translation": "对不起，我听不懂。",
+						"focus": "capisco",
+						"distractors": [
+							"capo",
+							"capio",
+							"capiscio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-2",
+						"text": "Tu a che ora finisci di lavorare?",
+						"translation": "你几点下班？",
+						"focus": "finisci",
+						"distractors": [
+							"finisce",
+							"fini",
+							"finisco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-3",
+						"text": "Noi preferiamo il mare alla montagna.",
+						"translation": "比起山区，我们更喜欢海边。",
+						"focus": "preferiamo",
+						"distractors": [
+							"preferisciamo",
+							"preferiscono",
+							"preferite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-4",
+						"text": "I turisti non capiscono l'italiano.",
+						"translation": "游客们不懂意大利语。",
+						"focus": "capiscono",
+						"distractors": [
+							"capono",
+							"capisce",
+							"capite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-5",
+						"text": "Voi capite tutto?",
+						"translation": "你们都明白吗？",
+						"focus": "capite",
+						"distractors": [
+							"capiscete",
+							"capiscite",
+							"capiscono"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-6",
+						"text": "Carla pulisce la cucina.",
+						"translation": "卡拉在打扫厨房。",
+						"focus": "pulisce",
+						"distractors": [
+							"pule",
+							"pulisci",
+							"puliscono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-7",
+						"text": "Il film finisce alle undici.",
+						"translation": "电影十一点结束。",
+						"focus": "finisce",
+						"distractors": [
+							"fine",
+							"finisci",
+							"finiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-isc-8",
+						"text": "Signora, preferisce un tè o un caffè?",
+						"translation": "女士，您想喝茶还是咖啡？",
+						"focus": "preferisce",
+						"distractors": [
+							"preferisci",
+							"prefere",
+							"preferiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"capire",
+					"finire",
+					"preferire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "疑问句和疑问词",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "疑问句和疑问词（che cosa, chi, dove, quando, come, quanto, perché）",
+				"summary": "是非问句的语序和陈述句一样，只是语调上扬：Parli inglese? 不加疑问助词，也不倒装。疑问词放在句首，动词紧跟其后：Dove abita Marco? 介词放在疑问词前面：Di dove sei?",
+				"pattern": [
+					"Parli inglese? Marco è a casa?（语调上扬，语序不变）",
+					"che cosa / che / cosa, chi, dove, quando, come, quanto / quanta / quanti / quante, perché, quale",
+					"疑问词 + 动词 + 主语：Dove abita Marco? Di dove sei? Con chi esci?"
+				],
+				"body": [
+					"意大利语的是非问句只靠语调：Parli inglese? 就是陈述句 Parli inglese，只是句末语调上扬。这一点可以借用汉语的经验：汉语也能只靠语调提问（“你会说英语？”）；不同的是，意大利语没有“吗”“呢”这样的疑问助词，也不调换主语和动词的位置。主语常常移到问句末尾：È a casa Marco?，或者作为话题留在句首：Marco è a casa? 两种都很常见。",
+					"疑问词有：che cosa、che 或 cosa（什么，三种都是标准说法）、chi（谁）、dove（哪里）、quando（什么时候）、come（怎么、怎么样）、quanto（多少）、perché（为什么）和 quale（哪个）。quanto 要和名词一致：Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? quale 在 è 前变成 qual，不加撇号：Qual è il tuo numero? dove 在 è 前变成 dov'：Dov'è la stazione? perché 也表示“因为”，所以回答时可以重复这个词：Perché studi l'italiano? Perché lavoro a Roma。它写锐音符 perché，而不是 perchè。come 也用来请对方再说一遍：Come?（什么？）。问名字时要小心：Come ti chiami? 字面意思是“你怎么称呼自己？”。汉语说“你叫什么？”，照搬过来就成了 Cosa ti chiami?，这是错的。",
+					"这里和汉语差别很大。汉语的疑问词留在原来的位置（“马可住在哪儿？”），意大利语的疑问词却放在句首，动词紧跟其后，主语放在动词后面：Dove abita Marco?, Che cosa fa tuo fratello?，不说 Dove Marco abita? perché 是例外：主语可以留在动词前，所以 Perché Marco non viene? 很正常。介词总是放在疑问词前面，和它一起移到句首：Di dove sei?（你是哪里人？），Con chi esci stasera?（你今晚和谁出去？），A che ora parte il treno?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "— Di dove sei? — Sono di Lecce.",
+						"translation": "“你是哪里人？”“我是莱切人。”",
+						"focus": "dove",
+						"distractors": [
+							"quando",
+							"cosa",
+							"come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Come ti chiami?",
+						"translation": "你叫什么名字？",
+						"focus": "Come",
+						"distractors": [
+							"Cosa",
+							"Chi",
+							"Che"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Quanti anni ha tua sorella?",
+						"translation": "你姐姐多大了？",
+						"focus": "Quanti",
+						"distractors": [
+							"Quanto",
+							"Quante",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Che cosa fai stasera?",
+						"translation": "你今晚做什么？",
+						"focus": "Che cosa",
+						"distractors": [
+							"Chi",
+							"Dove",
+							"Quando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Dove abita Marco?",
+						"translation": "马可住在哪儿？",
+						"focus": "Dove",
+						"distractors": [
+							"Chi",
+							"Che",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "— Perché studi l'italiano? — Per lavoro.",
+						"translation": "“你为什么学意大利语？”“为了工作。”",
+						"focus": "Perché",
+						"distractors": [
+							"Per che",
+							"Perchè",
+							"Chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Quanto costa questa borsa?",
+						"translation": "这个包多少钱？",
+						"focus": "Quanto",
+						"distractors": [
+							"Quanta",
+							"Quale",
+							"Come"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Qual è il tuo numero di telefono?",
+						"translation": "你的电话号码是多少？",
+						"focus": "Qual",
+						"distractors": [
+							"Quali",
+							"Chi",
+							"Quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "否定：non, non... mai, niente, nessuno",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "否定：non，以及 non... mai, non... niente, non... nessuno",
+				"summary": "否定句把 non 直接放在动词前：Non parlo tedesco。no 只用来回答。动词后面有 mai、niente、nessuno 时，意大利语仍然保留 non：Non mangio mai carne, Non vedo nessuno。这种双重否定是正确的意大利语。",
+				"pattern": [
+					"non + 动词：Non parlo tedesco. Non lo so.",
+					"non + 动词 + mai / niente / nessuno / più：Non c'è niente. Non vedo nessuno.",
+					"否定词在动词前，不加 non：Nessuno parla inglese qui."
+				],
+				"body": [
+					"non 直接放在动词前面，这和汉语把“不”放在动词前一样：Non parlo tedesco, Marco non lavora oggi。宾语代词放在 non 和动词之间：Non lo so（我不知道），Non mi piace。no 用来回答问题（No, grazie），从不放在动词前：No parlo 是错的。汉语的“不”既能单独回答，又能放在动词前，意大利语却分成两个词：回答用 no，动词前用 non。意大利语否定句也不需要别的助词：Non capisco 就是“我不明白”。",
+					"使用否定词 mai（从不）、niente 或 nulla（什么也没有）、nessuno（没有人）和 più（不再）时，意大利语在动词前放 non，在动词后放否定词：Non mangio mai carne（我从不吃肉），Non c'è niente nel frigo, Non conosco nessuno, Paolo non lavora più qui。non... mai 和 non... niente 是唯一正确的说法，Mangio mai carne 是错的。汉语的“谁也不认识”“什么也没有”也是由两部分合起来表示否定，可以借此记住：意大利语里 non 不能丢，Non vedo nessuno。",
+					"否定词放在动词前面时，就不加 non：Nessuno parla inglese qui（这里没人会说英语），Niente è impossibile。nessuno 用在名词前时是形容词，没有复数，并且像冠词 un 一样变化：nessun problema, nessuno studente, nessuna idea，例如 Non ho nessuna idea（我一点头绪也没有）。mai、niente 和 nessuno 也可以单独作回答：Mai! Niente. Nessuno."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Non parlo tedesco.",
+						"translation": "我不会说德语。",
+						"focus": "Non",
+						"distractors": [
+							"No",
+							"Nessuno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Non mangio mai carne.",
+						"translation": "我从不吃肉。",
+						"focus": "mai",
+						"distractors": [
+							"no",
+							"nessuno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Non c'è niente nel frigo.",
+						"translation": "冰箱里什么都没有。",
+						"focus": "niente",
+						"distractors": [
+							"nessun",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Nessuno parla inglese qui.",
+						"translation": "这里没人会说英语。",
+						"focus": "Nessuno",
+						"distractors": [
+							"Non nessuno",
+							"Niente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Non conosco nessuno a Milano.",
+						"translation": "我在米兰谁也不认识。",
+						"focus": "nessuno",
+						"distractors": [
+							"no",
+							"nessun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Non lo so.",
+						"translation": "我不知道。",
+						"focus": "Non lo",
+						"distractors": [
+							"Lo non",
+							"No lo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Paolo non lavora più qui.",
+						"translation": "保罗不在这里工作了。",
+						"focus": "non",
+						"distractors": [
+							"no",
+							"né"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Nessun problema!",
+						"translation": "没问题！",
+						"focus": "Nessun",
+						"distractors": [
+							"Nessuno",
+							"Niente",
+							"Non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "数字 0–100 及更大的数",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "数字：0 到 100 及更大的数（ventuno, ventotto；cento, mille, duemila）",
+				"summary": "意大利语数字十位在前、个位在后，和汉语一样：ventidue（22）。venti、trenta 等十位数在 uno 和 otto 前去掉最后一个元音：ventuno, ventotto。cento 前从不加 un，mille 的复数是 -mila（duemila），长数字写成一个词。",
+				"pattern": [
+					"venti, ventuno, ventidue, ventitré... ventotto, ventinove, trenta",
+					"cento, duecento；mille, duemila；un milione, due milioni di",
+					"1.500（millecinquecento），2,5（due virgola cinque），3,50 €（tre euro e cinquanta）"
+				],
+				"body": [
+					"从零到二十：zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti。十位数是 venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento。中间的数字十位在前，个位接在后面，和汉语“二十二”的顺序相同：ventidue, trentacinque, quarantasette。个位总在最后：ventidue，绝不说 dueventi。uno 和 otto 以元音开头，在它们前面，十位数要去掉最后一个元音：ventuno, ventotto, trentuno, trentotto, novantotto。以 -tre 结尾的复合数字要加锐音符：ventitré, trentatré。",
+					"cento（100）和 mille（1000）前不加 un：cento euro, mille persone。汉语要说“一百”“一千”，所以要注意不要说成 un cento、un mille。cento 不变（duecento, trecento），mille 的复数却是 mila：duemila, tremila。milione 是名词，所以有复数，后面接名词时要加 di：un milione di abitanti, tre milioni di euro。汉语以“万”为单位分段，意大利语以千为单位：diecimila 是一万，centomila 是十万，un milione 是一百万。数字不论多长都写成一个词：centocinquanta, duemilaventicinque（2025）。中间也不加任何连接词：centotré（103），而汉语要说“一百零三”。",
+					"书面上，意大利语用点分隔千位，用逗号表示小数，正好和中国的习惯相反：1.500 是 millecinquecento，2,5 是 due virgola cinque。euro 的复数不变：un euro, tre euro。说价格时中间用 e：3,50 € 读作 tre euro e cinquanta。在名词前，uno 以及以它结尾的复合数字像冠词一样变化：un caffè, una birra, ventun anni 或 ventuno anni。电话号码通常一位一位地读，或者两位两位地读。"
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mio nonno ha novantadue anni.",
+						"translation": "我爷爷九十二岁。",
+						"focus": "novantadue",
+						"distractors": [
+							"duenovanta",
+							"novanta due"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "Mia sorella ha ventotto anni.",
+						"translation": "我姐姐二十八岁。",
+						"focus": "ventotto",
+						"distractors": [
+							"ventiotto",
+							"venti otto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Il biglietto costa cento euro.",
+						"translation": "票价一百欧元。",
+						"focus": "cento",
+						"distractors": [
+							"un cento",
+							"centi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "In questa scuola ci sono mille studenti.",
+						"translation": "这所学校有一千名学生。",
+						"focus": "mille",
+						"distractors": [
+							"un mille",
+							"mila",
+							"milli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Roma ha quasi tre milioni di abitanti.",
+						"translation": "罗马有将近三百万居民。",
+						"focus": "milioni",
+						"distractors": [
+							"milione",
+							"mila"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Sono tre euro e cinquanta.",
+						"translation": "一共三欧元五十。",
+						"focus": "euro",
+						"distractors": [
+							"euri",
+							"euros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Abito al numero trentuno.",
+						"translation": "我住在三十一号。",
+						"focus": "trentuno",
+						"distractors": [
+							"trentauno",
+							"trenta uno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "L'appartamento costa duemila euro al mese.",
+						"translation": "这套公寓每月两千欧元。",
+						"focus": "duemila",
+						"distractors": [
+							"duemille",
+							"due mille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "C'è 和 ci sono",
+			"lesson": {
+				"id": "a1-ce-ci-sono",
+				"level": "a1",
+				"title": "C'è 和 ci sono：表示存在的“有”",
+				"summary": "C'è（有）接单数名词，ci sono 接复数名词：C'è un bar, Ci sono due bar。它们表示某物存在或在场。要说一个已知的东西在哪里，就用 essere：Il bagno è in fondo。",
+				"pattern": [
+					"c'è + 单数：C'è una farmacia qui vicino?",
+					"ci sono + 复数：Ci sono molti turisti. Non ci sono problemi.",
+					"C'è un bagno?（有没有？）／ Dov'è il bagno? Il bagno è lì.（在哪儿？）"
+				],
+				"body": [
+					"C'è 是 ci 加 è，省去了 i；ci sono 保持两个词，不加撇号。c'è 接单数主语（C'è un bar qui vicino），ci sono 接复数主语（Ci sono due bar）。提问时只需语调上扬：C'è un bancomat? 否定时在前面加 non：Non c'è latte, Non ci sono problemi。汉语的“有”既表示“我有”，也表示“这儿有”；意大利语把两者分开：拥有用 avere（Ho un problema），某处存在用 c'è / ci sono（C'è un problema）。",
+					"c'è 和 ci sono 引出新的东西，说它存在或者在那里，所以通常和 un、una、数字、molti 连用，或者不加冠词：C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione。如果你已经知道这个东西，要说它在哪里，就用 essere 加定冠词：Dov'è la farmacia? La farmacia è in piazza。这和汉语“有”与“在”的区分很像：“这儿附近有药店吗？”用“有”，相当于 c'è；“药店在哪儿？”用“在”，相当于 essere。比较 C'è un bagno al piano terra?（一楼有洗手间吗？）和 Il bagno è in fondo a destra（洗手间在尽头右边）。",
+					"c'è 也用来说人在不在某个地方：C'è Giulia? 是问朱莉娅在不在，打电话或在门口都可以这样问；回答可以是 No, non c'è（不在）。Chi c'è? 意思是“谁在那儿？”，Che cosa c'è? 意思是“怎么了？”或“出什么事了？”。指着东西说“……在这儿”时，意大利语用 ecco，不用 c'è：Ecco il bagno（洗手间在这儿）。在很多地区的随意口语中，你会听到用 c'ho 代替 ho（我有）；这是口语说法，标准意大利语的书面语里不这样写。"
+				],
+				"examples": [
+					{
+						"id": "a1-ce-ci-sono-1",
+						"text": "Scusi, c'è una farmacia qui vicino?",
+						"translation": "请问，这附近有药店吗？",
+						"focus": "c'è",
+						"distractors": [
+							"è",
+							"ci sono",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-2",
+						"text": "Nel frigo ci sono due birre.",
+						"translation": "冰箱里有两瓶啤酒。",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-3",
+						"text": "Il bagno è in fondo a destra.",
+						"translation": "洗手间在尽头右边。",
+						"focus": "è",
+						"distractors": [
+							"c'è",
+							"ci sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-4",
+						"text": "Oggi non c'è lezione.",
+						"translation": "今天没有课。",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-5",
+						"text": "Ci sono molti turisti a Venezia.",
+						"translation": "威尼斯有很多游客。",
+						"focus": "Ci sono",
+						"distractors": [
+							"C'è",
+							"Ce sono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-6",
+						"text": "Pronto, c'è Giulia?",
+						"translation": "喂，朱莉娅在吗？",
+						"focus": "c'è",
+						"distractors": [
+							"ci sono",
+							"ce",
+							"ci è"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-7",
+						"text": "Quante persone ci sono in classe?",
+						"translation": "班上有多少人？",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"ci è",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ce-ci-sono-8",
+						"text": "Non ci sono problemi.",
+						"translation": "没有问题。",
+						"focus": "ci sono",
+						"distractors": [
+							"c'è",
+							"c'sono",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "不规则现在时：andare, fare, stare, dare",
+			"lesson": {
+				"id": "a1-irregular-present-1",
+				"level": "a1",
+				"title": "不规则现在时：andare, fare, stare, dare（vado, faccio, sto, do）",
+				"summary": "四个很常用的 -are 动词是不规则的：andare（vado, vai, va）、fare（faccio, fai, fa）、stare（sto, stai, sta）和 dare（do, dai, dà）。只有 dà（给）带重音符号，用来和 da（从）区分。fare 还用来说天气和职业，stare 用来说你过得怎么样。",
+				"pattern": [
+					"andare：vado, vai, va, andiamo, andate, vanno；fare：faccio, fai, fa, facciamo, fate, fanno",
+					"stare：sto, stai, sta, stiamo, state, stanno；dare：do, dai, dà, diamo, date, danno",
+					"Come stai? Sto bene. Che lavoro fai? Fa freddo."
+				],
+				"body": [
+					"andare（去）：vado, vai, va, andiamo, andate, vanno。fare（做、制作）：faccio, fai, fa, facciamo, fate, fanno。stare（待着、处于某种状态）：sto, stai, sta, stiamo, state, stanno。dare（给）：do, dai, dà, diamo, date, danno。andare 的 noi 和 voi 形式是规则的，这常让学习者感到意外：andiamo, andate。只有 dà 带重音符号，因为 da 是介词“从”；do、va、fa 和 sta 都不带，所以 fà 和 stà 是拼写错误。在托斯卡纳你会听到 vo 代替 vado，这是地方用法。",
+					"andare 去城市或接不定式时用 a（Vado a Roma, Vado a dormire），去国家和许多地点时用 in（Vado in Italia, in centro, in banca, in ufficio）。交通方式用 in：in treno, in macchina, in bici，但步行是 a piedi。fare 到处都用：Che lavoro fai?（你做什么工作？回答 Faccio l'insegnante，要带冠词，或者 Sono insegnante）、fare colazione（吃早饭）、fare la spesa（买菜、买日用品）、fare una doccia（冲个澡）、fare una domanda（提一个问题），还有天气：Fa caldo, Fa freddo, Fa bel tempo。",
+					"stare 表示待着（Stasera sto a casa），也是说身体和近况的动词：Come stai? Sto bene, grazie；对 Lei 说 Come sta? 不要说 Come sei?，那问的是一个人是什么样的人，而不是他过得怎么样。Come va?（最近怎么样？）是一种亲切的说法。dare 是“给”（Ti do il mio numero），也出现在一些常用短语里：dare una mano（帮忙）、dare un esame（参加考试）、dare del tu（用 tu 称呼某人）。stare 还用来构成 sto mangiando（我正在吃），这会在后面的课里讲。"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-1-1",
+						"text": "Stasera io vado al cinema, e tu?",
+						"translation": "今晚我去看电影，你呢？",
+						"focus": "vado",
+						"distractors": [
+							"ando",
+							"vai",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-2",
+						"text": "Tu che lavoro fai?",
+						"translation": "你是做什么工作的？",
+						"focus": "fai",
+						"distractors": [
+							"fa",
+							"faci",
+							"fate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-3",
+						"text": "Ciao Luca, come stai?",
+						"translation": "嗨，卢卡，你好吗？",
+						"focus": "stai",
+						"distractors": [
+							"stei",
+							"stà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-4",
+						"text": "Oggi fa molto freddo.",
+						"translation": "今天很冷。",
+						"focus": "fa",
+						"distractors": [
+							"ha",
+							"fà",
+							"sta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-5",
+						"text": "Noi facciamo colazione al bar.",
+						"translation": "我们在咖啡馆吃早饭。",
+						"focus": "facciamo",
+						"distractors": [
+							"faciamo",
+							"fammo",
+							"fanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-6",
+						"text": "Mi dai il tuo numero?",
+						"translation": "你把你的电话号码给我好吗？",
+						"focus": "dai",
+						"distractors": [
+							"da",
+							"dari",
+							"do"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-7",
+						"text": "Il professore dà un libro a ogni studente.",
+						"translation": "老师给每个学生一本书。",
+						"focus": "dà",
+						"distractors": [
+							"da",
+							"dai",
+							"danno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-1-8",
+						"text": "Dove vanno i ragazzi?",
+						"translation": "男孩们去哪儿？",
+						"focus": "vanno",
+						"distractors": [
+							"vano",
+							"andano",
+							"va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andare",
+					"fare",
+					"stare",
+					"dare"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "不规则现在时：venire, uscire, dire, bere",
+			"lesson": {
+				"id": "a1-irregular-present-2",
+				"level": "a1",
+				"title": "不规则现在时：venire, uscire, dire, bere（vengo, esco, dico, bevo）",
+				"summary": "venire（vengo, vieni, viene）、uscire（esco, esci, esce）、dire（dico, dici, dice）和 bere（bevo, bevi, beve）是不规则动词，但有规律可循。venire 表示朝说话人或听话人的方向移动：Vieni con noi? uscire 是“出去”，dire 是“说”。",
+				"pattern": [
+					"venire：vengo, vieni, viene, veniamo, venite, vengono；uscire：esco, esci, esce, usciamo, uscite, escono",
+					"dire：dico, dici, dice, diciamo, dite, dicono；bere：bevo, bevi, beve, beviamo, bevete, bevono",
+					"Vieni con noi? Vengo da Londra. Esco con gli amici."
+				],
+				"body": [
+					"venire（来）：vengo, vieni, viene, veniamo, venite, vengono；g 出现在 o 前（vengo, vengono），vieni 和 viene 里是 ie。uscire（出去）：esco, esci, esce, usciamo, uscite, escono；凡是重音落在词干上的形式，u 都变成 e，所以只有 noi 和 voi 保留不定式的 u。dire（说）：dico, dici, dice, diciamo, dite, dicono，建立在古老形式 dicere 的基础上，voi 的形式是 dite。bere（喝）：bevo, bevi, beve, beviamo, bevete, bevono，它其实是以古老形式 bevere 的词干 bev- 为基础的规则 -ere 动词。注意读音：dico 和 dicono 里的 c 读 /k/，dici 和 dice 里的读 /tʃ/；esco 和 escono 读 /sk/，esci 和 esce 读 /ʃ/。",
+					"venire 表示朝说话人或听话人所在的地方移动，或者去和他们会合，大致相当于汉语的“来”；andare 大致相当于“去”：Vieni al cinema con noi?（你跟我们一起去看电影吗？），Vengo anch'io! 去别的地方用 andare：Vado al cinema。要注意：汉语常说“我也跟你们一起去”，意大利语加入别人（con noi, con me）时却用 venire：Vengo anch'io, Vengo con voi。venire da 表示来自哪里：Vengo da Londra（我来自伦敦），Da dove vieni? uscire 是出去，可以指晚上出去玩，也可以指离开某个建筑：Il sabato esco con gli amici, Esco di casa alle otto（注意 di casa），Esco dall'ufficio alle sei。",
+					"dire 是“说、告诉”，所说的内容是它的宾语：Che cosa dici?（你在说什么？），Come si dice «window» in italiano?（window 用意大利语怎么说？）。汉语“说意大利语”“跟马可说话”都用“说”，但意大利语里说一种语言或者和人谈话要用 parlare：Parlo inglese, Parlo con Marco。bere 泛指喝（Non bevo alcol）；点饮料时意大利人常用 prendere，就像汉语点单时说“我要……”：Prendo un'acqua frizzante。veno、usco、dicete、beo 这类学习者常造出来的形式都是错的；把每个动词的六个形式像一首小曲一样背下来。"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-present-2-1",
+						"text": "Stasera usciamo, vieni con noi?",
+						"translation": "今晚我们出去，你跟我们一起来吗？",
+						"focus": "vieni",
+						"distractors": [
+							"veni",
+							"vengi",
+							"vai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-2",
+						"text": "Io vengo da Manchester, e tu?",
+						"translation": "我来自曼彻斯特，你呢？",
+						"focus": "vengo",
+						"distractors": [
+							"veno",
+							"vado",
+							"vieno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-3",
+						"text": "Il sabato esco con gli amici.",
+						"translation": "每个星期六我都和朋友们出去。",
+						"focus": "esco",
+						"distractors": [
+							"usco",
+							"uscio",
+							"escio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-4",
+						"text": "Voi a che ora uscite dall'ufficio?",
+						"translation": "你们几点离开办公室？",
+						"focus": "uscite",
+						"distractors": [
+							"escite",
+							"escono",
+							"uscete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-5",
+						"text": "Come si dice «window» in italiano?",
+						"translation": "“window”用意大利语怎么说？",
+						"focus": "dice",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-6",
+						"text": "Che cosa dite, ragazzi?",
+						"translation": "伙计们，你们在说什么？",
+						"focus": "dite",
+						"distractors": [
+							"dicete",
+							"dicite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-7",
+						"text": "Mio padre non beve vino.",
+						"translation": "我爸爸不喝葡萄酒。",
+						"focus": "beve",
+						"distractors": [
+							"bere",
+							"bevi",
+							"bevono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-present-2-8",
+						"text": "— Che cosa bevete? — Due birre, grazie.",
+						"translation": "“你们喝什么？”“两杯啤酒，谢谢。”",
+						"focus": "bevete",
+						"distractors": [
+							"bevite",
+							"beete",
+							"beviete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venire",
+					"uscire",
+					"dire",
+					"bere"
+				]
+			}
+		}
+	]
+}

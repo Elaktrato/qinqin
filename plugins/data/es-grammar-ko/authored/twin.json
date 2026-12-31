@@ -1,0 +1,11 @@
+{
+	"of": "es",
+	"heading": "# Spanish (Spain) grammar explained in Korean — coverage",
+	"source": "Spanish (Spain) grammar explained in Korean, for Korean speakers: the lessons of es-grammar under the same ids, with the same examples. The variety taught is the Spanish of Spain (Castilian: vosotros, the pretérito perfecto as Spain uses it, the\ndistinción of c/z and s); Latin American forms are named as Latin American, never taught as the norm. The CEFR\ndescribes what a learner can do, not which grammar to teach, and no Instituto Cervantes text is reproduced: the\nselection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations,\nexamples, IPA, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents\nacting as native-speaker teachers, not yet by a person (REVIEW.md).",
+	"levels": {
+		"sounds": "소리와 철자",
+		"a1": "레벨 A1 · 첫 문장",
+		"a2": "레벨 A2 · 매일 쓰는 스페인어",
+		"b1": "레벨 B1 · 자연스럽게 말하기"
+	}
+}

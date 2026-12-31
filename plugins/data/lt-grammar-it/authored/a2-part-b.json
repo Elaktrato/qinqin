@@ -1,0 +1,2480 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Prefissi verbali: at-, iš-, nu-, pa-, per-, pri-, su-, į-",
+      "lesson": {
+        "id": "a2-prefixes",
+        "level": "a2",
+        "title": "Prefissi verbali: at-, iš-, nu-, pa-, per-, pri-, su-, į-",
+        "summary": "Un prefisso davanti al verbo aggiunge una direzione: da eiti (andare) vengono ateiti (venire), išeiti (uscire), įeiti (entrare), pereiti (attraversare), prieiti (avvicinarsi). Il prefisso si scrive attaccato al verbo, e le desinenze restano le stesse.",
+        "pattern": [
+          "at- verso chi parla: ateiti · iš- fuori da: išeiti · į- dentro: įeiti",
+          "pri- fino vicino a: prieiti prie · per- attraverso: pereiti · nu- fino a un altro luogo: nueiti",
+          "su- insieme: sueiti · pa- un poco: paeiti · ne- va davanti: neateiti"
+        ],
+        "words": [
+          "ateiti",
+          "išeiti",
+          "įeiti",
+          "nueiti",
+          "pereiti",
+          "prieiti",
+          "sueiti",
+          "eiti"
+        ],
+        "body": [
+          "Il lituano forma molti verbi nuovi mettendo un breve prefisso davanti a un verbo. In italiano spesso usiamo verbi diversi (andare, venire, uscire, entrare, attraversare) o espressioni come «andare via», mentre il lituano parte quasi sempre dallo stesso verbo. Il prefisso si scrive sempre attaccato al verbo e non se ne stacca mai. Il verbo conserva tutte le sue desinenze: eiti (andare a piedi), eina (va), ėjo (andò) diventa ateiti (venire), ateina (viene), atėjo (venne); allo stesso modo aš einu (vado) diventa aš ateinu (vengo), ed eisiu (andrò) diventa ateisiu (verrò). Quindi, se conosci le tre forme principali di eiti, le conosci per tutti i suoi verbi con prefisso. Gli stessi prefissi si mettono anche davanti a važiuoti (andare con un veicolo): atvažiuoti (arrivare in macchina, in autobus o in treno), išvažiuoti (partire con un veicolo).",
+          "Ogni prefisso ha un significato di base, una direzione. At- indica il movimento verso chi parla, l’arrivo: Ateik čia! (Vieni qui!). Iš- indica il movimento fuori o via da un luogo: išeiti iš namų (uscire di casa). Į- indica il movimento dentro: įeiti į kambarį (entrare nella stanza). Pri- vuol dire fino a, vicino a qualcosa: prieiti prie lango (avvicinarsi alla finestra). Per- vuol dire attraverso, da una parte all’altra: pereiti gatvę (attraversare la strada), con la strada all’accusativo, oppure pereiti per gatvę. Nu- indica che si va via e si raggiunge un altro luogo: nueiti į parduotuvę (andare al negozio, e arrivarci). Su- indica che si arriva insieme da più parti: Svečiai sueina į salę (gli ospiti si riuniscono nella sala). Pa- con eiti vuol dire fare un breve tratto, un poco: paeiti kelis žingsnius (fare qualche passo), Jis negali paeiti (non riesce a camminare).",
+          "Nota che spesso la preposizione ripete il prefisso: išeiti iš (uscire da), įeiti į (entrare in), prieiti prie (avvicinarsi a). È un buon controllo: una frase con iš namų (da casa) vuole išeiti, non įeiti. Ateiti e nueiti formano una coppia utile, un po’ come venire e andare in italiano. Ateiti vuol dire venire dove si trova chi parla, nueiti vuol dire andare in un altro posto: Ateik pas mane (vieni da me), ma Nueik pas gydytoją (va’ dal medico). La negazione ne (non) va davanti al prefisso e si scrive attaccata: neateisiu (non verrò), neišeik (non uscire). Non si scrive mai staccata come il «non» italiano: ne ateisiu è sbagliato.",
+          "I prefissi non indicano solo una direzione. Pa-, per-, su-, iš- e nu- mostrano anche che un’azione è conclusa, come in parašyti (scrivere fino in fondo) o suvalgyti (mangiare tutto); è l’argomento della prossima lezione. Alcuni prefissi hanno altri significati che incontrerai: per- può voler dire rifare qualcosa, come il nostro ri-: perrašyti (riscrivere); par- indica il ritorno a casa, come in pareiti (tornare a casa). Quando un verbo finisce in -si, il -si- va tra il prefisso e il verbo (atsikelti, alzarsi); ai verbi riflessivi con prefisso è dedicata una lezione a parte."
+        ],
+        "examples": [
+          {
+            "id": "a2-prefixes-1",
+            "text": "Ateik pas mus vakare.",
+            "translation": "Vieni da noi stasera.",
+            "focus": "Ateik",
+            "distractors": [
+              "Prieik",
+              "Išeik",
+              "Ateitk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-2",
+            "text": "Ji išėjo iš namų septintą valandą.",
+            "translation": "È uscita di casa alle sette.",
+            "focus": "išėjo",
+            "distractors": [
+              "įėjo",
+              "priėjo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-3",
+            "text": "Pasibeldžiau ir įėjau į kabinetą.",
+            "translation": "Ho bussato e sono entrato nell’ufficio.",
+            "focus": "įėjau",
+            "distractors": [
+              "išėjau",
+              "priėjau",
+              "įeiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-4",
+            "text": "Priėjau prie lango ir pažiūrėjau į kiemą.",
+            "translation": "Mi sono avvicinato alla finestra e ho guardato in cortile.",
+            "focus": "Priėjau",
+            "distractors": [
+              "Įėjau",
+              "Priėjo",
+              "Išėjau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-5",
+            "text": "Vaikai, pereikite gatvę tik per perėją.",
+            "translation": "Bambini, attraversate la strada solo sulle strisce pedonali.",
+            "focus": "pereikite",
+            "distractors": [
+              "išeikite",
+              "įeikite",
+              "pereina"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-6",
+            "text": "Vakar po darbo nuėjau į parduotuvę.",
+            "translation": "Ieri dopo il lavoro sono andato al negozio.",
+            "focus": "nuėjau",
+            "distractors": [
+              "priėjau",
+              "nueisiu",
+              "nueiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-7",
+            "text": "Traukinys atvažiuoja į Vilnių dešimtą valandą.",
+            "translation": "Il treno arriva a Vilnius alle dieci.",
+            "focus": "atvažiuoja",
+            "distractors": [
+              "atvažiuoti",
+              "atvažiuojame",
+              "privažiuoja"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prefixes-8",
+            "text": "Šiandien neateisiu į darbą.",
+            "translation": "Oggi non verrò al lavoro.",
+            "focus": "neateisiu",
+            "distractors": [
+              "atneisiu",
+              "ne ateisiu",
+              "ateisiu ne"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Azioni finite e non finite: rašė e parašė",
+      "lesson": {
+        "id": "a2-completion",
+        "level": "a2",
+        "title": "Azioni finite e non finite: rašė e parašė",
+        "summary": "Il verbo semplice indica un’attività: rašiau laišką (scrivevo una lettera). Con un prefisso, di solito pa-, indica un risultato raggiunto: parašiau laišką (ho scritto la lettera, è finita). Il lituano non ha coppie aspettuali rigide, e un verbo con prefisso al presente resta un presente.",
+        "pattern": [
+          "verbo semplice, l’azione: rašyti, daryti, skaityti → con prefisso, il risultato: parašyti, padaryti, perskaityti",
+          "Visą vakarą rašiau laišką. / Jau parašiau laišką.",
+          "anche su-, iš-, per-, nu-: suvalgyti, išgerti, perskaityti"
+        ],
+        "words": [
+          "parašyti",
+          "padaryti",
+          "perskaityti",
+          "suvalgyti",
+          "išgerti",
+          "pastatyti",
+          "išmokti"
+        ],
+        "body": [
+          "Confronta due frasi: Vakar rašiau laišką (ieri scrivevo una lettera) e Vakar parašiau laišką (ieri ho scritto la lettera). La prima parla dell’attività: ci hai passato del tempo, ma non sappiamo se la lettera è finita. La seconda dà il risultato: la lettera è scritta. In italiano una differenza simile si esprime spesso con il tempo (imperfetto o passato prossimo) o con parole come «finire di»; in lituano invece il tempo è lo stesso, il passato semplice, e la differenza la fa il prefisso pa-, che hai incontrato nella lezione sui prefissi verbali. Aggiunto a un verbo che non indica una direzione, un prefisso di solito dice che l’azione è arrivata alla fine. Molti verbi comuni funzionano così con pa-: rašyti, parašyti (scrivere), daryti, padaryti (fare), statyti, pastatyti (costruire), skambinti, paskambinti (telefonare), klausti, paklausti (chiedere).",
+          "Pa- è il prefisso più frequente, ma non l’unico. Alcuni verbi ne prendono un altro: skaityti, perskaityti (leggere, leggere fino in fondo), valgyti, suvalgyti (mangiare, mangiare tutto), gerti, išgerti (bere, bere tutto), mokytis, išmokti (studiare, imparare), virti, išvirti (cucinare, bollire). Quale prefisso prende un verbo lo dice il dizionario, o l’orecchio. Parole come jau (già) e dar ne (non ancora) vanno naturalmente con la forma conclusa: Ar jau padarei namų darbus? (hai già fatto i compiti?), Dar neparašiau (non l’ho ancora scritta). Le espressioni di durata, come visą dieną (tutto il giorno) o ilgai (a lungo), vanno con il verbo semplice: Visą dieną skaičiau (ho letto tutto il giorno).",
+          "Se conosci il russo o il polacco, non aspettarti lo stesso sistema rigido. In lituano non c’è una regola per cui ogni verbo deve far parte di una coppia, e il passato semplice può raccontare anche un fatto concluso quando il risultato non è importante: Vakar pirkau duoną (ieri ho comprato il pane) è una frase normalissima. Un verbo può anche prendere prefissi diversi con sfumature diverse: pavalgyti vuol dire mangiare, fare un pasto, suvalgyti vuol dire mangiare qualcosa fino all’ultimo boccone. Pensa al prefisso come a un modo per mettere in rilievo il risultato, non come a un interruttore grammaticale da azionare sempre.",
+          "Una grande differenza rispetto al russo: un verbo con prefisso al presente indica sempre il presente. Si usa per un’azione conclusa che si ripete: Jis kiekvieną rytą išgeria puodelį kavos (ogni mattina beve una tazza di caffè). Per il futuro si usa il futuro del verbo con prefisso: parašysiu (la scriverò, fino in fondo), perskaitysiu (lo leggerò tutto). La negazione si attacca davanti come sempre: neparašiau (non l’ho scritta), nepadarysiu (non riuscirò a farlo)."
+        ],
+        "examples": [
+          {
+            "id": "a2-completion-1",
+            "text": "Jau parašiau laišką, gali jį perskaityti.",
+            "translation": "Ho già scritto la lettera, puoi leggerla.",
+            "focus": "parašiau",
+            "distractors": [
+              "rašysiu",
+              "rašau",
+              "parašyti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-2",
+            "text": "Visą vakarą rašiau laišką, bet nebaigiau.",
+            "translation": "Ho passato tutta la sera a scrivere una lettera, ma non l’ho finita.",
+            "focus": "rašiau",
+            "distractors": [
+              "parašiau",
+              "parašysiu",
+              "rašyti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-3",
+            "text": "Ar jau padarei namų darbus?",
+            "translation": "Hai già fatto i compiti?",
+            "focus": "padarei",
+            "distractors": [
+              "padarytas",
+              "padarau",
+              "padarysiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-4",
+            "text": "Vakar per pietus suvalgiau visą sriubą.",
+            "translation": "Ieri a pranzo ho mangiato tutta la minestra.",
+            "focus": "suvalgiau",
+            "distractors": [
+              "suvalgyti",
+              "suvalgysiu",
+              "suvalgai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-5",
+            "text": "Kai perskaitysiu šią knygą, tau ją paskolinsiu.",
+            "translation": "Quando avrò finito di leggere questo libro, te lo presterò.",
+            "focus": "perskaitysiu",
+            "distractors": [
+              "skaitysiu",
+              "perskaičiau",
+              "skaitau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-6",
+            "text": "Jis kiekvieną rytą išgeria puodelį kavos.",
+            "translation": "Ogni mattina beve una tazza di caffè.",
+            "focus": "išgeria",
+            "distractors": [
+              "išgerti",
+              "išgeriu",
+              "išgerk"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-7",
+            "text": "Tėvai pastatė naują namą prie ežero.",
+            "translation": "I miei genitori hanno costruito una casa nuova vicino al lago.",
+            "focus": "pastatė",
+            "distractors": [
+              "pastatyti",
+              "statyk",
+              "pastatau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-completion-8",
+            "text": "Dar neišmokau visų žodžių.",
+            "translation": "Non ho ancora imparato tutte le parole.",
+            "focus": "neišmokau",
+            "distractors": [
+              "neišmokti",
+              "ne išmokau",
+              "išmokau ne"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Andare: eiti, važiuoti, skristi, plaukti, bėgti",
+      "lesson": {
+        "id": "a2-motion",
+        "level": "a2",
+        "title": "Andare: eiti, važiuoti, skristi, plaukti, bėgti",
+        "summary": "L’italiano dice andare per ogni modo di spostarsi; il lituano sceglie il verbo in base al mezzo: eiti a piedi, važiuoti in macchina, in autobus, in treno o in bici, skristi in aereo, plaukti sull’acqua o a nuoto, bėgti di corsa. Il mezzo di trasporto va allo strumentale: važiuoti traukiniu.",
+        "pattern": [
+          "eiti (eina, ėjo) a piedi · važiuoti (važiuoja, važiavo) con un veicolo",
+          "skristi (skrenda, skrido) volare · plaukti (plaukia, plaukė) nuotare, navigare · bėgti (bėga, bėgo) correre",
+          "važiuoti autobusu, traukiniu, dviračiu · skristi lėktuvu · plaukti laivu"
+        ],
+        "words": [
+          "eiti",
+          "važiuoti",
+          "skristi",
+          "plaukti",
+          "bėgti",
+          "pėsčiomis"
+        ],
+        "body": [
+          "In italiano vai al lavoro sia a piedi sia in macchina sia in autobus: il verbo è sempre andare. Il lituano è più preciso: il verbo dice come ti sposti. Eiti (andare a piedi, camminare) si usa solo quando si cammina: Einu į parduotuvę (vado al negozio, a piedi). Appena ci sono di mezzo delle ruote, il verbo è važiuoti (andare con un veicolo, guidare, viaggiare): Į Kauną važiuoju autobusu (vado a Kaunas in autobus). Un lituano che dice einu į Kauną intende che ci va a piedi, e da Vilnius sono circa 100 chilometri. Quando vuoi sottolineare che vai a piedi, aggiungi pėsčiomis (a piedi): Į darbą einu pėsčiomis (vado al lavoro a piedi).",
+          "Altri tre verbi completano la serie. Skristi (volare) si usa per gli aerei e per gli uccelli: Rytoj skrendu į Londoną (domani volo a Londra). Plaukti vuol dire sia nuotare sia andare per acqua: Jis gerai plaukia (nuota bene), Per ežerą plaukėme laivu (abbiamo attraversato il lago in barca). Bėgti (correre) si usa quando si corre, per esempio se si ha fretta: Vėlavau, todėl bėgau (ero in ritardo, così ho corso). Dove l’italiano dice in treno, in macchina, in aereo, il lituano non usa nessuna preposizione: il mezzo di trasporto va allo strumentale, il caso che risponde alla domanda «con che cosa?»: važiuoti traukiniu (in treno), automobiliu (in macchina), dviračiu (in bici), skristi lėktuvu (in aereo), plaukti laivu (in barca, in nave).",
+          "Impara le forme principali, perché alcune cambiano: eiti, eina, ėjo (einu, eini, eina); važiuoti, važiuoja, važiavo (važiuoju, važiuoji); skristi, skrenda, skrido (skrendu, skrendi); plaukti, plaukia, plaukė (plaukiu, plauki); bėgti, bėga, bėgo (bėgu, bėgi). Il futuro è regolare e si forma dall’infinito: eisiu, važiuosiu, skrisiu, plauksiu, bėgsiu. Anche un veicolo può essere il soggetto, e allora anche lui važiuoja: Kuris autobusas važiuoja į centrą? (quale autobus va in centro?), Lėktuvas skrenda į Rygą (l’aereo vola verso Riga).",
+          "Tutti questi verbi prendono i prefissi della lezione sui prefissi verbali, così puoi formare atvažiuoti (arrivare con un veicolo), išskristi (partire in aereo), atbėgti (arrivare di corsa) e nuplaukti (raggiungere a nuoto o in barca un luogo). La destinazione si esprime con į e l’accusativo, come hai imparato per į mokyklą (a scuola): važiuoti į Vilnių, skristi į Paryžių. La provenienza si esprime con iš e il genitivo: grįžti iš Londono (tornare da Londra)."
+        ],
+        "examples": [
+          {
+            "id": "a2-motion-1",
+            "text": "Į darbą einu pėsčiomis.",
+            "translation": "Vado al lavoro a piedi.",
+            "focus": "einu",
+            "distractors": [
+              "važiuoju",
+              "važiuoja",
+              "einau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-2",
+            "text": "Į Kauną važiuosime traukiniu.",
+            "translation": "Andremo a Kaunas in treno.",
+            "focus": "važiuosime",
+            "distractors": [
+              "eisime",
+              "skrisime",
+              "važiuosiame"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-3",
+            "text": "Rytoj skrendu į Londoną.",
+            "translation": "Domani volo a Londra.",
+            "focus": "skrendu",
+            "distractors": [
+              "skridau",
+              "skrido",
+              "skrendau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-4",
+            "text": "Per ežerą plaukėme laivu.",
+            "translation": "Abbiamo attraversato il lago in barca.",
+            "focus": "plaukėme",
+            "distractors": [
+              "ėjome",
+              "skridome",
+              "plaukome"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-5",
+            "text": "Vėlavau, todėl bėgau į stotelę.",
+            "translation": "Ero in ritardo, così sono corso alla fermata.",
+            "focus": "bėgau",
+            "distractors": [
+              "bėga",
+              "bėgti",
+              "plaukiau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-6",
+            "text": "Ar važiuoji į darbą dviračiu?",
+            "translation": "Vai al lavoro in bici?",
+            "focus": "važiuoji",
+            "distractors": [
+              "eini",
+              "važiuoju",
+              "skrendi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-7",
+            "text": "Kuris autobusas važiuoja į centrą?",
+            "translation": "Quale autobus va in centro?",
+            "focus": "važiuoja",
+            "distractors": [
+              "važiuoju",
+              "važiuoti",
+              "skrenda"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-8",
+            "text": "Jis labai gerai plaukia.",
+            "translation": "Nuota molto bene.",
+            "focus": "plaukia",
+            "distractors": [
+              "plaukti",
+              "plaukiu",
+              "plauka"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Passato abituale: il frequentativo in -davo",
+      "lesson": {
+        "id": "a2-frequentative",
+        "level": "a2",
+        "title": "Azioni abituali nel passato: il frequentativo in -davo",
+        "summary": "Il lituano ha un tempo passato apposito per le azioni che si ripetevano: dirbdavau (lavoravo, di solito), eidavo (andava, di solito). Si prende l’infinito, si toglie -ti e si aggiunge -davau, -davai, -davo, -davome, -davote, -davo.",
+        "pattern": [
+          "infinito senza -ti + -davau, -davai, -davo, -davome, -davote, -davo",
+          "dirbti → dirbdavau · žaisti → žaisdavome · būti → būdavo",
+          "Vaikystėje dažnai žaisdavome lauke."
+        ],
+        "body": [
+          "Per le abitudini del passato l’italiano usa l’imperfetto: da bambini giocavamo fuori. Il lituano ha per questo un tempo apposito, il passato frequentativo. Racconta azioni ripetute o abituali, non un singolo fatto. Confronta Vakar ėjau į kiną (ieri sono andato al cinema, una volta) con Studijų metais dažnai eidavau į kiną (da studente andavo spesso al cinema, molte volte). È molto comune nei racconti sull’infanzia, sui vecchi tempi e sulle abitudini, spesso insieme a parole come dažnai (spesso), kartais (a volte), kasmet (ogni anno), vaikystėje (da bambino, nell’infanzia) o kiekvieną vasarą (ogni estate).",
+          "La forma è facile e del tutto regolare. Prendi l’infinito, togli -ti e aggiungi -dav- con le desinenze del passato in -o: dirbti (lavorare) dà dirbdavau, dirbdavai, dirbdavo, dirbdavome, dirbdavote, dirbdavo. Come negli altri tempi, la terza persona ha una sola forma per lui, lei e loro. Tutti i verbi funzionano allo stesso modo, anche quelli irregolari: eiti (andare) dà eidavau, būti (essere) dà būdavau, žaisti (giocare) dà žaisdavau, skaityti (leggere) dà skaitydavau, važiuoti dà važiuodavau. Formalo sempre dall’infinito, non dal presente o dal passato: il passato di žaisti è žaidė, ma il frequentativo è žaisdavo.",
+          "I verbi riflessivi mantengono il -si alla fine, con le desinenze del passato: mokytis (studiare) dà mokydavausi (studiavo), mokydavosi (studiava, studiavano). La negazione si attacca davanti come sempre: nedirbdavau (non lavoravo), nebūdavo (non c’era, di solito). Una formula utile nei racconti è Kai būdavo šalta... (quando faceva freddo...), seguita da un altro verbo in -davo.",
+          "Attenzione a non tradurre ogni imperfetto italiano con -davo. Il frequentativo corrisponde solo all’imperfetto delle abitudini; l’imperfetto che descrive un’azione in corso o uno sfondo (ieri alle otto leggevo) in lituano è il passato normale. Anche per le abitudini il passato normale non è sbagliato: Studijų metais dirbau kavinėje (da studente lavoravo in un bar) è una buona frase. La forma in -davo mette solo in rilievo che una cosa si ripeteva. Ma per un singolo fatto in un momento preciso devi usare il passato normale: Praėjusį šeštadienį ėjome į teatrą (sabato scorso siamo andati a teatro), mai eidavome. E -davo non dice che l’abitudine è finita: dice solo che l’azione si ripeteva nel passato."
+        ],
+        "examples": [
+          {
+            "id": "a2-frequentative-1",
+            "text": "Vaikystėje mes dažnai žaisdavome lauke.",
+            "translation": "Da bambini giocavamo spesso fuori.",
+            "focus": "žaisdavome",
+            "distractors": [
+              "žaisdavo",
+              "žaisdavote",
+              "žaidavome"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-2",
+            "text": "Kiekvieną vasarą mes važiuodavome pas senelius į kaimą.",
+            "translation": "Ogni estate andavamo dai nonni in campagna.",
+            "focus": "važiuodavome",
+            "distractors": [
+              "važiuodavo",
+              "važiavodavome",
+              "važiuodavote"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-3",
+            "text": "Senelis man vakarais skaitydavo pasakas.",
+            "translation": "La sera il nonno mi leggeva le fiabe.",
+            "focus": "skaitydavo",
+            "distractors": [
+              "skaitydavau",
+              "skaitėdavo",
+              "skaitysdavo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-4",
+            "text": "Studijų metais aš dirbdavau kavinėje savaitgaliais.",
+            "translation": "Quando studiavo all’università, il fine settimana lavoravo in un bar.",
+            "focus": "dirbdavau",
+            "distractors": [
+              "dirbdavo",
+              "dirbsdavau",
+              "dirbdavai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-5",
+            "text": "Anksčiau jis būdavo labai tylus.",
+            "translation": "Una volta era molto silenzioso.",
+            "focus": "būdavo",
+            "distractors": [
+              "būdavau",
+              "esdavo",
+              "buvdavo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-6",
+            "text": "Praėjusį šeštadienį mes ėjome į teatrą.",
+            "translation": "Sabato scorso siamo andati a teatro.",
+            "focus": "ėjome",
+            "distractors": [
+              "eidavome",
+              "eidavo",
+              "ėjo"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-7",
+            "text": "Kai būdavo šalta, mama mums virdavo arbatą.",
+            "translation": "Quando faceva freddo, la mamma ci preparava il tè.",
+            "focus": "virdavo",
+            "distractors": [
+              "virdavau",
+              "virėdavo",
+              "virsdavo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-frequentative-8",
+            "text": "Mokykloje aš gerai mokydavausi.",
+            "translation": "A scuola andavo bene.",
+            "focus": "mokydavausi",
+            "distractors": [
+              "mokydavosi",
+              "mokysdavausi",
+              "mokydavausis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Dovere: turėti, reikėti, privalėti",
+      "lesson": {
+        "id": "a2-must",
+        "level": "a2",
+        "title": "Dovere e bisogno: turėti, reikėti, privalėti",
+        "summary": "Turiu eiti (devo andare) usa turėti con l’infinito, con la persona al nominativo. Man reikia eiti (ho bisogno di andare, mi tocca andare) usa reikėti con la persona al dativo. Privalėti è il dovere formale delle regole, e reikėtų dà un consiglio gentile: Tau reikėtų pailsėti.",
+        "pattern": [
+          "Aš turiu eiti. (turėti + infinito, persona al nominativo)",
+          "Man reikia eiti. Tau reikėtų pailsėti. (reikėti, persona al dativo)",
+          "Keleiviai privalo turėti bilietą. · Tau nereikia ateiti."
+        ],
+        "words": [
+          "turėti",
+          "reikėti",
+          "privalėti",
+          "reikia"
+        ],
+        "body": [
+          "Conosci già turėti nel senso di avere, e reikia con il dativo dalla lezione su reikia e galima. Tutti e due sono anche i modi quotidiani per dire dovere. Turėti seguito da un infinito vuol dire dovere, un po’ come l’italiano «avere da» + infinito («ho da lavorare»): Aš turiu eiti (devo andare), Tu turi pailsėti (devi riposarti). La persona è il soggetto, al nominativo, e turėti si coniuga come ogni verbo: turiu, turi, turi, turime, turite; passato turėjau, turėjo; futuro turėsiu. Vakar turėjome laukti visą valandą vuol dire ieri abbiamo dovuto aspettare un’ora intera.",
+          "Reikėti (essere necessario) funziona in un altro modo. È impersonale, come l’italiano «bisogna»: resta alla terza persona, e chi ha bisogno di fare qualcosa va al dativo, proprio come in «mi serve» o «mi tocca»: Man reikia anksti keltis (devo alzarmi presto, letteralmente a me serve alzarsi presto), Jam reikia daugiau miegoti (ha bisogno di dormire di più). Cambia solo il tempo: reikia (presente), reikėjo (passato), reikės (futuro): Rytoj mums reikės dirbti visą dieną (domani dovremo lavorare tutto il giorno). Quando ti serve una cosa e non un’azione, la cosa va al genitivo, mentre in italiano è il soggetto: Man reikia naujų batų (mi servono scarpe nuove), Ar tau reikia pagalbos? (hai bisogno di aiuto?). Turiu e man reikia spesso si equivalgono; turiu suona un po’ più come un obbligo, reikia più come un bisogno.",
+          "Per dare un consiglio i lituani usano la forma reikėtų (sarebbe necessario), che viene dal condizionale, come il nostro «dovresti». Per ora puoi impararla come formula fissa: Tau reikėtų pailsėti (dovresti riposarti), Jums reikėtų pasikalbėti su gydytoju (dovrebbe parlarne con un medico). È più morbida e più cortese di reikia. Privalėti (essere obbligato, essere tenuto a) è il dovere forte e formale di leggi, regolamenti e cartelli: Visi keleiviai privalo turėti bilietą (tutti i passeggeri devono avere il biglietto). Le sue forme sono privalau, privalai, privalo; passato privalėjo. Quando parli di te nella vita di tutti i giorni, turiu e reikia sono più naturali.",
+          "Attenzione alla negazione, perché qui l’italiano inganna. «Non devi venire» in italiano di solito è un divieto, ma in lituano non c’è bisogno, non è necessario si dice nereikia: Tau nereikia ateiti (non c’è bisogno che tu venga), Nereikėjo jaudintis (non c’era bisogno di preoccuparsi). Se vuoi dire che una cosa è vietata, usa negalima (non si può), che hai incontrato con reikia e galima: Čia negalima rūkyti (qui non si può fumare)."
+        ],
+        "examples": [
+          {
+            "id": "a2-must-1",
+            "text": "Atsiprašau, aš jau turiu eiti.",
+            "translation": "Scusa, ora devo andare.",
+            "focus": "turiu",
+            "distractors": [
+              "turi",
+              "reikia",
+              "turėti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-2",
+            "text": "Man reikia anksti keltis.",
+            "translation": "Devo alzarmi presto.",
+            "focus": "reikia",
+            "distractors": [
+              "turiu",
+              "reikiu",
+              "reikėti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-3",
+            "text": "Rytoj mums reikės dirbti visą dieną.",
+            "translation": "Domani dovremo lavorare tutto il giorno.",
+            "focus": "reikės",
+            "distractors": [
+              "reikėjo",
+              "reikėsime"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-4",
+            "text": "Tau reikėtų pailsėti.",
+            "translation": "Dovresti riposarti un po’.",
+            "focus": "reikėtų",
+            "distractors": [
+              "reikėtum",
+              "turėtų",
+              "reikėti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-5",
+            "text": "Visi keleiviai privalo turėti bilietą.",
+            "translation": "Tutti i passeggeri devono avere il biglietto.",
+            "focus": "privalo",
+            "distractors": [
+              "privalau",
+              "reikia",
+              "privalėti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-6",
+            "text": "Vakar mes turėjome laukti visą valandą.",
+            "translation": "Ieri abbiamo dovuto aspettare un’ora intera.",
+            "focus": "turėjome",
+            "distractors": [
+              "turime",
+              "turėjo",
+              "reikėjo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-7",
+            "text": "Tau nereikia ateiti, aš pats viską padarysiu.",
+            "translation": "Non c’è bisogno che tu venga, faccio tutto da solo.",
+            "focus": "nereikia",
+            "distractors": [
+              "ne reikia",
+              "nereiki",
+              "neturiu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-8",
+            "text": "Man reikia naujų batų.",
+            "translation": "Mi servono scarpe nuove.",
+            "focus": "naujų batų",
+            "distractors": [
+              "nauji batai",
+              "naujiems batams"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Comparativo: gražesnis, geriau",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Il comparativo: gražesnis, geriau",
+        "summary": "Gli aggettivi al comparativo finiscono in -esnis (maschile) e -esnė (femminile): geresnis, gražesnė. Il secondo termine di paragone si introduce con nei o negu e lo stesso caso, oppure con už e l’accusativo. Gli avverbi al comparativo finiscono in -iau: geriau, greičiau.",
+        "pattern": [
+          "geras → geresnis, geresnė · gražus → gražesnis, gražesnė",
+          "Jonas aukštesnis nei Petras. = Jonas aukštesnis už Petrą.",
+          "gerai → geriau · greitai → greičiau · daug → daugiau"
+        ],
+        "words": [
+          "nei",
+          "negu",
+          "geriau",
+          "daugiau"
+        ],
+        "body": [
+          "Dove l’italiano dice più grande, più vecchio, più bello, il lituano non usa una parola come «più», ma una desinenza: aggiunge -esnis (maschile) o -esnė (femminile) al tema dell’aggettivo, cioè alla parte prima di -as o -us. È un po’ come migliore e peggiore in italiano, ma vale per tutti gli aggettivi: geras (buono) dà geresnis, geresnė (migliore); gražus (bello) dà gražesnis, gražesnė (più bello, più bella); senas (vecchio) dà senesnis; jaunas (giovane) dà jaunesnis; brangus (caro) dà brangesnis; pigus (economico) dà pigesnis. Didelis (grande) perde -el-: didesnis (più grande). Il comparativo si accorda con il suo sostantivo come ogni aggettivo. Al plurale è -esni per il maschile e -esnės per il femminile: Šie batai brangesni (queste scarpe sono più care, batai è maschile), Šios gėlės gražesnės (questi fiori sono più belli, gėlės è femminile). Negli altri casi è, al maschile, geresnio, geresniam, geresnį e, al femminile, geresnės, geresnei, geresnę.",
+          "Per il secondo termine di paragone, il nostro «di» o «che», ci sono due modi. Il primo è nei o negu (tutte e due vogliono dire di, che; nei è più comune), seguito dallo stesso caso della cosa con cui confronti. Di solito è il nominativo: Jonas aukštesnis nei Petras (Jonas è più alto di Petras). Il secondo è už con l’accusativo: Jonas aukštesnis už Petrą. Sono corretti e frequenti tutti e due; už è breve e comodo con i pronomi: Sesuo jaunesnė už mane (mia sorella è più giovane di me). Non mettere la virgola prima di nei o negu quando segue solo una parola o una breve espressione, come in questi esempi.",
+          "Gli avverbi, le parole che dicono come si fa una cosa, hanno un comparativo in -iau: gerai (bene) dà geriau (meglio), blogai (male) dà blogiau (peggio), gražiai (in modo bello) dà gražiau, daug (molto) dà daugiau (di più), mažai (poco) dà mažiau (di meno). Davanti a -iau, t diventa č e d diventa dž: greitai (velocemente) dà greičiau (più velocemente), lėtai (lentamente) dà lėčiau (più lentamente), anksti (presto) dà anksčiau (prima, più presto). Così Kalbėkite lėčiau (parli più lentamente) usa l’avverbio, e Šis kelias lėtesnis (questa strada è più lenta) usa l’aggettivo. È la stessa differenza che c’è in italiano tra meglio e migliore: con un verbo ci vuole l’avverbio. Di’ quindi Dabar kalbu geriau (ora parlo meglio), mai geresnis.",
+          "Per rafforzare il paragone, metti davanti daug (molto) o dar (ancora): daug geresnis (molto migliore), dar brangesnis (ancora più caro). Vis con un comparativo vuol dire sempre più: Mano lietuvių kalba vis geresnė (il mio lituano è sempre migliore). Il grado più alto, il migliore e il più bello, ha una lezione tutta sua."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Šis butas didesnis nei tas.",
+            "translation": "Questo appartamento è più grande di quello.",
+            "focus": "didesnis",
+            "distractors": [
+              "didelesnis",
+              "didesnė",
+              "didžiausias"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Mano sesuo jaunesnė už mane.",
+            "translation": "Mia sorella è più giovane di me.",
+            "focus": "jaunesnė",
+            "distractors": [
+              "jaunesnis",
+              "jaunesnės",
+              "jaunas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Jonas aukštesnis už Petrą.",
+            "translation": "Jonas è più alto di Petras.",
+            "focus": "Petrą",
+            "distractors": [
+              "Petras",
+              "Petro",
+              "Petrui"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Jonas aukštesnis nei Petras.",
+            "translation": "Jonas è più alto di Petras.",
+            "focus": "Petras",
+            "distractors": [
+              "Petrą",
+              "Petro",
+              "Petrui"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Kalbėkite lėčiau, prašau.",
+            "translation": "Parli più lentamente, per favore.",
+            "focus": "lėčiau",
+            "distractors": [
+              "lėtesnis",
+              "lėtiau",
+              "lėtesnė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Dabar lietuviškai kalbu geriau nei pernai.",
+            "translation": "Adesso parlo lituano meglio dell’anno scorso.",
+            "focus": "geriau",
+            "distractors": [
+              "geresnis",
+              "gerai",
+              "gerau"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Traukiniu nuvažiuosi greičiau negu autobusu.",
+            "translation": "In treno arriverai più in fretta che in autobus.",
+            "focus": "greičiau",
+            "distractors": [
+              "greitesnis",
+              "greitiau",
+              "greitai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-8",
+            "text": "Šie batai brangesni, bet patogesni.",
+            "translation": "Queste scarpe sono più care, ma più comode.",
+            "focus": "brangesni",
+            "distractors": [
+              "brangesnis",
+              "brangesnės",
+              "brangiau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Superlativo: gražiausias, pats",
+      "lesson": {
+        "id": "a2-superlative",
+        "level": "a2",
+        "title": "Il superlativo: gražiausias, pats",
+        "summary": "Il superlativo finisce in -iausias (maschile) e -iausia (femminile): geriausias, gražiausia (il migliore, la più bella). Pats o pati davanti lo rafforza: pats geriausias. Gli avverbi finiscono in -iausiai: geriausiai (meglio di tutti).",
+        "pattern": [
+          "geras → geriausias, geriausia · didelis → didžiausias",
+          "pats geriausias, pati gražiausia, patys, pačios",
+          "gerai → geriausiai · greitai → greičiausiai (anche: molto probabilmente)"
+        ],
+        "words": [
+          "pats",
+          "geriausiai",
+          "greičiausiai"
+        ],
+        "body": [
+          "Il superlativo, in italiano il migliore o il più bello, in lituano è una sola parola: si aggiunge -iausias (maschile) o -iausia (femminile) al tema: geras (buono) dà geriausias, geriausia (il migliore, la migliore); gražus (bello) dà gražiausias (il più bello); jaunas (giovane) dà jauniausias; brangus (caro) dà brangiausias. Davanti a questa desinenza t diventa č e d diventa dž, come negli avverbi al comparativo: aukštas (alto) dà aukščiausias, didelis (grande) dà didžiausias (e perde anche -el-), saldus (dolce) dà saldžiausias. Il superlativo si accorda come geras: al plurale geriausi (maschile), geriausios (femminile), e nei casi geriausio, geriausią, geriausioje. Il lituano non ha articoli, quindi non serve nessuna parola per il nostro «il»: Vilnius yra didžiausias Lietuvos miestas (Vilnius è la città più grande della Lituania). Non confonderlo con il superlativo in -issimo: geriausias vuol dire il migliore, non buonissimo; buonissimo si dice labai geras.",
+          "Il gruppo con cui si confronta si può indicare in tre modi: con il genitivo, come in didžiausias Lietuvos miestas (la città più grande della Lituania), proprio come il nostro «di»; con iš (tra, fra) e il genitivo plurale, come in geriausias iš visų (il migliore di tutti), Kas iš jūsų? (chi di voi?); oppure con un luogo al locativo, come in geriausias restoranas mieste (il ristorante migliore della città, letteralmente in città).",
+          "Nella lingua parlata il superlativo viene spesso rafforzato ancora con pats (stesso, proprio), che si accorda con il sostantivo, un po’ come il nostro «in assoluto»: pats geriausias (proprio il migliore, maschile), pati gražiausia (femminile), patys (maschile plurale), pačios (femminile plurale): Tai buvo pati karščiausia vasaros diena (è stata proprio la giornata più calda dell’estate), Šie obuoliai patys saldžiausi (queste mele sono le più dolci in assoluto). Pats aggiunge solo enfasi; anche senza pats il significato è lo stesso.",
+          "Gli avverbi hanno un superlativo in -iausiai: gerai (bene) dà geriausiai (meglio di tutti), greitai (velocemente) dà greičiausiai (più velocemente di tutti), daug dà daugiausiai o daugiausia (più di tutti). Ji geriausiai iš visų kalba angliškai vuol dire parla inglese meglio di tutti. Non confondere avverbio e aggettivo: kalba geriausiai (parla meglio di tutti), ma geriausias mokinys (il miglior alunno). Nota una parola molto comune: greičiausiai, usata come commento a tutta la frase, spesso all’inizio, vuol dire anche molto probabilmente: Greičiausiai rytoj lis (domani molto probabilmente pioverà)."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlative-1",
+            "text": "Tai geriausias restoranas mieste.",
+            "translation": "Questo è il miglior ristorante della città.",
+            "focus": "geriausias",
+            "distractors": [
+              "geriausia",
+              "gerausias",
+              "geriausiai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-2",
+            "text": "Vilnius yra didžiausias Lietuvos miestas.",
+            "translation": "Vilnius è la città più grande della Lituania.",
+            "focus": "didžiausias",
+            "distractors": [
+              "didelesnis",
+              "didiausias",
+              "didžiausia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-3",
+            "text": "Mano jauniausia sesuo gyvena Klaipėdoje.",
+            "translation": "La mia sorella più piccola vive a Klaipėda.",
+            "focus": "jauniausia",
+            "distractors": [
+              "jauniausias",
+              "jauniausios",
+              "jaunesniausia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-4",
+            "text": "Tai buvo pati karščiausia vasaros diena.",
+            "translation": "È stata proprio la giornata più calda dell’estate.",
+            "focus": "pati",
+            "distractors": [
+              "pats",
+              "pačios",
+              "patys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-5",
+            "text": "Kas iš jūsų bėga greičiausiai?",
+            "translation": "Chi di voi corre più veloce?",
+            "focus": "greičiausiai",
+            "distractors": [
+              "greičiausias",
+              "greitiausiai",
+              "greitesniai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-6",
+            "text": "Ji geriausiai iš visų kalba angliškai.",
+            "translation": "Parla inglese meglio di tutti.",
+            "focus": "geriausiai",
+            "distractors": [
+              "geriausias",
+              "geriau",
+              "gerausiai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-7",
+            "text": "Greičiausiai rytoj lis.",
+            "translation": "Domani molto probabilmente pioverà.",
+            "focus": "Greičiausiai",
+            "distractors": [
+              "Greičiausias",
+              "Greitai",
+              "Greitesnis"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-8",
+            "text": "Šie obuoliai patys saldžiausi.",
+            "translation": "Queste mele sono le più dolci in assoluto.",
+            "focus": "patys",
+            "distractors": [
+              "pats",
+              "pačios",
+              "pati"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Frasi relative: kuris, kuri",
+      "lesson": {
+        "id": "a2-relative",
+        "level": "a2",
+        "title": "Le frasi relative: kuris, kuri",
+        "summary": "Kuris (maschile) e kuri (femminile) vogliono dire che, il quale, la quale: Žmogus, kuris dirba... Genere e numero vengono dal sostantivo, il caso dalla funzione nella relativa: knyga, kurią skaitau. Dopo viskas e tai si usa kas o ką. Prima di kuris c’è sempre una virgola.",
+        "pattern": [
+          "Žmogus, kuris dirba čia... · Knyga, kurią skaitau, ...",
+          "kuris, kurio, kuriam, kurį, kuriuo, kuriame · kuri, kurios, kuriai, kurią, kuria, kurioje",
+          "Viskas, ką žinau... · Tai, kas atsitiko, ..."
+        ],
+        "words": [
+          "kuris",
+          "kas",
+          "viskas"
+        ],
+        "body": [
+          "Per collegare una descrizione a un sostantivo, come in l’uomo che lavora qui, il lituano usa kuris. Assomiglia al nostro il quale, la quale: ha genere e numero come un aggettivo, kuris per un sostantivo maschile, kuri per uno femminile, kurie e kurios al plurale. Come «che», si usa sia per le persone sia per le cose: žmogus, kuris dirba šalia manęs (l’uomo che lavora accanto a me), knyga, kuri guli ant stalo (il libro che è sul tavolo). E come in italiano non si può mai omettere: il libro che sto leggendo è knyga, kurią skaitau. Nota anche che knyga è femminile, mentre libro in italiano è maschile: conta il genere della parola lituana.",
+          "La parte difficile è il caso. Kuris prende genere e numero dal sostantivo a cui si riferisce, ma il caso dalla sua funzione nella propria frase. In knyga, kurią skaitau (il libro che sto leggendo), knyga è femminile, e il libro è il complemento oggetto di skaitau, quindi kuri va all’accusativo: kurią. In draugas, kuriam galiu paskambinti (un amico a cui posso telefonare), paskambinti vuole il dativo, quindi kuriam: è lo stesso ragionamento che in italiano fa scegliere «a cui». Dopo una preposizione prende il caso di quella preposizione, come il nostro «cui»: mergina, su kuria kalbėjai (la ragazza con cui parlavi), miestas, kuriame gyvenu (la città in cui vivo). Le forme del singolare sono kuris, kurio, kuriam, kurį, kuriuo, kuriame (maschile) e kuri, kurios, kuriai, kurią, kuria, kurioje (femminile). Al plurale: kurie, kurių, kuriems, kuriuos, kuriais, kuriuose; kurios, kurių, kurioms, kurias, kuriomis, kuriose.",
+          "La punteggiatura lituana qui è rigida: prima della relativa con kuris c’è sempre una virgola (prima di kuris stesso, o prima della sua preposizione, come in mergina, su kuria kalbėjai), e un’altra dopo la relativa se la frase continua: Knyga, kurią skaitau, labai įdomi (il libro che sto leggendo è molto interessante). In italiano la virgola dipende dal tipo di relativa e spesso manca; in lituano non c’è questa distinzione, le virgole ci sono sempre.",
+          "Dopo parole come viskas (tutto) e tai (ciò, quello), la parola relativa è kas (che cosa, chi) invece di kuris, anche qui nel caso della sua funzione, come nel nostro tutto quello che, ciò che: Viskas, ką sakai, yra tiesa (tutto quello che dici è vero; ką è il complemento oggetto di sakai), Tai, kas atsitiko, mus nustebino (quello che è successo ci ha sorpresi; kas è il soggetto). Dopo tas (quello) si usano tutti e due: tas, kas e tas, kuris. Nel parlato puoi sentire kas al posto di kuris dopo un sostantivo normale, come in žmogus, kas dirba, ma non è lingua standard; usa kuris."
+        ],
+        "examples": [
+          {
+            "id": "a2-relative-1",
+            "text": "Žmogus, kuris dirba šalia manęs, yra iš Latvijos.",
+            "translation": "L’uomo che lavora accanto a me viene dalla Lettonia.",
+            "focus": "kuris",
+            "distractors": [
+              "kuri",
+              "kurį",
+              "kurie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-2",
+            "text": "Knyga, kurią skaitau, labai įdomi.",
+            "translation": "Il libro che sto leggendo è molto interessante.",
+            "focus": "kurią",
+            "distractors": [
+              "kuri",
+              "kurį",
+              "kurios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-3",
+            "text": "Tai draugas, kuriam visada galiu paskambinti.",
+            "translation": "È un amico a cui posso sempre telefonare.",
+            "focus": "kuriam",
+            "distractors": [
+              "kurį",
+              "kuris",
+              "kuriai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-4",
+            "text": "Miestas, kuriame gyvenu, nėra didelis.",
+            "translation": "La città in cui vivo non è grande.",
+            "focus": "kuriame",
+            "distractors": [
+              "kuris",
+              "kurį",
+              "kurioje"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-5",
+            "text": "Mergina, su kuria kalbėjai, yra mano sesuo.",
+            "translation": "La ragazza con cui parlavi è mia sorella.",
+            "focus": "kuria",
+            "distractors": [
+              "kuri",
+              "kurią",
+              "kuriuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-6",
+            "text": "Ar matei vaikus, kurie žaidė kieme?",
+            "translation": "Hai visto i bambini che giocavano in cortile?",
+            "focus": "kurie",
+            "distractors": [
+              "kuris",
+              "kurios",
+              "kuriuos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-7",
+            "text": "Viskas, ką sakai, yra tiesa.",
+            "translation": "Tutto quello che dici è vero.",
+            "focus": "ką",
+            "distractors": [
+              "kurį",
+              "kuris",
+              "kas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-8",
+            "text": "Tai, kas atsitiko, mus visus nustebino.",
+            "translation": "Quello che è successo ci ha sorpresi tutti.",
+            "focus": "kas",
+            "distractors": [
+              "ką",
+              "kuris",
+              "kuri"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Numeri ordinali e date",
+      "lesson": {
+        "id": "a2-ordinals",
+        "level": "a2",
+        "title": "Numeri ordinali e date",
+        "summary": "Gli ordinali sono aggettivi: pirmas, antras, trečias (primo, secondo, terzo), al femminile pirma, antra, trečia. Nelle date il mese va al genitivo e il giorno è un ordinale femminile nella forma lunga: gruodžio dvidešimt trečioji (diena), il 23 dicembre.",
+        "pattern": [
+          "pirmas, antras, trečias, ketvirtas, penktas ... dešimtas · dvidešimt pirmas",
+          "Kelinta šiandien? — Gruodžio dvidešimt trečioji.",
+          "il giorno: gegužės penktąją · nell’anno: du tūkstančiai dešimtaisiais metais"
+        ],
+        "body": [
+          "I numeri ordinali dicono il posto in una serie: pirmas (primo), antras (secondo), trečias (terzo), ketvirtas (quarto), penktas (quinto), šeštas, septintas, aštuntas, devintas, dešimtas (decimo); poi vienuoliktas (undicesimo), dvyliktas (dodicesimo), e così via fino a dvidešimtas (ventesimo). Nei numeri composti solo l’ultima parola è un ordinale: dvidešimt pirmas (ventunesimo, letteralmente venti primo), šimtas trečias (centotreesimo). Gli ordinali sono aggettivi, quindi si accordano con il sostantivo in genere, numero e caso, come in italiano: pirmas aukštas (il primo piano), pirma pamoka (la prima lezione), Gyvenu trečiame aukšte (abito al terzo piano). Attenzione però: in Lituania il primo piano, pirmas aukštas, è quello a livello della strada, il nostro piano terra. Chi in Lituania abita trečiame aukšte, per un italiano abita al secondo piano. La parola interrogativa è kelintas, kelinta (quale nella serie, in che posizione), come in Kelinta valanda? (che ore sono?).",
+          "Gli ordinali hanno anche una forma lunga, in -asis (maschile) e -oji (femminile): pirmasis, pirmoji; trečiasis, trečioji. Funziona un po’ come un articolo determinativo, perché indica una cosa precisa, ed è la forma delle date. Nella data il mese va al genitivo e il giorno è un ordinale femminile, perché si sottintende la parola diena (giorno, femminile): gruodžio dvidešimt trečioji (diena), il 23 dicembre. L’ordine è quindi il contrario dell’italiano, prima il mese e poi il giorno, e il giorno è un ordinale, mentre in italiano solo il primo del mese lo è. I mesi al genitivo sono sausio, vasario, kovo, balandžio, gegužės, birželio, liepos, rugpjūčio, rugsėjo, spalio, lapkričio, gruodžio, e come in italiano si scrivono con la minuscola. Per chiedere la data si dice Kelinta šiandien? o Kelinta šiandien diena? (quanti ne abbiamo oggi?), e si risponde Šiandien gruodžio dvidešimt trečioji.",
+          "Per dire in che giorno, il nostro «il 5 maggio», metti il giorno all’accusativo: Gimiau gegužės penktąją (sono nato il cinque maggio), Atostogos prasideda liepos pirmąją (le vacanze cominciano il primo luglio). Si può anche dire gegužės penktą dieną con la forma breve; sono corrette tutte e due. Per iscritto le date si scrivono così: 2026 m. gruodžio 23 d. (m. sta per metai, anno, e d. per diena, giorno), oppure 2026-12-23, con l’anno per primo.",
+          "Anche gli anni sono ordinali: il 2026 si legge du tūkstančiai dvidešimt šeštieji metai, letteralmente il duemilaventiseiesimo anno, con metai (anno), un sostantivo che esiste solo al plurale. Cambia solo l’ultima parola. Per dire nel 2010, si usa lo strumentale plurale della forma lunga: du tūkstančiai dešimtaisiais metais (nel 2010), tūkstantis devyni šimtai devyniasdešimt penktaisiais metais (nel 1995). Per iscritto troverai 2010 m. o 2010-aisiais."
+        ],
+        "examples": [
+          {
+            "id": "a2-ordinals-1",
+            "text": "Gyvenu trečiame aukšte.",
+            "translation": "Abito al terzo piano.",
+            "focus": "trečiame",
+            "distractors": [
+              "trys",
+              "trečioje",
+              "trečias"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-2",
+            "text": "Pirma pamoka prasideda aštuntą valandą.",
+            "translation": "La prima lezione comincia alle otto.",
+            "focus": "Pirma",
+            "distractors": [
+              "Pirmas",
+              "Pirmą",
+              "Pirmos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-3",
+            "text": "Šiandien gruodžio dvidešimt trečioji.",
+            "translation": "Oggi è il ventitré dicembre.",
+            "focus": "trečioji",
+            "distractors": [
+              "trys",
+              "trečiasis",
+              "trečiąją"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-4",
+            "text": "Gimiau gegužės penktąją.",
+            "translation": "Sono nato il cinque maggio.",
+            "focus": "penktąją",
+            "distractors": [
+              "penki",
+              "penktoji",
+              "penktasis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-5",
+            "text": "Atostogos prasideda liepos pirmąją.",
+            "translation": "Le vacanze cominciano il primo luglio.",
+            "focus": "liepos",
+            "distractors": [
+              "liepa",
+              "liepą",
+              "liepoje"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-6",
+            "text": "Kelinta šiandien?",
+            "translation": "Quanti ne abbiamo oggi?",
+            "focus": "Kelinta",
+            "distractors": [
+              "Kelintė",
+              "Kelinto",
+              "Kelintam"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-7",
+            "text": "Jis atbėgo dvidešimt pirmas.",
+            "translation": "È arrivato ventunesimo.",
+            "focus": "dvidešimt pirmas",
+            "distractors": [
+              "dvidešimtas pirmas",
+              "dvidešimt vienas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ordinals-8",
+            "text": "Baigiau mokyklą du tūkstančiai dešimtaisiais metais.",
+            "translation": "Ho finito la scuola nel 2010.",
+            "focus": "dešimtaisiais",
+            "distractors": [
+              "dešimt",
+              "dešimtieji",
+              "dešimtuose"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Espressioni di tempo",
+      "lesson": {
+        "id": "a2-time-expr",
+        "level": "a2",
+        "title": "Espressioni di tempo",
+        "summary": "Ogni espressione di tempo ha il suo caso: prieš savaitę (una settimana fa, accusativo), po pietų (dopo pranzo, genitivo), per savaitę (entro una settimana), nuo ... iki (da ... a, genitivo), pirmadieniais (il lunedì, ogni lunedì), kas savaitę (ogni settimana), vakare (di sera), žiemą (d’inverno).",
+        "pattern": [
+          "prieš + accusativo: prieš savaitę · po + genitivo: po pietų · per + accusativo: per savaitę",
+          "nuo + genitivo ... iki + genitivo: nuo pirmadienio iki penktadienio",
+          "pirmadieniais, rytais · kas savaitę · vakare · žiemą, pirmadienį"
+        ],
+        "words": [
+          "prieš",
+          "po",
+          "per",
+          "nuo",
+          "iki"
+        ],
+        "body": [
+          "Ogni preposizione di tempo vuole il suo caso, e alcune non sono quelle che ti aspetteresti. Prieš (prima di, fa) vuole l’accusativo: prieš pamoką (prima della lezione), prieš savaitę (una settimana fa), prieš metus (un anno fa). Nota che l’italiano «fa» viene dopo, mentre prieš sta sempre davanti. Po (dopo) vuole il genitivo: po darbo (dopo il lavoro), po pietų (dopo pranzo, e anche nel pomeriggio), po savaitės (una settimana dopo, fra una settimana). Per (durante, entro) vuole l’accusativo: per pietus (durante il pranzo), per atostogas (durante le vacanze), Padarysiu per savaitę (lo farò entro una settimana).",
+          "Da ... a si dice nuo ... iki, tutte e due con il genitivo: nuo pirmadienio iki penktadienio (da lunedì a venerdì), nuo devynių iki šešių (dalle nove alle sei; le ore sono numeri al genitivo). Iki da solo vuol dire fino a o entro: iki rytojaus (fino a domani, a domani).",
+          "Molte parole di tempo non vogliono nessuna preposizione, solo un caso. L’accusativo dice quando, per una volta sola: pirmadienį (lunedì), šią savaitę (questa settimana), kitą mėnesį (il mese prossimo), naktį (di notte), e le stagioni žiemą (d’inverno), vasarą, pavasarį, rudenį. Il locativo si usa per le parti del giorno: ryte (di mattina), vakare (di sera, stasera). Per una cosa che succede regolarmente si usa lo strumentale plurale: pirmadieniais (il lunedì, di lunedì), rytais (la mattina, ogni mattina), vakarais (la sera), savaitgaliais (il fine settimana). È la stessa differenza che l’italiano fa con l’articolo: lunedì è una volta sola, il lunedì è un’abitudine. Così Vakare žiūrėsime filmą vuol dire stasera guarderemo un film, una volta, ma Vakarais žiūrime filmus vuol dire la sera guardiamo film, per abitudine.",
+          "Ogni si dice kas con l’accusativo: kas savaitę (ogni settimana), kas rytą (ogni mattina), kas dvi dienas (ogni due giorni). Kiekvieną dieną (ogni giorno) dice la stessa cosa con kiekvienas (ciascuno, ogni). L’accusativo dice anche quanto dura una cosa: Laukiau visą valandą (ho aspettato un’ora intera), Gyvenu čia jau dvejus metus (abito qui da due anni). Come in italiano, in questa frase il verbo è al presente, ma il lituano non usa nessuna preposizione come il nostro «da»."
+        ],
+        "examples": [
+          {
+            "id": "a2-time-expr-1",
+            "text": "Į Lietuvą atvažiavau prieš metus.",
+            "translation": "Sono venuto in Lituania un anno fa.",
+            "focus": "metus",
+            "distractors": [
+              "metų",
+              "metai",
+              "metais"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-2",
+            "text": "Susitikime po pietų.",
+            "translation": "Vediamoci dopo pranzo.",
+            "focus": "pietų",
+            "distractors": [
+              "pietus",
+              "pietūs",
+              "pietums"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-3",
+            "text": "Šį darbą padarysiu per savaitę.",
+            "translation": "Questo lavoro lo farò entro una settimana.",
+            "focus": "savaitę",
+            "distractors": [
+              "savaitės",
+              "savaitėje",
+              "savaitė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-4",
+            "text": "Parduotuvė dirba nuo devynių iki šešių.",
+            "translation": "Il negozio è aperto dalle nove alle sei.",
+            "focus": "devynių",
+            "distractors": [
+              "devyni",
+              "devynis",
+              "devyniais"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-5",
+            "text": "Pirmadieniais einu į baseiną.",
+            "translation": "Il lunedì vado in piscina.",
+            "focus": "Pirmadieniais",
+            "distractors": [
+              "Pirmadienis",
+              "Pirmadienyje",
+              "Pirmadienių"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-6",
+            "text": "Kas rytą bėgioju parke.",
+            "translation": "Ogni mattina vado a correre nel parco.",
+            "focus": "rytą",
+            "distractors": [
+              "ryto",
+              "ryte",
+              "rytas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-7",
+            "text": "Vakare žiūrėsime filmą.",
+            "translation": "Stasera guarderemo un film.",
+            "focus": "Vakare",
+            "distractors": [
+              "Vakaras",
+              "Vakaro",
+              "Vakarui"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-8",
+            "text": "Žiemą čia labai šalta.",
+            "translation": "D’inverno qui fa molto freddo.",
+            "focus": "Žiemą",
+            "distractors": [
+              "Žiemų",
+              "Žiemos",
+              "Žiemai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Sostantivi che cambiano tema: sesuo, akmuo, duktė, mėnuo, žmogus",
+      "lesson": {
+        "id": "a2-tricky-nouns",
+        "level": "a2",
+        "title": "Sostantivi che cambiano tema: sesuo, akmuo, duktė, mėnuo, žmogus",
+        "summary": "Alcuni sostantivi molto comuni hanno un tema più lungo negli altri casi: sesuo, sesers (sorella); duktė, dukters (figlia); akmuo, akmens (pietra); mėnuo, mėnesio (mese). Žmogus (persona) è regolare, ma il suo plurale è žmonės (gente, persone).",
+        "pattern": [
+          "sesuo – sesers, seserį · duktė – dukters, dukterį (f)",
+          "akmuo – akmens, akmenį · vanduo – vandens · šuo – šuns · mėnuo – mėnesio (m)",
+          "žmogus – žmogaus · plurale žmonės – žmonių"
+        ],
+        "words": [
+          "sesuo",
+          "duktė",
+          "akmuo",
+          "mėnuo",
+          "žmogus",
+          "vanduo",
+          "šuo",
+          "žmonės"
+        ],
+        "body": [
+          "Quasi tutti i sostantivi lituani hanno lo stesso tema in tutti i casi, ma un piccolo gruppo di parole molto comuni aggiunge qualcosa dopo il nominativo singolare. Chi ha studiato il latino riconoscerà il meccanismo di homo, hominis. Due sono parole femminili della famiglia. Sesuo (sorella) ha il tema seser-: sesers (della sorella), seseriai, seserį, seserimi, seseryje, plurale seserys, seserų. Duktė (figlia) ha il tema dukter-: dukters, dukteriai, dukterį, dukterimi, dukteryje, plurale dukterys, dukterų. Così Tai mano sesers vyras vuol dire è il marito di mia sorella. Nella lingua di tutti i giorni sentirai anche dukra, un normale sostantivo in -a con lo stesso significato (dukros, dukrai, dukrą); tutte e due le parole sono standard.",
+          "I sostantivi maschili in -uo aggiungono -en-: akmuo (pietra, sasso, maschile in lituano) dà akmens, akmeniui, akmenį, akmeniu, akmenyje, plurale akmenys, akmenų. Seguono lo stesso modello tre parole di tutti i giorni: vanduo (acqua, anch’essa maschile) con vandens, vandenį; ruduo (autunno) con rudens, rudenį (anche d’autunno); e šuo (cane), più breve, con šuns, šuniui, šunį, šunimi, plurale šunys, šunų. Mėnuo (mese) è di nuovo diverso: le altre forme vengono da mėnes-, e si declina come brolis: mėnesio, mėnesiui, mėnesį, mėnesiu, mėnesyje, plurale mėnesiai, mėnesių. Non confonderlo con mėnulis (la luna).",
+          "Žmogus (persona, essere umano, uomo) al singolare è regolare, come sūnus: žmogaus, žmogui, žmogų, žmogumi, žmoguje. Il suo plurale però è un’altra parola, un po’ come in italiano persona e gente: žmonės (persone, gente), che si declina come un sostantivo femminile in -ė ma resta maschile: žmonių, žmonėms, žmones, žmonėmis, žmonėse. Gatvėje buvo daug žmonių vuol dire per strada c’era molta gente, e Šie žmonės man padėjo vuol dire queste persone mi hanno aiutato. Attento a non dire žmonų: è il genitivo plurale di žmona (moglie).",
+          "La buona notizia è che quasi tutte le desinenze dopo il tema lungo le conosci già: sesuo, duktė, akmuo, vanduo e šuo prendono per lo più le desinenze di naktis (notte), quindi seserį e akmenį vanno come naktį, e seserų e akmenų come naktų, mentre mėnuo prende quelle di brolis. Le loro desinenze proprie sono il genitivo singolare in -s, come in sesers e akmens, e, nei maschili, alcune desinenze maschili come akmeniui e šuniui. Quando ricordi il tema lungo, che trovi nel genitivo del dizionario, il resto viene da sé. I dizionari lo danno subito dopo la parola: sesuo, sesers; akmuo, akmens."
+        ],
+        "examples": [
+          {
+            "id": "a2-tricky-nouns-1",
+            "text": "Tai mano sesers vyras.",
+            "translation": "È il marito di mia sorella.",
+            "focus": "sesers",
+            "distractors": [
+              "sesuo",
+              "sesuos",
+              "seseries"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-2",
+            "text": "Turiu dvi dukteris.",
+            "translation": "Ho due figlie.",
+            "focus": "dukteris",
+            "distractors": [
+              "duktes",
+              "dukterys",
+              "duktėrys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-3",
+            "text": "Kursas truks tris mėnesius.",
+            "translation": "Il corso durerà tre mesi.",
+            "focus": "mėnesius",
+            "distractors": [
+              "mėnuos",
+              "mėnus",
+              "mėnesiai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-4",
+            "text": "Vaikas įmetė akmenį į vandenį.",
+            "translation": "Il bambino ha gettato un sasso nell’acqua.",
+            "focus": "akmenį",
+            "distractors": [
+              "akmuo",
+              "akmeną",
+              "akmens"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-5",
+            "text": "Atnešk man stiklinę vandens.",
+            "translation": "Portami un bicchiere d’acqua.",
+            "focus": "vandens",
+            "distractors": [
+              "vanduo",
+              "vandenio",
+              "vandenį"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-6",
+            "text": "Gatvėje buvo daug žmonių.",
+            "translation": "Per strada c’era molta gente.",
+            "focus": "žmonių",
+            "distractors": [
+              "žmonės",
+              "žmogų",
+              "žmogaus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-7",
+            "text": "Šis žmogus man labai padėjo.",
+            "translation": "Quest’uomo mi ha aiutato molto.",
+            "focus": "žmogus",
+            "distractors": [
+              "žmonės",
+              "žmogaus",
+              "žmogų"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tricky-nouns-8",
+            "text": "Vakar paskambinau dukrai.",
+            "translation": "Ieri ho telefonato a mia figlia.",
+            "focus": "dukrai",
+            "distractors": [
+              "dukra",
+              "dukrą",
+              "duktei"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Sostantivi solo plurali",
+      "lesson": {
+        "id": "a2-plural-only",
+        "level": "a2",
+        "title": "Sostantivi che esistono solo al plurale",
+        "summary": "Alcuni sostantivi esistono solo al plurale, anche per una cosa sola: durys (porta), marškiniai (camicia), kelnės (pantaloni), metai (anno), akiniai (occhiali), žirklės (forbici). Aggettivi, pronomi e verbi vanno al plurale, e i numeri da 1 a 9 hanno forme speciali: dveji metai.",
+        "pattern": [
+          "durys, kelnės, žirklės (f) · marškiniai, akiniai, metai (m)",
+          "Mano naujos kelnės per ilgos. · Šie marškiniai brangūs.",
+          "vieneri, dveji, treji metai · dvejos durys · dešimt metų"
+        ],
+        "words": [
+          "durys",
+          "marškiniai",
+          "kelnės",
+          "metai",
+          "akiniai",
+          "žirklės",
+          "vestuvės",
+          "pinigai"
+        ],
+        "body": [
+          "Anche l’italiano ha parole che si usano al plurale per una cosa sola: i pantaloni, gli occhiali, le forbici, i soldi, le nozze, le ferie. Molte corrispondono in lituano: kelnės (pantaloni), akiniai (occhiali), žirklės (forbici), pinigai (soldi), vestuvės (nozze), atostogos (ferie, vacanze). Ma il lituano ne ha di più, e alcune sorprendono un italiano: durys (porta), marškiniai (camicia), metai (anno, anni), lubos (soffitto), e i pasti pietūs (pranzo) e pusryčiai (colazione). Non esiste nessuna forma singolare: anche una porta sola è durys, e chiudi la porta si dice Uždaryk duris, all’accusativo plurale.",
+          "Tutto ciò che accompagna questi sostantivi va al plurale. Quelli femminili prendono forme femminili plurali: Mano naujos kelnės per ilgos (i miei pantaloni nuovi sono troppo lunghi), Šios durys visada uždarytos (questa porta è sempre chiusa). Quelli maschili prendono forme maschili plurali: Šie marškiniai man patinka (questa camicia mi piace), Kur mano akiniai? Negaliu jų rasti (dove sono i miei occhiali? Non riesco a trovarli). Nota jų (li), il pronome al genitivo plurale dopo un verbo negativo, anche se intendiamo un solo paio di occhiali; anche in italiano qui il pronome è plurale.",
+          "Per contarli servono numeri speciali, chiamati numerali collettivi, da uno a nove: vieneri, dveji, treji, ketveri, penkeri e così via per i sostantivi maschili, e vienerios, dvejos, trejos per quelli femminili. Si dice quindi dveji metai (due anni), treji marškiniai (tre camicie), dvejos durys (due porte). Dove l’italiano dice «due paia di pantaloni», il lituano usa semplicemente questi numerali: dvejos kelnės. Cambiano secondo il caso come aggettivi: Lietuvoje gyvenu jau dvejus metus (vivo in Lituania ormai da due anni), all’accusativo. Anche l’età si dice spesso con loro: Jai treji metai (ha tre anni), con la persona al dativo, mentre l’italiano usa il verbo avere. Con metai, e solo con questa parola, si usano e si accettano anche i numeri normali, come in prieš tris metus (tre anni fa), ma le forme collettive sono sempre corrette.",
+          "Con dešimt (dieci), i numeri da undici a diciannove e le decine tonde, il sostantivo va al genitivo plurale come al solito: dešimt metų (dieci anni), Mūsų sūnui jau dešimt metų (nostro figlio ha già dieci anni). Nei numeri composti che finiscono con uno a nove, l’ultima parola è di nuovo collettiva: dvidešimt penkeri metai (venticinque anni). La parola metai conviene impararla bene, perché vuol dire sia anno sia anni: šie metai (quest’anno), kiti metai (l’anno prossimo), daug metų (molti anni)."
+        ],
+        "examples": [
+          {
+            "id": "a2-plural-only-1",
+            "text": "Uždaryk duris, prašau.",
+            "translation": "Chiudi la porta, per favore.",
+            "focus": "duris",
+            "distractors": [
+              "durys",
+              "durį",
+              "durų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-2",
+            "text": "Mano naujos kelnės per ilgos.",
+            "translation": "I miei pantaloni nuovi sono troppo lunghi.",
+            "focus": "ilgos",
+            "distractors": [
+              "ilga",
+              "ilgas",
+              "ilgi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-3",
+            "text": "Šie marškiniai man labai patinka.",
+            "translation": "Questa camicia mi piace molto.",
+            "focus": "marškiniai",
+            "distractors": [
+              "marškinis",
+              "marškinius",
+              "marškinių"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-4",
+            "text": "Kur mano akiniai? Negaliu jų rasti.",
+            "translation": "Dove sono i miei occhiali? Non riesco a trovarli.",
+            "focus": "jų",
+            "distractors": [
+              "jo",
+              "jos",
+              "jį"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-5",
+            "text": "Lietuvoje gyvenu jau dvejus metus.",
+            "translation": "Vivo in Lituania ormai da due anni.",
+            "focus": "dvejus",
+            "distractors": [
+              "dveji",
+              "dvi",
+              "dvejos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-6",
+            "text": "Ar turi žirkles?",
+            "translation": "Hai un paio di forbici?",
+            "focus": "žirkles",
+            "distractors": [
+              "žirklę",
+              "žirklės",
+              "žirklėmis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-7",
+            "text": "Jai treji metai.",
+            "translation": "Ha tre anni.",
+            "focus": "treji",
+            "distractors": [
+              "trims",
+              "trejos",
+              "trečias"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-plural-only-8",
+            "text": "Mūsų sūnui jau dešimt metų.",
+            "translation": "Nostro figlio ha già dieci anni.",
+            "focus": "metų",
+            "distractors": [
+              "metai",
+              "metus",
+              "metais"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Diminutivi: -elis, -ukas, -ytė, -utė",
+      "lesson": {
+        "id": "a2-diminutives",
+        "level": "a2",
+        "title": "I diminutivi: -elis, -ukas, -ytė, -utė",
+        "summary": "Il lituano ama i diminutivi: namelis (casetta), broliukas (fratellino), katytė (micina), mamytė (mammina). Indicano piccolezza, ma ancora più spesso affetto, simpatia o gentilezza, e sono molto frequenti nel parlato.",
+        "pattern": [
+          "maschile: namas → namelis · brolis → broliukas · šuo → šuniukas",
+          "femminile: katė → katytė · mama → mamytė · Ona → Onutė",
+          "Gal norite kavutės? · močiutė, mergaitė"
+        ],
+        "words": [
+          "namelis",
+          "broliukas",
+          "katytė",
+          "mamytė",
+          "močiutė",
+          "šuniukas",
+          "kavutė"
+        ],
+        "body": [
+          "Il diminutivo è una forma del sostantivo che rende una cosa piccola o cara, come in italiano casetta, gattino o fratellino. Il lituano ha molti suffissi di questo tipo e li usa ancora più dell’italiano. Per i sostantivi maschili i più comuni sono -elis (o -ėlis) e -ukas (o -iukas): namas (casa) dà namelis (casetta), medis (albero) dà medelis (alberello), brolis (fratello) dà broliukas (fratellino), šuo (cane) dà šuniukas (cagnolino, cucciolo). Per i sostantivi femminili sono -ytė, -utė e -elė: katė (gatta) dà katytė (micina), mama (mamma) dà mamytė (mammina), ranka (mano) dà rankutė (manina), knyga (libro) dà knygelė (libretto). Il genere è quello della parola lituana: knyga è femminile, quindi anche knygelė.",
+          "Il diminutivo conserva il genere del suo sostantivo e si declina in modo regolare secondo la nuova desinenza: -elis come brolis (namelio, nameliui, namelį), -ukas come vaikas (broliuko, broliukui, broliuką), e -ytė, -utė, -elė come upė (katytės, katytei, katytę). Al vocativo, il caso con cui ci si rivolge a qualcuno, mamytė diventa Mamyte!, e Jonukas diventa Jonuk! Non c’è una regola fissa su quale suffisso prenda un sostantivo, e alcuni ne prendono più d’uno: vaikas (bambino) dà vaikelis e vaikutis, come in italiano si dice gattino e gattuccio. Impara quelli comuni man mano che li incontri.",
+          "I diminutivi non parlano solo di grandezza. Esprimono calore e affetto, per questo i genitori li usano di continuo con i bambini e tra di loro, e anche i nomi diventano spesso diminutivi: Jonas dà Jonukas, Ona dà Onutė, come da noi Giovanni diventa Giovannino. Rendono anche più amichevoli e morbide le offerte e le richieste: Gal norite kavutės? (gradisce un caffè?) usa kavutė, da kava (caffè), e allo stesso modo puoi sentire arbatėlė (tè) e duonelė (pane). Un commesso o un cameriere che li usa è gentile, non infantile; in italiano si sentono più raramente in questi casi, ma l’effetto è quello di «un caffettino» o «un attimino».",
+          "Alcuni diminutivi sono diventati parole normali, e nessuno li sente più come piccoli, come in italiano tavolino o cucchiaino: močiutė (nonna), mergaitė (bambina, ragazzina), senelis (nonno) e puodelis (tazza). Usali come parole normali. Con gli altri sostantivi non esagerare nella lingua scritta formale, dove i diminutivi suonano troppo confidenziali; nel parlato con amici e familiari sono del tutto naturali."
+        ],
+        "examples": [
+          {
+            "id": "a2-diminutives-1",
+            "text": "Prie ežero stovi mažas namelis.",
+            "translation": "Vicino al lago c’è una casetta.",
+            "focus": "namelis",
+            "distractors": [
+              "namelė",
+              "namytė",
+              "nameliai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-2",
+            "text": "Mamyte, ar galiu eiti į lauką?",
+            "translation": "Mammina, posso andare fuori?",
+            "focus": "Mamyte",
+            "distractors": [
+              "Mamytė",
+              "Mamytei",
+              "Mamytę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-3",
+            "text": "Mūsų katytė mėgsta miegoti ant palangės.",
+            "translation": "La nostra micina ama dormire sul davanzale.",
+            "focus": "katytė",
+            "distractors": [
+              "katytę",
+              "katytei",
+              "katytis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-4",
+            "text": "Mano mažasis broliukas eina į darželį.",
+            "translation": "Il mio fratellino va all’asilo.",
+            "focus": "broliukas",
+            "distractors": [
+              "broliukė",
+              "brolukas",
+              "broliuką"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-5",
+            "text": "Gal norite kavutės?",
+            "translation": "Gradisce un caffè?",
+            "focus": "kavutės",
+            "distractors": [
+              "kavutė",
+              "kavutei",
+              "kavelis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-6",
+            "text": "Onutė šiandien švenčia gimtadienį.",
+            "translation": "Oggi Onutė festeggia il compleanno.",
+            "focus": "Onutė",
+            "distractors": [
+              "Onutis",
+              "Onukas",
+              "Onutę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-7",
+            "text": "Mano močiutė gyvena kaime.",
+            "translation": "Mia nonna vive in campagna.",
+            "focus": "močiutė",
+            "distractors": [
+              "močiutis",
+              "močiutę",
+              "močiutei"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-diminutives-8",
+            "text": "Ar matei, kokie gražūs šuniukai?",
+            "translation": "Hai visto che bei cagnolini?",
+            "focus": "šuniukai",
+            "distractors": [
+              "šuniukas",
+              "šuniukės",
+              "šuniukų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Aggettivi neutri: Čia šalta, gera",
+      "lesson": {
+        "id": "a2-neuter",
+        "level": "a2",
+        "title": "Gli aggettivi neutri: Čia šalta, gera",
+        "summary": "Il lituano non ha sostantivi neutri, ma gli aggettivi hanno una forma neutra per le frasi senza soggetto: Čia šalta (qui fa freddo), Man gera (sto bene), Gražu! (che bello!). Gli aggettivi in -as danno -a, quelli in -us danno -u. Gerai, gražiai sono avverbi e descrivono un’azione.",
+        "pattern": [
+          "šaltas → šalta · geras → gera · gražus → gražu · įdomus → įdomu",
+          "Čia šalta. Man gera. Sunku išmokti. Gražu!",
+          "neutro: Čia gražu. · avverbio: Ji gražiai dainuoja."
+        ],
+        "body": [
+          "Anche l’italiano dice fa freddo o è interessante senza un soggetto. Il lituano va ancora oltre: al presente non serve nemmeno il verbo, basta Šalta (fa freddo) o Įdomu (è interessante), con una forma speciale dell’aggettivo, il neutro. L’hai già incontrata nella lezione su come si sente qualcuno: Man šalta (ho freddo). Il neutro è facile da formare. Gli aggettivi in -as perdono la -s: šaltas (freddo) dà šalta, karštas (caldo) dà karšta, geras (buono) dà gera, liūdnas (triste) dà liūdna. Anche gli aggettivi in -us perdono la -s: gražus (bello) dà gražu, įdomus dà įdomu, sunkus (difficile) dà sunku, malonus (piacevole) dà malonu. La forma in -a sembra un femminile, ma non c’è nessun sostantivo con cui accordarsi.",
+          "Il neutro si usa in tre tipi di frasi. Primo, per il tempo atmosferico e l’ambiente: Šiandien lauke labai šalta (oggi fuori fa molto freddo), Čia gražu (qui è bello). Secondo, con una persona al dativo, per dire come si sente qualcuno, un po’ come il nostro mi piace o mi dispiace: Man gera (sto bene, sono contento), Jam liūdna (è triste). Terzo, con un infinito, per giudicare un’azione: Sunku išmokti lietuvių kalbą (è difficile imparare il lituano), Malonu susipažinti (piacere di conoscerti). Per il passato e il futuro si aggiunge buvo o bus: Vakar buvo karšta (ieri faceva caldo), Rytoj bus šilta (domani farà caldo).",
+          "Non confondere il neutro con l’avverbio in -ai: gera e gerai, gražu e gražiai. È un po’ come in italiano la differenza tra qui è bello e canta bene: l’avverbio dice come qualcuno fa qualcosa, quindi va con un verbo: Ji gražiai dainuoja (canta benissimo), Jis gerai kalba (parla bene). Il neutro descrive uno stato o una situazione, senza nessuno che faccia qualcosa: Čia gražu (qui è bello). A Kaip sekasi? (come va?) si risponde con l’avverbio Gerai (bene), proprio come in italiano, perché va con il verbo sektis (andare, detto delle cose).",
+          "Il neutro da solo è un’esclamazione molto comune: Gražu! (che bello!), Puiku! (ottimo!), Įdomu! (interessante!, chissà), Nuobodu (che noia). Con tai (questo, ciò) commenta una cosa detta: Tai labai įdomu (è molto interessante). Anche i comparativi hanno un neutro, che ha la stessa forma dell’avverbio al comparativo: Šiandien šilčiau nei vakar (oggi fa più caldo di ieri)."
+        ],
+        "examples": [
+          {
+            "id": "a2-neuter-1",
+            "text": "Šiandien lauke labai šalta.",
+            "translation": "Oggi fuori fa molto freddo.",
+            "focus": "šalta",
+            "distractors": [
+              "šaltą",
+              "šaltai",
+              "šaltų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-2",
+            "text": "Man čia labai gera.",
+            "translation": "Qui sto proprio bene.",
+            "focus": "gera",
+            "distractors": [
+              "gero",
+              "gerą",
+              "geram"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-3",
+            "text": "Kaip čia gražu!",
+            "translation": "Che bello qui!",
+            "focus": "gražu",
+            "distractors": [
+              "gražią",
+              "gražaus",
+              "gražiam"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-4",
+            "text": "Išmokti lietuvių kalbą nėra lengva.",
+            "translation": "Imparare il lituano non è facile.",
+            "focus": "lengva",
+            "distractors": [
+              "lengvas",
+              "lengvai",
+              "lengvi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-5",
+            "text": "Malonu susipažinti.",
+            "translation": "Piacere di conoscerti.",
+            "focus": "Malonu",
+            "distractors": [
+              "Malonus",
+              "Maloniai",
+              "Maloni"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-6",
+            "text": "Vakar buvo labai karšta.",
+            "translation": "Ieri faceva molto caldo.",
+            "focus": "karšta",
+            "distractors": [
+              "karštą",
+              "karštai",
+              "karštų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-7",
+            "text": "Ji labai gražiai dainuoja.",
+            "translation": "Canta benissimo.",
+            "focus": "gražiai",
+            "distractors": [
+              "gražu",
+              "graži",
+              "gražus"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-neuter-8",
+            "text": "Kai tu išvažiavai, man buvo liūdna.",
+            "translation": "Quando sei partito, ero triste.",
+            "focus": "liūdna",
+            "distractors": [
+              "liūdnas",
+              "liūdnai",
+              "liūdni"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Verbi riflessivi con prefisso",
+      "lesson": {
+        "id": "a2-reflexive-prefix",
+        "level": "a2",
+        "title": "Verbi riflessivi con prefisso",
+        "summary": "Quando un verbo riflessivo ha un prefisso, -si- si sposta dalla fine al centro, tra il prefisso e la radice: keltis (alzarsi) ma atsikelti, aš atsikeliu. La negazione ne- va davanti a tutto: neatsikėliau, nesusitikome.",
+        "pattern": [
+          "keltis → atsikelti · rengtis → apsirengti · praustis → nusiprausti",
+          "aš keliuosi → aš atsikeliu · kelkis! → atsikelk!",
+          "nesikeliu → neatsikeliu · nesusitikome"
+        ],
+        "words": [
+          "atsikelti",
+          "susitikti",
+          "nusiprausti",
+          "apsirengti",
+          "atsisėsti",
+          "susipažinti"
+        ],
+        "body": [
+          "Nella lezione sui verbi in -si hai imparato che i verbi riflessivi hanno -si alla fine: praustis (lavarsi), prausiuosi (mi lavo), keltis (alzarsi), keliuosi (mi alzo). È un po’ come il si italiano, che però è una parola separata (mi alzo, ti alzi, si alza); in lituano la parte riflessiva è attaccata al verbo e si fonde con la desinenza (keliuosi, keliesi, keliasi). Quando un verbo così riceve un prefisso, la parte riflessiva lascia la fine e va tra il prefisso e la radice, sempre come -si-: keltis diventa atsikelti (alzarsi), praustis diventa nusiprausti (lavarsi, fino in fondo), rengtis diventa apsirengti (vestirsi), con ap- (intorno). Alcuni verbi si usano quasi solo in questa forma: susitikti (incontrarsi), susipažinti (conoscersi, fare conoscenza). Altri, come atsisėsti (sedersi), hanno anche una forma semplice: sėstis.",
+          "Quando il -si- è all’interno, alla fine ci sono le desinenze normali, senza desinenza riflessiva: aš atsikeliu (mi alzo), tu atsikeli, jis atsikelia, mes atsikeliame; passato atsikėliau, atsikėlė; futuro atsikelsiu. Confronta keliuosi, keliesi, keliasi, senza prefisso, con le desinenze riflessive. Lo stesso vale per l’imperativo: kelkis! (alzati!) ma atsikelk!, sėskitės (sedetevi, si sieda) ma atsisėskite!, e vediamoci si dice Susitikime!",
+          "La negazione ne- va proprio all’inizio e si scrive attaccata a tutto il resto: neatsikeliu (non mi alzo), neatsikėliau laiku (non mi sono alzato in tempo), nesusitikome (non ci siamo visti), nenusiprausiau (non mi sono lavato). L’ordine è quindi sempre ne, poi il prefisso, poi si, poi la radice. Senza prefisso, come hai imparato, ne- e si vanno tutti e due davanti: nesikeliu (non mi alzo).",
+          "Il prefisso porta i significati che hai imparato nelle lezioni sui prefissi verbali e sulle azioni finite. Su- con -si- vuol dire spesso fare qualcosa insieme o l’uno con l’altro: susitikti (incontrarsi), susipažinti (fare conoscenza), susitarti (mettersi d’accordo). At- si trova in vari verbi che indicano un cambio di posizione: atsikelti (alzarsi), atsisėsti (sedersi), atsigulti (sdraiarsi). Nu- e ap- di solito mostrano un risultato raggiunto: nusiprausti, apsirengti. Molti verbi riflessivi con prefisso sono tra i più utili della vita quotidiana, e quasi tutti sono riflessivi anche in italiano, quindi vale la pena di impararli come parole intere."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-prefix-1",
+            "text": "Aš kasdien atsikeliu septintą valandą.",
+            "translation": "Ogni giorno mi alzo alle sette.",
+            "focus": "atsikeliu",
+            "distractors": [
+              "atkeliuosi",
+              "atsikelia",
+              "atsikeliuosi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-2",
+            "text": "Susitikime prie teatro šeštą.",
+            "translation": "Vediamoci davanti al teatro alle sei.",
+            "focus": "Susitikime",
+            "distractors": [
+              "Sutikimės",
+              "Susitikimės"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-3",
+            "text": "Vakar mes nesusitikome, nes susirgau.",
+            "translation": "Ieri non ci siamo visti perché mi sono ammalato.",
+            "focus": "nesusitikome",
+            "distractors": [
+              "nesutikomės",
+              "susinetikome",
+              "ne susitikome"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-4",
+            "text": "Prieš pusryčius nusiprausiu ir apsirengiu.",
+            "translation": "Prima di colazione mi lavo e mi vesto.",
+            "focus": "nusiprausiu",
+            "distractors": [
+              "nuprausiuosi",
+              "nusiprausia",
+              "nusiprausiuosi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-5",
+            "text": "Atsisėskite, prašau.",
+            "translation": "Si accomodi, prego.",
+            "focus": "Atsisėskite",
+            "distractors": [
+              "Atsėskitės",
+              "Atsisėskitės",
+              "Sisėskite"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-6",
+            "text": "Aš keliuosi anksti.",
+            "translation": "Mi alzo presto.",
+            "focus": "keliuosi",
+            "distractors": [
+              "sikeliu",
+              "keliu",
+              "keliasi"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-7",
+            "text": "Ar jūs jau susipažinote su mano broliu?",
+            "translation": "Avete già conosciuto mio fratello?",
+            "focus": "susipažinote",
+            "distractors": [
+              "supažinotės",
+              "susipažinti",
+              "susipažino"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-prefix-8",
+            "text": "Šiandien neatsikėliau laiku.",
+            "translation": "Oggi non mi sono alzato in tempo.",
+            "focus": "neatsikėliau",
+            "distractors": [
+              "nesiatkėliau",
+              "atsinekėliau",
+              "neatkėliausi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

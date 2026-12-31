@@ -1,0 +1,2215 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "虚拟式未完成过去时：变位",
+			"lesson": {
+				"id": "b1-subjunctive-imperfect-forms",
+				"level": "b1",
+				"title": "虚拟式未完成过去时：che parlassi, che fossi",
+				"summary": "虚拟式未完成过去时（congiuntivo imperfetto）以直陈式未完成过去时（imperfetto）的词干为基础：parlavo → parlassi，facevo → facessi，dicevo → dicessi。词尾为 -ssi, -ssi, -sse, -ssimo, -ste, -ssero。只有 essere（fossi）、dare（dessi）和 stare（stessi）不规则。",
+				"pattern": [
+					"-are：parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero",
+					"-ere：prendessi... · -ire：dormissi... · facevo → facessi, bevevo → bevessi",
+					"essere：fossi, fossi, fosse, fossimo, foste, fossero · dare：dessi · stare：stessi"
+				],
+				"body": [
+					"主句动词是过去时或条件式时（Volevo che tu venissi, Vorrei che tu venissi），在表示假设条件的 se 之后（Se avessi tempo...），以及在 come se 之后，都要用虚拟式未完成过去时（congiuntivo imperfetto）。它的变位非常规则：取 -are、-ere、-ire 不定式的词干，保留该变位类型的元音，再加上 -ssi, -ssi, -sse, -ssimo, -ste, -ssero：parlassi, parlassi, parlasse, parlassimo, parlaste, parlassero；prendessi, prendesse, prendessimo；dormissi, dormisse, dormissero。Avere 是规则的：avessi, avesse, avessimo, aveste, avessero。io 和 tu 的形式相同（che io parlassi, che tu parlassi），所以上下文看不出人称时，要把主语代词说出来。",
+					"在直陈式未完成过去时中词干较长的动词，在这里也保留这个长词干，这一点帮助很大：fare（facevo）→ facessi，dire（dicevo）→ dicessi，bere（bevevo）→ bevessi，porre（ponevo）→ ponessi，tradurre（traducevo）→ traducessi。所以只要会直陈式未完成过去时，就会虚拟式未完成过去时。真正不规则的只有 essere（fossi, fossi, fosse, fossimo, foste, fossero）、dare（dessi, dessi, desse, dessimo, deste, dessero）和 stare（stessi, stessi, stesse, stessimo, steste, stessero）。重音始终落在 -ss- 前面的元音上，较长的形式也一样：parlàssimo, parlàssero, fóssero（重音符号平时不写）。",
+					"学习者常常类推 parlassi，说出 dassi 和 stassi；标准形式是 dessi 和 stessi。不要把这个时态的 voi 形式和远过去时（passato remoto）混淆：parlaste 两者都是，但 tu parlasti（远过去时）不是 che tu parlassi，venisti 也不是 venissi。日常口语中你会听到用直陈式未完成过去时代替虚拟式（volevo che venivi）；这种说法很常见，但不规范，所以书面语和正式场合要用虚拟式。汉语动词没有词尾变化，“要是……就好了”“我想让你来”这类意思全靠词语表达；意大利语则把它放在动词词尾里，所以要专门练习听辨和使用这些词尾。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-imperfect-forms-1",
+						"text": "Volevo che tu venissi alla festa.",
+						"translation": "我当时想让你来参加聚会。",
+						"focus": "venissi",
+						"distractors": [
+							"venisti",
+							"venga",
+							"venivi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-2",
+						"text": "Speravamo che il treno arrivasse in orario.",
+						"translation": "我们原本希望火车能准时到。",
+						"focus": "arrivasse",
+						"distractors": [
+							"arrivassi",
+							"arrivi",
+							"arrivava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-3",
+						"text": "Se fossi in te, accetterei subito.",
+						"translation": "如果我是你，我会马上接受。",
+						"focus": "fossi",
+						"distractors": [
+							"sarei",
+							"ero",
+							"sia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-4",
+						"text": "Il medico voleva che io bevessi più acqua.",
+						"translation": "医生希望我多喝点水。",
+						"focus": "bevessi",
+						"distractors": [
+							"bevassi",
+							"bevesse",
+							"bevvi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-5",
+						"text": "Pensavano che noi facessimo tardi.",
+						"translation": "他们以为我们会迟到。",
+						"focus": "facessimo",
+						"distractors": [
+							"fassimo",
+							"facciamo",
+							"facessero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-6",
+						"text": "Vorrei che mi dessi una mano.",
+						"translation": "我希望你能帮我一把。",
+						"focus": "dessi",
+						"distractors": [
+							"dassi",
+							"dai",
+							"daresti"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-7",
+						"text": "Avevo paura che i bambini stessero male.",
+						"translation": "我当时担心孩子们生病了。",
+						"focus": "stessero",
+						"distractors": [
+							"stassero",
+							"stiano",
+							"starebbero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-forms-8",
+						"text": "Era necessario che voi diceste la verità.",
+						"translation": "当时你们必须说实话。",
+						"focus": "diceste",
+						"distractors": [
+							"dicessi",
+							"dite",
+							"dicevate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "虚拟式未完成过去时和愈过去时：时态配合",
+			"lesson": {
+				"id": "b1-subjunctive-imperfect-uses",
+				"level": "b1",
+				"title": "时态配合：pensavo che fosse, credevo che fosse partito",
+				"summary": "主句动词是现在时，从句的虚拟式用现在时（penso che sia）。主句动词是过去时或条件式时，同时发生的事用虚拟式未完成过去时（pensavo che fosse），更早发生的事用虚拟式愈过去时（pensavo che fosse partito）。",
+				"pattern": [
+					"主句现在时：Penso che sia a casa. / Penso che sia già partito.",
+					"主句过去时：Pensavo che fosse a casa. / Pensavo che fosse già partito.",
+					"之后发生的事：Pensavo che sarebbe venuto. · Vorrei che tu venissi."
+				],
+				"body": [
+					"意大利语从句中虚拟式的时态要和主句动词的时态相配合，这叫 consecutio temporum（时态配合）。主句动词是现在时（penso, credo, è strano）时，同时发生的事用虚拟式现在时（congiuntivo presente），更早发生的事用虚拟式过去时（congiuntivo passato）：Penso che Marco sia a casa; Penso che sia già partito。主句动词是过去时（pensavo, ho pensato, credevo, avevo paura）时，整个体系往过去推一步：同时发生的事用虚拟式未完成过去时，更早发生的事用虚拟式愈过去时（congiuntivo trapassato，即 avessi 或 fossi + 过去分词）：Pensavo che Marco fosse a casa（我以为他在家）；Pensavo che fosse già partito（我以为他已经走了）；Non pensavo che avessero già venduto la casa。汉语“我以为他在家”中的“在家”不会因为“以为”是过去的事而改变形式，意大利语却必须改变：这正是中国学习者最需要留意的地方。",
+					"如果要说的事发生在过去主句动作之后，意大利语用条件式过去时（condizionale passato）表示“过去将来”：Ero sicuro che sarebbe arrivata in tempo（我当时确信她会及时到）；Pensavo che mi avresti chiamato。表示愿望的条件式主句动词（vorrei, preferirei, mi piacerebbe）后接虚拟式未完成过去时，尽管说的是现在的事：Vorrei che tu mi ascoltassi; Preferirei che non fumaste in casa。无人称表达也遵循同样的规则：È meglio che tu non glielo dica（现在），但 Era meglio che tu non glielo dicessi（当时）。",
+					"学习者常常不管主句是什么都用虚拟式现在时，写出 Vorrei che tu mi ascolti 或 Pensavo che lui sia stanco；在 vorrei 之后和过去时主句之后，虚拟式必须用未完成过去时：Vorrei che tu mi ascoltassi, Pensavo che fosse stanco。过去语境中的“她会到”也不能用条件式现在时（不能说 Ero sicuro che arriverebbe）；意大利语要用条件式过去时 sarebbe arrivata，即使那件事还没有发生。学习者还经常在表示想法的动词后面完全忘了用虚拟式（Pensavo che è a casa）；在意大利语中，表示看法和相信的动词后接虚拟式：Pensavo che fosse a casa。口语中常听到直陈式未完成过去时（pensavo che era a casa），这是口语说法，不规范。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-imperfect-uses-1",
+						"text": "Pensavo che Marco fosse a casa.",
+						"translation": "我以为 Marco 在家。",
+						"focus": "fosse",
+						"distractors": [
+							"sia",
+							"sarà",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-2",
+						"text": "Credevo che tu fossi già partito.",
+						"translation": "我以为你已经走了。",
+						"focus": "fossi",
+						"distractors": [
+							"sei",
+							"sia",
+							"sarai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-3",
+						"text": "Non pensavo che avessero già venduto la casa.",
+						"translation": "我没想到他们已经把房子卖了。",
+						"focus": "avessero",
+						"distractors": [
+							"abbiano",
+							"hanno",
+							"avessimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-4",
+						"text": "Ero sicuro che sarebbe arrivata in tempo.",
+						"translation": "我当时确信她会及时到。",
+						"focus": "sarebbe arrivata",
+						"distractors": [
+							"arriverebbe",
+							"sarà arrivata",
+							"sia arrivata"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-5",
+						"text": "Vorrei che tu mi ascoltassi.",
+						"translation": "我希望你能听我说。",
+						"focus": "ascoltassi",
+						"distractors": [
+							"ascolti",
+							"ascolterai",
+							"ascoltavi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-6",
+						"text": "Mi sembra che adesso tu sia stanco.",
+						"translation": "我觉得你现在累了。",
+						"focus": "sia",
+						"distractors": [
+							"fossi",
+							"sarai",
+							"saresti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-7",
+						"text": "Era meglio che tu non glielo dicessi.",
+						"translation": "当时你最好别把这件事告诉他。",
+						"focus": "dicessi",
+						"distractors": [
+							"dica",
+							"dici",
+							"diresti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-imperfect-uses-8",
+						"text": "Speravo che voi aveste già trovato casa.",
+						"translation": "我原本希望你们已经找到住处了。",
+						"focus": "aveste",
+						"distractors": [
+							"abbiate",
+							"avete",
+							"avessimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "假设句：现实条件",
+			"lesson": {
+				"id": "b1-if-clauses-real",
+				"level": "b1",
+				"title": "现实条件：se piove, resto a casa",
+				"summary": "现实条件指完全可能发生的情况：se + 现在时，另一部分用现在时或命令式（se piove, resto a casa; se finisci, chiamami），或 se + 将来时，另一部分用将来时（se domani farà bello, andremo al mare）。现实条件中绝不用条件式或虚拟式。",
+				"pattern": [
+					"se + 现在时 → 现在时或命令式：Se piove, resto a casa. / Se finisci presto, chiamami.",
+					"se + 将来时 → 将来时：Se domani farà bel tempo, andremo al mare.",
+					"se + 过去时 → 现在时：Se hai finito, puoi andare. · Sbrigati, altrimenti perdi il treno."
+				],
+				"body": [
+					"现实假设句（periodo ipotetico della realtà）谈的是完全可能为真或会成真的条件。se 后面的动词用直陈式。表达普遍事实和不久的将来时，两部分都用现在时：Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. 第二部分也可以是命令式：Se finisci presto, chiamami. se 从句可以放在前面，也可以放在后面：Resto a casa se piove. 对于过去可能已经发生的事，se 后用过去时：Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. 表达过去的习惯时，两部分都用直陈式未完成过去时：Quando ero piccolo, se pioveva restavamo a casa.",
+					"两部分都指将来时，意大利语可以在 se 后面用将来时：Se domani farà bel tempo, andremo al mare（字面意思是“如果明天天气将会好，我们将去海边”）。这种说法正确而且相当常见，尤其在书面语中；口语里两部分更常用现在时（Se domani fa bel tempo, andiamo al mare）。汉语“如果明天天气好，我们就去海边”本身不标时态，所以这两种意大利语说法都可以对应它。如果 se 部分用将来时，另一部分也用将来时（或命令式：Se verrai a Roma, chiamami）；se 后是现在时，另一部分可用现在时或将来时（Se domani piove, resto a casa 或 resterò a casa）。表示“否则、不然”用 altrimenti 或 se no：Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+					"最常见的错误是在现实条件里放进条件式或虚拟式（se pioverebbe, se piova）。现实条件中 se 后面永远是直陈式。汉语“如果……就会……”里的“会”也容易让人在另一部分用条件式，但在现实条件中它对应的是现在时或将来时（Se piove, resterò a casa），不是条件式。对于肯定会发生的事，意大利语用 quando，而不用 se：Quando arrivo a casa, ti scrivo（我肯定会到家），而 Se arrivo in tempo, ti chiamo（不一定能及时到）。这和汉语“等我到了家……”与“如果我能及时到……”的区别一致，可以借助母语的语感。可能性小或不可能的条件（se avessi tempo, se avessi saputo）是下一课的内容。"
+				],
+				"examples": [
+					{
+						"id": "b1-if-clauses-real-1",
+						"text": "Se piove, resto a casa.",
+						"translation": "如果下雨，我就待在家里。",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovesse",
+							"pioverebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-2",
+						"text": "Se finisci presto, chiamami.",
+						"translation": "你要是早点结束，就给我打电话。",
+						"focus": "chiamami",
+						"distractors": [
+							"chiamarmi",
+							"chiameresti",
+							"chiamassi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-3",
+						"text": "Se domani farà bel tempo, andremo al mare.",
+						"translation": "如果明天天气好，我们就去海边。",
+						"focus": "andremo",
+						"distractors": [
+							"andremmo",
+							"andassimo",
+							"andati"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-4",
+						"text": "Quando ero piccolo, se pioveva restavamo a casa.",
+						"translation": "我小时候，要是下雨，我们就待在家里。",
+						"focus": "pioveva",
+						"distractors": [
+							"piovesse",
+							"piova",
+							"pioverebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-5",
+						"text": "Se hai fame, c'è della pasta in frigo.",
+						"translation": "你要是饿了，冰箱里有意大利面。",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"avresti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-6",
+						"text": "Se non ti sbrighi, perdi il treno.",
+						"translation": "你要是不快点，就赶不上火车了。",
+						"focus": "perdi",
+						"distractors": [
+							"perdessi",
+							"perda",
+							"perso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-7",
+						"text": "Se avete già mangiato, possiamo partire.",
+						"translation": "如果你们已经吃过了，我们就可以出发了。",
+						"focus": "avete",
+						"distractors": [
+							"abbiate",
+							"aveste",
+							"avreste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-real-8",
+						"text": "Mangia qualcosa, altrimenti ti viene fame.",
+						"translation": "吃点东西吧，不然你会饿的。",
+						"focus": "altrimenti",
+						"distractors": [
+							"invece",
+							"anzi",
+							"dunque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "假设句：可能与不可能",
+			"lesson": {
+				"id": "b1-if-clauses-hypothetical",
+				"level": "b1",
+				"title": "虚拟条件：se avessi tempo, verrei; se avessi saputo, sarei venuto",
+				"summary": "现在不太可能或与事实相反：se + 虚拟式未完成过去时，另一部分用条件式现在时（se avessi tempo, verrei）。过去未实现：se + 虚拟式愈过去时，另一部分用条件式过去时（se avessi saputo, sarei venuto）。条件句中 se 之后绝不用条件式。",
+				"pattern": [
+					"现在或将来，不太可能：se + 虚拟式未完成过去时 → 条件式：Se avessi tempo, verrei.",
+					"过去，未实现：se + 虚拟式愈过去时 → 条件式过去时：Se avessi saputo, sarei venuto.",
+					"混合：Se mi avessi ascoltato, adesso non saresti in questa situazione."
+				],
+				"body": [
+					"如果一个条件现在不太可能实现或与事实相反，se 后的动词用虚拟式未完成过去时，另一部分用条件式现在时（condizionale presente）：Se avessi tempo, verrei con voi（其实我没有时间）。Se fossi ricco, comprerei una casa al mare. Che cosa faresti se vincessi alla lotteria? Se fossi in te 是提建议的常用说法：Se fossi in te, ci penserei due volte. 比较 Se ho tempo, vengo（有可能）和 Se avessi tempo, verrei（我觉得自己不会有时间）。汉语两句都可以说成“我要是有时间就来”，区别只靠语气；意大利语却必须用动词形式来区分。这些形式看起来像过去时，但说的是现在或将来。",
+					"如果条件涉及过去而且没有实现，se 后用虚拟式愈过去时（avessi 或 fossi + 过去分词），另一部分用条件式过去时：Se avessi saputo, sarei venuto（我当时不知道，所以没来）。Se fossimo partiti prima, non avremmo perso il treno. 两部分也可以属于不同的时间：过去未实现的条件带来现在的结果时，另一部分用条件式现在时：Se mi avessi ascoltato, adesso non saresti in questa situazione. 在随意的口语中，意大利人表达过去的假设时常常两部分都用直陈式未完成过去时（Se lo sapevo, venivo）；你到处都会听到，但在规范的意大利语中要写、要说 Se l'avessi saputo, sarei venuto。",
+					"Se io sarei 是意大利人最容易注意到的错误：在条件句中，se 后面绝不用条件式。要说 se fossi, se avessi, se potessi；条件式只用在另一部分。“要是我早知道”要说 se avessi saputo，不能说 se ho saputo 或 se avrei saputo。汉语靠“早”“当初”等词表示过去的假设，意大利语则靠动词形式。可以一部分一部分地对应：“早知道”= avessi saputo，“就会来了”= sarei venuto，助动词 avere 和 essere 的选择与近过去时（passato prossimo）相同。"
+				],
+				"examples": [
+					{
+						"id": "b1-if-clauses-hypothetical-1",
+						"text": "Se avessi tempo, verrei con voi.",
+						"translation": "如果我有时间，我会和你们一起去。",
+						"focus": "avessi",
+						"distractors": [
+							"avrei",
+							"abbia",
+							"ho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-2",
+						"text": "Se fossi ricco, comprerei una casa al mare.",
+						"translation": "如果我有钱，我会在海边买一栋房子。",
+						"focus": "comprerei",
+						"distractors": [
+							"comprassi",
+							"compro",
+							"comprerò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-3",
+						"text": "Se avessi saputo, sarei venuto.",
+						"translation": "要是我早知道，我就来了。",
+						"focus": "avessi saputo",
+						"distractors": [
+							"avrei saputo",
+							"ho saputo",
+							"avessi sapere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-4",
+						"text": "Se fossimo partiti prima, non avremmo perso il treno.",
+						"translation": "如果我们早点出发，就不会错过火车了。",
+						"focus": "avremmo perso",
+						"distractors": [
+							"avessimo perso",
+							"abbiamo perso",
+							"perderemo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-5",
+						"text": "Se mi avessi ascoltato, adesso non saresti in questa situazione.",
+						"translation": "要是你当初听了我的话，现在就不会落到这个地步了。",
+						"focus": "saresti",
+						"distractors": [
+							"saresti stato",
+							"fossi",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-6",
+						"text": "Che cosa faresti se vincessi alla lotteria?",
+						"translation": "如果你中了彩票，你会做什么？",
+						"focus": "vincessi",
+						"distractors": [
+							"vinceresti",
+							"vinca",
+							"vinto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-7",
+						"text": "Se fosse stato più attento, non sarebbe caduto.",
+						"translation": "要是他当时小心一点，就不会摔倒了。",
+						"focus": "fosse stato",
+						"distractors": [
+							"sarebbe stato",
+							"sia stato",
+							"era stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-if-clauses-hypothetical-8",
+						"text": "Se fossi in te, ci penserei due volte.",
+						"translation": "如果我是你，我会三思。",
+						"focus": "fossi",
+						"distractors": [
+							"sarei",
+							"sono",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Come se + 虚拟式未完成过去时；magari",
+			"lesson": {
+				"id": "b1-come-se",
+				"level": "b1",
+				"title": "Come se fosse, magari fosse vero",
+				"summary": "Come se（好像、仿佛）后面总是接虚拟式：同时发生用未完成过去时（parla come se fosse il capo），更早发生用愈过去时（come se avessi detto una stupidaggine）。Magari + 虚拟式未完成过去时表示愿望（magari fosse vero!）；magari + 直陈式意为“也许”。",
+				"pattern": [
+					"come se + 虚拟式未完成过去时：Parla come se fosse il capo.",
+					"come se + 虚拟式愈过去时：Mi guardava come se avessi detto una stupidaggine.",
+					"愿望：Magari fosse vero! Se solo mi avessi chiamato! · 也许：Magari domani viene."
+				],
+				"body": [
+					"Come se 把真实情况和想象的情况相比较，相当于汉语的“好像……似的”“仿佛”。它后面总是接虚拟式，而且时态不取决于主句动词：想象的事同时发生时用虚拟式未完成过去时（Parla come se fosse il capo; Parlava come se fosse il capo），发生在之前时用虚拟式愈过去时（Mi guardava come se avessi detto una stupidaggine）。Si comportava come se ci conoscessimo da anni. 一个很常用的固定说法是 come se niente fosse，意为“若无其事”：Ha continuato a lavorare come se niente fosse.",
+					"Magari 有两种用法。后接虚拟式未完成过去时或愈过去时，表示不太可能或不可能实现的愿望，相当于“要是……就好了”：Magari fosse vero! Magari avessi più tempo! Magari l'avessi saputo prima! 单独作回答时，Magari! 意为“但愿如此”。Se solo 的作用相同：Se solo mi avessi chiamato! 后接直陈式时，magari 是日常副词，意为“也许、说不定”：Magari domani viene anche Paolo. Magari ci vediamo stasera. 所以 Magari viene（他也许会来）和 Magari venisse!（他要是能来就好了！）是意思完全不同的两句话。",
+					"汉语的“好像”后面动词不变形，所以中国学习者容易写成 come se è il capo；意大利语必须说 come se fosse。come se 后面和 se 后面一样不能用条件式：要说 come se fosse，绝不能说 come se sarebbe。come se 后面以及表示愿望的 magari 后面也绝不用虚拟式现在时（不能说 magari sia vero）。用 magari 表达愿望是全意大利通用的日常口语；在正式书面语中你还可能见到 volesse il cielo che（但愿上天……），听起来比较古旧。"
+				],
+				"examples": [
+					{
+						"id": "b1-come-se-1",
+						"text": "Parla come se fosse il capo.",
+						"translation": "他说话的样子好像他是老板似的。",
+						"focus": "fosse",
+						"distractors": [
+							"è",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-2",
+						"text": "Mi guardava come se avessi detto una stupidaggine.",
+						"translation": "他看着我，好像我说了什么蠢话似的。",
+						"focus": "avessi detto",
+						"distractors": [
+							"avrei detto",
+							"ho detto",
+							"abbia detto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-3",
+						"text": "Fa freddo come se fossimo a gennaio.",
+						"translation": "冷得好像到了一月份似的。",
+						"focus": "fossimo",
+						"distractors": [
+							"siamo",
+							"saremmo",
+							"siamo stati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-4",
+						"text": "Magari fosse vero!",
+						"translation": "要是真的就好了！",
+						"focus": "fosse",
+						"distractors": [
+							"fossi",
+							"sia",
+							"foste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-5",
+						"text": "Ha continuato a lavorare come se niente fosse.",
+						"translation": "他若无其事地继续工作。",
+						"focus": "fosse",
+						"distractors": [
+							"era",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-6",
+						"text": "Magari domani viene anche Paolo.",
+						"translation": "说不定明天 Paolo 也会来。",
+						"focus": "Magari",
+						"distractors": [
+							"Come se",
+							"Se solo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-7",
+						"text": "Se solo mi avessi chiamato!",
+						"translation": "你要是给我打过电话就好了！",
+						"focus": "avessi chiamato",
+						"distractors": [
+							"avresti chiamato",
+							"hai chiamato",
+							"abbia chiamato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-come-se-8",
+						"text": "Si comportava come se ci conoscessimo da anni.",
+						"translation": "他表现得好像我们已经认识好多年了似的。",
+						"focus": "conoscessimo",
+						"distractors": [
+							"conosciamo",
+							"conosceremmo",
+							"conoscevamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "间接引语：dice che, chiede se",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "间接引语：dice che, chiede se, dice di",
+				"summary": "引述动词是现在时，原话的时态保持不变：«Sono stanca» → Dice che è stanca。一般疑问句用 se 引导（mi chiede se ho fame），特殊疑问句保留疑问词；命令变成 di + 不定式（dice di aspettare）。人称和代词要变。",
+				"pattern": [
+					"陈述：«Arrivo domani.» → Scrive che arriva domani.",
+					"疑问：«Hai fame?» → Mi chiede se ho fame. · «Dove abitate?» → Vuole sapere dove abitiamo.",
+					"命令：«Aspettate qui!» → Dice di aspettare qui."
+				],
+				"body": [
+					"转述某人现在说的、想的或问的话时，引述动词用现在时（dice, scrive, racconta, chiede, domanda, vuole sapere），原话的时态保持不变：«Arriverò domani sera» → Marco scrive che arriverà domani sera. «Il museo chiude alle sei» → La guida ci dice che il museo chiude alle sei. 要变的是人称：动词、代词和物主形容词都要转到转述者的视角。«Non mi piace il pesce» → Anna dice che non le piace il pesce. «Questa è mia sorella» → Dice che quella è sua sorella. 这一点和汉语一样（“她说她不喜欢吃鱼”），可以放心依靠。dire 后面接直陈式时，che 不能省略：要说 Dice che è stanca，不能说 Dice è stanca。汉语“她说她累了”中间没有连接词，所以中国学习者特别容易漏掉 che。",
+					"一般疑问句用 se 引导：«Hai fame?» → Mi chiede se ho fame. «Puoi aiutarmi?» → Ti chiedo se puoi aiutarmi. 汉语说“他问我饿不饿”，没有相当于“是否”的词，但意大利语一定要用 se。带疑问词的问句保留疑问词，不加 che：Vogliono sapere dove abitiamo; Gli domando quanto costa il biglietto; Mi chiede perché sono in ritardo. 在讲究的书面意大利语中，间接疑问句的动词也可以用虚拟式（Mi chiede dove io abiti）；口语中用直陈式很正常，也完全正确。命令或请求变成 di + 不定式：«Aspettate qui!» → Il capo dice di aspettare qui. «Non toccare!» → Mi dice di non toccare.",
+					"前面说过，学习者容易在 dice 后面漏掉 che。对于疑问句，学习者却往往反过来多加一个 che（chiede che se, vuole sapere che dove）；se 和疑问词要单独使用。se 后面保持正常语序：mi chiede se ho fame。汉语“他让我们在这儿等”中没有介词，所以学习者常说成 dice aspettare 或 dice che aspettare；转述命令要用 di：dice di aspettare。别忘了改代词：转述 Anna 说的 «mi piace» 时要变成 le piace（如果是男性则是 gli piace）；用 gli 指女性是口语说法，不规范。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Mi chiede se ho fame.",
+						"translation": "她问我饿不饿。",
+						"focus": "se",
+						"distractors": [
+							"che",
+							"cosa",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Il capo dice di aspettare qui.",
+						"translation": "老板说在这儿等着。",
+						"focus": "di aspettare",
+						"distractors": [
+							"aspettare",
+							"che aspettare",
+							"di aspetta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Marco scrive che arriverà domani sera.",
+						"translation": "Marco 写信说他明天晚上到。",
+						"focus": "arriverà",
+						"distractors": [
+							"arrivasse",
+							"arrivato",
+							"arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Vogliono sapere dove abitiamo.",
+						"translation": "他们想知道我们住在哪里。",
+						"focus": "dove",
+						"distractors": [
+							"che dove",
+							"dove che",
+							"se dove"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Ti chiedo se puoi aiutarmi.",
+						"translation": "我问你能不能帮我。",
+						"focus": "puoi",
+						"distractors": [
+							"possi",
+							"potere",
+							"potuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Anna dice che non le piace il pesce.",
+						"translation": "Anna 说她不喜欢吃鱼。",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"lei",
+							"li"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Gli domando quanto costa il biglietto.",
+						"translation": "我问他票多少钱。",
+						"focus": "quanto",
+						"distractors": [
+							"che quanto",
+							"se quanto",
+							"quanti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-8",
+						"text": "La guida ci dice che il museo chiude alle sei.",
+						"translation": "导游告诉我们博物馆六点关门。",
+						"focus": "chiude",
+						"distractors": [
+							"chiudesse",
+							"chiuso",
+							"chiudere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "过去时的间接引语：ha detto che…… 时态变化",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "过去时的间接引语：ha detto che sarebbe venuto",
+				"summary": "引述动词是过去时时，时态要往过去推一步：现在时 → 未完成过去时，近过去时 → 近愈过去时，将来时 → 条件式过去时（ha detto che sarebbe venuto）。命令变成 di + 不定式；时间词要变（domani → il giorno dopo）。",
+				"pattern": [
+					"«Sono stanca.» → Ha detto che era stanca. · «Ho perso le chiavi.» → Ha detto che aveva perso le chiavi.",
+					"«Verrò domani.» → Ha detto che sarebbe venuto il giorno dopo.",
+					"«Non copiate!» → Ci ha detto di non copiare. · oggi → quel giorno, ieri → il giorno prima"
+				],
+				"body": [
+					"引述动词是过去时（ha detto, disse, aveva scritto, mi ha chiesto）时，原话的时态要往过去推一步。现在时变成未完成过去时（imperfetto）：«Sono stanca» → Mi ha detto che quel giorno era stanca. 近过去时（passato prossimo）变成近愈过去时（trapassato prossimo）：«Ho perso le chiavi ieri» → Luca ha raccontato che aveva perso le chiavi il giorno prima. 将来时变成条件式过去时，即“过去将来”：«Verrò domani» → Ha detto che sarebbe venuto il giorno dopo. «Ti chiamerò» → Mi aveva promesso che mi avrebbe chiamato. 未完成过去时和近愈过去时保持不变。汉语转述时动词不变形（“他说他累了”），所以这些变化要专门记住。",
+					"疑问句遵循同样的规则：«Vuoi un caffè?» → Mi ha chiesto se volevo un caffè; «Dove hai parcheggiato?» → Gli ho chiesto dove aveva parcheggiato. 在较正式的意大利语中，转述的问句用虚拟式也正确：Gli ho chiesto dove avesse parcheggiato. 命令变成 di + 不定式：«Non copiate!» → Il professore ci ha detto di non copiare. 时间和地点的词随视角变化：oggi → quel giorno, domani → il giorno dopo, ieri → il giorno prima, adesso → allora, qui → lì, questo → quello。这和汉语转述时把“明天”改成“第二天”、把“这里”改成“那里”是一样的。如果所说的事在转述时仍然成立，可以保留现在时：Ha detto che è stanco（他现在仍然累）。",
+					"学习者常把“他说他会来”中的“会来”译成条件式现在时：ha detto che verrebbe。意大利语的“过去将来”用条件式过去时：ha detto che sarebbe venuto，即使“来”这件事还没有发生（如果事情仍在将来，也能听到 ha detto che verrà，但 sarebbe venuto 永远正确）。学习者也爱说 ha detto che è stanco；这只在情况仍然属实时才可以，用未完成过去时最保险。陈述句中 dire, raccontare, annunciare, promettere 之后不用虚拟式：要说 ha detto che era stanca，不说 che fosse stanca。"
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ha detto che sarebbe venuto il giorno dopo.",
+						"translation": "他说他第二天会来。",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"verrà",
+							"venisse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Mi ha detto che quel giorno era stanca.",
+						"translation": "她跟我说她那天很累。",
+						"focus": "era",
+						"distractors": [
+							"è",
+							"sia",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Luca ha raccontato che aveva perso le chiavi il giorno prima.",
+						"translation": "Luca 说他前一天把钥匙丢了。",
+						"focus": "aveva perso",
+						"distractors": [
+							"avrebbe perso",
+							"avesse perso",
+							"perderà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi ha chiesto se volevo un caffè.",
+						"translation": "他问我要不要来杯咖啡。",
+						"focus": "volevo",
+						"distractors": [
+							"vorrò",
+							"voluto",
+							"volere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "Il professore ci ha detto di non copiare.",
+						"translation": "老师叫我们不要抄袭。",
+						"focus": "di non copiare",
+						"distractors": [
+							"non copiare",
+							"di non copiate",
+							"che non copiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "Gli ho chiesto dove avesse parcheggiato.",
+						"translation": "我问他车停在哪儿了。",
+						"focus": "avesse parcheggiato",
+						"distractors": [
+							"abbia parcheggiato",
+							"avrà parcheggiato",
+							"parcheggiato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi aveva promesso che mi avrebbe chiamato.",
+						"translation": "他之前答应过我会给我打电话。",
+						"focus": "avrebbe chiamato",
+						"distractors": [
+							"chiamerebbe",
+							"chiamerà",
+							"chiamasse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Hanno annunciato che il volo era stato cancellato.",
+						"translation": "他们宣布航班已经取消了。",
+						"focus": "era stato",
+						"distractors": [
+							"fosse stato",
+							"sarà stato",
+							"sia stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "被动语态：essere、venire、andare + 过去分词（va fatto）",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "被动语态：è stato costruito, viene consegnata, va fatto",
+				"summary": "被动语态由 essere + 过去分词构成，所有时态都可用（il ponte è stato costruito）；venire + 过去分词只用于简单时态，表示动作（la posta viene consegnata）；andare + 过去分词表示必须做的事（va fatto, vanno firmati）。施动者用 da 引出。",
+				"pattern": [
+					"essere + 过去分词：Il ponte è stato costruito nel 1960 da un ingegnere.",
+					"venire + 过去分词（简单时态）：La posta viene consegnata ogni mattina.",
+					"andare + 过去分词 = 必须被……：Questi documenti vanno firmati. · sono andati persi"
+				],
+				"body": [
+					"意大利语的被动语态用 essere 加过去分词构成，过去分词像形容词一样与主语性数一致：Il ponte è stato costruito nel 1960; Le finestre sono state chiuse; La lettera sarà spedita domani. 动作的执行者即施动者，用 da 引出（也包括它与冠词的缩合形式 dal, dalla），相当于汉语的“被……”“由……”：Questo libro è stato scritto da una giornalista. 复合时态中有两个过去分词，即 stato 和主要动词的分词，两者都要配合：La casa è stata venduta.",
+					"在简单时态（现在时、未完成过去时、将来时、远过去时、条件式）中，可以用 venire 代替 essere：La posta viene consegnata ogni mattina; Il vincitore verrà annunciato domani. 用 venire 能明确表示说的是动作而不是状态：la porta viene chiusa alle otto（有人去关门）与 la porta è chiusa（门是关着的）。这很像汉语“门被关上了”和“门关着”的区别。venire 不能用于复合时态：要说 è stato costruito，绝不能说 è venuto costruito。andare + 过去分词表示义务，意为“必须……”“应该……”：Questi documenti vanno firmati entro venerdì; Il caffè va servito caldo; Va fatto subito. 与表示丢失、毁坏的动词连用时，andare 只是普通的被动：Tutti i dati sono andati persi.",
+					"施动者一律用 da 引出，不能用 per（不能说 scritto per una giornalista）。学习者学会 venire 以后喜欢到处用，但复合时态用 venire（è venuto costruito）是错的：要用 essere，说 è stato costruito。学习者还常常忘记过去分词的配合：le finestre sono state chiuse, i dati sono andati persi。汉语的“被”字句多用于不如意的事，意大利语的被动语态没有这种色彩，中性的事同样可以用。不过在日常意大利语中，被动语态用得并不算多，被动 si（si passivante）和泛指主语的主动句是常见的替代说法（见下一课）。"
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Il ponte è stato costruito nel 1960.",
+						"translation": "这座桥建于1960年。",
+						"focus": "è stato costruito",
+						"distractors": [
+							"è venuto costruito",
+							"ha stato costruito",
+							"è costruito stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "La posta viene consegnata ogni mattina.",
+						"translation": "邮件每天早上投递。",
+						"focus": "viene",
+						"distractors": [
+							"vengono",
+							"ha",
+							"viene stata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "Questo libro è stato scritto da una giornalista.",
+						"translation": "这本书是一位女记者写的。",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"di",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Questi documenti vanno firmati entro venerdì.",
+						"translation": "这些文件必须在星期五之前签好。",
+						"focus": "vanno",
+						"distractors": [
+							"va",
+							"hanno",
+							"vanno stati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "Le finestre sono state chiuse.",
+						"translation": "窗户已经关上了。",
+						"focus": "chiuse",
+						"distractors": [
+							"chiuso",
+							"chiusi",
+							"chiusa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "Tutti i dati sono andati persi.",
+						"translation": "所有数据都丢失了。",
+						"focus": "persi",
+						"distractors": [
+							"perso",
+							"perse",
+							"persa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Il vincitore verrà annunciato domani.",
+						"translation": "获胜者将于明天公布。",
+						"focus": "verrà",
+						"distractors": [
+							"verranno",
+							"avrà",
+							"sarà venuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-8",
+						"text": "Il caffè va servito caldo.",
+						"translation": "咖啡应该趁热上。",
+						"focus": "va servito",
+						"distractors": [
+							"va servita",
+							"ha servito",
+							"va servire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "被动 si 与无人称 si；反身动词用 ci si（ci si alza presto）",
+			"lesson": {
+				"id": "b1-si-passivante",
+				"level": "b1",
+				"title": "被动 si 与无人称 si：si vendono case, ci si alza presto",
+				"summary": "si + 第三人称动词是意大利语表达“人们、大家、一般人”的方式。宾语是复数时，动词用复数（si vendono libri usati）。复合时态用 essere（si è parlato）。反身动词中 si si 要变成 ci si（ci si alza presto）。",
+				"pattern": [
+					"si + 与宾语一致的动词：Si vende la casa. / Si vendono libri usati.",
+					"无宾语：Si dorme male. · 形容词用复数：Quando si è stanchi... · Si è parlato di politica.",
+					"反身动词用 ci si：In vacanza ci si alza tardi."
+				],
+				"body": [
+					"意大利语常用 si 加第三人称动词来表达泛指的主语（“人们”“大家”“一般人”）。有直接宾语时，这个结构在意义上是被动的，动词与这个宾语一致：Si vende la casa，但 Si vendono libri usati; Le tasse si pagano entro giugno; Da qui si vede il mare. 这叫被动 si（si passivante）。没有直接宾语时，比如不及物动词或不带宾语的动词，动词用单数：Con questo caldo non si dorme; Si va in centro a piedi; In questo ristorante si mangia bene. 这叫无人称 si（si impersonale）。汉语这时常常干脆不说主语（“从这儿看得见海”“这家餐厅吃得不错”），意大利语则用 si 来占这个位置。",
+					"两者在复合时态中都用 essere：Si è parlato molto di politica; Si sono vendute tutte le case（过去分词与复数宾语一致）。指泛指主语的形容词或名词用复数：Quando si è stanchi, si lavora male; Da giovani si è più ottimisti. 反身动词本来需要两个 si，意大利语避免这样说：第一个 si 变成 ci。In vacanza ci si alza tardi; In Italia ci si saluta con due baci; Non ci si annoia mai. 宾语代词放在 si 之前（lo si fa, la si vede），si 在 ne 之前变成 se：Se ne parla molto.",
+					"最常见的错误是宾语为复数而动词用单数：si vende libri，意大利人在随意的口语中也会这样说。规范意大利语要说 si vendono libri。中国学习者往往把汉语里泛指的“你”“他们”直译出来（tu dormi male con questo caldo, loro parlano italiano qui），而这里用 si 更自然。也有学习者用 uno 表达“一个人、人们”（uno non sa mai）；这个说法存在，但 si 才是常规形式。不要写 si si alza：alzarsi 的无人称形式是 ci si alza，annoiarsi 的是 ci si annoia。"
+				],
+				"examples": [
+					{
+						"id": "b1-si-passivante-1",
+						"text": "In questo negozio si vendono libri usati.",
+						"translation": "这家店卖二手书。",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"venduti",
+							"vendano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-2",
+						"text": "In vacanza ci si alza tardi.",
+						"translation": "度假的时候大家都起得很晚。",
+						"focus": "ci si alza",
+						"distractors": [
+							"si si alza",
+							"si ci alza",
+							"ci si alzano"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-3",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "人累的时候，工作就做不好。",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stancati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-4",
+						"text": "Ieri sera si è parlato molto di politica.",
+						"translation": "昨晚大家聊了很多政治。",
+						"focus": "si è parlato",
+						"distractors": [
+							"si ha parlato",
+							"si è parlata",
+							"si parlato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-5",
+						"text": "Da qui si vede il mare.",
+						"translation": "从这里可以看到海。",
+						"focus": "vede",
+						"distractors": [
+							"vedono",
+							"vista",
+							"veda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-6",
+						"text": "Con questo caldo non si dorme.",
+						"translation": "这么热，根本睡不着。",
+						"focus": "si dorme",
+						"distractors": [
+							"si dormono",
+							"si dormire",
+							"dorme si"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-7",
+						"text": "Le tasse si pagano entro giugno.",
+						"translation": "税要在六月之前缴纳。",
+						"focus": "pagano",
+						"distractors": [
+							"paga",
+							"pagate",
+							"pagati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-passivante-8",
+						"text": "Si sono vendute tutte le case del quartiere.",
+						"translation": "这个街区的房子都卖光了。",
+						"focus": "vendute",
+						"distractors": [
+							"venduto",
+							"venduti",
+							"vendita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Fare + 不定式：farsi tagliare i capelli, far vedere",
+			"lesson": {
+				"id": "b1-fare-causativo",
+				"level": "b1",
+				"title": "Fare + 不定式：faccio riparare la macchina, mi faccio tagliare i capelli",
+				"summary": "Fare + 不定式表示“请人做某事”或“使某人做某事”：faccio riparare la macchina，il film mi ha fatto ridere。Farsi + 不定式表示为自己请人做（mi sono fatta tagliare i capelli）。代词跟着 fare（glielo faccio vedere）；有宾语时，做动作的人用 a 引出。",
+				"pattern": [
+					"请人做：Domani faccio riparare la macchina. · 为自己：Mi faccio tagliare i capelli.",
+					"使某人做：Il film mi ha fatto ridere. · Ho fatto venire l'idraulico.",
+					"有宾语时，做动作的人用 a：Ho fatto vedere le foto a Maria. → Gliele ho fatte vedere."
+				],
+				"body": [
+					"Fare 直接加不定式，中间没有介词，表示请别人做某事，或使某人做某事，相当于汉语的“让、叫、使、请人……”：Domani faccio riparare la macchina（修车师傅来修）；Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare 和不定式构成一个整体：宾语放在不定式后面，绝不能插在两个动词之间（只有简短的副词可以放在中间：mi fa sempre ridere），代词跟着 fare（farmi sapere）。汉语说“叫水管工来”，“水管工”夹在“叫”和“来”之间，意大利语却不能这样：要说 Ho fatto venire l'idraulico，名词放在最后。在不定式前，fare 常常去掉词尾的 e：far vedere, far sapere。为自己请人做某事时，用自反动词 farsi，复合时态用 essere：Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
+					"如果不定式本身没有宾语，做动作的人是直接宾语（L'ho fatto venire; Li faccio entrare）；如果不定式有自己的宾语，做动作的人就是间接宾语，用 a 引出：Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. 宾语代词放在 fare 前面，在不定式和命令式中则连写在 fare 后面，绝不连在第二个动词上：Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + 不定式意为“让、允许”，而不是“使”：Non mi lasciano uscire la sera; Lasciami dormire!",
+					"“我去剪了头发”的规范说法是 mi sono fatto（或 fatta）tagliare i capelli；学过英语的人要注意，照搬 I had my hair cut 说成 ho avuto i capelli tagliati 不是意大利语。在日常口语中，说去理发店时 mi sono tagliato（或 tagliata）i capelli 也很常见。汉语的“让”既可以表示“使”，也可以表示“允许”，意大利语却分得很清楚：“让人修车”是 faccio riparare la macchina（使、请人做），“让我睡吧”是 lasciami dormire（允许）。代词不能连在不定式上（不能说 faccio vederlo）；它要跟着 fare：lo faccio vedere。"
+				],
+				"examples": [
+					{
+						"id": "b1-fare-causativo-1",
+						"text": "Domani faccio riparare la macchina.",
+						"translation": "明天我要把车送去修。",
+						"focus": "faccio riparare",
+						"distractors": [
+							"faccio a riparare",
+							"faccio riparata",
+							"faccio riparo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-2",
+						"text": "Mi sono fatta tagliare i capelli.",
+						"translation": "我去剪了头发。",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-3",
+						"text": "Le ho fatto vedere le foto delle vacanze.",
+						"translation": "我给她看了度假的照片。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lei",
+							"Si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-4",
+						"text": "Il film mi ha fatto ridere tantissimo.",
+						"translation": "这部电影让我笑得不行。",
+						"focus": "fatto ridere",
+						"distractors": [
+							"fatto a ridere",
+							"fatto riso",
+							"fare ridere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-5",
+						"text": "Puoi farmi sapere quando arrivi?",
+						"translation": "你到了能告诉我一声吗？",
+						"focus": "farmi sapere",
+						"distractors": [
+							"mi fare sapere",
+							"farmi a sapere",
+							"fami sapere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-6",
+						"text": "Glielo faccio vedere subito.",
+						"translation": "我马上拿给他看。",
+						"focus": "Glielo",
+						"distractors": [
+							"Gli lo",
+							"Lo gli",
+							"Le lo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-7",
+						"text": "Lasciami dormire ancora un po'!",
+						"translation": "让我再睡一会儿吧！",
+						"focus": "Lasciami",
+						"distractors": [
+							"Lasciarmi",
+							"Lascia mi",
+							"Mi lasciami"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-fare-causativo-8",
+						"text": "Ho fatto venire l'idraulico.",
+						"translation": "我叫了水管工来。",
+						"focus": "fatto venire",
+						"distractors": [
+							"fatto a venire",
+							"fatto venuto",
+							"venuto fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "不定式作名词、用在介词后和用于指示（non fumare, il mangiare）",
+			"lesson": {
+				"id": "b1-infinitive-uses",
+				"level": "b1",
+				"title": "不定式：fumare fa male, prima di uscire, non toccare",
+				"summary": "意大利语的不定式可以作主语（fumare fa male），用在介词后面（prima di uscire, senza salutare, dopo aver mangiato），也用于说明和指示（tagliare le cipolle）。Non + 不定式是 tu 的否定命令式（non toccare!）。",
+				"pattern": [
+					"作主语：Fumare fa male. · Il mangiare è importante.",
+					"介词后：prima di uscire, senza dire niente, invece di lavorare, dopo aver mangiato",
+					"命令：Non toccare!（tu）· 说明：Tagliare le cipolle. · decidere di, cominciare a"
+				],
+				"body": [
+					"不定式可以作句子的主语：Fumare fa male alla salute（吸烟有害健康）；Viaggiare apre la mente. 汉语里动词也可以直接作主语（“吸烟有害健康”“旅行开阔眼界”），意大利语用不定式，道理相同，可以直接对应。加上冠词，不定式就成了真正的名词：il mangiare（食物、吃）, il bere, il sapere（知识）, il dovere（义务）, il piacere（乐趣）；其中有些已是词典中的固定词。介词后面意大利语一律用不定式：prima di uscire（出门之前）, senza salutare nessuno, invece di lamentarti, per imparare。表示先完成的动作用不定式过去时，即 avere 或 essere + 过去分词：dopo aver mangiato, dopo essere arrivati。Avere 常常去掉词尾的 e：aver mangiato。",
+					"tu 的否定命令式是 non + 不定式：Non toccare, è caldo! Non preoccuparti!（或 non ti preoccupare）。对 Lei 和 voi，non 放在普通命令式前面：non tocchi, non toccate。面向所有人的指示，比如标牌、菜谱和说明书上的，也用不定式：Non fumare; Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. 许多动词后面接不定式时要带 di（decidere di, finire di, cercare di）、带 a（cominciare a, imparare a, riuscire a），或者不带介词（dovere, potere, volere, piacere）：Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
+					"学过英语的人容易把英语的 -ing 形式对应成副动词（gerundio），说成 fumando fa male 或 prima di uscendo；作主语和在介词后，意大利语用不定式，绝不用副动词。学习者也容易把“别碰！”说成 non tocca!，即在肯定命令式 tocca! 前面加 non；对 tu 来说，否定形式是 non toccare。汉语动词连用时不需要介词（“决定换工作”“开始学习”），意大利语却要看前面的动词：decidere di, cominciare a，而 volere 后面什么都不加。作主语的“吸烟”在意大利语里通常就是不带冠词的不定式：Fumare fa male，而不说 Il fumare fa male，后者听起来很书面。"
+				],
+				"examples": [
+					{
+						"id": "b1-infinitive-uses-1",
+						"text": "Fumare fa male alla salute.",
+						"translation": "吸烟有害健康。",
+						"focus": "Fumare",
+						"distractors": [
+							"Fumando",
+							"Fumo",
+							"Fumato"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-2",
+						"text": "Prima di uscire, chiudi la finestra.",
+						"translation": "出门之前把窗户关上。",
+						"focus": "di uscire",
+						"distractors": [
+							"di uscendo",
+							"uscire",
+							"che uscire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-3",
+						"text": "Se n'è andato senza salutare nessuno.",
+						"translation": "他走了，跟谁都没打招呼。",
+						"focus": "salutare",
+						"distractors": [
+							"salutando",
+							"salutato",
+							"saluta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-4",
+						"text": "Non toccare, è caldo!",
+						"translation": "别碰，很烫！",
+						"focus": "toccare",
+						"distractors": [
+							"toccato",
+							"toccando",
+							"toccavi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-5",
+						"text": "Dopo aver mangiato, facciamo una passeggiata.",
+						"translation": "吃完饭我们去散散步吧。",
+						"focus": "aver mangiato",
+						"distractors": [
+							"essere mangiato",
+							"avendo mangiato",
+							"aver mangiando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-6",
+						"text": "Invece di lamentarti, aiutami!",
+						"translation": "别光抱怨，帮帮我！",
+						"focus": "lamentarti",
+						"distractors": [
+							"lamentandoti",
+							"ti lamentare",
+							"lamenti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-7",
+						"text": "Tagliare le cipolle e farle rosolare nell'olio.",
+						"translation": "将洋葱切好，放入油中煸炒至金黄。",
+						"focus": "Tagliare",
+						"distractors": [
+							"Tagliando",
+							"Tagliato",
+							"Tagliati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-infinitive-uses-8",
+						"text": "Ho deciso di cambiare lavoro.",
+						"translation": "我决定换工作了。",
+						"focus": "di cambiare",
+						"distractors": [
+							"cambiare",
+							"a cambiare",
+							"per cambiare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "代词式动词：andarsene, farcela, cavarsela, prendersela",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "代词式动词：me ne vado, ce la faccio, me la cavo, te la prendi",
+				"summary": "一些日常动词带有固定的代词，代词改变了动词的意思：andarsene（离开：me ne vado），farcela（做得到：ce la faccio），cavarsela（应付得过去：me la cavo），prendersela（生气、往心里去）。复合时态用 essere（me ne sono andato），或用 avere 并与 la 配合（ce l'ho fatta）。",
+				"pattern": [
+					"andarsene：me ne vado, te ne vai, se ne va · me ne sono andato · vattene!",
+					"farcela：ce la faccio, non ce la faccio più · ce l'ho fatta",
+					"cavarsela：me la cavo · prendersela：te la prendi, se l'è presa · avercela con qualcuno"
+				],
+				"body": [
+					"有一组非常常用的动词由一个动词加一个或两个固定代词构成，这些代词改变了动词的意思。Andarsene 意为“离开、走掉”：me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno。自反代词在 ne 前面变成 me, te, se, ce, ve。复合时态用 essere：me ne sono andato, Marco se n'è andato a mezzanotte。命令式中代词连写在动词后面：vattene! andiamocene! Farcela 意为“做得到、撑得住、成功”：ce la faccio, ce la fai, ce la fa; Non ce la faccio più（我实在受不了了）；Alla fine ce l'abbiamo fatta. 因为 la 在过去分词前面，过去分词要与它配合：fatta。",
+					"Cavarsela 意为“应付得过去、对付得了”：Con l'inglese me la cavo abbastanza bene; Te la sei cavata bene all'esame. Prendersela 意为“往心里去、生气”：Non prendertela, scherzavo!; Paola se l'è presa per una battuta. Avercela con qualcuno 意为“生某人的气”：Perché ce l'hai con me? 其他每天都会听到的还有 smetterla（Smettila! 别闹了！）、sentirsela（Non me la sento，我觉得自己做不来）以及非正式口语中的 fregarsene（根本不在乎），后者说法太冲，不适合正式场合。带 la 的复合时态中，过去分词以 -a 结尾：me la sono cavata, se l'è presa, ce l'ho fatta。",
+					"学习者常说 mi ne vado 或 ci la faccio；在 ne, lo, la, li, le 前面，mi, ti, si, ci, vi 要变成 me, te, se, ce, ve。不要漏掉代词：vado 是“我去”，me ne vado 是“我走了”；faccio 是“我做”，ce la faccio 是“我做得到”。tu 的否定命令式用不定式，并把代词连写在后面：non prendertela（或 non te la prendere），不能说 non prenditela。“我做到了、我成功了”要说 ce l'ho fatta；l'ho fatto 只是“这件事是我做的”。"
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "È tardi, me ne vado.",
+						"translation": "很晚了，我走了。",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"ne me vado",
+							"me ne vada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Non ce la faccio più!",
+						"translation": "我实在受不了了！",
+						"focus": "ce la faccio",
+						"distractors": [
+							"ci la faccio",
+							"ce lo faccio",
+							"la ce faccio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Alla fine ce l'abbiamo fatta.",
+						"translation": "最后我们做到了。",
+						"focus": "fatta",
+						"distractors": [
+							"fatto",
+							"fatti",
+							"fatte"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Con l'inglese me la cavo abbastanza bene.",
+						"translation": "我的英语还算说得过去。",
+						"focus": "me la cavo",
+						"distractors": [
+							"mi la cavo",
+							"me lo cavo",
+							"me la cava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Non prendertela, scherzavo!",
+						"translation": "别往心里去，我开玩笑的！",
+						"focus": "prendertela",
+						"distractors": [
+							"prenditela",
+							"prendersela",
+							"ti la prendere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Marco se n'è andato a mezzanotte.",
+						"translation": "Marco 半夜走了。",
+						"focus": "se n'è andato",
+						"distractors": [
+							"si n'è andato",
+							"se n'ha andato",
+							"se ne ha andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Perché ce l'hai con me?",
+						"translation": "你为什么生我的气？",
+						"focus": "ce l'hai",
+						"distractors": [
+							"ci l'hai",
+							"ce lo hai",
+							"la ci hai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Paola se l'è presa per una battuta.",
+						"translation": "Paola 因为一句玩笑生气了。",
+						"focus": "presa",
+						"distractors": [
+							"preso",
+							"presi",
+							"prese"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "变形名词：-ino, -etto, -one, -accio（gattino, librone, tempaccio）",
+			"lesson": {
+				"id": "b1-suffixes",
+				"level": "b1",
+				"title": "变形名词：gattino, casetta, librone, tempaccio",
+				"summary": "后缀可以给名词加上大小或感情色彩：-ino, -etto, -ello 表示小或亲昵（gattino, casetta），-one 表示大（librone），-accio 表示坏（tempaccio, parolaccia）。加后缀后名词的性不变，只有 -one 常把阴性名词变成阳性（la porta → il portone）。",
+				"pattern": [
+					"小或亲昵：-ino, -etto, -ello：gatto → gattino, casa → casetta, sorella → sorellina",
+					"大：-one：libro → librone, porta → il portone · 坏：-accio：tempo → tempaccio",
+					"形似而实非：il postino, il bottone, il mattone, la focaccia 都是独立的词"
+				],
+				"body": [
+					"意大利语可以给名词加上后缀，表示东西小、大、可爱或糟糕。名词保持原来的性和数，词尾照常变化：-ino, -ina, -ini, -ine。表示小或亲昵：-ino（gatto → gattino, ragazzo → ragazzino, sorella → sorellina）、-etto（casa → casetta, libro → libretto）和 -ello（paese → paesello）。表示大：-one（libro → librone, naso → nasone）。表示坏或丑：-accio（tempo → tempaccio, parola → parolaccia，即脏话）。以 -co 和 -go 结尾的名词要加 h，以保持 /k/ 和 /ɡ/ 的发音：amico → amichetto, lago → laghetto。-accia 的复数是 -acce，没有 i：le parolacce, le ragazzacce。",
+					"加 -one 时，很多阴性名词会变成阳性：la porta → il portone（楼房的大门）, la donna → il donnone, la palla → il pallone（足球）。有些变形名词已经成为意思不同的独立词：il tavolino（茶几）, il libretto（小册子，也指歌剧剧本）, il telefonino（手机）。还有一些只是看起来像变形名词，其实和所谓的基础词毫无关系：il postino（邮递员）不是“小 posto”，il bottone, il mattone, il burrone, la focaccia 和 il tacchino 都只是普通的词。并不是任何名词都能加任何后缀：只用你听到过的，并查词典确认。",
+					"汉语表达大小和感情色彩主要靠“小”“大”“老”等字或叠词、儿化（“小猫”“猫咪”“大部头”），所以中国学习者倾向于一律用 piccolo 和 grande；这样说没错，但日常口语中变形名词听起来自然得多，特别是 -ino 和 -etto。指小词保持原来的性（la casa → la casetta），只有 -one 例外。哪个后缀最自然部分取决于地区：-ino 和 -etto 到处都用，而 -uccio（casuccia，带有温情或略带怜惜）在意大利中部和南部更常见。"
+				],
+				"examples": [
+					{
+						"id": "b1-suffixes-1",
+						"text": "Abbiamo trovato un gattino in giardino.",
+						"translation": "我们在花园里发现了一只小猫。",
+						"focus": "gattino",
+						"distractors": [
+							"gattina",
+							"gattini",
+							"gatino"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-2",
+						"text": "Che tempaccio oggi!",
+						"translation": "今天天气真糟糕！",
+						"focus": "tempaccio",
+						"distractors": [
+							"tempaccia",
+							"tempoaccio",
+							"tempaccie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-3",
+						"text": "Mi ha regalato un librone di ricette.",
+						"translation": "他送了我一本厚厚的菜谱。",
+						"focus": "librone",
+						"distractors": [
+							"librona",
+							"libroone",
+							"libroni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-4",
+						"text": "Entrate dal portone principale.",
+						"translation": "请从正门进来。",
+						"focus": "portone",
+						"distractors": [
+							"portona",
+							"portoni",
+							"portono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-5",
+						"text": "La mia sorellina ha sei anni.",
+						"translation": "我的小妹妹六岁了。",
+						"focus": "sorellina",
+						"distractors": [
+							"sorellino",
+							"sorellini",
+							"sorelline"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-6",
+						"text": "Non dire parolacce davanti ai bambini!",
+						"translation": "别在孩子面前说脏话！",
+						"focus": "parolacce",
+						"distractors": [
+							"parolaccie",
+							"parolacci",
+							"parolaccia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-7",
+						"text": "Abitano in una casetta in montagna.",
+						"translation": "他们住在山里的一座小房子里。",
+						"focus": "casetta",
+						"distractors": [
+							"casetto",
+							"casette",
+							"caseta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-suffixes-8",
+						"text": "Il postino passa alle dieci.",
+						"translation": "邮递员十点来。",
+						"focus": "postino",
+						"distractors": [
+							"postina",
+							"postini",
+							"postetto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "表达观点和论证的连接词（comunque, invece, quindi, infatti, tuttavia, anzi）",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "连接词：comunque, invece, quindi, infatti, tuttavia, anzi",
+				"summary": "连接词把想法串联起来：quindi（所以），invece（反而、而），tuttavia 和 però（但是、然而），comunque（不管怎样），anzi（恰恰相反、更确切地说），siccome（由于）。Infatti 用来证实前面说的话（果然、的确），绝不用来纠正。",
+				"pattern": [
+					"结果：quindi, perciò, dunque · 对比：però, tuttavia, invece, mentre · 不管怎样：comunque",
+					"证实：infatti（果然）· 纠正：anzi（恰恰相反）, in realtà",
+					"原因在前：Siccome pioveva, siamo rimasti a casa. · 观点：secondo me, per me"
+				],
+				"body": [
+					"论证时需要一些表示观点之间关系的词。表示结果用 quindi, perciò 或 dunque（所以、因此）：Il treno era in ritardo, quindi ho preso un taxi. 表示对比用 però（但是、不过；口语中很常用）、tuttavia（较正式）和 invece（反而、另一方面）：Il progetto è interessante; tuttavia costa troppo. Pensavo di uscire; invece sono rimasto a casa. Mentre 用来对比两个事实（“而”）：Io lavoro, mentre tu dormi. Comunque 意为“不管怎样、反正”，常用在表示疑虑之后：Non so se ti piacerà; comunque, provalo. 原因放在句首时用 siccome（由于、既然），不用 perché：Siccome pioveva, siamo rimasti a casa.",
+					"有两个连接词是陷阱。Infatti 证实刚才说的或预料中的事，意为“果然、的确”：Aveva detto che avrebbe piovuto, e infatti è piovuto tutto il giorno. Anzi 纠正或加强前面说的话，常用在否定之后：Non è antipatico, anzi, è molto gentile（恰恰相反）；Ci vediamo domani, anzi, stasera（不对，应该说今晚）。引出观点用 secondo me 或 per me（我认为、在我看来）：Secondo me, hai ragione tu. 补充一点用 inoltre（此外）；权衡两方面用 da un lato... dall'altro（一方面……另一方面）。",
+					"词典常把 infatti 译成“事实上”，但它不能用来纠正或反驳；要表示“其实、恰恰相反”，用 anzi 或 in realtà：Non è caro, anzi（不能用 infatti）。学过英语的人还要注意：eventualmente 不是 eventually（“最终”），而是“必要时、如果需要的话”；“最后、最终”是 alla fine。中国学习者容易把“所以、那么”一律译成 allora；表示逻辑结果时，意大利语更喜欢用 quindi，allora 多用于对话中的“那么、那”。siccome 从句放在前面：Siccome ero stanco, sono andato a letto；原因放在后面时用 perché：Sono andato a letto perché ero stanco。汉语常把“因为”放在句首（“因为下雨，所以……”），但意大利语句首的原因从句要用 siccome，不能照搬成 perché。Secondo me 用代词 me，绝不能说 secondo io。"
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Non è antipatico, anzi, è molto gentile.",
+						"translation": "他并不讨人嫌，恰恰相反，他人很好。",
+						"focus": "anzi",
+						"distractors": [
+							"tuttavia",
+							"eppure"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "Aveva detto che avrebbe piovuto, e infatti è piovuto tutto il giorno.",
+						"translation": "他说过会下雨，果然下了一整天。",
+						"focus": "infatti",
+						"distractors": [
+							"invece",
+							"tuttavia"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Pensavo di uscire; invece sono rimasto a casa.",
+						"translation": "我本来想出门，结果却待在了家里。",
+						"focus": "invece",
+						"distractors": [
+							"infatti",
+							"quindi",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Il treno era in ritardo, quindi ho preso un taxi.",
+						"translation": "火车晚点了，所以我打了车。",
+						"focus": "quindi",
+						"distractors": [
+							"tuttavia",
+							"invece",
+							"anzi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "Non so se ti piacerà; comunque, provalo.",
+						"translation": "我不知道你会不会喜欢，不管怎样，试试吧。",
+						"focus": "comunque",
+						"distractors": [
+							"infatti",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "Il progetto è interessante; tuttavia costa troppo.",
+						"translation": "这个项目很有意思，但是成本太高。",
+						"focus": "tuttavia",
+						"distractors": [
+							"infatti",
+							"quindi",
+							"inoltre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "Siccome pioveva, siamo rimasti a casa.",
+						"translation": "由于下雨，我们就待在家里了。",
+						"focus": "Siccome",
+						"distractors": [
+							"Quindi",
+							"Anzi",
+							"Invece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Secondo me, hai ragione tu.",
+						"translation": "依我看，是你说得对。",
+						"focus": "Secondo me",
+						"distractors": [
+							"Secondo io",
+							"Secondo a me",
+							"Seconda me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2181 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "L’aspetto negli ordini negativi e con не",
+      "lesson": {
+        "id": "b1-aspect-negation",
+        "level": "b1",
+        "title": "L’aspetto con не: Не опа́здывай! Не забу́дь!",
+        "summary": "Dopo не un ordine prende l’imperfettivo (Не опа́здывай!), e il perfettivo solo come avvertimento (Не забу́дь!). Al passato не con l’imperfettivo dice che l’azione non è avvenuta affatto (Я не чита́л э́ту кни́гу), con il perfettivo che un risultato atteso non è arrivato (Я не успе́л).",
+        "pattern": [
+          "Не + imperativo imperfettivo = non farlo: Не опа́здывай! Не говори́ ему́.",
+          "Не + imperativo perfettivo = attento, che non succeda: Не забу́дь! Не упади́!",
+          "не + passato imperfettivo = non è successo affatto: Я не чита́л э́ту кни́гу."
+        ],
+        "body": [
+          "Quando dici a qualcuno di non fare qualcosa, usa не con l’imperativo imperfettivo: Не опа́здывай! (non fare tardi), Не говори́ ему́ (non dirglielo), Не покупа́й э́тот телефо́н (non comprare quel telefono), Не открыва́йте окно́ (non aprite la finestra). In italiano, con tu, il divieto si fa con non + infinito («non comprare!»); in russo resta un imperativo, ma cambia l’aspetto. Questo vale anche quando l’ordine positivo è perfettivo: Скажи́ ему́! ma Не говори́ ему́! Купи́ хлеб! ma Не покупа́й хлеб! Un perfettivo dopo не non è il modo normale di vietare qualcosa, perciò Не купи́ хлеб suona sbagliato a un russo.",
+          "L’imperativo perfettivo con не esiste, ma è un avvertimento: stai attento, che non ti succeda per sbaglio. Si usa per cose che nessuno fa apposta: Не забу́дь! (non dimenticare), Не упади́! (attento a non cadere), Не урони́ ча́шку! (non far cadere la tazza), Не опозда́й на по́езд! (mi raccomando, non perdere il treno). Spesso davanti c’è смотри́ (bada) o осторо́жно (attento): Смотри́, не потеря́й биле́т! (bada di non perdere il biglietto). Confronta Не опа́здывай! (una richiesta o una regola: non fare tardi) con Не опозда́й! (un avvertimento preoccupato, per questa volta).",
+          "L’aspetto dopo не conta anche al passato. Se l’azione non è avvenuta affatto, usa l’imperfettivo: Я не чита́л э́ту кни́гу (non ho letto questo libro). «Non ho letto» è un passato prossimo e sembra parlare di un risultato, perciò molti italiani scelgono il perfettivo. Ma Я не прочита́л э́ту кни́гу (non ho finito questo libro, non sono riuscito a leggerlo) vuol dire un’altra cosa: lo hai cominciato, o dovevi leggerlo, e il risultato non è arrivato. Anche questo uso del perfettivo è molto comune: Он не пришёл (non è venuto, anche se lo aspettavamo), Он обеща́л позвони́ть, но не позвони́л (ha promesso di chiamare ma non l’ha fatto), Я не успе́л (non ho fatto in tempo). Al passato никогда́ (mai) va con l’imperfettivo: Я никогда́ не чита́л э́ту кни́гу (non ho mai letto questo libro), non никогда́ не прочита́л. Solo l’espressione fissa так никогда́ и не («alla fine non… mai») prende il perfettivo: Он так никогда́ и не позвони́л (alla fine non ha mai chiamato). La frase con никогда́ не чита́л è l’esempio di contrasto."
+        ],
+        "examples": [
+          {
+            "id": "b1-aspect-negation-1",
+            "text": "Не открывайте окно, здесь холодно.",
+            "reading": "Не открыва́йте окно́, здесь хо́лодно.",
+            "translation": "Non aprite la finestra, qui fa freddo.",
+            "focus": "открывайте",
+            "distractors": [
+              "откройте",
+              "открой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-2",
+            "text": "Не звони мне после десяти.",
+            "reading": "Не звони́ мне по́сле десяти́.",
+            "translation": "Non chiamarmi dopo le dieci.",
+            "focus": "звони",
+            "distractors": [
+              "позвони",
+              "позвоните"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-3",
+            "text": "Не покупай этот телефон, он плохой.",
+            "reading": "Не покупа́й э́тот телефо́н, он плохо́й.",
+            "translation": "Non comprare quel telefono, non è un granché.",
+            "focus": "покупай",
+            "distractors": [
+              "купи",
+              "купите"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-4",
+            "text": "Осторожно, не урони чашку!",
+            "reading": "Осторо́жно, не урони́ ча́шку!",
+            "translation": "Attento, non far cadere la tazza!",
+            "focus": "урони",
+            "distractors": [
+              "уронить",
+              "уроню"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-5",
+            "text": "Смотри, не забудь паспорт!",
+            "reading": "Смотри́, не забу́дь па́спорт!",
+            "translation": "Mi raccomando, non dimenticare il passaporto!",
+            "focus": "забудь",
+            "distractors": [
+              "забыть",
+              "забуду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-7",
+            "text": "Он обещал позвонить, но не позвонил.",
+            "reading": "Он обеща́л позвони́ть, но не позвони́л.",
+            "translation": "Ha promesso di chiamare, ma non l’ha fatto.",
+            "focus": "позвонил",
+            "distractors": [
+              "позвонила",
+              "позвони"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-6",
+            "text": "Я никогда не читал эту книгу.",
+            "reading": "Я никогда́ не чита́л э́ту кни́гу.",
+            "translation": "Non ho mai letto questo libro.",
+            "focus": "читал",
+            "distractors": [
+              "прочитал",
+              "читать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "L’aspetto all’infinito",
+      "lesson": {
+        "id": "b1-aspect-infinitive",
+        "level": "b1",
+        "title": "L’aspetto all’infinito: начина́ть чита́ть, нельзя́ откры́ть",
+        "summary": "Dopo начина́ть, зака́нчивать, продолжа́ть e переста́ть l’infinito è sempre imperfettivo; dopo люби́ть e уме́ть di solito è imperfettivo. Dopo нельзя́ e на́до l’aspetto cambia il senso: un divieto o una cosa impossibile, un’abitudine o un compito concreto.",
+        "pattern": [
+          "начина́ть, зака́нчивать, продолжа́ть, переста́ть + imperfettivo (sempre); люби́ть, уме́ть + imperfettivo (di solito)",
+          "нельзя́ + imperfettivo = è vietato; нельзя́ + perfettivo = di solito è impossibile",
+          "на́до, ну́жно + perfettivo = un compito concreto con un risultato; не на́до, не ну́жно + imperfettivo"
+        ],
+        "body": [
+          "Anche quando un infinito segue un’altra parola devi sceglierne l’aspetto, e a volte è il primo verbo a sceglierlo per te. Dopo начина́ть/нача́ть (cominciare), зака́нчивать/зако́нчить (finire), продолжа́ть (continuare) e переста́ть (smettere) o бро́сить (smettere, lasciare) l’infinito è sempre imperfettivo, perché questi verbi parlano di un processo: Я на́чал чита́ть (ho cominciato a leggere), Мы зако́нчили обе́дать (abbiamo finito di pranzare), Он переста́л кури́ть (ha smesso di fumare). Nota che in russo l’infinito segue direttamente, senza le preposizioni a o di dell’italiano. Lo stesso vale per стать nel senso di «cominciare» (Он стал рабо́тать бо́льше, ha cominciato a lavorare di più) e per уста́ть (stancarsi), надое́сть (stufarsi) e привы́кнуть (abituarsi). Non mettere mai un infinito perfettivo dopo questi verbi. L’imperfettivo è la scelta normale anche dopo люби́ть e уме́ть, che parlano di un’attività in generale: Я люблю́ гото́вить (mi piace cucinare), Макси́м уме́ет пла́вать (Maksim sa nuotare).",
+          "Dopo на́до, ну́жно (bisogna), мо́жно (si può), хоте́ть (volere) e мочь (potere) scegli l’aspetto nel modo solito. Per un compito concreto con un risultato usa il perfettivo: Мне на́до купи́ть хлеб (devo comprare il pane), Тебе́ ну́жно позвони́ть ма́ме (devi chiamare la mamma). Per un’abitudine, un’azione ripetuta o l’attività in sé usa l’imperfettivo: Ка́ждый день на́до гуля́ть (bisogna fare una passeggiata ogni giorno). Così Я хочу́ посмотре́ть э́тот фильм parla di un film preciso, mentre Я хочу́ смотре́ть фи́льмы на ру́сском parla di un’abitudine che vorresti avere. Quando vuoi dire che è ora di cominciare qualcosa subito, l’imperfettivo è normale anche per un’azione sola: Уже́ во́семь, на́до встава́ть! (sono già le otto, bisogna alzarsi!), Нам пора́ идти́ (è ora di andare). Dopo не на́до e не ну́жно (non serve, non farlo), invece, usa l’imperfettivo anche per un’azione concreta: Не на́до покупа́ть хлеб, у нас есть (non serve comprare il pane, ce l’abbiamo).",
+          "La parola нельзя́ ha due significati, e l’aspetto li distingue. Con un infinito imperfettivo è una regola, un divieto: Здесь нельзя́ переходи́ть у́лицу (qui è vietato attraversare la strada), В музе́е нельзя́ фотографи́ровать (nel museo è vietato fare foto). Con un infinito perfettivo vuol dire che è impossibile, che non si riesce: Ключа́ нет, поэ́тому дверь нельзя́ откры́ть (non c’è la chiave, quindi la porta non si può aprire). L’italiano «non si può» copre tutti e due i sensi, perciò è facile sbagliare: Здесь нельзя́ перейти́ у́лицу non è un divieto, ma dice che qui attraversare è fisicamente impossibile, per una recinzione o per il traffico. Un’eccezione: con i verbi di cose che nessuno fa apposta, come опозда́ть (fare tardi), забы́ть (dimenticare) o потеря́ть (perdere), нельзя́ + perfettivo vuol dire «non deve succedere»: Нам нельзя́ опозда́ть на по́езд (non dobbiamo assolutamente perdere il treno)."
+        ],
+        "examples": [
+          {
+            "id": "b1-aspect-infinitive-1",
+            "text": "Анна начала учить русский язык в сентябре.",
+            "reading": "А́нна начала́ учи́ть ру́сский язы́к в сентябре́.",
+            "translation": "Anna ha cominciato a studiare il russo a settembre.",
+            "focus": "учить",
+            "distractors": [
+              "выучить",
+              "учит",
+              "учила"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-2",
+            "text": "Мы закончили обедать в два часа.",
+            "reading": "Мы зако́нчили обе́дать в два часа́.",
+            "translation": "Abbiamo finito di pranzare alle due.",
+            "focus": "обедать",
+            "distractors": [
+              "пообедать",
+              "обедаем",
+              "обедали"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-3",
+            "text": "Максим не умеет плавать.",
+            "reading": "Макси́м не уме́ет пла́вать.",
+            "translation": "Maksim non sa nuotare.",
+            "focus": "плавать",
+            "distractors": [
+              "поплавать",
+              "плавает",
+              "плавал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-4",
+            "text": "Он перестал курить два года назад.",
+            "reading": "Он переста́л кури́ть два го́да наза́д.",
+            "translation": "Ha smesso di fumare due anni fa.",
+            "focus": "курить",
+            "distractors": [
+              "покурить",
+              "курит",
+              "курил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-5",
+            "text": "Мне надо купить хлеб и молоко.",
+            "reading": "Мне на́до купи́ть хлеб и молоко́.",
+            "translation": "Devo comprare il pane e il latte.",
+            "focus": "купить",
+            "distractors": [
+              "куплю",
+              "купил",
+              "купит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-6",
+            "text": "Здесь нельзя переходить улицу, это опасно.",
+            "reading": "Здесь нельзя́ переходи́ть у́лицу, э́то опа́сно.",
+            "translation": "Qui è vietato attraversare la strada, è pericoloso.",
+            "focus": "переходить",
+            "distractors": [
+              "переходит",
+              "переходил",
+              "переходи"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-7",
+            "text": "Ключа нет, поэтому дверь нельзя открыть.",
+            "reading": "Ключа́ нет, поэ́тому дверь нельзя́ откры́ть.",
+            "translation": "Non c’è la chiave, quindi la porta non si può aprire.",
+            "focus": "открыть",
+            "distractors": [
+              "открывать",
+              "открыла",
+              "откроет"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-8",
+            "text": "Не надо покупать хлеб, у нас есть.",
+            "reading": "Не на́до покупа́ть хлеб, у нас есть.",
+            "translation": "Non serve comprare il pane, ce l’abbiamo.",
+            "focus": "покупать",
+            "distractors": [
+              "купить",
+              "покупаю",
+              "покупал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Il passivo con -ся",
+      "lesson": {
+        "id": "b1-passive-sya",
+        "level": "b1",
+        "title": "Il passivo con -ся: Дом стро́ится",
+        "summary": "Un verbo imperfettivo con -ся può descrivere un processo dal punto di vista della cosa che lo subisce: Дом стро́ится (la casa è in costruzione). Si usa quando chi agisce è sconosciuto o non importa: negli avvisi, nelle istruzioni, nelle spiegazioni.",
+        "pattern": [
+          "Рабо́чие стро́ят дом. → Дом стро́ится.",
+          "cosa al nominativo + verbo imperfettivo con -ся: биле́ты продаю́тся, сло́во пи́шется",
+          "chi agisce (raro, formale) allo strumentale: мост стро́ится иностра́нной компа́нией"
+        ],
+        "body": [
+          "Prendi un verbo imperfettivo che ha un complemento oggetto e aggiungi -ся: стро́ить diventa стро́иться, продава́ть diventa продава́ться, писа́ть diventa писа́ться. La cosa che era il complemento oggetto diventa il soggetto, al nominativo, e il verbo si accorda con essa. È molto simile al si passivante italiano: «si vendono i biglietti», «si costruisce una scuola». Funziona quando il soggetto è una cosa. Con una persona come soggetto, -ся di solito vuol dire fare qualcosa a sé stessi, come il si riflessivo: Ма́ма мо́ет ребёнка (la mamma lava il bambino), ma Ребёнок мо́ется vuol dire che il bambino si lava, non che qualcuno lo lava. Al presente ti serve quasi solo la terza persona: Дом стро́ится (la casa è in costruzione), Дома́ стро́ятся (si costruiscono case). Al passato usi le normali desinenze del passato più -ся, o -сь dopo vocale: Мост стро́ился два го́да (per costruire il ponte ci sono voluti due anni), Шко́ла стро́илась, Дома́ стро́ились.",
+          "Questo passivo descrive un processo, un’abitudine o un fatto generale, perciò si forma dai verbi imperfettivi. Lo trovi sui cartelli e nelle spiegazioni: Здесь продаю́тся биле́ты (qui si vendono i biglietti), Как пи́шется э́то сло́во? (come si scrive questa parola?), Э́тот суп гото́вится за час (questa zuppa si prepara in un’ora). Di solito chi agisce non è nominato affatto, perché è sconosciuto o non conta. Se proprio serve, mettilo allo strumentale, senza preposizione (dove l’italiano direbbe «da»), e di solito è un’organizzazione, non una persona: Мост стро́ится иностра́нной компа́нией (il ponte viene costruito da una ditta straniera). Suona formale, da relazione o da telegiornale; nella conversazione è meglio la forma attiva.",
+          "Confronta la frase attiva Рабо́чие стро́ят но́вый мост (gli operai costruiscono un nuovo ponte) con quella passiva Но́вый мост стро́ится. La frase attiva parla degli operai e di quello che fanno; quella passiva mette al primo posto il ponte e parla del processo. Nel parlato i russi nascondono spesso chi agisce in un altro modo: la forma del verbo con они́, ma senza они́, come in Здесь продаю́т биле́ты (qui vendono i biglietti), proprio come in italiano. Non aggiungere -ся a un verbo perfettivo per dire che qualcosa è stato fatto: l’italiano può dire «si è costruito», ma per un risultato compiuto il russo ha un’altra forma, Мост постро́ен (il ponte è stato costruito), che vedrai nella prossima lezione."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-sya-1",
+            "text": "На нашей улице строится новая школа.",
+            "reading": "На на́шей у́лице стро́ится но́вая шко́ла.",
+            "translation": "Nella nostra via si sta costruendo una nuova scuola.",
+            "focus": "строится",
+            "distractors": [
+              "строятся",
+              "строит",
+              "строим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-2",
+            "text": "Где здесь продаются билеты?",
+            "reading": "Где здесь продаю́тся биле́ты?",
+            "translation": "Dove si vendono i biglietti, qui?",
+            "focus": "продаются",
+            "distractors": [
+              "продаётся",
+              "продаёмся",
+              "продаёшься"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-3",
+            "text": "Как пишется это слово?",
+            "reading": "Как пи́шется э́то сло́во?",
+            "translation": "Come si scrive questa parola?",
+            "focus": "пишется",
+            "distractors": [
+              "пишутся",
+              "пишет",
+              "пишешься"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-4",
+            "text": "Этот суп готовится за сорок минут.",
+            "reading": "Э́тот суп гото́вится за со́рок мину́т.",
+            "translation": "Questa zuppa si prepara in quaranta minuti.",
+            "focus": "готовится",
+            "distractors": [
+              "готовятся",
+              "готовит",
+              "готовлюсь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-5",
+            "text": "Такие вопросы решаются очень быстро.",
+            "reading": "Таки́е вопро́сы реша́ются о́чень бы́стро.",
+            "translation": "Questioni del genere si risolvono molto in fretta.",
+            "focus": "решаются",
+            "distractors": [
+              "решается",
+              "решаемся",
+              "решаешься"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-6",
+            "text": "Рабочие строят новый мост.",
+            "reading": "Рабо́чие стро́ят но́вый мост.",
+            "translation": "Gli operai stanno costruendo un nuovo ponte.",
+            "focus": "строят",
+            "distractors": [
+              "строятся",
+              "строится",
+              "строит"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "I participi passivi brevi: закрыт, написано",
+      "lesson": {
+        "id": "b1-short-participles",
+        "level": "b1",
+        "title": "I participi passivi brevi: закры́т, напи́сано",
+        "summary": "Un participio passivo breve dice che qualcosa è stato fatto e che il risultato c’è adesso: Магази́н закры́т (il negozio è chiuso), Письмо́ напи́сано (la lettera è scritta). Si accorda con il soggetto e prende был, была́, бы́ло, бы́ли o бу́дет, бу́дут per il passato e il futuro.",
+        "pattern": [
+          "магази́н закры́т / дверь закры́та / окно́ закры́то / две́ри закры́ты",
+          "письмо́ напи́сано, зада́ча решена́, всё сде́лано",
+          "Магази́н был закры́т. Магази́н бу́дет закры́т."
+        ],
+        "body": [
+          "Questi participi si formano dai verbi perfettivi. I verbi in -ать e -ять di solito prendono -н: написа́ть dà напи́сан, сде́лать dà сде́лан, прочита́ть dà прочи́тан. I verbi in -ить e -еть di solito prendono -ен (scritto -ён quando è accentato), spesso con lo stesso cambio di consonante della forma con я: реши́ть dà решён, купи́ть dà ку́плен (я куплю́), пригото́вить dà пригото́влен (я пригото́влю); ma уви́деть dà уви́ден, senza la ж di я уви́жу. Un piccolo gruppo prende -т: закры́ть dà закры́т, откры́ть dà откры́т, забы́ть dà забы́т, e anche приня́ть dà при́нят, поня́ть dà по́нят, заня́ть dà за́нят, нача́ть dà на́чат, взять dà взят. Poi aggiungi le desinenze dell’aggettivo breve, come in гото́в, гото́ва, гото́во, гото́вы: niente per il maschile, -а per il femminile, -о per il neutro, -ы per il plurale. È come il participio passato italiano, che si accorda anche lui (chiuso, chiusa, chiusi, chiuse); il russo ha in più il neutro.",
+          "Il participio breve è il predicato della frase: dice in che stato si trova qualcosa per effetto di un’azione precedente. Магази́н закры́т (il negozio è chiuso: qualcuno lo ha chiuso), Всё сде́лано (è tutto fatto), Биле́ты уже́ ку́плены (i biglietti sono già stati comprati). Al presente non c’è nessun verbo, come con gli aggettivi brevi: dove l’italiano dice «è chiuso», il russo dice solo закры́т. Per il passato aggiungi был, была́, бы́ло, бы́ли, per il futuro бу́дет o бу́дут: Музе́й был закры́т (il museo era chiuso), Рабо́та бу́дет зако́нчена в пя́тницу (il lavoro sarà finito venerdì). Attento all’accento: se l’infinito finisce in -ать o -ять accentato, di solito l’accento si sposta indietro di una sillaba: прочита́ть dà прочи́тан, написа́ть dà напи́сан, потеря́ть dà поте́рян. Con i verbi in -ить guarda la forma con ты: se l’accento cade sulla desinenza, il participio finisce in -ён accentato (реши́шь → решён); se cade sulla radice, il participio di solito è accentato sulla stessa sillaba (ку́пишь → ку́плен, полу́чишь → полу́чен, пригото́вишь → пригото́влен). Nelle altre forme di solito l’accento resta dov’è (закры́т, закры́та; напи́сан, напи́сана), ma alcuni participi lo spostano sulla desinenza al femminile, come при́нят, принята́, при́няты; in решён, решена́, решены́ è sulla desinenza in tutte le forme.",
+          "Confronta Ива́н закры́л окно́ (Ivan ha chiuso la finestra) con Окно́ закры́то (la finestra è chiusa). La prima frase parla di Ivan e della sua azione; la seconda parla della finestra e del suo stato adesso, e non nomina nessuno. Tieni distinti anche Магази́н закры́т (il negozio è chiuso, uno stato) e Магази́н закрыва́ется (il negozio sta chiudendo, o chiude a una certa ora: un processo, come nella lezione precedente). Non usare qui la forma lunga (магази́н закры́тый): in una frase che descrive uno stato, la forma breve è quella normale."
+        ],
+        "examples": [
+          {
+            "id": "b1-short-participles-1",
+            "text": "Извините, магазин уже закрыт.",
+            "reading": "Извини́те, магази́н уже́ закры́т.",
+            "translation": "Mi scusi, il negozio è già chiuso.",
+            "focus": "закрыт",
+            "distractors": [
+              "закрыта",
+              "закрыто",
+              "закрыты"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-2",
+            "text": "Письмо написано, его можно отправить.",
+            "reading": "Письмо́ напи́сано, его́ мо́жно отпра́вить.",
+            "translation": "La lettera è scritta, si può spedire.",
+            "focus": "написано",
+            "distractors": [
+              "написан",
+              "написана",
+              "написаны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-3",
+            "text": "Все задачи решены, можно идти домой.",
+            "reading": "Все зада́чи решены́, мо́жно идти́ домо́й.",
+            "translation": "Tutti i problemi sono risolti, possiamo andare a casa.",
+            "focus": "решены",
+            "distractors": [
+              "решён",
+              "решена",
+              "решено"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-4",
+            "text": "Билеты уже куплены.",
+            "reading": "Биле́ты уже́ ку́плены.",
+            "translation": "I biglietti sono già stati comprati.",
+            "focus": "куплены",
+            "distractors": [
+              "куплен",
+              "куплена",
+              "куплено"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-5",
+            "text": "Вчера музей был закрыт весь день.",
+            "reading": "Вчера́ музе́й был закры́т весь день.",
+            "translation": "Ieri il museo era chiuso tutto il giorno.",
+            "focus": "был",
+            "distractors": [
+              "была",
+              "было",
+              "будет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-6",
+            "text": "Работа будет закончена в пятницу.",
+            "reading": "Рабо́та бу́дет зако́нчена в пя́тницу.",
+            "translation": "Il lavoro sarà finito venerdì.",
+            "focus": "закончена",
+            "distractors": [
+              "закончен",
+              "закончено",
+              "закончены"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-7",
+            "text": "Иван закрыл окно, потому что было холодно.",
+            "reading": "Ива́н закры́л окно́, потому́ что бы́ло хо́лодно.",
+            "translation": "Ivan ha chiuso la finestra perché faceva freddo.",
+            "focus": "закрыл",
+            "distractors": [
+              "закрыт",
+              "закрыто",
+              "закрыта"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "I participi passivi lunghi: прочитанная книга",
+      "lesson": {
+        "id": "b1-long-passive-participles",
+        "level": "b1",
+        "title": "I participi passivi lunghi: прочи́танная кни́га, люби́мый",
+        "summary": "I participi passivi lunghi sono aggettivi formati dai verbi: прочи́танная кни́га (un libro letto), откры́тое окно́ (una finestra aperta), люби́мый фильм (un film preferito). Si declinano come aggettivi e spesso sostituiscono una frase con кото́рый.",
+        "pattern": [
+          "напи́сан → напи́санный, ку́плен → ку́пленный, закры́т → закры́тый",
+          "(мы) лю́бим → люби́мый, (мы) уважа́ем → уважа́емый",
+          "кни́га, кото́рую я прочита́л = прочи́танная мной кни́га"
+        ],
+        "body": [
+          "Il participio passivo passato lungo è la forma piena del participio della lezione precedente. Prendi la forma breve e aggiungi -ный dopo н o -ый dopo т: напи́сан dà напи́санный, ку́плен dà ку́пленный, решён dà решённый, закры́т dà закры́тый. Nota la doppia н. L’accento è lo stesso della forma breve maschile: прочи́танная кни́га, откры́тое окно́, ку́пленные биле́ты. Questo participio descrive una cosa come risultato di un’azione compiuta, proprio come il participio passato italiano usato come aggettivo («la chiave persa», «la finestra aperta»): Мы нашли́ поте́рянный ключ (abbiamo trovato la chiave persa).",
+          "Il participio passivo presente si forma dai verbi imperfettivi: prendi la forma con мы e aggiungi -ый: (мы) лю́бим dà люби́мый, (мы) уважа́ем dà уважа́емый, (мы) изуча́ем dà изуча́емый. L’italiano non ha una forma che gli corrisponda. Non tutti i verbi imperfettivi hanno questa forma (non c’è da писа́ть, пить o брать), quindi impara quelli comuni come parole. Verbi come продава́ть conservano il ва dell’infinito: (мы) продаём, ma продава́емый. Nota che l’accento può spostarsi, come in лю́бим ma люби́мый. Questo participio descrive qualcosa che si fa alla cosa regolarmente o in questo momento. Alcuni sono diventati aggettivi comuni: люби́мый (preferito, amato), уважа́емый (stimato; anche «Gentile» o «Egregio» all’inizio di una lettera formale, e il modo abituale di rivolgersi al pubblico negli annunci: Уважа́емые пассажи́ры, gentili passeggeri). Tutti e due i tipi si accordano con il sostantivo in genere, numero e caso, esattamente come gli aggettivi: в откры́том окне́, с люби́мой ко́шкой, о прочи́танных кни́гах.",
+          "Un participio lungo spesso fa lo stesso lavoro di una frase con кото́рый: кни́га, кото́рую я прочита́л vuol dire lo stesso di прочи́танная мной кни́га (il libro che ho letto); chi agisce, se è nominato, va allo strumentale (мной, da me). Nella conversazione i russi preferiscono di solito la frase con кото́рый, e i participi appartengono ai libri, ai notiziari e alla lingua scritta formale, quindi ti serve soprattutto riconoscerli. Tieni distinte la forma lunga e quella breve: прочи́танная кни́га (un libro letto) è solo un gruppo di parole, mentre Кни́га прочи́тана (il libro è stato letto) è una frase intera."
+        ],
+        "examples": [
+          {
+            "id": "b1-long-passive-participles-1",
+            "text": "Я поставил прочитанную книгу на полку.",
+            "reading": "Я поста́вил прочи́танную кни́гу на по́лку.",
+            "translation": "Ho messo sullo scaffale il libro che avevo letto.",
+            "focus": "прочитанную",
+            "distractors": [
+              "прочитанная",
+              "прочитанной",
+              "прочитана"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-2",
+            "text": "В открытое окно влетела птица.",
+            "reading": "В откры́тое окно́ влете́ла пти́ца.",
+            "translation": "Dalla finestra aperta è entrato un uccello.",
+            "focus": "открытое",
+            "distractors": [
+              "открытая",
+              "открытом",
+              "открыто"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-3",
+            "text": "Это мой любимый фильм.",
+            "reading": "Э́то мой люби́мый фильм.",
+            "translation": "Questo è il mio film preferito.",
+            "focus": "любимый",
+            "distractors": [
+              "любимая",
+              "любимое",
+              "любимым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-4",
+            "text": "Уважаемые пассажиры, поезд отправляется через пять минут.",
+            "reading": "Уважа́емые пассажи́ры, по́езд отправля́ется че́рез пять мину́т.",
+            "translation": "Gentili passeggeri, il treno parte tra cinque minuti.",
+            "focus": "Уважаемые",
+            "distractors": [
+              "Уважаемый",
+              "Уважаемая",
+              "Уважаемых"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-5",
+            "text": "Мы долго искали потерянные ключи.",
+            "reading": "Мы до́лго иска́ли поте́рянные ключи́.",
+            "translation": "Abbiamo cercato a lungo le chiavi perse.",
+            "focus": "потерянные",
+            "distractors": [
+              "потерянный",
+              "потерянных",
+              "потеряны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-6",
+            "text": "Купленные вчера билеты лежат на столе.",
+            "reading": "Ку́пленные вчера́ биле́ты лежа́т на столе́.",
+            "translation": "I biglietti comprati ieri sono sul tavolo.",
+            "focus": "Купленные",
+            "distractors": [
+              "Куплены",
+              "Купленный",
+              "Купленных"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-7",
+            "text": "Книга, которую я прочитал, лежит на столе.",
+            "reading": "Кни́га, кото́рую я прочита́л, лежи́т на столе́.",
+            "translation": "Il libro che ho letto è sul tavolo.",
+            "focus": "которую",
+            "distractors": [
+              "которая",
+              "которой",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Participi attivi da riconoscere: читающий, читавший",
+      "lesson": {
+        "id": "b1-active-participles",
+        "level": "b1",
+        "title": "Participi attivi da riconoscere: чита́ющий, чита́вший",
+        "summary": "I participi attivi sono aggettivi formati dai verbi: чита́ющий (che legge) e чита́вший (che leggeva, che ha letto). Sostituiscono кото́рый + verbo, soprattutto nel russo scritto, quindi ti serve soprattutto riconoscerli.",
+        "pattern": [
+          "чита́ют → чита́ющий, говоря́т → говоря́щий (che fa)",
+          "чита́л → чита́вший, пришёл → прише́дший (che ha fatto, che faceva)",
+          "студе́нт, кото́рый чита́ет = чита́ющий студе́нт"
+        ],
+        "body": [
+          "Un participio attivo è un aggettivo formato da un verbo. Descrive una persona o una cosa per quello che fa o ha fatto, e prende le normali desinenze degli aggettivi, quindi si accorda con il suo sostantivo in genere, numero e caso. Anche l’italiano ha un participio presente («cantante», «abitante», «seguente»), ma oggi lo usa quasi solo in parole fisse; il russo invece lo forma liberamente, soprattutto nello scritto. Il participio attivo presente viene dalla forma con они́ del presente: togli -т e aggiungi -щий. Così чита́ют dà чита́ющий (che legge), пи́шут dà пи́шущий (che scrive), говоря́т dà говоря́щий (che parla), лежа́т dà лежа́щий (che è sdraiato, che si trova). I verbi della prima coniugazione finiscono in -ущий o -ющий, quelli della seconda in -ащий o -ящий. Solo i verbi imperfettivi hanno questo participio: прочита́ют è un futuro, quindi прочита́ющий non esiste. Nei verbi della seconda coniugazione l’accento può spostarsi: хо́дят → ходя́щий, у́чатся → уча́щийся. I verbi con -ся lo conservano, sempre nella forma -ся: занима́ющийся (che studia).",
+          "Il participio attivo passato viene dal passato: togli -л e aggiungi -вший. Così чита́л dà чита́вший, сказа́л dà сказа́вший, прочита́л dà прочита́вший. Идти́ e i suoi verbi con prefisso hanno -ше́дший: прише́дший (che è venuto), уше́дший (che se n’è andato). Se il passato maschile non ha -л, aggiungi -ший: принёс → принёсший, у́мер → уме́рший. I participi passati si formano da tutti e due gli aspetti: чита́вший dice che l’azione era in corso, прочита́вший che era finita. Un participio può stare prima del sostantivo (чита́ющий студе́нт) o dopo, tra virgole, insieme alle parole che dipendono da lui: студе́нт, чита́ющий газе́ту (lo studente che legge il giornale).",
+          "Trovi participi dappertutto nei libri, nelle notizie e negli avvisi, ma nella conversazione si usano poco. Parlando, i russi dicono кото́рый + verbo: де́вушка, кото́рая пришла́ vuol dire lo stesso di прише́дшая де́вушка (la ragazza che è venuta). Quindi, quando vedi una parola in -щий, -вший o -ший (прише́дший), trasformala mentalmente in кото́рый + verbo, come in italiano la scioglieresti in «che» + verbo. Il tempo conta: -щий descrive un’azione che avviene nello stesso momento del verbo principale; -вший descrive un’azione passata, avvenuta prima del verbo principale oppure, quando il verbo principale è al passato, in corso nello stesso momento: Я ви́дел де́вушку, сиде́вшую у окна́ (ho visto una ragazza che stava seduta vicino alla finestra). Nell’esempio di contrasto, Де́вушка, сиде́вшая у окна́, уже́ ушла́, lei era seduta vicino alla finestra prima e adesso se n’è andata, quindi serve il participio passato сиде́вшая. Сидя́щая vorrebbe dire che era seduta lì nello stesso momento in cui se n’è andata, o che è ancora seduta lì adesso, e non ha senso."
+        ],
+        "examples": [
+          {
+            "id": "b1-active-participles-1",
+            "text": "Мальчик, читающий газету, — мой брат.",
+            "reading": "Ма́льчик, чита́ющий газе́ту, — мой брат.",
+            "translation": "Il ragazzo che legge il giornale è mio fratello.",
+            "focus": "читающий",
+            "distractors": [
+              "читающая",
+              "читающее",
+              "читающим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-2",
+            "text": "Я не знаю людей, живущих в этом доме.",
+            "reading": "Я не зна́ю люде́й, живу́щих в э́том до́ме.",
+            "translation": "Non conosco le persone che abitano in questa casa.",
+            "focus": "живущих",
+            "distractors": [
+              "живущие",
+              "живущий",
+              "живущими"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-3",
+            "text": "На столе лежит письмо, пришедшее вчера.",
+            "reading": "На столе́ лежи́т письмо́, прише́дшее вчера́.",
+            "translation": "Sul tavolo c’è una lettera arrivata ieri.",
+            "focus": "пришедшее",
+            "distractors": [
+              "приходящее",
+              "пришедший",
+              "пришедшую"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-4",
+            "text": "Девушка, сидевшая у окна, уже ушла.",
+            "reading": "Де́вушка, сиде́вшая у окна́, уже́ ушла́.",
+            "translation": "La ragazza che era seduta vicino alla finestra se n’è già andata.",
+            "focus": "сидевшая",
+            "distractors": [
+              "сидящая",
+              "сидевший",
+              "сидевшую"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-5",
+            "text": "Студенты, сдавшие экзамен, могут идти домой.",
+            "reading": "Студе́нты, сда́вшие экза́мен, мо́гут идти́ домо́й.",
+            "translation": "Gli studenti che hanno superato l’esame possono andare a casa.",
+            "focus": "сдавшие",
+            "distractors": [
+              "сдавший",
+              "сдавших",
+              "сдавшими"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-6",
+            "text": "Мы говорили с человеком, знающим пять языков.",
+            "reading": "Мы говори́ли с челове́ком, зна́ющим пять языко́в.",
+            "translation": "Abbiamo parlato con un uomo che conosce cinque lingue.",
+            "focus": "знающим",
+            "distractors": [
+              "знающий",
+              "знающего",
+              "знающем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Il gerundio: читая, прочитав",
+      "lesson": {
+        "id": "b1-gerunds",
+        "level": "b1",
+        "title": "Il gerundio: чита́я, прочита́в",
+        "summary": "Il gerundio aggiunge una seconda azione fatta dallo stesso soggetto: чита́я vuol dire «leggendo», прочита́в «avendo letto». Appartiene soprattutto al russo scritto; nella conversazione di solito si dice когда́ o si uniscono due verbi con и.",
+        "pattern": [
+          "чита́ют → чита́я, говоря́т → говоря́ (facendo)",
+          "прочита́л → прочита́в, сде́лал → сде́лав (avendo fatto)",
+          "Прочита́в письмо́, она́ улыбну́лась. = Она́ прочита́ла письмо́ и улыбну́лась."
+        ],
+        "body": [
+          "Il gerundio russo (дееприча́стие) è una forma del verbo che non cambia mai, come il gerundio italiano. Aggiunge una seconda azione fatta dalla stessa persona del verbo principale. Il gerundio imperfettivo viene dalla forma con они́ del presente: togli la desinenza e aggiungi -я, o -а dopo ж, ш, ч, щ. Così чита́ют dà чита́я (leggendo), говоря́т dà говоря́ (parlando), слы́шат dà слы́ша (sentendo). I verbi riflessivi finiscono in -ясь, o -ась dopo ж, ш, ч, щ: улыба́ясь (sorridendo), держа́сь (tenendosi). Verbi come дава́ть e встава́ть conservano -ва-: дава́я, встава́я. Nota che l’accento si sposta sulla radice in лёжа (stando sdraiato; они́ лежа́т, e е diventa ё) e си́дя (stando seduto; они́ сидя́т). La forma imperfettiva vuol dire «mentre si fa»: le due azioni avvengono nello stesso momento. Alcuni verbi comuni, come писа́ть e пить, non hanno affatto questa forma.",
+          "Il gerundio perfettivo viene dal passato: togli -л e aggiungi -в. Così прочита́л dà прочита́в (avendo letto), сде́лал dà сде́лав (avendo fatto), сказа́л dà сказа́в. I verbi riflessivi finiscono in -вшись: верну́вшись (essendo tornato). Questa forma vuol dire che l’azione era finita prima di quella principale, come il gerundio passato italiano («avendo letto», «essendo tornato»): Прочита́в письмо́, она́ улыбну́лась (dopo aver letto la lettera, ha sorriso). I verbi di moto con prefisso in -йти lo formano dal futuro: приду́ dà придя́ (essendo arrivato), уйду́ dà уйдя́ (essendo andato via).",
+          "Due cose da ricordare. Primo, il gerundio e il verbo principale devono avere lo stesso soggetto: in Прочита́в письмо́, она́ позвони́ла ма́ме è lei che ha letto ed è lei che ha chiamato la mamma. Anche in italiano, di norma, il gerundio si riferisce al soggetto della frase. Secondo, queste forme suonano libresche, molto più del gerundio italiano, che si usa tranquillamente anche parlando. Nella conversazione i russi dicono di solito когда́ o uniscono due verbi con и: Когда́ она́ прочита́ла письмо́, она́ позвони́ла ма́ме, oppure Она́ прочита́ла письмо́ и позвони́ла ма́ме. E il gerundio russo non si combina mai con un verbo come «stare»: «sto leggendo» in russo è semplicemente я чита́ю. L’esempio di contrasto riguarda l’aspetto, che spesso si confonde. In Прочита́в кни́гу, он верну́л её в библиоте́ку la lettura era finita prima, quindi serve il perfettivo прочита́в. Чита́я vorrebbe dire che stava ancora leggendo mentre restituiva il libro."
+        ],
+        "examples": [
+          {
+            "id": "b1-gerunds-1",
+            "text": "Гуляя по парку, мы говорили о работе.",
+            "reading": "Гуля́я по па́рку, мы говори́ли о рабо́те.",
+            "translation": "Passeggiando nel parco, parlavamo di lavoro.",
+            "focus": "Гуляя",
+            "distractors": [
+              "Гуляли",
+              "Гулять",
+              "Гуляет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-2",
+            "text": "Он слушал музыку, лёжа на диване.",
+            "reading": "Он слу́шал му́зыку, лёжа на дива́не.",
+            "translation": "Ascoltava la musica sdraiato sul divano.",
+            "focus": "лёжа",
+            "distractors": [
+              "лежать",
+              "лежащая",
+              "лежит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-3",
+            "text": "Вернувшись домой, Анна сразу легла спать.",
+            "reading": "Верну́вшись домо́й, А́нна сра́зу легла́ спать.",
+            "translation": "Tornata a casa, Anna è andata subito a letto.",
+            "focus": "Вернувшись",
+            "distractors": [
+              "Возвращаясь",
+              "Вернулась",
+              "Вернуться"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-4",
+            "text": "Сделав уроки, дети пошли гулять.",
+            "reading": "Сде́лав уро́ки, де́ти пошли́ гуля́ть.",
+            "translation": "Dopo aver fatto i compiti, i bambini sono usciti a giocare.",
+            "focus": "Сделав",
+            "distractors": [
+              "Делая",
+              "Сделали",
+              "Сделать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-5",
+            "text": "Разговаривая по телефону, она готовила ужин.",
+            "reading": "Разгова́ривая по телефо́ну, она́ гото́вила у́жин.",
+            "translation": "Preparava la cena parlando al telefono.",
+            "focus": "Разговаривая",
+            "distractors": [
+              "Разговаривает",
+              "Разговаривать",
+              "Разговаривала"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-6",
+            "text": "Прочитав книгу, он вернул её в библиотеку.",
+            "reading": "Прочита́в кни́гу, он верну́л её в библиоте́ку.",
+            "translation": "Dopo aver letto il libro, lo ha riportato in biblioteca.",
+            "focus": "Прочитав",
+            "distractors": [
+              "Читая",
+              "Прочитать",
+              "Прочитал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Sostantivi e aggettivi nei casi del plurale",
+      "lesson": {
+        "id": "b1-plural-cases",
+        "level": "b1",
+        "title": "I casi al plurale: но́вым студе́нтам, с но́выми студе́нтами, о но́вых студе́нтах",
+        "summary": "Al dativo, allo strumentale e al prepositivo plurale quasi tutti i sostantivi hanno le stesse desinenze: -ам/-ям, -ами/-ями, -ах/-ях (ma с людьми́, с детьми́). Gli aggettivi prendono -ым/-им, -ыми/-ими, -ых/-их; per persone e animali, l’accusativo plurale è uguale al genitivo plurale.",
+        "pattern": [
+          "dativo -ам/-ям: но́вым студе́нтам; strumentale -ами/-ями: с но́выми студе́нтами",
+          "prepositivo -ах/-ях: о но́вых студе́нтах; accusativo animato = genitivo: ви́жу но́вых студе́нтов",
+          "лю́ди → с людьми́, де́ти → с детьми́"
+        ],
+        "body": [
+          "Una buona notizia: al dativo, allo strumentale e al prepositivo plurale il genere non conta più. Sostantivi maschili, femminili e neutri prendono tutti le stesse desinenze. Dove l’italiano usa solo una preposizione (a, con, di, in), il russo cambia la desinenza, spesso insieme a una preposizione (с, о, в). Dativo (кому́? чему́? a chi? a che cosa?): -ам o -ям: студе́нтам, кни́гам, о́кнам, гостя́м. Strumentale (кем? чем? con chi? con che cosa?): -ами o -ями: студе́нтами, кни́гами, гостя́ми. Prepositivo (о ком? о чём? где? di chi? di che cosa? dove?): -ах o -ях: о студе́нтах, в кни́гах, о гостя́х. Usa -я- quando la radice finisce in consonante molle o in й (гость, музе́й, неде́ля, пла́тье: гостя́м, музе́ям, неде́лям, пла́тьям) e dopo un plurale in -ья (друзья́м, бра́тьям); altrimenti usa -а- (кни́гам). Dopo ж, ш, ч, щ, ц è sempre -а-, anche quando il sostantivo finisce in -ь: врача́м, ноча́м, веща́м. L’accento di solito resta dov’è al nominativo plurale: города́, города́м; о́кна, о́кнам. Alcuni sostantivi lo spostano sulla desinenza: го́сти, гостя́м; ве́щи, веща́м; две́ри, дверя́м.",
+          "Anche gli aggettivi in questi casi sono uguali per tutti i generi. Dativo: -ым o -им (но́вым, хоро́шим, ру́сским). Strumentale: -ыми o -ими (но́выми, хоро́шими). Prepositivo, uguale al genitivo: -ых o -их (о но́вых, о хоро́ших). Scrivi -и- dopo к, г, х, ж, ш, ч, щ e dopo le radici molli: си́ним, ру́сскими, хоро́ших. I possessivi ed э́тот seguono lo stesso modello: на́шим, мои́ми, э́тих. Due sostantivi molto comuni sono irregolari allo strumentale: лю́ди dà людьми́ e де́ти dà детьми́ (с друзья́ми и детьми́). Il loro dativo e il loro prepositivo sono regolari: лю́дям, о лю́дях, де́тям, о де́тях. Anche дочь ha -ьми allo strumentale: с дочерьми́.",
+          "L’accusativo plurale ha due forme. Per le cose è uguale al nominativo: Мы ви́дели ста́рые дома́ (abbiamo visto le vecchie case). Per persone e animali, di qualsiasi genere, è uguale al genitivo plurale, e l’aggettivo segue: Я ви́жу но́вых студе́нтов (vedo i nuovi studenti), Она́ лю́бит ко́шек (ama i gatti). È l’errore più frequente: l’italiano non distingue persone e cose nel complemento oggetto, e così viene spontaneo lasciare il nominativo anche per le persone. Nell’esempio di contrasto, На у́лице мы встре́тили ста́рых друзе́й, gli amici sono persone, quindi serve ста́рых друзе́й, non ста́рые друзья́. Chiediti se il complemento oggetto è una persona o un animale; se lo è, usa la forma del genitivo."
+        ],
+        "examples": [
+          {
+            "id": "b1-plural-cases-1",
+            "text": "Я часто пишу письма своим друзьям.",
+            "reading": "Я ча́сто пишу́ пи́сьма свои́м друзья́м.",
+            "translation": "Scrivo spesso lettere ai miei amici.",
+            "focus": "своим друзьям",
+            "distractors": [
+              "своими друзьями",
+              "свои друзья",
+              "своих друзьях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-2",
+            "text": "Мы гуляли с детьми в парке.",
+            "reading": "Мы гуля́ли с детьми́ в па́рке.",
+            "translation": "Abbiamo fatto una passeggiata nel parco con i bambini.",
+            "focus": "детьми",
+            "distractors": [
+              "детями",
+              "детям",
+              "детях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-3",
+            "text": "В больших городах много машин.",
+            "reading": "В больши́х города́х мно́го маши́н.",
+            "translation": "Nelle grandi città ci sono molte macchine.",
+            "focus": "больших городах",
+            "distractors": [
+              "большим городам",
+              "большие города",
+              "большими городами"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-4",
+            "text": "Учитель объяснил правило новым ученикам.",
+            "reading": "Учи́тель объясни́л пра́вило но́вым ученика́м.",
+            "translation": "L’insegnante ha spiegato la regola ai nuovi alunni.",
+            "focus": "новым ученикам",
+            "distractors": [
+              "новыми учениками",
+              "новых учениках",
+              "новые ученики"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-5",
+            "text": "Мы долго говорили о русских писателях.",
+            "reading": "Мы до́лго говори́ли о ру́сских писа́телях.",
+            "translation": "Abbiamo parlato a lungo degli scrittori russi.",
+            "focus": "русских писателях",
+            "distractors": [
+              "русским писателям",
+              "русские писатели",
+              "русскими писателями"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-6",
+            "text": "Она интересуется современными художниками.",
+            "reading": "Она́ интересу́ется совреме́нными худо́жниками.",
+            "translation": "Si interessa di artisti contemporanei.",
+            "focus": "современными художниками",
+            "distractors": [
+              "современным художникам",
+              "современных художниках",
+              "современные художники"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-7",
+            "text": "На улице мы встретили старых друзей.",
+            "reading": "На у́лице мы встре́тили ста́рых друзе́й.",
+            "translation": "Per strada abbiamo incontrato dei vecchi amici.",
+            "focus": "старых друзей",
+            "distractors": [
+              "старые друзья",
+              "старым друзьям",
+              "старыми друзьями"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "I numerali negli altri casi",
+      "lesson": {
+        "id": "b1-numerals-cases",
+        "level": "b1",
+        "title": "I numerali negli altri casi: с двумя́ друзья́ми, о пяти́ кни́гах",
+        "summary": "Al nominativo, e all’accusativo delle cose, два, три, четы́ре vogliono il genitivo singolare e пять il genitivo plurale. Negli altri casi il numerale e il sostantivo hanno lo stesso caso e il sostantivo è al plurale: с двумя́ друзья́ми, о пяти́ кни́гах.",
+        "pattern": [
+          "genitivo e prepositivo: двух, трёх, четырёх, пяти́; dativo: двум, трём, четырём, пяти́",
+          "strumentale: двумя́, тремя́, четырьмя́, пятью́ + sostantivo plurale nello stesso caso",
+          "с двумя́ друзья́ми, от трёх до пяти́, о пяти́ кни́гах"
+        ],
+        "body": [
+          "Sai già che al nominativo e all’accusativo è il numerale a decidere il caso del sostantivo: два студе́нта, пять студе́нтов. In italiano i numerali non si declinano (cambia solo uno, una); in russo invece si declinano. Attenzione a persone e animali: all’accusativo два, три, четы́ре prendono la forma del genitivo e il sostantivo va al genitivo plurale: Я ви́жу двух студе́нтов (vedo due studenti), ma Я ви́жу два до́ма (vedo due case). Da пять in poi non cambia niente: Я ви́жу пять студе́нтов. Negli altri quattro casi il numerale non decide più il caso. Al genitivo, al dativo, allo strumentale e al prepositivo il numerale cambia la propria desinenza e il sostantivo prende semplicemente lo stesso caso, sempre al plurale: у двух студе́нтов, к трём студе́нтам, с пятью́ студе́нтами, о шести́ студе́нтах. Anche gli aggettivi vanno al plurale dello stesso caso: с двумя́ но́выми друзья́ми.",
+          "Le forme di два (e две), три, четы́ре somigliano alle desinenze plurali degli aggettivi: двух, трёх, четырёх (genitivo e prepositivo), двум, трём, четырём (dativo), двумя́, тремя́, четырьмя́ (strumentale). Два e две hanno le stesse forme: двух сестёр, с двумя́ сёстрами. Da пять a два́дцать, e anche три́дцать, si declinano come un sostantivo femminile in -ь come тетра́дь: пяти́, десяти́, двадцати́ al genitivo, al dativo e al prepositivo, e пятью́, десятью́, двадцатью́ allo strumentale. A differenza di тетра́ди, i numerali da пять a де́сять, два́дцать e три́дцать hanno l’accento sulla desinenza, mentre quelli da 11 a 19 lo tengono sulla radice: оди́ннадцати, пятна́дцати. Во́семь perde la е al genitivo, al dativo e al prepositivo: восьми́ (с восьми́ до пяти́); lo strumentale è восемью́ (meno spesso восьмью́). Оди́н si declina come э́тот e resta con un sostantivo singolare: с одни́м дру́гом, в одно́й ко́мнате. О́ба (con sostantivi maschili e neutri) e о́бе (con quelli femminili) vogliono dire «entrambi, entrambe»: о́ба бра́та, о́бе сестры́; negli altri casi le forme sono обо́их, обо́им, обо́ими (maschile, neutro) e обе́их, обе́им, обе́ими (femminile): у обо́их бра́тьев, обе́им сёстрам, с обе́ими сёстрами.",
+          "Le espressioni di tempo e di distanza seguono la stessa regola dopo le preposizioni che vogliono questi casi: с двух до четырёх (dalle due alle quattro), от трёх до пяти́ лет (dai tre ai cinque anni), к пяти́ часа́м (per le cinque), в двух киломе́трах от до́ма (a due chilometri da casa). Ma в con l’accusativo, quando dici a che ora succede qualcosa, mantiene lo schema del nominativo, ed è l’esempio di contrasto: По́езд прихо́дит в пять часо́в, non в пяти́ часа́х. Confronta до пяти́ часо́в, dove до vuole il genitivo e il numerale cambia. Chi impara spesso lascia il numerale nella forma base dopo ogni preposizione oppure, una volta imparata la regola, lo cambia dopo ogni preposizione: prima controlla quale caso vuole la preposizione."
+        ],
+        "examples": [
+          {
+            "id": "b1-numerals-cases-1",
+            "text": "Я снимаю квартиру с двумя друзьями.",
+            "reading": "Я снима́ю кварти́ру с двумя́ друзья́ми.",
+            "translation": "Divido l’appartamento con due amici.",
+            "focus": "двумя друзьями",
+            "distractors": [
+              "два друга",
+              "двумя друзей",
+              "двух друзьях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-2",
+            "text": "Библиотека работает с десяти до шести.",
+            "reading": "Библиоте́ка рабо́тает с десяти́ до шести́.",
+            "translation": "La biblioteca è aperta dalle dieci alle sei.",
+            "focus": "десяти",
+            "distractors": [
+              "десять",
+              "десятью"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-3",
+            "text": "Мы говорили о трёх новых фильмах.",
+            "reading": "Мы говори́ли о трёх но́вых фи́льмах.",
+            "translation": "Abbiamo parlato di tre film nuovi.",
+            "focus": "трёх новых фильмах",
+            "distractors": [
+              "три новых фильма",
+              "трём новым фильмам",
+              "трёх новых фильмов"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-4",
+            "text": "Он помогает четырём студентам.",
+            "reading": "Он помога́ет четырём студе́нтам.",
+            "translation": "Aiuta quattro studenti.",
+            "focus": "четырём студентам",
+            "distractors": [
+              "четыре студента",
+              "четырёх студентов",
+              "четырьмя студентами"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-5",
+            "text": "Я позвонила обеим сёстрам.",
+            "reading": "Я позвони́ла обе́им сёстрам.",
+            "translation": "Ho telefonato a tutte e due le mie sorelle.",
+            "focus": "обеим",
+            "distractors": [
+              "обе",
+              "обоим",
+              "обеих"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-6",
+            "text": "Поезд приходит в пять часов.",
+            "reading": "По́езд прихо́дит в пять часо́в.",
+            "translation": "Il treno arriva alle cinque.",
+            "focus": "пять часов",
+            "distractors": [
+              "пяти часах",
+              "пятью часами",
+              "пяти часов"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Le frasi temporali: когда, пока, как только",
+      "lesson": {
+        "id": "b1-time-clauses",
+        "level": "b1",
+        "title": "Le frasi temporali: когда́, пока́, как то́лько, по́сле того́ как",
+        "summary": "Le frasi temporali dicono quando avviene l’azione principale: когда́ (quando), пока́ (mentre), пока́ не (finché non), как то́лько (appena), по́сле того́ как (dopo che), пе́ред тем как (prima di, prima che). Con когда́ l’aspetto dei verbi mostra l’ordine degli eventi.",
+        "pattern": [
+          "Когда́ я чита́л письмо́, … (nello stesso momento) / Когда́ я прочита́л письмо́, я позвони́л … (uno dopo l’altro)",
+          "Подожди́, пока́ я не приду́. (finché non)",
+          "как то́лько / по́сле того́ как + perfettivo (azione singola); пе́ред тем как + infinito (stesso soggetto) o frase"
+        ],
+        "body": [
+          "Una frase temporale dice quando avviene l’azione principale. La congiunzione più comune è когда́ (quando), e con essa l’aspetto dei due verbi indica l’ordine degli eventi. Due verbi imperfettivi in una stessa scena al passato vogliono dire che le due azioni si svolgevano insieme: Когда́ я чита́л, брат смотре́л телеви́зор (mentre io leggevo, mio fratello guardava la TV). Con azioni ripetute vogliono dire «ogni volta che»: Когда́ он приходи́л, мы пи́ли чай (ogni volta che veniva, bevevamo il tè). Due verbi perfettivi vogliono dire che un’azione è seguita all’altra: Когда́ я прочита́л письмо́, я позвони́л ма́ме (dopo aver letto la lettera, ho chiamato la mamma). Un verbo perfettivo dopo когда́ con un imperfettivo nella principale di solito vuol dire che l’azione principale era già in corso: Когда́ я пришёл домо́й, ма́ма гото́вила у́жин (quando sono arrivato a casa, la mamma preparava la cena). Può essere anche un’azione più lunga cominciata dopo: Когда́ он пришёл, мы до́лго разгова́ривали (quando è arrivato, abbiamo parlato a lungo). Un verbo imperfettivo dopo когда́ con un perfettivo nella principale vuol dire che qualcosa è successo nel mezzo di un’azione più lunga: Когда́ я шёл домо́й, я встре́тил дру́га (mentre tornavo a casa, ho incontrato un amico). Qui l’italiano ti aiuta: dove usi l’imperfetto (preparava, tornavo), il russo ha l’imperfettivo. Ma l’aspetto non è l’imperfetto: anche «abbiamo parlato a lungo» in russo è imperfettivo (до́лго разгова́ривали).",
+          "Пока́ (mentre) funziona come когда́ con un verbo imperfettivo: Пока́ ты спал, я пригото́вил обе́д (mentre dormivi, ho preparato il pranzo). Aggiungi не e ottieni пока́ не (finché non): Подожди́, пока́ я не приду́ (aspetta finché non arrivo). Questo не non rende niente negativo, proprio come il non di «finché non arrivo»: segna solo il punto in cui l’attesa finisce. Il verbo di solito è perfettivo. Как то́лько (appena) e по́сле того́ как (dopo che) prendono di norma un verbo perfettivo, perché la prima azione deve essere compiuta. Пе́ред тем как (prima di, spesso subito prima) e до того́ как (prima, in un momento qualsiasi) si traducono tutti e due «prima»; quando le due parti hanno lo stesso soggetto, dopo di loro metti un infinito, come in italiano dopo «prima di»: Пе́ред тем как вы́йти, вы́ключи свет (prima di uscire, spegni la luce). Con soggetti diversi usa una frase intera, come con «prima che»: Пе́ред тем как ты уйдёшь, я тебе́ всё объясню́ (prima che tu vada via, ti spiegherò tutto). Ma по́сле того́ как non prende mai l’infinito, anche se l’italiano dice «dopo aver cenato»: di’ по́сле того́ как мы поу́жинали, non по́сле того́ как поу́жинать.",
+          "Per il futuro l’italiano ti aiuta: se l’azione è nel futuro, anche il verbo dopo когда́, как то́лько o пока́ не è al futuro, di solito al futuro perfettivo, come in «quando arriverò a Mosca, ti chiamerò». Quindi si dice Когда́ я прие́ду в Москву́, я тебе́ позвоню́, mai когда́ я приезжа́ю per un singolo arrivo futuro. Attento però all’italiano parlato, che spesso usa il presente («quando arrivo ti chiamo», «aspetta finché non arrivo»): in russo qui il presente non va, serve il futuro (прие́ду, приду́)."
+        ],
+        "examples": [
+          {
+            "id": "b1-time-clauses-1",
+            "text": "Пока ты спал, я приготовил обед.",
+            "reading": "Пока́ ты спал, я пригото́вил обе́д.",
+            "translation": "Mentre dormivi, ho preparato il pranzo.",
+            "focus": "спал",
+            "distractors": [
+              "спишь",
+              "будешь спать",
+              "спать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-2",
+            "text": "Как только Максим пришёл, мы начали обедать.",
+            "reading": "Как то́лько Макси́м пришёл, мы на́чали обе́дать.",
+            "translation": "Appena è arrivato Maksim, abbiamo cominciato a pranzare.",
+            "focus": "пришёл",
+            "distractors": [
+              "приходил",
+              "придёт",
+              "приходит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-3",
+            "text": "Подожди, пока я не приду.",
+            "reading": "Подожди́, пока́ я не приду́.",
+            "translation": "Aspetta finché non arrivo.",
+            "focus": "приду",
+            "distractors": [
+              "пришёл",
+              "прихожу",
+              "приходил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-4",
+            "text": "Перед тем как выйти, выключи свет.",
+            "reading": "Пе́ред тем как вы́йти, вы́ключи свет.",
+            "translation": "Prima di uscire, spegni la luce.",
+            "focus": "выйти",
+            "distractors": [
+              "вышел",
+              "выходи",
+              "выйдя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-5",
+            "text": "После того как мы поужинали, мы пошли гулять.",
+            "reading": "По́сле того́ как мы поу́жинали, мы пошли́ гуля́ть.",
+            "translation": "Dopo aver cenato, siamo andati a fare una passeggiata.",
+            "focus": "поужинали",
+            "distractors": [
+              "ужинаем",
+              "поужинаем",
+              "поужинать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-6",
+            "text": "Когда я приеду в Москву, я тебе позвоню.",
+            "reading": "Когда́ я прие́ду в Москву́, я тебе́ позвоню́.",
+            "translation": "Quando arriverò a Mosca, ti chiamerò.",
+            "focus": "приеду",
+            "distractors": [
+              "приезжаю",
+              "приехал",
+              "приезжал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-7",
+            "text": "Когда я пришёл домой, мама готовила ужин.",
+            "reading": "Когда́ я пришёл домо́й, ма́ма гото́вила у́жин.",
+            "translation": "Quando sono arrivato a casa, la mamma preparava la cena.",
+            "focus": "готовила",
+            "distractors": [
+              "готовит",
+              "приготовит",
+              "готовлю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "пока",
+          "как только",
+          "после того как",
+          "перед тем как",
+          "до того как"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Causa e concessione: perché, a causa di, sebbene",
+      "lesson": {
+        "id": "b1-cause-concession",
+        "level": "b1",
+        "title": "Causa e concessione: потому́ что, из-за, благодаря́, хотя́, несмотря́ на",
+        "summary": "Per dare una causa usa потому́ что o так как con una frase, e из-за (di solito un risultato negativo) o благодаря́ (un risultato positivo) con un sostantivo. Per dire «sebbene» o «nonostante» usa хотя́ con una frase e несмотря́ на con un sostantivo.",
+        "pattern": [
+          "потому́ что / так как / из-за того́, что / благодаря́ тому́, что + frase",
+          "из-за + genitivo (di solito un risultato negativo); благодаря́ + dativo (risultato positivo)",
+          "хотя́ + frase (senza bisogno di но); несмотря́ на + accusativo; несмотря́ на то что + frase"
+        ],
+        "body": [
+          "Per dare una causa con una frase intera usa потому́ что (perché): Я не пришёл, потому́ что боле́л (non sono venuto perché ero malato). Так как vuol dire lo stesso ma suona un po’ più formale, e a differenza di потому́ что può stare tranquillamente all’inizio della frase, come l’italiano «siccome»: Так как бы́ло по́здно, мы взя́ли такси́ (siccome era tardi, abbiamo preso un taxi). Поэ́тому (perciò), che conosci già, va nella direzione opposta: introduce la conseguenza, non la causa.",
+          "Quando la causa è solo un sostantivo, usa una preposizione. Из-за vuole il genitivo (из-за чего́?) e si usa soprattutto quando il risultato è negativo o indesiderato, come «a causa di»: Из-за дождя́ мы оста́лись до́ма (a causa della pioggia siamo rimasti a casa). Благодаря́ vuole il dativo (благодаря́ кому́? чему́?) e si usa quando il risultato è positivo, come l’italiano «grazie a», che regge anche lui un complemento con a: Благодаря́ дру́гу я нашёл рабо́ту (grazie a un amico ho trovato lavoro). Per «sebbene» usa хотя́ con una frase; per «nonostante» usa несмотря́ на con un sostantivo all’accusativo: Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть (nonostante il brutto tempo, siamo andati a fare una passeggiata). Se segue una frase intera, usa несмотря́ на то что: Несмотря́ на то что бы́ло хо́лодно, мы пошли́ гуля́ть (nonostante facesse freddo, siamo andati a fare una passeggiata). Lo stesso trucco vale per la causa: davanti a una frase intera di’ из-за того́, что o благодаря́ тому́, что, mai solo из-за: Мы опозда́ли из-за того́, что слома́лся авто́бус (siamo arrivati in ritardo perché si è rotto l’autobus).",
+          "Due cose confondono chi impara. Primo, хотя́ vuol già dire «sebbene», quindi la frase principale non ha bisogno di altre parole: Хотя́ бы́ло хо́лодно, мы купа́лись (sebbene facesse freddo, abbiamo fatto il bagno). Sentirai anche хотя́…, но…: Хотя́ бы́ло хо́лодно, но мы купа́лись. Anche questo è russo corretto, e il но aggiunge enfasi (nei libri troverai spesso хотя́ и…, но…). Ma non è mai obbligatorio, quindi puoi tranquillamente ometterlo; in italiano, del resto, «sebbene… ma» è da evitare. Nota anche che dopo хотя́ il verbo è un normale passato o presente: non c’è niente che corrisponda al congiuntivo dopo «sebbene» o «benché». Secondo, из-за e благодаря́ differiscono sia nel caso sia nel significato: Из-за Ива́на мы опозда́ли (per colpa di Ivan siamo arrivati in ritardo) vuole il genitivo e dà la colpa a lui, mentre благодаря́ Ива́ну vuole il dativo e lo ringrazia."
+        ],
+        "examples": [
+          {
+            "id": "b1-cause-concession-1",
+            "text": "Я не пришёл, потому что болел.",
+            "reading": "Я не пришёл, потому́ что боле́л.",
+            "translation": "Non sono venuto perché ero malato.",
+            "focus": "потому что",
+            "distractors": [
+              "поэтому",
+              "из-за",
+              "благодаря"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-2",
+            "text": "Из-за дождя мы остались дома.",
+            "reading": "Из-за дождя́ мы оста́лись до́ма.",
+            "translation": "A causa della pioggia siamo rimasti a casa.",
+            "focus": "дождя",
+            "distractors": [
+              "дождь",
+              "дождю",
+              "дожде"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-3",
+            "text": "Благодаря другу я нашёл работу.",
+            "reading": "Благодаря́ дру́гу я нашёл рабо́ту.",
+            "translation": "Grazie a un amico ho trovato lavoro.",
+            "focus": "другу",
+            "distractors": [
+              "друга",
+              "друг",
+              "другом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-4",
+            "text": "Несмотря на плохую погоду, мы пошли гулять.",
+            "reading": "Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть.",
+            "translation": "Nonostante il brutto tempo, siamo andati a fare una passeggiata.",
+            "focus": "плохую погоду",
+            "distractors": [
+              "плохая погода",
+              "плохой погоды",
+              "плохой погоде"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-5",
+            "text": "Так как было поздно, мы взяли такси.",
+            "reading": "Так как бы́ло по́здно, мы взя́ли такси́.",
+            "translation": "Siccome era tardi, abbiamo preso un taxi.",
+            "focus": "Так как",
+            "distractors": [
+              "Поэтому",
+              "Из-за",
+              "Несмотря на"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-6",
+            "text": "Хотя было холодно, мы купались.",
+            "reading": "Хотя́ бы́ло хо́лодно, мы купа́лись.",
+            "translation": "Sebbene facesse freddo, abbiamo fatto il bagno.",
+            "focus": "Хотя",
+            "distractors": [
+              "Потому что",
+              "Несмотря на",
+              "Из-за"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-7",
+            "text": "Из-за Ивана мы опоздали.",
+            "reading": "Из-за Ива́на мы опозда́ли.",
+            "translation": "Per colpa di Ivan siamo arrivati in ritardo.",
+            "focus": "Из-за",
+            "distractors": [
+              "Благодаря",
+              "Потому что"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "так как",
+          "из-за",
+          "благодаря",
+          "хотя",
+          "несмотря на"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Ancora il comparativo: чем…, тем…; всё лучше",
+      "lesson": {
+        "id": "b1-comparison-2",
+        "level": "b1",
+        "title": "Ancora il comparativo: чем бо́льше…, тем лу́чше; всё лу́чше; как мо́жно скоре́е",
+        "summary": "Чем бо́льше…, тем лу́чше vuol dire «più…, meglio». Всё più un comparativo vuol dire «sempre più», как мо́жно più un comparativo «il più … possibile», e по- rende un comparativo più morbido: подеше́вле (un po’ più economico).",
+        "pattern": [
+          "Чем + comparativo…, тем + comparativo…",
+          "всё + comparativo: всё холодне́е; как мо́жно + comparativo: как мо́жно скоре́е",
+          "по- + comparativo: подеше́вле; -ейший: интере́снейший"
+        ],
+        "body": [
+          "Per dire «più…, meglio» il russo usa чем…, тем… con due comparativi e una virgola tra le due metà: Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь (più leggi, meglio scrivi). Чем apre la prima metà e тем apre la seconda. Le metà possono essere molto brevi: Чем ра́ньше, тем лу́чше (prima è, meglio è). È lo schema dell’italiano «quanto più…, tanto più…»: чем corrisponde a «quanto» e тем a «tanto».",
+          "Всё davanti a un comparativo vuol dire «sempre più», di solito con un verbo come станови́ться (diventare): Стано́вится всё холодне́е (fa sempre più freddo). Qui всё non vuol dire «tutto». Как мо́жно più un comparativo vuol dire «il più … possibile»: Приходи́ как мо́жно скоре́е (vieni il prima possibile). Il prefisso по- rende un comparativo più morbido, «un po’ più», e lo senti di continuo nei negozi: У вас есть что́-нибудь подеше́вле? (ha qualcosa di un po’ più economico?). Infine la forma in -ейший, come интере́снейший (interessantissimo), vuol dire «molto, estremamente», come il superlativo assoluto italiano in -issimo; nelle radici in к, г, х queste consonanti diventano ч, ж, ш e la forma prende -а́йший: высо́кий → высоча́йший, стро́гий → строжа́йший. Suona enfatica o da lingua scritta, e a questo livello ti serve soprattutto riconoscerla: интере́снейшая кни́га. Una forma da imparare già ora è ближа́йший (il più vicino, da бли́зкий): Где ближа́йшая апте́ка? (dov’è la farmacia più vicina?)",
+          "Chi impara ripete spesso чем in tutte e due le metà, perché somiglia al чем che vuol dire «di, che» nei paragoni: Ле́том доро́же, чем зимо́й (d’estate è più caro che d’inverno). Un italiano ci cade facilmente anche perché dice «più…, più…» con la stessa parola due volte. Nello schema «più…, meglio» la seconda metà comincia sempre con тем: Чем ра́ньше, тем лу́чше, mai чем ра́ньше, чем лу́чше. Pensala così: чем pone la condizione, тем dà il risultato."
+        ],
+        "examples": [
+          {
+            "id": "b1-comparison-2-1",
+            "text": "Чем больше ты читаешь, тем лучше ты пишешь.",
+            "reading": "Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь.",
+            "translation": "Più leggi, meglio scrivi.",
+            "focus": "лучше",
+            "distractors": [
+              "хорошо",
+              "лучший",
+              "хороший"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-2",
+            "text": "В ноябре становится всё холоднее.",
+            "reading": "В ноябре́ стано́вится всё холодне́е.",
+            "translation": "A novembre fa sempre più freddo.",
+            "focus": "холоднее",
+            "distractors": [
+              "холодно",
+              "холодный",
+              "холодная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-3",
+            "text": "Приходи как можно скорее.",
+            "reading": "Приходи́ как мо́жно скоре́е.",
+            "translation": "Vieni il prima possibile.",
+            "focus": "скорее",
+            "distractors": [
+              "скоро",
+              "скорый",
+              "скорая"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-4",
+            "text": "У вас есть что-нибудь подешевле?",
+            "reading": "У вас есть что́-нибудь подеше́вле?",
+            "translation": "Ha qualcosa di un po’ più economico?",
+            "focus": "подешевле",
+            "distractors": [
+              "дёшево",
+              "дешёвый",
+              "дешёвая"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-5",
+            "text": "Это интереснейшая книга.",
+            "reading": "Э́то интере́снейшая кни́га.",
+            "translation": "È un libro interessantissimo.",
+            "focus": "интереснейшая",
+            "distractors": [
+              "интереснейший",
+              "интереснейшее",
+              "интереснее"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-6",
+            "text": "Чем раньше, тем лучше.",
+            "reading": "Чем ра́ньше, тем лу́чше.",
+            "translation": "Prima è, meglio è.",
+            "focus": "тем",
+            "distractors": [
+              "чем",
+              "так",
+              "то"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Le frasi impersonali",
+      "lesson": {
+        "id": "b1-impersonal",
+        "level": "b1",
+        "title": "Le frasi impersonali: мне хо́чется, стемне́ло, мне бы́ло хо́лодно",
+        "summary": "Le frasi impersonali non hanno soggetto: il verbo è alla terza persona singolare, o al neutro nel passato, e la persona che prova qualcosa di solito è al dativo. Si usano per il tempo atmosferico, i sentimenti e gli stati: Мне хо́лодно, Стемне́ло, Мне хо́чется спать.",
+        "pattern": [
+          "Мне хо́чется спать. / Мне не спи́тся.",
+          "мне хо́лодно / мне бы́ло хо́лодно / мне бу́дет хо́лодно",
+          "Стемне́ло. (impersonale) / Говоря́т, что… (senza soggetto, verbo al plurale: «si dice»)"
+        ],
+        "body": [
+          "Una frase impersonale non ha un soggetto al nominativo. Il verbo sta alla terza persona singolare al presente e al futuro, e al neutro al passato: Темне́ет (si fa buio), Стемне́ло (si è fatto buio). Anche l’italiano ha verbi senza soggetto per il tempo atmosferico («piove», «nevica»), ma il russo usa queste frasi molto di più: per il tempo, l’ora del giorno e gli stati del corpo e dell’animo. Quando c’è di mezzo una persona, va al dativo (кому́?), come il «mi» di «mi va» o «mi piace»: Мне хо́чется спать (ho sonno, dormirei volentieri). Мне хо́чется è più morbido di я хочу́: è un desiderio che ti viene, non una decisione, un po’ come «mi va di» rispetto a «voglio». Alcuni verbi che riguardano il corpo vogliono invece l’accusativo: Меня́ тошни́т (ho la nausea). Con не e un verbo in -ся ottieni uno schema molto tipico per qualcosa che proprio non ti riesce: Мне не спи́тся (non riesco a dormire), Сего́дня мне не рабо́тается (oggi proprio non riesco a lavorare).",
+          "Conosci già i predicati avverbiali come хо́лодно, ску́чно, на́до e мо́жно: Мне хо́лодно (ho freddo). Al passato e al futuro aggiungi бы́ло e бу́дет, e queste forme non cambiano mai, chiunque sia la persona: Мне бы́ло хо́лодно (avevo freddo), Ей бу́дет ску́чно (si annoierà), Мне на́до бу́дет уйти́ пора́ньше (dovrò andare via un po’ prima). Un’altra frase senza soggetto usa la terza persona plurale senza они́: Говоря́т, что за́втра бу́дет снег (dicono che domani nevicherà). Non si intende nessuno in particolare, ma la gente in generale, come nell’italiano «dicono» o «si dice».",
+          "L’errore più comune è costruire la frase con un soggetto. «Ho freddo» non è я хо́лодно, e я холо́дный suona come se tu fossi freddo al tatto o freddo di carattere, proprio come «sono freddo» in italiano. La persona va al dativo: Мне хо́лодно — закро́й окно́ (ho freddo, chiudi la finestra). E siccome non c’è soggetto, il verbo non ha niente con cui accordarsi: al passato è sempre бы́ло, mai был o была́, che tu sia uomo o donna: Вчера́ мне бы́ло хо́лодно."
+        ],
+        "examples": [
+          {
+            "id": "b1-impersonal-1",
+            "text": "Мне хочется спать.",
+            "reading": "Мне хо́чется спать.",
+            "translation": "Ho sonno.",
+            "focus": "хочется",
+            "distractors": [
+              "хочу",
+              "хочет",
+              "хочешь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-2",
+            "text": "Вечером быстро стемнело.",
+            "reading": "Ве́чером бы́стро стемне́ло.",
+            "translation": "La sera si è fatto buio in fretta.",
+            "focus": "стемнело",
+            "distractors": [
+              "стемнел",
+              "стемнела",
+              "стемнели"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-3",
+            "text": "Сегодня мне не спится.",
+            "reading": "Сего́дня мне не спи́тся.",
+            "translation": "Stanotte non riesco ad addormentarmi.",
+            "focus": "спится",
+            "distractors": [
+              "сплю",
+              "спит",
+              "спишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-4",
+            "text": "Завтра мне надо будет уйти пораньше.",
+            "reading": "За́втра мне на́до бу́дет уйти́ пора́ньше.",
+            "translation": "Domani dovrò andare via un po’ prima.",
+            "focus": "будет",
+            "distractors": [
+              "был",
+              "буду",
+              "будут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-5",
+            "text": "Говорят, что завтра будет снег.",
+            "reading": "Говоря́т, что за́втра бу́дет снег.",
+            "translation": "Dicono che domani nevicherà.",
+            "focus": "Говорят",
+            "distractors": [
+              "Говоря",
+              "Говорить"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-6",
+            "text": "Мне холодно — закрой окно.",
+            "reading": "Мне хо́лодно — закро́й окно́.",
+            "translation": "Ho freddo, chiudi la finestra.",
+            "focus": "Мне",
+            "distractors": [
+              "Я",
+              "Меня",
+              "Мой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-7",
+            "text": "Вчера мне было холодно.",
+            "reading": "Вчера́ мне бы́ло хо́лодно.",
+            "translation": "Ieri avevo freddo.",
+            "focus": "было",
+            "distractors": [
+              "был",
+              "была",
+              "будет"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Le frasi relative con то, что e тот, кто",
+      "lesson": {
+        "id": "b1-tot-kto",
+        "level": "b1",
+        "title": "Le frasi relative con то, что e тот, кто",
+        "summary": "Usa то, что (quello che) e тот, кто (chi, colui che) per far funzionare una frase intera come un sostantivo: то o тот prende il caso voluto dalla principale, что o кто quello voluto dalla sua frase. Так, как (come) e тако́й, как (come, simile a) funzionano allo stesso modo, ma как non cambia.",
+        "pattern": [
+          "Мне нра́вится то, что ты де́лаешь. / Я ду́маю о том, что ты сказа́л.",
+          "тот, кто… / те, кто… / все, кто… (colui che, quelli che, tutti quelli che)",
+          "caso di то/тот: lo decide la frase principale; caso di что/кто: lo decide la sua frase"
+        ],
+        "body": [
+          "A volte una frase intera fa il lavoro di un sostantivo, come in «mi piace quello che fai» o «chi è arrivato per primo». Il russo lo costruisce con una parola che indica (то, тот) più una parola interrogativa (что, кто): то, что (quello che, ciò che) e тот, кто (colui che, chi). È lo stesso schema dell’italiano «quello che», «colui che». Мне нра́вится то, что ты де́лаешь (mi piace quello che fai). Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й (chi ha finito il compito può andare a casa). Per più persone di’ те, кто (quelli che) o все, кто (tutti quelli che). Il verbo dopo кто di solito è al singolare, come dopo l’italiano «chi»: Все, кто хо́чет, мо́гут пойти́ с на́ми (tutti quelli che vogliono possono venire con noi). Al passato di solito è maschile, anche per un gruppo con donne (те, кто не пришёл); solo con та, кто il femminile è normale: та, кто пришла́ пе́рвой (quella che è arrivata per prima). La stessa idea funziona per il modo e il tipo: так, как vuol dire «nel modo in cui, come» e тако́й, как «come, dello stesso tipo di». Сде́лай так, как я сказа́л (fai come ti ho detto). Она́ не така́я, как её сестра́ (lei non è come sua sorella).",
+          "La chiave è che ogni metà ha il suo caso. Prima chiediti che cosa serve alla frase principale e metti то o тот in quel caso. Poi chiediti che cosa serve alla seconda frase e metti что o кто in quel caso. Ду́мать vuole о + prepositivo (о чём?), quindi si dice Я ду́маю о том, что ты сказа́л (penso a quello che hai detto). Qui что è il complemento oggetto di сказа́л, quindi resta all’accusativo. Позвони́ть vuole il dativo (кому́?), mentre кто è il soggetto della propria frase: Я позвоню́ тем, кто не пришёл (chiamerò quelli che non sono venuti). Anche una preposizione può appartenere alla seconda frase. Allora sta su что: Мне интере́сно то, о чём ты пи́шешь (mi interessa ciò di cui scrivi), perché писа́ть vuole о чём. Le forme, nell’ordine nominativo, genitivo, dativo, strumentale, prepositivo, sono: то, того́, тому́, тем, о том; тот, того́, тому́, тем, о том; те, тех, тем, те́ми, о тех; что, чего́, чему́, чем, о чём; кто, кого́, кому́, кем, о ком. L’accusativo è uguale al nominativo per то e что. È uguale al genitivo sempre per кто, e per тот e те quando indicano persone: Спроси́ того́, кто зна́ет (chiedi a qualcuno che lo sa). Spesso chi impara lascia cadere то dopo una preposizione e dice «о что» o «с что». Una preposizione della frase principale deve stare su то: о том, что; с тем, что. Anche in italiano la preposizione sta su «quello»: «penso a quello che hai detto».",
+          "Attento a tre casi simili. Primo, dopo un sostantivo normale (ма́льчик, кни́га, го́род) serve кото́рый, non кто o что: Ма́льчик, кото́рый сиди́т у окна́, — мой сын (il ragazzo seduto vicino alla finestra è mio figlio). L’italiano usa «che» in tutti e due i casi, il russo no: кто e что seguono parole come тот, те, все, то e всё. Secondo, что può essere una semplice congiunzione, «che», e unire un verbo a un fatto intero. Dopo verbi come знать e сказа́ть non c’è то: Я зна́ю, что Ива́н до́ма (so che Ivan è a casa). Ma molti verbi che vogliono una preposizione o un altro caso la tengono su то: Он горди́тся тем, что сдал экза́мен (è orgoglioso di aver superato l’esame). Я ду́маю о том, что за́втра экза́мен (penso al fatto che domani c’è l’esame), ma Я ду́маю, что за́втра экза́мен vuol dire «penso che domani ci sia l’esame». Infine, dopo verbi come знать, понима́ть, спроси́ть (sapere, capire, chiedere) una frase con что o кто può essere un’interrogativa indiretta, e allora то non c’è affatto, anche quando una preposizione sta su что: Я понима́ю, что ты говори́шь (capisco che cosa dici). Я не зна́ю, о чём он ду́мает (non so a che cosa pensa). L’italiano qui distingue «che cosa» e «che»; in russo si sente quale что è: il pronome что in una domanda o in un’interrogativa indiretta è accentato (dopo то spesso solo leggermente); la congiunzione что non lo è mai. Così Я понима́ю, что ты говори́шь con что accentato vuol dire «capisco che cosa dici»; confronta Я зна́ю, что Ива́н до́ма (so che Ivan è a casa), dove что non è accentato. Nello scritto solo il contesto li distingue. Anche Мне интере́сно, о чём ты пи́шешь è un’interrogativa indiretta: «mi chiedo di che cosa scrivi». Confronta Мне интере́сно то, о чём ты пи́шешь: «mi interessa ciò di cui scrivi». То può cadere anche quando sarebbe un semplice complemento oggetto: Я сде́лаю, что смогу́ (farò quello che posso). Ma quando il verbo principale vuole una preposizione o un altro caso, то deve restare: о том, что; с тем, что."
+        ],
+        "examples": [
+          {
+            "id": "b1-tot-kto-1",
+            "text": "Мне нравится то, что ты делаешь.",
+            "reading": "Мне нра́вится то, что ты де́лаешь.",
+            "translation": "Mi piace quello che fai.",
+            "focus": "то, что",
+            "distractors": [
+              "тот, кто",
+              "того, что",
+              "то, кто"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-2",
+            "text": "Мы долго говорили о том, что случилось.",
+            "reading": "Мы до́лго говори́ли о том, что случи́лось.",
+            "translation": "Abbiamo parlato a lungo di quello che era successo.",
+            "focus": "о том",
+            "distractors": [
+              "о то",
+              "о тем",
+              "о тот"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-9",
+            "text": "Это тот, о ком я тебе рассказывал.",
+            "reading": "Э́то тот, о ком я тебе́ расска́зывал.",
+            "translation": "È la persona di cui ti ho parlato.",
+            "focus": "о ком",
+            "distractors": [
+              "о кто",
+              "о кого",
+              "о кем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-4",
+            "text": "Мне интересно то, о чём ты пишешь.",
+            "reading": "Мне интере́сно то, о чём ты пи́шешь.",
+            "translation": "Mi interessa ciò di cui scrivi.",
+            "focus": "о чём",
+            "distractors": [
+              "о что",
+              "о чего",
+              "о чему"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-5",
+            "text": "Тот, кто сделал задание, может идти домой.",
+            "reading": "Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й.",
+            "translation": "Chi ha finito il compito può andare a casa.",
+            "focus": "Тот",
+            "distractors": [
+              "То",
+              "Того",
+              "Тем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-6",
+            "text": "Я позвоню тем, кто не пришёл на урок.",
+            "reading": "Я позвоню́ тем, кто не пришёл на уро́к.",
+            "translation": "Chiamerò quelli che non sono venuti a lezione.",
+            "focus": "тем",
+            "distractors": [
+              "те",
+              "тех",
+              "том"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-7",
+            "text": "Сделай это так, как я сказал.",
+            "reading": "Сде́лай э́то так, как я сказа́л.",
+            "translation": "Fallo come ti ho detto.",
+            "focus": "так",
+            "distractors": [
+              "такой",
+              "то",
+              "тот"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-8",
+            "text": "Мальчик, который сидит у окна, — мой сын.",
+            "reading": "Ма́льчик, кото́рый сиди́т у окна́, — мой сын.",
+            "translation": "Il ragazzo seduto vicino alla finestra è mio figlio.",
+            "focus": "который",
+            "distractors": [
+              "кто",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Le particelle же e ведь",
+      "lesson": {
+        "id": "b1-particles",
+        "level": "b1",
+        "title": "Le particelle же e ведь: enfasi, «lo stesso» e «dopotutto»",
+        "summary": "Же dà enfasi (Я же говори́л!) e vuol dire «lo stesso» in тот же e там же. Ведь introduce una ragione o un fatto che chi ascolta conosce già («dopotutto», «sai»); il же enfatico è soprattutto parlato, mentre ведь e тот же vanno bene anche nello scritto.",
+        "pattern": [
+          "Я же говори́л! / Где же он? (enfasi)",
+          "тот же, та же, то же, те же; там же, тогда́ же (lo stesso)",
+          "Возьми́ зонт, ведь идёт дождь. (una ragione che conoscete tutti e due)"
+        ],
+        "body": [
+          "Же è una parolina che non è mai accentata. Si appoggia alla parola che la precede, quindi Я же говори́л si pronuncia come se я же fosse una parola sola. Ha due compiti. Il primo è l’enfasi: insiste che qualcosa è ovvio o è già stato detto, spesso con un po’ di impazienza: Я же говори́л! (te l’avevo detto!) Ты же зна́ешь, что я за́нят (lo sai benissimo che sono occupato). In una domanda insiste per avere una risposta: Где же он? (ma dove sarà?) Il secondo compito arriva dopo тот, там, так, тогда́ e parole simili, dove же vuol dire «lo stesso»: тот же челове́к (la stessa persona), в то же вре́мя (allo stesso tempo), Мы живём там же, где и вы (abitiamo nello stesso posto dove abitate voi). Attenzione: in сейча́с же il же è quello enfatico, quindi vuol dire «subito, immediatamente», non «lo stesso adesso»: Иди́ сюда́ сейча́с же! (vieni qui subito!) Тот же si declina come тот: та же кни́га, те же лю́ди, в том же до́ме. Тот же e там же hanno bisogno di un punto di riferimento: qualcosa già nominato, o una frase con что и, где и o как и, come in то же, что и ты (la stessa cosa che fai tu). Per «lo stesso» nel senso di «in comune fra noi» il russo usa оди́н: Мы живём в одно́м до́ме (abitiamo nello stesso palazzo). Тако́й же vuol dire «dello stesso tipo»: У меня́ тако́й же телефо́н (ho un telefono uguale). Так же, scritto in due parole, vuol dire «allo stesso modo»: Де́лай так же, как я (fai come me). Non confonderlo con та́кже (anche, inoltre), scritto in una parola.",
+          "Ведь di solito sta all’inizio della frase o subito dopo la prima parola. Porta una ragione o un fatto che chi ascolta conosce già, o dovrebbe conoscere, e così ricorda con gentilezza o rende più morbido un consiglio: Возьми́ зонт, ведь идёт дождь (prendi l’ombrello, dopotutto sta piovendo). Ведь ты обеща́л! (ma l’avevi promesso!) In una domanda si aspetta un sì, come «vero?» o «no?» in fondo a una frase italiana: Вы ведь из Москвы́? (Lei è di Mosca, vero?) Pronuncia tutte e due le particelle in modo leggero: la voce cade sulla parola vicina, non sulla particella. Il же enfatico e ведь sono tipici della conversazione, e ведь è comune anche nello scritto normale quando l’autore si rivolge al lettore. Possono anche stare insieme: Ведь я же говори́л! Solo non metterli in ogni frase: se sono troppi, sembri insistente o arrabbiato. Тот же, там же e в то же вре́мя sono neutri e vanno bene in qualsiasi testo.",
+          "Non confondere то же (la stessa cosa), scritto in due parole, con то́же (anche), scritto in una. Si pronunciano esattamente allo stesso modo, ma vogliono dire cose diverse. Я то́же хочу́ ко́фе vuol dire «anch’io voglio un caffè». Я хочу́ то же, что и ты vuol dire «voglio la stessa cosa che vuoi tu». Qui то же è la parola то più la particella же. Una prova veloce: se ci sta «anche» e puoi sostituire la parola con та́кже, scrivi то́же. Se ci sta «la stessa cosa» e puoi aggiungere са́мое (то же са́мое), scrivi то же; di solito segue что."
+        ],
+        "examples": [
+          {
+            "id": "b1-particles-1",
+            "text": "Где же Максим? Он обещал прийти.",
+            "reading": "Где же Макси́м? Он обеща́л прийти́.",
+            "translation": "Ma dov’è Maksim? Ha promesso di venire.",
+            "focus": "же",
+            "distractors": [
+              "ведь",
+              "тоже",
+              "то же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-2",
+            "text": "Мы живём в том же доме, что и Анна.",
+            "reading": "Мы живём в том же до́ме, что и А́нна.",
+            "translation": "Abitiamo nello stesso palazzo di Anna.",
+            "focus": "том же",
+            "distractors": [
+              "тот же",
+              "той же",
+              "то же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-3",
+            "text": "Он опять сделал ту же ошибку.",
+            "reading": "Он опя́ть сде́лал ту же оши́бку.",
+            "translation": "Ha fatto di nuovo lo stesso errore.",
+            "focus": "ту же",
+            "distractors": [
+              "та же",
+              "тот же",
+              "те же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-4",
+            "text": "Я работаю там же, где и мой брат.",
+            "reading": "Я рабо́таю там же, где и мой брат.",
+            "translation": "Lavoro nello stesso posto di mio fratello.",
+            "focus": "там же",
+            "distractors": [
+              "тот же",
+              "то же",
+              "так же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-5",
+            "text": "Возьми зонт, ведь идёт дождь.",
+            "reading": "Возьми́ зонт, ведь идёт дождь.",
+            "translation": "Prendi l’ombrello, dopotutto sta piovendo.",
+            "focus": "ведь",
+            "distractors": [
+              "же",
+              "тоже",
+              "поэтому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-6",
+            "text": "Не волнуйся, ведь ты всё знаешь.",
+            "reading": "Не волну́йся, ведь ты всё зна́ешь.",
+            "translation": "Non preoccuparti, in fondo sai tutto.",
+            "focus": "ведь",
+            "distractors": [
+              "же",
+              "тоже",
+              "поэтому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-7",
+            "text": "Я тоже хочу кофе.",
+            "reading": "Я то́же хочу́ ко́фе.",
+            "translation": "Anch’io vorrei un caffè.",
+            "focus": "тоже",
+            "distractors": [
+              "то же",
+              "тот же",
+              "та же"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "же",
+          "ведь"
+        ]
+      }
+    }
+  ]
+}
