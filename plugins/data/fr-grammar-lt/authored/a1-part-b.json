@@ -178,7 +178,7 @@
 				"id": "a1-present-irregular",
 				"level": "a1",
 				"title": "Prendre, mettre, venir, partir ir -re veiksmažodžiai",
-				"summary": "Taisyklingieji -re veiksmažodžiai (attendre, vendre) atmeta -re ir gauna -s, -s, o trečiajame asmenyje – nieko: il attend. Prendre (prends, prenons, prennent), mettre (mets, mettons), venir (viens, venons, viennent) ir partir (pars, partons) netaisyklingi, juos reikia išmokti ištisai.",
+				"summary": "Taisyklingieji -re veiksmažodžiai (attendre, vendre) atmeta -re ir gauna -s, -s, o vienaskaitos trečiajame asmenyje – nieko: il attend. Prendre (prends, prenons, prennent), mettre (mets, mettons), venir (viens, venons, viennent) ir partir (pars, partons) netaisyklingi, juos reikia išmokti ištisai.",
 				"pattern": [
 					"attendre: j'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent",
 					"prendre: prends, prends, prend, prenons, prenez, prennent; mettre: mets, mets, met, mettons, mettez, mettent",
@@ -682,12 +682,12 @@
 				"title": "À Paris, en France, au Japon, chez Paul: kur ir į kur",
 				"summary": "Miestams vartojamas à: à Paris. Moteriškosios giminės šalims (dauguma baigiasi -e) – en: en France, en Italie; daugumai vyriškosios – au: au Japon; daugiskaitinėms – aux: aux États-Unis. Iš kur: de Paris, de France, du Japon. Pas žmogų – chez: chez Paul.",
 				"pattern": [
-					"à + miestas: à Paris, à Lyon, à Berlin; en + moteriškosios g. šalis arba vns. šalis iš balsio: en France, en Iran",
+					"à + miestas: à Paris, à Lyon, à Berlin; en + mot. g. šalis arba vns. šalis, prasidedanti balsiu: en France, en Iran",
 					"au + vyriškosios giminės šalis: au Canada, au Japon, au Mexique; aux + daugiskaita: aux États-Unis, aux Pays-Bas",
 					"iš kur: de Paris, d'Italie, de France, du Japon, des États-Unis; chez + asmuo: chez Paul, chez moi, chez le médecin"
 				],
 				"body": [
-					"Kalbant apie vietas prancūzų kalboje neskiriama, ar esama kur nors, ar vykstama į ten: abiem atvejais tinka tas pats prielinksnis. Lietuviškai sakome „Paryžiuje“ ir „į Paryžių“, o prancūziškai J'habite à Paris (Gyvenu Paryžiuje) ir Je vais à Paris (Vykstu į Paryžių) turi tą patį à. Su miestais taisyklė paprasta: à + pavadinimas, paprastai be artikelio: à Lyon, à Londres, à Berlin. Su šalimis viską lemia šalies giminė. Dauguma šalių, kurios baigiasi -e, yra moteriškosios giminės ir vartojamos su en: en France, en Italie, en Espagne, en Allemagne, en Chine. Vienaskaitinės šalys, prasidedančios balsiu, vartojamos su en, kad ir kokia jų giminė: en Iran, en Irak.",
+					"Kalbant apie vietas prancūzų kalboje neskiriama, ar esama kur nors, ar ten vykstama: abiem atvejais tinka tas pats prielinksnis. Lietuviškai sakome „Paryžiuje“ ir „į Paryžių“, o prancūziškai J'habite à Paris (Gyvenu Paryžiuje) ir Je vais à Paris (Vykstu į Paryžių) turi tą patį à. Su miestais taisyklė paprasta: à + pavadinimas, paprastai be artikelio: à Lyon, à Londres, à Berlin. Su šalimis viską lemia šalies giminė. Dauguma šalių, kurios baigiasi -e, yra moteriškosios giminės ir vartojamos su en: en France, en Italie, en Espagne, en Allemagne, en Chine. Vienaskaitinės šalys, prasidedančios balsiu, vartojamos su en, kad ir kokia jų giminė: en Iran, en Irak.",
 					"Kitos vyriškosios giminės šalys vartojamos su au: au Japon, au Canada, au Brésil, au Portugal, au Maroc. Kelios šalys baigiasi -e, bet yra vyriškosios giminės, todėl gauna au: le Mexique, le Cambodge, le Mozambique: Ma cousine habite au Mexique. Daugiskaitinės šalys vartojamos su aux: aux États-Unis, aux Pays-Bas. Sakydami, iš kur, su miestais ir moteriškosios giminės šalimis vartokite de (de Paris, de France, d'Italie), su vyriškosios giminės šalimis – du (du Japon, du Canada; bet prieš balsį d': d'Iran), su daugiskaitinėmis – des (des États-Unis). Je viens d'Italie, il revient du Brésil.",
 					"Chez atitinka lietuvių „pas“ ir reiškia žmogaus namus arba jo darbo vietą: chez Paul (pas Paulį), chez moi (pas mane, namie), chez mes parents, chez le médecin (pas gydytoją), chez le boulanger (pas kepėją). Kaip ir „pas“, jis tinka ir kai kur nors esame, ir kai ten einame: Ce soir, on dîne chez Paul; Je vais chez le coiffeur. Po chez eina žmogus, o ne parduotuvės ar įstaigos rūšis: chez la boulangerie yra klaida, reikia sakyti à la boulangerie.",
 					"Lietuvio ausiai vietininkas ir „į“ panašūs į dans, todėl kyla pagunda sakyti dans Paris, dans France. Tačiau dans vartojamas su daiktavardžiu, turinčiu artikelį (dans la cuisine, dans le train), o ne pasakyti, kad esama mieste ar šalyje arba ten vykstama; dans Paris reiškia tik miesto viduje, pavyzdžiui, se promener dans Paris. Kontrastiniai pavyzdžiai rodo vyriškosios giminės šalis: au Japon ir au Mexique, nors šis žodis baigiasi -e."
@@ -1014,9 +1014,9 @@
 				"id": "a1-demonstratives",
 				"level": "a1",
 				"title": "Ce, cet, cette, ces: šis ir tas",
-				"summary": "Ce vartojamas prieš vyriškosios giminės daiktavardį (ce livre), cet – prieš vyriškosios giminės daiktavardį iš balsio ar nebyliosios h (cet homme), cette – prieš moteriškosios (cette robe), ces – prieš daugiskaitą (ces gens). Norint pabrėžti „šis“ ar „tas“, pridedama -ci arba -là.",
+				"summary": "Ce vartojamas prieš vyriškosios giminės daiktavardį (ce livre), cet – prieš vyriškosios giminės daiktavardį, prasidedantį balsiu ar nebyliąja h (cet homme), cette – prieš moteriškosios (cette robe), ces – prieš daugiskaitą (ces gens). Norint pabrėžti „šis“ ar „tas“, pridedama -ci arba -là.",
 				"pattern": [
-					"ce + vyriškoji g.: ce livre, ce soir; cet + vyriškoji g. iš balsio ar nebyliosios h: cet homme, cet hôtel",
+					"ce + vyriškoji g.: ce livre, ce soir; cet + vyriškoji g., prasidedanti balsiu ar nebyliąja h: cet homme, cet hôtel",
 					"cette + moteriškoji giminė: cette robe, cette année; ces + daugiskaita: ces chaussures, ces enfants",
 					"šis čia, tas ten: ce livre-ci, cette table-là"
 				],
@@ -1354,7 +1354,7 @@
 				],
 				"body": [
 					"Norėdami sužinoti, kiek valandų, klauskite Quelle heure est-il ? Laisvesnėje kalboje išgirsite ir Il est quelle heure ? Atsakymas visada prasideda vienaskaitos il est, kad ir koks būtų skaičius: Il est trois heures, il est onze heures. Lietuviškai valandas sakome kelintiniu skaitvardžiu ir žodį „valanda“ galime praleisti („dabar trečia“), o prancūziškai vartojamas kiekinis skaitvardis ir žodis heures nepraleidžiamas: il est trois yra klaida. Pirma valanda yra une heure, moteriškosios giminės vienaskaita: il est une heure. Vidurdienis ir vidurnaktis neturi nei heures, nei artikelio: il est midi, il est minuit. Rašant valanda dažnai žymima raide h: 9 h, 15 h 40.",
-					"Minutės tiesiog pridedamos po heures: il est trois heures dix (dešimt minučių po trijų), il est sept heures vingt. Ketvirtis po yra et quart, pusė – et demie, be ketvirčio – moins le quart, o minutės iki valandos sakomos moins + skaičius: il est huit heures moins le quart (be ketvirčio aštuonios), il est six heures moins dix. Po heures žodis demie gauna -e, nes heure yra moteriškosios giminės: trois heures et demie; po midi ir minuit rašykite et demi: midi et demi. Lietuviams čia didžiausi spąstai: sakydami „pusė keturių“ minime ateinančią valandą, o prancūzų et demie visada pridedama prie jau praėjusios, todėl 3.30 yra trois heures et demie.",
+					"Minutės tiesiog pridedamos po heures: il est trois heures dix (dešimt minučių po trijų), il est sept heures vingt. „Ketvirtis po“ yra et quart, „pusė“ – et demie, „be ketvirčio“ – moins le quart, o minutės iki valandos sakomos moins + skaičius: il est huit heures moins le quart (be ketvirčio aštuonios), il est six heures moins dix. Po heures žodis demie gauna -e, nes heure yra moteriškosios giminės: trois heures et demie; po midi ir minuit rašykite et demi: midi et demi. Lietuviams čia didžiausi spąstai: sakydami „pusė keturių“ minime ateinančią valandą, o prancūzų et demie visada pridedama prie jau praėjusios, todėl 3.30 yra trois heures et demie.",
 					"Kelintą valandą kas nors vyksta, pasakoma su à: Le film commence à neuf heures, à midi, à minuit. Klausiama À quelle heure... ? Kai laikas sakomas 12 valandų sistema, rytas, popietė ar vakaras nurodomi žodžiais du matin, de l'après-midi arba du soir: à six heures du matin, à quatre heures de l'après-midi, à dix heures du soir. Tvarkaraščiuose, per radiją, parduotuvėse ir įstaigose vartojama 24 valandų sistema, ir tada et quart bei moins le quart nevartojami: le train part à 15 h 40, skaitoma quinze heures quarante.",
 					"Dažnos klaidos – sakyti c'est trois heures arba praleisti heures. Visada vartokite il est ir palikite heures. Kontrastiniai pavyzdžiai rodo daugiskaitą heures po skaičiaus (Il est trois heures et demie) ir vienaskaitą une heure."
 				],
@@ -1733,7 +1733,7 @@
 					{
 						"id": "a1-likes-3",
 						"text": "Elle adore nager.",
-						"translation": "Ji dievina plaukimą (labai mėgsta plaukti).",
+						"translation": "Ji labai mėgsta plaukti.",
 						"focus": "nager",
 						"distractors": [
 							"nage",
@@ -2024,7 +2024,7 @@
 					"être: sois, soyons, soyez; avoir: aie, ayons, ayez; sangr.: lève-toi, levons-nous, asseyez-vous; ne te lève pas"
 				],
 				"body": [
-					"Įsakymui, prašymui ar patarimui vartojama liepiamoji nuosaka. Ji turi tris formas, kurios imamos iš esamojo laiko tu, nous ir vous formų, tik be asmeninio įvardžio: Finis ton assiette ! (Suvalgyk viską iš lėkštės), Venez ici ! (Ateikite čia), Partons ! (Eikime, vykstame). Nous forma atitinka lietuvių „eikime“, „darykime“: Allons au parc ! Tu arba vous rinkitės taip pat kaip bet kuriame kitame sakinyje ir laikykitės pasirinkimo visame sakinyje: Parle plus fort, s'il te plaît, bet Parlez plus fort, s'il vous plaît.",
+					"Įsakymui, prašymui ar patarimui vartojama liepiamoji nuosaka. Ji turi tris formas, kurios imamos iš esamojo laiko tu, nous ir vous formų, tik be asmeninio įvardžio: Finis ton assiette ! (Suvalgyk viską iš lėkštės), Venez ici ! (Ateikite čia), Partons ! (Eikime, vykime). Nous forma atitinka lietuvių „eikime“, „darykime“: Allons au parc ! Tu arba vous rinkitės taip pat kaip bet kuriame kitame sakinyje ir laikykitės pasirinkimo visame sakinyje: Parle plus fort, s'il te plaît, bet Parlez plus fort, s'il vous plaît.",
 					"Veiksmažodžiai su -er, taip pat aller, netenka tu formos -s: tu parles, bet Parle !, tu manges, bet Mange !, tu vas, bet Va ! Ši -s dėl skambesio grįžta tik prieš įvardžius y ir en: Vas-y ! (Pirmyn!), Manges-en ! Veiksmažodžiai kaip ouvrir ir offrir, kurie esamajame laike gauna -er grupės galūnes, jos taip pat netenka: Ouvre ! Dauguma kitų veiksmažodžių išlaiko tu formą nepakitusią: Viens ! Finis ! Prends ! Keturi veiksmažodžiai turi savas liepiamosios nuosakos formas: être (sois, soyons, soyez), avoir (aie, ayons, ayez), savoir (sache, sachons, sachez) ir vouloir (veuillez, oficialiuose laiškuose). Soyez patients yra dažnas prašymas.",
 					"Teigiamai liepiant sangrąžinis įvardis persikelia po veiksmažodžio, jungiamas brūkšneliu, o te virsta toi: Lève-toi ! (Kelkis!), Levons-nous !, Asseyez-vous ! (Sėskitės!), Repose-toi. Draudžiant įvardis grįžta prieš veiksmažodį ir išlaiko įprastą formą: Ne te lève pas ! Ne vous asseyez pas ici. Pats neiginys sudaromas kaip visada, apgaubiant veiksmažodį: Ne mange pas trop vite.",
 					"Rašant dažnai per klaidą paliekama tu parles -s, o kai kas prideda veiksnį (Tu viens !), ir liepimas virsta teiginiu. Šnekamojoje kalboje prašymas švelninamas žodžiais s'il te plaît ar s'il vous plaît arba klausimu su pouvoir: Tu peux fermer la porte ? Kontrastiniai pavyzdžiai rodo -er veiksmažodžio liepiamąją nuosaką be -s (Parle plus fort) ir toi po veiksmažodžio (Lève-toi)."
@@ -2362,7 +2362,7 @@
 				],
 				"body": [
 					"Pagrindiniai jungiamieji žodžiai vartojami panašiai kaip lietuvių kalboje. Et (ir) jungia žodžius ir sakinius: un thé et un croissant. Ou (arba, ar) siūlo rinktis: Tu veux du thé ou du café ? Mais (bet) reiškia priešpriešą: Il est fatigué, mais il travaille. Atkreipkite dėmesį į rašybą: ou (arba) rašomas be ženklo, o où (kur) – su kairiniu ženklu; abu tariami vienodai, /u/. Žodžio et /e/ raidė t niekada netariama; nepainiokite jo su est (yra).",
-					"Parce que (nes, todėl, kad) nurodo priežastį, po jo eina visas sakinys su veiksmažodžiu: Je reste à la maison parce qu'il pleut. Lietuviškai prieš „nes“ rašome kablelį, o prancūziškai prieš parce que čia jo nėra. Prieš balsį que netenka e: parce qu'il, parce qu'elle, parce qu'on. Parce que il yra klaida. Parce que taip pat atsako į klausimą pourquoi ? (kodėl?): Pourquoi tu apprends le français ? Parce que j'aime la France. Car irgi reiškia „nes“, bet jis oficialesnis, dažniausiai rašytinis ir niekada neatsako į pourquoi.",
+					"Parce que (nes; todėl, kad) nurodo priežastį, po jo eina visas sakinys su veiksmažodžiu: Je reste à la maison parce qu'il pleut. Lietuviškai prieš „nes“ rašome kablelį, o prancūziškai prieš parce que čia jo nėra. Prieš balsį que netenka e: parce qu'il, parce qu'elle, parce qu'on. Parce que il yra klaida. Parce que taip pat atsako į klausimą pourquoi ? (kodėl?): Pourquoi tu apprends le français ? Parce que j'aime la France. Car irgi reiškia „nes“, bet jis oficialesnis, dažniausiai rašytinis ir niekada neatsako į pourquoi.",
 					"Donc (todėl, taigi) nurodo pasekmę: Il pleut, donc nous restons ici. Šnekamojoje kalboje pasekmei dažnesnis alors (tai, tada): Il fait beau, alors on va à la plage. Aussi reiškia „taip pat“, „irgi“. Lietuviškai „taip pat“ dažnai sakome prieš veiksmažodį, o aussi eina po veiksmažodžio arba po kirčiuotojo įvardžio: Ma sœur parle aussi italien, Moi aussi. Rašytinio sakinio pradžioje aussi reiškia „todėl“ ir yra oficialus; norėdami pradžioje pasakyti „taip pat“, vartokite et aussi arba aussi nukelkite po veiksmažodžio.",
 					"Po šių žodžių prancūzų kalbos žodžių tvarka nesikeičia: po parce que eina veiksnys + tarinys, kaip ir pagrindiniame sakinyje (parce qu'il pleut). Kontrastiniai pavyzdžiai rodo skirtumą tarp ou ir où bei parce qu' prieš balsį."
 				],

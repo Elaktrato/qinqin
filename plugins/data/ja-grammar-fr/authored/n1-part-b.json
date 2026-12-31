@@ -186,7 +186,7 @@
 						"id": "n1-towaie-3",
 						"text": "勝ったとはいえ、内容には課題が残る試合だった。",
 						"reading": "かったとはいえ、ないようにはかだいがのこるしあいだった。",
-						"translation": "Nous avons gagné, certes, mais c’est un match dont le contenu laisse des points à améliorer.",
+						"translation": "Nous avons gagné, certes, mais c’était un match dont le contenu laissait des points à améliorer.",
 						"focus": "とはいえ",
 						"distractors": [
 							"からこそ",
@@ -1295,7 +1295,7 @@
 					"N1 から N2 に至るまで"
 				],
 				"body": [
-					"に至って suit un verbe à la forme du dictionnaire ou un nom qui désigne un stade grave (死者が出る, ここ). La principale, souvent avec ようやく ou はじめて, rapporte une réaction qui n’est venue qu’à ce moment-là, sous-entendu trop tard. に至っては choisit le membre le plus extrême d’un groupe (弟に至っては) : quant à X, c’est encore pire. Après ここ ou un autre stade, il garde le sens de stade : ここに至っては, maintenant que les choses en sont là.",
+					"に至って suit un verbe à la forme du dictionnaire ou un nom qui désigne un stade grave (死者が出る, ここ). La principale, souvent avec ようやく ou はじめて, rapporte une réaction qui n’est venue qu’à ce moment-là, sous-entendu bien tard. に至っては choisit le membre le plus extrême d’un groupe (弟に至っては) : quant à X, c’est encore pire. Après ここ ou un autre stade, il garde le sens de stade : ここに至っては, maintenant que les choses en sont là.",
 					"から〜に至るまで cite les deux extrémités d’un ensemble ; la seconde est d’ordinaire la plus inattendue ou la plus détaillée (服装から言葉遣いに至るまで). La tournure est plus forte que から〜まで et de registre soutenu.",
 					"L’exemple de contraste emploie にわたって (工事は三か月にわたって続いた) : il indique l’étendue de temps ou d’espace sur laquelle quelque chose se poursuit. に至るまで cite les extrémités d’un ensemble d’éléments pour souligner que rien n’est oublié, et に至って marque un stade atteint. Une erreur fréquente consiste à employer に至るまで avec une simple durée (三か月に至るまで続いた)."
 				],
@@ -2313,7 +2313,7 @@
 						"id": "n1-waoroka-2",
 						"text": "海外はおろか、隣の県にも行ったことがない。",
 						"reading": "かいがいはおろか、となりのけんにもいったことがない。",
-						"translation": "Je ne suis même jamais allé dans le département voisin, et encore moins à l’étranger.",
+						"translation": "Je ne suis même jamais allé dans la préfecture voisine, et encore moins à l’étranger.",
 						"focus": "はおろか",
 						"distractors": [
 							"に至って",

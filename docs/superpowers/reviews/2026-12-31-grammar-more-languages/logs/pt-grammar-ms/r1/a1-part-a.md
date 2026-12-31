@@ -1,0 +1,22 @@
+FIXES: 19 BLOCKING: 2
+- a1-subject-pronouns: (blocking) "Bahasa Portugis tidak mempunyai subjek kosong" says the opposite of the rule (Portuguese does leave the subject empty) → "Dalam ayat seperti É bom … dan São três horas …, bahasa Portugis tidak meletakkan sebarang subjek."
+- a1-subject-pronouns: (blocking) "Kata kerja Melayu tidak berubah mengikut orang" is too wide (kubeli, kaubeli) → "Kata kerja Melayu tidak mempunyai akhiran yang menunjukkan subjek"
+- a1-subject-pronouns: "menemukan vós" → "menemui vós"
+- a1-ser-estar: "sering bermaksud saya bosan sahaja" (sahaja attached to the wrong word) → "sering hanya bermaksud “saya bosan”"
+- a1-present-ar: summary "hal semasa" (= current affairs) → "hal yang benar kini"; "lalu mendapat" → "dan mendapat" for length
+- a1-present-er-ir: sentir glossed only "merasa" (to taste, to touch) → "berasa, merasai"
+- a1-contractions-de-em: summary glossed both dele and dela as "miliknya", his/her lost → "milik dia: lelaki, perempuan"
+- a1-articles: quoted Malay words had no quotes and could be read as part of the sentence → “itu”, “buku itu”
+- a1-indefinite: same → “Saya jururawat”, “Saya seorang jururawat”, “Dia orang Amerika”, “seorang”
+- a1-subject-pronouns: same → “dia”, “kami”, “kita”, “saya”
+- a1-address: same → “awak”, “kamu”, “encik”, “puan”
+- a1-ser: same → “Saya Rita”, “Rita tinggi”, “seorang”
+- a1-estar: same → “letih”, “lapar”
+- a1-ser-estar: same → “Sup itu sedap”, “Di manakah stesen?”, “di”
+- a1-present-ar: same → “jadi juga”, “akhirnya”, “bercakap”, “akan”
+- a1-negation: same → “tidak”, “bukan”, “tidak makan apa-apa”, “tidak pernah”
+- a1-questions: same → “adakah”, “-kah”, “apakah”
+- a1-contractions-de-em: same → “milik dia”, “milik mereka”, “dia”, “rumah dia”
+- a1-contractions-a-por: same → “ke”
+## Source issues
+- a1-indefinite: "em uma … is not used in European Portuguese" is too absolute (it is rare, not impossible); the text already says "lazimnya tidak digunakan"
