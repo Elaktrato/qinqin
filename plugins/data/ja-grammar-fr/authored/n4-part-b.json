@@ -10,7 +10,7 @@
 				"id": "n4-sou-appearance",
 				"level": "n4",
 				"title": "そうだ (apparence) : avoir l’air, être sur le point de",
-				"summary": "Radical de V-ます ou radical de l’adjectif + そうだ : vous dites l’impression que quelque chose vous donne en ce moment, ou que quelque chose semble sur le point de se produire.",
+				"summary": "Radical de V-ます ou radical de l’adjectif + そうだ : vous décrivez l’impression que quelque chose vous donne en ce moment, ou que quelque chose semble sur le point de se produire.",
 				"pattern": [
 					"radical de V-ます + そうだ",
 					"radical de A-い / radical de A-な + そうだ (いい → よさそう, ない → なさそう)",
@@ -636,7 +636,7 @@
 						"id": "n4-kamoshirenai-5",
 						"text": "もしかしたら、その話は本当かもしれません。",
 						"reading": "もしかしたら、そのはなしはほんとうかもしれません。",
-						"translation": "Si ça se trouve, cette histoire est vraie.",
+						"translation": "Il se pourrait bien que cette histoire soit vraie.",
 						"focus": "もしかしたら",
 						"distractors": [
 							"絶対に",
@@ -814,7 +814,7 @@
 				],
 				"body": [
 					"はず est un nom et s’attache donc comme un nom : directement après la forme neutre des verbes et des adjectifs en い (届くはずだ, 入れたはずだ, 寒いはずだ), avec の après un nom (休みのはずだ) et avec な après un adjectif en な (静かなはずだ). Dans le style poli, dites はずです.",
-					"Il exprime une attente ferme, fondée sur une raison : le colis est parti lundi, il devrait donc arriver demain. Ce n’est ni une supposition comme でしょう, ni une intention comme つもり. Le français « devoir » exprime aussi l’obligation, mais pas はず : pensez à « normalement ». はずなのに dit que ce qui devrait être vrai ne l’est pas : 入れたはずなのに、ありません (je suis sûr de l’avoir mis dedans, mais il n’y est pas).",
+					"Il exprime une attente ferme, fondée sur une raison : le colis est parti lundi, il devrait donc arriver demain. Ce n’est ni une supposition comme でしょう, ni une intention comme つもり. Le français « devoir » exprime aussi l’obligation, ce que はず ne fait pas : pensez à « normalement ». はずなのに dit que ce qui devrait être vrai ne l’est pas : 入れたはずなのに、ありません (je suis sûr de l’avoir mis dedans, mais il n’y est pas).",
 					"L’exemple de contraste emploie かもしれない, qui dit seulement que quelque chose est possible. はず demande の après un nom, donc ×車の中はずです est incorrect ; de plus, はず serait trop affirmatif pour une clé que vous ne trouvez pas.",
 					"Erreur fréquente : employer はず pour un projet personnel (×来年留学するはずです pour « j’ai l’intention de partir étudier à l’étranger l’an prochain ») ; pour une intention, employez つもり."
 				],

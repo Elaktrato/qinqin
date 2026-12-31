@@ -472,7 +472,7 @@
 					{
 						"id": "a2-leismo-de-persona-3",
 						"text": "¿El coche? Lo tengo en el garaje.",
-						"translation": "Kereta itu? Ada di dalam garaj saya.",
+						"translation": "Kereta itu? Saya menyimpannya di dalam garaj.",
 						"focus": "Lo",
 						"distractors": [
 							"Le",
@@ -847,7 +847,7 @@
 			"lesson": {
 				"id": "a2-gustar-type-verbs",
 				"level": "a2",
-				"title": "Lagi kata kerja seperti gustar: doler, apetecer, parecer, quedar",
+				"title": "Kata kerja lain seperti gustar: doler, apetecer, parecer, quedar",
 				"summary": "Banyak kata kerja berfungsi seperti gustar: bendanya ialah subjek dan orangnya ialah kata ganti nama objek tak langsung. Kata kerja mengikut bilangan benda: me duele la cabeza, me duelen los pies, ¿te apetece un café?",
 				"pattern": [
 					"(a mí) me / te / le / nos / os / les + kata kerja yang bersesuaian dengan bendanya",
@@ -1933,7 +1933,7 @@
 				"id": "a2-past-time-markers",
 				"level": "a2",
 				"title": "Waktu pada masa lampau: hace, desde, desde hace, durante",
-				"summary": "Hace + tempoh bermaksud ... yang lalu: llegué hace tres años. Dengan kala kini, desde + tarikh dan desde hace + tempoh menyatakan sejak bila sesuatu masih berlaku: vivo aquí desde 2020, desde hace seis años. Durante menyatakan lamanya tempoh yang sudah tamat.",
+				"summary": "Hace + tempoh bermaksud ... yang lalu: llegué hace tres años. Dengan kala kini, desde + tarikh dan desde hace + tempoh menyatakan sejak bila atau sudah berapa lama sesuatu berlaku dan masih berlaku: vivo aquí desde 2020, desde hace seis años. Durante menyatakan lamanya tempoh yang sudah tamat.",
 				"pattern": [
 					"indefinido + hace + tempoh: Llegué a Madrid hace tres años.",
 					"kala kini + desde + tarikh / desde hace + tempoh: Vivo aquí desde 2020. Vivo aquí desde hace seis años.",

@@ -2508,7 +2508,7 @@
 						"id": "n2-mono-da-5",
 						"text": "人の話は最後まで聞くものですよ。",
 						"reading": "ひとのはなしはさいごまできくものですよ。",
-						"translation": "On écoute les gens jusqu’au bout, voyons, cela se fait.",
+						"translation": "Il faut écouter les gens jusqu’au bout, vous savez.",
 						"focus": "ものです",
 						"distractors": [
 							"ものの",
@@ -2564,7 +2564,7 @@
 			"lesson": {
 				"id": "n2-monono",
 				"level": "n2",
-				"title": "ものの : bien que A, B ne suit pas",
+				"title": "ものの : bien que A, B (contrairement à ce qu’on attendrait)",
 				"summary": "ものの admet que A est vrai, mais dit que ce qu’on en attendrait ne se produit pas ; la tournure relève plutôt de l’écrit.",
 				"pattern": [
 					"forme neutre (Na な / である, N である) + ものの",

@@ -521,7 +521,7 @@
 					"V-ない + ように + 言う / 注意する"
 				],
 				"body": [
-					"Per riferire in modo indiretto una richiesta o un ordine, metti ように dopo la forma del dizionario (fare) o la forma in ない (non fare), poi un verbo di comunicazione: 言う (dire), 頼む (chiedere), 伝える (riferire), 注意する (ammonire). In italiano qui si usa «di» con l'infinito: dire di venire, chiedere di non fare. La persona a cui si parla è segnata da に. Spesso il verbo è al passivo, e allora に segna chi ha parlato: 先生に早く来るように言われた (l'insegnante mi ha detto di venire presto).",
+					"Per riferire in modo indiretto una richiesta o un ordine, metti ように dopo la forma del dizionario (fare) o la forma in ない (non fare), poi un verbo di comunicazione: 言う (dire), 頼む (chiedere), 伝える (riferire), 注意する (ammonire). In italiano qui si usa di solito «di» con l'infinito: dire di venire, chiedere di non fare. La persona a cui si parla è segnata da に. Spesso il verbo è al passivo, e allora に segna chi ha parlato: 先生に早く来るように言われた (l'insegnante mi ha detto di venire presto).",
 					"L'esempio di contrasto usa una citazione diretta con と: 「少々お待ちください」と言われた. La frase citata conserva le sue parole dentro 「」 e prende と; ように riferisce il contenuto con parole tue e non può seguire una citazione.",
 					"Un errore comune è usare qui ために. ために indica lo scopo (per, allo scopo di) e non riferisce una richiesta."
 				],
@@ -769,7 +769,7 @@
 				],
 				"body": [
 					"Il causativo passivo unisce させる (far fare) e られる (passivo). Chi subisce è il soggetto; chi costringe è segnato da に. In italiano di solito si gira la frase: «mi hanno fatto aspettare». Verbi del gruppo 2: 食べる → 食べさせられる. する → させられる, 来る → 来させられる. I verbi del gruppo 1 prendono di solito la forma breve: 待つ → 待たされる, 飲む → 飲まされる, 言う → 言わされる (esiste anche la forma lunga 待たせられる). I verbi in す hanno solo la forma lunga: 話す → 話させられる.",
-					"Porta quasi sempre con sé un senso di controvoglia o di fastidio: mi hanno fatto aspettare, mi hanno fatto bere.",
+					"Porta quasi sempre con sé un senso di malavoglia o di fastidio: mi hanno fatto aspettare, mi hanno fatto bere.",
 					"L'esempio di contrasto usa il passivo semplice 踏まれた: qualcuno mi ha pestato un piede. Nel passivo semplice il soggetto subisce un'azione; nel causativo passivo il soggetto è costretto a compierla. Un errore comune è mescolare le due desinenze, come in 待ちさせられた o 待たせされた."
 				],
 				"examples": [
@@ -1279,7 +1279,7 @@
 				"id": "n3-ni-tsuite",
 				"level": "n3",
 				"title": "について e に関して: su, riguardo a",
-				"summary": "N + について o に関して indica l'argomento di cui si parla, si pensa, si scrive o su cui si fanno ricerche.",
+				"summary": "N + について o に関して indica l'argomento di cui si parla o si scrive, a cui si pensa o su cui si fanno ricerche.",
 				"pattern": [
 					"N + について / に関して + V",
 					"N + についての / に関する + N"
@@ -2051,7 +2051,7 @@
 				],
 				"body": [
 					"うちに si collega a uno stato: 若いうちに, 日本にいるうちに, 元気なうちに, 学生のうちに. Il primo significato è: fallo finché puoi, prima che lo stato finisca, come in «voglio viaggiare finché sono giovane». Con una forma negativa significa «prima che succeda qualcosa»: 雨が降らないうちに帰ろう (torniamo a casa prima che piova). Il giapponese usa qui la negazione, mentre in italiano «prima che» non la richiede.",
-					"Il secondo significato: durante un'azione in corso avviene un cambiamento senza che ce ne accorgiamo: 話しているうちに好きになった (a forza di parlarci, ha cominciato a piacermi). 知らないうちに significa «senza che me ne accorgessi».",
+					"Il secondo significato: durante un'azione in corso avviene un cambiamento senza che ce ne accorgiamo: 話しているうちに好きになった (mentre parlavamo, ha cominciato a piacermi). 知らないうちに significa «senza che me ne accorgessi».",
 					"L'esempio di contrasto usa 前に: 寝る前に歯を磨く. 前に mette semplicemente in ordine due fatti; うちに sottolinea che l'occasione finirà. Un errore comune è うちに con una forma passata: si dice 若いうちに, non 若かったうちに."
 				],
 				"examples": [
@@ -2093,7 +2093,7 @@
 						"id": "n3-uchi-ni-3",
 						"text": "話しているうちに、彼のことが好きになった。",
 						"reading": "はなしているうちに、かれのことがすきになった。",
-						"translation": "Parlando con lui, a poco a poco ha cominciato a piacermi.",
+						"translation": "Mentre parlavamo, a poco a poco lui ha cominciato a piacermi.",
 						"focus": "うちに",
 						"distractors": [
 							"たびに",
@@ -2673,7 +2673,7 @@
 					"V-ば + いいのに (magari…!)"
 				],
 				"body": [
-					"Il condizionale più いい significa alla lettera «se…, va bene»: in una domanda, どうすればいいですか o どうしたらいいですか chiede «che cosa devo fare?». In un'affermazione propone una soluzione semplice: 先生に聞けばいい (basta chiedere all'insegnante). ばいい e たらいい sono per lo più intercambiabili; たらいい è un po' più colloquiale. Anche といい è simile.",
+					"La forma condizionale più いい significa alla lettera «se…, va bene»: in una domanda, どうすればいいですか o どうしたらいいですか chiede «che cosa devo fare?». In un'affermazione propone una soluzione semplice: 先生に聞けばいい (basta chiedere all'insegnante). ばいい e たらいい sono per lo più intercambiabili; たらいい è un po' più colloquiale. Anche といい è simile.",
 					"Con のに, ばいいのに esprime un desiderio su qualcosa di irreale o una leggera lamentela: 当たればいいのになあ (magari vincessi!). Forme: 行く → 行けば, 行ったら; する → すれば, したら; aggettivi in い: 安ければ.",
 					"L'esempio di contrasto usa たほうがいい, un consiglio più forte (faresti meglio a). ばいい dice che quella cosa basta; ほうがいい confronta e raccomanda. Un errore comune è usare qui ても: 聞いてもいい significa «puoi chiedere», cioè un permesso, non un consiglio."
 				],
@@ -3311,7 +3311,7 @@
 				"body": [
 					"さえ segue un nome e lo presenta come il caso minimo o più estremo, da cui si capisce tutto il resto: 自分の名前さえ書けない (non sa scrivere nemmeno il proprio nome), 子どもでさえ知っている (lo sa perfino un bambino). L'italiano cambia parola, «perfino» o «nemmeno», secondo che la frase sia affermativa o negativa; il giapponese usa さえ in entrambi i casi. Con il soggetto si trova spesso でさえ. Prende il posto di は, が e を e viene dopo le altre particelle: 先生にさえ.",
 					"Con una condizione in ば, さえ segna l'unica cosa che basta: 時間さえあれば (se solo avessi tempo), 天気さえよければ (purché il tempo sia bello). Con un verbo usa il tema in ます + さえすれば: 飲みさえすれば (basta che tu la prenda).",
-					"L'esempio di contrasto usa まで (perfino, per giunta): 雪まで降ってきた. まで aggiunge un ultimo elemento a una serie; さえ sceglie un caso estremo. Un errore comune è dare a さえ〜ば una chiusura non condizionale, come in 時間さえあるので; la frase che contiene さえ ha bisogno di ば."
+					"L'esempio di contrasto usa まで (perfino, per giunta): 雪まで降ってきた. まで aggiunge un ultimo elemento a una serie; さえ sceglie un caso estremo. Un errore comune è dare a さえ〜ば una chiusura non condizionale, come in 時間さえあるので; la frase che contiene さえ ha bisogno di una forma condizionale, di norma ば."
 				],
 				"examples": [
 					{
